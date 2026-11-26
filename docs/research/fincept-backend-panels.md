@@ -29,8 +29,8 @@
 | 12 | Dashboard → Maritime Vessels widget | widget（`WidgetRegistry.cpp:388`） | 订阅 `maritime:vessel:<imo>`（`screens/dashboard/widgets/MaritimeVesselsWidget.cpp:32,248`） | 同 11 | 占位（跟 11 共用） |
 | 13 | QuantLib 页面 | 菜单 / F-key 栏 `QUANTLIB`（`ui/navigation/FKeyBar.cpp:38`），dock id `quantlib`（`WindowFrame_Setup.cpp:260`） | `QuantLibClient`，`POST/GET /quantlib/<endpoint>`，18 个模块、590 条路径（`services/quantlib/QuantLibClient.cpp:72-97`，`screens/quantlib/QuantLibScreen_Data.cpp:19-587`） | 登录（`QuantLibScreen.cpp:1232-1240`）+ 分档：免费 31 条、1 credit 90 条、Pro 469 条（`services/quantlib/QuantLibAccess.cpp:20-23,120-139`） | 隐藏（待确认，见下文） |
 | 14 | Derivatives Pricer 的 QuantLib 交叉校验 | Derivatives → Pricer | 同 13，读 `price/npv/value/option_price`（`screens/derivatives/DerivPricerCompute.cpp:1049-1070`） | 同 13 | 降级：去掉交叉校验，本地定价照常 |
-| 15 | 符号搜索（`InstrumentResolver`：SymbolSearchBox、QuickCommandBar 等所有符号输入框） | 全局 | `BackendSymbolSearch`：`GET /symbols/search`，404 时退回 `GET /market/search`（`services/instruments/BackendSymbolSearch.cpp:89-101,140-159`） | 带 API key；无 key 时服务端拒绝 | 降级：跳过后端，用本地 InstrumentIndex + Yahoo（`InstrumentResolver.h:7-21`，`InstrumentResolverSources.cpp:93-115`） |
-| 16 | `MarketSearchService` 的调用方：Watchlist 添加、Portfolio 对话框、Dashboard SymbolListDialog、SearchController、News 符号目录 | `WatchlistScreen.cpp:401`、`WatchlistScreen_Actions.cpp:1359`、`PortfolioDialogs.cpp:532`、`SymbolListDialog.cpp:130,197`、`ui/navigation/search/SearchController.cpp:447`、`services/news/NewsSymbolDirectory.cpp:158` | `GET /market/search`（`services/markets/MarketSearchService.cpp:97-127`），**没有 fallback** | 同 15 | 降级：改走 `InstrumentResolver` 的本地 + Yahoo 路径（需要改代码，不是开关就能好） |
+| 15 | 符号搜索（`InstrumentResolver`：SymbolSearchBox、QuickCommandBar 等所有符号输入框） | 全局 | `BackendSymbolSearch`：`GET /symbols/search`，404 时退回 `GET /market/search`（`services/instruments/BackendSymbolSearch.cpp:89-101,140-159`） | 匿名可用（NNL-121 实测 200，已列入 `HttpClient` 白名单） | 保持原样：走白名单照常工作；后端失败时本来就有本地 InstrumentIndex + Yahoo 退路（`InstrumentResolver.h:7-21`，`InstrumentResolverSources.cpp:93-115`） |
+| 16 | `MarketSearchService` 的调用方：Watchlist 添加、Portfolio 对话框、Dashboard SymbolListDialog、SearchController、News 符号目录 | `WatchlistScreen.cpp:401`、`WatchlistScreen_Actions.cpp:1359`、`PortfolioDialogs.cpp:532`、`SymbolListDialog.cpp:130,197`、`ui/navigation/search/SearchController.cpp:447`、`services/news/NewsSymbolDirectory.cpp:158` | `GET /market/search`（`services/markets/MarketSearchService.cpp:97-127`），**没有 fallback** | 同 15 | 保持原样：靠白名单；注意它没有退路，白名单失效时这六处会直接搜不到 |
 | 17 | 符号主表增量同步 | 后台，启动 90 秒后跑，之后每 24 小时（`services/instruments/InstrumentSync.h:50-53`） | `GET /symbols/changes`（`InstrumentSync.cpp:88-93`）；头文件说线上还没有这个端点（`InstrumentSync.h:8`） | 401/403/404 时本会话停掉，不提示 | 降级：开关打开时不启动 |
 | 18 | News → ANALYZE 按钮 | News 文章详情面板（`screens/news/NewsDetailPanel.cpp:337-340,409-419`） | `NewsService` `POST /news/analyze`（`services/news/NewsService.cpp:856-899`） | credits（402，`NewsDetailPanel.cpp:905-919`）；UI 层不查登录 | 降级：隐藏 ANALYZE 按钮，News 其余照常（理由见下文） |
 | 19 | News 实时推送 `/ws/news` | — | `NewsService_LiveFeed.cpp`，`kNewsLiveFeedAvailable = false`（`:41,75-76`） | — | 无需处理（已默认关闭，RSS 轮询照常） |
@@ -50,7 +50,7 @@
 - **Pro Analytics（#9）归为隐藏**。它是按次计费的报告按钮，不是常驻数据面板；而且 PlanAccess 没有价格表时按钮本来就不出现（`ProAnalytics.cpp:154-156`），开关打开后零改动就是隐藏状态。如果要按"数据面板保持可见"做成占位，结构见下文第 7 节，只需造一个通用 `report` 对象。
 - **QuantLib（#13）归为隐藏**。它是计算服务，不是数据面板：给定输入算出价格、曲线、希腊值。用固定示例结果顶替，等于让一个计算器输出假数字，用户很容易当真。Derivatives 自己有本地定价，所以交叉校验降级即可（#14）。这条跟 NNL-119 "数据面板保持可见"的字面不完全一致，建议在汇总 spec 前确认一次。
 - **News ANALYZE（#18）归为降级**。分析对象是用户正在看的真实文章，用固定的情绪分数和摘要顶替会误导；News 页面的 RSS 文章本身不依赖 Fincept。
-- **符号搜索（#15、#16）不做占位**。`InstrumentResolver` 已有本地 + Yahoo 的退路，后端不可达时 60 秒内跳过（`InstrumentResolver.cpp:1055`）。但 `MarketSearchService` 没有退路，它的六个调用方在开关打开时会直接搜不到东西，需要改走 `InstrumentResolver`。
+- **符号搜索（#15、#16）保持原样**。NNL-121 实测 `/symbols/search` 和 `/market/search` 匿名返回 200，已进白名单，开关打开后照常工作。`InstrumentResolver` 另有本地 + Yahoo 的退路（后端不可达时 60 秒内跳过，`InstrumentResolver.cpp:1055`）；`MarketSearchService` 没有退路，白名单一旦失效，它的六个调用方会直接搜不到东西。
 
 ## 实现时要绕过的门槛
 
@@ -300,6 +300,6 @@ Vessel = { "id": 0, "imo": "str", "name": "str", "last_pos_latitude": "51.92", "
 
 ### 8. 降级项涉及的结构（备查）
 
-- `/symbols/search` → `{results:[Instrument]}`（`services/instruments/BackendSymbolSearch.cpp:51-71`，`core/instrument/Instrument.h:254-292`）；`/market/search` → `{results:[{symbol, exchange, country, type, subtype, name, currency, yf_symbol}]}`（`services/instruments/InstrumentResolver.cpp:418-492`）。降级后不需要造。
+- `/symbols/search`（白名单，照常调用）→ `{results:[Instrument]}`（`services/instruments/BackendSymbolSearch.cpp:51-71`，`core/instrument/Instrument.h:254-292`）；`/market/search` → `{results:[{symbol, exchange, country, type, subtype, name, currency, yf_symbol}]}`（`services/instruments/InstrumentResolver.cpp:418-492`）。走白名单，不需要造。
 - `/news/analyze` → `{success, data:{analysis:{sentiment, market_impact, summary, keywords, topics, key_points, risk_signals, entities}, content, analysis_basis, published_at, credits_used, credits_remaining}}`，解析成 `NewsAnalysis`（`services/news/NewsService.h:122-150`，`NewsService.cpp:780-839`）。
 - `/health` 只看 2xx，`system:health` payload 为 `{ok, latency_ms, http_status, error, checked_at_ms, endpoint}`（`services/connectivity/ConnectivityService.h:4-12`）。
