@@ -1,0 +1,48 @@
+# fincept-terminal
+
+基于 fork 的 FinceptTerminal 做二次开发。FinceptTerminal 是一个桌面金融终端：C++20 + Qt 6 主程序，内嵌 Python 3.11+ 做数据和分析。
+
+## 目标
+
+- 在 fork 上做二次开发，同时能持续同步上游。
+- 待补充：具体要改什么、做到什么算完成。
+
+## 仓库与上游
+
+- `origin`：我的 fork，`https://github.com/nnlrl/FinceptTerminal`
+- `upstream`：原仓库，`https://github.com/Fincept-Corporation/FinceptTerminal`
+- 同步上游：`git fetch upstream && git merge upstream/main`（或在功能分支上 rebase）。改动尽量放在功能分支，`main` 跟上游保持易合并。
+- 许可证是 AGPL-3.0：分发或对外提供网络服务时，修改后的源码也要按 AGPL 公开。
+
+## 结构
+
+- `fincept-qt/`：主程序，CMake 工程。
+  - `src/`：`app/` 启动，`core/` 基础设施，`ui/` 通用组件，`screens/` 各功能页面，`network/`、`storage/`、`auth/`、`datahub/`、`mcp/`、`trading/`、`algo_engine/`、`services/`，`python/` 是 C++ 调 Python 的桥。
+  - `scripts/`：Python 数据源与分析脚本（大量 `*_data.py`、akshare 等）。
+  - `tests/`：Qt Test，默认不编译。
+  - `CMakePresets.json`：`linux-release`、`macos-release`、`win-release`、`win-dev`。
+- `docs/`：`ARCHITECTURE.md`（架构和子系统）、`GETTING_STARTED.md`、`CPP_CONTRIBUTOR_GUIDE.md`、`PYTHON_CONTRIBUTOR_GUIDE.md`、`adr/`。改代码前先读对应部分。
+- `setup.sh`：一键装依赖（Qt 6.8.3、CMake 3.27+、Python 3.11+）并构建。
+
+## 命令
+
+在 `fincept-qt/` 下（macOS）：
+
+- 首次环境与构建：仓库根目录跑 `./setup.sh`
+- 配置：`cmake --preset macos-release`（Qt 不在默认位置时加 `-DCMAKE_PREFIX_PATH=<Qt 路径>`）
+- 构建：`cmake --build --preset macos-release`
+- 运行：`./build/macos-release/FinceptTerminal.app/Contents/MacOS/FinceptTerminal`
+- 快速迭代：配置时加 `-DFINCEPT_DEV_BUILD=ON`
+- 测试：配置时加 `-DFINCEPT_BUILD_TESTS=ON`，构建后跑 `ctest`（待本机验证）
+
+以上取自上游文档，本机尚未实际跑过。
+
+## 约定
+
+- 沿用上游代码风格，见 `docs/CPP_CONTRIBUTOR_GUIDE.md` 和 `docs/PYTHON_CONTRIBUTOR_GUIDE.md`。
+- 上游 `.gitignore` 有 `*.md`，本文件和 `CLAUDE.md` 是强制加入的；新增 Markdown 文件要 `git add -f`。
+- 待补充：提交信息格式、分支命名。
+
+## 知识库
+
+个人知识库在 home repo 的 `knowledge/`，本机路径见全局指令里的 "Agent Home" 块。查资料或沉淀知识时，先读 `<home>/knowledge/AGENTS.md`，再按 `<home>/skills/llm-wiki/SKILL.md` 操作。只跟本项目有关的内容留在本项目。
