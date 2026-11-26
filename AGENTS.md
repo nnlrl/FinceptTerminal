@@ -43,6 +43,20 @@
 - 上游 `.gitignore` 有 `*.md`，本文件和 `CLAUDE.md` 是强制加入的；新增 Markdown 文件要 `git add -f`。
 - 待补充：提交信息格式、分支命名。
 
+## Agent skills
+
+### Issue tracker
+
+Issue 在 Linear：team `NNL`，project `fincept-terminal`（P-NNL-4），用 Linear MCP 工具读写。See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+用默认五个标签：`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`。See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context：根目录 `GLOSSARY.md` + `docs/adr/`。See `docs/agents/domain.md`.
+
 ## 知识库
 
 个人知识库在 home repo 的 `knowledge/`，本机路径见全局指令里的 "Agent Home" 块。查资料或沉淀知识时，先读 `<home>/knowledge/AGENTS.md`，再按 `<home>/skills/llm-wiki/SKILL.md` 操作。只跟本项目有关的内容留在本项目。
