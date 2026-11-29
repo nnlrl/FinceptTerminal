@@ -1,0 +1,4 @@
+{ "success": true,
+  "data": { "total_market_cap_usd": 2500000000000, "market_cap_change_percentage_24h_usd": 1.25, "total_volume_usd": 90000000000,
+            "market_cap_percentage": { "btc": 55.0, "eth": 15.0 } },
+  "meta": { "dataset": "crypto.global" } }

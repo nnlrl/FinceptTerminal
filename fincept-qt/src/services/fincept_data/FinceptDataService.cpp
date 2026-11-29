@@ -3,9 +3,11 @@
 #include "services/fincept_data/FinceptDataService.h"
 
 #include "auth/AuthManager.h"
+#include "core/config/NoAuth.h"
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
 #include "services/billing/PlanAccess.h"
+#include "services/placeholder/PlaceholderData.h"
 
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -221,6 +223,19 @@ void FinceptDataService::fetch(const QString& dataset_id, const QString& path, c
 }
 
 void FinceptDataService::dispatch(Request r) {
+    // FINCEPT_NO_AUTH (fork, NNL-125 prototype): no sign-in, no discovery, no billing
+    // cache — every /data/* call is answered by the placeholder source in the same envelope.
+    if constexpr (config::kNoAuth) {
+        placeholder::answer(r.dataset_id, r.key, r.waiter.context,
+                            [w = r.waiter](const QJsonDocument& env) {
+                                DataResult res = parse_envelope(env);
+                                res.received_ms = QDateTime::currentMSecsSinceEpoch();
+                                if (w.callback)
+                                    w.callback(res);
+                            });
+        return;
+    }
+
     const qint64 now = QDateTime::currentMSecsSinceEpoch();
 
     if (!signed_in()) {

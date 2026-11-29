@@ -1,0 +1,5 @@
+{ "success": true,
+  "data": { "events": [
+    { "date": "@D+1", "time": "13:30", "country": "US", "importance": 3, "event": "Nonfarm Payrolls (SAMPLE)", "category": "labor", "reference_period": "Nov", "actual": "", "forecast": "180K", "consensus": "175K", "previous": "150K", "revised_from": "" },
+    { "date": "@D+2", "time": "10:00", "country": "EU", "importance": 2, "event": "CPI Flash YoY (SAMPLE)", "category": "inflation", "reference_period": "Nov", "actual": "", "forecast": "2.1%", "consensus": "2.1%", "previous": "2.0%", "revised_from": "" }
+  ], "total_count": 2 } }

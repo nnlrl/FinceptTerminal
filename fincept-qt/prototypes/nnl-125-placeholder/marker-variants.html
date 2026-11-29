@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- PROTOTYPE (NNL-125) — throwaway UI sketch of the "placeholder data" marker.
+     Not the real Qt UI: a rough look-alike of the Calendars panel and three Dashboard
+     widgets. Double-click to open; switch variants with the bar at the bottom or ?v=A..D. -->
+<html lang="en"><head><meta charset="utf-8"><title>NNL-125 placeholder marker variants</title>
+<style>
+  :root { --bg:#0a0a0a; --panel:#121212; --line:#2a2a2a; --fg:#d8d8d8; --dim:#7a7a7a; --accent:#ff8800; --amber:#f2b134; --amberbg:#3a2a05; }
+  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--fg); font:12px/1.4 Menlo,Consolas,monospace; padding:12px 12px 70px; }
+  h2 { font-size:11px; color:var(--accent); margin:0; letter-spacing:.08em; }
+  .grid { display:grid; grid-template-columns: 1.4fr 1fr; gap:12px; }
+  .col { display:grid; gap:12px; align-content:start; }
+  .panel { background:var(--panel); border:1px solid var(--line); position:relative; overflow:hidden; }
+  .head { display:flex; align-items:center; gap:8px; padding:6px 8px; border-bottom:1px solid var(--line); }
+  .head .sp { flex:1; } .btn { border:1px solid var(--line); padding:1px 6px; color:var(--dim); }
+  table { width:100%; border-collapse:collapse; } td,th { padding:4px 8px; border-bottom:1px solid #1c1c1c; text-align:left; }
+  th { color:var(--dim); font-weight:normal; } .num { text-align:right; }
+  .foot { padding:4px 8px; color:var(--dim); border-top:1px solid var(--line); font-size:11px; }
+  .kpis { display:flex; gap:16px; padding:10px 8px; } .kpi b { display:block; font-size:16px; color:#fff; } .kpi span { color:var(--dim); font-size:10px; }
+  /* marker pieces, toggled per variant */
+  .chip { display:none; background:var(--amberbg); color:var(--amber); border:1px solid var(--amber); padding:0 5px; font-size:10px; letter-spacing:.05em; }
+  .strip { display:none; background:var(--amberbg); color:var(--amber); padding:4px 8px; border-bottom:1px solid var(--amber); font-size:11px; }
+  .wm { display:none; position:absolute; inset:0; pointer-events:none; align-items:center; justify-content:center;
+        font-size:44px; font-weight:bold; color:rgba(242,177,52,.10); transform:rotate(-18deg); letter-spacing:.2em; }
+  .tag { display:none; color:var(--amber); }
+  .ph-foot { }
+  .appbar { display:none; background:var(--amber); color:#000; padding:4px 10px; margin:-12px -12px 12px; font-weight:bold; }
+  .statusbar { display:flex; gap:16px; margin-top:12px; padding:4px 8px; border:1px solid var(--line); color:var(--dim); }
+  .statusbar .ph { display:none; color:var(--amber); }
+  body.vB .chip, body.vC .chip { display:inline-block; }
+  body.vB .strip, body.vC .strip { display:block; }
+  body.vC .wm { display:flex; } body.vC .tag { display:inline; }
+  body.vA .ph-foot, body.vB .ph-foot, body.vC .ph-foot { color:var(--amber); }
+  body.vD .appbar { display:block; } body.vD .statusbar .ph { display:inline; }
+  body.vD .ph-foot { color:var(--dim); }
+  #bar { position:fixed; left:0; right:0; bottom:0; background:#000; border-top:1px solid var(--accent); padding:8px 12px; display:flex; gap:8px; align-items:center; }
+  #bar button { background:#1a1a1a; color:var(--fg); border:1px solid var(--line); padding:4px 10px; font:inherit; cursor:pointer; }
+  #bar button.on { border-color:var(--accent); color:var(--accent); }
+  #desc { color:var(--dim); margin-left:8px; }
+</style></head>
+<body>
+<div class="appbar">NO-AUTH BUILD — panels backed by Fincept show PLACEHOLDER sample data, not real market data</div>
+<div class="grid">
+  <div class="col">
+    <div class="panel">
+      <div class="head"><h2>CALENDARS · EARNINGS</h2><span class="chip">PLACEHOLDER</span><span class="sp"></span><span class="btn">REFRESH</span></div>
+      <div class="strip">⚠ Placeholder data — sample rows for layout only. Real source: not connected yet.</div>
+      <table>
+        <tr><th>Date</th><th>Symbol</th><th>Company</th><th>Timing</th><th class="num">EPS est.</th><th class="num">Mkt cap</th></tr>
+        <tr><td>Dec 1</td><td>AAPL</td><td>Apple Inc. <span class="tag">(SAMPLE)</span></td><td>AMC</td><td class="num">1.62</td><td class="num">3.40T</td></tr>
+        <tr><td>Dec 3</td><td>MSFT</td><td>Microsoft Corp. <span class="tag">(SAMPLE)</span></td><td>AMC</td><td class="num">3.10</td><td class="num">3.10T</td></tr>
+        <tr><td>Dec 6</td><td>JPM</td><td>JPMorgan Chase <span class="tag">(SAMPLE)</span></td><td>BMO</td><td class="num">4.05</td><td class="num">690B</td></tr>
+      </table>
+      <div class="wm">SAMPLE</div>
+      <div class="foot">Page 1 of 1 · 3 events &nbsp;|&nbsp; as of 14:02 · &lt;1 min old · <span class="ph-foot">PLACEHOLDER DATA — sample, not real</span></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="panel">
+      <div class="head"><h2>ECONOMIC CALENDAR</h2><span class="chip">PLACEHOLDER</span></div>
+      <div class="strip">⚠ Placeholder data</div>
+      <table>
+        <tr><th>Time</th><th>Ctry</th><th>Event</th><th class="num">Fcst</th><th class="num">Prev</th></tr>
+        <tr><td>Dec 1 13:30</td><td>US</td><td>Nonfarm Payrolls</td><td class="num">180K</td><td class="num">150K</td></tr>
+        <tr><td>Dec 2 10:00</td><td>EU</td><td>CPI Flash YoY</td><td class="num">2.1%</td><td class="num">2.0%</td></tr>
+      </table>
+      <div class="wm">SAMPLE</div>
+      <div class="foot"><span class="ph-foot">PLACEHOLDER DATA — sample, not real</span></div>
+    </div>
+    <div class="panel">
+      <div class="head"><h2>CRYPTO OVERVIEW</h2><span class="chip">PLACEHOLDER</span></div>
+      <div class="strip">⚠ Placeholder data</div>
+      <div class="kpis"><div class="kpi"><b>$2.50T</b><span>MKT CAP +1.25%</span></div><div class="kpi"><b>55.0%</b><span>BTC DOM</span></div><div class="kpi"><b>$90.0B</b><span>24H VOL</span></div></div>
+      <div class="wm">SAMPLE</div>
+      <div class="foot">as of 14:02 · <span class="ph-foot">PLACEHOLDER DATA — sample, not real</span></div>
+    </div>
+    <div class="panel">
+      <div class="head"><h2>EARNINGS CALENDAR</h2><span class="chip">PLACEHOLDER</span></div>
+      <div class="strip">⚠ Placeholder data</div>
+      <table><tr><td>AAPL</td><td>Dec 1 AMC</td><td class="num">1.62</td></tr><tr><td>MSFT</td><td>Dec 3 AMC</td><td class="num">3.10</td></tr></table>
+      <div class="wm">SAMPLE</div>
+      <div class="foot">as of 14:02 · <span class="ph-foot">PLACEHOLDER DATA — sample, not real</span></div>
+    </div>
+  </div>
+</div>
+<div class="statusbar"><span>MARKET OPEN</span><span>DATAHUB OK</span><span class="ph">● 4 PLACEHOLDER PANELS</span></div>
+
+<div id="bar"><b style="color:var(--accent)">NNL-125 marker</b>
+  <button data-v="A">A · footer text</button><button data-v="B">B · chip + strip</button>
+  <button data-v="C">C · B + watermark</button><button data-v="D">D · app-wide banner</button>
+  <span id="desc"></span></div>
+<script>
+const D = {
+  A: "Only the freshness line says it (amber). Zero panel code: meta.source_name already flows into freshness_text(). Easy to miss on a busy dashboard.",
+  B: "Amber PLACEHOLDER chip in every header + one-line strip (AutoLoadPane::set_notice for panes; a header chip for DataApiTiles). Needs a small hook per panel family.",
+  C: "B plus a faint SAMPLE watermark and '(SAMPLE)' in names. Impossible to mistake for real data; costs more per-panel work and looks noisy.",
+  D: "One app-wide banner + status-bar count, panels themselves unmarked except footer. Cheapest; but a screenshot of one panel carries no warning.",
+};
+function set(v){ document.body.className = "v"+v; document.querySelectorAll("#bar button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  document.getElementById("desc").textContent = D[v]; history.replaceState(null,"","?v="+v); }
+document.querySelectorAll("#bar button").forEach(b=>b.onclick=()=>set(b.dataset.v));
+set(new URLSearchParams(location.search).get("v") || "B");
+</script>
+</body></html>

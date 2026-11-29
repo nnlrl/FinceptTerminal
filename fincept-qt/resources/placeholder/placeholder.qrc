@@ -1,0 +1,8 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<!-- PROTOTYPE NNL-125: placeholder samples, compiled in only with FINCEPT_NO_AUTH. -->
+<qresource prefix="/placeholder">
+  <file alias="calendar.earnings.json">calendar.earnings.json</file>
+  <file alias="crypto.global.json">crypto.global.json</file>
+  <file alias="econ.upcoming_events.json">econ.upcoming_events.json</file>
+</qresource>
+</RCC>
