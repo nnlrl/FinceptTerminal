@@ -603,6 +603,11 @@ fincept_add_test(tst_model_router
     tst_model_router.cpp
     "${PROJECT_SOURCE_DIR}/src/services/llm/ModelRouter.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp")
+fincept_add_test(tst_no_auth_model_router
+    tst_no_auth_model_router.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/llm/ModelRouter.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp")
+target_compile_definitions(tst_no_auth_model_router PRIVATE FINCEPT_NO_AUTH=1)
 fincept_add_test(tst_harness_chat
     tst_harness_chat.cpp
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessChatRun.cpp"
