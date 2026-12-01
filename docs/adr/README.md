@@ -28,3 +28,4 @@ Each ADR is a short markdown file. Number sequentially. Status is one of
 - [0005 — Wallet/Update are intentional UI-coordinator services](0005-ui-coordinator-services.md)
 - [0006 — Defer QCoro until CI gate green on all three platforms](0006-defer-qcoro.md)
 - [0007 — Screens do not own caches (Phase 6 policy)](0007-screens-do-not-own-caches.md)
+- [0008 — Support a compile-time no-auth build](0008-no-auth-build.md)

@@ -5,6 +5,9 @@
 #include "core/market/MarketSessions.h"
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderBadge.h"
+#include "no_auth/placeholder/PlaceholderData.h"
 #include "screens/dashboard/widgets/QuoteGrid.h"
 #include "screens/dashboard/widgets/TileBilling.h"
 #include "services/fincept_data/FinceptDataService.h"
@@ -30,6 +33,7 @@
 #include <QJsonDocument>
 #include <QLabel>
 #include <QPointer>
+#include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrent>
 
 #include <algorithm>
@@ -84,6 +88,12 @@ DataApiTile::DataApiTile(const QString& title, QWidget* parent, const QString& a
     : BaseWidget(title, parent, accent) {
     // refresh / LOAD: a billed /data call ("market_data" credits) — "spend" unless the plan includes it.
     set_agent_risk(tile_billing::agent_kind(QStringLiteral("market_data")));
+    if constexpr (no_auth::kNoAuth) {
+        // The tile header's title bar has fixed height. Put the source notice
+        // immediately below it so the hint can wrap at narrow tile widths.
+        placeholder_badge_ = new placeholder::PlaceholderBadge(this);
+        static_cast<QVBoxLayout*>(layout())->insertWidget(1, placeholder_badge_);
+    }
     footer_ = new QLabel(this);
     footer_->setProperty(fincept::core::agent::kAgentRiskProperty, "spend"); // its LOAD link sends the billed call
     if (tile_billing::plan_includes(QStringLiteral("market_data")))
@@ -159,7 +169,8 @@ void DataApiTile::remember(const QString& path, const fd::DataResult& r) {
                            {QStringLiteral("max_age"), m.max_age_seconds},
                            {QStringLiteral("stale"), m.stale},
                            {QStringLiteral("stale_reason"), m.stale_reason},
-                           {QStringLiteral("source"), m.source_name},
+                           {QStringLiteral("source"), m.source_name}, // legacy display text
+                           {QStringLiteral("source_id"), m.source},
                            {QStringLiteral("delayed"), m.delayed_minutes},
                            {QStringLiteral("received_ms"), static_cast<double>(r.received_ms)}};
     const QByteArray text =
@@ -191,6 +202,7 @@ bool DataApiTile::recall(const QString& path, fd::DataResult* out) {
     r.meta.stale = m.value(QStringLiteral("stale")).toBool();
     r.meta.stale_reason = m.value(QStringLiteral("stale_reason")).toString();
     r.meta.source_name = m.value(QStringLiteral("source")).toString();
+    r.meta.source = m.value(QStringLiteral("source_id")).toString();
     r.meta.delayed_minutes = m.value(QStringLiteral("delayed")).toInt();
     r.received_ms = static_cast<qint64>(m.value(QStringLiteral("received_ms")).toDouble());
     r.from_client_cache = true; // nothing was asked for it
@@ -213,6 +225,8 @@ void DataApiTile::fetch_data(const QString& dataset, const QString& path, const 
                 has_data_ = true;
                 set_loading(false);
             }
+            if constexpr (no_auth::kNoAuth)
+                set_result_source(kept.meta.source, quiet);
             delivering_remembered_ = true;
             on_ok(kept);
             delivering_remembered_ = false;
@@ -228,7 +242,10 @@ void DataApiTile::fetch_data(const QString& dataset, const QString& path, const 
     }
     fd::FinceptDataService::instance().fetch(
         dataset, path, query, this,
-        [this, on_ok, path, quiet](const fd::DataResult& r) {
+        [this, on_ok, path, quiet,
+         request = no_auth::kNoAuth ? ++(quiet ? secondary_request_ : primary_request_) : 0](const fd::DataResult& r) {
+            if (no_auth::kNoAuth && request != (quiet ? secondary_request_ : primary_request_))
+                return;
             if (!r.ok()) {
                 if (quiet)
                     return; // the tile's main request carries the state
@@ -244,7 +261,10 @@ void DataApiTile::fetch_data(const QString& dataset, const QString& path, const 
                     footer_->setText(tr("Last refresh failed — showing earlier data: %1").arg(why));
                 return;
             }
-            remember(path, r);
+            if constexpr (no_auth::kNoAuth)
+                set_result_source(r.meta.source, quiet);
+            else
+                remember(path, r);
             if (!quiet) {
                 hide_empty_state();
                 offering_ = false;
@@ -254,6 +274,21 @@ void DataApiTile::fetch_data(const QString& dataset, const QString& path, const 
             on_ok(r);
         },
         /*refresh=*/user);
+}
+
+void DataApiTile::set_result_source(const QString& source, bool secondary) {
+    if constexpr (no_auth::kNoAuth) {
+        (secondary ? secondary_source_ : primary_source_) = source;
+        placeholder_badge_->set_source(placeholder::is_placeholder(secondary_source_)
+                                           ? secondary_source_
+                                           : primary_source_);
+    }
+}
+
+bool DataApiTile::primary_is_placeholder() const {
+    if constexpr (no_auth::kNoAuth)
+        return placeholder::is_placeholder(primary_source_);
+    return false;
 }
 
 void DataApiTile::set_footer(const QString& prefix, const fd::DataResult& r) {
@@ -307,7 +342,8 @@ YieldCurveWidget::YieldCurveWidget(const QJsonObject& cfg, QWidget* parent)
 
     connect(curve_combo_, qOverload<int>(&QComboBox::currentIndexChanged), this, [this](int) {
         curve_cfg_ = curve_combo_->currentData().toString();
-        has_data_ = false;
+        if constexpr (!no_auth::kNoAuth)
+            has_data_ = false;
         load(false);
         emit config_changed(config());
     });
@@ -315,7 +351,8 @@ YieldCurveWidget::YieldCurveWidget(const QJsonObject& cfg, QWidget* parent)
     connect(&core::market::MarketProfileStore::instance(), &core::market::MarketProfileStore::profile_changed, this,
             [this]() {
                 if (curve_cfg_.isEmpty() && isVisible()) {
-                    has_data_ = false;
+                    if constexpr (!no_auth::kNoAuth)
+                        has_data_ = false;
                     load(false);
                 }
             });
@@ -355,7 +392,9 @@ void YieldCurveWidget::showEvent(QShowEvent* e) {
 
 void YieldCurveWidget::load(bool refresh) {
     const bool euro = curve() == QLatin1String("euro");
-    set_title(euro ? tr("YIELD CURVE · EURO AREA AAA") : tr("YIELD CURVE · US TREASURY"));
+    const QString title = euro ? tr("YIELD CURVE · EURO AREA AAA") : tr("YIELD CURVE · US TREASURY");
+    if (!no_auth::kNoAuth || !has_data_)
+        set_title(title);
     auto put_curve = [this](const QString& name, const QVector<QPointF>& pts, ui::ChartColorRole role, bool dashed) {
         if (pts.size() < 2)
             return;
@@ -371,7 +410,9 @@ void YieldCurveWidget::load(bool refresh) {
 
     if (euro) {
         fetch_data(QStringLiteral("rates.euro_curve"), QStringLiteral("/data/rates/euro-curve"), {}, refresh,
-                   [this, put_curve, bp](const fd::DataResult& r) {
+                   [this, put_curve, bp, title](const fd::DataResult& r) {
+                       if constexpr (no_auth::kNoAuth)
+                           set_title(title);
                        QVector<QPointF> pts;
                        double y3m = NAN, y2 = NAN, y10 = NAN;
                        for (const auto& v : r.data.value("points").toArray()) {
@@ -404,7 +445,9 @@ void YieldCurveWidget::load(bool refresh) {
     const QDate today = QDate::currentDate();
     const fd::QueryParams q{{QStringLiteral("start_date"), today.addDays(-380).toString(Qt::ISODate)}};
     fetch_data(QStringLiteral("rates.treasury"), QStringLiteral("/data/rates/treasury"), q, refresh,
-               [this, put_curve, bp](const fd::DataResult& r) {
+               [this, put_curve, bp, title](const fd::DataResult& r) {
+                   if constexpr (no_auth::kNoAuth)
+                       set_title(title);
                    const QJsonArray rows = r.data.value("rows").toArray();
                    auto curve_of = [](const QJsonObject& row) {
                        QVector<QPointF> pts;
@@ -421,6 +464,12 @@ void YieldCurveWidget::load(bool refresh) {
                        if (curve_of(rows[i].toObject()).size() >= 5)
                            last = i;
                    if (last < 0) {
+                       if constexpr (no_auth::kNoAuth) {
+                           chart_->clear();
+                           for (const char* key : {"10y", "2s10s", "3m10y", "chg"})
+                               da_set(kpis_->tile(QString::fromLatin1(key)), da_fmt::placeholder());
+                           set_footer(QString(), r);
+                       }
                        chart_->set_state(ui::TimeSeriesChart::State::Empty, tr("No Treasury curve in the answer"));
                        return;
                    }
@@ -457,7 +506,8 @@ void YieldCurveWidget::load(bool refresh) {
                    if (auto* t = kpis_->tile("2s10s"))
                        t->set_tone(std::isfinite(y10 - y2) && y10 < y2 ? ui::StatTile::Tone::Warning
                                                                         : ui::StatTile::Tone::Neutral);
-                   set_footer(tr("US Treasury par yields, Fed H.15"), r);
+                   set_footer(primary_is_placeholder() ? tr("US Treasury par yields")
+                                                       : tr("US Treasury par yields, Fed H.15"), r);
                });
 }
 
@@ -582,7 +632,8 @@ void VolatilityWidget::load_curve(bool refresh) {
                                                                                            : ui::colors::TEXT_SECONDARY())
                                                  .arg(ui::fonts::px(-4)));
                    render_curve();
-                   set_footer(tr("Cboe VIX futures settlements"), r);
+                   set_footer(primary_is_placeholder() ? tr("VIX futures settlements")
+                                                       : tr("Cboe VIX futures settlements"), r);
                });
 }
 
@@ -595,7 +646,7 @@ void VolatilityWidget::render_curve() {
     ui::TimeSeriesChart::SeriesSpec s;
     s.name = tr("VIX futures");
     s.points = futures_;
-    if (spot_ > 0)
+    if (spot_ > 0 && !primary_is_placeholder())
         s.points.prepend(QPointF(0, spot_));
     s.color = ui::ChartColorRole::Warning;
     s.rebase = false;
@@ -670,12 +721,15 @@ void CryptoOverviewWidget::load(bool refresh) {
                        slices.append({QStringLiteral("other"), tr("Others"), std::max(0.0, 100.0 - btc - eth), {}});
                    donut_->set_center_text(tr("DOMINANCE"));
                    donut_->set_slices(slices);
-                   set_footer(tr("CoinGecko global market"), r);
+                   set_footer(primary_is_placeholder() ? tr("Global crypto market")
+                                                       : tr("CoinGecko global market"), r);
                });
     // Secondary: the global block carries the state (LOAD offer, errors).
     fetch_data(
         QStringLiteral("crypto.trending"), QStringLiteral("/data/crypto/trending"), {}, refresh,
         [this](const fd::DataResult& r) {
+            if constexpr (no_auth::kNoAuth)
+                trending_->setToolTip(r.meta.source_name);
             const auto coins = r.data.value("coins").toArray();
             trending_->setRowCount(coins.size());
             for (int i = 0; i < coins.size(); ++i) {
@@ -747,7 +801,9 @@ QJsonObject EarningsCalendarWidget::config() const {
 }
 
 void EarningsCalendarWidget::apply_config(const QJsonObject& cfg) {
-    scope_ = cfg.value("scope").toString(QStringLiteral("region"));
+    // The fixed earnings sample is US-listed. A fresh no-auth tile starts
+    // with all listings, while an explicitly saved scope still applies.
+    scope_ = cfg.value("scope").toString(no_auth::kNoAuth ? QStringLiteral("all") : QStringLiteral("region"));
     const int idx = scope_combo_->findData(scope_);
     scope_combo_->blockSignals(true);
     scope_combo_->setCurrentIndex(idx >= 0 ? idx : 0);

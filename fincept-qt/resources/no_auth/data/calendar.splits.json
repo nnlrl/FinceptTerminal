@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "data": {
+    "start_date": "@D+0",
+    "end_date": "@D+14",
+    "resolved_symbol": "",
+    "events": [
+      {
+        "symbol": "EXMP",
+        "company": "Example Industrial",
+        "payable_date": "@D+4",
+        "old_shares": 1,
+        "new_shares": 3,
+        "optionable": true
+      },
+      {
+        "symbol": "DEMO",
+        "company": "Demo Energy",
+        "payable_date": "@D+6",
+        "old_shares": 5,
+        "new_shares": 1,
+        "optionable": false
+      }
+    ]
+  },
+  "meta": {
+    "pagination": {
+      "page": 1,
+      "page_size": 50,
+      "total": 2,
+      "total_pages": 1,
+      "has_more": false
+    }
+  }
+}

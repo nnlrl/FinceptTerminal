@@ -1,0 +1,67 @@
+{
+  "success": true,
+  "data": {
+    "symbol": "AAPL",
+    "resolved_symbol": "AAPL",
+    "currency": "USD",
+    "breakdown": {
+      "insiders_pct": 1.46,
+      "institutions_pct": 64.2,
+      "institutions_float_pct": 65.15,
+      "institutions_count": 4830
+    },
+    "institutional_holders": [
+      {
+        "holder": "Example Asset Management",
+        "report_date": "@D-38",
+        "pct_held": 6.7,
+        "shares": 1000000000,
+        "value": 212350000000,
+        "pct_change": 1.24
+      }
+    ],
+    "fund_holders": [
+      {
+        "holder": "Example Broad Market Fund",
+        "report_date": "@D-38",
+        "pct_held": 2.1,
+        "shares": 315000000,
+        "value": 66890250000,
+        "pct_change": -0.4
+      }
+    ],
+    "insider_transactions": [
+      {
+        "date": "@D-8",
+        "insider": "Example Executive",
+        "relation": "Officer",
+        "transaction": "Sale",
+        "ownership": "direct",
+        "shares": 20000,
+        "value": 4247000
+      }
+    ],
+    "insider_transactions_total": 1,
+    "insider_roster": [
+      {
+        "name": "Example Executive",
+        "relation": "Officer",
+        "latest_transaction": "Sale",
+        "latest_transaction_date": "@D-8",
+        "shares_direct": 140000,
+        "shares_indirect": 2000
+      }
+    ],
+    "insider_activity": {
+      "period": "6m",
+      "buy_count": 0,
+      "buy_shares": 0,
+      "sell_count": 1,
+      "sell_shares": 20000,
+      "net_count": -1,
+      "net_shares": -20000,
+      "net_pct_insider_shares": -0.01,
+      "total_insider_shares": 219000000
+    }
+  }
+}

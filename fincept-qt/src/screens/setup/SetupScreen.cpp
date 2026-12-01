@@ -3,6 +3,7 @@
 
 #include "core/logging/Logger.h"
 #include "core/net/NetSpeedMeter.h"
+#include "no_auth/Config.h"
 #include "python/PythonSetupManager.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
@@ -273,14 +274,16 @@ void SetupScreen::build_ui() {
 
     body->addWidget(main_panel, 1);
 
-    // ── Right column: Enterprise showcase (draws its own frame) ──────────────
-    auto* side = new QWidget(this);
-    side->setMinimumWidth(360);
-    side->setMaximumWidth(420);
-    auto* sl = new QVBoxLayout(side);
-    sl->setContentsMargins(0, 0, 0, 0);
-    sl->addWidget(fincept::ui::make_enterprise_showcase(side), 1);
-    body->addWidget(side);
+    if constexpr (!no_auth::kNoAuth) {
+        // ── Right column: Enterprise showcase (draws its own frame) ──────────────
+        auto* side = new QWidget(this);
+        side->setMinimumWidth(360);
+        side->setMaximumWidth(420);
+        auto* sl = new QVBoxLayout(side);
+        sl->setContentsMargins(0, 0, 0, 0);
+        sl->addWidget(fincept::ui::make_enterprise_showcase(side), 1);
+        body->addWidget(side);
+    }
 
     root->addLayout(body, 1);
 }

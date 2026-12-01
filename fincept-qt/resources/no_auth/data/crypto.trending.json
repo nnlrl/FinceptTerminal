@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "data": {
+    "coins": [
+      {
+        "name": "Bitcoin",
+        "symbol": "btc",
+        "market_cap_rank": 1
+      },
+      {
+        "name": "Solana",
+        "symbol": "sol",
+        "market_cap_rank": 6
+      },
+      {
+        "name": "Chainlink",
+        "symbol": "link",
+        "market_cap_rank": 15
+      }
+    ]
+  }
+}
