@@ -7,6 +7,7 @@
 // Part of the partial-class split of WindowFrame.cpp.
 
 #include "app/DockScreenRouter.h"
+#include "no_auth/Hidden.h"
 #include "app/WindowFrame.h"
 #include "auth/AuthManager.h"
 #include "auth/InactivityGuard.h"
@@ -337,6 +338,10 @@ void WindowFrame::show_forgot_password() {
     enter_auth_stack(2);
 }
 void WindowFrame::show_pricing() {
+    if (no_auth::is_hidden(u"billing.plans")) {
+        LOG_DEBUG("WindowFrame", "Pricing suppressed in no-auth build");
+        return;
+    }
     if (locked_)
         return;
     enter_auth_stack(3);
@@ -376,10 +381,12 @@ void WindowFrame::enter_terminal_after_auth() {
     // start-up timer (WindowFrame constructor) finds a PIN profile still locked
     // and gives up, so F9 then paid for the build; build it a few seconds after
     // the terminal is entered instead (idempotent: nothing to do if it exists).
-    QTimer::singleShot(4000, this, [this]() {
-        if (!locked_ && stack_ && stack_->currentIndex() != 0)
-            ensure_chat_mode_screen();
-    });
+    if (!no_auth::is_hidden(u"chat_mode")) {
+        QTimer::singleShot(4000, this, [this]() {
+            if (!locked_ && stack_ && stack_->currentIndex() != 0)
+                ensure_chat_mode_screen();
+        });
+    }
 
     const bool session_start = !wf_auth_session_started();
     if (session_start) {

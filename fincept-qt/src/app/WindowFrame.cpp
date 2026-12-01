@@ -1,4 +1,5 @@
 ﻿#include "app/WindowFrame.h"
+#include "no_auth/Hidden.h"
 
 #include "app/DockInstanceGuard.h"
 #include "app/DockScreenRouter.h"
@@ -457,10 +458,12 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
     }
     // ChatModeScreen's constructor used to initialise the run engine; keep that at start-up.
     QTimer::singleShot(0, this, []() { agent_tasks::TaskRunService::instance().initialize_deferred(); });
-    QTimer::singleShot(4000, this, [this]() {
-        if (!locked_)
-            ensure_chat_mode_screen();
-    });
+    if (!no_auth::is_hidden(u"chat_mode")) {
+        QTimer::singleShot(4000, this, [this]() {
+            if (!locked_)
+                ensure_chat_mode_screen();
+        });
+    }
     phase_done("chat_mode");
 
     // ── Lock Screen ─────────────────────────────────────────────────────────
@@ -665,6 +668,10 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
                     if (locked_ || wf_app_event_target() != this)
                         return;
                     if (screen_id == QLatin1String("chat_mode")) {
+                        if (no_auth::is_hidden(screen_id)) {
+                            LOG_DEBUG("WindowFrame", "Chat Mode navigation suppressed in no-auth build");
+                            return;
+                        }
                         // Not a dock screen: it replaces the window's content and is
                         // built on first use (toggle_chat_mode -> ensure_chat_mode_screen).
                         if (!chat_mode_)
@@ -1028,7 +1035,9 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
             };
             const auto it = view_screens.find(action);
             if (it != view_screens.end() && dock_router_) {
-                const QStringList& screens = it.value();
+                QStringList screens = it.value();
+                if constexpr (no_auth::kNoAuth)
+                    screens.removeIf([](const QString& id) { return no_auth::is_hidden(id); });
                 if (!screens.isEmpty()) {
                     dock_router_->navigate(screens[0], true); // first exclusive
                     for (int i = 1; i < screens.size(); ++i)
@@ -1225,6 +1234,7 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
                                                     "panels=\"%2\"")
                                                 .arg(window_id_)
                                                 .arg(renamed.join(QLatin1Char(','))));
+                saved_dock = no_auth::without_hidden_panels(saved_dock);
                 saved_dock = dock_state::without_single_instance_duplicates(saved_dock, &dropped);
                 if (!dropped.isEmpty())
                     LOG_INFO("WindowFrame", QString("Saved layout cleaned, single-instance duplicates dropped "

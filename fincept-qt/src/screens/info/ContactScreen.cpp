@@ -1,4 +1,5 @@
 #include "screens/info/ContactScreen.h"
+#include "no_auth/Hidden.h"
 
 #include "core/events/EventBus.h"
 #include "ui/theme/Theme.h"
@@ -193,9 +194,10 @@ QWidget* ContactScreen::build_page() {
         grid->addWidget(make_contact_card(tr("ISSUE TRACKER"), "github.com/Fincept-Corporation/FinceptTerminal",
                                           tr("Bug reports and feature requests")),
                         1, 0);
-        grid->addWidget(make_contact_card(tr("IN-APP TICKETS"), tr("Support tab"),
-                                          tr("Open a tracked ticket from inside the terminal")),
-                        1, 1);
+        if (!no_auth::is_hidden(u"support"))
+            grid->addWidget(make_contact_card(tr("IN-APP TICKETS"), tr("Support tab"),
+                                              tr("Open a tracked ticket from inside the terminal")),
+                            1, 1);
         grid->addWidget(make_contact_card(tr("ENTERPRISE — CUSTOM REQUIREMENTS"), tr("Discuss custom requirements ↗"),
                                           tr("Fincept Terminal Enterprise — the private edition for funds, family "
                                              "offices and research desks. Separate product, separate account. "
@@ -257,7 +259,7 @@ QWidget* ContactScreen::build_page() {
 
         // Signed in (docked copy): the "IN-APP TICKETS" channel above is one click
         // away, so offer it instead of leaving it as a description.
-        if (!in_auth_stack) {
+        if (!in_auth_stack && !no_auth::is_hidden(u"support")) {
             auto* tickets_btn = make_action(tr("Open Support Tab"));
             tickets_btn->setAccessibleName(tr("Open the in-app support tickets tab"));
             connect(tickets_btn, &QPushButton::clicked, this, []() {
