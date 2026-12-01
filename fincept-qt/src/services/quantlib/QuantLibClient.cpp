@@ -7,6 +7,8 @@
 #include "core/logging/Logger.h"
 #include "core/telemetry/ClientInfo.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
+#include "no_auth/NetPolicy.h"
 #include "storage/cache/CacheManager.h"
 
 #include <QFutureWatcher>
@@ -382,6 +384,12 @@ quint64 QuantLibClient::call(const QString& endpoint, const QJsonObject& body, Q
     if (QThread::currentThread() != thread()) {
         QMetaObject::invokeMethod(
             this, [this, endpoint, body, callback]() { call(endpoint, body, callback); }, Qt::QueuedConnection);
+        return 0;
+    }
+
+    // This independent transport only serves QuantLib routes.
+    if constexpr (no_auth::kNoAuth) {
+        callback(mcp::ToolResult::fail(QString::fromLatin1(no_auth::net::kRejectMessage)));
         return 0;
     }
 

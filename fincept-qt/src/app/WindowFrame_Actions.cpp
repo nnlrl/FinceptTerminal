@@ -8,6 +8,7 @@
 // Part of the partial-class split of WindowFrame.cpp.
 
 #include "app/DockScreenRouter.h"
+#include "no_auth/Hidden.h"
 #include "app/WindowFrame.h"
 #include "auth/AuthManager.h"
 #include "core/logging/Logger.h"
@@ -67,6 +68,10 @@ void WindowFrame::confirm_logout() {
 }
 
 void WindowFrame::toggle_chat_mode() {
+    if (no_auth::is_hidden(u"chat_mode")) {
+        LOG_DEBUG("WindowFrame", "Chat Mode toggle suppressed in no-auth build");
+        return;
+    }
     if (locked_)
         return;
     if (!chat_mode_)

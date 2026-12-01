@@ -1,6 +1,7 @@
 // SecuritySection.cpp — PIN management, auto-lock policy, and audit log.
 
 #include "screens/settings/SecuritySection.h"
+#include "no_auth/Hidden.h"
 
 #include "auth/InactivityGuard.h"
 #include "auth/PinManager.h"
@@ -84,26 +85,9 @@ void SecuritySection::hideEvent(QHideEvent* e) {
         sec_change_pin_btn_->setText(tr("Change PIN"));
 }
 
-void SecuritySection::build_ui() {
+void SecuritySection::build_pin_controls(QVBoxLayout* vl) {
     using namespace settings_styles;
     using namespace settings_helpers;
-
-    auto* root = new QVBoxLayout(this);
-    root->setContentsMargins(0, 0, 0, 0);
-    root->setSpacing(0);
-
-    auto* scroll = new QScrollArea;
-    scroll->setWidgetResizable(true);
-    scroll->setStyleSheet(QString("QScrollArea { border: none; background: transparent; }"
-                                  "QScrollBar:vertical { background: %1; width: 6px; }"
-                                  "QScrollBar::handle:vertical { background: %2; }"
-                                  "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
-                              .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
-
-    auto* page = new QWidget(this);
-    auto* vl = new QVBoxLayout(page);
-    vl->setContentsMargins(24, 24, 24, 24);
-    vl->setSpacing(8);
 
     // ── PIN STATUS ────────────────────────────────────────────────────────────
     title_pin_ = new QLabel(tr("PIN AUTHENTICATION"));
@@ -397,6 +381,31 @@ void SecuritySection::build_ui() {
     save_status_->setWordWrap(true);
     save_status_->hide();
     vl->addWidget(save_status_);
+}
+
+void SecuritySection::build_ui() {
+    using namespace settings_styles;
+    using namespace settings_helpers;
+
+    auto* root = new QVBoxLayout(this);
+    root->setContentsMargins(0, 0, 0, 0);
+    root->setSpacing(0);
+
+    auto* scroll = new QScrollArea;
+    scroll->setWidgetResizable(true);
+    scroll->setStyleSheet(QString("QScrollArea { border: none; background: transparent; }"
+                                  "QScrollBar:vertical { background: %1; width: 6px; }"
+                                  "QScrollBar::handle:vertical { background: %2; }"
+                                  "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
+                              .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_MED()));
+
+    auto* page = new QWidget(this);
+    auto* vl = new QVBoxLayout(page);
+    vl->setContentsMargins(24, 24, 24, 24);
+    vl->setSpacing(8);
+
+    if (!no_auth::is_hidden(u"terminal.lock_now"))
+        build_pin_controls(vl);
 
     // ── AI TOOL PERMISSIONS ───────────────────────────────────────────────────
     //
@@ -445,7 +454,9 @@ void SecuritySection::build_ui() {
     vl->addWidget(title_audit_);
     vl->addSpacing(4);
 
-    audit_note_ = new QLabel(tr("Recent security events (PIN setup, failed unlocks, inactivity locks)."));
+    audit_note_ = new QLabel(no_auth::is_hidden(u"terminal.lock_now")
+                                 ? tr("Recent security events.")
+                                 : tr("Recent security events (PIN setup, failed unlocks, inactivity locks)."));
     audit_note_->setWordWrap(true);
     audit_note_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fonts::px(-2) + "px;background:transparent;").arg(ui::colors::TEXT_DIM()));
     vl->addWidget(audit_note_);
@@ -521,7 +532,9 @@ void SecuritySection::retranslateUi() {
     if (title_audit_)
         title_audit_->setText(tr("AUDIT LOG"));
     if (audit_note_)
-        audit_note_->setText(tr("Recent security events (PIN setup, failed unlocks, inactivity locks)."));
+        audit_note_->setText(no_auth::is_hidden(u"terminal.lock_now")
+                                 ? tr("Recent security events.")
+                                 : tr("Recent security events (PIN setup, failed unlocks, inactivity locks)."));
 
     // Row labels + descriptions.
     if (row_pin_status_lbl_)

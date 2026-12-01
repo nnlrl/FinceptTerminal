@@ -3,6 +3,7 @@
 // terminal's own commands (ActionRegistry). See UiEngine.h.
 
 #include "app/DockScreenRouter.h"
+#include "no_auth/Hidden.h"
 #include "app/TerminalShell.h"
 #include "app/WindowFrame.h"
 #include "auth/InactivityGuard.h"
@@ -334,6 +335,15 @@ void ui_open(const QJsonObject& args, Reply reply) {
     if (screen.isEmpty()) {
         reply(ToolResult::ok(list_screens(f)));
         return;
+    }
+    if constexpr (no_auth::kNoAuth) {
+        QString requested = screen.toLower();
+        requested.replace(QLatin1Char(' '), QLatin1Char('_')).replace(QLatin1Char('-'), QLatin1Char('_'));
+        if (no_auth::is_hidden(requested)) {
+            LOG_DEBUG("UiTools", QString("ui_open('%1') suppressed in no-auth build").arg(requested));
+            reply(ToolResult::ok(QStringLiteral("No panel opened.")));
+            return;
+        }
     }
     QString error;
     const QString id = resolve_screen_id(screen, openable_screen_ids(f), &error);
@@ -814,6 +824,11 @@ void ui_invoke(const QJsonObject& args, const QString& origin, Reply reply) {
             lines += it.value();
         }
         reply(ToolResult::ok(lines.join(QLatin1Char('\n'))));
+        return;
+    }
+    if (no_auth::is_hidden(wanted)) {
+        LOG_DEBUG("UiTools", QString("ui_invoke('%1') suppressed in no-auth build").arg(wanted));
+        reply(ToolResult::ok(QStringLiteral("No command executed.")));
         return;
     }
     if (auth::InactivityGuard::instance().is_terminal_locked()) {

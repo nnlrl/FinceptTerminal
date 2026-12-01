@@ -2,6 +2,7 @@
 #include "screens/calendars/CalendarPanel.h"
 
 #include "core/events/EventBus.h"
+#include "no_auth/Config.h"
 #include "screens/equity_research/EquityResearchFormat.h"
 #include "services/billing/PlanAccess.h"
 #include "services/fincept_data/FinceptDataParse.h"
@@ -144,7 +145,7 @@ QJsonObject calp_make_payload(const QDate& start, const QDate& end, const QStrin
                               const fd::DataResult& r) {
     const fd::DataMeta& m = r.meta;
     const fd::Pagination& p = m.pagination;
-    return QJsonObject{
+    QJsonObject payload{
         {QStringLiteral("q"), QJsonObject{{QStringLiteral("start"), start.toString(Qt::ISODate)},
                                           {QStringLiteral("end"), end.toString(Qt::ISODate)},
                                           {QStringLiteral("symbol"), symbol},
@@ -166,6 +167,13 @@ QJsonObject calp_make_payload(const QDate& start, const QDate& end, const QStrin
                      {QStringLiteral("total"), p.total},
                      {QStringLiteral("total_pages"), p.total_pages},
                      {QStringLiteral("has_more"), p.has_more}}}};
+    if constexpr (no_auth::kNoAuth) {
+        QJsonObject meta = payload.value(QStringLiteral("meta")).toObject();
+        meta.insert(QStringLiteral("source"), m.source);
+        meta.insert(QStringLiteral("source_name"), m.source_name);
+        payload.insert(QStringLiteral("meta"), meta);
+    }
+    return payload;
 }
 
 /// The DataResult a payload was made from (enough for parse_calendar and freshness_text).
@@ -181,6 +189,10 @@ fd::DataResult calp_result_from_payload(const QJsonObject& o) {
     r.meta.stale = m.value(QStringLiteral("stale")).toBool();
     r.meta.stale_reason = m.value(QStringLiteral("stale_reason")).toString();
     r.meta.source_name = m.value(QStringLiteral("source")).toString();
+    if constexpr (no_auth::kNoAuth) {
+        r.meta.source = r.meta.source_name;
+        r.meta.source_name = m.value(QStringLiteral("source_name")).toString();
+    }
     r.meta.delayed_minutes = m.value(QStringLiteral("delayed")).toInt();
     r.received_ms = static_cast<qint64>(m.value(QStringLiteral("received_ms")).toDouble());
     r.from_client_cache = m.value(QStringLiteral("free")).toBool();
@@ -248,6 +260,8 @@ QString CalendarPanel::plan_category() {
 }
 
 bool CalendarPanel::plan_includes_loads() {
+    if constexpr (no_auth::kNoAuth)
+        return true;
     const auto& access = billing::PlanAccess::instance();
     return access.has_table() && access.included(plan_category());
 }
@@ -470,7 +484,9 @@ void CalendarPanel::build_pane() {
     pane_->set_content(result);
     vl->addWidget(pane_, 1);
 
-    pane_->set_cache_key(QStringLiteral("calendars/") + key(), 14);
+    // The offline sample dates are relative to the day of the request.
+    if constexpr (!no_auth::kNoAuth)
+        pane_->set_cache_key(QStringLiteral("calendars/") + key(), 14);
     pane_->set_max_age(calp_max_age_seconds(kind_));
     pane_->set_timeout(90); // the service always answers; this only guards a lost reply
     pane_->skeleton()->set_shape(ui::LoadingSkeleton::Shape::Table);
@@ -895,7 +911,9 @@ void CalendarPanel::update_preview() {
     const double credits = list_credits();
     const auto& access = billing::PlanAccess::instance();
     QString note;
-    if (plan_includes_loads()) {
+    if constexpr (no_auth::kNoAuth) {
+        note = tr("No credits used");
+    } else if (plan_includes_loads()) {
         note = tr("Included with your plan — no credits used");
     } else if (access.has_table() && credits > 0.0) {
         note = tr("%1 credit(s) per load on your plan · a repeat while the source has nothing newer is free")

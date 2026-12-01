@@ -13,6 +13,8 @@
 #include <QShowEvent>
 #include <QWidget>
 
+QT_FORWARD_DECLARE_CLASS(QVBoxLayout)
+
 namespace fincept::screens {
 
 class SecuritySection : public QWidget {
@@ -33,6 +35,7 @@ class SecuritySection : public QWidget {
 
   private:
     void build_ui();
+    void build_pin_controls(QVBoxLayout* vl);
     void refresh_audit_log();
 
     /// Re-apply tr() lookups to every widget whose text we keep a handle to.

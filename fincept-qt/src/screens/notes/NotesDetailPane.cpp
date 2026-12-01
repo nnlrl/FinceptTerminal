@@ -1,5 +1,6 @@
 // src/screens/notes/NotesDetailPane.cpp
 #include "screens/notes/NotesDetailPane.h"
+#include "no_auth/Hidden.h"
 
 #include "screens/notes/NotesEditor.h"
 #include "ui/formatting/NumberFormat.h"
@@ -585,8 +586,9 @@ void NotesDetailPane::update_linked() {
                                                : tr("⇄ Saved from Chat Mode run %1").arg(linked_ref_.left(8)));
     if (linked_->isVisibleTo(this) != linked_on_)
         linked_->setVisible(linked_on_);
-    if (open_chat_btn_->isVisibleTo(this) != linked_on_)
-        open_chat_btn_->setVisible(linked_on_);
+    const bool show_chat_link = linked_on_ && !no_auth::is_hidden(u"chat_mode");
+    if (open_chat_btn_->isVisibleTo(this) != show_chat_link)
+        open_chat_btn_->setVisible(show_chat_link);
 }
 
 void NotesDetailPane::set_tickers(const QStringList& symbols) {

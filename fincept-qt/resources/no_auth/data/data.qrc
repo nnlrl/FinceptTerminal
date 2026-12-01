@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/no_auth/data">
+        <file alias="calendar.earnings.json">calendar.earnings.json</file>
+    </qresource>
+</RCC>

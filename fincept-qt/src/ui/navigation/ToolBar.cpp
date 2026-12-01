@@ -1,4 +1,5 @@
 #include "ui/navigation/ToolBar.h"
+#include "no_auth/Hidden.h"
 
 #include "auth/AuthManager.h"
 #include "services/agent_tasks/TaskRunService.h"
@@ -560,7 +561,17 @@ void ToolBar::apply_responsive_layout(int w) {
         {{logout_btn_, sep_at(6)}, true},
     };
 
-    auto wanted = [this](QWidget* wd) {
+    const bool hide_account = no_auth::is_hidden(u"toolbar.account");
+    const bool hide_chat = no_auth::is_hidden(u"chat_mode");
+    auto wanted = [&](QWidget* wd) {
+        if (hide_account && (wd == user_label_ || wd == credits_label_ || wd == upgrade_btn_ ||
+                             wd == logout_btn_ || wd == sep_at(3) || wd == sep_at(4) || wd == sep_at(6)))
+            return false;
+        if (no_auth::is_hidden(u"billing.plans") && wd == plan_btn_)
+            return false;
+        if (hide_chat && (wd == chat_mode_btn_ || wd == chat_runs_badge_ ||
+                          wd == chat_attention_badge_ || wd == sep_at(5)))
+            return false;
         if (wd == chat_runs_badge_)
             return chat_active_runs_ > 0;
         if (wd == chat_attention_badge_)
@@ -600,9 +611,11 @@ void ToolBar::apply_responsive_layout(int w) {
     bool overflow_needed = false;
     int total = full;
     while (hidden < groups.size() && total + (overflow_needed ? overflow_w : 0) > w) {
+        int removed_width = 0;
         for (QWidget* wd : groups[hidden].widgets)
-            total -= width_of(wd);
-        overflow_needed = overflow_needed || groups[hidden].actionable;
+            removed_width += width_of(wd);
+        total -= removed_width;
+        overflow_needed = overflow_needed || (groups[hidden].actionable && (!no_auth::kNoAuth || removed_width > 0));
         ++hidden;
     }
 
@@ -635,7 +648,7 @@ void ToolBar::fill_overflow_menu(QMenu* menu) {
         a->setEnabled(false);
     }
     const auto& s = auth::AuthManager::instance().session();
-    if (s.authenticated) {
+    if (!no_auth::is_hidden(u"toolbar.account") && s.authenticated) {
         if (user_label_ && user_label_->isHidden()) {
             auto* a = menu->addAction(literal_ampersands(user_label_->toolTip()));
             a->setEnabled(false);
@@ -649,13 +662,16 @@ void ToolBar::fill_overflow_menu(QMenu* menu) {
         if (!menu->isEmpty() && !menu->actions().constLast()->isSeparator())
             menu->addSeparator();
     };
-    add_separator();
-    if (plan_btn_ && plan_btn_->isHidden())
+    if ((!no_auth::is_hidden(u"billing.plans") && plan_btn_ && plan_btn_->isHidden()) ||
+        (!no_auth::is_hidden(u"toolbar.account") && upgrade_btn_ && upgrade_btn_->isHidden()) ||
+        (!no_auth::is_hidden(u"chat_mode") && chat_mode_btn_ && chat_mode_btn_->isHidden()))
+        add_separator();
+    if (!no_auth::is_hidden(u"billing.plans") && plan_btn_ && plan_btn_->isHidden())
         menu->addAction(tr("Plan: %1 — Plans && Pricing…").arg(literal_ampersands(plan_btn_->text())), this,
                         [this]() { emit plan_clicked(); });
-    if (upgrade_btn_ && upgrade_btn_->isHidden())
+    if (!no_auth::is_hidden(u"toolbar.account") && upgrade_btn_ && upgrade_btn_->isHidden())
         menu->addAction(tr("Fincept Terminal Enterprise…"), this, [this]() { emit upgrade_clicked(); });
-    if (chat_mode_btn_ && chat_mode_btn_->isHidden()) {
+    if (!no_auth::is_hidden(u"chat_mode") && chat_mode_btn_ && chat_mode_btn_->isHidden()) {
         QString label = tr("Chat Mode\tF9");
         if (chat_attention_runs_ > 0)
             label = tr("Chat Mode — %n run(s) need you\tF9", nullptr, chat_attention_runs_);
@@ -663,7 +679,7 @@ void ToolBar::fill_overflow_menu(QMenu* menu) {
             label = tr("Chat Mode — %n run(s) in progress\tF9", nullptr, chat_active_runs_);
         menu->addAction(label, this, [this]() { emit chat_mode_toggled(); });
     }
-    if (logout_btn_ && logout_btn_->isHidden()) {
+    if (!no_auth::is_hidden(u"toolbar.account") && logout_btn_ && logout_btn_->isHidden()) {
         add_separator();
         menu->addAction(tr("Logout"), this, [this]() { emit logout_clicked(); });
         menu->actions().constLast()->setProperty("fincept_agent_risk", "account"); // agents: signs out
@@ -676,6 +692,10 @@ void ToolBar::update_clock() {
 }
 
 void ToolBar::refresh_user_display() {
+    if (no_auth::is_hidden(u"toolbar.account")) {
+        apply_responsive_layout(width());
+        return;
+    }
     const auto& s = auth::AuthManager::instance().session();
     auto set_tier = [this](const QString& tier) {
         if (plan_btn_->property("tier").toString() == tier)
@@ -781,6 +801,8 @@ QMenu* ToolBar::build_navigate_menu() {
     };
 
     auto nav = [this](QMenu* menu, const QString& label, const QString& id) {
+        if (no_auth::is_hidden(id))
+            return;
         menu->addAction(literal_ampersands(label), this, [this, id]() { emit navigate_to(id); });
     };
 
@@ -919,22 +941,23 @@ QMenu* ToolBar::build_help_menu() {
     m->setStyleSheet(popup_ss());
     m->addAction(tr("Help Center"), this, [this]() { emit navigate_to("help"); });
     m->addAction(tr("Documentation"), this, [this]() { emit navigate_to("docs"); });
-    m->addAction(tr("Report a Problem"), this, [this]() { emit navigate_to("support"); });
+    if (!no_auth::is_hidden(u"support"))
+        m->addAction(tr("Report a Problem"), this, [this]() { emit navigate_to("support"); });
     m->addAction(tr("Check for Updates"), this, [this]() { emit action_triggered("check_updates"); });
     m->addAction(tr("About Fincept"), this, [this]() { emit navigate_to("about"); });
     m->addSeparator();
     m->addAction(tr("Terms of Service"), this, [this]() { emit navigate_to("terms"); });
     m->addAction(tr("Privacy Policy"), this, [this]() { emit navigate_to("privacy"); });
     m->addAction(tr("Trademarks"), this, [this]() { emit navigate_to("trademarks"); });
-    m->addSeparator();
-    // Plans & Pricing carries the Enterprise card (site + demo). The Enterprise
-    // dialog stays on the toolbar ENTERPRISE button and the command palette;
-    // Compare Editions in that dialog and on About; Contact in the Help Center.
-    m->addAction(tr("Plans && Pricing…"), this, [this]() { emit plan_clicked(); });
-    // No other menu offers Logout (the toolbar LOGOUT button is not a menu).
-    m->addSeparator();
-    m->addAction(tr("Logout"), this, [this]() { emit action_triggered("logout"); });
-    m->actions().constLast()->setProperty("fincept_agent_risk", "account"); // agents: signs out
+    if (!no_auth::is_hidden(u"billing.plans")) {
+        m->addSeparator();
+        m->addAction(tr("Plans && Pricing…"), this, [this]() { emit plan_clicked(); });
+    }
+    if (!no_auth::is_hidden(u"toolbar.account")) {
+        m->addSeparator();
+        auto* logout = m->addAction(tr("Logout"), this, [this]() { emit action_triggered("logout"); });
+        logout->setProperty("fincept_agent_risk", "account"); // agents: signs out
+    }
     return m;
 }
 

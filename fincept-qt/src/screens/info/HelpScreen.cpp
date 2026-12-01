@@ -1,4 +1,5 @@
 #include "screens/info/HelpScreen.h"
+#include "no_auth/Hidden.h"
 
 #include "core/events/EventBus.h"
 #include "screens/info/ContactScreen.h"
@@ -214,8 +215,11 @@ QWidget* HelpScreen::build_page() {
             rows = {
                 {tr("Documentation"), tr("Guides for every screen, including the keyboard shortcuts."),
                  tr("Open Docs"), open_panel("docs")},
-                {tr("Report a problem"), tr("Open a ticket and follow the replies in Support, or e-mail %1.").arg(email),
-                 tr("Open Support"), open_panel("support")},
+                {tr("Report a problem"),
+                 no_auth::is_hidden(u"support") ? tr("E-mail %1.").arg(email)
+                                               : tr("Open a ticket and follow the replies in Support, or e-mail %1.").arg(email),
+                 no_auth::is_hidden(u"support") ? tr("Send E-mail") : tr("Open Support"),
+                 no_auth::is_hidden(u"support") ? open_url(QStringLiteral("mailto:") + email) : open_panel("support")},
                 {tr("Welcome tour"), tr("A 30-second walkthrough of the command bar, panel links and settings."),
                  tr("Start Tour"),
                  [this]() {

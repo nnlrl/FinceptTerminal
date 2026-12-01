@@ -4,6 +4,8 @@
 
 #include "ui/widgets/Requirements.h"
 
+#include "no_auth/Config.h"
+
 #include <QCoreApplication>
 #include <QLocale>
 
@@ -87,6 +89,8 @@ RequirementStatus check_requirements(const QList<Requirement>& requirements, con
         st.missing = r;
         switch (r.kind) {
             case RequirementKind::SignedIn:
+                if constexpr (no_auth::kNoAuth)
+                    continue;
                 if (env.signed_in())
                     continue;
                 if (env.sign_in_pending()) {
