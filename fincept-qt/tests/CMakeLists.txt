@@ -1222,6 +1222,30 @@ fincept_add_test(tst_placeholder_data
 target_compile_definitions(tst_placeholder_data PRIVATE FINCEPT_NO_AUTH=1)
 set_target_properties(tst_placeholder_data PROPERTIES AUTORCC ON)
 
+# Run the same visibility and request contracts in both build modes.
+foreach(_mode IN ITEMS off on)
+    fincept_add_test(tst_no_auth_entries_${_mode}
+        tst_no_auth_entries.cpp
+        "${PROJECT_SOURCE_DIR}/src/core/command/CommandRegistry.cpp"
+        "${PROJECT_SOURCE_DIR}/src/core/command/CommandSeed.cpp")
+    fincept_add_test(tst_no_auth_net_policy_${_mode}
+        tst_no_auth_net_policy.cpp
+        "${PROJECT_SOURCE_DIR}/src/no_auth/NetPolicy.cpp")
+    fincept_add_test(tst_no_auth_http_${_mode}
+        tst_no_auth_http.cpp
+        "${PROJECT_SOURCE_DIR}/src/network/http/HttpClient.h"
+        "${PROJECT_SOURCE_DIR}/src/network/http/HttpClient.cpp"
+        "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+    target_link_libraries(tst_no_auth_http_${_mode} PRIVATE Qt6::Network)
+    if(_mode STREQUAL "on")
+        target_sources(tst_no_auth_entries_${_mode} PRIVATE "${PROJECT_SOURCE_DIR}/src/no_auth/Hidden.cpp")
+        target_sources(tst_no_auth_http_${_mode} PRIVATE "${PROJECT_SOURCE_DIR}/src/no_auth/NetPolicy.cpp")
+        target_compile_definitions(tst_no_auth_entries_${_mode} PRIVATE FINCEPT_NO_AUTH=1)
+        target_compile_definitions(tst_no_auth_net_policy_${_mode} PRIVATE FINCEPT_NO_AUTH=1)
+        target_compile_definitions(tst_no_auth_http_${_mode} PRIVATE FINCEPT_NO_AUTH=1)
+    endif()
+endforeach()
+
 # One target that builds every suite and nothing of the app:
 #   cmake --build <build> --target fincept_unit_tests && ctest --test-dir <build>
 # (CI uses this, so a new suite is picked up without touching the workflow.)
