@@ -5,6 +5,8 @@
 #include "auth/AuthManager.h"
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderData.h"
 #include "services/billing/PlanAccess.h"
 
 #include <QCryptographicHash>
@@ -221,6 +223,18 @@ void FinceptDataService::fetch(const QString& dataset_id, const QString& path, c
 }
 
 void FinceptDataService::dispatch(Request r) {
+    if constexpr (no_auth::kNoAuth) {
+        if (r.waiter.callback && (!r.waiter.scoped || r.waiter.context)) {
+            placeholder::answer(r.dataset_id, r.key, r.waiter.context,
+                                [callback = std::move(r.waiter.callback)](const QJsonDocument& envelope) {
+                                    DataResult result = parse_envelope(envelope, 0);
+                                    result.received_ms = QDateTime::currentMSecsSinceEpoch();
+                                    callback(result);
+                                });
+        }
+        return;
+    }
+
     const qint64 now = QDateTime::currentMSecsSinceEpoch();
 
     if (!signed_in()) {
