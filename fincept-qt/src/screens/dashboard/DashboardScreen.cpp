@@ -6,6 +6,7 @@
 #include "core/logging/Logger.h"
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
+#include "no_auth/Config.h"
 #include "screens/common/CommandRows.h"
 #include "screens/dashboard/canvas/AddWidgetDialog.h"
 #include "screens/dashboard/canvas/DashboardTemplates.h"
@@ -148,7 +149,7 @@ DashboardScreen::DashboardScreen(QWidget* parent) : QWidget(parent) {
     });
 
     // ── Enterprise strip (dismissible until the next release) ──
-    if (!ui::enterprise::placement_dismissed(QStringLiteral("dashboard"))) {
+    if (!no_auth::kNoAuth && !ui::enterprise::placement_dismissed(QStringLiteral("dashboard"))) {
         ent_strip_ = build_enterprise_strip();
         vl->addWidget(ent_strip_);
     }

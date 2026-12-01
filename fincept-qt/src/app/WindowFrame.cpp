@@ -1363,11 +1363,9 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
             const QString last = SessionManager::instance().last_screen(window_id_);
             const auto workspace_at_setup = no_auth::kNoAuth ? layout::WorkspaceShell::current_id() : LayoutId{};
             QTimer::singleShot(0, this, [this, last, workspace_at_setup]() {
-                if constexpr (no_auth::kNoAuth) {
-                    // Workspace apply materializes its own panels.
-                    if (layout::WorkspaceShell::current_id() != workspace_at_setup)
-                        return;
-                }
+                // Workspace apply materializes its own panels.
+                if (no_auth::kNoAuth && layout::WorkspaceShell::current_id() != workspace_at_setup)
+                    return;
                 if (!dock_router_ || !dock_manager_)
                     return;
                 // Active panel first — user sees populated content immediately

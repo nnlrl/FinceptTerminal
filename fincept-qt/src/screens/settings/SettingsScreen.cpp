@@ -296,14 +296,14 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
     sections_->setCurrentIndex(14);
 
     nvl->addStretch();
-    // Sidebar footer: a quiet pointer to the private edition. Self-styled, not
-    // in nav_buttons_ (so the section filter and checked-state logic skip it);
-    // text is set in retranslateUi().
-    auto* ent_link = ui::enterprise::make_cta_button(
-        QString(), ui::enterprise::url_with_ref(ui::enterprise::site_url(), QStringLiteral("settings")),
-        ui::enterprise::CtaStyle::Quiet, nav_);
-    ent_link->setObjectName("settingsEnterpriseLink");
-    nvl->addWidget(ent_link);
+    if constexpr (!no_auth::kNoAuth) {
+        // The sidebar footer sits outside nav_buttons_ so section filters skip it.
+        auto* ent_link = ui::enterprise::make_cta_button(
+            QString(), ui::enterprise::url_with_ref(ui::enterprise::site_url(), QStringLiteral("settings")),
+            ui::enterprise::CtaStyle::Quiet, nav_);
+        ent_link->setObjectName("settingsEnterpriseLink");
+        nvl->addWidget(ent_link);
+    }
     root->addWidget(nav_);
     root->addWidget(sections_, 1);
 
