@@ -1,5 +1,7 @@
 // src/core/keys/KeyConfigManager.cpp
 #include "core/keys/KeyConfigManager.h"
+#include "core/actions/builtin_actions.h"
+#include "no_auth/Hidden.h"
 
 #include "core/logging/Logger.h"
 #include "storage/repositories/SettingsRepository.h"
@@ -362,7 +364,7 @@ QString KeyConfigManager::group_name(KeyAction a) const {
 }
 
 QList<KeyAction> KeyConfigManager::all_actions() const {
-    return {
+    QList<KeyAction> keys{
         KeyAction::Refresh,
         KeyAction::ToggleChat,
         KeyAction::FocusMode,
@@ -406,6 +408,9 @@ QList<KeyAction> KeyConfigManager::all_actions() const {
         KeyAction::ToggleAlwaysOnTop,
         KeyAction::LockNow,
     };
+    if constexpr (no_auth::kNoAuth)
+        keys.removeIf([](KeyAction key) { return no_auth::is_hidden(actions::action_id_for(key)); });
+    return keys;
 }
 
 void KeyConfigManager::set_key(KeyAction a, const QKeySequence& seq) {

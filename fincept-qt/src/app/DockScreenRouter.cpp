@@ -7,6 +7,7 @@
 //   - DockScreenRouter_PanelOps.cpp    — duplicate / tear-off / tile / move
 //   - DockScreenRouter_Materialize.cpp — dock-widget construction + lazy materialise
 #include "app/DockScreenRouter.h"
+#include "no_auth/Hidden.h"
 #include "ui/theme/Theme.h"
 
 #include "app/WindowFrame.h"
@@ -287,7 +288,8 @@ void DockScreenRouter::register_screen(const QString& id, QWidget* screen) {
 }
 
 void DockScreenRouter::register_factory(const QString& id, ScreenFactory factory) {
-    factories_[id] = std::move(factory);
+    if (!no_auth::is_hidden(id))
+        factories_[id] = std::move(factory);
 }
 
 ads::CDockWidget* DockScreenRouter::find_dock_widget(const QString& id) const {

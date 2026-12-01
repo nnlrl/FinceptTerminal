@@ -8,6 +8,7 @@
 //   - DocsScreen_Pages_Data.cpp     — data sources, geopolitics, tools, settings
 // Shared QSS helpers live in DocsScreen_internal.h.
 #include "screens/docs/DocsScreen.h"
+#include "no_auth/Hidden.h"
 
 #include "core/events/EventBus.h"
 #include "screens/common/CommandRows.h"
@@ -303,7 +304,8 @@ void DocsScreen::build_sidebar() {
     // ── AI & Quantitative ────────────────────────────────────────────────────
     auto* ai = add_category(tr("AI & QUANTITATIVE"));
     add_item(ai, tr("AI Quant Lab"), "ai_quant_lab");
-    add_item(ai, tr("QuantLib Suite"), "quantlib");
+    if (!no_auth::is_hidden(u"quantlib"))
+        add_item(ai, tr("QuantLib Suite"), "quantlib");
     add_item(ai, tr("AI Chat"), "ai_chat");
     add_item(ai, tr("Agent Config"), "agent_config");
     add_item(ai, tr("Alpha Arena"), "alpha_arena");
@@ -341,7 +343,8 @@ void DocsScreen::build_sidebar() {
     // ── Account ──────────────────────────────────────────────────────────────
     auto* account = add_category(tr("ACCOUNT"));
     add_item(account, tr("Settings"), "settings");
-    add_item(account, tr("Profile"), "profile");
+    if (!no_auth::is_hidden(u"profile"))
+        add_item(account, tr("Profile"), "profile");
 
     // Navigation
     connect(sidebar_, &QTreeWidget::currentItemChanged, this, [this](QTreeWidgetItem* current, QTreeWidgetItem*) {
@@ -366,6 +369,8 @@ void DocsScreen::build_content_pages() {
     // Each page is registered with an empty placeholder and built on first
     // show (ensure_page) — see page_builders_.
     auto add = [&](const QString& id, PageBuilder builder) {
+        if (no_auth::is_hidden(id))
+            return;
         int idx = pages_->addWidget(new QWidget);
         page_index_[id] = idx;
         page_builders_.insert(id, builder);

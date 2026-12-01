@@ -1,4 +1,5 @@
 #include "core/actions/ActionRegistry.h"
+#include "no_auth/Hidden.h"
 
 #include "core/logging/Logger.h"
 #include "core/telemetry/UsageReporter.h"
@@ -17,6 +18,8 @@ ActionRegistry& ActionRegistry::instance() {
 }
 
 bool ActionRegistry::register_action(ActionDef def) {
+    if (no_auth::is_hidden(def.id))
+        return false;
     if (def.id.isEmpty()) {
         LOG_WARN(kActionRegistryTag, "register_action called with empty id — ignoring");
         return false;
@@ -125,6 +128,10 @@ QList<const ActionDef*> ActionRegistry::match(const QString& prefix, int max_res
 }
 
 Result<void> ActionRegistry::invoke(const QString& id, const CommandContext& ctx) const {
+    if (no_auth::is_hidden(id)) {
+        LOG_DEBUG(kActionRegistryTag, QString("Invocation of %1 suppressed in no-auth build").arg(id));
+        return Result<void>::ok();
+    }
     const ActionDef* def = find(id);
     if (!def)
         return Result<void>::err(("Unknown action: " + id).toStdString());

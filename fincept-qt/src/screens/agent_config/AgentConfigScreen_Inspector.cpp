@@ -7,6 +7,7 @@
 //   Chat Mode    -> a summary with OPEN IN CHAT MODE (its transcript lives there)
 //   none         -> what to do (never a blank pane)
 #include "screens/agent_config/AgentConfigScreen.h"
+#include "no_auth/Hidden.h"
 
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
@@ -122,6 +123,7 @@ void AgentConfigScreen::ensure_inspector() {
                                       {QStringLiteral("run_id"), chat_run_id_}});
     });
     cv->addWidget(chat_open_btn_, 0, Qt::AlignLeft);
+    chat_open_btn_->setVisible(!no_auth::is_hidden(u"chat_mode"));
     cv->addStretch(1);
     inspector_->addWidget(chat_card_);
 

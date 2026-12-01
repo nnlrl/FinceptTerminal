@@ -8,6 +8,7 @@
 // Part of the partial-class split of DockScreenRouter.cpp.
 
 #include "core/debug/UiStallMonitor.h"
+#include "no_auth/Hidden.h"
 #include "app/DockInstanceGuard.h"
 #include "app/DockScreenRouter.h"
 #include "app/ScreenAliases.h"
@@ -60,6 +61,10 @@ void DockScreenRouter::open_alias_section(const QString& alias, const QString& c
 }
 
 void DockScreenRouter::navigate(const QString& id, bool exclusive) {
+    if (no_auth::is_hidden(screen_alias::canonical(id))) {
+        LOG_DEBUG("DockRouter", QString("navigate('%1') suppressed in no-auth build").arg(id));
+        return;
+    }
     // An old screen id that lives on as an alias (ScreenAliases.h): its screen, on its section.
     if (const QString canonical = screen_alias::canonical(id); canonical != id) {
         LOG_DEBUG("DockRouter", QString("Screen alias resolved alias=%1 screen=%2").arg(id, canonical));

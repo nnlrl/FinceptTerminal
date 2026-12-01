@@ -1,5 +1,6 @@
 // CommandRegistry.cpp — see CommandRegistry.h.
 #include "core/command/CommandRegistry.h"
+#include "no_auth/Hidden.h"
 
 #include <QCoreApplication>
 #include <QHash>
@@ -26,6 +27,11 @@ QString creg_owner_of(const QString& explicit_owner, const QString& id) {
 }
 
 bool creg_valid(const CommandItem& item) {
+    if constexpr (no_auth::kNoAuth) {
+        if (no_auth::is_hidden(item.id) || no_auth::is_hidden(item.screen_id) ||
+            no_auth::is_hidden(item.args.value(QStringLiteral("action_id")).toString()))
+            return false;
+    }
     return !item.id.trimmed().isEmpty() && !item.title.trimmed().isEmpty() && !item.group.isEmpty();
 }
 

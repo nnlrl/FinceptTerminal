@@ -7,6 +7,7 @@
 // Part of the partial-class split of WindowFrame.cpp.
 
 #include "app/DockScreenRouter.h"
+#include "no_auth/Hidden.h"
 #include "app/DockStateFilter.h"
 #include "app/ScreenAliases.h"
 #include "app/WindowFrame.h"
@@ -149,6 +150,12 @@ bool WindowFrame::apply_layout(const layout::FrameLayout& fl_in) {
                                         .arg(window_id_)
                                         .arg(renamed.join(QLatin1Char(','))));
         QStringList dropped;
+        fl.dock_state = no_auth::without_hidden_panels(fl.dock_state);
+        if constexpr (no_auth::kNoAuth) {
+            fl.panels.removeIf([](const auto& panel) {
+                return no_auth::is_hidden(panel.type_id) || no_auth::is_hidden(panel.dock_id);
+            });
+        }
         fl.dock_state = dock_state::without_single_instance_duplicates(fl.dock_state, &dropped);
         // The panel list too: a "#dup" copy of a single-instance screen, and every
         // further panel of a single-instance type after its first (an older layout
