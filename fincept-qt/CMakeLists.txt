@@ -373,6 +373,7 @@ add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN)
 # PortfolioMonitor, UniverseScan, FnoAlgo, Arena, Feeds), which CI runs in
 # .github/workflows/build-cpp.yml. Original tracking item: AUDIT_2026-07-25.md §E.
 option(FINCEPT_BUILD_TESTS "Build the Fincept Terminal test suite" OFF)
+option(FINCEPT_NO_AUTH "Start the terminal without Fincept sign-in or PIN" OFF)
 
 # ── Alpha Arena live-mode geofencing ─────────────────────────────────────────
 # Live mode is gated by best-effort locale detection in AlphaArenaScreen.
@@ -3985,6 +3986,10 @@ add_executable(FinceptTerminal ${_FINCEPT_EXE_FLAGS}
 target_include_directories(FinceptTerminal PRIVATE
     src
 )
+
+if(FINCEPT_NO_AUTH)
+    include(cmake/NoAuth.cmake)
+endif()
 
 
 

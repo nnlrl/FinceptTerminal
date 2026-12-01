@@ -15,6 +15,7 @@
 #include "core/layout/WorkspaceShell.h"
 #include "core/logging/Logger.h"
 #include "core/session/SessionManager.h"
+#include "no_auth/Config.h"
 #include "screens/auth/LockScreen.h"
 #include "storage/repositories/SettingsRepository.h"
 #include "storage/secure/SecureStorage.h"
@@ -110,7 +111,7 @@ bool WindowFrame::route_secure_store_problem() {
     if (am.saved_session_unreadable()) {
         failure = am.saved_session_read_failure();
         subject = tr("your saved sign-in");
-    } else if (pm.pin_state() == auth::PinManager::PinState::Unreadable) {
+    } else if (!no_auth::kNoAuth && pm.pin_state() == auth::PinManager::PinState::Unreadable) {
         failure = pm.read_failure();
         subject = tr("your PIN");
         pin_problem = true;
@@ -299,6 +300,10 @@ void WindowFrame::on_auth_state_changed() {
         // restore / update check / instrument warm-up even after CONTINUE FREE.
         enter_terminal_after_auth();
     } else {
+        if constexpr (no_auth::kNoAuth) {
+            enter_terminal_after_auth();
+            return;
+        }
         // Disable inactivity guard when logged out and drop the locked flag
         // so a subsequent login is not immediately router-blocked.
         auth::InactivityGuard::instance().set_enabled(false);
@@ -386,12 +391,20 @@ void WindowFrame::enter_terminal_after_auth() {
         // Skipped after a crash-recovery RESTORE (see
         // wf_auth_first_session_of_process): those windows already hold the
         // snapshot the user chose.
-        const bool first_of_process = std::exchange(wf_auth_first_session_of_process(), false);
-        const bool recovered = first_of_process && !layout::WorkspaceShell::current_id().is_null();
-        if (recovered)
-            LOG_INFO("WindowFrame", "Crash-recovery workspace already applied — keeping it (no cold-boot restore)");
-        const int restored = recovered ? 1 : layout::WorkspaceShell::load_last_or_default();
-        if (restored == 0) {
+        const auto restore_workspace = []() {
+            const bool first_of_process = std::exchange(wf_auth_first_session_of_process(), false);
+            if (first_of_process && !layout::WorkspaceShell::current_id().is_null()) {
+                LOG_INFO("WindowFrame", "Crash-recovery workspace already applied — keeping it (no cold-boot restore)");
+                return 1;
+            }
+            return layout::WorkspaceShell::load_last_or_default();
+        };
+        if constexpr (no_auth::kNoAuth) {
+            // An adopted frame can enter while WorkspaceShell::apply is still
+            // building the recovery layout. Let it publish the selected layout
+            // before deciding whether to cold-restore over it.
+            QTimer::singleShot(0, qApp, [restore_workspace]() { restore_workspace(); });
+        } else if (restore_workspace() == 0) {
             // First run / fresh profile: open the Dashboard. Deferred because
             // DockScreenRouter refuses to navigate until the process-wide lock
             // flag drops at the end of on_terminal_unlocked().
@@ -406,7 +419,8 @@ void WindowFrame::enter_terminal_after_auth() {
         // broker sources) so unified cross-broker search covers any broker
         // whose master was already downloaded. A short delay lets the first
         // paint and the layout restore finish before the thread-pool loads.
-        QTimer::singleShot(2000, this, []() {
+        QObject* warmup_context = no_auth::kNoAuth ? static_cast<QObject*>(qApp) : this;
+        QTimer::singleShot(2000, warmup_context, []() {
             auto& isvc = fincept::trading::InstrumentService::instance();
             for (const QString& bid : fincept::trading::SymbolResolver::instance().registered_brokers())
                 isvc.load_from_db_async(bid);

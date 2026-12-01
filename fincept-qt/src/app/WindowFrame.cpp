@@ -26,6 +26,7 @@
 #include "core/symbol/IGroupLinked.h"
 #include "core/symbol/SymbolGroup.h"
 #include "core/window/WindowRegistry.h"
+#include "no_auth/Config.h"
 #include "screens/about/AboutScreen.h"
 #include "screens/agent_config/AgentConfigScreen.h"
 #include "screens/ai_chat/AiChatBubble.h"
@@ -675,6 +676,8 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
                         return;
                     }
                     if (screen_id == QLatin1String("login")) {
+                        if constexpr (no_auth::kNoAuth)
+                            return;
                         // Not a dock screen either: the "SIGN IN" button of a sign-in
                         // requirement page (ui::open_setup_link "login"). Nothing to do for a
                         // signed-in user or while the saved session is still being checked.
@@ -1281,7 +1284,7 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
     // If dock layout was restored, the saved tabs are already visible.
     // Otherwise, navigate to dashboard as default.
     auto& auth_mgr = auth::AuthManager::instance();
-    if (auth_mgr.is_authenticated() || auth_mgr.is_loading()) {
+    if (no_auth::kNoAuth || auth_mgr.is_authenticated() || auth_mgr.is_loading()) {
         // If user is authenticated and has a PIN, show lock screen first —
         // UNLESS this is an additional window opened while an existing
         // window has already cleared the PIN gate this session.
@@ -1289,7 +1292,9 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
         // InactivityGuard flag (which is the single source of truth for
         // "is the terminal locked?"); skipping the prompt here just
         // mirrors the unlocked state into the new frame.
-        if (route_secure_store_problem()) {
+        if constexpr (no_auth::kNoAuth) {
+            on_auth_state_changed();
+        } else if (route_secure_store_problem()) {
             // Secure storage could not be read: the blocked page is up and the
             // terminal stays locked; routing resumes on pin_state_changed /
             // auth_state_changed once it can be read.
@@ -1328,6 +1333,10 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
             // e.g. a panel torn off / moved into this brand-new window — so the
             // user doesn't get an unrequested Dashboard tiled next to it.
             QTimer::singleShot(0, this, [this]() {
+                if constexpr (no_auth::kNoAuth) {
+                    if (!dock_manager_->openedDockAreas().isEmpty())
+                        return;
+                }
                 if (dock_router_->current_screen_id().isEmpty())
                     dock_router_->navigate("dashboard");
             });
@@ -1342,7 +1351,13 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
             // construction: materialize the active panel first so the user
             // sees content quickly, then fill in remaining visible panels.
             const QString last = SessionManager::instance().last_screen(window_id_);
-            QTimer::singleShot(0, this, [this, last]() {
+            const auto workspace_at_setup = no_auth::kNoAuth ? layout::WorkspaceShell::current_id() : LayoutId{};
+            QTimer::singleShot(0, this, [this, last, workspace_at_setup]() {
+                if constexpr (no_auth::kNoAuth) {
+                    // Workspace apply materializes its own panels.
+                    if (layout::WorkspaceShell::current_id() != workspace_at_setup)
+                        return;
+                }
                 if (!dock_router_ || !dock_manager_)
                     return;
                 // Active panel first — user sees populated content immediately

@@ -3,6 +3,7 @@
 #include "auth/ConstantTime.h"
 #include "auth/SecurityAuditLog.h"
 #include "core/logging/Logger.h"
+#include "no_auth/Config.h"
 #include "storage/secure/SecureStorage.h"
 
 #include <QCryptographicHash>
@@ -219,6 +220,9 @@ QByteArray PinManager::derive_key(const QString& pin, const QByteArray& salt) {
 // ── State persistence ───────────────────────────────────────────────────────
 
 void PinManager::load_state() {
+    if constexpr (no_auth::kNoAuth)
+        return; // Leave the saved PIN intact for builds that use it.
+
     auto& ss = SecureStorage::instance();
     const PinState before = pin_state_;
 

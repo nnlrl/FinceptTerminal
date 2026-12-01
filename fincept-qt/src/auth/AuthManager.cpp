@@ -7,6 +7,7 @@
 #include "auth/UserApi.h"
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
 #include "storage/repositories/LlmConfigRepository.h"
 #include "storage/repositories/SettingsRepository.h"
 #include "storage/secure/SecretMigration.h"
@@ -359,6 +360,9 @@ bool AuthManager::try_conflicting_legacy_key(const QString& refused_key) {
 }
 
 QString AuthManager::fincept_api_key() const {
+    if constexpr (no_auth::kNoAuth)
+        return {};
+
     // Single supported resolver. Prefer the live in-memory session; fall back to
     // the encrypted SecureStorage copy. Never reads the legacy plaintext row.
     if (!session_.api_key.isEmpty())
@@ -419,6 +423,12 @@ bool AuthManager::needs_pin_setup() const {
 // ── Initialize ───────────────────────────────────────────────────────────────
 
 void AuthManager::initialize() {
+    if constexpr (no_auth::kNoAuth) {
+        set_loading(false);
+        emit auth_state_changed();
+        return;
+    }
+
     set_loading(true);
     load_session();
 

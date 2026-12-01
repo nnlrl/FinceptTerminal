@@ -4,6 +4,7 @@
 
 #include "auth/AuthManager.h"
 #include "core/events/EventBus.h"
+#include "no_auth/Config.h"
 #include "python/PythonSetupManager.h"
 #include "services/llm/LlmService.h"
 #include "storage/secure/SecureStorage.h"
@@ -112,10 +113,14 @@ void open_setup_link(const SetupLink& link, QWidget* context) {
     if (!link.valid())
         return;
     if (link.screen_id == QLatin1String("plans")) {
+        if constexpr (no_auth::kNoAuth)
+            return;
         billing::open_plans(context);
         return;
     }
     if (link.screen_id == QLatin1String("login")) {
+        if constexpr (no_auth::kNoAuth)
+            return;
         // Only while really signed out: signed in, there is nothing to do (the
         // page re-checks on the auth change); a check still running decides
         // in a moment. The frame shows its sign-in screen for this request.
