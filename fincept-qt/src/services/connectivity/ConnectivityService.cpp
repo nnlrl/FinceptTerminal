@@ -5,6 +5,7 @@
 #include "datahub/DataHub.h"
 #include "datahub/TopicPolicy.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
 
 #include <QDateTime>
 #include <QElapsedTimer>
@@ -78,6 +79,8 @@ void ConnectivityService::refresh(const QStringList& topics) {
 }
 
 void ConnectivityService::probe() {
+    if constexpr (no_auth::kNoAuth)
+        return;
     if (probe_in_flight_)
         return; // a manual request() raced the scheduler — one probe is enough
     if (!nam_)
