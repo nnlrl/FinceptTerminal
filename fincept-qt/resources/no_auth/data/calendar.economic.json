@@ -1,0 +1,38 @@
+{
+  "success": true,
+  "data": {
+    "start_date": "@D+0",
+    "end_date": "@D+14",
+    "resolved_symbol": "",
+    "events": [
+      {
+        "datetime": "@D+1T13:30:00Z",
+        "event": "Consumer Price Index (MoM)",
+        "region": "United States",
+        "period": "Latest month",
+        "actual": null,
+        "consensus": 0.2,
+        "prior": 0.3
+      },
+      {
+        "datetime": "@D+3T09:00:00Z",
+        "event": "Retail Sales (MoM)",
+        "region": "Euro Area",
+        "period": "Latest month",
+        "actual": null,
+        "consensus": 0.4,
+        "prior": 0.2,
+        "revised_from": 0.1
+      }
+    ]
+  },
+  "meta": {
+    "pagination": {
+      "page": 1,
+      "page_size": 50,
+      "total": 2,
+      "total_pages": 1,
+      "has_more": false
+    }
+  }
+}

@@ -12,12 +12,13 @@
 // is never fetched twice, and REFRESH is the only re-fetch (the service answers
 // it from its copy while the server's freshness window lasts).
 //
-// Billing rule (every /data call is billed): set_symbol() never sends a request by
+// Authenticated build: set_symbol() never sends a request by
 // itself unless the account's plan includes market data at no credit cost
 // (billing::PlanAccess). It shows the remembered answer of this tab and symbol —
 // the last one loaded, kept 14 days in CacheManager, with its "as of" — and
 // otherwise a LOAD offer (the header button, marked "spend"); only LOAD / REFRESH
-// and the tab's own controls send a request.
+// and the tab's own controls send a request. No-auth builds load on symbol
+// selection and keep the visible answer for the life of the view.
 //
 // Every answer carries the token of the request that asked; an answer for a
 // symbol / expiration the user has since left is dropped (is_current()). The
@@ -36,6 +37,10 @@
 class QHBoxLayout;
 class QTimer;
 class QVBoxLayout;
+
+namespace fincept::placeholder {
+class PlaceholderBadge;
+}
 
 namespace fincept::screens {
 
@@ -147,6 +152,7 @@ class EquityDataTab : public QWidget {
     QLabel* fresh_label_ = nullptr;
     QPushButton* refresh_btn_ = nullptr;
     QLabel* message_ = nullptr;
+    placeholder::PlaceholderBadge* placeholder_badge_ = nullptr;
     QWidget* body_ = nullptr;
     QVBoxLayout* body_layout_ = nullptr;
     QTimer* age_timer_ = nullptr;

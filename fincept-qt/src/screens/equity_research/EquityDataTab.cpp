@@ -1,6 +1,9 @@
 // src/screens/equity_research/EquityDataTab.cpp
 #include "screens/equity_research/EquityDataTab.h"
 
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderBadge.h"
+#include "no_auth/placeholder/PlaceholderData.h"
 #include "screens/equity_research/EquityResearchFormat.h"
 #include "services/billing/PlanAccess.h"
 #include "services/fincept_data/FinceptDataService.h"
@@ -131,7 +134,8 @@ void EquityDataTab::build_frame() {
     fresh_label_->setObjectName(QStringLiteral("fdFresh"));
     hl->addWidget(fresh_label_);
     refresh_btn_ = make_button(QString(), ctrl);
-    refresh_btn_->setProperty("fincept_agent_risk", "spend"); // billed /data call
+    if constexpr (!no_auth::kNoAuth)
+        refresh_btn_->setProperty("fincept_agent_risk", "spend"); // billed /data call
     connect(refresh_btn_, &QPushButton::clicked, this, [this]() {
         // LOAD (nothing loaded yet) asks normally; REFRESH asks for newer data.
         if (!symbol_.isEmpty())
@@ -139,6 +143,10 @@ void EquityDataTab::build_frame() {
     });
     hl->addWidget(refresh_btn_);
     vl->addWidget(ctrl);
+    if constexpr (no_auth::kNoAuth) {
+        placeholder_badge_ = new placeholder::PlaceholderBadge(this);
+        vl->addWidget(placeholder_badge_);
+    }
 
     // ── Message line (failure reason / notice) ───────────────────────────────
     message_ = new QLabel(this);
@@ -176,6 +184,10 @@ void EquityDataTab::retranslate_frame() {
         return;
     }
     refresh_btn_->setText(tr("⟳ REFRESH"));
+    if constexpr (no_auth::kNoAuth) {
+        refresh_btn_->setToolTip(tr("Refresh this tab's data."));
+        return;
+    }
     refresh_btn_->setToolTip(tr("Ask for newer data. Each data call is billed like a /market call; while the source "
                                 "has nothing newer the answer comes from this terminal's copy, free."));
 }
@@ -190,6 +202,8 @@ void EquityDataTab::set_symbol(const QString& symbol) {
     showing_remembered_ = false;
     unavailable_shown_ = false;
     last_ok_ = {};
+    if constexpr (no_auth::kNoAuth)
+        placeholder_badge_->set_source({});
     age_timer_->stop();
     fresh_label_->clear();
     set_message(QString(), QString());
@@ -203,6 +217,10 @@ void EquityDataTab::set_symbol(const QString& symbol) {
 // ── Remembered answers / LOAD offer ──────────────────────────────────────────
 
 void EquityDataTab::show_remembered_or_offer() {
+    if constexpr (no_auth::kNoAuth) {
+        request(/*refresh=*/false);
+        return;
+    }
     // A plan that includes market data at no credit cost loads by itself, as a free tab would.
     const auto& access = billing::PlanAccess::instance();
     if (access.has_table() && access.included(QStringLiteral("market_data"))) {
@@ -334,8 +352,11 @@ void EquityDataTab::finish(const fd::DataResult& r) {
         if (!replaying_) {
             // A fresh answer: what the tab shows next time instead of a billed auto-load.
             showing_remembered_ = false;
-            if (rememberable(r))
-                remember(r);
+            // Relative sample dates and registered providers are resolved on each new load.
+            if constexpr (!no_auth::kNoAuth) {
+                if (rememberable(r))
+                    remember(r);
+            }
         }
         if (offering_) {
             offering_ = false;
@@ -360,6 +381,8 @@ void EquityDataTab::finish(const fd::DataResult& r) {
         // One calm sentence, nothing else: no controls, no table frame, no refresh button.
         unavailable_shown_ = true;
         has_data_ = false;
+        if constexpr (no_auth::kNoAuth)
+            placeholder_badge_->set_source({});
         age_timer_->stop();
         clear_view();
         header_->hide();
@@ -430,6 +453,18 @@ void EquityDataTab::update_freshness() {
     }
     const qint64 now = QDateTime::currentMSecsSinceEpoch();
     QString fresh = fd::FinceptDataService::freshness_text(last_ok_, now);
+    if constexpr (no_auth::kNoAuth) {
+        placeholder_badge_->set_source(last_ok_.meta.source);
+        if (placeholder::is_placeholder(last_ok_.meta.source)) {
+            const QString sample_symbol = last_ok_.data.value(QStringLiteral("symbol")).toString();
+            const QString currency = last_ok_.data.value(QStringLiteral("currency")).toString();
+            if (!sample_symbol.isEmpty()) {
+                const QString instrument =
+                    currency.isEmpty() ? sample_symbol : QStringLiteral("%1 (%2)").arg(sample_symbol, currency);
+                fresh = tr("Example: %1").arg(instrument) + QStringLiteral(" · ") + fresh;
+            }
+        }
+    }
     if (showing_remembered_)
         fresh += QStringLiteral(" · ") + tr("saved from your last load — REFRESH asks for newer data (billed)");
     fresh_label_->setText(fresh);
