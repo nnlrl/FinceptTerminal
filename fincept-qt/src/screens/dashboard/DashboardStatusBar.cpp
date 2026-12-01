@@ -3,6 +3,7 @@
 
 #include "core/market/MarketProfile.h"
 #include "datahub/DataHub.h"
+#include "no_auth/Config.h"
 #include "screens/action_center/PendingOrdersBadge.h"
 #include "services/connectivity/ConnectivityService.h"
 #include "ui/theme/Theme.h"
@@ -128,16 +129,18 @@ DashboardStatusBar::DashboardStatusBar(QWidget* parent) : QWidget(parent) {
     ll->addWidget(layout_label_);
     left_groups_.last() << layout_caption_lbl_ << layout_label_;
 
-    begin_group(); // API state
-    // The probe checks the Fincept API, not the market-data feeds (those are
-    // the EQ/FX/… lamps) — the caption used to say "FEEDS".
-    feeds_caption_lbl_ = make_lbl(tr("API:"), "dsLabel");
-    ll->addWidget(feeds_caption_lbl_);
-    feeds_label_ = new QLabel(tr("CHECKING"));
-    feeds_label_->setObjectName("dsFeeds");
-    feeds_label_->setProperty("tone", QStringLiteral("dim"));
-    ll->addWidget(feeds_label_);
-    left_groups_.last() << feeds_caption_lbl_ << feeds_label_;
+    if constexpr (!no_auth::kNoAuth) {
+        begin_group(); // API state
+        // The probe checks the Fincept API, not the market-data feeds (those are
+        // the EQ/FX/… lamps) — the caption used to say "FEEDS".
+        feeds_caption_lbl_ = make_lbl(tr("API:"), "dsLabel");
+        ll->addWidget(feeds_caption_lbl_);
+        feeds_label_ = new QLabel(tr("CHECKING"));
+        feeds_label_->setObjectName("dsFeeds");
+        feeds_label_->setProperty("tone", QStringLiteral("dim"));
+        ll->addWidget(feeds_label_);
+        left_groups_.last() << feeds_caption_lbl_ << feeds_label_;
+    }
     ll->addStretch();
 
     // The left side may shrink (groups that no longer fit whole are hidden, see
@@ -157,16 +160,18 @@ DashboardStatusBar::DashboardStatusBar(QWidget* parent) : QWidget(parent) {
     mem_label_->setObjectName("dsMem");
     mem_label_->setProperty("tone", QStringLiteral("info"));
     rl->addWidget(mem_label_);
-    rl->addWidget(make_sep());
 
-    latency_label_ = new QLabel(tr("LAT: ---"));
-    latency_label_->setObjectName("dsLatency");
-    latency_label_->setProperty("tone", QStringLiteral("dim"));
-    rl->addWidget(latency_label_);
+    if constexpr (!no_auth::kNoAuth) {
+        rl->addWidget(make_sep());
+        latency_label_ = new QLabel(tr("LAT: ---"));
+        latency_label_->setObjectName("dsLatency");
+        latency_label_->setProperty("tone", QStringLiteral("dim"));
+        rl->addWidget(latency_label_);
 
-    rl->addWidget(make_sep());
-    ready_lbl_ = make_lbl(QString::fromUtf8("● ") + tr("READY"), "dsReady");
-    rl->addWidget(ready_lbl_);
+        rl->addWidget(make_sep());
+        ready_lbl_ = make_lbl(QString::fromUtf8("● ") + tr("READY"), "dsReady");
+        rl->addWidget(ready_lbl_);
+    }
     rl->addWidget(make_sep());
 
     // ── Pending approvals badge (hidden when none) ──────────────────────────
@@ -312,7 +317,8 @@ void DashboardStatusBar::showEvent(QShowEvent* event) {
     update_uptime();
     update_memory();
     update_feed_lamps();
-    hub_subscribe();
+    if constexpr (!no_auth::kNoAuth)
+        hub_subscribe();
 }
 
 void DashboardStatusBar::hideEvent(QHideEvent* event) {

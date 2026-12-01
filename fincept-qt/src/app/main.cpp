@@ -52,6 +52,7 @@
 #include "screens/launchpad/LaunchpadScreen.h"
 #include "screens/recovery/CrashRecoveryDialog.h"
 #include "screens/setup/SetupScreen.h"
+#include "no_auth/Config.h"
 #include "services/agent_tasks/TaskRunService.h"
 #include "services/agents/AgentService.h"
 #include "services/alpha_arena/ArenaEngine.h"
@@ -78,6 +79,7 @@
 #include "services/feeds/FeedSelfTest.h"
 #include "services/geopolitics/GeopoliticsService.h"
 #include "services/gov_data/GovDataService.h"
+#include "services/instruments/InstrumentIndex.h"
 #include "services/instruments/InstrumentSync.h"
 #include "services/llm/LlmService.h"
 #include "services/ma_analytics/MAAnalyticsService.h"
@@ -1111,7 +1113,10 @@ int main(int argc, char* argv[]) {
                          []() { fincept::storage::HistoricalDataStore::instance().refresh_watchlist(); });
         historify_timer->start();
 
-        fincept::services::InstrumentSync::instance().start(); // symbol index (seed, broker masters) + master sync
+        if constexpr (fincept::no_auth::kNoAuth)
+            fincept::services::InstrumentIndex::instance().start();
+        else
+            fincept::services::InstrumentSync::instance().start(); // local index + remote master sync
 
         LOG_DEBUG("App", "Deferred service init complete");
     };

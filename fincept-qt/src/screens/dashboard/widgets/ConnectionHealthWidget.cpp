@@ -2,6 +2,7 @@
 
 #include "core/events/EventBus.h"
 #include "datahub/DataHub.h"
+#include "no_auth/Config.h"
 #include "python/PythonSetupManager.h"
 #include "services/connectivity/ConnectivityService.h"
 #include "trading/AccountManager.h"
@@ -107,11 +108,11 @@ ConnectionHealthWidget::ConnectionHealthWidget(const QJsonObject& /*cfg*/, QWidg
     connect(table_, &QTableWidget::cellDoubleClicked, this,
             [this](int row, int /*col*/) { on_row_double_clicked(row); });
 
-    // Title-bar refresh: re-probe the API now (the producer's 1 req/s cap still
-    // applies) and re-read every local source.
+    // Title-bar refresh re-reads the local sources and re-probes the API when enabled.
     connect(this, &BaseWidget::refresh_requested, this, [this]() {
-        fincept::datahub::DataHub::instance().request(fincept::services::ConnectivityService::health_topic(),
-                                                      /*force=*/true);
+        if constexpr (!no_auth::kNoAuth)
+            fincept::datahub::DataHub::instance().request(fincept::services::ConnectivityService::health_topic(),
+                                                         /*force=*/true);
         request_render();
     });
 
@@ -141,7 +142,7 @@ ConnectionHealthWidget::ConnectionHealthWidget(const QJsonObject& /*cfg*/, QWidg
 
 void ConnectionHealthWidget::showEvent(QShowEvent* e) {
     BaseWidget::showEvent(e);
-    if (!hub_active_)
+    if (!no_auth::kNoAuth && !hub_active_)
         hub_subscribe();
     schedule_render([this]() { render(); }); // local sources may have moved while hidden
 }
@@ -393,7 +394,8 @@ void ConnectionHealthWidget::append_exchange_rows(QVector<Row>& rows) const {
 
 void ConnectionHealthWidget::render() {
     QVector<Row> rows;
-    append_api_row(rows);
+    if constexpr (!no_auth::kNoAuth)
+        append_api_row(rows);
     append_python_row(rows);
     append_broker_rows(rows);
     append_exchange_rows(rows);
@@ -444,7 +446,7 @@ void ConnectionHealthWidget::render() {
     else if (!degraded.isEmpty())
         set_summary(tr("%1 DEGRADED · %2").arg(degraded.size()).arg(degraded.join(QStringLiteral(", "))),
                     QStringLiteral("warn"));
-    else if (last_health_.isEmpty())
+    else if (!no_auth::kNoAuth && last_health_.isEmpty())
         set_summary(tr("CHECKING…"), QStringLiteral("dim"));
     else
         set_summary(tr("NO ISSUES"), QStringLiteral("pos"));

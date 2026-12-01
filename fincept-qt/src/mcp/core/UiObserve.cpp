@@ -6,6 +6,7 @@
 #include "mcp/core/CoreToolsCommon.h"
 #include "mcp/core/UiEngine.h"
 #include "mcp/core/UiErrors.h"
+#include "no_auth/Config.h"
 
 #include <QAbstractBarSeries>
 #include <QAbstractButton>
@@ -992,8 +993,11 @@ void ui_overview(const QJsonObject& /*args*/, Reply reply) {
     QStringList lines;
     const host::TerminalStatus st = host::terminal_status();
     QString header = QStringLiteral("Fincept Terminal %1").arg(st.version);
-    header += st.signed_in ? QStringLiteral(" · signed in (%1)").arg(st.plan)
-                           : QStringLiteral(" · not signed in (the sign-in screen is showing)");
+    if constexpr (no_auth::kNoAuth)
+        header += QStringLiteral(" · no-auth build");
+    else
+        header += st.signed_in ? QStringLiteral(" · signed in (%1)").arg(st.plan)
+                               : QStringLiteral(" · not signed in (the sign-in screen is showing)");
     if (!st.layout.isEmpty())
         header += QStringLiteral(" · layout %1").arg(common::quoted(st.layout));
     if (st.locked)
