@@ -1,6 +1,8 @@
 // src/screens/equity_research/EquityOptionsTab.cpp
 #include "screens/equity_research/EquityOptionsTab.h"
 
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderData.h"
 #include "screens/equity_research/EquityResearchUi.h"
 #include "ui/charts/BarChart.h"
 #include "ui/charts/TimeSeriesChart.h"
@@ -68,7 +70,8 @@ void EquityOptionsTab::build_ui() {
     expiry_caption_ = make_caption(QString(), this);
     controls_layout()->addWidget(expiry_caption_);
     expiry_combo_ = new QComboBox(this);
-    expiry_combo_->setProperty("fincept_agent_risk", "spend"); // each expiration is a billed chain request
+    if constexpr (!no_auth::kNoAuth)
+        expiry_combo_->setProperty("fincept_agent_risk", "spend"); // each expiration is a billed chain request
     expiry_combo_->setMinimumWidth(150);
     controls_layout()->addWidget(expiry_combo_);
     connect(expiry_combo_, qOverload<int>(&QComboBox::currentIndexChanged), this, [this](int index) {
@@ -84,7 +87,8 @@ void EquityOptionsTab::build_ui() {
     strikes_caption_ = make_caption(QString(), this);
     controls_layout()->addWidget(strikes_caption_);
     strikes_combo_ = new QComboBox(this);
-    strikes_combo_->setProperty("fincept_agent_risk", "spend"); // reloads the chain (billed)
+    if constexpr (!no_auth::kNoAuth)
+        strikes_combo_->setProperty("fincept_agent_risk", "spend"); // reloads the chain (billed)
     for (int n : kStrikeChoices)
         strikes_combo_->addItem(QStringLiteral("±%1").arg(n), n);
     strikes_combo_->setCurrentIndex(strikes_combo_->findData(kDefaultStrikes));
@@ -163,7 +167,8 @@ void EquityOptionsTab::build_ui() {
         return r;
     }, body_widget()));
     more_btn_ = make_button(QString(), body_widget());
-    more_btn_->setProperty("fincept_agent_risk", "spend"); // next page: billed
+    if constexpr (!no_auth::kNoAuth)
+        more_btn_->setProperty("fincept_agent_risk", "spend"); // next page: billed
     more_btn_->hide();
     connect(more_btn_, &QPushButton::clicked, this, [this]() {
         if (pagination_.has_more)
@@ -267,6 +272,9 @@ void EquityOptionsTab::load_page(int page, bool refresh) {
 
 void EquityOptionsTab::apply_answer(const fd::DataResult& r, bool append) {
     fd::OptionChain page = fd::parse_option_chain(r.data);
+    // A provider change cannot append quotes to the previous provider's chain.
+    if constexpr (no_auth::kNoAuth)
+        append = append && last_answer_.meta.source == r.meta.source;
     if (append && page.expiration == chain_.expiration) {
         QSet<QString> seen;
         for (const auto& k : chain_.contracts)
@@ -303,8 +311,15 @@ void EquityOptionsTab::populate_expirations() {
 void EquityOptionsTab::populate_underlying(const fd::DataResult& r) {
     const auto& u = chain_.underlying;
     const QString sym = (u.symbol.isEmpty() ? symbol() : u.symbol).toHtmlEscaped();
+    const int decimals = u.price < 1.0 ? 4 : 2;
+    QString price = num(u.price, decimals);
+    if constexpr (no_auth::kNoAuth) {
+        const QString currency = r.data.value(QStringLiteral("currency")).toString();
+        if (!currency.isEmpty())
+            price = equity_fmt::price(u.price, currency, decimals);
+    }
     QString html = QStringLiteral("<span style=\"color:%1; font-weight:700;\">%2</span>&nbsp;&nbsp;<b>%3</b>")
-                       .arg(ui::colors::AMBER(), sym, num(u.price, u.price < 1.0 ? 4 : 2));
+                       .arg(ui::colors::AMBER(), sym, price.toHtmlEscaped());
     if (fd::has(u.change)) {
         html += QStringLiteral("&nbsp;&nbsp;<span style=\"color:%1;\">%2%3 (%4)</span>")
                     .arg(sign_color(u.change).name(), u.change > 0 ? QStringLiteral("+") : QString(),
@@ -325,6 +340,10 @@ void EquityOptionsTab::populate_underlying(const fd::DataResult& r) {
     if (!chain_.greeks_available)
         feed << tr("no Greeks from this source");
     feed_label_->setText(feed.join(QStringLiteral(" · ")));
+    if constexpr (no_auth::kNoAuth) {
+        feed_label_->setToolTip(r.meta.source_name);
+        return;
+    }
     feed_label_->setToolTip(chain_.greeks_available
                                 ? tr("Cboe delayed quotes with implied volatility and Greeks")
                                 : tr("Cboe does not list this underlying; the fallback source (Yahoo Finance) has no "
@@ -443,7 +462,10 @@ void EquityOptionsTab::update_footer() {
     const auto rows = fd::straddle_rows(chain_.contracts);
     QString text = tr("%n contract(s)", nullptr, static_cast<int>(chain_.contracts.size())) +
                    QStringLiteral(" · ") + tr("%n strike(s)", nullptr, static_cast<int>(rows.size()));
-    if (fd::has(chain_.underlying.price))
+    bool show_strike_band = fd::has(chain_.underlying.price);
+    if constexpr (no_auth::kNoAuth)
+        show_strike_band = show_strike_band && !placeholder::is_placeholder(last_answer_.meta.source);
+    if (show_strike_band)
         text += QStringLiteral(" · ") + tr("±%1 around %2").arg(strikes_).arg(num(chain_.underlying.price, 2));
     if (pagination_.present && pagination_.total_pages > 1)
         text += QStringLiteral(" · ") +
