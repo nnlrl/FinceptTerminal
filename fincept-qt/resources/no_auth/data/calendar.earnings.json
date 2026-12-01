@@ -1,0 +1,8 @@
+{ "success": true,
+  "data": { "start_date": "@D+0", "end_date": "@D+14", "resolved_symbol": "",
+    "events": [
+      { "symbol": "AAPL", "company": "Apple Inc. (SAMPLE)", "datetime": "@D+1T21:30:00Z", "event": "Q4 earnings", "timing": "AMC", "market_cap": 3400000000000, "eps_estimate": 1.62, "eps_actual": null, "eps_surprise_pct": null },
+      { "symbol": "MSFT", "company": "Microsoft Corp. (SAMPLE)", "datetime": "@D+3T21:00:00Z", "event": "Q1 earnings", "timing": "AMC", "market_cap": 3100000000000, "eps_estimate": 3.10, "eps_actual": null, "eps_surprise_pct": null },
+      { "symbol": "JPM", "company": "JPMorgan Chase (SAMPLE)", "datetime": "@D+6T11:45:00Z", "event": "Q4 earnings", "timing": "BMO", "market_cap": 690000000000, "eps_estimate": 4.05, "eps_actual": null, "eps_surprise_pct": null }
+    ] },
+  "meta": { "dataset": "calendar.earnings", "pagination": { "page": 1, "page_size": 50, "total": 3, "total_pages": 1, "has_more": false } } }

@@ -3,6 +3,8 @@
 #include "ui/widgets/AutoLoadPane.h"
 
 #include "core/logging/Logger.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderBadge.h"
 #include "services/billing/PlanAccess.h"
 #include "storage/cache/CacheManager.h"
 #include "ui/theme/Theme.h"
@@ -260,6 +262,8 @@ AutoLoadPane::AutoLoadPane(Policy policy, QWidget* parent) : QWidget(parent), po
     host_notice_->hide();
     connect(host_notice_btn_, &QPushButton::clicked, this, &AutoLoadPane::notice_action);
     vl->addWidget(host_notice_);
+    if constexpr (no_auth::kNoAuth)
+        vl->addWidget(new placeholder::PlaceholderBadge(this));
 
     stack_ = new QStackedWidget(this);
     vl->addWidget(stack_, 1);
@@ -1713,6 +1717,15 @@ void AutoLoadPane::update_footer() {
 void AutoLoadPane::update_notice() {
     const Slot* s = find_slot(key_);
     const bool content_shown = content_ && stack_->currentWidget() == content_;
+    if constexpr (no_auth::kNoAuth) {
+        QString source;
+        if (content_shown && s) {
+            const auto meta = s->payload.toObject().value(QStringLiteral("meta")).toObject();
+            source = meta.value(QStringLiteral("source")).toString();
+        }
+        if (auto* badge = findChild<placeholder::PlaceholderBadge*>(Qt::FindDirectChildrenOnly))
+            badge->set_source(source);
+    }
     QString text;
     QString action;
     EmptyState::Tone tone = EmptyState::Tone::Warning;
