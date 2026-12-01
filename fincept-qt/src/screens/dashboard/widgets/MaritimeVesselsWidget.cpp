@@ -1,6 +1,9 @@
 #include "screens/dashboard/widgets/MaritimeVesselsWidget.h"
 
 #include "datahub/DataHub.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderBadge.h"
+#include "no_auth/placeholder/PlaceholderData.h"
 #include "screens/dashboard/widgets/TileBilling.h"
 #include "services/maritime/MaritimeTypes.h"
 #include "ui/theme/Theme.h"
@@ -35,10 +38,14 @@ QString maritime_vessel_topic(const QString& imo) {
 
 MaritimeVesselsWidget::MaritimeVesselsWidget(const QJsonObject& cfg, QWidget* parent)
     : BaseWidget(tr("MARITIME VESSELS"), parent, ui::colors::CYAN()) {
-    set_agent_risk(tile_billing::agent_kind(QStringLiteral("maritime"))); // refresh / LOAD: billed per vessel ("maritime" credits)
+    if constexpr (!no_auth::kNoAuth)
+        set_agent_risk(tile_billing::agent_kind(QStringLiteral("maritime"))); // refresh / LOAD: billed per vessel ("maritime" credits)
     auto* vl = content_layout();
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(0);
+
+    if constexpr (no_auth::kNoAuth)
+        vl->addWidget(new placeholder::PlaceholderBadge(this));
 
     // Column headers
     header_widget_ = new QWidget(this);
@@ -94,6 +101,8 @@ MaritimeVesselsWidget::MaritimeVesselsWidget(const QJsonObject& cfg, QWidget* pa
         auto& hub = datahub::DataHub::instance();
         for (const auto& imo : imos_)
             hub.request(QStringLiteral("maritime:vessel:") + imo, /*force=*/true);
+        if constexpr (no_auth::kNoAuth)
+            return;
         auto* window = findChild<QTimer*>(QStringLiteral("maritimeOneShot"), Qt::FindDirectChildrenOnly);
         if (!window) {
             window = new QTimer(this);
@@ -110,7 +119,8 @@ MaritimeVesselsWidget::MaritimeVesselsWidget(const QJsonObject& cfg, QWidget* pa
     // The plan table arrived / changed: a plan that includes maritime data loads
     // the offered positions now, as a free tile would.
     connect(&billing::PlanAccess::instance(), &billing::PlanAccess::changed, this, [this]() {
-        set_agent_risk(tile_billing::agent_kind(QStringLiteral("maritime"))); // agents: an included load is free
+        if constexpr (!no_auth::kNoAuth)
+            set_agent_risk(tile_billing::agent_kind(QStringLiteral("maritime"))); // agents: an included load is free
         if (isVisible() && is_empty_state_shown() && tile_billing::plan_includes(QStringLiteral("maritime")))
             request_refresh();
     });
@@ -169,6 +179,8 @@ void MaritimeVesselsWidget::clear_rows() {
 
 void MaritimeVesselsWidget::build_rows() {
     clear_rows();
+    if constexpr (no_auth::kNoAuth)
+        findChild<placeholder::PlaceholderBadge*>()->set_source({});
 
     if (imos_.isEmpty()) {
         status_label_ = new QLabel(tr("No vessels configured — click gear to add IMOs"));
@@ -289,7 +301,7 @@ void MaritimeVesselsWidget::showEvent(QShowEvent* e) {
 }
 
 void MaritimeVesselsWidget::show_remembered_or_offer() {
-    if (imos_.isEmpty() || tile_billing::plan_includes(QStringLiteral("maritime"))) {
+    if (no_auth::kNoAuth || imos_.isEmpty() || tile_billing::plan_includes(QStringLiteral("maritime"))) {
         // No vessels: the "No vessels configured" hint (nothing is subscribed).
         // Included with the plan: kept fresh by the hub, as before.
         hub_resubscribe();
@@ -338,6 +350,19 @@ void MaritimeVesselsWidget::on_vessel(const QString& imo, const QVariant& v) {
     auto it = rows_.find(imo);
     if (it == rows_.end())
         return;
+
+    if constexpr (no_auth::kNoAuth) {
+        const QString source = vd.meta.value(QStringLiteral("source")).toString();
+        it->container->setProperty("placeholder", placeholder::is_placeholder(source));
+        QString placeholder_source;
+        for (const auto& row : rows_) {
+            if (row.container->property("placeholder").toBool()) {
+                placeholder_source = QStringLiteral("placeholder");
+                break;
+            }
+        }
+        findChild<placeholder::PlaceholderBadge*>()->set_source(placeholder_source);
+    }
 
     const QString display_name = vd.name.isEmpty() ? (QStringLiteral("IMO ") + imo) : vd.name;
     it->name->setText(display_name);

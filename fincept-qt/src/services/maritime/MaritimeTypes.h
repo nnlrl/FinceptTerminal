@@ -3,6 +3,7 @@
 #include "ui/theme/Theme.h"
 
 #include <QColor>
+#include <QJsonObject>
 #include <QString>
 #include <QStringList>
 #include <QVector>
@@ -27,6 +28,7 @@ struct VesselData {
     double draught = 0;
     QString last_updated;
     QString fetched_at;
+    QJsonObject meta;
 };
 
 // ── Trade route corridor (derived from current vessel set, not hardcoded) ──
@@ -77,6 +79,7 @@ struct VesselsPage {
     /// answers (cache hit or not), so a screen can tell its latest search from an
     /// older one or another caller's. Empty for multi-vessel pages.
     QString request_key;
+    QJsonObject meta;
 };
 
 struct VesselHistoryPage {
@@ -85,6 +88,7 @@ struct VesselHistoryPage {
     int total_records = 0;
     double credits_used = 0.0;
     double remaining_credits = -1; // see VesselsPage
+    QJsonObject meta;
 };
 
 // ── Area search params ──────────────────────────────────────────────────────

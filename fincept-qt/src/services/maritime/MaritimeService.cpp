@@ -7,8 +7,11 @@
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
+#include "no_auth/geo/PlaceholderReply.h"
 #include "storage/cache/CacheManager.h"
 
+#include <QCache>
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QJsonArray>
@@ -16,6 +19,7 @@
 #include <QJsonObject>
 #include <QPointer>
 #include <QThreadPool>
+#include <QTimer>
 
 #include <algorithm>
 #include <chrono>
@@ -109,6 +113,12 @@ static QString maritime_svc_area_key(const AreaSearchParams& params) {
 /// last result, and how old?" never reads (or parses) the copy itself.
 static QString maritime_svc_area_meta_key(const AreaSearchParams& params) {
     return QStringLiteral("maritime:area_meta:") + maritime_svc_area_suffix(params);
+}
+
+// Kept results for view replay are process-local in the no-auth build.
+[[maybe_unused]] static QCache<QString, VesselsPage>& maritime_no_auth_areas() {
+    static QCache<QString, VesselsPage> areas(64);
+    return areas;
 }
 
 // ── Singleton ────────────────────────────────────────────────────────────────
@@ -224,12 +234,24 @@ QString MaritimeService::area_request_key(const AreaSearchParams& params) {
     return maritime_svc_area_key(params);
 }
 
-bool MaritimeService::area_cached_at(const AreaSearchParams& params, qint64* fetched_at_ms) const {
-    const QVariant meta = fincept::CacheManager::instance().get(maritime_svc_area_meta_key(params));
-    if (meta.isNull())
+bool MaritimeService::area_cached_at(const AreaSearchParams& params, qint64* fetched_at_ms, QJsonObject* meta) const {
+    if (meta)
+        *meta = {};
+    if constexpr (no_auth::kNoAuth) {
+        const auto* page = maritime_no_auth_areas().object(maritime_svc_area_key(params));
+        if (!page)
+            return false;
+        if (fetched_at_ms)
+            *fetched_at_ms = page->fetched_at_ms;
+        if (meta)
+            *meta = page->meta;
+        return true;
+    }
+    const QVariant cached_at = fincept::CacheManager::instance().get(maritime_svc_area_meta_key(params));
+    if (cached_at.isNull())
         return false;
     bool ok = false;
-    const qint64 at = meta.toString().toLongLong(&ok);
+    const qint64 at = cached_at.toString().toLongLong(&ok);
     if (!ok || at <= 0)
         return false;
     if (fetched_at_ms)
@@ -239,6 +261,13 @@ bool MaritimeService::area_cached_at(const AreaSearchParams& params, qint64* fet
 
 bool MaritimeService::load_area_cached(const AreaSearchParams& params, QObject* context,
                                        std::function<void(VesselsPage)> done) {
+    if constexpr (no_auth::kNoAuth) {
+        const auto* page = maritime_no_auth_areas().object(maritime_svc_area_key(params));
+        if (!page || !context || !done)
+            return false;
+        QTimer::singleShot(0, context, [done = std::move(done), page = *page] { done(page); });
+        return true;
+    }
     // The text is read here (one cache row); the JSON (up to ~0.7 MB) and the
     // vessels are parsed on a worker.
     const QVariant cached = fincept::CacheManager::instance().get(maritime_svc_area_key(params));
@@ -290,7 +319,7 @@ void MaritimeService::search_vessels_by_area(const AreaSearchParams& params, boo
     const int hard_cap = params.limit > 0 ? params.limit : 0;
     // The copy is kept for kAreaKeepSec (the "last result" a screen shows on
     // open); a search answers from it only while it is younger than kAreaTtlSec.
-    if (!force && emit_cached_area(cache_key, kAreaTtlSec))
+    if (!no_auth::kNoAuth && !force && emit_cached_area(cache_key, kAreaTtlSec))
         return;
 
     // The deployed API (api.fincept.in, 2026-11) does not know `limit` yet: a
@@ -299,97 +328,120 @@ void MaritimeService::search_vessels_by_area(const AreaSearchParams& params, boo
     // timeout, the JSON parsed off the GUI thread (post_large), and the
     // selection / parse / cache serialisation below on a worker thread as well.
     QPointer<MaritimeService> self = this;
-    HttpClient::instance().post_large(
-        marine_base() + "/vessel/area-search", body, 90 * 1000,
-        [self, cache_key, hard_cap](Result<QJsonDocument> result) {
-            if (!self)
-                return;
-            if (!result.is_ok()) {
-                maritime_svc_log_failure("Area search", result.error());
-                emit self->error_occurred("area_search", QString::fromStdString(result.error()));
-                return;
+    auto reply = [self, cache_key, hard_cap, params](Result<QJsonDocument> result) {
+        if (!self)
+            return;
+        if (!result.is_ok()) {
+            maritime_svc_log_failure("Area search", result.error());
+            emit self->error_occurred("area_search", QString::fromStdString(result.error()));
+            return;
+        }
+        MaritimeService* svc = self.data(); // app-lifetime singleton
+        QThreadPool::globalInstance()->start([self, svc, cache_key, hard_cap, params, doc = result.value()]() {
+            const auto data = unwrap(doc.object());
+            auto vessels_arr = data["vessels"].toArray();
+            VesselsPage page;
+            bool sample = false;
+            if constexpr (no_auth::kNoAuth) {
+                page.meta = doc.object().value(QStringLiteral("meta")).toObject();
+                sample = placeholder::is_placeholder(page.meta.value(QStringLiteral("source")).toString());
             }
-            MaritimeService* svc = self.data(); // app-lifetime singleton
-            QThreadPool::globalInstance()->start([self, svc, cache_key, hard_cap, doc = result.value()]() {
-                const auto data = unwrap(doc.object());
-                const auto vessels_arr = data["vessels"].toArray();
-
-                // Parse at most `hard_cap` vessels (0 = unbounded). Servers that
-                // honour `limit` already send the most recently updated slice; an
-                // older server ignores it and sends every vessel in the box ordered
-                // by IMO, so the head of that array would be the lowest IMO numbers.
-                // Pick the `hard_cap` most recent fixes by their timestamp alone
-                // before paying for the full per-vessel parse.
-                const int n_all = static_cast<int>(vessels_arr.size());
-                QVector<int> chosen;
-                if (hard_cap > 0 && n_all > hard_cap) {
-                    QVector<QPair<QString, int>> stamps;
-                    stamps.reserve(n_all);
-                    for (int i = 0; i < n_all; ++i)
-                        stamps.append({vessels_arr[i].toObject().value(QStringLiteral("last_pos_updated_at")).toString(), i});
-                    std::nth_element(stamps.begin(), stamps.begin() + (hard_cap - 1), stamps.end(),
-                                     [](const QPair<QString, int>& a, const QPair<QString, int>& b) {
-                                         return a.first > b.first; // newest (ISO-8601) first
-                                     });
-                    chosen.reserve(hard_cap);
-                    for (int i = 0; i < hard_cap; ++i)
-                        chosen.append(stamps[i].second);
-                } else {
-                    chosen.reserve(n_all);
-                    for (int i = 0; i < n_all; ++i)
-                        chosen.append(i);
+            if (sample) {
+                QJsonArray in_area;
+                for (const auto& value : vessels_arr) {
+                    const auto vessel = value.toObject();
+                    const double lat = maritime_svc_json_num(vessel["last_pos_latitude"]);
+                    const double lng = maritime_svc_json_num(vessel["last_pos_longitude"]);
+                    if (lat >= params.min_lat && lat <= params.max_lat &&
+                        lng >= params.min_lng && lng <= params.max_lng)
+                        in_area.append(value);
                 }
-                VesselsPage page;
-                page.vessels.reserve(chosen.size());
-                for (int i : chosen)
-                    page.vessels.append(svc->parse_vessel(vessels_arr[i].toObject())); // reads only its argument
+                vessels_arr = std::move(in_area);
+            }
 
-                // Newest position first — last_pos_updated_at is ISO-8601 so plain
-                // string compare gives correct lexicographic ordering.
-                std::sort(page.vessels.begin(), page.vessels.end(),
-                          [](const VesselData& a, const VesselData& b) { return a.last_updated > b.last_updated; });
+            // Parse at most `hard_cap` vessels (0 = unbounded). Servers that
+            // honour `limit` already send the most recently updated slice; an
+            // older server ignores it and sends every vessel in the box ordered
+            // by IMO, so the head of that array would be the lowest IMO numbers.
+            // Pick the `hard_cap` most recent fixes by their timestamp alone
+            // before paying for the full per-vessel parse.
+            const int n_all = static_cast<int>(vessels_arr.size());
+            QVector<int> chosen;
+            if (hard_cap > 0 && n_all > hard_cap) {
+                QVector<QPair<QString, int>> stamps;
+                stamps.reserve(n_all);
+                for (int i = 0; i < n_all; ++i)
+                    stamps.append({vessels_arr[i].toObject().value(QStringLiteral("last_pos_updated_at")).toString(), i});
+                std::nth_element(stamps.begin(), stamps.begin() + (hard_cap - 1), stamps.end(),
+                                 [](const QPair<QString, int>& a, const QPair<QString, int>& b) {
+                                     return a.first > b.first; // newest (ISO-8601) first
+                                 });
+                chosen.reserve(hard_cap);
+                for (int i = 0; i < hard_cap; ++i)
+                    chosen.append(stamps[i].second);
+            } else {
+                chosen.reserve(n_all);
+                for (int i = 0; i < n_all; ++i)
+                    chosen.append(i);
+            }
+            page.vessels.reserve(chosen.size());
+            for (int i : chosen)
+                page.vessels.append(svc->parse_vessel(vessels_arr[i].toObject())); // reads only its argument
 
-                page.total_count = data["vessel_count"].toInt(page.vessels.size());
-                page.credits_used = data["credits_used"].toDouble(0.0);
-                page.remaining_credits = maritime_svc_credits(data["remaining_credits"]);
-                page.fetched_at_ms = QDateTime::currentMSecsSinceEpoch();
-                page.request_key = cache_key;
+            // Newest position first — last_pos_updated_at is ISO-8601 so plain
+            // string compare gives correct lexicographic ordering.
+            std::sort(page.vessels.begin(), page.vessels.end(),
+                      [](const VesselData& a, const VesselData& b) { return a.last_updated > b.last_updated; });
 
-                // Cache the (already-sorted) vessels + envelope.
-                QJsonArray cached_arr;
-                for (const auto& v : page.vessels)
-                    cached_arr.append(maritime_svc_vessel_to_json(v));
-                QJsonObject cached_root;
-                cached_root["vessels"] = cached_arr;
-                cached_root["total_count"] = page.total_count;
-                cached_root["credits_used"] = page.credits_used;
-                cached_root["fetched_at_ms"] = static_cast<double>(page.fetched_at_ms);
-                QString cached_json = QString::fromUtf8(QJsonDocument(cached_root).toJson(QJsonDocument::Compact));
+            page.total_count = sample ? n_all : data["vessel_count"].toInt(page.vessels.size());
+            page.credits_used = data["credits_used"].toDouble(0.0);
+            page.remaining_credits = maritime_svc_credits(data["remaining_credits"]);
+            page.fetched_at_ms = QDateTime::currentMSecsSinceEpoch();
+            page.request_key = cache_key;
 
-                // Back on the GUI thread: cache write, signal, hub.
-                QMetaObject::invokeMethod(
-                    QCoreApplication::instance(),
-                    [self, cache_key, page = std::move(page), cached_json = std::move(cached_json)]() {
-                        if (!self)
-                            return;
+            // Cache the (already-sorted) vessels + envelope.
+            QJsonArray cached_arr;
+            for (const auto& v : page.vessels)
+                cached_arr.append(maritime_svc_vessel_to_json(v));
+            QJsonObject cached_root;
+            cached_root["vessels"] = cached_arr;
+            cached_root["total_count"] = page.total_count;
+            cached_root["credits_used"] = page.credits_used;
+            cached_root["fetched_at_ms"] = static_cast<double>(page.fetched_at_ms);
+            QString cached_json = QString::fromUtf8(QJsonDocument(cached_root).toJson(QJsonDocument::Compact));
+
+            // Back on the GUI thread: cache write, signal, hub.
+            QMetaObject::invokeMethod(
+                QCoreApplication::instance(),
+                [self, cache_key, page = std::move(page), cached_json = std::move(cached_json)]() {
+                    if (!self)
+                        return;
+                    if constexpr (no_auth::kNoAuth) {
+                        maritime_no_auth_areas().insert(cache_key, new VesselsPage(page));
+                    } else {
                         fincept::CacheManager::instance().put(cache_key, QVariant(cached_json), kAreaKeepSec, "maritime");
                         // ...and its fetch time on the side (area_cached_at reads only this).
                         QString meta_key = cache_key;
                         meta_key.replace(0, int(qstrlen("maritime:area:")), QStringLiteral("maritime:area_meta:"));
                         fincept::CacheManager::instance().put(meta_key, QVariant(QString::number(page.fetched_at_ms)),
                                                               kAreaKeepSec, "maritime");
-                        LOG_DEBUG("Maritime", QString("Area search: %1 vessels (total %2, %3 credits left)")
-                                                 .arg(page.vessels.size())
-                                                 .arg(page.total_count)
-                                                 .arg(page.remaining_credits, 0, 'f', 2));
-                        emit self->vessels_loaded(page);
-                        if (self->hub_registered_)
-                            publish_to_hub(QStringLiteral("maritime:vessels:area"), QVariant::fromValue(page));
-                    },
-                    Qt::QueuedConnection);
-            });
-        },
-        this);
+                    }
+                    LOG_DEBUG("Maritime", QString("Area search: %1 vessels (total %2, %3 credits left)")
+                                             .arg(page.vessels.size())
+                                             .arg(page.total_count)
+                                             .arg(page.remaining_credits, 0, 'f', 2));
+                    emit self->vessels_loaded(page);
+                    if (self->hub_registered_)
+                        publish_to_hub(QStringLiteral("maritime:vessels:area"), QVariant::fromValue(page));
+                },
+                Qt::QueuedConnection);
+        });
+    };
+    if constexpr (no_auth::kNoAuth)
+        no_auth::geo::answer(QStringLiteral("maritime.area"), cache_key, this, std::move(reply));
+    else
+        HttpClient::instance().post_large(marine_base() + "/vessel/area-search", body, 90 * 1000,
+                                          std::move(reply), this);
 }
 
 // ── Single vessel position ───────────────────────────────────────────────────
@@ -398,7 +450,7 @@ void MaritimeService::get_vessel_position(const QString& imo, bool force) {
         return;
 
     const QString cache_key = "maritime:vessel:" + imo.trimmed();
-    const QVariant cached = force ? QVariant() : fincept::CacheManager::instance().get(cache_key);
+    const QVariant cached = (no_auth::kNoAuth || force) ? QVariant() : fincept::CacheManager::instance().get(cache_key);
     if (!cached.isNull()) {
         auto vessel = parse_vessel(QJsonDocument::fromJson(cached.toString().toUtf8()).object());
         emit vessel_found(vessel);
@@ -414,51 +466,74 @@ void MaritimeService::get_vessel_position(const QString& imo, bool force) {
 
     QPointer<MaritimeService> self = this;
     const QString imo_trimmed = imo.trimmed();
-    HttpClient::instance().post(
-        marine_base() + "/vessel/position", body, [self, cache_key, imo_trimmed](Result<QJsonDocument> result) {
-            if (!self)
-                return;
-            if (!result.is_ok()) {
-                maritime_svc_log_failure("Vessel position", result.error());
-                emit self->error_occurred("vessel_position", QString::fromStdString(result.error()));
-                if (self->hub_registered_) {
-                    const QString topic = QStringLiteral("maritime:vessel:") + imo_trimmed;
-                    self->note_hub_refusal(topic,
-                                           maritime_svc_publish_error(topic, QString::fromStdString(result.error())));
+    auto reply = [self, cache_key, imo_trimmed](Result<QJsonDocument> result) {
+        if (!self)
+            return;
+        if (!result.is_ok()) {
+            maritime_svc_log_failure("Vessel position", result.error());
+            emit self->error_occurred("vessel_position", QString::fromStdString(result.error()));
+            if (self->hub_registered_) {
+                const QString topic = QStringLiteral("maritime:vessel:") + imo_trimmed;
+                self->note_hub_refusal(topic,
+                                       maritime_svc_publish_error(topic, QString::fromStdString(result.error())));
+            }
+            return;
+        }
+        auto data = unwrap(result.value().object());
+        QJsonObject meta;
+        if constexpr (no_auth::kNoAuth) {
+            meta = result.value().object().value(QStringLiteral("meta")).toObject();
+            if (placeholder::is_placeholder(meta.value(QStringLiteral("source")).toString())) {
+                for (const auto& entry : data.value(QStringLiteral("vessels")).toArray()) {
+                    if (entry.toObject().value(QStringLiteral("imo")).toString() == imo_trimmed) {
+                        data.insert(QStringLiteral("vessel"), entry);
+                        break;
+                    }
                 }
-                return;
             }
-            auto data = unwrap(result.value().object());
-            // A 2xx that carries no vessel object is a failure, not an empty
-            // result. Writing the empty object into CacheManager would pin a
-            // blank "vessel" for kVesselTtlSec, so every retry inside the TTL
-            // is served the failure from cache without touching the network.
-            if (!data.value(QStringLiteral("vessel")).isObject()) {
-                LOG_ERROR("Maritime", "Vessel position: no vessel in response for IMO " + imo_trimmed);
-                emit self->error_occurred("vessel_position", QStringLiteral("No vessel data returned"));
-                if (self->hub_registered_)
-                    fincept::datahub::DataHub::instance().publish_error(QStringLiteral("maritime:vessel:") + imo_trimmed,
-                                                                        QStringLiteral("No vessel data returned"));
-                return;
-            }
-            auto vessel_obj = data["vessel"].toObject();
+        }
+        // A 2xx that carries no vessel object is a failure, not an empty
+        // result. Writing the empty object into CacheManager would pin a
+        // blank "vessel" for kVesselTtlSec, so every retry inside the TTL
+        // is served the failure from cache without touching the network.
+        if (!data.value(QStringLiteral("vessel")).isObject()) {
+            LOG_ERROR("Maritime", "Vessel position: no vessel in response for IMO " + imo_trimmed);
+            emit self->error_occurred("vessel_position", QStringLiteral("No vessel data returned"));
+            if (self->hub_registered_)
+                fincept::datahub::DataHub::instance().publish_error(QStringLiteral("maritime:vessel:") + imo_trimmed,
+                                                                    QStringLiteral("No vessel data returned"));
+            return;
+        }
+        auto vessel_obj = data["vessel"].toObject();
+        if constexpr (!no_auth::kNoAuth) {
             fincept::CacheManager::instance().put(
                 cache_key, QVariant(QString::fromUtf8(QJsonDocument(vessel_obj).toJson(QJsonDocument::Compact))),
                 kVesselTtlSec, "maritime");
-            auto vessel = self->parse_vessel(vessel_obj);
-            LOG_DEBUG("Maritime", QString("Found vessel: %1 [%2]").arg(vessel.name, vessel.imo));
-            emit self->vessel_found(vessel);
-            if (self->hub_registered_)
-                publish_to_hub(QStringLiteral("maritime:vessel:") + imo_trimmed, QVariant::fromValue(vessel));
-        });
+        }
+        auto vessel = self->parse_vessel(vessel_obj);
+        if constexpr (no_auth::kNoAuth)
+            vessel.meta = meta;
+        LOG_DEBUG("Maritime", QString("Found vessel: %1 [%2]").arg(vessel.name, vessel.imo));
+        emit self->vessel_found(vessel);
+        if (self->hub_registered_)
+            publish_to_hub(QStringLiteral("maritime:vessel:") + imo_trimmed, QVariant::fromValue(vessel));
+    };
+    if constexpr (no_auth::kNoAuth)
+        no_auth::geo::answer(QStringLiteral("maritime.position"), imo_trimmed, this, std::move(reply));
+    else
+        HttpClient::instance().post(marine_base() + "/vessel/position", body, std::move(reply));
 }
 
 // ── Multi vessel positions ───────────────────────────────────────────────────
 void MaritimeService::get_multi_vessel_positions(const QStringList& imos) {
     QStringList sorted = imos;
+    if constexpr (no_auth::kNoAuth) {
+        for (auto& imo : sorted)
+            imo = imo.trimmed();
+    }
     std::sort(sorted.begin(), sorted.end());
     const QString cache_key = "maritime:multi:" + sorted.join(",");
-    const QVariant cached = fincept::CacheManager::instance().get(cache_key);
+    const QVariant cached = no_auth::kNoAuth ? QVariant() : fincept::CacheManager::instance().get(cache_key);
     if (!cached.isNull()) {
         const QJsonObject root = QJsonDocument::fromJson(cached.toString().toUtf8()).object();
         VesselsPage page;
@@ -484,7 +559,7 @@ void MaritimeService::get_multi_vessel_positions(const QStringList& imos) {
     body["imos"] = arr;
 
     QPointer<MaritimeService> self = this;
-    HttpClient::instance().post(marine_base() + "/vessel/multi", body, [self, cache_key](Result<QJsonDocument> result) {
+    auto reply = [self, cache_key, requested = arr](Result<QJsonDocument> result) {
         if (!self)
             return;
         if (!result.is_ok()) {
@@ -492,10 +567,29 @@ void MaritimeService::get_multi_vessel_positions(const QStringList& imos) {
             emit self->error_occurred("multi_vessel", QString::fromStdString(result.error()));
             return;
         }
-        const auto data = unwrap(result.value().object());
-        const auto vessels_arr = data["vessels"].toArray();
-
+        auto data = unwrap(result.value().object());
         VesselsPage page;
+        if constexpr (no_auth::kNoAuth) {
+            page.meta = result.value().object().value(QStringLiteral("meta")).toObject();
+            if (placeholder::is_placeholder(page.meta.value(QStringLiteral("source")).toString())) {
+                QHash<QString, QJsonValue> by_imo;
+                for (const auto& entry : data.value(QStringLiteral("vessels")).toArray())
+                    by_imo.insert(entry.toObject().value(QStringLiteral("imo")).toString(), entry);
+                QJsonArray found;
+                QJsonArray missing;
+                for (const auto& imo : requested) {
+                    const auto vessel = by_imo.value(imo.toString());
+                    if (vessel.isObject()) {
+                        if (!found.contains(vessel))
+                            found.append(vessel);
+                    } else if (!missing.contains(imo))
+                        missing.append(imo);
+                }
+                data.insert(QStringLiteral("vessels"), found);
+                data.insert(QStringLiteral("not_found"), missing);
+            }
+        }
+        const auto vessels_arr = data["vessels"].toArray();
         page.vessels.reserve(vessels_arr.size());
         for (const auto& v : vessels_arr)
             page.vessels.append(self->parse_vessel(v.toObject()));
@@ -521,9 +615,11 @@ void MaritimeService::get_multi_vessel_positions(const QStringList& imos) {
         cached_root["not_found"] = QJsonArray::fromStringList(page.not_found);
         cached_root["credits_used"] = page.credits_used;
         cached_root["fetched_at_ms"] = static_cast<double>(page.fetched_at_ms);
-        fincept::CacheManager::instance().put(
-            cache_key, QVariant(QString::fromUtf8(QJsonDocument(cached_root).toJson(QJsonDocument::Compact))),
-            kVesselTtlSec, "maritime");
+        if constexpr (!no_auth::kNoAuth) {
+            fincept::CacheManager::instance().put(
+                cache_key, QVariant(QString::fromUtf8(QJsonDocument(cached_root).toJson(QJsonDocument::Compact))),
+                kVesselTtlSec, "maritime");
+        }
 
         LOG_DEBUG("Maritime", QString("Multi vessel: %1 found, %2 missing (%3 credits left)")
                                  .arg(page.found_count)
@@ -533,14 +629,18 @@ void MaritimeService::get_multi_vessel_positions(const QStringList& imos) {
         emit self->vessels_loaded(page);
         if (self->hub_registered_)
             publish_to_hub(QStringLiteral("maritime:vessels:multi"), QVariant::fromValue(page));
-    });
+    };
+    if constexpr (no_auth::kNoAuth)
+        no_auth::geo::answer(QStringLiteral("maritime.multi"), sorted.join(QLatin1Char(',')), this, std::move(reply));
+    else
+        HttpClient::instance().post(marine_base() + "/vessel/multi", body, std::move(reply));
 }
 
 // ── Vessel history ───────────────────────────────────────────────────────────
 void MaritimeService::get_vessel_history(const QString& imo, bool force) {
     const QString imo_trimmed = imo.trimmed();
     const QString cache_key = "maritime:history:" + imo_trimmed;
-    const QVariant cached = force ? QVariant() : fincept::CacheManager::instance().get(cache_key);
+    const QVariant cached = (no_auth::kNoAuth || force) ? QVariant() : fincept::CacheManager::instance().get(cache_key);
     if (!cached.isNull()) {
         // The kept copy holds every fix of the voyage (no row limit): the GUI thread
         // only reads the cache row; the JSON and the vessels are parsed on a worker,
@@ -589,86 +689,111 @@ void MaritimeService::get_vessel_history(const QString& imo, bool force) {
     // the copy and emits.
     QPointer<MaritimeService> self = this;
     const quint64 fetch_seq = ++history_fetch_seq_;
-    HttpClient::instance().post_large(
-        marine_base() + "/vessel/history", body, /*timeout_ms=*/0,
-        [self, cache_key, imo_trimmed, fetch_seq](Result<QJsonDocument> result) {
-            if (!self)
-                return;
-            if (!result.is_ok()) {
-                emit self->error_occurred("vessel_history", QString::fromStdString(result.error()));
-                if (self->hub_registered_) {
-                    const QString topic = QStringLiteral("maritime:history:") + imo_trimmed;
-                    self->note_hub_refusal(topic,
-                                           maritime_svc_publish_error(topic, QString::fromStdString(result.error())));
-                }
-                return;
+    auto reply = [self, cache_key, imo_trimmed, fetch_seq](Result<QJsonDocument> result) {
+        if (!self)
+            return;
+        if (!result.is_ok()) {
+            emit self->error_occurred("vessel_history", QString::fromStdString(result.error()));
+            if (self->hub_registered_) {
+                const QString topic = QStringLiteral("maritime:history:") + imo_trimmed;
+                self->note_hub_refusal(topic,
+                                       maritime_svc_publish_error(topic, QString::fromStdString(result.error())));
             }
-            MaritimeService* svc = self.data(); // app-lifetime singleton
-            QThreadPool::globalInstance()->start([self, svc, cache_key, imo_trimmed, fetch_seq,
-                                                  doc = result.value()]() {
-                const auto data = unwrap(doc.object());
-                // API returns either "history" (current) or "positions" (legacy).
-                QJsonArray arr = data["history"].toArray();
-                if (arr.isEmpty())
-                    arr = data["positions"].toArray();
+            return;
+        }
+        MaritimeService* svc = self.data(); // app-lifetime singleton
+        QThreadPool::globalInstance()->start([self, svc, cache_key, imo_trimmed, fetch_seq,
+                                              doc = result.value()]() {
+            const auto data = unwrap(doc.object());
+            // API returns either "history" (current) or "positions" (legacy).
+            QJsonArray arr = data["history"].toArray();
+            if (arr.isEmpty())
+                arr = data["positions"].toArray();
 
-                VesselHistoryPage page;
-                page.imo = data["imo"].toString(imo_trimmed);
-                page.history.reserve(arr.size());
-                for (const auto& v : arr)
-                    page.history.append(svc->parse_vessel(v.toObject())); // reads only its argument
+            VesselHistoryPage page;
+            page.imo = data["imo"].toString(imo_trimmed);
+            bool sample = false;
+            if constexpr (no_auth::kNoAuth) {
+                page.meta = doc.object().value(QStringLiteral("meta")).toObject();
+                sample = placeholder::is_placeholder(page.meta.value(QStringLiteral("source")).toString());
+                if (sample && page.imo != imo_trimmed) {
+                    page.imo = imo_trimmed;
+                    arr = {};
+                }
+            }
+            page.history.reserve(arr.size());
+            for (const auto& v : arr)
+                page.history.append(svc->parse_vessel(v.toObject())); // reads only its argument
 
-                std::sort(page.history.begin(), page.history.end(),
-                          [](const VesselData& a, const VesselData& b) { return a.last_updated > b.last_updated; });
+            std::sort(page.history.begin(), page.history.end(),
+                      [](const VesselData& a, const VesselData& b) { return a.last_updated > b.last_updated; });
 
-                page.total_records = data["total_records"].toInt(page.history.size());
-                page.credits_used = data["credits_used"].toDouble(0.0);
-                page.remaining_credits = maritime_svc_credits(data["remaining_credits"]);
+            page.total_records = sample ? page.history.size() : data["total_records"].toInt(page.history.size());
+            page.credits_used = data["credits_used"].toDouble(0.0);
+            page.remaining_credits = maritime_svc_credits(data["remaining_credits"]);
 
-                QJsonArray cached_arr;
-                for (const auto& v : page.history)
-                    cached_arr.append(maritime_svc_vessel_to_json(v));
-                QJsonObject cached_root;
-                cached_root["imo"] = page.imo;
-                cached_root["history"] = cached_arr;
-                cached_root["total_records"] = page.total_records;
-                cached_root["credits_used"] = page.credits_used;
-                QString cached_json = QString::fromUtf8(QJsonDocument(cached_root).toJson(QJsonDocument::Compact));
+            QJsonArray cached_arr;
+            for (const auto& v : page.history)
+                cached_arr.append(maritime_svc_vessel_to_json(v));
+            QJsonObject cached_root;
+            cached_root["imo"] = page.imo;
+            cached_root["history"] = cached_arr;
+            cached_root["total_records"] = page.total_records;
+            cached_root["credits_used"] = page.credits_used;
+            QString cached_json = QString::fromUtf8(QJsonDocument(cached_root).toJson(QJsonDocument::Compact));
 
-                // Back on the GUI thread: cache write, signal, hub.
-                QMetaObject::invokeMethod(
-                    QCoreApplication::instance(),
-                    [self, cache_key, imo_trimmed, fetch_seq, page = std::move(page),
-                     cached_json = std::move(cached_json)]() {
-                        if (!self)
-                            return;
-                        // A newer fetch of this vessel's history answered first (and was
-                        // cached): this older answer must not replace it.
-                        quint64& shown = self->history_fetch_shown_[imo_trimmed];
-                        if (fetch_seq < shown)
-                            return;
-                        shown = fetch_seq;
+            // Back on the GUI thread: cache write, signal, hub.
+            QMetaObject::invokeMethod(
+                QCoreApplication::instance(),
+                [self, cache_key, imo_trimmed, fetch_seq, page = std::move(page),
+                 cached_json = std::move(cached_json)]() {
+                    if (!self)
+                        return;
+                    // A newer fetch of this vessel's history answered first (and was
+                    // cached): this older answer must not replace it.
+                    quint64& shown = self->history_fetch_shown_[imo_trimmed];
+                    if (fetch_seq < shown)
+                        return;
+                    shown = fetch_seq;
+                    if constexpr (!no_auth::kNoAuth) {
                         fincept::CacheManager::instance().put(cache_key, QVariant(cached_json), kHistoryTtlSec,
                                                               "maritime");
+                    }
 
-                        LOG_DEBUG("Maritime", QString("History [%1]: %2 records (total %3, %4 credits left)")
-                                                 .arg(page.imo)
-                                                 .arg(page.history.size())
-                                                 .arg(page.total_records)
-                                                 .arg(page.remaining_credits, 0, 'f', 2));
+                    LOG_DEBUG("Maritime", QString("History [%1]: %2 records (total %3, %4 credits left)")
+                                             .arg(page.imo)
+                                             .arg(page.history.size())
+                                             .arg(page.total_records)
+                                             .arg(page.remaining_credits, 0, 'f', 2));
 
-                        emit self->vessel_history_loaded(page);
-                        if (self->hub_registered_)
-                            publish_to_hub(QStringLiteral("maritime:history:") + imo_trimmed, QVariant::fromValue(page));
-                    },
-                    Qt::QueuedConnection);
-            });
-        },
-        this);
+                    emit self->vessel_history_loaded(page);
+                    if (self->hub_registered_)
+                        publish_to_hub(QStringLiteral("maritime:history:") + imo_trimmed, QVariant::fromValue(page));
+                },
+                Qt::QueuedConnection);
+        });
+    };
+    if constexpr (no_auth::kNoAuth)
+        no_auth::geo::answer(QStringLiteral("maritime.history"), imo_trimmed, this, std::move(reply));
+    else
+        HttpClient::instance().post_large(marine_base() + "/vessel/history", body, /*timeout_ms=*/0,
+                                          std::move(reply), this);
 }
 
 // ── Health check ─────────────────────────────────────────────────────────────
 void MaritimeService::check_health() {
+    if constexpr (no_auth::kNoAuth) {
+        QTimer::singleShot(0, this, [this] {
+            const QJsonObject payload{
+                {QStringLiteral("success"), true},
+                {QStringLiteral("data"), QJsonObject{{QStringLiteral("mode"), QStringLiteral("no_auth")}}},
+            };
+            emit health_loaded(payload);
+            if (hub_registered_)
+                publish_to_hub(QStringLiteral("maritime:health"), QVariant(payload));
+        });
+        return;
+    }
     QPointer<MaritimeService> self = this;
     HttpClient::instance().get(marine_base() + "/health", [self](Result<QJsonDocument> result) {
         if (!self)
@@ -699,7 +824,7 @@ void MaritimeService::refresh(const QStringList& topics) {
     // multi-vessel topics depend on user-supplied bbox / IMO list, so the
     // hub doesn't drive their cadence — those calls are user-invoked.
     auto& hub = fincept::datahub::DataHub::instance();
-    const bool signed_out = auth::AuthManager::instance().session().api_key.isEmpty();
+    const bool signed_out = !no_auth::kNoAuth && auth::AuthManager::instance().session().api_key.isEmpty();
     for (const auto& topic : topics) {
         const QStringList parts = topic.split(QLatin1Char(':'));
         const bool billed = parts.size() >= 3 && (parts[1] == QStringLiteral("vessel") || parts[1] == QStringLiteral("history"));

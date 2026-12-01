@@ -134,6 +134,7 @@ struct EventsPage {
     /// trigger it), so a consumer compares this against its own request to tell
     /// its response from someone else's.
     QString request_key;
+    QJsonObject meta;
 };
 
 /// Canonical key for a fetch_events() request (see EventsPage::request_key).

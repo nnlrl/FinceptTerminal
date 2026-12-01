@@ -1,0 +1,89 @@
+{
+  "success": true,
+  "data": {
+    "vessels": [
+      {
+        "id": 1,
+        "imo": "9811000",
+        "name": "Sample North Sea",
+        "last_pos_latitude": 51.92,
+        "last_pos_longitude": "4.18",
+        "last_pos_speed": "11",
+        "last_pos_angle": "69",
+        "route_from_port_name": "Rotterdam",
+        "route_to_port_name": "Felixstowe",
+        "route_from_date": "@D-3T00:00:00Z",
+        "route_to_date": "@D+3T00:00:00Z",
+        "route_progress": "34",
+        "current_draught": "10.2",
+        "last_pos_updated_at": "@D+0T00:00:00Z"
+      },
+      {
+        "id": 2,
+        "imo": "9839430",
+        "name": "Sample Indian Ocean",
+        "last_pos_latitude": 1.27,
+        "last_pos_longitude": "103.75",
+        "last_pos_speed": "12",
+        "last_pos_angle": "108",
+        "route_from_port_name": "Singapore",
+        "route_to_port_name": "Colombo",
+        "route_from_date": "@D-3T00:00:00Z",
+        "route_to_date": "@D+3T00:00:00Z",
+        "route_progress": "46",
+        "current_draught": "10.2",
+        "last_pos_updated_at": "@D+0T00:00:00Z"
+      },
+      {
+        "id": 3,
+        "imo": "9776418",
+        "name": "Sample Pacific",
+        "last_pos_latitude": 33.72,
+        "last_pos_longitude": "-118.29",
+        "last_pos_speed": "13",
+        "last_pos_angle": "147",
+        "route_from_port_name": "Long Beach",
+        "route_to_port_name": "Yokohama",
+        "route_from_date": "@D-3T00:00:00Z",
+        "route_to_date": "@D+3T00:00:00Z",
+        "route_progress": "58",
+        "current_draught": "10.2",
+        "last_pos_updated_at": "@D+0T00:00:00Z"
+      },
+      {
+        "id": 4,
+        "imo": "9728691",
+        "name": "Sample Atlantic",
+        "last_pos_latitude": 40.4,
+        "last_pos_longitude": "-73.88",
+        "last_pos_speed": "14",
+        "last_pos_angle": "186",
+        "route_from_port_name": "New York",
+        "route_to_port_name": "Halifax",
+        "route_from_date": "@D-3T00:00:00Z",
+        "route_to_date": "@D+3T00:00:00Z",
+        "route_progress": "70",
+        "current_draught": "10.2",
+        "last_pos_updated_at": "@D+0T00:00:00Z"
+      },
+      {
+        "id": 5,
+        "imo": "9302923",
+        "name": "Sample Mediterranean",
+        "last_pos_latitude": 35.9,
+        "last_pos_longitude": "14.55",
+        "last_pos_speed": "15",
+        "last_pos_angle": "225",
+        "route_from_port_name": "Valletta",
+        "route_to_port_name": "Piraeus",
+        "route_from_date": "@D-3T00:00:00Z",
+        "route_to_date": "@D+3T00:00:00Z",
+        "route_progress": "82",
+        "current_draught": "10.2",
+        "last_pos_updated_at": "@D+0T00:00:00Z"
+      }
+    ],
+    "vessel_count": 5,
+    "returned_count": 5
+  }
+}

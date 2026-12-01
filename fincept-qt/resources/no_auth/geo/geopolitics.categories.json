@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "data": {
+    "unique_categories": [
+      {
+        "event_category": "diplomacy",
+        "event_count": 1
+      },
+      {
+        "event_category": "maritime",
+        "event_count": 1
+      },
+      {
+        "event_category": "strategic",
+        "event_count": 1
+      }
+    ]
+  }
+}

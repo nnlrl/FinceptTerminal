@@ -17,6 +17,7 @@
 #include "ui/charts/RangeBar.h"
 #include "ui/charts/TimeSeriesChart.h"
 #include "ui/tables/NumericTableWidgetItem.h"
+#include "no_auth/Config.h"
 #include "ui/widgets/AutoLoadPane.h"
 #include "ui/widgets/Card.h"
 #include "ui/widgets/EmptyState.h"
@@ -502,7 +503,7 @@ QWidget* MaritimeScreen::build_center_panel() {
     vessels_pane_->set_content(vessels_table_);
     vessels_pane_->skeleton()->set_shape(ui::LoadingSkeleton::Shape::Table);
     vessels_pane_->skeleton()->set_row_count(8);
-    vessels_pane_->set_cost_credits(8, QStringLiteral("maritime")); // list price; a known balance below the plan's price → "Not enough credits" + VIEW PLANS
+    vessels_pane_->set_cost_credits(no_auth::kNoAuth ? 0 : 8, QStringLiteral("maritime")); // list price; a known balance below the plan's price → "Not enough credits" + VIEW PLANS
     vessels_pane_->set_max_age(60 * 60); // older positions → "may be out of date · REFRESH"
     vessels_pane_->set_persist_limit(0); // the service keeps the copy (remembered_vessels)
     vessels_pane_->set_remembered_source(
@@ -606,7 +607,7 @@ QWidget* MaritimeScreen::build_right_panel() {
         const QString key = QStringLiteral("history/") + imo;
         views_.insert(key, v);
         configure_vessels_preview(v);
-        vessels_pane_->set_cost_credits(5, QStringLiteral("maritime"));
+        vessels_pane_->set_cost_credits(no_auth::kNoAuth ? 0 : 5, QStringLiteral("maritime"));
         vessels_pane_->set_view(key);
         vessels_pane_->run();
     });
