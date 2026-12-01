@@ -5,6 +5,7 @@
 
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
+#include "no_auth/Config.h"
 #include "services/harness/HarnessEligibility.h"
 #include "services/harness/HarnessRegistry.h"
 #include "services/harness/IHarnessAdapter.h"
@@ -119,7 +120,11 @@ void ModelBadge::set_compact(bool compact) {
 
 void ModelBadge::refresh() {
     const mb_ai::RouteResult r = mb_ai::ModelRouter::instance().route(feature_, context_id_);
-    const mb_ai::ModelChoice c = r.chain.isEmpty() ? mb_ai::ModelChoice{} : r.chain.constFirst();
+    mb_ai::ModelChoice c = r.chain.isEmpty() ? mb_ai::ModelChoice{} : r.chain.constFirst();
+    if (no_auth::kNoAuth && r.chain.isEmpty()) {
+        c.kind = mb_ai::ModelChoice::Kind::None;
+        c.label = tr("No AI model configured");
+    }
     const QString label = c.label.isEmpty() ? tr("Fincept LLM") : c.label;
     const QString shown = compact_ ? mb_compact_label(c) : label;
 
@@ -134,8 +139,11 @@ void ModelBadge::refresh() {
     const Tone tone = c.is_harness() ? Tone::Harness : (skipped.isEmpty() ? Tone::Neutral : Tone::Warning);
     const mb_ai::FeatureSpec* spec = mb_ai::feature_spec(feature_);
     QStringList tip;
-    tip << tr("%1 is answered by %2 — %3.")
-               .arg(spec ? QString::fromUtf8(spec->label) : feature_, label, mb_reason_text(c.reason));
+    if (c.kind == mb_ai::ModelChoice::Kind::None)
+        tip << label;
+    else
+        tip << tr("%1 is answered by %2 — %3.")
+                   .arg(spec ? QString::fromUtf8(spec->label) : feature_, label, mb_reason_text(c.reason));
     const QString billing = mb_ai::ModelRouter::billing_note(c);
     if (!billing.isEmpty())
         tip << billing;
@@ -269,7 +277,9 @@ void ModelBadge::open_picker() {
     if (!context_id_.isEmpty())
         auto_state.assignments.remove(mb_ai::ModelRouter::assignment_key(feature_, {}));
     const mb_ai::RouteResult auto_route = mb_ai::ModelRouter::resolve_with(auto_state, feature_, context_id_);
-    const QString auto_label = auto_route.chain.isEmpty() ? tr("Fincept LLM") : auto_route.chain.constFirst().label;
+    const QString auto_label = auto_route.chain.isEmpty()
+                                   ? (no_auth::kNoAuth ? tr("No AI model configured") : tr("Fincept LLM"))
+                                   : auto_route.chain.constFirst().label;
 
     auto* menu = new QMenu(this);
     menu->setAttribute(Qt::WA_DeleteOnClose);
@@ -290,8 +300,11 @@ void ModelBadge::open_picker() {
     QAction* auto_action = menu->addAction(literal_ampersands(tr("Auto — %1").arg(auto_label)));
     auto_action->setCheckable(true);
     auto_action->setChecked(current_pid.isEmpty());
-    auto_action->setToolTip(tr("The terminal's rule: your choice → your connected harness → your API provider → "
-                               "Fincept LLM."));
+    if constexpr (no_auth::kNoAuth)
+        auto_action->setToolTip(tr("The terminal's rule: your choice → your selected harness → your API provider."));
+    else
+        auto_action->setToolTip(tr("The terminal's rule: your choice → your connected harness → your API provider → "
+                                   "Fincept LLM."));
     connect(auto_action, &QAction::triggered, this, [self, feature, context]() {
         mb_ai::ModelRouter::instance().clear_choice(feature, context);
         if (self)
@@ -443,7 +456,7 @@ void ModelBadge::open_picker() {
         c.label = row.model.isEmpty() ? provider_name : provider_name + QStringLiteral(" · ") + row.model;
         connect(a, &QAction::triggered, this, [pick, c]() { pick(c); });
     }
-    {
+    if constexpr (!no_auth::kNoAuth) {
         QAction* a = menu->addAction(tr("Fincept LLM (uses credits)"));
         a->setCheckable(true);
         a->setChecked(current_key.startsWith(QLatin1String("fincept|")));

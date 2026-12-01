@@ -2,6 +2,8 @@
 
 #include "storage/repositories/LlmProfileRepository.h"
 
+#include "no_auth/Config.h"
+
 #include "core/logging/Logger.h"
 #include "storage/repositories/LlmConfigRepository.h"
 #include "storage/secure/SecureStorage.h"
@@ -33,13 +35,15 @@ LlmProfile LlmProfileRepository::map_profile(QSqlQuery& q) {
     p.id = q.value(0).toString();
     p.name = q.value(1).toString();
     p.provider = q.value(2).toString();
+    p.is_default = q.value(9).toBool();
+    if (no_auth::kNoAuth && p.provider.compare(QLatin1String("fincept"), Qt::CaseInsensitive) == 0)
+        return p; // Keep only the metadata needed to explain a skipped route.
     p.model_id = q.value(3).toString();
     p.api_key = q.value(4).toString();
     p.base_url = q.value(5).toString();
     p.temperature = q.value(6).toDouble();
     p.max_tokens = q.value(7).toInt();
     p.system_prompt = q.value(8).toString();
-    p.is_default = q.value(9).toBool();
     p.created_at = q.value(10).toString();
     p.updated_at = q.value(11).toString();
     p.reasoning_effort = q.value(12).toString(); // v061
@@ -67,12 +71,21 @@ static const char* kSelectCols = "SELECT id, name, provider, model_id, api_key, 
 Result<QVector<LlmProfile>> LlmProfileRepository::list_profiles() const {
     // Harness profiles serve terminal AI only (ModelRouter); the agent runtime,
     // node editors and AI Quant Lab, which list profiles here, cannot use them.
-    return query_list(QString(kSelectCols) + "WHERE lower(provider) NOT LIKE 'harness:%' ORDER BY name", {},
-                      map_profile);
+    QString sql = QString(kSelectCols) + QStringLiteral("WHERE lower(provider) NOT LIKE 'harness:%'");
+    if constexpr (no_auth::kNoAuth)
+        sql += QStringLiteral(" AND lower(provider) <> 'fincept'");
+    return query_list(sql + QStringLiteral(" ORDER BY name"), {}, map_profile);
 }
 
 Result<QVector<LlmProfile>> LlmProfileRepository::list_all_profiles() const {
-    return query_list(QString(kSelectCols) + "ORDER BY name", {}, map_profile);
+    QString sql = QString(kSelectCols);
+    if constexpr (no_auth::kNoAuth)
+        sql += QStringLiteral("WHERE lower(provider) <> 'fincept' ");
+    return query_list(sql + QStringLiteral("ORDER BY name"), {}, map_profile);
+}
+
+Result<QVector<LlmProfile>> LlmProfileRepository::list_routing_profiles() const {
+    return query_list(QString(kSelectCols) + QStringLiteral("ORDER BY name"), {}, map_profile);
 }
 
 Result<QVector<LlmProfileAssignment>> LlmProfileRepository::list_assignments() const {
@@ -92,7 +105,10 @@ Result<QVector<LlmProfileAssignment>> LlmProfileRepository::list_assignments() c
 }
 
 Result<LlmProfile> LlmProfileRepository::get_profile(const QString& id) const {
-    return query_one(QString(kSelectCols) + "WHERE id = ?", {id}, map_profile);
+    QString sql = QString(kSelectCols) + QStringLiteral("WHERE id = ?");
+    if constexpr (no_auth::kNoAuth)
+        sql += QStringLiteral(" AND lower(provider) <> 'fincept'");
+    return query_one(sql, {id}, map_profile);
 }
 
 Result<void> LlmProfileRepository::save_profile(const LlmProfile& p) {
@@ -301,8 +317,10 @@ ResolvedLlmProfile LlmProfileRepository::resolve_for_context(const QString& cont
 
     // ── Level 3: global default profile ──────────────────────────────────────
     {
-        auto r = db().execute(QString(kSelectCols) +
-                              "WHERE is_default = 1 AND lower(provider) NOT LIKE 'harness:%' LIMIT 1");
+        QString sql = QString(kSelectCols) + QStringLiteral("WHERE is_default = 1 AND lower(provider) NOT LIKE 'harness:%'");
+        if constexpr (no_auth::kNoAuth)
+            sql += QStringLiteral(" AND lower(provider) <> 'fincept'");
+        auto r = db().execute(sql + QStringLiteral(" LIMIT 1"));
         if (r.is_ok()) {
             auto& q = r.value();
             if (q.next()) {

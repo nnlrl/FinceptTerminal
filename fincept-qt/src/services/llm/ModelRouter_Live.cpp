@@ -5,6 +5,7 @@
 
 #include "core/config/AppConfig.h"
 #include "core/logging/Logger.h"
+#include "no_auth/Config.h"
 #include "services/harness/HarnessEligibility.h"
 #include "services/harness/HarnessRegistry.h"
 #include "services/harness/IHarnessAdapter.h"
@@ -47,7 +48,7 @@ void mrl_gather_db(RouterState& s) {
     s.harness_default_allowed.clear();
     s.provider_names.clear();
 
-    if (auto r = LlmProfileRepository::instance().list_all_profiles(); r.is_ok()) {
+    if (auto r = LlmProfileRepository::instance().list_routing_profiles(); r.is_ok()) {
         for (const LlmProfile& p : r.value()) {
             RouterProfile rp;
             rp.id = p.id;
@@ -300,9 +301,15 @@ std::optional<RouterHarness> ModelRouter::current_harness(const QString& harness
     }
     RouterState s;
     mrl_gather_harnesses(s, refused);
-    for (const RouterHarness& h : std::as_const(s.harnesses)) {
-        if (h.id == harness_id)
-            return h;
+    for (RouterHarness& h : s.harnesses) {
+        if (h.id != harness_id)
+            continue;
+        if constexpr (no_auth::kNoAuth) {
+            if (h.id != s.default_harness)
+                return std::nullopt;
+            h.eligibility.usable = h.eligibility.usable_by_default;
+        }
+        return h;
     }
     return std::nullopt;
 }
@@ -317,7 +324,12 @@ QVector<ModelChoice> ModelRouter::resolve_chain(const QString& feature, const QS
 
 ModelChoice ModelRouter::resolve(const QString& feature, const QString& context_id) const {
     const QVector<ModelChoice> chain = resolve_chain(feature, context_id);
-    return chain.isEmpty() ? ModelChoice{} : chain.constFirst();
+    if (!chain.isEmpty())
+        return chain.constFirst();
+    ModelChoice empty;
+    if constexpr (no_auth::kNoAuth)
+        empty.kind = ModelChoice::Kind::None;
+    return empty;
 }
 
 UnavailableBehaviour ModelRouter::unavailable_behaviour() const {
@@ -362,6 +374,11 @@ void ModelRouter::set_harness_default_allowed(const QString& feature, bool allow
 
 bool ModelRouter::set_choice(const QString& feature, const QString& context_id, const ModelChoice& choice,
                              QString* error) {
+    if (no_auth::kNoAuth && choice.is_fincept()) {
+        if (error)
+            *error = QStringLiteral("Fincept LLM is disabled in this build");
+        return false;
+    }
     QString pid = choice.profile_id;
     if (pid.isEmpty() || choice.kind != ModelChoice::Kind::Api)
         pid = mrl_profile_for(choice, error);

@@ -4,6 +4,8 @@
 
 #include "services/llm/ModelRouter.h"
 
+#include "no_auth/Config.h"
+
 #include <QStringList>
 
 namespace fincept::ai_chat {
@@ -136,6 +138,8 @@ QString ModelChoice::provider_id() const {
             return QString::fromLatin1(kMrHarnessPrefix) + harness_id;
         case Kind::Fincept:
             return QStringLiteral("fincept");
+        case Kind::None:
+            return {};
         case Kind::Api:
             break;
     }
@@ -181,6 +185,7 @@ QString ModelRouter::billing_note(const ModelChoice& c) {
         case ModelChoice::Kind::Api:
             return QStringLiteral("0 credits · billed to your %1 API key").arg(c.vendor);
         case ModelChoice::Kind::Fincept:
+        case ModelChoice::Kind::None:
             break;
     }
     return {};
@@ -222,14 +227,20 @@ RouteResult ModelRouter::resolve_with(const RouterState& state, const QString& f
                      hid);
             } else if (spec.harness_fit == HarnessFit::No) {
                 skip(h->display_name, QStringLiteral("%1 cannot use a harness yet").arg(feature_label), hid);
-            } else if (!h->eligibility.usable) {
+            } else if (no_auth::kNoAuth && hid != state.default_harness) {
+                skip(h->display_name, QStringLiteral("this harness is not selected for terminal AI"), hid);
+            } else if (!h->eligibility.usable || (no_auth::kNoAuth && !h->eligibility.usable_by_default)) {
                 skip(h->display_name, h->eligibility.label + QStringLiteral(" — ") + h->eligibility.reason, hid);
             } else {
                 add(mr_harness(*h, p.model.isEmpty() ? h->default_model : p.model,
                                p.effort.isEmpty() ? h->default_effort : p.effort, QStringLiteral("explicit"), p.id));
             }
         } else if (provider == QLatin1String("fincept")) {
-            add(mr_fincept(p.model, QStringLiteral("explicit"), p.id));
+            if constexpr (no_auth::kNoAuth)
+                skip(QStringLiteral("Profile “%1”").arg(p.name),
+                     QStringLiteral("Fincept LLM is disabled in this build"));
+            else
+                add(mr_fincept(p.model, QStringLiteral("explicit"), p.id));
         } else if (p.key_required && !p.has_key) {
             skip(QStringLiteral("Profile “%1”").arg(p.name), QStringLiteral("it has no API key"));
         } else {
@@ -243,9 +254,11 @@ RouteResult ModelRouter::resolve_with(const RouterState& state, const QString& f
         QVector<const RouterHarness*> order;
         if (const RouterHarness* d = mr_find_harness(state, state.default_harness))
             order << d;
-        for (const RouterHarness& h : state.harnesses) {
-            if (h.id != state.default_harness)
-                order << &h;
+        if constexpr (!no_auth::kNoAuth) {
+            for (const RouterHarness& h : state.harnesses) {
+                if (h.id != state.default_harness)
+                    order << &h;
+            }
         }
         const bool allowed = default_allowed_for(state, feature);
         for (const RouterHarness* h : order) {
@@ -278,9 +291,13 @@ RouteResult ModelRouter::resolve_with(const RouterState& state, const QString& f
         const RouterProfile& p = it.value();
         if (!p.is_default || p.provider.toLower().startsWith(QLatin1String(kMrHarnessPrefix)))
             continue;
-        if (p.provider.compare(QLatin1String("fincept"), Qt::CaseInsensitive) == 0)
-            add(mr_fincept(p.model, QStringLiteral("profile"), p.id));
-        else if (!p.key_required || p.has_key)
+        if (p.provider.compare(QLatin1String("fincept"), Qt::CaseInsensitive) == 0) {
+            if constexpr (no_auth::kNoAuth)
+                skip(QStringLiteral("Default profile “%1”").arg(p.name),
+                     QStringLiteral("Fincept LLM is disabled in this build"));
+            else
+                add(mr_fincept(p.model, QStringLiteral("profile"), p.id));
+        } else if (!p.key_required || p.has_key)
             add(mr_api(state, p.provider, p.model, QStringLiteral("profile"), p.id));
         else
             skip(QStringLiteral("Default profile “%1”").arg(p.name), QStringLiteral("it has no API key"));
@@ -292,7 +309,8 @@ RouteResult ModelRouter::resolve_with(const RouterState& state, const QString& f
         add(mr_api(state, row.provider, row.model, QStringLiteral("active_provider"), {}));
 
     // ── 4. Fincept LLM ──
-    add(mr_fincept(QString(), QStringLiteral("fincept_fallback")));
+    if constexpr (!no_auth::kNoAuth)
+        add(mr_fincept(QString(), QStringLiteral("fincept_fallback")));
     return out;
 }
 

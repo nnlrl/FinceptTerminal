@@ -9,6 +9,7 @@
 #include "auth/AuthManager.h"
 #include "core/logging/Logger.h"
 #include "screens/settings/LlmConfigSection.h"
+#include "no_auth/Config.h"
 #include "services/llm/LlmService.h"
 #include "services/llm/ModelCatalog.h"
 #include "storage/repositories/LlmConfigRepository.h"
@@ -509,11 +510,14 @@ void LlmConfigSection::load_providers() {
     provider_list_->blockSignals(false);
 
     // Max Tokens applies to the provider LlmService actually uses: the active
-    // row, else the first row, else the built-in Fincept default.
+    // row, else the first row. Only the authenticated build has a Fincept default.
     QString effective_provider = active_provider;
-    if (effective_provider.isEmpty())
-        effective_provider = (result.is_ok() && !result.value().isEmpty()) ? result.value().first().provider
-                                                                          : QStringLiteral("fincept");
+    if (effective_provider.isEmpty()) {
+        if (result.is_ok() && !result.value().isEmpty())
+            effective_provider = result.value().first().provider;
+        else if constexpr (!no_auth::kNoAuth)
+            effective_provider = QStringLiteral("fincept");
+    }
     const bool fincept_active = effective_provider.compare(QLatin1String("fincept"), Qt::CaseInsensitive) == 0;
     const int tokens_max = fincept_active ? ai_chat::ModelCatalog::kFinceptMaxOutputTokens : kLlmProvidersTokensMax;
     tokens_spin_->setMaximum(tokens_max);

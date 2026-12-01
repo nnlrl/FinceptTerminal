@@ -315,7 +315,7 @@ class LlmService : public QObject {
     /// The config one entry of a feature's route runs with (any thread; may read
     /// the profile's key). Globals (temperature, system prompt, …) come from the
     /// current config; provider / model / key / endpoint from the choice.
-    ConfigSnapshot snapshot_for(const ModelChoice& choice, const QString& feature);
+    ConfigSnapshot snapshot_for(const ModelChoice& choice, const QString& feature) const;
     /// The route for `route.feature`, minus `route.skip_harness`.
     static QVector<ModelChoice> route_chain(const ChatRoute& route);
     /// Fill the route fields of `resp` (who answered, the notice, the billing note).
