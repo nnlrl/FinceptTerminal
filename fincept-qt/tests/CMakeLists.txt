@@ -1214,6 +1214,14 @@ fincept_add_test(tst_equity_financials_analytics
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityFinancialsAnalytics.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityStatementModel.cpp")
 
+# The fixture resource exercises the same lookup and date expansion as the app.
+fincept_add_test(tst_placeholder_data
+    tst_placeholder_data.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    "${PROJECT_SOURCE_DIR}/resources/no_auth/data/data.qrc")
+target_compile_definitions(tst_placeholder_data PRIVATE FINCEPT_NO_AUTH=1)
+set_target_properties(tst_placeholder_data PROPERTIES AUTORCC ON)
+
 # One target that builds every suite and nothing of the app:
 #   cmake --build <build> --target fincept_unit_tests && ctest --test-dir <build>
 # (CI uses this, so a new suite is picked up without touching the workflow.)
