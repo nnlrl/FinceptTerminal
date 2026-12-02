@@ -608,8 +608,7 @@ fincept_add_test(tst_no_auth_model_router
     "${PROJECT_SOURCE_DIR}/src/services/llm/ModelRouter.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp")
 target_compile_definitions(tst_no_auth_model_router PRIVATE FINCEPT_NO_AUTH=1)
-fincept_add_test(tst_harness_chat
-    tst_harness_chat.cpp
+set(_fincept_harness_chat_sources
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessChatRun.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessProcessPool.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessLaunch.cpp"
@@ -618,6 +617,31 @@ fincept_add_test(tst_harness_chat
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/llm/ModelRouter.cpp"
     ${_fincept_harness_core_sources})
+fincept_add_test(tst_harness_chat tst_harness_chat.cpp ${_fincept_harness_chat_sources})
+fincept_add_test(tst_no_auth_harness_subscription
+    tst_no_auth_harness_subscription.cpp
+    ${_fincept_harness_chat_sources})
+target_compile_definitions(tst_no_auth_harness_subscription PRIVATE FINCEPT_NO_AUTH=1)
+
+fincept_add_test(tst_no_auth_harness_picker
+    tst_no_auth_harness_picker.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/HarnessPicker.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessRegistry.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessDetect.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessHostDetect.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessLaunch.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/process/HostExec.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/process/ProcessTree.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/config/AppConfig.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/config/AppPaths.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/config/ProfileManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
+    ${_fincept_harness_core_sources})
+target_compile_definitions(tst_no_auth_harness_picker PRIVATE FINCEPT_NO_AUTH=1)
+target_link_libraries(tst_no_auth_harness_picker PRIVATE Qt6::Widgets)
+set_tests_properties(tst_no_auth_harness_picker PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 fincept_add_test(tst_mcp_run_tokens
     tst_mcp_run_tokens.cpp)
 # The external MCP server's protocol engine over a real loopback socket with a
