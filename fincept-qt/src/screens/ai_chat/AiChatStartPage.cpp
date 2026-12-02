@@ -7,6 +7,8 @@
 
 #include "screens/ai_chat/AiChatStartPage.h"
 
+#include "no_auth/Config.h"
+#include "no_auth/HarnessPicker.h"
 #include "screens/ai_chat/AiChatStyle.h"
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/EmptyState.h"
@@ -196,6 +198,10 @@ void AicStartPage::build() {
         else
             ui::open_llm_settings();
     });
+    if constexpr (no_auth::kNoAuth) {
+        connect(setup_, &ui::EmptyState::secondary_clicked, this,
+                [this]() { no_auth::HarnessPicker::open_dialog(this); });
+    }
     bl->addWidget(setup_);
 
     // ── Example cards (grouped columns, re-flowed by width)
@@ -256,6 +262,12 @@ void AicStartPage::refresh_setup() {
     ui::EmptyState::Spec spec = ui::EmptyState::needs_setup_spec(st);
     spec.message = tr("Choose a provider and a model in Settings > LLM Config. AI Chat sends what you type to that "
                       "model — nothing is sent until you press Send.");
+    if constexpr (no_auth::kNoAuth) {
+        spec.message = tr("Choose a local agent or configure a provider and model in Settings > LLM Config. "
+                          "AI Chat sends your message when you press Send.");
+        spec.secondary = tr("Choose local agent");
+        spec.secondary_agent_risk = QStringLiteral("account");
+    }
     setup_->apply(spec);
     setup_->show();
 }

@@ -2,6 +2,8 @@
 
 #include "services/harness/HarnessEligibility.h"
 
+#include "no_auth/Config.h"
+
 #include <QDateTime>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -126,7 +128,7 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
         return e;
     }
 
-    // ── Authentication: API key or cloud provider only (owner decision 1) ──
+    // ── Authentication under the effective launch policy ──
     const AuthStatus& a = st.auth;
     QString basis;
     if (a.state == AuthState::SignedIn && a.method == QLatin1String("api_key"))
@@ -135,6 +137,8 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
         basis = QStringLiteral("cloud");
     else if (!in.key_vars_in_child.isEmpty())
         basis = QStringLiteral("env_key");
+    else if (no_auth::kNoAuth && a.state == AuthState::SignedIn && a.method == QLatin1String("subscription"))
+        basis = QStringLiteral("subscription");
 
     if (basis.isEmpty()) {
         e.label = he_tr("Workbench only");
@@ -144,12 +148,19 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
             e.reason = QStringLiteral("%1 is not signed in. Terminal AI needs it to authenticate with an API key: set "
                                       "%2 in your environment, or sign it in with an API key.")
                            .arg(name, he_vars(d.terminal_key_env_vars));
+            if constexpr (no_auth::kNoAuth)
+                e.reason = QStringLiteral("%1 is not signed in. Sign it in with a subscription or an API key.")
+                               .arg(name);
         } else if (!in.key_vars_in_system.isEmpty()) {
             e.state = TerminalState::KeyStripped;
             e.reason = QStringLiteral("An API key for %1 is set (%2), but your “subscription only” setting removes it "
                                       "from its runs. Terminal AI needs the key — change that setting in Settings › "
                                       "AI Agents. %1 stays available in the Agent Workbench.")
                            .arg(name, in.key_vars_in_system.join(QStringLiteral(", ")));
+            if constexpr (no_auth::kNoAuth)
+                e.reason = QStringLiteral("The launch policy removes the API key for %1. Sign in with a subscription "
+                                          "or change the launch policy in Settings › AI Agents.")
+                               .arg(name);
         } else {
             e.state = TerminalState::SubscriptionOnly;
             const QString how = a.method == QLatin1String("subscription")
@@ -161,6 +172,10 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
                                       "terminal AI needs an API key: set %2 in your environment (or sign %3 in with "
                                       "an API key). It stays available in the Agent Workbench.")
                            .arg(vendor, he_vars(d.terminal_key_env_vars), name);
+            if constexpr (no_auth::kNoAuth)
+                e.reason = QStringLiteral("%1 has no verified subscription or API-key sign-in. Check its sign-in "
+                                          "in Settings › AI Agents.")
+                               .arg(name);
         }
         return e;
     }
@@ -172,7 +187,8 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
     bool api_key_var = basis == QLatin1String("api_key");
     for (const QString& v : in.key_vars_in_child)
         api_key_var = api_key_var || v.endsWith(QLatin1String("_API_KEY"));
-    e.require_api_key_source = basis != QLatin1String("cloud") && api_key_var;
+    e.require_api_key_source = api_key_var && basis != QLatin1String("cloud") &&
+                               basis != QLatin1String("subscription");
 
     // ── Temporarily unavailable ──
     const qint64 until = qMax(st.cooldown_until_ms, in.refused_until_ms);
@@ -203,15 +219,21 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
     if (!in.enabled_for_terminal) {
         e.state = TerminalState::EligibleNotEnabled;
         e.label = he_tr("Ready · not default");
-        e.reason = QStringLiteral("Used where you choose it. Switch on “Use for terminal AI” to make it the default.");
+        if constexpr (no_auth::kNoAuth)
+            e.reason = QStringLiteral("Select this agent for terminal AI to start using it.");
+        else
+            e.reason = QStringLiteral("Used where you choose it. Switch on “Use for terminal AI” to make it the default.");
         return e;
     }
     e.state = TerminalState::Ready;
     e.usable_by_default = true;
     e.label = he_tr("Ready");
-    e.reason = basis == QLatin1String("cloud")
-                   ? QStringLiteral("%1 answers terminal AI with your cloud provider's key.").arg(name)
-                   : QStringLiteral("%1 answers terminal AI with your %2 API key.").arg(name, vendor);
+    if (basis == QLatin1String("subscription"))
+        e.reason = QStringLiteral("%1 answers terminal AI with your %2 subscription.").arg(name, vendor);
+    else if (basis == QLatin1String("cloud"))
+        e.reason = QStringLiteral("%1 answers terminal AI with your cloud provider's key.").arg(name);
+    else
+        e.reason = QStringLiteral("%1 answers terminal AI with your %2 API key.").arg(name, vendor);
     return e;
 }
 
