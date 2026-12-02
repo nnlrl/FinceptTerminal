@@ -266,8 +266,7 @@ void AicStartPage::refresh_setup() {
     spec.message = tr("Choose a provider and a model in Settings > LLM Config. AI Chat sends what you type to that "
                       "model — nothing is sent until you press Send.");
     if constexpr (no_auth::kNoAuth) {
-        spec.message = tr("Choose a local agent or configure a provider and model in Settings > LLM Config. "
-                          "AI Chat sends your message when you press Send.");
+        spec.message = tr("Choose a local agent or set up a provider.");
         spec.secondary = tr("Choose local agent");
         spec.secondary_agent_risk = QStringLiteral("account");
     }
