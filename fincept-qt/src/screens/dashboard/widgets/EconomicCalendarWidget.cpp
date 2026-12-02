@@ -393,10 +393,7 @@ void EconomicCalendarWidget::hideEvent(QHideEvent* e) {
 
 void EconomicCalendarWidget::hub_subscribe() {
     auto& hub = datahub::DataHub::instance();
-    placeholder::PlaceholderBadge* badge = nullptr;
-    if constexpr (no_auth::kNoAuth)
-        badge = findChild<placeholder::PlaceholderBadge*>();
-    const auto present_feed = [this, badge](const QVariant& value, bool cached) {
+    const auto present_feed = [this](const QVariant& value, bool cached) {
         const QJsonObject feed = no_auth::kNoAuth ? value.toJsonObject() : QJsonObject{};
         const QJsonArray events = no_auth::kNoAuth ? feed.value(QStringLiteral("events")).toArray()
                                                    : value.toJsonArray();
@@ -406,7 +403,7 @@ void EconomicCalendarWidget::hub_subscribe() {
         if constexpr (no_auth::kNoAuth) {
             const auto meta = feed.value(QStringLiteral("meta")).toObject();
             const QString source = meta.value(QStringLiteral("source")).toString();
-            badge->set_source(events.isEmpty() ? QString() : source);
+            findChild<placeholder::PlaceholderBadge*>()->set_source(events.isEmpty() ? QString() : source);
             if (events.isEmpty())
                 last_events_ = QJsonArray{};
         }
@@ -421,10 +418,10 @@ void EconomicCalendarWidget::hub_subscribe() {
     // Per-topic error subscription — fires only when *our* topic errors,
     // unlike the global topic_error signal which fans every error to every
     // listener. Keeps the widget out of the global error broadcast path.
-    hub.subscribe_errors(this, QString::fromLatin1(kEconCalTopic), [this, badge](const QString& error) {
+    hub.subscribe_errors(this, QString::fromLatin1(kEconCalTopic), [this](const QString& error) {
         set_loading(false);
         if constexpr (no_auth::kNoAuth) {
-            badge->set_source(QString());
+            findChild<placeholder::PlaceholderBadge*>()->set_source(QString());
             last_events_ = QJsonArray{};
         }
         // The producer's text says why and what fixes it (sign in, out of
