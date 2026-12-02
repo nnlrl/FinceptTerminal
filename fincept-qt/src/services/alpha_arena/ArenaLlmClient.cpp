@@ -1,8 +1,10 @@
 #include "services/alpha_arena/ArenaLlmClient.h"
 
 #include "auth/AuthManager.h"
-#include "services/alpha_arena/HarnessArenaClient.h"
 #include "core/config/AppConfig.h"
+#include "no_auth/Config.h"
+#include "no_auth/NetPolicy.h"
+#include "services/alpha_arena/HarnessArenaClient.h"
 #include "services/llm/LlmErrors.h"
 #include "services/llm/ModelCatalog.h"
 #include "services/llm/ProviderCatalog.h"
@@ -140,6 +142,17 @@ void ArenaLlmClient::complete(const ArenaLlmRequest& req, std::function<void(Are
     }
 
     QNetworkRequest nr{QUrl(url)};
+    QUrl api_base;
+    if constexpr (no_auth::kNoAuth) {
+        api_base = QUrl(AppConfig::instance().api_base_url());
+        if (!no_auth::net::allows("POST", nr.url(), api_base)) {
+            ArenaLlmResult result;
+            result.error = QString::fromLatin1(no_auth::net::kRejectMessage);
+            cb(result);
+            return;
+        }
+        nr.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::UserVerifiedRedirectPolicy);
+    }
     nr.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     if (p == "anthropic") {
         nr.setRawHeader("x-api-key", req.api_key.toUtf8());
@@ -159,6 +172,8 @@ void ArenaLlmClient::complete(const ArenaLlmRequest& req, std::function<void(Are
 
     const qint64 t0 = QDateTime::currentMSecsSinceEpoch();
     QNetworkReply* reply = nam_->post(nr, build_body(req));
+    if constexpr (no_auth::kNoAuth)
+        no_auth::net::guard_redirects(reply, api_base);
     auto* timeout = new QTimer(reply);
     timeout->setSingleShot(true);
     QObject::connect(timeout, &QTimer::timeout, reply, &QNetworkReply::abort);
@@ -169,6 +184,14 @@ void ArenaLlmClient::complete(const ArenaLlmRequest& req, std::function<void(Are
         reply->deleteLater();
         ArenaLlmResult r;
         r.latency_ms = QDateTime::currentMSecsSinceEpoch() - t0;
+        if constexpr (no_auth::kNoAuth) {
+            const auto rejection = no_auth::net::redirect_rejection(reply);
+            if (!rejection.isEmpty()) {
+                r.error = QString::fromLatin1(rejection);
+                cb(r);
+                return;
+            }
+        }
         const QByteArray body = reply->readAll();
         if (reply->error() == QNetworkReply::OperationCanceledError) {
             r.error = "timeout";

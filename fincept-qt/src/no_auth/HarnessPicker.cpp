@@ -1,8 +1,10 @@
 #include "no_auth/HarnessPicker.h"
 
+#include "core/agent/AgentRiskMarkers.h"
 #include "services/harness/HarnessEligibility.h"
 #include "services/harness/HarnessRegistry.h"
 #include "services/harness/IHarnessAdapter.h"
+#include "ui/widgets/HarnessConsent.h"
 
 #include <QComboBox>
 #include <QDateTime>
@@ -10,9 +12,8 @@
 #include <QDialogButtonBox>
 #include <QEvent>
 #include <QLabel>
-#include <QMessageBox>
+#include <QPointer>
 #include <QProcessEnvironment>
-#include <QPushButton>
 #include <QSignalBlocker>
 #include <QStandardItemModel>
 #include <QVBoxLayout>
@@ -24,18 +25,8 @@ namespace {
 harness::TerminalEligibility picker_eligibility(const harness::HarnessRegistry& registry,
                                                 const harness::HarnessDescriptor& descriptor,
                                                 const QStringList& environment_names) {
-    const QString& id = descriptor.id;
-    harness::TerminalEligibilityInput input;
-    input.descriptor = descriptor;
-    input.status = registry.status(id);
-    input.key_vars_in_system = harness::key_vars_reaching_child(descriptor, environment_names, false);
-    input.key_vars_in_child = harness::key_vars_reaching_child(
-        descriptor, environment_names,
-        registry.env_policy(id) == QLatin1String(harness::HarnessRegistry::kEnvPolicySubscriptionOnly));
-    input.enabled_for_terminal = registry.enabled_for_terminal(id);
-    input.consent = registry.terminal_consent(id);
-    input.now_ms = QDateTime::currentMSecsSinceEpoch();
-    return harness::terminal_eligibility(input);
+    return harness::terminal_eligibility(
+        registry.terminal_eligibility_input(descriptor, environment_names, QDateTime::currentMSecsSinceEpoch()));
 }
 
 } // namespace
@@ -44,7 +35,7 @@ HarnessPicker::HarnessPicker(QWidget* parent) : QWidget(parent), choice_(new QCo
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(choice_);
-    choice_->setProperty("fincept_agent_risk", "account");
+    choice_->setProperty(core::agent::kAgentRiskProperty, "account");
     choice_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
 
     auto& registry = harness::HarnessRegistry::instance();
@@ -117,42 +108,20 @@ void HarnessPicker::select(const QString& id) {
         refresh();
         return;
     }
-    if (registry.terminal_consent(id)) {
-        if (!registry.enabled_for_terminal(id))
-            registry.set_enabled_for_terminal(id, true);
-        registry.set_default_harness(id);
-        return;
-    }
-
     consent_pending_ = true;
     refresh();
-    const auto& descriptor = adapter->descriptor();
-    auto* dialog = new QMessageBox(QMessageBox::Question, tr("Use %1 for terminal AI?").arg(descriptor.display_name),
-                                   tr("%1 sends your chat and any data read through terminal tools to %2.")
-                                       .arg(descriptor.display_name, descriptor.vendor),
-                                   QMessageBox::Yes | QMessageBox::Cancel, this);
-    dialog->setTextFormat(Qt::PlainText);
-    dialog->setInformativeText(tr("This can include your conversation, open screens, watchlists, portfolio and order "
-                                  "details. The agent uses the sign-in and launch policy you configured, and its "
-                                  "provider may bill for API use. You can withdraw consent in Settings › LLM Config "
-                                  "› Terminal AI."));
-    dialog->button(QMessageBox::Yes)->setText(tr("Allow"));
-    dialog->setDefaultButton(QMessageBox::Cancel);
-    dialog->setEscapeButton(QMessageBox::Cancel);
-    dialog->setAttribute(Qt::WA_DeleteOnClose);
-    connect(dialog, &QMessageBox::finished, this, [this, id](int result) {
-        consent_pending_ = false;
+    ui::request_harness_terminal_consent(this, id, true, [self = QPointer<HarnessPicker>(this), id](bool agreed) {
+        if (!self)
+            return;
+        self->consent_pending_ = false;
         auto& registry = harness::HarnessRegistry::instance();
         const auto* adapter = registry.adapter(id);
-        if (result == QMessageBox::Yes && adapter &&
+        if (agreed && adapter &&
             picker_eligibility(registry, adapter->descriptor(), QProcessEnvironment::systemEnvironment().keys())
-                .eligible) {
-            registry.grant_terminal_consent(id);
+                .eligible)
             registry.set_default_harness(id);
-        }
-        refresh();
+        self->refresh();
     });
-    dialog->open();
 }
 
 } // namespace fincept::no_auth

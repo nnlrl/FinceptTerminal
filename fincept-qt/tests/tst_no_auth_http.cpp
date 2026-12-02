@@ -1,7 +1,11 @@
+#include "auth/AuthManager.h"
+#include "core/config/AppConfig.h"
 #include "core/telemetry/ClientInfo.h"
 #include "core/telemetry/UsageReporter.h"
 #include "network/http/HttpClient.h"
 #include "no_auth/Config.h"
+#include "services/llm/LlmService.h"
+#include "ui/theme/ThemeTokens.h"
 
 #include <QNetworkProxy>
 #include <QTcpServer>
@@ -17,6 +21,40 @@ void ClientInfo::apply_headers(QNetworkRequest& request) {
 
 void UsageReporter::note_http_error(const QUrl&, int, int, const QString&) {}
 } // namespace fincept::telemetry
+
+namespace fincept::ui {
+const ThemeTokens THEME_OBSIDIAN{};
+}
+
+// Isolate model discovery from unrelated account, chat and storage dependencies.
+namespace fincept {
+AppConfig::AppConfig() = default;
+AppConfig& AppConfig::instance() {
+    static AppConfig config;
+    return config;
+}
+QString AppConfig::api_base_url() const {
+    return QStringLiteral("http://configured.test");
+}
+} // namespace fincept
+namespace fincept::auth {
+AuthManager& AuthManager::instance() {
+    qFatal("Unexpected account lookup in model discovery");
+}
+QString AuthManager::fincept_api_key() const {
+    return {};
+}
+} // namespace fincept::auth
+namespace fincept::ai_chat {
+LlmService::LlmService() = default;
+LlmService& LlmService::instance() {
+    static LlmService service;
+    return service;
+}
+QString parse_server_error_message(const QByteArray&) {
+    return {};
+}
+} // namespace fincept::ai_chat
 
 namespace {
 
@@ -61,8 +99,9 @@ class HttpPolicyProxy {
                         socket->write("HTTP/1.1 " + QByteArray::number(redirect.first) + " Redirect\r\nLocation: " +
                                       redirect.second + "\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
                     } else {
-                        socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\n"
-                                      "Connection: close\r\n\r\n{}");
+                        socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " +
+                                      QByteArray::number(response_body.size()) + "\r\nConnection: close\r\n\r\n" +
+                                      response_body);
                     }
                     socket->disconnectFromHost();
                 });
@@ -75,6 +114,7 @@ class HttpPolicyProxy {
 
     QList<HttpPolicyRequest> seen;
     QHash<QByteArray, QPair<int, QByteArray>> redirects;
+    QByteArray response_body = "{}";
 
   private:
     QTcpServer server_;
@@ -98,6 +138,9 @@ class TestNoAuthHttp : public QObject {
     void redirects_recheck_the_outgoing_request_data();
     void redirects_recheck_the_outgoing_request();
     void checks_each_hop_of_a_relative_redirect();
+    void model_discovery_checks_initial_url_and_redirects_data();
+    void model_discovery_checks_initial_url_and_redirects();
+    void model_discovery_accepts_loopback_and_other_vendor();
 
   private:
     HttpPolicyProxy proxy_;
@@ -111,6 +154,7 @@ void TestNoAuthHttp::initTestCase() {
 void TestNoAuthHttp::cleanup() {
     proxy_.seen.clear();
     proxy_.redirects.clear();
+    proxy_.response_body = "{}";
     HttpClient::instance().set_base_url({});
 }
 
@@ -214,6 +258,54 @@ void TestNoAuthHttp::checks_each_hop_of_a_relative_redirect() {
     QCOMPARE(proxy_.seen.size(), kNoAuth ? 2 : 3);
     QCOMPARE(proxy_.seen.at(1).method, QByteArray("GET"));
     QCOMPARE(proxy_.seen.at(1).target, QByteArray("http://api.fincept.in/market/search?q=AAPL"));
+}
+
+void TestNoAuthHttp::model_discovery_checks_initial_url_and_redirects_data() {
+    QTest::addColumn<QString>("host");
+    QTest::newRow("canonical-host") << QStringLiteral("http://api.fincept.in");
+    QTest::newRow("configured-host") << QStringLiteral("http://configured.test");
+}
+
+void TestNoAuthHttp::model_discovery_checks_initial_url_and_redirects() {
+    QFETCH(QString, host);
+    using fincept::ai_chat::LlmService;
+    auto& service = LlmService::instance();
+    QSignalSpy replies(&service, &LlmService::models_fetched);
+    service.fetch_models(QStringLiteral("openai"), {}, host);
+    QTRY_COMPARE(replies.size(), 1);
+    QCOMPARE(proxy_.seen.size(), kNoAuth ? 0 : 1);
+    if (kNoAuth)
+        QCOMPARE(replies.front().at(2).toString(), QString::fromLatin1(kExpectedRejection));
+
+    proxy_.seen.clear();
+    const QByteArray start = "http://independent.test/v1/models";
+    const QByteArray allowed = "http://other.test/models";
+    proxy_.redirects.insert(start, {302, allowed});
+    proxy_.redirects.insert(allowed, {302, host.toLatin1() + "/v1/models"});
+    service.fetch_models(QStringLiteral("openai"), {}, QString::fromLatin1(start));
+    QTRY_COMPARE(replies.size(), 2);
+    QCOMPARE(proxy_.seen.size(), kNoAuth ? 2 : 3);
+    QCOMPARE(proxy_.seen.at(1).target, allowed);
+    if (kNoAuth)
+        QCOMPARE(replies.back().at(2).toString(), QString::fromLatin1(kExpectedRejection));
+}
+
+void TestNoAuthHttp::model_discovery_accepts_loopback_and_other_vendor() {
+    using fincept::ai_chat::LlmService;
+    auto& service = LlmService::instance();
+    QSignalSpy replies(&service, &LlmService::models_fetched);
+    proxy_.response_body = R"({"models":[{"name":"fixture:latest"}]})";
+    service.fetch_models(QStringLiteral("ollama"), {}, QStringLiteral("http://127.0.0.1:%1").arg(proxy_.port()));
+    QTRY_COMPARE(replies.size(), 1);
+    QCOMPARE(replies.front().at(1).toStringList(), QStringList{QStringLiteral("fixture:latest")});
+    QVERIFY(replies.front().at(2).toString().isEmpty());
+
+    proxy_.response_body = R"({"data":[{"id":"fixture-model"}]})";
+    proxy_.redirects.insert("http://independent.test/v1/models", {302, "http://other.test/models"});
+    service.fetch_models(QStringLiteral("openai"), {}, QStringLiteral("http://independent.test"));
+    QTRY_COMPARE(replies.size(), 2);
+    QCOMPARE(replies.back().at(1).toStringList(), QStringList{QStringLiteral("fixture-model")});
+    QVERIFY(replies.back().at(2).toString().isEmpty());
 }
 
 QTEST_GUILESS_MAIN(TestNoAuthHttp)

@@ -58,8 +58,8 @@ class GeopoliticsScreen : public QWidget, public IStatefulScreen, public fincept
     void on_next_page();
     void on_tab_changed(int index);
     void on_events_loaded(services::geo::EventsPage page);
-    void on_categories_loaded(QVector<services::geo::UniqueCategory> cats);
-    void on_countries_loaded(QVector<services::geo::UniqueCountry> countries);
+    void on_categories_loaded(QVector<services::geo::UniqueCategory> cats, QString source);
+    void on_countries_loaded(QVector<services::geo::UniqueCountry> countries, QString source);
     void on_cities_loaded(QStringList cities);
     void on_error(const QString& context, const QString& message);
     /// 5-minute timer tick: re-run the current filters but keep the user's map camera.
@@ -109,7 +109,7 @@ class GeopoliticsScreen : public QWidget, public IStatefulScreen, public fincept
     /// Countries / categories / cities of the page on screen feed the legend,
     /// the filters' autocomplete and the Relations tab (free) while the paid
     /// reference lists are not loaded.
-    void apply_page_reference(const QVector<services::geo::NewsEvent>& events);
+    void apply_page_reference(const QVector<services::geo::NewsEvent>& events, const QString& source);
     void fill_category_combo(const QVector<services::geo::UniqueCategory>& cats);
     /// Relations tab LOAD LIVE STATISTICS: the countries + categories lists (6 credits).
     void load_reference_stats();
@@ -118,6 +118,9 @@ class GeopoliticsScreen : public QWidget, public IStatefulScreen, public fincept
     bool have_cities_ = false;
     QVector<services::geo::UniqueCountry> page_countries_;
     QVector<services::geo::UniqueCategory> page_categories_;
+    QString page_source_;
+    QString countries_source_;
+    QString categories_source_;
     int page_event_count_ = 0;
 
     // Filter inputs

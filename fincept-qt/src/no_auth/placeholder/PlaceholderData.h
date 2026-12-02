@@ -18,7 +18,8 @@ using LiveFn = std::function<void(const QString& request_key, const QObject* con
 
 /// Call on the application thread. Replies are always queued, including
 /// synchronous live completions. A destroyed context suppresses delivery;
-/// nullptr means the callback has no context lifetime constraint.
+/// nullptr means the callback has no context lifetime constraint. The fixture
+/// is loaded and parsed off the application thread.
 /// Dataset IDs are unique across the data, macro and geo packs. A sample is
 /// stored at :/no_auth/<pack>/<dataset_id>.json and selected by dataset ID.
 /// Successful replies carry object-valued data and meta. meta.source is the

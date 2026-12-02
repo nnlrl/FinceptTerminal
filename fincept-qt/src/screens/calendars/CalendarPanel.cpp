@@ -3,6 +3,7 @@
 
 #include "core/events/EventBus.h"
 #include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderData.h"
 #include "screens/equity_research/EquityResearchFormat.h"
 #include "services/billing/PlanAccess.h"
 #include "services/fincept_data/FinceptDataParse.h"
@@ -955,6 +956,10 @@ void CalendarPanel::show_no_events() {
     const QString range = tr("%1 to %2").arg(q_start_.toString(Qt::ISODate), q_end_.toString(Qt::ISODate));
     QString message = q_symbol_.isEmpty() ? tr("Nothing is scheduled from %1.").arg(range)
                                           : tr("Nothing is scheduled for %1 from %2.").arg(q_symbol_, range);
+    const bool sample = no_auth::kNoAuth && placeholder::is_placeholder(last_ok_.meta.source);
+    if (sample)
+        message = q_symbol_.isEmpty() ? tr("The sample has no events from %1.").arg(range)
+                                      : tr("The sample has no events for %1 from %2.").arg(q_symbol_, range);
     QString action;
     const int wide = std::min(30, fd::calendar_max_days(kind_, false));
     if (symbol_edit_ && !q_symbol_.isEmpty())
@@ -963,7 +968,8 @@ void CalendarPanel::show_no_events() {
         action = tr("NEXT %1 DAYS").arg(wide);
     ui::EmptyState::Spec spec = ui::EmptyState::no_data_spec(tr("No events in this range"), message, action);
     spec.glyph = QStringLiteral("◷");
-    spec.primary_tooltip = action.isEmpty() ? QString() : tr("Loads again — each load is billed like a /market call");
+    spec.primary_tooltip =
+        action.isEmpty() || sample ? QString() : tr("Loads again — each load is billed like a /market call");
     if (!action.isEmpty() && !plan_includes_loads())
         spec.primary_agent_risk = QStringLiteral("spend"); // the action loads again (billed)
     no_events_->apply(spec);

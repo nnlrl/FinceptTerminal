@@ -7,25 +7,26 @@
 
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderBadge.h"
 #include "screens/maritime/MaritimeScreen.h"
 #include "screens/maritime/MaritimeScreen_internal.h"
 #include "services/maritime/GeocodingService.h"
 #include "services/maritime/MaritimeService.h"
 #include "services/maritime/PortsCatalog.h"
-#include "ui/theme/Theme.h"
-#include "ui/theme/ThemeManager.h"
 #include "ui/charts/RangeBar.h"
 #include "ui/charts/TimeSeriesChart.h"
 #include "ui/tables/NumericTableWidgetItem.h"
-#include "no_auth/Config.h"
+#include "ui/theme/Theme.h"
+#include "ui/theme/ThemeManager.h"
 #include "ui/widgets/AutoLoadPane.h"
 #include "ui/widgets/Card.h"
 #include "ui/widgets/EmptyState.h"
 #include "ui/widgets/EnterprisePromo.h"
-#include "ui/widgets/PlanHint.h"
 #include "ui/widgets/KpiStrip.h"
-#include "ui/widgets/LoadingSkeleton.h"
 #include "ui/widgets/LoadingOverlay.h"
+#include "ui/widgets/LoadingSkeleton.h"
+#include "ui/widgets/PlanHint.h"
 #include "ui/widgets/StatTile.h"
 #include "ui/widgets/WorldMapWidget.h"
 
@@ -621,6 +622,10 @@ QWidget* MaritimeScreen::build_right_panel() {
     auto* srvl = search_result_card_->content_layout();
     srvl->setSpacing(6);
 
+    if constexpr (no_auth::kNoAuth) {
+        vessel_source_badge_ = new placeholder::PlaceholderBadge(search_result_card_);
+        srvl->addWidget(vessel_source_badge_);
+    }
     sr_imo_ = new QLabel(search_result_card_);
     mt_set_role(sr_imo_, "detail");
     srvl->addWidget(sr_imo_);

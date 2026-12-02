@@ -170,13 +170,12 @@ struct HarnessDescriptor {
     /// authenticate with whenever the variable is set, even when a personal
     /// sign-in also exists (Claude Code -p: ANTHROPIC_API_KEY; codex exec:
     /// CODEX_API_KEY). One of these reaching the child is what makes the
-    /// harness usable for terminal AI without an API-key sign-in (owner
-    /// decision: terminal AI never runs on a consumer subscription). NAMES only.
+    /// harness usable for terminal AI without an API-key sign-in. NAMES only.
     QStringList terminal_key_env_vars;
-    /// Variables removed from the child of a terminal-AI call: credentials of a
-    /// personal subscription that must never serve terminal AI
-    /// (CLAUDE_CODE_OAUTH_TOKEN). NAMES only.
+    /// Credential variables an adapter may strip for terminal AI according to
+    /// the build policy. NAMES only.
     QStringList terminal_unset_env_vars;
+    QString subscription_env_var; ///< Optional, explicitly configured subscription sign-in. Name only.
     /// Vendor page that explains API-key authentication for this CLI (shown
     /// with "Workbench only — sign in with an API key …"). Empty = auth_docs_url.
     QString api_key_docs_url;

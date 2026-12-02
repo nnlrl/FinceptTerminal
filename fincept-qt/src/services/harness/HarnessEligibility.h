@@ -54,6 +54,7 @@ struct TerminalEligibilityInput {
     QStringList key_vars_in_system;
     bool enabled_for_terminal = false;
     bool consent = false;
+    bool subscription_env_present = false;
     qint64 now_ms = 0;
     /// The chat backend refused this harness until then (it reported a
     /// subscription session although a key was expected). 0 = none.

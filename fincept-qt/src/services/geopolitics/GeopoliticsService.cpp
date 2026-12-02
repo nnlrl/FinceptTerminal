@@ -317,7 +317,7 @@ bool GeopoliticsService::fetch_unique_countries(bool cache_only) {
             fincept::CacheManager::instance().put(
                 "geo:countries", QVariant(QString::fromUtf8(QJsonDocument(to_cache).toJson(QJsonDocument::Compact))),
                 kRefDataTtlSec, "geopolitics");
-        emit self->countries_loaded(countries);
+        emit self->countries_loaded(countries, root.value("meta").toObject().value("source").toString());
         if (self->hub_registered_)
             publish_to_hub(QStringLiteral("geopolitics:countries"), QVariant::fromValue(countries));
     };
@@ -380,7 +380,7 @@ bool GeopoliticsService::fetch_unique_categories(bool cache_only) {
             fincept::CacheManager::instance().put(
                 "geo:categories", QVariant(QString::fromUtf8(QJsonDocument(to_cache).toJson(QJsonDocument::Compact))),
                 kRefDataTtlSec, "geopolitics");
-        emit self->categories_loaded(cats);
+        emit self->categories_loaded(cats, root.value("meta").toObject().value("source").toString());
         if (self->hub_registered_)
             publish_to_hub(QStringLiteral("geopolitics:categories"), QVariant::fromValue(cats));
     };

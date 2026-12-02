@@ -1,20 +1,21 @@
 // Multi-provider LLM API client. Sync paths block on QEventLoop and must run on a worker thread.
 
-#include "services/llm/LlmToolActivity.h"
 #include "services/llm/LlmService.h"
 
 #include "auth/AuthManager.h"
 #include "core/config/AppConfig.h"
 #include "core/logging/Logger.h"
-#include "no_auth/Config.h"
 #include "datahub/DataHub.h"
 #include "datahub/TopicPolicy.h"
 #include "mcp/GeminiSchema.h"
 #include "mcp/McpProvider.h"
 #include "mcp/McpService.h"
+#include "no_auth/Config.h"
+#include "no_auth/NetPolicy.h"
 #include "services/llm/LlmContentExtractors.h"
 #include "services/llm/LlmErrors.h"
 #include "services/llm/LlmRequestPolicy.h"
+#include "services/llm/LlmToolActivity.h"
 #include "services/llm/ModelCatalog.h"
 #include "services/llm/ModelRouter.h"
 #include "services/llm/ProviderCatalog.h"
@@ -1265,8 +1266,17 @@ LlmResponse LlmService::do_streaming_request(const QString& user_message,
     // this function returns — a stack QNAM here used to leak socket-notifier
     // teardown work onto the main runloop and crash hours later inside
     // qt_mac_socket_callback. See eventloop_request() / thread_nam().
-    QNetworkAccessManager* nam = thread_nam();
     QNetworkRequest req{QUrl(url)};
+    QUrl api_base;
+    if constexpr (no_auth::kNoAuth) {
+        api_base = QUrl(AppConfig::instance().api_base_url());
+        if (!no_auth::net::allows("POST", req.url(), api_base)) {
+            resp.error = QString::fromLatin1(no_auth::net::kRejectMessage);
+            on_chunk("", true);
+            return resp;
+        }
+    }
+    QNetworkAccessManager* nam = thread_nam();
     prepare_thread_nam_request(req);
     req.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     req.setRawHeader("Accept", "text/event-stream");
@@ -1280,6 +1290,8 @@ LlmResponse LlmService::do_streaming_request(const QString& user_message,
 
     QByteArray json_data = QJsonDocument(req_body).toJson(QJsonDocument::Compact);
     QNetworkReply* reply = nam->post(req, json_data);
+    if constexpr (no_auth::kNoAuth)
+        no_auth::net::guard_redirects(reply, api_base);
 
     QByteArray partial_line;
     QByteArray non_sse_body; // lines outside the SSE framing — the JSON error body on a non-2xx reply
@@ -1589,6 +1601,15 @@ LlmResponse LlmService::do_streaming_request(const QString& user_message,
         return tool_resp;
     }
 
+    if constexpr (no_auth::kNoAuth) {
+        const auto rejection = no_auth::net::redirect_rejection(reply);
+        if (!rejection.isEmpty()) {
+            resp.error = QString::fromLatin1(rejection);
+            drain_nam();
+            on_chunk("", true);
+            return resp;
+        }
+    }
     int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
     // Only "the provider did not run this" failures that produced no output are
     // safe for the caller to resubmit (chat_streaming does so once).

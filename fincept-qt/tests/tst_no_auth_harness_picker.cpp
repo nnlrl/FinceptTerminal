@@ -33,6 +33,13 @@ void isolate_settings(const QString& path) {
 
 } // namespace
 
+static QPushButton* consent_allow_button(const QMessageBox* dialog) {
+    for (auto* button : dialog->buttons())
+        if (dialog->buttonRole(button) == QMessageBox::AcceptRole)
+            return qobject_cast<QPushButton*>(button);
+    return nullptr;
+}
+
 class TestNoAuthHarnessPicker : public QObject {
     Q_OBJECT
   private slots:
@@ -102,7 +109,7 @@ esac
     QTest::keyClick(choice, Qt::Key_Down);
     consent = picker.findChild<QMessageBox*>();
     QVERIFY(consent);
-    QTest::mouseClick(qobject_cast<QPushButton*>(consent->button(QMessageBox::Yes)), Qt::LeftButton);
+    QTest::mouseClick(consent_allow_button(consent), Qt::LeftButton);
     QTRY_VERIFY(consent.isNull());
     QCOMPARE(registry.default_harness(), claude);
     QCOMPARE(registry.env_policy(claude), subscription_only);
@@ -113,7 +120,7 @@ esac
     QTest::keyClick(choice, Qt::Key_Down);
     consent = picker.findChild<QMessageBox*>();
     QVERIFY(consent);
-    QTest::mouseClick(qobject_cast<QPushButton*>(consent->button(QMessageBox::Yes)), Qt::LeftButton);
+    QTest::mouseClick(consent_allow_button(consent), Qt::LeftButton);
     QTRY_VERIFY(consent.isNull());
     QCOMPARE(registry.default_harness(), codex);
     QVERIFY(registry.enabled_for_terminal(codex));

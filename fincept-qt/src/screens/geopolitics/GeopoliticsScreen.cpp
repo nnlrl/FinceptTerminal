@@ -420,12 +420,12 @@ void GeopoliticsScreen::ensure_tab_panel(int index) {
 
 void GeopoliticsScreen::wire_relationship_panel() {
     if (have_countries_)
-        relationship_panel_->set_countries(last_countries_);
+        relationship_panel_->set_countries(last_countries_, countries_source_);
     if (have_categories_)
-        relationship_panel_->set_categories(last_categories_);
+        relationship_panel_->set_categories(last_categories_, categories_source_);
     // The Monitor's page counts (free) stand in until the paid lists are loaded.
-    if (page_event_count_ > 0)
-        relationship_panel_->set_page_statistics(page_countries_, page_categories_, page_event_count_);
+    if (page_event_count_ > 0 || !page_source_.isEmpty())
+        relationship_panel_->set_page_statistics(page_countries_, page_categories_, page_event_count_, page_source_);
     connect(relationship_panel_, &RelationshipPanel::stats_requested, this, &GeopoliticsScreen::load_reference_stats);
 
     // Relations tab drill-downs: a conflict card jumps to that country's events or
@@ -1029,10 +1029,12 @@ void GeopoliticsScreen::render_events_payload(const QJsonValue& payload, const Q
         configure_no_match_state();
     monitor_panel_->set_events(page.events, /*fit_map=*/!auto_refresh_pending_);
     auto_refresh_pending_ = false;
-    apply_page_reference(page.events);
+    apply_page_reference(page.events, page.meta.value(QStringLiteral("source")).toString());
 }
 
-void GeopoliticsScreen::apply_page_reference(const QVector<NewsEvent>& events) {
+void GeopoliticsScreen::apply_page_reference(const QVector<NewsEvent>& events, const QString& source) {
+    if constexpr (no_auth::kNoAuth)
+        page_source_ = source;
     QHash<QString, int> by_country, by_category;
     QStringList cities;
     for (const auto& e : events) {
@@ -1071,7 +1073,7 @@ void GeopoliticsScreen::apply_page_reference(const QVector<NewsEvent>& events) {
         city_model_->setStringList(cities);
     }
     if (relationship_panel_)
-        relationship_panel_->set_page_statistics(page_countries_, page_categories_, page_event_count_);
+        relationship_panel_->set_page_statistics(page_countries_, page_categories_, page_event_count_, page_source_);
 }
 
 void GeopoliticsScreen::fill_category_combo(const QVector<UniqueCategory>& cats) {
@@ -1225,13 +1227,14 @@ void GeopoliticsScreen::set_auto_refresh(bool on) {
         refresh_timer_->stop();
 }
 
-void GeopoliticsScreen::on_countries_loaded(QVector<services::geo::UniqueCountry> countries) {
+void GeopoliticsScreen::on_countries_loaded(QVector<services::geo::UniqueCountry> countries, QString source) {
+    countries_source_ = std::move(source);
     // The Relations tab is built from the same live statistics (kept for a
     // Relations panel built later).
     last_countries_ = countries;
     have_countries_ = true;
     if (relationship_panel_)
-        relationship_panel_->set_countries(countries);
+        relationship_panel_->set_countries(countries, countries_source_);
     if (stats_inflight_ && have_categories_) {
         stats_inflight_ = false;
         if (relationship_panel_)
@@ -1263,7 +1266,8 @@ void GeopoliticsScreen::on_cities_loaded(QStringList cities) {
     city_model_->setStringList(cities);
 }
 
-void GeopoliticsScreen::on_categories_loaded(QVector<services::geo::UniqueCategory> cats) {
+void GeopoliticsScreen::on_categories_loaded(QVector<services::geo::UniqueCategory> cats, QString source) {
+    categories_source_ = std::move(source);
     // Sort by event_count desc — most active categories first in both filter
     // dropdown and legend.
     std::sort(cats.begin(), cats.end(),
@@ -1273,7 +1277,7 @@ void GeopoliticsScreen::on_categories_loaded(QVector<services::geo::UniqueCatego
     last_categories_ = cats;
     have_categories_ = true;
     if (relationship_panel_)
-        relationship_panel_->set_categories(cats);
+        relationship_panel_->set_categories(cats, categories_source_);
     if (stats_inflight_ && have_countries_) {
         stats_inflight_ = false;
         if (relationship_panel_)

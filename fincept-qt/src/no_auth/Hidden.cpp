@@ -17,10 +17,20 @@ bool is_hidden_entry(QStringView id) {
 
     constexpr QStringView hidden[] = {
         // Screens and actions.
-        u"profile", u"support", u"chat_mode", u"quantlib",
-        u"billing.plans", u"frame.toggle_chat_mode", u"help.enterprise", u"terminal.lock_now",
+        u"profile",
+        u"support",
+        u"chat_mode",
+        u"quantlib",
+        u"billing.plans",
+        u"frame.toggle_chat_mode",
+        u"help.enterprise",
+        u"terminal.lock_now",
         // Legacy entries outside the registries, and the Security & PIN search row.
-        u"quantlib_suite", u"settings.cloud_sync", u"settings.security", u"toolbar.account",
+        u"quantlib_suite",
+        u"settings.cloud_sync",
+        u"settings.security",
+        u"toolbar.account",
+        u"news.analyze",
     };
     if (std::ranges::find(hidden, id) != std::end(hidden))
         return true;

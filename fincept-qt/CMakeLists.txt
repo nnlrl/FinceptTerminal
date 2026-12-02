@@ -1810,6 +1810,7 @@ set(UI_SOURCES
     # Shared loading / empty states (skeleton blocks, designed empty + preview state).
     src/ui/widgets/EmptyState.cpp
     src/ui/widgets/ModelBadge.cpp
+    src/ui/widgets/HarnessConsent.cpp
     src/ui/widgets/LoadingSkeleton.cpp
     src/ui/widgets/AutoLoadPane.cpp
     src/ui/widgets/AutoLoadPolicy.cpp
@@ -3708,6 +3709,7 @@ set_source_files_properties(
     src/ui/widgets/DataGridEditor.cpp
     src/ui/widgets/EmptyState.cpp
     src/ui/widgets/ModelBadge.cpp
+    src/ui/widgets/HarnessConsent.cpp
     src/ui/widgets/LoadingSkeleton.cpp
     src/ui/widgets/AutoLoadPane.cpp
     src/ui/widgets/AutoLoadPolicy.cpp

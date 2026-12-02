@@ -137,7 +137,8 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
         basis = QStringLiteral("cloud");
     else if (!in.key_vars_in_child.isEmpty())
         basis = QStringLiteral("env_key");
-    else if (no_auth::kNoAuth && a.state == AuthState::SignedIn && a.method == QLatin1String("subscription"))
+    else if (no_auth::kNoAuth && (in.subscription_env_present ||
+                                  (a.state == AuthState::SignedIn && a.method == QLatin1String("subscription"))))
         basis = QStringLiteral("subscription");
 
     if (basis.isEmpty()) {

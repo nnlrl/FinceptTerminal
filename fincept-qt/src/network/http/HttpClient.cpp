@@ -74,7 +74,6 @@ QUrl http_request_url(const QString& url, const QString& base_url) {
 }
 
 constexpr auto kHttpBadUrl = "Invalid URL: expected http:// or https:// (or an API path starting with '/')";
-constexpr auto kHttpRedirectRejectionProperty = "_fincept_http_redirect_rejection";
 
 /// Only absolute HTTP(S) URLs and API paths are accepted. A scheme-less
 /// third-party URL must not become an API path and receive Fincept credentials.
@@ -533,26 +532,8 @@ void HttpClient::inspect_credit_headers(QNetworkReply* reply) {
 
 void HttpClient::handle_reply(QNetworkReply* reply, JsonCallback callback, const QObject* context, Resend resend,
                               BodyMode mode, BytesCallback raw_callback) {
-    if constexpr (no_auth::kNoAuth) {
-        connect(reply, &QNetworkReply::redirected, reply,
-                [reply, api_base = QUrl(base_url_), previous_scheme = reply->url().scheme()](const QUrl& target) mutable {
-            // Qt 6.8.3 resolves Location and updates operation() before emitting
-            // redirected() (e.g. POST becomes GET on a 302, but stays POST on a 307).
-            const char* rejection = nullptr;
-            if (!no_auth::net::allows(http_method_name(reply), target, api_base))
-                rejection = no_auth::net::kRejectMessage;
-            else if (previous_scheme == QLatin1String("https") && target.scheme() == QLatin1String("http"))
-                rejection = "Network error: Insecure redirect"; // Preserve Qt's default downgrade rule.
-            if (rejection) {
-                reply->setProperty(kHttpRedirectRejectionProperty, QByteArray(rejection));
-                LOG_WARN("HTTP", QString::fromLatin1(rejection));
-                reply->abort();
-                return;
-            }
-            previous_scheme = target.scheme();
-            emit reply->redirectAllowed();
-        });
-    }
+    if constexpr (no_auth::kNoAuth)
+        no_auth::net::guard_redirects(reply, QUrl(base_url_));
     // Connect to caller-provided context so caller destruction auto-disconnects before the lambda fires.
     const QObject* receiver = context ? context : static_cast<const QObject*>(this);
     // Safety net: guarantee the reply is always deleted. If `context` is
@@ -575,8 +556,9 @@ void HttpClient::handle_reply(QNetworkReply* reply, JsonCallback callback, const
         reply->deleteLater();
 
         if constexpr (no_auth::kNoAuth) {
-            const QByteArray rejection = reply->property(kHttpRedirectRejectionProperty).toByteArray();
+            const QByteArray rejection = no_auth::net::redirect_rejection(reply);
             if (!rejection.isEmpty()) {
+                LOG_WARN("HTTP", QString::fromLatin1(rejection));
                 cb(Result<QJsonDocument>::err(rejection.toStdString()));
                 return;
             }

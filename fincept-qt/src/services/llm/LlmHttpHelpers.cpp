@@ -3,7 +3,10 @@
 // in this TU so the main file stays smaller.
 
 #include "auth/AuthManager.h"
+#include "core/config/AppConfig.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
+#include "no_auth/NetPolicy.h"
 #include "services/llm/LlmContentExtractors.h"
 #include "services/llm/LlmErrors.h"
 #include "services/llm/LlmRequestPolicy.h"
@@ -49,6 +52,8 @@ QNetworkAccessManager* LlmService::thread_nam() {
 }
 
 void LlmService::prepare_thread_nam_request(QNetworkRequest& req) {
+    if constexpr (no_auth::kNoAuth)
+        req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::UserVerifiedRedirectPolicy);
     req.setAttribute(QNetworkRequest::CookieLoadControlAttribute, QNetworkRequest::Manual);
     req.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);
 }
@@ -164,14 +169,24 @@ LlmService::HttpResult LlmService::eventloop_request(const QString& method, cons
     // NAM. The NAM is now the thread's long-lived one (thread_nam(), deleted at
     // thread exit while the dispatcher still exists); the reply is still
     // deleteLater'd and drained here.
-    QNetworkAccessManager* nam = thread_nam();
     QNetworkRequest req{QUrl(url)};
+    QUrl api_base;
+    if constexpr (no_auth::kNoAuth) {
+        api_base = QUrl(AppConfig::instance().api_base_url());
+        if (!no_auth::net::allows(method == QLatin1String("GET") ? "GET" : "POST", req.url(), api_base)) {
+            result.error = QString::fromLatin1(no_auth::net::kRejectMessage);
+            return result;
+        }
+    }
+    QNetworkAccessManager* nam = thread_nam();
     req.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     for (auto it = headers.constBegin(); it != headers.constEnd(); ++it)
         req.setRawHeader(it.key().toUtf8(), it.value().toUtf8());
     prepare_thread_nam_request(req);
 
     QNetworkReply* reply = (method == "GET") ? nam->get(req) : nam->post(req, body);
+    if constexpr (no_auth::kNoAuth)
+        no_auth::net::guard_redirects(reply, api_base);
 
     QEventLoop loop;
     QTimer timer;
@@ -209,6 +224,15 @@ LlmService::HttpResult LlmService::eventloop_request(const QString& method, cons
                                         {{"method", method}, {"url", log_url(url)}, {"timeout_ms", timeout_ms}}));
         drain();
         return result;
+    }
+
+    if constexpr (no_auth::kNoAuth) {
+        const auto rejection = no_auth::net::redirect_rejection(reply);
+        if (!rejection.isEmpty()) {
+            result.error = QString::fromLatin1(rejection);
+            drain();
+            return result;
+        }
     }
 
     result.status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();

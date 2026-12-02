@@ -1,6 +1,8 @@
 // src/screens/geopolitics/RelationshipPanel.cpp
 #include "screens/geopolitics/RelationshipPanel.h"
 
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderData.h"
 #include "ui/theme/Theme.h"
 #include "ui/widgets/EmptyState.h"
 #include "ui/widgets/LoadingSkeleton.h"
@@ -9,8 +11,8 @@
 #include <QCursor>
 #include <QGridLayout>
 #include <QHBoxLayout>
-#include <QMenu>
 #include <QLocale>
+#include <QMenu>
 #include <QMouseEvent>
 #include <QScrollArea>
 
@@ -158,20 +160,24 @@ void RelationshipPanel::build_ui() {
     root->addWidget(scroll, 1);
 }
 
-void RelationshipPanel::set_countries(const QVector<UniqueCountry>& countries) {
+void RelationshipPanel::set_countries(const QVector<UniqueCountry>& countries, const QString& source) {
+    countries_source_ = source;
     countries_ = countries;
     stats_error_.clear();
     rebuild_sections();
 }
 
-void RelationshipPanel::set_categories(const QVector<UniqueCategory>& categories) {
+void RelationshipPanel::set_categories(const QVector<UniqueCategory>& categories, const QString& source) {
+    categories_source_ = source;
     categories_ = categories;
     stats_error_.clear();
     rebuild_sections();
 }
 
 void RelationshipPanel::set_page_statistics(const QVector<UniqueCountry>& countries,
-                                            const QVector<UniqueCategory>& categories, int events) {
+                                            const QVector<UniqueCategory>& categories, int events,
+                                            const QString& source) {
+    page_source_ = source;
     page_countries_ = countries;
     page_categories_ = categories;
     page_events_ = events;
@@ -210,9 +216,15 @@ void RelationshipPanel::rebuild_sections() {
     // Live inputs, most active first — or, while those are not loaded, the
     // counts of the events page on the Monitor. The unknown-country
     // placeholder ("null") is not a place.
-    showing_live_ = !countries_.isEmpty() || !categories_.isEmpty();
-    const QVector<UniqueCountry>& src_countries = showing_live_ ? countries_ : page_countries_;
-    const QVector<UniqueCategory>& src_categories = showing_live_ ? categories_ : page_categories_;
+    showing_reference_ = !countries_.isEmpty() || !categories_.isEmpty();
+    if constexpr (no_auth::kNoAuth) {
+        showing_placeholder_ = showing_reference_
+                                   ? (!countries_.isEmpty() && placeholder::is_placeholder(countries_source_)) ||
+                                         (!categories_.isEmpty() && placeholder::is_placeholder(categories_source_))
+                                   : placeholder::is_placeholder(page_source_);
+    }
+    const QVector<UniqueCountry>& src_countries = showing_reference_ ? countries_ : page_countries_;
+    const QVector<UniqueCategory>& src_categories = showing_reference_ ? categories_ : page_categories_;
     QVector<UniqueCountry> countries;
     for (const auto& c : src_countries)
         if (!c.country.isEmpty() && c.country.compare(QLatin1String("null"), Qt::CaseInsensitive) != 0 &&
@@ -304,14 +316,20 @@ void RelationshipPanel::rebuild_sections() {
         // fetches and what it costs (or why it failed) — never "waiting…".
         if (stats_loading_) {
             auto* sk = new ui::LoadingSkeleton(ui::LoadingSkeleton::Shape::Cards, host);
-            sk->set_message(tr("LOADING LIVE EVENT STATISTICS…"));
+            sk->set_message(no_auth::kNoAuth ? tr("LOADING EVENT STATISTICS…") : tr("LOADING LIVE EVENT STATISTICS…"));
             sk->set_opaque(false);
             sk->setMinimumHeight(260);
             sections_layout_->addWidget(sk);
         } else {
             auto* es = new ui::EmptyState(host);
             es->set_alignment(Qt::AlignTop);
-            if (!stats_error_.isEmpty()) {
+            if constexpr (no_auth::kNoAuth) {
+                es->set_title(tr("Most active countries and event categories"));
+                es->set_message(stats_error_.isEmpty()
+                                    ? tr("Load event statistics or open the Monitor tab for event counts.")
+                                    : stats_error_.left(160));
+                es->set_primary_action(tr("LOAD EVENT STATISTICS"));
+            } else if (!stats_error_.isEmpty()) {
                 es->set_glyph(QStringLiteral("!"), ui::EmptyState::Tone::Danger);
                 es->set_title(tr("Live statistics could not be loaded"));
                 es->set_message(stats_error_.left(160));
@@ -336,7 +354,7 @@ void RelationshipPanel::rebuild_sections() {
     } else {
         // Page counts are labelled as such: they describe one page of events,
         // not the whole feed.
-        const QString scope = showing_live_ ? QString() : tr("  ·  LATEST %1 EVENTS").arg(page_events_);
+        const QString scope = showing_reference_ ? QString() : tr("  ·  LATEST %1 EVENTS").arg(page_events_);
         const QString none = tr("No entries in this list.");
         add_section(tr("MOST ACTIVE COUNTRIES") + scope, ui::colors::DANGER(), &sec_conflicts_, conflict_cards, none);
         add_section(tr("EVENT CATEGORIES") + scope, ui::colors::WARNING(), &sec_crisis_, crisis_cards, none);
@@ -499,12 +517,16 @@ void RelationshipPanel::changeEvent(QEvent* event) {
 void RelationshipPanel::retranslateUi() {
     if (title_lbl_)
         title_lbl_->setText(tr("GEOPOLITICAL RELATIONSHIP NETWORK"));
-    const bool page_counts = !showing_live_ && (!page_countries_.isEmpty() || !page_categories_.isEmpty());
+    const bool page_counts = !showing_reference_ && (!page_countries_.isEmpty() || !page_categories_.isEmpty());
     if (sample_badge_) {
         // What the cards show: live statistics (no badge), the Monitor's page
         // counts, a load in progress, or nothing loaded yet.
-        sample_badge_->setVisible(!showing_live_);
-        if (stats_loading_) {
+        sample_badge_->setVisible(showing_placeholder_ || !showing_reference_);
+        if (showing_placeholder_) {
+            sample_badge_->setText(tr("PLACEHOLDER"));
+            if constexpr (no_auth::kNoAuth)
+                sample_badge_->setToolTip(placeholder::marker_text());
+        } else if (stats_loading_) {
             sample_badge_->setText(tr("LOADING"));
             sample_badge_->setToolTip(tr("Fetching the live event statistics."));
         } else if (page_counts) {
@@ -517,11 +539,18 @@ void RelationshipPanel::retranslateUi() {
         }
     }
     if (load_stats_btn_) {
-        load_stats_btn_->setVisible(!showing_live_);
+        load_stats_btn_->setVisible(!showing_reference_);
         load_stats_btn_->setEnabled(!stats_loading_);
-        load_stats_btn_->setText(stats_loading_ ? tr("LOADING…") : tr("LOAD LIVE STATISTICS · 6 CR"));
+        load_stats_btn_->setText(stats_loading_     ? tr("LOADING…")
+                                 : no_auth::kNoAuth ? tr("LOAD EVENT STATISTICS")
+                                                    : tr("LOAD LIVE STATISTICS · 6 CR"));
+        if constexpr (no_auth::kNoAuth)
+            load_stats_btn_->setToolTip(tr("Load country and category statistics."));
     }
-    if (sample_note_)
+    if (sample_note_ && showing_placeholder_) {
+        sample_note_->setText(page_counts ? tr("Counts of %1 example events on the Monitor tab.").arg(page_events_)
+                                          : tr("Example country and category statistics."));
+    } else if (sample_note_) {
         sample_note_->setText(
             page_counts
                 ? tr("Counts of the %1 events on the Monitor tab, with severity relative to the busiest entry "
@@ -531,6 +560,7 @@ void RelationshipPanel::retranslateUi() {
                 : tr("Live event statistics: the most active countries and event categories of the news-event feed, "
                      "with severity relative to the busiest entry (critical ≥ 50 %, high ≥ 20 % of its events). "
                      "Click a card for its events in the Monitor and its HDX datasets."));
+    }
     if (stats_lbl_)
         stats_lbl_->setText(tr("COUNTRIES: %1  |  CATEGORIES: %2  |  ORGANIZATIONS: %3")
                                 .arg(conflict_count_)

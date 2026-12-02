@@ -39,6 +39,10 @@ class TimeSeriesChart;
 class WorldMapWidget;
 } // namespace fincept::ui
 
+namespace fincept::placeholder {
+class PlaceholderBadge;
+}
+
 namespace fincept::screens {
 
 /// Maritime Intelligence screen — vessel tracking, trade routes, search.
@@ -211,6 +215,7 @@ class MaritimeScreen : public QWidget, public IStatefulScreen, public fincept::s
     QLineEdit* imo_edit_ = nullptr;
     QLabel* search_result_label_ = nullptr;
     fincept::ui::Card* search_result_card_ = nullptr; // SELECTED VESSEL card (title = vessel name)
+    placeholder::PlaceholderBadge* vessel_source_badge_ = nullptr;
     QLabel* sr_imo_ = nullptr;
     QLabel* sr_position_ = nullptr;
     fincept::ui::KpiStrip* sr_kpis_ = nullptr;   // speed / heading / draught / progress / fix age

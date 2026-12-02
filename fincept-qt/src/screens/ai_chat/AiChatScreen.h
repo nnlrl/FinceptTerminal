@@ -229,6 +229,7 @@ class AiChatScreen : public QWidget,
     void load_messages(const QString& session_id);
     void create_new_session();
     void show_start_page(bool show);
+    bool prefer_start_page_ = true;
     void begin_rename();
     void rename_session(const QString& id, const QString& title);
     void delete_session(const QString& id);

@@ -107,15 +107,7 @@ qint64 mrl_gather_harnesses(RouterState& s, const QHash<QString, qint64>& refuse
         if (!a)
             continue;
         const harness::HarnessDescriptor& d = a->descriptor();
-        harness::TerminalEligibilityInput in;
-        in.descriptor = d;
-        in.status = reg.status(id);
-        in.key_vars_in_system = harness::key_vars_reaching_child(d, system_names, /*subscription_only=*/false);
-        in.key_vars_in_child = harness::key_vars_reaching_child(
-            d, system_names, reg.env_policy(id) == QLatin1String(harness::HarnessRegistry::kEnvPolicySubscriptionOnly));
-        in.enabled_for_terminal = reg.enabled_for_terminal(id);
-        in.consent = reg.terminal_consent(id);
-        in.now_ms = now;
+        auto in = reg.terminal_eligibility_input(d, system_names, now);
         in.refused_until_ms = refused_until.value(id, 0);
         for (const qint64 until : {in.status.cooldown_until_ms, in.refused_until_ms}) {
             if (until > now && (next_change == 0 || until < next_change))

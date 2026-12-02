@@ -4,7 +4,7 @@
 #include "core/i18n/LanguageManager.h"
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
-#include "no_auth/Config.h"
+#include "no_auth/Hidden.h"
 #include "screens/news/NewsFeedPanel.h"
 #include "services/file_manager/FileManagerService.h"
 #include "storage/repositories/NewsArticleRepository.h"
@@ -22,15 +22,16 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QCursor>
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QFontMetrics>
-#include <QCursor>
 #include <QGridLayout>
 #include <QHeaderView>
+#include <QLocale>
 #include <QMenu>
 #include <QPointer>
 #include <QRegularExpression>
@@ -39,7 +40,6 @@
 #include <QSizePolicy>
 #include <QTextStream>
 #include <QTimer>
-#include <QLocale>
 #include <QUrl>
 #include <QtConcurrent>
 
@@ -366,7 +366,7 @@ QWidget* NewsDetailPanel::build_content_view() {
     constexpr int kCols = 3;
     int action_index = 0;
     for (auto* button : action_btns) {
-        if (no_auth::kNoAuth && button == analyze_btn_) {
+        if (no_auth::is_hidden(u"news.analyze") && button == analyze_btn_) {
             button->hide();
             continue;
         }
@@ -416,7 +416,7 @@ QWidget* NewsDetailPanel::build_content_view() {
         QTimer::singleShot(1000, this, [this]() { copy_title_btn_->setText(tr("COPY TITLE")); });
     });
     connect(analyze_btn_, &QPushButton::clicked, this, [this]() {
-        if (no_auth::kNoAuth || !has_article_)
+        if (no_auth::is_hidden(u"news.analyze") || !has_article_)
             return;
         analyze_btn_->setText(tr("ANALYZING..."));
         analyze_btn_->setEnabled(false);
@@ -535,7 +535,7 @@ QWidget* NewsDetailPanel::build_content_view() {
             analyze_btn_->click();
     });
     layout->addWidget(analysis_preview_);
-    if constexpr (no_auth::kNoAuth)
+    if (no_auth::is_hidden(u"news.analyze"))
         analysis_preview_->hide();
 
     // AI Analysis section (hidden until populated)
@@ -854,7 +854,7 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
     // copy or send to the analysis endpoint.
     const bool has_link = !article.link.isEmpty();
     analyze_btn_->setEnabled(has_link);
-    analysis_preview_->setVisible(!no_auth::kNoAuth);
+    analysis_preview_->setVisible(!no_auth::is_hidden(u"news.analyze"));
     sync_analysis_preview();
     // A previous article's failure reason must not stay on the button.
     analyze_btn_->setToolTip(tr("Fincept AI analysis of the full article — uses Fincept API credits "
@@ -905,7 +905,7 @@ void NewsDetailPanel::refresh_bookmark_state() {
 }
 
 void NewsDetailPanel::show_analysis_failed(const QString& error) {
-    if constexpr (no_auth::kNoAuth)
+    if (no_auth::is_hidden(u"news.analyze"))
         return;
     ensure_content();
     // Every branch below ends with the preview's action mirroring the button.
@@ -971,7 +971,7 @@ void NewsDetailPanel::sync_analysis_preview() {
 }
 
 void NewsDetailPanel::show_analysis(const services::NewsAnalysis& analysis) {
-    if constexpr (no_auth::kNoAuth)
+    if (no_auth::is_hidden(u"news.analyze"))
         return;
     ensure_content();
     analyze_btn_->setText(tr("ANALYZE"));

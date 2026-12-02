@@ -6,6 +6,8 @@
 #include "auth/AuthManager.h"
 #include "core/config/AppConfig.h"
 #include "core/logging/Logger.h"
+#include "no_auth/Config.h"
+#include "no_auth/NetPolicy.h"
 #include "services/llm/LlmContentExtractors.h"
 #include "services/llm/LlmService.h"
 #include "services/llm/ModelListParse.h"
@@ -176,12 +178,23 @@ void LlmService::fetch_models(const QString& provider, const QString& api_key, c
         return;
     }
 
+    QNetworkRequest req{QUrl(url)};
+    QUrl api_base;
+    if constexpr (no_auth::kNoAuth) {
+        api_base = QUrl(AppConfig::instance().api_base_url());
+        if (!no_auth::net::allows("GET", req.url(), api_base)) {
+            emit models_fetched(provider, {}, QString::fromLatin1(no_auth::net::kRejectMessage));
+            return;
+        }
+        req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::UserVerifiedRedirectPolicy);
+    } else {
+        req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+    }
+
     // NAM must live on the main thread — its DNS/TLS path needs a pumping event loop.
     if (!models_nam_)
         models_nam_ = new QNetworkAccessManager(this);
 
-    QNetworkRequest req{QUrl(url)};
-    req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     auto headers = get_models_headers(provider, api_key);
     for (auto it = headers.constBegin(); it != headers.constEnd(); ++it)
         req.setRawHeader(it.key().toUtf8(), it.value().toUtf8());
@@ -189,6 +202,8 @@ void LlmService::fetch_models(const QString& provider, const QString& api_key, c
     LOG_DEBUG(TAG, logf("Model list fetch started", {{"provider", provider}, {"url", log_url(url)}}));
 
     QNetworkReply* reply = models_nam_->get(req);
+    if constexpr (no_auth::kNoAuth)
+        no_auth::net::guard_redirects(reply, api_base);
 
     reply->setProperty("_provider", provider);
     auto* timer = new QTimer(reply);
@@ -208,6 +223,14 @@ void LlmService::fetch_models(const QString& provider, const QString& api_key, c
         if (!llm_models_is_latest(provider_key, request_id)) {
             LOG_DEBUG(TAG, logf("Model list answer dropped, a newer fetch is running", {{"provider", p}}));
             return;
+        }
+
+        if constexpr (no_auth::kNoAuth) {
+            const auto rejection = no_auth::net::redirect_rejection(reply);
+            if (!rejection.isEmpty()) {
+                emit models_fetched(p, {}, QString::fromLatin1(rejection));
+                return;
+            }
         }
 
         const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();

@@ -15,17 +15,13 @@
 #include "ui/widgets/MnemonicText.h"
 
 #include <QAbstractButton>
-#include <QApplication>
 #include <QDesktopServices>
 #include <QEnterEvent>
 #include <QKeyEvent>
 #include <QMenu>
-#include <QMessageBox>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPointer>
-#include <QPushButton>
-#include <QSet>
 #include <QUrl>
 
 #include <algorithm>
@@ -79,11 +75,6 @@ QString mb_reason_text(const QString& reason) {
 
 QString mb_choice_key(const QString& provider, const QString& model, const QString& effort) {
     return provider.toLower() + QLatin1Char('|') + model + QLatin1Char('|') + effort;
-}
-
-QSet<QString>& mb_open_consents() {
-    static QSet<QString> open;
-    return open;
 }
 
 } // namespace model_badge_detail
@@ -473,75 +464,6 @@ void ModelBadge::open_picker() {
 }
 
 // ── Consent ──────────────────────────────────────────────────────────────────
-
-void request_harness_terminal_consent(QWidget* parent, const QString& harness_id, bool enable_default,
-                                      std::function<void(bool agreed)> done) {
-    auto& reg = harness::HarnessRegistry::instance();
-    const harness::IHarnessAdapter* a = reg.adapter(harness_id);
-    if (!a) {
-        if (done)
-            done(false);
-        return;
-    }
-    if (reg.terminal_consent(harness_id)) {
-        if (enable_default)
-            reg.set_enabled_for_terminal(harness_id, true);
-        if (done)
-            done(true);
-        return;
-    }
-    if (mb_open_consents().contains(harness_id)) {
-        if (done)
-            done(false); // already being asked
-        return;
-    }
-    const harness::HarnessDescriptor& d = a->descriptor();
-    const QString vendor = d.vendor.isEmpty() ? d.display_name : d.vendor;
-    QWidget* host = parent ? parent->window() : QApplication::activeWindow();
-    auto* box = new QMessageBox(host);
-    box->setAttribute(Qt::WA_DeleteOnClose);
-    box->setIcon(QMessageBox::Question);
-    box->setWindowTitle(ModelBadge::tr("Use %1 for terminal AI?").arg(d.display_name));
-    box->setText(ModelBadge::tr("Terminal AI answered by %1 sends your data to %2.").arg(d.display_name, vendor));
-    box->setInformativeText(
-        ModelBadge::tr("Your messages, the conversation so far and whatever %1 reads through the terminal's tools — "
-                       "the screens, tables, watchlists, portfolio and order details you have open — go to %2 and are "
-                       "billed to your %2 API key. Fincept does not receive them.\n\n"
-                       "Terminal AI uses %1 only while it signs in with an API key, never with a personal "
-                       "subscription. Features that send your financial data (Chat Mode tasks, Alpha Arena) still "
-                       "need their own switch.\n\n"
-                       "You can withdraw this any time in Settings › LLM Configuration › Terminal AI.")
-            .arg(d.display_name, vendor));
-    QPushButton* allow =
-        box->addButton(literal_ampersands(ModelBadge::tr("Allow — send to %1").arg(vendor)), QMessageBox::AcceptRole);
-    QPushButton* cancel = box->addButton(QMessageBox::Cancel);
-    box->setDefaultButton(cancel);
-    box->setEscapeButton(cancel);
-    box->setWindowModality(host ? Qt::WindowModal : Qt::ApplicationModal);
-    mb_open_consents().insert(harness_id);
-    QObject::connect(box, &QMessageBox::finished, box, [box, allow, harness_id, enable_default, done](int) {
-        mb_open_consents().remove(harness_id);
-        const bool agreed = box->clickedButton() == allow;
-        if (agreed)
-            harness::HarnessRegistry::instance().grant_terminal_consent(harness_id, enable_default);
-        LOG_INFO("ModelBadge", QStringLiteral("Terminal AI consent for %1: %2")
-                                   .arg(harness_id, agreed ? QStringLiteral("given") : QStringLiteral("declined")));
-        if (done)
-            done(agreed);
-    });
-    box->open();
-}
-
-void install_harness_consent_handler() {
-    static bool installed = false;
-    if (installed || !qApp)
-        return;
-    installed = true;
-    QObject::connect(&harness::HarnessRegistry::instance(), &harness::HarnessRegistry::terminal_consent_requested, qApp,
-                     [](const QString& id) {
-                         request_harness_terminal_consent(QApplication::activeWindow(), id, /*enable_default=*/true);
-                     });
-}
 
 void open_llm_settings() {
     EventBus::instance().publish(QStringLiteral("nav.switch_screen"),

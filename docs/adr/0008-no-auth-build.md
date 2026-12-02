@@ -29,7 +29,9 @@ would require coordinated changes across the application.
   shared entry points. Filtering registration, navigation, commands, and
   layout restore as well as visible controls keeps an old layout or
   programmatic caller from reopening a hidden entry. Isolated controls use
-  the same policy. Independent per-screen lists would let these paths drift.
+  the same policy at their owning UI. A local control such as the News article
+  analysis button has no registry command. Its visibility and trigger both
+  check the action ID. Independent per-screen lists would let these paths drift.
 - **Keep fork-specific implementation and resources together.**
   `cmake/NoAuth.cmake` discovers code under `src/no_auth/` and Qt resource
   manifests under `resources/no_auth/` when the option is enabled. Shared

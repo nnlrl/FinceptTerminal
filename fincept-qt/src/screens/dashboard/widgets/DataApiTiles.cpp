@@ -862,9 +862,11 @@ void EarningsCalendarWidget::load(bool refresh) {
                             {QStringLiteral("sort"), QStringLiteral("market_cap")}};
     fetch_data(fd::calendar_dataset_id(fd::CalendarKind::Earnings), fd::calendar_path(fd::CalendarKind::Earnings), q,
                refresh, [this](const fd::DataResult& r) {
+                   if constexpr (no_auth::kNoAuth)
+                       showing_sample_ = placeholder::is_placeholder(r.meta.source);
                    events_ = fd::parse_calendar(fd::CalendarKind::Earnings, r.data).events;
                    render();
-                   set_footer(tr("Next 14 days"), r);
+                   set_footer(showing_sample_ ? tr("US sample · next 14 days") : tr("Next 14 days"), r);
                });
 }
 
@@ -879,7 +881,7 @@ void EarningsCalendarWidget::render() {
             continue;
         if (scope_ == QLatin1String("mine") && !mine_.contains(sym))
             continue;
-        if (scope_ == QLatin1String("region") && !p.countries.isEmpty()) {
+        if (scope_ == QLatin1String("region") && !showing_sample_ && !p.countries.isEmpty()) {
             // The region's own listings: its countries, without the US macro
             // calendar countries other regions list for context.
             const auto* v = core::market::venue_for_symbol(sym, e.exchange);
@@ -895,7 +897,8 @@ void EarningsCalendarWidget::render() {
         // Said in the table: the footer note was overwritten by load()'s freshness
         // line right after, leaving a blank table with no explanation.
         table_->setRowCount(1);
-        auto* it = new QTableWidgetItem(scope_ == QLatin1String("mine")
+        auto* it = new QTableWidgetItem(showing_sample_ ? tr("No sample reports match this scope")
+                                        : scope_ == QLatin1String("mine")
                                             ? tr("None of your symbols reports in the next 14 days")
                                             : tr("No reports in this scope in the next 14 days"));
         it->setForeground(QColor(ui::colors::TEXT_SECONDARY()));

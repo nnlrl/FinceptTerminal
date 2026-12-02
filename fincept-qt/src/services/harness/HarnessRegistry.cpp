@@ -8,7 +8,9 @@
 #include "core/logging/Logger.h"
 #include "core/privacy/LogRedact.h"
 #include "core/process/HostExec.h"
+#include "no_auth/Config.h"
 #include "services/harness/HarnessDetect.h"
+#include "services/harness/HarnessEligibility.h"
 #include "services/harness/HarnessHostDetect.h"
 #include "services/harness/HarnessLaunch.h"
 #include "services/harness/IHarnessAdapter.h"
@@ -1294,6 +1296,26 @@ void HarnessRegistry::set_enabled_for_terminal(const QString& id, bool on) {
     }
     AppConfig::instance().set(cfg_key(id, "enabled_for_terminal"), on);
     emit defaults_changed();
+}
+
+TerminalEligibilityInput HarnessRegistry::terminal_eligibility_input(const HarnessDescriptor& descriptor,
+                                                                     const QStringList& environment_names,
+                                                                     qint64 now_ms) const {
+    const QString& id = descriptor.id;
+    TerminalEligibilityInput input;
+    input.descriptor = descriptor;
+    input.status = status(id);
+    input.key_vars_in_system = key_vars_reaching_child(descriptor, environment_names, false);
+    input.key_vars_in_child = key_vars_reaching_child(descriptor, environment_names,
+                                                      env_policy(id) == QLatin1String(kEnvPolicySubscriptionOnly));
+    if constexpr (no_auth::kNoAuth) {
+        const QByteArray token_name = descriptor.subscription_env_var.toLatin1();
+        input.subscription_env_present = !token_name.isEmpty() && !qEnvironmentVariableIsEmpty(token_name.constData());
+    }
+    input.enabled_for_terminal = enabled_for_terminal(id);
+    input.consent = terminal_consent(id);
+    input.now_ms = now_ms;
+    return input;
 }
 
 bool HarnessRegistry::terminal_consent(const QString& id) const {

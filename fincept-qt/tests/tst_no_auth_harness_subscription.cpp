@@ -1,5 +1,6 @@
 #include "services/harness/HarnessChatRun.h"
 #include "services/harness/HarnessEligibility.h"
+#include "services/harness/HarnessLaunch.h"
 #include "services/harness/adapters/ClaudeAdapter.h"
 #include "services/llm/ModelRouter.h"
 
@@ -34,6 +35,7 @@ class TestNoAuthHarnessSubscription : public QObject {
     void subscription_can_answer_only_when_selected_and_consented();
     void effective_api_key_keeps_its_existing_basis();
     void subscription_answers_without_an_api_key();
+    void explicit_oauth_token_reaches_terminal_child();
 };
 
 void TestNoAuthHarnessSubscription::subscription_can_answer_only_when_selected_and_consented() {
@@ -83,6 +85,28 @@ void TestNoAuthHarnessSubscription::effective_api_key_keeps_its_existing_basis()
 
     input.status.auth.state = AuthState::SignedOut;
     QVERIFY(!terminal_eligibility(input).eligible);
+}
+
+void TestNoAuthHarnessSubscription::explicit_oauth_token_reaches_terminal_child() {
+    const ClaudeAdapter adapter;
+    const QString token = QStringLiteral("CLAUDE_CODE_OAUTH_TOKEN");
+    auto input = subscription_input(adapter);
+    input.status.auth.method = QStringLiteral("env");
+    input.subscription_env_present = true;
+    const auto eligibility = terminal_eligibility(input);
+    QCOMPARE(eligibility.basis, QStringLiteral("subscription"));
+    QVERIFY(!eligibility.require_api_key_source);
+
+    RunSpec spec;
+    spec.chat = true;
+    spec.prompt = QStringLiteral("fixture");
+    const Installation installation{.path = QStringLiteral("/fixture/claude"), .version = QStringLiteral("2.1.325")};
+    const auto plan = adapter.build_command(spec, installation);
+    QVERIFY2(plan.error.isEmpty(), qPrintable(plan.error));
+    QProcessEnvironment base;
+    base.insert(token, QStringLiteral("synthetic-test-token"));
+    const auto child = child_environment(installation, {.unset = plan.env_unset, .base = base});
+    QVERIFY(child.contains(token));
 }
 
 void TestNoAuthHarnessSubscription::subscription_answers_without_an_api_key() {

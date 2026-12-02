@@ -69,8 +69,8 @@ class GeopoliticsService : public QObject, public fincept::datahub::Producer {
 
   signals:
     void events_loaded(fincept::services::geo::EventsPage page);
-    void countries_loaded(QVector<fincept::services::geo::UniqueCountry> countries);
-    void categories_loaded(QVector<fincept::services::geo::UniqueCategory> categories);
+    void countries_loaded(QVector<fincept::services::geo::UniqueCountry> countries, QString source = {});
+    void categories_loaded(QVector<fincept::services::geo::UniqueCategory> categories, QString source = {});
     void cities_loaded(QStringList cities);
     void hdx_results_loaded(QString context, QVector<fincept::services::geo::HDXDataset> datasets);
     /// Emitted just before hdx_results_loaded for the same `context`: how many

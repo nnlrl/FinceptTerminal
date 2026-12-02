@@ -5,22 +5,28 @@
 
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QStyle>
 
 namespace fincept::placeholder {
 
 PlaceholderBadge::PlaceholderBadge(QWidget* parent) : QWidget(parent) {
     auto* layout = new QHBoxLayout(this);
-    layout->setContentsMargins(8, 4, 8, 4);
     auto* badge = new QLabel(tr("PLACEHOLDER"), this);
     auto* hint = new QLabel(tr("Example data for display only."), this);
     hint->setWordWrap(true);
     layout->addWidget(badge);
     layout->addWidget(hint, 1);
 
-    const auto refresh_style = [badge, hint]() {
-        badge->setStyleSheet(QStringLiteral("QLabel { color: %1; border: 1px solid %1; padding: 1px 5px;"
-                                            "font-weight: 700; background: transparent; }")
-                                 .arg(ui::colors::WARNING()));
+    const auto refresh_style = [this, layout, badge, hint]() {
+        const int horizontal = qMax(0, style()->pixelMetric(QStyle::PM_LayoutHorizontalSpacing, nullptr, this));
+        const int vertical = qMax(0, style()->pixelMetric(QStyle::PM_LayoutVerticalSpacing, nullptr, this));
+        layout->setContentsMargins(horizontal, vertical / 2, horizontal, vertical / 2);
+        badge->setFont(ui::fonts::font(-1, QFont::Bold));
+        badge->setStyleSheet(QStringLiteral("QLabel { color: %1; border: 1px solid %1; padding: %2px %3px;"
+                                            "background: transparent; }")
+                                 .arg(ui::colors::WARNING())
+                                 .arg(vertical / 4)
+                                 .arg(horizontal / 2));
         hint->setStyleSheet(QStringLiteral("QLabel { color: %1; background: transparent; }")
                                 .arg(ui::colors::TEXT_SECONDARY()));
     };

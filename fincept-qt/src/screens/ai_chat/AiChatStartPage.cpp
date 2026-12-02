@@ -9,6 +9,7 @@
 
 #include "no_auth/Config.h"
 #include "no_auth/HarnessPicker.h"
+#include "no_auth/Hidden.h"
 #include "screens/ai_chat/AiChatStyle.h"
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/EmptyState.h"
@@ -227,14 +228,16 @@ void AicStartPage::build() {
     bl->addWidget(recent_box_);
 
     // ── Enterprise mention (one muted line; the label styles itself)
-    auto* rule = new QFrame(body_);
-    rule->setObjectName(style::kHairline);
-    rule->setFrameShape(QFrame::NoFrame);
-    rule->setFixedHeight(1);
-    bl->addWidget(rule);
-    ent_ = ui::enterprise::make_mention_label(body_);
-    ent_->setWordWrap(true);
-    bl->addWidget(ent_);
+    if (!no_auth::is_hidden(u"help.enterprise")) {
+        auto* rule = new QFrame(body_);
+        rule->setObjectName(style::kHairline);
+        rule->setFrameShape(QFrame::NoFrame);
+        rule->setFixedHeight(1);
+        bl->addWidget(rule);
+        ent_ = ui::enterprise::make_mention_label(body_);
+        ent_->setWordWrap(true);
+        bl->addWidget(ent_);
+    }
     bl->addStretch(1);
 
     scroll_->setWidget(content_);
@@ -290,9 +293,13 @@ void AicStartPage::retranslate() {
     lead_->setText(tr("Ask about markets, companies, your portfolio or macro data. Answers can use the terminal's "
                       "tools; nothing is sent until you press Send."));
     recent_title_->setText(tr("RECENT SESSIONS"));
-    ui::enterprise::set_mention_text(ent_, tr("Fincept Terminal Enterprise — multi-agent research for firms, AI credits included:"),
-                                     tr("Discuss custom requirements ↗"), ui::enterprise::meeting_url());
-    ent_->setToolTip(tr("Opens a page to arrange a meeting with the Fincept team about custom requirements or a partnership"));
+    if (ent_) {
+        ui::enterprise::set_mention_text(
+            ent_, tr("Fincept Terminal Enterprise — multi-agent research for firms, AI credits included:"),
+            tr("Discuss custom requirements ↗"), ui::enterprise::meeting_url());
+        ent_->setToolTip(
+            tr("Opens a page to arrange a meeting with the Fincept team about custom requirements or a partnership"));
+    }
     scroll_->setAccessibleName(tr("AI Chat start page"));
     rebuild_cards();
     rebuild_recent();

@@ -8,6 +8,7 @@
 
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
+#include "no_auth/Config.h"
 #include "screens/ai_chat/AiChatComposer.h"
 #include "screens/ai_chat/AiChatScreen.h"
 #include "screens/ai_chat/AiChatSessionRail.h"
@@ -305,6 +306,10 @@ void AiChatScreen::load_messages(const QString& session_id) {
 }
 
 void AiChatScreen::show_start_page(bool show) {
+    if constexpr (no_auth::kNoAuth) {
+        prefer_start_page_ = show;
+        show = show || (!streaming_ && !ai_chat::LlmService::instance().is_configured());
+    }
     if (!start_page_ || !transcript_)
         return;
     if (show)

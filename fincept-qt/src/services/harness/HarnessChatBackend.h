@@ -16,8 +16,8 @@
 // re-detection) and the run token is retired.
 //
 // Credentials: the child gets the user's own environment (API-key variables
-// pass unless the harness's env policy strips them; a subscription token such
-// as CLAUDE_CODE_OAUTH_TOKEN is removed for terminal AI). Nothing here reads,
+// pass unless the harness's env policy strips them). The Claude subscription
+// token is kept in the no-auth build and stripped in the regular build. Nothing here reads,
 // stores, copies or logs a credential; the MCP run token travels only in the
 // child's environment. Logs carry the feature, harness, outcome and timing —
 // never prompt or answer text.

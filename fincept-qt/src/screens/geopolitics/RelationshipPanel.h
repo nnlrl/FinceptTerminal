@@ -19,12 +19,13 @@ class RelationshipPanel : public QWidget {
     /// Live inputs (GeopoliticsService::countries_loaded / categories_loaded,
     /// forwarded by the screen): the conflict cards are the most active
     /// countries, the crisis cards the event categories.
-    void set_countries(const QVector<fincept::services::geo::UniqueCountry>& countries);
-    void set_categories(const QVector<fincept::services::geo::UniqueCategory>& categories);
+    void set_countries(const QVector<fincept::services::geo::UniqueCountry>& countries, const QString& source);
+    void set_categories(const QVector<fincept::services::geo::UniqueCategory>& categories, const QString& source);
     /// Country / category counts of the events page the Monitor shows (free):
     /// drawn, and labelled as such, while the live statistics are not loaded.
     void set_page_statistics(const QVector<fincept::services::geo::UniqueCountry>& countries,
-                             const QVector<fincept::services::geo::UniqueCategory>& categories, int events);
+                             const QVector<fincept::services::geo::UniqueCategory>& categories, int events,
+                             const QString& source);
     /// The live statistics are being fetched (skeleton, button disabled).
     void set_stats_loading(bool on);
     /// The live statistics could not be loaded (`error` shown with a retry).
@@ -69,14 +70,18 @@ class RelationshipPanel : public QWidget {
     int page_events_ = 0;
     bool stats_loading_ = false;
     QString stats_error_;
-    bool showing_live_ = false;
+    QString page_source_;
+    QString countries_source_;
+    QString categories_source_;
+    bool showing_reference_ = false;
+    bool showing_placeholder_ = false;
     QPushButton* load_stats_btn_ = nullptr; // header: LOAD LIVE STATISTICS (6 credits)
     QLabel* selected_label_ = nullptr;
     QWidget* detail_panel_ = nullptr;
 
     // Static text widgets (cached for retranslateUi)
     QLabel* title_lbl_ = nullptr;
-    QLabel* sample_badge_ = nullptr; // "SAMPLE DATA" pill — data is hardcoded, not live
+    QLabel* sample_badge_ = nullptr; // provenance of the displayed statistics
     QLabel* sample_note_ = nullptr;  // honesty banner above the network
     QLabel* stats_lbl_ = nullptr;
     QLabel* sec_conflicts_ = nullptr;

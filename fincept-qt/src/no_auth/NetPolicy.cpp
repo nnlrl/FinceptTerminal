@@ -2,6 +2,9 @@
 
 #include "no_auth/Config.h"
 
+#include <QNetworkReply>
+#include <QVariant>
+
 namespace fincept::no_auth::net {
 
 namespace {
@@ -10,6 +13,25 @@ QStringView policy_host(QStringView host) {
     if (host.endsWith(QLatin1Char('.')))
         host.chop(1);
     return host;
+}
+
+constexpr auto kRedirectRejectionProperty = "_fincept_http_redirect_rejection";
+
+const char* redirect_method(const QNetworkReply* reply) {
+    switch (reply->operation()) {
+        case QNetworkAccessManager::GetOperation:
+            return "GET";
+        case QNetworkAccessManager::PostOperation:
+            return "POST";
+        case QNetworkAccessManager::PutOperation:
+            return "PUT";
+        case QNetworkAccessManager::DeleteOperation:
+            return "DELETE";
+        case QNetworkAccessManager::HeadOperation:
+            return "HEAD";
+        default:
+            return "OTHER";
+    }
 }
 
 } // namespace
@@ -28,6 +50,29 @@ bool allows(QByteArrayView method, const QUrl& url, const QUrl& api_base) {
         }
     }
     return true;
+}
+
+void guard_redirects(QNetworkReply* reply, const QUrl& api_base) {
+    QObject::connect(reply, &QNetworkReply::redirected, reply,
+                     [reply, api_base, previous_scheme = reply->url().scheme()](const QUrl& target) mutable {
+                         // Qt 6.8.3 resolves Location and updates operation() before emitting redirected().
+                         const char* rejection = nullptr;
+                         if (!allows(redirect_method(reply), target, api_base))
+                             rejection = kRejectMessage;
+                         else if (previous_scheme == QLatin1String("https") && target.scheme() == QLatin1String("http"))
+                             rejection = "Network error: Insecure redirect";
+                         if (rejection) {
+                             reply->setProperty(kRedirectRejectionProperty, QByteArray(rejection));
+                             reply->abort();
+                             return;
+                         }
+                         previous_scheme = target.scheme();
+                         emit reply->redirectAllowed();
+                     });
+}
+
+QByteArray redirect_rejection(const QNetworkReply* reply) {
+    return reply->property(kRedirectRejectionProperty).toByteArray();
 }
 
 } // namespace fincept::no_auth::net

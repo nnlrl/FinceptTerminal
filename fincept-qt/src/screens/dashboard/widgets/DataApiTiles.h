@@ -183,6 +183,7 @@ class EarningsCalendarWidget : public DataApiTile {
     ui::DataTable* table_ = nullptr;
     QVector<services::fincept_data::CalendarEvent> events_;
     QSet<QString> mine_;
+    bool showing_sample_ = false;
     QString scope_ = QStringLiteral("region");
 };
 

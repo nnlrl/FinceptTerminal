@@ -9,14 +9,15 @@
 // Part of the partial-class split of MaritimeScreen.cpp.
 
 #include "auth/AuthManager.h"
-#include "services/billing/PlanAccess.h"
 #include "auth/AuthTypes.h"
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
 #include "network/http/HttpClient.h"
 #include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderBadge.h"
 #include "screens/maritime/MaritimeScreen.h"
 #include "screens/maritime/MaritimeScreen_internal.h"
+#include "services/billing/PlanAccess.h"
 #include "services/maritime/MaritimeService.h"
 #include "services/maritime/PortsCatalog.h"
 #include "ui/charts/RangeBar.h"
@@ -1046,6 +1047,10 @@ void MaritimeScreen::update_map(const QVector<VesselData>& vessels, bool fit_cam
 }
 
 void MaritimeScreen::show_vessel_card(const VesselData& v) {
+    if constexpr (no_auth::kNoAuth) {
+        if (vessel_source_badge_)
+            vessel_source_badge_->set_source(v.meta.value(QStringLiteral("source")).toString());
+    }
     namespace fmt = fincept::ui::formatting;
     if (search_result_card_) {
         search_result_card_->set_title(v.name.isEmpty() ? tr("SELECTED VESSEL") : v.name.toUpper());
