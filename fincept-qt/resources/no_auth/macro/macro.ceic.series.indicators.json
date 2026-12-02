@@ -1,0 +1,8 @@
+{
+  "data": {
+    "indicators": [
+      {"indicator": "real-gdp-growth", "series_id": "ipc_us_real-gdp-growth", "data_points": 1}
+    ],
+    "total_count": 1
+  }
+}

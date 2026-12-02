@@ -2,6 +2,8 @@
 
 #include "core/market/MarketProfile.h"
 #include "datahub/DataHub.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderBadge.h"
 #include "screens/dashboard/widgets/RegionPin.h"
 #include "screens/dashboard/widgets/TileBilling.h"
 #include "ui/formatting/DateFormat.h"
@@ -70,10 +72,13 @@ namespace fincept::screens::widgets {
 
 EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* parent)
     : BaseWidget(tr("ECONOMIC CALENDAR"), parent, ui::colors::CYAN()) {
-    set_agent_risk(tile_billing::agent_kind(QStringLiteral("macro"))); // refresh / LOAD: billed ("macro" credits)
+    if constexpr (!no_auth::kNoAuth)
+        set_agent_risk(tile_billing::agent_kind(QStringLiteral("macro"))); // refresh / LOAD: billed
     auto* vl = content_layout();
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(0);
+    if constexpr (no_auth::kNoAuth)
+        vl->addWidget(new placeholder::PlaceholderBadge(this));
 
     // Filters: country (the user's region first) and minimum importance.
     auto* filters = new QWidget(this);
@@ -186,6 +191,8 @@ EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* 
         if (!hub_active_)
             hub_subscribe();
         datahub::DataHub::instance().request(QString::fromLatin1(kEconCalTopic), /*force=*/true);
+        if constexpr (no_auth::kNoAuth)
+            return;
         auto* window = findChild<QTimer*>(QStringLiteral("econCalOneShot"), Qt::FindDirectChildrenOnly);
         if (!window) {
             window = new QTimer(this);
@@ -201,11 +208,13 @@ EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* 
     });
     // The plan table arrived / changed: a plan that includes macro data loads the
     // offered calendar now, as a free tile would.
-    connect(&billing::PlanAccess::instance(), &billing::PlanAccess::changed, this, [this]() {
-        set_agent_risk(tile_billing::agent_kind(QStringLiteral("macro"))); // agents: an included load is free
-        if (isVisible() && is_empty_state_shown() && tile_billing::plan_includes(QStringLiteral("macro")))
-            request_refresh();
-    });
+    if constexpr (!no_auth::kNoAuth) {
+        connect(&billing::PlanAccess::instance(), &billing::PlanAccess::changed, this, [this]() {
+            set_agent_risk(tile_billing::agent_kind(QStringLiteral("macro"))); // agents: an included load is free
+            if (isVisible() && is_empty_state_shown() && tile_billing::plan_includes(QStringLiteral("macro")))
+                request_refresh();
+        });
+    }
 
     fill_filters();
     apply_styles();
@@ -350,8 +359,8 @@ void EconomicCalendarWidget::showEvent(QShowEvent* e) {
     BaseWidget::showEvent(e);
     if (hub_active_)
         return; // a LOAD / refresh is in flight
-    if (tile_billing::plan_includes(QStringLiteral("macro"))) {
-        hub_subscribe(); // included with the plan: kept fresh by the hub, as before
+    if (no_auth::kNoAuth || tile_billing::plan_includes(QStringLiteral("macro"))) {
+        hub_subscribe(); // free to load: kept fresh by the hub
         return;
     }
     // Billing rule: no request on show. What the hub already holds (this session's
@@ -384,22 +393,40 @@ void EconomicCalendarWidget::hideEvent(QHideEvent* e) {
 
 void EconomicCalendarWidget::hub_subscribe() {
     auto& hub = datahub::DataHub::instance();
-    hub.subscribe(this, QString::fromLatin1(kEconCalTopic), [this](const QVariant& v) {
+    placeholder::PlaceholderBadge* badge = nullptr;
+    if constexpr (no_auth::kNoAuth)
+        badge = findChild<placeholder::PlaceholderBadge*>();
+    const auto present_feed = [this, badge](const QVariant& value, bool cached) {
+        const QJsonObject feed = no_auth::kNoAuth ? value.toJsonObject() : QJsonObject{};
+        const QJsonArray events = no_auth::kNoAuth ? feed.value(QStringLiteral("events")).toArray()
+                                                   : value.toJsonArray();
+        if (cached && events.isEmpty())
+            return;
         set_loading(false);
-        QJsonArray events;
-        if (v.canConvert<QJsonArray>())
-            events = v.value<QJsonArray>();
+        if constexpr (no_auth::kNoAuth) {
+            const auto meta = feed.value(QStringLiteral("meta")).toObject();
+            const QString source = meta.value(QStringLiteral("source")).toString();
+            badge->set_source(events.isEmpty() ? QString() : source);
+            if (events.isEmpty())
+                last_events_ = QJsonArray{};
+        }
         if (events.isEmpty()) {
             show_status(tr("No events available"));
             return;
         }
         populate(events);
-    });
+    };
+    hub.subscribe(this, QString::fromLatin1(kEconCalTopic),
+                  [present_feed](const QVariant& value) { present_feed(value, false); });
     // Per-topic error subscription — fires only when *our* topic errors,
     // unlike the global topic_error signal which fans every error to every
     // listener. Keeps the widget out of the global error broadcast path.
-    hub.subscribe_errors(this, QString::fromLatin1(kEconCalTopic), [this](const QString& error) {
+    hub.subscribe_errors(this, QString::fromLatin1(kEconCalTopic), [this, badge](const QString& error) {
         set_loading(false);
+        if constexpr (no_auth::kNoAuth) {
+            badge->set_source(QString());
+            last_events_ = QJsonArray{};
+        }
         // The producer's text says why and what fixes it (sign in, out of
         // credits, IP block) — a refused topic is not retried on a timer, so
         // this is what the panel shows until the user acts.
@@ -412,14 +439,7 @@ void EconomicCalendarWidget::hub_subscribe() {
     hub_active_ = true;
     // Cold-cache fallback: if the producer warmed the topic earlier, paint
     // it now even if it's slightly stale — beats a blank panel.
-    QVariant cached = hub.peek_raw(QString::fromLatin1(kEconCalTopic));
-    if (cached.canConvert<QJsonArray>()) {
-        const auto events = cached.value<QJsonArray>();
-        if (!events.isEmpty()) {
-            set_loading(false);
-            populate(events);
-        }
-    }
+    present_feed(hub.peek_raw(QString::fromLatin1(kEconCalTopic)), true);
 }
 
 void EconomicCalendarWidget::hub_unsubscribe() {

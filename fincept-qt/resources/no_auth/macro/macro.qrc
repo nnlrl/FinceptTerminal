@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/no_auth/macro">
+        <file>macro.ceic.indicators.json</file>
+        <file>macro.ceic.series.countries.json</file>
+        <file>macro.ceic.series.indicators.json</file>
+        <file>macro.ceic.series.json</file>
+        <file>macro.upcoming-events.json</file>
+        <file>macro.wgb.bond-spreads.json</file>
+        <file>macro.wgb.central-bank-rates.json</file>
+        <file>macro.wgb.country-detail.json</file>
+        <file>macro.wgb.credit-ratings.json</file>
+        <file>macro.wgb.inverted-yields.json</file>
+        <file>macro.wgb.sovereign-cds.json</file>
+        <file>macro.wgb.yield-forecast.json</file>
+    </qresource>
+</RCC>

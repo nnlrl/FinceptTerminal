@@ -1,0 +1,53 @@
+{
+  "data": {
+    "events": [
+      {
+        "date": "@D+0",
+        "time": "08:30",
+        "country": "US",
+        "event": "Core CPI",
+        "reference_period": "Latest month",
+        "actual": "0.3%",
+        "forecast": "0.2%",
+        "consensus": "0.2%",
+        "previous": "0.2%",
+        "revised_from": "",
+        "importance": 3,
+        "category": "Inflation",
+        "sentiment": "neutral",
+        "symbol": "USCORECPI"
+      },
+      {
+        "date": "@D+1",
+        "time": "09:00",
+        "country": "EU",
+        "event": "Industrial Production",
+        "reference_period": "Latest month",
+        "actual": "",
+        "forecast": "0.4%",
+        "consensus": "0.3%",
+        "previous": "-0.1%",
+        "revised_from": "",
+        "importance": 2,
+        "category": "Output",
+        "sentiment": "neutral"
+      },
+      {
+        "date": "@D+3",
+        "time": "11:00",
+        "country": "US",
+        "event": "Consumer Sentiment",
+        "reference_period": "Latest month",
+        "actual": "",
+        "forecast": "68.5",
+        "consensus": "68.0",
+        "previous": "67.6",
+        "revised_from": "",
+        "importance": 2,
+        "category": "Confidence",
+        "sentiment": "neutral"
+      }
+    ],
+    "total_count": 3
+  }
+}

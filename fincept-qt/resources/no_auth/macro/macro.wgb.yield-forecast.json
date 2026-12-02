@@ -1,0 +1,9 @@
+{
+  "data": {
+    "yield_forecast": [
+      {"country": "Japan", "maturity": "10Y", "current_yield": 1.2, "forecast_yield": 1.33, "scraped_at": "@D-1T12:00:00Z"},
+      {"country": "Japan", "maturity": "30Y", "current_yield": 2.33, "forecast_yield": 2.41, "scraped_at": "@D-1T12:00:00Z"}
+    ],
+    "total_count": 2
+  }
+}

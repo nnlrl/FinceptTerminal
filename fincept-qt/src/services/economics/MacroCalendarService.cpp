@@ -7,6 +7,8 @@
 #include "datahub/DataHub.h"
 #include "datahub/TopicPolicy.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderData.h"
 
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -152,6 +154,23 @@ void MacroCalendarService::refresh(const QStringList& topics) {
     const QString topic = QString::fromLatin1(kMacroCalTopic);
     if (!topics.contains(topic))
         return;
+
+    if constexpr (no_auth::kNoAuth) {
+        placeholder::answer(QStringLiteral("macro.upcoming-events"), QString::fromLatin1(kMacroCalPath), this,
+                            [topic](const QJsonDocument& doc) {
+            auto& hub = fincept::datahub::DataHub::instance();
+            const QJsonObject root = doc.object();
+            if (!root.value(QStringLiteral("success")).toBool()) {
+                const QString message = HttpClient::error_text_from_body(root);
+                hub.publish_error(topic, message.isEmpty() ? tr("Calendar request failed") : message);
+                return;
+            }
+            const QJsonObject feed{{QStringLiteral("events"), macro_cal_parse_events(doc)},
+                                   {QStringLiteral("meta"), root.value(QStringLiteral("meta")).toObject()}};
+            hub.publish(topic, QVariant::fromValue(feed));
+        });
+        return;
+    }
 
     // Account-only data: never ask without a key. The dashboard topics are
     // pre-warmed while the login screen is up (main.cpp), which used to send

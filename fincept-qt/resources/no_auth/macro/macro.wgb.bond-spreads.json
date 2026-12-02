@@ -1,0 +1,25 @@
+{
+  "data": {
+    "bond_spreads": [
+      {
+        "country": "France",
+        "yield_10y_pct": 3.18,
+        "spread_vs_ger": 68,
+        "spread_vs_us": -98,
+        "spread_vs_cn": 142,
+        "spread_vs_jp": 198,
+        "scraped_at": "@D-1T12:00:00Z"
+      },
+      {
+        "country": "Italy",
+        "yield_10y_pct": 3.63,
+        "spread_vs_ger": 113,
+        "spread_vs_us": -53,
+        "spread_vs_cn": 187,
+        "spread_vs_jp": 243,
+        "scraped_at": "@D-1T12:00:00Z"
+      }
+    ],
+    "total_count": 2
+  }
+}

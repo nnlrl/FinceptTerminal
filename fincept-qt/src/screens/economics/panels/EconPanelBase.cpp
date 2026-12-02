@@ -689,6 +689,7 @@ void EconPanelBase::build_base_ui(QWidget* container) {
     // Results: the pane shows the remembered result, the loading skeleton, a preview, the needs-setup
     // page or an error; its content is the stat cards, the title bar and the result stack.
     pane_ = new ui::AutoLoadPane(ui::AutoLoadPane::Policy::AutoRun, container);
+    pane_->set_cache_key(QStringLiteral("economics/") + source_id_, 30);
     auto* results = new QWidget(pane_->content_parent());
     auto* rvl = new QVBoxLayout(results);
     rvl->setContentsMargins(0, 0, 0, 0);
@@ -907,9 +908,6 @@ void EconPanelBase::configure_pane() {
         return;
     pane_configured_ = true;
     const LoadPolicy pol = load_policy();
-    // Order matters: the pane may present itself while it is being configured (it is visible), and
-    // its first presentation reads the persistent cache and draws through the render function.
-    pane_->set_cache_key(QStringLiteral("economics/") + source_id_, 30);
     // Series of a few thousand observations exceed the default 256 KB; parsing 2 MB on the next
     // first show stays well under the 100 ms stall budget.
     pane_->set_persist_limit(2 * 1024 * 1024);
@@ -1509,6 +1507,11 @@ void EconPanelBase::set_banner(const QString& text) {
 
 void EconPanelBase::display(const QJsonArray& rows, const QString& title, const QStringList& column_order,
                             bool keep_row_order) {
+    display(rows, title, column_order, keep_row_order, {});
+}
+
+void EconPanelBase::display(const QJsonArray& rows, const QString& title, const QStringList& column_order,
+                            bool keep_row_order, const QJsonObject& result_meta) {
     const SeriesMeta m = std::exchange(next_meta_, SeriesMeta{});
     if (!pane_)
         return;
@@ -1547,6 +1550,10 @@ void EconPanelBase::display(const QJsonArray& rows, const QString& title, const 
         // before the analysis starts: a small table can come back before start_table_analysis returns.
         run_issued_ = true; // the result is being prepared — not "nothing to fetch"
         pending_.insert(QStringLiteral("table"), table);
+        if (!result_meta.isEmpty())
+            pending_.insert(QStringLiteral("meta"), result_meta);
+        else
+            pending_.remove(QStringLiteral("meta"));
         pending_.insert(QStringLiteral("page"), 0);
         pending_.remove(QStringLiteral("custom"));
         pending_.remove(QStringLiteral("bytes"));

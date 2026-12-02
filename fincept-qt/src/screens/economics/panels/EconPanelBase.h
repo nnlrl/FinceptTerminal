@@ -251,6 +251,9 @@ class EconPanelBase : public QWidget {
     /// reaches the pane then).
     void display(const QJsonArray& rows, const QString& title = {}, const QStringList& column_order = {},
                  bool keep_row_order = false);
+    /// Carry source metadata into the result remembered by AutoLoadPane.
+    void display(const QJsonArray& rows, const QString& title, const QStringList& column_order, bool keep_row_order,
+                 const QJsonObject& result_meta);
     void export_csv();
 
     /// Describe the series for the NEXT display() call (cleared after it).

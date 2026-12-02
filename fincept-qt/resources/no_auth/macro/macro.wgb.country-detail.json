@@ -1,0 +1,18 @@
+{
+  "data": {
+    "country_detail": [
+      {
+        "country_slug": "united-states",
+        "bond_10y_yield": 4.16,
+        "cb_rate": 4.25,
+        "cb_rate_date": "@D-7",
+        "credit_rating": "AA+",
+        "cds_spread": 25.6,
+        "default_probability": 0.42,
+        "main_spread_value": 166,
+        "scraped_at": "@D-1T12:00:00Z"
+      }
+    ],
+    "total_count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "data": {
+    "credit_ratings": [
+      {
+        "country": "Canada",
+        "sp_rating": "AAA",
+        "moodys_rating": "Aaa",
+        "fitch_rating": "AA+",
+        "dbrs_rating": "AAA",
+        "scraped_at": "@D-1T12:00:00Z"
+      },
+      {
+        "country": "Australia",
+        "sp_rating": "AAA",
+        "moodys_rating": "Aaa",
+        "fitch_rating": "AAA",
+        "dbrs_rating": "AAA",
+        "scraped_at": "@D-1T12:00:00Z"
+      }
+    ],
+    "total_count": 2
+  }
+}

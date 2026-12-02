@@ -1,0 +1,8 @@
+{
+  "data": {
+    "series": [
+      {"series_id": "ipc_us_real-gdp-growth", "year": 2025, "period": "Q4", "value": 2.4}
+    ],
+    "total_count": 1
+  }
+}

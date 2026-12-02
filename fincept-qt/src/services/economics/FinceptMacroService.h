@@ -38,6 +38,7 @@ struct FinceptMacroResult {
     bool from_cache = false; // answered from the local cache: no request, no credits
     bool stale = false;      // last good copy served because the live request failed
     int http_status = 0;     // 0 = no HTTP response (offline / DNS / TLS / timeout)
+    QJsonObject meta;        // result provenance when provided by a no-auth data source
 };
 
 class FinceptMacroService : public QObject {

@@ -1,0 +1,16 @@
+{
+  "data": {
+    "indicators": [
+      {
+        "name": "Real GDP Growth",
+        "unit": "% YoY",
+        "frequency": "Quarterly",
+        "category": "National Accounts",
+        "date_range": "2025 Q4",
+        "slug": "real-gdp-growth",
+        "series_id": "ipc_us_real-gdp-growth"
+      }
+    ],
+    "total_count": 1
+  }
+}

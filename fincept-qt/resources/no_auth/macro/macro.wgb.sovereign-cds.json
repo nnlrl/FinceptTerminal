@@ -1,0 +1,9 @@
+{
+  "data": {
+    "sovereign_cds": [
+      {"country_name": "Germany", "country_code": "DE", "cds_value": 12.8, "scraped_at": "@D-1T12:00:00Z"},
+      {"country_name": "Brazil", "country_code": "BR", "cds_value": 145.2, "scraped_at": "@D-1T12:00:00Z"}
+    ],
+    "total_count": 2
+  }
+}

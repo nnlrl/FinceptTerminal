@@ -2,10 +2,9 @@
 // MacroCalendarService — DataHub producer for the upcoming macro/economic
 // events feed served by Fincept's API (`api.fincept.in/macro/upcoming-events`).
 //
-// Topic: `econ:fincept:upcoming_events`. Payload: `QJsonArray` (the events
-// array as returned by the API). One topic, one producer, one HTTP fetch
-// per refresh — the hub fans out to the EconomicCalendarWidget and any
-// future consumers (report builder, MCP tools, agents).
+// Topic: `econ:fincept:upcoming_events`. Payload: the API's events as a
+// QJsonArray, or a QJsonObject with events and meta in a no-auth build.
+// One producer per topic; the hub fans the result out to its subscribers.
 //
 // Every uncached call costs the user a credit, and the default dashboard shows
 // this topic, so the cadence is deliberately slow: TTL 15 min, min interval
