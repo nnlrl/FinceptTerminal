@@ -18,6 +18,9 @@
 // router or the registry reports a change, coalesced and only while visible.
 
 #include "screens/settings/LlmConfigSection.h"
+
+#include "no_auth/Config.h"
+#include "no_auth/HarnessPicker.h"
 #include "services/harness/HarnessEligibility.h"
 #include "services/harness/HarnessRegistry.h"
 #include "services/harness/IHarnessAdapter.h"
@@ -94,6 +97,8 @@ QString lta_basis_text(const QString& basis) {
         return lta_tr("API key");
     if (basis == QLatin1String("cloud"))
         return lta_tr("cloud key");
+    if (basis == QLatin1String("subscription"))
+        return lta_tr("subscription");
     if (basis == QLatin1String("env_key"))
         return lta_tr("API key from environment");
     return {};
@@ -205,6 +210,8 @@ class LtaTerminalAiTab : public QWidget {
         harness_title_ = lta_label({}, "ltaSection", page_);
         vl->addSpacing(6);
         vl->addWidget(harness_title_);
+        if constexpr (no_auth::kNoAuth)
+            vl->addWidget(new no_auth::HarnessPicker(page_));
         harness_box_ = new QVBoxLayout;
         harness_box_->setSpacing(6);
         vl->addLayout(harness_box_);
@@ -284,19 +291,29 @@ class LtaTerminalAiTab : public QWidget {
 
   private:
     void retranslate() {
-        intro_->setText(lta_tr("Claude Code and Codex, authenticated with an API key, can answer AI Chat, Quick Chat, "
-                               "Dashboard Quick Ask and the workflow tool picker directly — billed to your own API key, "
-                               "no Fincept credits. A personal subscription sign-in is never used for terminal AI (the "
-                               "vendors do not allow other apps to route requests through it); it stays available in "
-                               "the Agent Workbench."));
+        if constexpr (no_auth::kNoAuth) {
+            intro_->setText(lta_tr("Choose an installed local agent for terminal AI. It uses your existing "
+                                   "subscription or API-key sign-in according to its launch policy."));
+        } else {
+            intro_->setText(lta_tr("Claude Code and Codex, authenticated with an API key, can answer AI Chat, Quick Chat, "
+                                   "Dashboard Quick Ask and the workflow tool picker directly — billed to your own API key, "
+                                   "no Fincept credits. A personal subscription sign-in is never used for terminal AI (the "
+                                   "vendors do not allow other apps to route requests through it); it stays available in "
+                                   "the Agent Workbench."));
+        }
         harness_title_->setText(lta_tr("HARNESSES"));
         behaviour_title_->setText(lta_tr("WHEN A HARNESS IS UNAVAILABLE"));
         rb_fallback_->setText(lta_tr("Fall back automatically"));
         rb_ask_->setText(lta_tr("Ask me"));
         rb_fail_->setText(lta_tr("Fail"));
-        behaviour_hint_->setText(lta_tr("Signed out, rate limited, not installed or no answer in time — before anything "
-                                        "was shown, the next model of the feature's route answers once. A fallback to "
-                                        "Fincept LLM spends credits and is always announced."));
+        if constexpr (no_auth::kNoAuth) {
+            behaviour_hint_->setText(lta_tr("If a harness cannot answer before showing anything, your fallback "
+                                            "setting decides whether to use the next configured model."));
+        } else {
+            behaviour_hint_->setText(lta_tr("Signed out, rate limited, not installed or no answer in time — before anything "
+                                            "was shown, the next model of the feature's route answers once. A fallback to "
+                                            "Fincept LLM spends credits and is always announced."));
+        }
         features_title_->setText(lta_tr("FEATURES"));
         features_hint_->setText(lta_tr("What answers each AI feature now (an explicit choice made with a feature's model "
                                        "badge wins). Features that send your financial data use a harness "
@@ -417,40 +434,43 @@ class LtaTerminalAiTab : public QWidget {
             top->addWidget(lta_label(QStringLiteral("· ") + basis, "ltaMuted", row));
         top->addStretch();
 
-        auto* use = new QCheckBox(lta_btn(lta_tr("Use for terminal AI")), row);
-        use->setProperty("fincept_agent_risk", "account"); // agents: lets a coding-agent harness answer for the terminal AI
-        use->setChecked(reg.enabled_for_terminal(id));
-        use->setEnabled(el.eligible);
-        use->setToolTip(el.eligible ? lta_tr("Let this harness answer terminal AI by default (the first time, a dialog "
-                                             "names the vendor that receives the data).")
-                                    : el.reason);
         QPointer<LtaTerminalAiTab> self(this);
-        connect(use, &QCheckBox::clicked, this, [self, id](bool on) {
-            auto& r = lta_h::HarnessRegistry::instance();
-            if (on && !r.terminal_consent(id)) {
-                ui::request_harness_terminal_consent(self ? self->window() : nullptr, id, true, [self](bool) {
-                    if (self)
-                        self->schedule_rebuild(); // the checkbox shows what was decided
-                });
-                return;
-            }
-            r.set_enabled_for_terminal(id, on);
-        });
-        top->addWidget(use);
+        if constexpr (!no_auth::kNoAuth) {
+            auto* use = new QCheckBox(lta_btn(lta_tr("Use for terminal AI")), row);
+            use->setProperty("fincept_agent_risk", "account"); // agents: lets a coding-agent harness answer for the terminal AI
+            use->setChecked(reg.enabled_for_terminal(id));
+            use->setEnabled(el.eligible);
+            use->setToolTip(el.eligible ? lta_tr("Let this harness answer terminal AI by default (the first time, a dialog "
+                                                 "names the vendor that receives the data).")
+                                        : el.reason);
+            connect(use, &QCheckBox::clicked, this, [self, id](bool on) {
+                auto& r = lta_h::HarnessRegistry::instance();
+                if (on && !r.terminal_consent(id)) {
+                    ui::request_harness_terminal_consent(self ? self->window() : nullptr, id, true, [self](bool) {
+                        if (self)
+                            self->schedule_rebuild(); // the checkbox shows what was decided
+                    });
+                    return;
+                }
+                r.set_enabled_for_terminal(id, on);
+            });
+            top->addWidget(use);
 
-        auto* def = new QRadioButton(lta_tr("Default"), row);
-        def->setAutoExclusive(false);
-        def->setChecked(reg.default_harness() == id);
-        def->setToolTip(lta_tr("The harness terminal AI uses first when several are switched on (and the one new "
-                               "Agent Workbench runs start with)."));
-        connect(def, &QRadioButton::clicked, this,
-                [id](bool on) { lta_h::HarnessRegistry::instance().set_default_harness(on ? id : QString()); });
-        top->addWidget(def);
+            auto* def = new QRadioButton(lta_tr("Default"), row);
+            def->setAutoExclusive(false);
+            def->setChecked(reg.default_harness() == id);
+            def->setToolTip(lta_tr("The harness terminal AI uses first when several are switched on (and the one new "
+                                   "Agent Workbench runs start with)."));
+            connect(def, &QRadioButton::clicked, this,
+                    [id](bool on) { lta_h::HarnessRegistry::instance().set_default_harness(on ? id : QString()); });
+            top->addWidget(def);
+        }
         v->addLayout(top);
 
         // Line 2: why (or what it does).
         QString reason = el.reason;
-        if (lta_is_workbench_only(el.state) && el.state != lta_h::TerminalState::ChatUnsupported &&
+        if (!no_auth::kNoAuth && lta_is_workbench_only(el.state) &&
+            el.state != lta_h::TerminalState::ChatUnsupported &&
             el.state != lta_h::TerminalState::ReadOnlyUnverified)
             reason = lta_tr("Workbench only — sign in with an API key to use it for terminal AI.") +
                      QLatin1Char(' ') + el.reason;
@@ -504,7 +524,7 @@ class LtaTerminalAiTab : public QWidget {
             any = true;
         }
         bottom->addStretch();
-        if (el.state == lta_h::TerminalState::ConsentNeeded) {
+        if (!no_auth::kNoAuth && el.state == lta_h::TerminalState::ConsentNeeded) {
             auto* ok = lta_button(lta_tr("REVIEW AND ALLOW…"), "ltaBtn", row);
             connect(ok, &QPushButton::clicked, this, [self, id]() {
                 ui::request_harness_terminal_consent(self ? self->window() : nullptr, id, true, [self](bool) {

@@ -14,6 +14,7 @@
 #include "services/geopolitics/GeopoliticsService.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
+#include "no_auth/Config.h"
 #include "ui/widgets/AutoLoadPane.h"
 #include "ui/widgets/EmptyState.h"
 #include "services/billing/PlanAccess.h"
@@ -96,11 +97,15 @@ QJsonObject geo_scr_page_to_json(const EventsPage& page) {
     o[QStringLiteral("credits_used")] = page.credits_used;
     o[QStringLiteral("remaining_credits")] = page.remaining_credits;
     o[QStringLiteral("request_key")] = page.request_key;
+    if constexpr (no_auth::kNoAuth)
+        o[QStringLiteral("meta")] = page.meta;
     return o;
 }
 
 EventsPage geo_scr_page_from_json(const QJsonObject& o) {
     EventsPage page;
+    if constexpr (no_auth::kNoAuth)
+        page.meta = o.value(QStringLiteral("meta")).toObject();
     const QJsonArray arr = o.value(QStringLiteral("events")).toArray();
     page.events.reserve(arr.size());
     for (const auto& v : arr)
@@ -199,7 +204,9 @@ void GeopoliticsScreen::showEvent(QShowEvent* e) {
         configure_events_preview();
         auto* pane = monitor_panel_->events_pane();
         pane->set_view(events_view_key(1));
-        if (applied_country_.isEmpty() && applied_city_.isEmpty() && applied_category_.isEmpty()) {
+        if constexpr (no_auth::kNoAuth) {
+            pane->set_policy(ui::AutoLoadPane::Policy::AutoRun);
+        } else if (applied_country_.isEmpty() && applied_city_.isEmpty() && applied_category_.isEmpty()) {
             const QVariant hub_copy = datahub::DataHub::instance().peek(QStringLiteral("geopolitics:events"));
             if (hub_copy.canConvert<EventsPage>() && hub_copy.value<EventsPage>().request_key == events_view_key(1)) {
                 use_hub_copy_once_ = true;
@@ -347,7 +354,11 @@ void GeopoliticsScreen::build_ui() {
     // of"; with none, its preview says what LOAD fetches and costs.
     {
         auto* pane = monitor_panel_->events_pane();
-        pane->set_cache_key(QStringLiteral("geopolitics/events"), kGeoScreenKeepDays);
+        if constexpr (!no_auth::kNoAuth) {
+            pane->set_cache_key(QStringLiteral("geopolitics/events"), kGeoScreenKeepDays);
+        } else {
+            pane->set_cost_credits(0, QStringLiteral("news_events"));
+        }
         pane->set_loading_text(tr("LOADING THE LATEST EVENTS…"));
         pane->set_start([this](quint64 id) { start_events_request(id); });
         pane->set_cancel([this](quint64 id) {
@@ -892,6 +903,15 @@ void GeopoliticsScreen::configure_events_preview() {
     auto* es = monitor_panel_->events_pane()->preview();
     es->set_glyph(QStringLiteral("◉"), ui::EmptyState::Tone::Warning);
     es->set_title(tr("Latest geopolitical events"));
+    if constexpr (no_auth::kNoAuth) {
+        es->set_message({});
+        es->set_details({{tr("Filters"), filters.isEmpty() ? tr("All countries · all categories")
+                                                          : filters.join(QStringLiteral(" · "))}});
+        es->set_note({});
+        es->set_primary_action(tr("LOAD EVENTS"));
+        es->set_secondary_action(tr("BROWSE HDX DATA (FREE)"));
+        return;
+    }
     es->set_message(tr("Conflict, protest and crisis events from the Fincept news-event feed: plotted on the map, "
                        "ranked by category and hotspot, newest first. Events are loaded on request — opening this "
                        "screen never spends credits."));
@@ -925,6 +945,11 @@ void GeopoliticsScreen::configure_no_match_state() {
                                       : tr("Nothing was reported for %1 on this page. Widen the filters or clear "
                                            "them for the global feed.")
                                             .arg(filters.join(QStringLiteral(" · "))));
+    if constexpr (no_auth::kNoAuth) {
+        es->set_note({});
+        es->set_primary_action(filters.isEmpty() ? QString() : tr("CLEAR FILTERS"));
+        return;
+    }
     const bool included = billing::PlanAccess::instance().included(QStringLiteral("news_events"));
     if (included)
         es->set_note(tr("Included with your Pro plan — no credits used"), ui::EmptyState::Tone::Info);
@@ -990,6 +1015,13 @@ void GeopoliticsScreen::render_events_payload(const QJsonValue& payload, const Q
         status_label_->setText(tr("READY"));
         status_label_->setToolTip(QString()); // clear any stale error detail
         set_status_color(ui::colors::SUCCESS());
+    }
+    if constexpr (no_auth::kNoAuth) {
+        const QString source_name = page.meta.value(QStringLiteral("source_name")).toString();
+        if (!source_name.isEmpty()) {
+            status_label_->setText(source_name);
+            status_label_->setToolTip(source_name);
+        }
     }
     // The 5-minute refresh must not throw away the user's pan/zoom.
     monitor_panel_->set_map_message(QString()); // events arrived: drop an earlier failure note

@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/no_auth/geo">
+        <file>geopolitics.categories.json</file>
+        <file>geopolitics.cities.json</file>
+        <file>geopolitics.countries.json</file>
+        <file>geopolitics.events.json</file>
+        <file>maritime.area.json</file>
+        <file>maritime.history.json</file>
+        <file alias="maritime.position.json">maritime.area.json</file>
+        <file alias="maritime.multi.json">maritime.area.json</file>
+    </qresource>
+</RCC>

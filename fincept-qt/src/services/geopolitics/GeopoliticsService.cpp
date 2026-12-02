@@ -8,6 +8,8 @@
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
+#include "no_auth/geo/PlaceholderReply.h"
 #include "python/PythonRunner.h"
 #include "storage/cache/CacheManager.h"
 
@@ -139,176 +141,215 @@ void GeopoliticsService::fetch_events(const QString& country, const QString& cit
     const QString request_key = events_request_key(country, city, category, limit, page, source, date_from, date_to);
 
     QPointer<GeopoliticsService> self = this;
-    HttpClient::instance().get(
-        url.toString(),
-        [self, limit, page, hub_eligible, request_key](Result<QJsonDocument> result) {
-            if (!self)
-                return;
-            if (!result.is_ok()) {
-                {
-                    // Expected refusals (signed out, out of credits, route not offered by this
-                    // server) are INFO; anything else is a degraded source: WARN (policy B.1).
-                    const int status = HttpClient::status_from_error(result.error());
-                    if (status == 401 || status == 402 || status == 404)
-                        LOG_INFO("Geopolitics", logf("Events fetch failed", {{"status", status},
-                                                                             {"error", QString::fromStdString(result.error())}}));
-                    else
-                        LOG_WARN("Geopolitics", logf("Events fetch failed", {{"status", status},
-                                                                             {"error", QString::fromStdString(result.error())}}));
-                }
-                emit self->error_occurred("events", QString::fromStdString(result.error()));
-                if (self->hub_registered_ && hub_eligible)
-                    self->note_hub_refusal(QStringLiteral("geopolitics:events"),
-                                           geo_svc_publish_error(QStringLiteral("geopolitics:events"),
-                                                                 QString::fromStdString(result.error())));
-                return;
+    auto reply = [self, limit, page, hub_eligible, request_key, q](Result<QJsonDocument> result) {
+        if (!self)
+            return;
+        if (!result.is_ok()) {
+            {
+                // Expected refusals (signed out, out of credits, route not offered by this
+                // server) are INFO; anything else is a degraded source: WARN (policy B.1).
+                const int status = HttpClient::status_from_error(result.error());
+                if (status == 401 || status == 402 || status == 404)
+                    LOG_INFO("Geopolitics", logf("Events fetch failed", {{"status", status},
+                                                                         {"error", QString::fromStdString(result.error())}}));
+                else
+                    LOG_WARN("Geopolitics", logf("Events fetch failed", {{"status", status},
+                                                                         {"error", QString::fromStdString(result.error())}}));
             }
-            // Response envelope:
-            //   {success, message, data: {events:[...], pagination:{...},
-            //                             filters_applied:{...},
-            //                             credits_used:N, remaining_credits:N}}
-            const auto root = result.value().object();
-            const auto obj = root.contains("data") ? root["data"].toObject() : root;
-            const auto arr = obj["events"].toArray();
-
-            EventsPage page_data;
-            page_data.request_key = request_key;
-            page_data.events.reserve(arr.size());
-            for (const auto& v : arr) {
-                const auto e = v.toObject();
-                NewsEvent ev;
-                ev.url = e["url"].toString();
-                ev.source = e["source"].toString();
-                ev.event_category = e["event_category"].toString();
-                ev.title = e["title"].toString();
-                ev.city = e["city"].toString();
-                ev.country = e["country"].toString();
-                const auto lat_v = e["latitude"];
-                const auto lng_v = e["longitude"];
-                ev.has_coords = lat_v.isDouble() && lng_v.isDouble();
-                ev.latitude = ev.has_coords ? lat_v.toDouble() : 0.0;
-                ev.longitude = ev.has_coords ? lng_v.toDouble() : 0.0;
-                ev.extracted_date = e["extracted_date"].toString();
-                ev.created_at = e["created_at"].toString();
-                page_data.events.append(ev);
-            }
-
-            // Newest first — extracted_date is "YYYY-MM-DD HH:MM:SS" so plain
-            // string comparison is lexicographically correct.
-            std::sort(page_data.events.begin(), page_data.events.end(),
-                      [](const NewsEvent& a, const NewsEvent& b) { return a.extracted_date > b.extracted_date; });
-
-            if (obj.contains("pagination")) {
-                const auto p = obj["pagination"].toObject();
-                page_data.total_events = p["total_events"].toInt(page_data.events.size());
-                page_data.current_page = p["current_page"].toInt(page);
-                page_data.total_pages = p["total_pages"].toInt(0);
-                page_data.events_per_page = p["events_per_page"].toInt(limit);
-                page_data.has_next = p["has_next"].toBool(false);
-                page_data.has_prev = p["has_prev"].toBool(false);
-            } else {
-                page_data.total_events = obj["total"].toInt(page_data.events.size());
-                page_data.current_page = page;
-                page_data.events_per_page = limit;
-            }
-            page_data.credits_used = geo_svc_credit_value(obj["credits_used"], 0.0);
-            page_data.remaining_credits = geo_svc_credit_value(obj["remaining_credits"], -1.0);
-            // (A CacheManager copy of every page used to be written here "for offline
-            // replay", but nothing ever read it back — the hub keeps the last page.)
-
-            LOG_DEBUG("Geopolitics", QString("Loaded %1 events (page %2/%3, total %4, %5 credits left)")
-                                        .arg(page_data.events.size())
-                                        .arg(page_data.current_page)
-                                        .arg(page_data.total_pages)
-                                        .arg(page_data.total_events)
-                                        .arg(page_data.remaining_credits, 0, 'f', 2));
-
-            emit self->events_loaded(page_data);
+            emit self->error_occurred("events", QString::fromStdString(result.error()));
             if (self->hub_registered_ && hub_eligible)
-                publish_to_hub(QStringLiteral("geopolitics:events"), QVariant::fromValue(page_data));
-        });
+                self->note_hub_refusal(QStringLiteral("geopolitics:events"),
+                                       geo_svc_publish_error(QStringLiteral("geopolitics:events"),
+                                                             QString::fromStdString(result.error())));
+            return;
+        }
+        // Response envelope:
+        //   {success, message, data: {events:[...], pagination:{...},
+        //                             filters_applied:{...},
+        //                             credits_used:N, remaining_credits:N}}
+        const auto root = result.value().object();
+        const auto obj = root.contains("data") ? root["data"].toObject() : root;
+        const auto arr = obj["events"].toArray();
+
+        EventsPage page_data;
+        page_data.request_key = request_key;
+        if constexpr (no_auth::kNoAuth)
+            page_data.meta = root.value(QStringLiteral("meta")).toObject();
+        bool sample = false;
+        if constexpr (no_auth::kNoAuth)
+            sample = placeholder::is_placeholder(page_data.meta.value(QStringLiteral("source")).toString());
+        page_data.events.reserve(arr.size());
+        for (const auto& v : arr) {
+            const auto e = v.toObject();
+            if (sample) {
+                const auto matches = [&e, &q](const QString& field) {
+                    const QString filter = q.queryItemValue(field).trimmed();
+                    return filter.isEmpty() || e.value(field).toString().compare(filter, Qt::CaseInsensitive) == 0;
+                };
+                const QString date = e.value(QStringLiteral("extracted_date")).toString().left(10);
+                const QString from = q.queryItemValue(QStringLiteral("date_from"));
+                const QString to = q.queryItemValue(QStringLiteral("date_to"));
+                if (!matches(QStringLiteral("country")) || !matches(QStringLiteral("city")) ||
+                    !matches(QStringLiteral("event_category")) || !matches(QStringLiteral("source")) ||
+                    (!from.isEmpty() && date < from) || (!to.isEmpty() && date > to))
+                    continue;
+            }
+            NewsEvent ev;
+            ev.url = e["url"].toString();
+            ev.source = e["source"].toString();
+            ev.event_category = e["event_category"].toString();
+            ev.title = e["title"].toString();
+            ev.city = e["city"].toString();
+            ev.country = e["country"].toString();
+            const auto lat_v = e["latitude"];
+            const auto lng_v = e["longitude"];
+            ev.has_coords = lat_v.isDouble() && lng_v.isDouble();
+            ev.latitude = ev.has_coords ? lat_v.toDouble() : 0.0;
+            ev.longitude = ev.has_coords ? lng_v.toDouble() : 0.0;
+            ev.extracted_date = e["extracted_date"].toString();
+            ev.created_at = e["created_at"].toString();
+            page_data.events.append(ev);
+        }
+
+        // Newest first — extracted_date is "YYYY-MM-DD HH:MM:SS" so plain
+        // string comparison is lexicographically correct.
+        std::sort(page_data.events.begin(), page_data.events.end(),
+                  [](const NewsEvent& a, const NewsEvent& b) { return a.extracted_date > b.extracted_date; });
+
+        if (sample) {
+            const qsizetype count = page_data.events.size();
+            const int page_size = limit > 0 ? limit : std::max(1, static_cast<int>(count));
+            page_data.total_events = static_cast<int>(count);
+            page_data.current_page = std::max(1, page);
+            page_data.total_pages = count == 0 ? 1 : 1 + static_cast<int>((count - 1) / page_size);
+            page_data.events_per_page = page_size;
+            page_data.has_next = page_data.current_page < page_data.total_pages;
+            page_data.has_prev = page_data.current_page > 1;
+            const auto offset = static_cast<qint64>(page_data.current_page - 1) * page_size;
+            page_data.events = offset < count ? page_data.events.mid(offset, page_size) : QVector<NewsEvent>{};
+        } else if (obj.contains("pagination")) {
+            const auto p = obj["pagination"].toObject();
+            page_data.total_events = p["total_events"].toInt(page_data.events.size());
+            page_data.current_page = p["current_page"].toInt(page);
+            page_data.total_pages = p["total_pages"].toInt(0);
+            page_data.events_per_page = p["events_per_page"].toInt(limit);
+            page_data.has_next = p["has_next"].toBool(false);
+            page_data.has_prev = p["has_prev"].toBool(false);
+        } else {
+            page_data.total_events = obj["total"].toInt(page_data.events.size());
+            page_data.current_page = page;
+            page_data.events_per_page = limit;
+        }
+        page_data.credits_used = geo_svc_credit_value(obj["credits_used"], 0.0);
+        page_data.remaining_credits = geo_svc_credit_value(obj["remaining_credits"], -1.0);
+        // (A CacheManager copy of every page used to be written here "for offline
+        // replay", but nothing ever read it back — the hub keeps the last page.)
+
+        LOG_DEBUG("Geopolitics", QString("Loaded %1 events (page %2/%3, total %4, %5 credits left)")
+                                    .arg(page_data.events.size())
+                                    .arg(page_data.current_page)
+                                    .arg(page_data.total_pages)
+                                    .arg(page_data.total_events)
+                                    .arg(page_data.remaining_credits, 0, 'f', 2));
+
+        emit self->events_loaded(page_data);
+        if (self->hub_registered_ && hub_eligible)
+            publish_to_hub(QStringLiteral("geopolitics:events"), QVariant::fromValue(page_data));
+    };
+    if constexpr (no_auth::kNoAuth)
+        no_auth::geo::answer(QStringLiteral("geopolitics.events"), request_key, this, std::move(reply));
+    else
+        HttpClient::instance().get(url.toString(), std::move(reply));
 }
 
 bool GeopoliticsService::fetch_unique_countries(bool cache_only) {
     // Cache hit — deserialize and emit, otherwise go to network.
-    const QVariant cached = fincept::CacheManager::instance().get("geo:countries");
-    if (!cached.isNull()) {
-        const QJsonArray arr = QJsonDocument::fromJson(cached.toString().toUtf8()).array();
-        QVector<UniqueCountry> countries;
-        countries.reserve(arr.size());
-        for (const auto& v : arr) {
-            const auto o = v.toObject();
-            countries.append({o["country"].toString(), o["event_count"].toInt()});
-        }
-        emit countries_loaded(countries);
-        // A hub-driven refresh that lands on a cache hit must still fill the topic,
-        // otherwise its subscribers wait for the cache entry to expire.
-        if (hub_registered_)
-            publish_to_hub(QStringLiteral("geopolitics:countries"), QVariant::fromValue(countries));
-        return true;
-    }
-    if (cache_only)
-        return false;
-
-    QPointer<GeopoliticsService> self = this;
-    HttpClient::instance().get(
-        geo_api_base() + "?get_unique_countries=true&limit=100", [self](Result<QJsonDocument> result) {
-            if (!self)
-                return;
-            if (!result.is_ok()) {
-                emit self->error_occurred("countries", QString::fromStdString(result.error()));
-                if (self->hub_registered_)
-                    self->note_hub_refusal(QStringLiteral("geopolitics:countries"),
-                                           geo_svc_publish_error(QStringLiteral("geopolitics:countries"),
-                                                                 QString::fromStdString(result.error())));
-                return;
-            }
-            auto root = result.value().object();
-            auto data = root.contains("data") ? root["data"].toObject() : root;
-            auto arr = data["unique_countries"].toArray();
+    if constexpr (!no_auth::kNoAuth) {
+        const QVariant cached = fincept::CacheManager::instance().get("geo:countries");
+        if (!cached.isNull()) {
+            const QJsonArray arr = QJsonDocument::fromJson(cached.toString().toUtf8()).array();
             QVector<UniqueCountry> countries;
             countries.reserve(arr.size());
-            QJsonArray to_cache;
             for (const auto& v : arr) {
-                auto o = v.toObject();
-                const QString name = o["country"].toString();
-                const int count = o["event_count"].toInt();
-                countries.append({name, count});
-                QJsonObject entry;
-                entry["country"] = name;
-                entry["event_count"] = count;
-                to_cache.append(entry);
+                const auto o = v.toObject();
+                countries.append({o["country"].toString(), o["event_count"].toInt()});
             }
+            emit countries_loaded(countries);
+            // A hub-driven refresh that lands on a cache hit must still fill the topic,
+            // otherwise its subscribers wait for the cache entry to expire.
+            if (hub_registered_)
+                publish_to_hub(QStringLiteral("geopolitics:countries"), QVariant::fromValue(countries));
+            return true;
+        }
+        if (cache_only)
+            return false;
+    }
+
+    QPointer<GeopoliticsService> self = this;
+    auto reply = [self](Result<QJsonDocument> result) {
+        if (!self)
+            return;
+        if (!result.is_ok()) {
+            emit self->error_occurred("countries", QString::fromStdString(result.error()));
+            if (self->hub_registered_)
+                self->note_hub_refusal(QStringLiteral("geopolitics:countries"),
+                                       geo_svc_publish_error(QStringLiteral("geopolitics:countries"),
+                                                             QString::fromStdString(result.error())));
+            return;
+        }
+        auto root = result.value().object();
+        auto data = root.contains("data") ? root["data"].toObject() : root;
+        auto arr = data["unique_countries"].toArray();
+        QVector<UniqueCountry> countries;
+        countries.reserve(arr.size());
+        QJsonArray to_cache;
+        for (const auto& v : arr) {
+            auto o = v.toObject();
+            const QString name = o["country"].toString();
+            const int count = o["event_count"].toInt();
+            countries.append({name, count});
+            QJsonObject entry;
+            entry["country"] = name;
+            entry["event_count"] = count;
+            to_cache.append(entry);
+        }
+        if constexpr (!no_auth::kNoAuth)
             fincept::CacheManager::instance().put(
                 "geo:countries", QVariant(QString::fromUtf8(QJsonDocument(to_cache).toJson(QJsonDocument::Compact))),
                 kRefDataTtlSec, "geopolitics");
-            emit self->countries_loaded(countries);
-            if (self->hub_registered_)
-                publish_to_hub(QStringLiteral("geopolitics:countries"), QVariant::fromValue(countries));
-        });
+        emit self->countries_loaded(countries);
+        if (self->hub_registered_)
+            publish_to_hub(QStringLiteral("geopolitics:countries"), QVariant::fromValue(countries));
+    };
+    if constexpr (no_auth::kNoAuth)
+        no_auth::geo::answer(QStringLiteral("geopolitics.countries"), {}, this, std::move(reply));
+    else
+        HttpClient::instance().get(geo_api_base() + "?get_unique_countries=true&limit=100", std::move(reply));
     return false;
 }
 
 bool GeopoliticsService::fetch_unique_categories(bool cache_only) {
-    const QVariant cached = fincept::CacheManager::instance().get("geo:categories");
-    if (!cached.isNull()) {
-        const QJsonArray arr = QJsonDocument::fromJson(cached.toString().toUtf8()).array();
-        QVector<UniqueCategory> cats;
-        cats.reserve(arr.size());
-        for (const auto& v : arr) {
-            const auto o = v.toObject();
-            cats.append({o["event_category"].toString(), o["event_count"].toInt()});
+    if constexpr (!no_auth::kNoAuth) {
+        const QVariant cached = fincept::CacheManager::instance().get("geo:categories");
+        if (!cached.isNull()) {
+            const QJsonArray arr = QJsonDocument::fromJson(cached.toString().toUtf8()).array();
+            QVector<UniqueCategory> cats;
+            cats.reserve(arr.size());
+            for (const auto& v : arr) {
+                const auto o = v.toObject();
+                cats.append({o["event_category"].toString(), o["event_count"].toInt()});
+            }
+            emit categories_loaded(cats);
+            if (hub_registered_)
+                publish_to_hub(QStringLiteral("geopolitics:categories"), QVariant::fromValue(cats));
+            return true;
         }
-        emit categories_loaded(cats);
-        if (hub_registered_)
-            publish_to_hub(QStringLiteral("geopolitics:categories"), QVariant::fromValue(cats));
-        return true;
+        if (cache_only)
+            return false;
     }
-    if (cache_only)
-        return false;
 
     QPointer<GeopoliticsService> self = this;
-    HttpClient::instance().get(geo_api_base() + "?get_unique_categories=true", [self](Result<QJsonDocument> result) {
+    auto reply = [self](Result<QJsonDocument> result) {
         if (!self)
             return;
         if (!result.is_ok()) {
@@ -335,13 +376,18 @@ bool GeopoliticsService::fetch_unique_categories(bool cache_only) {
             entry["event_count"] = count;
             to_cache.append(entry);
         }
-        fincept::CacheManager::instance().put(
-            "geo:categories", QVariant(QString::fromUtf8(QJsonDocument(to_cache).toJson(QJsonDocument::Compact))),
-            kRefDataTtlSec, "geopolitics");
+        if constexpr (!no_auth::kNoAuth)
+            fincept::CacheManager::instance().put(
+                "geo:categories", QVariant(QString::fromUtf8(QJsonDocument(to_cache).toJson(QJsonDocument::Compact))),
+                kRefDataTtlSec, "geopolitics");
         emit self->categories_loaded(cats);
         if (self->hub_registered_)
             publish_to_hub(QStringLiteral("geopolitics:categories"), QVariant::fromValue(cats));
-    });
+    };
+    if constexpr (no_auth::kNoAuth)
+        no_auth::geo::answer(QStringLiteral("geopolitics.categories"), {}, this, std::move(reply));
+    else
+        HttpClient::instance().get(geo_api_base() + "?get_unique_categories=true", std::move(reply));
     return false;
 }
 
@@ -351,42 +397,44 @@ bool GeopoliticsService::fetch_unique_cities(bool cache_only) {
     // no limit (every city the events database knows), so — as for the maritime
     // area search — the GUI thread only reads the cache row, writes the copy and
     // emits; parsing, shaping and serialising run on a worker.
-    const QVariant cached = fincept::CacheManager::instance().get("geo:cities");
-    if (!cached.isNull()) {
-        QPointer<GeopoliticsService> self = this;
-        const quint64 shown_at_read = cities_fetch_shown_;
-        QThreadPool::globalInstance()->start([self, shown_at_read, text = cached.toString()]() {
-            QStringList cached_cities;
-            const QJsonArray arr = QJsonDocument::fromJson(text.toUtf8()).array();
-            cached_cities.reserve(arr.size());
-            for (const auto& v : arr)
-                cached_cities.append(v.toString());
-            // Back on the GUI thread: signal, hub.
-            QMetaObject::invokeMethod(
-                QCoreApplication::instance(),
-                [self, shown_at_read, cached_cities = std::move(cached_cities)]() {
-                    if (!self)
-                        return;
-                    if (self->cities_fetch_shown_ != shown_at_read)
-                        return; // a freshly fetched list was emitted meanwhile: this copy is older
-                    emit self->cities_loaded(cached_cities);
-                    // A hub-driven refresh that lands on a cache hit must still fill the topic.
-                    if (self->hub_registered_)
-                        publish_to_hub(QStringLiteral("geopolitics:cities"), QVariant::fromValue(cached_cities));
-                },
-                Qt::QueuedConnection);
-        });
-        return true;
+    if constexpr (!no_auth::kNoAuth) {
+        const QVariant cached = fincept::CacheManager::instance().get("geo:cities");
+        if (!cached.isNull()) {
+            QPointer<GeopoliticsService> self = this;
+            const quint64 shown_at_read = cities_fetch_shown_;
+            QThreadPool::globalInstance()->start([self, shown_at_read, text = cached.toString()]() {
+                QStringList cached_cities;
+                const QJsonArray arr = QJsonDocument::fromJson(text.toUtf8()).array();
+                cached_cities.reserve(arr.size());
+                for (const auto& v : arr)
+                    cached_cities.append(v.toString());
+                // Back on the GUI thread: signal, hub.
+                QMetaObject::invokeMethod(
+                    QCoreApplication::instance(),
+                    [self, shown_at_read, cached_cities = std::move(cached_cities)]() {
+                        if (!self)
+                            return;
+                        if (self->cities_fetch_shown_ != shown_at_read)
+                            return; // a freshly fetched list was emitted meanwhile: this copy is older
+                        emit self->cities_loaded(cached_cities);
+                        // A hub-driven refresh that lands on a cache hit must still fill the topic.
+                        if (self->hub_registered_)
+                            publish_to_hub(QStringLiteral("geopolitics:cities"), QVariant::fromValue(cached_cities));
+                    },
+                    Qt::QueuedConnection);
+            });
+            return true;
+        }
+        if (cache_only)
+            return false;
     }
-    if (cache_only)
-        return false;
 
     // Every city the events database knows (no limit): its size grows with the
     // data, so the body is parsed on HttpClient's worker, not the GUI thread.
     QPointer<GeopoliticsService> self = this;
     const quint64 fetch_seq = ++cities_fetch_seq_;
     const QString url = geo_api_base() + "?get_unique_cities=true";
-    HttpClient::instance().get_large(url, [self, fetch_seq](Result<QJsonDocument> result) {
+    auto reply = [self, fetch_seq](Result<QJsonDocument> result) {
         if (!self)
             return;
         if (!result.is_ok()) {
@@ -422,7 +470,8 @@ bool GeopoliticsService::fetch_unique_cities(bool cache_only) {
                     if (fetch_seq < self->cities_fetch_shown_)
                         return; // a newer fetch's list was already emitted (and cached)
                     self->cities_fetch_shown_ = fetch_seq;
-                    fincept::CacheManager::instance().put("geo:cities", QVariant(cities_json), kRefDataTtlSec,
+                    if constexpr (!no_auth::kNoAuth)
+                        fincept::CacheManager::instance().put("geo:cities", QVariant(cities_json), kRefDataTtlSec,
                                                           "geopolitics");
                     emit self->cities_loaded(cities);
                     if (self->hub_registered_)
@@ -430,7 +479,11 @@ bool GeopoliticsService::fetch_unique_cities(bool cache_only) {
                 },
                 Qt::QueuedConnection);
         });
-    }, this);
+    };
+    if constexpr (no_auth::kNoAuth)
+        no_auth::geo::answer(QStringLiteral("geopolitics.cities"), {}, this, std::move(reply));
+    else
+        HttpClient::instance().get_large(url, std::move(reply), this);
     return false;
 }
 
@@ -639,7 +692,7 @@ void GeopoliticsService::refresh(const QStringList& topics) {
     // dashboard can subscribe — or be pre-warmed — before sign-in completes:
     // don't send those requests just to collect 401s.
     const QString key = auth::AuthManager::instance().session().api_key;
-    if (key.isEmpty()) {
+    if (!no_auth::kNoAuth && key.isEmpty()) {
         for (const auto& topic : topics) {
             if (topic == QStringLiteral("geopolitics:events") || topic == QStringLiteral("geopolitics:countries") ||
                 topic == QStringLiteral("geopolitics:categories") || topic == QStringLiteral("geopolitics:cities")) {

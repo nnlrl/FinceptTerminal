@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "data": {
+    "events": [
+      {
+        "source": "Sample wire",
+        "event_category": "diplomacy",
+        "title": "Illustrative regional shipping talks",
+        "city": "Rotterdam",
+        "country": "Netherlands",
+        "latitude": 51.92,
+        "longitude": 4.48,
+        "extracted_date": "@D+0 08:30:00",
+        "created_at": "@D+0 08:30:00"
+      },
+      {
+        "source": "Sample wire",
+        "event_category": "maritime",
+        "title": "Illustrative port coordination exercise",
+        "city": "Singapore",
+        "country": "Singapore",
+        "latitude": 1.29,
+        "longitude": 103.85,
+        "extracted_date": "@D-1 12:00:00",
+        "created_at": "@D-1 12:00:00"
+      },
+      {
+        "source": "Sample wire",
+        "event_category": "strategic",
+        "title": "Illustrative freight planning meeting",
+        "city": "Valpara\u00edso",
+        "country": "Chile",
+        "latitude": -33.05,
+        "longitude": -71.62,
+        "extracted_date": "@D-2 14:15:00",
+        "created_at": "@D-2 14:15:00"
+      }
+    ]
+  }
+}

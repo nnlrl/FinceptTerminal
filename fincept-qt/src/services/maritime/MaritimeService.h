@@ -39,7 +39,7 @@ class MaritimeService : public QObject, public fincept::datahub::Producer {
     /// The kept copy of this exact search (kept 14 days; a search still only
     /// answers from it while it is younger than 10 min). Cheap — a small
     /// side entry, not the copy itself: true + when it was bought, or false.
-    bool area_cached_at(const AreaSearchParams& params, qint64* fetched_at_ms) const;
+    bool area_cached_at(const AreaSearchParams& params, qint64* fetched_at_ms, QJsonObject* meta = nullptr) const;
     /// Hand the kept copy to `done` (on the GUI thread, in `context`), parsed off
     /// the GUI thread — never a request, never the shared vessels_loaded signal
     /// (a screen shows its last result on open with it; 8 credits saved).
