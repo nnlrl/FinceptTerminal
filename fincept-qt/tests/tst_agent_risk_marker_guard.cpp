@@ -190,7 +190,7 @@ const Pin kPins[] = {
     {"screens/settings/SecuritySection.cpp", "sec_change_pin_btn_", "account", 1},
     {"screens/settings/VoiceConfigSection.cpp", "save_btn_", "account", 1},
     {"ui/navigation/ToolBar.cpp", "logout_btn_", "account", 1},
-    {"ui/navigation/ToolBar.cpp", "m->actions().constLast()", "account", 1},
+    {"ui/navigation/ToolBar.cpp", "logout", "account", 1},
     {"ui/navigation/ToolBar.cpp", "menu->actions().constLast()", "account", 1},
 };
 
