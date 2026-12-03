@@ -22,8 +22,8 @@
 //          --system-prompt <text> [--model M] [--effort E] [--json-schema S]
 //          [--resume <session>]                          (chat_persist_session only)
 //   No built-in tool at all (--tools ""), user / project settings ignored
-//   (--restricted), only the terminal's MCP server; CLAUDE_CODE_OAUTH_TOKEN is
-//   removed from the child (a subscription token never serves terminal AI).
+//   (--restricted), only the terminal's MCP server. The regular build strips
+//   CLAUDE_CODE_OAUTH_TOKEN from the child.
 //   Read-only is therefore enforced by tool removal, not an OS sandbox (which
 //   native Windows does not have).
 //

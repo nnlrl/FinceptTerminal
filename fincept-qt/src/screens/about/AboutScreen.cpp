@@ -1,6 +1,7 @@
 #include "screens/about/AboutScreen.h"
 
 #include "core/config/AppPaths.h"
+#include "no_auth/Config.h"
 #include "services/updater/UpdateService.h"
 #include "ui/theme/Theme.h"
 #include "ui/widgets/EnterprisePromo.h"
@@ -266,7 +267,7 @@ AboutScreen::AboutScreen(QWidget* parent) : QWidget(parent) {
         // Enterprise — the separate closed-source product, not a licence for this build.
         // Fincept no longer sells a commercial licence for the open-source edition;
         // commercial, institutional and academic use is served by Enterprise instead.
-        {
+        if constexpr (!no_auth::kNoAuth) {
             auto* panel = makePanel();
             auto* pvl = new QVBoxLayout(panel);
             pvl->setContentsMargins(0, 0, 0, 0);
@@ -445,6 +446,7 @@ AboutScreen::AboutScreen(QWidget* parent) : QWidget(parent) {
         struct Link {
             QString label;
             QString url;
+            bool enterprise_promo = false;
         };
         // Every URL here must resolve. docs/TRADEMARK.md and docs/CLA.md do NOT
         // exist in the repository — those two buttons opened GitHub 404 pages.
@@ -452,22 +454,29 @@ AboutScreen::AboutScreen(QWidget* parent) : QWidget(parent) {
         const Link links[] = {
             {tr("GitHub Repository"), "https://github.com/Fincept-Corporation/FinceptTerminal"},
             {tr("License (AGPL-3.0)"), "https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/LICENSE"},
-            {tr("Fincept Enterprise"), ui::enterprise::url_with_ref(ui::enterprise::site_url(), QStringLiteral("about"))},
+            {tr("Fincept Enterprise"), ui::enterprise::url_with_ref(ui::enterprise::site_url(), QStringLiteral("about")),
+             true},
             {tr("Documentation"), "https://github.com/Fincept-Corporation/FinceptTerminal/tree/main/docs"},
             {tr("Contributing Guide"),
              "https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/docs/CONTRIBUTING.md"},
             {tr("Official Website"), "https://fincept.in"},
         };
 
-        for (int i = 0; i < 6; ++i) {
-            auto* btn = new QPushButton(links[i].label);
+        int cell = 0;
+        for (const auto& link : links) {
+            if (no_auth::kNoAuth && link.enterprise_promo) {
+                resource_btns_.append(nullptr); // Preserve the translation index.
+                continue;
+            }
+            auto* btn = new QPushButton(link.label);
             btn->setStyleSheet(LINK_BTN());
             btn->setMinimumHeight(36);
-            const QString url = links[i].url;
-            btn->setAccessibleName(links[i].label);
+            const QString url = link.url;
+            btn->setAccessibleName(link.label);
             btn->setToolTip(url);
             connect(btn, &QPushButton::clicked, this, [url]() { QDesktopServices::openUrl(QUrl(url)); });
-            grid->addWidget(btn, i / 3, i % 3);
+            grid->addWidget(btn, cell / 3, cell % 3);
+            ++cell;
             resource_btns_.append(btn);
         }
 
@@ -612,7 +621,8 @@ void AboutScreen::retranslateUi() {
     if (resource_btns_.size() == 6) {
         resource_btns_[0]->setText(tr("GitHub Repository"));
         resource_btns_[1]->setText(tr("License (AGPL-3.0)"));
-        resource_btns_[2]->setText(tr("Fincept Enterprise"));
+        if (resource_btns_[2])
+            resource_btns_[2]->setText(tr("Fincept Enterprise"));
         resource_btns_[3]->setText(tr("Documentation"));
         resource_btns_[4]->setText(tr("Contributing Guide"));
         resource_btns_[5]->setText(tr("Official Website"));

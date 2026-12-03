@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/no_auth/data">
+        <file alias="calendar.earnings.json">calendar.earnings.json</file>
+        <file alias="analyst.overview.json">analyst.overview.json</file>
+        <file alias="calendar.economic.json">calendar.economic.json</file>
+        <file alias="calendar.ipos.json">calendar.ipos.json</file>
+        <file alias="calendar.splits.json">calendar.splits.json</file>
+        <file alias="crypto.global.json">crypto.global.json</file>
+        <file alias="crypto.trending.json">crypto.trending.json</file>
+        <file alias="options.chain.json">options.chain.json</file>
+        <file alias="ownership.overview.json">ownership.overview.json</file>
+        <file alias="rates.euro_curve.json">rates.euro_curve.json</file>
+        <file alias="rates.treasury.json">rates.treasury.json</file>
+        <file alias="volatility.vix_futures.json">volatility.vix_futures.json</file>
+    </qresource>
+</RCC>

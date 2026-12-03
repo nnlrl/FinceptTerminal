@@ -3,6 +3,8 @@
 #include "core/config/AppConfig.h"
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderData.h"
 #include "services/billing/PlanAccess.h"
 #include "storage/cache/CacheManager.h"
 
@@ -97,6 +99,8 @@ std::optional<FinceptMacroService::CachedEntry> FinceptMacroService::read_cache(
 }
 
 std::optional<QJsonObject> FinceptMacroService::cached_payload(const QString& endpoint, const Params& params) const {
+    if constexpr (no_auth::kNoAuth)
+        return std::nullopt;
     const auto e = read_cache(cache_key(endpoint, params));
     if (!e)
         return std::nullopt;
@@ -115,7 +119,7 @@ QJsonArray FinceptMacroService::extract_rows(const QJsonObject& data) {
 void FinceptMacroService::fetch(const QString& request_id, const QString& endpoint, const Params& params, bool force) {
     const QString key = cache_key(endpoint, params);
 
-    if (!force) {
+    if (!no_auth::kNoAuth && !force) {
         if (const auto cached = read_cache(key)) {
             const qint64 age = cached->fetched_at.secsTo(QDateTime::currentDateTimeUtc());
             if (age >= 0 && age < fresh_seconds(endpoint)) {
@@ -140,6 +144,31 @@ void FinceptMacroService::fetch(const QString& request_id, const QString& endpoi
         if (!p.second.isEmpty())
             query.addQueryItem(p.first, p.second);
     url.setQuery(query);
+
+    if constexpr (no_auth::kNoAuth) {
+        QString dataset = QStringLiteral("macro.") + endpoint;
+        dataset.replace(QLatin1Char('/'), QLatin1Char('.'));
+        const QString request_key = url.toString(QUrl::RemoveScheme | QUrl::RemoveAuthority | QUrl::FullyEncoded);
+        placeholder::answer(dataset, request_key, this, [this, request_id, endpoint](const QJsonDocument& doc) {
+            const QJsonObject root = doc.object();
+            FinceptMacroResult res;
+            res.request_id = request_id;
+            res.endpoint = endpoint;
+            if (root.value(QStringLiteral("success")).toBool()) {
+                res.status = FinceptMacroResult::Status::Ok;
+                res.payload = root.value(QStringLiteral("data")).toObject();
+                res.rows = extract_rows(res.payload);
+                res.meta = root.value(QStringLiteral("meta")).toObject();
+                res.fetched_at = QDateTime::currentDateTimeUtc();
+            } else {
+                res.error = HttpClient::error_text_from_body(root);
+                if (res.error.isEmpty())
+                    res.error = tr("Macro data request failed");
+            }
+            emit result_ready(res);
+        });
+        return;
+    }
 
     LOG_DEBUG(fincept_macro_svc_detail::kFinceptMacroSvcTag, QString("GET /macro/%1 (%2 param(s))").arg(endpoint).arg(params.size()));
 

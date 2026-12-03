@@ -1,5 +1,7 @@
 #include "storage/repositories/LlmConfigRepository.h"
 
+#include "no_auth/Config.h"
+
 #include "storage/secure/SecureStorage.h"
 
 namespace fincept {
@@ -56,9 +58,11 @@ LlmModelConfig LlmConfigRepository::map_model(QSqlQuery& q) {
 }
 
 Result<QVector<LlmConfig>> LlmConfigRepository::list_providers() {
-    auto r = query_list("SELECT provider, api_key, base_url, model, is_active, tools_enabled, created_at, updated_at "
-                        "FROM llm_configs ORDER BY provider",
-                        {}, map_config);
+    QString sql = QStringLiteral("SELECT provider, api_key, base_url, model, is_active, tools_enabled, created_at, "
+                                 "updated_at FROM llm_configs");
+    if constexpr (no_auth::kNoAuth)
+        sql += QStringLiteral(" WHERE lower(provider) <> 'fincept'");
+    auto r = query_list(sql + QStringLiteral(" ORDER BY provider"), {}, map_config);
     if (r.is_err())
         return r;
     QVector<LlmConfig> out = r.value();
@@ -68,9 +72,11 @@ Result<QVector<LlmConfig>> LlmConfigRepository::list_providers() {
 }
 
 Result<LlmConfig> LlmConfigRepository::get_active_provider() {
-    auto r = query_one("SELECT provider, api_key, base_url, model, is_active, tools_enabled, created_at, updated_at "
-                       "FROM llm_configs WHERE is_active = 1 LIMIT 1",
-                       {}, map_config);
+    QString sql = QStringLiteral("SELECT provider, api_key, base_url, model, is_active, tools_enabled, created_at, "
+                                 "updated_at FROM llm_configs WHERE is_active = 1");
+    if constexpr (no_auth::kNoAuth)
+        sql += QStringLiteral(" AND lower(provider) <> 'fincept'");
+    auto r = query_one(sql + QStringLiteral(" LIMIT 1"), {}, map_config);
     if (r.is_ok()) {
         LlmConfig c = r.value();
         hydrate_provider_key(c);
@@ -144,11 +150,15 @@ Result<QVector<LlmModelConfig>> LlmConfigRepository::list_models(const QString& 
         auto& q = r.value();
         while (q.next()) {
             LlmModelConfig m = map_model(q);
+            if (no_auth::kNoAuth && m.provider.compare(QLatin1String("fincept"), Qt::CaseInsensitive) == 0)
+                continue;
             hydrate_model_key(m);
             result.append(m);
         }
         return Result<QVector<LlmModelConfig>>::ok(std::move(result));
     }
+    if (no_auth::kNoAuth && provider.compare(QLatin1String("fincept"), Qt::CaseInsensitive) == 0)
+        return Result<QVector<LlmModelConfig>>::ok({});
     auto r = db().execute("SELECT id, provider, model_id, display_name, api_key, base_url, "
                           "is_enabled, is_default, created_at, updated_at FROM llm_model_configs "
                           "WHERE provider = ? ORDER BY display_name",

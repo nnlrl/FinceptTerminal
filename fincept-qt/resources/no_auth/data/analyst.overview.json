@@ -1,0 +1,98 @@
+{
+  "success": true,
+  "data": {
+    "symbol": "AAPL",
+    "resolved_symbol": "AAPL",
+    "currency": "USD",
+    "name": "Apple Inc.",
+    "price_targets": {
+      "current_price": 212.35,
+      "low": 180,
+      "mean": 229.5,
+      "median": 228,
+      "high": 268,
+      "analysts": 30,
+      "recommendation_mean": 2.1,
+      "recommendation_key": "buy"
+    },
+    "recommendation_trend": [
+      {
+        "period": "0m",
+        "strong_buy": 9,
+        "buy": 13,
+        "hold": 6,
+        "sell": 1,
+        "strong_sell": 1
+      },
+      {
+        "period": "-1m",
+        "strong_buy": 8,
+        "buy": 13,
+        "hold": 7,
+        "sell": 1,
+        "strong_sell": 1
+      }
+    ],
+    "estimates": [
+      {
+        "period": "0q",
+        "end_date": "@D+45",
+        "growth": 0.08,
+        "eps": {
+          "avg": 1.62,
+          "low": 1.5,
+          "high": 1.73,
+          "year_ago": 1.5,
+          "analysts": 21,
+          "growth": 0.08,
+          "currency": "USD"
+        },
+        "revenue": {
+          "avg": 93500000000,
+          "low": 89800000000,
+          "high": 96200000000,
+          "year_ago": 88900000000,
+          "analysts": 19,
+          "growth": 0.052,
+          "currency": "USD"
+        },
+        "eps_trend": {
+          "current": 1.62,
+          "7_days_ago": 1.6,
+          "30_days_ago": 1.59,
+          "60_days_ago": 1.57,
+          "90_days_ago": 1.55
+        },
+        "eps_revisions": {
+          "up_last_7_days": 2,
+          "up_last_30_days": 4,
+          "down_last_7_days": 0,
+          "down_last_30_days": 1
+        }
+      }
+    ],
+    "earnings_history": [
+      {
+        "quarter": "@D-45",
+        "period": "-1q",
+        "eps_actual": 1.68,
+        "eps_estimate": 1.64,
+        "eps_difference": 0.04,
+        "surprise_pct": 2.44
+      }
+    ],
+    "upgrades_downgrades": [
+      {
+        "date": "@D-3T14:00:00Z",
+        "firm": "Example Research",
+        "to_grade": "Buy",
+        "from_grade": "Hold",
+        "action": "up",
+        "price_target_action": "Raises",
+        "price_target": 232,
+        "prior_price_target": 210
+      }
+    ],
+    "upgrades_downgrades_total": 1
+  }
+}

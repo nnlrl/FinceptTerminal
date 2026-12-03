@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "data": {
+    "unique_cities": [
+      {
+        "city": "Rotterdam",
+        "country": "Netherlands"
+      },
+      {
+        "city": "Singapore",
+        "country": "Singapore"
+      },
+      {
+        "city": "Valpara\u00edso",
+        "country": "Chile"
+      }
+    ]
+  }
+}

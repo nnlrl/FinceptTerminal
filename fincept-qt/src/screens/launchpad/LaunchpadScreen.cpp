@@ -10,6 +10,7 @@
 #include "core/logging/Logger.h"
 #include "core/profile/ProfilePaths.h"
 #include "core/window/WindowRegistry.h"
+#include "no_auth/Config.h"
 #include "screens/launchpad/OnboardingTour.h"
 #include "storage/repositories/SettingsRepository.h"
 #include "storage/workspace/WorkspaceDb.h"
@@ -245,12 +246,14 @@ LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
 
     vl->addWidget(template_picker_, /*stretch=*/1);
 
-    // Footer: muted pointer to the private edition (text in retranslateUi()).
-    auto* ent_link = ui::enterprise::make_cta_button(
-        QString(), ui::enterprise::url_with_ref(ui::enterprise::site_url(), QStringLiteral("launchpad")),
-        ui::enterprise::CtaStyle::Quiet, central);
-    ent_link->setObjectName("launchpadEnterpriseLink");
-    vl->addWidget(ent_link, 0, Qt::AlignLeft);
+    if constexpr (!no_auth::kNoAuth) {
+        // Footer: muted pointer to the private edition (text in retranslateUi()).
+        auto* ent_link = ui::enterprise::make_cta_button(
+            QString(), ui::enterprise::url_with_ref(ui::enterprise::site_url(), QStringLiteral("launchpad")),
+            ui::enterprise::CtaStyle::Quiet, central);
+        ent_link->setObjectName("launchpadEnterpriseLink");
+        vl->addWidget(ent_link, 0, Qt::AlignLeft);
+    }
 
     setCentralWidget(central);
 

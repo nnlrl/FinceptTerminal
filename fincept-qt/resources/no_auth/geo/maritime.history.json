@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "data": {
+    "imo": "9811000",
+    "history": [
+      {
+        "id": 1,
+        "imo": "9811000",
+        "name": "Sample North Sea",
+        "last_pos_latitude": 51.92,
+        "last_pos_longitude": "4.18",
+        "last_pos_speed": "11",
+        "last_pos_angle": "69",
+        "route_from_port_name": "Rotterdam",
+        "route_to_port_name": "Felixstowe",
+        "route_from_date": "@D-3T00:00:00Z",
+        "route_to_date": "@D+3T00:00:00Z",
+        "route_progress": "34",
+        "current_draught": "10.2",
+        "last_pos_updated_at": "@D+0T00:00:00Z"
+      },
+      {
+        "id": 1,
+        "imo": "9811000",
+        "name": "Sample North Sea",
+        "last_pos_latitude": 51.79,
+        "last_pos_longitude": "3.58",
+        "last_pos_speed": "14.8",
+        "last_pos_angle": "69",
+        "route_from_port_name": "Rotterdam",
+        "route_to_port_name": "Felixstowe",
+        "route_from_date": "@D-3T00:00:00Z",
+        "route_to_date": "@D+3T00:00:00Z",
+        "route_progress": "34",
+        "current_draught": "10.2",
+        "last_pos_updated_at": "@D-1T00:00:00Z"
+      },
+      {
+        "id": 1,
+        "imo": "9811000",
+        "name": "Sample North Sea",
+        "last_pos_latitude": 51.34,
+        "last_pos_longitude": "2.96",
+        "last_pos_speed": "12.5",
+        "last_pos_angle": "69",
+        "route_from_port_name": "Rotterdam",
+        "route_to_port_name": "Felixstowe",
+        "route_from_date": "@D-3T00:00:00Z",
+        "route_to_date": "@D+3T00:00:00Z",
+        "route_progress": "34",
+        "current_draught": "10.2",
+        "last_pos_updated_at": "@D-2T00:00:00Z"
+      }
+    ],
+    "total_records": 3
+  }
+}

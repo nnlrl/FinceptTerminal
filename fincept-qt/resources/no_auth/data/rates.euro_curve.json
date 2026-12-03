@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "data": {
+    "date": "@D-1",
+    "points": [
+      {
+        "years": 0.25,
+        "rate": 2.14
+      },
+      {
+        "years": 1,
+        "rate": 2.18
+      },
+      {
+        "years": 2,
+        "rate": 2.24
+      },
+      {
+        "years": 5,
+        "rate": 2.46
+      },
+      {
+        "years": 10,
+        "rate": 2.74
+      },
+      {
+        "years": 30,
+        "rate": 3.07
+      }
+    ]
+  }
+}

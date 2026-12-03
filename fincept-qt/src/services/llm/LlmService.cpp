@@ -1,6 +1,5 @@
 // Multi-provider LLM API client. Sync paths block on QEventLoop and must run on a worker thread.
 
-#include "services/llm/LlmToolActivity.h"
 #include "services/llm/LlmService.h"
 
 #include "auth/AuthManager.h"
@@ -11,9 +10,12 @@
 #include "mcp/GeminiSchema.h"
 #include "mcp/McpProvider.h"
 #include "mcp/McpService.h"
+#include "no_auth/Config.h"
+#include "no_auth/NetPolicy.h"
 #include "services/llm/LlmContentExtractors.h"
 #include "services/llm/LlmErrors.h"
 #include "services/llm/LlmRequestPolicy.h"
+#include "services/llm/LlmToolActivity.h"
 #include "services/llm/ModelCatalog.h"
 #include "services/llm/ModelRouter.h"
 #include "services/llm/ProviderCatalog.h"
@@ -196,6 +198,25 @@ QString g_llm_svc_creds_token; // guarded by g_llm_svc_creds_mutex
 bool g_llm_svc_creds_seeded = false;
 } // namespace
 
+[[maybe_unused]] static QString llm_svc_no_auth_api_error(const QString& provider, const QString& model,
+                                                         const QString& api_key, const QString& base_url) {
+    if (ProviderCatalog::is_blocked(provider, base_url))
+        return QStringLiteral("AtlasCloud has been banned by Fincept and cannot be used.");
+    if (provider.isEmpty() || model.trimmed().isEmpty() ||
+        (ProviderCatalog::requires_api_key(provider) && api_key.trimmed().isEmpty()))
+        return QStringLiteral("No AI model configured.");
+    const QUrl endpoint(ProviderCatalog::chat_endpoint(provider, base_url, model));
+    QString host = endpoint.host();
+    if (host.endsWith(QLatin1Char('.')))
+        host.chop(1);
+    if (provider == QLatin1String("fincept") || host == QLatin1String("api.fincept.in"))
+        return QStringLiteral("Fincept LLM is disabled in this build.");
+    if (!endpoint.isValid() || endpoint.host().isEmpty() ||
+        (endpoint.scheme() != QLatin1String("http") && endpoint.scheme() != QLatin1String("https")))
+        return QStringLiteral("No endpoint URL for provider: ") + provider;
+    return {};
+}
+
 // AuthManager's thread only.
 static void llm_svc_refresh_creds_on_auth_thread() {
     auto& am = fincept::auth::AuthManager::instance();
@@ -321,7 +342,7 @@ void LlmService::ensure_config() const {
     }
 
     // Nothing configured — default to Fincept with the session key.
-    if (provider_.isEmpty()) {
+    if (!no_auth::kNoAuth && provider_.isEmpty()) {
         provider_ = "fincept";
         model_ = "MiniMax-M2.7";
         base_url_ = {};
@@ -434,7 +455,7 @@ QVector<ModelChoice> LlmService::route_chain(const ChatRoute& route) {
                                    }),
                     chain.end());
     }
-    if (chain.isEmpty()) {
+    if (!no_auth::kNoAuth && chain.isEmpty()) {
         ModelChoice fincept;
         fincept.kind = ModelChoice::Kind::Fincept;
         fincept.provider = QStringLiteral("fincept");
@@ -446,7 +467,7 @@ QVector<ModelChoice> LlmService::route_chain(const ChatRoute& route) {
     return chain;
 }
 
-LlmService::ConfigSnapshot LlmService::snapshot_for(const ModelChoice& choice, const QString& feature) {
+LlmService::ConfigSnapshot LlmService::snapshot_for(const ModelChoice& choice, const QString& feature) const {
     ConfigSnapshot s;
     QString legacy_provider;
     {
@@ -481,8 +502,13 @@ LlmService::ConfigSnapshot LlmService::snapshot_for(const ModelChoice& choice, c
             s.api_key = fincept_credentials().api_key;
             break;
         }
+        case ModelChoice::Kind::None:
+            s.provider.clear();
+            break;
         case ModelChoice::Kind::Api:
             if (!choice.profile_id.isEmpty()) {
+                if constexpr (no_auth::kNoAuth)
+                    s.provider.clear(); // A deleted profile cannot use the active provider's credentials.
                 const auto p = LlmProfileRepository::instance().get_profile(choice.profile_id);
                 if (p.is_ok()) {
                     const LlmProfile& prof = p.value();
@@ -499,6 +525,8 @@ LlmService::ConfigSnapshot LlmService::snapshot_for(const ModelChoice& choice, c
                 }
             }
             // No profile: the active provider row — already in the snapshot.
+            if (no_auth::kNoAuth && (s.provider != choice.provider || s.model != choice.model))
+                s.provider.clear();
             break;
     }
     return s;
@@ -528,7 +556,7 @@ QString LlmService::active_provider() const {
 
 QString LlmService::active_model() const {
     const ModelChoice c = ModelRouter::instance().resolve(QString::fromLatin1(kFeatureAiChat));
-    if (!c.model.isEmpty() || c.is_harness())
+    if (!c.model.isEmpty() || c.is_harness() || c.kind == ModelChoice::Kind::None)
         return c.model; // a harness without a model = the CLI's default
     QMutexLocker lock(&mutex_);
     ensure_config();
@@ -572,6 +600,17 @@ bool LlmService::tools_enabled() const {
 }
 
 bool LlmService::is_configured() const {
+    if constexpr (no_auth::kNoAuth) {
+        const QString feature = QString::fromLatin1(kFeatureAiChat);
+        const auto chain = route_chain(ChatRoute{.feature = feature});
+        if (chain.isEmpty())
+            return false;
+        const ModelChoice& choice = chain.constFirst();
+        if (choice.is_harness())
+            return true;
+        const ConfigSnapshot cfg = snapshot_for(choice, feature);
+        return llm_svc_no_auth_api_error(cfg.provider, cfg.model, cfg.api_key, cfg.base_url).isEmpty();
+    }
     // A route always ends with Fincept LLM, so something can answer; only a
     // blocked provider chosen explicitly is "not configured".
     const ModelChoice c = ModelRouter::instance().resolve(QString::fromLatin1(kFeatureAiChat));
@@ -700,6 +739,11 @@ LlmResponse LlmService::do_request(const QString& user_message, const std::vecto
         return do_harness_request(user_message, history, {});
 
     LlmResponse resp;
+    if constexpr (no_auth::kNoAuth) {
+        resp.error = llm_svc_no_auth_api_error(provider_, model_, api_key_, base_url_);
+        if (!resp.error.isEmpty())
+            return resp;
+    }
 
     if (ProviderCatalog::is_blocked(provider_, base_url_)) {
         resp.error = "AtlasCloud has been banned by Fincept and cannot be used.";
@@ -1194,6 +1238,11 @@ LlmResponse LlmService::do_streaming_request(const QString& user_message,
     }
 
     LlmResponse resp;
+    if constexpr (no_auth::kNoAuth) {
+        resp.error = llm_svc_no_auth_api_error(provider_, model_, api_key_, base_url_);
+        if (!resp.error.isEmpty())
+            return resp;
+    }
     if (ProviderCatalog::is_blocked(provider_, base_url_)) {
         resp.error = "AtlasCloud has been banned by Fincept and cannot be used.";
         on_chunk("", true);
@@ -1217,8 +1266,17 @@ LlmResponse LlmService::do_streaming_request(const QString& user_message,
     // this function returns — a stack QNAM here used to leak socket-notifier
     // teardown work onto the main runloop and crash hours later inside
     // qt_mac_socket_callback. See eventloop_request() / thread_nam().
-    QNetworkAccessManager* nam = thread_nam();
     QNetworkRequest req{QUrl(url)};
+    QUrl api_base;
+    if constexpr (no_auth::kNoAuth) {
+        api_base = QUrl(AppConfig::instance().api_base_url());
+        if (!no_auth::net::allows("POST", req.url(), api_base)) {
+            resp.error = QString::fromLatin1(no_auth::net::kRejectMessage);
+            on_chunk("", true);
+            return resp;
+        }
+    }
+    QNetworkAccessManager* nam = thread_nam();
     prepare_thread_nam_request(req);
     req.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     req.setRawHeader("Accept", "text/event-stream");
@@ -1232,6 +1290,8 @@ LlmResponse LlmService::do_streaming_request(const QString& user_message,
 
     QByteArray json_data = QJsonDocument(req_body).toJson(QJsonDocument::Compact);
     QNetworkReply* reply = nam->post(req, json_data);
+    if constexpr (no_auth::kNoAuth)
+        no_auth::net::guard_redirects(reply, api_base);
 
     QByteArray partial_line;
     QByteArray non_sse_body; // lines outside the SSE framing — the JSON error body on a non-2xx reply
@@ -1541,6 +1601,15 @@ LlmResponse LlmService::do_streaming_request(const QString& user_message,
         return tool_resp;
     }
 
+    if constexpr (no_auth::kNoAuth) {
+        const auto rejection = no_auth::net::redirect_rejection(reply);
+        if (!rejection.isEmpty()) {
+            resp.error = QString::fromLatin1(rejection);
+            drain_nam();
+            on_chunk("", true);
+            return resp;
+        }
+    }
     int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
     // Only "the provider did not run this" failures that produced no output are
     // safe for the caller to resubmit (chat_streaming does so once).
@@ -1627,6 +1696,8 @@ LlmResponse LlmService::chat(const QString& user_message, const std::vector<Conv
     // reload_config() mid-request can't hand it another provider's key or URL.
     const QString feature = route.feature.isEmpty() ? QString::fromLatin1(kFeatureAiChat) : route.feature;
     const QVector<ModelChoice> chain = route_chain(route);
+    if (chain.isEmpty())
+        return LlmResponse{.error = QStringLiteral("No AI model configured.")};
     QElapsedTimer request_clock;
     request_clock.start();
 
@@ -1815,6 +1886,12 @@ void LlmService::chat_streaming(const QString& user_message, const std::vector<C
                     },
                     Qt::QueuedConnection);
             };
+
+            if (chain.isEmpty()) {
+                guarded_chunk(QString(), true);
+                finish(LlmResponse{.error = QStringLiteral("No AI model configured.")});
+                return;
+            }
 
             // Session lane — only requests carrying a chat_session_id (the AI Chat
             // tab) are cancellable, and they run one at a time so the process-wide

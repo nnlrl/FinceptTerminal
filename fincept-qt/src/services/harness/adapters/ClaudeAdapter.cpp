@@ -2,6 +2,7 @@
 
 #include "services/harness/adapters/ClaudeAdapter.h"
 
+#include "no_auth/Config.h"
 #include "services/coding_agents/AgentStreamParsers.h"
 #include "services/coding_agents/CodingAgentPrompts.h"
 #include "services/coding_agents/CodingAgentTypes.h"
@@ -116,7 +117,8 @@ ClaudeAdapter::ClaudeAdapter() {
     desc_.api_key_env_vars = {QStringLiteral("ANTHROPIC_API_KEY"), QStringLiteral("ANTHROPIC_AUTH_TOKEN")};
     // DOCS (headless): in -p mode the key is always used when present.
     desc_.terminal_key_env_vars = desc_.api_key_env_vars;
-    desc_.terminal_unset_env_vars = {QStringLiteral("CLAUDE_CODE_OAUTH_TOKEN")};
+    desc_.subscription_env_var = QStringLiteral("CLAUDE_CODE_OAUTH_TOKEN");
+    desc_.terminal_unset_env_vars = {desc_.subscription_env_var};
     desc_.api_key_docs_url = QStringLiteral("https://code.claude.com/docs/en/authentication");
     desc_.run_mcp_server_name = QString::fromLatin1(kMcpServerName); // "fincept_community" (EditionIdentity.h)
     desc_.beta = false;
@@ -202,7 +204,7 @@ AuthStatus ClaudeAdapter::auth_hint(const DetectContext& ctx) const {
         a.note = QStringLiteral("foundry");
     } else if (a.api_key_env_present) {
         a.method = QStringLiteral("api_key");
-    } else if (ctx.has_env(QStringLiteral("CLAUDE_CODE_OAUTH_TOKEN"))) {
+    } else if (ctx.has_env(desc_.subscription_env_var)) {
         a.method = QStringLiteral("env");
     }
     // A saved sign-in — existence only, the file is never opened.
@@ -420,9 +422,9 @@ LaunchPlan ClaudeAdapter::build_chat_command(const RunSpec& spec, const Installa
         args << QStringLiteral("--json-schema") << spec.json_schema;
     if (!resume.isEmpty())
         args << QStringLiteral("--resume") << resume;
-    // A personal subscription token never serves terminal AI (owner decision):
-    // with ANTHROPIC_API_KEY in the environment, -p authenticates with the key.
-    plan.env_unset = desc_.terminal_unset_env_vars;
+    // The regular build requires API-key authentication for terminal AI.
+    if constexpr (!no_auth::kNoAuth)
+        plan.env_unset = desc_.terminal_unset_env_vars;
     plan.stdin_payload = spec.prompt.toUtf8();
     return plan;
 }

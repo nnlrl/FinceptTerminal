@@ -4,6 +4,7 @@
 #include "core/symbol/SymbolGroup.h"
 #include "core/symbol/SymbolGroupRegistry.h"
 #include "core/symbol/SymbolRef.h"
+#include "no_auth/Config.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/EnterprisePromo.h"
@@ -37,16 +38,18 @@ StatusBar::StatusBar(QWidget* parent) : QWidget(parent) {
     // private edition's page. Styled by refresh_theme() — no inline sheets.
     edition_label_ = mk({}, "sbEdition");
     hl->addWidget(edition_label_);
-    hl->addWidget(mk(QString::fromUtf8(" \xc2\xb7 "), "sbSep")); // U+00B7 middle dot
-    enterprise_btn_ = new QPushButton(this);
-    enterprise_btn_->setObjectName("sbEnterprise");
-    enterprise_btn_->setFlat(true);
-    enterprise_btn_->setCursor(Qt::PointingHandCursor);
-    enterprise_btn_->setFocusPolicy(Qt::NoFocus);
-    connect(enterprise_btn_, &QPushButton::clicked, this, []() {
-        enterprise::open_url(enterprise::url_with_ref(enterprise::site_url(), QStringLiteral("statusbar")));
-    });
-    hl->addWidget(enterprise_btn_);
+    if constexpr (!no_auth::kNoAuth) {
+        hl->addWidget(mk(QString::fromUtf8(" \xc2\xb7 "), "sbSep")); // U+00B7 middle dot
+        enterprise_btn_ = new QPushButton(this);
+        enterprise_btn_->setObjectName("sbEnterprise");
+        enterprise_btn_->setFlat(true);
+        enterprise_btn_->setCursor(Qt::PointingHandCursor);
+        enterprise_btn_->setFocusPolicy(Qt::NoFocus);
+        connect(enterprise_btn_, &QPushButton::clicked, this, []() {
+            enterprise::open_url(enterprise::url_with_ref(enterprise::site_url(), QStringLiteral("statusbar")));
+        });
+        hl->addWidget(enterprise_btn_);
+    }
     hl->addWidget(mk("  |  ", "sbSep"));
 
     const char* feeds[] = {"EQ", "FX", "CM", "FI", "CR"};

@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "data": {
+    "unique_countries": [
+      {
+        "country": "Chile",
+        "event_count": 1
+      },
+      {
+        "country": "Netherlands",
+        "event_count": 1
+      },
+      {
+        "country": "Singapore",
+        "event_count": 1
+      }
+    ]
+  }
+}

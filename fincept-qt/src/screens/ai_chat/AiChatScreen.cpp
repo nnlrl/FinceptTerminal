@@ -7,6 +7,7 @@
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
 #include "core/symbol/SymbolContext.h"
+#include "no_auth/Config.h"
 #include "screens/ai_chat/AiChatComposer.h"
 #include "screens/ai_chat/AiChatContextRail.h"
 #include "screens/ai_chat/AiChatSessionRail.h"
@@ -14,6 +15,7 @@
 #include "screens/ai_chat/AiChatStyle.h"
 #include "screens/ai_chat/AiChatTranscript.h"
 #include "services/llm/LlmService.h"
+#include "services/llm/ModelRouter.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/ScreenCommandBar.h"
@@ -82,6 +84,10 @@ AiChatScreen::AiChatScreen(QWidget* parent) : QWidget(parent) {
     load_pins();
     saved_prompts_ = aichat::load_saved_prompts();
     build_ui();
+    if constexpr (no_auth::kNoAuth) {
+        connect(&ai_chat::ModelRouter::instance(), &ai_chat::ModelRouter::routes_changed, this,
+                &AiChatScreen::on_provider_changed);
+    }
     load_sessions();
     refresh_context_ui();
     update_stats();

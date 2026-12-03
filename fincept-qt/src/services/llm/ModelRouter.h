@@ -87,7 +87,7 @@ inline constexpr const char* kFeatureArena = "arena";
 // ── Choices ──────────────────────────────────────────────────────────────────
 
 struct ModelChoice {
-    enum class Kind { Harness, Api, Fincept };
+    enum class Kind { Harness, Api, Fincept, None };
     Kind kind = Kind::Fincept;
     QString harness_id; // Harness
     QString provider;   // Api: provider id ("openai"); Harness: "harness:<id>"; Fincept: "fincept"
@@ -117,7 +117,7 @@ struct SkippedChoice {
 };
 
 struct RouteResult {
-    QVector<ModelChoice> chain; // first = primary; never empty (Fincept LLM closes it)
+    QVector<ModelChoice> chain; // first = primary; may be empty in a no-auth build
     QVector<SkippedChoice> skipped;
 };
 
@@ -206,6 +206,7 @@ class ModelRouter : public QObject {
     QVector<RouterHarness> harness_states() const;
     /// One harness row computed from the registry right now (not the snapshot).
     /// GUI thread only (the chat backend's last check before a call).
+    /// In a no-auth build, only the selected default can be returned.
     std::optional<RouterHarness> current_harness(const QString& harness_id) const;
 
     // ── Settings (GUI thread) ──

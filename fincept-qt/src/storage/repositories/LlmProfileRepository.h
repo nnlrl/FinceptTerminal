@@ -16,7 +16,7 @@
 // (AI Chat, Quick Chat, Quick Ask, the tool picker, Chat Mode) and are NOT
 // usable by the Python agent runtime: list_profiles() and resolve_for_context()
 // leave them out, so Agent Studio, teams, workflows, node editors and AI Quant
-// Lab never see one; list_all_profiles() includes them (Settings, ModelRouter).
+// Lab never see one; Settings and ModelRouter use the harness-inclusive queries.
 // A harness profile cannot be the global default.
 
 #include "storage/repositories/BaseRepository.h"
@@ -81,6 +81,9 @@ class LlmProfileRepository : public BaseRepository<LlmProfile> {
 
     /// Every profile including harness profiles, ordered by name.
     Result<QVector<LlmProfile>> list_all_profiles() const;
+
+    /// Includes disabled Fincept profile identities so routing can explain legacy assignments.
+    Result<QVector<LlmProfile>> list_routing_profiles() const;
 
     /// Every assignment row (ModelRouter's explicit choices included).
     Result<QVector<LlmProfileAssignment>> list_assignments() const;

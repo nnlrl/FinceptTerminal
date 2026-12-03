@@ -13,6 +13,7 @@
 #include "core/agent/AgentRiskMarkers.h"
 #include "core/config/AppConfig.h"
 #include "core/instrument/Instrument.h"
+#include "no_auth/Config.h"
 #include "screens/ai_chat/AiChatStyle.h"
 #include "storage/repositories/PortfolioRepository.h"
 #include "storage/repositories/WatchlistRepository.h"
@@ -537,14 +538,21 @@ void AicComposer::update_effort_button() {
         return;
     const bool costly = effort_ == QLatin1String("high") || effort_ == QLatin1String("xhigh") ||
                         effort_ == QLatin1String("max");
-    effort_btn_->setText(tr("EFFORT: %1").arg(effort_.toUpper()) + (costly ? QStringLiteral(" +") : QString()));
-    effort_btn_->setToolTip(
-        costly ? tr("Reasoning effort: %1. The model thinks longer before it answers. On the Fincept model each "
-                    "step of an answer costs extra credits at this level.")
-                     .arg(effort_.toUpper())
-               : tr("Reasoning effort: %1. Raise it for hard, multi-step questions (HIGH and above cost extra "
-                    "credits on the Fincept model).")
-                     .arg(effort_.toUpper()));
+    effort_btn_->setText(tr("EFFORT: %1").arg(effort_.toUpper()) +
+                         (costly && !no_auth::kNoAuth ? QStringLiteral(" +") : QString()));
+    if constexpr (no_auth::kNoAuth) {
+        effort_btn_->setToolTip((costly ? tr("Reasoning effort: %1. The model thinks longer before it answers.")
+                                        : tr("Reasoning effort: %1. Raise it for hard, multi-step questions."))
+                                    .arg(effort_.toUpper()));
+    } else {
+        effort_btn_->setToolTip(
+            costly ? tr("Reasoning effort: %1. The model thinks longer before it answers. On the Fincept model each "
+                        "step of an answer costs extra credits at this level.")
+                         .arg(effort_.toUpper())
+                   : tr("Reasoning effort: %1. Raise it for hard, multi-step questions (HIGH and above cost extra "
+                        "credits on the Fincept model).")
+                         .arg(effort_.toUpper()));
+    }
     effort_btn_->setAccessibleName(tr("Reasoning effort"));
 }
 
@@ -556,9 +564,12 @@ void AicComposer::open_effort_menu() {
     const Level levels[] = {
         {"low", tr("LOW  \u00B7  fastest, short answers")},
         {"medium", tr("MEDIUM  \u00B7  default")},
-        {"high", tr("HIGH  \u00B7  deeper analysis  \u00B7  extra credits")},
-        {"xhigh", tr("XHIGH  \u00B7  long multi-step work  \u00B7  extra credits")},
-        {"max", tr("MAX  \u00B7  hardest problems, slowest  \u00B7  extra credits")},
+        {"high", no_auth::kNoAuth ? tr("HIGH  \u00B7  deeper analysis")
+                                  : tr("HIGH  \u00B7  deeper analysis  \u00B7  extra credits")},
+        {"xhigh", no_auth::kNoAuth ? tr("XHIGH  \u00B7  long multi-step work")
+                                   : tr("XHIGH  \u00B7  long multi-step work  \u00B7  extra credits")},
+        {"max", no_auth::kNoAuth ? tr("MAX  \u00B7  hardest problems, slowest")
+                                 : tr("MAX  \u00B7  hardest problems, slowest  \u00B7  extra credits")},
     };
     QMenu menu(this);
     for (const Level& level : levels) {

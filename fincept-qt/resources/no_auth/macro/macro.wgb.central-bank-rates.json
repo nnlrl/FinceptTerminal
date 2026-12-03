@@ -1,0 +1,8 @@
+{
+  "data": {
+    "central_bank_rates": [
+      {"country": "United States", "rate_pct": 4.25, "change_bp": -25, "period": "Latest decision", "scraped_at": "@D-1T12:00:00Z"},
+      {"country": "Japan", "rate_pct": 0.50, "change_bp": 25, "period": "Latest decision", "scraped_at": "@D-1T12:00:00Z"}
+    ]
+  }
+}

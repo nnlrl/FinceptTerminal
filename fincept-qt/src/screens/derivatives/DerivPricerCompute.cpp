@@ -5,6 +5,7 @@
 #include "screens/derivatives/DerivPricerPage.h"
 
 #include "core/logging/Logger.h"
+#include "no_auth/Config.h"
 #include "services/options/DerivativesPricing.h"
 #include "services/options/ExoticPricing.h"
 #include "services/options/OptionModels.h"
@@ -823,7 +824,7 @@ void DerivPricerPage::display_results(const QJsonObject& result, const QJsonObje
         QString ql_ep, ql_caveat;
         QJsonObject ql_body;
         double ql_scale = 1.0;
-        if (quantlib_route(&ql_ep, &ql_body, &ql_scale, &ql_caveat)) {
+        if (!no_auth::kNoAuth && quantlib_route(&ql_ep, &ql_body, &ql_scale, &ql_caveat)) {
             auto* qrow = new QWidget(body);
             auto* ql = new QHBoxLayout(qrow);
             ql->setContentsMargins(0, 0, 0, 0);

@@ -5,6 +5,7 @@
 
 #include "core/config/AppConfig.h"
 #include "core/logging/Logger.h"
+#include "no_auth/Config.h"
 #include "services/harness/HarnessEligibility.h"
 #include "services/harness/HarnessRegistry.h"
 #include "services/harness/IHarnessAdapter.h"
@@ -47,7 +48,7 @@ void mrl_gather_db(RouterState& s) {
     s.harness_default_allowed.clear();
     s.provider_names.clear();
 
-    if (auto r = LlmProfileRepository::instance().list_all_profiles(); r.is_ok()) {
+    if (auto r = LlmProfileRepository::instance().list_routing_profiles(); r.is_ok()) {
         for (const LlmProfile& p : r.value()) {
             RouterProfile rp;
             rp.id = p.id;
@@ -106,15 +107,7 @@ qint64 mrl_gather_harnesses(RouterState& s, const QHash<QString, qint64>& refuse
         if (!a)
             continue;
         const harness::HarnessDescriptor& d = a->descriptor();
-        harness::TerminalEligibilityInput in;
-        in.descriptor = d;
-        in.status = reg.status(id);
-        in.key_vars_in_system = harness::key_vars_reaching_child(d, system_names, /*subscription_only=*/false);
-        in.key_vars_in_child = harness::key_vars_reaching_child(
-            d, system_names, reg.env_policy(id) == QLatin1String(harness::HarnessRegistry::kEnvPolicySubscriptionOnly));
-        in.enabled_for_terminal = reg.enabled_for_terminal(id);
-        in.consent = reg.terminal_consent(id);
-        in.now_ms = now;
+        auto in = reg.terminal_eligibility_input(d, system_names, now);
         in.refused_until_ms = refused_until.value(id, 0);
         for (const qint64 until : {in.status.cooldown_until_ms, in.refused_until_ms}) {
             if (until > now && (next_change == 0 || until < next_change))
@@ -300,9 +293,15 @@ std::optional<RouterHarness> ModelRouter::current_harness(const QString& harness
     }
     RouterState s;
     mrl_gather_harnesses(s, refused);
-    for (const RouterHarness& h : std::as_const(s.harnesses)) {
-        if (h.id == harness_id)
-            return h;
+    for (RouterHarness& h : s.harnesses) {
+        if (h.id != harness_id)
+            continue;
+        if constexpr (no_auth::kNoAuth) {
+            if (h.id != s.default_harness)
+                return std::nullopt;
+            h.eligibility.usable = h.eligibility.usable_by_default;
+        }
+        return h;
     }
     return std::nullopt;
 }
@@ -317,7 +316,12 @@ QVector<ModelChoice> ModelRouter::resolve_chain(const QString& feature, const QS
 
 ModelChoice ModelRouter::resolve(const QString& feature, const QString& context_id) const {
     const QVector<ModelChoice> chain = resolve_chain(feature, context_id);
-    return chain.isEmpty() ? ModelChoice{} : chain.constFirst();
+    if (!chain.isEmpty())
+        return chain.constFirst();
+    ModelChoice empty;
+    if constexpr (no_auth::kNoAuth)
+        empty.kind = ModelChoice::Kind::None;
+    return empty;
 }
 
 UnavailableBehaviour ModelRouter::unavailable_behaviour() const {
@@ -362,6 +366,11 @@ void ModelRouter::set_harness_default_allowed(const QString& feature, bool allow
 
 bool ModelRouter::set_choice(const QString& feature, const QString& context_id, const ModelChoice& choice,
                              QString* error) {
+    if (no_auth::kNoAuth && choice.is_fincept()) {
+        if (error)
+            *error = QStringLiteral("Fincept LLM is disabled in this build");
+        return false;
+    }
     QString pid = choice.profile_id;
     if (pid.isEmpty() || choice.kind != ModelChoice::Kind::Api)
         pid = mrl_profile_for(choice, error);

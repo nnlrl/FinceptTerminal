@@ -1,13 +1,14 @@
 #pragma once
-// Dashboard tiles on the Fincept /data API (FinceptDataService). Every call is
-// billed, so nothing here loads by itself (the billing rule: nothing that costs
+// Dashboard tiles on the Fincept /data API (FinceptDataService). In authenticated
+// builds nothing here loads by itself (the billing rule: nothing that costs
 // credits auto-runs) unless the account's plan includes /data at no credit cost
 // (billing::PlanAccess, TileBilling.h). A tile shows the remembered answer of its request — the
 // last one loaded, kept 14 days, with its "as of" — and otherwise a compact
 // designed state with one LOAD button and the cost note; only LOAD and the
 // title-bar refresh send a request (the service still answers from its client
 // copy, free, while the server's freshness window lasts). The footer says where
-// the data comes from and how old it is (freshness_text).
+// the data comes from and how old it is (freshness_text). No-auth builds load
+// on show through the provider and keep source labels on the displayed results.
 
 #include "screens/dashboard/widgets/BaseWidget.h"
 #include "services/fincept_data/FinceptDataModels.h"
@@ -20,6 +21,10 @@
 
 class QComboBox;
 class QLabel;
+
+namespace fincept::placeholder {
+class PlaceholderBadge;
+}
 
 namespace fincept::ui {
 class DataTable;
@@ -42,8 +47,8 @@ class DataApiTile : public BaseWidget {
 
   protected:
     using OkFn = std::function<void(const services::fincept_data::DataResult&)>;
-    /// A /data route for this tile. `user` false (a show, a config change): never
-    /// sent — `on_ok` gets the remembered answer of `path` (the last one loaded,
+    /// A /data route for this tile. When the call is billed and not user-initiated,
+    /// `on_ok` gets the remembered answer of `path` (the last one loaded,
     /// footer marked as saved), or, with none, the tile offers LOAD (unless
     /// `quiet`). `user` true (LOAD, the title-bar refresh): sent (billed unless the
     /// service's copy is still fresh); a success is remembered. Errors go to the
@@ -58,6 +63,7 @@ class DataApiTile : public BaseWidget {
     /// Footer: `prefix` · freshness of `r` (· "saved" for a remembered answer).
     void set_footer(const QString& prefix, const services::fincept_data::DataResult& r);
     void on_theme_changed() override;
+    bool primary_is_placeholder() const;
     QLabel* footer_ = nullptr;
     bool has_data_ = false;
     /// The /data part is secondary (the tile has live content of its own):
@@ -74,6 +80,13 @@ class DataApiTile : public BaseWidget {
     static void remember(const QString& path, const services::fincept_data::DataResult& r);
     static bool recall(const QString& path, services::fincept_data::DataResult* out);
 
+    void set_result_source(const QString& source, bool secondary);
+
+    placeholder::PlaceholderBadge* placeholder_badge_ = nullptr;
+    QString primary_source_;
+    QString secondary_source_;
+    quint64 primary_request_ = 0;
+    quint64 secondary_request_ = 0;
     QString offer_title_;
     QString offer_what_;
     QString offer_run_;
@@ -170,6 +183,7 @@ class EarningsCalendarWidget : public DataApiTile {
     ui::DataTable* table_ = nullptr;
     QVector<services::fincept_data::CalendarEvent> events_;
     QSet<QString> mine_;
+    bool showing_sample_ = false;
     QString scope_ = QStringLiteral("region");
 };
 

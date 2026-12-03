@@ -11,6 +11,7 @@
 // Geopolitics and Maritime screens use): "market_data" (/data and /market),
 // "macro", "news_events", "maritime".
 
+#include "no_auth/Config.h"
 #include "services/billing/PlanAccess.h"
 
 #include <QCoreApplication>
@@ -20,6 +21,10 @@ namespace fincept::screens::widgets::tile_billing {
 
 /// The account's plan includes `category` at no credit cost (false without a table).
 inline bool plan_includes(const QString& category) {
+    if constexpr (no_auth::kNoAuth) {
+        if (category == QLatin1String("market_data"))
+            return true;
+    }
     const auto& access = billing::PlanAccess::instance();
     return access.has_table() && access.included(category);
 }

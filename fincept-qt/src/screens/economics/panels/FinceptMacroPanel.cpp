@@ -19,6 +19,7 @@
 
 #include "core/agent/AgentRiskMarkers.h"
 #include "core/logging/Logger.h"
+#include "no_auth/Config.h"
 #include "services/billing/PlanAccess.h"
 #include "ui/widgets/EnterprisePromo.h"
 #include "ui/widgets/PlanHint.h"
@@ -199,13 +200,20 @@ namespace fmpd = fincept_macro_panel_detail;
 FinceptMacroPanel::FinceptMacroPanel(QWidget* parent)
     : EconPanelBase(fmpd::kFinceptMacroSourceId, fmpd::kFinceptMacroColor, parent) {
     build_base_ui(this);
-    fetch_btn_->setProperty("fincept_agent_risk", "spend");                               // billed in Fincept credits
-    load_pane()->preview()->primary_button()->setProperty("fincept_agent_risk", "spend"); // the preview's FETCH
+    if constexpr (no_auth::kNoAuth) {
+        // Remember views in memory without mixing samples and upstream results on disk.
+        load_pane()->set_cache_key(QString());
+    } else {
+        fetch_btn_->setProperty("fincept_agent_risk", "spend");
+        load_pane()->preview()->primary_button()->setProperty("fincept_agent_risk", "spend");
+    }
     connect(&services::FinceptMacroService::instance(), &services::FinceptMacroService::result_ready, this,
             &FinceptMacroPanel::on_macro_result);
     update_controls_for_view();
     update_credit_hint();
     sync_load_view();
+    if constexpr (no_auth::kNoAuth)
+        return;
     // The server's plan table arrived or changed: the prices shown, the "included" wording and whether
     // the views load by themselves (a plan that includes macro data loads them like a free source's;
     // otherwise, and without a table, nothing runs by itself) follow it. Before the pane is configured
@@ -232,14 +240,19 @@ EconPanelBase::LoadPolicy FinceptMacroPanel::load_policy() const {
     LoadPolicy p;
     // Billed: manual (FETCH) — unless the plan includes macro data at no credit cost (no plan table:
     // manual, as before). Re-applied on PlanAccess::changed (constructor).
-    p.manual = !services::FinceptMacroService::included_in_plan();
+    p.manual = !no_auth::kNoAuth && !services::FinceptMacroService::included_in_plan();
     p.shape = ui::LoadingSkeleton::Shape::Table;
     p.max_age_s = 24 * 3600; // older than a day: "may be out of date · REFRESH"
     p.preview_title = tr("Fincept Macro");
-    p.preview_message = tr("Central-bank rates, sovereign CDS, bond spreads, ratings, forecasts, the macro "
-                           "calendar and CEIC series from the Fincept API.");
     p.preview_run = tr("FETCH");
-    p.preview_note = tr("Each request uses Fincept credits; repeats inside the reuse window are free");
+    if constexpr (no_auth::kNoAuth) {
+        p.preview_message = tr("Central-bank rates, sovereign CDS, bond spreads, ratings, forecasts, the macro "
+                               "calendar and CEIC series.");
+    } else {
+        p.preview_message = tr("Central-bank rates, sovereign CDS, bond spreads, ratings, forecasts, the macro "
+                               "calendar and CEIC series from the Fincept API.");
+        p.preview_note = tr("Each request uses Fincept credits; repeats inside the reuse window are free");
+    }
     return p;
 }
 
@@ -261,26 +274,32 @@ void FinceptMacroPanel::sync_load_view() {
     // drawn (the request was sent — the service keeps its answer for the reuse window).
     if (query_running() && load_pane()->running_view() != view)
         load_pane()->cancel();
-    const QString endpoint = QString::fromLatin1(def->endpoint);
-    // The pane checks a known balance against what this account's plan pays for the view's request
-    // (list price in, PlanAccess decides) and marks its re-run buttons "spend" unless it is included.
-    load_pane()->set_cost_credits(services::FinceptMacroService::credit_cost(endpoint),
-                                  services::FinceptMacroService::plan_category());
-    // This account's price (the plan's; the list price without a plan table).
-    const QString cost = fmpd::credits_text(services::FinceptMacroService::effective_credit_cost(endpoint));
-    // Macro data is included with the plan: no price on the button for such an account.
-    if (services::FinceptMacroService::included_in_plan())
+    if constexpr (no_auth::kNoAuth) {
         load_pane()->set_view_preview(
-            view, ui::EmptyState::preview_spec(tr(def->label), tr(def->tip), tr("FETCH"),
-                                               tr("Included with your Pro plan — no credits used"),
+            view, ui::EmptyState::preview_spec(tr(def->label), tr(def->tip), tr("FETCH"), QString(),
                                                ui::EmptyState::Tone::Info, ui::LoadingSkeleton::Shape::Table));
-    else
-        load_pane()->set_view_preview(
-            view, ui::EmptyState::preview_spec(tr(def->label), tr(def->tip), tr("FETCH · ≈%1 CREDIT(S)").arg(cost),
-                                               tr("About %1 credit(s) per request · repeats inside the reuse window "
-                                                  "are free")
-                                                   .arg(cost),
-                                               ui::EmptyState::Tone::Warning, ui::LoadingSkeleton::Shape::Table));
+    } else {
+        const QString endpoint = QString::fromLatin1(def->endpoint);
+        // The pane checks a known balance against what this account's plan pays for the view's request
+        // (list price in, PlanAccess decides) and marks its re-run buttons "spend" unless it is included.
+        load_pane()->set_cost_credits(services::FinceptMacroService::credit_cost(endpoint),
+                                      services::FinceptMacroService::plan_category());
+        // This account's price (the plan's; the list price without a plan table).
+        const QString cost = fmpd::credits_text(services::FinceptMacroService::effective_credit_cost(endpoint));
+        // Macro data is included with the plan: no price on the button for such an account.
+        if (services::FinceptMacroService::included_in_plan())
+            load_pane()->set_view_preview(
+                view, ui::EmptyState::preview_spec(tr(def->label), tr(def->tip), tr("FETCH"),
+                                                   tr("Included with your Pro plan — no credits used"),
+                                                   ui::EmptyState::Tone::Info, ui::LoadingSkeleton::Shape::Table));
+        else
+            load_pane()->set_view_preview(
+                view, ui::EmptyState::preview_spec(tr(def->label), tr(def->tip), tr("FETCH · ≈%1 CREDIT(S)").arg(cost),
+                                                   tr("About %1 credit(s) per request · repeats inside the reuse window "
+                                                      "are free")
+                                                       .arg(cost),
+                                                   ui::EmptyState::Tone::Warning, ui::LoadingSkeleton::Shape::Table));
+    }
     // The macro calendar is a list of events; every other view is a table. Upcoming events change
     // within the day (a release moves, an actual comes in): "may be out of date" after 6 h, not 24.
     const bool events = view == QLatin1String("events");
@@ -351,7 +370,8 @@ void FinceptMacroPanel::build_controls(QHBoxLayout* thl) {
     ceic_country_combo_->setMinimumWidth(160);
     ceic_country_combo_->setPlaceholderText(tr("Press FETCH to load the list"));
     // Choosing a country loads its indicator list (a billed metadata call, the plan's price).
-    ceic_country_combo_->setProperty(fincept::core::agent::kAgentRiskProperty, "spend");
+    if constexpr (!no_auth::kNoAuth)
+        ceic_country_combo_->setProperty(fincept::core::agent::kAgentRiskProperty, "spend");
     connect(ceic_country_combo_, &QComboBox::currentIndexChanged, this, [this]() {
         if (current_view() == QLatin1String("ceic"))
             load_ceic_indicators();
@@ -383,11 +403,13 @@ void FinceptMacroPanel::build_controls(QHBoxLayout* thl) {
     set_text_width(category_edit_, 130);
     category_edit_->setClearButtonEnabled(true);
     category_edit_->setPlaceholderText(tr("e.g. prices"));
-    category_edit_->setProperty(fincept::core::agent::kAgentRiskProperty, "spend"); // Enter runs the billed query
+    if constexpr (!no_auth::kNoAuth)
+        category_edit_->setProperty(fincept::core::agent::kAgentRiskProperty, "spend"); // Enter runs the billed query
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setObjectName(QStringLiteral("econCsvBtn"));
-    refresh_btn_->setProperty("fincept_agent_risk", "spend"); // bypasses the cache: billed
+    if constexpr (!no_auth::kNoAuth)
+        refresh_btn_->setProperty("fincept_agent_risk", "spend"); // bypasses the cache: billed
     refresh_btn_->setCursor(Qt::PointingHandCursor);
     connect(refresh_btn_, &QPushButton::clicked, this, [this]() {
         emit query_started();
@@ -411,9 +433,11 @@ void FinceptMacroPanel::build_controls(QHBoxLayout* thl) {
     thl->addWidget(credit_lbl_);
     // What the plan changes for macro data (included with Pro: no credits used)
     // — hidden until the server has sent its plan table.
-    auto* plan_hint = new ui::PlanHintLabel(QStringLiteral("macro"), this);
-    plan_hint->set_compact(true);
-    thl->addWidget(plan_hint);
+    if constexpr (!no_auth::kNoAuth) {
+        auto* plan_hint = new ui::PlanHintLabel(QStringLiteral("macro"), this);
+        plan_hint->set_compact(true);
+        thl->addWidget(plan_hint);
+    }
 }
 
 QString FinceptMacroPanel::current_view() const {
@@ -459,6 +483,11 @@ void FinceptMacroPanel::update_controls_for_view() {
 }
 
 void FinceptMacroPanel::update_credit_hint() {
+    if constexpr (no_auth::kNoAuth) {
+        credit_lbl_->hide();
+        refresh_btn_->setToolTip(tr("Refresh macro data"));
+        return;
+    }
     const fmpd::FmView* view = fmpd::find_view(current_view());
     if (!view || !credit_lbl_)
         return;
@@ -547,6 +576,11 @@ void FinceptMacroPanel::run_query(bool force) {
             // The view's first FETCH loads its country list (a metadata call) — never picking the view.
             ceic_countries_requested_ = false; // a failed earlier load must be retryable
             load_ceic_countries();
+            if constexpr (no_auth::kNoAuth) {
+                mark_query_pending();
+                show_loading(tr("Loading the CEIC country list…"));
+                return;
+            }
             const double list_cost =
                 services::FinceptMacroService::effective_credit_cost(fmpd::fm_ceic_list_endpoint());
             show_empty(list_cost > 0.0
@@ -566,6 +600,11 @@ void FinceptMacroPanel::run_query(bool force) {
         } else {
             if (ceic_indicator_combo_->count() == 0) {
                 load_ceic_indicators();
+                if constexpr (no_auth::kNoAuth) {
+                    mark_query_pending();
+                    show_loading(tr("Loading the CEIC indicator list…"));
+                    return;
+                }
                 show_empty(tr("Loading the indicator list for this country — pick one, then press FETCH."));
                 return;
             }
@@ -587,8 +626,11 @@ void FinceptMacroPanel::run_query(bool force) {
     pending_view_ = view;
     pending_request_id_ = QStringLiteral("fm_%1_%2").arg(view).arg(++request_seq_);
     mark_query_pending(); // answered through FinceptMacroService, not EconomicsService
-    show_loading(force ? tr("Refreshing %1 from Fincept…").arg(tr(def->label))
-                       : tr("Fetching %1 from Fincept…").arg(tr(def->label)));
+    if constexpr (no_auth::kNoAuth)
+        show_loading(tr("Loading %1…").arg(tr(def->label)));
+    else
+        show_loading(force ? tr("Refreshing %1 from Fincept…").arg(tr(def->label))
+                           : tr("Fetching %1 from Fincept…").arg(tr(def->label)));
     services::FinceptMacroService::instance().fetch(pending_request_id_, QString::fromLatin1(def->endpoint), params,
                                                     force);
 }
@@ -628,8 +670,17 @@ void FinceptMacroPanel::on_macro_result(const services::FinceptMacroResult& r) {
                 const qint64 n = static_cast<qint64>(o.value(QStringLiteral("row_count")).toDouble());
                 ceic_country_combo_->addItem(tr("%1  (%2 obs)").arg(fmpd::humanize_slug(slug), kLoc.toString(n)), slug);
             }
+            if constexpr (no_auth::kNoAuth)
+                ceic_country_combo_->setCurrentIndex(0);
         }
         reapply_pending_inputs(); // the saved country (if any) now exists
+        if constexpr (no_auth::kNoAuth) {
+            if (fmpd::is_ceic_view(current_view()) && query_running() && pending_request_id_.isEmpty()) {
+                // Start with the resolved inputs so the remembered answer has the correct signature.
+                load_pane()->run();
+                return;
+            }
+        }
         if (current_view() == QLatin1String("ceic"))
             load_ceic_indicators();
         return;
@@ -667,8 +718,14 @@ void FinceptMacroPanel::on_macro_result(const services::FinceptMacroResult& r) {
             ceic_indicator_combo_->addItem(tr("All indicators — latest value of each"), QString());
             for (const auto& it : std::as_const(items))
                 ceic_indicator_combo_->addItem(it.first, it.second);
+            if constexpr (no_auth::kNoAuth)
+                ceic_indicator_combo_->setCurrentIndex(0);
         }
         reapply_pending_inputs();
+        if constexpr (no_auth::kNoAuth) {
+            if (current_view() == QLatin1String("ceic") && query_running() && pending_request_id_.isEmpty())
+                load_pane()->run();
+        }
         return;
     }
 
@@ -950,8 +1007,13 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
 
     set_retrieval_info(r.fetched_at, r.from_cache);
     set_stats_visible(stats);
+    if constexpr (no_auth::kNoAuth) {
+        const QString source = r.meta.value(QStringLiteral("source")).toString();
+        if (!source.isEmpty())
+            meta.source = r.meta.value(QStringLiteral("source_name")).toString(source);
+    }
     set_series_meta(meta);
-    display(rows, title, cols, keep_order);
+    display(rows, title, cols, keep_order, r.meta);
 
     // display() clears the banner; set it afterwards.
     if (r.stale) {

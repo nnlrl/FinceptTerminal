@@ -7,6 +7,9 @@
 
 #include "screens/ai_chat/AiChatStartPage.h"
 
+#include "no_auth/Config.h"
+#include "no_auth/HarnessPicker.h"
+#include "no_auth/Hidden.h"
 #include "screens/ai_chat/AiChatStyle.h"
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/EmptyState.h"
@@ -196,6 +199,10 @@ void AicStartPage::build() {
         else
             ui::open_llm_settings();
     });
+    if constexpr (no_auth::kNoAuth) {
+        connect(setup_, &ui::EmptyState::secondary_clicked, this,
+                [this]() { no_auth::HarnessPicker::open_dialog(this); });
+    }
     bl->addWidget(setup_);
 
     // ── Example cards (grouped columns, re-flowed by width)
@@ -221,14 +228,16 @@ void AicStartPage::build() {
     bl->addWidget(recent_box_);
 
     // ── Enterprise mention (one muted line; the label styles itself)
-    auto* rule = new QFrame(body_);
-    rule->setObjectName(style::kHairline);
-    rule->setFrameShape(QFrame::NoFrame);
-    rule->setFixedHeight(1);
-    bl->addWidget(rule);
-    ent_ = ui::enterprise::make_mention_label(body_);
-    ent_->setWordWrap(true);
-    bl->addWidget(ent_);
+    if (!no_auth::is_hidden(u"help.enterprise")) {
+        auto* rule = new QFrame(body_);
+        rule->setObjectName(style::kHairline);
+        rule->setFrameShape(QFrame::NoFrame);
+        rule->setFixedHeight(1);
+        bl->addWidget(rule);
+        ent_ = ui::enterprise::make_mention_label(body_);
+        ent_->setWordWrap(true);
+        bl->addWidget(ent_);
+    }
     bl->addStretch(1);
 
     scroll_->setWidget(content_);
@@ -256,6 +265,11 @@ void AicStartPage::refresh_setup() {
     ui::EmptyState::Spec spec = ui::EmptyState::needs_setup_spec(st);
     spec.message = tr("Choose a provider and a model in Settings > LLM Config. AI Chat sends what you type to that "
                       "model — nothing is sent until you press Send.");
+    if constexpr (no_auth::kNoAuth) {
+        spec.message = tr("Choose a local agent or set up a provider.");
+        spec.secondary = tr("Choose local agent");
+        spec.secondary_agent_risk = QStringLiteral("account");
+    }
     setup_->apply(spec);
     setup_->show();
 }
@@ -278,9 +292,13 @@ void AicStartPage::retranslate() {
     lead_->setText(tr("Ask about markets, companies, your portfolio or macro data. Answers can use the terminal's "
                       "tools; nothing is sent until you press Send."));
     recent_title_->setText(tr("RECENT SESSIONS"));
-    ui::enterprise::set_mention_text(ent_, tr("Fincept Terminal Enterprise — multi-agent research for firms, AI credits included:"),
-                                     tr("Discuss custom requirements ↗"), ui::enterprise::meeting_url());
-    ent_->setToolTip(tr("Opens a page to arrange a meeting with the Fincept team about custom requirements or a partnership"));
+    if (ent_) {
+        ui::enterprise::set_mention_text(
+            ent_, tr("Fincept Terminal Enterprise — multi-agent research for firms, AI credits included:"),
+            tr("Discuss custom requirements ↗"), ui::enterprise::meeting_url());
+        ent_->setToolTip(
+            tr("Opens a page to arrange a meeting with the Fincept team about custom requirements or a partnership"));
+    }
     scroll_->setAccessibleName(tr("AI Chat start page"));
     rebuild_cards();
     rebuild_recent();

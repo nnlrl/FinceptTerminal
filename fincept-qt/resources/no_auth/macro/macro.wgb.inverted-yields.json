@@ -1,0 +1,9 @@
+{
+  "data": {
+    "inverted_yields": [
+      {"country": "United Kingdom", "details": "2Y yield 4.32% vs. 10Y yield 4.11%", "scraped_at": "@D-1T12:00:00Z"},
+      {"country": "Sweden", "details": "2Y yield 2.71% vs. 10Y yield 2.54%", "scraped_at": "@D-1T12:00:00Z"}
+    ],
+    "total_count": 2
+  }
+}

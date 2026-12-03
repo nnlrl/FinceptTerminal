@@ -9,13 +9,15 @@
 // Part of the partial-class split of MaritimeScreen.cpp.
 
 #include "auth/AuthManager.h"
-#include "services/billing/PlanAccess.h"
 #include "auth/AuthTypes.h"
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
 #include "network/http/HttpClient.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderBadge.h"
 #include "screens/maritime/MaritimeScreen.h"
 #include "screens/maritime/MaritimeScreen_internal.h"
+#include "services/billing/PlanAccess.h"
 #include "services/maritime/MaritimeService.h"
 #include "services/maritime/PortsCatalog.h"
 #include "ui/charts/RangeBar.h"
@@ -190,6 +192,11 @@ void MaritimeScreen::run_area_search(double min_lat, double max_lat, double min_
 }
 
 void MaritimeScreen::open_initial_view() {
+    if constexpr (no_auth::kNoAuth) {
+        select_area_view(mt_global_params(), /*global=*/true, /*shapes=*/false);
+        vessels_pane_->set_policy(ui::AutoLoadPane::Policy::AutoRun);
+        return;
+    }
     auto& svc = MaritimeService::instance();
     const bool bbox_valid = area_min_lat_ && area_max_lat_ && area_min_lng_ && area_max_lng_ &&
                             area_max_lat_->value() > area_min_lat_->value() &&
@@ -225,7 +232,7 @@ QString MaritimeScreen::select_area_view(const AreaSearchParams& params, bool gl
     v.shapes = shapes;
     views_.insert(key, v);
     configure_vessels_preview(v);
-    vessels_pane_->set_cost_credits(8, QStringLiteral("maritime"));
+    vessels_pane_->set_cost_credits(no_auth::kNoAuth ? 0 : 8, QStringLiteral("maritime"));
     vessels_pane_->set_view(key);
     return key;
 }
@@ -235,6 +242,15 @@ void MaritimeScreen::configure_vessels_preview(const MtView& v) {
     auto* es = vessels_pane_->preview();
     es->set_compact(true);
     es->set_glyph(QStringLiteral("◈"), ui::EmptyState::Tone::Warning);
+    if constexpr (no_auth::kNoAuth) {
+        es->set_title(v.imo.isEmpty() ? tr("Vessel positions") : tr("Voyage history of IMO %1").arg(v.imo));
+        es->set_message({});
+        es->set_details({});
+        es->set_note({});
+        es->set_primary_action(v.imo.isEmpty() ? tr("LOAD POSITIONS") : tr("LOAD HISTORY"));
+        es->set_secondary_action(v.imo.isEmpty() ? tr("SHOW PORTS & CHOKEPOINTS (FREE)") : QString());
+        return;
+    }
     if (!v.imo.isEmpty()) {
         es->set_title(tr("Voyage history of IMO %1").arg(v.imo));
         es->set_message(tr("Every reported position of this vessel: the trail on the map, speed over ground and the "
@@ -286,6 +302,11 @@ void MaritimeScreen::start_vessels_request(quint64 id) {
         return;
     }
     vessels_request_id_ = id;
+    if constexpr (no_auth::kNoAuth) {
+        expected_area_key_.clear();
+        area_requests_pending_ = 0;
+        pending_history_imo_.clear();
+    }
     if (!it->imo.isEmpty()) {
         set_status(tr("LOADING HISTORY..."), "amber");
         show_map_loading(tr("LOADING HISTORY"));
@@ -311,9 +332,13 @@ bool MaritimeScreen::remembered_vessels(const QString& view, QJsonValue* payload
     if (it == views_.constEnd() || it->shapes || !it->imo.isEmpty())
         return false;
     qint64 at = 0;
-    if (!MaritimeService::instance().area_cached_at(it->params, &at))
+    QJsonObject meta;
+    if (!MaritimeService::instance().area_cached_at(it->params, &at, no_auth::kNoAuth ? &meta : nullptr))
         return false;
-    *payload = QJsonObject{{QStringLiteral("view"), view}};
+    QJsonObject result{{QStringLiteral("view"), view}};
+    if constexpr (no_auth::kNoAuth)
+        result.insert(QStringLiteral("meta"), meta);
+    *payload = result;
     *as_of = QDateTime::fromMSecsSinceEpoch(at);
     return true;
 }
@@ -456,13 +481,15 @@ void MaritimeScreen::on_vessels_loaded(VesselsPage page) {
     const bool global_sample = std::exchange(pending_global_sample_, false);
     const qint64 fetched_at = page.fetched_at_ms > 0 ? page.fetched_at_ms : QDateTime::currentMSecsSinceEpoch();
     const QString view = vessels_pane_->running_view();
+    QJsonObject result{{QStringLiteral("view"), view}};
+    if constexpr (no_auth::kNoAuth)
+        result.insert(QStringLiteral("meta"), page.meta);
     apply_vessels_page(std::move(page), global_sample);
     // The pane remembers the view (its result is the service's kept copy) with the
     // time the data was bought — a copy reused inside 10 min keeps its own time.
     if (const quint64 id = std::exchange(vessels_request_id_, 0); id != 0) {
         applied_view_key_ = view;
-        vessels_pane_->deliver(id, QJsonObject{{QStringLiteral("view"), view}},
-                               QDateTime::fromMSecsSinceEpoch(fetched_at));
+        vessels_pane_->deliver(id, result, QDateTime::fromMSecsSinceEpoch(fetched_at));
     }
 }
 
@@ -611,6 +638,13 @@ void MaritimeScreen::apply_vessels_page(VesselsPage page, bool global_sample) {
                    "amber");
     } else {
         set_status(tr("READY"), "positive");
+    }
+    if constexpr (no_auth::kNoAuth) {
+        const QString source = page.meta.value(QStringLiteral("source_name")).toString();
+        if (!source.isEmpty()) {
+            set_status(source, "amber");
+            status_label_->setToolTip(source);
+        }
     }
 }
 
@@ -819,6 +853,17 @@ void MaritimeScreen::on_ports_error(const QString& context, const QString& messa
 }
 
 void MaritimeScreen::on_health_loaded(QJsonObject payload) {
+    if constexpr (no_auth::kNoAuth) {
+        if (payload.value(QStringLiteral("data")).toObject().value(QStringLiteral("mode")).toString() ==
+            QStringLiteral("no_auth")) {
+            if (source_value_) {
+                source_value_->setText(tr("LOCAL DATA"));
+                source_value_->setToolTip(tr("Fincept Marine API health checks are disabled in this build."));
+                mt_set_tone(source_value_, "positive");
+            }
+            return;
+        }
+    }
     // /marine/health envelope: {success, message, data:{module, status,
     //   database:{status, total_records}, mode, endpoints:{...}}}
     const QJsonObject d = payload.value("data").toObject();
@@ -1002,6 +1047,10 @@ void MaritimeScreen::update_map(const QVector<VesselData>& vessels, bool fit_cam
 }
 
 void MaritimeScreen::show_vessel_card(const VesselData& v) {
+    if constexpr (no_auth::kNoAuth) {
+        if (vessel_source_badge_)
+            vessel_source_badge_->set_source(v.meta.value(QStringLiteral("source")).toString());
+    }
     namespace fmt = fincept::ui::formatting;
     if (search_result_card_) {
         search_result_card_->set_title(v.name.isEmpty() ? tr("SELECTED VESSEL") : v.name.toUpper());
@@ -1325,7 +1374,10 @@ void MaritimeScreen::on_vessel_history(VesselHistoryPage page) {
     // The vessel-list pane shows the fixes (the table) for this history view.
     if (const quint64 id = std::exchange(vessels_request_id_, 0); id != 0) {
         applied_view_key_ = vessels_pane_->running_view();
-        vessels_pane_->deliver(id, QJsonObject{{QStringLiteral("view"), applied_view_key_}});
+        QJsonObject result{{QStringLiteral("view"), applied_view_key_}};
+        if constexpr (no_auth::kNoAuth)
+            result.insert(QStringLiteral("meta"), page.meta);
+        vessels_pane_->deliver(id, result);
     }
 }
 

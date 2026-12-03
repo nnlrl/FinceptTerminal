@@ -4,6 +4,7 @@
 // (2026-06-10); update HERE when adding a provider.
 #include "services/llm/ProviderCatalog.h"
 
+#include "no_auth/Config.h"
 #include "ui/theme/ThemeTokens.h"
 
 #include <QHash>
@@ -12,9 +13,14 @@
 namespace fincept::ai_chat {
 
 const QStringList& ProviderCatalog::known_providers() {
-    static const QStringList kProviders = {"openai",     "anthropic", "gemini",       "groq",    "deepseek",
-                                           "openrouter", "minimax",   "kimi",         "ollama",  "xai",
-                                           "fincept",    "astraflow", "astraflow_cn", "aihubmix"};
+    static const QStringList kProviders = [] {
+        QStringList providers = {"openai",     "anthropic", "gemini",       "groq",    "deepseek",
+                                 "openrouter", "minimax",   "kimi",         "ollama",  "xai",
+                                 "fincept",    "astraflow", "astraflow_cn", "aihubmix"};
+        if constexpr (no_auth::kNoAuth)
+            providers.removeAll(QStringLiteral("fincept"));
+        return providers;
+    }();
     return kProviders;
 }
 

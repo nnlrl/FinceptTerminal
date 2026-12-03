@@ -1,4 +1,5 @@
 ﻿#include "app/WindowFrame.h"
+#include "no_auth/Hidden.h"
 
 #include "app/DockInstanceGuard.h"
 #include "app/DockScreenRouter.h"
@@ -26,6 +27,7 @@
 #include "core/symbol/IGroupLinked.h"
 #include "core/symbol/SymbolGroup.h"
 #include "core/window/WindowRegistry.h"
+#include "no_auth/Config.h"
 #include "screens/about/AboutScreen.h"
 #include "screens/agent_config/AgentConfigScreen.h"
 #include "screens/ai_chat/AiChatBubble.h"
@@ -456,10 +458,12 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
     }
     // ChatModeScreen's constructor used to initialise the run engine; keep that at start-up.
     QTimer::singleShot(0, this, []() { agent_tasks::TaskRunService::instance().initialize_deferred(); });
-    QTimer::singleShot(4000, this, [this]() {
-        if (!locked_)
-            ensure_chat_mode_screen();
-    });
+    if (!no_auth::is_hidden(u"chat_mode")) {
+        QTimer::singleShot(4000, this, [this]() {
+            if (!locked_)
+                ensure_chat_mode_screen();
+        });
+    }
     phase_done("chat_mode");
 
     // ── Lock Screen ─────────────────────────────────────────────────────────
@@ -664,6 +668,10 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
                     if (locked_ || wf_app_event_target() != this)
                         return;
                     if (screen_id == QLatin1String("chat_mode")) {
+                        if (no_auth::is_hidden(screen_id)) {
+                            LOG_DEBUG("WindowFrame", "Chat Mode navigation suppressed in no-auth build");
+                            return;
+                        }
                         // Not a dock screen: it replaces the window's content and is
                         // built on first use (toggle_chat_mode -> ensure_chat_mode_screen).
                         if (!chat_mode_)
@@ -675,6 +683,8 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
                         return;
                     }
                     if (screen_id == QLatin1String("login")) {
+                        if constexpr (no_auth::kNoAuth)
+                            return;
                         // Not a dock screen either: the "SIGN IN" button of a sign-in
                         // requirement page (ui::open_setup_link "login"). Nothing to do for a
                         // signed-in user or while the saved session is still being checked.
@@ -1025,7 +1035,9 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
             };
             const auto it = view_screens.find(action);
             if (it != view_screens.end() && dock_router_) {
-                const QStringList& screens = it.value();
+                QStringList screens = it.value();
+                if constexpr (no_auth::kNoAuth)
+                    screens.removeIf([](const QString& id) { return no_auth::is_hidden(id); });
                 if (!screens.isEmpty()) {
                     dock_router_->navigate(screens[0], true); // first exclusive
                     for (int i = 1; i < screens.size(); ++i)
@@ -1222,6 +1234,7 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
                                                     "panels=\"%2\"")
                                                 .arg(window_id_)
                                                 .arg(renamed.join(QLatin1Char(','))));
+                saved_dock = no_auth::without_hidden_panels(saved_dock);
                 saved_dock = dock_state::without_single_instance_duplicates(saved_dock, &dropped);
                 if (!dropped.isEmpty())
                     LOG_INFO("WindowFrame", QString("Saved layout cleaned, single-instance duplicates dropped "
@@ -1281,7 +1294,7 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
     // If dock layout was restored, the saved tabs are already visible.
     // Otherwise, navigate to dashboard as default.
     auto& auth_mgr = auth::AuthManager::instance();
-    if (auth_mgr.is_authenticated() || auth_mgr.is_loading()) {
+    if (no_auth::kNoAuth || auth_mgr.is_authenticated() || auth_mgr.is_loading()) {
         // If user is authenticated and has a PIN, show lock screen first —
         // UNLESS this is an additional window opened while an existing
         // window has already cleared the PIN gate this session.
@@ -1289,7 +1302,9 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
         // InactivityGuard flag (which is the single source of truth for
         // "is the terminal locked?"); skipping the prompt here just
         // mirrors the unlocked state into the new frame.
-        if (route_secure_store_problem()) {
+        if constexpr (no_auth::kNoAuth) {
+            on_auth_state_changed();
+        } else if (route_secure_store_problem()) {
             // Secure storage could not be read: the blocked page is up and the
             // terminal stays locked; routing resumes on pin_state_changed /
             // auth_state_changed once it can be read.
@@ -1328,6 +1343,10 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
             // e.g. a panel torn off / moved into this brand-new window — so the
             // user doesn't get an unrequested Dashboard tiled next to it.
             QTimer::singleShot(0, this, [this]() {
+                if constexpr (no_auth::kNoAuth) {
+                    if (!dock_manager_->openedDockAreas().isEmpty())
+                        return;
+                }
                 if (dock_router_->current_screen_id().isEmpty())
                     dock_router_->navigate("dashboard");
             });
@@ -1342,7 +1361,11 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
             // construction: materialize the active panel first so the user
             // sees content quickly, then fill in remaining visible panels.
             const QString last = SessionManager::instance().last_screen(window_id_);
-            QTimer::singleShot(0, this, [this, last]() {
+            const auto workspace_at_setup = no_auth::kNoAuth ? layout::WorkspaceShell::current_id() : LayoutId{};
+            QTimer::singleShot(0, this, [this, last, workspace_at_setup]() {
+                // Workspace apply materializes its own panels.
+                if (no_auth::kNoAuth && layout::WorkspaceShell::current_id() != workspace_at_setup)
+                    return;
                 if (!dock_router_ || !dock_manager_)
                     return;
                 // Active panel first — user sees populated content immediately

@@ -7,24 +7,26 @@
 
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
+#include "no_auth/Config.h"
+#include "no_auth/placeholder/PlaceholderBadge.h"
 #include "screens/maritime/MaritimeScreen.h"
 #include "screens/maritime/MaritimeScreen_internal.h"
 #include "services/maritime/GeocodingService.h"
 #include "services/maritime/MaritimeService.h"
 #include "services/maritime/PortsCatalog.h"
-#include "ui/theme/Theme.h"
-#include "ui/theme/ThemeManager.h"
 #include "ui/charts/RangeBar.h"
 #include "ui/charts/TimeSeriesChart.h"
 #include "ui/tables/NumericTableWidgetItem.h"
+#include "ui/theme/Theme.h"
+#include "ui/theme/ThemeManager.h"
 #include "ui/widgets/AutoLoadPane.h"
 #include "ui/widgets/Card.h"
 #include "ui/widgets/EmptyState.h"
 #include "ui/widgets/EnterprisePromo.h"
-#include "ui/widgets/PlanHint.h"
 #include "ui/widgets/KpiStrip.h"
-#include "ui/widgets/LoadingSkeleton.h"
 #include "ui/widgets/LoadingOverlay.h"
+#include "ui/widgets/LoadingSkeleton.h"
+#include "ui/widgets/PlanHint.h"
 #include "ui/widgets/StatTile.h"
 #include "ui/widgets/WorldMapWidget.h"
 
@@ -502,7 +504,7 @@ QWidget* MaritimeScreen::build_center_panel() {
     vessels_pane_->set_content(vessels_table_);
     vessels_pane_->skeleton()->set_shape(ui::LoadingSkeleton::Shape::Table);
     vessels_pane_->skeleton()->set_row_count(8);
-    vessels_pane_->set_cost_credits(8, QStringLiteral("maritime")); // list price; a known balance below the plan's price → "Not enough credits" + VIEW PLANS
+    vessels_pane_->set_cost_credits(no_auth::kNoAuth ? 0 : 8, QStringLiteral("maritime")); // list price; a known balance below the plan's price → "Not enough credits" + VIEW PLANS
     vessels_pane_->set_max_age(60 * 60); // older positions → "may be out of date · REFRESH"
     vessels_pane_->set_persist_limit(0); // the service keeps the copy (remembered_vessels)
     vessels_pane_->set_remembered_source(
@@ -606,7 +608,7 @@ QWidget* MaritimeScreen::build_right_panel() {
         const QString key = QStringLiteral("history/") + imo;
         views_.insert(key, v);
         configure_vessels_preview(v);
-        vessels_pane_->set_cost_credits(5, QStringLiteral("maritime"));
+        vessels_pane_->set_cost_credits(no_auth::kNoAuth ? 0 : 5, QStringLiteral("maritime"));
         vessels_pane_->set_view(key);
         vessels_pane_->run();
     });
@@ -620,6 +622,10 @@ QWidget* MaritimeScreen::build_right_panel() {
     auto* srvl = search_result_card_->content_layout();
     srvl->setSpacing(6);
 
+    if constexpr (no_auth::kNoAuth) {
+        vessel_source_badge_ = new placeholder::PlaceholderBadge(search_result_card_);
+        srvl->addWidget(vessel_source_badge_);
+    }
     sr_imo_ = new QLabel(search_result_card_);
     mt_set_role(sr_imo_, "detail");
     srvl->addWidget(sr_imo_);

@@ -12,6 +12,7 @@
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
+#include "no_auth/Config.h"
 #include "screens/ai_chat/AiChatComposer.h"
 #include "screens/ai_chat/AiChatContextRail.h"
 #include "screens/ai_chat/AiChatScreen.h"
@@ -79,6 +80,10 @@ void AiChatScreen::on_send() {
     if (raw_text.isEmpty() && files_.isEmpty())
         return;
     if (!ai_chat::LlmService::instance().is_configured()) {
+        if constexpr (no_auth::kNoAuth) {
+            show_start_page(prefer_start_page_);
+            return;
+        }
         show_start_page(false);
         // Notices render Markdown; links open only when safe (http / https).
         const QString ent_url = ui::enterprise::url_with_ref(ui::enterprise::site_url(), QStringLiteral("ai"));
@@ -851,8 +856,12 @@ void AiChatScreen::update_stats() {
     composer_->set_configured(llm.is_configured(),
                               llm.is_configured() ? QString()
                                                   : tr("No AI model configured — Settings > LLM Configuration"));
-    if (start_page_ && start_page_->isVisible())
+    if constexpr (no_auth::kNoAuth) {
+        if (!streaming_)
+            show_start_page(prefer_start_page_);
+    } else if (start_page_ && start_page_->isVisible()) {
         start_page_->refresh_setup();
+    }
     if (bar_ && bar_->command_field() && !bar_->command_field()->hasFocus())
         bar_->set_command_text(active_session_title_);
 

@@ -603,8 +603,12 @@ fincept_add_test(tst_model_router
     tst_model_router.cpp
     "${PROJECT_SOURCE_DIR}/src/services/llm/ModelRouter.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp")
-fincept_add_test(tst_harness_chat
-    tst_harness_chat.cpp
+fincept_add_test(tst_no_auth_model_router
+    tst_no_auth_model_router.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/llm/ModelRouter.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp")
+target_compile_definitions(tst_no_auth_model_router PRIVATE FINCEPT_NO_AUTH=1)
+set(_fincept_harness_chat_sources
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessChatRun.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessProcessPool.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessLaunch.cpp"
@@ -613,6 +617,32 @@ fincept_add_test(tst_harness_chat
     "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/llm/ModelRouter.cpp"
     ${_fincept_harness_core_sources})
+fincept_add_test(tst_harness_chat tst_harness_chat.cpp ${_fincept_harness_chat_sources})
+fincept_add_test(tst_no_auth_harness_subscription
+    tst_no_auth_harness_subscription.cpp
+    ${_fincept_harness_chat_sources})
+target_compile_definitions(tst_no_auth_harness_subscription PRIVATE FINCEPT_NO_AUTH=1)
+
+fincept_add_test(tst_no_auth_harness_picker
+    tst_no_auth_harness_picker.cpp
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/HarnessConsent.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/HarnessPicker.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessRegistry.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessDetect.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessHostDetect.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessLaunch.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/process/HostExec.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/process/ProcessTree.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/config/AppConfig.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/config/AppPaths.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/config/ProfileManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
+    ${_fincept_harness_core_sources})
+target_compile_definitions(tst_no_auth_harness_picker PRIVATE FINCEPT_NO_AUTH=1)
+target_link_libraries(tst_no_auth_harness_picker PRIVATE Qt6::Widgets)
+set_tests_properties(tst_no_auth_harness_picker PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 fincept_add_test(tst_mcp_run_tokens
     tst_mcp_run_tokens.cpp)
 # The external MCP server's protocol engine over a real loopback socket with a
@@ -689,8 +719,7 @@ target_link_libraries(tst_empty_state_spec PRIVATE Qt6::Widgets)
 # clickable detail rows, both actions and suggestion rows, then parented / shown / moved between
 # windows — no "setTabOrder ... same window" warning, and the reading order holds. Real widget:
 # the theme sources + SettingsRepository stub as tst_symbol_search_box.
-fincept_add_test(tst_empty_state_tab_chain
-    tst_empty_state_tab_chain.cpp
+set(_fincept_empty_state_widgets
     "${PROJECT_SOURCE_DIR}/src/ui/widgets/EmptyState.h"
     "${PROJECT_SOURCE_DIR}/src/ui/widgets/EmptyState.cpp"
     "${PROJECT_SOURCE_DIR}/src/ui/widgets/LoadingSkeleton.h"
@@ -703,9 +732,23 @@ fincept_add_test(tst_empty_state_tab_chain
     "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
     "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+fincept_add_test(tst_empty_state_tab_chain
+    tst_empty_state_tab_chain.cpp
+    ${_fincept_empty_state_widgets})
 target_link_libraries(tst_empty_state_tab_chain PRIVATE Qt6::Widgets Qt6::Concurrent)
 target_include_directories(tst_empty_state_tab_chain BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
 set_tests_properties(tst_empty_state_tab_chain PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+fincept_add_test(tst_no_auth_provenance
+    tst_no_auth_provenance.cpp
+    "${PROJECT_SOURCE_DIR}/src/screens/geopolitics/RelationshipPanel.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderBadge.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    ${_fincept_empty_state_widgets})
+target_compile_definitions(tst_no_auth_provenance PRIVATE FINCEPT_NO_AUTH=1)
+target_link_libraries(tst_no_auth_provenance PRIVATE Qt6::Widgets Qt6::Concurrent)
+target_include_directories(tst_no_auth_provenance BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+set_tests_properties(tst_no_auth_provenance PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # src/ui/widgets/InputMemory.h: the pure rules of the shared input memory
 # (input_memory_detail, header-inline, QtCore only); the signature comes from
@@ -1213,6 +1256,45 @@ fincept_add_test(tst_equity_financials_analytics
     tst_equity_financials_analytics.cpp
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityFinancialsAnalytics.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityStatementModel.cpp")
+
+# The fixture resource exercises the same lookup and date expansion as the app.
+fincept_add_test(tst_placeholder_data
+    tst_placeholder_data.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    "${PROJECT_SOURCE_DIR}/resources/no_auth/data/data.qrc"
+    "${PROJECT_SOURCE_DIR}/resources/no_auth/macro/macro.qrc"
+    "${PROJECT_SOURCE_DIR}/resources/no_auth/geo/geo.qrc")
+target_compile_definitions(tst_placeholder_data PRIVATE FINCEPT_NO_AUTH=1)
+set_target_properties(tst_placeholder_data PROPERTIES AUTORCC ON)
+
+# Run the same visibility and request contracts in both build modes.
+foreach(_mode IN ITEMS off on)
+    fincept_add_test(tst_no_auth_entries_${_mode}
+        tst_no_auth_entries.cpp
+        "${PROJECT_SOURCE_DIR}/src/core/command/CommandRegistry.cpp"
+        "${PROJECT_SOURCE_DIR}/src/core/command/CommandSeed.cpp")
+    fincept_add_test(tst_no_auth_net_policy_${_mode}
+        tst_no_auth_net_policy.cpp
+        "${PROJECT_SOURCE_DIR}/src/no_auth/NetPolicy.cpp")
+    target_link_libraries(tst_no_auth_net_policy_${_mode} PRIVATE Qt6::Network)
+    fincept_add_test(tst_no_auth_http_${_mode}
+        tst_no_auth_http.cpp
+        "${PROJECT_SOURCE_DIR}/src/services/llm/LlmService.h"
+        "${PROJECT_SOURCE_DIR}/src/services/llm/LlmModelsApi.cpp"
+        "${PROJECT_SOURCE_DIR}/src/services/llm/ModelListParse.cpp"
+        "${PROJECT_SOURCE_DIR}/src/services/llm/ProviderCatalog.cpp"
+        "${PROJECT_SOURCE_DIR}/src/network/http/HttpClient.h"
+        "${PROJECT_SOURCE_DIR}/src/network/http/HttpClient.cpp"
+        "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+    target_link_libraries(tst_no_auth_http_${_mode} PRIVATE Qt6::Network Qt6::Sql Qt6::Gui)
+    if(_mode STREQUAL "on")
+        target_sources(tst_no_auth_entries_${_mode} PRIVATE "${PROJECT_SOURCE_DIR}/src/no_auth/Hidden.cpp")
+        target_sources(tst_no_auth_http_${_mode} PRIVATE "${PROJECT_SOURCE_DIR}/src/no_auth/NetPolicy.cpp")
+        target_compile_definitions(tst_no_auth_entries_${_mode} PRIVATE FINCEPT_NO_AUTH=1)
+        target_compile_definitions(tst_no_auth_net_policy_${_mode} PRIVATE FINCEPT_NO_AUTH=1)
+        target_compile_definitions(tst_no_auth_http_${_mode} PRIVATE FINCEPT_NO_AUTH=1)
+    endif()
+endforeach()
 
 # One target that builds every suite and nothing of the app:
 #   cmake --build <build> --target fincept_unit_tests && ctest --test-dir <build>

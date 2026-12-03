@@ -2,6 +2,7 @@
 // widgets. All per-section state and rendering lives in *Section.h/.cpp.
 
 #include "screens/settings/SettingsScreen.h"
+#include "no_auth/Hidden.h"
 
 #include "core/events/EventBus.h"
 #include "core/i18n/LanguageManager.h"
@@ -169,7 +170,8 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
     section_factories_[12] = [] { return new DeveloperSection; };
     section_factories_[13] = [] { return new VoiceConfigSection; };
     section_factories_[14] = [] { return new GeneralSection; };
-    section_factories_[15] = [] { return new CloudSyncSection; };
+    if (!no_auth::is_hidden(u"settings.cloud_sync"))
+        section_factories_[15] = [] { return new CloudSyncSection; };
     section_factories_[16] = [] { return new AgentConnectSection; };
     section_factories_[17] = [] { return settings_scr_make_format_section(); };
 
@@ -257,8 +259,10 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
              QStringLiteral("api key secret token encrypted secure storage ") +
                  CredentialsSection::search_terms().join(' '));
     make_btn(QStringLiteral("Security"), 8,
-             QStringLiteral("pin lock auto-lock timeout inactivity audit log attempts lockout minimize destructive "
-                            "ai tools permissions"));
+             no_auth::is_hidden(u"terminal.lock_now")
+                 ? QStringLiteral("audit log destructive ai tools permissions")
+                 : QStringLiteral("pin lock auto-lock timeout inactivity audit log attempts lockout minimize destructive "
+                                  "ai tools permissions"));
     make_btn(QStringLiteral("Data Sources"), 4,
              QStringLiteral("connections connectors websocket rest sql providers enable disable delete bulk"));
     make_btn(QStringLiteral("LLM Config"), 5,
@@ -277,9 +281,10 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
     make_btn(QStringLiteral("Storage & Cache"), 3,
              QStringLiteral("disk database sqlite sql console query cache clear delete data danger zone workspaces "
                             "logs reset ui state wipe"));
-    make_btn(QStringLiteral("Cloud Sync"), 15,
-             QStringLiteral("backup sync account devices domains credits cloud watchlists notes portfolios reports "
-                            "workflows dashboard preferences notebooks upload merge"));
+    if (section_factories_[15])
+        make_btn(QStringLiteral("Cloud Sync"), 15,
+                 QStringLiteral("backup sync account devices domains credits cloud watchlists notes portfolios reports "
+                                "workflows dashboard preferences notebooks upload merge"));
 
     nav_no_match_ = new QLabel;
     nav_no_match_->setWordWrap(true);
@@ -291,14 +296,14 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
     sections_->setCurrentIndex(14);
 
     nvl->addStretch();
-    // Sidebar footer: a quiet pointer to the private edition. Self-styled, not
-    // in nav_buttons_ (so the section filter and checked-state logic skip it);
-    // text is set in retranslateUi().
-    auto* ent_link = ui::enterprise::make_cta_button(
-        QString(), ui::enterprise::url_with_ref(ui::enterprise::site_url(), QStringLiteral("settings")),
-        ui::enterprise::CtaStyle::Quiet, nav_);
-    ent_link->setObjectName("settingsEnterpriseLink");
-    nvl->addWidget(ent_link);
+    if constexpr (!no_auth::kNoAuth) {
+        // The sidebar footer sits outside nav_buttons_ so section filters skip it.
+        auto* ent_link = ui::enterprise::make_cta_button(
+            QString(), ui::enterprise::url_with_ref(ui::enterprise::site_url(), QStringLiteral("settings")),
+            ui::enterprise::CtaStyle::Quiet, nav_);
+        ent_link->setObjectName("settingsEnterpriseLink");
+        nvl->addWidget(ent_link);
+    }
     root->addWidget(nav_);
     root->addWidget(sections_, 1);
 
@@ -356,6 +361,8 @@ void SettingsScreen::apply_nav_filter(const QString& text) {
 }
 
 void SettingsScreen::open_section(const QString& section_id, const QString& focus) {
+    if (section_id == QLatin1String("cloud_sync") && no_auth::is_hidden(u"settings.cloud_sync"))
+        return;
     const QString key = settings_scr_source_key(section_id);
     QPushButton* target = nullptr;
     for (const auto& nb : nav_buttons_) {
@@ -627,7 +634,9 @@ QVariantMap SettingsScreen::save_state() const {
 void SettingsScreen::restore_state(const QVariantMap& state) {
     if (!sections_)
         return;
-    const int idx = state.value("section", 14).toInt();
+    int idx = state.value("section", 14).toInt();
+    if (idx == 15 && !section_factories_[15])
+        idx = 14;
     if (idx < 0 || idx >= sections_->count())
         return;
     ensure_section_built(idx);

@@ -26,16 +26,22 @@
 
 ## 命令
 
-在 `fincept-qt/` 下（macOS）：
+首次安装可在仓库根目录运行 `./setup.sh`。使用仓库内 `.qt/` 的 Qt 6.8.3、CMake 和 Ninja 时，在 macOS 的 `fincept-qt/` 下运行以下命令。若当前 worktree 复用原 checkout 的依赖，把 `FINCEPT_QT_ROOT` 的赋值改为原 checkout 下 `.qt/` 的绝对路径。
 
-- 首次环境与构建：仓库根目录跑 `./setup.sh`
-- 配置：`cmake --preset macos-release`（Qt 不在默认位置时加 `-DCMAKE_PREFIX_PATH=<Qt 路径>`）
-- 构建：`cmake --build --preset macos-release`
-- 运行：`./build/macos-release/FinceptTerminal.app/Contents/MacOS/FinceptTerminal`
-- 快速迭代：配置时加 `-DFINCEPT_DEV_BUILD=ON`
-- 测试：配置时加 `-DFINCEPT_BUILD_TESTS=ON`，构建后跑 `ctest`（待本机验证）
+```sh
+FINCEPT_QT_ROOT="$(cd .. && pwd)/.qt"
+export PATH="$FINCEPT_QT_ROOT/tooling/bin:$PATH"
+CC=/usr/bin/clang CXX=/usr/bin/clang++ cmake --preset macos-release \
+  -DCMAKE_PREFIX_PATH="$FINCEPT_QT_ROOT/6.8.3/macos" \
+  -DOPENSSL_ROOT_DIR=/opt/homebrew/opt/openssl@3
+cmake --build --preset macos-release --parallel 4
+./build/macos-release/FinceptTerminal.app/Contents/MacOS/FinceptTerminal
+```
 
-以上取自上游文档，本机尚未实际跑过。
+- 快速迭代可在配置时加 `-DFINCEPT_DEV_BUILD=ON`。
+- 测试可在配置时加 `-DFINCEPT_BUILD_TESTS=ON`，构建后运行 `ctest --test-dir build/macos-release`（待本机验证）。
+
+已在 `main` 的 `008b6e45` 上完成本机构建，并用临时 `FINCEPT_DATA_DIR` 运行原生 Cocoa `--smoke-test`，成功创建全部 53 个界面并以状态码 0 退出。
 
 ## 约定
 

@@ -5,6 +5,7 @@
 
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
+#include "no_auth/Config.h"
 #include "services/harness/HarnessEligibility.h"
 #include "services/harness/HarnessRegistry.h"
 #include "services/harness/IHarnessAdapter.h"
@@ -14,17 +15,13 @@
 #include "ui/widgets/MnemonicText.h"
 
 #include <QAbstractButton>
-#include <QApplication>
 #include <QDesktopServices>
 #include <QEnterEvent>
 #include <QKeyEvent>
 #include <QMenu>
-#include <QMessageBox>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPointer>
-#include <QPushButton>
-#include <QSet>
 #include <QUrl>
 
 #include <algorithm>
@@ -80,11 +77,6 @@ QString mb_choice_key(const QString& provider, const QString& model, const QStri
     return provider.toLower() + QLatin1Char('|') + model + QLatin1Char('|') + effort;
 }
 
-QSet<QString>& mb_open_consents() {
-    static QSet<QString> open;
-    return open;
-}
-
 } // namespace model_badge_detail
 
 using namespace model_badge_detail;
@@ -119,7 +111,11 @@ void ModelBadge::set_compact(bool compact) {
 
 void ModelBadge::refresh() {
     const mb_ai::RouteResult r = mb_ai::ModelRouter::instance().route(feature_, context_id_);
-    const mb_ai::ModelChoice c = r.chain.isEmpty() ? mb_ai::ModelChoice{} : r.chain.constFirst();
+    mb_ai::ModelChoice c = r.chain.isEmpty() ? mb_ai::ModelChoice{} : r.chain.constFirst();
+    if (no_auth::kNoAuth && r.chain.isEmpty()) {
+        c.kind = mb_ai::ModelChoice::Kind::None;
+        c.label = tr("No AI model configured");
+    }
     const QString label = c.label.isEmpty() ? tr("Fincept LLM") : c.label;
     const QString shown = compact_ ? mb_compact_label(c) : label;
 
@@ -134,8 +130,11 @@ void ModelBadge::refresh() {
     const Tone tone = c.is_harness() ? Tone::Harness : (skipped.isEmpty() ? Tone::Neutral : Tone::Warning);
     const mb_ai::FeatureSpec* spec = mb_ai::feature_spec(feature_);
     QStringList tip;
-    tip << tr("%1 is answered by %2 — %3.")
-               .arg(spec ? QString::fromUtf8(spec->label) : feature_, label, mb_reason_text(c.reason));
+    if (c.kind == mb_ai::ModelChoice::Kind::None)
+        tip << label;
+    else
+        tip << tr("%1 is answered by %2 — %3.")
+                   .arg(spec ? QString::fromUtf8(spec->label) : feature_, label, mb_reason_text(c.reason));
     const QString billing = mb_ai::ModelRouter::billing_note(c);
     if (!billing.isEmpty())
         tip << billing;
@@ -269,7 +268,9 @@ void ModelBadge::open_picker() {
     if (!context_id_.isEmpty())
         auto_state.assignments.remove(mb_ai::ModelRouter::assignment_key(feature_, {}));
     const mb_ai::RouteResult auto_route = mb_ai::ModelRouter::resolve_with(auto_state, feature_, context_id_);
-    const QString auto_label = auto_route.chain.isEmpty() ? tr("Fincept LLM") : auto_route.chain.constFirst().label;
+    const QString auto_label = auto_route.chain.isEmpty()
+                                   ? (no_auth::kNoAuth ? tr("No AI model configured") : tr("Fincept LLM"))
+                                   : auto_route.chain.constFirst().label;
 
     auto* menu = new QMenu(this);
     menu->setAttribute(Qt::WA_DeleteOnClose);
@@ -290,8 +291,11 @@ void ModelBadge::open_picker() {
     QAction* auto_action = menu->addAction(literal_ampersands(tr("Auto — %1").arg(auto_label)));
     auto_action->setCheckable(true);
     auto_action->setChecked(current_pid.isEmpty());
-    auto_action->setToolTip(tr("The terminal's rule: your choice → your connected harness → your API provider → "
-                               "Fincept LLM."));
+    if constexpr (no_auth::kNoAuth)
+        auto_action->setToolTip(tr("The terminal's rule: your choice → your selected harness → your API provider."));
+    else
+        auto_action->setToolTip(tr("The terminal's rule: your choice → your connected harness → your API provider → "
+                                   "Fincept LLM."));
     connect(auto_action, &QAction::triggered, this, [self, feature, context]() {
         mb_ai::ModelRouter::instance().clear_choice(feature, context);
         if (self)
@@ -443,7 +447,7 @@ void ModelBadge::open_picker() {
         c.label = row.model.isEmpty() ? provider_name : provider_name + QStringLiteral(" · ") + row.model;
         connect(a, &QAction::triggered, this, [pick, c]() { pick(c); });
     }
-    {
+    if constexpr (!no_auth::kNoAuth) {
         QAction* a = menu->addAction(tr("Fincept LLM (uses credits)"));
         a->setCheckable(true);
         a->setChecked(current_key.startsWith(QLatin1String("fincept|")));
@@ -460,75 +464,6 @@ void ModelBadge::open_picker() {
 }
 
 // ── Consent ──────────────────────────────────────────────────────────────────
-
-void request_harness_terminal_consent(QWidget* parent, const QString& harness_id, bool enable_default,
-                                      std::function<void(bool agreed)> done) {
-    auto& reg = harness::HarnessRegistry::instance();
-    const harness::IHarnessAdapter* a = reg.adapter(harness_id);
-    if (!a) {
-        if (done)
-            done(false);
-        return;
-    }
-    if (reg.terminal_consent(harness_id)) {
-        if (enable_default)
-            reg.set_enabled_for_terminal(harness_id, true);
-        if (done)
-            done(true);
-        return;
-    }
-    if (mb_open_consents().contains(harness_id)) {
-        if (done)
-            done(false); // already being asked
-        return;
-    }
-    const harness::HarnessDescriptor& d = a->descriptor();
-    const QString vendor = d.vendor.isEmpty() ? d.display_name : d.vendor;
-    QWidget* host = parent ? parent->window() : QApplication::activeWindow();
-    auto* box = new QMessageBox(host);
-    box->setAttribute(Qt::WA_DeleteOnClose);
-    box->setIcon(QMessageBox::Question);
-    box->setWindowTitle(ModelBadge::tr("Use %1 for terminal AI?").arg(d.display_name));
-    box->setText(ModelBadge::tr("Terminal AI answered by %1 sends your data to %2.").arg(d.display_name, vendor));
-    box->setInformativeText(
-        ModelBadge::tr("Your messages, the conversation so far and whatever %1 reads through the terminal's tools — "
-                       "the screens, tables, watchlists, portfolio and order details you have open — go to %2 and are "
-                       "billed to your %2 API key. Fincept does not receive them.\n\n"
-                       "Terminal AI uses %1 only while it signs in with an API key, never with a personal "
-                       "subscription. Features that send your financial data (Chat Mode tasks, Alpha Arena) still "
-                       "need their own switch.\n\n"
-                       "You can withdraw this any time in Settings › LLM Configuration › Terminal AI.")
-            .arg(d.display_name, vendor));
-    QPushButton* allow =
-        box->addButton(literal_ampersands(ModelBadge::tr("Allow — send to %1").arg(vendor)), QMessageBox::AcceptRole);
-    QPushButton* cancel = box->addButton(QMessageBox::Cancel);
-    box->setDefaultButton(cancel);
-    box->setEscapeButton(cancel);
-    box->setWindowModality(host ? Qt::WindowModal : Qt::ApplicationModal);
-    mb_open_consents().insert(harness_id);
-    QObject::connect(box, &QMessageBox::finished, box, [box, allow, harness_id, enable_default, done](int) {
-        mb_open_consents().remove(harness_id);
-        const bool agreed = box->clickedButton() == allow;
-        if (agreed)
-            harness::HarnessRegistry::instance().grant_terminal_consent(harness_id, enable_default);
-        LOG_INFO("ModelBadge", QStringLiteral("Terminal AI consent for %1: %2")
-                                   .arg(harness_id, agreed ? QStringLiteral("given") : QStringLiteral("declined")));
-        if (done)
-            done(agreed);
-    });
-    box->open();
-}
-
-void install_harness_consent_handler() {
-    static bool installed = false;
-    if (installed || !qApp)
-        return;
-    installed = true;
-    QObject::connect(&harness::HarnessRegistry::instance(), &harness::HarnessRegistry::terminal_consent_requested, qApp,
-                     [](const QString& id) {
-                         request_harness_terminal_consent(QApplication::activeWindow(), id, /*enable_default=*/true);
-                     });
-}
 
 void open_llm_settings() {
     EventBus::instance().publish(QStringLiteral("nav.switch_screen"),

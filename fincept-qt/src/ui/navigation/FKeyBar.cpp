@@ -1,4 +1,5 @@
 #include "ui/navigation/FKeyBar.h"
+#include "no_auth/Hidden.h"
 
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
@@ -37,6 +38,7 @@ TabBar::TabBar(QWidget* parent) : QWidget(parent) {
         {"node_editor", "NODES"},     {"code_editor", "CODE"},     {"ai_quant_lab", "QUANT LAB"},
         {"quantlib", "QUANTLIB"},     {"settings", "SETTINGS"},    {"profile", "PROFILE"},
     };
+    tab_defs_.removeIf([](const TabDef& def) { return no_auth::is_hidden(def.id); });
     for (const auto& def : tab_defs_)
         add_tab(def);
     scroll_area->setWidget(container);

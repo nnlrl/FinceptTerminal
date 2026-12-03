@@ -46,6 +46,7 @@
 namespace fincept::harness {
 
 class IHarnessAdapter;
+struct TerminalEligibilityInput;
 
 class HarnessRegistry : public QObject {
     Q_OBJECT
@@ -77,6 +78,8 @@ class HarnessRegistry : public QObject {
     /// first registered.
     QString preferred_harness() const;
     HarnessStatus status(const QString& id) const;
+    TerminalEligibilityInput terminal_eligibility_input(const HarnessDescriptor& descriptor,
+                                                        const QStringList& environment_names, qint64 now_ms) const;
     /// At least one detection pass for `id` finished (installed or not). True for unknown ids.
     bool detection_complete(const QString& id) const;
     /// Start detection for ids that never completed one and have none in flight.

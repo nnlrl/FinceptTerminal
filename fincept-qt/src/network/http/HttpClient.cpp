@@ -4,6 +4,8 @@
 #include "core/telemetry/ClientInfo.h"
 #include "core/telemetry/UsageReporter.h"
 #include "network/http/HttpOffThread.h"
+#include "no_auth/Config.h"
+#include "no_auth/NetPolicy.h"
 
 #include <QCoreApplication>
 #include <QJsonArray>
@@ -67,23 +69,32 @@ bool http_is_absolute_url(const QString& url) {
            url.startsWith(QLatin1String("https://"), Qt::CaseInsensitive);
 }
 
-/// A request is only well-formed if it is an absolute http(s) URL or a Fincept
-/// API path ("/user/login"). build_request() resolves a relative path against the
-/// Fincept base URL and attaches the user's X-API-Key / X-Session-Token to it, so
-/// a scheme-less third-party target ("hooks.slack.com/services/..." typed
-/// without "https://") must NOT fall into that branch — it would POST the
-/// webhook payload plus the user's Fincept credentials to the Fincept backend.
-bool http_is_sendable_url(const QString& url) {
-    return http_is_absolute_url(url) || url.startsWith(QLatin1Char('/'));
+QUrl http_request_url(const QString& url, const QString& base_url) {
+    return QUrl(http_is_absolute_url(url) ? url : base_url + url);
 }
 
-/// Deliver a "bad URL" failure through the same async callback path as a real
-/// reply (queued, never re-entrant into the caller). Nothing about the URL is
-/// echoed: it may be a webhook secret.
-void http_reject_bad_url(const QObject* receiver, HttpClient::JsonCallback callback) {
-    LOG_WARN("HTTP", "Rejected request: URL must be absolute http(s):// or an API path starting with '/'");
-    QTimer::singleShot(0, receiver, [cb = std::move(callback)]() {
-        cb(Result<QJsonDocument>::err("Invalid URL: expected http:// or https:// (or an API path starting with '/')"));
+constexpr auto kHttpBadUrl = "Invalid URL: expected http:// or https:// (or an API path starting with '/')";
+
+/// Only absolute HTTP(S) URLs and API paths are accepted. A scheme-less
+/// third-party URL must not become an API path and receive Fincept credentials.
+const char* http_url_rejection(QByteArrayView method, const QString& url, const QString& base_url) {
+    if (!http_is_absolute_url(url) && !url.startsWith(QLatin1Char('/')))
+        return kHttpBadUrl;
+    if constexpr (no_auth::kNoAuth) {
+        if (!no_auth::net::allows(method, http_request_url(url, base_url), QUrl(base_url)))
+            return no_auth::net::kRejectMessage;
+    }
+    return nullptr;
+}
+
+/// Deliver a queued, context-bound failure. The URL may contain secrets.
+void http_reject_bad_url(const QObject* receiver, HttpClient::JsonCallback callback, const char* message) {
+    if (message == kHttpBadUrl)
+        LOG_WARN("HTTP", "Rejected request: URL must be absolute http(s):// or an API path starting with '/'");
+    else
+        LOG_WARN("HTTP", QString::fromLatin1(message));
+    QTimer::singleShot(0, receiver, [cb = std::move(callback), message]() {
+        cb(Result<QJsonDocument>::err(message));
     });
 }
 
@@ -362,6 +373,8 @@ HttpClient& HttpClient::instance() {
 
 HttpClient::HttpClient() {
     nam_ = new QNetworkAccessManager(this);
+    if constexpr (no_auth::kNoAuth)
+        nam_->setRedirectPolicy(QNetworkRequest::UserVerifiedRedirectPolicy);
     // Qt disables the transfer timeout by default: a half-open TCP connection
     // never emits finished(), so the callback never runs, nothing is logged and
     // there is no cancel path — the only recovery is restarting the app. Every
@@ -390,8 +403,7 @@ bool HttpClient::is_fincept_url(const QUrl& url) const {
 
 QNetworkRequest HttpClient::build_request(const QString& url, const Headers& extra_headers) const {
     const bool is_relative = !http_is_absolute_url(url);
-    const QString full_url = is_relative ? (base_url_ + url) : url;
-    QUrl qurl(full_url);
+    const QUrl qurl = http_request_url(url, base_url_);
     QNetworkRequest req{qurl};
     req.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     req.setHeader(QNetworkRequest::UserAgentHeader, "FinceptTerminal/4.0");
@@ -404,7 +416,8 @@ QNetworkRequest HttpClient::build_request(const QString& url, const Headers& ext
     // means "omit it" (AuthApi validates the API key without the session token,
     // and checks a saved session token before adopting it).
     if (same_host) {
-        telemetry::ClientInfo::apply_headers(req); // descriptive User-Agent + install / run ids
+        if constexpr (!no_auth::kNoAuth)
+            telemetry::ClientInfo::apply_headers(req); // descriptive User-Agent + install / run ids
         if (!api_key_.isEmpty() && !http_find_header(extra_headers, "X-API-Key"))
             req.setRawHeader("X-API-Key", api_key_.toUtf8());
         if (!session_token_.isEmpty() && !http_find_header(extra_headers, "X-Session-Token"))
@@ -519,6 +532,8 @@ void HttpClient::inspect_credit_headers(QNetworkReply* reply) {
 
 void HttpClient::handle_reply(QNetworkReply* reply, JsonCallback callback, const QObject* context, Resend resend,
                               BodyMode mode, BytesCallback raw_callback) {
+    if constexpr (no_auth::kNoAuth)
+        no_auth::net::guard_redirects(reply, QUrl(base_url_));
     // Connect to caller-provided context so caller destruction auto-disconnects before the lambda fires.
     const QObject* receiver = context ? context : static_cast<const QObject*>(this);
     // Safety net: guarantee the reply is always deleted. If `context` is
@@ -539,6 +554,15 @@ void HttpClient::handle_reply(QNetworkReply* reply, JsonCallback callback, const
             [this, reply, cb = std::move(callback), raw_cb = std::move(raw_callback), receiver, context,
              resend = std::move(resend), base_url = base_url_, mode]() {
         reply->deleteLater();
+
+        if constexpr (no_auth::kNoAuth) {
+            const QByteArray rejection = no_auth::net::redirect_rejection(reply);
+            if (!rejection.isEmpty()) {
+                LOG_WARN("HTTP", QString::fromLatin1(rejection));
+                cb(Result<QJsonDocument>::err(rejection.toStdString()));
+                return;
+            }
+        }
 
         QByteArray data = reply->readAll();
         int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
@@ -648,7 +672,9 @@ void HttpClient::handle_reply(QNetworkReply* reply, JsonCallback callback, const
             // carried (not after a logout or key rotation), never for a replay
             // (resend is null), and only on our own thread (QNAM is not
             // thread-safe).
-            if (status == 401 && resend && QThread::currentThread() == thread()) {
+            // A no-auth replay must use the same checked API base as the original.
+            if (status == 401 && resend && QThread::currentThread() == thread() &&
+                (!no_auth::kNoAuth || base_url == base_url_)) {
                 const QByteArray sent_token = reply->request().rawHeader("X-Session-Token");
                 const QByteArray sent_key = reply->request().rawHeader("X-API-Key");
                 if (!sent_token.isEmpty() && sent_token != session_token_.toUtf8() && !api_key_.isEmpty() &&
@@ -694,8 +720,8 @@ void HttpClient::handle_reply(QNetworkReply* reply, JsonCallback callback, const
 // whose session token the caller chose explicitly is never replayed.
 
 void HttpClient::get(const QString& url, JsonCallback callback, const QObject* context, const Headers& extra_headers) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("GET", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "GET " + http_log_url(url, base_url_));
@@ -707,8 +733,8 @@ void HttpClient::get(const QString& url, JsonCallback callback, const QObject* c
 
 void HttpClient::post(const QString& url, const QJsonObject& body, JsonCallback callback, const QObject* context,
                       const Headers& extra_headers) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("POST", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "POST " + http_log_url(url, base_url_));
@@ -726,8 +752,8 @@ void HttpClient::post_with_timeout(const QString& url, const QJsonObject& body, 
         post(url, body, std::move(callback), context, extra_headers);
         return;
     }
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("POST", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "POST " + http_log_url(url, base_url_));
@@ -744,8 +770,8 @@ void HttpClient::post_with_timeout(const QString& url, const QJsonObject& body, 
 
 void HttpClient::post_large(const QString& url, const QJsonObject& body, int timeout_ms, JsonCallback callback,
                             const QObject* context, const Headers& extra_headers) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("POST", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "POST(large) " + http_log_url(url, base_url_));
@@ -763,8 +789,8 @@ void HttpClient::post_large(const QString& url, const QJsonObject& body, int tim
 
 void HttpClient::get_large(const QString& url, JsonCallback callback, const QObject* context,
                            const Headers& extra_headers) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("GET", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "GET(large) " + http_log_url(url, base_url_));
@@ -785,8 +811,8 @@ void HttpClient::get_raw(const QString& url, BytesCallback callback, const QObje
         else
             callback(Result<QByteArray>::ok(QByteArray()));
     };
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(on_json));
+    if (const char* rejection = http_url_rejection("GET", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(on_json), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "GET(raw) " + http_log_url(url, base_url_));
@@ -799,8 +825,8 @@ void HttpClient::get_raw(const QString& url, BytesCallback callback, const QObje
 
 void HttpClient::post_form(const QString& url, const QMap<QString, QString>& fields, JsonCallback callback,
                            const QObject* context, const Headers& extra_headers) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("POST", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "POST(form) " + http_log_url(url, base_url_));
@@ -829,8 +855,8 @@ void HttpClient::post_form(const QString& url, const QMap<QString, QString>& fie
 
 void HttpClient::put(const QString& url, const QJsonObject& body, JsonCallback callback, const QObject* context,
                      const Headers& extra_headers) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("PUT", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "PUT " + http_log_url(url, base_url_));
@@ -844,8 +870,8 @@ void HttpClient::put(const QString& url, const QJsonObject& body, JsonCallback c
 
 void HttpClient::patch(const QString& url, const QJsonObject& body, JsonCallback callback, const QObject* context,
                        const Headers& extra_headers) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("PATCH", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "PATCH " + http_log_url(url, base_url_));
@@ -858,8 +884,8 @@ void HttpClient::patch(const QString& url, const QJsonObject& body, JsonCallback
 }
 
 void HttpClient::del(const QString& url, JsonCallback callback, const QObject* context, const Headers& extra_headers) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("DELETE", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "DELETE " + http_log_url(url, base_url_));
@@ -871,8 +897,8 @@ void HttpClient::del(const QString& url, JsonCallback callback, const QObject* c
 
 void HttpClient::del(const QString& url, const QJsonObject& body, JsonCallback callback, const QObject* context,
                      const Headers& extra_headers) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection("DELETE", url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", "DELETE " + http_log_url(url, base_url_));
@@ -891,8 +917,8 @@ void HttpClient::del(const QString& url, const QJsonObject& body, JsonCallback c
 void HttpClient::send_opt_in(const char* verb, const char* label, const QString& url, const QJsonObject* body,
                              const Headers& extra_headers, JsonCallback callback, const QObject* context,
                              BodyMode mode, BytesCallback raw_callback) {
-    if (!http_is_sendable_url(url)) {
-        http_reject_bad_url(context ? context : this, std::move(callback));
+    if (const char* rejection = http_url_rejection(verb, url, base_url_)) {
+        http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
     }
     LOG_DEBUG("HTTP", QString::fromLatin1(label) + QLatin1Char(' ') + http_log_url(url, base_url_));

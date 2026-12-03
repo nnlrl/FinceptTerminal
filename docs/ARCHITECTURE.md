@@ -194,10 +194,29 @@ fincept-qt/
 - `workspace/` — workspace-level persistence (multi-window layouts).
 
 #### `auth/`
-- `AuthManager` — login state, JWT, guest mode. **`AuthManager::session()` is the canonical source of fincept credentials**; `SettingsRepository` is a fallback persistence copy. Never cache credentials elsewhere.
+- `AuthManager` — Fincept sign-in and session state. In the regular build, `AuthManager::session()` is the canonical in-memory session. `fincept_api_key()` resolves the live key with an encrypted `SecureStorage` fallback. `SettingsRepository` stores session metadata.
 - `AuthApi`, `UserApi` — server-side calls.
-- `SessionGuard` — auto-logout on 401.
-- `lock/` — app-lock screen.
+- `SessionGuard` — checks the active Fincept session while signed in.
+- `PinManager`, `InactivityGuard` — local PIN and idle locking.
+
+Configure with `-DFINCEPT_NO_AUTH=ON` to open the terminal directly without
+Fincept sign-in, PIN, or idle locking. The default is `OFF`. In the no-auth
+build, `AuthManager` starts signed out, skips saved-session restoration, and
+returns an empty Fincept API key. Startup leaves saved credentials and PIN
+records available to the regular build. The window reuses the normal terminal
+entry path, while sign-in-dependent work such as session checks and account
+refresh stays inactive.
+
+`HttpClient` checks outgoing requests and redirects against the no-auth
+policy. For `api.fincept.in` and the configured Fincept API host, it allows
+only `GET /symbols/search` and `GET /market/search`. The standalone
+`QuantLibClient` rejects calls before sending them. The shared hidden list
+filters pages and actions at registration, navigation, search, and layout
+restore, as well as in visible navigation controls. It covers entries such
+as Profile, Support, Chat Mode, QuantLib, and billing.
+
+See [ADR 0008](adr/0008-no-auth-build.md) for the build and service-layer
+contracts and the [glossary](../GLOSSARY.md) for domain terminology.
 
 #### `python/`
 - `PythonRunner` — `QProcess`-based subprocess bridge.

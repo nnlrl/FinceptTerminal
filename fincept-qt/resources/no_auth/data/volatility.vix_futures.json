@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "data": {
+    "settlement_date": "@D-1",
+    "structure": "contango",
+    "front_to_second_month_pct": 3.5,
+    "contracts": [
+      {
+        "days_to_expiration": 14,
+        "settlement": 18,
+        "weekly": false
+      },
+      {
+        "days_to_expiration": 42,
+        "settlement": 18.63,
+        "weekly": false
+      },
+      {
+        "days_to_expiration": 77,
+        "settlement": 19.12,
+        "weekly": false
+      },
+      {
+        "days_to_expiration": 105,
+        "settlement": 19.42,
+        "weekly": false
+      }
+    ]
+  }
+}
