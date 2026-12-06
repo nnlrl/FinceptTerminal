@@ -1,18 +1,23 @@
 #include "no_auth/data_sources/DataSources.h"
 #include "no_auth/data_sources/providers/CboeVixSettlement.h"
 
+#include "services/rates/PublicYieldCurves.h"
+
 namespace fincept::no_auth::data_sources {
+
+using CurveSource = services::rates::Source;
+using services::rates::yield_curve_provider;
 
 const QList<Dataset>& catalog() {
     static const QList<Dataset> entries{
         // NNL-162 — Yield curves
         {"rates.treasury", "Dashboard · Yield curves", "Treasury yield curve", "us", "US", "us-treasury",
-         {{"us-treasury", "U.S. Treasury", {}, {}, {}},
-          {"fred", "FRED", "FRED_API_KEY", {}, {}}}},
+         {{"us-treasury", "U.S. Treasury", {}, {}, yield_curve_provider(CurveSource::Treasury)},
+          {"fred", "FRED", "FRED_API_KEY", {}, yield_curve_provider(CurveSource::Fred)}}},
         {"rates.euro_curve", "Dashboard · Yield curves", "Euro area yield curve", "eu", "Euro area", "ecb",
-         {{"ecb", "ECB Data Portal", {}, {}, {}}}},
+         {{"ecb", "ECB Data Portal", {}, {}, yield_curve_provider(CurveSource::Ecb)}}},
         {"rates.china_curve", "Dashboard · Yield curves", "China government yield curve", "cn", "China A-shares",
-         "akshare", {{"akshare", "ChinaBond via AKShare", {}, {}, {}}}},
+         "akshare", {{"akshare", "ChinaBond", {}, {}, yield_curve_provider(CurveSource::ChinaBond)}}},
 
         // NNL-163 — VIX
         {"volatility.vix_futures", "Dashboard · Volatility", "VIX futures", "us", "US", "cboe-settlement",

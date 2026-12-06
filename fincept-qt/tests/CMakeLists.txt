@@ -1325,3 +1325,12 @@ add_custom_target(fincept_unit_tests DEPENDS ${_fincept_test_targets})
 set_target_properties(fincept_unit_tests PROPERTIES FOLDER "tests")
 list(JOIN _fincept_test_targets ", " _fincept_test_list)
 message(STATUS "Fincept tests (target fincept_unit_tests): ${_fincept_test_list}")
+
+# Recorded sovereign yield responses exercise the same adapters as the public
+# Dashboard and Derivatives. The tests need only the Python standard library.
+find_program(FINCEPT_YIELD_TEST_PYTHON NAMES python3 python)
+if(FINCEPT_YIELD_TEST_PYTHON)
+    add_test(NAME test_public_yield_curves
+        COMMAND "${FINCEPT_YIELD_TEST_PYTHON}" -B -m unittest discover
+                -s "${CMAKE_CURRENT_SOURCE_DIR}" -p test_public_yield_curves.py)
+endif()

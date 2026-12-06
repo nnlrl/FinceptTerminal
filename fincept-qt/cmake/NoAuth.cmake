@@ -7,4 +7,7 @@ file(GLOB_RECURSE _no_auth_sources CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/no_auth/*.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/no_auth/*.cpp"
 )
-target_sources(FinceptTerminal PRIVATE ${_no_auth_sources})
+target_sources(FinceptTerminal PRIVATE
+    ${_no_auth_sources}
+    src/services/rates/PublicYieldCurves.cpp
+)

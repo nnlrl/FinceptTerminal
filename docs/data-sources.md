@@ -6,9 +6,9 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 
 | Dataset | Market and candidates | API key | Update frequency | Limit and terms | Upstream status |
 | --- | --- | --- | --- | --- | --- |
-| `rates.treasury` | US Treasury CSV (default), FRED DGS series | FRED | Business days | Treasury quota unpublished, FRED series terms apply | Current Treasury CSV accessible, FRED needs a key |
-| `rates.euro_curve` | Euro area ECB YC dataflow | No | Business days | Quota unpublished, ECB source credit | Public |
-| `rates.china_curve` | ChinaBond government curve via AKShare | No | Business days | Quota unpublished, upstream data terms apply | Public website |
+| `rates.treasury` | US Treasury CSV with official XML transport fallback (default), FRED DGS series | FRED | Business days | Treasury quota unpublished, FRED series terms apply | Current Treasury CSV accessible, FRED needs a key |
+| `rates.euro_curve` | Euro area ECB YC AAA Svensson spot curve | No | Business days | Quota unpublished, ECB source credit | Public |
+| `rates.china_curve` | ChinaBond government curve using the endpoint of AKShare’s `bond_china_yield` | No | Business days | Quota unpublished, upstream data terms apply | Public website |
 | `volatility.vix_futures` | US Cboe settlement CSV (default), Cboe CDN | No | Trading day settlement. Looks back up to seven calendar days for the latest published VX curve | Quota unpublished, Cboe usage terms | Settlement CSV connected, legacy Cboe CDN futures endpoint blocked |
 | `crypto.global` | Global CoinGecko public (default), CoinGecko Demo | Demo | Provider cache | Public variable IP limit, Demo 100/min and 10,000/month, attribution required for Demo | Public or Demo key |
 | `crypto.trending` | Global CoinGecko public (default), CoinGecko Demo | Demo | Provider cache | Same CoinGecko quotas and attribution | Public or Demo key |
