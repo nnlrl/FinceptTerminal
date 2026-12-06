@@ -349,18 +349,8 @@ def cmd_chain(args):
 
 # ── U.S. Treasury par curve ─────────────────────────────────────────────────
 
-TREASURY_CSV = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-                "daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
-TENOR_YEARS = {"1 Mo": 1 / 12, "1.5 Month": 1.5 / 12, "2 Mo": 2 / 12, "3 Mo": 0.25, "4 Mo": 4 / 12, "6 Mo": 0.5,
-               "1 Yr": 1.0, "2 Yr": 2.0, "3 Yr": 3.0, "5 Yr": 5.0, "7 Yr": 7.0, "10 Yr": 10.0, "20 Yr": 20.0,
-               "30 Yr": 30.0}
-
-
 def cmd_treasury(args):
-    import csv
-    import io
-
-    import requests
+    from public_yield_curves import ProviderError, TREASURY_TENORS, treasury_year
 
     year = date.today().year
     if "--year" in args:
@@ -369,45 +359,34 @@ def cmd_treasury(args):
         except (ValueError, IndexError):
             pass
     rows = []
-    last_err = ""
-    for y in (year, year - 1):
+    errors = []
+    try:
+        rows = treasury_year(year)
+    except ProviderError as exc:
+        errors.append(str(exc))
+    # The previous observation may be in December even if this year's feed
+    # already contains its first trading day.
+    if len(rows) < 2:
         try:
-            r = requests.get(TREASURY_CSV.format(y=y), headers={"User-Agent": UA["User-Agent"]}, timeout=25)
-        except requests.exceptions.RequestException as e:
-            last_err = type(e).__name__
-            continue
-        if r.status_code != 200:
-            last_err = f"HTTP {r.status_code}"
-            continue
-        reader = csv.DictReader(io.StringIO(r.text))
-        for rec in reader:
-            try:
-                d = datetime.strptime(rec.get("Date", ""), "%m/%d/%Y").date()
-            except ValueError:
-                continue
-            pts = []
-            for col, yrs in TENOR_YEARS.items():
-                v = num(rec.get(col))
-                if v is not None:
-                    pts.append((yrs, col, v))
-            if len(pts) >= 4:
-                rows.append((d, sorted(pts)))
-        if rows:
-            break
+            rows = treasury_year(year - 1) + rows
+        except ProviderError as exc:
+            errors.append(str(exc))
     if not rows:
-        return fail("feed_unavailable", f"The U.S. Treasury yield curve could not be loaded ({last_err or 'no data'}).")
-    rows.sort(key=lambda x: x[0], reverse=True)
-    latest = rows[0]
+        return fail("feed_unavailable", " ".join(errors))
+
+    latest = rows[-1]
+    tenors = [(key, years, label) for key, years, label, _ in TREASURY_TENORS if key in latest]
     out = {
-        "ok": True, "kind": "treasury_curve", "date": latest[0].isoformat(),
+        "ok": True, "kind": "treasury_curve", "date": latest["date"],
         "source_label": "U.S. Treasury daily par yield curve (CMT)", "fetched_at": now_utc_iso(),
-        "tenors": [p[0] for p in latest[1]], "labels": [p[1] for p in latest[1]], "yields": [p[2] for p in latest[1]],
+        "tenors": [years for _, years, _ in tenors], "labels": [label for _, _, label in tenors],
+        "yields": [latest[key] for key, _, _ in tenors],
         "units": "percent, bond-equivalent (semi-annual) par yields",
     }
     if len(rows) > 1:
-        prev = dict((p[1], p[2]) for p in rows[1][1])
-        out["prev_date"] = rows[1][0].isoformat()
-        out["prev_yields"] = [prev.get(p[1]) for p in latest[1]]
+        previous = rows[-2]
+        out["prev_date"] = previous["date"]
+        out["prev_yields"] = [previous.get(key) for key, _, _ in tenors]
     return out
 
 

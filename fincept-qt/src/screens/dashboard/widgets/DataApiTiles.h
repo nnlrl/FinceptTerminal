@@ -96,10 +96,9 @@ class DataApiTile : public BaseWidget {
     bool offering_ = false;              ///< the LOAD offer is up (nothing loaded yet)
 };
 
-/// Government yield curve (type id "yield_curve"): US Treasury (Fed H.15, with
-/// the curve 1 month and 1 year ago) or the ECB AAA euro-area spot curve,
-/// chosen by the MarketProfile region unless configured. KPIs: 10Y, 2s10s,
-/// 3m10y and the 10Y change. Config: {"curve": "treasury"|"euro"}.
+/// Government yield curve (type id "yield_curve"). The region selects the
+/// default unless the configuration specifies "treasury", "euro", or "china"
+/// (the ChinaBond curve is available in the no-auth build).
 class YieldCurveWidget : public DataApiTile {
     Q_OBJECT
   public:
@@ -117,6 +116,7 @@ class YieldCurveWidget : public DataApiTile {
     ui::KpiStrip* kpis_ = nullptr;
     QComboBox* curve_combo_ = nullptr;
     QString curve_cfg_; ///< empty = region default
+    QString requested_curve_; ///< market of the current no-auth request
 };
 
 /// Volatility (type id "volatility"): the VIX family from live quotes (VIX9D,
