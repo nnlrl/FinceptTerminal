@@ -1,6 +1,7 @@
 #include "no_auth/data_sources/DataSources.h"
 #include "storage/secure/SecureStorage.h"
 #include "storage/sqlite/Database.h"
+#include "storage/sqlite/migrations/MigrationRunner.h"
 
 #include <QHash>
 #include <QJsonObject>
@@ -46,6 +47,8 @@ class NoAuthDataSourcesTest final : public QObject {
     QTemporaryDir directory_;
 
   private slots:
+    void initTestCase() { register_migration_v001(); }
+
     void selected_market_and_credential_resolve_on_the_next_request() {
         QVERIFY(directory_.isValid());
         auto& db = Database::instance();
