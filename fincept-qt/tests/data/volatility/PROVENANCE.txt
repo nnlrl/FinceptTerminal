@@ -1,0 +1,6 @@
+Cboe daily settlement responses, fetched 2026-12-06.
+Fixtures use LF line endings. SHA-256 values refer to the original CRLF responses.
+https://www.cboe.com/us/futures/market_statistics/settlement/csv?dt=2026-12-03
+HTTP 200 text/csv; SHA-256: 807b943a015437e41ccde5f62b3b162018fc2cf6400f0b0bfdb43a795aaab724
+https://www.cboe.com/us/futures/market_statistics/settlement/csv?dt=2026-12-05
+HTTP 200 text/csv, header only; SHA-256: fb3907637b20ec51927e44bd0c06628cc47fb9cde8f317c743131a779dbaf39d
