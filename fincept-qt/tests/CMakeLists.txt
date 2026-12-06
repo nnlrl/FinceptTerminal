@@ -1288,6 +1288,13 @@ fincept_add_test(tst_cboe_vix_settlement
     tst_cboe_vix_settlement.cpp
     "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/CboeVixSettlementParse.cpp")
 
+fincept_add_test(tst_yahoo_equity_research
+    tst_yahoo_equity_research.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/YahooEquityResearchParse.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/OptionPricing.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/OptionModels.cpp")
+
 # Run the same visibility and request contracts in both build modes.
 foreach(_mode IN ITEMS off on)
     fincept_add_test(tst_no_auth_entries_${_mode}
