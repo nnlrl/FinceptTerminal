@@ -64,6 +64,7 @@ class DataApiTile : public BaseWidget {
     void set_footer(const QString& prefix, const services::fincept_data::DataResult& r);
     void on_theme_changed() override;
     bool primary_is_placeholder() const;
+    virtual void clear_unavailable_data() {}
     QLabel* footer_ = nullptr;
     bool has_data_ = false;
     /// The /data part is secondary (the tile has live content of its own):
@@ -135,6 +136,7 @@ class VolatilityWidget : public DataApiTile {
     void subscribe_quotes();
     void load_curve(bool refresh);
     void render_curve();
+    void clear_unavailable_data() override;
     QuoteGrid* grid_ = nullptr;
     ui::TimeSeriesChart* chart_ = nullptr;
     QLabel* structure_ = nullptr;
