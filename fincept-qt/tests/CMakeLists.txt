@@ -1284,6 +1284,10 @@ fincept_add_test(tst_no_auth_data_sources
 target_compile_definitions(tst_no_auth_data_sources PRIVATE FINCEPT_NO_AUTH=1)
 target_link_libraries(tst_no_auth_data_sources PRIVATE Qt6::Sql)
 
+fincept_add_test(tst_cboe_vix_settlement
+    tst_cboe_vix_settlement.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/CboeVixSettlementParse.cpp")
+
 # Run the same visibility and request contracts in both build modes.
 foreach(_mode IN ITEMS off on)
     fincept_add_test(tst_no_auth_entries_${_mode}

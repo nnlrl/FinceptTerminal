@@ -1,4 +1,5 @@
 #include "no_auth/data_sources/DataSources.h"
+#include "no_auth/data_sources/providers/CboeVixSettlement.h"
 
 #include "services/rates/PublicYieldCurves.h"
 
@@ -20,8 +21,8 @@ const QList<Dataset>& catalog() {
 
         // NNL-163 — VIX
         {"volatility.vix_futures", "Dashboard · Volatility", "VIX futures", "us", "US", "cboe-settlement",
-         {{"cboe-settlement", "Cboe settlements", {}, {}, {}},
-          {"cboe-cdn", "Cboe CDN", {}, "The endpoint blocks public requests.", {}}}},
+         {{"cboe-settlement", "Cboe VIX futures settlements", {}, {}, fetch_cboe_vix_settlement},
+          {"cboe-cdn", "Cboe CDN", {}, "The endpoint blocks public requests (Cloudflare).", {}}}},
 
         // NNL-164 — Crypto
         {"crypto.global", "Dashboard · Crypto", "Global crypto market", "global", "Global", "coingecko",

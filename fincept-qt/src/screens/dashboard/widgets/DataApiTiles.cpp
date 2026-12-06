@@ -254,9 +254,14 @@ void DataApiTile::fetch_data(const QString& dataset, const QString& path, const 
                                         ? fd::FinceptDataService::unavailable_text()
                                         : fd::FinceptDataService::error_text(r.error);
                 footer_->setTextFormat(Qt::PlainText);
-                if (errors_in_footer_)
+                if (errors_in_footer_) {
+                    if (no_auth::kNoAuth && r.error.code == QLatin1String("source_unavailable")) {
+                        set_result_source({}, false);
+                        has_data_ = false;
+                        clear_unavailable_data();
+                    }
                     footer_->setText(why);
-                else if (no_auth::kNoAuth && r.error.code == QLatin1String("source_unavailable")) {
+                } else if (no_auth::kNoAuth && r.error.code == QLatin1String("source_unavailable")) {
                     has_data_ = false;
                     set_error(why);
                 } else if (!has_data_)
@@ -675,9 +680,14 @@ void VolatilityWidget::load_curve(bool refresh) {
                                                                                            : ui::colors::TEXT_SECONDARY())
                                                  .arg(ui::fonts::px(-4)));
                    render_curve();
-                   set_footer(primary_is_placeholder() ? tr("VIX futures settlements")
-                                                       : tr("Cboe VIX futures settlements"), r);
+                   set_footer(no_auth::kNoAuth ? QString() : tr("Cboe VIX futures settlements"), r);
                });
+}
+
+void VolatilityWidget::clear_unavailable_data() {
+    futures_.clear();
+    structure_->clear();
+    render_curve();
 }
 
 void VolatilityWidget::render_curve() {
@@ -689,7 +699,8 @@ void VolatilityWidget::render_curve() {
     ui::TimeSeriesChart::SeriesSpec s;
     s.name = tr("VIX futures");
     s.points = futures_;
-    if (spot_ > 0 && !primary_is_placeholder())
+    // The public series represents a prior settlement date. The live spot quote stays in the quote grid.
+    if (!no_auth::kNoAuth && spot_ > 0)
         s.points.prepend(QPointF(0, spot_));
     s.color = ui::ChartColorRole::Warning;
     s.rebase = false;

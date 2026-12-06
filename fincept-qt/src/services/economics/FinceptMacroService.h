@@ -48,6 +48,9 @@ class FinceptMacroService : public QObject {
 
     static FinceptMacroService& instance();
 
+    /// Dataset key shared by the public source registry and the visibility policy.
+    static QString dataset_id(const QString& endpoint);
+
     /// GET /macro/<endpoint>?<params> (empty values are dropped). `force` skips the fresh-cache
     /// shortcut — use it for an explicit REFRESH. Result arrives via result_ready().
     void fetch(const QString& request_id, const QString& endpoint, const Params& params, bool force = false);
