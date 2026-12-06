@@ -256,9 +256,10 @@ void DocsScreen::build_sidebar() {
     sidebar_->setRootIsDecorated(true);
 
     auto add_item = [&](QTreeWidgetItem* parent, const QString& label, const QString& id) {
+        if (no_auth::is_hidden(id))
+            return;
         auto* item = new QTreeWidgetItem(parent, {label});
         item->setData(0, Qt::UserRole, id);
-        return item;
     };
 
     auto add_category = [&](const QString& label) {
@@ -304,8 +305,7 @@ void DocsScreen::build_sidebar() {
     // ── AI & Quantitative ────────────────────────────────────────────────────
     auto* ai = add_category(tr("AI & QUANTITATIVE"));
     add_item(ai, tr("AI Quant Lab"), "ai_quant_lab");
-    if (!no_auth::is_hidden(u"quantlib"))
-        add_item(ai, tr("QuantLib Suite"), "quantlib");
+    add_item(ai, tr("QuantLib Suite"), "quantlib");
     add_item(ai, tr("AI Chat"), "ai_chat");
     add_item(ai, tr("Agent Config"), "agent_config");
     add_item(ai, tr("Alpha Arena"), "alpha_arena");
@@ -343,8 +343,7 @@ void DocsScreen::build_sidebar() {
     // ── Account ──────────────────────────────────────────────────────────────
     auto* account = add_category(tr("ACCOUNT"));
     add_item(account, tr("Settings"), "settings");
-    if (!no_auth::is_hidden(u"profile"))
-        add_item(account, tr("Profile"), "profile");
+    add_item(account, tr("Profile"), "profile");
 
     // Navigation
     connect(sidebar_, &QTreeWidget::currentItemChanged, this, [this](QTreeWidgetItem* current, QTreeWidgetItem*) {

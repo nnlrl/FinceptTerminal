@@ -1,7 +1,7 @@
 ﻿#include "screens/dashboard/canvas/WidgetRegistry.h"
 
 #include "core/market/MarketProfile.h"
-
+#include "no_auth/Hidden.h"
 #include "screens/dashboard/widgets/AgentErrorsWidget.h"
 #include "screens/dashboard/widgets/AiQuickAskWidget.h"
 #include "screens/dashboard/widgets/AutomationRunsWidget.h"
@@ -471,6 +471,8 @@ QString WidgetRegistry::category_tr(const QString& category) {
 }
 
 void WidgetRegistry::register_widget(WidgetMeta meta) {
+    if (no_auth::is_hidden(meta.type_id))
+        return;
     registry_.insert(meta.type_id, meta); // QMap::insert copies; std::move would be a no-op
 }
 
