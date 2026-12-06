@@ -56,7 +56,8 @@ struct DaMaturity {
     const char* label;
     double years;
 };
-constexpr DaMaturity kDaTreasury[] = {{"month_1", "1M", 1.0 / 12}, {"month_3", "3M", 0.25}, {"month_6", "6M", 0.5},
+constexpr DaMaturity kDaTreasury[] = {{"month_1", "1M", 1.0 / 12}, {"month_2", "2M", 2.0 / 12},
+                                     {"month_3", "3M", 0.25}, {"month_4", "4M", 4.0 / 12}, {"month_6", "6M", 0.5},
                                       {"year_1", "1Y", 1},         {"year_2", "2Y", 2},     {"year_3", "3Y", 3},
                                       {"year_5", "5Y", 5},         {"year_7", "7Y", 7},     {"year_10", "10Y", 10},
                                       {"year_20", "20Y", 20},      {"year_30", "30Y", 30}};
@@ -318,8 +319,11 @@ YieldCurveWidget::YieldCurveWidget(const QJsonObject& cfg, QWidget* parent)
     hl->setContentsMargins(6, 3, 6, 3);
     curve_combo_ = new QComboBox(bar);
     curve_combo_->addItem(tr("Region default"), QString());
-    curve_combo_->addItem(tr("US Treasury (Fed H.15)"), QStringLiteral("treasury"));
+    curve_combo_->addItem(no_auth::kNoAuth ? tr("US Treasury") : tr("US Treasury (Fed H.15)"),
+                          QStringLiteral("treasury"));
     curve_combo_->addItem(tr("Euro area AAA (ECB)"), QStringLiteral("euro"));
+    if constexpr (no_auth::kNoAuth)
+        curve_combo_->addItem(tr("China government (ChinaBond)"), QStringLiteral("china"));
     hl->addWidget(curve_combo_, 1);
     content_layout()->addWidget(bar);
 
@@ -369,7 +373,12 @@ YieldCurveWidget::YieldCurveWidget(const QJsonObject& cfg, QWidget* parent)
 QString YieldCurveWidget::curve() const {
     if (!curve_cfg_.isEmpty())
         return curve_cfg_;
-    return core::market::MarketProfileStore::instance().current().rates_curve == QLatin1String("euro-curve")
+    const auto& profile = core::market::MarketProfileStore::instance().current();
+    if constexpr (no_auth::kNoAuth) {
+        if (profile.id == QLatin1String("CN"))
+            return QStringLiteral("china");
+    }
+    return profile.rates_curve == QLatin1String("euro-curve")
                ? QStringLiteral("euro")
                : QStringLiteral("treasury");
 }
@@ -381,6 +390,8 @@ QJsonObject YieldCurveWidget::config() const {
 void YieldCurveWidget::apply_config(const QJsonObject& cfg) {
     curve_cfg_ = cfg.value("curve").toString();
     const int idx = curve_combo_->findData(curve_cfg_);
+    if (idx < 0)
+        curve_cfg_.clear();
     curve_combo_->blockSignals(true);
     curve_combo_->setCurrentIndex(idx >= 0 ? idx : 0);
     curve_combo_->blockSignals(false);
@@ -394,10 +405,27 @@ void YieldCurveWidget::showEvent(QShowEvent* e) {
 }
 
 void YieldCurveWidget::load(bool refresh) {
-    const bool euro = curve() == QLatin1String("euro");
-    const QString title = euro ? tr("YIELD CURVE · EURO AREA AAA") : tr("YIELD CURVE · US TREASURY");
-    if (!no_auth::kNoAuth || !has_data_)
-        set_title(title);
+    const QString selected_curve = curve();
+    const bool euro = selected_curve == QLatin1String("euro");
+    const bool china = no_auth::kNoAuth && selected_curve == QLatin1String("china");
+    const QString title = euro ? tr("YIELD CURVE · EURO AREA AAA")
+                               : china ? tr("YIELD CURVE · CHINA GOVERNMENT") : tr("YIELD CURVE · US TREASURY");
+    if constexpr (no_auth::kNoAuth) {
+        if (selected_curve != requested_curve_) {
+            requested_curve_ = selected_curve;
+            has_data_ = false;
+            chart_->clear();
+            for (const char* key : {"10y", "2s10s", "3m10y", "chg"}) {
+                if (auto* tile = kpis_->tile(QString::fromLatin1(key))) {
+                    tile->set_value(da_fmt::placeholder());
+                    tile->set_tone(ui::StatTile::Tone::Neutral);
+                    tile->set_tooltip_text(QString());
+                }
+            }
+            footer_->clear();
+        }
+    }
+    set_title(title);
     auto put_curve = [this](const QString& name, const QVector<QPointF>& pts, ui::ChartColorRole role, bool dashed) {
         if (pts.size() < 2)
             return;
@@ -412,7 +440,10 @@ void YieldCurveWidget::load(bool refresh) {
     auto bp = [](double v) { return std::isfinite(v) ? da_fmt::bp(v * 100.0) : da_fmt::placeholder(); };
 
     if (euro) {
-        fetch_data(QStringLiteral("rates.euro_curve"), QStringLiteral("/data/rates/euro-curve"), {}, refresh,
+        fd::QueryParams query;
+        if constexpr (no_auth::kNoAuth)
+            query.append({QStringLiteral("market"), QStringLiteral("eu")});
+        fetch_data(QStringLiteral("rates.euro_curve"), QStringLiteral("/data/rates/euro-curve"), query, refresh,
                    [this, put_curve, bp, title](const fd::DataResult& r) {
                        if constexpr (no_auth::kNoAuth)
                            set_title(title);
@@ -440,15 +471,26 @@ void YieldCurveWidget::load(bool refresh) {
                        da_set(kpis_->tile("10y"), std::isfinite(y10) ? da_fmt::pct(y10, 2, false) : da_fmt::placeholder());
                        da_set(kpis_->tile("2s10s"), bp(y10 - y2), tr("10-year minus 2-year yield"));
                        da_set(kpis_->tile("3m10y"), bp(y10 - y3m), tr("10-year minus 3-month yield"));
-                       da_set(kpis_->tile("chg"), da_fmt::placeholder(), tr("The ECB curve endpoint has no history"));
+                       da_set(kpis_->tile("chg"), da_fmt::placeholder(), tr("One-month comparison is unavailable"));
+                       if (auto* t = kpis_->tile("2s10s"))
+                           t->set_tone(std::isfinite(y10 - y2) && y10 < y2 ? ui::StatTile::Tone::Warning
+                                                                             : ui::StatTile::Tone::Neutral);
                        set_footer(tr("ECB AAA spot curve of %1").arg(r.data.value("date").toString()), r);
                    });
         return;
     }
     const QDate today = QDate::currentDate();
-    const fd::QueryParams q{{QStringLiteral("start_date"), today.addDays(-380).toString(Qt::ISODate)}};
-    fetch_data(QStringLiteral("rates.treasury"), QStringLiteral("/data/rates/treasury"), q, refresh,
-               [this, put_curve, bp, title](const fd::DataResult& r) {
+    fd::QueryParams q{{QStringLiteral("start_date"), today.addDays(china ? -65 : -380).toString(Qt::ISODate)}};
+    if constexpr (no_auth::kNoAuth)
+        q.append({QStringLiteral("market"), china ? QStringLiteral("cn") : QStringLiteral("us")});
+    const QString label = china ? tr("China government yields")
+                                : no_auth::kNoAuth ? tr("US Treasury par yields")
+                                                   : tr("US Treasury par yields, Fed H.15");
+    const QString spread_tooltip = china ? tr("ChinaBond does not publish a 2-year point in this curve")
+                                         : tr("10-year minus 2-year yield; negative = inverted curve");
+    fetch_data(china ? QStringLiteral("rates.china_curve") : QStringLiteral("rates.treasury"),
+               china ? QStringLiteral("/data/rates/china-curve") : QStringLiteral("/data/rates/treasury"), q, refresh,
+               [this, put_curve, bp, title, label, spread_tooltip](const fd::DataResult& r) {
                    if constexpr (no_auth::kNoAuth)
                        set_title(title);
                    const QJsonArray rows = r.data.value("rows").toArray();
@@ -473,7 +515,7 @@ void YieldCurveWidget::load(bool refresh) {
                                da_set(kpis_->tile(QString::fromLatin1(key)), da_fmt::placeholder());
                            set_footer(QString(), r);
                        }
-                       chart_->set_state(ui::TimeSeriesChart::State::Empty, tr("No Treasury curve in the answer"));
+                       chart_->set_state(ui::TimeSeriesChart::State::Empty, tr("No yield curve in the answer"));
                        return;
                    }
                    const QJsonObject now_row = rows[last].toObject();
@@ -501,16 +543,14 @@ void YieldCurveWidget::load(bool refresh) {
                    const double y2 = da_num(now_row.value("year_2"));
                    const double y3m = da_num(now_row.value("month_3"));
                    da_set(kpis_->tile("10y"), std::isfinite(y10) ? da_fmt::pct(y10, 2, false) : da_fmt::placeholder());
-                   da_set(kpis_->tile("2s10s"), bp(y10 - y2),
-                          tr("10-year minus 2-year yield; negative = inverted curve"));
+                   da_set(kpis_->tile("2s10s"), bp(y10 - y2), spread_tooltip);
                    da_set(kpis_->tile("3m10y"), bp(y10 - y3m), tr("10-year minus 3-month yield"));
                    const double m1_10 = da_num(m1.value("year_10"));
                    da_set(kpis_->tile("chg"), bp(y10 - m1_10), tr("Change of the 10-year yield over one month"));
                    if (auto* t = kpis_->tile("2s10s"))
                        t->set_tone(std::isfinite(y10 - y2) && y10 < y2 ? ui::StatTile::Tone::Warning
                                                                         : ui::StatTile::Tone::Neutral);
-                   set_footer(primary_is_placeholder() ? tr("US Treasury par yields")
-                                                       : tr("US Treasury par yields, Fed H.15"), r);
+                   set_footer(label, r);
                });
 }
 
