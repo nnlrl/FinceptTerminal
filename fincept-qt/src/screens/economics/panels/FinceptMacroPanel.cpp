@@ -19,7 +19,7 @@
 
 #include "core/agent/AgentRiskMarkers.h"
 #include "core/logging/Logger.h"
-#include "no_auth/Config.h"
+#include "no_auth/Hidden.h"
 #include "services/billing/PlanAccess.h"
 #include "ui/widgets/EnterprisePromo.h"
 #include "ui/widgets/PlanHint.h"
@@ -92,11 +92,36 @@ const FmView kFmViews[] = {
                        "CEIC indicator names, units, frequency and coverage for a country")},
 };
 
+bool view_is_hidden(const FmView& view) {
+    if constexpr (no_auth::kNoAuth)
+        return no_auth::is_hidden(services::FinceptMacroService::dataset_id(QString::fromLatin1(view.endpoint)));
+    return false;
+}
+
 const FmView* find_view(const QString& id) {
     for (const auto& v : kFmViews)
-        if (id == QLatin1String(v.id))
+        if (id == QLatin1String(v.id) && !view_is_hidden(v))
             return &v;
     return nullptr;
+}
+
+QString view_tip(const FmView& view) {
+    if constexpr (no_auth::kNoAuth) {
+        if (QLatin1String(view.id) == QLatin1String("country"))
+            return FinceptMacroPanel::tr("Per-country 10Y yield, policy rate and main bond spread");
+        if (QLatin1String(view.id) == QLatin1String("inverted"))
+            return FinceptMacroPanel::tr("Government yield curve inversions for the United States and euro area");
+    }
+    return FinceptMacroPanel::tr(view.tip);
+}
+
+bool is_public_inverted_yield_market(QString country) {
+    country = country.simplified().toLower();
+    country.replace(QLatin1Char('-'), QLatin1Char(' '));
+    country.replace(QLatin1Char('_'), QLatin1Char(' '));
+    return country == QLatin1String("us") || country == QLatin1String("united states") ||
+           country == QLatin1String("eu") || country == QLatin1String("euro area") ||
+           country == QLatin1String("eurozone");
 }
 
 bool is_ceic_view(const QString& id) {
@@ -246,7 +271,7 @@ EconPanelBase::LoadPolicy FinceptMacroPanel::load_policy() const {
     p.preview_title = tr("Fincept Macro");
     p.preview_run = tr("FETCH");
     if constexpr (no_auth::kNoAuth) {
-        p.preview_message = tr("Central-bank rates, sovereign CDS, bond spreads, ratings, forecasts, the macro "
+        p.preview_message = tr("Central-bank rates, country bond summaries, inverted yield curves, the macro "
                                "calendar and CEIC series.");
     } else {
         p.preview_message = tr("Central-bank rates, sovereign CDS, bond spreads, ratings, forecasts, the macro "
@@ -276,7 +301,7 @@ void FinceptMacroPanel::sync_load_view() {
         load_pane()->cancel();
     if constexpr (no_auth::kNoAuth) {
         load_pane()->set_view_preview(
-            view, ui::EmptyState::preview_spec(tr(def->label), tr(def->tip), tr("FETCH"), QString(),
+            view, ui::EmptyState::preview_spec(tr(def->label), fmpd::view_tip(*def), tr("FETCH"), QString(),
                                                ui::EmptyState::Tone::Info, ui::LoadingSkeleton::Shape::Table));
     } else {
         const QString endpoint = QString::fromLatin1(def->endpoint);
@@ -318,8 +343,10 @@ void FinceptMacroPanel::build_controls(QHBoxLayout* thl) {
     view_lbl_ = make_lbl(tr("VIEW"));
     view_combo_ = new QComboBox;
     for (const auto& v : fmpd::kFmViews) {
+        if (fmpd::view_is_hidden(v))
+            continue;
         view_combo_->addItem(tr(v.label), QString::fromLatin1(v.id));
-        view_combo_->setItemData(view_combo_->count() - 1, tr(v.tip), Qt::ToolTipRole);
+        view_combo_->setItemData(view_combo_->count() - 1, fmpd::view_tip(v), Qt::ToolTipRole);
     }
     view_combo_->setMinimumHeight(26);
     view_combo_->setMinimumWidth(190);
@@ -850,14 +877,27 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.last_updated = fmpd::latest_scrape(r.rows);
     } else if (view == QLatin1String("inverted")) {
         cols = {tr("Group / Country"), tr("Details"), tr("Scraped")};
+        QJsonArray visible_rows;
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
-            rows.append(QJsonObject{{cols[0], o.value(QStringLiteral("country"))},
+            const QJsonValue country = o.value(QStringLiteral("country"));
+            if constexpr (no_auth::kNoAuth) {
+                if (!fmpd::is_public_inverted_yield_market(country.toString()))
+                    continue;
+                visible_rows.append(v);
+            }
+            rows.append(QJsonObject{{cols[0], country},
                                     {cols[1], o.value(QStringLiteral("details"))},
                                     {cols[2], o.value(QStringLiteral("scraped_at"))}});
         }
+        if constexpr (no_auth::kNoAuth) {
+            if (visible_rows.isEmpty()) {
+                show_empty(tr("No yield curve inversions for the United States or euro area."));
+                return;
+            }
+        }
         meta.source = wgb_source;
-        meta.last_updated = fmpd::latest_scrape(r.rows);
+        meta.last_updated = fmpd::latest_scrape(no_auth::kNoAuth ? visible_rows : r.rows);
     } else if (view == QLatin1String("forecast")) {
         cols = {tr("Country"),           tr("Maturity"),          tr("Current Yield (%)"),
                 tr("Forecast Yield (%)"), tr("Implied Move (bp)"), tr("Scraped")};
@@ -878,20 +918,29 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.last_updated = fmpd::latest_scrape(r.rows);
         meta.note = tr("Implied move = forecast − current, in basis points");
     } else if (view == QLatin1String("country")) {
-        cols = {tr("Country"),  tr("10Y Yield (%)"), tr("Policy Rate (%)"),      tr("Rate Since"),
-                tr("Rating"),   tr("CDS (bp)"),      tr("Default Prob. (%)"),    tr("Main Spread (bp)"),
-                tr("Scraped")};
+        const QString rating = tr("Rating");
+        const QString cds = tr("CDS (bp)");
+        const QString default_prob = tr("Default Prob. (%)");
+        const QString spread = tr("Main Spread (bp)");
+        const QString scraped = tr("Scraped");
+        cols = {tr("Country"), tr("10Y Yield (%)"), tr("Policy Rate (%)"), tr("Rate Since")};
+        if constexpr (!no_auth::kNoAuth)
+            cols << rating << cds << default_prob;
+        cols << spread << scraped;
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
-            rows.append(QJsonObject{{cols[0], fmpd::humanize_slug(o.value(QStringLiteral("country_slug")).toString())},
-                                    {cols[1], num(o, "bond_10y_yield")},
-                                    {cols[2], num(o, "cb_rate")},
-                                    {cols[3], o.value(QStringLiteral("cb_rate_date"))},
-                                    {cols[4], o.value(QStringLiteral("credit_rating"))},
-                                    {cols[5], num(o, "cds_spread")},
-                                    {cols[6], num(o, "default_probability")},
-                                    {cols[7], num(o, "main_spread_value")},
-                                    {cols[8], o.value(QStringLiteral("scraped_at"))}});
+            QJsonObject row{{cols[0], fmpd::humanize_slug(o.value(QStringLiteral("country_slug")).toString())},
+                            {cols[1], num(o, "bond_10y_yield")},
+                            {cols[2], num(o, "cb_rate")},
+                            {cols[3], o.value(QStringLiteral("cb_rate_date"))},
+                            {spread, num(o, "main_spread_value")},
+                            {scraped, o.value(QStringLiteral("scraped_at"))}};
+            if constexpr (!no_auth::kNoAuth) {
+                row.insert(rating, o.value(QStringLiteral("credit_rating")));
+                row.insert(cds, num(o, "cds_spread"));
+                row.insert(default_prob, num(o, "default_probability"));
+            }
+            rows.append(row);
         }
         meta.source = wgb_source;
         meta.last_updated = fmpd::latest_scrape(r.rows);
@@ -1041,13 +1090,11 @@ void FinceptMacroPanel::retranslateUi() {
     if (view_lbl_)
         view_lbl_->setText(tr("VIEW"));
     if (view_combo_) {
-        int i = 0;
-        for (const auto& v : fmpd::kFmViews) {
-            if (i >= view_combo_->count())
-                break;
-            view_combo_->setItemText(i, tr(v.label));
-            view_combo_->setItemData(i, tr(v.tip), Qt::ToolTipRole);
-            ++i;
+        for (int i = 0; i < view_combo_->count(); ++i) {
+            if (const auto* view = fmpd::find_view(view_combo_->itemData(i).toString())) {
+                view_combo_->setItemText(i, tr(view->label));
+                view_combo_->setItemData(i, fmpd::view_tip(*view), Qt::ToolTipRole);
+            }
         }
     }
     if (country_lbl_)
