@@ -1,0 +1,62 @@
+# Public data sources
+
+In the no-auth build, **Settings › Data Sources** shows the configured source for each dataset and market. The catalog in [DataSourceCatalog.cpp](../fincept-qt/src/no_auth/data_sources/DataSourceCatalog.cpp) defines the candidates, default and adapter. The first listed default market handles requests with no market parameter. API keys stay in **Settings › Credentials**. A choice takes effect on the next request, including a manual refresh. The authenticated build uses its existing server routes.
+
+Availability in the terminal depends on the catalog, the adapter and the presence of a local credential. Provider failures affect the request. The following statuses describe the upstream candidates and their access requirements, with remaining adapter work specified in NNL-162–168. “Unpublished” means no verified limit was recorded.
+
+| Dataset | Market and candidates | API key | Update frequency | Limit and terms | Upstream status |
+| --- | --- | --- | --- | --- | --- |
+| `rates.treasury` | US Treasury CSV (default), FRED DGS series | FRED | Business days | Treasury quota unpublished, FRED series terms apply | Current Treasury CSV accessible, FRED needs a key |
+| `rates.euro_curve` | Euro area ECB YC dataflow | No | Business days | Quota unpublished, ECB source credit | Public |
+| `rates.china_curve` | ChinaBond government curve via AKShare | No | Business days | Quota unpublished, upstream data terms apply | Public website |
+| `volatility.vix_futures` | US Cboe settlement CSV (default), Cboe CDN | No | Trading day settlement | Quota unpublished, Cboe usage terms | Settlement CSV accessible, CDN blocked |
+| `crypto.global` | Global CoinGecko public (default), CoinGecko Demo | Demo | Provider cache | Public variable IP limit, Demo 100/min and 10,000/month, attribution required for Demo | Public or Demo key |
+| `crypto.trending` | Global CoinGecko public (default), CoinGecko Demo | Demo | Provider cache | Same CoinGecko quotas and attribution | Public or Demo key |
+| `calendar.economic` | US/global Forex Factory (default), Nasdaq economic events. China macro via AKShare (China) | No | Forex Factory current week, other feeds on publisher schedule | Quotas unpublished. Website feeds subject to publisher terms | Forex Factory tested, Nasdaq and AKShare candidates |
+| `macro.upcoming-events` | US/global Forex Factory (default), Nasdaq economic events. China macro via AKShare (China) | No | Current week or publisher schedule | Same economic calendar sources and terms | Same as economic calendar |
+| `calendar.earnings` | US Nasdaq (default), Finnhub. China disclosures via AKShare (China) | Finnhub | Daily / on issuer announcement | Nasdaq and China quotas unpublished. Finnhub plan limits apply, free access needs verification | Nasdaq tested, Finnhub needs a key, AKShare candidate |
+| `calendar.ipos` | US Nasdaq IPO calendar | No | On announcement or status change | Quota unpublished, Nasdaq website terms | Public website endpoint tested |
+| `calendar.splits` | US Nasdaq splits calendar | No | On issuer announcement | Quota unpublished, Nasdaq website terms | Public website endpoint tested |
+| `analyst.overview` | US Yahoo Finance via yfinance | No | On analyst publication | Variable limits, unofficial and for personal use | Public website data |
+| `options.chain` | US Yahoo Finance (default), Cboe delayed quote CDN | No | Delayed quotes | Variable Yahoo limits, personal use. Cboe market-data terms apply | Yahoo candidate, Cboe CDN blocked |
+| `ownership.overview` | US Yahoo Finance (default), SEC EDGAR filings | No, SEC contact User-Agent | When filings or Yahoo summaries update | Yahoo personal use. SEC Fair Access, max 10 requests/s | Yahoo candidate, EDGAR requires holdings adapter |
+| `macro.ceic.indicators` | US/global World Bank (default), IMF DataMapper. China macro via AKShare (China) | No | Series-specific, often annual for World Bank | Provider terms and source credit apply, quotas unpublished | World Bank public, IMF returned 403, AKShare candidate |
+| `macro.ceic.series` | US/global World Bank (default), IMF DataMapper. China macro via AKShare (China) | No | Series-specific | Same as economic indicators | Same as economic indicators |
+| `macro.ceic.series.countries` | Global World Bank (default), IMF DataMapper | No | Catalogue updates | Same as economic indicators | World Bank public, IMF returned 403 |
+| `macro.ceic.series.indicators` | US/global World Bank (default), IMF DataMapper. China macro via AKShare (China) | No | Catalogue updates | Same as economic indicators | Same as economic indicators |
+| `macro.wgb.central-bank-rates` | Global BIS WS_CBPOL | No | Daily series, rates change on effective dates | Quota unpublished, BIS source and usage terms apply | Public |
+| `macro.wgb.country-detail` | US BIS and Treasury, China BIS and ChinaBond, euro area BIS and ECB | No | Policy-rate effective dates and business-day yields | Terms of the underlying series apply | Public series |
+| `macro.wgb.inverted-yields` | US FRED 2Y/10Y, euro area ECB YC 2Y/10Y | FRED | Business days | FRED and ECB series terms apply | FRED needs a key, ECB public |
+| `macro.wgb.bond-spreads` | National / commercial yield-spread feeds | Paid feeds | Market-specific | Vendor entitlement | Hidden under NNL-161 |
+| `macro.wgb.sovereign-cds` | Commercial sovereign CDS feeds | Paid entitlement | Vendor-specific | Vendor licensing | Hidden under NNL-161 |
+| `macro.wgb.credit-ratings` | Commercial ratings providers | Paid entitlement | Ratings actions | Vendor licensing | Hidden under NNL-161 |
+| `macro.wgb.yield-forecast` | Commercial forecast feeds | Paid entitlement | Vendor-specific | Vendor licensing | Hidden under NNL-161 |
+| `maritime.area` | AISStream | Key | Streaming | Account requirements | Hidden under NNL-161, new sign-ups closed in prior research |
+| `maritime.history` | Historical AIS services | Paid entitlement | Vendor-specific | Vendor licensing | Hidden under NNL-161 |
+| `geopolitics.events` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
+| `geopolitics.countries` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
+| `geopolitics.categories` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
+| `geopolitics.cities` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
+
+Provider references
+
+- Rates and macro. [Treasury rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates), [FRED API terms](https://fred.stlouisfed.org/docs/api/terms_of_use.html), [ECB API](https://data.ecb.europa.eu/help/api/overview), [World Bank data terms](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets), [BIS policy rates](https://data.bis.org/topics/CBPOL).
+- Calendars and markets. [Forex Factory calendar](https://www.forexfactory.com/calendar), [Nasdaq terms](https://www.nasdaq.com/legal), [Finnhub API](https://finnhub.io/docs/api), [Cboe settlement data](https://www.cboe.com/us/futures/market_statistics/settlement/), [yfinance usage](https://github.com/ranaroussi/yfinance), [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [AKShare documentation](https://akshare.akfamily.xyz/).
+- Crypto. [CoinGecko API plans](https://www.coingecko.com/en/api/pricing), [CoinGecko licensing](https://support.coingecko.com/articles/1043089972-what-are-the-differences-between-commercial-and-custom-licenses).
+
+## Tick data research (NNL-169)
+
+Report based on 2026-12-03 documentation review. These are candidates for future work.
+
+| Market | Candidate | Access and coverage |
+| --- | --- | --- |
+| US equities | Alpaca Basic / paid | Basic includes IEX trades and quotes, up to 30 WebSocket symbols. Paid SIP covers US venues and OPRA options, with historical availability from 2016 depending on feed and entitlement. |
+| US equities and CME futures | Databento | Paid trades and market-by-order data, including L3 where covered. Pricing and redistribution depend on market-data licences. |
+| US and international markets | IBKR TWS | Tick-by-tick and market depth on eligible markets with brokerage and market-data entitlements. Mainland China account eligibility and charges need verification. |
+| A-share trades | AKShare Tencent `stock_zh_a_tick_tx` and Eastmoney `stock_intraday_em` | Public website feeds, most recent session. Historical collection requires daily local capture. Exchange terms and source availability apply. The older `stock_zh_a_tick_tx_js` is undocumented. |
+| A-share trade and order depth | QMT / xtquant, Juejin broker network | Broker-provisioned Level 2. QMT requires Windows. Juejin coverage includes Shanghai and Shenzhen trades with order-by-order reporting on Shenzhen per the research. |
+| A-share bars | Tushare | Paid historical minute bars. The researched tier lacks ticks. |
+| China futures | TqSdk | Free tick snapshots on supported feeds. Exchange tick snapshots have lower granularity than individual trades or orders. |
+| Crypto | Binance / OKX public WebSocket | Public trades and order-book updates. Endpoint and access rules vary by jurisdiction. |
+
+The research did not identify a free consolidated US SIP, US L3 market-by-order, OPRA tick history, A-share order-by-order or multi-year historical tick source. [NNL-169](https://linear.app/nnlrl0108/issue/NNL-169) records the provider comparison and research date.

@@ -1257,7 +1257,7 @@ fincept_add_test(tst_equity_financials_analytics
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityFinancialsAnalytics.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityStatementModel.cpp")
 
-# The fixture resource exercises the same lookup and date expansion as the app.
+# Only tests package the sample envelopes.
 fincept_add_test(tst_placeholder_data
     tst_placeholder_data.cpp
     "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
@@ -1266,6 +1266,23 @@ fincept_add_test(tst_placeholder_data
     "${PROJECT_SOURCE_DIR}/resources/no_auth/geo/geo.qrc")
 target_compile_definitions(tst_placeholder_data PRIVATE FINCEPT_NO_AUTH=1)
 set_target_properties(tst_placeholder_data PROPERTIES AUTORCC ON)
+
+fincept_add_test(tst_no_auth_data_sources
+    tst_no_auth_data_sources.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/DataSources.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/repositories/SettingsRepository.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/secure/SecureStorage.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/Database.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/SqliteSupport.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/MigrationRunner.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v001_initial.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v013_news_articles.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sync/CloudSyncSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sync/SyncOutbox.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_compile_definitions(tst_no_auth_data_sources PRIVATE FINCEPT_NO_AUTH=1)
+target_link_libraries(tst_no_auth_data_sources PRIVATE Qt6::Sql)
 
 # Run the same visibility and request contracts in both build modes.
 foreach(_mode IN ITEMS off on)
