@@ -3,6 +3,7 @@
 
 #include "screens/settings/SettingsScreen.h"
 #include "no_auth/Hidden.h"
+#include "no_auth/data_sources/DatasetSourcesSection.h"
 
 #include "core/events/EventBus.h"
 #include "core/i18n/LanguageManager.h"
@@ -67,6 +68,8 @@ QString settings_scr_source_key(const QString& section_id) {
         {QStringLiteral("credentials"), QStringLiteral("Credentials")},
         {QStringLiteral("security"), QStringLiteral("Security")},
         {QStringLiteral("data_sources"), QStringLiteral("Data Sources")},
+        {QStringLiteral("data_connections"),
+         no_auth::kNoAuth ? QStringLiteral("Data Connections") : QStringLiteral("Data Sources")},
         {QStringLiteral("llm_config"), QStringLiteral("LLM Config")},
         {QStringLiteral("ai_agents"), QStringLiteral("AI Agents (MCP)")},
         {QStringLiteral("mcp_servers"), QStringLiteral("MCP Servers")},
@@ -154,7 +157,7 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
     // One factory per stack index. Used at construction AND by the language-
     // change rebuild path so we don't hardcode the type list twice.
     section_factories_.clear();
-    section_factories_.resize(18);
+    section_factories_.resize(no_auth::kNoAuth ? 19 : 18);
     section_factories_[0] = [] { return new CredentialsSection; };
     section_factories_[1] = [] { return new AppearanceSection; };
     section_factories_[2] = [] { return new NotificationsSection; };
@@ -174,6 +177,15 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
         section_factories_[15] = [] { return new CloudSyncSection; };
     section_factories_[16] = [] { return new AgentConnectSection; };
     section_factories_[17] = [] { return settings_scr_make_format_section(); };
+    if constexpr (no_auth::kNoAuth) {
+        section_factories_[18] = [this] {
+            auto* datasets = new DatasetSourcesSection;
+            connect(datasets, &DatasetSourcesSection::credentials_requested, this, [this](const QString& key) {
+                open_section(QStringLiteral("credentials"), key);
+            });
+            return datasets;
+        };
+    }
 
     // Empty placeholders; the real section replaces its placeholder on first
     // visit (ensure_section_built).
@@ -263,7 +275,10 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
                  ? QStringLiteral("audit log destructive ai tools permissions")
                  : QStringLiteral("pin lock auto-lock timeout inactivity audit log attempts lockout minimize destructive "
                                   "ai tools permissions"));
-    make_btn(QStringLiteral("Data Sources"), 4,
+    if constexpr (no_auth::kNoAuth)
+        make_btn(QStringLiteral("Data Sources"), 18,
+                 QStringLiteral("dataset market public source available unavailable calendar yield rates finnhub nasdaq"));
+    make_btn(no_auth::kNoAuth ? QStringLiteral("Data Connections") : QStringLiteral("Data Sources"), 4,
              QStringLiteral("connections connectors websocket rest sql providers enable disable delete bulk"));
     make_btn(QStringLiteral("LLM Config"), 5,
              QStringLiteral("ai model llm provider profile temperature max tokens system prompt tool rounds base url "

@@ -228,6 +228,14 @@ void FinceptDataService::dispatch(Request r) {
             placeholder::answer(r.dataset_id, r.key, r.waiter.context,
                                 [callback = std::move(r.waiter.callback)](const QJsonDocument& envelope) {
                                     DataResult result = parse_envelope(envelope, 0);
+                                    const auto code = envelope.object().value(QStringLiteral("code")).toString();
+                                    if (code == QLatin1String("source_unavailable")) {
+                                        result.error.kind = ErrorKind::DatasetUnavailable;
+                                        result.error.code = code;
+                                    } else if (code == QLatin1String("source_error")) {
+                                        result.error.kind = ErrorKind::Upstream;
+                                        result.error.code = code;
+                                    }
                                     result.received_ms = QDateTime::currentMSecsSinceEpoch();
                                     callback(result);
                                 });
@@ -544,6 +552,10 @@ QString FinceptDataService::error_text(const DataError& e) {
     case ErrorKind::ServerLacksApi:
         return unavailable_text();
     case ErrorKind::DatasetUnavailable:
+        if constexpr (no_auth::kNoAuth) {
+            if (e.code == QLatin1String("source_unavailable"))
+                return server;
+        }
         return e.code == QLatin1String("not_configured")
                    ? tr("This dataset is not available on this Fincept server: its data source is not configured there.")
                    : tr("This Fincept server does not offer this dataset yet — it will appear here once the server is "

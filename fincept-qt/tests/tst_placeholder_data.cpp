@@ -1,7 +1,6 @@
 #include "no_auth/placeholder/PlaceholderData.h"
 
-#include <QDate>
-#include <QJsonArray>
+#include <QFile>
 #include <QJsonObject>
 #include <QTimer>
 #include <QtTest>
@@ -14,64 +13,29 @@ class PlaceholderDataTest : public QObject {
     Q_OBJECT
 
   private slots:
-    void sample_expands_dates_and_identifies_its_source() {
-        bool answered = false;
+    void app_request_does_not_serve_bundled_fixture() {
         QJsonObject envelope;
-        const QDate today = QDate::currentDate();
         answer(QStringLiteral("calendar.earnings"), QStringLiteral("/data/calendar/earnings"), this,
-               [&](const QJsonDocument& result) {
-                   envelope = result.object();
-                   answered = true;
-               });
+               [&](const QJsonDocument& result) { envelope = result.object(); });
 
-        QVERIFY(!answered);
-        QTRY_VERIFY(answered);
-        QVERIFY(envelope.value(QStringLiteral("success")).toBool());
-        const QJsonObject meta = envelope.value(QStringLiteral("meta")).toObject();
-        QCOMPARE(meta.value(QStringLiteral("source")).toString(), QStringLiteral("placeholder"));
-        QVERIFY(is_placeholder(meta.value(QStringLiteral("source")).toString()));
-        QVERIFY(meta.value(QStringLiteral("source_name")).toString().contains(QStringLiteral("PLACEHOLDER")));
-        const QJsonObject data = envelope.value(QStringLiteral("data")).toObject();
-        QCOMPARE(data.value(QStringLiteral("start_date")).toString(), today.toString(Qt::ISODate));
-        const QJsonObject first = data.value(QStringLiteral("events")).toArray().at(0).toObject();
-        QCOMPARE(first.value(QStringLiteral("datetime")).toString(),
-                 today.addDays(1).toString(Qt::ISODate) + QStringLiteral("T21:30:00Z"));
-        QVERIFY(first.value(QStringLiteral("eps_estimate")).isDouble());
+        QVERIFY(envelope.isEmpty());
+        QTRY_VERIFY(!envelope.isEmpty());
+        QCOMPARE(envelope.value(QStringLiteral("success")), QJsonValue(false));
+        QCOMPARE(envelope.value(QStringLiteral("code")).toString(), QStringLiteral("source_unavailable"));
+        QVERIFY(!envelope.contains(QStringLiteral("data")));
     }
 
-    void calendar_sample_honors_date_and_symbol() {
-        const QString dataset = QStringLiteral("calendar.earnings");
-        const QString path = QStringLiteral("/data/calendar/earnings");
-        const QDate day = QDate::currentDate().addDays(1);
-        const QString date = day.toString(Qt::ISODate);
-        const QString range = QStringLiteral("?start_date=%1&end_date=%1&symbol=").arg(date);
-        QJsonObject matching;
-        QJsonObject excluded;
-        answer(dataset, path + range + QStringLiteral("AAPL"), this,
-               [&](const QJsonDocument& r) { matching = r.object(); });
-        answer(dataset, path + range + QStringLiteral("MSFT"), this,
-               [&](const QJsonDocument& r) { excluded = r.object(); });
-        QTRY_VERIFY(!matching.isEmpty() && !excluded.isEmpty());
-        const auto rows = [](const QJsonObject& result) {
-            return result.value(QStringLiteral("data")).toObject().value(QStringLiteral("events")).toArray();
-        };
-        QCOMPARE(rows(matching).size(), 1);
-        QCOMPARE(rows(matching).at(0).toObject().value(QStringLiteral("symbol")).toString(), QStringLiteral("AAPL"));
-        QVERIFY(rows(excluded).isEmpty());
-        QVERIFY(is_placeholder(
-            excluded.value(QStringLiteral("meta")).toObject().value(QStringLiteral("source")).toString()));
+    void sample_resources_are_accessible_to_tests() {
+        for (const QString& name : {QStringLiteral("data/calendar.earnings"),
+                                    QStringLiteral("macro/macro.wgb.country-detail"),
+                                    QStringLiteral("geo/maritime.area")}) {
+            QFile fixture(QStringLiteral(":/no_auth/") + name + QStringLiteral(".json"));
+            QVERIFY(fixture.open(QIODevice::ReadOnly));
+            QVERIFY(QJsonDocument::fromJson(fixture.readAll()).object().value(QStringLiteral("data")).isObject());
+        }
     }
 
-    void country_details_do_not_substitute_us_for_germany() {
-        QJsonObject result;
-        answer(QStringLiteral("macro.wgb.country-detail"), QStringLiteral("/macro/wgb/country-detail?country=DE"), this,
-               [&](const QJsonDocument& r) { result = r.object(); });
-        QTRY_VERIFY(!result.isEmpty());
-        QVERIFY(!result.value(QStringLiteral("success")).toBool());
-        QVERIFY(result.value(QStringLiteral("message")).toString().contains(QStringLiteral("United States")));
-    }
-
-    void queued_sample_precedes_a_synchronous_live_reply() {
+    void queued_unavailable_precedes_a_synchronous_live_reply() {
         const QString dataset = QStringLiteral("test.synchronous.live");
         register_live(dataset, [](const QString&, const QObject*, Reply reply) { reply(QJsonDocument()); });
         QList<int> order;
@@ -82,35 +46,7 @@ class PlaceholderDataTest : public QObject {
         QTRY_COMPARE(order, (QList<int>{1, 2}));
     }
 
-    void geo_and_maritime_replies_identify_samples_and_live_sources() {
-        for (const QString& dataset : {QStringLiteral("geopolitics.events"), QStringLiteral("geopolitics.countries"),
-                                       QStringLiteral("maritime.area")}) {
-            QString source;
-            bool has_rows = false;
-            answer(dataset, {}, this, [&](const QJsonDocument& result) {
-                source =
-                    result.object().value(QStringLiteral("meta")).toObject().value(QStringLiteral("source")).toString();
-                has_rows = !result.object().value(QStringLiteral("data")).toObject().isEmpty();
-            });
-            QTRY_VERIFY(is_placeholder(source));
-            QVERIFY(has_rows);
-
-            const QJsonObject meta{{QStringLiteral("source"), QStringLiteral("fixture-live-feed")}};
-            const QJsonObject live{{QStringLiteral("success"), true}, {QStringLiteral("meta"), meta}};
-            register_live(dataset,
-                          [&live](const QString&, const QObject*, Reply reply) { reply(QJsonDocument(live)); });
-            source.clear();
-            answer(dataset, {}, this, [&](const QJsonDocument& result) {
-                source =
-                    result.object().value(QStringLiteral("meta")).toObject().value(QStringLiteral("source")).toString();
-            });
-            register_live(dataset, {});
-            QTRY_COMPARE(source, QStringLiteral("fixture-live-feed"));
-            QVERIFY(!is_placeholder(source));
-        }
-    }
-
-    void registered_source_receives_request_key_and_replaces_sample() {
+    void registered_source_receives_request_key() {
         const QString dataset = QStringLiteral("calendar.earnings");
         const QString key = QStringLiteral("/data/calendar/earnings?symbol=SOL");
         const QJsonObject live_envelope{{QStringLiteral("success"), true},
@@ -134,7 +70,7 @@ class PlaceholderDataTest : public QObject {
         QVERIFY(!is_placeholder(meta.value(QStringLiteral("source")).toString()));
     }
 
-    void unknown_dataset_reports_missing_sample() {
+    void unknown_dataset_reports_unavailable() {
         QJsonObject result;
         answer(QStringLiteral("test.missing.placeholder"), QStringLiteral("/data/test/missing"), nullptr,
                [&](const QJsonDocument& reply) { result = reply.object(); });
@@ -143,10 +79,10 @@ class PlaceholderDataTest : public QObject {
         QTRY_VERIFY(!result.isEmpty());
         QCOMPARE(result.value(QStringLiteral("success")), QJsonValue(false));
         QCOMPARE(result.value(QStringLiteral("message")).toString(),
-                 QStringLiteral("No placeholder sample for test.missing.placeholder yet."));
+                 QStringLiteral("Unavailable — No public source for test.missing.placeholder."));
     }
 
-    void destroyed_context_suppresses_a_pending_sample() {
+    void destroyed_context_suppresses_a_pending_unavailable_reply() {
         const QString dataset = QStringLiteral("calendar.earnings");
         auto context = std::make_unique<QObject>();
         bool cancelled_answered = false;

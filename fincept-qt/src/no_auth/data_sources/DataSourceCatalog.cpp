@@ -1,0 +1,97 @@
+#include "no_auth/data_sources/DataSources.h"
+
+namespace fincept::no_auth::data_sources {
+
+const QList<Dataset>& catalog() {
+    static const QList<Dataset> entries{
+        // NNL-162 — Yield curves
+        {"rates.treasury", "Dashboard · Yield curves", "Treasury yield curve", "us", "US", "us-treasury",
+         {{"us-treasury", "U.S. Treasury", {}, {}, {}},
+          {"fred", "FRED", "FRED_API_KEY", {}, {}}}},
+        {"rates.euro_curve", "Dashboard · Yield curves", "Euro area yield curve", "eu", "Euro area", "ecb",
+         {{"ecb", "ECB Data Portal", {}, {}, {}}}},
+        {"rates.china_curve", "Dashboard · Yield curves", "China government yield curve", "cn", "China A-shares",
+         "akshare", {{"akshare", "ChinaBond via AKShare", {}, {}, {}}}},
+
+        // NNL-163 — VIX
+        {"volatility.vix_futures", "Dashboard · Volatility", "VIX futures", "us", "US", "cboe-settlement",
+         {{"cboe-settlement", "Cboe settlements", {}, {}, {}},
+          {"cboe-cdn", "Cboe CDN", {}, "The endpoint blocks public requests.", {}}}},
+
+        // NNL-164 — Crypto
+        {"crypto.global", "Dashboard · Crypto", "Global crypto market", "global", "Global", "coingecko",
+         {{"coingecko", "CoinGecko public API", {}, {}, {}},
+          {"coingecko-demo", "CoinGecko Demo API", "COINGECKO_API_KEY", {}, {}}}},
+        {"crypto.trending", "Dashboard · Crypto", "Trending cryptocurrencies", "global", "Global", "coingecko",
+         {{"coingecko", "CoinGecko public API", {}, {}, {}},
+          {"coingecko-demo", "CoinGecko Demo API", "COINGECKO_API_KEY", {}, {}}}},
+
+        // NNL-165 — Economic calendars
+        {"calendar.economic", "Calendars · Dashboard", "Economic calendar", "us", "US / global", "forex-factory",
+         {{"forex-factory", "Forex Factory", {}, {}, {}},
+          {"nasdaq", "Nasdaq economic events", {}, {}, {}}}},
+        {"calendar.economic", "Calendars · Dashboard", "Economic calendar", "cn", "China A-shares", "akshare",
+         {{"akshare", "China macro calendar via AKShare", {}, {}, {}}}},
+        {"macro.upcoming-events", "Macro", "Upcoming economic events", "us", "US / global", "forex-factory",
+         {{"forex-factory", "Forex Factory", {}, {}, {}},
+          {"nasdaq", "Nasdaq economic events", {}, {}, {}}}},
+        {"macro.upcoming-events", "Macro", "Upcoming economic events", "cn", "China A-shares", "akshare",
+         {{"akshare", "China macro calendar via AKShare", {}, {}, {}}}},
+
+        // NNL-166 — Company calendars
+        {"calendar.earnings", "Calendars · Dashboard", "Earnings calendar", "us", "US", "nasdaq",
+         {{"nasdaq", "Nasdaq earnings calendar", {}, {}, {}},
+          {"finnhub", "Finnhub", "FINNHUB_API_KEY", {}, {}}}},
+        {"calendar.earnings", "Calendars · Dashboard", "Earnings calendar", "cn", "China A-shares", "akshare",
+         {{"akshare", "China disclosures via AKShare", {}, {}, {}}}},
+        {"calendar.ipos", "Calendars", "IPO calendar", "us", "US", "nasdaq",
+         {{"nasdaq", "Nasdaq IPO calendar", {}, {}, {}}}},
+        {"calendar.splits", "Calendars", "Stock split calendar", "us", "US", "nasdaq",
+         {{"nasdaq", "Nasdaq splits calendar", {}, {}, {}}}},
+
+        // NNL-167 — Equity Research
+        {"analyst.overview", "Equity Research", "Analyst overview", "us", "US", "yahoo",
+         {{"yahoo", "Yahoo Finance via yfinance", {}, {}, {}}}},
+        {"options.chain", "Equity Research", "Options chain", "us", "US", "yahoo",
+         {{"yahoo", "Yahoo Finance", {}, {}, {}},
+          {"cboe-cdn", "Cboe delayed quotes", {}, "The endpoint blocks public requests.", {}}}},
+        {"ownership.overview", "Equity Research", "Ownership overview", "us", "US", "yahoo",
+         {{"yahoo", "Yahoo Finance via yfinance", {}, {}, {}},
+          {"sec-edgar", "SEC EDGAR", {}, "Requires a contact User-Agent and a holdings adapter.", {}}}},
+
+        // NNL-168 — Macro
+        {"macro.ceic.indicators", "Macro", "Economic indicators", "us", "US / global", "world-bank",
+         {{"world-bank", "World Bank", {}, {}, {}},
+          {"imf-datamapper", "IMF DataMapper", {}, "The endpoint returned HTTP 403.", {}}}},
+        {"macro.ceic.indicators", "Macro", "Economic indicators", "cn", "China A-shares", "akshare",
+         {{"akshare", "China macro indicators via AKShare", {}, {}, {}}}},
+        {"macro.ceic.series", "Macro", "Indicator history", "us", "US / global", "world-bank",
+         {{"world-bank", "World Bank", {}, {}, {}},
+          {"imf-datamapper", "IMF DataMapper", {}, "The endpoint returned HTTP 403.", {}}}},
+        {"macro.ceic.series", "Macro", "Indicator history", "cn", "China A-shares", "akshare",
+         {{"akshare", "China macro indicators via AKShare", {}, {}, {}}}},
+        {"macro.ceic.series.countries", "Macro", "Countries with indicator history", "global", "Global", "world-bank",
+         {{"world-bank", "World Bank", {}, {}, {}},
+          {"imf-datamapper", "IMF DataMapper", {}, "The endpoint returned HTTP 403.", {}}}},
+        {"macro.ceic.series.indicators", "Macro", "Indicators with history", "us", "US / global", "world-bank",
+         {{"world-bank", "World Bank", {}, {}, {}},
+          {"imf-datamapper", "IMF DataMapper", {}, "The endpoint returned HTTP 403.", {}}}},
+        {"macro.ceic.series.indicators", "Macro", "Indicators with history", "cn", "China A-shares", "akshare",
+         {{"akshare", "China macro indicators via AKShare", {}, {}, {}}}},
+        {"macro.wgb.central-bank-rates", "Macro", "Central bank policy rates", "global", "Global", "bis",
+         {{"bis", "BIS policy rates", {}, {}, {}}}},
+        {"macro.wgb.country-detail", "Macro", "Country rates and yields", "us", "US", "bis-treasury",
+         {{"bis-treasury", "BIS and U.S. Treasury", {}, {}, {}}}},
+        {"macro.wgb.country-detail", "Macro", "Country rates and yields", "cn", "China A-shares", "bis-chinabond",
+         {{"bis-chinabond", "BIS and ChinaBond", {}, {}, {}}}},
+        {"macro.wgb.country-detail", "Macro", "Country rates and yields", "eu", "Euro area", "bis-ecb",
+         {{"bis-ecb", "BIS and ECB", {}, {}, {}}}},
+        {"macro.wgb.inverted-yields", "Macro", "Inverted yield curves", "us", "US", "fred",
+         {{"fred", "FRED", "FRED_API_KEY", {}, {}}}},
+        {"macro.wgb.inverted-yields", "Macro", "Inverted yield curves", "eu", "Euro area", "ecb",
+         {{"ecb", "ECB Data Portal", {}, {}, {}}}},
+    };
+    return entries;
+}
+
+} // namespace fincept::no_auth::data_sources

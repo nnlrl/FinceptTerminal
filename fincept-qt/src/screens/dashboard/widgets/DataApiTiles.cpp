@@ -255,7 +255,10 @@ void DataApiTile::fetch_data(const QString& dataset, const QString& path, const 
                 footer_->setTextFormat(Qt::PlainText);
                 if (errors_in_footer_)
                     footer_->setText(why);
-                else if (!has_data_)
+                else if (no_auth::kNoAuth && r.error.code == QLatin1String("source_unavailable")) {
+                    has_data_ = false;
+                    set_error(why);
+                } else if (!has_data_)
                     set_error(why);
                 else
                     footer_->setText(tr("Last refresh failed — showing earlier data: %1").arg(why));

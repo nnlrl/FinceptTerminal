@@ -749,8 +749,11 @@ void CalendarPanel::on_answer(quint64 id, const fd::DataResult& r) {
         ui::EmptyState::Spec page;
         page.glyph = QStringLiteral("○");
         page.glyph_tone = ui::EmptyState::Tone::Info;
-        page.title = e.kind == ErrorKind::ServerLacksApi ? tr("Calendars are not available on this server")
-                                                         : tr("This calendar is not available on this server");
+        if (no_auth::kNoAuth && e.code == QLatin1String("source_unavailable"))
+            page.title = tr("Calendar unavailable");
+        else
+            page.title = e.kind == ErrorKind::ServerLacksApi ? tr("Calendars are not available on this server")
+                                                             : tr("This calendar is not available on this server");
         page.message = text;
         page.primary = tr("TRY AGAIN");
         page.technical = technical;

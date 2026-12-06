@@ -26,6 +26,7 @@
 #include "core/market/MarketSessions.h"
 #include "ui/formatting/FormatSettingsStore.h"
 #include "core/i18n/LanguageManager.h"
+#include "no_auth/data_sources/DataSources.h"
 #include "core/keys/KeyConfigManager.h"
 #include "core/layout/DockLayoutSelftest.h"
 #include "core/logging/Logger.h"
@@ -1790,6 +1791,8 @@ int main(int argc, char* argv[]) {
     // earlier, this chain ran inside the event loop of a database recovery
     // dialog — before any database existed — and the services kept that empty
     // state (cloud sync off, failed housekeeping) for the whole session.
+    if constexpr (fincept::no_auth::kNoAuth)
+        fincept::no_auth::data_sources::install_catalog(fincept::no_auth::data_sources::catalog());
     post_chain({init_hub_producers, init_cloud_sync, init_wallet_treasury_and_monitors});
 
     // Assign a unique session ID so ScreenStateManager can tag each state write.
