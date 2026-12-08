@@ -604,6 +604,7 @@ CalendarPage parse_calendar(CalendarKind kind, const QJsonObject& data) {
         switch (kind) {
         case CalendarKind::Earnings:
             e.when = parse_instant(str(o, "datetime"));
+            e.release_date = str(o, "date");
             e.event = str(o, "event");
             e.timing = str(o, "timing");
             e.market_cap = num(o, "market_cap");
@@ -624,8 +625,11 @@ CalendarPage parse_calendar(CalendarKind kind, const QJsonObject& data) {
             e.shares = num(o, "shares");
             break;
         case CalendarKind::Splits:
-            e.when = parse_instant(str(o, "payable_date"));
-            e.optionable = o.value(QLatin1String("optionable")).toBool();
+            e.when = parse_instant(str(o, "effective_date"));
+            if (!e.when.isValid())
+                e.when = parse_instant(str(o, "payable_date"));
+            if (const auto optionable = o.value(QLatin1String("optionable")); optionable.isBool())
+                e.optionable = optionable.toBool();
             e.old_shares = num(o, "old_shares");
             e.new_shares = num(o, "new_shares");
             break;

@@ -1,4 +1,5 @@
 #include "no_auth/data_sources/DataSources.h"
+#include "no_auth/data_sources/providers/CompanyCalendar.h"
 #include "no_auth/data_sources/providers/EconomicCalendar.h"
 #include "no_auth/data_sources/providers/CboeVixSettlement.h"
 #include "no_auth/data_sources/providers/CoinGeckoOverview.h"
@@ -55,14 +56,14 @@ const QList<Dataset>& catalog() {
 
         // NNL-166 — Company calendars
         {"calendar.earnings", "Calendars · Dashboard", "Earnings calendar", "us", "US", "nasdaq",
-         {{"nasdaq", "Nasdaq earnings calendar", {}, {}, {}},
-          {"finnhub", "Finnhub", "FINNHUB_API_KEY", {}, {}}}},
+         {{"nasdaq", "Nasdaq earnings calendar", {}, {}, fetch_nasdaq_earnings},
+          {"finnhub", "Finnhub", "FINNHUB_API_KEY", {}, fetch_finnhub_earnings}}},
         {"calendar.earnings", "Calendars · Dashboard", "Earnings calendar", "cn", "China A-shares", "akshare",
-         {{"akshare", "China disclosures via AKShare", {}, {}, {}}}},
+         {{"akshare", "Eastmoney disclosures (AKShare)", {}, {}, fetch_china_earnings}}},
         {"calendar.ipos", "Calendars", "IPO calendar", "us", "US", "nasdaq",
-         {{"nasdaq", "Nasdaq IPO calendar", {}, {}, {}}}},
+         {{"nasdaq", "Nasdaq IPO calendar", {}, {}, fetch_nasdaq_ipos}}},
         {"calendar.splits", "Calendars", "Stock split calendar", "us", "US", "nasdaq",
-         {{"nasdaq", "Nasdaq splits calendar", {}, {}, {}}}},
+         {{"nasdaq", "Nasdaq splits calendar", {}, {}, fetch_nasdaq_splits}}},
 
         // NNL-167 — Equity Research
         {"analyst.overview", "Equity Research", "Analyst overview", "us", "US", "yahoo",
