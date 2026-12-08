@@ -180,7 +180,10 @@ void EquityDataTab::build_frame() {
 void EquityDataTab::retranslate_frame() {
     if (offering_) {
         refresh_btn_->setText(tr("LOAD"));
-        refresh_btn_->setToolTip(tr("Load this tab's data. Each data call is billed like a /market call."));
+        if constexpr (no_auth::kNoAuth)
+            refresh_btn_->setToolTip(tr("Load this tab's data."));
+        else
+            refresh_btn_->setToolTip(tr("Load this tab's data. Each data call is billed like a /market call."));
         return;
     }
     refresh_btn_->setText(tr("⟳ REFRESH"));

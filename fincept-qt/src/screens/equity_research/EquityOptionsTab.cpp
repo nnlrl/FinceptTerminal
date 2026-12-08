@@ -592,7 +592,10 @@ void EquityOptionsTab::update_analytics() {
         if (fd::has(atm_iv))
             parts << tr("<b>ATM IV</b> %1").arg(ou::fraction_pct(atm_iv, 1, false));
     }
-    parts << tr("IV term structure needs one request per expiration (credit-metered) — pick expirations above to compare");
+    if constexpr (no_auth::kNoAuth)
+        parts << tr("Pick expirations above to compare implied volatility. Each expiration uses one data request.");
+    else
+        parts << tr("IV term structure needs one request per expiration (credit-metered) — pick expirations above to compare");
     analytics_label_->setText(parts.join(QStringLiteral(" · ")));
 }
 

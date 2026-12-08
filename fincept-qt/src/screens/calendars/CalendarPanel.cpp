@@ -599,8 +599,11 @@ void CalendarPanel::retranslate() {
     apply_btn_->setText(tr("APPLY"));
     apply_btn_->setToolTip(tr("Load the first page for these dates"));
     refresh_btn_->setText(tr("⟳ REFRESH"));
-    refresh_btn_->setToolTip(tr("Ask for newer data. Each data call is billed like a /market call; while the source "
-                                "has nothing newer the answer comes from this terminal's copy, free."));
+    if constexpr (no_auth::kNoAuth)
+        refresh_btn_->setToolTip(tr("Refresh this calendar from the selected data source."));
+    else
+        refresh_btn_->setToolTip(tr("Ask for newer data. Each data call is billed like a /market call; while the source "
+                                    "has nothing newer the answer comes from this terminal's copy, free."));
     prev_btn_->setText(tr("◀ PREV"));
     next_btn_->setText(tr("NEXT ▶"));
     table_->setToolTip(symbol_column() >= 0 ? tr("Double-click a row to open its symbol in Equity Research · click a "
