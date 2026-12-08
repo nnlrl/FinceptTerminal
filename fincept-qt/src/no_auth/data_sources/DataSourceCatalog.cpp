@@ -3,10 +3,12 @@
 #include "no_auth/data_sources/providers/CboeVixSettlement.h"
 #include "no_auth/data_sources/providers/YahooEquityResearch.h"
 
+#include "services/economics/PublicMacro.h"
 #include "services/rates/PublicYieldCurves.h"
 
 namespace fincept::no_auth::data_sources {
 
+using services::macro::public_macro_provider;
 using CurveSource = services::rates::Source;
 using services::rates::yield_curve_provider;
 
@@ -68,36 +70,36 @@ const QList<Dataset>& catalog() {
           {"sec-edgar", "SEC EDGAR", {}, "Requires a contact User-Agent and a holdings adapter.", {}}}},
 
         // NNL-168 — Macro
-        {"macro.ceic.indicators", "Macro", "Economic indicators", "us", "US / global", "world-bank",
-         {{"world-bank", "World Bank", {}, {}, {}},
+        {"macro.ceic.indicators", "Macro", "Economic indicators", "us", "US", "world-bank",
+         {{"world-bank", "World Bank", {}, {}, public_macro_provider(QStringLiteral("world-bank"))},
           {"imf-datamapper", "IMF DataMapper", {}, "The endpoint returned HTTP 403.", {}}}},
         {"macro.ceic.indicators", "Macro", "Economic indicators", "cn", "China A-shares", "akshare",
-         {{"akshare", "China macro indicators via AKShare", {}, {}, {}}}},
-        {"macro.ceic.series", "Macro", "Indicator history", "us", "US / global", "world-bank",
-         {{"world-bank", "World Bank", {}, {}, {}},
+         {{"akshare", "China macro indicators via AKShare", {}, {}, public_macro_provider(QStringLiteral("akshare"))}}},
+        {"macro.ceic.series", "Macro", "Indicator history", "us", "US", "world-bank",
+         {{"world-bank", "World Bank", {}, {}, public_macro_provider(QStringLiteral("world-bank"))},
           {"imf-datamapper", "IMF DataMapper", {}, "The endpoint returned HTTP 403.", {}}}},
         {"macro.ceic.series", "Macro", "Indicator history", "cn", "China A-shares", "akshare",
-         {{"akshare", "China macro indicators via AKShare", {}, {}, {}}}},
-        {"macro.ceic.series.countries", "Macro", "Countries with indicator history", "global", "Global", "world-bank",
-         {{"world-bank", "World Bank", {}, {}, {}},
+         {{"akshare", "China macro indicators via AKShare", {}, {}, public_macro_provider(QStringLiteral("akshare"))}}},
+        {"macro.ceic.series.countries", "Macro", "Countries with indicator history", "global", "US and China", "world-bank",
+         {{"world-bank", "World Bank", {}, {}, public_macro_provider(QStringLiteral("world-bank"))},
           {"imf-datamapper", "IMF DataMapper", {}, "The endpoint returned HTTP 403.", {}}}},
-        {"macro.ceic.series.indicators", "Macro", "Indicators with history", "us", "US / global", "world-bank",
-         {{"world-bank", "World Bank", {}, {}, {}},
+        {"macro.ceic.series.indicators", "Macro", "Indicators with history", "us", "US", "world-bank",
+         {{"world-bank", "World Bank", {}, {}, public_macro_provider(QStringLiteral("world-bank"))},
           {"imf-datamapper", "IMF DataMapper", {}, "The endpoint returned HTTP 403.", {}}}},
         {"macro.ceic.series.indicators", "Macro", "Indicators with history", "cn", "China A-shares", "akshare",
-         {{"akshare", "China macro indicators via AKShare", {}, {}, {}}}},
-        {"macro.wgb.central-bank-rates", "Macro", "Central bank policy rates", "global", "Global", "bis",
-         {{"bis", "BIS policy rates", {}, {}, {}}}},
+         {{"akshare", "China macro indicators via AKShare", {}, {}, public_macro_provider(QStringLiteral("akshare"))}}},
+        {"macro.wgb.central-bank-rates", "Macro", "Central bank policy rates", "global", "US, China and euro area", "bis",
+         {{"bis", "BIS policy rates", {}, {}, public_macro_provider(QStringLiteral("bis"))}}},
         {"macro.wgb.country-detail", "Macro", "Country rates and yields", "us", "US", "bis-treasury",
-         {{"bis-treasury", "BIS and U.S. Treasury", {}, {}, {}}}},
+         {{"bis-treasury", "BIS and U.S. Treasury", {}, {}, public_macro_provider(QStringLiteral("us"))}}},
         {"macro.wgb.country-detail", "Macro", "Country rates and yields", "cn", "China A-shares", "bis-chinabond",
-         {{"bis-chinabond", "BIS and ChinaBond", {}, {}, {}}}},
+         {{"bis-chinabond", "BIS and ChinaBond", {}, {}, public_macro_provider(QStringLiteral("cn"))}}},
         {"macro.wgb.country-detail", "Macro", "Country rates and yields", "eu", "Euro area", "bis-ecb",
-         {{"bis-ecb", "BIS and ECB", {}, {}, {}}}},
+         {{"bis-ecb", "BIS and ECB", {}, {}, public_macro_provider(QStringLiteral("eu"))}}},
         {"macro.wgb.inverted-yields", "Macro", "Inverted yield curves", "us", "US", "fred",
-         {{"fred", "FRED", "FRED_API_KEY", {}, {}}}},
+         {{"fred", "FRED", "FRED_API_KEY", {}, public_macro_provider(QStringLiteral("us"))}}},
         {"macro.wgb.inverted-yields", "Macro", "Inverted yield curves", "eu", "Euro area", "ecb",
-         {{"ecb", "ECB Data Portal", {}, {}, {}}}},
+         {{"ecb", "ECB Data Portal", {}, {}, public_macro_provider(QStringLiteral("eu"))}}},
     };
     return entries;
 }
