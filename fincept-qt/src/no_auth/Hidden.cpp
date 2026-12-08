@@ -35,6 +35,7 @@ bool is_hidden_entry(QStringView id) {
         u"news.analyze",
         // Dashboard widget types and Fincept Macro datasets.
         u"maritime_vessels",
+        u"geopolitics_events",
         u"macro.wgb.sovereign-cds",
         u"macro.wgb.bond-spreads",
         u"macro.wgb.credit-ratings",

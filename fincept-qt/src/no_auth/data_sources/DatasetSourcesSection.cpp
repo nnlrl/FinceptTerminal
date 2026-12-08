@@ -6,6 +6,7 @@
 #include <QComboBox>
 #include <QCoreApplication>
 #include <QFormLayout>
+#include <QFutureWatcher>
 #include <QGroupBox>
 #include <QLabel>
 #include <QMap>
@@ -13,6 +14,7 @@
 #include <QScrollArea>
 #include <QSignalBlocker>
 #include <QVBoxLayout>
+#include <QtConcurrentRun>
 
 namespace fincept::screens {
 namespace {
@@ -55,13 +57,30 @@ DatasetSourcesSection::DatasetSourcesSection(QWidget* parent) : QWidget(parent) 
 void DatasetSourcesSection::showEvent(QShowEvent* event) {
     QWidget::showEvent(event);
     delete content_;
+    content_ = new QLabel(tr("Loading data sources…"), this);
+    root_->addWidget(content_);
+    const auto generation = ++load_generation_;
+    auto* watcher = new QFutureWatcher<sources::CatalogState>(this);
+    connect(watcher, &QFutureWatcher<sources::CatalogState>::finished, this, [this, watcher, generation]() {
+        if (generation == load_generation_)
+            show_catalog(watcher->result());
+        watcher->deleteLater();
+    });
+    watcher->setFuture(QtConcurrent::run([]() { return sources::read_catalog_state(sources::catalog()); }));
+}
+
+void DatasetSourcesSection::show_catalog(const sources::CatalogState& state) {
+    delete content_;
     content_ = new QWidget(this);
     root_->addWidget(content_);
     auto* groups = new QVBoxLayout(content_);
     groups->setContentsMargins(0, 0, 0, 0);
     QMap<QString, QFormLayout*> forms;
 
-    for (const auto& dataset : sources::catalog()) {
+    const auto& catalog = sources::catalog();
+    for (qsizetype i = 0; i < catalog.size(); ++i) {
+        const auto& dataset = catalog.at(i);
+        const auto& saved = state.datasets.at(i);
         auto* form = forms.value(dataset.group);
         if (!form) {
             auto* group = new QGroupBox(dataset.group, content_);
@@ -83,16 +102,16 @@ void DatasetSourcesSection::showEvent(QShowEvent* event) {
         column->addWidget(credentials, 0, Qt::AlignLeft);
         form->addRow(tr("%1 (%2)").arg(dataset.name, dataset.market_name), row);
 
-        for (const auto& source : dataset.sources) {
-            const auto status = sources::source_status(source);
+        for (qsizetype j = 0; j < dataset.sources.size(); ++j) {
+            const auto& source = dataset.sources.at(j);
+            const auto& status = saved.statuses.at(j);
             combo->addItem(tr("%1 — %2").arg(source.name, status_text(status.status)), source.id);
             combo->setItemData(combo->count() - 1, status.reason, Qt::ToolTipRole);
         }
-        const auto selection = sources::selected_source(dataset);
-        combo->setCurrentIndex(combo->findData(selection.is_ok() ? selection.value() : dataset.default_source));
-        const auto show_detail = [reason, credentials, sources = &dataset.sources](int index) {
-            const auto& source = sources->at(index);
-            const auto status = no_auth::data_sources::source_status(source);
+        combo->setCurrentIndex(combo->findData(saved.selection));
+        const auto show_detail = [reason, credentials, candidates = &dataset.sources, statuses = saved.statuses](int index) {
+            const auto& source = candidates->at(index);
+            const auto& status = statuses.at(index);
             reason->setText(status.reason);
             reason->setVisible(!status.reason.isEmpty());
             credentials->setProperty("credentialKey", source.credential);
@@ -104,7 +123,7 @@ void DatasetSourcesSection::showEvent(QShowEvent* event) {
             reason->hide();
             credentials->hide();
         }
-        if (selection.is_err()) {
+        if (!state.selections_read) {
             combo->setEnabled(false);
             reason->setText(tr("Could not read the saved source selection. Reopen this page to retry."));
             reason->show();

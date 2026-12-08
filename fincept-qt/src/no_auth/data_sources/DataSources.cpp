@@ -4,6 +4,7 @@
 #include "storage/secure/SecureStorage.h"
 
 #include <QCoreApplication>
+#include <QHash>
 #include <QJsonObject>
 #include <QSet>
 #include <QUrlQuery>
@@ -13,6 +14,8 @@
 namespace fincept::no_auth::data_sources {
 namespace {
 
+const auto kSelectionCategory = QStringLiteral("public_data");
+
 QString setting_key(const Dataset& dataset) {
     return QStringLiteral("public_data.source.%1.%2").arg(dataset.id, dataset.market);
 }
@@ -21,6 +24,33 @@ const Source* find_source(const Dataset& dataset, const QString& source_id) {
     const auto it = std::find_if(dataset.sources.cbegin(), dataset.sources.cend(),
                                  [&](const Source& source) { return source.id == source_id; });
     return it == dataset.sources.cend() ? nullptr : &*it;
+}
+
+SourceStatus credential_status(const QString& credential) {
+    const auto secret = SecureStorage::instance().read(credential);
+    if (secret.failed())
+        return {Status::CredentialReadError,
+                QCoreApplication::translate("DataSources", "Could not read secure storage: %1.").arg(secret.reason())};
+    if (!secret.found() || secret.value.trimmed().isEmpty())
+        return {Status::MissingKey,
+                QCoreApplication::translate("DataSources", "Add %1 in Settings › Credentials.").arg(credential)};
+    return {Status::Available, {}};
+}
+
+SourceStatus resolve_status(const Source& source, QHash<QString, SourceStatus>* credentials) {
+    if (!source.unavailable_reason.isEmpty())
+        return {Status::Unavailable, source.unavailable_reason};
+    if (!source.fetch)
+        return {Status::Unavailable, QCoreApplication::translate("DataSources", "This source is not connected.")};
+    if (source.credential.isEmpty())
+        return {Status::Available, {}};
+    if (!credentials)
+        return credential_status(source.credential);
+
+    auto it = credentials->constFind(source.credential);
+    if (it != credentials->cend())
+        return it.value();
+    return credentials->insert(source.credential, credential_status(source.credential)).value();
 }
 
 void route(const QList<Dataset>& markets, const QString& key, const QObject* context, placeholder::Reply reply) {
@@ -73,6 +103,32 @@ void route(const QList<Dataset>& markets, const QString& key, const QObject* con
 
 } // namespace
 
+SourceSelections& SourceSelections::instance() {
+    static SourceSelections selections;
+    return selections;
+}
+
+CatalogState read_catalog_state(const QList<Dataset>& datasets) {
+    const auto stored = SettingsRepository::instance().get_by_category(kSelectionCategory);
+    QHash<QString, QString> selections;
+    if (stored.is_ok())
+        for (const auto& row : stored.value())
+            selections.insert(row.key, row.value);
+
+    CatalogState state{stored.is_ok(), {}};
+    state.datasets.reserve(datasets.size());
+    QHash<QString, SourceStatus> credentials;
+    for (const auto& dataset : datasets) {
+        const auto saved = selections.value(setting_key(dataset));
+        DatasetState item{find_source(dataset, saved) ? saved : dataset.default_source, {}};
+        item.statuses.reserve(dataset.sources.size());
+        for (const auto& source : dataset.sources)
+            item.statuses.append(resolve_status(source, &credentials));
+        state.datasets.append(std::move(item));
+    }
+    return state;
+}
+
 Result<QString> selected_source(const Dataset& dataset) {
     auto value = SettingsRepository::instance().get(setting_key(dataset), dataset.default_source);
     if (value.is_ok() && !find_source(dataset, value.value()))
@@ -83,25 +139,14 @@ Result<QString> selected_source(const Dataset& dataset) {
 Result<void> select_source(const Dataset& dataset, const QString& source_id) {
     if (!find_source(dataset, source_id))
         return Result<void>::err("Unknown data source");
-    return SettingsRepository::instance().set(setting_key(dataset), source_id, QStringLiteral("public_data"));
+    const auto result = SettingsRepository::instance().set(setting_key(dataset), source_id, kSelectionCategory);
+    if (result.is_ok())
+        emit SourceSelections::instance().changed(dataset.id, dataset.market);
+    return result;
 }
 
 SourceStatus source_status(const Source& source) {
-    if (!source.unavailable_reason.isEmpty())
-        return {Status::Unavailable, source.unavailable_reason};
-    if (!source.fetch)
-        return {Status::Unavailable, QCoreApplication::translate("DataSources", "This source is not connected.")};
-    if (!source.credential.isEmpty()) {
-        const auto secret = SecureStorage::instance().read(source.credential);
-        if (secret.failed())
-            return {Status::CredentialReadError,
-                    QCoreApplication::translate("DataSources", "Could not read secure storage: %1.").arg(secret.reason())};
-        if (!secret.found() || secret.value.trimmed().isEmpty())
-            return {Status::MissingKey,
-                    QCoreApplication::translate("DataSources", "Add %1 in Settings › Credentials.")
-                        .arg(source.credential)};
-    }
-    return {Status::Available, {}};
+    return resolve_status(source, nullptr);
 }
 
 void install_catalog(const QList<Dataset>& datasets) {

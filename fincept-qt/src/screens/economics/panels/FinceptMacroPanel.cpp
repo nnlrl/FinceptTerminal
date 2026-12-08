@@ -976,7 +976,7 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.note = tr("Implied move = forecast − current, in basis points");
     } else if (no_auth::kNoAuth && view == QLatin1String("country")) {
         cols = {tr("Country"), tr("10Y Yield (%)"), tr("Yield Date"), tr("Policy Rate (%)"),
-                tr("Rate Observed On"), tr("Rate Since")};
+                tr("Rate Observed On"), tr("Rate Since"), tr("Main Spread (bp)"), tr("Fetched")};
         const QString status = tr("Status");
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
@@ -986,7 +986,8 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
             rows.append(QJsonObject{{cols[0], fmpd::humanize_slug(num(o, "country_slug").toString())},
                                     {cols[1], num(o, "bond_10y_yield")}, {cols[2], num(o, "bond_10y_date")},
                                     {cols[3], num(o, "cb_rate")}, {cols[4], num(o, "cb_observation_date")},
-                                    {cols[5], num(o, "cb_rate_date")}, {status, error}});
+                                    {cols[5], num(o, "cb_rate_date")}, {cols[6], num(o, "main_spread_value")},
+                                    {cols[7], num(o, "fetched_at")}, {status, error}});
         }
     } else if (view == QLatin1String("country")) {
         const QString rating = tr("Rating");
@@ -1153,9 +1154,10 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
     set_retrieval_info(r.fetched_at, r.from_cache);
     set_stats_visible(stats);
     if constexpr (no_auth::kNoAuth) {
-        const QString source = r.meta.value(QStringLiteral("source")).toString();
+        const QString source = r.meta.value(QStringLiteral("source_name")).toString(
+            r.meta.value(QStringLiteral("source")).toString());
         if (!source.isEmpty())
-            meta.source = r.meta.value(QStringLiteral("source_name")).toString(source);
+            meta.source = source;
     }
     set_series_meta(meta);
     display(rows, title, cols, keep_order, r.meta);

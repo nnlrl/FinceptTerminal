@@ -4,6 +4,7 @@
 #include "no_auth/placeholder/PlaceholderData.h"
 
 #include <QList>
+#include <QObject>
 
 namespace fincept::no_auth::data_sources {
 
@@ -32,7 +33,31 @@ struct SourceStatus {
     QString reason;
 };
 
+struct DatasetState {
+    QString selection;
+    QList<SourceStatus> statuses;
+};
+
+struct CatalogState {
+    bool selections_read;
+    QList<DatasetState> datasets;
+};
+
+class SourceSelections : public QObject {
+    Q_OBJECT
+
+  public:
+    static SourceSelections& instance();
+
+  signals:
+    void changed(const QString& dataset, const QString& market);
+
+  private:
+    SourceSelections() = default;
+};
+
 const QList<Dataset>& catalog();
+CatalogState read_catalog_state(const QList<Dataset>& datasets);
 Result<QString> selected_source(const Dataset& dataset);
 Result<void> select_source(const Dataset& dataset, const QString& source_id);
 SourceStatus source_status(const Source& source);

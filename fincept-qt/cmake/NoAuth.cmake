@@ -9,5 +9,6 @@ file(GLOB_RECURSE _no_auth_sources CONFIGURE_DEPENDS
 )
 target_sources(FinceptTerminal PRIVATE
     ${_no_auth_sources}
+    src/services/economics/PublicMacro.cpp
     src/services/rates/PublicYieldCurves.cpp
 )

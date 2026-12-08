@@ -66,6 +66,20 @@ class TestYahooEquityResearch : public QObject {
         QVERIFY(!last.value("meta").toObject().value("pagination").toObject().value("has_more").toBool());
     }
 
+    void option_uses_treasury_zero_rate_at_its_maturity() {
+        const auto response = QJsonDocument::fromJson(R"({
+            "success":true,"data":{"expiration":"2027-12-06",
+                "underlying":{"price":100,"last_trade_time":"2026-12-06T21:00:00Z"},
+                "contracts":[{"contract":"test","strike":100,"type":"call","iv":0.20}]}
+        })");
+        const auto now = QDateTime::fromString("2026-12-06T21:00:00Z", Qt::ISODate);
+        const fincept::services::options::rates::ZeroCurve curve{{0.5, 1.5}, {0.01, 0.05}};
+        const auto answer = yahoo_equity_envelope(response, "options", {}, now, curve).object();
+        const auto call = answer.value("data").toObject().value("contracts").toArray().first().toObject();
+        // The interpolated 3% continuous annual rate gives a BSM call price of 9.413403383853016.
+        QVERIFY(qAbs(call.value("theo").toDouble() - 9.413403383853016) < 1e-9);
+    }
+
     void preserves_upstream_failure_and_missing_quote() {
         const auto now = QDateTime::fromString("2026-12-06T21:00:00Z", Qt::ISODate);
         const auto rejected = QJsonDocument::fromJson(R"({"success":false,"message":"rate limited"})");

@@ -1510,7 +1510,6 @@ set(SERVICE_SOURCES
     src/services/economics/EconomicsDecode.cpp
     src/services/economics/MacroCalendarService.cpp
     src/services/economics/FinceptMacroService.cpp
-    src/services/economics/PublicMacro.cpp
     # Fincept API health probe (DataHub producer, system:health) and the
     # dashboard Web Scraper's shared fetch+parse service.
     src/services/connectivity/ConnectivityService.cpp

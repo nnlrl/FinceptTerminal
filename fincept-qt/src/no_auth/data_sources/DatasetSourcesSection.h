@@ -5,6 +5,10 @@
 class QShowEvent;
 class QVBoxLayout;
 
+namespace fincept::no_auth::data_sources {
+struct CatalogState;
+}
+
 namespace fincept::screens {
 
 class DatasetSourcesSection final : public QWidget {
@@ -20,6 +24,9 @@ class DatasetSourcesSection final : public QWidget {
     void showEvent(QShowEvent* event) override;
 
   private:
+    void show_catalog(const no_auth::data_sources::CatalogState& state);
+
+    quint64 load_generation_ = 0;
     QVBoxLayout* root_ = nullptr;
     QWidget* content_ = nullptr;
 };
