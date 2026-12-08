@@ -1,0 +1,109 @@
+{
+  "coins": [
+    {
+      "item": {
+        "name": "Starknet",
+        "symbol": "STRK",
+        "market_cap_rank": 88
+      }
+    },
+    {
+      "item": {
+        "name": "Bitcoin",
+        "symbol": "BTC",
+        "market_cap_rank": 1
+      }
+    },
+    {
+      "item": {
+        "name": "Algorand",
+        "symbol": "ALGO",
+        "market_cap_rank": 60
+      }
+    },
+    {
+      "item": {
+        "name": "Pudgy Penguins",
+        "symbol": "PENGU",
+        "market_cap_rank": 135
+      }
+    },
+    {
+      "item": {
+        "name": "Solana",
+        "symbol": "SOL",
+        "market_cap_rank": 7
+      }
+    },
+    {
+      "item": {
+        "name": "Zcash",
+        "symbol": "ZEC",
+        "market_cap_rank": 11
+      }
+    },
+    {
+      "item": {
+        "name": "Pearl",
+        "symbol": "PEARL",
+        "market_cap_rank": 90
+      }
+    },
+    {
+      "item": {
+        "name": "Quantum Resistant Ledger",
+        "symbol": "QRL",
+        "market_cap_rank": 189
+      }
+    },
+    {
+      "item": {
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "market_cap_rank": 2
+      }
+    },
+    {
+      "item": {
+        "name": "NEAR Protocol",
+        "symbol": "NEAR",
+        "market_cap_rank": 22
+      }
+    },
+    {
+      "item": {
+        "name": "Bittensor",
+        "symbol": "TAO",
+        "market_cap_rank": 41
+      }
+    },
+    {
+      "item": {
+        "name": "World Liberty Financial",
+        "symbol": "WLFI",
+        "market_cap_rank": 145
+      }
+    },
+    {
+      "item": {
+        "name": "Quantus",
+        "symbol": "QTC",
+        "market_cap_rank": 722
+      }
+    },
+    {
+      "item": {
+        "name": "Hyperliquid",
+        "symbol": "HYPE",
+        "market_cap_rank": 10
+      }
+    },
+    {
+      "item": {
+        "name": "Sui",
+        "symbol": "SUI",
+        "market_cap_rank": 31
+      }
+    }
+  ]
+}

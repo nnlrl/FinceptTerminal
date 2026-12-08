@@ -1288,6 +1288,12 @@ fincept_add_test(tst_cboe_vix_settlement
     tst_cboe_vix_settlement.cpp
     "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/CboeVixSettlementParse.cpp")
 
+fincept_add_test(tst_coingecko_overview
+    tst_coingecko_overview.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/CoinGeckoOverviewParse.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/fincept_data/FinceptDataParse.cpp")
+
 fincept_add_test(tst_yahoo_equity_research
     tst_yahoo_equity_research.cpp
     "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/YahooEquityResearchParse.cpp"

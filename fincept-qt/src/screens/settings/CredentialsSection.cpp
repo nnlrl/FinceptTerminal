@@ -3,6 +3,7 @@
 #include "screens/settings/CredentialsSection.h"
 
 #include "core/logging/Logger.h"
+#include "no_auth/data_sources/providers/CoinGeckoOverview.h"
 #include "screens/settings/SettingsRowHelpers.h"
 #include "screens/settings/SettingsStyles.h"
 #include "storage/secure/SecureStorage.h"
@@ -44,6 +45,10 @@ const QList<CredDef> CRED_KEYS = {
     {"POLYMARKET_SECRET", "Polymarket Secret"},
     {"POLYMARKET_PASSPHRASE", "Polymarket Passphrase"},
     {"POLYMARKET_WALLET", "Polymarket Wallet Address"},
+#if defined(FINCEPT_NO_AUTH) && FINCEPT_NO_AUTH
+    // Only read by the native overview adapter.
+    {QLatin1String(no_auth::data_sources::kCoinGeckoDemoCredential), "CoinGecko Demo"},
+#endif
 // Keyed data-connector provider keys (auto-generated; one entry card each).
 // Kept in sync with PythonRunner.cpp kManagedCredentialKeys via the shared
 // X-macro include below.

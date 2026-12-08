@@ -1,5 +1,6 @@
 #include "no_auth/data_sources/DataSources.h"
 #include "no_auth/data_sources/providers/CboeVixSettlement.h"
+#include "no_auth/data_sources/providers/CoinGeckoOverview.h"
 #include "no_auth/data_sources/providers/YahooEquityResearch.h"
 
 #include "services/rates/PublicYieldCurves.h"
@@ -27,11 +28,15 @@ const QList<Dataset>& catalog() {
 
         // NNL-164 — Crypto
         {"crypto.global", "Dashboard · Crypto", "Global crypto market", "global", "Global", "coingecko",
-         {{"coingecko", "CoinGecko public API", {}, {}, {}},
-          {"coingecko-demo", "CoinGecko Demo API", "COINGECKO_API_KEY", {}, {}}}},
+         {{"coingecko", "CoinGecko public API", {}, {},
+           coingecko_overview_provider(CoinGeckoDataset::Global, CoinGeckoAccess::PreferDemo)},
+          {"coingecko-demo", "CoinGecko Demo API", kCoinGeckoDemoCredential, {},
+           coingecko_overview_provider(CoinGeckoDataset::Global, CoinGeckoAccess::RequireDemo)}}},
         {"crypto.trending", "Dashboard · Crypto", "Trending cryptocurrencies", "global", "Global", "coingecko",
-         {{"coingecko", "CoinGecko public API", {}, {}, {}},
-          {"coingecko-demo", "CoinGecko Demo API", "COINGECKO_API_KEY", {}, {}}}},
+         {{"coingecko", "CoinGecko public API", {}, {},
+           coingecko_overview_provider(CoinGeckoDataset::Trending, CoinGeckoAccess::PreferDemo)},
+          {"coingecko-demo", "CoinGecko Demo API", kCoinGeckoDemoCredential, {},
+           coingecko_overview_provider(CoinGeckoDataset::Trending, CoinGeckoAccess::RequireDemo)}}},
 
         // NNL-165 — Economic calendars
         {"calendar.economic", "Calendars · Dashboard", "Economic calendar", "us", "US / global", "forex-factory",
