@@ -126,7 +126,7 @@ FRED_TENORS = {"DGS1MO": "month_1", "DGS3MO": "month_3", "DGS6MO": "month_6", "D
                "DGS10": "year_10", "DGS20": "year_20", "DGS30": "year_30"}
 
 
-def fred_rows(start: date, end: date) -> list[dict]:
+def fred_rows(start: date, end: date, tenors: set[str] | None = None) -> list[dict]:
     credential = os.environ.get("FRED_API_KEY", "").strip()
     if not credential:
         raise ProviderError("Add FRED_API_KEY in Settings › Credentials.")
@@ -143,8 +143,9 @@ def fred_rows(start: date, end: date) -> list[dict]:
         return reply["observations"]
 
     daily = {}
+    selected = {series: key for series, key in FRED_TENORS.items() if tenors is None or key in tenors}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for key, points in zip(FRED_TENORS.values(), pool.map(observations, FRED_TENORS)):
+        for key, points in zip(selected.values(), pool.map(observations, selected)):
             for obs in points:
                 if not isinstance(obs, dict):
                     continue
@@ -161,17 +162,18 @@ ECB_TENORS = {"SR_3M": "month_3", "SR_6M": "month_6", "SR_1Y": "year_1", "SR_2Y"
               "SR_20Y": "year_20", "SR_30Y": "year_30"}
 
 
-def ecb_rows(start: date, end: date) -> list[dict]:
+def ecb_rows(start: date, end: date, tenors: set[str] | None = None) -> list[dict]:
     params = {"startPeriod": start.isoformat(), "format": "csvdata"}
     # For the current curve the feed may time out when given an unpublished
     # end date. The requested upper bound is applied locally.
     if end < date.today() - timedelta(days=7):
         params["endPeriod"] = end.isoformat()
     query = urlencode(params)
-    text = read_response(ECB_YC + "+".join(ECB_TENORS) + "?" + query, "ECB")
+    selected = {series: key for series, key in ECB_TENORS.items() if tenors is None or key in tenors}
+    text = read_response(ECB_YC + "+".join(selected) + "?" + query, "ECB")
     daily = {}
     for obs in csv.DictReader(StringIO(text)):
-        key = ECB_TENORS.get(obs.get("DATA_TYPE_FM"))
+        key = selected.get(obs.get("DATA_TYPE_FM"))
         day = obs.get("TIME_PERIOD", "")
         rate = finite(obs.get("OBS_VALUE"))
         if key and rate is not None:
@@ -233,14 +235,18 @@ def china_rows(start: date, end: date) -> list[dict]:
     return rows
 
 
-def load_curve(source: str, start: date, end: date) -> dict:
-    """Fetch dated curves and return the terminal dataset envelope."""
+def load_curve(source: str, start: date, end: date, tenors: set[str] | None = None) -> dict:
+    """Fetch dated curves. A tenor selection permits partially quoted days."""
     try:
-        rows = _LOADERS[source](start, end)
+        load = _LOADERS[source]
+        rows = load(start, end, tenors) if source in {"fred", "ecb"} else load(start, end)
         rows = sorted(
-            (row for row in rows if start.isoformat() <= row["date"] <= end.isoformat() and len(row) >= 3),
+            (row for row in rows if start.isoformat() <= row["date"] <= end.isoformat()
+             and (tenors is not None or len(row) >= 3)),
             key=lambda row: row["date"],
         )
+        if tenors is not None:
+            rows = [{key: value for key, value in row.items() if key == "date" or key in tenors} for row in rows]
         if not rows:
             raise ProviderError("The selected source returned no usable curve observations for this period.")
     except ProviderError as exc:

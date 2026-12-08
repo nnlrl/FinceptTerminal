@@ -1,4 +1,5 @@
 #include "services/economics/FinceptMacroService.h"
+#include "services/economics/PublicMacro.h"
 
 #include "core/config/AppConfig.h"
 #include "core/logging/Logger.h"
@@ -161,7 +162,7 @@ void FinceptMacroService::fetch(const QString& request_id, const QString& endpoi
             return;
         }
         const QString request_key = url.toString(QUrl::RemoveScheme | QUrl::RemoveAuthority | QUrl::FullyEncoded);
-        placeholder::answer(dataset, request_key, this, [this, request_id, endpoint](const QJsonDocument& doc) {
+        macro::fetch_public_macro(dataset, request_key, this, [this, request_id, endpoint](const QJsonDocument& doc) {
             const QJsonObject root = doc.object();
             FinceptMacroResult res;
             res.request_id = request_id;

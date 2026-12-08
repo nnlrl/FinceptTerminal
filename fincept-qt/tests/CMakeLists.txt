@@ -1333,4 +1333,7 @@ if(FINCEPT_YIELD_TEST_PYTHON)
     add_test(NAME test_public_yield_curves
         COMMAND "${FINCEPT_YIELD_TEST_PYTHON}" -B -m unittest discover
                 -s "${CMAKE_CURRENT_SOURCE_DIR}" -p test_public_yield_curves.py)
+    add_test(NAME test_public_macro
+        COMMAND "${FINCEPT_YIELD_TEST_PYTHON}" -B -m unittest discover
+                -s "${CMAKE_CURRENT_SOURCE_DIR}" -p test_public_macro.py)
 endif()
