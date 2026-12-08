@@ -164,9 +164,8 @@ class CryptoOverviewWidget : public DataApiTile {
 };
 
 /// Earnings calendar (type id "earnings_calendar"): the next two weeks of
-/// earnings reports (/data/calendar/earnings, largest companies first), in the
-/// user's locale, filterable to the user's region or to the symbols held in a
-/// portfolio or a saved watchlist. Config: {"scope": "all"|"region"|"mine"}.
+/// earnings reports, filterable by market in the no-auth build and by symbols held
+/// in a portfolio or saved watchlist.
 class EarningsCalendarWidget : public DataApiTile {
     Q_OBJECT
   public:
@@ -182,10 +181,11 @@ class EarningsCalendarWidget : public DataApiTile {
     void load(bool refresh);
     void render();
     QComboBox* scope_combo_ = nullptr;
+    QComboBox* market_combo_ = nullptr;
+    QString market_ = QStringLiteral("us");
     ui::DataTable* table_ = nullptr;
     QVector<services::fincept_data::CalendarEvent> events_;
     QSet<QString> mine_;
-    bool showing_sample_ = false;
     QString scope_ = QStringLiteral("region");
 };
 

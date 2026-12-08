@@ -112,7 +112,7 @@ ColumnFit column_fit(fd::CalendarKind kind, int column) {
         return column == 3 || column == 4 ? ColumnFit::Fill : column >= 5 ? ColumnFit::Number : ColumnFit::Content;
     case fd::CalendarKind::Ipos: // DATE SYMBOL COMPANY EXCHANGE | PRICE RANGE OFFER PRICE SHARES | STATUS FILED AMENDED
         return column == 2 ? ColumnFit::Fill : (column >= 4 && column <= 6) ? ColumnFit::Number : ColumnFit::Content;
-    case fd::CalendarKind::Splits: // PAYABLE SYMBOL COMPANY | RATIO | OPTIONABLE
+    case fd::CalendarKind::Splits: // DATE SYMBOL COMPANY | RATIO | OPTIONABLE
         return column == 2 ? ColumnFit::Fill : column == 3 ? ColumnFit::Number : ColumnFit::Content;
     case fd::CalendarKind::Economic: // TIME REGION EVENT PERIOD | ACTUAL CONSENSUS PRIOR REVISED FROM
         return column == 2 ? ColumnFit::Fill : column >= 4 && column < 8 ? ColumnFit::Number : ColumnFit::Content;
@@ -362,7 +362,7 @@ void CalendarPanel::build_ui() {
     to_edit_ = date_edit(today.addDays(kDefaultDays));
 
     if constexpr (no_auth::kNoAuth) {
-        if (kind_ == fd::CalendarKind::Economic) {
+        if (kind_ == fd::CalendarKind::Economic || kind_ == fd::CalendarKind::Earnings) {
             market_caption_ = caption();
             market_combo_ = new QComboBox(ctrl);
             market_combo_->addItem(QString(), QStringLiteral("us"));
@@ -550,7 +550,8 @@ QStringList CalendarPanel::headers() const {
         return {tr("DATE"), tr("SYMBOL"), tr("COMPANY"), tr("EXCHANGE"), tr("PRICE RANGE"), tr("OFFER PRICE"),
                 tr("SHARES"), tr("STATUS"), tr("FILED"), tr("AMENDED")};
     case fd::CalendarKind::Splits:
-        return {tr("PAYABLE"), tr("SYMBOL"), tr("COMPANY"), tr("RATIO"), tr("OPTIONABLE")};
+        return {no_auth::kNoAuth ? tr("EFFECTIVE") : tr("PAYABLE"), tr("SYMBOL"), tr("COMPANY"), tr("RATIO"),
+                tr("OPTIONABLE")};
     case fd::CalendarKind::Economic:
         if constexpr (no_auth::kNoAuth) {
             return {tr("DATE / TIME"), tr("REGION"), tr("EVENT"), tr("PERIOD"), tr("ACTUAL"),
@@ -1077,7 +1078,14 @@ void CalendarPanel::populate() {
         const auto& e = data_.events[r];
         switch (kind_) {
         case fd::CalendarKind::Earnings: {
-            table_->setItem(r, 0, when_item(e.when, false));
+            const auto day = QDate::fromString(e.release_date, Qt::ISODate);
+            if (day.isValid()) {
+                auto* date = when_item(day.startOfDay(QTimeZone::UTC), false);
+                date->setToolTip(tr("Release date as published by the data source"));
+                table_->setItem(r, 0, date);
+            } else {
+                table_->setItem(r, 0, when_item(e.when, false));
+            }
             auto* timing = text_item(timing_text(e));
             timing->setToolTip(e.timing);
             table_->setItem(r, 1, timing);
@@ -1134,7 +1142,7 @@ void CalendarPanel::populate() {
                                               fd::has(key) ? QColor(key >= 1.0 ? ui::colors::POSITIVE()
                                                                                : ui::colors::WARNING())
                                                            : QColor()));
-            table_->setItem(r, 4, text_item(e.optionable ? tr("Yes") : tr("No")));
+            table_->setItem(r, 4, text_item(e.optionable ? (*e.optionable ? tr("Yes") : tr("No")) : equity_fmt::dash()));
             break;
         }
         case fd::CalendarKind::Economic: {

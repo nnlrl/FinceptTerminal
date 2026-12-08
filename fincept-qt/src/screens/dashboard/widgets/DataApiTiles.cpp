@@ -809,8 +809,26 @@ EarningsCalendarWidget::EarningsCalendarWidget(const QJsonObject& cfg, QWidget* 
     auto* bar = new QWidget(this);
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(6, 3, 6, 3);
+    if constexpr (no_auth::kNoAuth) {
+        market_combo_ = new QComboBox(bar);
+        market_combo_->setAccessibleName(tr("Market"));
+        market_combo_->addItem(tr("US"), QStringLiteral("us"));
+        market_combo_->addItem(tr("China A-shares"), QStringLiteral("cn"));
+        hl->addWidget(market_combo_);
+        connect(market_combo_, &QComboBox::currentIndexChanged, this, [this]() {
+            market_ = market_combo_->currentData().toString();
+            events_.clear();
+            has_data_ = false;
+            table_->clearSpans();
+            table_->setRowCount(0);
+            footer_->clear();
+            load(false);
+            emit config_changed(config());
+        });
+    }
     scope_combo_ = new QComboBox(bar);
-    scope_combo_->addItem(tr("My region"), QStringLiteral("region"));
+    if constexpr (!no_auth::kNoAuth)
+        scope_combo_->addItem(tr("My region"), QStringLiteral("region"));
     scope_combo_->addItem(tr("All listings"), QStringLiteral("all"));
     scope_combo_->addItem(tr("My portfolios & watchlists"), QStringLiteral("mine"));
     hl->addWidget(scope_combo_, 1);
@@ -851,17 +869,34 @@ EarningsCalendarWidget::EarningsCalendarWidget(const QJsonObject& cfg, QWidget* 
 }
 
 QJsonObject EarningsCalendarWidget::config() const {
-    return QJsonObject{{"scope", scope_}};
+    QJsonObject cfg{{"scope", scope_}};
+    if constexpr (no_auth::kNoAuth)
+        cfg.insert("market", market_);
+    return cfg;
 }
 
 void EarningsCalendarWidget::apply_config(const QJsonObject& cfg) {
-    // The fixed earnings sample is US-listed. A fresh no-auth tile starts
-    // with all listings, while an explicitly saved scope still applies.
-    scope_ = cfg.value("scope").toString(no_auth::kNoAuth ? QStringLiteral("all") : QStringLiteral("region"));
+    if (market_combo_) {
+        const int market_index = market_combo_->findData(cfg.value("market").toString());
+        market_combo_->blockSignals(true);
+        market_combo_->setCurrentIndex(std::max(market_index, 0));
+        market_combo_->blockSignals(false);
+        const auto market = market_combo_->currentData().toString();
+        if (market != market_) {
+            market_ = market;
+            events_.clear();
+            has_data_ = false;
+            footer_->clear();
+            if (isVisible())
+                load(false);
+        }
+    }
+    scope_ = cfg.value("scope").toString();
     const int idx = scope_combo_->findData(scope_);
     scope_combo_->blockSignals(true);
     scope_combo_->setCurrentIndex(idx >= 0 ? idx : 0);
     scope_combo_->blockSignals(false);
+    scope_ = scope_combo_->currentData().toString();
     render();
 }
 
@@ -909,18 +944,18 @@ void EarningsCalendarWidget::load(bool refresh) {
     // draws the remembered page (DataApiTile::fetch_data). The server's page size
     // is at most 100 (the service clamps it).
     const QDate today = QDate::currentDate();
-    const fd::QueryParams q{{QStringLiteral("start_date"), today.toString(Qt::ISODate)},
+    fd::QueryParams q{{QStringLiteral("start_date"), today.toString(Qt::ISODate)},
                             {QStringLiteral("end_date"), today.addDays(14).toString(Qt::ISODate)},
                             {QStringLiteral("page"), QStringLiteral("1")},
                             {QStringLiteral("page_size"), QStringLiteral("100")},
                             {QStringLiteral("sort"), QStringLiteral("market_cap")}};
+    if constexpr (no_auth::kNoAuth)
+        q.append({QStringLiteral("market"), market_});
     fetch_data(fd::calendar_dataset_id(fd::CalendarKind::Earnings), fd::calendar_path(fd::CalendarKind::Earnings), q,
                refresh, [this](const fd::DataResult& r) {
-                   if constexpr (no_auth::kNoAuth)
-                       showing_sample_ = placeholder::is_placeholder(r.meta.source);
                    events_ = fd::parse_calendar(fd::CalendarKind::Earnings, r.data).events;
                    render();
-                   set_footer(showing_sample_ ? tr("US sample · next 14 days") : tr("Next 14 days"), r);
+                   set_footer(tr("Next 14 days"), r);
                });
 }
 
@@ -928,14 +963,19 @@ void EarningsCalendarWidget::render() {
     const auto& p = core::market::MarketProfileStore::instance().current();
     QVector<const fd::CalendarEvent*> rows;
     const QDate today = QDate::currentDate();
+    const auto report_day = [](const fd::CalendarEvent& event) {
+        return event.release_date.isEmpty() ? event.when.toLocalTime().date()
+                                             : QDate::fromString(event.release_date, Qt::ISODate);
+    };
     for (const auto& e : events_) {
         const QString sym = e.symbol.trimmed().toUpper();
         // A remembered page (loaded days ago) keeps reports that are past now.
-        if (e.when.isValid() && e.when.toLocalTime().date() < today)
+        const auto day = report_day(e);
+        if (day.isValid() && day < today)
             continue;
         if (scope_ == QLatin1String("mine") && !mine_.contains(sym))
             continue;
-        if (scope_ == QLatin1String("region") && !showing_sample_ && !p.countries.isEmpty()) {
+        if (scope_ == QLatin1String("region") && !p.countries.isEmpty()) {
             // The region's own listings: its countries, without the US macro
             // calendar countries other regions list for context.
             const auto* v = core::market::venue_for_symbol(sym, e.exchange);
@@ -945,16 +985,19 @@ void EarningsCalendarWidget::render() {
         }
         rows.append(&e);
     }
-    std::stable_sort(rows.begin(), rows.end(), [](auto* a, auto* b) { return a->when < b->when; });
+    std::stable_sort(rows.begin(), rows.end(), [&report_day](auto* a, auto* b) {
+        const auto day_a = report_day(*a);
+        const auto day_b = report_day(*b);
+        return day_a != day_b ? day_a < day_b : a->when < b->when;
+    });
     table_->clearSpans();
     if (rows.isEmpty() && has_data_) {
         // Said in the table: the footer note was overwritten by load()'s freshness
         // line right after, leaving a blank table with no explanation.
         table_->setRowCount(1);
-        auto* it = new QTableWidgetItem(showing_sample_ ? tr("No sample reports match this scope")
-                                        : scope_ == QLatin1String("mine")
-                                            ? tr("None of your symbols reports in the next 14 days")
-                                            : tr("No reports in this scope in the next 14 days"));
+        auto* it = new QTableWidgetItem(scope_ == QLatin1String("mine")
+                                           ? tr("None of your symbols reports in the next 14 days")
+                                           : tr("No reports in this scope in the next 14 days"));
         it->setForeground(QColor(ui::colors::TEXT_SECONDARY()));
         it->setTextAlignment(Qt::AlignCenter);
         table_->setItem(0, 0, it);
@@ -967,9 +1010,10 @@ void EarningsCalendarWidget::render() {
         const QString timing = e.timing == QLatin1String("BMO")   ? tr("Before open")
                                : e.timing == QLatin1String("AMC") ? tr("After close")
                                                                   : e.timing;
-        const QStringList cells{e.when.isValid() ? da_fmt::calendar_date(e.when.date(), da_fmt::DateStyle::Short)
-                                                 : da_fmt::placeholder(),
-                                timing,
+        const auto day = e.release_date.isEmpty() ? e.when.date() : report_day(e);
+        const QStringList cells{day.isValid() ? da_fmt::calendar_date(day, da_fmt::DateStyle::Short)
+                                              : da_fmt::placeholder(),
+                                timing == QLatin1String("TNS") || timing.isEmpty() ? da_fmt::placeholder() : timing,
                                 e.symbol,
                                 e.company,
                                 std::isfinite(e.eps_estimate) ? da_fmt::number(e.eps_estimate, 2) : da_fmt::placeholder(),
