@@ -365,7 +365,15 @@ struct CalendarEvent {
     double old_shares = kNaN;
     double new_shares = kNaN;
     // economic
-    QString region; ///< country code
+    QString region; ///< country code or name
+    QString release_date;
+    QString time_note;
+    QString actual_text;
+    QString forecast_text;
+    QString prior_text;
+    QString revised_from_text;
+    QString sentiment;
+    int importance = -1;
     QString period; ///< "Oct", "Q3", ...
     double actual = kNaN;
     double consensus = kNaN;

@@ -12,19 +12,19 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 | `volatility.vix_futures` | US Cboe settlement CSV (default), Cboe CDN | No | Trading day settlement. Looks back up to seven calendar days for the latest published VX curve | Quota unpublished, Cboe usage terms | Settlement CSV connected, legacy Cboe CDN futures endpoint blocked |
 | `crypto.global` | Global CoinGecko public (default), CoinGecko Demo | Demo | Provider cache | Public variable IP limit, Demo 100/min and 10,000/month, attribution required for Demo | Optional Demo key with the default source. Required when Demo is selected. |
 | `crypto.trending` | Global CoinGecko public (default), CoinGecko Demo | Demo | Provider cache | Same CoinGecko quotas and attribution | Optional Demo key with the default source. Required when Demo is selected. |
-| `calendar.economic` | US/global Forex Factory (default), Nasdaq economic events. China macro via AKShare (China) | No | Forex Factory current week, other feeds on publisher schedule | Quotas unpublished. Website feeds subject to publisher terms | Forex Factory tested, Nasdaq and AKShare candidates |
-| `macro.upcoming-events` | US/global Forex Factory (default), Nasdaq economic events. China macro via AKShare (China) | No | Current week or publisher schedule | Same economic calendar sources and terms | Same as economic calendar |
+| `calendar.economic` | US/global Forex Factory (default), Nasdaq economic events. WallstreetCN China macro calendar (AKShare's upstream) | No | Forex Factory publishes only the current US Eastern week. Nasdaq supplies one day per request. WallstreetCN uses Asia/Shanghai calendar dates | Quotas unpublished. Website feeds subject to publisher terms | Connected. Forex Factory does not provide actuals. Nasdaq does not publish importance |
+| `macro.upcoming-events` | US/global Forex Factory (default), Nasdaq economic events. WallstreetCN China macro calendar | No | Current week or publisher schedule | Same economic calendar sources and terms | Connected. Sentiment compares comparable actual and forecast or consensus readings |
 | `calendar.earnings` | US Nasdaq (default), Finnhub. China disclosures via AKShare (China) | Finnhub | Daily / on issuer announcement | Nasdaq and China quotas unpublished. Finnhub plan limits apply, free access needs verification | Nasdaq tested, Finnhub needs a key, AKShare candidate |
 | `calendar.ipos` | US Nasdaq IPO calendar | No | On announcement or status change | Quota unpublished, Nasdaq website terms | Public website endpoint tested |
 | `calendar.splits` | US Nasdaq splits calendar | No | On issuer announcement | Quota unpublished, Nasdaq website terms | Public website endpoint tested |
 | `analyst.overview` | US Yahoo Finance via yfinance | No | On analyst publication | Variable limits, unofficial and for personal use | Yahoo connected |
 | `options.chain` | US Yahoo Finance via yfinance (default), Cboe delayed quote CDN | No | Delayed quotes | Variable Yahoo limits, personal use. Cboe market-data terms apply | Yahoo connected, Cboe CDN blocked |
 | `ownership.overview` | US Yahoo Finance via yfinance (default), SEC EDGAR filings | No, SEC contact User-Agent | When filings or Yahoo summaries update | Yahoo personal use. SEC Fair Access, max 10 requests/s | Yahoo connected, EDGAR requires holdings adapter |
-| `macro.ceic.indicators` | US/global World Bank (default), IMF DataMapper. China macro via AKShare (China) | No | Series-specific, often annual for World Bank | Provider terms and source credit apply, quotas unpublished | World Bank public, IMF returned 403, AKShare candidate |
-| `macro.ceic.series` | US/global World Bank (default), IMF DataMapper. China macro via AKShare (China) | No | Series-specific | Same as economic indicators | Same as economic indicators |
-| `macro.ceic.series.countries` | Global World Bank (default), IMF DataMapper | No | Catalogue updates | Same as economic indicators | World Bank public, IMF returned 403 |
-| `macro.ceic.series.indicators` | US/global World Bank (default), IMF DataMapper. China macro via AKShare (China) | No | Catalogue updates | Same as economic indicators | Same as economic indicators |
-| `macro.wgb.central-bank-rates` | Global BIS WS_CBPOL | No | Daily series, rates change on effective dates | Quota unpublished, BIS source and usage terms apply | Public |
+| `macro.ceic.indicators` | US World Bank WDI (default), IMF DataMapper. China Eastmoney via AKShare | No | Series-specific, often annual for World Bank | Provider terms and source credit apply, quotas unpublished | World Bank and AKShare public, IMF returned 403 |
+| `macro.ceic.series` | US World Bank WDI (default), IMF DataMapper. China Eastmoney via AKShare | No | Series-specific | Same as economic indicators | Same as economic indicators |
+| `macro.ceic.series.countries` | Public macro country catalogue (US and China), IMF DataMapper | No | Catalogue updates | Same as economic indicators | World Bank public, IMF returned 403 |
+| `macro.ceic.series.indicators` | US World Bank WDI (default), IMF DataMapper. China Eastmoney via AKShare | No | Catalogue updates | Same as economic indicators | Same as economic indicators |
+| `macro.wgb.central-bank-rates` | US, China and euro area via BIS WS_CBPOL | No | Daily series, rates change on effective dates | Quota unpublished, BIS source and usage terms apply | Public |
 | `macro.wgb.country-detail` | US BIS and Treasury, China BIS and ChinaBond, euro area BIS and ECB | No | Policy-rate effective dates and business-day yields | Terms of the underlying series apply | Public series |
 | `macro.wgb.inverted-yields` | US FRED 2Y/10Y, euro area ECB YC 2Y/10Y | FRED | Business days | FRED and ECB series terms apply | FRED needs a key, ECB public |
 | `macro.wgb.bond-spreads` | National / commercial yield-spread feeds | Paid feeds | Market-specific | Vendor entitlement | Hidden under NNL-161 |
@@ -49,7 +49,7 @@ Run this command from the repository root with the terminal's Python environment
 Provider references
 
 - Rates and macro. [Treasury rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates), [FRED API terms](https://fred.stlouisfed.org/docs/api/terms_of_use.html), [ECB API](https://data.ecb.europa.eu/help/api/overview), [World Bank data terms](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets), [BIS policy rates](https://data.bis.org/topics/CBPOL).
-- Calendars and markets. [Forex Factory calendar](https://www.forexfactory.com/calendar), [Nasdaq terms](https://www.nasdaq.com/legal), [Finnhub API](https://finnhub.io/docs/api), [Cboe settlement data](https://www.cboe.com/us/futures/market_statistics/settlement/), [yfinance usage](https://github.com/ranaroussi/yfinance), [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [AKShare documentation](https://akshare.akfamily.xyz/).
+- Calendars and markets. [Forex Factory calendar](https://www.forexfactory.com/calendar), [Nasdaq terms](https://www.nasdaq.com/legal), [Finnhub API](https://finnhub.io/docs/api), [Cboe settlement data](https://www.cboe.com/us/futures/market_statistics/settlement/), [yfinance usage](https://github.com/ranaroussi/yfinance), [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [AKShare documentation](https://akshare.akfamily.xyz/), [WallstreetCN calendar](https://wallstreetcn.com/calendar).
 - Crypto. The default source sends unauthenticated requests until a **CoinGecko Demo** key is saved in **Settings › Credentials** (`COINGECKO_DEMO_API_KEY`). Once saved, both overview requests include the Demo key. Selecting **CoinGecko Demo API** explicitly requires that key. The existing **CoinGecko Pro** credential (`COINGECKO_API_KEY`) serves other connectors. [Demo authentication](https://docs.coingecko.com/demo/reference/authentication), [CoinGecko API plans](https://www.coingecko.com/en/api/pricing), [CoinGecko licensing](https://support.coingecko.com/articles/1043089972-what-are-the-differences-between-commercial-and-custom-licenses).
 
 ## Tick data research (NNL-169)
@@ -68,3 +68,22 @@ Report based on 2026-12-03 documentation review. These are candidates for future
 | Crypto | Binance / OKX public WebSocket | Public trades and order-book updates. Endpoint and access rules vary by jurisdiction. |
 
 The research did not identify a free consolidated US SIP, US L3 market-by-order, OPRA tick history, A-share order-by-order or multi-year historical tick source. [NNL-169](https://linear.app/nnlrl0108/issue/NNL-169) records the provider comparison and research date.
+
+### Public macro indicators and rates
+
+The Macro panel reports World Bank WDI annual observations for the United States and Eastmoney observations via the packaged AKShare release for China. The selected source supplies the cadence, units and observation dates. The country catalogue lists the number of mapped series. The indicator catalogue counts finite observations and reports their coverage.
+
+| Indicator slug | World Bank WDI series (annual) | AKShare function (China) |
+| --- | --- | --- |
+| `gdp` | `NY.GDP.MKTP.CD` (current USD) | |
+| `real-gdp-growth` | `NY.GDP.MKTP.KD.ZG` (annual growth) | `macro_china_gdp` (year-to-date YoY, by quarter) |
+| `cpi-inflation` | `FP.CPI.TOTL.ZG` (annual inflation) | `macro_china_cpi` (monthly observation, YoY) |
+| `unemployment-rate` | `SL.UEM.TOTL.ZS` (ILO modelled estimate) | |
+| `population` | `SP.POP.TOTL` (people) | |
+| `manufacturing-pmi` | | `macro_china_pmi` (monthly index) |
+
+BIS provides daily observations for the policy rate. The last move compares the latest value to the preceding distinct rate in the three-year lookback. The date the rate began and the move are blank when the lookback contains no change. Country bond summaries show policy-rate and 10-year-yield dates separately.
+
+The inversion view subtracts the same-date 10-year yield from the 2-year yield and expresses the result in basis points. A positive value indicates inversion. The US uses the selected FRED source and the euro area uses ECB AAA euro-area government spot rates. An unavailable market displays its source error while the other market can still display its observations.
+
+Sources and terms: [World Bank API](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation), [World Bank data terms](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets), [AKShare](https://akshare.akfamily.xyz/), [BIS policy rates](https://data.bis.org/topics/CBPOL), [FRED DGS2](https://fred.stlouisfed.org/series/DGS2), [FRED DGS10](https://fred.stlouisfed.org/series/DGS10), [ECB yield curves](https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_area_yield_curves/html/index.en.html).

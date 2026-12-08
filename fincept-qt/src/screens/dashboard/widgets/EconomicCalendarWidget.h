@@ -42,6 +42,8 @@ class EconomicCalendarWidget : public BaseWidget {
     /// (header and rows alike), so the EVENT column keeps room for the names.
     void apply_column_visibility();
     void show_status(const QString& text);
+    QString hub_topic() const;
+    void change_market(const QString& market);
     void hub_subscribe();
     void hub_unsubscribe();
     void populate(const QJsonArray& events);
@@ -62,6 +64,8 @@ class EconomicCalendarWidget : public BaseWidget {
     bool hub_active_ = false;
 
     void fill_filters();
+    QComboBox* market_combo_ = nullptr;
+    QString market_ = QStringLiteral("us");
     QComboBox* country_combo_ = nullptr;
     QComboBox* importance_combo_ = nullptr;
     QString country_filter_ = QStringLiteral("@region"); ///< "" all, "@region" profile countries, else ISO2

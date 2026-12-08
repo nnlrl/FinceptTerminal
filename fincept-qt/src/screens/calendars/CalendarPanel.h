@@ -117,6 +117,8 @@ class CalendarPanel : public QWidget {
     QDateEdit* from_edit_ = nullptr;
     QDateEdit* to_edit_ = nullptr;
     QLineEdit* symbol_edit_ = nullptr; ///< null where the route has no symbol filter
+    QLabel* market_caption_ = nullptr;
+    QComboBox* market_combo_ = nullptr;
     QComboBox* sort_combo_ = nullptr;  ///< earnings only
     QPushButton* apply_btn_ = nullptr;
     QLabel* fresh_label_ = nullptr;
@@ -137,6 +139,7 @@ class CalendarPanel : public QWidget {
     QDate q_end_;
     QString q_symbol_;
     QString q_sort_;
+    QString q_market_;
 
     int want_page_ = 0;          ///< page the next run asks for (PREV / NEXT / APPLY); 0 = the page on screen
     bool want_refresh_ = false;  ///< the next run is a REFRESH

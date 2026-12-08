@@ -3,7 +3,6 @@
 #include "core/market/MarketProfile.h"
 #include "datahub/DataHub.h"
 #include "no_auth/Config.h"
-#include "no_auth/placeholder/PlaceholderBadge.h"
 #include "screens/dashboard/widgets/RegionPin.h"
 #include "screens/dashboard/widgets/TileBilling.h"
 #include "ui/formatting/DateFormat.h"
@@ -14,6 +13,7 @@
 #include <QHBoxLayout>
 #include <QJsonObject>
 #include <QResizeEvent>
+#include <QSignalBlocker>
 #include <QTimeZone>
 #include <QTimer>
 
@@ -77,14 +77,25 @@ EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* 
     auto* vl = content_layout();
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(0);
-    if constexpr (no_auth::kNoAuth)
-        vl->addWidget(new placeholder::PlaceholderBadge(this));
 
     // Filters: country (the user's region first) and minimum importance.
     auto* filters = new QWidget(this);
     auto* fl = new QHBoxLayout(filters);
     fl->setContentsMargins(6, 3, 6, 3);
     fl->setSpacing(4);
+    if constexpr (no_auth::kNoAuth) {
+        market_ = cfg.value("market").toString() == QLatin1String("cn") ? QStringLiteral("cn") : QStringLiteral("us");
+        market_combo_ = new QComboBox(filters);
+        market_combo_->setAccessibleName(tr("Economic calendar market"));
+        market_combo_->addItem(tr("US / Global"), QStringLiteral("us"));
+        market_combo_->addItem(tr("China A-shares"), QStringLiteral("cn"));
+        market_combo_->setCurrentIndex(market_combo_->findData(market_));
+        fl->addWidget(market_combo_, 1);
+        connect(market_combo_, &QComboBox::currentIndexChanged, this, [this]() {
+            change_market(market_combo_->currentData().toString());
+            emit config_changed(config());
+        });
+    }
     country_combo_ = new QComboBox(filters);
     country_combo_->setAccessibleName(tr("Country filter"));
     fl->addWidget(country_combo_, 1);
@@ -112,7 +123,10 @@ EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* 
                     populate(last_events_);
             });
     region_pin_ = region_pin_from(cfg);
-    country_filter_ = cfg.value("country").toString(QStringLiteral("@region"));
+    country_filter_ = cfg.value("country").toString(no_auth::kNoAuth ? QStringLiteral("US")
+                                                                      : QStringLiteral("@region"));
+    if (no_auth::kNoAuth && country_filter_ == QLatin1String("@region"))
+        country_filter_ = QStringLiteral("US");
     min_importance_ = std::clamp(cfg.value("importance").toInt(0), 0, 3);
 
     // Column headers
@@ -159,6 +173,7 @@ EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* 
     list_layout_->setSpacing(0);
 
     status_label_ = new QLabel(tr("Loading..."));
+    status_label_->setTextFormat(Qt::PlainText);
     status_label_->setAlignment(Qt::AlignCenter);
     status_label_->setWordWrap(true); // error explanations are a sentence long
     list_layout_->addWidget(status_label_);
@@ -190,7 +205,7 @@ EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* 
         set_loading(true);
         if (!hub_active_)
             hub_subscribe();
-        datahub::DataHub::instance().request(QString::fromLatin1(kEconCalTopic), /*force=*/true);
+        datahub::DataHub::instance().request(hub_topic(), /*force=*/true);
         if constexpr (no_auth::kNoAuth)
             return;
         auto* window = findChild<QTimer*>(QStringLiteral("econCalOneShot"), Qt::FindDirectChildrenOnly);
@@ -223,14 +238,26 @@ EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* 
 
 QJsonObject EconomicCalendarWidget::config() const {
     QJsonObject o{{"country", country_filter_}, {"importance", min_importance_}};
+    if constexpr (no_auth::kNoAuth)
+        o.insert(QStringLiteral("market"), market_);
     store_region_pin(o, region_pin_);
     return o;
 }
 
 void EconomicCalendarWidget::apply_config(const QJsonObject& cfg) {
     region_pin_ = region_pin_from(cfg);
-    country_filter_ = cfg.value("country").toString(QStringLiteral("@region"));
+    country_filter_ = cfg.value("country").toString(no_auth::kNoAuth ? QStringLiteral("US")
+                                                                      : QStringLiteral("@region"));
+    if (no_auth::kNoAuth && country_filter_ == QLatin1String("@region"))
+        country_filter_ = QStringLiteral("US");
     min_importance_ = std::clamp(cfg.value("importance").toInt(0), 0, 3);
+    if constexpr (no_auth::kNoAuth) {
+        const auto market = cfg.value("market").toString() == QLatin1String("cn") ? QStringLiteral("cn")
+                                                                               : QStringLiteral("us");
+        const QSignalBlocker blocker(market_combo_);
+        market_combo_->setCurrentIndex(market_combo_->findData(market));
+        change_market(market);
+    }
     fill_filters();
     if (!last_events_.isEmpty())
         populate(last_events_);
@@ -238,6 +265,7 @@ void EconomicCalendarWidget::apply_config(const QJsonObject& cfg) {
 
 void EconomicCalendarWidget::fill_filters() {
     filling_filters_ = true;
+    country_combo_->setVisible(!no_auth::kNoAuth || market_ != QLatin1String("cn"));
     const auto& p = tile_profile(region_pin_);
     country_combo_->clear();
     country_combo_->addItem(tr("All countries"), QString());
@@ -391,19 +419,45 @@ void EconomicCalendarWidget::hideEvent(QHideEvent* e) {
         hub_unsubscribe();
 }
 
+QString EconomicCalendarWidget::hub_topic() const {
+    if constexpr (no_auth::kNoAuth) {
+        if (market_ == QLatin1String("cn"))
+            return QStringLiteral("econ:fincept:upcoming_events:cn");
+    }
+    return QString::fromLatin1(kEconCalTopic);
+}
+
+void EconomicCalendarWidget::change_market(const QString& market) {
+    if (market == market_)
+        return;
+    if (hub_active_)
+        hub_unsubscribe();
+    market_ = market;
+    last_events_ = {};
+    setToolTip({});
+    clear_list();
+    fill_filters();
+    if (isVisible()) {
+        set_loading(true);
+        hub_subscribe();
+    }
+}
+
 void EconomicCalendarWidget::hub_subscribe() {
     auto& hub = datahub::DataHub::instance();
     const auto present_feed = [this](const QVariant& value, bool cached) {
         const QJsonObject feed = no_auth::kNoAuth ? value.toJsonObject() : QJsonObject{};
         const QJsonArray events = no_auth::kNoAuth ? feed.value(QStringLiteral("events")).toArray()
                                                    : value.toJsonArray();
-        if (cached && events.isEmpty())
+        if (cached && (no_auth::kNoAuth ? feed.isEmpty() : events.isEmpty()))
             return;
         set_loading(false);
         if constexpr (no_auth::kNoAuth) {
             const auto meta = feed.value(QStringLiteral("meta")).toObject();
-            const QString source = meta.value(QStringLiteral("source")).toString();
-            findChild<placeholder::PlaceholderBadge*>()->set_source(events.isEmpty() ? QString() : source);
+            const auto source = meta.value(QStringLiteral("source_name")).toString();
+            const auto start = feed.value(QStringLiteral("start_date")).toString();
+            const auto end = feed.value(QStringLiteral("end_date")).toString();
+            setToolTip(tr("%1 · %2 to %3").arg(source, start, end));
             if (events.isEmpty())
                 last_events_ = QJsonArray{};
         }
@@ -413,15 +467,21 @@ void EconomicCalendarWidget::hub_subscribe() {
         }
         populate(events);
     };
-    hub.subscribe(this, QString::fromLatin1(kEconCalTopic),
-                  [present_feed](const QVariant& value) { present_feed(value, false); });
+    const auto topic = hub_topic();
+    hub.subscribe(this, topic, [this, topic, present_feed](const QVariant& value) {
+        if (hub_active_ && hub_topic() == topic &&
+            (!no_auth::kNoAuth || datahub::DataHub::instance().last_error(topic).isEmpty()))
+            present_feed(value, false);
+    });
     // Per-topic error subscription — fires only when *our* topic errors,
     // unlike the global topic_error signal which fans every error to every
     // listener. Keeps the widget out of the global error broadcast path.
-    hub.subscribe_errors(this, QString::fromLatin1(kEconCalTopic), [this](const QString& error) {
+    hub.subscribe_errors(this, topic, [this, topic](const QString& error) {
+        if (!hub_active_ || hub_topic() != topic)
+            return;
         set_loading(false);
         if constexpr (no_auth::kNoAuth) {
-            findChild<placeholder::PlaceholderBadge*>()->set_source(QString());
+            setToolTip({});
             last_events_ = QJsonArray{};
         }
         // The producer's text says why and what fixes it (sign in, out of
@@ -436,13 +496,15 @@ void EconomicCalendarWidget::hub_subscribe() {
     hub_active_ = true;
     // Cold-cache fallback: if the producer warmed the topic earlier, paint
     // it now even if it's slightly stale — beats a blank panel.
-    present_feed(hub.peek_raw(QString::fromLatin1(kEconCalTopic)), true);
+    if (!no_auth::kNoAuth || hub.last_error(topic).isEmpty())
+        present_feed(hub.peek_raw(topic), true);
 }
 
 void EconomicCalendarWidget::hub_unsubscribe() {
     auto& hub = datahub::DataHub::instance();
-    hub.unsubscribe(this, QString::fromLatin1(kEconCalTopic));
-    hub.unsubscribe_errors(this, QString::fromLatin1(kEconCalTopic));
+    const auto topic = hub_topic();
+    hub.unsubscribe(this, topic);
+    hub.unsubscribe_errors(this, topic);
     hub_active_ = false;
 }
 
@@ -457,17 +519,18 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
     bool alt = false;
     int count = 0;
     const QStringList region_countries = tile_profile(region_pin_).countries;
+    const QString country_filter = no_auth::kNoAuth && market_ == QLatin1String("cn") ? QString() : country_filter_;
 
     for (const auto& v : events) {
         if (count >= kEconMaxRows)
             break;
         auto e = v.toObject();
         const QString row_country = e["country"].toString().toUpper().trimmed();
-        if (country_filter_ == QLatin1String("@region")) {
+        if (country_filter == QLatin1String("@region")) {
             // "EU" rows count for the Eurozone; an empty region list = all.
             if (!region_countries.isEmpty() && !region_countries.contains(row_country))
                 continue;
-        } else if (!country_filter_.isEmpty() && row_country != country_filter_) {
+        } else if (!country_filter.isEmpty() && row_country != country_filter) {
             continue;
         }
         if (e["importance"].toInt(0) < min_importance_)
@@ -491,6 +554,11 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
         QString actual = e["actual"].toString().trimmed();
         QString forecast = e["forecast"].toString().trimmed();
         QString consensus = e["consensus"].toString().trimmed();
+        if constexpr (no_auth::kNoAuth) {
+            // Keep the expected reading visible when this width hides the consensus column.
+            if (forecast.isEmpty() && !consensus.isEmpty())
+                std::swap(forecast, consensus);
+        }
         QString previous = e["previous"].toString().trimmed();
         QString revised_from = e["revised_from"].toString().trimmed();
         QString sentiment = e["sentiment"].toString().trimmed();
@@ -548,9 +616,11 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
         if (!revised_from.isEmpty())
             tip_lines << QStringLiteral("Revised from: %1").arg(revised_from);
         if (release.isValid())
-            tip_lines << tr("Release: %1 %2 (source time read as UTC)")
+            tip_lines << tr("Release: %1 %2")
                              .arg(ui::formatting::date_time(release, ui::formatting::DateStyle::Medium),
                                   ui::formatting::zone_label(release));
+        if (!release.isValid() && !time_str.isEmpty())
+            tip_lines << time_str;
         const QString tooltip = tip_lines.join('\n');
 
         // Event name — Ignored size policy so it doesn't claim its sizeHint
@@ -647,6 +717,10 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
 void EconomicCalendarWidget::retranslateUi() {
     BaseWidget::retranslateUi();
     set_title(tr("ECONOMIC CALENDAR"));
+    if (market_combo_) {
+        market_combo_->setItemText(0, tr("US / Global"));
+        market_combo_->setItemText(1, tr("China A-shares"));
+    }
     if (!last_events_.isEmpty())
         populate(last_events_); // re-renders header + row labels in the new language
 }
