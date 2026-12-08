@@ -638,6 +638,22 @@ CalendarPage parse_calendar(CalendarKind kind, const QJsonObject& data) {
             e.consensus = num(o, "consensus");
             e.prior = num(o, "prior");
             e.revised_from = num(o, "revised_from");
+            e.release_date = str(o, "date");
+            e.time_note = str(o, "time");
+            e.actual_text = str(o, "actual");
+            e.forecast_text = str(o, "forecast");
+            if (e.forecast_text.isEmpty())
+                e.forecast_text = str(o, "consensus");
+            e.prior_text = str(o, "prior");
+            e.revised_from_text = str(o, "revised_from");
+            e.sentiment = str(o, "sentiment");
+            e.importance = o.value("importance").toInt(-1);
+            if (o.contains("actual_numeric")) {
+                e.actual = num(o, "actual_numeric");
+                e.consensus = num(o, "forecast_numeric");
+                e.prior = num(o, "prior_numeric");
+                e.revised_from = num(o, "revised_from_numeric");
+            }
             break;
         }
         page.events.append(e);

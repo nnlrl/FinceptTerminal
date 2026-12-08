@@ -511,7 +511,7 @@ void FinceptDataService::fetch_ownership(const QString& symbol, int transactions
 
 void FinceptDataService::fetch_calendar(CalendarKind kind, const QDate& start, const QDate& end,
                                         const QString& symbol, const QString& sort, int page, int page_size,
-                                        const QObject* context, Callback callback, bool refresh) {
+                                        const QObject* context, Callback callback, bool refresh, const QString& market) {
     QueryParams q{{QStringLiteral("start_date"), start.toString(Qt::ISODate)},
                   {QStringLiteral("end_date"), end.toString(Qt::ISODate)},
                   {QStringLiteral("page"), QString::number(std::clamp(page, 1, 500))},
@@ -520,6 +520,10 @@ void FinceptDataService::fetch_calendar(CalendarKind kind, const QDate& start, c
         q.append({QStringLiteral("symbol"), symbol.trimmed().toUpper()});
     if (kind == CalendarKind::Earnings && !sort.isEmpty())
         q.append({QStringLiteral("sort"), sort});
+    if constexpr (no_auth::kNoAuth) {
+        if (!market.isEmpty())
+            q.append({QStringLiteral("market"), market});
+    }
     fetch(calendar_dataset_id(kind), calendar_path(kind), q, context, std::move(callback), refresh);
 }
 

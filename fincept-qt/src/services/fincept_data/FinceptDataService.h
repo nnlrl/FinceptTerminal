@@ -97,7 +97,7 @@ class FinceptDataService : public QObject {
     /// route has no symbol filter; `sort` ("date" / "market_cap") only applies to earnings.
     void fetch_calendar(CalendarKind kind, const QDate& start, const QDate& end, const QString& symbol,
                         const QString& sort, int page, int page_size, const QObject* context, Callback callback,
-                        bool refresh = false);
+                        bool refresh = false, const QString& market = {});
 
     /// Drop every callback still waiting for `context` (call it from a destructor).
     void cancel(const QObject* context);
