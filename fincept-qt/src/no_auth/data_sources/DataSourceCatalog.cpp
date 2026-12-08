@@ -1,5 +1,6 @@
 #include "no_auth/data_sources/DataSources.h"
 #include "no_auth/data_sources/providers/CboeVixSettlement.h"
+#include "no_auth/data_sources/providers/YahooEquityResearch.h"
 
 #include "services/rates/PublicYieldCurves.h"
 
@@ -57,12 +58,12 @@ const QList<Dataset>& catalog() {
 
         // NNL-167 — Equity Research
         {"analyst.overview", "Equity Research", "Analyst overview", "us", "US", "yahoo",
-         {{"yahoo", "Yahoo Finance via yfinance", {}, {}, {}}}},
+         {{"yahoo", "Yahoo Finance via yfinance", {}, {}, fetch_yahoo_analyst}}},
         {"options.chain", "Equity Research", "Options chain", "us", "US", "yahoo",
-         {{"yahoo", "Yahoo Finance", {}, {}, {}},
-          {"cboe-cdn", "Cboe delayed quotes", {}, "The endpoint blocks public requests.", {}}}},
+         {{"yahoo", "Yahoo Finance via yfinance", {}, {}, fetch_yahoo_options},
+          {"cboe-cdn", "Cboe delayed quotes", {}, "The endpoint blocks public requests (Cloudflare).", {}}}},
         {"ownership.overview", "Equity Research", "Ownership overview", "us", "US", "yahoo",
-         {{"yahoo", "Yahoo Finance via yfinance", {}, {}, {}},
+         {{"yahoo", "Yahoo Finance via yfinance", {}, {}, fetch_yahoo_ownership},
           {"sec-edgar", "SEC EDGAR", {}, "Requires a contact User-Agent and a holdings adapter.", {}}}},
 
         // NNL-168 — Macro
