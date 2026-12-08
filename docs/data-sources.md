@@ -17,9 +17,9 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 | `calendar.earnings` | US Nasdaq (default), Finnhub. China disclosures via AKShare (China) | Finnhub | Daily / on issuer announcement | Nasdaq and China quotas unpublished. Finnhub plan limits apply, free access needs verification | Nasdaq tested, Finnhub needs a key, AKShare candidate |
 | `calendar.ipos` | US Nasdaq IPO calendar | No | On announcement or status change | Quota unpublished, Nasdaq website terms | Public website endpoint tested |
 | `calendar.splits` | US Nasdaq splits calendar | No | On issuer announcement | Quota unpublished, Nasdaq website terms | Public website endpoint tested |
-| `analyst.overview` | US Yahoo Finance via yfinance | No | On analyst publication | Variable limits, unofficial and for personal use | Public website data |
-| `options.chain` | US Yahoo Finance (default), Cboe delayed quote CDN | No | Delayed quotes | Variable Yahoo limits, personal use. Cboe market-data terms apply | Yahoo candidate, Cboe CDN blocked |
-| `ownership.overview` | US Yahoo Finance (default), SEC EDGAR filings | No, SEC contact User-Agent | When filings or Yahoo summaries update | Yahoo personal use. SEC Fair Access, max 10 requests/s | Yahoo candidate, EDGAR requires holdings adapter |
+| `analyst.overview` | US Yahoo Finance via yfinance | No | On analyst publication | Variable limits, unofficial and for personal use | Yahoo connected |
+| `options.chain` | US Yahoo Finance via yfinance (default), Cboe delayed quote CDN | No | Delayed quotes | Variable Yahoo limits, personal use. Cboe market-data terms apply | Yahoo connected, Cboe CDN blocked |
+| `ownership.overview` | US Yahoo Finance via yfinance (default), SEC EDGAR filings | No, SEC contact User-Agent | When filings or Yahoo summaries update | Yahoo personal use. SEC Fair Access, max 10 requests/s | Yahoo connected, EDGAR requires holdings adapter |
 | `macro.ceic.indicators` | US World Bank WDI (default), IMF DataMapper. China Eastmoney via AKShare | No | Series-specific, often annual for World Bank | Provider terms and source credit apply, quotas unpublished | World Bank and AKShare public, IMF returned 403 |
 | `macro.ceic.series` | US World Bank WDI (default), IMF DataMapper. China Eastmoney via AKShare | No | Series-specific | Same as economic indicators | Same as economic indicators |
 | `macro.ceic.series.countries` | Public macro country catalogue (US and China), IMF DataMapper | No | Catalogue updates | Same as economic indicators | World Bank public, IMF returned 403 |
@@ -37,6 +37,14 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 | `geopolitics.countries` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
 | `geopolitics.categories` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
 | `geopolitics.cities` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
+
+For Equity Research, the Yahoo adapter uses the terminal's shared `fincept_yahoo.py` session and rate limiter.
+The options view derives mid from a valid two-sided quote and computes DTE from the New York calendar date.
+The C++ Black–Scholes–Merton model uses a flat continuous 4% risk-free rate and the reported trailing
+annual dividend yield when available (zero otherwise). It solves IV from the mid when possible and uses
+Yahoo's IV for Greeks when the solve cannot produce one. The recorded analyst, options and ownership
+responses for AAPL are replayed with `PYTHONPATH=fincept-qt/scripts python -m unittest discover -s fincept-qt/tests -p test_equity_research_yahoo.py`.
+Run this command from the repository root with the terminal's Python environment.
 
 Provider references
 

@@ -341,7 +341,12 @@ void EquityOptionsTab::populate_underlying(const fd::DataResult& r) {
         feed << tr("no Greeks from this source");
     feed_label_->setText(feed.join(QStringLiteral(" · ")));
     if constexpr (no_auth::kNoAuth) {
-        feed_label_->setToolTip(r.meta.source_name);
+        QString details = r.meta.source_name;
+        if (r.meta.source == QLatin1String("yahoo") && chain_.greeks_available)
+            details += QStringLiteral("\n") +
+                       tr("Black–Scholes estimates use a flat 4% risk-free rate and Yahoo's trailing dividend yield "
+                          "when available. Theta is per day. Vega and rho are per percentage point.");
+        feed_label_->setToolTip(details);
         return;
     }
     feed_label_->setToolTip(chain_.greeks_available
