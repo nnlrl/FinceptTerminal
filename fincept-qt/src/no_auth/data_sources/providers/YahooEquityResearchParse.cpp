@@ -13,7 +13,7 @@
 namespace fincept::no_auth::data_sources {
 namespace {
 
-constexpr double kRiskFreeRate = 0.04; // Flat continuous rate, as in the free Derivatives chain fallback.
+constexpr double kFallbackRate = 0.04; // Used only when no Treasury zero curve is available.
 constexpr double kSecondsPerYear = 365.0 * 24 * 60 * 60;
 
 double positive(const QJsonValue& value) {
@@ -63,7 +63,7 @@ QList<QJsonObject> filter_strikes(const QJsonArray& json, double spot, int aroun
     return contracts;
 }
 
-bool enrich_option(QJsonObject& row, double spot, int dte, double years, double dividend) {
+bool enrich_option(QJsonObject& row, double spot, int dte, double years, double rate, double dividend) {
     const bool call = row.value("type").toString() == QLatin1String("call");
     const double strike = row.value("strike").toDouble();
     const double bid = positive(row.value("bid"));
@@ -82,14 +82,14 @@ bool enrich_option(QJsonObject& row, double spot, int dte, double years, double 
     double sigma = feed_iv > 1e-4 ? feed_iv : 0;
     if (spot > 0 && years > 0 && mid > 0) {
         const auto solved =
-            services::options::pricing::bsm_implied_vol(mid, spot, strike, years, kRiskFreeRate, dividend, call);
+            services::options::pricing::bsm_implied_vol(mid, spot, strike, years, rate, dividend, call);
         if (solved.status == services::options::pricing::IvStatus::Ok && solved.sigma > 1e-3 && solved.sigma < 10)
             sigma = solved.sigma;
     }
     row.insert("iv", sigma > 0 ? QJsonValue(sigma) : QJsonValue::Null);
     if (spot <= 0 || years <= 0 || sigma <= 0)
         return false;
-    const auto greeks = services::options::models::bsm_full(call, spot, strike, years, kRiskFreeRate, dividend, sigma);
+    const auto greeks = services::options::models::bsm_full(call, spot, strike, years, rate, dividend, sigma);
     if (!greeks.valid)
         return false;
     row.insert("delta", greeks.delta);
@@ -101,7 +101,8 @@ bool enrich_option(QJsonObject& row, double spot, int dte, double years, double 
     return true;
 }
 
-void enrich_chain(QJsonObject& data, QJsonObject& meta, const QUrlQuery& query, const QDateTime& fetched_at) {
+void enrich_chain(QJsonObject& data, QJsonObject& meta, const QUrlQuery& query, const QDateTime& fetched_at,
+                  const services::options::rates::ZeroCurve& curve) {
     const QJsonObject underlying = data.value("underlying").toObject();
     const QString quote_time = underlying.value("last_trade_time").toString();
     const QDateTime quoted_at = QDateTime::fromString(quote_time, Qt::ISODate);
@@ -115,12 +116,13 @@ void enrich_chain(QJsonObject& data, QJsonObject& meta, const QUrlQuery& query, 
     // Pair delayed market prices with their underlying quote timestamp as in Derivatives.
     const QDateTime valuation = quoted_at.isValid() ? quoted_at : fetched_at;
     const double years = dte >= 0 ? valuation.secsTo(expiration_close) / kSecondsPerYear : 0;
+    const double rate = curve.empty() ? kFallbackRate : curve.rate_at(years);
     const double dividend = positive(data.take("trailing_dividend_yield"));
     const int around = query_int(query, "strikes_around_atm", 0, 100, 0);
     auto contracts = filter_strikes(data.value("contracts").toArray(), spot, around);
     bool greeks_available = false;
     for (auto& row : contracts)
-        greeks_available = enrich_option(row, spot, dte, years, dividend) || greeks_available;
+        greeks_available = enrich_option(row, spot, dte, years, rate, dividend) || greeks_available;
 
     const int page = query_int(query, "page", 1, 1000, 1);
     const int size = query_int(query, "page_size", 1, 500, 500);
@@ -147,10 +149,10 @@ void enrich_chain(QJsonObject& data, QJsonObject& meta, const QUrlQuery& query, 
 } // namespace
 
 QJsonDocument yahoo_equity_envelope(const QJsonDocument& response, const QString& dataset, const QString& request_key,
-                                    const QDateTime& fetched_at) {
+                                    const QDateTime& fetched_at, const services::options::rates::ZeroCurve& curve) {
     const auto result = response.object();
     if (!result.value("success").toBool() || !result.value("data").isObject()) {
-        const QString message = result.value("message").toString();
+        const QString message = result.value("error").toString(result.value("message").toString());
         return placeholder::request_error(
             message.isEmpty() ? QStringLiteral("Yahoo Finance returned an invalid response.") : message);
     }
@@ -158,7 +160,7 @@ QJsonDocument yahoo_equity_envelope(const QJsonDocument& response, const QString
     auto data = result.value("data").toObject();
     QJsonObject meta{{"as_of", fetched_at.toUTC().toString(Qt::ISODate)}};
     if (dataset == QLatin1String("options"))
-        enrich_chain(data, meta, QUrlQuery(QUrl(request_key)), fetched_at);
+        enrich_chain(data, meta, QUrlQuery(QUrl(request_key)), fetched_at, curve);
     return QJsonDocument(QJsonObject{{"success", true}, {"data", data}, {"meta", meta}});
 }
 

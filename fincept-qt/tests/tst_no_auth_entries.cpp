@@ -84,11 +84,11 @@ class NoAuthEntriesTest : public QObject {
 
     void dashboard_and_macro_entries_use_the_shared_policy() {
         CommandRegistry commands;
-        for (const QString& id : QStringList{"maritime_vessels", "macro.wgb.sovereign-cds", "macro.wgb.credit-ratings",
+        for (const QString& id : QStringList{"maritime_vessels", "geopolitics_events", "macro.wgb.sovereign-cds", "macro.wgb.credit-ratings",
                                              "macro.wgb.bond-spreads", "macro.wgb.yield-forecast"})
             QCOMPARE(commands.register_item({.id = id, .title = id, .group = "data"}), !kNoAuth);
 
-        for (const QString& id : QStringList{"geopolitics_events", "macro.wgb.country-detail", "macro.wgb.inverted-yields",
+        for (const QString& id : QStringList{"macro.wgb.country-detail", "macro.wgb.inverted-yields",
                                              "macro.wgb.central-bank-rates"})
             QVERIFY(commands.register_item({.id = id, .title = id, .group = "data"}));
     }

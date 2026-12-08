@@ -45,19 +45,17 @@ void fetch_yield_curve(Source source, QDate start, QDate end, const QObject* con
          reply = std::move(reply)](const python::PythonResult& result) {
             if (scoped && guard.isNull())
                 return;
-            if (!result.success) {
-                reply(placeholder::request_error(message("The yield curve data script could not complete. Try again.")));
-                return;
-            }
             const QJsonDocument envelope = QJsonDocument::fromJson(result.output.toUtf8());
             const QJsonObject body = envelope.object();
-            if (body.value(QStringLiteral("success")).toBool() && body.value(QStringLiteral("data")).isObject()) {
+            if (result.success && body.value(QStringLiteral("success")).toBool() && body.value(QStringLiteral("data")).isObject()) {
                 reply(envelope);
                 return;
             }
-            const QString reason = body.value(QStringLiteral("message")).toString();
-            reply(placeholder::request_error(
-                reason.isEmpty() ? message("The yield curve source returned an unreadable response.") : reason));
+            const QString reason = body.value(QStringLiteral("error")).toString(
+                body.value(QStringLiteral("message")).toString());
+            const QString fallback = result.success ? message("The yield curve source returned an unreadable response.")
+                                                    : message("The yield curve data script could not complete. Try again.");
+            reply(placeholder::request_error(reason.isEmpty() ? fallback : reason));
         });
 }
 

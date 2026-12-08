@@ -6,10 +6,11 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from io import StringIO
 from urllib.parse import urlencode
 
+from fincept_json import stdout_to_stderr
 from public_yield_curves import ProviderError, finite, load_curve, read_response
 
 
@@ -130,11 +131,12 @@ def series_provider(provider, operation, query):
     if not indicators:
         return success(list_name, rows)
 
-    points = akshare_points(indicators) if market == "cn" else world_bank_points(indicators)
     first_year = int(query.get("year_from", 0))
     last_year = int(query.get("year_to", 9999))
     if first_year > last_year:
         raise ProviderError("The macro year range is invalid.")
+    limit = min(1000, max(1, int(query.get("limit", 1000))))
+    points = akshare_points(indicators) if market == "cn" else world_bank_points(indicators)
     for item in indicators:
         history = sorted((point, value) for point, value in points[item.code].items() if value is not None)
         info = {"series_id": item.code, "name": item.name, "unit": item.unit,
@@ -150,7 +152,6 @@ def series_provider(provider, operation, query):
             first = " ".join(filter(None, map(str, history[0][0])))
             last = " ".join(filter(None, map(str, history[-1][0])))
             rows.append({**info, "indicator": item.slug, "data_points": len(history), "date_range": f"{first} – {last}"})
-    limit = min(1000, max(1, int(query.get("limit", 1000))))
     series_meta = {"unit": indicators[0].unit, "frequency": indicators[0].frequency} if len(indicators) == 1 else {}
     result = success(list_name, rows, **series_meta)
     result["data"][list_name] = rows[:limit]
@@ -216,9 +217,11 @@ def country_detail(market, today):
         curve_future = pool.submit(yield_rows, source, today, {"year_10"})
         rate = rate_future.result()[0]
         curve = curve_future.result()[-1]
+    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     row = {"country_slug": slug, "bond_10y_yield": curve.get("year_10"), "bond_10y_date": curve["date"],
-           "cb_rate": rate["rate_pct"], "cb_rate_date": rate["rate_since"], "cb_observation_date": rate["period"]}
-    return success("country_detail", [row])
+           "cb_rate": rate["rate_pct"], "cb_rate_date": rate["rate_since"], "cb_observation_date": rate["period"],
+           "main_spread_value": None, "fetched_at": fetched_at}
+    return success("country_detail", [row], fetched_at=fetched_at)
 
 
 def fetch(provider, operation, query, today=None):
@@ -241,6 +244,26 @@ def fetch(provider, operation, query, today=None):
     return {"success": False, "message": "Unknown macro data request."}
 
 
+def main():
+    try:
+        _, provider, operation, args = sys.argv
+        query = json.loads(args)
+        if not isinstance(query, dict):
+            raise ValueError
+    except ValueError:
+        result = {"success": False, "message": "Invalid macro data request."}
+    else:
+        try:
+            with stdout_to_stderr():
+                result = fetch(provider, operation, query)
+            if result["success"]:
+                print(json.dumps(result, allow_nan=False))
+                return
+        except Exception:
+            result = {"success": False, "message": "The public macro data script could not complete. Try again."}
+    result["error"] = result["message"]
+    print(json.dumps(result, allow_nan=False))
+
+
 if __name__ == "__main__":
-    _, provider, operation, args = sys.argv
-    print(json.dumps(fetch(provider, operation, json.loads(args)), allow_nan=False))
+    main()

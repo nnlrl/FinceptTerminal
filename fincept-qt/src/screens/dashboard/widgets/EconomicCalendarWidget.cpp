@@ -3,8 +3,10 @@
 #include "core/market/MarketProfile.h"
 #include "datahub/DataHub.h"
 #include "no_auth/Config.h"
+#include "no_auth/data_sources/DataSources.h"
 #include "screens/dashboard/widgets/RegionPin.h"
 #include "screens/dashboard/widgets/TileBilling.h"
+#include "services/economics/MacroCalendarService.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/theme/Theme.h"
 
@@ -205,7 +207,7 @@ EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* 
         set_loading(true);
         if (!hub_active_)
             hub_subscribe();
-        datahub::DataHub::instance().request(hub_topic(), /*force=*/true);
+        datahub::DataHub::instance().request(subscribed_topic_, /*force=*/true);
         if constexpr (no_auth::kNoAuth)
             return;
         auto* window = findChild<QTimer*>(QStringLiteral("econCalOneShot"), Qt::FindDirectChildrenOnly);
@@ -229,6 +231,16 @@ EconomicCalendarWidget::EconomicCalendarWidget(const QJsonObject& cfg, QWidget* 
             if (isVisible() && is_empty_state_shown() && tile_billing::plan_includes(QStringLiteral("macro")))
                 request_refresh();
         });
+    } else {
+        using no_auth::data_sources::SourceSelections;
+        connect(&SourceSelections::instance(), &SourceSelections::changed, this,
+                [this](const QString& dataset, const QString& market) {
+                    if (dataset != QLatin1String("calendar.economic") || market != market_ || !isVisible())
+                        return;
+                    if (hub_active_)
+                        hub_unsubscribe();
+                    hub_subscribe();
+                });
     }
 
     fill_filters();
@@ -419,14 +431,6 @@ void EconomicCalendarWidget::hideEvent(QHideEvent* e) {
         hub_unsubscribe();
 }
 
-QString EconomicCalendarWidget::hub_topic() const {
-    if constexpr (no_auth::kNoAuth) {
-        if (market_ == QLatin1String("cn"))
-            return QStringLiteral("econ:fincept:upcoming_events:cn");
-    }
-    return QString::fromLatin1(kEconCalTopic);
-}
-
 void EconomicCalendarWidget::change_market(const QString& market) {
     if (market == market_)
         return;
@@ -467,9 +471,19 @@ void EconomicCalendarWidget::hub_subscribe() {
         }
         populate(events);
     };
-    const auto topic = hub_topic();
+    const auto topic = services::MacroCalendarService::dashboard_topic(market_);
+    if constexpr (no_auth::kNoAuth) {
+        if (topic != subscribed_topic_) {
+            last_events_ = {};
+            setToolTip({});
+            clear_list();
+            fill_filters();
+            set_loading(true);
+        }
+    }
+    subscribed_topic_ = topic;
     hub.subscribe(this, topic, [this, topic, present_feed](const QVariant& value) {
-        if (hub_active_ && hub_topic() == topic &&
+        if (hub_active_ && subscribed_topic_ == topic &&
             (!no_auth::kNoAuth || datahub::DataHub::instance().last_error(topic).isEmpty()))
             present_feed(value, false);
     });
@@ -477,7 +491,7 @@ void EconomicCalendarWidget::hub_subscribe() {
     // unlike the global topic_error signal which fans every error to every
     // listener. Keeps the widget out of the global error broadcast path.
     hub.subscribe_errors(this, topic, [this, topic](const QString& error) {
-        if (!hub_active_ || hub_topic() != topic)
+        if (!hub_active_ || subscribed_topic_ != topic)
             return;
         set_loading(false);
         if constexpr (no_auth::kNoAuth) {
@@ -502,9 +516,8 @@ void EconomicCalendarWidget::hub_subscribe() {
 
 void EconomicCalendarWidget::hub_unsubscribe() {
     auto& hub = datahub::DataHub::instance();
-    const auto topic = hub_topic();
-    hub.unsubscribe(this, topic);
-    hub.unsubscribe_errors(this, topic);
+    hub.unsubscribe(this, subscribed_topic_);
+    hub.unsubscribe_errors(this, subscribed_topic_);
     hub_active_ = false;
 }
 

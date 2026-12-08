@@ -32,6 +32,9 @@ class MacroCalendarService : public QObject, public fincept::datahub::Producer {
     /// Register with the hub + install the topic policy. Idempotent.
     void ensure_registered_with_hub();
 
+    /// Dashboard topic for the saved source in this market, or the billed topic in the regular build.
+    static QString dashboard_topic(const QString& market);
+
     // ── fincept::datahub::Producer ────────────────────────────────────────
     QStringList topic_patterns() const override;
     void refresh(const QStringList& topics) override;

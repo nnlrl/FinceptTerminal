@@ -69,22 +69,28 @@ void fetch_markets(const QString& dataset, const QUrl& url, const QList<Market>&
                 return;
 
             QJsonArray rows;
+            QJsonObject sources_by_market;
             QStringList source_names;
             QStringList errors;
             bool succeeded = false;
             for (qsizetype index = 0; index < wanted.size(); ++index) {
                 const auto& result = state->results[index];
+                const auto& market = wanted[index];
                 const auto source = result.value(QStringLiteral("meta")).toObject();
                 const auto source_name = source.value(QStringLiteral("source_name")).toString();
                 if (result.value(QStringLiteral("success")).toBool()) {
                     succeeded = true;
+                    sources_by_market.insert(market.id, source);
                     if (!source_name.isEmpty() && !source_names.contains(source_name))
                         source_names.append(source_name);
                     const auto data_rows = result.value(QStringLiteral("data")).toObject().value(row_key).toArray();
-                    for (const auto& value : data_rows)
-                        rows.append(value);
+                    for (const auto& value : data_rows) {
+                        auto row = value.toObject();
+                        row.insert(QStringLiteral("source"), source.value(QStringLiteral("source")));
+                        row.insert(QStringLiteral("source_name"), source_name);
+                        rows.append(row);
+                    }
                 } else {
-                    const auto& market = wanted[index];
                     const auto error = result.value(QStringLiteral("message")).toString();
                     errors.append(tr("%1: %2").arg(market.name, error));
                     QJsonObject row{{QStringLiteral("source_error"), error}};
@@ -95,7 +101,7 @@ void fetch_markets(const QString& dataset, const QUrl& url, const QList<Market>&
                     } else {
                         row.insert(QStringLiteral("country_slug"), market.slug);
                         for (const auto* field : {"bond_10y_yield", "bond_10y_date", "cb_rate", "cb_rate_date",
-                                                  "cb_observation_date"})
+                                                  "cb_observation_date", "main_spread_value", "fetched_at"})
                             row.insert(QLatin1String(field), QJsonValue::Null);
                     }
                     rows.append(row);
@@ -107,7 +113,7 @@ void fetch_markets(const QString& dataset, const QUrl& url, const QList<Market>&
             }
             const QJsonObject data{{row_key, rows}, {QStringLiteral("total_count"), rows.size()}};
             const QJsonObject meta{{QStringLiteral("dataset"), dataset},
-                                   {QStringLiteral("source"), QStringLiteral("public-data")},
+                                   {QStringLiteral("sources_by_market"), sources_by_market},
                                    {QStringLiteral("source_name"), source_names.join(QStringLiteral(" / "))}};
             reply(QJsonDocument(QJsonObject{{QStringLiteral("success"), true}, {QStringLiteral("data"), data},
                                             {QStringLiteral("meta"), meta}}));
@@ -139,18 +145,17 @@ placeholder::LiveFn public_macro_provider(const QString& provider) {
              reply = std::move(reply)](const python::PythonResult& result) {
                 if (scoped && guard.isNull())
                     return;
-                if (!result.success) {
-                    reply(placeholder::request_error(tr("The public macro data script could not complete. Try again.")));
-                    return;
-                }
                 const auto envelope = QJsonDocument::fromJson(result.output.toUtf8());
                 const auto root = envelope.object();
-                if (root.value(QStringLiteral("success")).toBool() && root.value(QStringLiteral("data")).isObject()) {
+                if (result.success && root.value(QStringLiteral("success")).toBool() && root.value(QStringLiteral("data")).isObject()) {
                     reply(envelope);
                     return;
                 }
-                const QString error = root.value(QStringLiteral("message")).toString();
-                reply(placeholder::request_error(error.isEmpty() ? tr("The macro source returned unreadable data.") : error));
+                const QString error = root.value(QStringLiteral("error")).toString(
+                    root.value(QStringLiteral("message")).toString());
+                const QString fallback = result.success ? tr("The macro source returned unreadable data.")
+                                                        : tr("The public macro data script could not complete. Try again.");
+                reply(placeholder::request_error(error.isEmpty() ? fallback : error));
             });
     };
 }

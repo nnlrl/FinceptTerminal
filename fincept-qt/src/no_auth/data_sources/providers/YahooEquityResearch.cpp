@@ -1,6 +1,7 @@
 #include "no_auth/data_sources/providers/YahooEquityResearch.h"
 
 #include "python/PythonRunner.h"
+#include "services/options/CurveDataService.h"
 
 #include <QRegularExpression>
 #include <QUrlQuery>
@@ -44,12 +45,15 @@ void fetch_yahoo_equity(const QString& dataset, const QString& request_key, plac
     python::PythonRunner::instance().run_with_options(
         QStringLiteral("equity_research_yahoo.py"), args, options,
         [dataset, request_key, reply = std::move(reply)](python::PythonResult result) {
-            if (!result.success) {
-                reply(placeholder::request_error(result.error));
+            const auto response = QJsonDocument::fromJson(result.output.toUtf8());
+            if (!result.success && response.object().value(QStringLiteral("error")).toString().isEmpty()) {
+                reply(placeholder::request_error(QStringLiteral("The Yahoo Finance data script could not complete. Try again.")));
                 return;
             }
-            reply(yahoo_equity_envelope(QJsonDocument::fromJson(result.output.toUtf8()), dataset, request_key,
-                                        QDateTime::currentDateTimeUtc()));
+            const auto curve = result.success && dataset == QLatin1String("options")
+                                   ? services::options::CurveDataService::instance().zero_curve_now()
+                                   : services::options::rates::ZeroCurve{};
+            reply(yahoo_equity_envelope(response, dataset, request_key, QDateTime::currentDateTimeUtc(), curve));
         });
 }
 

@@ -1309,7 +1309,8 @@ fincept_add_test(tst_yahoo_equity_research
     "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/YahooEquityResearchParse.cpp"
     "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/options/OptionPricing.cpp"
-    "${PROJECT_SOURCE_DIR}/src/services/options/OptionModels.cpp")
+    "${PROJECT_SOURCE_DIR}/src/services/options/OptionModels.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/RatesMath.cpp")
 
 # Run the same visibility and request contracts in both build modes.
 foreach(_mode IN ITEMS off on)

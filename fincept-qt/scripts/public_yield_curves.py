@@ -163,11 +163,17 @@ ECB_TENORS = {"SR_3M": "month_3", "SR_6M": "month_6", "SR_1Y": "year_1", "SR_2Y"
 
 
 def ecb_rows(start: date, end: date, tenors: set[str] | None = None) -> list[dict]:
-    params = {"startPeriod": start.isoformat(), "format": "csvdata"}
-    # For the current curve the feed may time out when given an unpublished
-    # end date. The requested upper bound is applied locally.
-    if end < date.today() - timedelta(days=7):
-        params["endPeriod"] = end.isoformat()
+    today = date.today()
+    params = {"format": "csvdata"}
+    # ECB's open-ended startPeriod queries can return HTTP 503 for recent
+    # dates. Twenty observations per tenor cover this 21-day business-day
+    # window. load_curve applies the requested date bounds to the response.
+    if start >= today - timedelta(days=21) and end >= today - timedelta(days=7):
+        params["lastNObservations"] = 20
+    else:
+        params["startPeriod"] = start.isoformat()
+        if end < today - timedelta(days=7):
+            params["endPeriod"] = end.isoformat()
     query = urlencode(params)
     selected = {series: key for series, key in ECB_TENORS.items() if tenors is None or key in tenors}
     text = read_response(ECB_YC + "+".join(selected) + "?" + query, "ECB")
@@ -264,6 +270,26 @@ def load_curve(source: str, start: date, end: date, tenors: set[str] | None = No
 _LOADERS = {"treasury": treasury_range, "fred": fred_rows, "ecb": ecb_rows, "chinabond": china_rows}
 
 
+def main():
+    try:
+        _, source, start_text, end_text = sys.argv
+        start, end = date.fromisoformat(start_text), date.fromisoformat(end_text)
+        if start > end or (end - start).days > 400 or source not in _LOADERS:
+            raise ValueError
+    except ValueError:
+        message = "Invalid yield curve source or date range."
+        result = {"success": False, "message": message}
+    else:
+        try:
+            result = load_curve(source, start, end)
+            if result["success"]:
+                print(json.dumps(result, allow_nan=False))
+                return
+        except Exception:
+            result = {"success": False, "message": "The yield curve data script could not complete. Try again."}
+    result["error"] = result["message"]
+    print(json.dumps(result, allow_nan=False))
+
+
 if __name__ == "__main__":
-    _, source, start, end = sys.argv
-    print(json.dumps(load_curve(source, date.fromisoformat(start), date.fromisoformat(end)), allow_nan=False))
+    main()

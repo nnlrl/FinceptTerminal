@@ -2,10 +2,14 @@
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import fincept_json
 import fincept_yahoo as fy
+
+
+class YahooDataError(ValueError):
+    """A user-facing failure for a valid request that returned no usable data."""
 
 
 def fields(row, names):
@@ -77,7 +81,7 @@ def analyst(ticker, limit):
     ]
     upgrades.sort(key=lambda row: row["date"] or "", reverse=True)
     if not any((targets, trend, estimates, history, upgrades)):
-        raise ValueError("Yahoo Finance returned no analyst data for this symbol.")
+        raise YahooDataError("Yahoo Finance returned no analyst data for this symbol.")
 
     info = ticker.info or {}
     return {
@@ -114,7 +118,7 @@ def ownership(ticker, limit):
               for row in frame_rows(ticker.insider_roster_holders)]
     activity = insider_activity(ticker.insider_purchases)
     if not any((major, institutions, funds, transactions, roster, activity)):
-        raise ValueError("Yahoo Finance returned no ownership data for this symbol.")
+        raise YahooDataError("Yahoo Finance returned no ownership data for this symbol.")
     return {
         "breakdown": {"insiders_pct": pct(major.get("insidersPercentHeld")),
                       "institutions_pct": pct(major.get("institutionsPercentHeld")),
@@ -161,10 +165,10 @@ def insider_activity(frame):
 def options(ticker, expiration):
     expirations = sorted(ticker.options)
     if not expirations:
-        raise ValueError("Yahoo Finance returned no option expirations for this symbol.")
+        raise YahooDataError("Yahoo Finance returned no option expirations for this symbol.")
     expiration = expiration or expirations[0]
     if expiration not in expirations:
-        raise ValueError(f"Yahoo Finance does not list option expiration {expiration} for this symbol.")
+        raise YahooDataError(f"Yahoo Finance does not list option expiration {expiration} for this symbol.")
     chain = ticker.option_chain(expiration)
     underlying = chain.underlying or {}
     quote_time = instant(underlying.get("regularMarketTime"))
@@ -179,7 +183,7 @@ def options(ticker, expiration):
             contracts.append(dict(contract, type=option_type, expiration=expiration,
                                   last_trade_time=instant(row.get("lastTradeDate"))))
     if not contracts:
-        raise ValueError(f"Yahoo Finance returned no option quotes for {expiration}.")
+        raise YahooDataError(f"Yahoo Finance returned no option quotes for {expiration}.")
     return {
         "exchange": underlying.get("fullExchangeName") or underlying.get("exchange"),
         "underlying": dict(fields(underlying, {"symbol": "symbol", "security_type": "quoteType",
@@ -207,33 +211,47 @@ def get_dataset(ticker, dataset, symbol, expiration, limit):
     return dict(data, symbol=symbol, resolved_symbol=ticker.ticker)
 
 
+class JsonArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ValueError("Invalid Yahoo Finance dataset, symbol, or options.")
+
+
 def main():
-    parser = argparse.ArgumentParser()
+    parser = JsonArgumentParser()
     parser.add_argument("dataset", choices=("analyst", "options", "ownership"))
     parser.add_argument("symbol")
     parser.add_argument("--expiration", default="")
     parser.add_argument("--limit", type=int, default=25)
-    args = parser.parse_args()
-    args.limit = max(0, min(args.limit, 500 if args.dataset == "analyst" else 200))
-    fy.configure(max_wait_s=8)
     try:
-        with fincept_json.stdout_to_stderr():
-            ticker = fy.yf().Ticker(args.symbol)
-            data = get_dataset(ticker, args.dataset, args.symbol, args.expiration, args.limit)
-    except ImportError:
-        fincept_json.emit({"success": False, "message": "The Yahoo Finance library is not installed."})
+        args = parser.parse_args()
+        if args.expiration:
+            try:
+                if date.fromisoformat(args.expiration).isoformat() != args.expiration:
+                    raise ValueError
+            except ValueError:
+                raise ValueError("Enter a valid option expiration date.") from None
     except ValueError as error:
-        fincept_json.emit({"success": False, "message": str(error)})
-    except Exception as error:
-        from yfinance.exceptions import YFRateLimitError
-
-        if isinstance(error, YFRateLimitError):
-            message = "Yahoo Finance is rate limiting requests. Try again later."
-        else:
-            message = f"Yahoo Finance request failed ({type(error).__name__}). Try again."
-        fincept_json.emit({"success": False, "message": message})
+        message = str(error)
     else:
-        fincept_json.emit({"success": True, "data": data})
+        args.limit = max(0, min(args.limit, 500 if args.dataset == "analyst" else 200))
+        try:
+            fy.configure(max_wait_s=8)
+            with fincept_json.stdout_to_stderr():
+                ticker = fy.yf().Ticker(args.symbol)
+                data = get_dataset(ticker, args.dataset, args.symbol, args.expiration, args.limit)
+            fincept_json.emit({"success": True, "data": data})
+            return
+        except ImportError:
+            message = "The Yahoo Finance library is not installed."
+        except YahooDataError as error:
+            message = str(error)
+        except Exception as error:
+            error_name = type(error).__name__
+            if error_name == "YFRateLimitError":
+                message = "Yahoo Finance is rate limiting requests. Try again later."
+            else:
+                message = f"Yahoo Finance request failed ({error_name}). Try again."
+    fincept_json.emit({"success": False, "message": message, "error": message})
 
 
 if __name__ == "__main__":

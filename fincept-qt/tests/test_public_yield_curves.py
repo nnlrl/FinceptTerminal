@@ -5,6 +5,7 @@ Run with python3 -m unittest discover -s tests -p test_public_yield_curves.py.
 
 import json
 import sys
+import subprocess
 import unittest
 from pathlib import Path
 from datetime import date
@@ -43,6 +44,41 @@ class TreasuryTests(unittest.TestCase):
 
 
 class DashboardTests(unittest.TestCase):
+    def test_recent_ecb_requests_bounded_observations_and_filters_to_requested_dates(self):
+        csv = (FIXTURES / "ecb.csv").read_bytes()
+
+        def open_response(request, **kwargs):
+            query = parse_qs(urlparse(request.full_url).query)
+            if "startPeriod" in query:
+                raise HTTPError(request.full_url, 503, "Unavailable", None, None)
+            self.assertIn("lastNObservations", query)
+            return BytesIO(csv)
+
+        with patch.object(public_yield_curves, "date", wraps=date) as calendar:
+            calendar.today.return_value = date(2026, 12, 8)
+            with patch.object(public_yield_curves, "urlopen", side_effect=open_response):
+                reply = public_yield_curves.load_curve("ecb", date(2026, 11, 24), date(2026, 12, 2))
+
+        self.assertTrue(reply["success"], reply)
+        self.assertEqual(reply["data"]["date"], "2026-12-02")
+        self.assertEqual(len(reply["data"]["points"]), 10)
+
+    def test_historical_ecb_queries_keep_both_date_bounds(self):
+        csv = (FIXTURES / "ecb.csv").read_bytes()
+
+        def open_response(request, **kwargs):
+            query = parse_qs(urlparse(request.full_url).query)
+            self.assertEqual(query["startPeriod"], ["2026-12-01"])
+            self.assertEqual(query["endPeriod"], ["2026-12-02"])
+            return BytesIO(csv)
+
+        with patch.object(public_yield_curves, "date", wraps=date) as calendar:
+            calendar.today.return_value = date(2027, 1, 1)
+            with patch.object(public_yield_curves, "urlopen", side_effect=open_response):
+                reply = public_yield_curves.load_curve("ecb", date(2026, 12, 1), date(2026, 12, 2))
+
+        self.assertEqual(reply["data"]["date"], "2026-12-02")
+
     def test_ecb_preserves_latest_same_day_spot_rates(self):
         csv = (FIXTURES / "ecb.csv").read_bytes()
         with patch.object(public_yield_curves, "urlopen", side_effect=lambda *a, **k: BytesIO(csv)):
@@ -93,3 +129,22 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(reply["data"]["rows"], [
             {"date": "2026-12-03", "year_2": 3.80, "year_10": 4.11, "month_3": 4.20},
         ])
+
+class ConnectorCliTests(unittest.TestCase):
+    def test_invalid_requests_return_one_json_error(self):
+        for script, arguments in (
+            ("public_macro.py", []),
+            ("public_macro.py", ["us", "country-detail", "{"]),
+            ("public_macro.py", ["us", "country-detail", "[]"]),
+            ("public_yield_curves.py", []),
+            ("public_yield_curves.py", ["ecb", "bad-date", "2026-12-08"]),
+            ("equity_research_yahoo.py", ["options", "AAPL", "--expiration", "bad-date"]),
+            ("equity_research_yahoo.py", ["options", "AAPL", "--limit", "not-a-number"]),
+        ):
+            with self.subTest(script=script, arguments=arguments):
+                script_path = TESTS.parent / "scripts" / script
+                result = subprocess.run([sys.executable, "-B", str(script_path), *arguments], capture_output=True,
+                                        text=True, timeout=10, check=True)
+                payload = json.loads(result.stdout)
+                self.assertIs(payload["success"], False)
+                self.assertTrue(payload["error"])
