@@ -53,9 +53,9 @@ class DataApiTile : public BaseWidget {
     /// `quiet`). `user` true (LOAD, the title-bar refresh): sent (billed unless the
     /// service's copy is still fresh); a success is remembered. Errors go to the
     /// overlay (no data yet) or the footer (data kept); a `quiet` request (the
-    /// tile's secondary one) reports none.
+    /// tile's secondary one) may provide its own error presentation.
     void fetch_data(const QString& dataset, const QString& path, const services::fincept_data::QueryParams& query,
-                    bool user, OkFn on_ok, bool quiet = false);
+                    bool user, OkFn on_ok, bool quiet = false, OkFn on_quiet_error = {});
     /// What the LOAD offer says: the data in a few words, one sentence of what it
     /// returns, the button text ("LOAD CURVE") and the faint illustration.
     void set_load_offer(const QString& title, const QString& what, const QString& run_text,
@@ -155,12 +155,14 @@ class CryptoOverviewWidget : public DataApiTile {
 
   protected:
     void showEvent(QShowEvent* e) override;
+    void clear_unavailable_data() override;
 
   private:
     void load(bool refresh);
     ui::KpiStrip* kpis_ = nullptr;
     ui::DonutChart* donut_ = nullptr;
     ui::DataTable* trending_ = nullptr;
+    QLabel* trending_status_ = nullptr;
 };
 
 /// Earnings calendar (type id "earnings_calendar"): the next two weeks of
