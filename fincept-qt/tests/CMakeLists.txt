@@ -1288,6 +1288,11 @@ fincept_add_test(tst_cboe_vix_settlement
     tst_cboe_vix_settlement.cpp
     "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/CboeVixSettlementParse.cpp")
 
+fincept_add_test(tst_public_economic_calendar
+    tst_public_economic_calendar.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/EconomicCalendarParse.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp")
+
 fincept_add_test(tst_yahoo_equity_research
     tst_yahoo_equity_research.cpp
     "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/YahooEquityResearchParse.cpp"

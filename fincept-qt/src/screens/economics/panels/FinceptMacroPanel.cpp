@@ -384,6 +384,18 @@ void FinceptMacroPanel::build_controls(QHBoxLayout* thl) {
     importance_combo_->addItem(tr("Low"), QStringLiteral("1"));
     importance_combo_->setMinimumHeight(26);
 
+    if constexpr (no_auth::kNoAuth) {
+        events_market_lbl_ = make_lbl(tr("MARKET"));
+        events_market_combo_ = new QComboBox;
+        events_market_combo_->setAccessibleName(tr("Economic calendar market"));
+        events_market_combo_->addItem(tr("US / Global"), QStringLiteral("us"));
+        events_market_combo_->addItem(tr("China A-shares"), QStringLiteral("cn"));
+        events_market_combo_->setMinimumHeight(26);
+        connect(events_market_combo_, &QComboBox::currentIndexChanged, this, [this]() {
+            update_controls_for_view();
+        });
+    }
+
     days_lbl_ = make_lbl(tr("DAYS"));
     days_spin_ = new QSpinBox;
     days_spin_->setRange(1, 60);
@@ -455,6 +467,10 @@ void FinceptMacroPanel::build_controls(QHBoxLayout* thl) {
                                                      ceic_indicator_combo_, years_lbl_, year_from_spin_,
                                                      year_to_spin_, category_lbl_, category_edit_})
         thl->addWidget(w);
+    if constexpr (no_auth::kNoAuth) {
+        thl->addWidget(events_market_lbl_);
+        thl->addWidget(events_market_combo_);
+    }
     thl->addSpacing(6);
     thl->addWidget(refresh_btn_);
     thl->addWidget(credit_lbl_);
@@ -477,8 +493,11 @@ void FinceptMacroPanel::update_controls_for_view() {
                               v == QLatin1String("spreads") || v == QLatin1String("ratings") ||
                               v == QLatin1String("forecast") || v == QLatin1String("country") ||
                               v == QLatin1String("events");
-    country_lbl_->setVisible(country_text);
-    country_edit_->setVisible(country_text);
+    const bool events = v == QLatin1String("events");
+    const bool china_events = no_auth::kNoAuth && events &&
+                              events_market_combo_->currentData() == QLatin1String("cn");
+    country_lbl_->setVisible(country_text && !china_events);
+    country_edit_->setVisible(country_text && !china_events);
     if (v == QLatin1String("country")) {
         country_edit_->setPlaceholderText(tr("e.g. united-states"));
         country_edit_->setToolTip(tr("Country slug (lower-case, hyphenated). Empty = all countries"));
@@ -491,7 +510,10 @@ void FinceptMacroPanel::update_controls_for_view() {
     }
     maturity_lbl_->setVisible(v == QLatin1String("forecast"));
     maturity_combo_->setVisible(v == QLatin1String("forecast"));
-    const bool events = v == QLatin1String("events");
+    if constexpr (no_auth::kNoAuth) {
+        events_market_lbl_->setVisible(events);
+        events_market_combo_->setVisible(events);
+    }
     importance_lbl_->setVisible(events);
     importance_combo_->setVisible(events);
     days_lbl_->setVisible(events);
@@ -593,7 +615,14 @@ void FinceptMacroPanel::run_query(bool force) {
         params << qMakePair(QStringLiteral("country"), slug);
     } else if (view == QLatin1String("events")) {
         const QDate today = QDate::currentDate();
-        params << qMakePair(QStringLiteral("country"), country.toUpper())
+        QString event_country = country.toUpper();
+        if constexpr (no_auth::kNoAuth) {
+            const QString market = events_market_combo_->currentData().toString();
+            params << qMakePair(QStringLiteral("market"), market);
+            if (market == QLatin1String("cn"))
+                event_country.clear();
+        }
+        params << qMakePair(QStringLiteral("country"), event_country)
                << qMakePair(QStringLiteral("importance"), importance_combo_->currentData().toString())
                << qMakePair(QStringLiteral("start_date"), today.toString(Qt::ISODate))
                << qMakePair(QStringLiteral("end_date"), today.addDays(days_spin_->value()).toString(Qt::ISODate))
@@ -965,7 +994,16 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
                                     {cols[11], o.value(QStringLiteral("category"))}});
         }
         meta.source = tr("Trading Economics calendar via Fincept");
-        meta.note = tr("Times as published by the source calendar");
+        meta.note = no_auth::kNoAuth ? tr("Timed releases are shown in UTC")
+                                      : tr("Times as published by the source calendar");
+        if constexpr (no_auth::kNoAuth) {
+            const QDate first = QDate::fromString(r.payload.value("start_date").toString(), Qt::ISODate);
+            const QDate last = QDate::fromString(r.payload.value("end_date").toString(), Qt::ISODate);
+            const QDate today = QDate::currentDate();
+            if (first > today || (last.isValid() && last < today.addDays(days_spin_->value())))
+                banners << tr("Source covers %1 to %2 in this window.")
+                               .arg(first.toString(Qt::ISODate), last.toString(Qt::ISODate));
+        }
         const int total = r.payload.value(QStringLiteral("total_count")).toInt(static_cast<int>(r.rows.size()));
         if (total > r.rows.size())
             banners << tr("Showing the first %1 of %2 events — shorten DAYS or add filters.").arg(r.rows.size()).arg(total);

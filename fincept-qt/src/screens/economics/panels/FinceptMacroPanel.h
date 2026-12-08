@@ -55,6 +55,8 @@ class FinceptMacroPanel : public EconPanelBase {
     QLabel* maturity_lbl_ = nullptr;
     QComboBox* maturity_combo_ = nullptr;
     QLabel* importance_lbl_ = nullptr;
+    QLabel* events_market_lbl_ = nullptr;
+    QComboBox* events_market_combo_ = nullptr;
     QComboBox* importance_combo_ = nullptr;
     QLabel* days_lbl_ = nullptr;
     QSpinBox* days_spin_ = nullptr;

@@ -1,4 +1,5 @@
 #include "no_auth/data_sources/DataSources.h"
+#include "no_auth/data_sources/providers/EconomicCalendar.h"
 #include "no_auth/data_sources/providers/CboeVixSettlement.h"
 #include "no_auth/data_sources/providers/YahooEquityResearch.h"
 
@@ -35,15 +36,15 @@ const QList<Dataset>& catalog() {
 
         // NNL-165 — Economic calendars
         {"calendar.economic", "Calendars · Dashboard", "Economic calendar", "us", "US / global", "forex-factory",
-         {{"forex-factory", "Forex Factory", {}, {}, {}},
-          {"nasdaq", "Nasdaq economic events", {}, {}, {}}}},
+         {{"forex-factory", "Forex Factory", {}, {}, fetch_forex_factory_calendar},
+          {"nasdaq", "Nasdaq economic events", {}, {}, fetch_nasdaq_economic_calendar}}},
         {"calendar.economic", "Calendars · Dashboard", "Economic calendar", "cn", "China A-shares", "akshare",
-         {{"akshare", "China macro calendar via AKShare", {}, {}, {}}}},
+         {{"akshare", "WallstreetCN China macro calendar", {}, {}, fetch_china_economic_calendar}}},
         {"macro.upcoming-events", "Macro", "Upcoming economic events", "us", "US / global", "forex-factory",
-         {{"forex-factory", "Forex Factory", {}, {}, {}},
-          {"nasdaq", "Nasdaq economic events", {}, {}, {}}}},
+         {{"forex-factory", "Forex Factory", {}, {}, fetch_forex_factory_calendar},
+          {"nasdaq", "Nasdaq economic events", {}, {}, fetch_nasdaq_economic_calendar}}},
         {"macro.upcoming-events", "Macro", "Upcoming economic events", "cn", "China A-shares", "akshare",
-         {{"akshare", "China macro calendar via AKShare", {}, {}, {}}}},
+         {{"akshare", "WallstreetCN China macro calendar", {}, {}, fetch_china_economic_calendar}}},
 
         // NNL-166 — Company calendars
         {"calendar.earnings", "Calendars · Dashboard", "Earnings calendar", "us", "US", "nasdaq",
