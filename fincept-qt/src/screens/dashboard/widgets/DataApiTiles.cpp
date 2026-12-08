@@ -212,7 +212,7 @@ bool DataApiTile::recall(const QString& path, fd::DataResult* out) {
 }
 
 void DataApiTile::fetch_data(const QString& dataset, const QString& path, const fd::QueryParams& query, bool user,
-                             OkFn on_ok, bool quiet) {
+                             OkFn on_ok, bool quiet, OkFn on_quiet_error) {
     // A plan that includes /data at no credit cost (the server's table) loads by
     // itself like a free tile; without a table every call stays manual.
     if (!user && !tile_billing::plan_includes(QStringLiteral("market_data"))) {
@@ -243,13 +243,16 @@ void DataApiTile::fetch_data(const QString& dataset, const QString& path, const 
     }
     fd::FinceptDataService::instance().fetch(
         dataset, path, query, this,
-        [this, on_ok, path, quiet,
+        [this, on_ok, on_quiet_error, path, quiet,
          request = no_auth::kNoAuth ? ++(quiet ? secondary_request_ : primary_request_) : 0](const fd::DataResult& r) {
             if (no_auth::kNoAuth && request != (quiet ? secondary_request_ : primary_request_))
                 return;
             if (!r.ok()) {
-                if (quiet)
-                    return; // the tile's main request carries the state
+                if (quiet) {
+                    if (on_quiet_error)
+                        on_quiet_error(r);
+                    return;
+                }
                 const QString why = r.error.kind == fd::ErrorKind::ServerLacksApi
                                         ? fd::FinceptDataService::unavailable_text()
                                         : fd::FinceptDataService::error_text(r.error);
@@ -717,6 +720,8 @@ CryptoOverviewWidget::CryptoOverviewWidget(QWidget* parent)
     for (const auto& [k, l] : {std::pair{"mcap", tr("TOTAL MCAP")}, std::pair{"chg", tr("24H")},
                                std::pair{"vol", tr("24H VOLUME")}, std::pair{"btc", tr("BTC DOM.")}})
         kpis_->add_tile(QString::fromLatin1(k), l)->set_compact(true);
+    if constexpr (no_auth::kNoAuth)
+        errors_in_footer_ = true; // Global market and trending can each succeed on its own.
     content_layout()->addWidget(kpis_);
 
     auto* body = new QWidget(this);
@@ -729,9 +734,29 @@ CryptoOverviewWidget::CryptoOverviewWidget(QWidget* parent)
     trending_->set_headers({tr("TRENDING"), tr("SYMBOL"), tr("RANK")});
     trending_->horizontalHeader()->setStretchLastSection(true);
     trending_->setColumnWidth(0, 120);
-    bl->addWidget(trending_, 1);
+    if constexpr (no_auth::kNoAuth) {
+        auto* trending_column = new QVBoxLayout;
+        trending_column->addWidget(trending_, 1);
+        trending_status_ = new QLabel(body);
+        trending_status_->setTextFormat(Qt::PlainText);
+        trending_status_->setWordWrap(true);
+        trending_status_->hide();
+        trending_column->addWidget(trending_status_, 1);
+        bl->addLayout(trending_column, 1);
+    } else {
+        bl->addWidget(trending_, 1);
+    }
     content_layout()->addWidget(body, 1);
     content_layout()->addWidget(footer_);
+    if constexpr (no_auth::kNoAuth) {
+        auto* attribution = new QLabel(this);
+        attribution->setTextFormat(Qt::RichText);
+        attribution->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard);
+        attribution->setOpenExternalLinks(true);
+        attribution->setText(QStringLiteral("<a href='https://www.coingecko.com/en/api'>%1</a>")
+                                 .arg(tr("Data provided by CoinGecko").toHtmlEscaped()));
+        content_layout()->addWidget(attribution);
+    }
     connect(this, &BaseWidget::refresh_requested, this, [this]() { load(true); });
     set_load_offer(tr("Crypto market overview"),
                    tr("Total crypto market cap and volume, the 24-hour change, BTC / ETH dominance and the trending "
@@ -778,12 +803,15 @@ void CryptoOverviewWidget::load(bool refresh) {
                    set_footer(primary_is_placeholder() ? tr("Global crypto market")
                                                        : tr("CoinGecko global market"), r);
                });
-    // Secondary: the global block carries the state (LOAD offer, errors).
+    // Keep the trending request separate so a missing key affects only its own dataset.
     fetch_data(
         QStringLiteral("crypto.trending"), QStringLiteral("/data/crypto/trending"), {}, refresh,
         [this](const fd::DataResult& r) {
-            if constexpr (no_auth::kNoAuth)
+            if (trending_status_) {
+                trending_status_->hide();
+                trending_->show();
                 trending_->setToolTip(r.meta.source_name);
+            }
             const auto coins = r.data.value("coins").toArray();
             trending_->setRowCount(coins.size());
             for (int i = 0; i < coins.size(); ++i) {
@@ -799,7 +827,22 @@ void CryptoOverviewWidget::load(bool refresh) {
                 }
             }
         },
-        /*quiet=*/true);
+        /*quiet=*/true, [this](const fd::DataResult& r) {
+            if (trending_status_) {
+                trending_->setRowCount(0);
+                trending_->hide();
+                trending_status_->setText(tr("Trending coins: %1").arg(fd::FinceptDataService::error_text(r.error)));
+                trending_status_->show();
+            }
+        });
+}
+
+void CryptoOverviewWidget::clear_unavailable_data() {
+    for (const auto* key : {"mcap", "chg", "vol", "btc"})
+        da_set(kpis_->tile(QString::fromLatin1(key)), da_fmt::placeholder());
+    if (auto* change = kpis_->tile("chg"))
+        change->set_tone(ui::StatTile::Tone::Neutral);
+    donut_->set_slices({});
 }
 
 // ── Earnings calendar ────────────────────────────────────────────────────────
