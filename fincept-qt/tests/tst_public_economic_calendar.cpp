@@ -78,6 +78,39 @@ class TestPublicEconomicCalendar : public QObject {
         QVERIFY(japanese.value("datetime").toString().isEmpty());
     }
 
+    void nasdaq_no_record_day_keeps_coverage_and_does_not_discard_other_days() {
+        // Nasdaq's date parameter is one calendar day later than the events day.
+        const QDate day(2026, 12, 12);
+        const auto feed = parse_nasdaq_economic_calendar(recorded("data/economic_calendar/nasdaq-economic-empty.json"), day);
+        QVERIFY(feed.is_ok());
+        QCOMPARE(feed.value().first, day);
+        QCOMPARE(feed.value().last, day);
+        QVERIFY(feed.value().events.isEmpty());
+
+        const QDate event_day(2026, 12, 2);
+        const auto with_rows = parse_nasdaq_economic_calendar(recorded("data/economic_calendar/nasdaq-economic.json"),
+                                                              event_day);
+        QVERIFY(with_rows.is_ok());
+        const auto merged = economic_calendar_envelope({with_rows.value(), feed.value()},
+                                                       "/data/calendar/economic", event_day, day).object();
+        QVERIFY(merged.value("success").toBool());
+        const auto data = merged.value("data").toObject();
+        QVERIFY(!data.value("events").toArray().isEmpty());
+        QCOMPARE(data.value("end_date").toString(), QStringLiteral("2026-12-12"));
+    }
+
+    void nasdaq_null_data_requires_its_known_no_record_status() {
+        const QDate day(2026, 12, 12);
+        for (const char* body : {
+                 R"({"data":null,"status":{"rCode":429,"bCodeMessage":[{"code":1002}]}})",
+                 R"({"data":null,"status":{"rCode":200,"bCodeMessage":[{"code":999}]}})",
+                 R"({"data":null,"status":{"rCode":200}})",
+                 R"({"status":{"rCode":200,"bCodeMessage":[{"code":1002}]}})",
+             }) {
+            QVERIFY(parse_nasdaq_economic_calendar(QJsonDocument::fromJson(body), day).is_err());
+        }
+    }
+
     void china_filters_overseas_rows_and_keeps_provider_importance() {
         const auto feed = parse_china_economic_calendar(recorded("data/economic_calendar/china-economic-week.json"),
                                                         QDate(2026, 12, 1), QDate(2026, 12, 7));

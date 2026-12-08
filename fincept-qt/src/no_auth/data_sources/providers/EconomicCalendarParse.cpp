@@ -185,12 +185,22 @@ FeedResult parse_forex_factory_calendar(const QJsonDocument& response) {
 
 FeedResult parse_nasdaq_economic_calendar(const QJsonDocument& response, QDate day) {
     const auto root = response.object();
-    const auto data = root.value("data").toObject();
-    const auto rows = data.value("rows");
-    if (root.value("status").toObject().value("rCode").toInt() != 200 || (!rows.isArray() && !rows.isNull()))
+    const auto status = root.value("status").toObject();
+    if (status.value("rCode").toInt() != 200)
         return FeedResult::err("Unexpected Nasdaq economic calendar response.");
 
     EconomicCalendarFeed result{day, day, {}};
+    const auto data = root.value("data");
+    // Nasdaq reports no releases on some days as a business status with null data.
+    if (data.isNull()) {
+        const auto messages = status.value("bCodeMessage").toArray();
+        if (messages.size() == 1 && messages.first().toObject().value("code").toInt() == 1002)
+            return FeedResult::ok(std::move(result));
+    }
+    const auto rows = data.toObject().value("rows");
+    if (!rows.isArray() && !rows.isNull())
+        return FeedResult::err("Unexpected Nasdaq economic calendar response.");
+
     const auto source_zone = QTimeZone::fromSecondsAheadOfUtc(-5 * 3600);
     for (const auto& value : rows.toArray()) {
         const auto item = value.toObject();
