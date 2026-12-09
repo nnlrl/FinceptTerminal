@@ -21,6 +21,8 @@ bool is_hidden_entry(QStringView id) {
         u"support",
         u"chat_mode",
         u"quantlib",
+        u"geopolitics",
+        u"maritime",
         u"billing.plans",
         u"frame.toggle_chat_mode",
         u"help.enterprise",
@@ -31,6 +33,13 @@ bool is_hidden_entry(QStringView id) {
         u"settings.security",
         u"toolbar.account",
         u"news.analyze",
+        // Dashboard widget types and Fincept Macro datasets.
+        u"maritime_vessels",
+        u"geopolitics_events",
+        u"macro.wgb.sovereign-cds",
+        u"macro.wgb.bond-spreads",
+        u"macro.wgb.credit-ratings",
+        u"macro.wgb.yield-forecast",
     };
     if (std::ranges::find(hidden, id) != std::end(hidden))
         return true;

@@ -1034,7 +1034,7 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
                 {"perspective_tools", {"code_editor", "node_editor"}},
             };
             const auto it = view_screens.find(action);
-            if (it != view_screens.end() && dock_router_) {
+            if (it != view_screens.end() && dock_router_ && !no_auth::is_hidden(it.value().value(0))) {
                 QStringList screens = it.value();
                 if constexpr (no_auth::kNoAuth)
                     screens.removeIf([](const QString& id) { return no_auth::is_hidden(id); });

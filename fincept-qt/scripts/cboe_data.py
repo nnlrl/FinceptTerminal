@@ -1,11 +1,14 @@
 # CBOE (Chicago Board Options Exchange) Data Wrapper
 # Based on OpenBB CBOE provider - https://github.com/OpenBB-finance/OpenBB/tree/main/openbb_platform/providers/cboe
 
+import csv
+import math
 import os
 import sys
 import json
 import requests
-from datetime import datetime, timedelta
+from datetime import date as calendar_date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from typing import Dict, List, Optional, Union, Any, Literal
 from io import StringIO
 import pandas as pd
@@ -23,6 +26,7 @@ US_INDICES_URL = "https://cdn.cboe.com/api/global/delayed_quotes/quotes/all_us_i
 EU_INDICES_URL = "https://cdn.cboe.com/api/global/european_indices/index_quotes/all-indices.json"
 SYMBOL_BOOK_URL = "https://cdn.cboe.com/api/global/delayed_quotes/symbol_book/symbol-book.json"
 INDEX_DIRECTORY_URL = "https://cdn.cboe.com/api/global/us_indices/definitions/all_indices.json"
+VX_SETTLEMENT_URL = "https://www.cboe.com/us/futures/market_statistics/settlement/csv"
 
 # CBOE European Index Constituents (from OpenBB constants)
 EU_INDEX_CONSTITUENTS = [
@@ -528,49 +532,45 @@ class CBOEDataAPI:
             return CBOEError("index_snapshots", str(e)).to_dict()
 
     def get_futures_curve(self, symbol: str = "VX_EOD", date: Optional[str] = None) -> Dict[str, Any]:
-        """Get VIX futures curve data
-
-        Args:
-            symbol: VIX futures symbol ("VX_EOD" or "VX_AM")
-            date: Specific date in YYYY-MM-DD format (optional)
-
-        Returns:
-            Dict containing futures curve data
-        """
+        """Get the daily Cboe settlement curve for a date or the latest session."""
         try:
             symbol = symbol.upper()
-
             if symbol not in VIX_SYMBOLS:
-                symbol = "VX_EOD"  # Default
+                symbol = "VX_EOD"
+            if symbol == "VX_AM":
+                return CBOEError("futures_curve", "Cboe's mid-morning VX curve endpoint is blocked.").to_dict()
 
-            vx_type = "am" if symbol == "VX_AM" else "eod"
+            start = calendar_date.fromisoformat(date) if date else datetime.now(ZoneInfo("America/Chicago")).date()
+            # An explicitly requested date stays exact. A latest query can span holidays.
+            for offset in range(1 if date else 7):
+                session_date = start - timedelta(days=offset)
+                response = self.session.get(
+                    VX_SETTLEMENT_URL, params={"dt": session_date.isoformat()},
+                    headers={"Accept": "text/csv"}, timeout=15)
+                response.raise_for_status()
+                reader = csv.DictReader(StringIO(response.text.lstrip("\ufeff")))
+                if not {"Product", "Symbol", "Expiration Date", "Price"}.issubset(reader.fieldnames or ()):
+                    return CBOEError("futures_curve", "Invalid Cboe settlement CSV columns.").to_dict()
 
-            if date:
-                url = f"https://cdn.cboe.com/api/global/futures/vx_{vx_type}_curve/{date}.json"
-            else:
-                url = f"https://cdn.cboe.com/api/global/futures/vx_{vx_type}_curve.json"
+                futures = []
+                for row in reader:
+                    if row["Product"] != "VX":
+                        continue
+                    expiry = calendar_date.fromisoformat(row["Expiration Date"])
+                    if expiry < session_date:
+                        continue
+                    price = float(row["Price"])
+                    if not math.isfinite(price) or price <= 0:
+                        raise ValueError("Invalid VX price in the Cboe settlement CSV.")
+                    futures.append({"date": session_date.isoformat(), "expiration": expiry.isoformat(),
+                                    "price": price, "symbol": row["Symbol"]})
+                if futures:
+                    futures.sort(key=lambda contract: contract["expiration"])
+                    return {"success": True, "data": {"symbol": symbol, "date": session_date.isoformat(),
+                                                      "futures": futures}}
 
-            result = self._make_request(url)
-
-            if "error" in result:
-                return result
-
-            futures_data = self._payload(result)
-            if not isinstance(futures_data, list) or not futures_data:
-                return CBOEError("futures_curve", "No futures curve data found").to_dict()
-
-            df = pd.DataFrame(futures_data)
-
-            return {
-                "success": True,
-                "data": {
-                    "symbol": symbol,
-                    "date": date or "current",
-                    "futures": df.to_dict("records")
-                }
-            }
-
-        except Exception as e:
+            return CBOEError("futures_curve", "No Cboe VX settlements found.").to_dict()
+        except (requests.RequestException, ValueError, TypeError) as e:
             return CBOEError("futures_curve", str(e)).to_dict()
 
     def get_options_chains(self, symbol: str, expiration: str = "", option_type: str = "") -> Dict[str, Any]:

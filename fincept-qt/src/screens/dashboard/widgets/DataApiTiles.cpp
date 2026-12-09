@@ -56,7 +56,8 @@ struct DaMaturity {
     const char* label;
     double years;
 };
-constexpr DaMaturity kDaTreasury[] = {{"month_1", "1M", 1.0 / 12}, {"month_3", "3M", 0.25}, {"month_6", "6M", 0.5},
+constexpr DaMaturity kDaTreasury[] = {{"month_1", "1M", 1.0 / 12}, {"month_2", "2M", 2.0 / 12},
+                                     {"month_3", "3M", 0.25}, {"month_4", "4M", 4.0 / 12}, {"month_6", "6M", 0.5},
                                       {"year_1", "1Y", 1},         {"year_2", "2Y", 2},     {"year_3", "3Y", 3},
                                       {"year_5", "5Y", 5},         {"year_7", "7Y", 7},     {"year_10", "10Y", 10},
                                       {"year_20", "20Y", 20},      {"year_30", "30Y", 30}};
@@ -211,7 +212,7 @@ bool DataApiTile::recall(const QString& path, fd::DataResult* out) {
 }
 
 void DataApiTile::fetch_data(const QString& dataset, const QString& path, const fd::QueryParams& query, bool user,
-                             OkFn on_ok, bool quiet) {
+                             OkFn on_ok, bool quiet, OkFn on_quiet_error) {
     // A plan that includes /data at no credit cost (the server's table) loads by
     // itself like a free tile; without a table every call stays manual.
     if (!user && !tile_billing::plan_includes(QStringLiteral("market_data"))) {
@@ -242,20 +243,31 @@ void DataApiTile::fetch_data(const QString& dataset, const QString& path, const 
     }
     fd::FinceptDataService::instance().fetch(
         dataset, path, query, this,
-        [this, on_ok, path, quiet,
+        [this, on_ok, on_quiet_error, path, quiet,
          request = no_auth::kNoAuth ? ++(quiet ? secondary_request_ : primary_request_) : 0](const fd::DataResult& r) {
             if (no_auth::kNoAuth && request != (quiet ? secondary_request_ : primary_request_))
                 return;
             if (!r.ok()) {
-                if (quiet)
-                    return; // the tile's main request carries the state
+                if (quiet) {
+                    if (on_quiet_error)
+                        on_quiet_error(r);
+                    return;
+                }
                 const QString why = r.error.kind == fd::ErrorKind::ServerLacksApi
                                         ? fd::FinceptDataService::unavailable_text()
                                         : fd::FinceptDataService::error_text(r.error);
                 footer_->setTextFormat(Qt::PlainText);
-                if (errors_in_footer_)
+                if (errors_in_footer_) {
+                    if (no_auth::kNoAuth && r.error.code == QLatin1String("source_unavailable")) {
+                        set_result_source({}, false);
+                        has_data_ = false;
+                        clear_unavailable_data();
+                    }
                     footer_->setText(why);
-                else if (!has_data_)
+                } else if (no_auth::kNoAuth && r.error.code == QLatin1String("source_unavailable")) {
+                    has_data_ = false;
+                    set_error(why);
+                } else if (!has_data_)
                     set_error(why);
                 else
                     footer_->setText(tr("Last refresh failed — showing earlier data: %1").arg(why));
@@ -315,8 +327,11 @@ YieldCurveWidget::YieldCurveWidget(const QJsonObject& cfg, QWidget* parent)
     hl->setContentsMargins(6, 3, 6, 3);
     curve_combo_ = new QComboBox(bar);
     curve_combo_->addItem(tr("Region default"), QString());
-    curve_combo_->addItem(tr("US Treasury (Fed H.15)"), QStringLiteral("treasury"));
+    curve_combo_->addItem(no_auth::kNoAuth ? tr("US Treasury") : tr("US Treasury (Fed H.15)"),
+                          QStringLiteral("treasury"));
     curve_combo_->addItem(tr("Euro area AAA (ECB)"), QStringLiteral("euro"));
+    if constexpr (no_auth::kNoAuth)
+        curve_combo_->addItem(tr("China government (ChinaBond)"), QStringLiteral("china"));
     hl->addWidget(curve_combo_, 1);
     content_layout()->addWidget(bar);
 
@@ -366,7 +381,12 @@ YieldCurveWidget::YieldCurveWidget(const QJsonObject& cfg, QWidget* parent)
 QString YieldCurveWidget::curve() const {
     if (!curve_cfg_.isEmpty())
         return curve_cfg_;
-    return core::market::MarketProfileStore::instance().current().rates_curve == QLatin1String("euro-curve")
+    const auto& profile = core::market::MarketProfileStore::instance().current();
+    if constexpr (no_auth::kNoAuth) {
+        if (profile.id == QLatin1String("CN"))
+            return QStringLiteral("china");
+    }
+    return profile.rates_curve == QLatin1String("euro-curve")
                ? QStringLiteral("euro")
                : QStringLiteral("treasury");
 }
@@ -378,6 +398,8 @@ QJsonObject YieldCurveWidget::config() const {
 void YieldCurveWidget::apply_config(const QJsonObject& cfg) {
     curve_cfg_ = cfg.value("curve").toString();
     const int idx = curve_combo_->findData(curve_cfg_);
+    if (idx < 0)
+        curve_cfg_.clear();
     curve_combo_->blockSignals(true);
     curve_combo_->setCurrentIndex(idx >= 0 ? idx : 0);
     curve_combo_->blockSignals(false);
@@ -391,10 +413,27 @@ void YieldCurveWidget::showEvent(QShowEvent* e) {
 }
 
 void YieldCurveWidget::load(bool refresh) {
-    const bool euro = curve() == QLatin1String("euro");
-    const QString title = euro ? tr("YIELD CURVE · EURO AREA AAA") : tr("YIELD CURVE · US TREASURY");
-    if (!no_auth::kNoAuth || !has_data_)
-        set_title(title);
+    const QString selected_curve = curve();
+    const bool euro = selected_curve == QLatin1String("euro");
+    const bool china = no_auth::kNoAuth && selected_curve == QLatin1String("china");
+    const QString title = euro ? tr("YIELD CURVE · EURO AREA AAA")
+                               : china ? tr("YIELD CURVE · CHINA GOVERNMENT") : tr("YIELD CURVE · US TREASURY");
+    if constexpr (no_auth::kNoAuth) {
+        if (selected_curve != requested_curve_) {
+            requested_curve_ = selected_curve;
+            has_data_ = false;
+            chart_->clear();
+            for (const char* key : {"10y", "2s10s", "3m10y", "chg"}) {
+                if (auto* tile = kpis_->tile(QString::fromLatin1(key))) {
+                    tile->set_value(da_fmt::placeholder());
+                    tile->set_tone(ui::StatTile::Tone::Neutral);
+                    tile->set_tooltip_text(QString());
+                }
+            }
+            footer_->clear();
+        }
+    }
+    set_title(title);
     auto put_curve = [this](const QString& name, const QVector<QPointF>& pts, ui::ChartColorRole role, bool dashed) {
         if (pts.size() < 2)
             return;
@@ -409,7 +448,10 @@ void YieldCurveWidget::load(bool refresh) {
     auto bp = [](double v) { return std::isfinite(v) ? da_fmt::bp(v * 100.0) : da_fmt::placeholder(); };
 
     if (euro) {
-        fetch_data(QStringLiteral("rates.euro_curve"), QStringLiteral("/data/rates/euro-curve"), {}, refresh,
+        fd::QueryParams query;
+        if constexpr (no_auth::kNoAuth)
+            query.append({QStringLiteral("market"), QStringLiteral("eu")});
+        fetch_data(QStringLiteral("rates.euro_curve"), QStringLiteral("/data/rates/euro-curve"), query, refresh,
                    [this, put_curve, bp, title](const fd::DataResult& r) {
                        if constexpr (no_auth::kNoAuth)
                            set_title(title);
@@ -437,15 +479,26 @@ void YieldCurveWidget::load(bool refresh) {
                        da_set(kpis_->tile("10y"), std::isfinite(y10) ? da_fmt::pct(y10, 2, false) : da_fmt::placeholder());
                        da_set(kpis_->tile("2s10s"), bp(y10 - y2), tr("10-year minus 2-year yield"));
                        da_set(kpis_->tile("3m10y"), bp(y10 - y3m), tr("10-year minus 3-month yield"));
-                       da_set(kpis_->tile("chg"), da_fmt::placeholder(), tr("The ECB curve endpoint has no history"));
+                       da_set(kpis_->tile("chg"), da_fmt::placeholder(), tr("One-month comparison is unavailable"));
+                       if (auto* t = kpis_->tile("2s10s"))
+                           t->set_tone(std::isfinite(y10 - y2) && y10 < y2 ? ui::StatTile::Tone::Warning
+                                                                             : ui::StatTile::Tone::Neutral);
                        set_footer(tr("ECB AAA spot curve of %1").arg(r.data.value("date").toString()), r);
                    });
         return;
     }
     const QDate today = QDate::currentDate();
-    const fd::QueryParams q{{QStringLiteral("start_date"), today.addDays(-380).toString(Qt::ISODate)}};
-    fetch_data(QStringLiteral("rates.treasury"), QStringLiteral("/data/rates/treasury"), q, refresh,
-               [this, put_curve, bp, title](const fd::DataResult& r) {
+    fd::QueryParams q{{QStringLiteral("start_date"), today.addDays(china ? -65 : -380).toString(Qt::ISODate)}};
+    if constexpr (no_auth::kNoAuth)
+        q.append({QStringLiteral("market"), china ? QStringLiteral("cn") : QStringLiteral("us")});
+    const QString label = china ? tr("China government yields")
+                                : no_auth::kNoAuth ? tr("US Treasury par yields")
+                                                   : tr("US Treasury par yields, Fed H.15");
+    const QString spread_tooltip = china ? tr("ChinaBond does not publish a 2-year point in this curve")
+                                         : tr("10-year minus 2-year yield; negative = inverted curve");
+    fetch_data(china ? QStringLiteral("rates.china_curve") : QStringLiteral("rates.treasury"),
+               china ? QStringLiteral("/data/rates/china-curve") : QStringLiteral("/data/rates/treasury"), q, refresh,
+               [this, put_curve, bp, title, label, spread_tooltip](const fd::DataResult& r) {
                    if constexpr (no_auth::kNoAuth)
                        set_title(title);
                    const QJsonArray rows = r.data.value("rows").toArray();
@@ -470,7 +523,7 @@ void YieldCurveWidget::load(bool refresh) {
                                da_set(kpis_->tile(QString::fromLatin1(key)), da_fmt::placeholder());
                            set_footer(QString(), r);
                        }
-                       chart_->set_state(ui::TimeSeriesChart::State::Empty, tr("No Treasury curve in the answer"));
+                       chart_->set_state(ui::TimeSeriesChart::State::Empty, tr("No yield curve in the answer"));
                        return;
                    }
                    const QJsonObject now_row = rows[last].toObject();
@@ -498,16 +551,14 @@ void YieldCurveWidget::load(bool refresh) {
                    const double y2 = da_num(now_row.value("year_2"));
                    const double y3m = da_num(now_row.value("month_3"));
                    da_set(kpis_->tile("10y"), std::isfinite(y10) ? da_fmt::pct(y10, 2, false) : da_fmt::placeholder());
-                   da_set(kpis_->tile("2s10s"), bp(y10 - y2),
-                          tr("10-year minus 2-year yield; negative = inverted curve"));
+                   da_set(kpis_->tile("2s10s"), bp(y10 - y2), spread_tooltip);
                    da_set(kpis_->tile("3m10y"), bp(y10 - y3m), tr("10-year minus 3-month yield"));
                    const double m1_10 = da_num(m1.value("year_10"));
                    da_set(kpis_->tile("chg"), bp(y10 - m1_10), tr("Change of the 10-year yield over one month"));
                    if (auto* t = kpis_->tile("2s10s"))
                        t->set_tone(std::isfinite(y10 - y2) && y10 < y2 ? ui::StatTile::Tone::Warning
                                                                         : ui::StatTile::Tone::Neutral);
-                   set_footer(primary_is_placeholder() ? tr("US Treasury par yields")
-                                                       : tr("US Treasury par yields, Fed H.15"), r);
+                   set_footer(label, r);
                });
 }
 
@@ -632,9 +683,14 @@ void VolatilityWidget::load_curve(bool refresh) {
                                                                                            : ui::colors::TEXT_SECONDARY())
                                                  .arg(ui::fonts::px(-4)));
                    render_curve();
-                   set_footer(primary_is_placeholder() ? tr("VIX futures settlements")
-                                                       : tr("Cboe VIX futures settlements"), r);
+                   set_footer(no_auth::kNoAuth ? QString() : tr("Cboe VIX futures settlements"), r);
                });
+}
+
+void VolatilityWidget::clear_unavailable_data() {
+    futures_.clear();
+    structure_->clear();
+    render_curve();
 }
 
 void VolatilityWidget::render_curve() {
@@ -646,7 +702,8 @@ void VolatilityWidget::render_curve() {
     ui::TimeSeriesChart::SeriesSpec s;
     s.name = tr("VIX futures");
     s.points = futures_;
-    if (spot_ > 0 && !primary_is_placeholder())
+    // The public series represents a prior settlement date. The live spot quote stays in the quote grid.
+    if (!no_auth::kNoAuth && spot_ > 0)
         s.points.prepend(QPointF(0, spot_));
     s.color = ui::ChartColorRole::Warning;
     s.rebase = false;
@@ -663,6 +720,8 @@ CryptoOverviewWidget::CryptoOverviewWidget(QWidget* parent)
     for (const auto& [k, l] : {std::pair{"mcap", tr("TOTAL MCAP")}, std::pair{"chg", tr("24H")},
                                std::pair{"vol", tr("24H VOLUME")}, std::pair{"btc", tr("BTC DOM.")}})
         kpis_->add_tile(QString::fromLatin1(k), l)->set_compact(true);
+    if constexpr (no_auth::kNoAuth)
+        errors_in_footer_ = true; // Global market and trending can each succeed on its own.
     content_layout()->addWidget(kpis_);
 
     auto* body = new QWidget(this);
@@ -675,9 +734,29 @@ CryptoOverviewWidget::CryptoOverviewWidget(QWidget* parent)
     trending_->set_headers({tr("TRENDING"), tr("SYMBOL"), tr("RANK")});
     trending_->horizontalHeader()->setStretchLastSection(true);
     trending_->setColumnWidth(0, 120);
-    bl->addWidget(trending_, 1);
+    if constexpr (no_auth::kNoAuth) {
+        auto* trending_column = new QVBoxLayout;
+        trending_column->addWidget(trending_, 1);
+        trending_status_ = new QLabel(body);
+        trending_status_->setTextFormat(Qt::PlainText);
+        trending_status_->setWordWrap(true);
+        trending_status_->hide();
+        trending_column->addWidget(trending_status_, 1);
+        bl->addLayout(trending_column, 1);
+    } else {
+        bl->addWidget(trending_, 1);
+    }
     content_layout()->addWidget(body, 1);
     content_layout()->addWidget(footer_);
+    if constexpr (no_auth::kNoAuth) {
+        auto* attribution = new QLabel(this);
+        attribution->setTextFormat(Qt::RichText);
+        attribution->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard);
+        attribution->setOpenExternalLinks(true);
+        attribution->setText(QStringLiteral("<a href='https://www.coingecko.com/en/api'>%1</a>")
+                                 .arg(tr("Data provided by CoinGecko").toHtmlEscaped()));
+        content_layout()->addWidget(attribution);
+    }
     connect(this, &BaseWidget::refresh_requested, this, [this]() { load(true); });
     set_load_offer(tr("Crypto market overview"),
                    tr("Total crypto market cap and volume, the 24-hour change, BTC / ETH dominance and the trending "
@@ -724,12 +803,15 @@ void CryptoOverviewWidget::load(bool refresh) {
                    set_footer(primary_is_placeholder() ? tr("Global crypto market")
                                                        : tr("CoinGecko global market"), r);
                });
-    // Secondary: the global block carries the state (LOAD offer, errors).
+    // Keep the trending request separate so a missing key affects only its own dataset.
     fetch_data(
         QStringLiteral("crypto.trending"), QStringLiteral("/data/crypto/trending"), {}, refresh,
         [this](const fd::DataResult& r) {
-            if constexpr (no_auth::kNoAuth)
+            if (trending_status_) {
+                trending_status_->hide();
+                trending_->show();
                 trending_->setToolTip(r.meta.source_name);
+            }
             const auto coins = r.data.value("coins").toArray();
             trending_->setRowCount(coins.size());
             for (int i = 0; i < coins.size(); ++i) {
@@ -745,7 +827,22 @@ void CryptoOverviewWidget::load(bool refresh) {
                 }
             }
         },
-        /*quiet=*/true);
+        /*quiet=*/true, [this](const fd::DataResult& r) {
+            if (trending_status_) {
+                trending_->setRowCount(0);
+                trending_->hide();
+                trending_status_->setText(tr("Trending coins: %1").arg(fd::FinceptDataService::error_text(r.error)));
+                trending_status_->show();
+            }
+        });
+}
+
+void CryptoOverviewWidget::clear_unavailable_data() {
+    for (const auto* key : {"mcap", "chg", "vol", "btc"})
+        da_set(kpis_->tile(QString::fromLatin1(key)), da_fmt::placeholder());
+    if (auto* change = kpis_->tile("chg"))
+        change->set_tone(ui::StatTile::Tone::Neutral);
+    donut_->set_slices({});
 }
 
 // ── Earnings calendar ────────────────────────────────────────────────────────
@@ -755,8 +852,26 @@ EarningsCalendarWidget::EarningsCalendarWidget(const QJsonObject& cfg, QWidget* 
     auto* bar = new QWidget(this);
     auto* hl = new QHBoxLayout(bar);
     hl->setContentsMargins(6, 3, 6, 3);
+    if constexpr (no_auth::kNoAuth) {
+        market_combo_ = new QComboBox(bar);
+        market_combo_->setAccessibleName(tr("Market"));
+        market_combo_->addItem(tr("US"), QStringLiteral("us"));
+        market_combo_->addItem(tr("China A-shares"), QStringLiteral("cn"));
+        hl->addWidget(market_combo_);
+        connect(market_combo_, &QComboBox::currentIndexChanged, this, [this]() {
+            market_ = market_combo_->currentData().toString();
+            events_.clear();
+            has_data_ = false;
+            table_->clearSpans();
+            table_->setRowCount(0);
+            footer_->clear();
+            load(false);
+            emit config_changed(config());
+        });
+    }
     scope_combo_ = new QComboBox(bar);
-    scope_combo_->addItem(tr("My region"), QStringLiteral("region"));
+    if constexpr (!no_auth::kNoAuth)
+        scope_combo_->addItem(tr("My region"), QStringLiteral("region"));
     scope_combo_->addItem(tr("All listings"), QStringLiteral("all"));
     scope_combo_->addItem(tr("My portfolios & watchlists"), QStringLiteral("mine"));
     hl->addWidget(scope_combo_, 1);
@@ -797,17 +912,34 @@ EarningsCalendarWidget::EarningsCalendarWidget(const QJsonObject& cfg, QWidget* 
 }
 
 QJsonObject EarningsCalendarWidget::config() const {
-    return QJsonObject{{"scope", scope_}};
+    QJsonObject cfg{{"scope", scope_}};
+    if constexpr (no_auth::kNoAuth)
+        cfg.insert("market", market_);
+    return cfg;
 }
 
 void EarningsCalendarWidget::apply_config(const QJsonObject& cfg) {
-    // The fixed earnings sample is US-listed. A fresh no-auth tile starts
-    // with all listings, while an explicitly saved scope still applies.
-    scope_ = cfg.value("scope").toString(no_auth::kNoAuth ? QStringLiteral("all") : QStringLiteral("region"));
+    if (market_combo_) {
+        const int market_index = market_combo_->findData(cfg.value("market").toString());
+        market_combo_->blockSignals(true);
+        market_combo_->setCurrentIndex(std::max(market_index, 0));
+        market_combo_->blockSignals(false);
+        const auto market = market_combo_->currentData().toString();
+        if (market != market_) {
+            market_ = market;
+            events_.clear();
+            has_data_ = false;
+            footer_->clear();
+            if (isVisible())
+                load(false);
+        }
+    }
+    scope_ = cfg.value("scope").toString();
     const int idx = scope_combo_->findData(scope_);
     scope_combo_->blockSignals(true);
     scope_combo_->setCurrentIndex(idx >= 0 ? idx : 0);
     scope_combo_->blockSignals(false);
+    scope_ = scope_combo_->currentData().toString();
     render();
 }
 
@@ -855,18 +987,18 @@ void EarningsCalendarWidget::load(bool refresh) {
     // draws the remembered page (DataApiTile::fetch_data). The server's page size
     // is at most 100 (the service clamps it).
     const QDate today = QDate::currentDate();
-    const fd::QueryParams q{{QStringLiteral("start_date"), today.toString(Qt::ISODate)},
+    fd::QueryParams q{{QStringLiteral("start_date"), today.toString(Qt::ISODate)},
                             {QStringLiteral("end_date"), today.addDays(14).toString(Qt::ISODate)},
                             {QStringLiteral("page"), QStringLiteral("1")},
                             {QStringLiteral("page_size"), QStringLiteral("100")},
                             {QStringLiteral("sort"), QStringLiteral("market_cap")}};
+    if constexpr (no_auth::kNoAuth)
+        q.append({QStringLiteral("market"), market_});
     fetch_data(fd::calendar_dataset_id(fd::CalendarKind::Earnings), fd::calendar_path(fd::CalendarKind::Earnings), q,
                refresh, [this](const fd::DataResult& r) {
-                   if constexpr (no_auth::kNoAuth)
-                       showing_sample_ = placeholder::is_placeholder(r.meta.source);
                    events_ = fd::parse_calendar(fd::CalendarKind::Earnings, r.data).events;
                    render();
-                   set_footer(showing_sample_ ? tr("US sample · next 14 days") : tr("Next 14 days"), r);
+                   set_footer(tr("Next 14 days"), r);
                });
 }
 
@@ -874,14 +1006,19 @@ void EarningsCalendarWidget::render() {
     const auto& p = core::market::MarketProfileStore::instance().current();
     QVector<const fd::CalendarEvent*> rows;
     const QDate today = QDate::currentDate();
+    const auto report_day = [](const fd::CalendarEvent& event) {
+        return event.release_date.isEmpty() ? event.when.toLocalTime().date()
+                                             : QDate::fromString(event.release_date, Qt::ISODate);
+    };
     for (const auto& e : events_) {
         const QString sym = e.symbol.trimmed().toUpper();
         // A remembered page (loaded days ago) keeps reports that are past now.
-        if (e.when.isValid() && e.when.toLocalTime().date() < today)
+        const auto day = report_day(e);
+        if (day.isValid() && day < today)
             continue;
         if (scope_ == QLatin1String("mine") && !mine_.contains(sym))
             continue;
-        if (scope_ == QLatin1String("region") && !showing_sample_ && !p.countries.isEmpty()) {
+        if (scope_ == QLatin1String("region") && !p.countries.isEmpty()) {
             // The region's own listings: its countries, without the US macro
             // calendar countries other regions list for context.
             const auto* v = core::market::venue_for_symbol(sym, e.exchange);
@@ -891,16 +1028,19 @@ void EarningsCalendarWidget::render() {
         }
         rows.append(&e);
     }
-    std::stable_sort(rows.begin(), rows.end(), [](auto* a, auto* b) { return a->when < b->when; });
+    std::stable_sort(rows.begin(), rows.end(), [&report_day](auto* a, auto* b) {
+        const auto day_a = report_day(*a);
+        const auto day_b = report_day(*b);
+        return day_a != day_b ? day_a < day_b : a->when < b->when;
+    });
     table_->clearSpans();
     if (rows.isEmpty() && has_data_) {
         // Said in the table: the footer note was overwritten by load()'s freshness
         // line right after, leaving a blank table with no explanation.
         table_->setRowCount(1);
-        auto* it = new QTableWidgetItem(showing_sample_ ? tr("No sample reports match this scope")
-                                        : scope_ == QLatin1String("mine")
-                                            ? tr("None of your symbols reports in the next 14 days")
-                                            : tr("No reports in this scope in the next 14 days"));
+        auto* it = new QTableWidgetItem(scope_ == QLatin1String("mine")
+                                           ? tr("None of your symbols reports in the next 14 days")
+                                           : tr("No reports in this scope in the next 14 days"));
         it->setForeground(QColor(ui::colors::TEXT_SECONDARY()));
         it->setTextAlignment(Qt::AlignCenter);
         table_->setItem(0, 0, it);
@@ -913,9 +1053,10 @@ void EarningsCalendarWidget::render() {
         const QString timing = e.timing == QLatin1String("BMO")   ? tr("Before open")
                                : e.timing == QLatin1String("AMC") ? tr("After close")
                                                                   : e.timing;
-        const QStringList cells{e.when.isValid() ? da_fmt::calendar_date(e.when.date(), da_fmt::DateStyle::Short)
-                                                 : da_fmt::placeholder(),
-                                timing,
+        const auto day = e.release_date.isEmpty() ? e.when.date() : report_day(e);
+        const QStringList cells{day.isValid() ? da_fmt::calendar_date(day, da_fmt::DateStyle::Short)
+                                              : da_fmt::placeholder(),
+                                timing == QLatin1String("TNS") || timing.isEmpty() ? da_fmt::placeholder() : timing,
                                 e.symbol,
                                 e.company,
                                 std::isfinite(e.eps_estimate) ? da_fmt::number(e.eps_estimate, 2) : da_fmt::placeholder(),

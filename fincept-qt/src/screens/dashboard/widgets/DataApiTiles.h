@@ -53,9 +53,9 @@ class DataApiTile : public BaseWidget {
     /// `quiet`). `user` true (LOAD, the title-bar refresh): sent (billed unless the
     /// service's copy is still fresh); a success is remembered. Errors go to the
     /// overlay (no data yet) or the footer (data kept); a `quiet` request (the
-    /// tile's secondary one) reports none.
+    /// tile's secondary one) may provide its own error presentation.
     void fetch_data(const QString& dataset, const QString& path, const services::fincept_data::QueryParams& query,
-                    bool user, OkFn on_ok, bool quiet = false);
+                    bool user, OkFn on_ok, bool quiet = false, OkFn on_quiet_error = {});
     /// What the LOAD offer says: the data in a few words, one sentence of what it
     /// returns, the button text ("LOAD CURVE") and the faint illustration.
     void set_load_offer(const QString& title, const QString& what, const QString& run_text,
@@ -64,6 +64,7 @@ class DataApiTile : public BaseWidget {
     void set_footer(const QString& prefix, const services::fincept_data::DataResult& r);
     void on_theme_changed() override;
     bool primary_is_placeholder() const;
+    virtual void clear_unavailable_data() {}
     QLabel* footer_ = nullptr;
     bool has_data_ = false;
     /// The /data part is secondary (the tile has live content of its own):
@@ -95,10 +96,9 @@ class DataApiTile : public BaseWidget {
     bool offering_ = false;              ///< the LOAD offer is up (nothing loaded yet)
 };
 
-/// Government yield curve (type id "yield_curve"): US Treasury (Fed H.15, with
-/// the curve 1 month and 1 year ago) or the ECB AAA euro-area spot curve,
-/// chosen by the MarketProfile region unless configured. KPIs: 10Y, 2s10s,
-/// 3m10y and the 10Y change. Config: {"curve": "treasury"|"euro"}.
+/// Government yield curve (type id "yield_curve"). The region selects the
+/// default unless the configuration specifies "treasury", "euro", or "china"
+/// (the ChinaBond curve is available in the no-auth build).
 class YieldCurveWidget : public DataApiTile {
     Q_OBJECT
   public:
@@ -116,6 +116,7 @@ class YieldCurveWidget : public DataApiTile {
     ui::KpiStrip* kpis_ = nullptr;
     QComboBox* curve_combo_ = nullptr;
     QString curve_cfg_; ///< empty = region default
+    QString requested_curve_; ///< market of the current no-auth request
 };
 
 /// Volatility (type id "volatility"): the VIX family from live quotes (VIX9D,
@@ -135,6 +136,7 @@ class VolatilityWidget : public DataApiTile {
     void subscribe_quotes();
     void load_curve(bool refresh);
     void render_curve();
+    void clear_unavailable_data() override;
     QuoteGrid* grid_ = nullptr;
     ui::TimeSeriesChart* chart_ = nullptr;
     QLabel* structure_ = nullptr;
@@ -153,18 +155,19 @@ class CryptoOverviewWidget : public DataApiTile {
 
   protected:
     void showEvent(QShowEvent* e) override;
+    void clear_unavailable_data() override;
 
   private:
     void load(bool refresh);
     ui::KpiStrip* kpis_ = nullptr;
     ui::DonutChart* donut_ = nullptr;
     ui::DataTable* trending_ = nullptr;
+    QLabel* trending_status_ = nullptr;
 };
 
 /// Earnings calendar (type id "earnings_calendar"): the next two weeks of
-/// earnings reports (/data/calendar/earnings, largest companies first), in the
-/// user's locale, filterable to the user's region or to the symbols held in a
-/// portfolio or a saved watchlist. Config: {"scope": "all"|"region"|"mine"}.
+/// earnings reports, filterable by market in the no-auth build and by symbols held
+/// in a portfolio or saved watchlist.
 class EarningsCalendarWidget : public DataApiTile {
     Q_OBJECT
   public:
@@ -180,10 +183,11 @@ class EarningsCalendarWidget : public DataApiTile {
     void load(bool refresh);
     void render();
     QComboBox* scope_combo_ = nullptr;
+    QComboBox* market_combo_ = nullptr;
+    QString market_ = QStringLiteral("us");
     ui::DataTable* table_ = nullptr;
     QVector<services::fincept_data::CalendarEvent> events_;
     QSet<QString> mine_;
-    bool showing_sample_ = false;
     QString scope_ = QStringLiteral("region");
 };
 

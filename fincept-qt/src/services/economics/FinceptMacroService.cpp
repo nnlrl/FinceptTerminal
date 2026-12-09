@@ -1,9 +1,10 @@
 #include "services/economics/FinceptMacroService.h"
+#include "services/economics/PublicMacro.h"
 
 #include "core/config/AppConfig.h"
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
-#include "no_auth/Config.h"
+#include "no_auth/Hidden.h"
 #include "no_auth/placeholder/PlaceholderData.h"
 #include "services/billing/PlanAccess.h"
 #include "storage/cache/CacheManager.h"
@@ -41,6 +42,11 @@ FinceptMacroService& FinceptMacroService::instance() {
 }
 
 FinceptMacroService::FinceptMacroService(QObject* parent) : QObject(parent) {}
+
+QString FinceptMacroService::dataset_id(const QString& endpoint) {
+    QString id = QStringLiteral("macro.") + endpoint;
+    return id.replace(QLatin1Char('/'), QLatin1Char('.'));
+}
 
 double FinceptMacroService::credit_cost(const QString& endpoint) {
     // LIST prices: mirrors the backend defaults (macro.py: METADATA 0.5, everything else 1). Server-side
@@ -146,10 +152,17 @@ void FinceptMacroService::fetch(const QString& request_id, const QString& endpoi
     url.setQuery(query);
 
     if constexpr (no_auth::kNoAuth) {
-        QString dataset = QStringLiteral("macro.") + endpoint;
-        dataset.replace(QLatin1Char('/'), QLatin1Char('.'));
+        const QString dataset = dataset_id(endpoint);
+        if (no_auth::is_hidden(dataset)) {
+            FinceptMacroResult res;
+            res.request_id = request_id;
+            res.endpoint = endpoint;
+            res.error = tr("This macro dataset is hidden.");
+            emit result_ready(res);
+            return;
+        }
         const QString request_key = url.toString(QUrl::RemoveScheme | QUrl::RemoveAuthority | QUrl::FullyEncoded);
-        placeholder::answer(dataset, request_key, this, [this, request_id, endpoint](const QJsonDocument& doc) {
+        macro::fetch_public_macro(dataset, request_key, this, [this, request_id, endpoint](const QJsonDocument& doc) {
             const QJsonObject root = doc.object();
             FinceptMacroResult res;
             res.request_id = request_id;

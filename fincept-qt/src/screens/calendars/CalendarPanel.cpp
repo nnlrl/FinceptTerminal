@@ -29,6 +29,7 @@
 #include <QStackedWidget>
 #include <QStyle>
 #include <QTimer>
+#include <QTimeZone>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -111,10 +112,10 @@ ColumnFit column_fit(fd::CalendarKind kind, int column) {
         return column == 3 || column == 4 ? ColumnFit::Fill : column >= 5 ? ColumnFit::Number : ColumnFit::Content;
     case fd::CalendarKind::Ipos: // DATE SYMBOL COMPANY EXCHANGE | PRICE RANGE OFFER PRICE SHARES | STATUS FILED AMENDED
         return column == 2 ? ColumnFit::Fill : (column >= 4 && column <= 6) ? ColumnFit::Number : ColumnFit::Content;
-    case fd::CalendarKind::Splits: // PAYABLE SYMBOL COMPANY | RATIO | OPTIONABLE
+    case fd::CalendarKind::Splits: // DATE SYMBOL COMPANY | RATIO | OPTIONABLE
         return column == 2 ? ColumnFit::Fill : column == 3 ? ColumnFit::Number : ColumnFit::Content;
     case fd::CalendarKind::Economic: // TIME REGION EVENT PERIOD | ACTUAL CONSENSUS PRIOR REVISED FROM
-        return column == 2 ? ColumnFit::Fill : column >= 4 ? ColumnFit::Number : ColumnFit::Content;
+        return column == 2 ? ColumnFit::Fill : column >= 4 && column < 8 ? ColumnFit::Number : ColumnFit::Content;
     }
     return ColumnFit::Content;
 }
@@ -143,7 +144,7 @@ int calp_max_age_seconds(fd::CalendarKind kind) {
 /// The page delivered to the pane (and kept by it across sessions): the query it
 /// answers, the envelope's data, and the meta the freshness text is made from.
 QJsonObject calp_make_payload(const QDate& start, const QDate& end, const QString& symbol, const QString& sort,
-                              const fd::DataResult& r) {
+                              const QString& market, const fd::DataResult& r) {
     const fd::DataMeta& m = r.meta;
     const fd::Pagination& p = m.pagination;
     QJsonObject payload{
@@ -173,6 +174,11 @@ QJsonObject calp_make_payload(const QDate& start, const QDate& end, const QStrin
         meta.insert(QStringLiteral("source"), m.source);
         meta.insert(QStringLiteral("source_name"), m.source_name);
         payload.insert(QStringLiteral("meta"), meta);
+        if (!market.isEmpty()) {
+            QJsonObject query = payload.value(QStringLiteral("q")).toObject();
+            query.insert(QStringLiteral("market"), market);
+            payload.insert(QStringLiteral("q"), query);
+        }
     }
     return payload;
 }
@@ -355,6 +361,20 @@ void CalendarPanel::build_ui() {
     to_caption_ = caption();
     to_edit_ = date_edit(today.addDays(kDefaultDays));
 
+    if constexpr (no_auth::kNoAuth) {
+        if (kind_ == fd::CalendarKind::Economic || kind_ == fd::CalendarKind::Earnings) {
+            market_caption_ = caption();
+            market_combo_ = new QComboBox(ctrl);
+            market_combo_->addItem(QString(), QStringLiteral("us"));
+            market_combo_->addItem(QString(), QStringLiteral("cn"));
+            market_combo_->setAccessibleName(tr("Market"));
+            hl->addWidget(market_combo_);
+            connect(market_combo_, &QComboBox::currentIndexChanged, this, [this]() {
+                update_signature();
+                apply();
+            });
+        }
+    }
     if (fd::calendar_supports_symbol(kind_)) {
         symbol_caption_ = caption();
         symbol_edit_ = new QLineEdit(ctrl);
@@ -530,8 +550,13 @@ QStringList CalendarPanel::headers() const {
         return {tr("DATE"), tr("SYMBOL"), tr("COMPANY"), tr("EXCHANGE"), tr("PRICE RANGE"), tr("OFFER PRICE"),
                 tr("SHARES"), tr("STATUS"), tr("FILED"), tr("AMENDED")};
     case fd::CalendarKind::Splits:
-        return {tr("PAYABLE"), tr("SYMBOL"), tr("COMPANY"), tr("RATIO"), tr("OPTIONABLE")};
+        return {no_auth::kNoAuth ? tr("EFFECTIVE") : tr("PAYABLE"), tr("SYMBOL"), tr("COMPANY"), tr("RATIO"),
+                tr("OPTIONABLE")};
     case fd::CalendarKind::Economic:
+        if constexpr (no_auth::kNoAuth) {
+            return {tr("DATE / TIME"), tr("REGION"), tr("EVENT"), tr("PERIOD"), tr("ACTUAL"),
+                    tr("FORECAST"), tr("PRIOR"), tr("REVISED FROM"), tr("IMPORTANCE")};
+        }
         return {tr("TIME (LOCAL)"), tr("REGION"), tr("EVENT"),  tr("PERIOD"),
                 tr("ACTUAL"),       tr("CONSENSUS"), tr("PRIOR"), tr("REVISED FROM")};
     }
@@ -560,6 +585,11 @@ void CalendarPanel::retranslate() {
         symbol_edit_->setPlaceholderText(tr("All"));
         symbol_edit_->setToolTip(tr("Only this company (a symbol filter allows a range of up to a year)"));
     }
+    if (market_combo_) {
+        market_caption_->setText(tr("MARKET"));
+        market_combo_->setItemText(0, kind_ == fd::CalendarKind::Economic ? tr("US / Global") : tr("US"));
+        market_combo_->setItemText(1, tr("China A-shares"));
+    }
     if (sort_caption_)
         sort_caption_->setText(tr("ORDER"));
     if (sort_combo_) {
@@ -569,8 +599,11 @@ void CalendarPanel::retranslate() {
     apply_btn_->setText(tr("APPLY"));
     apply_btn_->setToolTip(tr("Load the first page for these dates"));
     refresh_btn_->setText(tr("⟳ REFRESH"));
-    refresh_btn_->setToolTip(tr("Ask for newer data. Each data call is billed like a /market call; while the source "
-                                "has nothing newer the answer comes from this terminal's copy, free."));
+    if constexpr (no_auth::kNoAuth)
+        refresh_btn_->setToolTip(tr("Refresh this calendar from the selected data source."));
+    else
+        refresh_btn_->setToolTip(tr("Ask for newer data. Each data call is billed like a /market call; while the source "
+                                    "has nothing newer the answer comes from this terminal's copy, free."));
     prev_btn_->setText(tr("◀ PREV"));
     next_btn_->setText(tr("NEXT ▶"));
     table_->setToolTip(symbol_column() >= 0 ? tr("Double-click a row to open its symbol in Equity Research · click a "
@@ -653,10 +686,12 @@ void CalendarPanel::start_load(quint64 id) {
     const QDate end = to_edit_->date();
     const QString symbol = symbol_edit_ ? symbol_edit_->text().trimmed().toUpper() : QString();
     const QString sort = sort_combo_ ? sort_combo_->currentData().toString() : QString();
+    const QString market = market_combo_ ? market_combo_->currentData().toString() : QString();
     // The same query as the page on screen: PREV / NEXT / REFRESH apply (a run without
     // a page asked for — the pane's REFRESH / RUN AGAIN — keeps the page on screen);
     // new inputs start at page 1.
-    const bool same = has_data_ && start == q_start_ && end == q_end_ && symbol == q_symbol_ && sort == q_sort_;
+    const bool same = has_data_ && start == q_start_ && end == q_end_ && symbol == q_symbol_ && sort == q_sort_ &&
+                      market == q_market_;
     const int page = !same ? 1 : want_page_ > 0 ? want_page_ : std::max(1, pagination_.page);
     const bool refresh = same && want_refresh_;
     want_page_ = 0;
@@ -665,6 +700,7 @@ void CalendarPanel::start_load(quint64 id) {
     q_end_ = end;
     q_symbol_ = symbol;
     q_sort_ = sort;
+    q_market_ = market;
     set_message(QString(), QString());
 
     auto& svc = fd::FinceptDataService::instance();
@@ -673,16 +709,16 @@ void CalendarPanel::start_load(quint64 id) {
         activate(); // follow the catalogue from now on
     svc.fetch_calendar(
         kind_, start, end, symbol, sort, page, kPageSize, this,
-        [this, id, start, end, symbol, sort](const fd::DataResult& r) {
+        [this, id, start, end, symbol, sort, market](const fd::DataResult& r) {
             if (!pane_->is_current(id))
                 return; // another page / range was asked for meanwhile
             if (r.ok()) {
-                pane_->deliver(id, calp_make_payload(start, end, symbol, sort, r));
+                pane_->deliver(id, calp_make_payload(start, end, symbol, sort, market, r));
                 return;
             }
             on_answer(id, r);
         },
-        refresh);
+        refresh, market);
 }
 
 void CalendarPanel::on_answer(quint64 id, const fd::DataResult& r) {
@@ -749,8 +785,11 @@ void CalendarPanel::on_answer(quint64 id, const fd::DataResult& r) {
         ui::EmptyState::Spec page;
         page.glyph = QStringLiteral("○");
         page.glyph_tone = ui::EmptyState::Tone::Info;
-        page.title = e.kind == ErrorKind::ServerLacksApi ? tr("Calendars are not available on this server")
-                                                         : tr("This calendar is not available on this server");
+        if (no_auth::kNoAuth && e.code == QLatin1String("source_unavailable"))
+            page.title = tr("Calendar unavailable");
+        else
+            page.title = e.kind == ErrorKind::ServerLacksApi ? tr("Calendars are not available on this server")
+                                                             : tr("This calendar is not available on this server");
         page.message = text;
         page.primary = tr("TRY AGAIN");
         page.technical = technical;
@@ -798,6 +837,7 @@ void CalendarPanel::render_payload(const QJsonValue& payload, bool from_cache) {
     q_end_ = QDate::fromString(q.value(QStringLiteral("end")).toString(), Qt::ISODate);
     q_symbol_ = q.value(QStringLiteral("symbol")).toString();
     q_sort_ = q.value(QStringLiteral("sort")).toString();
+    q_market_ = q.value(QStringLiteral("market")).toString();
     remembered_ = from_cache;
     if (from_cache)
         sync_controls_to_query(); // the controls say what the saved page is for
@@ -812,6 +852,15 @@ void CalendarPanel::render_payload(const QJsonValue& payload, bool from_cache) {
         show_no_events();
     else
         result_stack_->setCurrentWidget(table_);
+    if constexpr (no_auth::kNoAuth) {
+        if (kind_ == fd::CalendarKind::Economic && data_.start.isValid() && data_.end.isValid() &&
+            (data_.start > q_start_ || data_.end < q_end_)) {
+            set_message(tr("Source coverage in this window: %1 to %2.")
+                            .arg(data_.start.toString(Qt::ISODate), data_.end.toString(Qt::ISODate))
+                            .toHtmlEscaped(),
+                        QStringLiteral("info"));
+        }
+    }
     update_pager();
     update_freshness();
     if (isVisible())
@@ -826,6 +875,8 @@ QString CalendarPanel::input_signature() const {
         m.insert(QStringLiteral("symbol"), symbol_edit_->text().trimmed().toUpper());
     if (sort_combo_)
         m.insert(QStringLiteral("sort"), sort_combo_->currentData().toString());
+    if (market_combo_)
+        m.insert(QStringLiteral("market"), market_combo_->currentData().toString());
     return ui::autoload::signature_of(m);
 }
 
@@ -854,6 +905,12 @@ void CalendarPanel::sync_controls_to_query() {
             const int idx = sort_combo_->findData(q_sort_);
             if (idx >= 0)
                 sort_combo_->setCurrentIndex(idx);
+        }
+        if (market_combo_) {
+            const QSignalBlocker block(market_combo_);
+            const int idx = market_combo_->findData(q_market_);
+            if (idx >= 0)
+                market_combo_->setCurrentIndex(idx);
         }
         syncing_controls_ = false;
     }
@@ -896,6 +953,8 @@ void CalendarPanel::update_preview() {
     }
 
     QList<QPair<QString, QString>> details;
+    if (market_combo_)
+        details.append({tr("Market"), market_combo_->currentText()});
     details.append({tr("From"), from_edit_->date().toString(Qt::ISODate)});
     details.append({tr("To"), to_edit_->date().toString(Qt::ISODate)});
     if (symbol_edit_) {
@@ -953,7 +1012,9 @@ void CalendarPanel::show_no_events() {
             apply();
         });
     }
-    const QString range = tr("%1 to %2").arg(q_start_.toString(Qt::ISODate), q_end_.toString(Qt::ISODate));
+    const QDate first = data_.start.isValid() ? data_.start : q_start_;
+    const QDate last = data_.end.isValid() ? data_.end : q_end_;
+    const QString range = tr("%1 to %2").arg(first.toString(Qt::ISODate), last.toString(Qt::ISODate));
     QString message = q_symbol_.isEmpty() ? tr("Nothing is scheduled from %1.").arg(range)
                                           : tr("Nothing is scheduled for %1 from %2.").arg(q_symbol_, range);
     const bool sample = no_auth::kNoAuth && placeholder::is_placeholder(last_ok_.meta.source);
@@ -1020,7 +1081,14 @@ void CalendarPanel::populate() {
         const auto& e = data_.events[r];
         switch (kind_) {
         case fd::CalendarKind::Earnings: {
-            table_->setItem(r, 0, when_item(e.when, false));
+            const auto day = QDate::fromString(e.release_date, Qt::ISODate);
+            if (day.isValid()) {
+                auto* date = when_item(day.startOfDay(QTimeZone::UTC), false);
+                date->setToolTip(tr("Release date as published by the data source"));
+                table_->setItem(r, 0, date);
+            } else {
+                table_->setItem(r, 0, when_item(e.when, false));
+            }
             auto* timing = text_item(timing_text(e));
             timing->setToolTip(e.timing);
             table_->setItem(r, 1, timing);
@@ -1077,20 +1145,51 @@ void CalendarPanel::populate() {
                                               fd::has(key) ? QColor(key >= 1.0 ? ui::colors::POSITIVE()
                                                                                : ui::colors::WARNING())
                                                            : QColor()));
-            table_->setItem(r, 4, text_item(e.optionable ? tr("Yes") : tr("No")));
+            table_->setItem(r, 4, text_item(e.optionable ? (*e.optionable ? tr("Yes") : tr("No")) : equity_fmt::dash()));
             break;
         }
         case fd::CalendarKind::Economic: {
-            table_->setItem(r, 0, when_item(e.when, true));
+            if constexpr (no_auth::kNoAuth) {
+                const QDate day = QDate::fromString(e.release_date, Qt::ISODate);
+                if (!e.when.isValid() && day.isValid()) {
+                    auto* when = when_item(day.startOfDay(QTimeZone::UTC), false);
+                    if (!e.time_note.isEmpty())
+                        when->setText(e.release_date + QLatin1Char(' ') + e.time_note);
+                    table_->setItem(r, 0, when);
+                } else {
+                    table_->setItem(r, 0, when_item(e.when, true));
+                }
+            } else {
+                table_->setItem(r, 0, when_item(e.when, true));
+            }
             table_->setItem(r, 1, text_item(e.region));
             table_->setItem(r, 2, text_item(e.event));
             table_->setItem(r, 3, text_item(e.period));
-            auto* actual = number_item(e.actual, num(e.actual));
+            const auto shown = [](double value, const QString& text) {
+                return no_auth::kNoAuth && !text.isEmpty() ? text : num(value);
+            };
+            auto* actual = number_item(e.actual, shown(e.actual, e.actual_text));
+            if constexpr (no_auth::kNoAuth) {
+                if (e.sentiment == QLatin1String("positive")) {
+                    actual->setForeground(QColor(ui::colors::POSITIVE()));
+                    actual->setToolTip(tr("Above forecast"));
+                } else if (e.sentiment == QLatin1String("negative")) {
+                    actual->setForeground(QColor(ui::colors::NEGATIVE()));
+                    actual->setToolTip(tr("Below forecast"));
+                } else if (e.sentiment == QLatin1String("neutral")) {
+                    actual->setToolTip(tr("In line with forecast"));
+                }
+            }
             actual->setFont(bold);
             table_->setItem(r, 4, actual);
-            table_->setItem(r, 5, number_item(e.consensus, num(e.consensus)));
-            table_->setItem(r, 6, number_item(e.prior, num(e.prior)));
-            table_->setItem(r, 7, number_item(e.revised_from, num(e.revised_from)));
+            table_->setItem(r, 5, number_item(e.consensus, shown(e.consensus, e.forecast_text)));
+            table_->setItem(r, 6, number_item(e.prior, shown(e.prior, e.prior_text)));
+            table_->setItem(r, 7, number_item(e.revised_from, shown(e.revised_from, e.revised_from_text)));
+            if constexpr (no_auth::kNoAuth) {
+                const QString label = e.importance == 3 ? tr("High") : e.importance == 2 ? tr("Medium")
+                                          : e.importance == 1 ? tr("Low") : equity_fmt::dash();
+                table_->setItem(r, 8, number_item(e.importance < 0 ? fd::kNaN : e.importance, label));
+            }
             break;
         }
         }

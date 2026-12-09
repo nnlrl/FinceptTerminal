@@ -24,6 +24,7 @@
 
 #include <cmath>
 #include <limits>
+#include <optional>
 
 namespace fincept::services::fincept_data {
 
@@ -340,7 +341,8 @@ enum class CalendarKind { Earnings, Ipos, Splits, Economic };
 
 /// One calendar row. Which fields are filled depends on the calendar kind.
 struct CalendarEvent {
-    QDateTime when; ///< UTC: earnings / economic release time, IPO date, split payable date
+    QDateTime when; ///< UTC: earnings / economic release time, IPO date, split effective or payable date
+    QString release_date; ///< Local calendar date from a date-only earnings or economic source
     QString symbol;
     QString company;
     // earnings
@@ -361,11 +363,18 @@ struct CalendarEvent {
     double offer_price = kNaN;
     double shares = kNaN;
     // splits
-    bool optionable = false;
+    std::optional<bool> optionable;
     double old_shares = kNaN;
     double new_shares = kNaN;
     // economic
-    QString region; ///< country code
+    QString region; ///< country code or name
+    QString time_note;
+    QString actual_text;
+    QString forecast_text;
+    QString prior_text;
+    QString revised_from_text;
+    QString sentiment;
+    int importance = -1;
     QString period; ///< "Oct", "Q3", ...
     double actual = kNaN;
     double consensus = kNaN;

@@ -1257,7 +1257,7 @@ fincept_add_test(tst_equity_financials_analytics
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityFinancialsAnalytics.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityStatementModel.cpp")
 
-# The fixture resource exercises the same lookup and date expansion as the app.
+# Only tests package the sample envelopes.
 fincept_add_test(tst_placeholder_data
     tst_placeholder_data.cpp
     "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
@@ -1266,6 +1266,51 @@ fincept_add_test(tst_placeholder_data
     "${PROJECT_SOURCE_DIR}/resources/no_auth/geo/geo.qrc")
 target_compile_definitions(tst_placeholder_data PRIVATE FINCEPT_NO_AUTH=1)
 set_target_properties(tst_placeholder_data PROPERTIES AUTORCC ON)
+
+fincept_add_test(tst_no_auth_data_sources
+    tst_no_auth_data_sources.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/DataSources.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/repositories/SettingsRepository.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/secure/SecureStorage.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/Database.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/SqliteSupport.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/MigrationRunner.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v001_initial.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v013_news_articles.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sync/CloudSyncSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sync/SyncOutbox.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_compile_definitions(tst_no_auth_data_sources PRIVATE FINCEPT_NO_AUTH=1)
+target_link_libraries(tst_no_auth_data_sources PRIVATE Qt6::Sql)
+
+fincept_add_test(tst_cboe_vix_settlement
+    tst_cboe_vix_settlement.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/CboeVixSettlementParse.cpp")
+
+fincept_add_test(tst_coingecko_overview
+    tst_coingecko_overview.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/CoinGeckoOverviewParse.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/fincept_data/FinceptDataParse.cpp")
+
+fincept_add_test(tst_public_economic_calendar
+    tst_public_economic_calendar.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/EconomicCalendarParse.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp")
+
+fincept_add_test(tst_public_company_calendar
+    tst_public_company_calendar.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/CompanyCalendarParse.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/fincept_data/FinceptDataParse.cpp")
+
+fincept_add_test(tst_yahoo_equity_research
+    tst_yahoo_equity_research.cpp
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/YahooEquityResearchParse.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/OptionPricing.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/OptionModels.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/RatesMath.cpp")
 
 # Run the same visibility and request contracts in both build modes.
 foreach(_mode IN ITEMS off on)
@@ -1304,3 +1349,15 @@ add_custom_target(fincept_unit_tests DEPENDS ${_fincept_test_targets})
 set_target_properties(fincept_unit_tests PROPERTIES FOLDER "tests")
 list(JOIN _fincept_test_targets ", " _fincept_test_list)
 message(STATUS "Fincept tests (target fincept_unit_tests): ${_fincept_test_list}")
+
+# Recorded sovereign yield responses exercise the same adapters as the public
+# Dashboard and Derivatives. The tests need only the Python standard library.
+find_program(FINCEPT_YIELD_TEST_PYTHON NAMES python3 python)
+if(FINCEPT_YIELD_TEST_PYTHON)
+    add_test(NAME test_public_yield_curves
+        COMMAND "${FINCEPT_YIELD_TEST_PYTHON}" -B -m unittest discover
+                -s "${CMAKE_CURRENT_SOURCE_DIR}" -p test_public_yield_curves.py)
+    add_test(NAME test_public_macro
+        COMMAND "${FINCEPT_YIELD_TEST_PYTHON}" -B -m unittest discover
+                -s "${CMAKE_CURRENT_SOURCE_DIR}" -p test_public_macro.py)
+endif()

@@ -888,7 +888,8 @@ QMenu* ToolBar::build_view_menu() {
     panels->addSeparator();
     panels->addAction(tr("Equity Research"), this, [this]() { emit action_triggered("panel_research"); });
     panels->addAction(tr("Economics"), this, [this]() { emit action_triggered("panel_economics"); });
-    panels->addAction(tr("Geopolitics"), this, [this]() { emit action_triggered("panel_geopolitics"); });
+    if (!no_auth::is_hidden(u"geopolitics"))
+        panels->addAction(tr("Geopolitics"), this, [this]() { emit action_triggered("panel_geopolitics"); });
     panels->addAction(tr("AI Chat"), this, [this]() { emit action_triggered("panel_ai_chat"); });
     m->addSeparator();
 
@@ -921,7 +922,8 @@ QMenu* ToolBar::build_view_menu() {
     qs_econ->addAction(tr("Economics"), this, [this]() { emit action_triggered("perspective_economics"); });
     qs_econ->addAction(tr("Data Sources"), this, [this]() { emit action_triggered("perspective_data"); });
 
-    persp->addAction(tr("Geopolitics View"), this, [this]() { emit action_triggered("perspective_geopolitics"); });
+    if (!no_auth::is_hidden(u"geopolitics"))
+        persp->addAction(tr("Geopolitics View"), this, [this]() { emit action_triggered("perspective_geopolitics"); });
 
     auto* qs_ai = persp->addMenu(tr("AI && Quant"));
     qs_ai->setStyleSheet(popup_ss());

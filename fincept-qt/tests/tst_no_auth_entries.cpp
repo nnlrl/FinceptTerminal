@@ -64,6 +64,35 @@ class NoAuthEntriesTest : public QObject {
         QVERIFY(commands.contains("screen:ai_chat"));
     }
 
+    void command_search_hides_maritime_and_geopolitics_in_no_auth() {
+        CommandRegistry commands;
+        commands.register_items(fincept::command::seed::all());
+        for (const QString& id : QStringList{"screen:maritime", "maritime.vessel", "docs.maritime",
+                                             "screen:geopolitics", "geopolitics.monitor", "docs.geopolitics"})
+            QCOMPARE(commands.contains(id), !kNoAuth);
+        QVERIFY(commands.contains("screen:relationship_map"));
+        QVERIFY(commands.contains("economics.fincept"));
+    }
+
+    void archived_workspace_drops_maritime_and_geopolitics() {
+        const QByteArray state = R"(<Area><Widget Name="maritime#dup2"/><Widget Name="geopolitics"/><Widget Name="relationship_map"/></Area>)";
+        const QStringList expected = kNoAuth ? QStringList{"relationship_map"}
+                                             : QStringList{"maritime#dup2", "geopolitics", "relationship_map"};
+        QCOMPARE(fincept::dock_state::widget_names(fincept::no_auth::without_hidden_panels(qCompress(state))),
+                 expected);
+    }
+
+    void dashboard_and_macro_entries_use_the_shared_policy() {
+        CommandRegistry commands;
+        for (const QString& id : QStringList{"maritime_vessels", "geopolitics_events", "macro.wgb.sovereign-cds", "macro.wgb.credit-ratings",
+                                             "macro.wgb.bond-spreads", "macro.wgb.yield-forecast"})
+            QCOMPARE(commands.register_item({.id = id, .title = id, .group = "data"}), !kNoAuth);
+
+        for (const QString& id : QStringList{"macro.wgb.country-detail", "macro.wgb.inverted-yields",
+                                             "macro.wgb.central-bank-rates"})
+            QVERIFY(commands.register_item({.id = id, .title = id, .group = "data"}));
+    }
+
     void command_search_omits_quantlib_and_its_sections() {
         const QStringList modules{
             "core", "analysis", "curves", "economics", "instruments", "ml",

@@ -8,6 +8,7 @@
 #include "datahub/TopicPolicy.h"
 #include "network/http/HttpClient.h"
 #include "no_auth/Config.h"
+#include "no_auth/data_sources/DataSources.h"
 #include "no_auth/placeholder/PlaceholderData.h"
 
 #include <QJsonDocument>
@@ -15,12 +16,14 @@
 #include <QJsonValue>
 #include <QPointer>
 
+#include <algorithm>
 #include <chrono>
 
 namespace fincept::services {
 
 namespace {
 constexpr const char* kMacroCalTopic = "econ:fincept:upcoming_events";
+constexpr const char* kPublicCalTopics = "econ:public:upcoming_events:*";
 
 // Path appended to AppConfig::api_base_url(). Requests go through the shared
 // HttpClient, which attaches the signed-in user's session key (X-API-Key /
@@ -92,6 +95,11 @@ void MacroCalendarService::ensure_registered_with_hub() {
     policy.min_interval_ms = 5 * 60 * 1000;
     policy.refresh_timeout_ms = 30 * 1000;
     hub.set_policy(QString::fromLatin1(kMacroCalTopic), policy);
+    if constexpr (no_auth::kNoAuth) {
+        hub.set_policy_pattern(QString::fromLatin1(kPublicCalTopics), policy);
+        hub_registered_ = true;
+        return;
+    }
 
     // What lifts a refusal backoff: a new sign-in / key, or credits again.
     auto& am = auth::AuthManager::instance();
@@ -117,7 +125,27 @@ void MacroCalendarService::ensure_registered_with_hub() {
 }
 
 QStringList MacroCalendarService::topic_patterns() const {
+    if constexpr (no_auth::kNoAuth)
+        return {QString::fromLatin1(kPublicCalTopics)};
     return {QString::fromLatin1(kMacroCalTopic)};
+}
+
+QString MacroCalendarService::dashboard_topic(const QString& market) {
+    if constexpr (no_auth::kNoAuth) {
+        namespace sources = no_auth::data_sources;
+        const auto& datasets = sources::catalog();
+        const auto dataset = std::find_if(datasets.cbegin(), datasets.cend(), [&](const sources::Dataset& candidate) {
+            return candidate.id == QLatin1String("calendar.economic") && candidate.market == market;
+        });
+        QString source = QStringLiteral("selection-error");
+        if (dataset != datasets.cend()) {
+            const auto selection = sources::selected_source(*dataset);
+            if (selection.is_ok())
+                source = selection.value();
+        }
+        return QStringLiteral("econ:public:upcoming_events:%1:%2").arg(market, source);
+    }
+    return QString::fromLatin1(kMacroCalTopic);
 }
 
 void MacroCalendarService::publish_refused(const QString& message, auth::RefusalLatch::Kind kind) {
@@ -149,28 +177,32 @@ void MacroCalendarService::release_refusal(const char* why) {
 }
 
 void MacroCalendarService::refresh(const QStringList& topics) {
-    // Single-topic producer — the hub may pass the topic list redundantly,
-    // but there's only ever one fetch to do.
+    if constexpr (no_auth::kNoAuth) {
+        for (const auto& topic : topics) {
+            const QString market = topic.section(QLatin1Char(':'), 3, 3);
+            if (topic != dashboard_topic(market)) {
+                fincept::datahub::DataHub::instance().publish_error(topic, tr("The calendar data source changed."));
+                continue;
+            }
+            const auto key = QStringLiteral("/data/calendar/economic?limit=500&market=%1").arg(market);
+            placeholder::answer(QStringLiteral("calendar.economic"), key, this, [topic](const QJsonDocument& doc) {
+                auto& hub = fincept::datahub::DataHub::instance();
+                const QJsonObject root = doc.object();
+                if (!root.value(QStringLiteral("success")).toBool()) {
+                    const QString message = HttpClient::error_text_from_body(root);
+                    hub.publish_error(topic, message.isEmpty() ? tr("Calendar request failed") : message);
+                    return;
+                }
+                auto feed = root.value(QStringLiteral("data")).toObject();
+                feed.insert(QStringLiteral("meta"), root.value(QStringLiteral("meta")));
+                hub.publish(topic, QVariant::fromValue(feed));
+            });
+        }
+        return;
+    }
     const QString topic = QString::fromLatin1(kMacroCalTopic);
     if (!topics.contains(topic))
         return;
-
-    if constexpr (no_auth::kNoAuth) {
-        placeholder::answer(QStringLiteral("macro.upcoming-events"), QString::fromLatin1(kMacroCalPath), this,
-                            [topic](const QJsonDocument& doc) {
-            auto& hub = fincept::datahub::DataHub::instance();
-            const QJsonObject root = doc.object();
-            if (!root.value(QStringLiteral("success")).toBool()) {
-                const QString message = HttpClient::error_text_from_body(root);
-                hub.publish_error(topic, message.isEmpty() ? tr("Calendar request failed") : message);
-                return;
-            }
-            const QJsonObject feed{{QStringLiteral("events"), macro_cal_parse_events(doc)},
-                                   {QStringLiteral("meta"), root.value(QStringLiteral("meta")).toObject()}};
-            hub.publish(topic, QVariant::fromValue(feed));
-        });
-        return;
-    }
 
     // Account-only data: never ask without a key. The dashboard topics are
     // pre-warmed while the login screen is up (main.cpp), which used to send
