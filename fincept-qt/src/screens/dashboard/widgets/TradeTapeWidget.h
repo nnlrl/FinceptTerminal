@@ -47,6 +47,7 @@ class TradeTapeWidget : public BaseWidget {
     };
 
     void apply_styles();
+    void update_title();
     void on_trade(const QVariant& v);
     void prepend_trade(const fincept::trading::TradeData& td);
     /// Coalesces render() calls and caps them at 10 Hz.

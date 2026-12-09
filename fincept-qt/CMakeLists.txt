@@ -2097,6 +2097,9 @@ set(SCREEN_SOURCES
     src/screens/equity_trading/EquityTradingScreen_Paper.cpp
     src/screens/equity_trading/EquitySymbolBox.cpp
     src/screens/equity_trading/EquityQuoteSnapshot.cpp
+    src/services/equity_market_data/AlpacaIexFeed.cpp
+    src/services/equity_market_data/AlpacaIexService.cpp
+    src/screens/equity_trading/EquityMarketPanel.cpp
     src/screens/equity_trading/EquityTradingScreen_Streams.cpp
     src/screens/equity_trading/EquityTradingScreen_Handlers.cpp
     src/screens/equity_trading/EquityTradingScreen_Watchlists.cpp
@@ -2773,6 +2776,9 @@ set_source_files_properties(
     src/screens/equity_trading/EquityTradingScreen_Paper.cpp
     src/screens/equity_trading/EquitySymbolBox.cpp
     src/screens/equity_trading/EquityQuoteSnapshot.cpp
+    src/services/equity_market_data/AlpacaIexFeed.cpp
+    src/services/equity_market_data/AlpacaIexService.cpp
+    src/screens/equity_trading/EquityMarketPanel.cpp
     src/screens/equity_trading/EquityTradingScreen_Streams.cpp
     src/screens/equity_trading/EquityTradingScreen_Handlers.cpp
     src/screens/equity_trading/EquityTradingScreen_Watchlists.cpp

@@ -1312,6 +1312,14 @@ fincept_add_test(tst_yahoo_equity_research
     "${PROJECT_SOURCE_DIR}/src/services/options/OptionModels.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/options/RatesMath.cpp")
 
+if(HAS_WEBSOCKETS)
+    fincept_add_test(tst_alpaca_iex_feed
+        tst_AlpacaIexFeed.cpp
+        "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/AlpacaIexFeed.cpp")
+    target_compile_definitions(tst_alpaca_iex_feed PRIVATE HAS_QT_WEBSOCKETS)
+    target_link_libraries(tst_alpaca_iex_feed PRIVATE Qt6::WebSockets Qt6::Network)
+endif()
+
 # Run the same visibility and request contracts in both build modes.
 foreach(_mode IN ITEMS off on)
     fincept_add_test(tst_no_auth_entries_${_mode}

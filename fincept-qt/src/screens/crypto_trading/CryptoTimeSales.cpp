@@ -1,6 +1,10 @@
 // CryptoTimeSales.cpp — custom-painted real-time trade tape
 #include "screens/crypto_trading/CryptoTimeSales.h"
 
+#include <QScrollBar>
+#include <QSignalBlocker>
+#include <QWheelEvent>
+
 #include "ui/formatting/FormatWidgets.h"
 #include "ui/formatting/NumberFormat.h"
 #include "ui/theme/Theme.h"
@@ -72,6 +76,36 @@ CryptoTimeSales::CryptoTimeSales(QWidget* parent) : QWidget(parent) {
     });
 }
 
+void CryptoTimeSales::set_show_trade_side(bool show) {
+    show_trade_side_ = show;
+    cache_dirty_ = true;
+    update();
+}
+
+void CryptoTimeSales::set_scrollable(bool enabled) {
+    if (enabled && !scroll_) {
+        scroll_ = new QScrollBar(Qt::Vertical, this);
+        connect(scroll_, &QScrollBar::valueChanged, this, [this] {
+            cache_dirty_ = true;
+            update();
+        });
+    } else if (!enabled && scroll_) {
+        delete scroll_;
+        scroll_ = nullptr;
+    }
+    cache_dirty_ = true;
+    update();
+}
+
+void CryptoTimeSales::wheelEvent(QWheelEvent* event) {
+    if (scroll_ && scroll_->maximum() > 0) {
+        scroll_->setValue(scroll_->value() - event->angleDelta().y() / 40);
+        event->accept();
+        return;
+    }
+    QWidget::wheelEvent(event);
+}
+
 void CryptoTimeSales::set_price_market(const QString& market) {
     if (market == price_market_)
         return;
@@ -110,6 +144,8 @@ void CryptoTimeSales::add_trade(const TradeEntry& trade) {
 }
 
 void CryptoTimeSales::set_trades(const QVector<TradeEntry>& trades) {
+    if (scroll_)
+        scroll_->setValue(0);
     {
         QMutexLocker lock(&mutex_);
         trades_ = trades;
@@ -157,72 +193,84 @@ void CryptoTimeSales::paintEvent(QPaintEvent* /*event*/) {
 }
 
 void CryptoTimeSales::rebuild_cache() {
-    const int w = width();
     const int h = height();
-    if (w <= 0 || h <= 0)
+    if (width() <= 0 || h <= 0)
         return;
 
-    cache_ = QPixmap(w, h);
-    cache_.fill(kBgBase());
-
     const QFont tape_font = ui::fonts::font(-2);
-    QPainter p(&cache_);
-    p.setFont(tape_font);
-
-    // Row height and the fixed TIME / side columns follow the font size.
     const QFontMetrics fm(tape_font);
     const int row_h = std::max(ROW_H, fm.height() + 4);
-    const int time_w = std::max(70, fm.horizontalAdvance(QStringLiteral("00:00:00")) + 4);
-    const int side_w = std::max(26, fm.horizontalAdvance(QStringLiteral("W")) + 8);
-    const int price_x = time_w + 4;
-
+    const int max_rows = std::max(0, (h - row_h) / row_h);
     QVector<TradeEntry> snapshot;
     {
         QMutexLocker lock(&mutex_);
         snapshot = trades_;
     }
 
-    // Header row
+    int w = width();
+    int offset = 0;
+    if (scroll_) {
+        const int scroll_max = std::max(0, static_cast<int>(snapshot.size()) - max_rows);
+        const QSignalBlocker blocker(scroll_);
+        scroll_->setRange(0, scroll_max);
+        scroll_->setPageStep(max_rows);
+        scroll_->setVisible(scroll_max > 0);
+        if (scroll_max > 0) {
+            const int scrollbar_width = scroll_->sizeHint().width();
+            w -= scrollbar_width;
+            scroll_->setGeometry(w, 0, scrollbar_width, h);
+            offset = scroll_->value();
+        }
+    }
+    if (w <= 0)
+        return;
+
+    cache_ = QPixmap(w, h);
+    cache_.fill(kBgBase());
+    QPainter p(&cache_);
+    p.setFont(tape_font);
+
+    const int time_w = std::max(70, fm.horizontalAdvance(QStringLiteral("00:00:00")) + 4);
+    const int side_w = show_trade_side_ ? std::max(26, fm.horizontalAdvance(QStringLiteral("W")) + 8) : 0;
+    const int price_x = time_w + 4;
+    const int number_w = std::max(0, (w - price_x - side_w - 4) / 2);
+
     p.setPen(kTextDim());
     p.drawText(QRect(4, 0, time_w, row_h), Qt::AlignLeft | Qt::AlignVCenter, tr("TIME"));
     const QString quote = pair_quote_ccy(price_market_);
-    p.drawText(QRect(price_x, 0, w / 3, row_h), Qt::AlignRight | Qt::AlignVCenter,
+    p.drawText(QRect(price_x, 0, number_w, row_h), Qt::AlignRight | Qt::AlignVCenter,
                quote.isEmpty() ? tr("PRICE") : fincept::ui::formatting::header(tr("PRICE"), quote));
-    p.drawText(QRect(price_x + w / 3, 0, w / 3, row_h), Qt::AlignRight | Qt::AlignVCenter, tr("QTY"));
-    p.drawText(QRect(w - side_w - 4, 0, side_w, row_h), Qt::AlignCenter | Qt::AlignVCenter,
-               tr("S", "column header: trade side (buy/sell)"));
+    p.drawText(QRect(price_x + number_w, 0, number_w, row_h), Qt::AlignRight | Qt::AlignVCenter, tr("QTY"));
+    if (show_trade_side_) {
+        p.drawText(QRect(w - side_w - 4, 0, side_w, row_h), Qt::AlignCenter | Qt::AlignVCenter,
+                   tr("S", "column header: trade side (buy/sell)"));
+    }
 
-    const int max_rows = (h - row_h) / row_h;
-    const int count = std::min(static_cast<int>(snapshot.size()), max_rows);
-
+    const int count = std::min(static_cast<int>(snapshot.size()) - offset, max_rows);
     for (int i = 0; i < count; ++i) {
-        const auto& t = snapshot[i];
+        const auto& t = snapshot[offset + i];
         const int y = (i + 1) * row_h;
         const QColor bg = (i % 2 == 0) ? kRowEven() : kRowOdd();
         p.fillRect(0, y, w, row_h, bg);
 
         const bool is_buy = (t.side == "buy");
-        const QColor price_color = is_buy ? kColorBuy() : kColorSell();
+        const bool is_sell = (t.side == "sell");
+        const QColor price_color = is_buy ? kColorBuy() : is_sell ? kColorSell() : kTextSec();
 
-        // Time
         p.setPen(kTextDim());
         p.drawText(QRect(4, y, time_w, row_h), Qt::AlignLeft | Qt::AlignVCenter,
                    QDateTime::fromMSecsSinceEpoch(t.timestamp).toString("HH:mm:ss"));
-
-        // Price — magnitude-scaled precision; a fixed 2 dp printed every fill
-        // on a sub-cent pair as "0.00", making the tape useless.
         p.setPen(price_color);
-        p.drawText(QRect(price_x, y, w / 3, row_h), Qt::AlignRight | Qt::AlignVCenter,
+        p.drawText(QRect(price_x, y, number_w, row_h), Qt::AlignRight | Qt::AlignVCenter,
                    pair_price(t.price, price_market_));
-
-        // Quantity
         p.setPen(kTextSec());
-        p.drawText(QRect(price_x + w / 3, y, w / 3, row_h), Qt::AlignRight | Qt::AlignVCenter, format_size(t.amount));
+        p.drawText(QRect(price_x + number_w, y, number_w, row_h), Qt::AlignRight | Qt::AlignVCenter, format_size(t.amount));
 
-        // Side indicator
-        p.setPen(price_color);
-        p.drawText(QRect(w - side_w - 4, y, side_w, row_h), Qt::AlignCenter | Qt::AlignVCenter,
-                   is_buy ? tr("B", "trade side: buy") : tr("S", "trade side: sell"));
+        if (show_trade_side_ && (is_buy || is_sell)) {
+            p.setPen(price_color);
+            p.drawText(QRect(w - side_w - 4, y, side_w, row_h), Qt::AlignCenter | Qt::AlignVCenter,
+                       is_buy ? tr("B", "trade side: buy") : tr("S", "trade side: sell"));
+        }
     }
 
     if (count == 0) {

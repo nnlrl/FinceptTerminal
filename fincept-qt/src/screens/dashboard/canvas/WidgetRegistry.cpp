@@ -291,7 +291,7 @@ WidgetRegistry::WidgetRegistry() {
     register_widget({"working_orders", QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Working Orders"),
                      QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Trading"),
                      QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry",
-                                       "Pending/working orders for a broker account — click × to cancel"),
+                                       "Working orders or a U.S. stock quote — choose the view in settings"),
                      6, 5, 3, 3, [](const QJsonObject& cfg, QWidget* p) { return new widgets::OrderBookMiniWidget(cfg, p); }});
 
     register_widget({"margin_usage", QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Margin Usage"),
@@ -358,7 +358,7 @@ WidgetRegistry::WidgetRegistry() {
     register_widget({"trade_tape", QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Trade Tape"),
                      QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "Markets"),
                      QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry",
-                                       "Live trade prints for a crypto pair — ws:<exchange>:trades:<pair>"),
+                                       "Live trades for a crypto pair or U.S. stock"),
                      4, 5, 3, 4, [](const QJsonObject& cfg, QWidget* p) { return new widgets::TradeTapeWidget(cfg, p); }});
 
     register_widget({"news_category", QT_TRANSLATE_NOOP("fincept::screens::WidgetRegistry", "News — Category"),

@@ -3,6 +3,7 @@
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
 #include "screens/dashboard/widgets/DashboardFormat.h"
+#include "services/equity_market_data/AlpacaIexService.h"
 #include "trading/TradingTypes.h"
 #include "ui/theme/Theme.h"
 
@@ -46,6 +47,10 @@ TradeTapeWidget::TradeTapeWidget(const QJsonObject& cfg, QWidget* parent) : Base
     connect(this, &BaseWidget::refresh_requested, this, [this]() {
         if (!isVisible())
             return; // showEvent() subscribes; never keep a hidden tile subscribed
+        if (exchange_ == "alpaca-iex") {
+            services::equity::AlpacaIexService::instance().retry();
+            return;
+        }
         hub_resubscribe();
     });
 
@@ -64,15 +69,17 @@ QJsonObject TradeTapeWidget::config() const {
 
 void TradeTapeWidget::apply_config(const QJsonObject& cfg) {
     exchange_ = cfg.value("exchange").toString("kraken").trimmed().toLower();
-    if (exchange_ != "kraken" && exchange_ != "hyperliquid")
+    if (exchange_ != "kraken" && exchange_ != "hyperliquid" && exchange_ != "alpaca-iex")
         exchange_ = "kraken";
     pair_ = cfg.value("pair").toString("BTC/USD").trimmed();
-    if (pair_.isEmpty())
+    if (exchange_ == "alpaca-iex")
+        pair_ = services::equity::iex_symbol(pair_);
+    else if (pair_.isEmpty())
         pair_ = "BTC/USD";
     max_rows_ = qBound(5, cfg.value("max_rows").toInt(20), 200);
     // Name the stream in the title: two tapes on different pairs were both
     // just "TRADES".
-    set_title(tr("TRADES \xc2\xb7 %1 \xc2\xb7 %2").arg(exchange_.toUpper(), pair_));
+    update_title();
 
     trades_.clear();
     render_all();
@@ -84,7 +91,17 @@ void TradeTapeWidget::apply_config(const QJsonObject& cfg) {
 void TradeTapeWidget::hub_resubscribe() {
     auto& hub = datahub::DataHub::instance();
     hub.unsubscribe(this);
-    const QString topic = QStringLiteral("ws:") + exchange_ + QStringLiteral(":trades:") + pair_;
+    const bool iex = exchange_ == "alpaca-iex";
+    if (iex) {
+        if (pair_.isEmpty()) {
+            untrack_topics();
+            set_error(tr("Choose a U.S. stock symbol."));
+            return;
+        }
+        services::equity::AlpacaIexService::instance();
+    }
+    const QString topic = iex ? services::equity::iex_topic(true, pair_)
+                              : QStringLiteral("ws:") + exchange_ + QStringLiteral(":trades:") + pair_;
     // Nothing on the tape yet: show the loading state, so a pair that never
     // trades (unknown on this exchange, stream down) ends in the watchdog's
     // "No data yet" instead of a silent empty grid.
@@ -168,15 +185,16 @@ void TradeTapeWidget::fill_row(int row, const Trade& t, const QColor& buy, const
         }
         return item;
     };
-    const QColor& col = (t.side.compare("buy", Qt::CaseInsensitive) == 0) ? buy : sell;
+    const QColor col = t.side.isEmpty() ? QColor(ui::colors::TEXT_PRIMARY())
+                                       : t.side.compare("buy", Qt::CaseInsensitive) == 0 ? buy : sell;
     cell(0)->setText(t.when.toString("HH:mm:ss"));
     QTableWidgetItem* px = cell(1);
     // Shared dashboard price format: a sub-dollar coin printed "0.12" / "0.00".
-    px->setText(dash_fmt::price(t.price, pair_));
+    px->setText(dash_fmt::price(t.price, exchange_ == "alpaca-iex" ? pair_ + "/USD" : pair_));
     px->setForeground(col);
     px->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
     QTableWidgetItem* sz = cell(2);
-    sz->setText(QString::number(t.amount, 'f', 4));
+    sz->setText(exchange_ == "alpaca-iex" ? dash_fmt::quantity(t.amount) : QString::number(t.amount, 'f', 4));
     sz->setForeground(col);
     sz->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
 }
@@ -228,14 +246,20 @@ QDialog* TradeTapeWidget::make_config_dialog(QWidget* parent) {
     auto* form = new QFormLayout(dlg);
 
     auto* ex = new QComboBox(dlg);
-    ex->addItems({"kraken", "hyperliquid"});
-    ex->setCurrentText(exchange_);
-    form->addRow(tr("Exchange"), ex);
+    ex->addItem("Kraken", "kraken");
+    ex->addItem("Hyperliquid", "hyperliquid");
+    ex->addItem(tr("U.S. stocks (Alpaca IEX)"), "alpaca-iex");
+    ex->setCurrentIndex(ex->findData(exchange_));
+    form->addRow(tr("Market"), ex);
 
     auto* pair = new QLineEdit(dlg);
     pair->setText(pair_);
-    pair->setPlaceholderText(tr("e.g. BTC/USD"));
-    form->addRow(tr("Pair"), pair);
+    const auto update_placeholder = [ex, pair] {
+        pair->setPlaceholderText(ex->currentData() == "alpaca-iex" ? tr("e.g. AAPL") : tr("e.g. BTC/USD"));
+    };
+    update_placeholder();
+    connect(ex, &QComboBox::currentIndexChanged, dlg, update_placeholder);
+    form->addRow(tr("Symbol or pair"), pair);
 
     auto* spin = new QSpinBox(dlg);
     spin->setRange(5, 200);
@@ -247,11 +271,11 @@ QDialog* TradeTapeWidget::make_config_dialog(QWidget* parent) {
 
     connect(buttons, &QDialogButtonBox::accepted, dlg, [this, dlg, ex, pair, spin]() {
         QJsonObject cfg;
-        cfg.insert("exchange", ex->currentText());
+        cfg.insert("exchange", ex->currentData().toString());
         cfg.insert("pair", pair->text().trimmed());
         cfg.insert("max_rows", spin->value());
         apply_config(cfg);
-        emit config_changed(cfg);
+        emit config_changed(config());
         dlg->accept();
     });
     connect(buttons, &QDialogButtonBox::rejected, dlg, &QDialog::reject);
@@ -273,9 +297,15 @@ void TradeTapeWidget::apply_styles() {
                  ui::colors::TEXT_SECONDARY()));
 }
 
+void TradeTapeWidget::update_title() {
+    const QString source = exchange_ == "alpaca-iex" ? services::equity::iex_trade_label()
+                                                     : exchange_.toUpper();
+    set_title(tr("TRADES · %1 · %2").arg(source, pair_));
+}
+
 void TradeTapeWidget::retranslateUi() {
     BaseWidget::retranslateUi();
-    set_title(tr("TRADES \xc2\xb7 %1 \xc2\xb7 %2").arg(exchange_.toUpper(), pair_));
+    update_title();
     render_all(); // re-renders header + side labels in the new language
 }
 

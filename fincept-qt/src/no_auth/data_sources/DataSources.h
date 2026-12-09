@@ -14,6 +14,8 @@ struct Source {
     QString credential;
     QString unavailable_reason;
     placeholder::LiveFn fetch;
+    QString additional_credential = {};
+    bool stream = false;
 };
 
 struct Dataset {
