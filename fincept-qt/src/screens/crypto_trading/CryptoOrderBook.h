@@ -30,6 +30,9 @@ class CryptoOrderBook : public QWidget {
     /// clicked into the order ticket) while the new pair's first snapshot loads.
     void clear();
 
+    /// Use the compact book-only view for a read-only market quote panel.
+    void set_book_only();
+
     /// The market the levels come from: its quote asset is the price unit named
     /// in the BID / ASK headers, and it decides the price decimals.
     void set_price_market(const QString& market);
@@ -54,6 +57,7 @@ class CryptoOrderBook : public QWidget {
     QString price_market_; // set by the screen (set_price_market); empty = unit not known yet
 
     // Mode buttons
+    QWidget* header_ = nullptr;
     QPushButton* mode_btns_[4] = {};
     QLabel* title_label_ = nullptr;
     QLabel* spread_label_ = nullptr;

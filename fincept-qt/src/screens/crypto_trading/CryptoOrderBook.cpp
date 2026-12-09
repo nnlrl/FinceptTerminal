@@ -93,10 +93,10 @@ CryptoOrderBook::CryptoOrderBook(QWidget* parent) : QWidget(parent) {
     layout->setSpacing(0);
 
     // Header with mode toggle buttons
-    auto* header = new QWidget(this);
-    header->setObjectName("cryptoObHeader");
-    header->setMinimumHeight(HEADER_H);
-    auto* h_layout = new QHBoxLayout(header);
+    header_ = new QWidget(this);
+    header_->setObjectName("cryptoObHeader");
+    header_->setMinimumHeight(HEADER_H);
+    auto* h_layout = new QHBoxLayout(header_);
     h_layout->setContentsMargins(8, 0, 8, 0);
     h_layout->setSpacing(2);
 
@@ -116,7 +116,7 @@ CryptoOrderBook::CryptoOrderBook(QWidget* parent) : QWidget(parent) {
         connect(mode_btns_[i], &QPushButton::clicked, this, [this, i]() { set_active_mode(i); });
         h_layout->addWidget(mode_btns_[i]);
     }
-    layout->addWidget(header);
+    layout->addWidget(header_);
 
     // Spread label
     spread_label_ = new QLabel(tr("Spread: --"));
@@ -144,6 +144,11 @@ CryptoOrderBook::CryptoOrderBook(QWidget* parent) : QWidget(parent) {
         cache_dirty_ = true;
         update();
     });
+}
+
+void CryptoOrderBook::set_book_only() {
+    set_active_mode(0);
+    header_->hide();
 }
 
 void CryptoOrderBook::set_price_market(const QString& market) {
@@ -232,8 +237,11 @@ void CryptoOrderBook::set_data(const QVector<QPair<double, double>>& bids, const
         spread_ = spread;
         spread_pct_ = spread_pct;
     }
-    has_spread_data_ = true;
-    render_spread_label();
+    has_spread_data_ = !bids.isEmpty() && !asks.isEmpty();
+    if (has_spread_data_)
+        render_spread_label();
+    else
+        spread_label_->setText(tr("Spread: --"));
 
     // Feed the Imb / Sig list views — add_tick_snapshot() had no caller, so both
     // modes rendered a header row and nothing else. One snapshot per

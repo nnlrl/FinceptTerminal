@@ -10,6 +10,8 @@
 #include <QVector>
 #include <QWidget>
 
+class QScrollBar;
+
 namespace fincept::screens::crypto {
 
 class CryptoTimeSales : public QWidget {
@@ -30,10 +32,13 @@ class CryptoTimeSales : public QWidget {
     /// What the empty tape says instead of "Waiting for trades…" (e.g. why the
     /// live stream is down); empty restores the waiting text.
     void set_status_text(const QString& text);
+    void set_show_trade_side(bool show);
+    void set_scrollable(bool enabled);
 
   protected:
     void paintEvent(QPaintEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
+    void wheelEvent(QWheelEvent* event) override;
     void showEvent(QShowEvent* event) override;
     void hideEvent(QHideEvent* event) override;
     void changeEvent(QEvent* event) override;
@@ -44,6 +49,8 @@ class CryptoTimeSales : public QWidget {
     QVector<TradeEntry> trades_;
     QString price_market_; // empty = unit not known yet
     QString status_text_;  // empty-tape message override ("" = waiting)
+    QScrollBar* scroll_ = nullptr;
+    bool show_trade_side_ = true;
     QPixmap cache_;
     QMutex mutex_;
     bool cache_dirty_ = true;

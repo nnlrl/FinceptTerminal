@@ -119,6 +119,16 @@ class NoAuthDataSourcesTest final : public QObject {
         QCOMPARE(requests, 4);
     }
 
+    void streaming_source_requires_both_credentials() {
+        const Source source{"iex-fixture", "IEX fixture", "TEST_IEX_ID", {}, {}, "TEST_IEX_SECRET", true};
+        auto& storage = SecureStorage::instance();
+        QCOMPARE(source_status(source).status, Status::MissingKey);
+        QVERIFY(storage.store(QStringLiteral("TEST_IEX_ID"), QStringLiteral("fixture")).is_ok());
+        QCOMPARE(source_status(source).status, Status::MissingKey);
+        QVERIFY(storage.store(QStringLiteral("TEST_IEX_SECRET"), QStringLiteral("fixture")).is_ok());
+        QCOMPARE(source_status(source).status, Status::Available);
+    }
+
     void cleanup() {
         placeholder::register_live(QStringLiteral("test.calendar"), {});
         SecureStorage::instance().set_backend_for_testing(nullptr);

@@ -40,17 +40,19 @@ SourceStatus credential_status(const QString& credential) {
 SourceStatus resolve_status(const Source& source, QHash<QString, SourceStatus>* credentials) {
     if (!source.unavailable_reason.isEmpty())
         return {Status::Unavailable, source.unavailable_reason};
-    if (!source.fetch)
+    if (!source.fetch && !source.stream)
         return {Status::Unavailable, QCoreApplication::translate("DataSources", "This source is not connected.")};
-    if (source.credential.isEmpty())
-        return {Status::Available, {}};
-    if (!credentials)
-        return credential_status(source.credential);
-
-    auto it = credentials->constFind(source.credential);
-    if (it != credentials->cend())
-        return it.value();
-    return credentials->insert(source.credential, credential_status(source.credential)).value();
+    for (const auto& key : {source.credential, source.additional_credential}) {
+        if (key.isEmpty())
+            continue;
+        const auto status = credentials && credentials->contains(key) ? credentials->value(key)
+                                                                      : credential_status(key);
+        if (credentials)
+            credentials->insert(key, status);
+        if (status.status != Status::Available)
+            return status;
+    }
+    return {Status::Available, {}};
 }
 
 void route(const QList<Dataset>& markets, const QString& key, const QObject* context, placeholder::Reply reply) {
@@ -82,6 +84,12 @@ void route(const QList<Dataset>& markets, const QString& key, const QObject* con
             reply(placeholder::request_error(status.reason));
         else
             reply(placeholder::unavailable(status.reason, source->id));
+        return;
+    }
+    if (!source->fetch) {
+        reply(placeholder::unavailable(
+            QCoreApplication::translate("DataSources", "This dataset is delivered over the live market stream."),
+            source->id));
         return;
     }
     source->fetch(key, context, [reply = std::move(reply), id = chosen->id, source_id = source->id,

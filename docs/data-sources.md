@@ -17,6 +17,8 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 | `calendar.earnings` | US Nasdaq (default), Finnhub. China Eastmoney disclosures (AKShare upstream) | Finnhub | Daily / on issuer announcement | Nasdaq and Eastmoney quotas unpublished. Finnhub documents one month of free history and new updates | Connected. Eastmoney appointment data supplies dates without EPS |
 | `calendar.ipos` | US Nasdaq IPO calendar | No | On announcement or status change | Quota unpublished, Nasdaq website terms | Connected. Dates follow each deal stage |
 | `calendar.splits` | US Nasdaq splits calendar | No | On issuer announcement | Quota unpublished, Nasdaq website terms | Connected. Nasdaq publishes effective dates over its rolling window. Optionability is unknown |
+| `equity.trades` | U.S. Alpaca IEX trade-by-trade (default) | Alpaca market data ID and secret | Real-time WebSocket, session prints on demand via REST | Basic 30 streaming symbols, 200 historical API calls/minute, Alpaca market-data terms | Available with credentials |
+| `equity.orderbook` | U.S. Alpaca IEX top of book (default), one bid and one ask, size in round lots | Alpaca market data ID and secret | Real-time WebSocket | Shares the Basic stream symbol limit with trades | Available with credentials |
 | `analyst.overview` | US Yahoo Finance via yfinance | No | On analyst publication | Variable limits, unofficial and for personal use | Yahoo connected |
 | `options.chain` | US Yahoo Finance via yfinance (default), Cboe delayed quote CDN | No | Delayed quotes | Variable Yahoo limits, personal use. Cboe market-data terms apply | Yahoo connected, Cboe CDN blocked |
 | `ownership.overview` | US Yahoo Finance via yfinance (default), SEC EDGAR filings | No, SEC contact User-Agent | When filings or Yahoo summaries update | Yahoo personal use. SEC Fair Access, max 10 requests/s | Yahoo connected, EDGAR requires holdings adapter |
@@ -68,6 +70,12 @@ Report based on 2026-12-03 documentation review. These are candidates for future
 | Crypto | Binance / OKX public WebSocket | Public trades and order-book updates. Endpoint and access rules vary by jurisdiction. |
 
 The research did not identify a free consolidated US SIP, US L3 market-by-order, OPRA tick history, A-share order-by-order or multi-year historical tick source. [NNL-169](https://linear.app/nnlrl0108/issue/NNL-169) records the provider comparison and research date.
+
+### U.S. equity trades and quotes
+
+Save **Alpaca Market Data Key ID** and **Alpaca Market Data Secret** under **Settings › Credentials**. Equity Trading shows IEX trade-by-trade prints in **Market Trades**. When broker market depth is unavailable, the quote panel shows the IEX best bid and offer, sized in round lots as supplied by Alpaca. The IEX labels describe one exchange. Select a New York trading date and **Load session** to request the latest IEX prints for that date, 80 at a time. **Older trades** uses Alpaca’s next-page cursor. The terminal fetches them on demand and keeps them in memory. Dashboard **Trades** and **Working Orders** both offer **U.S. stocks (Alpaca IEX)** in their gear menus.
+
+[Alpaca market data plans](https://docs.alpaca.markets/us/docs/about-market-data-api), [IEX WebSocket protocol](https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data), [Historical trades](https://docs.alpaca.markets/us/reference/stocktradesingle-1).
 
 ### Public macro indicators and rates
 

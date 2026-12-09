@@ -2,6 +2,8 @@
 
 #include "screens/settings/CredentialsSection.h"
 
+#include "services/equity_market_data/AlpacaIexFeed.h"
+
 #include "core/logging/Logger.h"
 #include "no_auth/data_sources/providers/CoinGeckoOverview.h"
 #include "screens/settings/SettingsRowHelpers.h"
@@ -32,6 +34,8 @@ const QList<CredDef> CRED_KEYS = {
     {"ALPHA_VANTAGE_API_KEY", "Alpha Vantage"},
     {"POLYGON_API_KEY", "Polygon.io"},
     {"DATABENTO_API_KEY", "Databento"},
+    {QLatin1String(services::equity::kAlpacaDataKey), "Alpaca Market Data Key ID"},
+    {QLatin1String(services::equity::kAlpacaDataSecret), "Alpaca Market Data Secret"},
     {"FRED_API_KEY", "FRED (Federal Reserve)"},
     {"NEWSAPI_KEY", "NewsAPI"},
     {"BINANCE_API_KEY", "Binance API Key"},

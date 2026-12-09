@@ -18,6 +18,7 @@
 #include "screens/equity_trading/EquityChartPanel.h"
 #include "screens/equity_trading/EquityCommandBar.h"
 #include "screens/equity_trading/EquityOrderBook.h"
+#include "screens/equity_trading/EquityMarketPanel.h"
 #include "screens/equity_trading/EquityOrderEntry.h"
 #include "screens/equity_trading/EquityQuoteSnapshot.h"
 #include "screens/equity_trading/EquityTickerBar.h"
@@ -699,6 +700,8 @@ void EquityTradingScreen::refresh_row_info() {
 }
 
 void EquityTradingScreen::apply_selected_instrument_ui() {
+    iex_tape_->set_iex_symbol(iex_ticker());
+    update_right_column();
     const auto inst = instrument_of(selected_symbol_);
     const auto detail = quote_detail_.value(selected_symbol_);
     if (canonical_mode()) {
@@ -809,21 +812,31 @@ void EquityTradingScreen::update_session_lines() {
                                    open);
 }
 
+QString EquityTradingScreen::iex_ticker() const {
+    const auto inst = instrument_of(selected_symbol_);
+    const bool us = inst.country == "US" || inst.id.startsWith("US:");
+    const bool listed = inst.asset_class == ci::AssetClass::Equity || inst.asset_class == ci::AssetClass::Etf ||
+                        inst.asset_class == ci::AssetClass::Unknown;
+    return us && listed ? inst.symbol : QString();
+}
+
 void EquityTradingScreen::update_right_column() {
-    if (!snapshot_ || !orderbook_)
+    if (!snapshot_ || !orderbook_ || !iex_book_)
         return;
-    // One quote zone above the ticket: the broker's depth ladder, or — without a live
-    // broker — the delayed public snapshot (never an empty ladder). The ticket below
-    // takes the rest of the column; both keep their own content height.
-    const bool depth = !public_mode_; // depth comes only from a live broker stream
-    if (orderbook_->isVisibleTo(workspace_) != depth)
-        orderbook_->setVisible(depth);
-    if (snapshot_->isVisibleTo(workspace_) == depth)
-        snapshot_->setVisible(!depth);
-    if (!depth)
-        snapshot_->set_depth_note(focused_is_builtin()
-                                      ? tr("Market depth needs a live broker \xE2\x80\x94 connect one in ACCOUNTS.")
-                                      : tr("No market depth: %1.").arg(public_feed_reason()));
+    const bool broker_depth = !public_mode_;
+    const auto ticker = public_mode_ ? iex_ticker() : QString();
+    if (ticker.isEmpty())
+        iex_book_->hide();
+    iex_book_->set_iex_symbol(ticker);
+    if (!ticker.isEmpty())
+        iex_book_->show();
+    orderbook_->setVisible(broker_depth);
+    snapshot_->setVisible(!broker_depth);
+    if (!broker_depth) {
+        snapshot_->set_depth_note(ticker.isEmpty()
+                                      ? tr("No market depth: %1.").arg(public_feed_reason())
+                                      : QString());
+    }
 }
 
 void EquityTradingScreen::update_first_run_note() {

@@ -11526,6 +11526,10 @@ Free key at: www.eia.gov/opendata/register.php</source>
 <context>
     <name>fincept::screens::EquityTradingScreen</name>
     <message>
+        <source>MARKET TRADES</source>
+        <translation>市場成交</translation>
+    </message>
+    <message>
         <source>NO ACCOUNT</source>
         <translation>無帳戶</translation>
     </message>
@@ -38410,6 +38414,14 @@ to place orders</source>
 <context>
     <name>fincept::screens::widgets::OrderBookMiniWidget</name>
     <message>
+        <source>U.S. stocks (Alpaca IEX)</source>
+        <translation>美股（Alpaca IEX）</translation>
+    </message>
+    <message>
+        <source>MARKET BOOK · %1</source>
+        <translation>盤口 · %1</translation>
+    </message>
+    <message>
         <source>WORKING ORDERS</source>
         <translation>待成交委託</translation>
     </message>
@@ -39021,6 +39033,10 @@ Order sent to trading engine.</source>
 </context>
 <context>
     <name>fincept::screens::widgets::TradeTapeWidget</name>
+    <message>
+        <source>U.S. stocks (Alpaca IEX)</source>
+        <translation>美股（Alpaca IEX）</translation>
+    </message>
     <message>
         <source>TRADES</source>
         <translation>交易數</translation>
@@ -41220,6 +41236,64 @@ to edit properties</source>
     <message>
         <source>Search country…</source>
         <translation>搜尋國家…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::equity::AlpacaIexService</name>
+    <message>
+        <source>IEX trade-by-trade</source>
+        <translation>IEX 逐筆成交</translation>
+    </message>
+    <message>
+        <source>IEX top of book · 1 level · size in round lots</source>
+        <translation>IEX 一檔盤口 · 數量按整手計</translation>
+    </message>
+    <message>
+        <source>Missing Alpaca key. Add the ID and secret in Settings › Credentials.</source>
+        <translation>缺 key。請在設定 › 憑證中新增 Alpaca 金鑰 ID 和密鑰。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::equity::EquityMarketPanel</name>
+    <message>
+        <source>Load session</source>
+        <translation>查詢當日成交</translation>
+    </message>
+    <message>
+        <source>Older trades</source>
+        <translation>更早的成交</translation>
+    </message>
+    <message>
+        <source>Live</source>
+        <translation>即時</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重試</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · Time in local timezone</source>
+        <translation>%1 · %2 · 本地時間</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>Waiting for IEX data…</source>
+        <translation>等待 IEX 資料…</translation>
+    </message>
+    <message>
+        <source>IEX data is available for U.S. equities.</source>
+        <translation>IEX 行情適用於美股。</translation>
+    </message>
+    <message>
+        <source>Loading IEX session…</source>
+        <translation>正在查詢 IEX 逐筆成交…</translation>
+    </message>
+    <message>
+        <source>%1 ET · %2 trades</source>
+        <translation>%1 美東交易日 · %2 筆成交</translation>
     </message>
 </context>
 </TS>
