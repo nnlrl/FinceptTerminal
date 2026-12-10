@@ -5,7 +5,7 @@
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
 #include "screens/dashboard/widgets/DashboardFormat.h"
-#include "screens/equity_trading/EquityMarketPanel.h"
+#include "ui/market/EquityMarketPanel.h"
 #include "services/equity_market_data/AlpacaIexService.h"
 #include "trading/AccountManager.h"
 #include "trading/BrokerTopic.h"
@@ -66,7 +66,7 @@ OrderBookMiniWidget::OrderBookMiniWidget(const QJsonObject& cfg, QWidget* parent
     table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Fixed);
     table_->setColumnWidth(5, 52);
     vl->addWidget(table_, 1);
-    market_book_ = new equity::EquityMarketPanel(equity::EquityMarketPanel::View::Book, this);
+    market_book_ = new ui::market::EquityMarketPanel(ui::market::EquityMarketPanel::View::Book, this);
     market_book_->hide();
     vl->addWidget(market_book_, 1);
 

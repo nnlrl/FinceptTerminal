@@ -1,7 +1,7 @@
 #pragma once
-// Crypto Order Book — custom-painted dual-column with depth bars
+// Market Order Book — custom-painted dual-column with depth bars
 
-#include "screens/crypto_trading/CryptoTypes.h"
+#include "ui/market/MarketTypes.h"
 
 #include <QEvent>
 #include <QLabel>
@@ -13,12 +13,12 @@
 #include <QVector>
 #include <QWidget>
 
-namespace fincept::screens::crypto {
+namespace fincept::ui::market {
 
-class CryptoOrderBook : public QWidget {
+class MarketOrderBook : public QWidget {
     Q_OBJECT
   public:
-    explicit CryptoOrderBook(QWidget* parent = nullptr);
+    explicit MarketOrderBook(QWidget* parent = nullptr);
 
     void set_data(const QVector<QPair<double, double>>& bids, const QVector<QPair<double, double>>& asks, double spread,
                   double spread_pct);
@@ -86,4 +86,4 @@ class CryptoOrderBook : public QWidget {
     static constexpr int SPREAD_H = 22;
 };
 
-} // namespace fincept::screens::crypto
+} // namespace fincept::ui::market

@@ -89,6 +89,7 @@
 #include "services/markets/MarketDataService.h"
 #include "services/news/NewsService.h"
 #include "services/notebooks/NotebookLibraryService.h"
+#include "services/equity_market_data/AlpacaIexService.h"
 #include "services/options/FiiDiiService.h"
 #include "services/options/OISnapshotter.h"
 #include "services/options/OptionChainService.h"
@@ -763,6 +764,7 @@ int main(int argc, char* argv[]) {
         // script ever ran.
         fincept::python::PythonRunner::shutdown();
 
+        fincept::services::equity::AlpacaIexService::instance().shutdown();
         fincept::TerminalShell::instance().shutdown();
 
         // Orderly close of fincept.db and cache.db: PRAGMA optimize, then
@@ -1793,6 +1795,8 @@ int main(int argc, char* argv[]) {
     // state (cloud sync off, failed housekeeping) for the whole session.
     if constexpr (fincept::no_auth::kNoAuth)
         fincept::no_auth::data_sources::install_catalog(fincept::no_auth::data_sources::catalog());
+    // Push-only IEX topics must have their policy before widgets subscribe.
+    fincept::services::equity::AlpacaIexService::instance().ensure_registered_with_hub();
     post_chain({init_hub_producers, init_cloud_sync, init_wallet_treasury_and_monitors});
 
     // Assign a unique session ID so ScreenStateManager can tag each state write.

@@ -1,8 +1,9 @@
-#include "screens/equity_trading/EquityMarketPanel.h"
+#include "ui/market/EquityMarketPanel.h"
 
 #include "datahub/DataHub.h"
-#include "screens/crypto_trading/CryptoOrderBook.h"
-#include "screens/crypto_trading/CryptoTimeSales.h"
+#include "ui/market/MarketOrderBook.h"
+#include "ui/market/MarketTimeSales.h"
+#include "ui/theme/Spacing.h"
 #include "services/equity_market_data/AlpacaIexService.h"
 
 #include <QDateEdit>
@@ -12,12 +13,13 @@
 #include <QTimeZone>
 #include <QVBoxLayout>
 
-namespace fincept::screens::equity {
+namespace fincept::ui::market {
 namespace {
 
 constexpr int kHistoryRows = 80;
+using services::equity::IexChannel;
 
-crypto::TradeEntry as_tape_entry(const trading::TradeData& print) {
+TradeEntry as_tape_entry(const trading::TradeData& print) {
     return {print.id, print.side, print.price, print.amount, print.timestamp};
 }
 
@@ -25,8 +27,8 @@ crypto::TradeEntry as_tape_entry(const trading::TradeData& print) {
 
 EquityMarketPanel::EquityMarketPanel(View view, QWidget* parent) : QWidget(parent), view_(view) {
     auto* layout = new QVBoxLayout(this);
-    layout->setContentsMargins(4, 2, 4, 2);
-    layout->setSpacing(3);
+    layout->setContentsMargins(spacing::SM, spacing::XS, spacing::SM, spacing::XS);
+    layout->setSpacing(spacing::SM);
 
     heading_ = new QLabel(this);
     heading_->setWordWrap(true);
@@ -35,6 +37,7 @@ EquityMarketPanel::EquityMarketPanel(View view, QWidget* parent) : QWidget(paren
 
     if (view_ == View::Trades) {
         auto* controls = new QHBoxLayout;
+        controls->setSpacing(spacing::SM);
         date_ = new QDateEdit(QDateTime::currentDateTimeUtc()
                                   .toTimeZone(QTimeZone("America/New_York")).date(), this);
         date_->setCalendarPopup(true);
@@ -56,13 +59,13 @@ EquityMarketPanel::EquityMarketPanel(View view, QWidget* parent) : QWidget(paren
         connect(date_, &QDateEdit::dateChanged, this, [this] { resume_live(); });
         connect(live_, &QPushButton::clicked, this, &EquityMarketPanel::resume_live);
 
-        tape_ = new crypto::CryptoTimeSales(this);
+        tape_ = new MarketTimeSales(this);
         tape_->setObjectName("equityIexTradeTape");
         tape_->setMinimumHeight(70);
         tape_->set_show_trade_side(false);
         layout->addWidget(tape_, 1);
     } else {
-        book_ = new crypto::CryptoOrderBook(this);
+        book_ = new MarketOrderBook(this);
         book_->setObjectName("equityIexTopOfBook");
         book_->set_book_only();
         book_->setMinimumHeight(78);
@@ -73,6 +76,7 @@ EquityMarketPanel::EquityMarketPanel(View view, QWidget* parent) : QWidget(paren
     status_->setObjectName("equityMarketStatus");
     status_->setWordWrap(true);
     auto* status_row = new QHBoxLayout;
+    status_row->setSpacing(spacing::SM);
     status_row->addWidget(status_, 1);
     retry_ = new QPushButton(tr("Retry"), this);
     status_row->addWidget(retry_);
@@ -85,12 +89,10 @@ void EquityMarketPanel::set_iex_symbol(const QString& ticker) {
     const QString next = services::equity::iex_symbol(ticker);
     if (next == symbol_ && !topic_.isEmpty())
         return;
-    auto& hub = datahub::DataHub::instance();
-    hub.unsubscribe(this);
-    if (!topic_.isEmpty())
-        hub.unsubscribe_errors(this, topic_);
+    datahub::DataHub::instance().unsubscribe(this);
     symbol_ = next;
-    topic_ = symbol_.isEmpty() ? QString() : services::equity::iex_topic(view_ == View::Trades, symbol_);
+    const auto channel = view_ == View::Trades ? IexChannel::Trades : IexChannel::Book;
+    topic_ = symbol_.isEmpty() ? QString() : services::equity::iex_topic(channel, symbol_);
     ++request_id_;
     historical_ = false;
     if (tape_) {
@@ -132,17 +134,13 @@ void EquityMarketPanel::showEvent(QShowEvent* event) {
 }
 
 void EquityMarketPanel::hideEvent(QHideEvent* event) {
-    auto& hub = datahub::DataHub::instance();
-    hub.unsubscribe(this);
-    if (!topic_.isEmpty())
-        hub.unsubscribe_errors(this, topic_);
+    datahub::DataHub::instance().unsubscribe(this);
     QWidget::hideEvent(event);
 }
 
 void EquityMarketPanel::subscribe() {
     if (topic_.isEmpty() || historical_)
         return;
-    services::equity::AlpacaIexService::instance();
     auto& hub = datahub::DataHub::instance();
     hub.subscribe_errors(this, topic_, [this](const QString& error) {
         reset_data({});
@@ -151,8 +149,12 @@ void EquityMarketPanel::subscribe() {
     hub.subscribe(this, topic_, [this](const QVariant& value) {
         if (tape_ && value.canConvert<QVector<trading::TradeData>>()) {
             const auto trades = value.value<QVector<trading::TradeData>>();
-            for (const auto& print : trades)
-                tape_->add_trade(as_tape_entry(print));
+            for (const auto& print : trades) {
+                if (print.replaces_id.isEmpty())
+                    tape_->add_trade(as_tape_entry(print));
+                else
+                    tape_->amend_trade(print.replaces_id, as_tape_entry(print));
+            }
             if (!trades.isEmpty())
                 set_status({});
         } else if (book_ && value.canConvert<trading::OrderBookData>()) {
@@ -184,9 +186,7 @@ void EquityMarketPanel::lookup_history() {
     historical_ = true;
     tape_->set_scrollable(true);
     live_->setEnabled(true);
-    auto& hub = datahub::DataHub::instance();
-    hub.unsubscribe(this);
-    hub.unsubscribe_errors(this, topic_);
+    datahub::DataHub::instance().unsubscribe(this);
     history_start_ = start;
     history_end_ = end;
     next_page_.clear();
@@ -210,7 +210,7 @@ void EquityMarketPanel::load_history_page(const QString& page_token) {
             }
             next_page_ = next_page;
             older_->setEnabled(!next_page_.isEmpty());
-            QVector<crypto::TradeEntry> entries;
+            QVector<TradeEntry> entries;
             entries.reserve(prints.size());
             for (const auto& print : prints)
                 entries.append(as_tape_entry(print));
@@ -235,4 +235,4 @@ void EquityMarketPanel::resume_live() {
         subscribe();
 }
 
-} // namespace fincept::screens::equity
+} // namespace fincept::ui::market

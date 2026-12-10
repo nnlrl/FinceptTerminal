@@ -1,5 +1,5 @@
-// CryptoOrderBook.cpp — custom-painted dual-column order book with depth bars
-#include "screens/crypto_trading/CryptoOrderBook.h"
+// MarketOrderBook.cpp — custom-painted dual-column order book with depth bars
+#include "ui/market/MarketOrderBook.h"
 
 #include "ui/formatting/FormatWidgets.h"
 #include "ui/formatting/NumberFormat.h"
@@ -19,7 +19,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace fincept::screens::crypto {
+namespace fincept::ui::market {
 
 namespace {
 // Live color accessors — reflect active theme at call time
@@ -81,7 +81,7 @@ int ob_row_height(int min_px) {
 }
 } // namespace
 
-CryptoOrderBook::CryptoOrderBook(QWidget* parent) : QWidget(parent) {
+MarketOrderBook::MarketOrderBook(QWidget* parent) : QWidget(parent) {
     setObjectName("cryptoOrderBook");
     connect(&ui::ThemeManager::instance(), &ui::ThemeManager::theme_changed, this, [this](const ui::ThemeTokens&) {
         cache_dirty_ = true;
@@ -146,12 +146,12 @@ CryptoOrderBook::CryptoOrderBook(QWidget* parent) : QWidget(parent) {
     });
 }
 
-void CryptoOrderBook::set_book_only() {
+void MarketOrderBook::set_book_only() {
     set_active_mode(0);
     header_->hide();
 }
 
-void CryptoOrderBook::set_price_market(const QString& market) {
+void MarketOrderBook::set_price_market(const QString& market) {
     if (market == price_market_)
         return;
     price_market_ = market;
@@ -161,7 +161,7 @@ void CryptoOrderBook::set_price_market(const QString& market) {
         repaint_timer_->start();
 }
 
-void CryptoOrderBook::render_spread_label() {
+void MarketOrderBook::render_spread_label() {
     if (!spread_label_ || !has_spread_data_)
         return;
     double spread = 0.0;
@@ -178,21 +178,21 @@ void CryptoOrderBook::render_spread_label() {
                                     fincept::ui::formatting::pct(spread_pct, 4, false)));
 }
 
-void CryptoOrderBook::showEvent(QShowEvent* e) {
+void MarketOrderBook::showEvent(QShowEvent* e) {
     QWidget::showEvent(e);
     // Resume repaint timer when visible — only if there is dirty data to show
     if (cache_dirty_ && repaint_timer_ && !repaint_timer_->isActive())
         repaint_timer_->start();
 }
 
-void CryptoOrderBook::hideEvent(QHideEvent* e) {
+void MarketOrderBook::hideEvent(QHideEvent* e) {
     QWidget::hideEvent(e);
     // Stop repaint timer to avoid wasting CPU painting an invisible widget
     if (repaint_timer_)
         repaint_timer_->stop();
 }
 
-void CryptoOrderBook::changeEvent(QEvent* event) {
+void MarketOrderBook::changeEvent(QEvent* event) {
     if (event->type() == QEvent::LanguageChange) {
         retranslateUi();
         // Column headers / signal labels are painted (not widgets); force a
@@ -203,7 +203,7 @@ void CryptoOrderBook::changeEvent(QEvent* event) {
     QWidget::changeEvent(event);
 }
 
-void CryptoOrderBook::retranslateUi() {
+void MarketOrderBook::retranslateUi() {
     if (title_label_)
         title_label_->setText(tr("ORDER BOOK"));
     const QString mode_labels[] = {tr("Book"), tr("Vol"), tr("Imb"), tr("Sig")};
@@ -216,7 +216,7 @@ void CryptoOrderBook::retranslateUi() {
         spread_label_->setText(tr("Spread: --"));
 }
 
-void CryptoOrderBook::set_active_mode(int idx) {
+void MarketOrderBook::set_active_mode(int idx) {
     view_mode_ = static_cast<ObViewMode>(idx);
     for (int i = 0; i < 4; ++i) {
         mode_btns_[i]->setProperty("active", i == idx);
@@ -228,7 +228,7 @@ void CryptoOrderBook::set_active_mode(int idx) {
         repaint_timer_->start();
 }
 
-void CryptoOrderBook::set_data(const QVector<QPair<double, double>>& bids, const QVector<QPair<double, double>>& asks,
+void MarketOrderBook::set_data(const QVector<QPair<double, double>>& bids, const QVector<QPair<double, double>>& asks,
                                double spread, double spread_pct) {
     {
         QMutexLocker lock(&mutex_);
@@ -261,7 +261,7 @@ void CryptoOrderBook::set_data(const QVector<QPair<double, double>>& bids, const
             bid_sum += snap.bid_qty[i];
             ask_sum += snap.ask_qty[i];
         }
-        // (bid - ask) / (bid + ask): +1 all bids, -1 all asks; thresholds in CryptoTypes.h.
+        // (bid - ask) / (bid + ask): +1 all bids, -1 all asks; thresholds in MarketTypes.h.
         snap.imbalance = (bid_sum + ask_sum) > 0.0 ? (bid_sum - ask_sum) / (bid_sum + ask_sum) : 0.0;
         // Mid-price move over the last 60 snapshots (~60 s).
         const double mid = (snap.best_bid + snap.best_ask) / 2.0;
@@ -282,7 +282,7 @@ void CryptoOrderBook::set_data(const QVector<QPair<double, double>>& bids, const
         repaint_timer_->start();
 }
 
-void CryptoOrderBook::clear() {
+void MarketOrderBook::clear() {
     {
         QMutexLocker lock(&mutex_);
         bids_.clear();
@@ -299,19 +299,19 @@ void CryptoOrderBook::clear() {
         repaint_timer_->start();
 }
 
-void CryptoOrderBook::add_tick_snapshot(const TickSnapshot& snap) {
+void MarketOrderBook::add_tick_snapshot(const TickSnapshot& snap) {
     QMutexLocker lock(&mutex_);
     tick_history_.append(snap);
     if (tick_history_.size() > OB_MAX_TICK_HISTORY)
         tick_history_.remove(0, tick_history_.size() - OB_MAX_TICK_HISTORY);
 }
 
-void CryptoOrderBook::resizeEvent(QResizeEvent* event) {
+void MarketOrderBook::resizeEvent(QResizeEvent* event) {
     QWidget::resizeEvent(event);
     cache_dirty_ = true;
 }
 
-void CryptoOrderBook::mousePressEvent(QMouseEvent* event) {
+void MarketOrderBook::mousePressEvent(QMouseEvent* event) {
     // Book and Vol share the same dual-column layout; Imb / Sig are list views.
     if (view_mode_ != ObViewMode::Book && view_mode_ != ObViewMode::Volume)
         return;
@@ -354,7 +354,7 @@ void CryptoOrderBook::mousePressEvent(QMouseEvent* event) {
         emit price_clicked(clicked_price);
 }
 
-void CryptoOrderBook::paintEvent(QPaintEvent* /*event*/) {
+void MarketOrderBook::paintEvent(QPaintEvent* /*event*/) {
     if (cache_dirty_)
         rebuild_cache();
 
@@ -364,7 +364,7 @@ void CryptoOrderBook::paintEvent(QPaintEvent* /*event*/) {
     p.drawPixmap(0, y_offset, cache_);
 }
 
-void CryptoOrderBook::rebuild_cache() {
+void MarketOrderBook::rebuild_cache() {
     const int w = width();
     const int h = height() - (spread_label_->geometry().bottom() + 1);
     if (w <= 0 || h <= 0)
@@ -567,4 +567,4 @@ void CryptoOrderBook::rebuild_cache() {
     cache_dirty_ = false;
 }
 
-} // namespace fincept::screens::crypto
+} // namespace fincept::ui::market

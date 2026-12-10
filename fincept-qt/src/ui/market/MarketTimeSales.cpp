@@ -1,5 +1,5 @@
-// CryptoTimeSales.cpp — custom-painted real-time trade tape
-#include "screens/crypto_trading/CryptoTimeSales.h"
+// MarketTimeSales.cpp — custom-painted real-time trade tape
+#include "ui/market/MarketTimeSales.h"
 
 #include <QScrollBar>
 #include <QSignalBlocker>
@@ -17,9 +17,7 @@
 
 #include <algorithm>
 
-namespace fincept::screens::crypto {
-
-using namespace fincept::ui;
+namespace fincept::ui::market {
 
 namespace {
 inline QColor kBgBase() {
@@ -54,7 +52,7 @@ bool same_print(const TradeEntry& a, const TradeEntry& b) {
 }
 } // namespace
 
-CryptoTimeSales::CryptoTimeSales(QWidget* parent) : QWidget(parent) {
+MarketTimeSales::MarketTimeSales(QWidget* parent) : QWidget(parent) {
     setObjectName("cryptoTimeSales");
     trades_.reserve(MAX_TIME_SALES_TRADES);
 
@@ -76,13 +74,13 @@ CryptoTimeSales::CryptoTimeSales(QWidget* parent) : QWidget(parent) {
     });
 }
 
-void CryptoTimeSales::set_show_trade_side(bool show) {
+void MarketTimeSales::set_show_trade_side(bool show) {
     show_trade_side_ = show;
     cache_dirty_ = true;
     update();
 }
 
-void CryptoTimeSales::set_scrollable(bool enabled) {
+void MarketTimeSales::set_scrollable(bool enabled) {
     if (enabled && !scroll_) {
         scroll_ = new QScrollBar(Qt::Vertical, this);
         connect(scroll_, &QScrollBar::valueChanged, this, [this] {
@@ -97,7 +95,7 @@ void CryptoTimeSales::set_scrollable(bool enabled) {
     update();
 }
 
-void CryptoTimeSales::wheelEvent(QWheelEvent* event) {
+void MarketTimeSales::wheelEvent(QWheelEvent* event) {
     if (scroll_ && scroll_->maximum() > 0) {
         scroll_->setValue(scroll_->value() - event->angleDelta().y() / 40);
         event->accept();
@@ -106,7 +104,7 @@ void CryptoTimeSales::wheelEvent(QWheelEvent* event) {
     QWidget::wheelEvent(event);
 }
 
-void CryptoTimeSales::set_price_market(const QString& market) {
+void MarketTimeSales::set_price_market(const QString& market) {
     if (market == price_market_)
         return;
     price_market_ = market;
@@ -115,19 +113,19 @@ void CryptoTimeSales::set_price_market(const QString& market) {
         repaint_timer_->start();
 }
 
-void CryptoTimeSales::showEvent(QShowEvent* e) {
+void MarketTimeSales::showEvent(QShowEvent* e) {
     QWidget::showEvent(e);
     if (cache_dirty_ && repaint_timer_ && !repaint_timer_->isActive())
         repaint_timer_->start();
 }
 
-void CryptoTimeSales::hideEvent(QHideEvent* e) {
+void MarketTimeSales::hideEvent(QHideEvent* e) {
     QWidget::hideEvent(e);
     if (repaint_timer_)
         repaint_timer_->stop();
 }
 
-void CryptoTimeSales::add_trade(const TradeEntry& trade) {
+void MarketTimeSales::add_trade(const TradeEntry& trade) {
     {
         QMutexLocker lock(&mutex_);
         for (const auto& t : trades_) {
@@ -143,7 +141,18 @@ void CryptoTimeSales::add_trade(const TradeEntry& trade) {
         repaint_timer_->start();
 }
 
-void CryptoTimeSales::set_trades(const QVector<TradeEntry>& trades) {
+void MarketTimeSales::amend_trade(const QString& original_id, const TradeEntry& replacement) {
+    {
+        QMutexLocker lock(&mutex_);
+        if (!market::amend_trade(trades_, original_id, replacement))
+            return;
+    }
+    cache_dirty_ = true;
+    if (repaint_timer_ && !repaint_timer_->isActive())
+        repaint_timer_->start();
+}
+
+void MarketTimeSales::set_trades(const QVector<TradeEntry>& trades) {
     if (scroll_)
         scroll_->setValue(0);
     {
@@ -157,7 +166,7 @@ void CryptoTimeSales::set_trades(const QVector<TradeEntry>& trades) {
         repaint_timer_->start();
 }
 
-void CryptoTimeSales::merge_history(const QVector<TradeEntry>& history) {
+void MarketTimeSales::merge_history(const QVector<TradeEntry>& history) {
     {
         QMutexLocker lock(&mutex_);
         QVector<TradeEntry> merged = trades_;
@@ -179,12 +188,12 @@ void CryptoTimeSales::merge_history(const QVector<TradeEntry>& history) {
         repaint_timer_->start();
 }
 
-void CryptoTimeSales::resizeEvent(QResizeEvent* event) {
+void MarketTimeSales::resizeEvent(QResizeEvent* event) {
     QWidget::resizeEvent(event);
     cache_dirty_ = true;
 }
 
-void CryptoTimeSales::paintEvent(QPaintEvent* /*event*/) {
+void MarketTimeSales::paintEvent(QPaintEvent* /*event*/) {
     if (cache_dirty_)
         rebuild_cache();
 
@@ -192,7 +201,7 @@ void CryptoTimeSales::paintEvent(QPaintEvent* /*event*/) {
     p.drawPixmap(0, 0, cache_);
 }
 
-void CryptoTimeSales::rebuild_cache() {
+void MarketTimeSales::rebuild_cache() {
     const int h = height();
     if (width() <= 0 || h <= 0)
         return;
@@ -282,7 +291,7 @@ void CryptoTimeSales::rebuild_cache() {
     cache_dirty_ = false;
 }
 
-void CryptoTimeSales::set_status_text(const QString& text) {
+void MarketTimeSales::set_status_text(const QString& text) {
     if (text == status_text_)
         return;
     status_text_ = text;
@@ -290,7 +299,7 @@ void CryptoTimeSales::set_status_text(const QString& text) {
     update();
 }
 
-void CryptoTimeSales::changeEvent(QEvent* event) {
+void MarketTimeSales::changeEvent(QEvent* event) {
     if (event->type() == QEvent::LanguageChange) {
         // The only text is the painted empty-state message — force a repaint
         // so it re-renders in the new language.
@@ -300,4 +309,4 @@ void CryptoTimeSales::changeEvent(QEvent* event) {
     QWidget::changeEvent(event);
 }
 
-} // namespace fincept::screens::crypto
+} // namespace fincept::ui::market

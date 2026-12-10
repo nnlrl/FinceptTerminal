@@ -18,7 +18,7 @@
 #include "screens/crypto_trading/CryptoBottomPanel.h"
 #include "screens/crypto_trading/CryptoChart.h"
 #include "screens/crypto_trading/CryptoCredentials.h"
-#include "screens/crypto_trading/CryptoOrderBook.h"
+#include "ui/market/MarketOrderBook.h"
 #include "screens/crypto_trading/CryptoOrderEntry.h"
 #include "screens/crypto_trading/CryptoTickerBar.h"
 #include "screens/crypto_trading/CryptoWatchlist.h"
@@ -350,7 +350,7 @@ void CryptoTradingScreen::setup_ui() {
     ob_pane_->set_loading_text(
         tr("Waiting for the %1 order book from %2…").arg(selected_symbol_, exchange_id_.toUpper()));
     ob_pane_->set_requirements({ui::Requirement::python()});
-    orderbook_ = new CryptoOrderBook(ob_pane_->content_parent());
+    orderbook_ = new ui::market::MarketOrderBook(ob_pane_->content_parent());
     ob_pane_->set_content(orderbook_);
     right_splitter->addWidget(ob_pane_);
 
@@ -378,7 +378,7 @@ void CryptoTradingScreen::setup_ui() {
     // Leverage / margin mode reach the account only through APPLY + confirmation.
     connect(order_entry_, &CryptoOrderEntry::apply_leverage_requested, this, &CryptoTradingScreen::on_apply_leverage);
     connect(order_entry_, &CryptoOrderEntry::market_choice_requested, this, &CryptoTradingScreen::on_market_choice);
-    connect(orderbook_, &CryptoOrderBook::price_clicked, this, &CryptoTradingScreen::on_ob_price_clicked);
+    connect(orderbook_, &ui::market::MarketOrderBook::price_clicked, this, &CryptoTradingScreen::on_ob_price_clicked);
     connect(bottom_panel_, &CryptoBottomPanel::cancel_order_requested, this, &CryptoTradingScreen::on_cancel_order);
     connect(bottom_panel_, &CryptoBottomPanel::close_position_requested, this, &CryptoTradingScreen::on_close_position);
     connect(bottom_panel_, &CryptoBottomPanel::cancel_all_orders_requested, this,

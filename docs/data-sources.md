@@ -75,6 +75,8 @@ The research did not identify a free consolidated US SIP, US L3 market-by-order,
 
 Save **Alpaca Market Data Key ID** and **Alpaca Market Data Secret** under **Settings › Credentials**. Equity Trading shows IEX trade-by-trade prints in **Market Trades**. When broker market depth is unavailable, the quote panel shows the IEX best bid and offer, sized in round lots as supplied by Alpaca. The IEX labels describe one exchange. Select a New York trading date and **Load session** to request the latest IEX prints for that date, 80 at a time. **Older trades** uses Alpaca’s next-page cursor. The terminal fetches them on demand and keeps them in memory. Dashboard **Trades** and **Working Orders** both offer **U.S. stocks (Alpaca IEX)** in their gear menus.
 
+The existing Alpaca broker connection takes precedence for the live socket. While it is open in the terminal, standalone IEX panels display the connection status and resume live quotes and trades when it closes. Historical requests still use the market data credentials.
+
 [Alpaca market data plans](https://docs.alpaca.markets/us/docs/about-market-data-api), [IEX WebSocket protocol](https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data), [Historical trades](https://docs.alpaca.markets/us/reference/stocktradesingle-1).
 
 ### Public macro indicators and rates

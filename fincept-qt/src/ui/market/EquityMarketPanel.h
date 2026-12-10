@@ -7,12 +7,10 @@ class QDateEdit;
 class QLabel;
 class QPushButton;
 
-namespace fincept::screens::crypto {
-class CryptoOrderBook;
-class CryptoTimeSales;
-}
+namespace fincept::ui::market {
 
-namespace fincept::screens::equity {
+class MarketOrderBook;
+class MarketTimeSales;
 
 /// The trade tape and order book used for an independent market data feed.
 /// This panel has no connection to the equity order-entry ticket.
@@ -42,8 +40,8 @@ class EquityMarketPanel : public QWidget {
     QString topic_;
     QLabel* heading_ = nullptr;
     QLabel* status_ = nullptr;
-    crypto::CryptoOrderBook* book_ = nullptr;
-    crypto::CryptoTimeSales* tape_ = nullptr;
+    MarketOrderBook* book_ = nullptr;
+    MarketTimeSales* tape_ = nullptr;
     QDateEdit* date_ = nullptr;
     QPushButton* history_ = nullptr;
     QPushButton* older_ = nullptr;
@@ -56,4 +54,4 @@ class EquityMarketPanel : public QWidget {
     quint64 request_id_ = 0;
 };
 
-} // namespace fincept::screens::equity
+} // namespace fincept::ui::market

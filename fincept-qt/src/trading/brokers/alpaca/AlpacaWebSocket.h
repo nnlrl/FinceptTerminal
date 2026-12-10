@@ -58,6 +58,7 @@ class AlpacaWebSocket : public QObject {
     void on_clock_check();
 
   private:
+    void open_when_market_allows();
     void send_auth();
     void send_subscribe(const QStringList& symbols);
     void send_unsubscribe(const QStringList& symbols);

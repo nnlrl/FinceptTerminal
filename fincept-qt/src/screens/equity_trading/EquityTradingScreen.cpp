@@ -10,7 +10,7 @@
 //   - EquityWorkspace / EquityCommandBar / EquityStyle — layout, bar, sheet
 #include "screens/equity_trading/EquityTradingScreen.h"
 
-#include "screens/equity_trading/EquityMarketPanel.h"
+#include "ui/market/EquityMarketPanel.h"
 
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
@@ -468,13 +468,13 @@ void EquityTradingScreen::setup_ui() {
     // Tab bar + action bar + a few rows: the empty-state text is never cut off.
     bottom_panel_->setMinimumHeight(QFontMetrics(ui::fonts::font()).height() * 7);
     EquityWorkspace::place(workspace_->blotter_host(), bottom_panel_, 1);
-    iex_tape_ = new EquityMarketPanel(EquityMarketPanel::View::Trades, bottom_panel_);
+    iex_tape_ = new ui::market::EquityMarketPanel(ui::market::EquityMarketPanel::View::Trades, bottom_panel_);
     bottom_panel_->add_extra_tab(iex_tape_, tr("MARKET TRADES"));
 
     // RIGHT: broker depth or public quote panels, above the order ticket
     orderbook_ = new EquityOrderBook(workspace_->quote_host());
     EquityWorkspace::place(workspace_->quote_host(), orderbook_);
-    iex_book_ = new EquityMarketPanel(EquityMarketPanel::View::Book, workspace_->quote_host());
+    iex_book_ = new ui::market::EquityMarketPanel(ui::market::EquityMarketPanel::View::Book, workspace_->quote_host());
     iex_book_->hide();
     EquityWorkspace::place(workspace_->quote_host(), iex_book_);
     // The delayed summary stays visible alongside the separately labeled IEX book.

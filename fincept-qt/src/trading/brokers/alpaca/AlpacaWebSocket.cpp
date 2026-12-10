@@ -2,6 +2,7 @@
 
 #include "core/logging/Logger.h"
 #include "network/websocket/WebSocketClient.h"
+#include "services/equity_market_data/AlpacaIexService.h"
 #include "trading/AccountManager.h"
 #include "trading/BrokerRegistry.h"
 
@@ -47,6 +48,10 @@ AlpacaWebSocket::~AlpacaWebSocket() {
 // ── Public API ──────────────────────────────────────────────────────────────
 
 void AlpacaWebSocket::open() {
+    services::equity::AlpacaIexService::instance().reserve_broker_stream(this, [this] { open_when_market_allows(); });
+}
+
+void AlpacaWebSocket::open_when_market_allows() {
     LOG_DEBUG(kTag, "Checking market clock before connecting...");
 
     QPointer<AlpacaWebSocket> self = this;

@@ -19,7 +19,7 @@
 #include <QTableWidget>
 #include <QVector>
 
-namespace fincept::screens::equity {
+namespace fincept::ui::market {
 class EquityMarketPanel;
 }
 
@@ -60,7 +60,7 @@ class OrderBookMiniWidget : public BaseWidget {
     QString account_id_;
     QString broker_id_;
 
-    equity::EquityMarketPanel* market_book_ = nullptr;
+    ui::market::EquityMarketPanel* market_book_ = nullptr;
     QString market_symbol_;
     bool market_mode_ = false;
     QTableWidget* table_ = nullptr;

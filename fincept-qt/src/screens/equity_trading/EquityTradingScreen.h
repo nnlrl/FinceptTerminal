@@ -50,9 +50,11 @@ namespace fincept::ui {
 class ScreenStatusBar;
 }
 
+namespace fincept::ui::market {
+class EquityMarketPanel;
+}
+
 namespace fincept::screens::equity {
-class EquityMarketPanel;
-class EquityMarketPanel;
 class EquityTickerBar;
 class EquityWatchlist;
 class EquityChart;
@@ -288,7 +290,6 @@ class EquityTradingScreen : public QWidget, public IGroupLinked, public IStatefu
     void update_status_bar();
     void update_session_lines(); // ticket + snapshot + command-bar session state for the selected symbol
     void update_right_column();
-    QString iex_ticker() const;
     void update_first_run_note();
     // Workspace layout (splitter sizes per width class, rail, compact tab) <-> screen state.
     void restore_splitters(const QVariantMap& s);
@@ -444,8 +445,8 @@ class EquityTradingScreen : public QWidget, public IGroupLinked, public IStatefu
     equity::EquityWatchlist* watchlist_ = nullptr;
     equity::EquityChartPanel* chart_ = nullptr;
     equity::EquityOrderEntry* order_entry_ = nullptr;
-    equity::EquityMarketPanel* iex_book_ = nullptr;
-    equity::EquityMarketPanel* iex_tape_ = nullptr;
+    ui::market::EquityMarketPanel* iex_book_ = nullptr;
+    ui::market::EquityMarketPanel* iex_tape_ = nullptr;
     equity::EquityOrderBook* orderbook_ = nullptr;
     equity::EquityBottomPanel* bottom_panel_ = nullptr;
     equity::EquityQuoteSnapshot* snapshot_ = nullptr; // right column when there is no depth
