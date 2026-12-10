@@ -2,8 +2,10 @@
 
 #include "core/logging/Logger.h"
 #include "core/market/MarketSessions.h"
+#include "storage/ChinaTradeArchive.h"
 
 #include <QPointer>
+#include <QThread>
 
 namespace fincept::services::equity {
 
@@ -60,6 +62,8 @@ void ChinaTradeArchiveScheduler::stop() {
     timer_.stop();
     ++generation_;
     pending_ = false;
+    pending_save_.reset();
+    next_request_ = {};
     remaining_symbols_.clear();
     retry_symbols_.clear();
     retrying_ = false;
@@ -67,12 +71,16 @@ void ChinaTradeArchiveScheduler::stop() {
 }
 
 void ChinaTradeArchiveScheduler::check() {
-    if (!timer_.isActive())
+    if (!timer_.isActive() || QThread::currentThread()->isInterruptionRequested())
         return;
     const auto now = clock_();
     const auto date = china_archive_today(now);
     if (!date.isValid())
         return;
+    if (pending_save_ && pending_save_->session.date != date) {
+        pending_save_.reset();
+        next_request_ = {};
+    }
     if (pruned_date_ != date && (!next_prune_attempt_.isValid() || now >= next_prune_attempt_)) {
         const auto pruned = ChinaTradeArchive::prune_before(date.addYears(-1));
         if (pruned.is_ok()) {
@@ -85,6 +93,11 @@ void ChinaTradeArchiveScheduler::check() {
 
     if (pending_ || china_archive_day(date, now) != ChinaArchiveDay::Ended ||
         (next_request_.isValid() && now < next_request_)) {
+        return;
+    }
+
+    if (pending_save_) {
+        save_verified_session(now);
         return;
     }
 
@@ -126,7 +139,8 @@ void ChinaTradeArchiveScheduler::check() {
         const auto request_generation = generation_;
         pending_ = true;
         fetch_(symbol, date, [self = QPointer(this), request_generation, symbol, date](auto response) {
-            if (!self || request_generation != self->generation_)
+            if (!self || request_generation != self->generation_ ||
+                QThread::currentThread()->isInterruptionRequested())
                 return;
             self->pending_ = false;
             const auto completed = self->clock_();
@@ -141,11 +155,24 @@ void ChinaTradeArchiveScheduler::check() {
                 LOG_DEBUG("ChinaTradeArchive", QStringLiteral("%1 %2: %3").arg(symbol, date.toString(Qt::ISODate), reason));
                 return;
             }
-            const auto saved = ChinaTradeArchive::save(symbol, date, response.value().trades);
-            if (saved.is_err())
-                LOG_WARN("ChinaTradeArchive", QString::fromStdString(saved.error()));
+            self->pending_save_.emplace(PendingSave{symbol, std::move(response.value())});
+            self->save_verified_session(completed);
         });
         return;
+    }
+}
+
+void ChinaTradeArchiveScheduler::save_verified_session(const QDateTime& now) {
+    if (QThread::currentThread()->isInterruptionRequested())
+        return;
+    const auto& [symbol, session] = *pending_save_;
+    const auto saved = ChinaTradeArchive::save(symbol, session.date, session.trades);
+    if (saved.is_ok()) {
+        pending_save_.reset();
+    } else {
+        // The verified tape stays in memory while storage is unavailable.
+        next_request_ = now.addSecs(kArchiveStorageRetrySeconds);
+        LOG_WARN("ChinaTradeArchive", QString::fromStdString(saved.error()));
     }
 }
 

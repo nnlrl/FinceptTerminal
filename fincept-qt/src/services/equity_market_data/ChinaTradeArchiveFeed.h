@@ -1,6 +1,6 @@
 #pragma once
 
-#include "services/equity_market_data/ChinaTradeArchiveScheduler.h"
+#include "services/equity_market_data/ChinaTradeArchiveSession.h"
 
 #include <QNetworkAccessManager>
 
@@ -13,9 +13,10 @@ Result<VerifiedChinaTradeSession> verify_china_trade_session(const QString& symb
                                                             const ChinaArchiveExchange& exchange);
 
 class ChinaTradeArchiveFeed : public QObject {
+    Q_OBJECT
   public:
     using QObject::QObject;
-    void request(const QString& symbol, QDate date, ChinaTradeArchiveScheduler::Completion completion);
+    void request(const QString& symbol, QDate date, ChinaArchiveCompletion completion);
 
   private:
     QNetworkAccessManager network_;
