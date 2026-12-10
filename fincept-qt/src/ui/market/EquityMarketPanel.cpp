@@ -5,6 +5,7 @@
 #include "ui/market/MarketTimeSales.h"
 #include "ui/theme/Spacing.h"
 #include "services/equity_market_data/AlpacaIexService.h"
+#include "services/equity_market_data/ChinaEquityService.h"
 
 #include <QDateEdit>
 #include <QHBoxLayout>
@@ -18,6 +19,7 @@ namespace {
 
 constexpr int kHistoryRows = 80;
 using services::equity::IexChannel;
+using services::equity::ChinaEquityChannel;
 
 TradeEntry as_tape_entry(const trading::TradeData& print) {
     return {print.id, print.side, print.price, print.amount, print.timestamp};
@@ -86,13 +88,27 @@ EquityMarketPanel::EquityMarketPanel(View view, QWidget* parent) : QWidget(paren
 }
 
 void EquityMarketPanel::set_iex_symbol(const QString& ticker) {
-    const QString next = services::equity::iex_symbol(ticker);
-    if (next == symbol_ && !topic_.isEmpty())
+    set_symbol(services::equity::iex_symbol(ticker), false);
+}
+
+void EquityMarketPanel::set_cn_symbol(const QString& ticker) {
+    set_symbol(services::equity::china_equity_symbol(ticker), true);
+}
+
+void EquityMarketPanel::set_symbol(const QString& next, bool china) {
+    if (next == symbol_ && china == china_ && !topic_.isEmpty())
         return;
     datahub::DataHub::instance().unsubscribe(this);
     symbol_ = next;
-    const auto channel = view_ == View::Trades ? IexChannel::Trades : IexChannel::Book;
-    topic_ = symbol_.isEmpty() ? QString() : services::equity::iex_topic(channel, symbol_);
+    china_ = china;
+    const auto cn_channel = view_ == View::Trades ? ChinaEquityChannel::Trades : ChinaEquityChannel::Book;
+    if (symbol_.isEmpty())
+        topic_.clear();
+    else if (china_)
+        topic_ = services::equity::china_equity_topic(cn_channel, symbol_);
+    else
+        topic_ = services::equity::iex_topic(view_ == View::Trades ? IexChannel::Trades : IexChannel::Book, symbol_);
+    const auto market = symbol_ + (china_ ? "/CNY" : "/USD");
     ++request_id_;
     historical_ = false;
     if (tape_) {
@@ -102,14 +118,26 @@ void EquityMarketPanel::set_iex_symbol(const QString& ticker) {
         history_->setEnabled(!symbol_.isEmpty());
         live_->setEnabled(false);
         date_->setEnabled(!symbol_.isEmpty());
-        tape_->set_price_market(symbol_ + "/USD");
-        heading_->setText(tr("%1 · %2 · Time in local timezone").arg(symbol_, services::equity::iex_trade_label()));
+        date_->setVisible(!china_);
+        history_->setVisible(!china_);
+        older_->setVisible(!china_);
+        live_->setVisible(!china_);
+        tape_->set_show_trade_side(china_);
+        tape_->set_price_market(market);
     } else {
-        book_->set_price_market(symbol_ + "/USD");
-        heading_->setText(tr("%1 · %2").arg(symbol_, services::equity::iex_book_label()));
+        book_->set_price_market(market);
     }
-    reset_data(symbol_.isEmpty() ? tr("IEX data is available for U.S. equities.")
-                                 : tr("Waiting for IEX data…"));
+    const auto label = china_ ? services::equity::china_equity_label(cn_channel)
+                              : (tape_ ? services::equity::iex_trade_label() : services::equity::iex_book_label());
+    heading_->setText(tape_ ? tr("%1 · %2 · Time in local timezone").arg(symbol_, label)
+                           : tr("%1 · %2").arg(symbol_, label));
+    if (china_) {
+        const auto pause = services::equity::china_equity_session_status(symbol_, QDateTime::currentDateTimeUtc());
+        reset_data(pause.isEmpty() ? tr("Waiting for A-share data…") : pause);
+    } else {
+        reset_data(symbol_.isEmpty() ? tr("IEX data is available for U.S. equities.")
+                                     : tr("Waiting for IEX data…"));
+    }
     if (isVisible())
         subscribe();
 }
@@ -144,11 +172,24 @@ void EquityMarketPanel::subscribe() {
     auto& hub = datahub::DataHub::instance();
     hub.subscribe_errors(this, topic_, [this](const QString& error) {
         reset_data({});
-        set_status(error, true);
+        set_status(error, !china_ ||
+                              services::equity::china_equity_session_open(symbol_, QDateTime::currentDateTimeUtc()));
     });
     hub.subscribe(this, topic_, [this](const QVariant& value) {
+        if (china_ && (!services::equity::china_equity_session_open(symbol_, QDateTime::currentDateTimeUtc()) ||
+                       !datahub::DataHub::instance().last_error(topic_).isEmpty()))
+            return;
         if (tape_ && value.canConvert<QVector<trading::TradeData>>()) {
             const auto trades = value.value<QVector<trading::TradeData>>();
+            if (china_) {
+                QVector<TradeEntry> entries;
+                entries.reserve(trades.size());
+                for (auto it = trades.crbegin(); it != trades.crend(); ++it)
+                    entries.append(as_tape_entry(*it));
+                tape_->set_trades(entries);
+                set_status(entries.isEmpty() ? tr("No displayed Eastmoney split trades.") : QString());
+                return;
+            }
             for (const auto& print : trades) {
                 if (print.replaces_id.isEmpty())
                     tape_->add_trade(as_tape_entry(print));
@@ -160,18 +201,26 @@ void EquityMarketPanel::subscribe() {
         } else if (book_ && value.canConvert<trading::OrderBookData>()) {
             const auto quote = value.value<trading::OrderBookData>();
             book_->set_data(quote.bids, quote.asks, quote.spread, quote.spread_pct);
-            set_status(quote.bids.isEmpty() && quote.asks.isEmpty() ? tr("No displayed IEX quote.") : QString());
+            set_status(quote.bids.isEmpty() && quote.asks.isEmpty()
+                           ? (china_ ? tr("No displayed Tencent quote.") : tr("No displayed IEX quote."))
+                           : QString());
         }
     });
 }
 
 void EquityMarketPanel::retry() {
-    set_status(tr("Waiting for IEX data…"));
-    services::equity::AlpacaIexService::instance().retry();
+    if (china_) {
+        const auto pause = services::equity::china_equity_session_status(symbol_, QDateTime::currentDateTimeUtc());
+        set_status(pause.isEmpty() ? tr("Waiting for A-share data…") : pause);
+        services::equity::ChinaEquityService::instance().retry(topic_);
+    } else {
+        set_status(tr("Waiting for IEX data…"));
+        services::equity::AlpacaIexService::instance().retry();
+    }
 }
 
 void EquityMarketPanel::lookup_history() {
-    if (symbol_.isEmpty())
+    if (symbol_.isEmpty() || china_)
         return;
     const QTimeZone ny("America/New_York");
     const QDate trading_date = date_->date();

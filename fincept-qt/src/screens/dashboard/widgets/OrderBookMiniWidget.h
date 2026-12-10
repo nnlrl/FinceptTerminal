@@ -1,6 +1,6 @@
 #pragma once
 // OrderBookMiniWidget — dashboard tile showing working (pending) orders for
-// one broker account, with an optional U.S. market quote mode. Account mode subscribes to `broker:<id>:<account>:orders`. Clicking
+// one broker account, with optional U.S. and China A-share market quote modes. Account mode subscribes to `broker:<id>:<account>:orders`. Clicking
 // a row reveals an inline Cancel button that fires UnifiedTrading::cancel_order
 // on a worker thread (BrokerHttp blocking trap, P1).
 //
@@ -62,6 +62,7 @@ class OrderBookMiniWidget : public BaseWidget {
 
     ui::market::EquityMarketPanel* market_book_ = nullptr;
     QString market_symbol_;
+    QString market_source_;
     bool market_mode_ = false;
     QTableWidget* table_ = nullptr;
     QLabel* header_hint_ = nullptr;

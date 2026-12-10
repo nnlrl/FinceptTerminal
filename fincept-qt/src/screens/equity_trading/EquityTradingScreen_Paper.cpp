@@ -19,6 +19,7 @@
 #include "screens/equity_trading/EquityCommandBar.h"
 #include "screens/equity_trading/EquityOrderBook.h"
 #include "services/equity_market_data/AlpacaIexService.h"
+#include "services/equity_market_data/ChinaEquityFeed.h"
 #include "ui/market/EquityMarketPanel.h"
 #include "screens/equity_trading/EquityOrderEntry.h"
 #include "screens/equity_trading/EquityQuoteSnapshot.h"
@@ -701,9 +702,13 @@ void EquityTradingScreen::refresh_row_info() {
 }
 
 void EquityTradingScreen::apply_selected_instrument_ui() {
-    iex_tape_->set_iex_symbol(services::equity::iex_symbol(instrument_of(selected_symbol_)));
-    update_right_column();
     const auto inst = instrument_of(selected_symbol_);
+    const auto cn = services::equity::china_equity_symbol(inst);
+    if (cn.isEmpty())
+        iex_tape_->set_iex_symbol(services::equity::iex_symbol(inst));
+    else
+        iex_tape_->set_cn_symbol(cn);
+    update_right_column();
     const auto detail = quote_detail_.value(selected_symbol_);
     if (canonical_mode()) {
         ci::Instrument shown = inst;
@@ -816,17 +821,23 @@ void EquityTradingScreen::update_session_lines() {
 void EquityTradingScreen::update_right_column() {
     if (!snapshot_ || !orderbook_ || !iex_book_)
         return;
-    const bool broker_depth = !public_mode_;
-    const auto ticker = public_mode_ ? services::equity::iex_symbol(instrument_of(selected_symbol_)) : QString();
-    if (ticker.isEmpty())
+    const auto instrument = instrument_of(selected_symbol_);
+    const auto cn = services::equity::china_equity_symbol(instrument);
+    const auto iex = public_mode_ ? services::equity::iex_symbol(instrument) : QString();
+    const bool has_public_depth = !cn.isEmpty() || !iex.isEmpty();
+    const bool broker_depth = !public_mode_ && cn.isEmpty();
+    if (!has_public_depth)
         iex_book_->hide();
-    iex_book_->set_iex_symbol(ticker);
-    if (!ticker.isEmpty())
+    if (cn.isEmpty())
+        iex_book_->set_iex_symbol(iex);
+    else
+        iex_book_->set_cn_symbol(cn);
+    if (has_public_depth)
         iex_book_->show();
     orderbook_->setVisible(broker_depth);
     snapshot_->setVisible(!broker_depth);
     if (!broker_depth) {
-        snapshot_->set_depth_note(ticker.isEmpty()
+        snapshot_->set_depth_note(!has_public_depth
                                       ? tr("No market depth: %1.").arg(public_feed_reason())
                                       : QString());
     }

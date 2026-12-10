@@ -19,6 +19,8 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 | `calendar.splits` | US Nasdaq splits calendar | No | On issuer announcement | Quota unpublished, Nasdaq website terms | Connected. Nasdaq publishes effective dates over its rolling window. Optionability is unknown |
 | `equity.trades` | U.S. Alpaca IEX trade-by-trade (default) | Alpaca market data ID and secret | Real-time WebSocket, session prints on demand via REST | Basic 30 streaming symbols, 200 historical API calls/minute, Alpaca market-data terms | Available with credentials |
 | `equity.orderbook` | U.S. Alpaca IEX top of book (default), one bid and one ask, size in round lots | Alpaca market data ID and secret | Real-time WebSocket | Shares the Basic stream symbol limit with trades | Available with credentials |
+| `equity.trades` | China A-shares, Eastmoney split-trade snapshot (default), size in lots | No | Polls the visible Shanghai/Shenzhen stock about every 5 seconds during regular exchange sessions. Uses the recent window from `/api/qt/stock/details/get`. | Public website endpoint. Quota and freshness SLA unpublished. Provider website terms apply. | Provisional. Off-hours shell sample received, and subsequent requests returned connection closed. |
+| `equity.orderbook` | China A-shares, Tencent five-level snapshot (default), size in lots | No | Polls the visible Shanghai/Shenzhen stock about every 3 seconds during regular exchange sessions. | Public website endpoint. Quota and freshness SLA unpublished. Provider website terms apply. | Provisional. Production Qt adapter decoded all ten levels off-hours on 2026-12-10. |
 | `analyst.overview` | US Yahoo Finance via yfinance | No | On analyst publication | Variable limits, unofficial and for personal use | Yahoo connected |
 | `options.chain` | US Yahoo Finance via yfinance (default), Cboe delayed quote CDN | No | Delayed quotes | Variable Yahoo limits, personal use. Cboe market-data terms apply | Yahoo connected, Cboe CDN blocked |
 | `ownership.overview` | US Yahoo Finance via yfinance (default), SEC EDGAR filings | No, SEC contact User-Agent | When filings or Yahoo summaries update | Yahoo personal use. SEC Fair Access, max 10 requests/s | Yahoo connected, EDGAR requires holdings adapter |
@@ -39,6 +41,18 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 | `geopolitics.countries` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
 | `geopolitics.categories` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
 | `geopolitics.cities` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
+
+The A-share panels share a single poll per subscribed symbol and channel. Polling pauses at lunch, on
+exchange holidays, and outside the regular sessions. Error recovery backs off and permits a manual
+retry while the market is open. The session gate uses the terminal’s Shanghai and Shenzhen exchange
+calendars. The built-in holiday coverage is 2026–2027 and can be extended through
+`market_holidays.json`. The production adapters do not require Python, a broker account, or a key.
+
+Eastmoney’s recent split trades carry clock times in Asia/Shanghai with no provider date. The live view
+accepts only a recent window and uses today's Shanghai date for display. This window has no archive
+coverage guarantee. The Eastmoney full SSE response inspected during source selection also supplied
+clock times only. An archive request needs the source to identify the trading date and establish full
+session coverage. Taiwan egress and in-session source freshness/rate limits are pending verification.
 
 For Equity Research, the Yahoo adapter uses the terminal's shared `fincept_yahoo.py` session and rate limiter.
 The options view derives mid from a valid two-sided quote and computes DTE from the New York calendar date.
