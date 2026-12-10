@@ -55,14 +55,16 @@ Taiwan egress and in-session source freshness/rate limits are pending verificati
 
 The local A-share archive requests the current trading date and symbol from TongDaXin's public
 Shanghai quote server. While the terminal is open, it processes the local Shanghai/Shenzhen equity
-watchlists one symbol at a time from 15:31 Shanghai time and retries failed symbols once from
-16:15. It keeps one year of snapshots and leaves an explicit gap for a skipped or unverifiable day.
+watchlists one symbol at a time from 15:31 Shanghai time and retries failed provider requests once
+from 16:15. If a local write fails, the terminal retries the verified snapshot at one-minute
+intervals until the Shanghai date changes. It keeps one year of snapshots and leaves an explicit
+gap for a skipped or unverifiable day.
 The history view shows TongDaXin split prints in lots with minute precision, including auctions
 and the fixed-price session.
 
 A snapshot requires an explicit terminal page, the requested date's unadjusted Tencent day bar, and
-a same-day Tencent quote published at or after 15:30. Regular prints must match the day bar's volume
-and closing price, and fall inside its price range. Fixed-price prints must match the
+a same-day Tencent quote published at or after 15:31 Shanghai time. Regular prints must match the day bar's
+volume and closing price, and fall inside its price range. Fixed-price prints must match the
 independent quote's volume and amount at the closing price. The checks use the provider units for
 each board. For example, Tencent reports STAR Market trade sizes in shares and TongDaXin reports
 integer lots. If a share total cannot be reconciled, the date remains missing. The public providers
