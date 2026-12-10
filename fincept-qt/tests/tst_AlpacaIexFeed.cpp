@@ -95,6 +95,49 @@ class AlpacaIexFeedTest : public QObject {
         socket->deleteLater();
     }
 
+    void only_matching_broker_key_pauses_standalone_stream() {
+        QWebSocketServer server("Alpaca test", QWebSocketServer::NonSecureMode);
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        QSignalSpy connections(&server, &QWebSocketServer::newConnection);
+        AlpacaIexFeed feed([] { return Result<IexCredentials>::ok({"market-key", "fixture-secret"}); },
+                           server.serverUrl());
+        QSignalSpy errors(&feed, &AlpacaIexFeed::stream_error);
+
+        feed.set_broker_key_ids({"market-key"});
+        feed.set_symbols({"AAPL"}, {});
+        QCOMPARE(errors.size(), 1);
+        QCOMPARE(connections.size(), 0);
+        errors.clear();
+
+        feed.set_broker_key_ids({"different-broker-key"});
+        QTRY_COMPARE(connections.size(), 1);
+        auto* socket = server.nextPendingConnection();
+        QSignalSpy disconnected(socket, &QWebSocket::disconnected);
+        QSignalSpy outgoing(socket, &QWebSocket::textMessageReceived);
+        QSignalSpy trades(&feed, &AlpacaIexFeed::trades_received);
+        socket->sendTextMessage(R"([{"T":"success","msg":"connected"}])");
+        QTRY_COMPARE(outgoing.size(), 1);
+        socket->sendTextMessage(R"([{"T":"success","msg":"authenticated"}])");
+        QTRY_COMPARE(outgoing.size(), 2);
+
+        feed.set_broker_key_ids({"another-broker-key"});
+        socket->sendTextMessage(R"([{"T":"t","S":"AAPL","i":41,"x":"V","p":189.21,"s":13,"t":"2026-12-08T15:30:15.123Z"}])");
+        QTRY_COMPARE(trades.size(), 1);
+        QCOMPARE(disconnected.size(), 0);
+        QCOMPARE(errors.size(), 0);
+
+        feed.set_broker_key_ids({"market-key", "another-broker-key"});
+        QTRY_COMPARE_WITH_TIMEOUT(disconnected.size(), 1, 1000);
+        QCOMPARE(errors.size(), 1);
+        QVERIFY(errors.last().first().toString().contains("Alpaca broker market data is active"));
+        QCOMPARE(connections.size(), 1);
+        socket->deleteLater();
+
+        feed.set_broker_key_ids({"another-broker-key"});
+        QTRY_COMPARE(connections.size(), 2);
+        server.nextPendingConnection()->deleteLater();
+    }
+
     void historical_session_requests_iex_and_preserves_trade_order() {
         QTcpServer server;
         QVERIFY(server.listen(QHostAddress::LocalHost));
@@ -117,6 +160,7 @@ class AlpacaIexFeedTest : public QObject {
             connect(socket, &QTcpSocket::readyRead, this, answer);
             answer();
         });
+        feed.set_broker_key_ids({"fixture-id"});
         QVector<fincept::trading::TradeData> prints;
         QString failure;
         QString next_page;

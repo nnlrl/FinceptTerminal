@@ -102,6 +102,7 @@ AlpacaIexFeed::AlpacaIexFeed(CredentialReader credentials, QUrl stream, QUrl dat
     connect(&socket_, &QWebSocket::disconnected, this, [this] {
         handshake_.stop();
         authenticated_ = false;
+        stream_key_id_.clear();
         active_credentials_ = {};
         sent_trades_.clear();
         sent_quotes_.clear();
@@ -137,6 +138,7 @@ void AlpacaIexFeed::set_symbols(QSet<QString> trades, QSet<QString> quotes, bool
     if (!watching()) {
         reconnect_.stop();
         handshake_.stop();
+        broker_paused_ = false;
         rejected_ = false;
 #ifdef HAS_QT_WEBSOCKETS
         socket_.abort();
@@ -149,6 +151,14 @@ void AlpacaIexFeed::set_symbols(QSet<QString> trades, QSet<QString> quotes, bool
         sync_subscriptions();
     else if (!reconnect_.isActive())
         start();
+}
+
+void AlpacaIexFeed::set_broker_key_ids(QSet<QString> key_ids) {
+    if (broker_key_ids_ == key_ids)
+        return;
+    broker_key_ids_ = std::move(key_ids);
+    if (broker_paused_ || (!stream_key_id_.isEmpty() && broker_key_ids_.contains(stream_key_id_)))
+        retry();
 }
 
 void AlpacaIexFeed::retry() {
@@ -164,6 +174,7 @@ void AlpacaIexFeed::retry() {
     }
 #endif
     authenticated_ = false;
+    stream_key_id_.clear();
     sent_trades_.clear();
     sent_quotes_.clear();
     rejected_ = false;
@@ -178,12 +189,19 @@ void AlpacaIexFeed::start() {
 #endif
     if (!watching() || rejected_)
         return;
+    broker_paused_ = false;
     auto credentials = credentials_();
     if (credentials.is_err()) {
         emit stream_error(QString::fromStdString(credentials.error()));
         return;
     }
 #ifdef HAS_QT_WEBSOCKETS
+    if (broker_key_ids_.contains(credentials.value().key)) {
+        broker_paused_ = true;
+        emit stream_error(tr("Alpaca broker market data is active with this key. Close the broker connection to resume IEX."));
+        return;
+    }
+    stream_key_id_ = credentials.value().key;
     active_credentials_ = std::move(credentials.value());
     socket_.open(stream_url_);
     handshake_.start(10'000);

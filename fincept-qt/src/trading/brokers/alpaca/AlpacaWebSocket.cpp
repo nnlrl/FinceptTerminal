@@ -48,17 +48,14 @@ AlpacaWebSocket::~AlpacaWebSocket() {
 // ── Public API ──────────────────────────────────────────────────────────────
 
 void AlpacaWebSocket::open() {
-    services::equity::AlpacaIexService::instance().reserve_broker_stream(this, [this] { open_when_market_allows(); });
-}
-
-void AlpacaWebSocket::open_when_market_allows() {
+    const auto generation = ++clock_generation_;
     LOG_DEBUG(kTag, "Checking market clock before connecting...");
 
     QPointer<AlpacaWebSocket> self = this;
     const QString api_key = api_key_;
     const QString api_secret = api_secret_;
 
-    (void)QtConcurrent::run([self, api_key, api_secret]() {
+    (void)QtConcurrent::run([self, api_key, api_secret, generation]() {
         auto* broker = BrokerRegistry::instance().get("alpaca");
         if (!broker)
             return;
@@ -71,8 +68,8 @@ void AlpacaWebSocket::open_when_market_allows() {
         auto result = broker->get_clock(creds);
         QMetaObject::invokeMethod(
             self,
-            [self, result]() {
-                if (!self)
+            [self, result, generation]() {
+                if (!self || self->clock_generation_ != generation)
                     return;
 
                 bool should_connect = true;
@@ -87,7 +84,7 @@ void AlpacaWebSocket::open_when_market_allows() {
 
                 if (should_connect) {
                     LOG_DEBUG(kTag, QString("Connecting to %1").arg(kWsUrl));
-                    self->ws_->connect_to(QString::fromLatin1(kWsUrl));
+                    self->connect_market_stream();
                 }
 
                 self->clock_timer_->start();
@@ -97,13 +94,29 @@ void AlpacaWebSocket::open_when_market_allows() {
 }
 
 void AlpacaWebSocket::close() {
-    if (heartbeat_timer_)
-        heartbeat_timer_->stop();
-    if (clock_timer_)
-        clock_timer_->stop();
+    ++clock_generation_;
+    clock_timer_->stop();
+    close_market_stream();
+}
+
+void AlpacaWebSocket::connect_market_stream() {
+    const auto generation = ++stream_generation_;
+    market_stream_requested_ = true;
+    iex_service_ = &services::equity::AlpacaIexService::instance();
+    iex_service_->reserve_broker_stream(this, api_key_, [this, generation] {
+        if (stream_generation_ == generation)
+            ws_->connect_to(QString::fromLatin1(kWsUrl));
+    });
+}
+
+void AlpacaWebSocket::close_market_stream() {
+    ++stream_generation_;
+    market_stream_requested_ = false;
+    heartbeat_timer_->stop();
     authenticated_ = false;
-    if (ws_)
-        ws_->disconnect();
+    ws_->disconnect();
+    if (iex_service_)
+        iex_service_->release_broker_stream(this);
     if (connected_.exchange(false))
         emit disconnected();
 }
@@ -164,11 +177,12 @@ void AlpacaWebSocket::on_heartbeat_timeout() {
 }
 
 void AlpacaWebSocket::on_clock_check() {
+    const auto generation = clock_generation_;
     QPointer<AlpacaWebSocket> self = this;
     const QString api_key = api_key_;
     const QString api_secret = api_secret_;
 
-    (void)QtConcurrent::run([self, api_key, api_secret]() {
+    (void)QtConcurrent::run([self, api_key, api_secret, generation]() {
         auto* broker = BrokerRegistry::instance().get("alpaca");
         if (!broker)
             return;
@@ -181,8 +195,8 @@ void AlpacaWebSocket::on_clock_check() {
         auto result = broker->get_clock(creds);
         QMetaObject::invokeMethod(
             self,
-            [self, result]() {
-                if (!self)
+            [self, result, generation]() {
+                if (!self || self->clock_generation_ != generation)
                     return;
                 if (!result.success || !result.data)
                     return;
@@ -190,11 +204,10 @@ void AlpacaWebSocket::on_clock_check() {
                 const auto& clock = *result.data;
                 if (clock.is_open && !self->connected_.load()) {
                     LOG_DEBUG(kTag, "Market opened — connecting WebSocket");
-                    self->ws_->connect_to(QString::fromLatin1(kWsUrl));
-                } else if (!clock.is_open && self->connected_.load()) {
+                    self->connect_market_stream();
+                } else if (!clock.is_open && self->market_stream_requested_) {
                     LOG_DEBUG(kTag, "Market closed — disconnecting WebSocket");
-                    self->close();
-                    self->clock_timer_->start();
+                    self->close_market_stream();
                     emit self->market_closed();
                 }
             },

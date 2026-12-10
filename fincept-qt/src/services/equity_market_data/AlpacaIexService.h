@@ -2,6 +2,7 @@
 
 #include "services/equity_market_data/AlpacaIexFeed.h"
 
+#include <QHash>
 #include <QThread>
 
 namespace fincept::core::instrument {
@@ -28,10 +29,10 @@ class AlpacaIexService : public QObject {
     void ensure_registered_with_hub();
     void shutdown();
     void retry();
-    /// This is called before a broker market stream starts. The broker gets
-    /// priority across accounts because different keys can belong to one user.
-    /// `ready` is called once the standalone socket has been released.
-    void reserve_broker_stream(QObject* broker, std::function<void()> ready);
+    /// Reserve the broker's key ID before connecting. `ready` runs after the
+    /// worker has released a matching standalone socket, if one exists.
+    void reserve_broker_stream(QObject* broker, const QString& key_id, std::function<void()> ready);
+    void release_broker_stream(QObject* broker);
     void history(const QString& symbol, const QDateTime& start, const QDateTime& end, int limit,
                  const QString& page_token, QObject* owner, AlpacaIexFeed::HistoryReply reply);
 
@@ -42,13 +43,19 @@ class AlpacaIexService : public QObject {
     void ensure_worker();
     void resubscribe(bool restart = false);
     void on_stream_error(const QString& error);
+    void sync_broker_keys(std::function<void()> ready = {});
+
+    struct BrokerReservation {
+        QString key_id;
+        QMetaObject::Connection on_destroyed;
+    };
 
     QThread feed_thread_;
     Worker* worker_ = nullptr;
     QTimer credential_watch_timer_;
     QStringList active_topics_;
     QSet<QString> admitted_topics_;
-    QSet<QObject*> broker_owners_;
+    QHash<QObject*, BrokerReservation> broker_reservations_;
     quint64 credential_generation_ = 0;
     quint64 demand_generation_ = 0;
     bool registered_ = false;

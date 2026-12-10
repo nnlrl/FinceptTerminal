@@ -41240,6 +41240,13 @@ to edit properties</source>
     </message>
 </context>
 <context>
+    <name>fincept::services::equity::AlpacaIexFeed</name>
+    <message>
+        <source>Alpaca broker market data is active with this key. Close the broker connection to resume IEX.</source>
+        <translation>此 Key ID 正在用于 Alpaca 券商行情。关闭券商连接后，此处会恢复 IEX 实时行情。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::services::equity::AlpacaIexService</name>
     <message>
         <source>IEX trade-by-trade</source>
@@ -41252,10 +41259,6 @@ to edit properties</source>
     <message>
         <source>Missing Alpaca key. Add the ID and secret in Settings › Credentials.</source>
         <translation>缺 key。请在设置 › 凭证中添加 Alpaca 密钥 ID 和密钥。</translation>
-    </message>
-    <message>
-        <source>Alpaca broker market data is active. Close the Alpaca broker connection to resume this IEX stream.</source>
-        <translation>Alpaca 券商行情连接正在使用。关闭券商连接后，此处会恢复 IEX 实时行情。</translation>
     </message>
 </context>
 <context>

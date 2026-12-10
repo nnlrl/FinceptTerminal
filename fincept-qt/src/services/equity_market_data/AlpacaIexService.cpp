@@ -160,19 +160,20 @@ void AlpacaIexService::ensure_worker() {
         connect(worker->feed.get(), &AlpacaIexFeed::trades_received, this,
                 [this](const QString& symbol, const QVector<trading::TradeData>& trades) {
                     const auto topic = iex_topic(IexChannel::Trades, symbol);
-                    if (broker_owners_.isEmpty() && admitted_topics_.contains(topic))
+                    if (!shutting_down_ && admitted_topics_.contains(topic))
                         datahub::DataHub::instance().publish(topic, QVariant::fromValue(trades));
                 });
         connect(worker->feed.get(), &AlpacaIexFeed::quote_received, this,
                 [this](const QString& symbol, const trading::OrderBookData& quote) {
                     const auto topic = iex_topic(IexChannel::Book, symbol);
-                    if (broker_owners_.isEmpty() && admitted_topics_.contains(topic))
+                    if (!shutting_down_ && admitted_topics_.contains(topic))
                         datahub::DataHub::instance().publish(topic, QVariant::fromValue(quote));
                 });
         connect(worker->feed.get(), &AlpacaIexFeed::stream_error, this, &AlpacaIexService::on_stream_error);
     });
     connect(&feed_thread_, &QThread::finished, worker_, &QObject::deleteLater);
     feed_thread_.start();
+    sync_broker_keys();
 }
 
 void AlpacaIexService::shutdown() {
@@ -206,17 +207,9 @@ void AlpacaIexService::resubscribe(bool restart) {
     }
 
     ensure_worker();
-    QMetaObject::invokeMethod(worker_, [this, worker = worker_, generation, topics = active_topics_,
-                                        broker_reserved = !broker_owners_.isEmpty(), restart] {
+    QMetaObject::invokeMethod(worker_, [this, worker = worker_, generation, topics = active_topics_, restart] {
         const auto trades_error = iex_selection_error(IexChannel::Trades);
         const auto book_error = iex_selection_error(IexChannel::Book);
-        QString broker_error;
-        if (broker_reserved) {
-            const auto credentials = read_iex_credentials();
-            broker_error = credentials.is_err()
-                ? QString::fromStdString(credentials.error())
-                : tr("Alpaca broker market data is active. Close the Alpaca broker connection to resume this IEX stream.");
-        }
         // The oldest active symbols keep their slots. Trades and quotes for
         // the same symbol count as one symbol under the Basic allowance.
         QSet<QString> symbols;
@@ -235,8 +228,6 @@ void AlpacaIexService::resubscribe(bool restart) {
                 errors.insert(topic, selection);
             } else if (symbol.isEmpty() || iex_symbol(symbol) != symbol) {
                 errors.insert(topic, tr("Choose a U.S. stock symbol."));
-            } else if (broker_reserved) {
-                errors.insert(topic, broker_error);
             } else if (!symbols.contains(symbol) && symbols.size() >= kBasicSymbolLimit) {
                 errors.insert(topic, tr("Alpaca Basic allows 30 streaming symbols. Close another IEX tile to free a slot."));
             } else {
@@ -260,7 +251,7 @@ void AlpacaIexService::resubscribe(bool restart) {
 }
 
 void AlpacaIexService::on_stream_error(const QString& error) {
-    if (!broker_owners_.isEmpty() || shutting_down_)
+    if (shutting_down_)
         return;
     auto& hub = datahub::DataHub::instance();
     for (const auto& topic : admitted_topics_) {
@@ -269,31 +260,44 @@ void AlpacaIexService::on_stream_error(const QString& error) {
     }
 }
 
-void AlpacaIexService::reserve_broker_stream(QObject* broker, std::function<void()> ready) {
+void AlpacaIexService::reserve_broker_stream(QObject* broker, const QString& key_id, std::function<void()> ready) {
     if (shutting_down_)
         return;
-    if (!broker_owners_.contains(broker)) {
-        broker_owners_.insert(broker);
-        connect(broker, &QObject::destroyed, this, [this](QObject* owner) {
-            broker_owners_.remove(owner);
-            if (broker_owners_.isEmpty())
-                resubscribe();
-        });
-        resubscribe();
+    if (!broker_reservations_.contains(broker)) {
+        const auto on_destroyed = connect(broker, &QObject::destroyed, this, &AlpacaIexService::release_broker_stream);
+        broker_reservations_.insert(broker, {key_id, on_destroyed});
     }
+    sync_broker_keys([this, broker = QPointer<QObject>(broker), ready = std::move(ready)] {
+        if (broker && !shutting_down_)
+            ready();
+    });
+}
+
+void AlpacaIexService::release_broker_stream(QObject* broker) {
+    const auto it = broker_reservations_.find(broker);
+    if (it == broker_reservations_.end())
+        return;
+    disconnect(it->on_destroyed);
+    broker_reservations_.erase(it);
+    sync_broker_keys();
+}
+
+void AlpacaIexService::sync_broker_keys(std::function<void()> ready) {
+    if (shutting_down_)
+        return;
     if (!worker_) {
-        ready();
+        if (ready)
+            ready();
         return;
     }
-    // The worker's queue releases the standalone socket before the broker
-    // begins its usual market-hours check and subsequent socket handshake.
-    QMetaObject::invokeMethod(worker_, [this, worker = worker_, broker = QPointer<QObject>(broker),
-                                        ready = std::move(ready)] {
-        worker->feed->set_symbols({}, {});
-        QMetaObject::invokeMethod(this, [this, broker, ready] {
-            if (broker && !shutting_down_)
-                ready();
-        }, Qt::QueuedConnection);
+    QStringList key_ids;
+    key_ids.reserve(broker_reservations_.size());
+    for (const auto& reservation : std::as_const(broker_reservations_))
+        key_ids.append(reservation.key_id);
+    QMetaObject::invokeMethod(worker_, [this, worker = worker_, key_ids = std::move(key_ids), ready = std::move(ready)] {
+        worker->feed->set_broker_key_ids(QSet<QString>(key_ids.cbegin(), key_ids.cend()));
+        if (ready)
+            QMetaObject::invokeMethod(this, ready, Qt::QueuedConnection);
     }, Qt::QueuedConnection);
 }
 

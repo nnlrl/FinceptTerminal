@@ -42,6 +42,7 @@ class AlpacaIexFeed : public QObject {
 
     void set_symbols(QSet<QString> trades, QSet<QString> quotes, bool restart = false);
     void retry();
+    void set_broker_key_ids(QSet<QString> key_ids);
     void history(const QString& symbol, const QDateTime& start, const QDateTime& end,
                  int limit, const QString& page_token, QObject* context, HistoryReply reply);
 
@@ -70,7 +71,10 @@ class AlpacaIexFeed : public QObject {
     QSet<QString> quotes_;
     QSet<QString> sent_trades_;
     QSet<QString> sent_quotes_;
+    QSet<QString> broker_key_ids_;
+    QString stream_key_id_;
     IexCredentials active_credentials_;
+    bool broker_paused_ = false;
     bool authenticated_ = false;
     bool rejected_ = false;
     int retry_ms_ = 1'000;
