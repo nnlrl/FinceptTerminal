@@ -1,7 +1,7 @@
 #pragma once
 // Time & Sales — custom-painted live trade tape
 
-#include "screens/crypto_trading/CryptoTypes.h"
+#include "ui/market/MarketTypes.h"
 
 #include <QEvent>
 #include <QMutex>
@@ -12,16 +12,17 @@
 
 class QScrollBar;
 
-namespace fincept::screens::crypto {
+namespace fincept::ui::market {
 
-class CryptoTimeSales : public QWidget {
+class MarketTimeSales : public QWidget {
     Q_OBJECT
   public:
-    explicit CryptoTimeSales(QWidget* parent = nullptr);
+    explicit MarketTimeSales(QWidget* parent = nullptr);
 
     /// A live print, newest first. Dropped when the tape already holds it (a
     /// print seeded by merge_history() can arrive again on the stream).
     void add_trade(const TradeEntry& trade);
+    void amend_trade(const QString& original_id, const TradeEntry& replacement);
     void set_trades(const QVector<TradeEntry>& trades);
     /// Fill the tape with recent prints fetched over REST (any order) without
     /// losing or duplicating the live prints that arrived meanwhile; the result
@@ -59,4 +60,4 @@ class CryptoTimeSales : public QWidget {
     static constexpr int ROW_H = 18; // minimum; rows grow with the user's font size
 };
 
-} // namespace fincept::screens::crypto
+} // namespace fincept::ui::market

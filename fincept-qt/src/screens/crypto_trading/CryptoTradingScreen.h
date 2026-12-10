@@ -27,6 +27,10 @@ namespace fincept::trading {
 class ExchangeSession;
 }
 
+namespace fincept::ui::market {
+class MarketOrderBook;
+}
+
 namespace fincept::ui {
 class AutoLoadPane;
 }
@@ -36,7 +40,7 @@ class CryptoTickerBar;
 class CryptoWatchlist;
 class CryptoChart;
 class CryptoOrderEntry;
-class CryptoOrderBook;
+
 class CryptoBottomPanel;
 } // namespace fincept::screens::crypto
 
@@ -223,7 +227,7 @@ class CryptoTradingScreen : public QWidget, public IStatefulScreen, public IGrou
     crypto::CryptoWatchlist* watchlist_ = nullptr;
     crypto::CryptoChart* chart_ = nullptr;
     crypto::CryptoOrderEntry* order_entry_ = nullptr;
-    crypto::CryptoOrderBook* orderbook_ = nullptr;
+    ui::market::MarketOrderBook* orderbook_ = nullptr;
     crypto::CryptoBottomPanel* bottom_panel_ = nullptr;
     // The order book inside a feed-mode AutoLoadPane: skeleton until the first
     // snapshot, error page (RETRY) when the stream is down, Python setup page.

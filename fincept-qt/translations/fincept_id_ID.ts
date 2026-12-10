@@ -34131,7 +34131,7 @@ Kunci disimpan secara lokal dalam penyimpanan aman terenkripsi.</translation>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoOrderBook</name>
+    <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
         <translation>ORDER BOOK</translation>
@@ -34381,7 +34381,7 @@ Kunci disimpan secara lokal dalam penyimpanan aman terenkripsi.</translation>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoTimeSales</name>
+    <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>Menunggu transaksi...</translation>

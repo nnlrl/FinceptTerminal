@@ -34130,7 +34130,7 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoOrderBook</name>
+    <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
         <translation>訂單簿</translation>
@@ -34380,7 +34380,7 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoTimeSales</name>
+    <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>等待成交...</translation>

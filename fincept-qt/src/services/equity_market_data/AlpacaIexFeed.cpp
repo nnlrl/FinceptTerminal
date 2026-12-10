@@ -5,6 +5,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkReply>
+#include <QTimeZone>
 #include <QUrlQuery>
 
 #include <cmath>
@@ -19,6 +20,17 @@ qint64 iex_timestamp(const QJsonObject& tick) {
     return when.isValid() ? when.toMSecsSinceEpoch() : 0;
 }
 
+QString iex_trade_id(const QJsonObject& object, const char* field, qint64 timestamp) {
+    const auto id = object.value(QLatin1String(field)).toInteger(-1);
+    if (id < 0 || timestamp <= 0)
+        return {};
+    // Alpaca identifies a print by venue and id within a symbol's session.
+    // The event timestamp changes on correction, so only use the session date.
+    static const QTimeZone new_york("America/New_York");
+    const auto session = QDateTime::fromMSecsSinceEpoch(timestamp, new_york).date();
+    return QStringLiteral("%1:%2:%3").arg(object.value("x").toString(), session.toString(Qt::ISODate)).arg(id);
+}
+
 trading::TradeData iex_trade(const QString& symbol, const QJsonObject& object) {
     trading::TradeData trade;
     trade.symbol = symbol;
@@ -27,9 +39,7 @@ trading::TradeData iex_trade(const QString& symbol, const QJsonObject& object) {
     trade.price = object.value("p").toDouble();
     trade.amount = object.value("s").toDouble();
     trade.cost = trade.price * trade.amount;
-    const auto id = object.value("i").toInteger(-1);
-    if (id >= 0)
-        trade.id = QString("%1:%2:%3").arg(object.value("x").toString()).arg(trade.timestamp).arg(id);
+    trade.id = iex_trade_id(object, "i", trade.timestamp);
     // IEX reports prints without aggressor side.
     return trade;
 }
@@ -37,6 +47,21 @@ trading::TradeData iex_trade(const QString& symbol, const QJsonObject& object) {
 bool valid_iex_trade(const trading::TradeData& trade) {
     return trade.timestamp > 0 && trade.price > 0 && trade.amount > 0 &&
            std::isfinite(trade.price) && std::isfinite(trade.amount);
+}
+
+trading::TradeData iex_trade_update(const QString& symbol, const QJsonObject& object, bool correction) {
+    trading::TradeData trade;
+    trade.symbol = symbol;
+    trade.source = "alpaca-iex";
+    trade.timestamp = iex_timestamp(object);
+    trade.replaces_id = iex_trade_id(object, correction ? "oi" : "i", trade.timestamp);
+    if (correction) {
+        trade.id = iex_trade_id(object, "ci", trade.timestamp);
+        trade.price = object.value("cp").toDouble();
+        trade.amount = object.value("cs").toDouble();
+        trade.cost = trade.price * trade.amount;
+    }
+    return trade;
 }
 
 trading::OrderBookData iex_quote(const QString& symbol, const QJsonObject& object) {
@@ -77,6 +102,7 @@ AlpacaIexFeed::AlpacaIexFeed(CredentialReader credentials, QUrl stream, QUrl dat
     connect(&socket_, &QWebSocket::disconnected, this, [this] {
         handshake_.stop();
         authenticated_ = false;
+        stream_key_id_.clear();
         active_credentials_ = {};
         sent_trades_.clear();
         sent_quotes_.clear();
@@ -106,22 +132,33 @@ AlpacaIexFeed::~AlpacaIexFeed() {
 #endif
 }
 
-void AlpacaIexFeed::set_symbols(QSet<QString> trades, QSet<QString> quotes) {
+void AlpacaIexFeed::set_symbols(QSet<QString> trades, QSet<QString> quotes, bool restart) {
     trades_ = std::move(trades);
     quotes_ = std::move(quotes);
     if (!watching()) {
         reconnect_.stop();
         handshake_.stop();
+        broker_paused_ = false;
         rejected_ = false;
 #ifdef HAS_QT_WEBSOCKETS
         socket_.abort();
 #endif
         return;
     }
-    if (authenticated_)
+    if (restart)
+        retry();
+    else if (authenticated_)
         sync_subscriptions();
     else if (!reconnect_.isActive())
         start();
+}
+
+void AlpacaIexFeed::set_broker_key_ids(QSet<QString> key_ids) {
+    if (broker_key_ids_ == key_ids)
+        return;
+    broker_key_ids_ = std::move(key_ids);
+    if (broker_paused_ || (!stream_key_id_.isEmpty() && broker_key_ids_.contains(stream_key_id_)))
+        retry();
 }
 
 void AlpacaIexFeed::retry() {
@@ -137,6 +174,7 @@ void AlpacaIexFeed::retry() {
     }
 #endif
     authenticated_ = false;
+    stream_key_id_.clear();
     sent_trades_.clear();
     sent_quotes_.clear();
     rejected_ = false;
@@ -146,19 +184,27 @@ void AlpacaIexFeed::retry() {
 
 void AlpacaIexFeed::start() {
 #ifdef HAS_QT_WEBSOCKETS
-    if (!watching() || socket_.state() != QAbstractSocket::UnconnectedState)
+    if (socket_.state() != QAbstractSocket::UnconnectedState)
         return;
 #endif
-    active_credentials_ = credentials_();
-    if (!active_credentials_.error.isEmpty()) {
-        emit stream_error(active_credentials_.error);
+    if (!watching() || rejected_)
+        return;
+    broker_paused_ = false;
+    auto credentials = credentials_();
+    if (credentials.is_err()) {
+        emit stream_error(QString::fromStdString(credentials.error()));
         return;
     }
 #ifdef HAS_QT_WEBSOCKETS
-    if (!rejected_) {
-        socket_.open(stream_url_);
-        handshake_.start(10'000);
+    if (broker_key_ids_.contains(credentials.value().key)) {
+        broker_paused_ = true;
+        emit stream_error(tr("Alpaca broker market data is active with this key. Close the broker connection to resume IEX."));
+        return;
     }
+    stream_key_id_ = credentials.value().key;
+    active_credentials_ = std::move(credentials.value());
+    socket_.open(stream_url_);
+    handshake_.start(10'000);
 #else
     emit stream_error(tr("IEX live data requires Qt WebSockets."));
 #endif
@@ -221,6 +267,13 @@ void AlpacaIexFeed::handle_message(const QString& message) {
                 const auto trade = iex_trade(symbol, event);
                 if (valid_iex_trade(trade))
                     batches[symbol].append(trade);
+            } else if ((type == "c" || type == "x") && trades_.contains(symbol)) {
+                const bool correction = type == "c";
+                const auto action = event.value("a").toString();
+                const auto update = iex_trade_update(symbol, event, correction);
+                if (!update.replaces_id.isEmpty() &&
+                    (correction ? (!update.id.isEmpty() && valid_iex_trade(update)) : (action == "C" || action == "E")))
+                    batches[symbol].append(update);
             } else if (type == "q" && quotes_.contains(symbol) && iex_timestamp(event) > 0) {
                 emit quote_received(symbol, iex_quote(symbol, event));
             }
@@ -236,8 +289,8 @@ void AlpacaIexFeed::handle_message(const QString& message) {
 void AlpacaIexFeed::history(const QString& symbol, const QDateTime& start, const QDateTime& end,
                            int limit, const QString& page_token, QObject* context, HistoryReply reply) {
     const auto creds = credentials_();
-    if (!creds.error.isEmpty()) {
-        reply({}, {}, creds.error);
+    if (creds.is_err()) {
+        reply({}, {}, QString::fromStdString(creds.error()));
         return;
     }
     auto url = data_url_;
@@ -253,8 +306,8 @@ void AlpacaIexFeed::history(const QString& symbol, const QDateTime& start, const
     url.setQuery(query);
     QNetworkRequest request(url);
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
-    request.setRawHeader("APCA-API-KEY-ID", creds.key.toUtf8());
-    request.setRawHeader("APCA-API-SECRET-KEY", creds.secret.toUtf8());
+    request.setRawHeader("APCA-API-KEY-ID", creds.value().key.toUtf8());
+    request.setRawHeader("APCA-API-SECRET-KEY", creds.value().secret.toUtf8());
     request.setTransferTimeout(15'000);
     auto* response = http_.get(request);
     connect(response, &QNetworkReply::finished, response, &QObject::deleteLater);

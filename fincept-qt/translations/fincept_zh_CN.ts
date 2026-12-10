@@ -34135,7 +34135,7 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoOrderBook</name>
+    <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
         <translation>订单簿</translation>
@@ -34385,7 +34385,7 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoTimeSales</name>
+    <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>等待成交...</translation>
@@ -41240,6 +41240,13 @@ to edit properties</source>
     </message>
 </context>
 <context>
+    <name>fincept::services::equity::AlpacaIexFeed</name>
+    <message>
+        <source>Alpaca broker market data is active with this key. Close the broker connection to resume IEX.</source>
+        <translation>此 Key ID 正在用于 Alpaca 券商行情。关闭券商连接后，此处会恢复 IEX 实时行情。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::services::equity::AlpacaIexService</name>
     <message>
         <source>IEX trade-by-trade</source>
@@ -41255,7 +41262,7 @@ to edit properties</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::equity::EquityMarketPanel</name>
+    <name>fincept::ui::market::EquityMarketPanel</name>
     <message>
         <source>Load session</source>
         <translation>查询当日成交</translation>

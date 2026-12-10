@@ -18,7 +18,8 @@
 #include "screens/equity_trading/EquityChartPanel.h"
 #include "screens/equity_trading/EquityCommandBar.h"
 #include "screens/equity_trading/EquityOrderBook.h"
-#include "screens/equity_trading/EquityMarketPanel.h"
+#include "services/equity_market_data/AlpacaIexService.h"
+#include "ui/market/EquityMarketPanel.h"
 #include "screens/equity_trading/EquityOrderEntry.h"
 #include "screens/equity_trading/EquityQuoteSnapshot.h"
 #include "screens/equity_trading/EquityTickerBar.h"
@@ -700,7 +701,7 @@ void EquityTradingScreen::refresh_row_info() {
 }
 
 void EquityTradingScreen::apply_selected_instrument_ui() {
-    iex_tape_->set_iex_symbol(iex_ticker());
+    iex_tape_->set_iex_symbol(services::equity::iex_symbol(instrument_of(selected_symbol_)));
     update_right_column();
     const auto inst = instrument_of(selected_symbol_);
     const auto detail = quote_detail_.value(selected_symbol_);
@@ -812,19 +813,11 @@ void EquityTradingScreen::update_session_lines() {
                                    open);
 }
 
-QString EquityTradingScreen::iex_ticker() const {
-    const auto inst = instrument_of(selected_symbol_);
-    const bool us = inst.country == "US" || inst.id.startsWith("US:");
-    const bool listed = inst.asset_class == ci::AssetClass::Equity || inst.asset_class == ci::AssetClass::Etf ||
-                        inst.asset_class == ci::AssetClass::Unknown;
-    return us && listed ? inst.symbol : QString();
-}
-
 void EquityTradingScreen::update_right_column() {
     if (!snapshot_ || !orderbook_ || !iex_book_)
         return;
     const bool broker_depth = !public_mode_;
-    const auto ticker = public_mode_ ? iex_ticker() : QString();
+    const auto ticker = public_mode_ ? services::equity::iex_symbol(instrument_of(selected_symbol_)) : QString();
     if (ticker.isEmpty())
         iex_book_->hide();
     iex_book_->set_iex_symbol(ticker);

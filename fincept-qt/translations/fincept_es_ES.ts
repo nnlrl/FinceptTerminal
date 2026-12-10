@@ -34139,7 +34139,7 @@ Las claves se almacenan localmente en almacenamiento seguro cifrado.</translatio
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoOrderBook</name>
+    <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
         <translation>LIBRO DE ÓRDENES</translation>
@@ -34389,7 +34389,7 @@ Las claves se almacenan localmente en almacenamiento seguro cifrado.</translatio
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoTimeSales</name>
+    <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>Esperando operaciones...</translation>

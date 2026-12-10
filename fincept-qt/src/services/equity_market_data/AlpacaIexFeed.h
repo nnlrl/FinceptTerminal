@@ -1,5 +1,6 @@
 #pragma once
 
+#include "core/result/Result.h"
 #include "trading/TradingTypes.h"
 
 #include <QDateTime>
@@ -23,7 +24,6 @@ inline constexpr char kAlpacaDataSecret[] = "APCA_API_SECRET_KEY";
 struct IexCredentials {
     QString key;
     QString secret;
-    QString error;
 };
 
 /// Read-only IEX market-data transport. Its endpoint and credentials do not use
@@ -31,7 +31,7 @@ struct IexCredentials {
 class AlpacaIexFeed : public QObject {
     Q_OBJECT
   public:
-    using CredentialReader = std::function<IexCredentials()>;
+    using CredentialReader = std::function<Result<IexCredentials>()>;
     using HistoryReply = std::function<void(QVector<trading::TradeData>, QString next_page, QString error)>;
 
     explicit AlpacaIexFeed(CredentialReader credentials,
@@ -40,8 +40,9 @@ class AlpacaIexFeed : public QObject {
 
     ~AlpacaIexFeed() override;
 
-    void set_symbols(QSet<QString> trades, QSet<QString> quotes);
+    void set_symbols(QSet<QString> trades, QSet<QString> quotes, bool restart = false);
     void retry();
+    void set_broker_key_ids(QSet<QString> key_ids);
     void history(const QString& symbol, const QDateTime& start, const QDateTime& end,
                  int limit, const QString& page_token, QObject* context, HistoryReply reply);
 
@@ -70,7 +71,10 @@ class AlpacaIexFeed : public QObject {
     QSet<QString> quotes_;
     QSet<QString> sent_trades_;
     QSet<QString> sent_quotes_;
+    QSet<QString> broker_key_ids_;
+    QString stream_key_id_;
     IexCredentials active_credentials_;
+    bool broker_paused_ = false;
     bool authenticated_ = false;
     bool rejected_ = false;
     int retry_ms_ = 1'000;

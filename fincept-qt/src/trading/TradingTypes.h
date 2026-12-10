@@ -783,6 +783,8 @@ struct TradeData {
     double cost = 0.0;
     int64_t timestamp = 0;
     QString source;
+    /// Live correction or cancellation targets this print. An empty id cancels it.
+    QString replaces_id;
 };
 
 struct FundingRateData {

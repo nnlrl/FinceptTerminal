@@ -1,4 +1,5 @@
 #include "services/equity_market_data/AlpacaIexFeed.h"
+#include "ui/market/MarketTypes.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -9,6 +10,7 @@
 #include <QtTest>
 #include <QWebSocketServer>
 
+using fincept::Result;
 using fincept::services::equity::AlpacaIexFeed;
 using fincept::services::equity::IexCredentials;
 
@@ -19,7 +21,7 @@ class AlpacaIexFeedTest : public QObject {
         QWebSocketServer server("Alpaca test", QWebSocketServer::NonSecureMode);
         QVERIFY(server.listen(QHostAddress::LocalHost));
         QSignalSpy connections(&server, &QWebSocketServer::newConnection);
-        AlpacaIexFeed feed([] { return IexCredentials{"fixture-id", "fixture-secret", {}}; }, server.serverUrl());
+        AlpacaIexFeed feed([] { return Result<IexCredentials>::ok({"fixture-id", "fixture-secret"}); }, server.serverUrl());
         QSignalSpy trades(&feed, &AlpacaIexFeed::trades_received);
         QSignalSpy quotes(&feed, &AlpacaIexFeed::quote_received);
         feed.set_symbols({"AAPL"}, {"AAPL"});
@@ -58,6 +60,32 @@ class AlpacaIexFeedTest : public QObject {
         QCOMPARE(quote.asks.size(), 1);
         QCOMPARE(quote.bids.first().second, 2.0);
         QCOMPARE(quote.asks.first().second, 5.0);
+        socket->sendTextMessage(R"([
+            {"T":"c","S":"AAPL","oi":41,"ci":43,"x":"V","op":189.21,"os":13,"cp":189.24,"cs":12,
+             "t":"2026-12-08T15:30:16.123Z"},
+            {"T":"x","S":"AAPL","i":43,"x":"V","p":189.24,"s":12,"a":"C","t":"2026-12-08T15:30:17.123Z"}])");
+        QTRY_COMPARE_WITH_TIMEOUT(trades.size(), 2, 1000);
+        const auto mutations = trades.last().at(1).value<QVector<fincept::trading::TradeData>>();
+        QCOMPARE(mutations.size(), 2);
+        QCOMPARE(mutations[0].replaces_id, prints[0].id);
+        QVERIFY(mutations[0].id != prints[0].id);
+        QCOMPARE(mutations[0].price, 189.24);
+        QCOMPARE(mutations[0].amount, 12.0);
+        QVERIFY(mutations[1].id.isEmpty());
+        QCOMPARE(mutations[1].replaces_id, mutations[0].id);
+        using fincept::ui::market::TradeEntry;
+        using fincept::ui::market::amend_trade;
+        const auto to_entry = [](const auto& print) -> TradeEntry {
+            return {print.id, print.side, print.price, print.amount, print.timestamp};
+        };
+        QVector<TradeEntry> tape{to_entry(prints[0])};
+        QVERIFY(amend_trade(tape, mutations[0].replaces_id, to_entry(mutations[0])));
+        QCOMPARE(tape.size(), 1);
+        QCOMPARE(tape[0].price, 189.24);
+        QCOMPARE(tape[0].timestamp, prints[0].timestamp);
+        QVERIFY(amend_trade(tape, mutations[1].replaces_id, to_entry(mutations[1])));
+        QVERIFY(tape.isEmpty());
+        QVERIFY(!amend_trade(tape, mutations[0].replaces_id, to_entry(mutations[0])));
         feed.set_symbols({"MSFT"}, {"AAPL"});
         QTRY_COMPARE(outgoing.size(), 4);
         const auto unsubscribe = QJsonDocument::fromJson(outgoing.at(2).first().toString().toUtf8()).object();
@@ -67,11 +95,54 @@ class AlpacaIexFeedTest : public QObject {
         socket->deleteLater();
     }
 
+    void only_matching_broker_key_pauses_standalone_stream() {
+        QWebSocketServer server("Alpaca test", QWebSocketServer::NonSecureMode);
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        QSignalSpy connections(&server, &QWebSocketServer::newConnection);
+        AlpacaIexFeed feed([] { return Result<IexCredentials>::ok({"market-key", "fixture-secret"}); },
+                           server.serverUrl());
+        QSignalSpy errors(&feed, &AlpacaIexFeed::stream_error);
+
+        feed.set_broker_key_ids({"market-key"});
+        feed.set_symbols({"AAPL"}, {});
+        QCOMPARE(errors.size(), 1);
+        QCOMPARE(connections.size(), 0);
+        errors.clear();
+
+        feed.set_broker_key_ids({"different-broker-key"});
+        QTRY_COMPARE(connections.size(), 1);
+        auto* socket = server.nextPendingConnection();
+        QSignalSpy disconnected(socket, &QWebSocket::disconnected);
+        QSignalSpy outgoing(socket, &QWebSocket::textMessageReceived);
+        QSignalSpy trades(&feed, &AlpacaIexFeed::trades_received);
+        socket->sendTextMessage(R"([{"T":"success","msg":"connected"}])");
+        QTRY_COMPARE(outgoing.size(), 1);
+        socket->sendTextMessage(R"([{"T":"success","msg":"authenticated"}])");
+        QTRY_COMPARE(outgoing.size(), 2);
+
+        feed.set_broker_key_ids({"another-broker-key"});
+        socket->sendTextMessage(R"([{"T":"t","S":"AAPL","i":41,"x":"V","p":189.21,"s":13,"t":"2026-12-08T15:30:15.123Z"}])");
+        QTRY_COMPARE(trades.size(), 1);
+        QCOMPARE(disconnected.size(), 0);
+        QCOMPARE(errors.size(), 0);
+
+        feed.set_broker_key_ids({"market-key", "another-broker-key"});
+        QTRY_COMPARE_WITH_TIMEOUT(disconnected.size(), 1, 1000);
+        QCOMPARE(errors.size(), 1);
+        QVERIFY(errors.last().first().toString().contains("Alpaca broker market data is active"));
+        QCOMPARE(connections.size(), 1);
+        socket->deleteLater();
+
+        feed.set_broker_key_ids({"another-broker-key"});
+        QTRY_COMPARE(connections.size(), 2);
+        server.nextPendingConnection()->deleteLater();
+    }
+
     void historical_session_requests_iex_and_preserves_trade_order() {
         QTcpServer server;
         QVERIFY(server.listen(QHostAddress::LocalHost));
         const QUrl endpoint(QString("http://127.0.0.1:%1").arg(server.serverPort()));
-        AlpacaIexFeed feed([] { return IexCredentials{"fixture-id", "fixture-secret", {}}; }, QUrl(), endpoint);
+        AlpacaIexFeed feed([] { return Result<IexCredentials>::ok({"fixture-id", "fixture-secret"}); }, QUrl(), endpoint);
         QByteArray request_bytes;
         connect(&server, &QTcpServer::newConnection, this, [&] {
             auto* socket = server.nextPendingConnection();
@@ -89,6 +160,7 @@ class AlpacaIexFeedTest : public QObject {
             connect(socket, &QTcpSocket::readyRead, this, answer);
             answer();
         });
+        feed.set_broker_key_ids({"fixture-id"});
         QVector<fincept::trading::TradeData> prints;
         QString failure;
         QString next_page;
@@ -117,7 +189,7 @@ class AlpacaIexFeedTest : public QObject {
         QWebSocketServer server("Alpaca test", QWebSocketServer::NonSecureMode);
         QVERIFY(server.listen(QHostAddress::LocalHost));
         QSignalSpy connections(&server, &QWebSocketServer::newConnection);
-        AlpacaIexFeed feed([] { return IexCredentials{{}, {}, "Missing Alpaca key"}; }, server.serverUrl());
+        AlpacaIexFeed feed([] { return Result<IexCredentials>::err("Missing Alpaca key"); }, server.serverUrl());
         QSignalSpy errors(&feed, &AlpacaIexFeed::stream_error);
         feed.set_symbols({"AAPL"}, {"AAPL"});
         QCOMPARE(errors.size(), 1);

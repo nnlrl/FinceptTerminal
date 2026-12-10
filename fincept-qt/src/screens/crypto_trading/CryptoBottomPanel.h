@@ -14,6 +14,10 @@
 #include <QVector>
 #include <QWidget>
 
+namespace fincept::ui::market {
+class MarketTimeSales;
+}
+
 namespace fincept::ui {
 class EmptyState;
 class KpiStrip;
@@ -21,7 +25,6 @@ class KpiStrip;
 
 namespace fincept::screens::crypto {
 
-class CryptoTimeSales;
 class CryptoDepthChart;
 
 class CryptoBottomPanel : public QWidget {
@@ -289,7 +292,7 @@ class CryptoBottomPanel : public QWidget {
     class QPushButton* close_all_btn_ = nullptr;
 
     // New widgets
-    CryptoTimeSales* time_sales_ = nullptr;
+    ui::market::MarketTimeSales* time_sales_ = nullptr;
     CryptoDepthChart* depth_chart_ = nullptr;
 
     QString account_id_;

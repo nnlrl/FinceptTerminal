@@ -34139,7 +34139,7 @@ Le chiavi vengono memorizzate localmente in un archivio sicuro crittografato.</t
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoOrderBook</name>
+    <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
         <translation>BOOK ORDINI</translation>
@@ -34389,7 +34389,7 @@ Le chiavi vengono memorizzate localmente in un archivio sicuro crittografato.</t
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoTimeSales</name>
+    <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>In attesa di scambi...</translation>
