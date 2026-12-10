@@ -1098,6 +1098,10 @@ set(STORAGE_SOURCES
     src/storage/repositories/DerivBookRepository.cpp
     # Notes board: status / order / review rows, named boards, wall layout (v065 is Derivatives').
     src/storage/sqlite/migrations/v066_notes_board.cpp
+    src/storage/sqlite/migrations/v067_china_trade_archive.cpp
+    src/storage/ChinaTradeArchive.cpp
+    src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp
+    src/services/equity_market_data/ChinaTradeArchiveService.cpp
     src/storage/repositories/NoteBoardRepository.cpp
     # Symbol system WP2: the local instrument index (repository, bundled seed, async service).
     src/storage/repositories/SymbolMasterRepository.cpp
@@ -3777,6 +3781,10 @@ set_source_files_properties(
 # joining a unity batch would re-batch every source after them.
 set_source_files_properties(
     src/storage/sqlite/migrations/v066_notes_board.cpp
+    src/storage/sqlite/migrations/v067_china_trade_archive.cpp
+    src/storage/ChinaTradeArchive.cpp
+    src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp
+    src/services/equity_market_data/ChinaTradeArchiveService.cpp
     src/storage/repositories/NoteBoardRepository.cpp
     src/ui/widgets/ScreenCommandBar.cpp
     src/ui/widgets/ScreenStatusBar.cpp

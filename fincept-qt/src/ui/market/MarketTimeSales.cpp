@@ -152,13 +152,19 @@ void MarketTimeSales::amend_trade(const QString& original_id, const TradeEntry& 
         repaint_timer_->start();
 }
 
-void MarketTimeSales::set_trades(const QVector<TradeEntry>& trades) {
+void MarketTimeSales::set_time_zone(const QTimeZone& time_zone) {
+    time_zone_ = time_zone;
+    cache_dirty_ = true;
+    update();
+}
+
+void MarketTimeSales::set_trades(const QVector<TradeEntry>& trades, bool complete_session) {
     if (scroll_)
         scroll_->setValue(0);
     {
         QMutexLocker lock(&mutex_);
         trades_ = trades;
-        if (trades_.size() > MAX_TIME_SALES_TRADES)
+        if (!complete_session && trades_.size() > MAX_TIME_SALES_TRADES)
             trades_.resize(MAX_TIME_SALES_TRADES);
     }
     cache_dirty_ = true;
@@ -266,9 +272,10 @@ void MarketTimeSales::rebuild_cache() {
         const bool is_sell = (t.side == "sell");
         const QColor price_color = is_buy ? kColorBuy() : is_sell ? kColorSell() : kTextSec();
 
+        const auto timestamp = time_zone_.isValid() ? QDateTime::fromMSecsSinceEpoch(t.timestamp, time_zone_)
+                                                    : QDateTime::fromMSecsSinceEpoch(t.timestamp);
         p.setPen(kTextDim());
-        p.drawText(QRect(4, y, time_w, row_h), Qt::AlignLeft | Qt::AlignVCenter,
-                   QDateTime::fromMSecsSinceEpoch(t.timestamp).toString("HH:mm:ss"));
+        p.drawText(QRect(4, y, time_w, row_h), Qt::AlignLeft | Qt::AlignVCenter, timestamp.toString("HH:mm:ss"));
         p.setPen(price_color);
         p.drawText(QRect(price_x, y, number_w, row_h), Qt::AlignRight | Qt::AlignVCenter,
                    pair_price(t.price, price_market_));

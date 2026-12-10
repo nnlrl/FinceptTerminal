@@ -1375,3 +1375,17 @@ if(FINCEPT_YIELD_TEST_PYTHON)
         COMMAND "${FINCEPT_YIELD_TEST_PYTHON}" -B -m unittest discover
                 -s "${CMAKE_CURRENT_SOURCE_DIR}" -p test_public_macro.py)
 endif()
+
+fincept_add_test(tst_china_trade_archive
+    tst_china_trade_archive.cpp
+    "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/ChinaTradeArchive.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/Database.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/SqliteSupport.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/MigrationRunner.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v013_news_articles.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v066_notes_board.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v067_china_trade_archive.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_link_libraries(tst_china_trade_archive PRIVATE Qt6::Sql)
