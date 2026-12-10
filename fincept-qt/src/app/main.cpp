@@ -124,6 +124,7 @@
 #include "trading/ExchangeService.h"
 #include "trading/ExchangeSessionManager.h"
 #include "trading/OrderThreadPool.h"
+#include "services/equity_market_data/ChinaTradeArchiveScheduler.h"
 #include "services/markets/WatchlistAlertService.h"
 #include "trading/PaperMarkService.h"
 #include "trading/PaperTradingSelftest.h"
@@ -1375,6 +1376,7 @@ int main(int argc, char* argv[]) {
     fincept::register_migration_v064(); // M&A saved cases, Alt Investments fund book / holdings / DD
     fincept::register_migration_v065(); // Derivatives position book + saved strategies
     fincept::register_migration_v066(); // Notes board (v065 is the Derivatives position book)
+    fincept::register_migration_v067(); // China split-trade archive
 
     // ── Open the main database ────────────────────────────────────────────────
     // The terminal never runs without its database. Every failure ends in a
@@ -2026,6 +2028,8 @@ int main(int argc, char* argv[]) {
     if (smoke_mode) {
         LOG_INFO("Smoke", "Smoke-test mode — forcing normal boot, skipping setup/recovery");
         setup_status.needs_setup = false;
+    } else {
+        fincept::services::equity::start_china_trade_archive(app);
     }
 
     if (setup_status.needs_setup) {

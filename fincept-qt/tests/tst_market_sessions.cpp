@@ -392,6 +392,12 @@ void TstMarketSessions::holiday_calendars_data() {
     QTest::newRow("BSE Diwali Balipratipada 2026") << "BSE" << QDate(2026, 11, 10) << false;
     QTest::newRow("NSE day after Balipratipada") << "NSE" << QDate(2026, 11, 11) << true;
     // Hong Kong / China
+    const auto& sse_2025 = tms_venue("SSE");
+    QVERIFY(!is_trading_day(sse_2025, QDate(2025, 2, 4)));
+    QVERIFY(is_trading_day(sse_2025, QDate(2025, 2, 5)));
+    QVERIFY(!is_trading_day(sse_2025, QDate(2025, 2, 8)));
+    QVERIFY(!is_trading_day(sse_2025, QDate(2025, 10, 8)));
+    QVERIFY(is_trading_day(sse_2025, QDate(2025, 10, 9)));
     QTest::newRow("HKEX day after Easter Monday 2026") << "HKEX" << QDate(2026, 4, 7) << false;
     QTest::newRow("HKEX first weekday after Christmas 2027") << "HKEX" << QDate(2027, 12, 27) << false;
     QTest::newRow("SSE Spring Festival 2026") << "SSE" << QDate(2026, 2, 20) << false;
@@ -447,6 +453,8 @@ void TstMarketSessions::holiday_coverage_report() {
     QCOMPARE(holiday_coverage(tms_venue("NSE"), 2027), HolidayCoverage::None);
     QCOMPARE(holiday_coverage(tms_venue("HKEX"), 2027), HolidayCoverage::Full);
     QCOMPARE(holiday_coverage(tms_venue("HKEX"), 2028), HolidayCoverage::None);
+    QCOMPARE(holiday_coverage(tms_venue("SSE"), 2025), HolidayCoverage::Full);
+    QCOMPARE(holiday_coverage(tms_venue("SZSE"), 2025), HolidayCoverage::Full);
     QCOMPARE(holiday_coverage(tms_venue("SSE"), 2027), HolidayCoverage::Full);
     QCOMPARE(holiday_coverage(tms_venue("ASX"), 2026), HolidayCoverage::None);
     QCOMPARE(holiday_coverage(tms_venue("CME"), 2026), HolidayCoverage::None);

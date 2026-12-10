@@ -741,8 +741,26 @@ const int kMsHongKongYears[] = {2026, 2027};
 
 // SSE / SZSE: weekdays inside the State Council holiday arrangements for 2026
 // (issued 2025-11-04) and 2027 (issued 2026-11-05). Make-up working weekends
-// are not trading days.
+// are not trading days. The exchanges published the 2025 closures on 2024-12-23.
 const MsFixedDay kMsChina[] = {
+    {2025, 1, 1, -1, QT_TRANSLATE_NOOP("MarketSessions", "New Year's Day")},
+    {2025, 1, 28, -1, QT_TRANSLATE_NOOP("MarketSessions", "Spring Festival")},
+    {2025, 1, 29, -1, QT_TRANSLATE_NOOP("MarketSessions", "Spring Festival")},
+    {2025, 1, 30, -1, QT_TRANSLATE_NOOP("MarketSessions", "Spring Festival")},
+    {2025, 1, 31, -1, QT_TRANSLATE_NOOP("MarketSessions", "Spring Festival")},
+    {2025, 2, 3, -1, QT_TRANSLATE_NOOP("MarketSessions", "Spring Festival")},
+    {2025, 2, 4, -1, QT_TRANSLATE_NOOP("MarketSessions", "Spring Festival")},
+    {2025, 4, 4, -1, QT_TRANSLATE_NOOP("MarketSessions", "Qingming Festival")},
+    {2025, 5, 1, -1, QT_TRANSLATE_NOOP("MarketSessions", "Labour Day")},
+    {2025, 5, 2, -1, QT_TRANSLATE_NOOP("MarketSessions", "Labour Day")},
+    {2025, 5, 5, -1, QT_TRANSLATE_NOOP("MarketSessions", "Labour Day")},
+    {2025, 6, 2, -1, QT_TRANSLATE_NOOP("MarketSessions", "Dragon Boat Festival")},
+    {2025, 10, 1, -1, QT_TRANSLATE_NOOP("MarketSessions", "National Day")},
+    {2025, 10, 2, -1, QT_TRANSLATE_NOOP("MarketSessions", "National Day")},
+    {2025, 10, 3, -1, QT_TRANSLATE_NOOP("MarketSessions", "National Day")},
+    {2025, 10, 6, -1, QT_TRANSLATE_NOOP("MarketSessions", "Mid-Autumn Festival")},
+    {2025, 10, 7, -1, QT_TRANSLATE_NOOP("MarketSessions", "National Day")},
+    {2025, 10, 8, -1, QT_TRANSLATE_NOOP("MarketSessions", "National Day")},
     {2026, 1, 1, -1, QT_TRANSLATE_NOOP("MarketSessions", "New Year's Day")},
     {2026, 1, 2, -1, QT_TRANSLATE_NOOP("MarketSessions", "New Year's Day")},
     {2026, 2, 16, -1, QT_TRANSLATE_NOOP("MarketSessions", "Spring Festival")},
@@ -781,7 +799,7 @@ const MsFixedDay kMsChina[] = {
     {2027, 10, 6, -1, QT_TRANSLATE_NOOP("MarketSessions", "National Day")},
     {2027, 10, 7, -1, QT_TRANSLATE_NOOP("MarketSessions", "National Day")},
 };
-const int kMsChinaYears[] = {2026, 2027};
+const int kMsChinaYears[] = {2025, 2026, 2027};
 
 template <std::size_t N, std::size_t Y>
 void ms_add_fixed(MsCalendar& c, const MsFixedDay (&days)[N], const int (&years)[Y]) {
