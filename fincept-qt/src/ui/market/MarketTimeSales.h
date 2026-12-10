@@ -7,6 +7,7 @@
 #include <QMutex>
 #include <QPixmap>
 #include <QTimer>
+#include <QTimeZone>
 #include <QVector>
 #include <QWidget>
 
@@ -23,7 +24,9 @@ class MarketTimeSales : public QWidget {
     /// print seeded by merge_history() can arrive again on the stream).
     void add_trade(const TradeEntry& trade);
     void amend_trade(const QString& original_id, const TradeEntry& replacement);
-    void set_trades(const QVector<TradeEntry>& trades);
+    /// Archived sessions can be larger than the live tape's rolling limit.
+    void set_trades(const QVector<TradeEntry>& trades, bool complete_session = false);
+    void set_time_zone(const QTimeZone& time_zone);
     /// Fill the tape with recent prints fetched over REST (any order) without
     /// losing or duplicating the live prints that arrived meanwhile; the result
     /// is sorted newest first.
@@ -48,6 +51,7 @@ class MarketTimeSales : public QWidget {
     void rebuild_cache();
 
     QVector<TradeEntry> trades_;
+    QTimeZone time_zone_; // invalid means system local time
     QString price_market_; // empty = unit not known yet
     QString status_text_;  // empty-tape message override ("" = waiting)
     QScrollBar* scroll_ = nullptr;
