@@ -16,6 +16,7 @@
 #include <QPushButton>
 #include <QTimeZone>
 #include <QVBoxLayout>
+#include <QtConcurrent/QtConcurrentRun>
 
 namespace fincept::ui::market {
 namespace {
@@ -26,9 +27,12 @@ using services::equity::ChinaEquityChannel;
 using services::equity::ChinaArchiveDay;
 using services::equity::china_archive_day;
 using services::equity::china_archive_today;
+using services::equity::china_archive_read_pool;
+using services::equity::CnTradeSnapshot;
 using storage::ChinaTradeArchive;
 
 class ArchiveDatesCombo final : public QComboBox {
+    Q_OBJECT
   public:
     ArchiveDatesCombo(std::function<void()> refresh, QWidget* parent)
         : QComboBox(parent), refresh_(std::move(refresh)) {}
@@ -145,6 +149,7 @@ void EquityMarketPanel::set_symbol(const QString& next, bool china) {
         topic_ = services::equity::iex_topic(view_ == View::Trades ? IexChannel::Trades : IexChannel::Book, symbol_);
     const auto market = symbol_ + (china_ ? "/CNY" : "/USD");
     ++request_id_;
+    ++archive_dates_request_id_;
     historical_ = false;
     if (tape_) {
         tape_->set_scrollable(false);
@@ -156,8 +161,10 @@ void EquityMarketPanel::set_symbol(const QString& next, bool china) {
         date_->setVisible(!china_);
         archive_dates_->setVisible(china_ && !symbol_.isEmpty());
         archive_dates_->clear();
-        if (china_ && !symbol_.isEmpty())
+        if (china_ && !symbol_.isEmpty()) {
+            archive_dates_->addItem(tr("Live"));
             refresh_china_history_dates();
+        }
         history_->setVisible(!china_);
         older_->setVisible(!china_);
         live_->setVisible(!china_);
@@ -186,7 +193,7 @@ void EquityMarketPanel::update_heading() {
                               : (tape_ ? services::equity::iex_trade_label() : services::equity::iex_book_label());
     if (china_ && tape_) {
         heading_->setText(historical_ ? tr("%1 · Local split-trade archive · Shanghai time · Size in lots").arg(symbol_)
-                                      : tr("%1 · %2 · Shanghai time").arg(symbol_, label));
+                                      : tr("%1 · %2").arg(symbol_, label));
     } else {
         heading_->setText(tape_ ? tr("%1 · %2 · Time in local timezone").arg(symbol_, label)
                                : tr("%1 · %2").arg(symbol_, label));
@@ -209,14 +216,14 @@ void EquityMarketPanel::set_status(const QString& text, bool can_retry) {
 
 void EquityMarketPanel::showEvent(QShowEvent* event) {
     QWidget::showEvent(event);
-    if (china_ && tape_ && historical_) {
+    if (china_ && tape_ && !symbol_.isEmpty()) {
         refresh_china_history_dates();
         const auto date = archive_dates_->currentData().toDate();
-        if (date.isValid())
+        if (historical_ && date.isValid())
             lookup_china_history(date);
-    } else {
-        subscribe();
     }
+    if (!historical_)
+        subscribe();
 }
 
 void EquityMarketPanel::hideEvent(QHideEvent* event) {
@@ -241,17 +248,17 @@ void EquityMarketPanel::subscribe() {
         if (china_ && (!services::equity::china_equity_session_open(symbol_, QDateTime::currentDateTimeUtc()) ||
                        !datahub::DataHub::instance().last_error(topic_).isEmpty()))
             return;
-        if (tape_ && value.canConvert<QVector<trading::TradeData>>()) {
+        if (tape_ && china_ && value.canConvert<CnTradeSnapshot>()) {
+            const auto snapshot = value.value<CnTradeSnapshot>();
+            const auto& trades = snapshot.trades;
+            QVector<TradeEntry> entries;
+            entries.reserve(trades.size());
+            for (auto it = trades.crbegin(); it != trades.crend(); ++it)
+                entries.append({{}, it->side, it->price, it->lots, 0, it->exchange_time});
+            tape_->set_trades(entries);
+            set_status(entries.isEmpty() ? tr("No displayed Eastmoney split trades.") : QString());
+        } else if (tape_ && !china_ && value.canConvert<QVector<trading::TradeData>>()) {
             const auto trades = value.value<QVector<trading::TradeData>>();
-            if (china_) {
-                QVector<TradeEntry> entries;
-                entries.reserve(trades.size());
-                for (auto it = trades.crbegin(); it != trades.crend(); ++it)
-                    entries.append(as_tape_entry(*it));
-                tape_->set_trades(entries);
-                set_status(entries.isEmpty() ? tr("No displayed Eastmoney split trades.") : QString());
-                return;
-            }
             for (const auto& print : trades) {
                 if (print.replaces_id.isEmpty())
                     tape_->add_trade(as_tape_entry(print));
@@ -282,94 +289,113 @@ void EquityMarketPanel::retry() {
 }
 
 void EquityMarketPanel::refresh_china_history_dates() {
-    const auto selected = archive_dates_->currentData().toDate();
     const auto now = QDateTime::currentDateTimeUtc();
     const auto today = china_archive_today(now);
-    if (!today.isValid())
+    if (symbol_.isEmpty() || !today.isValid())
         return;
     const auto first = today.addYears(-1);
-    const auto archived = ChinaTradeArchive::dates(symbol_, first, today);
-
-    archive_dates_->clear();
-    archive_dates_->addItem(tr("Live"));
-    for (auto date = today; date >= first; date = date.addDays(-1)) {
-        const auto state = china_archive_day(date, now);
-        const bool saved = archived.is_ok() && archived.value().contains(date);
-        if (!saved && state == ChinaArchiveDay::Closed)
-            continue;
-        const auto day = date.toString(Qt::ISODate);
-        auto label = day;
-        if (archived.is_err())
-            label = tr("%1 · Archive unavailable").arg(day);
-        else if (!saved) {
-            switch (state) {
-                case ChinaArchiveDay::Ended:
-                    label = tr("%1 · Missing archive").arg(day);
-                    break;
-                case ChinaArchiveDay::AwaitingClose:
-                    label = tr("%1 · Awaiting close").arg(day);
-                    break;
-                case ChinaArchiveDay::UnknownCalendar:
-                    label = tr("%1 · Calendar unverified").arg(day);
-                    break;
-                case ChinaArchiveDay::Closed:
-                    break;
+    const auto id = ++archive_dates_request_id_;
+    QtConcurrent::run(&china_archive_read_pool(), [symbol = symbol_, first, today] {
+        return ChinaTradeArchive::dates(symbol, first, today);
+    }).then(this, [this, id, first, today, now](const Result<QSet<QDate>>& archived) {
+        if (id != archive_dates_request_id_)
+            return;
+        const auto selected = archive_dates_->currentData().toDate();
+        int row = 1; // The first row is always Live.
+        for (auto date = today; date >= first; date = date.addDays(-1)) {
+            const auto state = china_archive_day(date, now);
+            const bool saved = archived.is_ok() && archived.value().contains(date);
+            if (!saved && state == ChinaArchiveDay::Closed)
+                continue;
+            const auto day = date.toString(Qt::ISODate);
+            auto label = day;
+            if (archived.is_err())
+                label = tr("%1 · Archive unavailable").arg(day);
+            else if (!saved) {
+                switch (state) {
+                    case ChinaArchiveDay::Ended:
+                        label = tr("%1 · Missing archive").arg(day);
+                        break;
+                    case ChinaArchiveDay::AwaitingClose:
+                        label = tr("%1 · Awaiting close").arg(day);
+                        break;
+                    case ChinaArchiveDay::UnknownCalendar:
+                        label = tr("%1 · Calendar unverified").arg(day);
+                        break;
+                    case ChinaArchiveDay::Closed:
+                        break;
+                }
             }
+            if (archive_dates_->itemData(row).toDate() == date) {
+                if (archive_dates_->itemText(row) != label)
+                    archive_dates_->setItemText(row, label);
+            } else {
+                archive_dates_->insertItem(row, label, date);
+            }
+            ++row;
         }
-        archive_dates_->addItem(label, date);
-    }
-    const int index = archive_dates_->findData(selected);
-    if (index >= 0)
-        archive_dates_->setCurrentIndex(index);
-    else if (historical_)
-        resume_live();
+        while (archive_dates_->count() > row)
+            archive_dates_->removeItem(row);
+        const int index = archive_dates_->findData(selected);
+        if (index >= 0)
+            archive_dates_->setCurrentIndex(index);
+        else if (historical_)
+            resume_live();
+    });
 }
 
 void EquityMarketPanel::lookup_china_history(QDate date) {
-    ++request_id_;
+    const auto id = ++request_id_;
     historical_ = true;
     datahub::DataHub::instance().unsubscribe(this);
     tape_->set_scrollable(true);
-    tape_->set_status_text(tr("No saved split trades."));
+    tape_->set_status_text({});
     update_heading();
-
-    const auto archived = ChinaTradeArchive::load(symbol_, date);
     const auto day = date.toString(Qt::ISODate);
-    if (archived.is_err()) {
-        reset_data(tr("The local archive for %1 could not be read.").arg(day));
-        return;
-    }
-    if (!archived.value()) {
-        switch (china_archive_day(date, QDateTime::currentDateTimeUtc())) {
-            case ChinaArchiveDay::Closed:
-                reset_data(tr("%1 · Market closed.").arg(day));
-                break;
-            case ChinaArchiveDay::AwaitingClose:
-                reset_data(tr("%1 · Waiting for the post-close archive.").arg(day));
-                break;
-            case ChinaArchiveDay::UnknownCalendar:
-                reset_data(tr("%1 · Trading calendar unverified.").arg(day));
-                break;
-            case ChinaArchiveDay::Ended:
-                reset_data(tr("%1 · Missing local archive.").arg(day));
-                break;
-        }
-        return;
-    }
+    reset_data(tr("%1 · Loading local archive…").arg(day));
 
-    const auto& trades = *archived.value();
-    QVector<TradeEntry> entries;
-    entries.reserve(trades.size());
-    for (auto it = trades.crbegin(); it != trades.crend(); ++it)
-        entries.append(as_tape_entry(*it));
-    tape_->set_trades(entries, true);
-    if (entries.isEmpty()) {
-        tape_->set_status_text(tr("Saved session with no split trades."));
-        set_status(day);
-    } else {
-        set_status(tr("%1 · %2 · %n archived split trade(s)", nullptr, static_cast<int>(entries.size()))
-                       .arg(day, trades.front().source));
-    }
+    QtConcurrent::run(&china_archive_read_pool(), [symbol = symbol_, date] {
+        return ChinaTradeArchive::load(symbol, date);
+    }).then(this, [this, date, day, id](const Result<std::optional<ChinaTradeArchive::Trades>>& archived) {
+        if (id != request_id_)
+            return;
+        tape_->set_status_text(tr("No saved split trades."));
+        if (archived.is_err()) {
+            set_status(tr("The local archive for %1 could not be read.").arg(day));
+            return;
+        }
+        if (!archived.value()) {
+            switch (china_archive_day(date, QDateTime::currentDateTimeUtc())) {
+                case ChinaArchiveDay::Closed:
+                    set_status(tr("%1 · Market closed.").arg(day));
+                    break;
+                case ChinaArchiveDay::AwaitingClose:
+                    set_status(tr("%1 · Waiting for the post-close archive.").arg(day));
+                    break;
+                case ChinaArchiveDay::UnknownCalendar:
+                    set_status(tr("%1 · Trading calendar unverified.").arg(day));
+                    break;
+                case ChinaArchiveDay::Ended:
+                    set_status(tr("%1 · Missing local archive.").arg(day));
+                    break;
+            }
+            return;
+        }
+
+        const auto& trades = *archived.value();
+        QVector<TradeEntry> entries;
+        entries.reserve(trades.size());
+        for (auto it = trades.crbegin(); it != trades.crend(); ++it)
+            entries.append(as_tape_entry(*it));
+        tape_->set_trades(entries, true);
+        if (entries.isEmpty()) {
+            tape_->set_status_text(tr("Saved session with no split trades."));
+            set_status(day);
+        } else {
+            set_status(tr("%1 · %2 · %n archived split trade(s)", nullptr, static_cast<int>(entries.size()))
+                           .arg(day, trades.front().source));
+        }
+    });
 }
 
 void EquityMarketPanel::lookup_history() {
@@ -446,3 +472,5 @@ void EquityMarketPanel::resume_live() {
 }
 
 } // namespace fincept::ui::market
+
+#include "EquityMarketPanel.moc"

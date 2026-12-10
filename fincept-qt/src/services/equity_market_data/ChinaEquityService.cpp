@@ -12,16 +12,13 @@
 namespace fincept::services::equity {
 namespace {
 
-int interval_ms(ChinaEquityChannel channel) {
-    return channel == ChinaEquityChannel::Trades ? 5000 : 3000;
-}
-
 QString selection_error(ChinaEquityChannel channel) {
 #if defined(FINCEPT_NO_AUTH) && FINCEPT_NO_AUTH
     using namespace no_auth::data_sources;
     const auto message = [](const char* text) { return QCoreApplication::translate("ChinaEquityService", text); };
-    const QLatin1String id(channel == ChinaEquityChannel::Trades ? "equity.trades" : "equity.orderbook");
-    const QLatin1String source_id(channel == ChinaEquityChannel::Trades ? "eastmoney" : "tencent");
+    const auto& spec = china_equity_channel_spec(channel);
+    const QLatin1String id(spec.dataset);
+    const QLatin1String source_id(spec.source);
     for (const auto& dataset : catalog()) {
         if (dataset.id != id || dataset.market != "cn")
             continue;
@@ -99,8 +96,7 @@ void ChinaEquityService::ensure_registered_with_hub() {
             return;
         for (const auto& topic : active_.keys()) {
             const auto channel = active_.value(topic).channel;
-            if ((channel == ChinaEquityChannel::Trades && dataset == "equity.trades") ||
-                (channel == ChinaEquityChannel::Book && dataset == "equity.orderbook")) {
+            if (dataset == QLatin1String(china_equity_channel_spec(channel).dataset)) {
                 auto it = active_.find(topic);
                 if (it == active_.end())
                     continue;
@@ -166,7 +162,7 @@ void ChinaEquityService::refresh(const QString& topic, const QDateTime& now) {
     if (poll->in_flight || now.toMSecsSinceEpoch() < poll->next_ms)
         return;
     poll->pause_reason.clear();
-    poll->next_ms = now.toMSecsSinceEpoch() + interval_ms(poll->channel);
+    poll->next_ms = now.toMSecsSinceEpoch() + china_equity_channel_spec(poll->channel).poll_interval_ms;
     const auto generation = poll->generation = ++generation_;
     const auto complete = [this, topic, generation](auto result) {
         if (result.is_err()) {
@@ -180,7 +176,7 @@ void ChinaEquityService::refresh(const QString& topic, const QDateTime& now) {
             if (result.is_ok())
                 complete(china_live_trades(std::move(result.value()), QDateTime::currentDateTimeUtc()));
             else
-                complete(Result<QVector<trading::TradeData>>::err(result.error()));
+                complete(Result<CnTradeSnapshot>::err(result.error()));
         });
     } else {
         poll->in_flight = feed_.request_order_book(poll->symbol, [complete](auto result) {
@@ -203,10 +199,10 @@ void ChinaEquityService::finish(const QString& topic, quint64 generation, const 
     auto& hub = datahub::DataHub::instance();
     if (error.isEmpty()) {
         poll->failures = 0;
-        hub.publish(topic, value, std::chrono::milliseconds(interval_ms(poll->channel) * 2));
+        hub.publish(topic, value, std::chrono::milliseconds(china_equity_channel_spec(poll->channel).poll_interval_ms * 2));
     } else {
         poll->failures = qMin(poll->failures + 1, 4);
-        poll->next_ms = QDateTime::currentMSecsSinceEpoch() + interval_ms(poll->channel) * (1 << (poll->failures - 1));
+        poll->next_ms = QDateTime::currentMSecsSinceEpoch() + china_equity_channel_spec(poll->channel).poll_interval_ms * (1 << (poll->failures - 1));
         hub.publish_error(topic, error);
     }
 }

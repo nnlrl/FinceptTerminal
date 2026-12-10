@@ -11,6 +11,7 @@
 #include <functional>
 
 class QGuiApplication;
+class QThreadPool;
 
 namespace fincept::services::equity {
 
@@ -26,6 +27,7 @@ struct VerifiedChinaTradeSession {
 };
 
 class ChinaTradeArchiveScheduler : public QObject {
+    Q_OBJECT
   public:
     using Completion = std::function<void(Result<VerifiedChinaTradeSession>)>;
     using Fetch = std::function<void(const QString& symbol, QDate date, Completion)>;
@@ -55,5 +57,8 @@ class ChinaTradeArchiveScheduler : public QObject {
 
 /// Start the archive with the local equity watchlists and public market feed.
 void start_china_trade_archive(QGuiApplication& app);
+/// Cancel queued reads and join archive workers before the database closes.
+void stop_china_trade_archive();
+QThreadPool& china_archive_read_pool();
 
 } // namespace fincept::services::equity

@@ -60,6 +60,7 @@ class EquityMarketPanel : public QWidget {
     bool historical_ = false;
     bool china_ = false;
     quint64 request_id_ = 0;
+    quint64 archive_dates_request_id_ = 0;
 };
 
 } // namespace fincept::ui::market

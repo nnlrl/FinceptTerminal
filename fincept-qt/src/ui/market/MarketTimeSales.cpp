@@ -272,10 +272,9 @@ void MarketTimeSales::rebuild_cache() {
         const bool is_sell = (t.side == "sell");
         const QColor price_color = is_buy ? kColorBuy() : is_sell ? kColorSell() : kTextSec();
 
-        const auto timestamp = time_zone_.isValid() ? QDateTime::fromMSecsSinceEpoch(t.timestamp, time_zone_)
-                                                    : QDateTime::fromMSecsSinceEpoch(t.timestamp);
+        const auto time = time_zone_.isValid() ? t.display_time(time_zone_) : t.display_time();
         p.setPen(kTextDim());
-        p.drawText(QRect(4, y, time_w, row_h), Qt::AlignLeft | Qt::AlignVCenter, timestamp.toString("HH:mm:ss"));
+        p.drawText(QRect(4, y, time_w, row_h), Qt::AlignLeft | Qt::AlignVCenter, time.toString("HH:mm:ss"));
         p.setPen(price_color);
         p.drawText(QRect(price_x, y, number_w, row_h), Qt::AlignRight | Qt::AlignVCenter,
                    pair_price(t.price, price_market_));

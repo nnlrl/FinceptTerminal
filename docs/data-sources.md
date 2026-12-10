@@ -44,15 +44,17 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 
 The A-share panels share a single poll per subscribed symbol and channel. Polling pauses at lunch, on
 exchange holidays, and outside the regular sessions. Error recovery backs off and permits a manual
-retry while the market is open. The session gate uses the terminal’s Shanghai and Shenzhen exchange
-calendars. The built-in holiday coverage is 2026–2027 and can be extended through
-`market_holidays.json`. The production adapters do not require Python, a broker account, or a key.
+retry while the market is open. The Shanghai and Shenzhen session gate has built-in holiday coverage
+for 2025–2027 and accepts extensions through `market_holidays.json`. Beijing is unavailable in both
+A-share panels. The production adapters require no Python, broker account, or key.
 
-Eastmoney’s recent split trades carry clock times in Asia/Shanghai with no provider date. The live view
-accepts only a recent window and uses today's Shanghai date for display. This window has no archive
-coverage guarantee. The Eastmoney full SSE response inspected during source selection also supplied
-clock times only. An archive request needs the source to identify the trading date and establish full
-session coverage. Taiwan egress and in-session source freshness/rate limits are pending verification.
+Equity and Dashboard display the clock time in Asia/Shanghai from each Eastmoney split-trade row.
+The live response can include older prints when an instrument is quiet. A response received during
+the session provides an observation time, while the trade date remains unavailable. Eastmoney’s
+full SSE response also supplied only clock times. The local archive requires the source to identify
+each session’s trading date and establish full-session coverage. Until both are confirmed, these
+sessions appear as missing in the date picker. Taiwan egress and in-session source freshness/rate
+limits are pending verification.
 
 For Equity Research, the Yahoo adapter uses the terminal's shared `fincept_yahoo.py` session and rate limiter.
 The options view derives mid from a valid two-sided quote and computes DTE from the New York calendar date.

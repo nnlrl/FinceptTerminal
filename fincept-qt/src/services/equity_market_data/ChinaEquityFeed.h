@@ -17,15 +17,32 @@ namespace fincept::services::equity {
 
 enum class ChinaEquityChannel { Trades, Book };
 
+struct ChinaEquityChannelSpec {
+    const char* source;
+    const char* dataset;
+    const char* topic_channel;
+    int poll_interval_ms;
+};
+
+const ChinaEquityChannelSpec& china_equity_channel_spec(ChinaEquityChannel channel);
+
 /// Canonical Shanghai/Shenzhen A-share symbol (e.g. 600519.SS or 000001.SZ).
 QString china_equity_symbol(const QString& input);
 QString china_equity_symbol(const core::instrument::Instrument& instrument);
 QString china_equity_topic(ChinaEquityChannel channel, const QString& symbol);
 QString china_equity_label(ChinaEquityChannel channel);
 
+struct CnSplitTrade {
+    QTime exchange_time;
+    double price;
+    double lots;
+    QString side;
+};
+
 struct CnTradeSnapshot {
-    QVector<trading::TradeData> trades;
-    QVector<QTime> exchange_times;
+    QVector<CnSplitTrade> trades;
+    /// When the live response was observed. Eastmoney does not date its trades.
+    QDateTime observed_at;
 };
 
 struct CnFullSession {
@@ -45,12 +62,12 @@ Result<CnBookSnapshot> parse_tencent_book(const QByteArray& response, const QStr
 bool china_equity_session_open(const QString& symbol, const QDateTime& now);
 QString china_equity_session_status(const QString& symbol, const QDateTime& now);
 
-/// Eastmoney rows carry exchange clock times only. This live projection
-/// rejects a stale window before adding an inferred date for display.
-Result<QVector<trading::TradeData>> china_live_trades(CnTradeSnapshot snapshot, const QDateTime& now);
+/// Validate an observed Eastmoney window for the live tape without assigning a trading date.
+Result<CnTradeSnapshot> china_live_trades(CnTradeSnapshot snapshot, const QDateTime& now);
 Result<trading::OrderBookData> china_live_book(CnBookSnapshot snapshot, const QDateTime& now);
 
 class ChinaEquityFeed : public QObject {
+    Q_OBJECT
   public:
     using TradesReply = std::function<void(Result<CnTradeSnapshot>)>;
     using FullSessionReply = std::function<void(Result<CnFullSession>)>;
@@ -71,3 +88,5 @@ class ChinaEquityFeed : public QObject {
 };
 
 } // namespace fincept::services::equity
+
+Q_DECLARE_METATYPE(fincept::services::equity::CnTradeSnapshot)

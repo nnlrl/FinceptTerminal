@@ -145,9 +145,14 @@ void TstChinaTradeArchive::after_close_start_prunes_and_skips_existing_snapshots
     QVERIFY(ChinaTradeArchive::save(sh, too_old, {}).is_ok());
     QVERIFY(ChinaTradeArchive::save(sz, boundary, {}).is_ok());
 
-    const QDateTime now(today, QTime(16, 0), QTimeZone("Asia/Shanghai"));
+    QDateTime now(today, QTime(16, 0), QTimeZone("Asia/Shanghai"));
     QStringList requested;
-    ChinaTradeArchiveScheduler scheduler([&] { return Result<QStringList>::ok({sh, sz}); },
+    int watchlist_attempts = 0;
+    ChinaTradeArchiveScheduler scheduler([&] {
+                                             if (++watchlist_attempts == 1)
+                                                 return Result<QStringList>::err("Watchlists temporarily unavailable");
+                                             return Result<QStringList>::ok({sh, sz, sz});
+                                         },
                                          [&](const QString& symbol, QDate date, auto reply) {
                                              QCOMPARE(date, today);
                                              requested.append(symbol);
@@ -155,7 +160,14 @@ void TstChinaTradeArchive::after_close_start_prunes_and_skips_existing_snapshots
                                          },
                                          nullptr, [&] { return now; });
     scheduler.start();
+    QVERIFY(requested.isEmpty());
+    now = now.addSecs(60);
+    scheduler.check();
     QCOMPARE(requested, QStringList({sz}));
+    now = now.addSecs(60);
+    scheduler.check();
+    QCOMPARE(requested, QStringList({sz}));
+    QCOMPARE(watchlist_attempts, 2);
     const auto dates = ChinaTradeArchive::dates(sh, too_old, today);
     QVERIFY(dates.is_ok());
     QCOMPARE(dates.value(), QSet<QDate>({today, boundary}));
