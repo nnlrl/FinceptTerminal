@@ -19,6 +19,7 @@ const market::Venue& china_archive_venue() {
 
 constexpr int kArchiveRequestIntervalSeconds = 2;
 constexpr int kArchivePublicationDelaySeconds = 60;
+constexpr int kArchiveStorageRetrySeconds = 60;
 
 } // namespace
 
@@ -72,7 +73,7 @@ void ChinaTradeArchiveScheduler::check() {
         if (pruned.is_ok()) {
             pruned_date_ = date;
         } else {
-            next_prune_attempt_ = now.addSecs(60);
+            next_prune_attempt_ = now.addSecs(kArchiveStorageRetrySeconds);
             LOG_WARN("ChinaTradeArchive", QString::fromStdString(pruned.error()));
         }
     }
@@ -84,24 +85,26 @@ void ChinaTradeArchiveScheduler::check() {
 
     if (queued_date_ != date) {
         remaining_symbols_.clear();
-        queued_date_ = date;
         auto symbols = watchlist_symbols_();
         if (symbols.is_err()) {
+            next_request_ = now.addSecs(kArchiveStorageRetrySeconds);
             LOG_WARN("ChinaTradeArchive", QString::fromStdString(symbols.error()));
             return;
         }
+        queued_date_ = date;
         symbols.value().removeDuplicates();
         for (const auto& symbol : symbols.value())
             remaining_symbols_.enqueue(symbol);
     }
 
     while (!remaining_symbols_.isEmpty()) {
-        const auto symbol = remaining_symbols_.dequeue();
-        const auto archived = ChinaTradeArchive::contains(symbol, date);
+        const auto archived = ChinaTradeArchive::contains(remaining_symbols_.head(), date);
         if (archived.is_err()) {
+            next_request_ = now.addSecs(kArchiveStorageRetrySeconds);
             LOG_WARN("ChinaTradeArchive", QString::fromStdString(archived.error()));
-            continue;
+            return;
         }
+        const auto symbol = remaining_symbols_.dequeue();
         if (archived.value())
             continue;
 

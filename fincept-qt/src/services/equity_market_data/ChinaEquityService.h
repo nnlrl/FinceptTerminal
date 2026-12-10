@@ -9,6 +9,7 @@
 namespace fincept::services::equity {
 
 class ChinaEquityService : public QObject {
+    Q_OBJECT
   public:
     static ChinaEquityService& instance();
     void ensure_registered_with_hub();

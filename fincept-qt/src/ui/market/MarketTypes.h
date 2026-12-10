@@ -2,6 +2,8 @@
 
 #include "ui/formatting/NumberFormat.h"
 
+#include <QDateTime>
+#include <QTimeZone>
 #include <QVector>
 
 #include <cmath>
@@ -110,6 +112,11 @@ struct TradeEntry {
     double price = 0.0;
     double amount = 0.0;
     int64_t timestamp = 0;
+    QTime exchange_time{};
+
+    QTime display_time(const QTimeZone& zone = QTimeZone::LocalTime) const {
+        return exchange_time.isValid() ? exchange_time : QDateTime::fromMSecsSinceEpoch(timestamp, zone).time();
+    }
 };
 
 inline constexpr int OB_MAX_DISPLAY_LEVELS = 12;

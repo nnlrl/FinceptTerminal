@@ -67,11 +67,10 @@ class ChinaEquityFeedTest : public QObject {
         feed.request_recent_trades("000001.SZ", [&](auto result) {
             eastmoney_done = true;
             eastmoney_ok = result.is_ok() && !result.value().trades.isEmpty();
-            if (result.is_ok())
+            if (eastmoney_ok)
                 qInfo() << "Eastmoney rows" << result.value().trades.size()
-                        << result.value().exchange_times.value(0)
-                        << (result.value().exchange_times.isEmpty() ? QTime() : result.value().exchange_times.last());
-            else
+                        << result.value().trades.first().exchange_time << result.value().trades.last().exchange_time;
+            else if (result.is_err())
                 qWarning() << "Eastmoney:" << result.error().c_str();
         });
         feed.request_order_book("000001.SZ", [&](auto result) {
@@ -94,15 +93,18 @@ class ChinaEquityFeedTest : public QObject {
             "000001.SZ");
         QVERIFY(result.is_ok());
         QCOMPARE(result.value().trades.size(), 2);
-        QCOMPARE(result.value().trades[0].amount, 6312.0);
+        QCOMPARE(result.value().trades[0].lots, 6312.0);
         QCOMPARE(result.value().trades[0].side, "buy");
-        QCOMPARE(result.value().trades[0].timestamp, 0);
+        QVERIFY(!result.value().observed_at.isValid());
         const QDateTime now(QDate(2026, 12, 10), QTime(10, 12, 5), QTimeZone("Asia/Shanghai"));
-        const auto live = china_live_trades(result.value(), now);
+        const auto observed_at = now.toUTC();
+        const auto live = china_live_trades(result.value(), observed_at);
         QVERIFY(live.is_ok());
-        QCOMPARE(live.value().size(), 2);
-        QCOMPARE(live.value().last().timestamp, now.addSecs(-3).toMSecsSinceEpoch());
-        QVERIFY(china_live_trades(result.value(), now.addSecs(120)).is_err());
+        QCOMPARE(live.value().trades.size(), 2);
+        QCOMPARE(live.value().trades.last().exchange_time, QTime(10, 12, 2));
+        QCOMPARE(live.value().observed_at, observed_at);
+        QVERIFY(china_live_trades(result.value(), now.addSecs(120)).is_ok());
+        QVERIFY(china_live_trades(result.value(), now.addSecs(3 * 3600)).is_ok());
         QVERIFY(china_live_trades(result.value(), now.addSecs(-120)).is_err());
     }
 };

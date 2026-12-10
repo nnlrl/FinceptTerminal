@@ -766,6 +766,7 @@ int main(int argc, char* argv[]) {
         // script ever ran.
         fincept::python::PythonRunner::shutdown();
 
+        fincept::services::equity::stop_china_trade_archive();
         fincept::services::equity::ChinaEquityService::instance().shutdown();
         fincept::services::equity::AlpacaIexService::instance().shutdown();
         fincept::TerminalShell::instance().shutdown();

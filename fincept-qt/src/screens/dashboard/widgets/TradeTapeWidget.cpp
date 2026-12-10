@@ -30,6 +30,7 @@ namespace {
 // A busy pair delivers a trade batch every ~100 ms; never redraw faster.
 constexpr qint64 kTradeTapeMinRenderMs = 100;
 using services::equity::ChinaEquityChannel;
+using services::equity::CnTradeSnapshot;
 } // namespace
 
 TradeTapeWidget::TradeTapeWidget(const QJsonObject& cfg, QWidget* parent) : BaseWidget(tr("TRADES"), parent) {
@@ -114,7 +115,8 @@ void TradeTapeWidget::hub_resubscribe() {
     const bool china = exchange_ == "eastmoney";
     if ((iex || china) && pair_.isEmpty()) {
         untrack_topics();
-        set_error(china ? tr("Choose a Shanghai or Shenzhen A-share symbol.") : tr("Choose a U.S. stock symbol."));
+        set_error(china ? services::equity::china_equity_session_status(pair_, QDateTime::currentDateTimeUtc())
+                        : tr("Choose a U.S. stock symbol."));
         return;
     }
     const QString topic = iex ? services::equity::iex_topic(services::equity::IexChannel::Trades, pair_)
@@ -176,22 +178,22 @@ void TradeTapeWidget::on_topic_errors_changed() {
 
 void TradeTapeWidget::on_trade(const QVariant& v) {
     using fincept::trading::TradeData;
-    if (v.metaType() == QMetaType::fromType<QVector<TradeData>>()) {
-        // Eastmoney serves a sliding snapshot of recent rows. Replace the
-        // table so repeated polls neither duplicate nor merge identical prints.
-        const auto batch = v.value<QVector<TradeData>>();
-        if (exchange_ == "eastmoney") {
-            trades_.clear();
-            full_render_required_ = true;
-        }
-        for (const auto& td : batch)
-            apply_trade(td);
-        if (exchange_ == "eastmoney" && batch.isEmpty()) {
+    if (exchange_ == "eastmoney" && v.canConvert<CnTradeSnapshot>()) {
+        // Replace the window on each poll, preserving identical rows within it.
+        const auto snapshot = v.value<CnTradeSnapshot>();
+        trades_.clear();
+        full_render_required_ = true;
+        for (auto it = snapshot.trades.crbegin(); it != snapshot.trades.crend() && trades_.size() < max_rows_; ++it)
+            trades_.append({{}, it->side, it->price, it->lots, 0, it->exchange_time});
+        if (trades_.isEmpty()) {
             stream_status_->setText(tr("No displayed Eastmoney split trades."));
             stream_status_->show();
             request_render();
             return;
         }
+    } else if (v.metaType() == QMetaType::fromType<QVector<TradeData>>()) {
+        for (const auto& td : v.value<QVector<TradeData>>())
+            apply_trade(td);
     } else if (v.canConvert<TradeData>()) {
         apply_trade(v.value<TradeData>());
     } else {
@@ -241,7 +243,7 @@ void TradeTapeWidget::fill_row(int row, const ui::market::TradeEntry& t, const Q
     };
     const QColor col = t.side.isEmpty() ? QColor(ui::colors::TEXT_PRIMARY())
                                        : t.side.compare("buy", Qt::CaseInsensitive) == 0 ? buy : sell;
-    cell(0)->setText(QDateTime::fromMSecsSinceEpoch(t.timestamp).toString("HH:mm:ss"));
+    cell(0)->setText(t.display_time().toString("HH:mm:ss"));
     QTableWidgetItem* px = cell(1);
     // Shared dashboard price format: a sub-dollar coin printed "0.12" / "0.00".
     px->setText(dash_fmt::price(t.price, exchange_ == "alpaca-iex" ? pair_ + "/USD" : exchange_ == "eastmoney" ? pair_ + "/CNY" : pair_));

@@ -80,15 +80,24 @@ QString china_equity_symbol(const core::instrument::Instrument& instrument) {
     return {};
 }
 
+const ChinaEquityChannelSpec& china_equity_channel_spec(ChinaEquityChannel channel) {
+    static constexpr ChinaEquityChannelSpec trades{"eastmoney", "equity.trades", "trades", 5000};
+    static constexpr ChinaEquityChannelSpec book{"tencent", "equity.orderbook", "orderbook", 3000};
+    return channel == ChinaEquityChannel::Trades ? trades : book;
+}
+
 QString china_equity_topic(ChinaEquityChannel channel, const QString& symbol) {
-    return (channel == ChinaEquityChannel::Trades ? QStringLiteral("ws:eastmoney:trades:")
-                                                : QStringLiteral("ws:tencent:orderbook:")) + symbol;
+    const auto& spec = china_equity_channel_spec(channel);
+    return QStringLiteral("ws:%1:%2:%3").arg(QLatin1String(spec.source), QLatin1String(spec.topic_channel), symbol);
 }
 
 QString china_equity_label(ChinaEquityChannel channel) {
-    return channel == ChinaEquityChannel::Trades
-               ? QCoreApplication::translate("ChinaEquityFeed", "Eastmoney · Split trades · Polls every 5 s · Size in lots")
-               : QCoreApplication::translate("ChinaEquityFeed", "Tencent · Five-level snapshot · Polls every 3 s · Size in lots");
+    const auto cadence = china_equity_channel_spec(channel).poll_interval_ms / 1000;
+    return (channel == ChinaEquityChannel::Trades
+                ? QCoreApplication::translate("ChinaEquityFeed",
+                                               "Eastmoney · Split trades · Polls every %1 s · Lots · Shanghai time · Trade date unavailable")
+                : QCoreApplication::translate("ChinaEquityFeed",
+                                               "Tencent · Five-level snapshot · Polls every %1 s · Size in lots")).arg(cadence);
 }
 
 Result<CnTradeSnapshot> parse_eastmoney_trades(const QByteArray& response, const QString& symbol) {
@@ -104,7 +113,6 @@ Result<CnTradeSnapshot> parse_eastmoney_trades(const QByteArray& response, const
     CnTradeSnapshot snapshot;
     const auto rows = details.toArray();
     snapshot.trades.reserve(rows.size());
-    snapshot.exchange_times.reserve(rows.size());
     for (const auto& row : rows) {
         const auto fields = row.toString().split(',');
         if (fields.size() != 5)
@@ -114,13 +122,12 @@ Result<CnTradeSnapshot> parse_eastmoney_trades(const QByteArray& response, const
         bool volume_ok = false;
         const double price = fields[1].toDouble(&price_ok);
         const double lots = fields[2].toDouble(&volume_ok);
-        if (!time.isValid() || (!snapshot.exchange_times.isEmpty() && time < snapshot.exchange_times.last()) ||
+        if (!time.isValid() || (!snapshot.trades.isEmpty() && time < snapshot.trades.last().exchange_time) ||
             !price_ok || !valid_nonnegative(price) || price == 0 || !volume_ok || !valid_nonnegative(lots))
             return Reply::err("Eastmoney returned invalid split-trade time, price, or size.");
         const auto flow = fields[4];
         const QString side = flow == "2" ? QStringLiteral("buy") : flow == "1" ? QStringLiteral("sell") : QString();
-        snapshot.exchange_times.append(time);
-        snapshot.trades.append({{}, symbol, side, price, lots, 0, 0, "eastmoney", {}});
+        snapshot.trades.append({time, price, lots, side});
     }
     return Reply::ok(std::move(snapshot));
 }
@@ -146,7 +153,7 @@ Result<CnBookSnapshot> parse_tencent_book(const QByteArray& response, const QStr
     snapshot.exchange_timestamp = QDateTime(date, time, kShanghai);
     auto& book = snapshot.book;
     book.symbol = symbol;
-    book.source = "tencent";
+    book.source = QLatin1String(china_equity_channel_spec(ChinaEquityChannel::Book).source);
     book.size_unit = "lots";
     book.depth = 5;
     for (auto* levels : {&book.bids, &book.asks}) {
@@ -182,7 +189,7 @@ bool china_equity_session_open(const QString& symbol, const QDateTime& now) {
 QString china_equity_session_status(const QString& symbol, const QDateTime& now) {
     const auto* venue = china_venue(symbol);
     if (!venue)
-        return cn_text("Choose a Shanghai or Shenzhen A-share symbol.");
+        return cn_text("Choose a Shanghai or Shenzhen A-share symbol. Beijing is unavailable.");
     const auto state = market::session_status(*venue, now).state;
     return state == market::SessionState::Open ? QString()
            : state == market::SessionState::Lunch ? cn_text("A-share lunch break · polling paused")
@@ -190,21 +197,17 @@ QString china_equity_session_status(const QString& symbol, const QDateTime& now)
                                                     : cn_text("A-share market closed · polling paused");
 }
 
-Result<QVector<trading::TradeData>> china_live_trades(CnTradeSnapshot snapshot, const QDateTime& now) {
-    using Reply = Result<QVector<trading::TradeData>>;
-    if (!now.isValid() || snapshot.trades.size() != snapshot.exchange_times.size())
-        return Reply::err(cn_text("Eastmoney split-trade snapshot has invalid timestamps.").toStdString());
-    const auto sh_now = now.toTimeZone(kShanghai);
-    if (snapshot.exchange_times.isEmpty())
-        return Reply::ok({});
-    const auto last_time = QDateTime(sh_now.date(), snapshot.exchange_times.last(), kShanghai);
-    const auto age = last_time.secsTo(now);
-    if (age > kMaxDataAgeSeconds || age < -kFutureToleranceSeconds)
-        return Reply::err(cn_text("Eastmoney split-trade snapshot is stale.").toStdString());
-
-    for (qsizetype i = 0; i < snapshot.trades.size(); ++i)
-        snapshot.trades[i].timestamp = QDateTime(sh_now.date(), snapshot.exchange_times[i], kShanghai).toMSecsSinceEpoch();
-    return Reply::ok(std::move(snapshot.trades));
+Result<CnTradeSnapshot> china_live_trades(CnTradeSnapshot snapshot, const QDateTime& now) {
+    using Reply = Result<CnTradeSnapshot>;
+    if (!now.isValid())
+        return Reply::err(cn_text("Eastmoney split-trade snapshot has an invalid observation time.").toStdString());
+    if (!snapshot.trades.isEmpty()) {
+        const auto latest = snapshot.trades.last().exchange_time;
+        if (!latest.isValid() || now.toTimeZone(kShanghai).time().msecsTo(latest) > kFutureToleranceSeconds * 1000)
+            return Reply::err(cn_text("Eastmoney split trades are ahead of the Shanghai clock.").toStdString());
+    }
+    snapshot.observed_at = now;
+    return Reply::ok(std::move(snapshot));
 }
 
 Result<trading::OrderBookData> china_live_book(CnBookSnapshot snapshot, const QDateTime& now) {
@@ -234,7 +237,7 @@ QNetworkReply* ChinaEquityFeed::request_full_session(
     const QString& symbol, QDate expected_date, FullSessionReply callback) {
     const auto error = china_equity_symbol(symbol).isEmpty() || !expected_date.isValid()
                            ? cn_text("Choose an A-share symbol and trading date.")
-                           : cn_text("Archive unavailable: Eastmoney does not identify the trading date of its split trades.");
+                           : cn_text("Archive unavailable: Eastmoney does not establish the trading date or full-session coverage.");
     QTimer::singleShot(0, this, [error, callback = std::move(callback)] {
         callback(Result<CnFullSession>::err(error.toStdString()));
     });
