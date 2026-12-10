@@ -303,6 +303,7 @@ void EquityMarketPanel::refresh_china_history_dates() {
         if (id != archive_dates_request_id_)
             return;
         const auto selected = archive_dates_->currentData().toDate();
+        const auto previous_label = archive_dates_->currentText();
         int row = 1; // The first row is always Live.
         for (auto date = today; date >= first; date = date.addDays(-1)) {
             const auto state = china_archive_day(date, now);
@@ -339,10 +340,13 @@ void EquityMarketPanel::refresh_china_history_dates() {
         while (archive_dates_->count() > row)
             archive_dates_->removeItem(row);
         const int index = archive_dates_->findData(selected);
-        if (index >= 0)
+        if (index >= 0) {
             archive_dates_->setCurrentIndex(index);
-        else if (historical_)
+            if (historical_ && selected.isValid() && archive_dates_->itemText(index) != previous_label)
+                lookup_china_history(selected);
+        } else if (historical_) {
             resume_live();
+        }
     });
 }
 

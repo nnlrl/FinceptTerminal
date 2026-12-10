@@ -11,7 +11,7 @@
 
 namespace fincept::storage {
 
-/// Local snapshots of verified A-share split trades for a Shanghai trading date.
+/// Local snapshots of verified Shanghai and Shenzhen A-share split trades in exchange time.
 class ChinaTradeArchive {
   public:
     using Trades = QVector<trading::TradeData>;

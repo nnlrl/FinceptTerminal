@@ -3,6 +3,7 @@
 #include "services/equity_market_data/ChinaEquityFeed.h"
 
 #include <QDeadlineTimer>
+#include <QEventLoop>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -12,6 +13,7 @@
 #include <QTcpSocket>
 #include <QThread>
 #include <QTimeZone>
+#include <QTimer>
 #include <QUrlQuery>
 #include <QtEndian>
 
@@ -43,7 +45,9 @@ constexpr int kCloseMinute = 15 * 60;
 constexpr int kAfterHoursStartMinute = 15 * 60 + 5;
 constexpr int kAfterHoursEndMinute = 15 * 60 + 30;
 constexpr int kDeadlineMs = 12000;
-constexpr int kReadTimeoutMs = 2500;
+constexpr int kSocketIdleTimeoutMs = 2500;
+constexpr int kSocketWaitSliceMs = 100;
+constexpr int kHistoryPageIntervalMs = 100;
 constexpr int kDailyBodyLimit = 16 * 1024;
 const QTimeZone kShanghai("Asia/Shanghai");
 
@@ -152,7 +156,7 @@ std::optional<DailyBar> parse_daily_bar(const QByteArray& bytes, const QString& 
     const auto timestamp = quote.at(30).toString();
     const auto quote_time = QTime::fromString(timestamp.mid(8), "HHmmss");
     if (timestamp.size() != 14 || timestamp.left(8) != date.toString("yyyyMMdd") ||
-        !quote_time.isValid() || quote_time < QTime(15, 30))
+        !quote_time.isValid() || quote_time < QTime(15, 31))
         return std::nullopt;
     const auto previous_close = price_cents(quote.at(4).toString().toDouble());
     const auto quoted_units = fixed_units(quote.at(6).toString(), 0);
@@ -257,7 +261,7 @@ QByteArray dated_request(const QString& symbol, QDate date, quint16 offset) {
 
 SessionResult assemble(const QString& symbol, QDate date, const DailyBar& bar, const QVector<Page>& pages) {
     const auto midnight = QDateTime(date, QTime(0, 0), kShanghai).toMSecsSinceEpoch();
-    storage::ChinaTradeArchive::Trades trades;
+    QVector<trading::TradeData> trades;
     qint64 regular_shares = 0;
     qint64 after_hours_shares = 0;
     qint64 after_hours_yuan = 0;
@@ -299,24 +303,56 @@ SessionResult assemble(const QString& symbol, QDate date, const DailyBar& bar, c
     return SessionResult::ok({date, std::move(trades)});
 }
 
-int remaining_ms(const QDeadlineTimer& deadline) {
-    return static_cast<int>(qMin<qint64>(deadline.remainingTime(), kReadTimeoutMs));
+bool archive_stopping() {
+    return QThread::currentThread()->isInterruptionRequested();
+}
+
+bool wait_for_connection(QTcpSocket& socket, const QDeadlineTimer& deadline) {
+    if (!archive_stopping() && !deadline.hasExpired() && socket.state() == QAbstractSocket::ConnectingState) {
+        // A timed out waitForConnected() aborts the connection, so short
+        // blocking waits cannot be used during connect.
+        QEventLoop loop;
+        QTimer poll;
+        QObject::connect(&socket, &QTcpSocket::stateChanged, &loop, &QEventLoop::quit);
+        QObject::connect(&poll, &QTimer::timeout, &loop, [&] {
+            if (archive_stopping())
+                loop.quit();
+        });
+        QTimer::singleShot(static_cast<int>(deadline.remainingTime()), Qt::PreciseTimer, &loop, &QEventLoop::quit);
+        poll.start(kSocketWaitSliceMs);
+        loop.exec();
+    }
+    return !archive_stopping() && !deadline.hasExpired() && socket.state() == QAbstractSocket::ConnectedState;
+}
+
+template <typename Wait>
+bool wait_for_socket_progress(QTcpSocket& socket, const QDeadlineTimer& deadline, Wait wait) {
+    const QDeadlineTimer idle(kSocketIdleTimeoutMs);
+    while (!archive_stopping() && !deadline.hasExpired() && !idle.hasExpired() &&
+           socket.state() == QAbstractSocket::ConnectedState) {
+        const auto slice = qMin<qint64>(kSocketWaitSliceMs, qMin(deadline.remainingTime(), idle.remainingTime()));
+        if ((socket.*wait)(static_cast<int>(slice)))
+            return !archive_stopping();
+        if (socket.error() != QAbstractSocket::SocketTimeoutError)
+            return false;
+    }
+    return false;
 }
 
 bool read_exact(QTcpSocket& socket, QByteArray& out, qsizetype length, const QDeadlineTimer& deadline) {
-    while (out.size() < length && !deadline.hasExpired()) {
-        if (socket.bytesAvailable() == 0 && !socket.waitForReadyRead(remaining_ms(deadline)))
+    while (out.size() < length && !archive_stopping() && !deadline.hasExpired()) {
+        if (socket.bytesAvailable() == 0 && !wait_for_socket_progress(socket, deadline, &QTcpSocket::waitForReadyRead))
             return false;
         out += socket.read(length - out.size());
     }
-    return out.size() == length;
+    return !archive_stopping() && out.size() == length;
 }
 
 BytesResult send_and_receive(QTcpSocket& socket, const QByteArray& request, const QDeadlineTimer& deadline) {
-    if (deadline.hasExpired() || socket.write(request) != request.size())
+    if (archive_stopping() || deadline.hasExpired() || socket.write(request) != request.size())
         return BytesResult::err("TongDaXin request could not be written");
     while (socket.bytesToWrite() > 0) {
-        if (deadline.hasExpired() || !socket.waitForBytesWritten(remaining_ms(deadline)))
+        if (!wait_for_socket_progress(socket, deadline, &QTcpSocket::waitForBytesWritten))
             return BytesResult::err("TongDaXin request write timed out");
     }
 
@@ -333,13 +369,44 @@ BytesResult send_and_receive(QTcpSocket& socket, const QByteArray& request, cons
     return BytesResult::ok(std::move(frame));
 }
 
-SessionResult fetch_tdx(const QString& symbol, QDate date, const QByteArray& daily_bar) {
+SessionResult verify_tdx_history(const QString& symbol, QDate date, const DailyBar& bar,
+                                 const ChinaArchiveExchange& exchange) {
+    QVector<Page> pages;
+    QSet<QByteArray> received;
+    quint16 offset = 0;
+    for (int i = 0; i < kMaxPages; ++i) {
+        const auto bytes = exchange(dated_request(symbol, date, offset));
+        if (bytes.is_err())
+            return SessionResult::err(bytes.error());
+        if (received.contains(bytes.value()))
+            return SessionResult::err("Repeated TongDaXin history page");
+        received.insert(bytes.value());
+        auto page = parse_page(bytes.value());
+        if (!page)
+            return SessionResult::err("Invalid TongDaXin history page");
+        const auto previous_close = std::bit_cast<float>(qFromLittleEndian<quint32>(page->previous_close.constData()));
+        if (price_cents(previous_close) != bar.previous_close ||
+            (!pages.isEmpty() && page->previous_close != pages.front().previous_close))
+            return SessionResult::err("TongDaXin previous close does not match the dated bar or earlier pages");
+        if (page->rows.isEmpty())
+            return assemble(symbol, date, bar, pages);
+        if (!pages.isEmpty() && page->rows.back().minute > pages.back().rows.front().minute)
+            return SessionResult::err("TongDaXin history pages do not follow chronological order");
+
+        offset += static_cast<quint16>(page->rows.size());
+        pages.append(std::move(*page));
+    }
+    return SessionResult::err("Missing TongDaXin terminal page within the archive page limit");
+}
+
+SessionResult fetch_tdx(const QString& symbol, QDate date, const DailyBar& bar) {
     QTcpSocket socket;
     socket.setProxy(QNetworkProxy::NoProxy);
     socket.setReadBufferSize(kHeaderBytes + kMaxFrameBody);
     const QDeadlineTimer deadline(kDeadlineMs);
+    const QDeadlineTimer connect_deadline(kSocketIdleTimeoutMs);
     socket.connectToHost(QHostAddress(QStringLiteral("180.153.18.170")), 7709);
-    if (!socket.waitForConnected(remaining_ms(deadline)))
+    if (!wait_for_connection(socket, connect_deadline))
         return SessionResult::err("TongDaXin quote server could not be reached");
 
     // Standard anonymous quote-server setup, then one dated command at a time.
@@ -353,9 +420,12 @@ SessionResult fetch_tdx(const QString& symbol, QDate date, const QByteArray& dai
             return SessionResult::err("TongDaXin quote-server setup failed");
     }
 
-    return verify_china_trade_session(symbol, date, daily_bar, [&](const QByteArray& request) {
+    return verify_tdx_history(symbol, date, bar, [&](const QByteArray& request) {
         // All calls run on the dedicated archive thread.
-        QThread::msleep(100);
+        if (!archive_stopping() && !deadline.hasExpired()) {
+            const auto pause_ms = qMin<qint64>(kHistoryPageIntervalMs, deadline.remainingTime());
+            QThread::msleep(static_cast<unsigned long>(pause_ms));
+        }
         return send_and_receive(socket, request, deadline);
     });
 }
@@ -371,36 +441,10 @@ Result<VerifiedChinaTradeSession> verify_china_trade_session(const QString& symb
     if (!bar)
         return SessionResult::err("Dated Tencent daily bar or final fixed-price quote unavailable");
 
-    QVector<Page> pages;
-    QSet<QByteArray> received;
-    quint16 offset = 0;
-    for (int i = 0; i < kMaxPages; ++i) {
-        const auto bytes = exchange(dated_request(symbol, date, offset));
-        if (bytes.is_err())
-            return SessionResult::err(bytes.error());
-        if (received.contains(bytes.value()))
-            return SessionResult::err("Repeated TongDaXin history page");
-        received.insert(bytes.value());
-        auto page = parse_page(bytes.value());
-        if (!page)
-            return SessionResult::err("Invalid TongDaXin history page");
-        const auto previous_close = std::bit_cast<float>(qFromLittleEndian<quint32>(page->previous_close.constData()));
-        if (price_cents(previous_close) != bar->previous_close ||
-            (!pages.isEmpty() && page->previous_close != pages.front().previous_close))
-            return SessionResult::err("TongDaXin previous close does not match the dated bar or earlier pages");
-        if (page->rows.isEmpty())
-            return assemble(symbol, date, *bar, pages);
-        if (!pages.isEmpty() && page->rows.back().minute > pages.back().rows.front().minute)
-            return SessionResult::err("TongDaXin history pages do not follow chronological order");
-
-        offset += static_cast<quint16>(page->rows.size());
-        pages.append(std::move(*page));
-    }
-    return SessionResult::err("Missing TongDaXin terminal page within the archive page limit");
+    return verify_tdx_history(symbol, date, *bar, exchange);
 }
 
-void ChinaTradeArchiveFeed::request(const QString& symbol, QDate date,
-                                    ChinaTradeArchiveScheduler::Completion completion) {
+void ChinaTradeArchiveFeed::request(const QString& symbol, QDate date, ChinaArchiveCompletion completion) {
     if (!date.isValid() || symbol.isEmpty() || china_equity_symbol(symbol) != symbol) {
         completion(SessionResult::err("An A-share symbol and trading date are required"));
         return;
@@ -425,16 +469,20 @@ void ChinaTradeArchiveFeed::request(const QString& symbol, QDate date,
     });
     connect(reply, &QNetworkReply::finished, this, [reply, symbol, date, completion = std::move(completion)] {
         reply->deleteLater();
+        if (archive_stopping())
+            return;
         if (reply->error() != QNetworkReply::NoError || reply->bytesAvailable() > kDailyBodyLimit) {
             completion(SessionResult::err("Tencent daily bar request failed"));
             return;
         }
-        const auto bytes = reply->readAll();
-        if (!parse_daily_bar(bytes, symbol, date)) {
+        const auto bar = parse_daily_bar(reply->readAll(), symbol, date);
+        if (!bar) {
             completion(SessionResult::err("Dated Tencent daily bar or final fixed-price quote unavailable"));
             return;
         }
-        completion(fetch_tdx(symbol, date, bytes));
+        auto result = fetch_tdx(symbol, date, *bar);
+        if (!archive_stopping())
+            completion(std::move(result));
     });
 }
 

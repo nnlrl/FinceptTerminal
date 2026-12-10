@@ -1,6 +1,6 @@
 #pragma once
 
-#include "storage/ChinaTradeArchive.h"
+#include "services/equity_market_data/ChinaTradeArchiveSession.h"
 
 #include <QDateTime>
 #include <QObject>
@@ -9,6 +9,7 @@
 #include <QTimer>
 
 #include <functional>
+#include <optional>
 
 class QGuiApplication;
 class QThreadPool;
@@ -19,18 +20,10 @@ enum class ChinaArchiveDay { Closed, UnknownCalendar, AwaitingClose, Ended };
 QDate china_archive_today(const QDateTime& now);
 ChinaArchiveDay china_archive_day(QDate date, const QDateTime& now);
 
-
-/// The feed adapter may return this only after verifying date and full coverage.
-struct VerifiedChinaTradeSession {
-    QDate date;
-    storage::ChinaTradeArchive::Trades trades;
-};
-
 class ChinaTradeArchiveScheduler : public QObject {
     Q_OBJECT
   public:
-    using Completion = std::function<void(Result<VerifiedChinaTradeSession>)>;
-    using Fetch = std::function<void(const QString& symbol, QDate date, Completion)>;
+    using Fetch = std::function<void(const QString& symbol, QDate date, ChinaArchiveCompletion)>;
     using WatchlistSymbols = std::function<Result<QStringList>()>;
     using Clock = std::function<QDateTime()>;
 
@@ -42,6 +35,12 @@ class ChinaTradeArchiveScheduler : public QObject {
     void check();
 
   private:
+    struct PendingSave {
+        QString symbol;
+        VerifiedChinaTradeSession session;
+    };
+    void save_verified_session(const QDateTime& now);
+
     const WatchlistSymbols watchlist_symbols_;
     const Fetch fetch_;
     const Clock clock_;
@@ -52,6 +51,7 @@ class ChinaTradeArchiveScheduler : public QObject {
     QQueue<QString> retry_symbols_;
     QDateTime next_prune_attempt_;
     QDateTime next_request_;
+    std::optional<PendingSave> pending_save_;
     quint64 generation_ = 0;
     bool pending_ = false;
     bool retrying_ = false;

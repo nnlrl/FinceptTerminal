@@ -63,7 +63,8 @@ class ChinaTradeArchiveFeedTest : public QObject {
     void complete_dated_tape_preserves_identical_prints() {
         QList<QByteArray> requests;
         QList<QByteArray> replies{kLatestPage, kFirstPage, kTerminal};
-        const auto result = verify_china_trade_session("000001.SZ", kDate, daily_bar(),
+        const auto final_witness = daily_bar("2026-12-10", "20261210153100");
+        const auto result = verify_china_trade_session("000001.SZ", kDate, final_witness,
             [&](const QByteArray& request) {
                 requests.append(request);
                 return Result<QByteArray>::ok(replies.takeFirst());
@@ -101,6 +102,8 @@ class ChinaTradeArchiveFeedTest : public QObject {
         QVERIFY(verify(daily_bar("2026-12-09")).is_err());
         QVERIFY(verify(daily_bar("2026-12-10", "20261209161500")).is_err());
         QVERIFY(verify(daily_bar("2026-12-10", "20261210152959")).is_err());
+        QVERIFY(verify(daily_bar("2026-12-10", "20261210153000")).is_err());
+        QVERIFY(verify(daily_bar("2026-12-10", "20261210153059")).is_err());
         QVERIFY(verify(daily_bar("2026-12-10", "20261210161500", "13.000", "", "")).is_err());
         auto adjusted = daily_bar();
         adjusted.replace("\"day\"", "\"qfqday\"");

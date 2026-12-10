@@ -80,6 +80,7 @@ void stop_china_trade_archive() {
     auto& reads = china_archive_read_pool();
     reads.clear();
     if (archive_thread) {
+        archive_thread->requestInterruption();
         archive_thread->quit();
         archive_thread->wait();
     }

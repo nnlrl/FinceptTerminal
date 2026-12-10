@@ -19,6 +19,8 @@ class TstChinaTradeArchive : public QObject {
     void survives_upgrade_and_reopen();
     void archives_only_verified_today_and_throttles_requests();
     void after_close_start_prunes_and_skips_existing_snapshots();
+    void retries_verified_snapshot_locally_data();
+    void retries_verified_snapshot_locally();
     void holidays_do_not_fetch_and_shutdown_drops_callbacks();
 };
 
@@ -84,7 +86,7 @@ void TstChinaTradeArchive::archives_only_verified_today_and_throttles_requests()
     const QDate archive_date(2026, 12, 10);
     QDateTime now(archive_date, QTime(14, 59, 59), QTimeZone("Asia/Shanghai"));
     QStringList requested;
-    ChinaTradeArchiveScheduler::Completion respond;
+    ChinaArchiveCompletion respond;
     ChinaTradeArchiveScheduler scheduler([&] { return Result<QStringList>::ok({sz, sh, sz, third}); },
                                          [&](const QString& symbol, QDate date, auto reply) {
                                              QCOMPARE(date, archive_date);
@@ -197,6 +199,65 @@ void TstChinaTradeArchive::after_close_start_prunes_and_skips_existing_snapshots
     db.close();
 }
 
+void TstChinaTradeArchive::retries_verified_snapshot_locally_data() {
+    QTest::addColumn<bool>("next_day");
+    QTest::newRow("same Shanghai date") << false;
+    QTest::newRow("next Shanghai date") << true;
+}
+
+void TstChinaTradeArchive::retries_verified_snapshot_locally() {
+    QFETCH(bool, next_day);
+    register_migration_v067();
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const auto path = dir.filePath(QStringLiteral("storage-retry.db"));
+    auto& db = Database::instance();
+    QVERIFY(db.open(path).is_ok());
+
+    const QString symbol = QStringLiteral("600519.SS");
+    const QDate date(2026, 12, 10);
+    const QTimeZone shanghai("Asia/Shanghai");
+    QDateTime now(date, next_day ? QTime(23, 59) : QTime(16, 0), shanghai);
+    const auto timestamp = QDateTime(date, QTime(15, 0), shanghai).toMSecsSinceEpoch();
+    const trading::TradeData print{"closing", symbol, "buy", 12.32, 2, 2464, timestamp, "TongDaXin", {}};
+    int requests = 0;
+    ChinaArchiveCompletion respond;
+    ChinaTradeArchiveScheduler scheduler([&] { return Result<QStringList>::ok({symbol}); },
+                                         [&](const QString&, QDate, auto reply) {
+                                             ++requests;
+                                             respond = std::move(reply);
+                                         },
+                                         nullptr, [&] { return now; });
+    scheduler.start();
+    QCOMPARE(requests, 1);
+
+    db.close();
+    respond(Result<VerifiedChinaTradeSession>::ok({date, {print}}));
+    QVERIFY(db.open(path).is_ok());
+    now = now.addSecs(59);
+    scheduler.check();
+    auto saved = ChinaTradeArchive::load(symbol, date);
+    QVERIFY(saved.is_ok() && !saved.value().has_value());
+
+    now = now.addSecs(1);
+    scheduler.check();
+    saved = ChinaTradeArchive::load(symbol, date);
+    QVERIFY(saved.is_ok());
+    QCOMPARE(saved.value().has_value(), !next_day);
+    if (!next_day) {
+        QCOMPARE(saved.value()->size(), 1);
+        QCOMPARE(saved.value()->front().id, print.id);
+    } else {
+        now.setTime(QTime(16, 0));
+        scheduler.check();
+        const auto yesterday = ChinaTradeArchive::load(symbol, date);
+        QVERIFY(yesterday.is_ok() && !yesterday.value().has_value());
+    }
+    QCOMPARE(requests, next_day ? 2 : 1);
+    scheduler.stop();
+    db.close();
+}
+
 void TstChinaTradeArchive::holidays_do_not_fetch_and_shutdown_drops_callbacks() {
     QTemporaryDir dir;
     auto& db = Database::instance();
@@ -205,7 +266,7 @@ void TstChinaTradeArchive::holidays_do_not_fetch_and_shutdown_drops_callbacks() 
     const QTimeZone shanghai("Asia/Shanghai");
     QDateTime now(QDate(2025, 10, 8), QTime(16, 0), shanghai);
     int requests = 0;
-    ChinaTradeArchiveScheduler::Completion respond;
+    ChinaArchiveCompletion respond;
     ChinaTradeArchiveScheduler scheduler([&] { return Result<QStringList>::ok({symbol}); },
                                          [&](const QString&, QDate, auto reply) {
                                              ++requests;
