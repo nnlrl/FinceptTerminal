@@ -158,6 +158,14 @@ void MarketTimeSales::set_time_zone(const QTimeZone& time_zone) {
     update();
 }
 
+void MarketTimeSales::set_minute_precision(bool enabled) {
+    if (minute_precision_ == enabled)
+        return;
+    minute_precision_ = enabled;
+    cache_dirty_ = true;
+    update();
+}
+
 void MarketTimeSales::set_trades(const QVector<TradeEntry>& trades, bool complete_session) {
     if (scroll_)
         scroll_->setValue(0);
@@ -274,7 +282,7 @@ void MarketTimeSales::rebuild_cache() {
 
         const auto time = time_zone_.isValid() ? t.display_time(time_zone_) : t.display_time();
         p.setPen(kTextDim());
-        p.drawText(QRect(4, y, time_w, row_h), Qt::AlignLeft | Qt::AlignVCenter, time.toString("HH:mm:ss"));
+        p.drawText(QRect(4, y, time_w, row_h), Qt::AlignLeft | Qt::AlignVCenter, time.toString(minute_precision_ ? "HH:mm" : "HH:mm:ss"));
         p.setPen(price_color);
         p.drawText(QRect(price_x, y, number_w, row_h), Qt::AlignRight | Qt::AlignVCenter,
                    pair_price(t.price, price_market_));

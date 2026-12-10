@@ -94,7 +94,10 @@ void TstChinaTradeArchive::archives_only_verified_today_and_throttles_requests()
                                          nullptr, [&] { return now; });
     scheduler.start();
     QVERIFY(requested.empty());
-    now = now.addSecs(601);
+    now = now.addSecs(1801);
+    scheduler.check();
+    QVERIFY(requested.empty());
+    now = now.addSecs(60);
     scheduler.check();
     QCOMPARE(requested, QStringList({sz}));
     now = now.addSecs(120);
@@ -127,6 +130,21 @@ void TstChinaTradeArchive::archives_only_verified_today_and_throttles_requests()
     }
     const auto skipped = ChinaTradeArchive::load(third, archive_date.addDays(-1));
     QVERIFY(skipped.is_ok() && !skipped.value().has_value());
+    scheduler.check();
+    QCOMPARE(requested, QStringList({sz, sh, third}));
+    now.setTime(QTime(16, 15));
+    scheduler.check();
+    QCOMPARE(requested, QStringList({sz, sh, third, sz}));
+    reply = std::move(respond);
+    reply(Result<VerifiedChinaTradeSession>::err("Still unavailable"));
+    now = now.addSecs(2);
+    scheduler.check();
+    QCOMPARE(requested, QStringList({sz, sh, third, sz, sh}));
+    reply = std::move(respond);
+    reply(Result<VerifiedChinaTradeSession>::err("Still unavailable"));
+    now = now.addSecs(60);
+    scheduler.check();
+    QCOMPARE(requested.size(), 5);
     scheduler.stop();
     db.close();
 }

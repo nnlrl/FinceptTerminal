@@ -49,13 +49,6 @@ class ChinaEquityFeedTest : public QObject {
         QVERIFY(china_equity_symbol("000001").isEmpty());
     }
 
-    void full_session_needs_dated_coverage() {
-        ChinaEquityFeed feed;
-        bool rejected = false;
-        feed.request_full_session("000001.SZ", QDate(2026, 12, 10), [&](auto result) { rejected = result.is_err(); });
-        QTRY_VERIFY(rejected);
-    }
-
     void production_endpoints() {
         if (!qEnvironmentVariableIsSet("FINCEPT_PROBE_CN_FEED"))
             QSKIP("Opt-in network connectivity check");

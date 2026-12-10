@@ -18,7 +18,10 @@ const market::Venue& china_archive_venue() {
 }
 
 constexpr int kArchiveRequestIntervalSeconds = 2;
-constexpr int kArchivePublicationDelaySeconds = 60;
+// Fixed-price trading can last until 15:30. Leave time for the final
+// quote, and give every failed symbol one later publication attempt.
+constexpr int kArchivePublicationDelaySeconds = 31 * 60;
+constexpr int kArchiveRetryAfterCloseSeconds = 75 * 60;
 constexpr int kArchiveStorageRetrySeconds = 60;
 
 } // namespace
@@ -58,6 +61,8 @@ void ChinaTradeArchiveScheduler::stop() {
     ++generation_;
     pending_ = false;
     remaining_symbols_.clear();
+    retry_symbols_.clear();
+    retrying_ = false;
     queued_date_ = {};
 }
 
@@ -85,6 +90,8 @@ void ChinaTradeArchiveScheduler::check() {
 
     if (queued_date_ != date) {
         remaining_symbols_.clear();
+        retry_symbols_.clear();
+        retrying_ = false;
         auto symbols = watchlist_symbols_();
         if (symbols.is_err()) {
             next_request_ = now.addSecs(kArchiveStorageRetrySeconds);
@@ -95,6 +102,14 @@ void ChinaTradeArchiveScheduler::check() {
         symbols.value().removeDuplicates();
         for (const auto& symbol : symbols.value())
             remaining_symbols_.enqueue(symbol);
+    }
+
+    if (remaining_symbols_.isEmpty() && !retry_symbols_.isEmpty()) {
+        const auto close = market::session_close_utc(china_archive_venue(), date);
+        if (now < close.addSecs(kArchiveRetryAfterCloseSeconds))
+            return;
+        retrying_ = true;
+        remaining_symbols_.swap(retry_symbols_);
     }
 
     while (!remaining_symbols_.isEmpty()) {
@@ -121,6 +136,8 @@ void ChinaTradeArchiveScheduler::check() {
             if (response.is_err() || response.value().date != date) {
                 const auto reason = response.is_err() ? QString::fromStdString(response.error())
                                                       : QStringLiteral("Provider returned another session date");
+                if (!self->retrying_)
+                    self->retry_symbols_.enqueue(symbol);
                 LOG_DEBUG("ChinaTradeArchive", QStringLiteral("%1 %2: %3").arg(symbol, date.toString(Qt::ISODate), reason));
                 return;
             }

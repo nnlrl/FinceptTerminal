@@ -2,6 +2,7 @@
 
 #include "core/market/MarketSessions.h"
 #include "services/equity_market_data/ChinaEquityFeed.h"
+#include "services/equity_market_data/ChinaTradeArchiveFeed.h"
 #include "storage/repositories/WatchlistRepository.h"
 
 #include <QGuiApplication>
@@ -56,19 +57,11 @@ void start_china_trade_archive(QGuiApplication& app) {
     QObject::connect(thread, &QThread::started, thread, [&app, thread] {
         // Construct the timer and network manager on the archive thread.
         // Repository calls then use Database's SQLite connection for this thread.
-        auto* feed = new ChinaEquityFeed;
+        auto* feed = new ChinaTradeArchiveFeed;
         auto* scheduler = new ChinaTradeArchiveScheduler(
             china_watchlist_symbols,
             [feed](const QString& symbol, QDate date, auto completion) {
-                feed->request_full_session(symbol, date, [completion = std::move(completion)](auto response) {
-                    using Session = Result<VerifiedChinaTradeSession>;
-                    if (response.is_err()) {
-                        completion(Session::err(response.error()));
-                        return;
-                    }
-                    auto& session = response.value();
-                    completion(Session::ok({session.session_date, std::move(session.trades)}));
-                });
+                feed->request(symbol, date, std::move(completion));
             });
         feed->setParent(scheduler);
         QObject::connect(thread, &QThread::finished, scheduler, &ChinaTradeArchiveScheduler::stop);

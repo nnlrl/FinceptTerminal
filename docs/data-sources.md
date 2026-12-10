@@ -50,11 +50,23 @@ A-share panels. The production adapters require no Python, broker account, or ke
 
 Equity and Dashboard display the clock time in Asia/Shanghai from each Eastmoney split-trade row.
 The live response can include older prints when an instrument is quiet. A response received during
-the session provides an observation time, while the trade date remains unavailable. Eastmoney’s
-full SSE response also supplied only clock times. The local archive requires the source to identify
-each session’s trading date and establish full-session coverage. Until both are confirmed, these
-sessions appear as missing in the date picker. Taiwan egress and in-session source freshness/rate
-limits are pending verification.
+the session provides an observation time, while the trade date remains unavailable.
+Taiwan egress and in-session source freshness/rate limits are pending verification.
+
+The local A-share archive requests the current trading date and symbol from TongDaXin's public
+Shanghai quote server. While the terminal is open, it processes the local Shanghai/Shenzhen equity
+watchlists one symbol at a time from 15:31 Shanghai time and retries failed symbols once from
+16:15. It keeps one year of snapshots and leaves an explicit gap for a skipped or unverifiable day.
+The history view shows TongDaXin split prints in lots with minute precision, including auctions
+and the fixed-price session.
+
+A snapshot requires an explicit terminal page, the requested date's unadjusted Tencent day bar, and
+a same-day Tencent quote published at or after 15:30. Regular prints must match the day bar's volume
+and closing price, and fall inside its price range. Fixed-price prints must match the
+independent quote's volume and amount at the closing price. The checks use the provider units for
+each board. For example, Tencent reports STAR Market trade sizes in shares and TongDaXin reports
+integer lots. If a share total cannot be reconciled, the date remains missing. The public providers
+give no availability guarantee.
 
 For Equity Research, the Yahoo adapter uses the terminal's shared `fincept_yahoo.py` session and rate limiter.
 The options view derives mid from a valid two-sided quote and computes DTE from the New York calendar date.

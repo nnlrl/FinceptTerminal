@@ -233,17 +233,6 @@ QNetworkReply* ChinaEquityFeed::request_recent_trades(const QString& symbol, Tra
     });
 }
 
-QNetworkReply* ChinaEquityFeed::request_full_session(
-    const QString& symbol, QDate expected_date, FullSessionReply callback) {
-    const auto error = china_equity_symbol(symbol).isEmpty() || !expected_date.isValid()
-                           ? cn_text("Choose an A-share symbol and trading date.")
-                           : cn_text("Archive unavailable: Eastmoney does not establish the trading date or full-session coverage.");
-    QTimer::singleShot(0, this, [error, callback = std::move(callback)] {
-        callback(Result<CnFullSession>::err(error.toStdString()));
-    });
-    return nullptr;
-}
-
 QNetworkReply* ChinaEquityFeed::request_order_book(const QString& symbol, BookReply callback) {
     const QUrl url("https://qt.gtimg.cn/q=" + tencent_key(symbol));
     return request(url, "https://gu.qq.com/", [symbol, callback = std::move(callback)](auto bytes) {

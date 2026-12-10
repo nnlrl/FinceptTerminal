@@ -1369,6 +1369,18 @@ fincept_add_test(tst_china_trade_archive
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
 target_link_libraries(tst_china_trade_archive PRIVATE Qt6::Sql)
 
+fincept_add_test(tst_china_trade_archive_feed
+    tst_china_trade_archive_feed.cpp
+    "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/ChinaEquityFeed.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/ChinaTradeArchiveFeed.cpp")
+target_link_libraries(tst_china_trade_archive_feed PRIVATE Qt6::Network)
+if(WIN32)
+    target_link_libraries(tst_china_trade_archive_feed PRIVATE Qt6::ZlibPrivate)
+else()
+    target_link_libraries(tst_china_trade_archive_feed PRIVATE ZLIB::ZLIB)
+endif()
+
 # One target that builds every suite and nothing of the app:
 #   cmake --build <build> --target fincept_unit_tests && ctest --test-dir <build>
 # (CI uses this, so a new suite is picked up without touching the workflow.)
