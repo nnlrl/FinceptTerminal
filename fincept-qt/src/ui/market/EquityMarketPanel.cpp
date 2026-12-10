@@ -1,12 +1,15 @@
 #include "ui/market/EquityMarketPanel.h"
 
 #include "datahub/DataHub.h"
+#include "services/equity_market_data/AlpacaIexService.h"
+#include "services/equity_market_data/ChinaEquityService.h"
+#include "services/equity_market_data/ChinaTradeArchiveScheduler.h"
+#include "storage/ChinaTradeArchive.h"
 #include "ui/market/MarketOrderBook.h"
 #include "ui/market/MarketTimeSales.h"
 #include "ui/theme/Spacing.h"
-#include "services/equity_market_data/AlpacaIexService.h"
-#include "services/equity_market_data/ChinaEquityService.h"
 
+#include <QComboBox>
 #include <QDateEdit>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -20,6 +23,24 @@ namespace {
 constexpr int kHistoryRows = 80;
 using services::equity::IexChannel;
 using services::equity::ChinaEquityChannel;
+using services::equity::ChinaArchiveDay;
+using services::equity::china_archive_day;
+using services::equity::china_archive_today;
+using storage::ChinaTradeArchive;
+
+class ArchiveDatesCombo final : public QComboBox {
+  public:
+    ArchiveDatesCombo(std::function<void()> refresh, QWidget* parent)
+        : QComboBox(parent), refresh_(std::move(refresh)) {}
+
+    void showPopup() override {
+        refresh_();
+        QComboBox::showPopup();
+    }
+
+  private:
+    std::function<void()> refresh_;
+};
 
 TradeEntry as_tape_entry(const trading::TradeData& print) {
     return {print.id, print.side, print.price, print.amount, print.timestamp};
@@ -40,6 +61,20 @@ EquityMarketPanel::EquityMarketPanel(View view, QWidget* parent) : QWidget(paren
     if (view_ == View::Trades) {
         auto* controls = new QHBoxLayout;
         controls->setSpacing(spacing::SM);
+        archive_dates_ = new ArchiveDatesCombo([this] { refresh_china_history_dates(); }, this);
+        archive_dates_->setAccessibleName(tr("A-share split-trade session"));
+        archive_dates_->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+        archive_dates_->setMinimumContentsLength(26);
+        archive_dates_->hide();
+        controls->addWidget(archive_dates_);
+        connect(archive_dates_, &QComboBox::activated, this, [this](int index) {
+            const auto date = archive_dates_->itemData(index).toDate();
+            if (date.isValid())
+                lookup_china_history(date);
+            else
+                resume_live();
+        });
+
         date_ = new QDateEdit(QDateTime::currentDateTimeUtc()
                                   .toTimeZone(QTimeZone("America/New_York")).date(), this);
         date_->setCalendarPopup(true);
@@ -119,18 +154,21 @@ void EquityMarketPanel::set_symbol(const QString& next, bool china) {
         live_->setEnabled(false);
         date_->setEnabled(!symbol_.isEmpty());
         date_->setVisible(!china_);
+        archive_dates_->setVisible(china_ && !symbol_.isEmpty());
+        archive_dates_->clear();
+        if (china_ && !symbol_.isEmpty())
+            refresh_china_history_dates();
         history_->setVisible(!china_);
         older_->setVisible(!china_);
         live_->setVisible(!china_);
         tape_->set_show_trade_side(china_);
+        tape_->set_status_text({});
+        tape_->set_time_zone(china_ ? QTimeZone("Asia/Shanghai") : QTimeZone());
         tape_->set_price_market(market);
     } else {
         book_->set_price_market(market);
     }
-    const auto label = china_ ? services::equity::china_equity_label(cn_channel)
-                              : (tape_ ? services::equity::iex_trade_label() : services::equity::iex_book_label());
-    heading_->setText(tape_ ? tr("%1 · %2 · Time in local timezone").arg(symbol_, label)
-                           : tr("%1 · %2").arg(symbol_, label));
+    update_heading();
     if (china_) {
         const auto pause = services::equity::china_equity_session_status(symbol_, QDateTime::currentDateTimeUtc());
         reset_data(pause.isEmpty() ? tr("Waiting for A-share data…") : pause);
@@ -140,6 +178,19 @@ void EquityMarketPanel::set_symbol(const QString& next, bool china) {
     }
     if (isVisible())
         subscribe();
+}
+
+void EquityMarketPanel::update_heading() {
+    const auto channel = tape_ ? ChinaEquityChannel::Trades : ChinaEquityChannel::Book;
+    const auto label = china_ ? services::equity::china_equity_label(channel)
+                              : (tape_ ? services::equity::iex_trade_label() : services::equity::iex_book_label());
+    if (china_ && tape_) {
+        heading_->setText(historical_ ? tr("%1 · Local split-trade archive · Shanghai time · Size in lots").arg(symbol_)
+                                      : tr("%1 · %2 · Shanghai time").arg(symbol_, label));
+    } else {
+        heading_->setText(tape_ ? tr("%1 · %2 · Time in local timezone").arg(symbol_, label)
+                               : tr("%1 · %2").arg(symbol_, label));
+    }
 }
 
 void EquityMarketPanel::reset_data(const QString& message) {
@@ -158,7 +209,14 @@ void EquityMarketPanel::set_status(const QString& text, bool can_retry) {
 
 void EquityMarketPanel::showEvent(QShowEvent* event) {
     QWidget::showEvent(event);
-    subscribe();
+    if (china_ && tape_ && historical_) {
+        refresh_china_history_dates();
+        const auto date = archive_dates_->currentData().toDate();
+        if (date.isValid())
+            lookup_china_history(date);
+    } else {
+        subscribe();
+    }
 }
 
 void EquityMarketPanel::hideEvent(QHideEvent* event) {
@@ -171,11 +229,15 @@ void EquityMarketPanel::subscribe() {
         return;
     auto& hub = datahub::DataHub::instance();
     hub.subscribe_errors(this, topic_, [this](const QString& error) {
+        if (historical_)
+            return;
         reset_data({});
         set_status(error, !china_ ||
                               services::equity::china_equity_session_open(symbol_, QDateTime::currentDateTimeUtc()));
     });
     hub.subscribe(this, topic_, [this](const QVariant& value) {
+        if (historical_)
+            return;
         if (china_ && (!services::equity::china_equity_session_open(symbol_, QDateTime::currentDateTimeUtc()) ||
                        !datahub::DataHub::instance().last_error(topic_).isEmpty()))
             return;
@@ -216,6 +278,97 @@ void EquityMarketPanel::retry() {
     } else {
         set_status(tr("Waiting for IEX data…"));
         services::equity::AlpacaIexService::instance().retry();
+    }
+}
+
+void EquityMarketPanel::refresh_china_history_dates() {
+    const auto selected = archive_dates_->currentData().toDate();
+    const auto now = QDateTime::currentDateTimeUtc();
+    const auto today = china_archive_today(now);
+    if (!today.isValid())
+        return;
+    const auto first = today.addYears(-1);
+    const auto archived = ChinaTradeArchive::dates(symbol_, first, today);
+
+    archive_dates_->clear();
+    archive_dates_->addItem(tr("Live"));
+    for (auto date = today; date >= first; date = date.addDays(-1)) {
+        const auto state = china_archive_day(date, now);
+        const bool saved = archived.is_ok() && archived.value().contains(date);
+        if (!saved && state == ChinaArchiveDay::Closed)
+            continue;
+        const auto day = date.toString(Qt::ISODate);
+        auto label = day;
+        if (archived.is_err())
+            label = tr("%1 · Archive unavailable").arg(day);
+        else if (!saved) {
+            switch (state) {
+                case ChinaArchiveDay::Ended:
+                    label = tr("%1 · Missing archive").arg(day);
+                    break;
+                case ChinaArchiveDay::AwaitingClose:
+                    label = tr("%1 · Awaiting close").arg(day);
+                    break;
+                case ChinaArchiveDay::UnknownCalendar:
+                    label = tr("%1 · Calendar unverified").arg(day);
+                    break;
+                case ChinaArchiveDay::Closed:
+                    break;
+            }
+        }
+        archive_dates_->addItem(label, date);
+    }
+    const int index = archive_dates_->findData(selected);
+    if (index >= 0)
+        archive_dates_->setCurrentIndex(index);
+    else if (historical_)
+        resume_live();
+}
+
+void EquityMarketPanel::lookup_china_history(QDate date) {
+    ++request_id_;
+    historical_ = true;
+    datahub::DataHub::instance().unsubscribe(this);
+    tape_->set_scrollable(true);
+    tape_->set_status_text(tr("No saved split trades."));
+    update_heading();
+
+    const auto archived = ChinaTradeArchive::load(symbol_, date);
+    const auto day = date.toString(Qt::ISODate);
+    if (archived.is_err()) {
+        reset_data(tr("The local archive for %1 could not be read.").arg(day));
+        return;
+    }
+    if (!archived.value()) {
+        switch (china_archive_day(date, QDateTime::currentDateTimeUtc())) {
+            case ChinaArchiveDay::Closed:
+                reset_data(tr("%1 · Market closed.").arg(day));
+                break;
+            case ChinaArchiveDay::AwaitingClose:
+                reset_data(tr("%1 · Waiting for the post-close archive.").arg(day));
+                break;
+            case ChinaArchiveDay::UnknownCalendar:
+                reset_data(tr("%1 · Trading calendar unverified.").arg(day));
+                break;
+            case ChinaArchiveDay::Ended:
+                reset_data(tr("%1 · Missing local archive.").arg(day));
+                break;
+        }
+        return;
+    }
+
+    const auto& trades = *archived.value();
+    QVector<TradeEntry> entries;
+    entries.reserve(trades.size());
+    for (auto it = trades.crbegin(); it != trades.crend(); ++it)
+        entries.append(as_tape_entry(*it));
+    tape_->set_trades(entries, true);
+    if (entries.isEmpty()) {
+        tape_->set_status_text(tr("Saved session with no split trades."));
+        set_status(day);
+    } else {
+        set_status(tr("%1 · %2 · %n archived split trade(s)", nullptr, static_cast<int>(entries.size()))
+                       .arg(day, trades.front().source));
     }
 }
 
@@ -279,7 +432,15 @@ void EquityMarketPanel::resume_live() {
     older_->setEnabled(false);
     next_page_.clear();
     tape_->set_scrollable(false);
-    reset_data(tr("Waiting for IEX data…"));
+    tape_->set_status_text({});
+    update_heading();
+    if (china_) {
+        archive_dates_->setCurrentIndex(0);
+        const auto pause = services::equity::china_equity_session_status(symbol_, QDateTime::currentDateTimeUtc());
+        reset_data(pause.isEmpty() ? tr("Waiting for A-share data…") : pause);
+    } else {
+        reset_data(tr("Waiting for IEX data…"));
+    }
     if (isVisible())
         subscribe();
 }

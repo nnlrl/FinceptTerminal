@@ -133,7 +133,7 @@ void MarketTimeSales::add_trade(const TradeEntry& trade) {
                 return; // already on the tape (seeded from the REST history)
         }
         trades_.prepend(trade); // newest first
-        if (!complete_session && trades_.size() > MAX_TIME_SALES_TRADES)
+        if (trades_.size() > MAX_TIME_SALES_TRADES)
             trades_.resize(MAX_TIME_SALES_TRADES);
     }
     cache_dirty_ = true;
@@ -164,7 +164,7 @@ void MarketTimeSales::set_trades(const QVector<TradeEntry>& trades, bool complet
     {
         QMutexLocker lock(&mutex_);
         trades_ = trades;
-        if (trades_.size() > MAX_TIME_SALES_TRADES)
+        if (!complete_session && trades_.size() > MAX_TIME_SALES_TRADES)
             trades_.resize(MAX_TIME_SALES_TRADES);
     }
     cache_dirty_ = true;

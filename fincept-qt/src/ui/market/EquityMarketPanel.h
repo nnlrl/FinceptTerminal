@@ -3,6 +3,7 @@
 #include <QDateTime>
 #include <QWidget>
 
+class QComboBox;
 class QDateEdit;
 class QLabel;
 class QPushButton;
@@ -32,6 +33,9 @@ class EquityMarketPanel : public QWidget {
     void set_symbol(const QString& symbol, bool china);
     void subscribe();
     void lookup_history();
+    void refresh_china_history_dates();
+    void lookup_china_history(QDate date);
+    void update_heading();
     void load_history_page(const QString& page_token);
     void resume_live();
     void reset_data(const QString& message);
@@ -44,6 +48,7 @@ class EquityMarketPanel : public QWidget {
     QLabel* status_ = nullptr;
     MarketOrderBook* book_ = nullptr;
     MarketTimeSales* tape_ = nullptr;
+    QComboBox* archive_dates_ = nullptr;
     QDateEdit* date_ = nullptr;
     QPushButton* history_ = nullptr;
     QPushButton* older_ = nullptr;
