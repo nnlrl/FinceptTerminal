@@ -45,11 +45,6 @@ struct CnTradeSnapshot {
     QDateTime observed_at;
 };
 
-struct CnFullSession {
-    QDate session_date;
-    QVector<trading::TradeData> trades;
-};
-
 struct CnBookSnapshot {
     trading::OrderBookData book;
     QDateTime exchange_timestamp;
@@ -70,14 +65,10 @@ class ChinaEquityFeed : public QObject {
     Q_OBJECT
   public:
     using TradesReply = std::function<void(Result<CnTradeSnapshot>)>;
-    using FullSessionReply = std::function<void(Result<CnFullSession>)>;
     using BookReply = std::function<void(Result<CnBookSnapshot>)>;
 
     explicit ChinaEquityFeed(QObject* parent = nullptr);
     QNetworkReply* request_recent_trades(const QString& symbol, TradesReply callback);
-    /// Request a full, source-dated session. Reports an error asynchronously
-    /// when the provider cannot establish both the date and coverage.
-    QNetworkReply* request_full_session(const QString& symbol, QDate expected_date, FullSessionReply callback);
     QNetworkReply* request_order_book(const QString& symbol, BookReply callback);
 
   private:

@@ -41264,6 +41264,36 @@ to edit properties</source>
 <context>
     <name>fincept::ui::market::EquityMarketPanel</name>
     <message>
+        <source>TongDaXin</source>
+        <translation>通达信</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 · %2 · %n archived split trade(s)</source>
+        <translation>
+            <numerusform>%1 · %2 · 已存档 %n 条分笔成交</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 · Local split-trade archive · Shanghai time · Size in lots</source>
+        <translation>%1 · 本地分笔成交存档 · 上海时间 · 单位为手</translation>
+    </message>
+    <message>
+        <source>%1 · Missing archive</source>
+        <translation>%1 · 缺少存档</translation>
+    </message>
+    <message>
+        <source>%1 · Missing local archive.</source>
+        <translation>%1 · 缺少本地存档。</translation>
+    </message>
+    <message>
+        <source>%1 · Waiting for the post-close archive.</source>
+        <translation>%1 · 等待盘后存档。</translation>
+    </message>
+    <message>
+        <source>%1 · Awaiting close</source>
+        <translation>%1 · 等待收盘</translation>
+    </message>
+    <message>
         <source>Load session</source>
         <translation>查询当日成交</translation>
     </message>

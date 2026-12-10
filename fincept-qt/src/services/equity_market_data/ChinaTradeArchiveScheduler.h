@@ -49,10 +49,12 @@ class ChinaTradeArchiveScheduler : public QObject {
     QDate queued_date_;
     QDate pruned_date_;
     QQueue<QString> remaining_symbols_;
+    QQueue<QString> retry_symbols_;
     QDateTime next_prune_attempt_;
     QDateTime next_request_;
     quint64 generation_ = 0;
     bool pending_ = false;
+    bool retrying_ = false;
 };
 
 /// Start the archive with the local equity watchlists and public market feed.

@@ -1102,6 +1102,7 @@ set(STORAGE_SOURCES
     src/storage/ChinaTradeArchive.cpp
     src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp
     src/services/equity_market_data/ChinaTradeArchiveService.cpp
+    src/services/equity_market_data/ChinaTradeArchiveFeed.cpp
     src/storage/repositories/NoteBoardRepository.cpp
     # Symbol system WP2: the local instrument index (repository, bundled seed, async service).
     src/storage/repositories/SymbolMasterRepository.cpp
@@ -3785,6 +3786,7 @@ set_source_files_properties(
     src/storage/ChinaTradeArchive.cpp
     src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp
     src/services/equity_market_data/ChinaTradeArchiveService.cpp
+    src/services/equity_market_data/ChinaTradeArchiveFeed.cpp
     src/storage/repositories/NoteBoardRepository.cpp
     src/ui/widgets/ScreenCommandBar.cpp
     src/ui/widgets/ScreenStatusBar.cpp

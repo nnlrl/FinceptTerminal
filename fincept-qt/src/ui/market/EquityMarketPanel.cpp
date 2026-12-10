@@ -188,6 +188,8 @@ void EquityMarketPanel::set_symbol(const QString& next, bool china) {
 }
 
 void EquityMarketPanel::update_heading() {
+    if (tape_)
+        tape_->set_minute_precision(china_ && historical_);
     const auto channel = tape_ ? ChinaEquityChannel::Trades : ChinaEquityChannel::Book;
     const auto label = china_ ? services::equity::china_equity_label(channel)
                               : (tape_ ? services::equity::iex_trade_label() : services::equity::iex_book_label());
@@ -392,8 +394,9 @@ void EquityMarketPanel::lookup_china_history(QDate date) {
             tape_->set_status_text(tr("Saved session with no split trades."));
             set_status(day);
         } else {
+            const auto source = trades.front().source == "TongDaXin" ? tr("TongDaXin") : trades.front().source;
             set_status(tr("%1 · %2 · %n archived split trade(s)", nullptr, static_cast<int>(entries.size()))
-                           .arg(day, trades.front().source));
+                           .arg(day, source));
         }
     });
 }
