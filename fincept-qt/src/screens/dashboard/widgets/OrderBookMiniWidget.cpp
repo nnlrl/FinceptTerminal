@@ -7,6 +7,7 @@
 #include "screens/dashboard/widgets/DashboardFormat.h"
 #include "ui/market/EquityMarketPanel.h"
 #include "services/equity_market_data/AlpacaIexService.h"
+#include "services/equity_market_data/ChinaEquityFeed.h"
 #include "trading/AccountManager.h"
 #include "trading/BrokerTopic.h"
 #include "trading/DataStreamManager.h"
@@ -116,7 +117,7 @@ void OrderBookMiniWidget::update_session_state() {
 QJsonObject OrderBookMiniWidget::config() const {
     QJsonObject o;
     if (market_mode_) {
-        o.insert("market", "alpaca-iex");
+        o.insert("market", market_source_);
         o.insert("symbol", market_symbol_);
     } else if (!account_id_.isEmpty()) {
         o.insert("account_id", account_id_);
@@ -132,14 +133,20 @@ void OrderBookMiniWidget::apply_config(const QJsonObject& cfg) {
     table_->clearSpans();
     table_->setRowCount(0);
     orders_.clear();
-    market_mode_ = cfg.value("market").toString() == "alpaca-iex";
-    market_symbol_ = services::equity::iex_symbol(cfg.value("symbol").toString());
+    market_source_ = cfg.value("market").toString();
+    const bool china = market_source_ == "tencent";
+    market_mode_ = market_source_ == "alpaca-iex" || china;
+    const auto symbol = cfg.value("symbol").toString();
+    market_symbol_ = china ? services::equity::china_equity_symbol(symbol) : services::equity::iex_symbol(symbol);
     if (market_mode_) {
         account_id_.clear();
         broker_id_.clear();
         table_->hide();
         header_hint_->hide();
-        market_book_->set_iex_symbol(market_symbol_);
+        if (china)
+            market_book_->set_cn_symbol(market_symbol_);
+        else
+            market_book_->set_iex_symbol(market_symbol_);
         market_book_->show();
         set_title(tr("MARKET BOOK · %1").arg(market_symbol_));
         return;
@@ -379,12 +386,12 @@ QDialog* OrderBookMiniWidget::make_config_dialog(QWidget* parent) {
     auto* form = new QFormLayout(dlg);
 
     auto* mode = new QComboBox(dlg);
-    mode->addItem(tr("Working orders"), false);
-    mode->addItem(tr("U.S. stocks (Alpaca IEX)"), true);
-    mode->setCurrentIndex(market_mode_ ? 1 : 0);
+    mode->addItem(tr("Working orders"), QString());
+    mode->addItem(tr("U.S. stocks (Alpaca IEX)"), "alpaca-iex");
+    mode->addItem(tr("China A-shares (Tencent)"), "tencent");
+    mode->setCurrentIndex(market_mode_ ? mode->findData(market_source_) : 0);
     form->addRow(tr("View"), mode);
     auto* symbol = new QLineEdit(market_symbol_, dlg);
-    symbol->setPlaceholderText(tr("e.g. AAPL"));
 
     auto* combo = new QComboBox(dlg);
     const auto accts = trading::AccountManager::instance().list_accounts();
@@ -395,11 +402,12 @@ QDialog* OrderBookMiniWidget::make_config_dialog(QWidget* parent) {
             combo->setCurrentIndex(combo->count() - 1);
     }
     form->addRow(tr("Broker account"), combo);
-    form->addRow(tr("U.S. stock symbol"), symbol);
+    form->addRow(tr("Stock symbol"), symbol);
     const auto update_fields = [mode, combo, symbol] {
-        const bool market = mode->currentData().toBool();
-        combo->setEnabled(!market);
-        symbol->setEnabled(market);
+        const auto market = mode->currentData().toString();
+        combo->setEnabled(market.isEmpty());
+        symbol->setEnabled(!market.isEmpty());
+        symbol->setPlaceholderText(market == "tencent" ? tr("e.g. 000001.SZ") : tr("e.g. AAPL"));
     };
     update_fields();
     connect(mode, &QComboBox::currentIndexChanged, dlg, update_fields);
@@ -408,15 +416,16 @@ QDialog* OrderBookMiniWidget::make_config_dialog(QWidget* parent) {
     form->addRow(buttons);
 
     connect(buttons, &QDialogButtonBox::accepted, dlg, [this, dlg, mode, combo, symbol]() {
-        const bool market = mode->currentData().toBool();
-        const QString ticker = services::equity::iex_symbol(symbol->text());
-        if (market && ticker.isEmpty()) {
+        const auto market = mode->currentData().toString();
+        const QString ticker = market == "tencent" ? services::equity::china_equity_symbol(symbol->text())
+                                                    : services::equity::iex_symbol(symbol->text());
+        if (!market.isEmpty() && ticker.isEmpty()) {
             symbol->setFocus();
             return;
         }
         QJsonObject cfg;
-        if (market) {
-            cfg.insert("market", "alpaca-iex");
+        if (!market.isEmpty()) {
+            cfg.insert("market", market);
             cfg.insert("symbol", ticker);
         } else if (!combo->currentData().toString().isEmpty()) {
             cfg.insert("account_id", combo->currentData().toString());

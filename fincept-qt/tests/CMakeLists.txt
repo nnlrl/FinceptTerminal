@@ -1349,6 +1349,12 @@ foreach(_mode IN ITEMS off on)
     endif()
 endforeach()
 
+fincept_add_test(tst_china_equity_feed
+    tst_ChinaEquityFeed.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/ChinaEquityFeed.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp")
+target_link_libraries(tst_china_equity_feed PRIVATE Qt6::Network)
+
 # One target that builds every suite and nothing of the app:
 #   cmake --build <build> --target fincept_unit_tests && ctest --test-dir <build>
 # (CI uses this, so a new suite is picked up without touching the workflow.)

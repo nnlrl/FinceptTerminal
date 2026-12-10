@@ -21,6 +21,7 @@ class EquityMarketPanel : public QWidget {
 
     explicit EquityMarketPanel(View view, QWidget* parent = nullptr);
     void set_iex_symbol(const QString& symbol);
+    void set_cn_symbol(const QString& symbol);
     void retry();
 
   protected:
@@ -28,6 +29,7 @@ class EquityMarketPanel : public QWidget {
     void hideEvent(QHideEvent* event) override;
 
   private:
+    void set_symbol(const QString& symbol, bool china);
     void subscribe();
     void lookup_history();
     void load_history_page(const QString& page_token);
@@ -51,6 +53,7 @@ class EquityMarketPanel : public QWidget {
     QDateTime history_end_;
     QString next_page_;
     bool historical_ = false;
+    bool china_ = false;
     quint64 request_id_ = 0;
 };
 

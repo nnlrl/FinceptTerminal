@@ -4,6 +4,7 @@
 #include "datahub/DataHubMetaTypes.h"
 #include "screens/dashboard/widgets/DashboardFormat.h"
 #include "services/equity_market_data/AlpacaIexService.h"
+#include "services/equity_market_data/ChinaEquityService.h"
 #include "trading/TradingTypes.h"
 #include "ui/theme/Spacing.h"
 #include "ui/theme/Theme.h"
@@ -28,6 +29,7 @@ namespace fincept::screens::widgets {
 namespace {
 // A busy pair delivers a trade batch every ~100 ms; never redraw faster.
 constexpr qint64 kTradeTapeMinRenderMs = 100;
+using services::equity::ChinaEquityChannel;
 } // namespace
 
 TradeTapeWidget::TradeTapeWidget(const QJsonObject& cfg, QWidget* parent) : BaseWidget(tr("TRADES"), parent) {
@@ -60,6 +62,11 @@ TradeTapeWidget::TradeTapeWidget(const QJsonObject& cfg, QWidget* parent) : Base
             services::equity::AlpacaIexService::instance().retry();
             return;
         }
+        if (exchange_ == "eastmoney") {
+            services::equity::ChinaEquityService::instance().retry(
+                services::equity::china_equity_topic(ChinaEquityChannel::Trades, pair_));
+            return;
+        }
         hub_resubscribe();
     });
 
@@ -78,11 +85,13 @@ QJsonObject TradeTapeWidget::config() const {
 
 void TradeTapeWidget::apply_config(const QJsonObject& cfg) {
     exchange_ = cfg.value("exchange").toString("kraken").trimmed().toLower();
-    if (exchange_ != "kraken" && exchange_ != "hyperliquid" && exchange_ != "alpaca-iex")
+    if (exchange_ != "kraken" && exchange_ != "hyperliquid" && exchange_ != "alpaca-iex" && exchange_ != "eastmoney")
         exchange_ = "kraken";
     pair_ = cfg.value("pair").toString("BTC/USD").trimmed();
     if (exchange_ == "alpaca-iex")
         pair_ = services::equity::iex_symbol(pair_);
+    else if (exchange_ == "eastmoney")
+        pair_ = services::equity::china_equity_symbol(pair_);
     else if (pair_.isEmpty())
         pair_ = "BTC/USD";
     max_rows_ = qBound(5, cfg.value("max_rows").toInt(20), 200);
@@ -102,15 +111,15 @@ void TradeTapeWidget::hub_resubscribe() {
     auto& hub = datahub::DataHub::instance();
     hub.unsubscribe(this);
     const bool iex = exchange_ == "alpaca-iex";
-    if (iex) {
-        if (pair_.isEmpty()) {
-            untrack_topics();
-            set_error(tr("Choose a U.S. stock symbol."));
-            return;
-        }
+    const bool china = exchange_ == "eastmoney";
+    if ((iex || china) && pair_.isEmpty()) {
+        untrack_topics();
+        set_error(china ? tr("Choose a Shanghai or Shenzhen A-share symbol.") : tr("Choose a U.S. stock symbol."));
+        return;
     }
     const QString topic = iex ? services::equity::iex_topic(services::equity::IexChannel::Trades, pair_)
-                              : QStringLiteral("ws:") + exchange_ + QStringLiteral(":trades:") + pair_;
+                        : china ? services::equity::china_equity_topic(ChinaEquityChannel::Trades, pair_)
+                                : QStringLiteral("ws:") + exchange_ + QStringLiteral(":trades:") + pair_;
     // Nothing on the tape yet: show the loading state, so a pair that never
     // trades (unknown on this exchange, stream down) ends in the watchdog's
     // "No data yet" instead of a silent empty grid.
@@ -122,6 +131,10 @@ void TradeTapeWidget::hub_resubscribe() {
     track_topics({topic});
     on_topic_errors_changed();
     hub.subscribe(this, topic, [this, topic](const QVariant& v) {
+        if (exchange_ == "eastmoney" &&
+            (!services::equity::china_equity_session_open(pair_, QDateTime::currentDateTimeUtc()) ||
+             !datahub::DataHub::instance().last_error(topic).isEmpty()))
+            return;
         if (v.isValid())
             note_topic_value(topic);
         on_trade(v);
@@ -147,9 +160,11 @@ void TradeTapeWidget::hideEvent(QHideEvent* e) {
 }
 
 void TradeTapeWidget::on_topic_errors_changed() {
-    if (exchange_ != "alpaca-iex")
+    if (exchange_ != "alpaca-iex" && exchange_ != "eastmoney")
         return;
-    const auto topic = services::equity::iex_topic(services::equity::IexChannel::Trades, pair_);
+    const auto topic = exchange_ == "eastmoney"
+                           ? services::equity::china_equity_topic(ChinaEquityChannel::Trades, pair_)
+                           : services::equity::iex_topic(services::equity::IexChannel::Trades, pair_);
     const QString error = datahub::DataHub::instance().last_error(topic);
     stream_status_->setText(error);
     stream_status_->setVisible(!error.isEmpty());
@@ -162,10 +177,21 @@ void TradeTapeWidget::on_topic_errors_changed() {
 void TradeTapeWidget::on_trade(const QVariant& v) {
     using fincept::trading::TradeData;
     if (v.metaType() == QMetaType::fromType<QVector<TradeData>>()) {
-        // Batch in arrival order: prepending each leaves the newest on top.
+        // Eastmoney serves a sliding snapshot of recent rows. Replace the
+        // table so repeated polls neither duplicate nor merge identical prints.
         const auto batch = v.value<QVector<TradeData>>();
+        if (exchange_ == "eastmoney") {
+            trades_.clear();
+            full_render_required_ = true;
+        }
         for (const auto& td : batch)
             apply_trade(td);
+        if (exchange_ == "eastmoney" && batch.isEmpty()) {
+            stream_status_->setText(tr("No displayed Eastmoney split trades."));
+            stream_status_->show();
+            request_render();
+            return;
+        }
     } else if (v.canConvert<TradeData>()) {
         apply_trade(v.value<TradeData>());
     } else {
@@ -218,11 +244,11 @@ void TradeTapeWidget::fill_row(int row, const ui::market::TradeEntry& t, const Q
     cell(0)->setText(QDateTime::fromMSecsSinceEpoch(t.timestamp).toString("HH:mm:ss"));
     QTableWidgetItem* px = cell(1);
     // Shared dashboard price format: a sub-dollar coin printed "0.12" / "0.00".
-    px->setText(dash_fmt::price(t.price, exchange_ == "alpaca-iex" ? pair_ + "/USD" : pair_));
+    px->setText(dash_fmt::price(t.price, exchange_ == "alpaca-iex" ? pair_ + "/USD" : exchange_ == "eastmoney" ? pair_ + "/CNY" : pair_));
     px->setForeground(col);
     px->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
     QTableWidgetItem* sz = cell(2);
-    sz->setText(exchange_ == "alpaca-iex" ? dash_fmt::quantity(t.amount) : QString::number(t.amount, 'f', 4));
+    sz->setText((exchange_ == "alpaca-iex" || exchange_ == "eastmoney") ? dash_fmt::quantity(t.amount) : QString::number(t.amount, 'f', 4));
     sz->setForeground(col);
     sz->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
 }
@@ -278,13 +304,16 @@ QDialog* TradeTapeWidget::make_config_dialog(QWidget* parent) {
     ex->addItem("Kraken", "kraken");
     ex->addItem("Hyperliquid", "hyperliquid");
     ex->addItem(tr("U.S. stocks (Alpaca IEX)"), "alpaca-iex");
+    ex->addItem(tr("China A-shares (Eastmoney)"), "eastmoney");
     ex->setCurrentIndex(ex->findData(exchange_));
     form->addRow(tr("Market"), ex);
 
     auto* pair = new QLineEdit(dlg);
     pair->setText(pair_);
     const auto update_placeholder = [ex, pair] {
-        pair->setPlaceholderText(ex->currentData() == "alpaca-iex" ? tr("e.g. AAPL") : tr("e.g. BTC/USD"));
+        const auto market = ex->currentData().toString();
+        pair->setPlaceholderText(market == "alpaca-iex" ? tr("e.g. AAPL")
+                                : market == "eastmoney" ? tr("e.g. 000001.SZ") : tr("e.g. BTC/USD"));
     };
     update_placeholder();
     connect(ex, &QComboBox::currentIndexChanged, dlg, update_placeholder);
@@ -300,7 +329,12 @@ QDialog* TradeTapeWidget::make_config_dialog(QWidget* parent) {
 
     connect(buttons, &QDialogButtonBox::accepted, dlg, [this, dlg, ex, pair, spin]() {
         QJsonObject cfg;
-        cfg.insert("exchange", ex->currentData().toString());
+        const auto market = ex->currentData().toString();
+        if (market == "eastmoney" && services::equity::china_equity_symbol(pair->text()).isEmpty()) {
+            pair->setFocus();
+            return;
+        }
+        cfg.insert("exchange", market);
         cfg.insert("pair", pair->text().trimmed());
         cfg.insert("max_rows", spin->value());
         apply_config(cfg);
@@ -329,7 +363,8 @@ void TradeTapeWidget::apply_styles() {
 
 void TradeTapeWidget::update_title() {
     const QString source = exchange_ == "alpaca-iex" ? services::equity::iex_trade_label()
-                                                     : exchange_.toUpper();
+                           : exchange_ == "eastmoney" ? services::equity::china_equity_label(ChinaEquityChannel::Trades)
+                                                      : exchange_.toUpper();
     set_title(tr("TRADES · %1 · %2").arg(source, pair_));
 }
 

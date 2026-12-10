@@ -41304,4 +41304,47 @@ to edit properties</source>
         <translation>%1 美东交易日 · %2 笔成交</translation>
     </message>
 </context>
+<context>
+    <name>ChinaEquityFeed</name>
+    <message>
+        <source>Eastmoney · Split trades · Polls every 5 s · Size in lots</source>
+        <translation>东方财富 · 分笔成交 · 每 5 秒刷新 · 数量单位为手</translation>
+    </message>
+    <message>
+        <source>Tencent · Five-level snapshot · Polls every 3 s · Size in lots</source>
+        <translation>腾讯 · 五档快照 · 每 3 秒刷新 · 数量单位为手</translation>
+    </message>
+    <message>
+        <source>Choose a Shanghai or Shenzhen A-share symbol.</source>
+        <translation>请选择沪深 A 股代码。</translation>
+    </message>
+    <message>
+        <source>A-share lunch break · polling paused</source>
+        <translation>A 股午间休市 · 已暂停刷新</translation>
+    </message>
+    <message>
+        <source>A-share market holiday · polling paused</source>
+        <translation>A 股节假日休市 · 已暂停刷新</translation>
+    </message>
+    <message>
+        <source>A-share market closed · polling paused</source>
+        <translation>A 股已休市 · 已暂停刷新</translation>
+    </message>
+    <message>
+        <source>Eastmoney split-trade snapshot is stale.</source>
+        <translation>东方财富分笔成交快照已过期。</translation>
+    </message>
+    <message>
+        <source>Tencent five-level snapshot is stale.</source>
+        <translation>腾讯五档快照已过期。</translation>
+    </message>
+    <message>
+        <source>Choose an A-share symbol and trading date.</source>
+        <translation>请选择 A 股代码和交易日期。</translation>
+    </message>
+    <message>
+        <source>Archive unavailable: Eastmoney does not identify the trading date of its split trades.</source>
+        <translation>存档不可用，东方财富分笔成交未提供交易日期。</translation>
+    </message>
+</context>
 </TS>

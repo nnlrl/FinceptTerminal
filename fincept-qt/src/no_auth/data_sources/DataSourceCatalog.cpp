@@ -84,6 +84,12 @@ const QList<Dataset>& catalog() {
          {{"alpaca-iex", "Alpaca IEX top of book (1 level)", services::equity::kAlpacaDataKey, {}, {},
            services::equity::kAlpacaDataSecret, true}}},
 
+        // NNL-171 — China A-share split trades and five-level snapshots
+        {"equity.trades", "Equity Trading · Dashboard", "Split trades", "cn", "China A-shares", "eastmoney",
+         {{"eastmoney", "Eastmoney split trades (5 s polling)", {}, {}, {}, {}, true}}},
+        {"equity.orderbook", "Equity Trading · Dashboard", "Five-level snapshot", "cn", "China A-shares", "tencent",
+         {{"tencent", "Tencent five-level snapshot (3 s polling)", {}, {}, {}, {}, true}}},
+
         // NNL-168 — Macro
         {"macro.ceic.indicators", "Macro", "Economic indicators", "us", "US", "world-bank",
          {{"world-bank", "World Bank", {}, {}, public_macro_provider(QStringLiteral("world-bank"))},
