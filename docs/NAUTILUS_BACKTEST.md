@@ -74,6 +74,36 @@ contributes to final equity and net PnL. Fills and money values use decimal
 strings. Each completed backtest publishes four JSON files under
 `script-data/nautilus_backtest/runs/<run_id>/` in the active data root.
 
+## Replay a saved record
+
+`replay` accepts the same `{"run_id":"…"}` object as `get_run_report`.
+It verifies the installed Nautilus version, the data snapshot hash and the
+strategy source hash before execution. It runs the recorded configuration and
+publishes a new record only if all four JSON files exactly match the original.
+The run ID is assigned to the directory and CLI response. It is the only
+generated field excluded from the byte comparison. Existing schema-v1 records
+can be read with `get_run_report`; replay requires schema v2.
+
+```sh
+"$PYTHON" -c 'import json,sys; print(json.dumps({"run_id": json.load(sys.stdin)["run_id"]}))' \
+  < "$FINCEPT_DATA_DIR/summary.json" | "$PYTHON" -B "$CLI" replay
+```
+
+The snapshot hash streams versioned canonical JSON lines for the instrument,
+source, source variant, granularity and bar type, followed by the exact events
+in the order provided to the engine. Nanosecond timestamps use integers and
+prices and quantities use decimal strings. A source supplies its original order
+among equal availability timestamps. Filenames, CSV formatting, file times and
+unselected rows do not contribute to the hash. When a local CSV request omits
+`end_ns`, the manifest freezes it at one nanosecond after the last selected
+bar. Any row changes inside the recorded selection prevent replay.
+
+The normalized `config.seed` defaults to `0` and accepts integers from `0` to
+`4294967295`. It seeds Python's `random` module and the Nautilus fill model.
+Use the configured seed for any other strategy-level random generator. A record
+stores the replay selectors and input hashes. Keep the selected data and local
+strategy source available to replay it.
+
 ## Command contract
 
 Pass the command as the only argument and one JSON object on stdin. The CLI

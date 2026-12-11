@@ -1,7 +1,6 @@
 """Load a native Strategy supplied by the local operator."""
 
 from dataclasses import dataclass
-from pathlib import Path
 from types import ModuleType
 import sys
 
@@ -16,28 +15,23 @@ from .protocol import UserError
 class StrategyContext:
     instrument: Equity
     bar_type: BarType | None
+    seed: int = 0
 
     @property
     def instrument_id(self) -> InstrumentId:
         return self.instrument.id
 
 
-def load_strategy(spec: dict, data: MarketData) -> Strategy:
-    if spec.keys() - {"path", "parameters"}:
-        raise UserError("invalid_strategy", "Unknown strategy field.")
-    path = spec.get("path")
-    params = spec.get("parameters", {})
-    if not isinstance(path, str) or not path or not isinstance(params, dict):
-        raise UserError("invalid_strategy", "Specify a local strategy.path and an optional strategy.parameters object.")
+def load_strategy(source: bytes, spec: dict, data: MarketData, seed: int = 0) -> Strategy:
     try:
-        path = Path(path).expanduser().resolve()
-        if path.suffix != ".py" or not path.is_file():
-            raise ValueError("strategy.path must name a local Python file")
+        filename = spec.get("path", "<nautilus-strategy>")
         module = ModuleType("_fincept_local_strategy")
-        module.__file__ = str(path)
+        module.__file__ = filename
         sys.modules[module.__name__] = module
-        exec(compile(path.read_bytes(), str(path), "exec"), module.__dict__)
-        strategy = module.make_strategy(StrategyContext(data.instrument, data.bar_type), params)
+        exec(compile(source, filename, "exec"), module.__dict__)
+        strategy = module.make_strategy(
+            StrategyContext(data.instrument, data.bar_type, seed), spec["parameters"]
+        )
         if not isinstance(strategy, Strategy):
             raise TypeError("make_strategy must return a NautilusTrader Strategy")
     except Exception as exc:
