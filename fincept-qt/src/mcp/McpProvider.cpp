@@ -65,6 +65,23 @@ void McpProvider::register_tool(ToolDef tool) {
 
 void McpProvider::register_tools(std::vector<ToolDef> tools) {
     QMutexLocker lock(&mutex_);
+    add_tools(std::move(tools));
+}
+
+bool McpProvider::register_tools_if_new(std::vector<ToolDef> tools) {
+    QMutexLocker lock(&mutex_);
+    QSet<QString> incoming;
+    for (const auto& tool : tools) {
+        if (tools_.contains(tool.name) || incoming.contains(tool.name))
+            return false;
+        incoming.insert(tool.name);
+    }
+    if (!tools.empty())
+        add_tools(std::move(tools));
+    return true;
+}
+
+void McpProvider::add_tools(std::vector<ToolDef> tools) {
     for (auto& t : tools) {
         QString name = t.name;
         snapshots_.insert(name, make_snapshot(t));
@@ -151,6 +168,7 @@ std::vector<McpProvider::ToolAuditInfo> McpProvider::audit_all_tools() const {
         info.is_destructive = def.is_destructive;
         info.auth_required = def.auth_required;
         info.input_schema = def.input_schema.to_json();
+        info.delegated_schema = def.input_schema.delegated_json.has_value();
         result.push_back(std::move(info));
     }
     return result;
@@ -253,16 +271,18 @@ QFuture<ToolResult> McpProvider::call_tool_async(const QString& name, const QJso
         return p.future();
     }
 
-    // Phase 3: validate + inject defaults before invoking the handler.
+    // A delegated tool validates its own request and reports errors in its own protocol.
     QJsonObject normalized = args;
-    auto vr = validate_args(schema, normalized);
-    if (vr.is_err()) {
-        LOG_WARN(TAG, QString("Tool '%1' rejected: %2").arg(name, QString::fromStdString(vr.error())));
-        QPromise<ToolResult> p;
-        p.start();
-        p.addResult(ToolResult::fail(QString::fromStdString(vr.error())));
-        p.finish();
-        return p.future();
+    if (!schema.delegated_json) {
+        const auto vr = validate_args(schema, normalized);
+        if (vr.is_err()) {
+            LOG_WARN(TAG, QString("Tool '%1' rejected: %2").arg(name, QString::fromStdString(vr.error())));
+            QPromise<ToolResult> p;
+            p.start();
+            p.addResult(ToolResult::fail(QString::fromStdString(vr.error())));
+            p.finish();
+            return p.future();
+        }
     }
 
     // Per-call timeout overrides ToolDef::default_timeout_ms when supplied

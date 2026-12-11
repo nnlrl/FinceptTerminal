@@ -4,6 +4,7 @@
 
 #include "mcp/McpInit.h"
 #include "mcp/McpProvider.h"
+#include "mcp/NautilusMcpTools.h"
 #include "mcp/core/CoreTools.h"
 #include "mcp/server/McpHttpServer.h"
 
@@ -706,6 +707,67 @@ int run_mcp_server_selftest() {
         rep.check(server.configured_port() == before && server.last_error().contains(refused),
                   QStringLiteral("port %1 (the private build's) is refused as this server's port").arg(refused),
                   server.last_error());
+    }
+
+    // ── dynamic Nautilus CLI tools on the existing authenticated listener ──
+    {
+        const QString tool = QStringLiteral("nautilus_selftest_relay");
+        const QJsonObject schema = QJsonDocument::fromJson(R"({
+            "type":"object","properties":{"label":{"type":"string","default":"runner default"}},
+            "required":[],"additionalProperties":false
+        })").object();
+        const QString description = QStringLiteral("Relay a fixture.\n");
+        const QJsonObject operation{{"name", tool}, {"description", description},
+                                    {"inputSchema", schema}, {"exposure", "mcp"}};
+        const QJsonObject catalogue{{"commands", QJsonArray{operation}}};
+        const QJsonObject large_result{{"series", QString(300 * 1024, QLatin1Char('0'))}};
+        bool ready = true;
+        NautilusMcpTools nautilus(
+            McpProvider::instance(), [&ready]() { return ready; },
+            [&catalogue, &large_result](const QString& command, const python::PythonRunner::RunOptions& options,
+                                        python::PythonRunner::Callback done) {
+                QByteArray response = options.stdin_data;
+                if (command == QStringLiteral("describe"))
+                    response = to_json_bytes(catalogue);
+                else if (QJsonDocument::fromJson(options.stdin_data).object().value("large").toBool())
+                    response = to_json_bytes(large_result);
+                done({true, QString::fromUtf8(response), {}, 0});
+            });
+        nautilus.discover();
+
+        const RpcReply list = rpc(port, token, QJsonDocument(request(QStringLiteral("tools/list"), 80)));
+        QJsonObject advertised;
+        for (const auto& item : list.doc.object().value("result").toObject().value("tools").toArray()) {
+            const QJsonObject entry = item.toObject();
+            if (entry.value("name") == tool)
+                advertised = entry;
+        }
+        rep.check(advertised.value("inputSchema").toObject() == schema && advertised.value("description") == description,
+                  QStringLiteral("tools/list preserves the CLI's exact name, description and schema"));
+
+        const QJsonObject input{{"nested", QJsonArray{true, QJsonObject{{"value", 2}}}}};
+        RunTokenPolicy chat_policy;
+        chat_policy.harness_id = QStringLiteral("claude");
+        for (const auto& accepted : {token, server.begin_run(chat_policy, 60 * 1000)}) {
+            const auto returned = call_tool(port, accepted, tool, input, 81).value("result").toObject();
+            const auto data = QJsonDocument::fromJson(first_text(returned).toUtf8()).object();
+            rep.check(data == input && !returned.value("isError").toBool(),
+                      accepted == token ? QStringLiteral("Nautilus relay accepts the existing bearer and preserves JSON")
+                                        : QStringLiteral("Nautilus relay uses the same run token as Chat Mode"));
+            if (accepted != token)
+                server.end_run(accepted);
+        }
+        const QByteArray payload = to_json_bytes(
+            request(QStringLiteral("tools/call"), 82, QJsonObject{{"name", tool}, {"arguments", input}}));
+        const auto rejected = http_request(port, "POST", "/mcp", auth_headers(QStringLiteral("wrong-token")), payload);
+        rep.check(rejected.status == 401, QStringLiteral("Nautilus relay rejects an invalid bearer"));
+
+        const auto large = call_tool(port, token, tool, QJsonObject{{"large", true}}, 83).value("result").toObject();
+        rep.check(QJsonDocument::fromJson(first_text(large).toUtf8()).object() == large_result,
+                  QStringLiteral("Nautilus relay returns complete JSON above the usual preview budget"));
+
+        ready = false;
+        nautilus.discover(true);
     }
 
     server.stop();

@@ -662,6 +662,13 @@ fincept_add_test(tst_mcp_server_engine
 find_package(Qt6 ${_FINCEPT_QT_VER_ARGS} QUIET COMPONENTS Network)
 target_link_libraries(tst_mcp_server_engine PRIVATE Qt6::Network)
 target_compile_definitions(tst_mcp_server_engine PRIVATE FINCEPT_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+fincept_add_test(tst_nautilus_mcp
+    tst_nautilus_mcp.cpp
+    "${PROJECT_SOURCE_DIR}/src/mcp/NautilusMcpTools.cpp"
+    "${PROJECT_SOURCE_DIR}/src/mcp/McpProvider.cpp"
+    "${PROJECT_SOURCE_DIR}/src/mcp/SchemaValidator.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/config/AppConfig.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
 fincept_add_test(tst_harness_arena_client
     tst_harness_arena_client.cpp
     "${PROJECT_SOURCE_DIR}/src/services/alpha_arena/ArenaDecisionParser.cpp")

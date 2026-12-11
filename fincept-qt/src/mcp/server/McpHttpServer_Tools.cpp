@@ -105,10 +105,12 @@ struct ToolPolicyFacts {
     bool destructive = false;
     AuthLevel auth = AuthLevel::None;
     QString description;
+    bool preserve_result = false;
 };
 
-QJsonObject tool_entry(const McpProvider::ToolAuditInfo& info, const QString& advertised) {
-    QString description = info.description.trimmed();
+QJsonObject tool_entry(const McpProvider::ToolAuditInfo& info, const QString& advertised,
+                       const QJsonObject& input_schema) {
+    QString description = info.delegated_schema ? info.description : info.description.trimmed();
     if (needs_approval(info.auth_required))
         description += QStringLiteral(" [Every call needs the user's approval in Fincept Terminal.]");
     const bool read_only = info.category == QLatin1String(core::kCategoryUiRead);
@@ -129,7 +131,7 @@ QJsonObject tool_entry(const McpProvider::ToolAuditInfo& info, const QString& ad
         {QStringLiteral("name"), advertised},
         {QStringLiteral("title"), make_title(info.name)},
         {QStringLiteral("description"), description},
-        {QStringLiteral("inputSchema"), normalized_schema(info.input_schema)},
+        {QStringLiteral("inputSchema"), input_schema},
         {QStringLiteral("annotations"), annotations},
     };
 }
@@ -177,11 +179,12 @@ std::shared_ptr<const TerminalCatalogue> build_catalogue() {
         meta.advertised = advertised;
         meta.category = info.category;
         meta.timeout_ms = info.default_timeout_ms;
-        meta.input_schema = normalized_schema(info.input_schema);
+        meta.input_schema = info.delegated_schema ? info.input_schema : normalized_schema(info.input_schema);
         cat->tools.insert(advertised, meta);
         cat->internal_to_advertised.insert(info.name, advertised);
-        cat->policy.insert(info.name, ToolPolicyFacts{info.is_destructive, info.auth_required, info.description});
-        cat->entries.append(tool_entry(info, advertised));
+        cat->policy.insert(info.name,
+                           ToolPolicyFacts{info.is_destructive, info.auth_required, info.description, info.delegated_schema});
+        cat->entries.append(tool_entry(info, advertised, meta.input_schema));
     }
     return cat;
 }
@@ -450,9 +453,12 @@ class TerminalBackend final : public server::McpServerBackend {
             future = McpProvider::instance().call_tool_async(internal, req.args, ctx);
         }
 
-        // A stored result is read back page by page; re-parking its page would loop.
-        const bool allow_park = !(internal == QLatin1String("ui_read") &&
-                                  req.args.value(QStringLiteral("ref")).toString().startsWith(QLatin1String("res_")));
+        // CLI relays forward their complete bounded JSON. Pages of a stored
+        // result also bypass this preview step, since re-parking them would loop.
+        const bool is_stored_result_page =
+            internal == QLatin1String("ui_read") &&
+            req.args.value(QStringLiteral("ref")).toString().startsWith(QLatin1String("res_"));
+        const bool allow_park = !facts.preserve_result && !is_stored_result_page;
         const int budget = req.result_budget_bytes > 0 ? req.result_budget_bytes : state->result_budget_bytes.load();
         const QString tool_name = internal;
         future

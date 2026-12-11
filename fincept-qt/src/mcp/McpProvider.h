@@ -23,6 +23,8 @@ class McpProvider {
 
     void register_tool(ToolDef tool);
     void register_tools(std::vector<ToolDef> tools);
+    /// Register a discovered catalogue as a batch, refusing to replace existing names.
+    bool register_tools_if_new(std::vector<ToolDef> tools);
     void unregister_tool(const QString& name);
 
     // ── Tool Enable/Disable ────────────────────────────────────────────────
@@ -61,6 +63,7 @@ class McpProvider {
         bool is_destructive = false;
         AuthLevel auth_required = AuthLevel::None;
         QJsonObject input_schema; // serialised JSON Schema
+        bool delegated_schema = false;
     };
 
     /// One ToolAuditInfo per registered tool (enabled and disabled). Used by
@@ -73,8 +76,8 @@ class McpProvider {
     /// Synchronous execution. For tools registered with `handler` (legacy),
     /// invokes directly and returns. For tools registered with `async_handler`,
     /// dispatches asynchronously and waits for the future to complete (with
-    /// the tool's default_timeout_ms applied). Validation runs first via
-    /// mcp::validate_args; failures short-circuit before the handler.
+    /// the tool's default_timeout_ms applied). Native schemas are validated
+    /// before dispatch; delegated schemas are validated by the handler.
     ToolResult call_tool(const QString& name, const QJsonObject& args);
 
     /// Phase 4: asynchronous execution. Returns a QFuture that resolves with
@@ -211,6 +214,7 @@ class McpProvider {
 
   private:
     McpProvider() = default;
+    void add_tools(std::vector<ToolDef> tools); // requires mutex_
 
     mutable QMutex mutex_;
     QHash<QString, ToolDef> tools_;

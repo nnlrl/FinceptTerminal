@@ -200,6 +200,8 @@ class McpHttpServer : public QObject {
     /// (≤ 50 chars, ^[a-zA-Z0-9_-]+$; stable across restarts).
     static QString advertised_name(const QString& internal_name);
 
+    void discover_nautilus_tools();
+
     struct Impl;
     Impl* d_ = nullptr; // owned; implementation details live in McpHttpServer.cpp
 };

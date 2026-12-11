@@ -8,6 +8,8 @@
 #include "core/config/AppConfig.h"
 #include "core/logging/Logger.h"
 #include "core/process/HostExec.h"
+#include "mcp/McpProvider.h"
+#include "mcp/NautilusMcpTools.h"
 #include "mcp/server/McpHttpServer_p.h"
 #include "mcp/server/McpServerSelfCheck.h"
 #include "mcp/server/McpTokenPolicy.h"
@@ -419,6 +421,7 @@ bool McpHttpServer::start() {
     std::shared_ptr<BackendShared> state = d_->shared;
     state->ensure_pool()->start([state]() { (void)current_catalogue(*state); });
 
+    discover_nautilus_tools();
     LOG_INFO(kTag, logf("MCP server listening",
                         {{"port", d_->bound_port},
                          {"ui_control", allow_ui_control() ? "on" : "look-only"},
@@ -455,7 +458,30 @@ void McpHttpServer::stop() {
     emit status_changed();
 }
 
+void McpHttpServer::discover_nautilus_tools() {
+    if (d_->test_mode)
+        return;
+    // Start at app initialization so the first Chat Mode turn can use the tools
+    // even when the listener was not configured to start with the terminal.
+    auto* tools = findChild<NautilusMcpTools*>(QString(), Qt::FindDirectChildrenOnly);
+    if (!tools) {
+        auto& setup = python::PythonSetupManager::instance();
+        tools = new NautilusMcpTools(
+            McpProvider::instance(), [&setup]() { return setup.nautilus_ready(); },
+            [](const QString& command, const python::PythonRunner::RunOptions& options,
+               python::PythonRunner::Callback done) {
+                python::PythonRunner::instance().run_with_options(
+                    QStringLiteral("nautilus_backtest/cli.py"), {QStringLiteral("--mcp"), command}, options,
+                    std::move(done));
+            },
+            this);
+        connect(&setup, &python::PythonSetupManager::nautilus_ready_changed, tools, [tools]() { tools->discover(true); });
+    }
+    tools->discover();
+}
+
 void McpHttpServer::start_if_enabled() {
+    discover_nautilus_tools();
     if (!enabled_at_startup())
         return;
     if (!start())

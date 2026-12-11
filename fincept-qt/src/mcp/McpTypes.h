@@ -225,7 +225,13 @@ struct ToolSchema {
     QStringList required; // legacy callers may set this directly; migrated callers
                           // get it derived from params marked required=true.
 
+    // A validated schema whose owner validates the request and applies its defaults.
+    // Kept verbatim, including root-level and nested JSON Schema keywords.
+    std::optional<QJsonObject> delegated_json;
+
     QJsonObject to_json() const {
+        if (delegated_json)
+            return *delegated_json;
         QJsonObject j;
         j["type"] = type;
 
