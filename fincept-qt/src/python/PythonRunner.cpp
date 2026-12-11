@@ -757,6 +757,10 @@ QProcessEnvironment PythonRunner::build_python_env() const {
 // ── Venv routing ─────────────────────────────────────────────────────────────
 // Routes scripts to the correct venv based on their name.
 
+static bool is_nautilus_script(const QString& script) {
+    return QDir::cleanPath(QDir::fromNativeSeparators(script)).startsWith(QLatin1String("nautilus_backtest/"));
+}
+
 static QString select_venv_for_script(const QString& script) {
     QString lower = script.toLower();
     for (const auto& keyword : kNumpy1Scripts) {
@@ -932,7 +936,7 @@ void PythonRunner::run_with_options(const QString& script, const QStringList& ar
         return;
     }
 
-    if (python_init_done_ && python_path_.isEmpty()) {
+    if (!is_nautilus_script(script) && python_init_done_ && python_path_.isEmpty()) {
         cb({false,
             {},
             PythonSetupManager::instance().is_running() ? pyrunner_setup_pending_message()
@@ -1035,8 +1039,9 @@ void PythonRunner::start_next() {
 
     while (active_count_ < max_concurrent_ && !queue_.isEmpty()) {
         auto req = queue_.dequeue();
+        const bool nautilus = is_nautilus_script(req.script);
 
-        if (python_path_.isEmpty()) {
+        if (!nautilus && python_path_.isEmpty()) {
             // Python became unavailable — fail the request
             req.cb({false,
                     {},
@@ -1049,6 +1054,11 @@ void PythonRunner::start_next() {
         // Cancelled while it waited in the queue: never spawn it, never take a slot.
         if (req.cancel_token && req.cancel_token->load()) {
             req.cb({false, {}, QStringLiteral("Cancelled"), -1});
+            continue;
+        }
+
+        if (nautilus && !PythonSetupManager::instance().nautilus_ready()) {
+            req.cb({false, {}, QStringLiteral("The Nautilus Python environment is not ready."), -1});
             continue;
         }
 
@@ -1071,9 +1081,9 @@ void PythonRunner::start_next() {
         } else {
             script_path = scripts_dir_ + "/" + req.script;
             // Route to correct venv based on script name
-            QString venv_name = select_venv_for_script(req.script);
+            QString venv_name = nautilus ? QStringLiteral("venv-nautilus") : select_venv_for_script(req.script);
             QString venv_py = PythonSetupManager::instance().python_path(venv_name);
-            if (QFileInfo::exists(venv_py))
+            if (nautilus || QFileInfo::exists(venv_py))
                 python_exe = venv_py;
         }
 
@@ -1207,7 +1217,11 @@ void PythonRunner::start_next() {
         // PYTHONPATH, a top-level `scripts/mcp/` hid the `mcp` SDK from every
         // script (agno's MCP tools, rdagents' FastMCP server).
 
-        if (req.credential_allowlist.has_value()) {
+        if (nautilus) {
+            env.insert(QStringLiteral("PYTHONPATH"), scripts_dir_);
+            env.insert(QStringLiteral("PYTHONNOUSERSITE"), QStringLiteral("1"));
+        }
+        if (nautilus || req.credential_allowlist.has_value()) {
             // Agent-started run: only the credentials this script reads.
             const QStringList allowed = req.credential_allowlist.value_or(QStringList{});
             int withheld = 0;

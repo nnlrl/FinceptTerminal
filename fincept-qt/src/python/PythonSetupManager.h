@@ -23,6 +23,9 @@
 //               the lock) → core_ready()  ← the terminal can launch here
 //             → install the rest of the lock in the background
 //
+// NAUTILUS (both scopes, off the launch-critical path): uv-managed Python 3.13
+//   → venv-nautilus → sync from the shipped lock. Readiness is independent.
+//
 // A lane failure never discards the other lane; markers are written per lane,
 // only after an install from exactly that requirements content succeeded.
 #pragma once
@@ -57,6 +60,7 @@ struct SetupStatus {
     bool venv_numpy2_created = false;
     bool venv_numpy1_ready = false; // created AND marker matches requirements + python + uv
     bool venv_numpy2_ready = false;
+    bool venv_nautilus_ready = false; // separately managed Nautilus runtime
     bool core_ready = false;         // venv-numpy2 can serve the first-run experience
     bool core_current = false;       // ... and holds THIS build's core requirements (or the full set)
     bool full_requested = false;     // the full library set was opted into (or an older full install exists)
@@ -189,6 +193,8 @@ class PythonSetupManager : public QObject {
     QString uv_path() const;
     /// Python executable inside a venv (may not exist yet)
     QString python_path(const QString& venv_name = "venv-numpy2") const;
+    /// The dedicated venv holds this build's pinned Nautilus dependencies.
+    bool nautilus_ready() const;
     /// Managed CPython executable (filesystem scan, never spawns a process). Empty if absent.
     QString base_python_path() const;
 
@@ -216,6 +222,7 @@ class PythonSetupManager : public QObject {
     /// venv-numpy2 now holds the core packages — the terminal can launch.
     void core_ready();
     void running_changed(bool running);
+    void nautilus_ready_changed();
     /// A feature needs a library from the full set, which is not installed (see note_missing_module()).
     void libraries_missing(const QString& module, const QString& script);
 
@@ -260,6 +267,12 @@ class PythonSetupManager : public QObject {
     void maybe_finish_run();
     void finish_run(bool success, const QString& error);
 
+    // ── Nautilus lane ──────────────────────────────────────────────────────
+    void nautilus_prepare();
+    void nautilus_create_venv();
+    void nautilus_sync();
+    void nautilus_finish(const QString& error);
+
     // ── Child processes ──────────────────────────────────────────────────────
     QProcess* start_step(const QString& program, const QStringList& args, const StepOptions& opts, LineFn on_line,
                          DoneFn on_done);
@@ -279,11 +292,11 @@ class PythonSetupManager : public QObject {
 
     // ── Status helpers ───────────────────────────────────────────────────────
     QString requirements_hash(const QString& filename) const;
-    QString expected_marker(const QString& requirements_filename) const;
+    QString expected_marker(const QString& requirements_filename, const char* python_version = kPythonVersion) const;
     QString lock_path(const QString& venv_name) const;
     QString site_packages_path(const QString& venv_name) const;
-    bool venv_valid(const QString& venv_name) const;
-    QString python_request() const;
+    bool venv_valid(const QString& venv_name, const char* python_version = kPythonVersion) const;
+    QString python_request(const char* python_version = kPythonVersion) const;
 
     // Pinned to an exact patch so `uv python install <ver>` resolves to the
     // same build on every machine. Bumping either one invalidates every venv

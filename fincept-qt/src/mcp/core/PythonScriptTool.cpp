@@ -97,6 +97,7 @@ const QSet<QString>& excluded_dir_names() {
         QStringLiteral(".git"),        QStringLiteral("node_modules"), QStringLiteral("site-packages"),
         QStringLiteral(".firecrawl"),  QStringLiteral("tests"),        QStringLiteral("test"),
         QStringLiteral("_tools"),      QStringLiteral("i18n"),
+        QStringLiteral("nautilus_backtest"), // only the dedicated command relay controls exposure
     };
     return k;
 }

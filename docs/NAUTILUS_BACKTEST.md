@@ -1,0 +1,104 @@
+# Nautilus backtests from the shell
+
+Fincept provisions a dedicated `venv-nautilus` during Python setup and updates it
+when the requirements lock changes. The local command runs once per process on
+CPython 3.13.4 with NautilusTrader 2.0.0rc10. The pinned wheel is published for
+macOS ARM64, Linux x86-64 and ARM64 with glibc 2.34 or later, and Windows x64.
+Windows ARM64 uses the x64 interpreter under emulation.
+
+On macOS, set `PYTHON` to the installed environment's interpreter. Set
+`SCRIPTS` and `FIXTURES` using a checkout of this repository.
+
+```sh
+PYTHON="$HOME/Library/Application Support/com.fincept.terminal.community/venv-nautilus/bin/python3"
+SCRIPTS="$(pwd)/fincept-qt/scripts"
+FIXTURES="$(pwd)/fincept-qt/tests/python/nautilus_backtest"
+CLI="$SCRIPTS/nautilus_backtest/cli.py"
+printf '{}\n' | "$PYTHON" -B "$CLI" describe
+```
+
+A packaged macOS terminal bundles the CLI under
+`FinceptTerminal.app/Contents/Resources/scripts`. The default Linux data root
+is `~/.local/share/com.fincept.terminal.community`. On Windows, the interpreter
+is under `%LOCALAPPDATA%\com.fincept.terminal.community\venv-nautilus\Scripts\python.exe`.
+
+For development, a separate uv environment also works.
+
+```sh
+uv python install 3.13.4
+uv venv --managed-python --python 3.13.4 /tmp/fincept-nautilus-dev
+PYTHON=/tmp/fincept-nautilus-dev/bin/python3
+uv pip sync --only-binary :all: --python "$PYTHON" fincept-qt/resources/requirements-nautilus.txt
+```
+
+## Run and read a synthetic backtest
+
+Use a temporary data root for the example. The included schedule strategy buys
+10 shares on the first bar and exits on the second. Each order incurs a
+$1.25 fee, yielding $47.50 of net PnL.
+
+```sh
+export FINCEPT_DATA_DIR="$(mktemp -d)"
+cat > "$FINCEPT_DATA_DIR/bars.csv" <<'CSV'
+ts_event,open,high,low,close,volume
+1700000000000000000,100,100,100,100,1000
+1700000060000000000,105,105,105,105,1000
+CSV
+"$PYTHON" -B "$CLI" run_backtest > "$FINCEPT_DATA_DIR/summary.json" <<JSON
+{
+  "data": {"source": "local_file", "path": "$FINCEPT_DATA_DIR/bars.csv", "symbol": "SPY", "granularity": "1m"},
+  "strategy": {"path": "$FIXTURES/schedule_strategy.py", "parameters": {"orders": {"1": 10, "2": -10}}},
+  "config": {"starting_cash": "10000.00", "fixed_fee": "1.25"}
+}
+JSON
+"$PYTHON" -c 'import json,sys; print(json.dumps({"run_id": json.load(sys.stdin)["run_id"]}))' \
+  < "$FINCEPT_DATA_DIR/summary.json" | "$PYTHON" -B "$CLI" get_run_report
+```
+
+The CSV uses strictly increasing UTC Unix nanoseconds for bar-close
+timestamps, USD prices to cents and whole-share volume. `granularity`
+defaults to `1m` and also accepts `1d`. Optional `start_ns` and `end_ns` bound
+the input to an inclusive start and an exclusive end.
+
+A strategy file exports `make_strategy(context, parameters)` and returns a
+native `nautilus_trader.trading.Strategy` instance. The context exposes
+`instrument`, `instrument_id` and `bar_type`. Use the example strategy as a
+template. The initial version executes local Python with the invoking user's
+permissions. Use files you trust. The local-only exposure in `describe`
+keeps this command off the agent MCP surface until strategy isolation is
+available.
+
+The engine simulates one USD cash equity. The equity curve marks the position
+at each bar close after processing fills at that timestamp. An open position
+contributes to final equity and net PnL. Fills and money values use decimal
+strings. Each completed backtest publishes four JSON files under
+`script-data/nautilus_backtest/runs/<run_id>/` in the active data root.
+
+## Command contract
+
+Pass the command as the only argument and one JSON object on stdin. The CLI
+writes one JSON value to stdout. Exit `0` returns the result, exit `2` returns
+a user error and exit `1` returns an internal error. Error objects carry a
+human-readable `error` message and a stable `code`. Diagnostic output goes to
+stderr.
+
+`describe` accepts `{}` and provides names, descriptions, input schemas and
+exposure. A bundled command module under `nautilus_backtest/commands` exports
+`COMMAND = Command(description, schema, run, exposure=...)`, with the
+module's name becoming the CLI name. Use the `local` exposure for commands
+requiring a trusted operator. Keep module imports cheap and defer engine or
+network setup until command execution.
+
+Each module under `nautilus_backtest/sources` exposes a `SOURCE` implementing
+`describe()` and `load(request)`. The latter returns the instrument, available
+market events ordered by availability time, actual granularity and a bar type
+for bar datasets. Module names serve as source identifiers.
+
+Run the offline acceptance tests in the development venv after installing
+pytest. The fixtures include buy-and-hold, a round trip and two round trips with
+a fixed fee.
+
+```sh
+uv pip install --python "$PYTHON" pytest
+"$PYTHON" -B -m pytest -q fincept-qt/tests/python/nautilus_backtest
+```
