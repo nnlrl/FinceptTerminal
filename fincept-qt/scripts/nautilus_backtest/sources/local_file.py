@@ -41,10 +41,17 @@ class LocalFile:
         instrument_id = InstrumentId(ticker, Venue("SIM"))
         bar_type = BarType.from_str(f"{instrument_id}-{GRANULARITIES[granularity]}-LAST-EXTERNAL")
         instrument = Equity(instrument_id, ticker, Currency.from_str("USD"), 2, Price.from_str("0.01"), 0, 0)
-        bars = read_bars(Path(path).expanduser(), bar_type, start, end)
+        path = Path(path).expanduser().absolute()
+        bars = read_bars(path, bar_type, start, end)
         if not bars:
             raise UserError("no_data", "The local CSV contains no bars in the requested time range.")
-        return MarketData(instrument, bars, granularity, bar_type)
+        if "end_ns" not in request:
+            end = bars[-1].ts_init + 1
+        replay_spec = {
+            "source": "local_file", "path": str(path), "symbol": symbol,
+            "granularity": granularity, "start_ns": start, "end_ns": end,
+        }
+        return MarketData(instrument, bars, granularity, bar_type, replay_spec=replay_spec)
 
 
 def read_bars(path: Path, bar_type: BarType, start: int, end: int) -> list[Bar]:

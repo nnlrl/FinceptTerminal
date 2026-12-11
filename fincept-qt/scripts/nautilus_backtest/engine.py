@@ -3,14 +3,16 @@
 from decimal import Decimal
 
 from nautilus_trader.backtest import BacktestEngine, BacktestEngineConfig
-from nautilus_trader.execution import FixedFeeModel
+from nautilus_trader.execution import FillModel, FixedFeeModel
 from nautilus_trader.model import AccountType, Bar, Money, OmsType, OrderFilled
 from nautilus_trader.trading import Strategy
 
 from .market_data import MarketData
 
 
-def run_engine(data: MarketData, strategy: Strategy, starting_cash: Decimal, fixed_fee: Decimal) -> dict:
+def run_engine(
+    data: MarketData, strategy: Strategy, starting_cash: Decimal, fixed_fee: Decimal, seed: int = 0
+) -> dict:
     currency = data.instrument.quote_currency
     engine = BacktestEngine(BacktestEngineConfig(bypass_logging=True, run_analysis=False))
     try:
@@ -18,6 +20,7 @@ def run_engine(data: MarketData, strategy: Strategy, starting_cash: Decimal, fix
             data.instrument.id.venue, OmsType.NETTING, AccountType.CASH,
             [Money.from_decimal(starting_cash, currency)],
             base_currency=currency,
+            fill_model=FillModel(random_seed=seed),
             fee_model=FixedFeeModel(Money.from_decimal(fixed_fee, currency)),
         )
         engine.add_instrument(data.instrument)

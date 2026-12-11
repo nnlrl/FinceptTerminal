@@ -15,6 +15,10 @@ class MarketData:
     events: list[Bar] | list[TradeTick]
     granularity: str
     bar_type: BarType | None = None
+    # Optional adapter-normalized selector for replay, and stable provenance
+    # that distinguishes e.g. provider feed, session and adjustment mode.
+    replay_spec: dict | None = None
+    source_variant: dict | None = None
 
 
 class DataSource(Protocol):
