@@ -16,11 +16,10 @@ reach backtests by driving the UI or the `python` tool.
 ## Decision
 
 - **A new, standalone Python package runs backtests on NautilusTrader 2.x**
-  in its own uv venv (`venv-nautilus`, Python 3.13), because Nautilus 2.x
-  needs Python 3.13–3.14 and the existing venvs are 3.11. The version is the
-  latest 2.x pre-release on PyPI at implementation time, pinned exactly in
-  the lock file and written into every backtest record. Not a sixth
-  Backtesting provider: the provider interface is shaped for the GUI.
+  in its own uv venv (`venv-nautilus`, Python 3.13). The selected release
+  requires Python `>=3.13,<3.16`, while the existing venvs use 3.11. Pin
+  `2.0.0rc10` in the lock file and write it into every backtest record. The
+  existing Backtesting provider interface is designed for the GUI.
 - **One agent interface for everyone.** The package exposes a JSON-in /
   JSON-out CLI; the terminal's existing MCP server registers it as tools
   (list datasets, ingest data, validate strategy, run backtest, get record)
@@ -72,6 +71,113 @@ reach backtests by driving the UI or the `python` tool.
   tick data Alpaca and Binance give for free, and fill realism was a stated
   complaint.
 
+## NNL-181 experiment (2026-12-11)
+
+### Python environment and upstream tests
+
+The [PyPI release history](https://pypi.org/project/nautilus-trader/#history)
+listed `2.0.0rc10` (2026-11-30) as the latest 2.x pre-release on the experiment
+date. Pin `nautilus_trader==2.0.0rc10` in the dedicated environment and its
+lockfile. The [release's CPython 3.13 ARM64 macOS wheel](https://pypi.org/project/nautilus-trader/2.0.0rc10/#files)
+was installed from PyPI with uv 0.10.0 on an Apple M4, macOS 27.2.1
+(build 26B131), with uv-managed CPython 3.13.12. The imported package reported
+`2.0.0rc10` and resolved inside the dedicated venv.
+
+```sh
+uv venv --managed-python --python 3.13 .venv
+uv pip install --python .venv/bin/python 'nautilus_trader==2.0.0rc10'
+.venv/bin/python -c 'import nautilus_trader; print(nautilus_trader.__version__)'
+```
+
+The wheel was `nautilus_trader-2.0.0rc10-cp313-cp313-macosx_11_0_arm64.whl`.
+Its PyPI SHA-256 is
+`c7733121ea820f75a59a2931ddc955e5fe62f6c11223888df322c19ab93d3c05`.
+
+Ran the unmodified [v2.0.0rc10 upstream Python tests](https://github.com/nautechsystems/nautilus_trader/tree/09d9233f940a52eeba235063367dc3338cd15313/python/tests)
+against the installed release wheel. The test command followed the
+[upstream wheel isolation check](https://github.com/nautechsystems/nautilus_trader/blob/09d9233f940a52eeba235063367dc3338cd15313/scripts/ci/check-python-isolation.bash)
+with `--import-mode=importlib`, the upstream Python root and
+`TEST_DATA_ROOT_PATH` set to the upstream checkout. Regular tests ran with four
+xdist workers. The live-node module ran separately, following the upstream
+Makefile's isolation. Results were **7,619 passed, 11 skipped, 2 xfailed** in the
+regular suite and **41 passed** in the live-node module. The upstream default
+collection excludes the allocation-tracking suite under `tests/memleak`.
+Rust source tests, doctests and example type checking were outside this
+wheel-based pytest run.
+
+### Process model and crash check
+
+Both prototypes implemented the same stdin/stdout request-response protocol
+with a fresh `BacktestEngine` per request. A fixed-fee strategy bought 10 shares
+of synthetic US equity ACME at $100 and sold at $101. It paid $1 per fill and
+finished with $10,008 cash on both 20 bars and 10,000 bars, starting from
+$10,000. The fixture consisted of 1-minute flat OHLC bars with prices
+increasing by $1 every 10 bars. Every timed request checked both fills,
+ending cash and iteration count. The probe used the [public backtest API](https://nautilustrader.io/docs/latest/concepts/backtesting/apis-and-runs/)
+described by Context7 and checked the actual calls against the pinned wheel.
+
+Measured wall-clock milliseconds on the same machine, shown as median / p95.
+For each workload, ran 20 fresh subprocesses, 20 resident-service launches and
+five warm requests per service launch. Readiness ends after imports when the
+worker emits a ready line. A first or warm response includes data and engine
+setup, replay, disposal and JSON serialization. Each one-shot timing includes
+launch, first response and process exit.
+
+| Timing (ms) | 20 bars | 10,000 bars |
+| --- | ---: | ---: |
+| One-shot ready | 42.66 / 49.39 | 42.75 / 52.57 |
+| One-shot first request after readiness | 184.72 / 238.74 | 195.00 / 213.00 |
+| One-shot launch through exit | 263.29 / 356.09 | 276.52 / 329.83 |
+| Resident ready | 42.32 / 45.94 | 42.89 / 46.99 |
+| Resident first request after readiness | 181.50 / 196.26 | 193.94 / 210.86 |
+| Resident launch through first response | 224.22 / 242.26 | 236.39 / 254.96 |
+| Resident warm request | 0.41 / 0.75 | 11.47 / 13.16 |
+
+A deliberate `SIGABRT` killed the one-shot worker. The parent received the
+signal exit and completed the next request in a fresh worker. The equivalent
+abort killed the in-process resident service and a new service instance was
+required for the next request. Process-per-run lets the parent enforce
+limits and contain engine or strategy crashes. The subprocess still needs an
+OS isolation mechanism for network and filesystem restrictions and proper
+cleanup of any descendants. This benchmark exercised neither that isolation
+nor catalog I/O, disk-cold startup, concurrent workloads, or live data.
+**Recommendation:** start one worker per backtest and revisit process reuse if
+measured throughput warrants it.
+
+### License
+
+The pinned wheel's metadata and [corresponding source license](https://github.com/nautechsystems/nautilus_trader/blob/09d9233f940a52eeba235063367dc3338cd15313/LICENSE)
+identify NautilusTrader as LGPL-3.0-only. FinceptTerminal uses
+[AGPL-3.0](../../LICENSE). These terms permit the planned use of NautilusTrader
+as a separately installed, replaceable library via its Python interface.
+[LGPL-3.0 sections 0 and 4](https://ftp.gnu.org/gnu/Licenses/lgpl-3.0.txt)
+cover the use of library interfaces, including subclassing, and permit
+conveying a combined work under the application's terms when the LGPL
+conditions are met. In particular, §4 requires appropriate notices, GPL
+and LGPL license copies and a way to use a compatible modified library or
+recombine it with the application. When conveying the library binary, also
+satisfy the corresponding source requirements under the GPL terms incorporated
+by LGPL-3.0. AGPL §13 applies to remote users of the modified terminal.
+The process boundary is a reliability choice. Verify these obligations
+against the actual release packaging before distribution.
+
+### Account-dependent results
+
+- **Alpaca paper account and SIP access — pending.** Alpaca describes global
+  paper-only signup and historical SIP queries with an end time at least
+  15 minutes in the past. Taiwan signup, key issuance and an authenticated
+  historical `feed=sip` trades response still require account-level evidence.
+  If Taiwan registration or historical SIP access proves unavailable, use
+  Databento and record the result here. [Account plans](https://docs.alpaca.markets/us/docs/trading-api)
+  [Market data FAQ](https://docs.alpaca.markets/us/docs/market-data-faq)
+- **Schwab Trader API — pending.** Authenticated access for the owner's
+  account is deferred. Community client documentation reports a roughly
+  30-minute access token, roughly 7-day refresh lifetime, and around 48 days
+  of 1-minute history. Test token behavior and record the earliest returned
+  daily and 1-minute bars after authorization. [Schwab Trader API](https://developer.schwab.com/products/trader-api--individual)
+  [schwab-py authentication](https://schwab-py.readthedocs.io/en/stable/auth.html)
+  [schwab-py history](https://schwab-py.readthedocs.io/en/stable/client.html)
+
 ## Consequences
 
 Acceptance needs evidence outside the implementation: hand-computed PnL for
@@ -79,6 +185,5 @@ trivial strategies, a diff against the C++ engine on the same data with every
 gap explained, a truncation test for look-ahead, byte-identical replay, the
 bar-versus-tick fill gap on the same Alpaca data, and the one-shot success
 rate of fresh subagents writing strategies from the interface docs alone.
-NautilusTrader's licence must be checked for compatibility with AGPL-3.0
-before distribution. Schwab OAuth needs periodic re-login (refresh token
-lifetime to be confirmed in the prototype).
+Release packaging must satisfy the license terms recorded above. Alpaca SIP
+access and Schwab OAuth and history acceptance depend on authenticated checks.
