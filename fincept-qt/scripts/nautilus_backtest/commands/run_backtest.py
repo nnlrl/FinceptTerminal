@@ -1,12 +1,16 @@
-"""Run a backtest using a trusted local native strategy file."""
+"""Prepare reproducible inputs and run a native strategy in isolation."""
 
 from decimal import Decimal
+from functools import partial
 from hashlib import sha256
 from importlib.metadata import version
 import json
 
 from ..protocol import Command, UserError, object_schema
 from ..report import canonical_json
+from ..strategy_validation import (
+    INLINE_STRATEGY, LOCAL_DATA, LOCAL_STRATEGY, SYNTHETIC_DATA, enforce_mcp_inputs, prepare_strategy,
+)
 
 MANIFEST_VERSION = 2
 MAX_SEED = 2**32 - 1
@@ -37,7 +41,6 @@ def run_backtest(
     from ..report import write_report
     from ..sandbox import run_isolated
     from ..snapshot import SNAPSHOT_VERSION, snapshot_hash
-    from ..strategy_validation import prepare_strategy
 
     if request.keys() - {"data", "strategy", "config"}:
         raise UserError("invalid_request", "Unknown backtest field.")
@@ -96,30 +99,17 @@ def run_backtest(
     return {"run_id": write_report(record, replay_of=replay_of), "metrics": record["metrics"]}
 
 
+CONFIG = object_schema({
+    "starting_cash": {"type": "string"},
+    "fixed_fee": {"type": "string"},
+    "seed": {"type": "integer", "minimum": 0, "maximum": MAX_SEED},
+})
+
+
 COMMAND = Command(
-    "Run a trusted local Nautilus strategy on historical data and save the backtest record.",
-    object_schema({
-        "data": {
-            **object_schema({
-                "source": {"type": "string"},
-                "path": {"type": "string"},
-                "symbol": {"type": "string"},
-                "granularity": {"type": "string"},
-                "start_ns": {"type": "integer"},
-                "end_ns": {"type": "integer"},
-            }, ("symbol",)),
-            "additionalProperties": True,
-        },
-        "strategy": object_schema({
-            "path": {"type": "string"},
-            "parameters": {"type": "object"},
-        }, ("path",)),
-        "config": object_schema({
-            "starting_cash": {"type": "string"},
-            "fixed_fee": {"type": "string"},
-            "seed": {"type": "integer", "minimum": 0, "maximum": MAX_SEED},
-        }),
-    }, ("data", "strategy")),
+    "Run a Nautilus strategy in isolation on historical data and save the backtest record.",
+    object_schema({"data": LOCAL_DATA, "strategy": LOCAL_STRATEGY, "config": CONFIG}, ("data", "strategy")),
     run,
-    exposure="local",
+    mcp_validate=partial(enforce_mcp_inputs, required_data=True),
+    mcp_schema=object_schema({"data": SYNTHETIC_DATA, "strategy": INLINE_STRATEGY, "config": CONFIG}, ("data", "strategy")),
 )

@@ -7,9 +7,10 @@ from typing import Callable
 
 
 class UserError(Exception):
-    def __init__(self, code: str, message: str):
+    def __init__(self, code: str, message: str, *, details: dict | None = None):
         super().__init__(message)
         self.code = code
+        self.details = details
 
 
 @dataclass(frozen=True)
@@ -18,6 +19,8 @@ class Command:
     schema: dict
     run: Callable[[dict], dict]
     exposure: str = "mcp"
+    mcp_schema: dict | None = None
+    mcp_validate: Callable[[dict], None] | None = None
 
 
 def modules(package):

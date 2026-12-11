@@ -1,0 +1,4 @@
+# Linux CPython 3.13 wheels for the pin in requirements-nautilus.txt.
+nautilus-trader==2.0.0rc10 \
+    --hash=sha256:9235e1ca7eda6a5c53222da6aec9944aaff3d9f66db517064ac124e8bb461461 \
+    --hash=sha256:95a69f10da998add261980d0d9e4555c1c2529561f8b06b9a97eab4ad4273df6

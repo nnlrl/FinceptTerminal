@@ -1,6 +1,7 @@
-"""Load a native Strategy supplied by the local operator."""
+"""Load a native Strategy inside the isolated worker."""
 
 from dataclasses import dataclass
+from pathlib import Path
 from types import ModuleType
 import sys
 
@@ -22,18 +23,12 @@ class StrategyContext:
         return self.instrument.id
 
 
-def load_strategy(source: bytes, spec: dict, data: MarketData, seed: int = 0) -> Strategy:
-    try:
-        filename = spec.get("path", "<nautilus-strategy>")
-        module = ModuleType("_fincept_local_strategy")
-        module.__file__ = filename
-        sys.modules[module.__name__] = module
-        exec(compile(source, filename, "exec"), module.__dict__)
-        strategy = module.make_strategy(
-            StrategyContext(data.instrument, data.bar_type, seed), spec["parameters"]
-        )
-        if not isinstance(strategy, Strategy):
-            raise TypeError("make_strategy must return a NautilusTrader Strategy")
-    except Exception as exc:
-        raise UserError("invalid_strategy", f"Could not load strategy: {exc}") from exc
+def load_strategy(path: Path, data: MarketData, parameters: dict, seed: int) -> Strategy:
+    module = ModuleType("_fincept_local_strategy")
+    module.__file__ = str(path)
+    sys.modules[module.__name__] = module
+    exec(compile(path.read_bytes(), str(path), "exec"), module.__dict__)
+    strategy = module.make_strategy(StrategyContext(data.instrument, data.bar_type, seed), parameters)
+    if not isinstance(strategy, Strategy):
+        raise UserError("invalid_strategy", "make_strategy must return a NautilusTrader Strategy.")
     return strategy

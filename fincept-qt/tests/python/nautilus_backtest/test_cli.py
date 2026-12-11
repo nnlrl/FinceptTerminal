@@ -13,13 +13,13 @@ SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
 CLI = SCRIPTS / "nautilus_backtest" / "cli.py"
 
 
-def invoke(home, command, request, *, cli=CLI, expected=0):
+def invoke(home, command, request, *, cli=CLI, expected=0, mcp=False):
     result = subprocess.run(
-        [sys.executable, "-B", str(cli), command],
+        [sys.executable, "-B", str(cli), *(["--mcp"] if mcp else []), command],
         input=json.dumps(request),
         capture_output=True,
         text=True,
-        timeout=20,
+        timeout=75,
         env={**os.environ, "FINCEPT_DATA_DIR": str(home)},
         check=False,
     )
@@ -117,7 +117,7 @@ def test_describe_discovers_a_new_command_module_and_its_schema(tmp_path):
         "exposure": "mcp",
     }
     assert set(by_name) >= {"describe", "run_backtest", "get_run_report"}
-    assert by_name["run_backtest"]["exposure"] == "local"
+    assert by_name["run_backtest"]["exposure"] == "mcp"
     assert invoke(tmp_path, "fixture_command", {"value": "ok"}, cli=cli) == {"value": "ok"}
 
 

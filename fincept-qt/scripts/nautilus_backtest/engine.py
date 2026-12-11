@@ -1,4 +1,4 @@
-"""Run one Nautilus cash-equity simulation in the CLI process."""
+"""Run one Nautilus cash-equity simulation in the isolated worker."""
 
 from decimal import Decimal
 

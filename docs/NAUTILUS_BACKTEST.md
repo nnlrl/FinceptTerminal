@@ -33,6 +33,8 @@ uv pip sync --only-binary :all: --python "$PYTHON" fincept-qt/resources/requirem
 
 ## Run and read a synthetic backtest
 
+[Provision the Nautilus sandbox](NAUTILUS_STRATEGIES.md) before executing a strategy.
+
 Use a temporary data root for the example. The included schedule strategy buys
 10 shares on the first bar and exits on the second. Each order incurs a
 $1.25 fee, yielding $47.50 of net PnL.
@@ -62,11 +64,9 @@ the input to an inclusive start and an exclusive end.
 
 A strategy file exports `make_strategy(context, parameters)` and returns a
 native `nautilus_trader.trading.Strategy` instance. The context exposes
-`instrument`, `instrument_id` and `bar_type`. Use the example strategy as a
-template. The initial version executes local Python with the invoking user's
-permissions. Use files you trust. The local-only exposure in `describe`
-keeps this command off the agent MCP surface until strategy isolation is
-available.
+`instrument`, `instrument_id`, `bar_type` and `seed`. The commands
+`run_backtest` and `validate_strategy` accept inline Python in MCP and also
+support local paths when invoked directly from the shell.
 
 The engine simulates one USD cash equity. The equity curve marks the position
 at each bar close after processing fills at that timestamp. An open position
@@ -109,8 +109,9 @@ strategy source available to replay it.
 Pass the command as the only argument and one JSON object on stdin. The CLI
 writes one JSON value to stdout. Exit `0` returns the result, exit `2` returns
 a user error and exit `1` returns an internal error. Error objects carry a
-human-readable `error` message and a stable `code`. Diagnostic output goes to
-stderr.
+human-readable `error` message and a stable `code`. Validation and isolation
+errors can also include structured `details`. General diagnostic output goes
+to stderr.
 
 `describe` accepts `{}` and provides names, descriptions, input schemas and
 exposure. A bundled command module under `nautilus_backtest/commands` exports
@@ -124,9 +125,8 @@ Each module under `nautilus_backtest/sources` exposes a `SOURCE` implementing
 market events ordered by availability time, actual granularity and a bar type
 for bar datasets. Module names serve as source identifiers.
 
-Run the offline acceptance tests in the development venv after installing
-pytest. The fixtures include buy-and-hold, a round trip and two round trips with
-a fixed fee.
+Run the offline acceptance tests in the development venv after provisioning
+the local sandbox image and installing pytest.
 
 ```sh
 uv pip install --python "$PYTHON" pytest

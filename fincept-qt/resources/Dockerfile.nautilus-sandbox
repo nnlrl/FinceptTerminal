@@ -1,0 +1,5 @@
+FROM python:3.13.11-slim-bookworm@sha256:20080e807bfc404f8450b185cf0fc95d553462673598549613735f70a5b4d5d0
+COPY requirements-nautilus-sandbox.txt /tmp/requirements-nautilus-sandbox.txt
+RUN python -m pip install --only-binary=:all: --no-cache-dir --no-deps --require-hashes -r /tmp/requirements-nautilus-sandbox.txt \
+    && rm /tmp/requirements-nautilus-sandbox.txt
+LABEL org.fincept.nautilus.sandbox="1"

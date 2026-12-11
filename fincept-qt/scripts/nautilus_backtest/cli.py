@@ -1,6 +1,7 @@
 """Run Fincept's Nautilus backtest commands over JSON stdin/stdout."""
 
 from contextlib import redirect_stdout
+from importlib import import_module
 import json
 import math
 from pathlib import Path
@@ -27,6 +28,9 @@ def parse_float(value: str) -> float:
 
 
 def execute(args: list[str], payload: str) -> dict:
+    mcp = args[:1] == ["--mcp"]
+    if mcp:
+        args = args[1:]
     if len(args) != 1:
         raise UserError("invalid_command", "Specify one command. Run describe to see the available commands.")
     command_name = args[0]
@@ -40,7 +44,21 @@ def execute(args: list[str], payload: str) -> dict:
     catalog = discover_commands(commands)
     if command_name not in catalog:
         raise UserError("invalid_command", f"Unknown command: {command_name}")
-    return catalog[command_name].run(request)
+    command = catalog[command_name]
+    if mcp:
+        if command_name == "describe":
+            from nautilus_backtest.commands.describe import run
+
+            try:
+                import_module("nautilus_backtest.engine")
+            except (ImportError, OSError) as exc:
+                raise UserError("sandbox_unavailable", "The host Nautilus runtime could not be imported.") from exc
+            return run(request, mcp=True)
+        if command.exposure != "mcp":
+            raise UserError("invalid_command", f"Command is not available through MCP: {command_name}")
+        if command.mcp_validate is not None:
+            command.mcp_validate(request)
+    return command.run(request)
 
 
 def main() -> int:
@@ -48,7 +66,10 @@ def main() -> int:
         with redirect_stdout(sys.stderr):
             output = json.dumps(execute(sys.argv[1:], sys.stdin.read()), allow_nan=False)
     except UserError as exc:
-        print(json.dumps({"error": str(exc), "code": exc.code}))
+        error = {"error": str(exc), "code": exc.code}
+        if exc.details is not None:
+            error["details"] = exc.details
+        print(json.dumps(error))
         return 2
     except Exception:
         traceback.print_exc(file=sys.stderr)
