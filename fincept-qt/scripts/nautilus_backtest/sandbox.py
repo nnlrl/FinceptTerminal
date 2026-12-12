@@ -88,7 +88,7 @@ def image_id(docker: list[str], env: dict, deadline: float) -> str:
     return parts[0]
 
 
-def stage(root: Path, data, strategy, starting_cash, fixed_fee, seed: int) -> None:
+def stage(root: Path, data, strategy, starting_cash, fixed_fee, seed: int, legacy_equity_timestamps: bool) -> None:
     inputs = root / "inputs"
     package = root / "worker" / "nautilus_backtest"
     source = Path(__file__).resolve().parent
@@ -105,6 +105,7 @@ def stage(root: Path, data, strategy, starting_cash, fixed_fee, seed: int) -> No
         "starting_cash": str(starting_cash),
         "fixed_fee": str(fixed_fee),
         "seed": seed,
+        "legacy_equity_timestamps": legacy_equity_timestamps,
         "nautilus_version": version("nautilus_trader"),
     }, allow_nan=False), encoding="utf-8")
     with (inputs / "market.jsonl").open("w", encoding="utf-8") as stream:
@@ -171,7 +172,9 @@ def timeout_seconds() -> int:
     return int(value)
 
 
-def run_isolated(data, strategy, starting_cash, fixed_fee, seed: int = 0) -> dict:
+def run_isolated(
+    data, strategy, starting_cash, fixed_fee, seed: int = 0, *, legacy_equity_timestamps: bool = False,
+) -> dict:
     timeout = timeout_seconds()
     deadline = time.monotonic() + timeout
     env = dict(PATH=os.defpath, HOME=str(Path.home()), LANG="C.UTF-8")
@@ -187,7 +190,7 @@ def run_isolated(data, strategy, starting_cash, fixed_fee, seed: int = 0) -> dic
             # A user Docker config can inject proxy environment variables into new containers.
             docker += ["--config", str(docker_config)]
             image = image_id(docker, env, deadline)
-            stage(root, data, strategy, starting_cash, fixed_fee, seed)
+            stage(root, data, strategy, starting_cash, fixed_fee, seed, legacy_equity_timestamps)
             try:
                 # Identify the container before it can execute. The in-container watchdog backs
                 # up the host deadline if the host CLI or the Docker connection disappears.

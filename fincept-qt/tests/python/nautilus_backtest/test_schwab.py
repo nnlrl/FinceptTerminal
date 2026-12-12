@@ -125,3 +125,51 @@ def test_schwab_rejects_uncached_minute_ranges_before_the_provisional_window(cli
     with pytest.raises(UserError, match="provisional 48-day window") as failure:
         cli.execute(["ingest_data"], json.dumps(request))
     assert failure.value.code == "out_of_range"
+
+
+def test_vendor_bar_equity_and_fills_are_causal_at_an_intrabar_cut(cli, monkeypatch, tmp_path):
+    from nautilus_backtest.sources import schwab
+
+    first_open_ms = 1710163800000
+    minute_ms = 60_000
+    cut_ns = (first_open_ms + minute_ms + 30_000) * 1_000_000
+    strategy = {"path": str(Path(__file__).with_name("schedule_strategy.py")),
+                "parameters": {"orders": {"1": 10, "2": -10}}}
+
+    def report(name, prices):
+        candles = [
+            {"datetime": first_open_ms + index * minute_ms, "open": price,
+             "high": price, "low": price, "close": price, "volume": 1000}
+            for index, price in enumerate(prices)
+        ]
+        body = json.dumps({"symbol": "SPY", "empty": False, "candles": candles}).encode()
+        monkeypatch.setenv("FINCEPT_DATA_DIR", str(tmp_path / name))
+        monkeypatch.setenv(schwab.ACCESS_TOKEN_ENV, "fixture-access")
+        monkeypatch.setattr(schwab, "SOURCE", schwab.Schwab(
+            fetcher=lambda *_: (200, body), clock=lambda: 1710300000000000000,
+        ))
+        snapshot = cli.execute(["ingest_data"], json.dumps({
+            "source": "schwab", "symbol": "SPY", "granularity": "1m",
+            "start_ns": first_open_ms * 1_000_000,
+            "end_ns": (first_open_ms + len(prices) * minute_ms) * 1_000_000,
+        }))["snapshot_id"]
+        summary = cli.execute(["run_backtest"], json.dumps({
+            "data": {"source": "schwab", "snapshot_id": snapshot}, "strategy": strategy,
+        }))
+        result = cli.execute(["get_run_report"], json.dumps({"run_id": summary["run_id"]}))
+        replay = cli.execute(["replay"], json.dumps({"run_id": summary["run_id"]}))
+        replayed = cli.execute(["get_run_report"], json.dumps({"run_id": replay["run_id"]}))
+        assert replayed["equity_curve"] == result["equity_curve"]
+        return result
+
+    original = report("original", [100, 110])
+    changed = report("changed", [100, 90])
+    truncated = report("truncated", [100])
+    for key in ("fills", "equity_curve"):
+        prefixes = [[row for row in result[key] if row["ts_event"] <= cut_ns]
+                    for result in (original, changed, truncated)]
+        assert len(prefixes[0]) == 1
+        assert prefixes[0] == prefixes[1] == prefixes[2]
+        assert prefixes[0][0]["ts_event"] == (first_open_ms + minute_ms) * 1_000_000
+    assert original["metrics"]["net_pnl"] == "100.00"
+    assert changed["metrics"]["net_pnl"] == "-100.00"

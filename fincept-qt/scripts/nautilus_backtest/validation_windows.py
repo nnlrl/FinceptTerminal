@@ -31,8 +31,7 @@ class Period:
     right: int
 
     def market_data(self, data: "MarketData") -> "MarketData":
-        events = [event for event in data.events[self.left:self.right] if event.ts_event < self.end_ns]
-        return replace(data, events=events, replay_spec=None, source_variant=None)
+        return replace(data, events=data.events[self.left:self.right], replay_spec=None, source_variant=None)
 
     def range(self) -> dict:
         return {"start_ns": self.start_ns, "end_ns": self.end_ns}
@@ -53,12 +52,14 @@ def validation_plan(request: dict, data: "MarketData") -> tuple[str | None, list
         raise UserError("invalid_validation", f"Specify {mode} using {', '.join(sorted(fields))} in UTC nanoseconds.")
 
     start, end = spec["start_ns"], spec["end_ns"]
+    # Partition when each event becomes available. An open vendor bucket
+    # may still contain an unobservable close at or after the split.
     timestamps = [event.ts_init for event in data.events]
 
     def period(start_ns: int, end_ns: int) -> Period:
         left = bisect_left(timestamps, start_ns)
         right = bisect_left(timestamps, end_ns)
-        if not any(data.events[index].ts_event < end_ns for index in range(left, right)):
+        if left == right:
             raise UserError("empty_validation_window", f"No market data in [{start_ns}, {end_ns}).")
         return Period(start_ns, end_ns, left, right)
 

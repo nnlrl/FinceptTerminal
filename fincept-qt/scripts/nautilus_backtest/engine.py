@@ -11,7 +11,8 @@ from .market_data import MarketData
 
 
 def run_engine(
-    data: MarketData, strategy: Strategy, starting_cash: Decimal, fixed_fee: Decimal, seed: int = 0
+    data: MarketData, strategy: Strategy, starting_cash: Decimal, fixed_fee: Decimal, seed: int = 0,
+    *, legacy_equity_timestamps: bool = False,
 ) -> dict:
     currency = data.instrument.quote_currency
     engine = BacktestEngine(BacktestEngineConfig(bypass_logging=True, run_analysis=False))
@@ -30,7 +31,7 @@ def run_engine(
         fills = [event for order in engine.cache.orders() for event in order.events()
                  if isinstance(event, OrderFilled)]
         fills.sort(key=lambda event: (event.ts_event, str(event.client_order_id)))
-        return ledger(data, fills, starting_cash)
+        return ledger(data, fills, starting_cash, legacy_equity_timestamps=legacy_equity_timestamps)
     finally:
         engine.dispose()
 
@@ -39,7 +40,9 @@ def usd(value: Decimal) -> str:
     return f"{value:.2f}"
 
 
-def ledger(data: MarketData, fills: list[OrderFilled], starting_cash: Decimal) -> dict:
+def ledger(
+    data: MarketData, fills: list[OrderFilled], starting_cash: Decimal, *, legacy_equity_timestamps: bool,
+) -> dict:
     """Mark the USD cash and share ledger from executed fills at each event close."""
     cash = starting_cash
     shares = Decimal(0)
@@ -58,7 +61,10 @@ def ledger(data: MarketData, fills: list[OrderFilled], starting_cash: Decimal) -
             index += 1
         mark = market_event.close if isinstance(market_event, Bar) else market_event.price
         equity = cash + shares * mark.as_decimal()
-        curve.append({"ts_event": market_event.ts_event, "cash": usd(cash),
+        # A vendor bar carries the opening bucket as ts_event and closes at ts_init.
+        # The ledger includes the closing mark and fills, so it is observable at ts_init.
+        timestamp = market_event.ts_event if legacy_equity_timestamps else market_event.ts_init
+        curve.append({"ts_event": timestamp, "cash": usd(cash),
                       "position_qty": str(shares), "equity": usd(equity)})
     if index != len(fills):
         raise RuntimeError("Nautilus returned fills after the last market event.")
