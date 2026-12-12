@@ -16,7 +16,9 @@
 #include "algo_engine/ExecutionModel.h"
 
 #include <QJsonArray>
+#include <QJsonDocument>
 #include <QJsonObject>
+#include <QSaveFile>
 #include <QTest>
 
 #include <cmath>
@@ -255,6 +257,75 @@ class TstAlgoBacktestReference : public QObject {
         }
         QVERIFY(std::abs(out.value("sharpe_ratio").toDouble() - sample_sharpe(day_close, 252)) < 0.001);
     }
+
+    void daily_signal_fills_for_nautilus() {
+        const int fast = 2, slow = 4;
+        auto bars = synthetic_bars(22, 1735725600000LL, 86400000LL, 1, 0.02, 7u);
+        // Use US equity price precision on both sides of the comparison.
+        const auto cents = [](double value) { return std::round(value * 100) / 100; };
+        QJsonArray ohlcv;
+        for (auto& bar : bars) {
+            bar.open = cents(bar.open);
+            bar.high = cents(bar.high);
+            bar.low = cents(bar.low);
+            bar.close = cents(bar.close);
+            ohlcv.append(QJsonObject{{"open_ms", bar.open_time},
+                                    {"close_ms", bar.close_time},
+                                    {"session_date", bar.session_date},
+                                    {"open", bar.open},
+                                    {"high", bar.high},
+                                    {"low", bar.low},
+                                    {"close", bar.close},
+                                    {"volume", bar.volume}});
+        }
+
+        BacktestConfig cfg;
+        cfg.entry_conditions = QJsonArray{cross(QStringLiteral("crosses_above"), fast, slow)};
+        cfg.exit_conditions = QJsonArray{cross(QStringLiteral("crosses_below"), fast, slow)};
+        cfg.warmup_bars = slow + 1;
+        cfg.initial_capital = 10000;
+        cfg.position_size_pct = 10;
+        cfg.periods_per_year = 252;
+        cfg.costs.commission_per_order = 1.25;
+        cfg.include_bars = false;
+        const QJsonObject out = BacktestEngine::run(bars, cfg);
+        QVERIFY(out.value("success").toBool());
+        QCOMPARE(out.value("trades").toArray().size(), 2);
+        QCOMPARE(out.value("total_fees").toDouble(), 5.0);
+        QCOMPARE(out.value("total_return_abs").toDouble(), -27.10);
+
+        const QString path = qEnvironmentVariable("FINCEPT_CPP_REFERENCE_OUTPUT");
+        if (path.isEmpty())
+            return;
+
+        const QJsonObject strategy_config{
+            {"fast", fast},
+            {"slow", slow},
+            {"warmup_bars", cfg.warmup_bars},
+            {"initial_capital", cfg.initial_capital},
+            {"position_size_pct", cfg.position_size_pct},
+            {"costs", cfg.costs.to_json()},
+            {"side", cfg.side},
+            {"timeframe", cfg.timeframe},
+            {"periods_per_year", cfg.periods_per_year},
+            {"risk_free_pct", cfg.risk_free_pct},
+            {"protective_order_pct", QJsonObject{{"stop_loss", cfg.stop_loss_pct},
+                                                {"take_profit", cfg.take_profit_pct},
+                                                {"trailing_stop", cfg.trailing_stop_pct}}},
+        };
+        QJsonObject result;
+        for (const auto* key : {"trades", "equity_time", "equity_curve", "total_return_abs", "total_return",
+                                "total_fees", "max_drawdown", "sharpe_ratio", "ratio_basis", "ratio_periods_per_year"}) {
+            result.insert(QLatin1String(key), out.value(QLatin1String(key)));
+        }
+        const QByteArray json = QJsonDocument(QJsonObject{{"config", strategy_config}, {"bars", ohlcv},
+                                                         {"result", result}}).toJson();
+        QSaveFile fixture(path);
+        QVERIFY2(fixture.open(QIODevice::WriteOnly), qPrintable(fixture.errorString()));
+        QCOMPARE(fixture.write(json), json.size());
+        QVERIFY2(fixture.commit(), qPrintable(fixture.errorString()));
+    }
+
 };
 
 QTEST_GUILESS_MAIN(TstAlgoBacktestReference)
