@@ -82,7 +82,7 @@ strategy source hash before execution. It runs the recorded configuration and
 publishes a new record only if all four JSON files exactly match the original.
 The run ID is assigned to the directory and CLI response. It is the only
 generated field excluded from the byte comparison. Existing schema-v1 records
-can be read with `get_run_report`; replay requires schema v2.
+can be read with `get_run_report`; replay supports schemas v2 and v3.
 
 ```sh
 "$PYTHON" -c 'import json,sys; print(json.dumps({"run_id": json.load(sys.stdin)["run_id"]}))' \
@@ -103,6 +103,50 @@ The normalized `config.seed` defaults to `0` and accepts integers from `0` to
 Use the configured seed for any other strategy-level random generator. A record
 stores the replay selectors and input hashes. Keep the selected data and local
 strategy source available to replay it.
+
+## Research and chronological validation
+
+Send `{"name":"SPY threshold sweep"}` to `create_research`. Use the
+returned `research_id` as a top-level field in `run_backtest` and as the
+sole field in a `get_research` request. Fincept reserves one attempt for each
+backtest that reaches isolated execution, including executions that fail.
+A holdout or walk-forward backtest reserves one attempt for its entire plan.
+The manifest stores the research ID and attempt number. Replays use that
+number even if the research has since accrued more attempts.
+
+`sharpe` is unannualized with zero risk-free rate. Fincept uses the last
+equity mark per UTC date with data and takes simple returns, starting with
+the first date's mark relative to the starting cash. This includes partial
+dates at the ends of a selected interval. Sharpe requires at least two
+returns and nonzero sample variance.
+
+`deflated_sharpe` is a probability between 0 and 1, computed using
+[Bailey and López de Prado's DSR, equations 1 and 2](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf).
+Fincept uses the daily return skewness and full kurtosis, requires four
+returns, treats the recorded attempts as independent, and models the
+variance across trials with the iid zero-skill approximation `1 / (T - 1)`,
+where `T` is the selected return count. The report gives the attempt count
+used and returns `null` with a reason when a statistic is unavailable.
+Backtests without a research carry the status `未计入多重检验`.
+
+Both validation modes evaluate the supplied strategy and parameters in
+fresh sandboxes for each segment, each with its own starting cash. They
+do not select parameters or transfer state between segments. Each sandbox
+receives only its segment's data, partitioned by market event availability.
+
+- `"holdout":{"start_ns":1700000180000000000,"end_ns":1700000360000000000}`
+  uses the selected data before the holdout as in-sample data. Data at or
+  after the holdout end are excluded from execution. Fills and the equity
+  curve cover the out-of-sample interval. Both sets of metrics are under
+  `metrics.validation`.
+- `"walk_forward":{"start_ns":1700000000000000000,"end_ns":1700000540000000000,"train_ns":180000000000,"test_ns":120000000000,"step_ns":120000000000}`
+  runs fixed-length rolling train and test intervals ending within the
+  specified range. Starts are inclusive, ends exclusive, and all lengths
+  are nanoseconds. Every segment must contain data. Use `step_ns` at least
+  as large as `test_ns` so out-of-sample observations do not overlap. The
+  report includes each train and test result and an out-of-sample aggregate
+  that sums test PnL at the original allocation. Its equity curve carries
+  accumulated PnL as an offset and resets positions at each new window.
 
 ## Command contract
 
