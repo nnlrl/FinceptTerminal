@@ -21,6 +21,7 @@ class Command:
     exposure: str = "mcp"
     mcp_schema: dict | None = None
     mcp_validate: Callable[[dict], None] | None = None
+    mcp_run: Callable[[dict], dict] | None = None
 
 
 def modules(package):

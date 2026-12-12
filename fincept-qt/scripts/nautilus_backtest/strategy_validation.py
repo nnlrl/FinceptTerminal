@@ -3,10 +3,15 @@
 import ast
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .historical import RANGE_SELECTOR, SNAPSHOT_SELECTOR, HistoricalSource
 from .market_data import data_sources
 from .protocol import UserError, object_schema
+
+if TYPE_CHECKING:
+    from .market_data import MarketData
+
 
 MAX_SOURCE_BYTES = 256 * 1024
 SOURCE = {"type": "string", "maxLength": MAX_SOURCE_BYTES}
@@ -33,8 +38,6 @@ LOCAL_FILE_DATA = object_schema({
 LOCAL_DATA = {"anyOf": [LOCAL_FILE_DATA, SYNTHETIC_DATA, RANGE_SELECTOR, SNAPSHOT_SELECTOR]}
 
 PRODUCTION_FORBIDDEN = {"nautilus_trader.backtest"}
-BAR_COLUMNS = {"ts_event", "open", "high", "low", "close", "volume"}
-TICK_COLUMNS = {"ts_event", "price", "size", "aggressor_side", "trade_id"}
 
 
 def enforce_mcp_inputs(request: dict, *, required_data: bool) -> None:
@@ -148,10 +151,11 @@ def validate_source(source: bytes) -> ast.Module:
     return tree
 
 
-def validate_data_references(tree: ast.Module, data=None) -> None:
+def validate_data_references(tree: ast.Module, data: "MarketData | None" = None) -> None:
+    from nautilus_trader.model import Bar, TradeTick
+
     issues = []
-    data_kind = "on_bar" if data is not None and data.bar_type is not None else "on_trade_tick"
-    columns = BAR_COLUMNS if data_kind == "on_bar" else TICK_COLUMNS
+    event_type = Bar if data is not None and data.bar_type is not None else TradeTick
     for node in tree.body:
         if isinstance(node, ast.Assign):
             targets = node.targets
@@ -171,24 +175,26 @@ def validate_data_references(tree: ast.Module, data=None) -> None:
             issues.append(at_node(node, "data_reference", "REQUIRES_DATA must be a literal object listing instrument_ids and columns."))
             continue
         if data is not None:
-            missing_cols = set(requirements.get("columns", [])) - columns
+            missing_cols = {name for name in requirements.get("columns", [])
+                            if name.startswith("_") or not hasattr(event_type, name)}
             missing_ids = set(requirements.get("instrument_ids", [])) - {str(data.instrument.id)}
             if missing_cols or missing_ids:
                 missing = ", ".join(sorted(missing_cols | missing_ids))
                 issues.append(at_node(node, "data_reference", f"Absent from the selected market data: {missing}."))
-    from nautilus_trader.model import Bar, TradeTick
-
-    event_types = {"on_bar": Bar, "on_trade_tick": TradeTick}
+    event_types = {"on_bar": Bar, "on_trade": TradeTick}
     for cls in (node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)):
         for node in cls.body:
-            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) or node.name not in event_types:
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            if node.name == "on_trade_tick":
+                issues.append(at_node(node, "interface", "Nautilus dispatches trades to on_trade(self, trade)."))
+                continue
+            if node.name not in event_types:
                 continue
             args = node.args.posonlyargs + node.args.args
             if len(args) < 2:
                 issues.append(at_node(node, "interface", f"{node.name} must accept the event argument."))
                 continue
-            if data is not None and node.name != data_kind:
-                issues.append(at_node(node, "data_reference", f"The selected market data does not provide {node.name} events."))
             for attribute in ast.walk(node):
                 if (isinstance(attribute, ast.Attribute) and isinstance(attribute.value, ast.Name)
                         and attribute.value.id == args[1].arg

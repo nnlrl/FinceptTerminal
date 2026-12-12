@@ -10,6 +10,9 @@ from nautilus_trader.trading import Strategy
 from .market_data import MarketData
 
 
+MINUTE_NS = 60_000_000_000
+
+
 def run_engine(
     data: MarketData, strategy: Strategy, starting_cash: Decimal, fixed_fee: Decimal, seed: int = 0,
     *, legacy_equity_timestamps: bool = False,
@@ -49,6 +52,11 @@ def ledger(
     fees = Decimal(0)
     index = 0
     curve = []
+    # Preserve every fill and mark holdings at the last actual tick of each UTC
+    # minute. This avoids allocating and serializing millions of identical cash
+    # and position entries during high-volume sessions.
+    sample_ticks = data.bar_type is None and not legacy_equity_timestamps
+    last_minute = None
     for market_event in data.events:
         while index < len(fills) and fills[index].ts_event <= market_event.ts_init:
             fill = fills[index]
@@ -64,8 +72,14 @@ def ledger(
         # A vendor bar carries the opening bucket as ts_event and closes at ts_init.
         # The ledger includes the closing mark and fills, so it is observable at ts_init.
         timestamp = market_event.ts_event if legacy_equity_timestamps else market_event.ts_init
-        curve.append({"ts_event": timestamp, "cash": usd(cash),
-                      "position_qty": str(shares), "equity": usd(equity)})
+        row = {"ts_event": timestamp, "cash": usd(cash),
+               "position_qty": str(shares), "equity": usd(equity)}
+        minute = timestamp // MINUTE_NS
+        if sample_ticks and minute == last_minute:
+            curve[-1] = row
+        else:
+            curve.append(row)
+        last_minute = minute
     if index != len(fills):
         raise RuntimeError("Nautilus returned fills after the last market event.")
 

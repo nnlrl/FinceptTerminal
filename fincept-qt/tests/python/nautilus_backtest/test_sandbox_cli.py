@@ -155,3 +155,29 @@ def make_strategy(context, parameters):
     valid_source = Path(__file__).with_name("schedule_strategy.py").read_text(encoding="utf-8")
     next_run = backtest(tmp_path, valid_source, expected=0, parameters={"orders": {"1": 10}}, mcp=True)
     assert next_run["metrics"]["ending_equity"] == "10120.00"
+
+
+def test_validation_checks_trade_fields_and_accepts_alternative_event_handlers(tmp_path):
+    source = """
+from nautilus_trader.trading import Strategy
+
+class Mixed(Strategy):
+    def on_bar(self, bar):
+        return bar.close
+
+    def on_trade(self, trade):
+        return trade.price
+
+def make_strategy(context, parameters):
+    return Mixed()
+"""
+    request = {"strategy": {"source": source}, "data": {
+        "source": "synthetic_bars", "symbol": "SPY", "prices": ["100.00"],
+    }}
+    assert invoke(tmp_path, "validate_strategy", request, mcp=True) == {"valid": True}
+    request["strategy"]["source"] = source.replace("trade.price", "trade.close")
+    failure = invoke(tmp_path, "validate_strategy", request, mcp=True, expected=2)
+    assert failure["code"] == "invalid_strategy"
+    diagnostic, = failure["details"]["diagnostics"]
+    assert diagnostic == {"kind": "data_reference", "line": 9, "column": 16,
+                          "message": "on_trade has no event field 'close'."}

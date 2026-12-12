@@ -104,6 +104,7 @@ def run_backtest(
     }
     if schema_version >= MANIFEST_VERSION:
         manifest["equity_timestamp_basis"] = "market_event_availability_ns"
+        manifest["equity_sampling"] = "last_trade_per_utc_minute" if data.bar_type is None else "each_bar"
     mode, windows = validation_plan(request, data)
     if mode is not None:
         manifest[mode] = request[mode]
