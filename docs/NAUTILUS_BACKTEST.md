@@ -263,3 +263,56 @@ the local sandbox image and installing pytest.
 uv pip install --python "$PYTHON" pytest
 "$PYTHON" -B -m pytest -q fincept-qt/tests/python/nautilus_backtest
 ```
+
+### Compare with the C++ reference
+
+The native `tst_algo_backtest_reference` target exports `cpp_reference.json`
+from a 22-bar slice of its deterministic daily generator, rounded to equity
+price precision before running either engine. The fixture contains the bars,
+strategy parameters, C++ fills grouped into round trips, equity and metrics.
+To regenerate it from the repository root, configure a build with
+`-DFINCEPT_BUILD_TESTS=ON` as in [AGENTS.md](../AGENTS.md), then run:
+
+```sh
+BUILD=fincept-qt/build/macos-release
+cmake --build "$BUILD" --target tst_algo_backtest_reference
+FINCEPT_CPP_REFERENCE_OUTPUT="$PWD/fincept-qt/tests/python/nautilus_backtest/cpp_reference.json" \
+  "$BUILD/tests/tst_algo_backtest_reference" daily_signal_fills_for_nautilus
+"$PYTHON" -B -m pytest -q fincept-qt/tests/python/nautilus_backtest/test_cpp_reference.py
+```
+
+Set `BUILD` to the configured directory. Leave `FINCEPT_CPP_REFERENCE_OUTPUT`
+unset for ordinary Qt Test runs. The Python check uses the normal CLI and the
+[local Docker sandbox](NAUTILUS_STRATEGIES.md#provision-the-sandbox).
+
+Both engines use a long-only SMA(2)/SMA(4) crossover, five warm-up bars,
+$10,000 in starting cash and a $1.25 fee per order. The 10% C++ order budget
+allows ten whole shares on both entries at either engine's executable price.
+The Nautilus strategy sends ten shares. C++ executes signals at the following
+open, and the current Nautilus bar simulation fills at the signal close. On
+these contiguous synthetic bars the close and following open have the same
+wall-clock timestamp. Their prices and the bars to which the fills belong
+still differ. The test verifies all four prices, both round-trip PnL deltas,
+fees and each net asset value difference at cent precision.
+
+| Metric | C++ | Nautilus |
+| --- | ---: | ---: |
+| Net PnL (USD) | -27.10 | -26.80 |
+| Maximum drawdown (%) | 0.388044 | 0.374102 |
+| Annualized Sharpe | -3.097591 | -2.784217 |
+
+Drawdown and Sharpe above use the same post-warm-up bars with closing marks.
+Sharpe uses consecutive simple returns, sample volatility, a zero risk-free
+rate and annualization by √252. The test also checks the CLI's unannualized
+Sharpe separately using initial funding and all of its daily marks. C++
+reports its percentages and ratios rounded to three decimals.
+
+This case sets slippage, taxes, stop-loss, take-profit and trailing stops to
+zero. The existing C++ reference cases still cover the legacy protective-order
+and fee model. The Nautilus CLI exposes a fixed order fee and a seed for its
+fill model. Legacy bps/ATR slippage, percentage taxes and stop-first priority
+when both protective levels are touched need separate compatibility cases.
+Use explicit opening events to test next-open signal fills without revealing
+future OHLC values. Use separately ordered intrabar events to test stop and
+target gap fills and same-bar priority. Add a configurable execution or fee
+model only if replicating the legacy conventions is required.
