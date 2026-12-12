@@ -4,6 +4,8 @@ import ast
 from dataclasses import dataclass
 from pathlib import Path
 
+from .historical import RANGE_SELECTOR, SNAPSHOT_SELECTOR, HistoricalSource
+from .market_data import data_sources
 from .protocol import UserError, object_schema
 
 MAX_SOURCE_BYTES = 256 * 1024
@@ -19,17 +21,16 @@ SYNTHETIC_DATA = object_schema({
     "symbol": {"type": "string", "pattern": "^[A-Z][A-Z0-9.-]{0,19}$"},
     "prices": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 1000},
 }, ("source", "symbol", "prices"))
-LOCAL_DATA = {
-    **object_schema({
-        "source": {"type": "string"},
-        "path": {"type": "string"},
-        "symbol": {"type": "string"},
-        "granularity": {"type": "string"},
-        "start_ns": {"type": "integer"},
-        "end_ns": {"type": "integer"},
-    }, ("symbol",)),
-    "additionalProperties": True,
-}
+MCP_DATA = {"oneOf": [SYNTHETIC_DATA, RANGE_SELECTOR, SNAPSHOT_SELECTOR]}
+LOCAL_FILE_DATA = object_schema({
+    "source": {"type": "string", "enum": ["local_file"]},
+    "path": {"type": "string"},
+    "symbol": {"type": "string"},
+    "granularity": {"type": "string"},
+    "start_ns": {"type": "integer"},
+    "end_ns": {"type": "integer"},
+}, ("path", "symbol"))
+LOCAL_DATA = {"anyOf": [LOCAL_FILE_DATA, SYNTHETIC_DATA, RANGE_SELECTOR, SNAPSHOT_SELECTOR]}
 
 PRODUCTION_FORBIDDEN = {"nautilus_trader.backtest"}
 BAR_COLUMNS = {"ts_event", "open", "high", "low", "close", "volume"}
@@ -42,9 +43,14 @@ def enforce_mcp_inputs(request: dict, *, required_data: bool) -> None:
         raise UserError("invalid_strategy", "MCP requires inline strategy.source.")
     if required_data or "data" in request:
         data = request.get("data")
-        if (not isinstance(data, dict) or data.get("source") != "synthetic_bars"
-                or data.keys() != {"source", "symbol", "prices"}):
-            raise UserError("invalid_data", "MCP requires inline synthetic_bars data with symbol and prices.")
+        if not isinstance(data, dict) or not isinstance(source := data.get("source"), str):
+            raise UserError("invalid_data", "MCP requires an explicit market data source.")
+        if source == "synthetic_bars" and data.keys() == {"source", "symbol", "prices"}:
+            return
+        adapter = data_sources().get(source)
+        if not isinstance(adapter, HistoricalSource):
+            raise UserError("invalid_data", "MCP requires a managed catalog selector or inline synthetic_bars.")
+        adapter.validate_selector(data)
 
 
 @dataclass(frozen=True)

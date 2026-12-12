@@ -31,6 +31,44 @@ PYTHON=/tmp/fincept-nautilus-dev/bin/python3
 uv pip sync --only-binary :all: --python "$PYTHON" fincept-qt/resources/requirements-nautilus.txt
 ```
 
+## Ingest historical Alpaca SIP data
+
+For terminal tools, save **Nautilus Alpaca Paper Data Key** and **Nautilus
+Alpaca Paper Data Secret** under Settings › Credentials. The shell CLI reads
+`FINCEPT_NAUTILUS_ALPACA_KEY` and `FINCEPT_NAUTILUS_ALPACA_SECRET` from its
+environment. `list_datasets` reports the configured source status and local
+intervals. Account access and SIP entitlement are checked when fetching is
+needed.
+
+```sh
+printf '{}\n' | "$PYTHON" -B "$CLI" list_datasets
+"$PYTHON" -B "$CLI" ingest_data <<'JSON'
+{"source":"alpaca","symbol":"SPY","granularity":"trades","start_ns":"2024-01-02T14:30:00Z","end_ns":"2024-01-02T21:00:00Z"}
+JSON
+```
+
+The range is half-open. Use RFC 3339 UTC timestamps or decimal nanosecond
+strings, especially from MCP clients. Supported granularities are `trades`
+(the default), `1m`, and `1d`. All use Alpaca's SIP feed. Bars use Alpaca's
+native raw OHLCV. The catalog selects them by the provider's bucket start.
+Their availability timestamp is the end of the minute or the next New York
+midnight for daily bars. The effective end allows for Alpaca's 15-minute SIP
+delay and excludes unfinished buckets.
+
+The response includes requested and effective bounds, fetched intervals, row
+count and `snapshot_id`. Pass `{"source":"alpaca","snapshot_id":"…"}` as `data`
+in `validate_strategy` or `run_backtest`, or use a fully ingested range selector
+with the same fields as `ingest_data`. A completed empty interval is cached
+but yields `no_data` when selected for a strategy. Retries download only
+unfinished intervals. Files live under
+`script-data/nautilus_backtest/catalog/` in the active data root.
+
+Alpaca's [historical trades](https://docs.alpaca.markets/us/reference/stocktradesingle-1)
+and [native bars](https://docs.alpaca.markets/us/reference/stockbarsingle-1)
+are separate datasets. Provider-schema fixtures exercise the adapter offline.
+Actual account entitlement, an end-to-end SPY download, and its timing and disk
+footprint still require a live account check.
+
 ## Run and read a synthetic backtest
 
 [Provision the Nautilus sandbox](NAUTILUS_STRATEGIES.md) before executing a strategy.
@@ -124,6 +162,15 @@ Each module under `nautilus_backtest/sources` exposes a `SOURCE` implementing
 `describe()` and `load(request)`. The latter returns the instrument, available
 market events ordered by availability time, actual granularity and a bar type
 for bar datasets. Module names serve as source identifiers.
+
+Managed providers subclass `HistoricalSource`. The first advertised granularity
+is the default. Implement `status()`, `variant(granularity)` and
+`fetch(series, start, end, now_ns)`. The fetch must finish all pages of one
+effective half-open interval or raise a structured `UserError`. Use
+`ts_event` for the source's selection timestamp and `ts_init` for availability
+to the engine. Override `effective_range(series, start, end, now_ns)` for
+provider-specific history limits. The shared catalog publishes an interval
+only after fetching and validating it and writing its native Parquet files.
 
 Run the offline acceptance tests in the development venv after provisioning
 the local sandbox image and installing pytest.

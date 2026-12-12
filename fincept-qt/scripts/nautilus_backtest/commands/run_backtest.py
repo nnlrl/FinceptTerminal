@@ -9,7 +9,7 @@ import json
 from ..protocol import Command, UserError, object_schema
 from ..report import canonical_json
 from ..strategy_validation import (
-    INLINE_STRATEGY, LOCAL_DATA, LOCAL_STRATEGY, SYNTHETIC_DATA, enforce_mcp_inputs, prepare_strategy,
+    INLINE_STRATEGY, LOCAL_DATA, LOCAL_STRATEGY, MCP_DATA, enforce_mcp_inputs, prepare_strategy,
 )
 
 MANIFEST_VERSION = 2
@@ -111,5 +111,5 @@ COMMAND = Command(
     object_schema({"data": LOCAL_DATA, "strategy": LOCAL_STRATEGY, "config": CONFIG}, ("data", "strategy")),
     run,
     mcp_validate=partial(enforce_mcp_inputs, required_data=True),
-    mcp_schema=object_schema({"data": SYNTHETIC_DATA, "strategy": INLINE_STRATEGY, "config": CONFIG}, ("data", "strategy")),
+    mcp_schema=object_schema({"data": MCP_DATA, "strategy": INLINE_STRATEGY, "config": CONFIG}, ("data", "strategy")),
 )

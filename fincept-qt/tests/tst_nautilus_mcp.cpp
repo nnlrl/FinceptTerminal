@@ -1,3 +1,4 @@
+#include "config/NautilusDataCredentials.h"
 #include "mcp/McpProvider.h"
 #include "mcp/NautilusMcpTools.h"
 #include "mcp/TerminalMcpBridge.h"
@@ -67,6 +68,41 @@ class TestNautilusMcp : public QObject {
         QTRY_VERIFY(future.isFinished());
         QVERIFY(future.result().success);
         QCOMPARE(future.result().data, QJsonValue(output));
+    }
+
+    void alpaca_credentials_are_requested_only_for_data_tools() {
+        auto& provider = McpProvider::instance();
+        NautilusMcpTools tools(provider, [] { return true; },
+                               [&](const QString& command, const auto& options, auto done) {
+            QVERIFY(options.credential_allowlist.has_value());
+            if (command == QStringLiteral("describe")) {
+                QVERIFY(options.credential_allowlist->isEmpty());
+                done(reply(QStringLiteral(R"({"commands":[
+                    {"name":"list_datasets","description":"List.","inputSchema":{"type":"object","properties":{}},"exposure":"mcp"},
+                    {"name":"ingest_data","description":"Ingest.","inputSchema":{"type":"object","properties":{}},"exposure":"mcp"},
+                    {"name":"run_backtest","description":"Run.","inputSchema":{"type":"object","properties":{}},"exposure":"mcp"}
+                ]})")));
+                return;
+            }
+            const bool needs_alpaca = command == QStringLiteral("list_datasets") ||
+                (command == QStringLiteral("ingest_data") &&
+                 object(options.stdin_data).value("source") == QStringLiteral("alpaca"));
+            QCOMPARE(*options.credential_allowlist,
+                     needs_alpaca ? fincept::nautilus_data::alpaca_credentials() : QStringList{});
+            done(reply(QStringLiteral("{}")));
+        });
+        tools.discover();
+        QTRY_VERIFY(provider.has_tool(QStringLiteral("list_datasets")));
+        for (const auto& [command, input] : QList<QPair<QString, QJsonObject>>{
+                 {"list_datasets", {}},
+                 {"ingest_data", {{"source", "alpaca"}}},
+                 {"ingest_data", {{"source", "schwab"}}},
+                 {"run_backtest", {{"data", QJsonObject{{"source", "alpaca"}}}}},
+             }) {
+            const auto call = provider.call_tool_async(command, input);
+            QTRY_VERIFY(call.isFinished());
+            QVERIFY(call.result().success);
+        }
     }
 
     void missing_runtime_and_invalid_discovery_leave_existing_tools_available() {

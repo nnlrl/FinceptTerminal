@@ -1,5 +1,6 @@
 #include "mcp/NautilusMcpTools.h"
 
+#include "config/NautilusDataCredentials.h"
 #include "core/logging/Logger.h"
 #include "mcp/AsyncDispatch.h"
 #include "mcp/McpProvider.h"
@@ -104,6 +105,9 @@ void NautilusMcpTools::discover(bool refresh) {
     reported_unavailable_ = false;
 
     auto options = cli_options(QByteArrayLiteral("{}"), kDescribeTimeoutMs, kDescribeOutputBytes);
+    if (command == QStringLiteral("list_datasets") ||
+        (command == QStringLiteral("ingest_data") && args.value("source") == QStringLiteral("alpaca")))
+        options.credential_allowlist = nautilus_data::alpaca_credentials();
     const auto cancel = std::make_shared<std::atomic<bool>>(false);
     discovery_cancel_ = cancel;
     options.cancel_token = cancel;
@@ -188,6 +192,9 @@ void NautilusMcpTools::call_cli(const QString& command, const QJsonObject& args,
 
     auto options = cli_options(QJsonDocument(args).toJson(QJsonDocument::Compact),
                                std::min(context.timeout_ms, kCallTimeoutMs), kCallOutputBytes);
+    if (command == QStringLiteral("list_datasets") ||
+        (command == QStringLiteral("ingest_data") && args.value("source") == QStringLiteral("alpaca")))
+        options.credential_allowlist = nautilus_data::alpaca_credentials();
     const auto cancel = std::make_shared<std::atomic<bool>>(false);
     options.cancel_token = cancel;
     auto* poll = new QTimer(this);

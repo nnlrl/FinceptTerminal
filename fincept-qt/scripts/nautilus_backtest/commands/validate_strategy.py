@@ -4,7 +4,7 @@ from functools import partial
 
 from ..protocol import Command, UserError, object_schema
 from ..strategy_validation import (
-    INLINE_STRATEGY, LOCAL_DATA, LOCAL_STRATEGY, SYNTHETIC_DATA, enforce_mcp_inputs, read_strategy,
+    INLINE_STRATEGY, LOCAL_DATA, LOCAL_STRATEGY, MCP_DATA, enforce_mcp_inputs, read_strategy,
     validate_data_references, validate_source,
 )
 
@@ -29,5 +29,5 @@ COMMAND = Command(
     object_schema({"strategy": LOCAL_STRATEGY, "data": LOCAL_DATA}, ("strategy",)),
     run,
     mcp_validate=partial(enforce_mcp_inputs, required_data=False),
-    mcp_schema=object_schema({"strategy": INLINE_STRATEGY, "data": SYNTHETIC_DATA}, ("strategy",)),
+    mcp_schema=object_schema({"strategy": INLINE_STRATEGY, "data": MCP_DATA}, ("strategy",)),
 )

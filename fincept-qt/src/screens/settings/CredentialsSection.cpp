@@ -2,6 +2,7 @@
 
 #include "screens/settings/CredentialsSection.h"
 
+#include "config/NautilusDataCredentials.h"
 #include "core/logging/Logger.h"
 #include "no_auth/data_sources/providers/CoinGeckoOverview.h"
 #include "screens/settings/SettingsRowHelpers.h"
@@ -32,6 +33,8 @@ const QList<CredDef> CRED_KEYS = {
     {"ALPHA_VANTAGE_API_KEY", "Alpha Vantage"},
     {"POLYGON_API_KEY", "Polygon.io"},
     {"DATABENTO_API_KEY", "Databento"},
+    {QLatin1String(nautilus_data::kAlpacaKey), "Nautilus Alpaca Paper Data Key"},
+    {QLatin1String(nautilus_data::kAlpacaSecret), "Nautilus Alpaca Paper Data Secret"},
     {"FRED_API_KEY", "FRED (Federal Reserve)"},
     {"NEWSAPI_KEY", "NewsAPI"},
     {"BINANCE_API_KEY", "Binance API Key"},

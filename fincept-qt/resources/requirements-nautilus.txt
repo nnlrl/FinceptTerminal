@@ -1,3 +1,5 @@
 # Lock for venv-nautilus (managed CPython 3.13).
 # This wheel declares no required dependencies without visualization extras.
 nautilus-trader==2.0.0rc10
+# Windows may not ship IANA timezone data used for native daily bars.
+tzdata==2026.6
