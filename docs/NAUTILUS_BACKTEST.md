@@ -69,6 +69,46 @@ are separate datasets. Provider-schema fixtures exercise the adapter offline.
 Actual account entitlement, an end-to-end SPY download, and its timing and disk
 footprint still require a live account check.
 
+## Compare trade and one-minute bar execution
+
+`compare_granularity` runs two isolated backtests using the same strategy and fee
+settings. The first uses individual trades. The second aggregates those trades
+into UTC one-minute OHLCV buckets, available at minute close. This aggregation
+is specific to the comparison. Normal provider-backed backtests use the
+requested native granularity and record it in the manifest.
+
+```sh
+printf '{}\n' | "$PYTHON" -B "$CLI" compare_granularity > synthetic-comparison.json
+"$PYTHON" -B "$CLI" compare_granularity > spy-comparison.json <<'JSON'
+{"data":{"source":"alpaca","symbol":"SPY","start_ns":"2024-01-02T14:30:00Z","end_ns":"2024-01-02T14:35:00Z"}}
+JSON
+```
+
+The empty request uses a deterministic synthetic uptrend. For SPY, first
+ingest the complete UTC minute-aligned interval as Alpaca `trades`, using the
+same range or the returned `{"source":"alpaca","snapshot_id":"…"}` selector.
+The comparison reads only the local catalog. Start with a short interval.
+The report identifies the source, exact selection, both snapshot hashes,
+strategy hash, and Nautilus version.
+
+Both arms alternate buys and sells of 10 shares in minutes containing a trade
+at or after second 30. The trade arm submits at the first such trade and the
+OHLCV arm submits when the bar is available at close. The comparison drops the
+last eligible minute when necessary to finish flat. Each order incurs $1.25
+of fees and each arm starts with $10,000. The matched sample requires a single
+full fill for each scheduled order in both arms.
+
+The JSON lists both simulated fill prices and timestamps, signed price
+differences, side-adjusted slippage distributions in basis points and net PnL
+differences. Positive slippage is adverse. P50 and P95 use nearest rank, with
+the same-minute opening trade and the trade-arm fill as explicit benchmarks.
+A separate opening-price projection reprices each simulated bar fill at its
+same-minute open, holding order quantities and fees fixed. This intentionally
+optimistic timing assumption serves as a sensitivity check against Nautilus's
+simulated fills. In the synthetic example, both simulated arms produce $27.50
+net PnL, while the opening-price projection produces $47.50. The synthetic
+example supplies no evidence about real SPY execution.
+
 ## Run and read a synthetic backtest
 
 [Provision the Nautilus sandbox](NAUTILUS_STRATEGIES.md) before executing a strategy.
