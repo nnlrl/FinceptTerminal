@@ -105,9 +105,6 @@ void NautilusMcpTools::discover(bool refresh) {
     reported_unavailable_ = false;
 
     auto options = cli_options(QByteArrayLiteral("{}"), kDescribeTimeoutMs, kDescribeOutputBytes);
-    if (command == QStringLiteral("list_datasets") ||
-        (command == QStringLiteral("ingest_data") && args.value("source") == QStringLiteral("alpaca")))
-        options.credential_allowlist = nautilus_data::alpaca_credentials();
     const auto cancel = std::make_shared<std::atomic<bool>>(false);
     discovery_cancel_ = cancel;
     options.cancel_token = cancel;
