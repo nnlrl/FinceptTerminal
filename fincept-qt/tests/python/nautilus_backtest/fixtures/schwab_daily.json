@@ -1,0 +1,7 @@
+{
+  "symbol": "SPY",
+  "empty": false,
+  "candles": [
+    {"datetime": 1710129600000, "open": 511.25, "high": 511.38, "low": 511.05, "close": 511.11, "volume": 60140125}
+  ]
+}

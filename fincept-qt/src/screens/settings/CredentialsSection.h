@@ -38,6 +38,7 @@ class CredentialsSection : public QWidget {
 
   private:
     void build_ui();
+    void authorize_schwab();
 
     /// Build the card of provider `index` (into CRED_KEYS) at the end of the list.
     void build_card(int index);

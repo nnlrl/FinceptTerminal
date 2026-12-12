@@ -669,6 +669,12 @@ fincept_add_test(tst_nautilus_mcp
     "${PROJECT_SOURCE_DIR}/src/mcp/SchemaValidator.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/config/AppConfig.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+fincept_add_test(tst_schwab_oauth
+    tst_schwab_oauth.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/market_data/SchwabOAuth.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/secure/SecureStorage.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_link_libraries(tst_schwab_oauth PRIVATE Qt6::Network)
 fincept_add_test(tst_harness_arena_client
     tst_harness_arena_client.cpp
     "${PROJECT_SOURCE_DIR}/src/services/alpha_arena/ArenaDecisionParser.cpp")

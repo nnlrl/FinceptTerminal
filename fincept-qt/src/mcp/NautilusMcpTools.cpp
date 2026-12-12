@@ -5,6 +5,7 @@
 #include "mcp/AsyncDispatch.h"
 #include "mcp/McpProvider.h"
 
+#include <QDeadlineTimer>
 #include <QJsonDocument>
 #include <QPointer>
 #include <QRegularExpression>
@@ -80,8 +81,10 @@ ToolResult decode_call_result(const python::PythonResult& result) {
 
 } // namespace
 
-NautilusMcpTools::NautilusMcpTools(McpProvider& provider, Ready ready, Runner run, QObject* parent)
-    : QObject(parent), provider_(provider), ready_(std::move(ready)), run_(std::move(run)) {}
+NautilusMcpTools::NautilusMcpTools(McpProvider& provider, Ready ready, Runner run, QObject* parent,
+                                   RefreshSchwab refresh_schwab)
+    : QObject(parent), provider_(provider), ready_(std::move(ready)), run_(std::move(run)),
+      refresh_schwab_(std::move(refresh_schwab)) {}
 
 void NautilusMcpTools::discover(bool refresh) {
     if (refresh) {
@@ -189,9 +192,15 @@ void NautilusMcpTools::call_cli(const QString& command, const QJsonObject& args,
 
     auto options = cli_options(QJsonDocument(args).toJson(QJsonDocument::Compact),
                                std::min(context.timeout_ms, kCallTimeoutMs), kCallOutputBytes);
-    if (command == QStringLiteral("list_datasets") ||
-        (command == QStringLiteral("ingest_data") && args.value("source") == QStringLiteral("alpaca")))
+    const bool list = command == QStringLiteral("list_datasets");
+    const bool ingest = command == QStringLiteral("ingest_data");
+    const bool schwab = ingest && args.value("source") == QStringLiteral("schwab");
+    if (list || (ingest && args.value("source") == QStringLiteral("alpaca")))
         options.credential_allowlist = nautilus_data::alpaca_credentials();
+    if (list || schwab)
+        options.credential_allowlist->append(QLatin1String(nautilus_data::kSchwabStatus));
+    if (schwab)
+        options.credential_allowlist->append(QLatin1String(nautilus_data::kSchwabAccessToken));
     const auto cancel = std::make_shared<std::atomic<bool>>(false);
     options.cancel_token = cancel;
     auto* poll = new QTimer(this);
@@ -202,12 +211,40 @@ void NautilusMcpTools::call_cli(const QString& command, const QJsonObject& args,
         }
     });
     poll->start(kCancelPollMs);
-    run_(command, options, [poll = QPointer(poll), done = std::move(done)](python::PythonResult result) {
+    auto finish = [poll = QPointer(poll), done = std::move(done)](ToolResult result) {
         if (poll) {
             poll->stop();
             poll->deleteLater();
         }
-        done(decode_call_result(result));
+        done(std::move(result));
+    };
+    const QDeadlineTimer deadline(options.timeout_ms);
+    run_(command, options,
+         [self = QPointer(this), schwab, command, options, deadline, finish](python::PythonResult result) {
+        const auto response = QJsonDocument::fromJson(result.output.toUtf8()).object();
+        if (!self || !schwab || !self->refresh_schwab_ || result.exit_code != 2 ||
+            response.value("code") != QStringLiteral("schwab_refresh_required") ||
+            options.cancel_token->load() || deadline.hasExpired()) {
+            finish(decode_call_result(result));
+            return;
+        }
+        // The CLI asks for refresh only after finding an uncached interval.
+        self->refresh_schwab_([self, command, options, deadline, finish](const QString& code, const QString& message) {
+            if (!self || options.cancel_token->load() || deadline.hasExpired()) {
+                finish(ToolResult::fail(QStringLiteral("Nautilus Schwab request did not complete.")));
+                return;
+            }
+            if (!code.isEmpty()) {
+                const QJsonObject error{{"code", code}, {"error", message}};
+                finish(ToolResult::fail(QString::fromUtf8(QJsonDocument(error).toJson(QJsonDocument::Compact))));
+                return;
+            }
+            auto retry = options;
+            retry.timeout_ms = static_cast<int>(qMax<qint64>(1, deadline.remainingTime()));
+            self->run_(command, retry, [finish](python::PythonResult retried) {
+                finish(decode_call_result(retried));
+            });
+        });
     });
 }
 

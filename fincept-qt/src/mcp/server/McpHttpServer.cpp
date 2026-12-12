@@ -16,6 +16,7 @@
 #include "mcp/server/ToolApprovalDialog.h"
 #include "python/PythonRunner.h"
 #include "python/PythonSetupManager.h"
+#include "services/market_data/SchwabOAuth.h"
 #include "storage/secure/SecureStorage.h"
 
 #include <QCoreApplication>
@@ -474,7 +475,7 @@ void McpHttpServer::discover_nautilus_tools() {
                     QStringLiteral("nautilus_backtest/cli.py"), {QStringLiteral("--mcp"), command}, options,
                     std::move(done));
             },
-            this);
+            this, [](schwab::OAuth::Callback done) { schwab::OAuth::instance().refresh(std::move(done)); });
         connect(&setup, &python::PythonSetupManager::nautilus_ready_changed, tools, [tools]() { tools->discover(true); });
     }
     tools->discover();

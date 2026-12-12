@@ -8,6 +8,7 @@
 #include "python/PythonSetupManager.h"
 #include "python/PythonWorker.h"
 #include "config/NautilusDataCredentials.h"
+#include "services/market_data/SchwabOAuth.h"
 #include "storage/secure/SecureStorage.h"
 
 #include <QCoreApplication>
@@ -754,6 +755,11 @@ QProcessEnvironment PythonRunner::build_python_env() const {
     for (const QString& key : nautilus_data::alpaca_credentials())
         env.remove(key); // These keys use their own command-scoped injection below.
 
+    env.remove(QLatin1String(nautilus_data::kSchwabKey));
+    env.remove(QLatin1String(nautilus_data::kSchwabSecret));
+    env.remove(QLatin1String(nautilus_data::kSchwabAccessToken));
+    env.remove(QLatin1String(nautilus_data::kSchwabStatus));
+
     return env;
 }
 
@@ -1249,6 +1255,11 @@ void PythonRunner::start_next() {
                 const SecretRead secret = SecureStorage::instance().read(key);
                 if (secret.found() && !secret.value.isEmpty())
                     env.insert(key, secret.value);
+            }
+            if (req.credential_allowlist->contains(QLatin1String(nautilus_data::kSchwabStatus))) {
+                const bool ingest = req.args.back() == QStringLiteral("ingest_data");
+                schwab::OAuth::add_to_environment(env, ingest &&
+                    req.credential_allowlist->contains(QLatin1String(nautilus_data::kSchwabAccessToken)));
             }
         }
         proc->setProcessEnvironment(env);

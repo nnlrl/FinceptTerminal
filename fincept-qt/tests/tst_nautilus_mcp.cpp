@@ -70,7 +70,9 @@ class TestNautilusMcp : public QObject {
         QCOMPARE(future.result().data, QJsonValue(output));
     }
 
-    void alpaca_credentials_are_requested_only_for_data_tools() {
+    void historical_credentials_are_scoped_and_schwab_refresh_is_lazy() {
+        int refreshes = 0;
+        bool fail_next_schwab = false;
         auto& provider = McpProvider::instance();
         NautilusMcpTools tools(provider, [] { return true; },
                                [&](const QString& command, const auto& options, auto done) {
@@ -87,9 +89,23 @@ class TestNautilusMcp : public QObject {
             const bool needs_alpaca = command == QStringLiteral("list_datasets") ||
                 (command == QStringLiteral("ingest_data") &&
                  object(options.stdin_data).value("source") == QStringLiteral("alpaca"));
-            QCOMPARE(*options.credential_allowlist,
-                     needs_alpaca ? fincept::nautilus_data::alpaca_credentials() : QStringList{});
+            auto allowed = needs_alpaca ? fincept::nautilus_data::alpaca_credentials() : QStringList{};
+            const bool needs_schwab = command == QStringLiteral("ingest_data") &&
+                object(options.stdin_data).value("source") == QStringLiteral("schwab");
+            if (needs_schwab || command == QStringLiteral("list_datasets"))
+                allowed << QLatin1String(fincept::nautilus_data::kSchwabStatus);
+            if (needs_schwab)
+                allowed << QLatin1String(fincept::nautilus_data::kSchwabAccessToken);
+            QCOMPARE(*options.credential_allowlist, allowed);
+            if (needs_schwab && fail_next_schwab) {
+                fail_next_schwab = false;
+                done(reply(QStringLiteral(R"({"error":"Access expired.","code":"schwab_refresh_required"})"), 2));
+                return;
+            }
             done(reply(QStringLiteral("{}")));
+        }, nullptr, [&](auto done) {
+            ++refreshes;
+            done({}, {});
         });
         tools.discover();
         QTRY_VERIFY(provider.has_tool(QStringLiteral("list_datasets")));
@@ -103,6 +119,12 @@ class TestNautilusMcp : public QObject {
             QTRY_VERIFY(call.isFinished());
             QVERIFY(call.result().success);
         }
+        QCOMPARE(refreshes, 0);
+        fail_next_schwab = true;
+        const auto call = provider.call_tool_async(QStringLiteral("ingest_data"), {{"source", "schwab"}});
+        QTRY_VERIFY(call.isFinished());
+        QVERIFY(call.result().success);
+        QCOMPARE(refreshes, 1);
     }
 
     void missing_runtime_and_invalid_discovery_leave_existing_tools_available() {

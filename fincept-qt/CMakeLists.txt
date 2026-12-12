@@ -1177,6 +1177,7 @@ set(MCP_SOURCES
     src/mcp/McpManager.cpp
     src/mcp/McpInit.cpp
     src/mcp/NautilusMcpTools.cpp
+    src/services/market_data/SchwabOAuth.cpp
     src/mcp/SchemaValidator.cpp
     src/mcp/ToolSelfTest.cpp
     src/mcp/GeminiSchema.cpp
@@ -3453,6 +3454,7 @@ set_source_files_properties(
     src/mcp/McpManager.cpp
     src/mcp/McpInit.cpp
     src/mcp/NautilusMcpTools.cpp
+    src/services/market_data/SchwabOAuth.cpp
     src/mcp/SchemaValidator.cpp
     src/mcp/ToolSelfTest.cpp
     src/mcp/GeminiSchema.cpp

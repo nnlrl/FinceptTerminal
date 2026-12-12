@@ -7,16 +7,20 @@
 #include "no_auth/data_sources/providers/CoinGeckoOverview.h"
 #include "screens/settings/SettingsRowHelpers.h"
 #include "screens/settings/SettingsStyles.h"
+#include "services/market_data/SchwabOAuth.h"
 #include "storage/secure/SecureStorage.h"
 #include "ui/theme/Theme.h"
 
+#include <QDesktopServices>
 #include <QFrame>
 #include <QHBoxLayout>
+#include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
 #include <QList>
 #include <QMessageBox>
 #include <QPair>
+#include <QPointer>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QShowEvent>
@@ -35,6 +39,8 @@ const QList<CredDef> CRED_KEYS = {
     {"DATABENTO_API_KEY", "Databento"},
     {QLatin1String(nautilus_data::kAlpacaKey), "Nautilus Alpaca Paper Data Key"},
     {QLatin1String(nautilus_data::kAlpacaSecret), "Nautilus Alpaca Paper Data Secret"},
+    {QLatin1String(nautilus_data::kSchwabKey), "Nautilus Schwab App Key"},
+    {QLatin1String(nautilus_data::kSchwabSecret), "Nautilus Schwab App Secret"},
     {"FRED_API_KEY", "FRED (Federal Reserve)"},
     {"NEWSAPI_KEY", "NewsAPI"},
     {"BINANCE_API_KEY", "Binance API Key"},
@@ -297,6 +303,13 @@ void CredentialsSection::build_card(int index) {
         }
     });
 
+    if (key == QLatin1String(nautilus_data::kSchwabSecret)) {
+        auto* authorize_btn = new QPushButton(tr("Sign in to Schwab"), body);
+        authorize_btn->setProperty("fincept_agent_risk", "account");
+        bhl->addWidget(authorize_btn);
+        connect(authorize_btn, &QPushButton::clicked, this, &CredentialsSection::authorize_schwab);
+    }
+
     cvl->addWidget(body);
     wrap_lay->addWidget(card);
 
@@ -305,6 +318,42 @@ void CredentialsSection::build_card(int index) {
         wrap->hide();
     cards_layout_->addWidget(wrap);
     cred_cards_[key] = wrap;
+}
+
+void CredentialsSection::authorize_schwab() {
+    bool accepted = false;
+    const auto redirect = QInputDialog::getText(this, tr("Sign in to Schwab"),
+        tr("Enter the HTTPS loopback callback URL registered in the Schwab developer portal."),
+        QLineEdit::Normal, QStringLiteral("https://127.0.0.1"), &accepted);
+    if (!accepted)
+        return;
+    const auto authorization = schwab::OAuth::begin(redirect.trimmed());
+    if (authorization.url.isEmpty()) {
+        QMessageBox::warning(this, tr("Schwab Authorization"),
+            tr("Save the Schwab app key and secret and enter a valid HTTPS loopback callback URL."));
+        return;
+    }
+    if (!QDesktopServices::openUrl(authorization.url)) {
+        QMessageBox::warning(this, tr("Schwab Authorization"), tr("Could not open the Schwab sign-in page."));
+        return;
+    }
+    const auto callback = QInputDialog::getText(this, tr("Complete Schwab Sign-In"),
+        tr("After sign-in and consent, copy the full callback URL from your browser address bar. "
+           "The loopback page can show a connection error. Paste the URL here."),
+        QLineEdit::Password, {}, &accepted);
+    if (!accepted)
+        return;
+    schwab::OAuth::instance().complete(authorization, callback.trimmed(),
+        [self = QPointer(this)](const QString& code, const QString& message) {
+            if (!self)
+                return;
+            if (code.isEmpty()) {
+                QMessageBox::information(self, tr("Schwab Authorization"),
+                    tr("Schwab Market Data authorization saved."));
+            } else {
+                QMessageBox::warning(self, tr("Schwab Authorization"), message);
+            }
+        });
 }
 
 void CredentialsSection::load_card_state(const QString& key) {

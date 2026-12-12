@@ -109,6 +109,48 @@ simulated fills. In the synthetic example, both simulated arms produce $27.50
 net PnL, while the opening-price projection produces $47.50. The synthetic
 example supplies no evidence about real SPY execution.
 
+## Ingest historical Schwab bars
+
+Register a Schwab Trader API application with Market Data access and an HTTPS
+loopback callback such as `https://127.0.0.1`. In **Settings › Credentials**,
+save **Nautilus Schwab App Key** and **Nautilus Schwab App Secret**, then choose
+**Sign in to Schwab**. Enter the exact callback URL registered for the
+application. After consenting at Schwab, paste the full callback URL from the
+browser into the terminal's masked field. A connection error on the loopback
+page is expected during this manual callback flow. The terminal verifies the
+callback URL and state before exchanging the code. Keep that URL local.
+
+The terminal stores the application credentials and OAuth session in SecureStorage.
+When uncached data requires authorization, the terminal uses the server-provided
+access-token expiry and retries once after refresh. If Schwab rejects the refresh
+grant, sign in again in Settings. `list_datasets` reports missing application
+credentials, an unavailable session with a reason, or a configured session.
+Entitlement and refresh-token validity are checked during fetching.
+
+Use `{"source":"schwab","symbol":"SPY","granularity":"1m","start_ns":"…","end_ns":"…"}`
+with `ingest_data`. The source provides native regular-session `1m` (default)
+and `1d` candles with Schwab's default adjustment. Select by bucket start
+using a half-open UTC interval. Availability is the minute close or the next
+New York midnight for daily candles. The adapter rejects ranges that include
+an unfinished bucket. For uncached minute data, it rejects requests older
+than a provisional 48-day lookback. Cached ranges and snapshots remain usable
+with expired or missing credentials. Select a snapshot for backtesting with
+`{"source":"schwab","snapshot_id":"…"}`.
+
+For stand-alone CLI ingestion, supply a valid short-lived access token in the
+`FINCEPT_NAUTILUS_SCHWAB_ACCESS_TOKEN` process environment from a local secret
+manager. The terminal manages refresh through the desktop MCP tool. The CLI
+can discover and read cached datasets without credentials.
+
+Offline tests use synthetic responses matching the published schema. Actual
+SPY ingestion and backtesting, observed access and refresh lifetimes, earliest
+accepted minute and daily bars, and recording real responses are pending
+account authorization. NNL-173 can reuse the desktop OAuth service when its
+live market data adapter is ready.
+
+[Schwab Developer Portal](https://developer.schwab.com/products/trader-api--individual)
+· [schwab-py historical data reference](https://schwab-py.readthedocs.io/en/stable/client.html)
+
 ## Run and read a synthetic backtest
 
 [Provision the Nautilus sandbox](NAUTILUS_STRATEGIES.md) before executing a strategy.
