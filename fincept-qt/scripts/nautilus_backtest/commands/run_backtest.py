@@ -8,11 +8,14 @@ import json
 
 from ..protocol import Command, UserError, object_schema
 from ..report import canonical_json
+from ..research import RESEARCH_ID, get_research, reserve_attempt
 from ..strategy_validation import (
     INLINE_STRATEGY, LOCAL_DATA, LOCAL_STRATEGY, MCP_DATA, enforce_mcp_inputs, prepare_strategy,
 )
+from ..validation_windows import HOLDOUT_SCHEMA, WALK_FORWARD_SCHEMA, run_validation, validation_plan
 
-MANIFEST_VERSION = 2
+MANIFEST_VERSION = 3
+LEGACY_MANIFEST_VERSION = 2
 MAX_SEED = 2**32 - 1
 
 
@@ -38,11 +41,12 @@ def run_backtest(
 ) -> dict:
     from ..engine import usd
     from ..market_data import load_market_data
+    from ..performance import daily_returns, sharpe_metrics
     from ..report import write_report
     from ..sandbox import run_isolated
     from ..snapshot import SNAPSHOT_VERSION, snapshot_hash
 
-    if request.keys() - {"data", "strategy", "config"}:
+    if request.keys() - {"data", "strategy", "config", "research_id", "holdout", "walk_forward"}:
         raise UserError("invalid_request", "Unknown backtest field.")
     # Strategies can observe mapping iteration order. Execute the same order
     # used in the serialized replay request.
@@ -61,6 +65,10 @@ def run_backtest(
     if type(seed) is not int or not 0 <= seed <= MAX_SEED:
         raise UserError("invalid_config", "config.seed must be an unsigned 32-bit integer.")
 
+    research_id = request.get("research_id")
+    if "research_id" in request and expected_manifest is None:
+        get_research(research_id)
+
     nautilus_version = version("nautilus_trader")
     if expected_manifest is not None and expected_manifest.get("nautilus_version") != nautilus_version:
         raise UserError("nautilus_version_mismatch", "The installed Nautilus version differs from the saved backtest.")
@@ -78,8 +86,9 @@ def run_backtest(
     strategy_hash = sha256(strategy.source).hexdigest()
     if expected_manifest is not None and expected_manifest.get("strategy_hash") != strategy_hash:
         raise UserError("strategy_hash_mismatch", "The current strategy source hash differs from the saved backtest.")
+    schema_version = expected_manifest["schema_version"] if expected_manifest is not None else MANIFEST_VERSION
     manifest = {
-        "schema_version": MANIFEST_VERSION,
+        "schema_version": schema_version,
         "snapshot_version": SNAPSHOT_VERSION,
         "data_source": source,
         "source_variant": data.source_variant or {},
@@ -92,9 +101,32 @@ def run_backtest(
         "config": {"starting_cash": usd(starting_cash), "fixed_fee": usd(fixed_fee), "seed": seed},
         "nautilus_version": nautilus_version,
     }
+    mode, windows = validation_plan(request, data)
+    if mode is not None:
+        manifest[mode] = request[mode]
+    if expected_manifest is not None:
+        research = expected_manifest.get("research")
+    elif research_id is not None:
+        research = reserve_attempt(research_id)
+    else:
+        research = None
+    if research is not None:
+        manifest["research"] = research
     if expected_manifest is not None and expected_manifest != manifest:
         raise UserError("manifest_mismatch", "The replay inputs differ from the saved backtest manifest.")
-    record = run_isolated(data, strategy, starting_cash, fixed_fee, seed)
+    attempt_count = research["attempt_number"] if research is not None else None
+
+    def simulate(partition):
+        record = run_isolated(partition, strategy, starting_cash, fixed_fee, seed)
+        if schema_version == MANIFEST_VERSION:
+            returns = daily_returns(record["equity_curve"], starting_cash)
+            record["metrics"].update(sharpe_metrics(returns, attempt_count))
+        return record
+
+    if mode is None:
+        record = simulate(data)
+    else:
+        record = run_validation(mode, windows, data, simulate, starting_cash, attempt_count)
     record["manifest"] = manifest
     return {"run_id": write_report(record, replay_of=replay_of), "metrics": record["metrics"]}
 
@@ -106,10 +138,18 @@ CONFIG = object_schema({
 })
 
 
+OPTIONS = {
+    "config": CONFIG,
+    "research_id": RESEARCH_ID,
+    "holdout": HOLDOUT_SCHEMA,
+    "walk_forward": WALK_FORWARD_SCHEMA,
+}
+
+
 COMMAND = Command(
-    "Run a Nautilus strategy in isolation on historical data and save the backtest record.",
-    object_schema({"data": LOCAL_DATA, "strategy": LOCAL_STRATEGY, "config": CONFIG}, ("data", "strategy")),
+    "Run a Nautilus strategy in isolation. Supports research, holdout and rolling walk-forward windows.",
+    object_schema({"data": LOCAL_DATA, "strategy": LOCAL_STRATEGY, **OPTIONS}, ("data", "strategy")),
     run,
     mcp_validate=partial(enforce_mcp_inputs, required_data=True),
-    mcp_schema=object_schema({"data": MCP_DATA, "strategy": INLINE_STRATEGY, "config": CONFIG}, ("data", "strategy")),
+    mcp_schema=object_schema({"data": MCP_DATA, "strategy": INLINE_STRATEGY, **OPTIONS}, ("data", "strategy")),
 )
