@@ -1,0 +1,28 @@
+{
+  "state": {
+    "previous_short_above": false,
+    "previous_short_below": false,
+    "holding": false
+  },
+  "let": [
+    ["short_mean", ["if", [">=", "bar", 2], ["/", ["+", "close", ["at", 1]], 2], 0]],
+    ["long_mean", ["if", [">=", "bar", 3], ["/", ["+", ["+", "close", ["at", 1]], ["at", 2]], 3], 0]],
+    ["short_above", ["and", [">=", "bar", 3], [">", "short_mean", "long_mean"]]],
+    ["short_below", ["and", [">=", "bar", 3], ["<", "short_mean", "long_mean"]]]
+  ],
+  "rules": [
+    {
+      "when": ["and", [">=", "bar", 4], ["and", ["not", "holding"], ["and", ["not", "previous_short_above"], "short_above"]]],
+      "shares": 3
+    },
+    {
+      "when": ["and", [">=", "bar", 4], ["and", "holding", ["and", ["not", "previous_short_below"], "short_below"]]],
+      "shares": -3
+    }
+  ],
+  "update": {
+    "previous_short_above": "short_above",
+    "previous_short_below": "short_below",
+    "holding": ["if", ["==", "order", 0], "holding", [">", "order", 0]]
+  }
+}

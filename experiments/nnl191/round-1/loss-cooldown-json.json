@@ -1,0 +1,20 @@
+{
+  "state": {
+    "holding": false,
+    "entry_price": 0,
+    "earliest_entry_bar": 1
+  },
+  "let": [
+    ["entry_signal", ["and", ["<=", "close", 98], [">=", "bar", "earliest_entry_bar"]]],
+    ["exit_signal", ["or", [">=", "close", 102], ["<=", "close", ["-", "entry_price", 2]]]]
+  ],
+  "rules": [
+    {"when": ["and", "holding", "exit_signal"], "shares": -3},
+    {"when": ["and", ["not", "holding"], "entry_signal"], "shares": 3}
+  ],
+  "update": {
+    "holding": ["if", ["==", "order", 0], "holding", [">", "order", 0]],
+    "entry_price": ["if", [">", "order", 0], "close", "entry_price"],
+    "earliest_entry_bar": ["if", ["and", ["<", "order", 0], ["<", "close", "entry_price"]], ["+", "bar", 3], "earliest_entry_bar"]
+  }
+}

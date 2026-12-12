@@ -7,6 +7,8 @@ trailing exit and re-entry gate. Each arm uses the same three frozen tapes per
 request. The agent's run uses the first tape. The other two tapes are withheld
 until scoring.
 
+The [first offline round](RESULTS.md) records the paired outcomes and replay artifacts.
+
 ## Run a round
 
 1. Use the repository's pinned Python 3.13 Nautilus environment and the local

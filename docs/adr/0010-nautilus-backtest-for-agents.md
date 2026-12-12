@@ -178,6 +178,24 @@ against the actual release packaging before distribution.
   [schwab-py authentication](https://schwab-py.readthedocs.io/en/stable/auth.html)
   [schwab-py history](https://schwab-py.readthedocs.io/en/stable/client.html)
 
+## NNL-191 offline strategy interface study
+
+In six paired synthetic US-equity tasks, both native Python and the JSON
+prototype achieved **6/6 first-pass workflows**, **6/6 correct strategies**
+on all three tapes per task, and **6/6 satisfying both**. The requests ranged
+from SMA crosses and thresholds to recursive EMA, a loss-dependent cooldown,
+and trailing exits with conditional re-entry. The wrapper exercised the
+production CLI MCP mode and the Docker-isolated Nautilus runtime. Direct HTTP
+MCP, Claude Code, and authenticated Schwab history remain separate acceptance
+work. See the [results and reproducible artifacts](../../experiments/nnl191/RESULTS.md).
+
+**Recommendation:** use native Python Strategy subclasses for the first
+release and keep the JSON prototype as an experiment. Both arms covered the
+tested cases, and native callbacks also cover order events and multiple
+instruments. This round supplied no observed success-rate gain to justify a
+second production authoring interface. Revisit that choice if broader trials
+demonstrate a usability or operational benefit.
+
 ## Consequences
 
 Acceptance needs evidence outside the implementation: hand-computed PnL for

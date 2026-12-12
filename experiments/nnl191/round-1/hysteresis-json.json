@@ -1,0 +1,9 @@
+{
+  "state": {"position": 0},
+  "let": [],
+  "rules": [
+    {"when": ["and", ["==", "position", 0], ["<=", "close", 98]], "shares": 2},
+    {"when": ["and", [">", "position", 0], [">=", "close", 103]], "shares": -2}
+  ],
+  "update": {"position": ["+", "position", "order"]}
+}

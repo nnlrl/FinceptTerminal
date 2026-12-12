@@ -1,0 +1,20 @@
+{
+  "state": {"previous_ema": 0, "previous_close": 0, "holding": false},
+  "let": [
+    ["ema", ["if", ["==", "bar", 1], "close",
+      ["+", ["*", 0.5, "close"], ["*", 0.5, "previous_ema"]]]],
+    ["crosses_above", ["and", [">", "bar", 1],
+      ["and", ["<=", "previous_close", "previous_ema"], [">", "close", "ema"]]]],
+    ["crosses_below", ["and", [">", "bar", 1],
+      ["and", [">=", "previous_close", "previous_ema"], ["<", "close", "ema"]]]]
+  ],
+  "rules": [
+    {"when": ["and", ["not", "holding"], "crosses_above"], "shares": 5},
+    {"when": ["and", "holding", "crosses_below"], "shares": -5}
+  ],
+  "update": {
+    "previous_ema": "ema",
+    "previous_close": "close",
+    "holding": ["if", ["==", "order", 0], "holding", [">", "order", 0]]
+  }
+}

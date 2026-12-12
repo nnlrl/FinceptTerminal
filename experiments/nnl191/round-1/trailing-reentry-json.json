@@ -1,0 +1,26 @@
+{
+  "state": {
+    "holding": false,
+    "entry_eligible": true,
+    "peak_close": 0
+  },
+  "let": [
+    ["current_peak", ["if", "holding", ["max", "peak_close", "close"], "close"]],
+    ["breakout", ["and", [">=", "bar", 3], [">", "close", ["max", ["at", 1], ["at", 2]]]]]
+  ],
+  "rules": [
+    {
+      "when": ["and", "holding", ["or", ["<=", "close", 99], [">=", ["-", "current_peak", "close"], 3]]],
+      "shares": -6
+    },
+    {
+      "when": ["and", ["not", "holding"], ["and", "entry_eligible", ["and", [">=", "close", 101], "breakout"]]],
+      "shares": 6
+    }
+  ],
+  "update": {
+    "holding": ["if", ["==", "order", 0], "holding", [">", "order", 0]],
+    "entry_eligible": ["if", ["<", "order", 0], false, ["or", "entry_eligible", ["and", ["not", "holding"], ["<=", "close", 100]]]],
+    "peak_close": "current_peak"
+  }
+}
