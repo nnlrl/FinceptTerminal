@@ -29,7 +29,7 @@ EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
 BAR_TYPES = {"1m": "1-MINUTE", "1d": "1-DAY"}
 BOUND_SCHEMA = {"anyOf": [
     {"type": "string", "description": "UTC RFC3339 (Z) or decimal nanoseconds since Unix epoch."},
-    {"type": "integer", "minimum": 0, "exclusiveMaximum": 2**63},
+    {"type": "integer", "minimum": 0, "maximum": MAX_NS},
 ]}
 SELECTOR_PROPERTIES = {
     "source": {"type": "string"},

@@ -121,6 +121,22 @@ def test_describe_discovers_a_new_command_module_and_its_schema(tmp_path):
     assert invoke(tmp_path, "fixture_command", {"value": "ok"}, cli=cli) == {"value": "ok"}
 
 
+def test_describe_advertises_signed_64_bit_nanosecond_limits_for_mcp(tmp_path):
+    schemas = {
+        command["name"]: command["inputSchema"]["properties"]
+        for command in invoke(tmp_path, "describe", {}, mcp=True)["commands"]
+    }
+    largest_signed_int = 9_223_372_036_854_775_807
+    for mode in ("holdout", "walk_forward"):
+        for field in schemas["run_backtest"][mode]["properties"].values():
+            assert field["maximum"] == largest_signed_int
+    for boundary in ("start_ns", "end_ns"):
+        integer_schema = next(
+            field for field in schemas["ingest_data"][boundary]["anyOf"] if field["type"] == "integer"
+        )
+        assert integer_schema["maximum"] == largest_signed_int
+
+
 def test_cli_returns_json_for_user_and_internal_errors(tmp_path):
     bad_id = invoke(tmp_path, "get_run_report", {"run_id": "../escape"}, expected=2)
     assert bad_id["code"] == "invalid_run_id"

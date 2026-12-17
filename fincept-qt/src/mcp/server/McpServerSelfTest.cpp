@@ -720,7 +720,7 @@ int run_mcp_server_selftest() {
         const QJsonObject operation{{"name", tool}, {"description", description},
                                     {"inputSchema", schema}, {"exposure", "mcp"}};
         const QJsonObject catalogue{{"commands", QJsonArray{operation}}};
-        const QJsonObject large_result{{"series", QString(300 * 1024, QLatin1Char('0'))}};
+        const QJsonObject large_result{{"series", QString(12 * 1024, QLatin1Char('0'))}};
         bool ready = true;
         NautilusMcpTools nautilus(
             McpProvider::instance(), [&ready]() { return ready; },
@@ -762,9 +762,25 @@ int run_mcp_server_selftest() {
         const auto rejected = http_request(port, "POST", "/mcp", auth_headers(QStringLiteral("wrong-token")), payload);
         rep.check(rejected.status == 401, QStringLiteral("Nautilus relay rejects an invalid bearer"));
 
+        constexpr int preview_budget_kb = 8;
+        const int previous_budget_kb = server.result_budget_kb();
+        server.set_result_budget_kb(preview_budget_kb);
         const auto large = call_tool(port, token, tool, QJsonObject{{"large", true}}, 83).value("result").toObject();
-        rep.check(QJsonDocument::fromJson(first_text(large).toUtf8()).object() == large_result,
-                  QStringLiteral("Nautilus relay returns complete JSON above the usual preview budget"));
+        const auto blocks = large.value("content").toArray();
+        const QRegularExpression result_ref_rx(QStringLiteral(R"ref(ui_read\(ref="(res_[0-9a-f]+)")ref"));
+        const QString ref = blocks.isEmpty()
+                                ? QString()
+                                : result_ref_rx.match(blocks.last().toObject().value("text").toString()).captured(1);
+        rep.check(!large.value("isError").toBool() && !ref.isEmpty() &&
+                      first_text(large).toUtf8().size() < preview_budget_kb * 1024,
+                  QStringLiteral("Nautilus relay parks results above the configured preview budget"));
+
+        const QJsonObject read_args{{"ref", ref}, {"path", "data.series"}, {"limit", 16 * 1024}};
+        const auto page = call_tool(port, token, QStringLiteral("ui_read"), read_args, 84).value("result").toObject();
+        rep.check(!ref.isEmpty() && !page.value("isError").toBool() &&
+                      first_text(page).section(QLatin1Char('\n'), 1) == large_result.value("series").toString(),
+                  QStringLiteral("ui_read returns the complete stored Nautilus result"));
+        server.set_result_budget_kb(previous_budget_kb);
 
         ready = false;
         nautilus.discover(true);
