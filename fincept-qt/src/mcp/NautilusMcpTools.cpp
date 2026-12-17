@@ -21,6 +21,8 @@ constexpr int kDescribeTimeoutMs = 5000;
 // The existing Claude Code / Codex chat harness gives an MCP call 300 seconds.
 constexpr int kCallTimeoutMs = 290000;
 constexpr int kCancelPollMs = 100;
+// Covers the launcher's bounded Docker create and cleanup commands.
+constexpr int kSandboxTerminationGraceMs = 10000;
 constexpr qint64 kDescribeOutputBytes = 256 * 1024;
 constexpr qint64 kCallOutputBytes = 16 * 1024 * 1024;
 
@@ -212,6 +214,8 @@ void NautilusMcpTools::call_cli(const QString& command, const QJsonObject& args,
     auto options = cli_options(QJsonDocument(resolved).toJson(QJsonDocument::Compact),
                                std::min(context.timeout_ms, kCallTimeoutMs), kCallOutputBytes);
     const bool list = command == QStringLiteral("list_datasets");
+    if (command == QStringLiteral("run_backtest"))
+        options.termination_grace_ms = kSandboxTerminationGraceMs;
     const bool schwab = ingest && resolved.value("source") == QStringLiteral("schwab");
     if (list || (ingest && resolved.value("source") == QStringLiteral("alpaca")))
         options.credential_allowlist = nautilus_data::alpaca_credentials();

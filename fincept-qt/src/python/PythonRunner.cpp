@@ -12,6 +12,7 @@
 
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QDeadlineTimer>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
@@ -280,6 +281,38 @@ void PythonRunner::shutdown() {
     forget_credentials();
 }
 
+namespace {
+
+constexpr char kTerminationGraceProp[] = "fincept_termination_grace_ms";
+constexpr char kTerminatingProp[] = "fincept_terminating";
+
+int termination_grace(QProcess* process) {
+#ifdef Q_OS_UNIX
+    return process->property(kTerminationGraceProp).toInt();
+#else
+    Q_UNUSED(process);
+    return 0;
+#endif
+}
+
+void stop_process(QProcess* child) {
+    const int grace = termination_grace(child);
+    if (grace <= 0) {
+        process::kill_tree(child);
+        return;
+    }
+    if (child->property(kTerminatingProp).toBool())
+        return;
+    child->setProperty(kTerminatingProp, true);
+    QTimer::singleShot(grace, child, [child]() {
+        if (child->state() != QProcess::NotRunning)
+            process::kill_tree(child);
+    });
+    child->terminate();
+}
+
+} // namespace
+
 void PythonRunner::shutdown_now() {
     if (QThread::currentThread() != thread()) {
         LOG_WARN("Python", "Script shutdown requested off the runner's thread; skipped");
@@ -293,9 +326,18 @@ void PythonRunner::shutdown_now() {
     const QList<QProcess*> running = proc_buffers_.keys();
     for (QProcess* p : running) {
         p->disconnect(this); // finished / errorOccurred / readyRead no longer reach the runner
-        process::kill_tree(p);
+        stop_process(p);
     }
+    int cleanup_ms = 0;
+    for (QProcess* p : running)
+        cleanup_ms = qMax(cleanup_ms, termination_grace(p));
+    const QDeadlineTimer cleanup_deadline(cleanup_ms);
     for (QProcess* p : running) {
+        if (p->state() != QProcess::NotRunning && termination_grace(p) > 0) {
+            p->waitForFinished(static_cast<int>(cleanup_deadline.remainingTime()));
+            if (p->state() != QProcess::NotRunning)
+                process::kill_tree(p);
+        }
         if (p->state() != QProcess::NotRunning)
             p->waitForFinished(1000); // aboutToQuit only; the tree is already being killed
         for (const QString& f : p->property("spilled_files").toStringList())
@@ -978,7 +1020,7 @@ void PythonRunner::run_with_options(const QString& script, const QStringList& ar
 
     queue_.enqueue({script, args, std::move(cb), std::move(on_line), opts.stdin_data,
                     script_supports_arg_spill(script, args), opts.expect_json, resolved_timeout, opts.cancel_token,
-                    opts.credential_allowlist, opts.max_output_bytes, opts.stream_stdout, opts.prepare_environment});
+                    opts.credential_allowlist, opts.max_output_bytes, opts.stream_stdout, opts.prepare_environment, opts.termination_grace_ms});
     start_next();
 }
 
@@ -1244,6 +1286,7 @@ void PythonRunner::start_next() {
         }
         if (req.prepare_environment)
             req.prepare_environment(env);
+        proc->setProperty(kTerminationGraceProp, req.termination_grace_ms);
         proc->setProcessEnvironment(env);
         proc->setWorkingDirectory(scripts_dir_);
 
@@ -1298,7 +1341,7 @@ void PythonRunner::start_next() {
             if (max_output > 0 && proc_buffers_[proc].stdout_buf.size() > max_output) {
                 proc->setProperty(kPyRunnerOutputCappedProp, true);
                 LOG_WARN("Python", QString("Script output over the cap, stopping it cap_mb=%1").arg(max_output >> 20));
-                process::kill_tree(proc);
+                stop_process(proc);
                 return;
             }
             drain_lines(false);
@@ -1576,7 +1619,7 @@ void PythonRunner::start_next() {
                 LOG_ERROR("Python", QString("Script timed out script=%1 budget_ms=%2").arg(wd_script).arg(wd_budget));
                 telemetry::UsageReporter::note_python_error(wd_script, QStringLiteral("timeout"), QString());
                 timed_out->store(true);
-                process::kill_tree(proc);
+                stop_process(proc);
             });
             watchdog->start();
         }
@@ -1599,7 +1642,7 @@ void PythonRunner::start_next() {
                     return;
                 LOG_INFO("Python", QString("Script cancelled script=%1").arg(cancel_script));
                 proc->setProperty(kPyRunnerCancelledProp, true);
-                process::kill_tree(proc);
+                stop_process(proc);
             });
             cancel_poll->start();
         }

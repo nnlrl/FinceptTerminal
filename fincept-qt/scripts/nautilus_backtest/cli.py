@@ -5,6 +5,7 @@ from importlib import import_module
 import json
 import math
 from pathlib import Path
+import signal
 import sys
 import traceback
 
@@ -81,5 +82,13 @@ def main() -> int:
     return 0
 
 
+def terminate(signum: int, _frame) -> None:
+    # Unwind subprocess and temporary-directory cleanup. Additional SIGTERM
+    # requests must not interrupt a cleanup already in progress.
+    signal.signal(signum, signal.SIG_IGN)
+    raise SystemExit(128 + signum)
+
+
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, terminate)
     raise SystemExit(main())

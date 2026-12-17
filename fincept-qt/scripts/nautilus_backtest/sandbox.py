@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import selectors
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,7 @@ WORKER_FILES = (
 MAX_REPORT_BYTES = 32 * 1024 * 1024
 MAX_LOG_BYTES = 64 * 1024
 CLEANUP_SECONDS = 5
+CREATE_SECONDS = 3
 
 
 def unavailable(message: str, output: bytes = b"") -> UserError:
@@ -205,10 +207,16 @@ def run_isolated(
                            "--mount", f"type=bind,src={root / 'worker'},target=/worker,readonly,bind-recursive=disabled",
                            "--entrypoint", "/usr/bin/timeout", image, "--signal=KILL", f"{timeout + 3}s",
                            "/usr/local/bin/python", "-Bsu", "-m", "nautilus_backtest.sandbox_worker"]
-                identifier = verified_command(docker, env, deadline, *command)
-                if not re.fullmatch(r"[0-9a-f]{64}", identifier):
-                    raise unavailable("Docker did not return a container ID.")
-                container = identifier
+                # Let the short Docker create complete before handling SIGTERM.
+                # Cleanup can then remove the returned ID or the same unique name.
+                previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM})
+                try:
+                    identifier = verified_command(docker, env, min(deadline, time.monotonic() + CREATE_SECONDS), *command)
+                    if not re.fullmatch(r"[0-9a-f]{64}", identifier):
+                        raise unavailable("Docker did not return a container ID.")
+                    container = identifier
+                finally:
+                    signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
                 code, response = capture(docker, env, deadline, container, log)
                 state = json.loads(verified_command(docker, env, deadline, "inspect", "--type", "container",
                                                     "--format", "{{json .State}}", container))

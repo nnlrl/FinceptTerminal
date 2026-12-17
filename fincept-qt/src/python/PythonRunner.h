@@ -94,6 +94,10 @@ class PythonRunner : public QObject {
 
         /// Optional process environment prepared by the trusted caller at spawn time.
         std::function<void(QProcessEnvironment&)> prepare_environment;
+
+        /// POSIX subprocesses owning resources outside their process tree can
+        /// opt into SIGTERM and a bounded cleanup window before the hard kill.
+        int termination_grace_ms = 0;
     };
 
     /// Sentinel for RunOptions::timeout_ms — resolve the budget from the script
@@ -224,6 +228,7 @@ class PythonRunner : public QObject {
         /// See RunOptions::stream_stdout.
         bool stream_stdout = true;
         std::function<void(QProcessEnvironment&)> prepare_environment;
+        int termination_grace_ms = 0;
     };
     QQueue<QueuedRequest> queue_;
 
