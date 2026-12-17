@@ -95,6 +95,7 @@ def execute() -> dict:
         strategy = load_strategy(INPUTS / "strategy.py", data, request["parameters"], request["seed"])
         record = run_engine(
             data, strategy, Decimal(request["starting_cash"]), Decimal(request["fixed_fee"]), request["seed"],
+            legacy_equity_timestamps=request["legacy_equity_timestamps"],
         )
         return {"record": record}
     except BaseException as exc:

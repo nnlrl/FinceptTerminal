@@ -101,3 +101,61 @@ def make_strategy(context, parameters):
     assert study["provenance"]["source_variant"]["feed"] == "sip"
     assert [row["bar_open_price"] for row in study["fills"]] == ["100.000000", "105.000000"]
     assert requests == ["trades", "bars"]
+
+
+def test_active_session_reports_minute_marks_and_all_fills(cli, monkeypatch):
+    from nautilus_backtest.sources import alpaca
+
+    # With one JSON equity object per trade this exceeds the worker's 32 MiB
+    # response cap. An active SPY session can easily have this many prints.
+    trade_count = 370_000
+    page_size = 10_000
+
+    def fetch(url, params, headers):
+        offset = int(params.get("page_token", 0))
+        stop = min(trade_count, offset + page_size)
+        trades = [
+            {"t": f'2024-01-02T14:{30 + index // 185_000}:00.{index % 185_000:09d}Z',
+             "p": 100 + index // 185_000, "i": index + 1, "s": 100, "x": "V", "z": "C", "c": ["@"]}
+            for index in range(offset, stop)
+        ]
+        following = str(stop) if stop < trade_count else None
+        return 200, {}, json.dumps({"symbol": "SPY", "trades": trades, "next_page_token": following})
+
+    monkeypatch.setenv("FINCEPT_NAUTILUS_ALPACA_KEY", "fixture-key")
+    monkeypatch.setenv("FINCEPT_NAUTILUS_ALPACA_SECRET", "fixture-secret")
+    monkeypatch.setattr(alpaca, "SOURCE", alpaca.Alpaca(fetcher=fetch))
+    selector = {"source": "alpaca", "symbol": "SPY",
+                "start_ns": "2024-01-02T14:30:00Z", "end_ns": "2024-01-02T14:32:00Z"}
+    snapshot = cli.execute(["ingest_data"], json.dumps(selector))
+    assert snapshot["row_count"] == trade_count
+    strategy = {"source": """
+from nautilus_trader.model import OrderSide, Quantity
+from nautilus_trader.trading import Strategy
+
+class BuyFirstTrade(Strategy):
+    entered = False
+
+    def on_start(self):
+        self.subscribe_trades(self.context.instrument_id)
+
+    def on_trade(self, trade):
+        if not self.entered:
+            self.entered = True
+            self.submit_order(self.order_factory.market(
+                self.context.instrument_id, OrderSide.BUY, Quantity.from_int(10)))
+
+def make_strategy(context, parameters):
+    strategy = BuyFirstTrade()
+    strategy.context = context
+    return strategy
+"""}
+    summary = cli.execute(["run_backtest"], json.dumps({"data": selector, "strategy": strategy}))
+    report = cli.execute(["get_run_report"], json.dumps({"run_id": summary["run_id"]}))
+    assert report["manifest"]["equity_sampling"] == "last_trade_per_utc_minute"
+    assert report["metrics"]["net_pnl"] == "10.00"
+    assert len(report["fills"]) == 1
+    assert [r["equity"] for r in report["equity_curve"]] == ["10000.00", "10010.00"]
+    assert [r["ts_event"] for r in report["equity_curve"]] == [
+        1704205800000184999, 1704205860000184999,
+    ]

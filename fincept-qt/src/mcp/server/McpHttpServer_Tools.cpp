@@ -105,7 +105,6 @@ struct ToolPolicyFacts {
     bool destructive = false;
     AuthLevel auth = AuthLevel::None;
     QString description;
-    bool preserve_result = false;
 };
 
 QJsonObject tool_entry(const McpProvider::ToolAuditInfo& info, const QString& advertised,
@@ -183,7 +182,7 @@ std::shared_ptr<const TerminalCatalogue> build_catalogue() {
         cat->tools.insert(advertised, meta);
         cat->internal_to_advertised.insert(info.name, advertised);
         cat->policy.insert(info.name,
-                           ToolPolicyFacts{info.is_destructive, info.auth_required, info.description, info.delegated_schema});
+                           ToolPolicyFacts{info.is_destructive, info.auth_required, info.description});
         cat->entries.append(tool_entry(info, advertised, meta.input_schema));
     }
     return cat;
@@ -453,12 +452,11 @@ class TerminalBackend final : public server::McpServerBackend {
             future = McpProvider::instance().call_tool_async(internal, req.args, ctx);
         }
 
-        // CLI relays forward their complete bounded JSON. Pages of a stored
-        // result also bypass this preview step, since re-parking them would loop.
+        // Pages of a stored result bypass this preview step so re-parking them cannot loop.
         const bool is_stored_result_page =
             internal == QLatin1String("ui_read") &&
             req.args.value(QStringLiteral("ref")).toString().startsWith(QLatin1String("res_"));
-        const bool allow_park = !facts.preserve_result && !is_stored_result_page;
+        const bool allow_park = !is_stored_result_page;
         const int budget = req.result_budget_bytes > 0 ? req.result_budget_bytes : state->result_budget_bytes.load();
         const QString tool_name = internal;
         future

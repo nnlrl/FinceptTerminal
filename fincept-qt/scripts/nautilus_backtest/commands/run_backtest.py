@@ -14,8 +14,9 @@ from ..strategy_validation import (
 )
 from ..validation_windows import HOLDOUT_SCHEMA, WALK_FORWARD_SCHEMA, run_validation, validation_plan
 
-MANIFEST_VERSION = 3
-LEGACY_MANIFEST_VERSION = 2
+MANIFEST_VERSION = 4
+SHARPE_MANIFEST_VERSION = 3
+SUPPORTED_MANIFEST_VERSIONS = {2, SHARPE_MANIFEST_VERSION, MANIFEST_VERSION}
 MAX_SEED = 2**32 - 1
 
 
@@ -40,7 +41,7 @@ def run_backtest(
     request: dict, *, expected_manifest: dict | None = None, replay_of: str | None = None
 ) -> dict:
     from ..engine import usd
-    from ..market_data import load_market_data
+    from ..market_data import MarketData, load_market_data
     from ..performance import daily_returns, sharpe_metrics
     from ..report import write_report
     from ..sandbox import run_isolated
@@ -101,6 +102,9 @@ def run_backtest(
         "config": {"starting_cash": usd(starting_cash), "fixed_fee": usd(fixed_fee), "seed": seed},
         "nautilus_version": nautilus_version,
     }
+    if schema_version >= MANIFEST_VERSION:
+        manifest["equity_timestamp_basis"] = "market_event_availability_ns"
+        manifest["equity_sampling"] = "last_trade_per_utc_minute" if data.bar_type is None else "each_bar"
     mode, windows = validation_plan(request, data)
     if mode is not None:
         manifest[mode] = request[mode]
@@ -116,9 +120,12 @@ def run_backtest(
         raise UserError("manifest_mismatch", "The replay inputs differ from the saved backtest manifest.")
     attempt_count = research["attempt_number"] if research is not None else None
 
-    def simulate(partition):
-        record = run_isolated(partition, strategy, starting_cash, fixed_fee, seed)
-        if schema_version == MANIFEST_VERSION:
+    def simulate(partition: MarketData) -> dict:
+        record = run_isolated(
+            partition, strategy, starting_cash, fixed_fee, seed,
+            legacy_equity_timestamps=schema_version < MANIFEST_VERSION,
+        )
+        if schema_version >= SHARPE_MANIFEST_VERSION:
             returns = daily_returns(record["equity_curve"], starting_cash)
             record["metrics"].update(sharpe_metrics(returns, attempt_count))
         return record

@@ -58,6 +58,8 @@ def execute(args: list[str], payload: str) -> dict:
             raise UserError("invalid_command", f"Command is not available through MCP: {command_name}")
         if command.mcp_validate is not None:
             command.mcp_validate(request)
+        if command.mcp_run is not None:
+            return command.mcp_run(request)
     return command.run(request)
 
 

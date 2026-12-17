@@ -131,3 +131,29 @@ def test_cli_returns_json_for_user_and_internal_errors(tmp_path):
     (damaged / "manifest.json").write_text("broken", encoding="utf-8")
     failure = invoke(tmp_path, "get_run_report", {"run_id": "a" * 32}, expected=1)
     assert failure["code"] == "internal_error"
+
+
+def test_mcp_report_pages_deliver_every_saved_row(tmp_path):
+    report = run_report(tmp_path, {"1": 10, "3": -10}, "1.25")
+    request = {"run_id": report["run_id"]}
+    index = invoke(tmp_path, "get_run_report", request, mcp=True)
+    assert index == {"run_id": report["run_id"], "fill_count": 2, "equity_row_count": 4}
+    for section in ("manifest", "metrics"):
+        value = invoke(tmp_path, "get_run_report", {**request, "section": section}, mcp=True)
+        assert value[section] == report[section]
+    for section in ("fills", "equity_curve"):
+        rows = []
+        offset = 0
+        while offset is not None:
+            page = invoke(tmp_path, "get_run_report", {
+                **request, "section": section, "offset": offset, "limit": 1,
+            }, mcp=True)
+            assert page["offset"] == offset
+            assert page["total"] == len(report[section])
+            rows.extend(page[section])
+            offset = page["next_offset"]
+        assert rows == report[section]
+    invalid = invoke(tmp_path, "get_run_report", {
+        **request, "section": "fills", "offset": -1,
+    }, mcp=True, expected=2)
+    assert invalid["code"] == "invalid_request"

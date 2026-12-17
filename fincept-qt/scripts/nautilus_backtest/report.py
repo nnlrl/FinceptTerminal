@@ -51,13 +51,17 @@ def report_directory(run_id: str) -> Path:
     return directory
 
 
+def read_section(directory: Path, section: str) -> dict | list[dict]:
+    return json.loads((directory / f"{section}.json").read_text(encoding="utf-8"))
+
+
 def read_manifest(run_id: str) -> dict:
-    return json.loads((report_directory(run_id) / "manifest.json").read_text(encoding="utf-8"))
+    return read_section(report_directory(run_id), "manifest")
 
 
 def read_report(run_id: str) -> dict:
     directory = report_directory(run_id)
     return {"run_id": run_id, **{
-        key: json.loads((directory / f"{key}.json").read_text(encoding="utf-8"))
+        key: read_section(directory, key)
         for key in ARTIFACTS
     }}
