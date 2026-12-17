@@ -5,6 +5,7 @@
 
 #include "mcp/server/McpHttpServer.h"
 
+#include "config/NautilusDataCredentials.h"
 #include "core/config/AppConfig.h"
 #include "core/logging/Logger.h"
 #include "core/process/HostExec.h"
@@ -17,6 +18,7 @@
 #include "python/PythonRunner.h"
 #include "python/PythonSetupManager.h"
 #include "services/market_data/SchwabOAuth.h"
+#include "storage/repositories/SettingsRepository.h"
 #include "storage/secure/SecureStorage.h"
 
 #include <QCoreApplication>
@@ -28,6 +30,7 @@
 #include <QJsonDocument>
 #include <QMutexLocker>
 #include <QPointer>
+#include <QProcessEnvironment>
 #include <QRandomGenerator>
 #include <QThread>
 #include <QThreadPool>
@@ -471,11 +474,39 @@ void McpHttpServer::discover_nautilus_tools() {
             McpProvider::instance(), [&setup]() { return setup.nautilus_ready(); },
             [](const QString& command, const python::PythonRunner::RunOptions& options,
                python::PythonRunner::Callback done) {
+                auto launch = options;
+                const auto allowed = options.credential_allowlist.value_or(QStringList{});
+                const bool ingest = command == QStringLiteral("ingest_data");
+                const bool list = command == QStringLiteral("list_datasets");
+                launch.prepare_environment = [allowed, ingest, list](QProcessEnvironment& env) {
+                    // MCP uses the desktop setting, independent of the shell's local CLI setting.
+                    env.remove(QStringLiteral("FINCEPT_NAUTILUS_DEFAULT_SOURCE"));
+                    if (ingest || list) {
+                        for (const QString& key : nautilus_data::alpaca_credentials()) {
+                            if (!allowed.contains(key))
+                                continue;
+                            const SecretRead secret = SecureStorage::instance().read(key);
+                            if (secret.found() && !secret.value.isEmpty())
+                                env.insert(key, secret.value);
+                        }
+                        if (allowed.contains(QLatin1String(nautilus_data::kSchwabStatus)))
+                            schwab::OAuth::add_to_environment(env, ingest &&
+                                allowed.contains(QLatin1String(nautilus_data::kSchwabAccessToken)));
+                    }
+                };
                 python::PythonRunner::instance().run_with_options(
-                    QStringLiteral("nautilus_backtest/cli.py"), {QStringLiteral("--mcp"), command}, options,
+                    QStringLiteral("nautilus_backtest/cli.py"), {QStringLiteral("--mcp"), command}, launch,
                     std::move(done));
             },
-            this, [](schwab::OAuth::Callback done) { schwab::OAuth::instance().refresh(std::move(done)); });
+            this, [](schwab::OAuth::Callback done) { schwab::OAuth::instance().refresh(std::move(done)); },
+            []() {
+                const auto source = SettingsRepository::instance().get(QLatin1String(nautilus_data::kDefaultSourceSetting));
+                if (source.is_err()) {
+                    LOG_WARN("NautilusMcp", "Could not read the default Nautilus data source.");
+                    return QString{};
+                }
+                return source.value();
+            });
         connect(&setup, &python::PythonSetupManager::nautilus_ready_changed, tools, [tools]() { tools->discover(true); });
     }
     tools->discover();

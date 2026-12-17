@@ -73,6 +73,8 @@ class TestNautilusMcp : public QObject {
     void historical_credentials_are_scoped_and_schwab_refresh_is_lazy() {
         int refreshes = 0;
         bool fail_next_schwab = false;
+        QString default_source = QStringLiteral("schwab");
+        QJsonObject launched;
         auto& provider = McpProvider::instance();
         NautilusMcpTools tools(provider, [] { return true; },
                                [&](const QString& command, const auto& options, auto done) {
@@ -86,6 +88,7 @@ class TestNautilusMcp : public QObject {
                 ]})")));
                 return;
             }
+            launched = object(options.stdin_data);
             const bool needs_alpaca = command == QStringLiteral("list_datasets") ||
                 (command == QStringLiteral("ingest_data") &&
                  object(options.stdin_data).value("source") == QStringLiteral("alpaca"));
@@ -106,7 +109,7 @@ class TestNautilusMcp : public QObject {
         }, nullptr, [&](auto done) {
             ++refreshes;
             done({}, {});
-        });
+        }, [&] { return default_source; });
         tools.discover();
         QTRY_VERIFY(provider.has_tool(QStringLiteral("list_datasets")));
         for (const auto& [command, input] : QList<QPair<QString, QJsonObject>>{
@@ -121,9 +124,18 @@ class TestNautilusMcp : public QObject {
         }
         QCOMPARE(refreshes, 0);
         fail_next_schwab = true;
-        const auto call = provider.call_tool_async(QStringLiteral("ingest_data"), {{"source", "schwab"}});
+        const auto call = provider.call_tool_async(QStringLiteral("ingest_data"), {});
         QTRY_VERIFY(call.isFinished());
         QVERIFY(call.result().success);
+        QCOMPARE(launched.value("source").toString(), QStringLiteral("schwab"));
+        QCOMPARE(refreshes, 1);
+
+        default_source = QStringLiteral("alpaca");
+        const auto run = provider.call_tool_async(QStringLiteral("run_backtest"),
+                                                  {{"data", QJsonObject{{"snapshot_id", "fixture"}}}});
+        QTRY_VERIFY(run.isFinished());
+        QVERIFY(run.result().success);
+        QCOMPARE(launched.value("data").toObject().value("source").toString(), QStringLiteral("alpaca"));
         QCOMPARE(refreshes, 1);
     }
 

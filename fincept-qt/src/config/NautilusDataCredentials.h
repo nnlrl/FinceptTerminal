@@ -4,6 +4,8 @@
 
 namespace fincept::nautilus_data {
 
+inline constexpr char kDefaultSourceSetting[] = "nautilus_default_source";
+
 inline constexpr char kAlpacaKey[] = "FINCEPT_NAUTILUS_ALPACA_KEY";
 inline constexpr char kAlpacaSecret[] = "FINCEPT_NAUTILUS_ALPACA_SECRET";
 

@@ -185,3 +185,20 @@ def test_failed_page_leaves_a_hole_and_successful_empty_interval_is_cached(cli, 
     assert requests[:4] == starts * 2
     assert requests[4:] == [("2024-01-02T14:30:00.000000005Z", None),
                             ("2024-01-02T14:30:00.000000005Z", "second")]
+
+
+
+def test_configured_default_source_resolves_before_ingest(cli, monkeypatch):
+    from nautilus_backtest.protocol import UserError
+
+    monkeypatch.setenv("FINCEPT_NAUTILUS_DEFAULT_SOURCE", "alpaca")
+    request = {"symbol": "SPY", "start_ns": "2024-01-02T14:30:00Z",
+               "end_ns": "2024-01-02T15:30:00Z"}
+    with pytest.raises(UserError) as failure:
+        cli.execute(["--mcp", "ingest_data"], json.dumps(request))
+    assert failure.value.code == "missing_key"
+
+    request["source"] = "bogus"
+    with pytest.raises(UserError) as failure:
+        cli.execute(["--mcp", "ingest_data"], json.dumps(request))
+    assert failure.value.code == "unknown_source"

@@ -19,6 +19,8 @@ struct Authorization {
 
 /// Schwab Market Data OAuth owned by the desktop, independent of agent strategies.
 class OAuth final : public QObject {
+    Q_OBJECT
+
   public:
     using Callback = std::function<void(QString code, QString message)>;
 

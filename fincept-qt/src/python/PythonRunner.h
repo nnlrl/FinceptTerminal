@@ -91,6 +91,9 @@ class PythonRunner : public QObject {
         /// Use it when the script reports progress on stderr and prints one
         /// large result on stdout. No effect without a stream callback.
         bool stream_stdout = true;
+
+        /// Optional process environment prepared by the trusted caller at spawn time.
+        std::function<void(QProcessEnvironment&)> prepare_environment;
     };
 
     /// Sentinel for RunOptions::timeout_ms — resolve the budget from the script
@@ -220,6 +223,7 @@ class PythonRunner : public QObject {
         qint64 max_output_bytes = 0;
         /// See RunOptions::stream_stdout.
         bool stream_stdout = true;
+        std::function<void(QProcessEnvironment&)> prepare_environment;
     };
     QQueue<QueuedRequest> queue_;
 

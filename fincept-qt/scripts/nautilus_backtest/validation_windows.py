@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 MAX_NS = 2**63
 RANGE_FIELDS = {"start_ns", "end_ns"}
 ROLLING_FIELDS = RANGE_FIELDS | {"train_ns", "test_ns", "step_ns"}
-NANOSECOND = {"type": "integer", "minimum": 0, "maximum": MAX_NS}
+NANOSECOND = {"type": "integer", "minimum": 0, "exclusiveMaximum": MAX_NS}
 DURATION = {**NANOSECOND, "minimum": 1}
 HOLDOUT_SCHEMA = object_schema({"start_ns": NANOSECOND, "end_ns": NANOSECOND}, ("start_ns", "end_ns"))
 WALK_FORWARD_SCHEMA = object_schema({
@@ -47,7 +47,7 @@ def validation_plan(request: dict, data: "MarketData") -> tuple[str | None, list
     fields = RANGE_FIELDS if mode == "holdout" else ROLLING_FIELDS
     spec = request[mode]
     if (not isinstance(spec, dict) or spec.keys() != fields
-            or any(type(value) is not int or not 0 <= value <= MAX_NS for value in spec.values())
+            or any(type(value) is not int or not 0 <= value < MAX_NS for value in spec.values())
             or spec["start_ns"] >= spec["end_ns"]):
         raise UserError("invalid_validation", f"Specify {mode} using {', '.join(sorted(fields))} in UTC nanoseconds.")
 

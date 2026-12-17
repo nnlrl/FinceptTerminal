@@ -82,9 +82,9 @@ ToolResult decode_call_result(const python::PythonResult& result) {
 } // namespace
 
 NautilusMcpTools::NautilusMcpTools(McpProvider& provider, Ready ready, Runner run, QObject* parent,
-                                   RefreshSchwab refresh_schwab)
+                                   RefreshSchwab refresh_schwab, DefaultSource default_source)
     : QObject(parent), provider_(provider), ready_(std::move(ready)), run_(std::move(run)),
-      refresh_schwab_(std::move(refresh_schwab)) {}
+      refresh_schwab_(std::move(refresh_schwab)), default_source_(std::move(default_source)) {}
 
 void NautilusMcpTools::discover(bool refresh) {
     if (refresh) {
@@ -190,12 +190,30 @@ void NautilusMcpTools::call_cli(const QString& command, const QJsonObject& args,
         return;
     }
 
-    auto options = cli_options(QJsonDocument(args).toJson(QJsonDocument::Compact),
+    QJsonObject resolved = args;
+    const bool ingest = command == QStringLiteral("ingest_data");
+    const bool uses_data = command == QStringLiteral("run_backtest") || command == QStringLiteral("validate_strategy");
+    if (default_source_) {
+        if (ingest && !resolved.contains("source")) {
+            const QString source = default_source_();
+            if (!source.isEmpty())
+                resolved.insert("source", source);
+        } else if (uses_data && resolved.value("data").isObject()) {
+            auto data = resolved.value("data").toObject();
+            if (!data.contains("source")) {
+                const QString source = default_source_();
+                if (!source.isEmpty()) {
+                    data.insert("source", source);
+                    resolved.insert("data", data);
+                }
+            }
+        }
+    }
+    auto options = cli_options(QJsonDocument(resolved).toJson(QJsonDocument::Compact),
                                std::min(context.timeout_ms, kCallTimeoutMs), kCallOutputBytes);
     const bool list = command == QStringLiteral("list_datasets");
-    const bool ingest = command == QStringLiteral("ingest_data");
-    const bool schwab = ingest && args.value("source") == QStringLiteral("schwab");
-    if (list || (ingest && args.value("source") == QStringLiteral("alpaca")))
+    const bool schwab = ingest && resolved.value("source") == QStringLiteral("schwab");
+    if (list || (ingest && resolved.value("source") == QStringLiteral("alpaca")))
         options.credential_allowlist = nautilus_data::alpaca_credentials();
     if (list || schwab)
         options.credential_allowlist->append(QLatin1String(nautilus_data::kSchwabStatus));

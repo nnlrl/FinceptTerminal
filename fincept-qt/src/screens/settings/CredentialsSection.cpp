@@ -8,9 +8,11 @@
 #include "screens/settings/SettingsRowHelpers.h"
 #include "screens/settings/SettingsStyles.h"
 #include "services/market_data/SchwabOAuth.h"
+#include "storage/repositories/SettingsRepository.h"
 #include "storage/secure/SecureStorage.h"
 #include "ui/theme/Theme.h"
 
+#include <QComboBox>
 #include <QDesktopServices>
 #include <QFrame>
 #include <QHBoxLayout>
@@ -24,6 +26,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QShowEvent>
+#include <QSignalBlocker>
 #include <QString>
 #include <QTimer>
 #include <QVBoxLayout>
@@ -138,6 +141,25 @@ void CredentialsSection::build_ui() {
                             .arg(ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM(), ui::colors::BG_RAISED(),
                                  ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED(), ui::colors::AMBER(),
                                  ui::colors::TEXT_ON_ACCENT(), ui::colors::AMBER_DIM(), ui::colors::TEXT_DIM()));
+
+    nautilus_source_label_ = new QLabel(tr("Default Nautilus historical data source"));
+    nautilus_source_ = new QComboBox;
+    nautilus_source_label_->setBuddy(nautilus_source_);
+    nautilus_source_->addItem(tr("Require a source"), QString{});
+    nautilus_source_->addItem(tr("Alpaca"), QStringLiteral("alpaca"));
+    nautilus_source_->addItem(tr("Schwab"), QStringLiteral("schwab"));
+    vl->addWidget(nautilus_source_label_);
+    vl->addWidget(nautilus_source_);
+    vl->addSpacing(12);
+    connect(nautilus_source_, &QComboBox::activated, this, [this](int index) {
+        auto& settings = SettingsRepository::instance();
+        const auto saved = settings.set(QLatin1String(nautilus_data::kDefaultSourceSetting),
+                                        nautilus_source_->itemData(index).toString(), QStringLiteral("credentials"));
+        if (saved.is_err()) {
+            reload();
+            QMessageBox::warning(this, tr("Settings"), tr("Could not save the default Nautilus data source."));
+        }
+    });
 
     // ~130 provider cards: finding one by scrolling is hopeless, and the Settings
     // nav search only reaches this section, not a card inside it.
@@ -377,6 +399,11 @@ void CredentialsSection::load_card_state(const QString& key) {
 }
 
 void CredentialsSection::reload() {
+    const auto source = SettingsRepository::instance().get(QLatin1String(nautilus_data::kDefaultSourceSetting));
+    const QSignalBlocker block(nautilus_source_);
+    nautilus_source_->setEnabled(source.is_ok());
+    nautilus_source_->setCurrentIndex(source.is_ok() ? nautilus_source_->findData(source.value()) : -1);
+
     for (auto it = cred_fields_.constBegin(); it != cred_fields_.constEnd(); ++it)
         load_card_state(it.key());
 }
@@ -422,6 +449,11 @@ void CredentialsSection::changeEvent(QEvent* event) {
 }
 
 void CredentialsSection::retranslateUi() {
+    nautilus_source_label_->setText(tr("Default Nautilus historical data source"));
+    nautilus_source_->setItemText(0, tr("Require a source"));
+    nautilus_source_->setItemText(1, tr("Alpaca"));
+    nautilus_source_->setItemText(2, tr("Schwab"));
+
     if (title_)
         title_->setText(tr("API CREDENTIALS"));
     if (info_)

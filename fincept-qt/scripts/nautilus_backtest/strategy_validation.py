@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .historical import RANGE_SELECTOR, SNAPSHOT_SELECTOR, HistoricalSource
-from .market_data import data_sources
+from .market_data import data_sources, resolve_source
 from .protocol import UserError, object_schema
 
 if TYPE_CHECKING:
@@ -46,14 +46,15 @@ def enforce_mcp_inputs(request: dict, *, required_data: bool) -> None:
         raise UserError("invalid_strategy", "MCP requires inline strategy.source.")
     if required_data or "data" in request:
         data = request.get("data")
-        if not isinstance(data, dict) or not isinstance(source := data.get("source"), str):
-            raise UserError("invalid_data", "MCP requires an explicit market data source.")
+        if not isinstance(data, dict):
+            raise UserError("invalid_data", "MCP requires a market data selector.")
+        source = resolve_source(data)
         if source == "synthetic_bars" and data.keys() == {"source", "symbol", "prices"}:
             return
         adapter = data_sources().get(source)
         if not isinstance(adapter, HistoricalSource):
             raise UserError("invalid_data", "MCP requires a managed catalog selector or inline synthetic_bars.")
-        adapter.validate_selector(data)
+        adapter.validate_selector({**data, "source": source})
 
 
 @dataclass(frozen=True)

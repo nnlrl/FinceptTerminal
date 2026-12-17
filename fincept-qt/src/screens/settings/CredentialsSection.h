@@ -11,6 +11,7 @@
 #include <QStringList>
 #include <QWidget>
 
+class QComboBox;
 class QPushButton;
 class QVBoxLayout;
 
@@ -64,6 +65,8 @@ class CredentialsSection : public QWidget {
     QLabel* title_ = nullptr;
     QLabel* info_ = nullptr;
     QLineEdit* filter_edit_ = nullptr;
+    QLabel* nautilus_source_label_ = nullptr;
+    QComboBox* nautilus_source_ = nullptr;
     QLabel* no_match_lbl_ = nullptr;
 
     // Cards are built in batches so the section opens at once (see build_ui()).

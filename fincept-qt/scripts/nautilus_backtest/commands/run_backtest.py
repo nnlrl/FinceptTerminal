@@ -41,7 +41,7 @@ def run_backtest(
     request: dict, *, expected_manifest: dict | None = None, replay_of: str | None = None
 ) -> dict:
     from ..engine import usd
-    from ..market_data import MarketData, load_market_data
+    from ..market_data import MarketData, load_market_data, resolve_source
     from ..performance import daily_returns, sharpe_metrics
     from ..report import write_report
     from ..sandbox import run_isolated
@@ -73,9 +73,13 @@ def run_backtest(
     nautilus_version = version("nautilus_trader")
     if expected_manifest is not None and expected_manifest.get("nautilus_version") != nautilus_version:
         raise UserError("nautilus_version_mismatch", "The installed Nautilus version differs from the saved backtest.")
-    source = data_spec.get("source", "local_file")
+    fallback = expected_manifest.get("data_source") if expected_manifest is not None else None
+    if fallback is None and "path" in data_spec:
+        fallback = "local_file"
+    source = resolve_source(data_spec, fallback=fallback)
+    resolved_data = {**data_spec, "source": source}
     try:
-        data = load_market_data(data_spec)
+        data = load_market_data(resolved_data)
     except UserError as exc:
         if expected_manifest is not None and exc.code == "no_data":
             raise UserError("data_snapshot_mismatch", "The saved data snapshot now has no rows.") from exc
@@ -88,13 +92,15 @@ def run_backtest(
     if expected_manifest is not None and expected_manifest.get("strategy_hash") != strategy_hash:
         raise UserError("strategy_hash_mismatch", "The current strategy source hash differs from the saved backtest.")
     schema_version = expected_manifest["schema_version"] if expected_manifest is not None else MANIFEST_VERSION
+    # Preserve the original selector exactly when replaying pre-default records.
+    saved_data = data_spec if expected_manifest is not None and "source" not in data_spec else resolved_data
     manifest = {
         "schema_version": schema_version,
         "snapshot_version": SNAPSHOT_VERSION,
         "data_source": source,
         "source_variant": data.source_variant or {},
         "granularity": data.granularity,
-        "data": data.replay_spec if data.replay_spec is not None else data_spec,
+        "data": data.replay_spec if data.replay_spec is not None else saved_data,
         "data_snapshot_hash": data_hash,
         "data_row_count": len(data.events),
         "strategy": strategy.spec,

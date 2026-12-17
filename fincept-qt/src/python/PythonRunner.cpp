@@ -8,7 +8,6 @@
 #include "python/PythonSetupManager.h"
 #include "python/PythonWorker.h"
 #include "config/NautilusDataCredentials.h"
-#include "services/market_data/SchwabOAuth.h"
 #include "storage/secure/SecureStorage.h"
 
 #include <QCoreApplication>
@@ -979,7 +978,7 @@ void PythonRunner::run_with_options(const QString& script, const QStringList& ar
 
     queue_.enqueue({script, args, std::move(cb), std::move(on_line), opts.stdin_data,
                     script_supports_arg_spill(script, args), opts.expect_json, resolved_timeout, opts.cancel_token,
-                    opts.credential_allowlist, opts.max_output_bytes, opts.stream_stdout});
+                    opts.credential_allowlist, opts.max_output_bytes, opts.stream_stdout, opts.prepare_environment});
     start_next();
 }
 
@@ -1243,25 +1242,8 @@ void PythonRunner::start_next() {
             if (withheld > 0)
                 LOG_DEBUG("Python", QString("Withheld %1 credentials the script does not read").arg(withheld));
         }
-        // Historical data credentials are separate from broker account secrets.
-        // Only the MCP data commands can request them, and only from SecureStorage.
-        if (nautilus && req.script == QStringLiteral("nautilus_backtest/cli.py") &&
-            req.args.size() == 2 && req.args.front() == QStringLiteral("--mcp") &&
-            (req.args.back() == QStringLiteral("ingest_data") || req.args.back() == QStringLiteral("list_datasets")) &&
-            req.credential_allowlist.has_value()) {
-            for (const QString& key : nautilus_data::alpaca_credentials()) {
-                if (!req.credential_allowlist->contains(key))
-                    continue;
-                const SecretRead secret = SecureStorage::instance().read(key);
-                if (secret.found() && !secret.value.isEmpty())
-                    env.insert(key, secret.value);
-            }
-            if (req.credential_allowlist->contains(QLatin1String(nautilus_data::kSchwabStatus))) {
-                const bool ingest = req.args.back() == QStringLiteral("ingest_data");
-                schwab::OAuth::add_to_environment(env, ingest &&
-                    req.credential_allowlist->contains(QLatin1String(nautilus_data::kSchwabAccessToken)));
-            }
-        }
+        if (req.prepare_environment)
+            req.prepare_environment(env);
         proc->setProcessEnvironment(env);
         proc->setWorkingDirectory(scripts_dir_);
 

@@ -18,13 +18,14 @@ class NautilusMcpTools final : public QObject {
 
   public:
     using Ready = std::function<bool()>;
+    using DefaultSource = std::function<QString()>;
     using Runner = std::function<void(const QString& command, const python::PythonRunner::RunOptions& options,
                                       python::PythonRunner::Callback done)>;
 
     using RefreshSchwab = std::function<void(std::function<void(QString code, QString message)>)>;
 
     NautilusMcpTools(McpProvider& provider, Ready ready, Runner run, QObject* parent = nullptr,
-                     RefreshSchwab refresh_schwab = {});
+                     RefreshSchwab refresh_schwab = {}, DefaultSource default_source = {});
 
     /// Retry after provisioning, or after a failed discovery when the server starts.
     void discover(bool refresh = false);
@@ -38,6 +39,7 @@ class NautilusMcpTools final : public QObject {
     Ready ready_;
     Runner run_;
     RefreshSchwab refresh_schwab_;
+    DefaultSource default_source_;
     QStringList registered_;
     bool discovered_ = false;
     bool reported_unavailable_ = false;

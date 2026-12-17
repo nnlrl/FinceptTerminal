@@ -29,7 +29,7 @@ EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
 BAR_TYPES = {"1m": "1-MINUTE", "1d": "1-DAY"}
 BOUND_SCHEMA = {"anyOf": [
     {"type": "string", "description": "UTC RFC3339 (Z) or decimal nanoseconds since Unix epoch."},
-    {"type": "integer", "minimum": 0, "maximum": MAX_NS},
+    {"type": "integer", "minimum": 0, "exclusiveMaximum": 2**63},
 ]}
 SELECTOR_PROPERTIES = {
     "source": {"type": "string"},
@@ -38,11 +38,11 @@ SELECTOR_PROPERTIES = {
     "start_ns": BOUND_SCHEMA,
     "end_ns": BOUND_SCHEMA,
 }
-RANGE_SELECTOR = object_schema(SELECTOR_PROPERTIES, ("source", "symbol", "start_ns", "end_ns"))
+RANGE_SELECTOR = object_schema(SELECTOR_PROPERTIES, ("symbol", "start_ns", "end_ns"))
 SNAPSHOT_SELECTOR = object_schema({
     "source": {"type": "string"},
     "snapshot_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-}, ("source", "snapshot_id"))
+}, ("snapshot_id",))
 Event = Bar | TradeTick
 
 
