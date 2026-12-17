@@ -309,9 +309,10 @@ uv pip install --python "$PYTHON" pytest
 ### Compare with the C++ reference
 
 The native `tst_algo_backtest_reference` target exports `cpp_reference.json`
-from a 22-bar slice of its deterministic daily generator, rounded to equity
-price precision before running either engine. The fixture contains the bars,
-strategy parameters, C++ fills grouped into round trips, equity and metrics.
+with a 22-bar signal case from its deterministic daily generator and two
+15-bar protective-order cases. Prices use equity tick precision. Each case
+records bars, strategy parameters, C++ fills grouped into round trips, equity
+and metrics.
 To regenerate it from the repository root, configure a build with
 `-DFINCEPT_BUILD_TESTS=ON` as in [AGENTS.md](../AGENTS.md), then run:
 
@@ -349,12 +350,38 @@ rate and annualization by √252. The test also checks the CLI's unannualized
 Sharpe separately using initial funding and all of its daily marks. C++
 reports its percentages and ratios rounded to three decimals.
 
-This case sets slippage, taxes, stop-loss, take-profit and trailing stops to
-zero. The existing C++ reference cases still cover the legacy protective-order
-and fee model. The Nautilus CLI exposes a fixed order fee and a seed for its
-fill model. Legacy bps/ATR slippage, percentage taxes and stop-first priority
-when both protective levels are touched need separate compatibility cases.
-Use explicit opening events to test next-open signal fills without revealing
-future OHLC values. Use separately ordered intrabar events to test stop and
-target gap fills and same-bar priority. Add a configurable execution or fee
-model only if replicating the legacy conventions is required.
+The protective-order cases use the same SMA crossover and fees. At the
+crossover, the signal close and the following open are both $100.00. The 10%
+budget covers nine shares after the $1.25 fee. Each case enables one resting
+order and crosses its price after the entry bar, with no gap through the order
+level. The Nautilus strategy submits an actual stop-market or limit sell when
+the buy fills. The CLI records the exit at the trigger bar's close, while C++
+uses its opening timestamp. The fill prices and quantities agree exactly.
+
+| Protective exit | Sell price (USD) | Net PnL (USD), both engines | Max drawdown (%), both engines | Annualized Sharpe, C++ | Annualized Sharpe, Nautilus |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3% stop loss | 97.00 | -29.50 | 0.327 | -4.686 | -4.447 |
+| 8% take profit | 108.00 | 69.50 | 0.000 | 5.579 | 5.686 |
+
+Nautilus charges the entry fee on the signal-close mark. That mark is $1.25
+lower than in C++, and all subsequent marks agree to the cent. Using the C++
+fee timing for the first mark reconciles the return series and annualized
+Sharpe.
+
+All three comparison cases use zero slippage and zero taxes. The legacy C++
+reference tests exercise nonzero basis-point slippage. The Nautilus CLI passes
+only the seed to its fill model. In a direct check of pinned Nautilus
+2.0.0rc10 on the same 22 bars, switching the native `DefaultFillModel` from
+`prob_slippage=0` to `1` moved all four market fills one adverse $0.01 tick.
+C++ instead adds price-proportional bps and a multiple of ATR, and applies
+neither to the take-profit fill. A single-tick probability therefore cannot
+express that legacy cost schedule. Exact parity would require a configurable
+venue execution model with reference price, pre-fill ATR and order type.
+Percentage taxes would require a fee model with access to fill side and notional.
+
+For next-open parity, feed explicit opening events so orders can execute
+without reading the completed bar. Gap fills and simultaneous stop/target
+touches require separate cases with ordered intrabar events. The legacy
+stop-first convention would need explicit priority if both levels are touched
+and only OHLC is available. Trailing stops require a separate check of when the
+trailing level updates relative to the trigger.
