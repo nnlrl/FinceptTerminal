@@ -93,7 +93,7 @@ class PythonRunner : public QObject {
         bool stream_stdout = true;
 
         /// Optional process environment prepared by the trusted caller at spawn time.
-        std::function<void(QProcessEnvironment&)> prepare_environment;
+        std::function<void(QProcessEnvironment&)> prepare_environment{};
 
         /// POSIX subprocesses owning resources outside their process tree can
         /// opt into SIGTERM and a bounded cleanup window before the hard kill.
@@ -227,7 +227,7 @@ class PythonRunner : public QObject {
         qint64 max_output_bytes = 0;
         /// See RunOptions::stream_stdout.
         bool stream_stdout = true;
-        std::function<void(QProcessEnvironment&)> prepare_environment;
+        std::function<void(QProcessEnvironment&)> prepare_environment{};
         int termination_grace_ms = 0;
     };
     QQueue<QueuedRequest> queue_;
