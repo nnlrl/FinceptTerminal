@@ -2202,6 +2202,9 @@ int main(int argc, char* argv[]) {
             },
             Qt::SingleShotConnection);
         mgr.run_setup();
+    } else if (!smoke_mode) {
+        auto& mgr = fincept::python::PythonSetupManager::instance();
+        QTimer::singleShot(0, &mgr, &fincept::python::PythonSetupManager::ensure_nautilus);
     }
 
     // Deferred, and NOT just to save a few ms: is_configured() runs

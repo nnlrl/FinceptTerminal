@@ -625,8 +625,6 @@ struct PythonSetupManager::Run {
     bool trading_gate_open = false;
     bool runtime_tls_retried = false;
     bool network_ready = false;
-    bool nautilus_pending = false;
-    bool nautilus_tls_retried = false;
     QString runtime_step_key = QStringLiteral("uv");
     std::vector<std::function<void()>> network_waiters;
     std::array<Lane, 2> lanes{};
@@ -1005,10 +1003,7 @@ SetupStatus PythonSetupManager::check_status() const {
     st.needs_setup = !st.core_ready;
     // Essentials-only installs keep just the core in sync; once the full set was
     // requested (or an older full install exists) both environments stay complete.
-    const bool nautilus_sync_needed = psm_nautilus_platform_supported() && !st.venv_nautilus_ready &&
-                                      !find_requirements_file(QString::fromLatin1(kPsmReqNautilus)).isEmpty();
-    st.needs_package_sync = st.core_ready &&
-                            ((st.full_requested ? !st.full_ready : !st.core_current) || nautilus_sync_needed);
+    st.needs_package_sync = st.core_ready && (st.full_requested ? !st.full_ready : !st.core_current);
 
     // A data root carried over from the folder older releases used
     // (src/app/LegacyRootAdoption) whose environment could not be relocated as it
@@ -1488,8 +1483,6 @@ void PythonSetupManager::run_setup(SetupScope scope) {
     run_->generation = ++generation_;
     run_->started_ms = psm_now_ms();
     run_->scope = scope;
-    run_->nautilus_pending = psm_nautilus_platform_supported() && !st.venv_nautilus_ready &&
-                             !find_requirements_file(QString::fromLatin1(kPsmReqNautilus)).isEmpty();
     auto& trading = run_->lanes[0];
     trading.index = 0;
     trading.venv = QString::fromLatin1(kPsmVenvTrading);
@@ -1572,6 +1565,13 @@ void PythonSetupManager::cancel(bool wait_for_exit) {
         QMetaObject::invokeMethod(this, [this, wait_for_exit]() { cancel(wait_for_exit); }, Qt::QueuedConnection);
         return;
     }
+    if (wait_for_exit && nautilus_process_) {
+        nautilus_provisioning_ = false;
+        const auto process = nautilus_process_;
+        psm_kill_tree(process.data());
+        if (process && process->state() != QProcess::NotRunning)
+            process->waitForFinished(2000);
+    }
     if (run_ && !run_->finished) {
         LOG_INFO(kPsmTag, "Python setup cancelling");
         run_->cancelled = true;
@@ -1579,7 +1579,7 @@ void PythonSetupManager::cancel(bool wait_for_exit) {
             download_reply_->abort();
         const QList<QPointer<QProcess>> procs = live_procs_;
         for (const QPointer<QProcess>& p : procs) {
-            if (!p)
+            if (!p || p == nautilus_process_)
                 continue;
             psm_kill_tree(p.data());
             if (wait_for_exit && p->state() != QProcess::NotRunning)
@@ -1701,7 +1701,7 @@ void PythonSetupManager::finish_run(bool success, const QString& error) {
 }
 
 void PythonSetupManager::maybe_finish_run() {
-    if (!run_ || run_->finished || run_->cancelled || run_->nautilus_pending)
+    if (!run_ || run_->finished || run_->cancelled)
         return;
     QStringList errors;
     for (const auto& lane : run_->lanes) {
@@ -2165,10 +2165,19 @@ void PythonSetupManager::runtime_done() {
             lane_start(1);
         if (run_ && run_->generation == gen && run_->lanes[0].active)
             lane_start(0);
-        if (alive(gen) && run_->nautilus_pending)
-            nautilus_prepare();
+        ensure_nautilus();
         maybe_finish_run();
     });
+}
+
+void PythonSetupManager::ensure_nautilus() {
+    Q_ASSERT(QThread::currentThread() == thread());
+    if (nautilus_provisioning_ || !psm_nautilus_platform_supported() || nautilus_ready() ||
+        !QFileInfo(uv_path()).isExecutable() || find_requirements_file(QLatin1String(kPsmReqNautilus)).isEmpty())
+        return;
+    nautilus_provisioning_ = true;
+    nautilus_tls_retried_ = false;
+    nautilus_prepare();
 }
 
 void PythonSetupManager::nautilus_prepare() {
@@ -2178,19 +2187,18 @@ void PythonSetupManager::nautilus_prepare() {
         return;
     }
 
-    const quint64 gen = run_->generation;
     StepOptions opts;
     opts.env = uv_environment();
     opts.timeout_ms = kPsmPythonInstallTimeoutMs;
     opts.background = true;
-    start_step(uv_path(), {"python", "install", python_request(kPsmNautilusPython)}, opts, {},
-               [this, gen](const StepResult& result) {
-        if (!alive(gen))
+    nautilus_process_ = start_step(uv_path(), {"python", "install", python_request(kPsmNautilusPython)}, opts, {},
+               [this](const StepResult& result) {
+        if (!nautilus_provisioning_)
             return;
         if (result.ok()) {
             nautilus_create_venv();
-        } else if (!run_->nautilus_tls_retried && retry_with_native_tls(result)) {
-            run_->nautilus_tls_retried = true;
+        } else if (!nautilus_tls_retried_ && retry_with_native_tls(result)) {
+            nautilus_tls_retried_ = true;
             nautilus_prepare();
         } else {
             nautilus_finish(describe_failure(tr("Installing Nautilus Python"), result));
@@ -2199,15 +2207,14 @@ void PythonSetupManager::nautilus_prepare() {
 }
 
 void PythonSetupManager::nautilus_create_venv() {
-    const quint64 gen = run_->generation;
     StepOptions opts;
     opts.env = uv_environment();
     opts.timeout_ms = kPsmVenvTimeoutMs;
     opts.background = true;
     const QString path = install_dir() + "/" + QLatin1String(kPsmVenvNautilus);
-    start_step(uv_path(), {"venv", "--python", python_request(kPsmNautilusPython), path}, opts, {},
-               [this, gen](const StepResult& result) {
-        if (!alive(gen))
+    nautilus_process_ = start_step(uv_path(), {"venv", "--python", python_request(kPsmNautilusPython), path}, opts, {},
+               [this](const StepResult& result) {
+        if (!nautilus_provisioning_)
             return;
         if (result.ok())
             nautilus_sync();
@@ -2217,7 +2224,6 @@ void PythonSetupManager::nautilus_create_venv() {
 }
 
 void PythonSetupManager::nautilus_sync() {
-    const quint64 gen = run_->generation;
     const QString requirements = QString::fromLatin1(kPsmReqNautilus);
     const QString venv = QString::fromLatin1(kPsmVenvNautilus);
     const QString marker_path = psm_marker_path(install_dir(), venv);
@@ -2235,15 +2241,15 @@ void PythonSetupManager::nautilus_sync() {
     opts.env = uv_environment();
     opts.timeout_ms = kPsmEssentialsTimeoutMs;
     opts.background = true;
-    start_step(uv_path(),
+    nautilus_process_ = start_step(uv_path(),
                {"pip", "sync", "--only-binary", ":all:", "--python", python_path(venv),
                 find_requirements_file(requirements)},
-               opts, {}, [this, gen, marker_path, expected](const StepResult& result) {
-        if (!alive(gen))
+               opts, {}, [this, marker_path, expected](const StepResult& result) {
+        if (!nautilus_provisioning_)
             return;
         if (!result.ok()) {
-            if (!run_->nautilus_tls_retried && retry_with_native_tls(result)) {
-                run_->nautilus_tls_retried = true;
+            if (!nautilus_tls_retried_ && retry_with_native_tls(result)) {
+                nautilus_tls_retried_ = true;
                 nautilus_sync();
             } else {
                 nautilus_finish(describe_failure(tr("Installing Nautilus"), result));
@@ -2259,14 +2265,14 @@ void PythonSetupManager::nautilus_sync() {
 }
 
 void PythonSetupManager::nautilus_finish(const QString& error) {
-    run_->nautilus_pending = false;
+    nautilus_provisioning_ = false;
+    nautilus_process_.clear();
     if (error.isEmpty()) {
         LOG_INFO(kPsmTag, "Nautilus Python environment ready");
         emit nautilus_ready_changed();
     } else {
         LOG_WARN(kPsmTag, "Nautilus Python environment unavailable: " + privacy::redact_text(error));
     }
-    maybe_finish_run();
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

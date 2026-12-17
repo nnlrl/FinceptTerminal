@@ -16,6 +16,13 @@ docker build -f fincept-qt/resources/Dockerfile.nautilus-sandbox \
   -t fincept/nautilus-sandbox:1 fincept-qt/resources
 ```
 
+An installed app bundles the Dockerfile and `requirements-nautilus-sandbox.txt`
+together in its resources directory. From that directory, run
+`docker build -f Dockerfile.nautilus-sandbox -t fincept/nautilus-sandbox:1 .`.
+The image provides only the pinned Linux runtime. Each run stages the worker
+code from the current terminal or CLI, including compatibility logic for
+recorded backtests.
+
 Backtests resolve the provisioned local image to its immutable ID. Set
 `FINCEPT_NAUTILUS_SANDBOX_IMAGE_ID` to that full `sha256:` ID to pin a particular
 trusted build. Runtime image pulls are disabled. Missing runtimes and failed
@@ -27,7 +34,9 @@ external networking, host credentials or a Docker socket. The container
 memory cap is 512 MiB, swap is disabled, and process count is limited to 64.
 The host wall-clock budget defaults to 60 seconds and can be set at launch
 with `FINCEPT_NAUTILUS_SANDBOX_TIMEOUT_SECONDS` from 1 through 300 seconds. The
-terminal calling this CLI also has its own process timeout. Container output
+terminal calling this CLI also has its own process timeout. Cancellation or
+timeout gives the launcher a bounded interval to stop the container and
+remove its staging files. Container output
 is bounded and error details include the last 4 KiB of its diagnostic output.
 
 ## Write and validate a portable strategy
@@ -56,8 +65,14 @@ Network and filesystem error labels describe unhandled Python exceptions
 with observable denial errors. Caught or native attempts may be visible only
 to the strategy itself.
 
-The local CLI can use recorded market data. The MCP command currently accepts
-an explicitly synthetic fixture with `data.source = "synthetic_bars"`,
+In the terminal, choose the default historical source in Settings → API
+Credentials. Managed ingestion and catalog selectors use that setting when
+`source` is omitted. The standalone CLI uses `FINCEPT_NAUTILUS_DEFAULT_SOURCE`
+for the same purpose. Choose `alpaca` or `schwab`. An explicit source takes
+precedence, and a replay uses the source saved in its manifest. Standalone CLI
+requests with `data.path` default to the local file adapter.
+
+MCP also accepts an explicitly synthetic fixture with `data.source = "synthetic_bars"`,
 `data.symbol = "SPY"` and a list of prices such as
 `data.prices = ["100.00", "105.00"]`. Synthetic prices generate deterministic
 one-minute bars for smoke tests.

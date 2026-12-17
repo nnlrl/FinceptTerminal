@@ -195,6 +195,9 @@ class PythonSetupManager : public QObject {
     QString python_path(const QString& venv_name = "venv-numpy2") const;
     /// The dedicated venv holds this build's pinned Nautilus dependencies.
     bool nautilus_ready() const;
+    /// Start the optional Nautilus setup when uv is available. Runs independently
+    /// of the Essentials and Full library installation state.
+    void ensure_nautilus();
     /// Managed CPython executable (filesystem scan, never spawns a process). Empty if absent.
     QString base_python_path() const;
 
@@ -336,6 +339,9 @@ class PythonSetupManager : public QObject {
     std::array<bool, kSetupStageCount> dirty_stages_{};
     QNetworkAccessManager* nam_ = nullptr;
     QPointer<QNetworkReply> download_reply_;
+    QPointer<QProcess> nautilus_process_;
+    bool nautilus_provisioning_ = false;
+    bool nautilus_tls_retried_ = false;
     QList<QPointer<QProcess>> live_procs_;
 };
 
