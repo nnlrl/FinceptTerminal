@@ -211,6 +211,42 @@ void compare_run(const QVector<OhlcvCandle>& bars, const BacktestConfig& cfg, in
     Q_UNUSED(slow);
 }
 
+QJsonObject nautilus_reference_case(const QVector<OhlcvCandle>& bars, const BacktestConfig& cfg,
+                                    int fast, int slow, const QJsonObject& out) {
+    QJsonArray ohlcv;
+    for (const auto& bar : bars) {
+        ohlcv.append(QJsonObject{{"open_ms", bar.open_time},
+                                {"close_ms", bar.close_time},
+                                {"session_date", bar.session_date},
+                                {"open", bar.open},
+                                {"high", bar.high},
+                                {"low", bar.low},
+                                {"close", bar.close},
+                                {"volume", bar.volume}});
+    }
+    const QJsonObject strategy_config{
+        {"fast", fast},
+        {"slow", slow},
+        {"warmup_bars", cfg.warmup_bars},
+        {"initial_capital", cfg.initial_capital},
+        {"position_size_pct", cfg.position_size_pct},
+        {"costs", cfg.costs.to_json()},
+        {"side", cfg.side},
+        {"timeframe", cfg.timeframe},
+        {"periods_per_year", cfg.periods_per_year},
+        {"risk_free_pct", cfg.risk_free_pct},
+        {"protective_order_pct", QJsonObject{{"stop_loss", cfg.stop_loss_pct},
+                                            {"take_profit", cfg.take_profit_pct},
+                                            {"trailing_stop", cfg.trailing_stop_pct}}},
+    };
+    QJsonObject result;
+    for (const auto* key : {"trades", "equity_time", "equity_curve", "total_return_abs", "total_return",
+                            "total_fees", "total_slippage", "max_drawdown", "sharpe_ratio", "ratio_basis", "ratio_periods_per_year"}) {
+        result.insert(QLatin1String(key), out.value(QLatin1String(key)));
+    }
+    return QJsonObject{{"config", strategy_config}, {"bars", ohlcv}, {"result", result}};
+}
+
 } // namespace
 
 class TstAlgoBacktestReference : public QObject {
@@ -263,20 +299,11 @@ class TstAlgoBacktestReference : public QObject {
         auto bars = synthetic_bars(22, 1735725600000LL, 86400000LL, 1, 0.02, 7u);
         // Use US equity price precision on both sides of the comparison.
         const auto cents = [](double value) { return std::round(value * 100) / 100; };
-        QJsonArray ohlcv;
         for (auto& bar : bars) {
             bar.open = cents(bar.open);
             bar.high = cents(bar.high);
             bar.low = cents(bar.low);
             bar.close = cents(bar.close);
-            ohlcv.append(QJsonObject{{"open_ms", bar.open_time},
-                                    {"close_ms", bar.close_time},
-                                    {"session_date", bar.session_date},
-                                    {"open", bar.open},
-                                    {"high", bar.high},
-                                    {"low", bar.low},
-                                    {"close", bar.close},
-                                    {"volume", bar.volume}});
         }
 
         BacktestConfig cfg;
@@ -294,32 +321,59 @@ class TstAlgoBacktestReference : public QObject {
         QCOMPARE(out.value("total_fees").toDouble(), 5.0);
         QCOMPARE(out.value("total_return_abs").toDouble(), -27.10);
 
+        // A crossover at bar 5 followed by a $100 open isolates resting-order
+        // execution from the signal-close versus next-open price difference.
+        auto protective_bars = bars.mid(0, 15);
+        const double closes[] = {100, 100, 97, 99, 98, 100};
+        for (int i = 0; i < 6; ++i) {
+            auto& bar = protective_bars[i];
+            bar.open = bar.high = bar.low = bar.close = closes[i];
+        }
+        protective_bars[6].open = 100;
+        protective_bars[6].high = 101;
+        protective_bars[6].low = 99;
+        protective_bars[6].close = 100.50;
+
+        QJsonObject protective_runs;
+        for (const bool stop : {true, false}) {
+            auto protective_cfg = cfg;
+            protective_cfg.stop_loss_pct = stop ? 3 : 0;
+            protective_cfg.take_profit_pct = stop ? 0 : 8;
+            auto& trigger = protective_bars[7];
+            trigger.open = 100.50;
+            trigger.high = stop ? 101 : 109;
+            trigger.low = stop ? 96 : 99;
+            trigger.close = stop ? 99.50 : 101.50;
+            // The legacy engine requires ten bars after warm-up. Hold the
+            // exit close flat for the rest of the fixture.
+            for (int i = 8; i < protective_bars.size(); ++i) {
+                auto& bar = protective_bars[i];
+                bar.open = bar.high = bar.low = bar.close = trigger.close;
+            }
+
+            const auto protected_out = BacktestEngine::run(protective_bars, protective_cfg);
+            QVERIFY(protected_out.value("success").toBool());
+            const auto trades = protected_out.value("trades").toArray();
+            QCOMPARE(trades.size(), 1);
+            const auto trade = trades.first().toObject();
+            const QString reason = stop ? QStringLiteral("stop_loss") : QStringLiteral("take_profit");
+            QCOMPARE(trade.value("reason").toString(), reason);
+            QCOMPARE(trade.value("entry_bar").toInt(), 6);
+            QCOMPARE(trade.value("exit_bar").toInt(), 7);
+            QCOMPARE(trade.value("entry_price").toDouble(), 100.0);
+            QCOMPARE(trade.value("exit_price").toDouble(), stop ? 97.0 : 108.0);
+            QCOMPARE(trade.value("pnl").toDouble(), stop ? -29.50 : 69.50);
+            protective_runs.insert(reason, nautilus_reference_case(protective_bars, protective_cfg, fast, slow,
+                                                                   protected_out));
+        }
+
         const QString path = qEnvironmentVariable("FINCEPT_CPP_REFERENCE_OUTPUT");
         if (path.isEmpty())
             return;
 
-        const QJsonObject strategy_config{
-            {"fast", fast},
-            {"slow", slow},
-            {"warmup_bars", cfg.warmup_bars},
-            {"initial_capital", cfg.initial_capital},
-            {"position_size_pct", cfg.position_size_pct},
-            {"costs", cfg.costs.to_json()},
-            {"side", cfg.side},
-            {"timeframe", cfg.timeframe},
-            {"periods_per_year", cfg.periods_per_year},
-            {"risk_free_pct", cfg.risk_free_pct},
-            {"protective_order_pct", QJsonObject{{"stop_loss", cfg.stop_loss_pct},
-                                                {"take_profit", cfg.take_profit_pct},
-                                                {"trailing_stop", cfg.trailing_stop_pct}}},
-        };
-        QJsonObject result;
-        for (const auto* key : {"trades", "equity_time", "equity_curve", "total_return_abs", "total_return",
-                                "total_fees", "max_drawdown", "sharpe_ratio", "ratio_basis", "ratio_periods_per_year"}) {
-            result.insert(QLatin1String(key), out.value(QLatin1String(key)));
-        }
-        const QByteArray json = QJsonDocument(QJsonObject{{"config", strategy_config}, {"bars", ohlcv},
-                                                         {"result", result}}).toJson();
+        auto fixture_data = nautilus_reference_case(bars, cfg, fast, slow, out);
+        fixture_data.insert("protective_runs", protective_runs);
+        const QByteArray json = QJsonDocument(fixture_data).toJson();
         QSaveFile fixture(path);
         QVERIFY2(fixture.open(QIODevice::WriteOnly), qPrintable(fixture.errorString()));
         QCOMPARE(fixture.write(json), json.size());

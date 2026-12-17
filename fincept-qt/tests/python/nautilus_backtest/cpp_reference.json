@@ -251,6 +251,494 @@
         "timeframe": "1d",
         "warmup_bars": 5
     },
+    "protective_runs": {
+        "stop_loss": {
+            "bars": [
+                {
+                    "close": 100,
+                    "close_ms": 1735812000000,
+                    "high": 100,
+                    "low": 100,
+                    "open": 100,
+                    "open_ms": 1735725600000,
+                    "session_date": 20250101,
+                    "volume": 1000
+                },
+                {
+                    "close": 100,
+                    "close_ms": 1735898400000,
+                    "high": 100,
+                    "low": 100,
+                    "open": 100,
+                    "open_ms": 1735812000000,
+                    "session_date": 20250102,
+                    "volume": 1000
+                },
+                {
+                    "close": 97,
+                    "close_ms": 1735984800000,
+                    "high": 97,
+                    "low": 97,
+                    "open": 97,
+                    "open_ms": 1735898400000,
+                    "session_date": 20250103,
+                    "volume": 1000
+                },
+                {
+                    "close": 99,
+                    "close_ms": 1736071200000,
+                    "high": 99,
+                    "low": 99,
+                    "open": 99,
+                    "open_ms": 1735984800000,
+                    "session_date": 20250104,
+                    "volume": 1000
+                },
+                {
+                    "close": 98,
+                    "close_ms": 1736157600000,
+                    "high": 98,
+                    "low": 98,
+                    "open": 98,
+                    "open_ms": 1736071200000,
+                    "session_date": 20250105,
+                    "volume": 1000
+                },
+                {
+                    "close": 100,
+                    "close_ms": 1736244000000,
+                    "high": 100,
+                    "low": 100,
+                    "open": 100,
+                    "open_ms": 1736157600000,
+                    "session_date": 20250106,
+                    "volume": 1000
+                },
+                {
+                    "close": 100.5,
+                    "close_ms": 1736330400000,
+                    "high": 101,
+                    "low": 99,
+                    "open": 100,
+                    "open_ms": 1736244000000,
+                    "session_date": 20250107,
+                    "volume": 1000
+                },
+                {
+                    "close": 99.5,
+                    "close_ms": 1736416800000,
+                    "high": 101,
+                    "low": 96,
+                    "open": 100.5,
+                    "open_ms": 1736330400000,
+                    "session_date": 20250108,
+                    "volume": 1000
+                },
+                {
+                    "close": 99.5,
+                    "close_ms": 1736503200000,
+                    "high": 99.5,
+                    "low": 99.5,
+                    "open": 99.5,
+                    "open_ms": 1736416800000,
+                    "session_date": 20250109,
+                    "volume": 1000
+                },
+                {
+                    "close": 99.5,
+                    "close_ms": 1736589600000,
+                    "high": 99.5,
+                    "low": 99.5,
+                    "open": 99.5,
+                    "open_ms": 1736503200000,
+                    "session_date": 20250110,
+                    "volume": 1000
+                },
+                {
+                    "close": 99.5,
+                    "close_ms": 1736676000000,
+                    "high": 99.5,
+                    "low": 99.5,
+                    "open": 99.5,
+                    "open_ms": 1736589600000,
+                    "session_date": 20250111,
+                    "volume": 1000
+                },
+                {
+                    "close": 99.5,
+                    "close_ms": 1736762400000,
+                    "high": 99.5,
+                    "low": 99.5,
+                    "open": 99.5,
+                    "open_ms": 1736676000000,
+                    "session_date": 20250112,
+                    "volume": 1000
+                },
+                {
+                    "close": 99.5,
+                    "close_ms": 1736848800000,
+                    "high": 99.5,
+                    "low": 99.5,
+                    "open": 99.5,
+                    "open_ms": 1736762400000,
+                    "session_date": 20250113,
+                    "volume": 1000
+                },
+                {
+                    "close": 99.5,
+                    "close_ms": 1736935200000,
+                    "high": 99.5,
+                    "low": 99.5,
+                    "open": 99.5,
+                    "open_ms": 1736848800000,
+                    "session_date": 20250114,
+                    "volume": 1000
+                },
+                {
+                    "close": 99.5,
+                    "close_ms": 1737021600000,
+                    "high": 99.5,
+                    "low": 99.5,
+                    "open": 99.5,
+                    "open_ms": 1736935200000,
+                    "session_date": 20250115,
+                    "volume": 1000
+                }
+            ],
+            "config": {
+                "costs": {
+                    "borrow_pct_annual": 0,
+                    "buy_tax_pct": 0,
+                    "commission_max": 0,
+                    "commission_min": 0,
+                    "commission_pct": 0,
+                    "commission_per_order": 1.25,
+                    "commission_per_unit": 0,
+                    "lot_size": 1,
+                    "preset": "none",
+                    "sell_tax_pct": 0,
+                    "slippage_atr_frac": 0,
+                    "slippage_bps": 0
+                },
+                "fast": 2,
+                "initial_capital": 10000,
+                "periods_per_year": 252,
+                "position_size_pct": 10,
+                "protective_order_pct": {
+                    "stop_loss": 3,
+                    "take_profit": 0,
+                    "trailing_stop": 0
+                },
+                "risk_free_pct": 0,
+                "side": "BUY",
+                "slow": 4,
+                "timeframe": "1d",
+                "warmup_bars": 5
+            },
+            "result": {
+                "equity_curve": [
+                    10000,
+                    10003.25,
+                    9970.5,
+                    9970.5,
+                    9970.5,
+                    9970.5,
+                    9970.5,
+                    9970.5,
+                    9970.5,
+                    9970.5
+                ],
+                "equity_time": [
+                    1736157600000,
+                    1736244000000,
+                    1736330400000,
+                    1736416800000,
+                    1736503200000,
+                    1736589600000,
+                    1736676000000,
+                    1736762400000,
+                    1736848800000,
+                    1736935200000
+                ],
+                "max_drawdown": 0.327,
+                "ratio_basis": "bar",
+                "ratio_periods_per_year": 252,
+                "sharpe_ratio": -4.686,
+                "total_fees": 2.5,
+                "total_return": -0.295,
+                "total_return_abs": -29.5,
+                "total_slippage": 0,
+                "trades": [
+                    {
+                        "bars_held": 1,
+                        "borrow": 0,
+                        "entry_bar": 6,
+                        "entry_price": 100,
+                        "entry_ref": 100,
+                        "entry_time": 1736244000000,
+                        "exit_bar": 7,
+                        "exit_price": 97,
+                        "exit_ref": 97,
+                        "exit_time": 1736330400000,
+                        "fees": 2.5,
+                        "gross_pnl": -27,
+                        "index": 1,
+                        "mae_pct": -3,
+                        "mfe_pct": 1,
+                        "pnl": -29.5,
+                        "pnl_pct": -3.278,
+                        "reason": "stop_loss",
+                        "shares": 9,
+                        "side": "LONG",
+                        "slippage": 0
+                    }
+                ]
+            }
+        },
+        "take_profit": {
+            "bars": [
+                {
+                    "close": 100,
+                    "close_ms": 1735812000000,
+                    "high": 100,
+                    "low": 100,
+                    "open": 100,
+                    "open_ms": 1735725600000,
+                    "session_date": 20250101,
+                    "volume": 1000
+                },
+                {
+                    "close": 100,
+                    "close_ms": 1735898400000,
+                    "high": 100,
+                    "low": 100,
+                    "open": 100,
+                    "open_ms": 1735812000000,
+                    "session_date": 20250102,
+                    "volume": 1000
+                },
+                {
+                    "close": 97,
+                    "close_ms": 1735984800000,
+                    "high": 97,
+                    "low": 97,
+                    "open": 97,
+                    "open_ms": 1735898400000,
+                    "session_date": 20250103,
+                    "volume": 1000
+                },
+                {
+                    "close": 99,
+                    "close_ms": 1736071200000,
+                    "high": 99,
+                    "low": 99,
+                    "open": 99,
+                    "open_ms": 1735984800000,
+                    "session_date": 20250104,
+                    "volume": 1000
+                },
+                {
+                    "close": 98,
+                    "close_ms": 1736157600000,
+                    "high": 98,
+                    "low": 98,
+                    "open": 98,
+                    "open_ms": 1736071200000,
+                    "session_date": 20250105,
+                    "volume": 1000
+                },
+                {
+                    "close": 100,
+                    "close_ms": 1736244000000,
+                    "high": 100,
+                    "low": 100,
+                    "open": 100,
+                    "open_ms": 1736157600000,
+                    "session_date": 20250106,
+                    "volume": 1000
+                },
+                {
+                    "close": 100.5,
+                    "close_ms": 1736330400000,
+                    "high": 101,
+                    "low": 99,
+                    "open": 100,
+                    "open_ms": 1736244000000,
+                    "session_date": 20250107,
+                    "volume": 1000
+                },
+                {
+                    "close": 101.5,
+                    "close_ms": 1736416800000,
+                    "high": 109,
+                    "low": 99,
+                    "open": 100.5,
+                    "open_ms": 1736330400000,
+                    "session_date": 20250108,
+                    "volume": 1000
+                },
+                {
+                    "close": 101.5,
+                    "close_ms": 1736503200000,
+                    "high": 101.5,
+                    "low": 101.5,
+                    "open": 101.5,
+                    "open_ms": 1736416800000,
+                    "session_date": 20250109,
+                    "volume": 1000
+                },
+                {
+                    "close": 101.5,
+                    "close_ms": 1736589600000,
+                    "high": 101.5,
+                    "low": 101.5,
+                    "open": 101.5,
+                    "open_ms": 1736503200000,
+                    "session_date": 20250110,
+                    "volume": 1000
+                },
+                {
+                    "close": 101.5,
+                    "close_ms": 1736676000000,
+                    "high": 101.5,
+                    "low": 101.5,
+                    "open": 101.5,
+                    "open_ms": 1736589600000,
+                    "session_date": 20250111,
+                    "volume": 1000
+                },
+                {
+                    "close": 101.5,
+                    "close_ms": 1736762400000,
+                    "high": 101.5,
+                    "low": 101.5,
+                    "open": 101.5,
+                    "open_ms": 1736676000000,
+                    "session_date": 20250112,
+                    "volume": 1000
+                },
+                {
+                    "close": 101.5,
+                    "close_ms": 1736848800000,
+                    "high": 101.5,
+                    "low": 101.5,
+                    "open": 101.5,
+                    "open_ms": 1736762400000,
+                    "session_date": 20250113,
+                    "volume": 1000
+                },
+                {
+                    "close": 101.5,
+                    "close_ms": 1736935200000,
+                    "high": 101.5,
+                    "low": 101.5,
+                    "open": 101.5,
+                    "open_ms": 1736848800000,
+                    "session_date": 20250114,
+                    "volume": 1000
+                },
+                {
+                    "close": 101.5,
+                    "close_ms": 1737021600000,
+                    "high": 101.5,
+                    "low": 101.5,
+                    "open": 101.5,
+                    "open_ms": 1736935200000,
+                    "session_date": 20250115,
+                    "volume": 1000
+                }
+            ],
+            "config": {
+                "costs": {
+                    "borrow_pct_annual": 0,
+                    "buy_tax_pct": 0,
+                    "commission_max": 0,
+                    "commission_min": 0,
+                    "commission_pct": 0,
+                    "commission_per_order": 1.25,
+                    "commission_per_unit": 0,
+                    "lot_size": 1,
+                    "preset": "none",
+                    "sell_tax_pct": 0,
+                    "slippage_atr_frac": 0,
+                    "slippage_bps": 0
+                },
+                "fast": 2,
+                "initial_capital": 10000,
+                "periods_per_year": 252,
+                "position_size_pct": 10,
+                "protective_order_pct": {
+                    "stop_loss": 0,
+                    "take_profit": 8,
+                    "trailing_stop": 0
+                },
+                "risk_free_pct": 0,
+                "side": "BUY",
+                "slow": 4,
+                "timeframe": "1d",
+                "warmup_bars": 5
+            },
+            "result": {
+                "equity_curve": [
+                    10000,
+                    10003.25,
+                    10069.5,
+                    10069.5,
+                    10069.5,
+                    10069.5,
+                    10069.5,
+                    10069.5,
+                    10069.5,
+                    10069.5
+                ],
+                "equity_time": [
+                    1736157600000,
+                    1736244000000,
+                    1736330400000,
+                    1736416800000,
+                    1736503200000,
+                    1736589600000,
+                    1736676000000,
+                    1736762400000,
+                    1736848800000,
+                    1736935200000
+                ],
+                "max_drawdown": 0,
+                "ratio_basis": "bar",
+                "ratio_periods_per_year": 252,
+                "sharpe_ratio": 5.579,
+                "total_fees": 2.5,
+                "total_return": 0.695,
+                "total_return_abs": 69.5,
+                "total_slippage": 0,
+                "trades": [
+                    {
+                        "bars_held": 1,
+                        "borrow": 0,
+                        "entry_bar": 6,
+                        "entry_price": 100,
+                        "entry_ref": 100,
+                        "entry_time": 1736244000000,
+                        "exit_bar": 7,
+                        "exit_price": 108,
+                        "exit_ref": 108,
+                        "exit_time": 1736330400000,
+                        "fees": 2.5,
+                        "gross_pnl": 72,
+                        "index": 1,
+                        "mae_pct": -1,
+                        "mfe_pct": 8,
+                        "pnl": 69.5,
+                        "pnl_pct": 7.722,
+                        "reason": "take_profit",
+                        "shares": 9,
+                        "side": "LONG",
+                        "slippage": 0
+                    }
+                ]
+            }
+        }
+    },
     "result": {
         "equity_curve": [
             10000,
@@ -297,6 +785,7 @@
         "total_fees": 5,
         "total_return": -0.271,
         "total_return_abs": -27.1,
+        "total_slippage": 0,
         "trades": [
             {
                 "bars_held": 3,
