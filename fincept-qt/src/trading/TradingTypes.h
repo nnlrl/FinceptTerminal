@@ -745,6 +745,9 @@ struct OrderBookData {
     double best_ask = 0.0;
     double spread = 0.0;
     double spread_pct = 0.0;
+    QString source;
+    QString size_unit;
+    int depth = 0;
 };
 
 struct MarketInfo {
@@ -779,6 +782,9 @@ struct TradeData {
     double amount = 0.0;
     double cost = 0.0;
     int64_t timestamp = 0;
+    QString source;
+    /// Live correction or cancellation targets this print. An empty id cancels it.
+    QString replaces_id;
 };
 
 struct FundingRateData {

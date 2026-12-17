@@ -7,6 +7,7 @@
 #include "no_auth/data_sources/providers/CoinGeckoOverview.h"
 #include "screens/settings/SettingsRowHelpers.h"
 #include "screens/settings/SettingsStyles.h"
+#include "services/equity_market_data/AlpacaIexFeed.h"
 #include "services/market_data/SchwabOAuth.h"
 #include "storage/repositories/SettingsRepository.h"
 #include "storage/secure/SecureStorage.h"
@@ -44,6 +45,8 @@ const QList<CredDef> CRED_KEYS = {
     {QLatin1String(nautilus_data::kAlpacaSecret), "Nautilus Alpaca Paper Data Secret"},
     {QLatin1String(nautilus_data::kSchwabKey), "Nautilus Schwab App Key"},
     {QLatin1String(nautilus_data::kSchwabSecret), "Nautilus Schwab App Secret"},
+    {QLatin1String(services::equity::kAlpacaDataKey), "Alpaca Market Data Key ID"},
+    {QLatin1String(services::equity::kAlpacaDataSecret), "Alpaca Market Data Secret"},
     {"FRED_API_KEY", "FRED (Federal Reserve)"},
     {"NEWSAPI_KEY", "NewsAPI"},
     {"BINANCE_API_KEY", "Binance API Key"},

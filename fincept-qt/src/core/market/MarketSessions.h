@@ -21,7 +21,7 @@
 //   Built in (see holiday_coverage()):
 //     rule-based  US (NYSE/Nasdaq), UK (LSE), DE (Xetra + German regional
 //                 floors), EURONEXT (Paris/Amsterdam/Brussels/Lisbon), JP (TSE)
-//     tables      IN (NSE/BSE) 2026; HK (HKEX) 2026-2027; CN (SSE/SZSE) 2026-2027
+//     tables      IN (NSE/BSE) 2026; HK (HKEX) 2026-2027; CN (SSE/SZSE) 2025-2027
 //   Every other venue has none: a weekday holiday reads as a trading day there.
 //   load_holiday_overrides() merges a JSON file on top (format documented there).
 

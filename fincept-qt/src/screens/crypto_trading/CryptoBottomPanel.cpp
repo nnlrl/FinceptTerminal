@@ -19,7 +19,7 @@
 #include "screens/crypto_trading/CryptoBottomPanel.h"
 
 #include "screens/crypto_trading/CryptoDepthChart.h"
-#include "screens/crypto_trading/CryptoTimeSales.h"
+#include "ui/market/MarketTimeSales.h"
 #include "services/markets/FxRateService.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/formatting/FormatWidgets.h"
@@ -399,7 +399,7 @@ CryptoBottomPanel::CryptoBottomPanel(QWidget* parent) : QWidget(parent) {
     setup_fees_tab();
 
     // Time & Sales
-    time_sales_ = new CryptoTimeSales;
+    time_sales_ = new ui::market::MarketTimeSales;
     time_sales_tab_idx_ = tabs_->addTab(time_sales_, fincept::ui::literal_ampersands(tr("T&S")));
 
     // Depth Chart

@@ -17,6 +17,10 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 | `calendar.earnings` | US Nasdaq (default), Finnhub. China Eastmoney disclosures (AKShare upstream) | Finnhub | Daily / on issuer announcement | Nasdaq and Eastmoney quotas unpublished. Finnhub documents one month of free history and new updates | Connected. Eastmoney appointment data supplies dates without EPS |
 | `calendar.ipos` | US Nasdaq IPO calendar | No | On announcement or status change | Quota unpublished, Nasdaq website terms | Connected. Dates follow each deal stage |
 | `calendar.splits` | US Nasdaq splits calendar | No | On issuer announcement | Quota unpublished, Nasdaq website terms | Connected. Nasdaq publishes effective dates over its rolling window. Optionability is unknown |
+| `equity.trades` | U.S. Alpaca IEX trade-by-trade (default) | Alpaca market data ID and secret | Real-time WebSocket, session prints on demand via REST | Basic 30 streaming symbols, 200 historical API calls/minute, Alpaca market-data terms | Available with credentials |
+| `equity.orderbook` | U.S. Alpaca IEX top of book (default), one bid and one ask, size in round lots | Alpaca market data ID and secret | Real-time WebSocket | Shares the Basic stream symbol limit with trades | Available with credentials |
+| `equity.trades` | China A-shares, Eastmoney split-trade snapshot (default), size in lots | No | Polls the visible Shanghai/Shenzhen stock about every 5 seconds during regular exchange sessions. Uses the recent window from `/api/qt/stock/details/get`. | Public website endpoint. Quota and freshness SLA unpublished. Provider website terms apply. | Provisional. Off-hours shell sample received, and subsequent requests returned connection closed. |
+| `equity.orderbook` | China A-shares, Tencent five-level snapshot (default), size in lots | No | Polls the visible Shanghai/Shenzhen stock about every 3 seconds during regular exchange sessions. | Public website endpoint. Quota and freshness SLA unpublished. Provider website terms apply. | Provisional. Production Qt adapter decoded all ten levels off-hours on 2026-12-10. |
 | `analyst.overview` | US Yahoo Finance via yfinance | No | On analyst publication | Variable limits, unofficial and for personal use | Yahoo connected |
 | `options.chain` | US Yahoo Finance via yfinance (default), Cboe delayed quote CDN | No | Delayed quotes | Variable Yahoo limits, personal use. Cboe market-data terms apply | Yahoo connected, Cboe CDN blocked |
 | `ownership.overview` | US Yahoo Finance via yfinance (default), SEC EDGAR filings | No, SEC contact User-Agent | When filings or Yahoo summaries update | Yahoo personal use. SEC Fair Access, max 10 requests/s | Yahoo connected, EDGAR requires holdings adapter |
@@ -37,6 +41,34 @@ Availability in the terminal depends on the catalog, the adapter and the presenc
 | `geopolitics.countries` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
 | `geopolitics.categories` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
 | `geopolitics.cities` | Global GDELT candidate | No | Endpoint-specific | GDELT data policies | Hidden under NNL-161 |
+
+The A-share panels share a single poll per subscribed symbol and channel. Polling pauses at lunch, on
+exchange holidays, and outside the regular sessions. Error recovery backs off and permits a manual
+retry while the market is open. The Shanghai and Shenzhen session gate has built-in holiday coverage
+for 2025–2027 and accepts extensions through `market_holidays.json`. Beijing is unavailable in both
+A-share panels. The production adapters require no Python, broker account, or key.
+
+Equity and Dashboard display the clock time in Asia/Shanghai from each Eastmoney split-trade row.
+The live response can include older prints when an instrument is quiet. A response received during
+the session provides an observation time, while the trade date remains unavailable.
+Taiwan egress and in-session source freshness/rate limits are pending verification.
+
+The local A-share archive requests the current trading date and symbol from TongDaXin's public
+Shanghai quote server. While the terminal is open, it processes the local Shanghai/Shenzhen equity
+watchlists one symbol at a time from 15:31 Shanghai time and retries failed provider requests once
+from 16:15. If a local write fails, the terminal retries the verified snapshot at one-minute
+intervals until the Shanghai date changes. It keeps one year of snapshots and leaves an explicit
+gap for a skipped or unverifiable day.
+The history view shows TongDaXin split prints in lots with minute precision, including auctions
+and the fixed-price session.
+
+A snapshot requires an explicit terminal page, the requested date's unadjusted Tencent day bar, and
+a same-day Tencent quote published at or after 15:31 Shanghai time. Regular prints must match the day bar's
+volume and closing price, and fall inside its price range. Fixed-price prints must match the
+independent quote's volume and amount at the closing price. The checks use the provider units for
+each board. For example, Tencent reports STAR Market trade sizes in shares and TongDaXin reports
+integer lots. If a share total cannot be reconciled, the date remains missing. The public providers
+give no availability guarantee.
 
 For Equity Research, the Yahoo adapter uses the terminal's shared `fincept_yahoo.py` session and rate limiter.
 The options view derives mid from a valid two-sided quote and computes DTE from the New York calendar date.
@@ -68,6 +100,14 @@ Report based on 2026-12-03 documentation review. These are candidates for future
 | Crypto | Binance / OKX public WebSocket | Public trades and order-book updates. Endpoint and access rules vary by jurisdiction. |
 
 The research did not identify a free consolidated US SIP, US L3 market-by-order, OPRA tick history, A-share order-by-order or multi-year historical tick source. [NNL-169](https://linear.app/nnlrl0108/issue/NNL-169) records the provider comparison and research date.
+
+### U.S. equity trades and quotes
+
+Save **Alpaca Market Data Key ID** and **Alpaca Market Data Secret** under **Settings › Credentials**. Equity Trading shows IEX trade-by-trade prints in **Market Trades**. When broker market depth is unavailable, the quote panel shows the IEX best bid and offer, sized in round lots as supplied by Alpaca. The IEX labels describe one exchange. Select a New York trading date and **Load session** to request the latest IEX prints for that date, 80 at a time. **Older trades** uses Alpaca’s next-page cursor. The terminal fetches them on demand and keeps them in memory. Dashboard **Trades** and **Working Orders** both offer **U.S. stocks (Alpaca IEX)** in their gear menus.
+
+When an Alpaca broker stream uses the same Key ID as the standalone IEX feed, the broker stream takes precedence. Standalone IEX panels show the connection status and resume when the broker stream closes. A separate market data account can stream alongside the broker. Historical requests always use the market data credentials.
+
+[Alpaca market data plans](https://docs.alpaca.markets/us/docs/about-market-data-api), [IEX WebSocket protocol](https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data), [Historical trades](https://docs.alpaca.markets/us/reference/stocktradesingle-1).
 
 ### Public macro indicators and rates
 

@@ -34130,7 +34130,7 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoOrderBook</name>
+    <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
         <translation>訂單簿</translation>
@@ -34380,7 +34380,7 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoTimeSales</name>
+    <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>等待成交...</translation>
@@ -41220,6 +41220,39 @@ to edit properties</source>
     <message>
         <source>Search country…</source>
         <translation>搜尋國家…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::market::EquityMarketPanel</name>
+    <message>
+        <source>TongDaXin</source>
+        <translation>通達信</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 · %2 · %n archived split trade(s)</source>
+        <translation>
+            <numerusform>%1 · %2 · 已存檔 %n 筆分筆成交</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 · Local split-trade archive · Shanghai time · Size in lots</source>
+        <translation>%1 · 本機分筆成交存檔 · 上海時間 · 單位為手</translation>
+    </message>
+    <message>
+        <source>%1 · Missing archive</source>
+        <translation>%1 · 缺少存檔</translation>
+    </message>
+    <message>
+        <source>%1 · Missing local archive.</source>
+        <translation>%1 · 缺少本機存檔。</translation>
+    </message>
+    <message>
+        <source>%1 · Waiting for the post-close archive.</source>
+        <translation>%1 · 等待盤後存檔。</translation>
+    </message>
+    <message>
+        <source>%1 · Awaiting close</source>
+        <translation>%1 · 等待收市</translation>
     </message>
 </context>
 </TS>

@@ -5,6 +5,9 @@
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
 #include "screens/dashboard/widgets/DashboardFormat.h"
+#include "ui/market/EquityMarketPanel.h"
+#include "services/equity_market_data/AlpacaIexService.h"
+#include "services/equity_market_data/ChinaEquityFeed.h"
 #include "trading/AccountManager.h"
 #include "trading/BrokerTopic.h"
 #include "trading/DataStreamManager.h"
@@ -20,6 +23,7 @@
 #include <QHeaderView>
 #include <QJsonObject>
 #include <QLabel>
+#include <QLineEdit>
 #include <QMessageBox>
 #include <QPointer>
 #include <QPushButton>
@@ -63,12 +67,19 @@ OrderBookMiniWidget::OrderBookMiniWidget(const QJsonObject& cfg, QWidget* parent
     table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Fixed);
     table_->setColumnWidth(5, 52);
     vl->addWidget(table_, 1);
+    market_book_ = new ui::market::EquityMarketPanel(ui::market::EquityMarketPanel::View::Book, this);
+    market_book_->hide();
+    vl->addWidget(market_book_, 1);
 
     // Title-bar refresh = "retry". It used to be wired to nothing, so the 20 s
     // "No data yet - click refresh to retry" prompt pointed at a dead button.
     // The account stream polls on its own cadence, so the only thing a retry can
     // do is (re)start that stream, show the loading state again, and ask the hub.
     connect(this, &BaseWidget::refresh_requested, this, [this]() {
+        if (market_mode_) {
+            market_book_->retry();
+            return;
+        }
         if (broker_id_.isEmpty() || account_id_.isEmpty())
             return;
         ensure_stream_running();
@@ -105,12 +116,45 @@ void OrderBookMiniWidget::update_session_state() {
 
 QJsonObject OrderBookMiniWidget::config() const {
     QJsonObject o;
-    if (!account_id_.isEmpty())
+    if (market_mode_) {
+        o.insert("market", market_source_);
+        o.insert("symbol", market_symbol_);
+    } else if (!account_id_.isEmpty()) {
         o.insert("account_id", account_id_);
+    }
     return o;
 }
 
 void OrderBookMiniWidget::apply_config(const QJsonObject& cfg) {
+    hub_unsubscribe_all();
+    untrack_topics();
+    hide_empty_state();
+    set_loading(false);
+    table_->clearSpans();
+    table_->setRowCount(0);
+    orders_.clear();
+    market_source_ = cfg.value("market").toString();
+    const bool china = market_source_ == "tencent";
+    market_mode_ = market_source_ == "alpaca-iex" || china;
+    const auto symbol = cfg.value("symbol").toString();
+    market_symbol_ = china ? services::equity::china_equity_symbol(symbol) : services::equity::iex_symbol(symbol);
+    if (market_mode_) {
+        account_id_.clear();
+        broker_id_.clear();
+        table_->hide();
+        header_hint_->hide();
+        if (china)
+            market_book_->set_cn_symbol(market_symbol_);
+        else
+            market_book_->set_iex_symbol(market_symbol_);
+        market_book_->show();
+        set_title(tr("MARKET BOOK · %1").arg(market_symbol_));
+        return;
+    }
+    market_book_->hide();
+    table_->show();
+    header_hint_->show();
+    set_title(tr("WORKING ORDERS"));
     account_id_ = cfg.value("account_id").toString();
     if (account_id_.isEmpty())
         account_id_ = resolve_account_id();
@@ -338,8 +382,16 @@ void OrderBookMiniWidget::send_cancel(const QString& acct_id, const QString& ord
 
 QDialog* OrderBookMiniWidget::make_config_dialog(QWidget* parent) {
     auto* dlg = new QDialog(parent);
-    dlg->setWindowTitle(tr("Configure — Working Orders"));
+    dlg->setWindowTitle(tr("Configure — Order Book"));
     auto* form = new QFormLayout(dlg);
+
+    auto* mode = new QComboBox(dlg);
+    mode->addItem(tr("Working orders"), QString());
+    mode->addItem(tr("U.S. stocks (Alpaca IEX)"), "alpaca-iex");
+    mode->addItem(tr("China A-shares (Tencent)"), "tencent");
+    mode->setCurrentIndex(market_mode_ ? mode->findData(market_source_) : 0);
+    form->addRow(tr("View"), mode);
+    auto* symbol = new QLineEdit(market_symbol_, dlg);
 
     auto* combo = new QComboBox(dlg);
     const auto accts = trading::AccountManager::instance().list_accounts();
@@ -350,18 +402,36 @@ QDialog* OrderBookMiniWidget::make_config_dialog(QWidget* parent) {
             combo->setCurrentIndex(combo->count() - 1);
     }
     form->addRow(tr("Broker account"), combo);
+    form->addRow(tr("Stock symbol"), symbol);
+    const auto update_fields = [mode, combo, symbol] {
+        const auto market = mode->currentData().toString();
+        combo->setEnabled(market.isEmpty());
+        symbol->setEnabled(!market.isEmpty());
+        symbol->setPlaceholderText(market == "tencent" ? tr("e.g. 000001.SZ") : tr("e.g. AAPL"));
+    };
+    update_fields();
+    connect(mode, &QComboBox::currentIndexChanged, dlg, update_fields);
 
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, dlg);
     form->addRow(buttons);
 
-    connect(buttons, &QDialogButtonBox::accepted, dlg, [this, dlg, combo]() {
-        const QString picked = combo->currentData().toString();
-        if (!picked.isEmpty() && picked != account_id_) {
-            QJsonObject cfg;
-            cfg.insert("account_id", picked);
-            apply_config(cfg);
-            emit config_changed(cfg);
+    connect(buttons, &QDialogButtonBox::accepted, dlg, [this, dlg, mode, combo, symbol]() {
+        const auto market = mode->currentData().toString();
+        const QString ticker = market == "tencent" ? services::equity::china_equity_symbol(symbol->text())
+                                                    : services::equity::iex_symbol(symbol->text());
+        if (!market.isEmpty() && ticker.isEmpty()) {
+            symbol->setFocus();
+            return;
         }
+        QJsonObject cfg;
+        if (!market.isEmpty()) {
+            cfg.insert("market", market);
+            cfg.insert("symbol", ticker);
+        } else if (!combo->currentData().toString().isEmpty()) {
+            cfg.insert("account_id", combo->currentData().toString());
+        }
+        apply_config(cfg);
+        emit config_changed(config());
         dlg->accept();
     });
     connect(buttons, &QDialogButtonBox::rejected, dlg, &QDialog::reject);
@@ -375,7 +445,7 @@ void OrderBookMiniWidget::on_theme_changed() {
             btn->setFixedHeight(ob_cancel_height());
     }
     // Side colours are baked into the table items: re-render what is on screen.
-    if (table_->rowCount() > 0)
+    if (!market_mode_ && table_->rowCount() > 0)
         populate(orders_);
 }
 
@@ -396,6 +466,10 @@ void OrderBookMiniWidget::apply_styles() {
 
 void OrderBookMiniWidget::retranslateUi() {
     BaseWidget::retranslateUi();
+    if (market_mode_) {
+        set_title(tr("MARKET BOOK · %1").arg(market_symbol_));
+        return;
+    }
     set_title(tr("WORKING ORDERS"));
     // Re-apply the actual strings (the old body called hub_resubscribe(),
     // which rebuilds subscriptions and translates nothing).

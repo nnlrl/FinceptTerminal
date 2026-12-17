@@ -1325,6 +1325,14 @@ fincept_add_test(tst_yahoo_equity_research
     "${PROJECT_SOURCE_DIR}/src/services/options/OptionModels.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/options/RatesMath.cpp")
 
+if(HAS_WEBSOCKETS)
+    fincept_add_test(tst_alpaca_iex_feed
+        tst_AlpacaIexFeed.cpp
+        "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/AlpacaIexFeed.cpp")
+    target_compile_definitions(tst_alpaca_iex_feed PRIVATE HAS_QT_WEBSOCKETS)
+    target_link_libraries(tst_alpaca_iex_feed PRIVATE Qt6::WebSockets Qt6::Network)
+endif()
+
 # Run the same visibility and request contracts in both build modes.
 foreach(_mode IN ITEMS off on)
     fincept_add_test(tst_no_auth_entries_${_mode}
@@ -1353,6 +1361,38 @@ foreach(_mode IN ITEMS off on)
         target_compile_definitions(tst_no_auth_http_${_mode} PRIVATE FINCEPT_NO_AUTH=1)
     endif()
 endforeach()
+
+fincept_add_test(tst_china_equity_feed
+    tst_ChinaEquityFeed.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/ChinaEquityFeed.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp")
+target_link_libraries(tst_china_equity_feed PRIVATE Qt6::Network)
+
+fincept_add_test(tst_china_trade_archive
+    tst_china_trade_archive.cpp
+    "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/ChinaTradeArchive.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/Database.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/SqliteSupport.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/MigrationRunner.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v013_news_articles.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v066_notes_board.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v067_china_trade_archive.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_link_libraries(tst_china_trade_archive PRIVATE Qt6::Sql)
+
+fincept_add_test(tst_china_trade_archive_feed
+    tst_china_trade_archive_feed.cpp
+    "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/ChinaEquityFeed.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/ChinaTradeArchiveFeed.cpp")
+target_link_libraries(tst_china_trade_archive_feed PRIVATE Qt6::Network)
+if(WIN32)
+    target_link_libraries(tst_china_trade_archive_feed PRIVATE Qt6::ZlibPrivate)
+else()
+    target_link_libraries(tst_china_trade_archive_feed PRIVATE ZLIB::ZLIB)
+endif()
 
 # One target that builds every suite and nothing of the app:
 #   cmake --build <build> --target fincept_unit_tests && ctest --test-dir <build>

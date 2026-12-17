@@ -1098,6 +1098,11 @@ set(STORAGE_SOURCES
     src/storage/repositories/DerivBookRepository.cpp
     # Notes board: status / order / review rows, named boards, wall layout (v065 is Derivatives').
     src/storage/sqlite/migrations/v066_notes_board.cpp
+    src/storage/sqlite/migrations/v067_china_trade_archive.cpp
+    src/storage/ChinaTradeArchive.cpp
+    src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp
+    src/services/equity_market_data/ChinaTradeArchiveService.cpp
+    src/services/equity_market_data/ChinaTradeArchiveFeed.cpp
     src/storage/repositories/NoteBoardRepository.cpp
     # Symbol system WP2: the local instrument index (repository, bundled seed, async service).
     src/storage/repositories/SymbolMasterRepository.cpp
@@ -2089,16 +2094,21 @@ set(SCREEN_SOURCES
     src/screens/crypto_trading/CryptoWatchlist.cpp
     src/screens/crypto_trading/CryptoChart.cpp
     src/screens/crypto_trading/CryptoOrderEntry.cpp
-    src/screens/crypto_trading/CryptoOrderBook.cpp
+    src/ui/market/MarketOrderBook.cpp
     src/screens/crypto_trading/CryptoBottomPanel.cpp
     src/screens/crypto_trading/CryptoCredentials.cpp
-    src/screens/crypto_trading/CryptoTimeSales.cpp
+    src/ui/market/MarketTimeSales.cpp
     src/screens/crypto_trading/CryptoDepthChart.cpp
     # EquityTradingScreen split; see header comment.
     src/screens/equity_trading/EquityTradingScreen.cpp
     src/screens/equity_trading/EquityTradingScreen_Paper.cpp
     src/screens/equity_trading/EquitySymbolBox.cpp
     src/screens/equity_trading/EquityQuoteSnapshot.cpp
+    src/services/equity_market_data/AlpacaIexFeed.cpp
+    src/services/equity_market_data/AlpacaIexService.cpp
+    src/services/equity_market_data/ChinaEquityFeed.cpp
+    src/services/equity_market_data/ChinaEquityService.cpp
+    src/ui/market/EquityMarketPanel.cpp
     src/screens/equity_trading/EquityTradingScreen_Streams.cpp
     src/screens/equity_trading/EquityTradingScreen_Handlers.cpp
     src/screens/equity_trading/EquityTradingScreen_Watchlists.cpp
@@ -2760,10 +2770,10 @@ set_source_files_properties(
     src/screens/crypto_trading/CryptoBottomPanel.cpp
     src/screens/crypto_trading/CryptoChart.cpp
     src/screens/crypto_trading/CryptoCredentials.cpp
-    src/screens/crypto_trading/CryptoOrderBook.cpp
+    src/ui/market/MarketOrderBook.cpp
     src/screens/crypto_trading/CryptoOrderEntry.cpp
     src/screens/crypto_trading/CryptoTickerBar.cpp
-    src/screens/crypto_trading/CryptoTimeSales.cpp
+    src/ui/market/MarketTimeSales.cpp
     src/screens/crypto_trading/CryptoTradingScreen.cpp
     src/screens/crypto_trading/CryptoTradingScreen_Handlers.cpp
     src/screens/crypto_trading/CryptoTradingScreen_Refresh.cpp
@@ -2775,6 +2785,11 @@ set_source_files_properties(
     src/screens/equity_trading/EquityTradingScreen_Paper.cpp
     src/screens/equity_trading/EquitySymbolBox.cpp
     src/screens/equity_trading/EquityQuoteSnapshot.cpp
+    src/services/equity_market_data/AlpacaIexFeed.cpp
+    src/services/equity_market_data/AlpacaIexService.cpp
+    src/services/equity_market_data/ChinaEquityFeed.cpp
+    src/services/equity_market_data/ChinaEquityService.cpp
+    src/ui/market/EquityMarketPanel.cpp
     src/screens/equity_trading/EquityTradingScreen_Streams.cpp
     src/screens/equity_trading/EquityTradingScreen_Handlers.cpp
     src/screens/equity_trading/EquityTradingScreen_Watchlists.cpp
@@ -3771,6 +3786,11 @@ set_source_files_properties(
 # joining a unity batch would re-batch every source after them.
 set_source_files_properties(
     src/storage/sqlite/migrations/v066_notes_board.cpp
+    src/storage/sqlite/migrations/v067_china_trade_archive.cpp
+    src/storage/ChinaTradeArchive.cpp
+    src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp
+    src/services/equity_market_data/ChinaTradeArchiveService.cpp
+    src/services/equity_market_data/ChinaTradeArchiveFeed.cpp
     src/storage/repositories/NoteBoardRepository.cpp
     src/ui/widgets/ScreenCommandBar.cpp
     src/ui/widgets/ScreenStatusBar.cpp

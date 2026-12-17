@@ -11526,6 +11526,10 @@ Free key at: www.eia.gov/opendata/register.php</source>
 <context>
     <name>fincept::screens::EquityTradingScreen</name>
     <message>
+        <source>MARKET TRADES</source>
+        <translation>市场成交</translation>
+    </message>
+    <message>
         <source>NO ACCOUNT</source>
         <translation>无账户</translation>
     </message>
@@ -34131,7 +34135,7 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoOrderBook</name>
+    <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
         <translation>订单簿</translation>
@@ -34381,7 +34385,7 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoTimeSales</name>
+    <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>等待成交...</translation>
@@ -38411,6 +38415,14 @@ to place orders</source>
 <context>
     <name>fincept::screens::widgets::OrderBookMiniWidget</name>
     <message>
+        <source>U.S. stocks (Alpaca IEX)</source>
+        <translation>美股（Alpaca IEX）</translation>
+    </message>
+    <message>
+        <source>MARKET BOOK · %1</source>
+        <translation>盘口 · %1</translation>
+    </message>
+    <message>
         <source>WORKING ORDERS</source>
         <translation>未成交订单</translation>
     </message>
@@ -39022,6 +39034,10 @@ Order sent to trading engine.</source>
 </context>
 <context>
     <name>fincept::screens::widgets::TradeTapeWidget</name>
+    <message>
+        <source>U.S. stocks (Alpaca IEX)</source>
+        <translation>美股（Alpaca IEX）</translation>
+    </message>
     <message>
         <source>TRADES</source>
         <translation>成交记录</translation>
@@ -41221,6 +41237,144 @@ to edit properties</source>
     <message>
         <source>Search country…</source>
         <translation>搜索国家…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::equity::AlpacaIexFeed</name>
+    <message>
+        <source>Alpaca broker market data is active with this key. Close the broker connection to resume IEX.</source>
+        <translation>此 Key ID 正在用于 Alpaca 券商行情。关闭券商连接后，此处会恢复 IEX 实时行情。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::equity::AlpacaIexService</name>
+    <message>
+        <source>IEX trade-by-trade</source>
+        <translation>IEX 逐笔成交</translation>
+    </message>
+    <message>
+        <source>IEX top of book · 1 level · size in round lots</source>
+        <translation>IEX 一档盘口 · 数量按整手计</translation>
+    </message>
+    <message>
+        <source>Missing Alpaca key. Add the ID and secret in Settings › Credentials.</source>
+        <translation>缺 key。请在设置 › 凭证中添加 Alpaca 密钥 ID 和密钥。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::market::EquityMarketPanel</name>
+    <message>
+        <source>TongDaXin</source>
+        <translation>通达信</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 · %2 · %n archived split trade(s)</source>
+        <translation>
+            <numerusform>%1 · %2 · 已存档 %n 条分笔成交</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 · Local split-trade archive · Shanghai time · Size in lots</source>
+        <translation>%1 · 本地分笔成交存档 · 上海时间 · 单位为手</translation>
+    </message>
+    <message>
+        <source>%1 · Missing archive</source>
+        <translation>%1 · 缺少存档</translation>
+    </message>
+    <message>
+        <source>%1 · Missing local archive.</source>
+        <translation>%1 · 缺少本地存档。</translation>
+    </message>
+    <message>
+        <source>%1 · Waiting for the post-close archive.</source>
+        <translation>%1 · 等待盘后存档。</translation>
+    </message>
+    <message>
+        <source>%1 · Awaiting close</source>
+        <translation>%1 · 等待收盘</translation>
+    </message>
+    <message>
+        <source>Load session</source>
+        <translation>查询当日成交</translation>
+    </message>
+    <message>
+        <source>Older trades</source>
+        <translation>更早的成交</translation>
+    </message>
+    <message>
+        <source>Live</source>
+        <translation>实时</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · Time in local timezone</source>
+        <translation>%1 · %2 · 本地时间</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>Waiting for IEX data…</source>
+        <translation>等待 IEX 数据…</translation>
+    </message>
+    <message>
+        <source>IEX data is available for U.S. equities.</source>
+        <translation>IEX 行情适用于美股。</translation>
+    </message>
+    <message>
+        <source>Loading IEX session…</source>
+        <translation>正在查询 IEX 逐笔成交…</translation>
+    </message>
+    <message>
+        <source>%1 ET · %2 trades</source>
+        <translation>%1 美东交易日 · %2 笔成交</translation>
+    </message>
+</context>
+<context>
+    <name>ChinaEquityFeed</name>
+    <message>
+        <source>Eastmoney · Split trades · Polls every 5 s · Size in lots</source>
+        <translation>东方财富 · 分笔成交 · 每 5 秒刷新 · 数量单位为手</translation>
+    </message>
+    <message>
+        <source>Tencent · Five-level snapshot · Polls every 3 s · Size in lots</source>
+        <translation>腾讯 · 五档快照 · 每 3 秒刷新 · 数量单位为手</translation>
+    </message>
+    <message>
+        <source>Choose a Shanghai or Shenzhen A-share symbol.</source>
+        <translation>请选择沪深 A 股代码。</translation>
+    </message>
+    <message>
+        <source>A-share lunch break · polling paused</source>
+        <translation>A 股午间休市 · 已暂停刷新</translation>
+    </message>
+    <message>
+        <source>A-share market holiday · polling paused</source>
+        <translation>A 股节假日休市 · 已暂停刷新</translation>
+    </message>
+    <message>
+        <source>A-share market closed · polling paused</source>
+        <translation>A 股已休市 · 已暂停刷新</translation>
+    </message>
+    <message>
+        <source>Eastmoney split-trade snapshot is stale.</source>
+        <translation>东方财富分笔成交快照已过期。</translation>
+    </message>
+    <message>
+        <source>Tencent five-level snapshot is stale.</source>
+        <translation>腾讯五档快照已过期。</translation>
+    </message>
+    <message>
+        <source>Choose an A-share symbol and trading date.</source>
+        <translation>请选择 A 股代码和交易日期。</translation>
+    </message>
+    <message>
+        <source>Archive unavailable: Eastmoney does not identify the trading date of its split trades.</source>
+        <translation>存档不可用，东方财富分笔成交未提供交易日期。</translation>
     </message>
 </context>
 </TS>

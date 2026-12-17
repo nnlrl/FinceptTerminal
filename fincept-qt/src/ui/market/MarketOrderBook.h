@@ -1,7 +1,7 @@
 #pragma once
-// Crypto Order Book — custom-painted dual-column with depth bars
+// Market Order Book — custom-painted dual-column with depth bars
 
-#include "screens/crypto_trading/CryptoTypes.h"
+#include "ui/market/MarketTypes.h"
 
 #include <QEvent>
 #include <QLabel>
@@ -13,12 +13,12 @@
 #include <QVector>
 #include <QWidget>
 
-namespace fincept::screens::crypto {
+namespace fincept::ui::market {
 
-class CryptoOrderBook : public QWidget {
+class MarketOrderBook : public QWidget {
     Q_OBJECT
   public:
-    explicit CryptoOrderBook(QWidget* parent = nullptr);
+    explicit MarketOrderBook(QWidget* parent = nullptr);
 
     void set_data(const QVector<QPair<double, double>>& bids, const QVector<QPair<double, double>>& asks, double spread,
                   double spread_pct);
@@ -29,6 +29,9 @@ class CryptoOrderBook : public QWidget {
     /// symbol / exchange switch so the previous pair's levels can't be shown (or
     /// clicked into the order ticket) while the new pair's first snapshot loads.
     void clear();
+
+    /// Use the compact book-only view for a read-only market quote panel.
+    void set_book_only();
 
     /// The market the levels come from: its quote asset is the price unit named
     /// in the BID / ASK headers, and it decides the price decimals.
@@ -54,6 +57,7 @@ class CryptoOrderBook : public QWidget {
     QString price_market_; // set by the screen (set_price_market); empty = unit not known yet
 
     // Mode buttons
+    QWidget* header_ = nullptr;
     QPushButton* mode_btns_[4] = {};
     QLabel* title_label_ = nullptr;
     QLabel* spread_label_ = nullptr;
@@ -82,4 +86,4 @@ class CryptoOrderBook : public QWidget {
     static constexpr int SPREAD_H = 22;
 };
 
-} // namespace fincept::screens::crypto
+} // namespace fincept::ui::market

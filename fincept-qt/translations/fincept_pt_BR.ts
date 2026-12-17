@@ -34139,7 +34139,7 @@ As chaves são armazenadas localmente em armazenamento seguro criptografado.</tr
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoOrderBook</name>
+    <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
         <translation>LIVRO DE OFERTAS</translation>
@@ -34389,7 +34389,7 @@ As chaves são armazenadas localmente em armazenamento seguro criptografado.</tr
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoTimeSales</name>
+    <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>Aguardando negociações...</translation>

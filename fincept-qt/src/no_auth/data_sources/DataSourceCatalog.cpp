@@ -6,6 +6,7 @@
 #include "no_auth/data_sources/providers/YahooEquityResearch.h"
 
 #include "services/economics/PublicMacro.h"
+#include "services/equity_market_data/AlpacaIexFeed.h"
 #include "services/rates/PublicYieldCurves.h"
 
 namespace fincept::no_auth::data_sources {
@@ -74,6 +75,20 @@ const QList<Dataset>& catalog() {
         {"ownership.overview", "Equity Research", "Ownership overview", "us", "US", "yahoo",
          {{"yahoo", "Yahoo Finance via yfinance", {}, {}, fetch_yahoo_ownership},
           {"sec-edgar", "SEC EDGAR", {}, "Requires a contact User-Agent and a holdings adapter.", {}}}},
+
+        // NNL-170 — U.S. equity prints and top of book
+        {"equity.trades", "Equity Trading · Dashboard", "Trades", "us", "US", "alpaca-iex",
+         {{"alpaca-iex", "Alpaca IEX trade-by-trade", services::equity::kAlpacaDataKey, {}, {},
+           services::equity::kAlpacaDataSecret, true}}},
+        {"equity.orderbook", "Equity Trading · Dashboard", "Top of book", "us", "US", "alpaca-iex",
+         {{"alpaca-iex", "Alpaca IEX top of book (1 level)", services::equity::kAlpacaDataKey, {}, {},
+           services::equity::kAlpacaDataSecret, true}}},
+
+        // NNL-171 — China A-share split trades and five-level snapshots
+        {"equity.trades", "Equity Trading · Dashboard", "Split trades", "cn", "China A-shares", "eastmoney",
+         {{"eastmoney", "Eastmoney split trades (5 s polling)", {}, {}, {}, {}, true}}},
+        {"equity.orderbook", "Equity Trading · Dashboard", "Five-level snapshot", "cn", "China A-shares", "tencent",
+         {{"tencent", "Tencent five-level snapshot (3 s polling)", {}, {}, {}, {}, true}}},
 
         // NNL-168 — Macro
         {"macro.ceic.indicators", "Macro", "Economic indicators", "us", "US", "world-bank",

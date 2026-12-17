@@ -1,10 +1,10 @@
 #pragma once
 // OrderBookMiniWidget — dashboard tile showing working (pending) orders for
-// one broker account. Subscribes to `broker:<id>:<account>:orders`. Clicking
+// one broker account, with optional U.S. and China A-share market quote modes. Account mode subscribes to `broker:<id>:<account>:orders`. Clicking
 // a row reveals an inline Cancel button that fires UnifiedTrading::cancel_order
 // on a worker thread (BrokerHttp blocking trap, P1).
 //
-// Config (persisted): { "account_id": "<uuid>" }
+// Config (persisted): { "account_id": "<uuid>" } or { "market": "alpaca-iex", "symbol": "AAPL" }
 //
 // Only NON-terminal orders are displayed — the terminal-status list mirrors
 // the Equity Trading blotter's (complete/filled/traded/executed/cancelled/
@@ -18,6 +18,10 @@
 #include <QString>
 #include <QTableWidget>
 #include <QVector>
+
+namespace fincept::ui::market {
+class EquityMarketPanel;
+}
 
 namespace fincept::screens::widgets {
 
@@ -56,6 +60,10 @@ class OrderBookMiniWidget : public BaseWidget {
     QString account_id_;
     QString broker_id_;
 
+    ui::market::EquityMarketPanel* market_book_ = nullptr;
+    QString market_symbol_;
+    QString market_source_;
+    bool market_mode_ = false;
     QTableWidget* table_ = nullptr;
     QLabel* header_hint_ = nullptr;
 

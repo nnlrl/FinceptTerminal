@@ -89,6 +89,8 @@
 #include "services/markets/MarketDataService.h"
 #include "services/news/NewsService.h"
 #include "services/notebooks/NotebookLibraryService.h"
+#include "services/equity_market_data/AlpacaIexService.h"
+#include "services/equity_market_data/ChinaEquityService.h"
 #include "services/options/FiiDiiService.h"
 #include "services/options/OISnapshotter.h"
 #include "services/options/OptionChainService.h"
@@ -122,6 +124,7 @@
 #include "trading/ExchangeService.h"
 #include "trading/ExchangeSessionManager.h"
 #include "trading/OrderThreadPool.h"
+#include "services/equity_market_data/ChinaTradeArchiveScheduler.h"
 #include "services/markets/WatchlistAlertService.h"
 #include "trading/PaperMarkService.h"
 #include "trading/PaperTradingSelftest.h"
@@ -763,6 +766,9 @@ int main(int argc, char* argv[]) {
         // script ever ran.
         fincept::python::PythonRunner::shutdown();
 
+        fincept::services::equity::stop_china_trade_archive();
+        fincept::services::equity::ChinaEquityService::instance().shutdown();
+        fincept::services::equity::AlpacaIexService::instance().shutdown();
         fincept::TerminalShell::instance().shutdown();
 
         // Orderly close of fincept.db and cache.db: PRAGMA optimize, then
@@ -1371,6 +1377,7 @@ int main(int argc, char* argv[]) {
     fincept::register_migration_v064(); // M&A saved cases, Alt Investments fund book / holdings / DD
     fincept::register_migration_v065(); // Derivatives position book + saved strategies
     fincept::register_migration_v066(); // Notes board (v065 is the Derivatives position book)
+    fincept::register_migration_v067(); // China split-trade archive
 
     // ── Open the main database ────────────────────────────────────────────────
     // The terminal never runs without its database. Every failure ends in a
@@ -1793,6 +1800,9 @@ int main(int argc, char* argv[]) {
     // state (cloud sync off, failed housekeeping) for the whole session.
     if constexpr (fincept::no_auth::kNoAuth)
         fincept::no_auth::data_sources::install_catalog(fincept::no_auth::data_sources::catalog());
+    // Push-only IEX topics must have their policy before widgets subscribe.
+    fincept::services::equity::AlpacaIexService::instance().ensure_registered_with_hub();
+    fincept::services::equity::ChinaEquityService::instance().ensure_registered_with_hub();
     post_chain({init_hub_producers, init_cloud_sync, init_wallet_treasury_and_monitors});
 
     // Assign a unique session ID so ScreenStateManager can tag each state write.
@@ -2019,6 +2029,8 @@ int main(int argc, char* argv[]) {
     if (smoke_mode) {
         LOG_INFO("Smoke", "Smoke-test mode — forcing normal boot, skipping setup/recovery");
         setup_status.needs_setup = false;
+    } else {
+        fincept::services::equity::start_china_trade_archive(app);
     }
 
     if (setup_status.needs_setup) {

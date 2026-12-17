@@ -34131,7 +34131,7 @@ Anahtarlar yerel olarak şifreli güvenli depolamada saklanır.</translation>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoOrderBook</name>
+    <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
         <translation>EMİR DEFTERİ</translation>
@@ -34381,7 +34381,7 @@ Anahtarlar yerel olarak şifreli güvenli depolamada saklanır.</translation>
     </message>
 </context>
 <context>
-    <name>fincept::screens::crypto::CryptoTimeSales</name>
+    <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>İşlemler bekleniyor...</translation>

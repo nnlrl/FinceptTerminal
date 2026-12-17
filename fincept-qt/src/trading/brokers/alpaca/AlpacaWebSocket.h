@@ -15,6 +15,7 @@
 #include "trading/TradingTypes.h"
 
 #include <QObject>
+#include <QPointer>
 #include <QStringList>
 #include <QTimer>
 
@@ -22,6 +23,10 @@
 
 namespace fincept {
 class WebSocketClient;
+}
+
+namespace fincept::services::equity {
+class AlpacaIexService;
 }
 
 namespace fincept::trading {
@@ -33,7 +38,7 @@ class AlpacaWebSocket : public QObject {
     ~AlpacaWebSocket() override;
 
     void open();
-    void close();
+    Q_INVOKABLE void close();
     bool is_connected() const { return connected_.load(); }
 
     void subscribe(const QStringList& symbols);
@@ -58,6 +63,8 @@ class AlpacaWebSocket : public QObject {
     void on_clock_check();
 
   private:
+    void connect_market_stream();
+    void close_market_stream();
     void send_auth();
     void send_subscribe(const QStringList& symbols);
     void send_unsubscribe(const QStringList& symbols);
@@ -82,6 +89,10 @@ class AlpacaWebSocket : public QObject {
     QStringList subscribed_symbols_;
     std::atomic<bool> connected_{false};
     bool authenticated_ = false;
+    bool market_stream_requested_ = false;
+    quint64 clock_generation_ = 0;
+    quint64 stream_generation_ = 0;
+    QPointer<services::equity::AlpacaIexService> iex_service_;
 
     static constexpr int HEARTBEAT_TIMEOUT_MS = 15000;
     static constexpr int CLOCK_CHECK_INTERVAL_MS = 60000;
