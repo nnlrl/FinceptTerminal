@@ -43,7 +43,7 @@ void DesktopNotifier::init() {
     tray_->setToolTip(QStringLiteral("Fincept Terminal"));
 
     auto* menu = new QMenu();
-    menu->addAction(QStringLiteral("Show Fincept"), qApp, []() {
+    auto* show_action = menu->addAction(tr("Show Fincept"), qApp, []() {
         // Bring up a real terminal window. The old "first top-level widget that
         // isn't a QMenu" walk could land on a toast / tooltip / hidden dialog
         // instead of a WindowFrame.
@@ -68,14 +68,18 @@ void DesktopNotifier::init() {
         }
     });
     menu->addSeparator();
-    menu->addAction(QStringLiteral("Quit"), qApp, &QApplication::quit);
+    auto* quit_action = menu->addAction(tr("Quit"), qApp, &QApplication::quit);
+    connect(menu, &QMenu::aboutToShow, menu, [show_action, quit_action]() {
+        show_action->setText(tr("Show Fincept"));
+        quit_action->setText(tr("Quit"));
+    });
     tray_->setContextMenu(menu);
     tray_->show();
 
     // The missing wire: ToastService::posted had no listener, so every alert
     // toast was silent. Mirror each one to a native OS notification.
     connect(&ToastService::instance(), &ToastService::posted, this, [this](const ToastService::Notification& n) {
-        const QString title = n.source.startsWith(QStringLiteral("scan:")) ? QStringLiteral("Fincept Alert")
+        const QString title = n.source.startsWith(QStringLiteral("scan:")) ? tr("Fincept Alert")
                                                                            : QStringLiteral("Fincept Terminal");
         notify(title, n.message, static_cast<int>(n.severity));
         show_inapp(title, n.message, static_cast<int>(n.severity));

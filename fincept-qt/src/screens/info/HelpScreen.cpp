@@ -45,6 +45,8 @@ QLabel* make_label(const char* object_name, const QString& text, bool wrap = tru
     label->setObjectName(QLatin1String(object_name));
     label->setTextFormat(Qt::PlainText);
     label->setWordWrap(wrap);
+    if (label->objectName() == QLatin1String("helpAnswer") || label->objectName() == QLatin1String("helpText"))
+        label->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     return label;
 }
 
@@ -259,11 +261,13 @@ QWidget* HelpScreen::build_page() {
                 "shows the progress. If it reads PYTHON ENV · SET UP or PYTHON ENV FAILED · RETRY, click it — "
                 "Settings ▸ Python Env lists what is installed and adds the full library set some features need. "
                 "Sources that need an API key read it from Settings ▸ Credentials.")},
+#if !FINCEPT_NO_AUTH
             {tr("Signed out, or told you are logged in on another device"),
              tr("Your account has one active session at a time: signing in on another computer ends the session on "
                 "this one, and features that use it then say you were logged in from another device. To continue "
                 "here, log out and sign in again — if the other session is still active, the SESSION CONFLICT page "
                 "lets you log it out. A forgotten password is reset with FORGOT PASSWORD? on the sign-in screen.")},
+#endif
             {tr("How do I update the terminal?"),
              tr("The terminal checks for a new version each time it starts and every few hours while it is open, and "
                 "offers it in an update window. Update now downloads and verifies it, installs it over this "
@@ -274,20 +278,26 @@ QWidget* HelpScreen::build_page() {
              tr("Settings ▸ Appearance: Colour Theme (Dark, Light or System), Font Size, Font Family and Content "
                 "Density. Changes apply at once; press Save Settings to keep them for the next start.")},
             {tr("Something crashed or misbehaves — what should I send?"),
-             tr("About ▸ Diagnostics: Copy System Info puts your version and operating system on the clipboard, and "
-                "Open Folder opens the crash dumps. Logs are in Settings ▸ Logging ▸ Open Log Folder. Paste the "
-                "system info and the steps that led to the problem into a support ticket, and e-mail the files if "
-                "support asks for them.")},
+             no_auth::is_hidden(u"support")
+                 ? tr("In About ▸ Diagnostics, copy the system info and open the crash dump folder. "
+                      "Use Settings ▸ Logging ▸ Open Log Folder to find logs. When reporting a problem, "
+                      "include the system info and the steps to reproduce it.")
+                 : tr("About ▸ Diagnostics: Copy System Info puts your version and operating system on the clipboard, and "
+                      "Open Folder opens the crash dumps. Logs are in Settings ▸ Logging ▸ Open Log Folder. Paste the "
+                      "system info and the steps that led to the problem into a support ticket, and e-mail the files if "
+                      "support asks for them.")},
             {tr("Connect a broker or add an API key"),
              tr("For a broker, open Equity Trading, click ACCOUNTS, add the account, enter its API key and secret (or "
                 "follow the broker's sign-in) and press CONNECT. Keys for data providers and other services go in "
                 "Settings ▸ Credentials. Both are stored encrypted on this computer.")},
+#if !FINCEPT_NO_AUTH
             {tr("What uses credits, and what happens when they run out?"),
              tr("Fincept AI requests and the cloud analytics modules use credits, and some modules need a Pro plan. "
                 "Your balance is shown in the toolbar, and Profile ▸ Usage lists what used credits over the last 30 "
                 "days. When the balance runs out those requests are refused until you top up from Plans & Pricing "
                 "(click the plan badge in the toolbar); AI chat can also run on your own provider key from "
                 "Settings ▸ LLM Config.")},
+#endif
             {tr("Reset the terminal or remove it"),
              tr("Settings ▸ Storage & Cache: Reset UI State restores window and panel layouts at the next start, "
                 "Clear All Cache removes temporary data, and Delete All (Danger Zone) erases all local data except "
@@ -318,7 +328,6 @@ QWidget* HelpScreen::build_page() {
             tl->addWidget(q_text);
 
             auto* a_text = make_label("helpAnswer", faq.second);
-            a_text->setTextInteractionFlags(Qt::TextSelectableByMouse);
 
             const auto show = [q_text, a_text, question](bool open) {
                 q_text->setText((open ? QStringLiteral("▾  ") : QStringLiteral("▸  ")) + question);

@@ -327,6 +327,18 @@ set_tests_properties(tst_news_surfaces PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=o
 
 fincept_add_test(tst_news_compact
     tst_news_compact.cpp
+    "${PROJECT_SOURCE_DIR}/src/core/events/EventBus.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/news/NewsFeedPanel.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/news/NewsCommandBar.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/news/dialogs/RssFeedEditDialog.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/news/RssFeedProbeService.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/Card.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/KpiStrip.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/StatTile.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/StatusBadge.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/charts/ChartKit.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/charts/Sparkline.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/charts/ChartAxisTicks.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/news/NewsCompactHeadline.h"
     "${PROJECT_SOURCE_DIR}/src/screens/news/NewsFeedDelegate.cpp"
@@ -351,6 +363,8 @@ fincept_add_test(tst_news_compact
     "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp")
 target_link_libraries(tst_news_compact PRIVATE Qt6::Widgets Qt6::Network Qt6::Sql Qt6::Concurrent)
 target_include_directories(tst_news_compact BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+add_dependencies(tst_news_compact FinceptTerminal_lrelease)
+target_compile_definitions(tst_news_compact PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 set_tests_properties(tst_news_compact PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 fincept_add_test(tst_news_detail_text tst_news_detail_text.cpp
@@ -1253,6 +1267,14 @@ fincept_add_test(tst_python_stream_lines
     tst_python_stream_lines.cpp)
 
 # Real .qm lookups and mixed-script fallback with the bundled UI font.
+fincept_add_test(tst_help_language
+    tst_help_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/notifications/providers/DeliveryOutcome.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/Requirements.cpp")
+add_dependencies(tst_help_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_help_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 fincept_add_test(tst_account_language tst_account_language.cpp)
 add_dependencies(tst_account_language FinceptTerminal_lrelease)
 target_compile_definitions(tst_account_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")

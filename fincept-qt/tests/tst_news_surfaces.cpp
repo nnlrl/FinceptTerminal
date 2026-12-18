@@ -319,6 +319,20 @@ class TestNewsSurfaces : public QObject {
         widgets::NewsWidget market({{"region", "INDIA"}});
         QCOMPARE(market.findChild<QPushButton*>("nwMine")->text(), QStringLiteral("我的持仓"));
         QCOMPARE(market.config().value("region").toString(), QStringLiteral("INDIA"));
+        market.show();
+        NewsArticle up;
+        up.region = "INDIA";
+        up.headline = "Markets gain";
+        up.sentiment = Sentiment::BULLISH;
+        NewsArticle down = up;
+        down.headline = "Markets slide";
+        down.sentiment = Sentiment::BEARISH;
+        datahub::DataHub::instance().publish("news:general", QVariant::fromValue(QVector<NewsArticle>{up, down}));
+        QTRY_COMPARE(market.findChildren<QLabel*>("nwSent").size(), 2);
+        for (auto* label : market.findChildren<QLabel*>("nwSent")) {
+            const QString expected = label->text() == "▲" ? "情绪看涨" : "情绪看跌";
+            QCOMPARE(label->toolTip(), expected);
+        }
 
         EquityNewsTab tab;
         tab.resize(540, 520);

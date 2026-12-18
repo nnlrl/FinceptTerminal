@@ -6,6 +6,7 @@
 // Part of the partial-class split of DocsScreen.cpp.
 
 #include "core/keys/KeyConfigManager.h"
+#include "no_auth/Config.h"
 #include "screens/docs/DocsScreen.h"
 #include "screens/docs/DocsScreen_internal.h"
 #include "ui/theme/Theme.h"
@@ -124,6 +125,12 @@ QWidget* DocsScreen::page_getting_started() {
     sep->setStyleSheet(QString("color: %1;").arg(ui::colors::BORDER_DIM()));
     vl->addWidget(sep);
 
+#if FINCEPT_NO_AUTH
+    vl->addWidget(make_section_panel("1", tr("LAUNCH"),
+                                     tr("Open a window or choose a layout from the launchpad. Use Ctrl+K to search "
+                                        "for a screen or a symbol. Layouts and settings are kept in the local profile."),
+                                     ui::colors::POSITIVE));
+#else
     vl->addWidget(make_section_panel("1", tr("LAUNCH & LOGIN"),
                                      tr("When you first launch Fincept Terminal, you'll see the login screen. "
                                         "You can:\n\n"
@@ -137,6 +144,7 @@ QWidget* DocsScreen::page_getting_started() {
                                         "release; CONTINUE WITH FREE goes straight in."),
                                      ui::colors::POSITIVE));
 
+#endif
     vl->addWidget(make_section_panel("2", tr("THE INTERFACE"),
                                      tr("The terminal is a dockable workspace:\n\n"
                                         "TOOLBAR (top) — File, Navigate, View and Help menus + session info\n"
@@ -160,6 +168,7 @@ QWidget* DocsScreen::page_getting_started() {
                                         "changed in Settings → Keybindings."),
                                      ui::colors::AMBER));
 
+#if !FINCEPT_NO_AUTH
     vl->addWidget(make_section_panel("4", tr("SUBSCRIPTION PLANS"),
                                      tr("Your Fincept account has two plans. Credits pay for cloud analytics, AI "
                                         "and premium data calls:\n\n"
@@ -173,6 +182,7 @@ QWidget* DocsScreen::page_getting_started() {
                                         "separate product with its own accounts (fincept.in/enterprise)."),
                                      ui::colors::AMBER));
 
+#endif
     vl->addWidget(
         make_skill_panel(tr("Explore the Dashboard, set up a watchlist, browse market data"),
                          tr("Configure broker connections, set up paper trading, explore analytics"),
@@ -269,6 +279,14 @@ QWidget* DocsScreen::page_keyboard_shortcuts() {
         tr("COMMAND BAR"),
         tr("Ctrl+\\  —  Toggle the command bar. Type a function code or a verb to do almost anything in the "
            "terminal; type \"?\" to list the actions available."));
+#if FINCEPT_NO_AUTH
+    sections.emplace_back(
+        tr("MENUS"),
+        tr("FILE — Manage windows, layouts and files\n"
+           "NAVIGATE — Browse screens by category and open Docs\n"
+           "VIEW — Fullscreen, Focus Mode, Float Panel, Refresh Screen, Take Screenshot\n"
+           "HELP — About, Help Center, Contact Us, Terms of Service, Privacy Policy, Trademarks, Check for Updates"));
+#else
     sections.emplace_back(
         tr("MENUS"),
         tr("FILE — New Window, Move to Monitor, Close Window / Close All Windows, New / Open / Save / Save As "
@@ -279,6 +297,7 @@ QWidget* DocsScreen::page_keyboard_shortcuts() {
            "(workspace perspectives), Refresh Screen, Take Screenshot\n"
            "HELP — About, Help Center, Contact Us, Terms of Service, Privacy Policy, Trademarks, Check for "
            "Updates, Logout"));
+#endif
     sections.emplace_back(tr("CUSTOMIZING"),
                           tr("Every binding above can be changed in Settings → Keybindings. This page shows the "
                              "bindings currently in effect."));

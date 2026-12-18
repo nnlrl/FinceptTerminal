@@ -1,6 +1,7 @@
 #include "screens/news/dialogs/RssFeedEditDialog.h"
 
 #include "core/logging/Logger.h"
+#include "screens/news/NewsLabels.h"
 #include "services/news/RssFeedProbeService.h"
 #include "ui/theme/Theme.h"
 
@@ -27,6 +28,27 @@ QStringList default_categories() {
 QStringList default_regions() {
     return {"GLOBAL", "US", "UK",    "EU",   "ASIA",   "CHINA", "JAPAN", "KOREA",
             "INDIA",  "SEA", "ANZ",  "LATAM", "MENA", "AFRICA", "CIS"};
+}
+
+// Only a recognized selection is mapped back to its code. Free-form values
+// keep the editor's original normalization and survive a language change.
+QString feed_code(const QComboBox* combo) {
+    const QString text = combo->currentText().trimmed();
+    const int index = combo->findText(text, Qt::MatchExactly);
+    return index >= 0 ? combo->itemData(index).toString() : text.toUpper();
+}
+
+void fill_codes(QComboBox* combo, const QStringList& keys, const QString& selected, QString (*label)(const QString&)) {
+    const QSignalBlocker block(combo);
+    combo->clear();
+    combo->setInsertPolicy(QComboBox::NoInsert);
+    for (const auto& key : keys)
+        combo->addItem(label(key), key);
+    const int index = combo->findData(selected);
+    if (index >= 0)
+        combo->setCurrentIndex(index);
+    else if (!selected.isEmpty())
+        combo->setEditText(selected);
 }
 
 } // anonymous namespace
@@ -62,6 +84,8 @@ void RssFeedEditDialog::retranslateUi() {
     set_label(category_combo_, tr("Category"));
     set_label(region_combo_, tr("Region"));
     set_label(tier_spin_, tr("Tier"));
+    fill_codes(category_combo_, default_categories(), feed_code(category_combo_), news_labels::category);
+    fill_codes(region_combo_, default_regions(), feed_code(region_combo_), news_labels::region);
 
     if (id_input_ && is_builtin_id_)
         id_input_->setToolTip(tr("Built-in feed ID is fixed."));
@@ -142,26 +166,12 @@ void RssFeedEditDialog::build_ui() {
 
     category_combo_ = new QComboBox(this);
     category_combo_->setEditable(true);
-    category_combo_->addItems(default_categories());
-    if (!initial_.category.isEmpty()) {
-        int idx = category_combo_->findText(initial_.category);
-        if (idx >= 0)
-            category_combo_->setCurrentIndex(idx);
-        else
-            category_combo_->setEditText(initial_.category);
-    }
+    fill_codes(category_combo_, default_categories(), initial_.category, news_labels::category);
     form->addRow(tr("Category"), category_combo_);
 
     region_combo_ = new QComboBox(this);
     region_combo_->setEditable(true);
-    region_combo_->addItems(default_regions());
-    if (!initial_.region.isEmpty()) {
-        int idx = region_combo_->findText(initial_.region);
-        if (idx >= 0)
-            region_combo_->setCurrentIndex(idx);
-        else
-            region_combo_->setEditText(initial_.region);
-    }
+    fill_codes(region_combo_, default_regions(), initial_.region, news_labels::region);
     form->addRow(tr("Region"), region_combo_);
 
     tier_spin_ = new QSpinBox(this);
@@ -212,8 +222,8 @@ services::RSSFeed RssFeedEditDialog::feed() const {
     f.name = name_input_->text().trimmed();
     f.url = url_input_->text().trimmed();
     f.source = source_input_->text().trimmed();
-    f.category = category_combo_->currentText().trimmed().toUpper();
-    f.region = region_combo_->currentText().trimmed().toUpper();
+    f.category = feed_code(category_combo_);
+    f.region = feed_code(region_combo_);
     f.tier = tier_spin_->value();
     // Not editable here: the catalogue's declared language and default state.
     f.lang = initial_.lang;

@@ -47,6 +47,7 @@ class NewsCommandBar : public QWidget {
     void set_active_language(const QString& lang);
     /// Select the region-filter combo ("ALL", "EUROPE", "LATAM", ...) without emitting.
     void set_active_region(const QString& region);
+    void set_active_priority(const QString& priority);
     /// MY filter: "ALL", "HOLDINGS", "WATCHLISTS", "MY" (both) or "WL:<id>".
     void set_active_my(const QString& value);
     /// Watchlists offered by the MY filter (id, name).
@@ -115,6 +116,7 @@ class NewsCommandBar : public QWidget {
     void variant_changed(const QString& variant);
     void language_filter_changed(const QString& lang);
     void region_filter_changed(const QString& region);
+    void priority_filter_changed(const QString& priority);
     void my_filter_changed(const QString& value);
     void unread_only_toggled(bool on);
     void mark_all_read_clicked();
@@ -191,6 +193,7 @@ class NewsCommandBar : public QWidget {
     QComboBox* variant_combo_ = nullptr;
     QComboBox* lang_filter_combo_ = nullptr;
     QComboBox* region_combo_ = nullptr;
+    QComboBox* priority_combo_ = nullptr;
     QComboBox* my_combo_ = nullptr;
     QComboBox* refresh_combo_ = nullptr;
 
@@ -217,6 +220,10 @@ class NewsCommandBar : public QWidget {
     QLabel* intel_events_ = nullptr;
     QPushButton* live_badge_ = nullptr;
 
+    int alert_count_ = 0;
+    int unseen_count_ = 0;
+    int monitor_count_ = 0;
+    int active_alerts_ = 0;
     QString active_category_ = "ALL";
     QString active_time_ = "24H";
     QString active_sort_ = "NEWEST";

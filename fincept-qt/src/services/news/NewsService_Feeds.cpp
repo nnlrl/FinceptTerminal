@@ -15,6 +15,7 @@
 #include "ui/theme/Theme.h"
 
 #include <QAtomicInt>
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QHash>
 #include <QJsonDocument>
@@ -499,14 +500,14 @@ QString relative_time(int64_t unix_ts) {
     auto now = QDateTime::currentSecsSinceEpoch();
     auto d = now - unix_ts;
     if (d < 0)
-        return "now";
+        return QCoreApplication::translate("NewsLabels", "now");
     if (d < 60)
-        return QString("%1s").arg(d);
+        return QCoreApplication::translate("NewsLabels", "%1s").arg(d);
     if (d < 3600)
-        return QString("%1m").arg(d / 60);
+        return QCoreApplication::translate("NewsLabels", "%1m").arg(d / 60);
     if (d < 86400)
-        return QString("%1h").arg(d / 3600);
-    return QString("%1d").arg(d / 86400);
+        return QCoreApplication::translate("NewsLabels", "%1h").arg(d / 3600);
+    return QCoreApplication::translate("NewsLabels", "%1d").arg(d / 86400);
 }
 
 QString threat_level_string(ThreatLevel t) {

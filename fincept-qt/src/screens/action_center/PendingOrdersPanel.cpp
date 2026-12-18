@@ -6,6 +6,9 @@
 #include "ui/widgets/EmptyState.h"
 
 #include <QFontMetrics>
+#include <QGuiApplication>
+#include <QJsonArray>
+#include <QScreen>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QInputDialog>
@@ -47,14 +50,70 @@ constexpr int kExpiryRole = Qt::UserRole + 1;
 int order_row_height() {
     return qMax(28, QFontMetrics(fincept::ui::fonts::font()).height() + 10);
 }
+// Only the known ActionCenter fields are labels. Unknown broker values stay verbatim.
+QString approval_status(const QString& status) {
+    if (status == "pending")
+        return PendingOrdersPanel::tr("PENDING");
+    if (status == "approved")
+        return PendingOrdersPanel::tr("APPROVED");
+    if (status == "rejected")
+        return PendingOrdersPanel::tr("REJECTED");
+    return status;
+}
+
+struct ApprovalLabels {
+    QString symbol;
+    QString side;
+    QString price_type;
+    QString order_type;
+    QString quantity;
+    QString exchange;
+};
+
+ApprovalLabels approval_labels(const PendingOrder& order) {
+    ApprovalLabels fields{order.symbol, order.action, order.price_type, order.order_type, order.quantity, order.exchange};
+    if (order.action.compare("BUY", Qt::CaseInsensitive) == 0)
+        fields.side = PendingOrdersPanel::tr("BUY");
+    else if (order.action.compare("SELL", Qt::CaseInsensitive) == 0)
+        fields.side = PendingOrdersPanel::tr("SELL");
+
+    const QString price = order.price_type.toUpper();
+    if (price == "MARKET")
+        fields.price_type = PendingOrdersPanel::tr("MARKET");
+    else if (price == "LIMIT")
+        fields.price_type = PendingOrdersPanel::tr("LIMIT");
+    else if (price == "SL")
+        fields.price_type = PendingOrdersPanel::tr("SL");
+    else if (price == "SL-M")
+        fields.price_type = PendingOrdersPanel::tr("SL-M");
+
+    if (order.order_type == "placeorder")
+        fields.order_type = PendingOrdersPanel::tr("placeorder");
+    else if (order.order_type == "smartorder")
+        fields.order_type = PendingOrdersPanel::tr("smartorder");
+    else if (order.order_type == "placegttorder")
+        fields.order_type = PendingOrdersPanel::tr("placegttorder");
+    else if (order.order_type == "basketorder") {
+        fields.order_type = PendingOrdersPanel::tr("basketorder");
+        const int legs = order.order_data.value("orders").toArray().size();
+        fields.symbol = PendingOrdersPanel::tr("Basket (%1 orders)").arg(legs);
+        if (legs > 1)
+            fields.exchange = fields.side = fields.price_type = PendingOrdersPanel::tr("Multiple");
+    } else if (order.order_type == "splitorder") {
+        fields.order_type = PendingOrdersPanel::tr("splitorder");
+        fields.quantity.replace(QStringLiteral(" (split: "), PendingOrdersPanel::tr(" (split: "));
+    }
+    return fields;
+}
 } // namespace
 
 PendingOrdersPanel::PendingOrdersPanel(QWidget* parent) : QWidget(parent) {
     setObjectName("pendingOrdersPanel");
     // Frameless popup: auto-closes when the user clicks elsewhere.
     setWindowFlags(Qt::Popup);
-    setFixedSize(900, 400);
+    resize(900, 400);
     build_ui();
+    update_action_hints();
 
     // Countdown for the Expires column. Interval/connect only — started in
     // showEvent, stopped in hideEvent (P3).
@@ -134,8 +193,10 @@ void PendingOrdersPanel::build_ui() {
     // ── Header: title + account selector + status filter ──────────────────────
     auto* header = new QWidget;
     header->setObjectName("acHeader");
-    auto* hlay = new QHBoxLayout(header);
-    hlay->setContentsMargins(14, 8, 14, 8);
+    auto* header_rows = new QVBoxLayout(header);
+    header_rows->setContentsMargins(14, 8, 14, 8);
+    auto* hlay = new QHBoxLayout;
+    header_rows->addLayout(hlay);
     hlay->setSpacing(12);
 
     title_label_ = new QLabel(tr("PENDING ORDERS"));
@@ -163,6 +224,9 @@ void PendingOrdersPanel::build_ui() {
 
     // Approval window: a queued order not approved within this many minutes is
     // auto-rejected (the market it was priced against has moved on).
+    hlay->addStretch(1);
+    hlay = new QHBoxLayout;
+    header_rows->addLayout(hlay);
     ttl_caption_ = new QLabel(tr("Expire after:"));
     hlay->addWidget(ttl_caption_);
     ttl_spin_ = new QSpinBox;
@@ -170,9 +234,6 @@ void PendingOrdersPanel::build_ui() {
     ttl_spin_->setRange(ActionCenter::kMinPendingTtlMinutes, ActionCenter::kMaxPendingTtlMinutes);
     ttl_spin_->setSuffix(tr(" min"));
     ttl_spin_->setValue(ActionCenter::pending_ttl_minutes());
-    ttl_spin_->setToolTip(tr("Approval window for newly queued orders. An order not approved in time is "
-                             "auto-rejected — it is never sent at a price that is minutes old."));
-    ttl_spin_->setAccessibleName(tr("Pending order approval window in minutes"));
     hlay->addWidget(ttl_spin_);
 
     hlay->addStretch(1);
@@ -181,8 +242,6 @@ void PendingOrdersPanel::build_ui() {
     kill_btn_->setObjectName("acKillSwitch");
     kill_btn_->setProperty("fincept_agent_risk", "order");
     kill_btn_->setCursor(Qt::PointingHandCursor);
-    kill_btn_->setToolTip(tr("Cancel every open order and square off every open position on all LIVE accounts"));
-    kill_btn_->setAccessibleName(tr("Kill switch: cancel all orders and square off all positions on live accounts"));
     hlay->addWidget(kill_btn_);
 
     root->addWidget(header);
@@ -192,7 +251,7 @@ void PendingOrdersPanel::build_ui() {
     stats->setObjectName("acStatsBar");
     auto* slay = new QHBoxLayout(stats);
     slay->setContentsMargins(14, 6, 14, 6);
-    slay->setSpacing(28);
+    slay->setSpacing(12);
 
     auto make_stat = [&](const QString& caption, QLabel*& cap_out, QLabel*& out) {
         auto* cell = new QWidget;
@@ -240,7 +299,8 @@ void PendingOrdersPanel::build_ui() {
     table_->setShowGrid(false);
     table_->verticalHeader()->setDefaultSectionSize(order_row_height());
     table_->horizontalHeader()->setStretchLastSection(false);
-    table_->horizontalHeader()->setSectionResizeMode(kColSymbol, QHeaderView::Stretch);
+    table_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+    table_->horizontalHeader()->setSectionResizeMode(kColActions, QHeaderView::Interactive);
     table_->setColumnWidth(kColActions, 170);
 
     // Nothing for the filter (the normal case: nothing awaits approval) — say what
@@ -278,8 +338,6 @@ void PendingOrdersPanel::build_ui() {
                 if (kill_btn_)
                     kill_btn_->setEnabled(true);
             });
-    approve_all_btn_->setAccessibleName(tr("Approve all pending orders"));
-    reject_all_btn_->setAccessibleName(tr("Reject all pending orders"));
     connect(approve_all_btn_, &QPushButton::clicked, this, [this]() {
         // Latch BOTH bulk buttons for the whole handler. Everything below spins a
         // nested event loop — the confirmation QMessageBox, and approve_all_pending
@@ -372,7 +430,11 @@ void PendingOrdersPanel::popup_at(const QPoint& global_anchor) {
         ttl_spin_->setValue(ActionCenter::pending_ttl_minutes());
     }
     refresh();
-    move(global_anchor.x() - width(), global_anchor.y() - height());
+    QScreen* screen = QGuiApplication::screenAt(global_anchor);
+    const QRect area = (screen ? screen : this->screen())->availableGeometry();
+    resize(QSize(900, 400).expandedTo(minimumSizeHint()).boundedTo(area.size()));
+    move(qBound(area.left(), global_anchor.x() - width(), qMax(area.left(), area.right() - width() + 1)),
+         qBound(area.top(), global_anchor.y() - height(), qMax(area.top(), area.bottom() - height() + 1)));
     show();
     raise();
 }
@@ -395,7 +457,18 @@ void PendingOrdersPanel::hideEvent(QHideEvent* event) {
         countdown_timer_->stop();
 }
 
+void PendingOrdersPanel::update_action_hints() {
+    ttl_spin_->setToolTip(tr("Approval window for newly queued orders. An order not approved in time is "
+                             "auto-rejected — it is never sent at a price that is minutes old."));
+    ttl_spin_->setAccessibleName(tr("Pending order approval window in minutes"));
+    kill_btn_->setToolTip(tr("Cancel every open order and square off every open position on all LIVE accounts"));
+    kill_btn_->setAccessibleName(tr("Kill switch: cancel all orders and square off all positions on live accounts"));
+    approve_all_btn_->setAccessibleName(tr("Approve all pending orders"));
+    reject_all_btn_->setAccessibleName(tr("Reject all pending orders"));
+}
+
 void PendingOrdersPanel::retranslateUi() {
+    update_action_hints();
     if (title_label_)
         title_label_->setText(tr("PENDING ORDERS"));
     if (account_caption_)
@@ -438,7 +511,9 @@ void PendingOrdersPanel::retranslateUi() {
                                            tr("Side"), tr("Qty"), tr("Price Type"), tr("Price"), tr("Status"),
                                            tr("Actions")});
     }
-    // Per-row Approve/Reject button widgets are rebuilt on the next refresh().
+    reload_accounts();
+    if (isVisible())
+        refresh();
 }
 
 QString PendingOrdersPanel::selected_account() const {
@@ -508,18 +583,19 @@ void PendingOrdersPanel::refresh() {
         // Resolve account display name.
         const auto acct_meta = trading::AccountManager::instance().get_account(o.account_id);
         set(kColAccount, acct_meta.display_name.isEmpty() ? o.account_id : acct_meta.display_name);
-        set(kColType, o.order_type);
-        set(kColSymbol, o.symbol);
+        const auto labels = approval_labels(o);
+        set(kColType, labels.order_type);
+        set(kColSymbol, labels.symbol);
 
-        auto* side_item = new QTableWidgetItem(o.action);
+        auto* side_item = new QTableWidgetItem(labels.side);
         const QString actUp = o.action.toUpper();
         side_item->setForeground(actUp == "BUY"    ? QColor(fincept::ui::colors::POSITIVE())
                                  : actUp == "SELL" ? QColor(fincept::ui::colors::NEGATIVE())
                                                    : QColor(fincept::ui::colors::TEXT_PRIMARY()));
         table_->setItem(row, kColSide, side_item);
 
-        set(kColQty, o.quantity);
-        set(kColPriceType, o.price_type);
+        set(kColQty, labels.quantity);
+        set(kColPriceType, labels.price_type);
         {
             // Limit price, else the trigger (SL-M); "—" for MARKET / basket rows.
             const double px = o.order_data.value(QStringLiteral("price")).toDouble();
@@ -529,7 +605,7 @@ void PendingOrdersPanel::refresh() {
                                        : QStringLiteral("—"));
         }
 
-        auto* status_item = new QTableWidgetItem(o.status.toUpper());
+        auto* status_item = new QTableWidgetItem(approval_status(o.status));
         // Order state, not price direction.
         status_item->setForeground(o.status == "approved"   ? QColor(fincept::ui::colors::SUCCESS())
                                    : o.status == "rejected" ? QColor(fincept::ui::colors::DANGER())
@@ -547,12 +623,12 @@ void PendingOrdersPanel::refresh() {
             approve->setProperty("fincept_agent_risk", "order");
             approve->setCursor(Qt::PointingHandCursor);
             approve->setAccessibleName(
-                tr("Approve %1 %2 %3").arg(o.action.toUpper(), o.quantity, o.symbol));
+                tr("Approve %1 %2 %3").arg(labels.side, labels.quantity, labels.symbol));
             auto* reject = new QPushButton(tr("Reject"));
             reject->setObjectName(QStringLiteral("acRowReject"));
             reject->setProperty("fincept_agent_risk", "order");
             reject->setCursor(Qt::PointingHandCursor);
-            reject->setAccessibleName(tr("Reject %1 %2 %3").arg(o.action.toUpper(), o.quantity, o.symbol));
+            reject->setAccessibleName(tr("Reject %1 %2 %3").arg(labels.side, labels.quantity, labels.symbol));
             const QString id = o.id;
             // Latch BOTH buttons off the moment either is clicked. approve_order()
             // executes against the broker synchronously; a second click before the
@@ -708,7 +784,7 @@ bool PendingOrdersPanel::approve_row(const QString& pending_id) {
     const PendingOrder& o = *po_opt;
     if (o.status != QLatin1String("pending")) {
         QMessageBox::information(this, tr("Approve Order"),
-                                 tr("This order was already %1 — nothing was sent.").arg(o.status));
+                                 tr("This order was already %1 — nothing was sent.").arg(approval_status(o.status)));
         refresh();
         return true;
     }
@@ -731,6 +807,7 @@ bool PendingOrdersPanel::approve_row(const QString& pending_id) {
     // An approval sends a REAL order. Restate every field the user is agreeing
     // to — previously a single click on a 10px button executed it with no
     // confirmation and no visibility of price type, exchange or account.
+    const auto labels = approval_labels(o);
     QString body = tr("Send this order to the broker now?\n\n"
                       "  Symbol:     %1\n"
                       "  Exchange:   %2\n"
@@ -741,8 +818,8 @@ bool PendingOrdersPanel::approve_row(const QString& pending_id) {
                       "  Account:    %7\n"
                       "  Strategy:   %8\n"
                       "  Queued:     %9")
-                       .arg(o.symbol, o.exchange.isEmpty() ? tr("—") : o.exchange, o.action.toUpper(), o.quantity,
-                            o.price_type, o.order_type, acct_label, o.strategy, age);
+                       .arg(labels.symbol, labels.exchange.isEmpty() ? tr("—") : labels.exchange, labels.side,
+                            labels.quantity, labels.price_type, labels.order_type, acct_label, o.strategy, age);
     // The price the order executes at, the product (MIS/CNC/NRML decides overnight carry)
     // and LIVE vs PAPER were missing — a LIMIT order was approved without seeing its price.
     const double limit_px = o.order_data.value(QStringLiteral("price")).toDouble();

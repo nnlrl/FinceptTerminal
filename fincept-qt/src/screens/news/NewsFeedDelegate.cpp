@@ -187,7 +187,8 @@ void NewsFeedDelegate::paint_wire_row(QPainter* painter, const QRect& rect, cons
     painter->setPen(faint_text);
     // An undated item has no age to show (its time is only when we first saw it).
     QString time_str = article.undated ? QString(QChar(0x2014)) : services::relative_time(article.sort_ts);
-    const int time_w = std::max(36, tiny_fm_.horizontalAdvance(QStringLiteral("000m")));
+    const int time_w =
+        std::max({36, tiny_fm_.horizontalAdvance(QStringLiteral("000m")), tiny_fm_.horizontalAdvance(time_str)});
     painter->drawText(QRect(x, rect.top(), time_w, rect.height()), Qt::AlignVCenter | Qt::AlignRight, time_str);
     x += time_w + 4;
 
@@ -268,7 +269,12 @@ void NewsFeedDelegate::paint_wire_row(QPainter* painter, const QRect& rect, cons
 
     // 1. Tone bar (always) and impact bars.
     {
-        const QRect tone_r(right - kNfdToneBarW, rect.top(), kNfdToneBarW, rect.height());
+        const int tone_w =
+            article.sentiment_scored
+                ? kNfdToneBarW
+                : std::max(kNfdToneBarW,
+                           tiny_fm_.horizontalAdvance(QCoreApplication::translate("NewsFeedDelegate", "n/s")));
+        const QRect tone_r(right - tone_w, rect.top(), tone_w, rect.height());
         nfd_paint_tone(painter, tone_r, article, tiny_font_, faint_text);
         right = tone_r.left() - 6;
         const int level = article.impact == services::Impact::HIGH ? 3 : (article.impact == services::Impact::MEDIUM ? 2 : 1);
@@ -438,7 +444,7 @@ void NewsFeedDelegate::paint_cluster_card(QPainter* painter, const QRect& rect, 
 
     // Source
     painter->setPen(QColor(ui::colors::CYAN()));
-    QString source = data_fm_.elidedText(cluster.lead_article.source.toUpper(), Qt::ElideRight,
+    QString source = data_fm_.elidedText(cluster.lead_article.source, Qt::ElideRight,
                                          data_fm_.horizontalAdvance(QString(16, QLatin1Char('M'))));
     painter->drawText(QPoint(x, line2_base), source);
     x += data_fm_.horizontalAdvance(source) + 10;

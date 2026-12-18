@@ -20,7 +20,7 @@ void PushoverProvider::save_fields(SettingsRepository& r, const QString& cat) {
 
 void PushoverProvider::send(const NotificationRequest& req, std::function<void(bool, QString)> cb) {
     if (!is_configured()) {
-        cb(false, "Not configured");
+        cb(false, not_configured_message());
         return;
     }
 

@@ -28,7 +28,7 @@ enum NewsFeedRole {
     PulsePhaseRole,
     // Pre-formatted display strings — computed once in set_wire_articles,
     // read directly in paint() to avoid per-frame allocations (P7/Per.19)
-    FormattedSourceRole,  // source.left(10).toUpper()
+    FormattedSourceRole,  // original source
     FormattedLangRole,    // lang.toUpper()
     FormattedThreatRole,  // threat_level_string().left(4)
     FormattedTickersRole, // "$AAPL $MSFT" pre-joined string
@@ -50,6 +50,7 @@ class NewsFeedModel : public QAbstractListModel {
     int rowCount(const QModelIndex& parent = QModelIndex()) const override;
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
 
+    void refresh_labels();
     void set_wire_articles(const QVector<services::NewsArticle>& articles);
     void set_clusters(const QVector<services::NewsCluster>& clusters);
     void set_view_mode(const QString& mode);
@@ -105,7 +106,7 @@ class NewsFeedModel : public QAbstractListModel {
 
     // Per-row pre-formatted display strings — avoids string allocations in paint()
     struct FormattedRow {
-        QString source;  // source.toUpper() (the delegate elides to the column)
+        QString source;  // original source (the delegate elides to the column)
         QString lang;    // lang.toUpper()
         QString threat;  // threat_level_string().left(4) or ""
         QString tickers; // "$AAPL $MSFT" or ""

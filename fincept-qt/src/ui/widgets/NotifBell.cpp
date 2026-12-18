@@ -4,6 +4,8 @@
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 
+#include <QEvent>
+
 namespace fincept::ui {
 
 NotifBell::NotifBell(QWidget* parent) : QPushButton(parent) {
@@ -24,9 +26,15 @@ void NotifBell::set_unread(int count) {
     update_label();
 }
 
+void NotifBell::changeEvent(QEvent* event) {
+    QPushButton::changeEvent(event);
+    if (event->type() == QEvent::LanguageChange)
+        update_label();
+}
+
 void NotifBell::update_label() {
     const QString color = unread_ > 0 ? ui::colors::WARNING() : ui::colors::TEXT_SECONDARY();
-    const QString text = unread_ > 0 ? QString("ALERTS [%1]").arg(unread_) : QString("ALERTS");
+    const QString text = unread_ > 0 ? tr("ALERTS [%1]").arg(unread_) : tr("ALERTS");
 
     setText(text);
     setStyleSheet(QString("QPushButton { background: transparent; color: %1; border: none; "

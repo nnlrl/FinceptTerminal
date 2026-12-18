@@ -4,6 +4,7 @@
 #include "storage/repositories/SettingsRepository.h"
 #include "storage/secure/SecureStorage.h"
 
+#include <QCoreApplication>
 #include <QSet>
 
 namespace fincept::notifications {
@@ -31,6 +32,10 @@ class BaseProvider : public INotificationProvider {
     }
 
   protected:
+    static QString not_configured_message() {
+        return QCoreApplication::translate("NotificationDelivery", "Not configured");
+    }
+
     bool enabled_{false};
 
     QString category() const { return QString("notif_%1").arg(provider_id()); }

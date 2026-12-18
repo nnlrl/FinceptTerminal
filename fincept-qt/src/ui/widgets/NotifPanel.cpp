@@ -9,6 +9,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QShowEvent>
+#include <QTextDocument>
 #include <QVBoxLayout>
 
 namespace fincept::ui {
@@ -136,12 +137,18 @@ void NotifPanel::refresh() {
         tvl->setContentsMargins(0, 0, 0, 0);
         tvl->setSpacing(1);
 
-        auto* title_lbl = new QLabel(rec.request.title.left(45));
+        auto* title_lbl = new QLabel(rec.request.title);
+        title_lbl->setTextFormat(Qt::PlainText);
+        title_lbl->setWordWrap(true);
+        title_lbl->setToolTip(Qt::convertFromPlainText(rec.request.title));
         title_lbl->setStyleSheet(QString("color: %1; font-size: " + fincept::ui::fonts::px(-2) + "px; font-weight: %2; background: transparent;")
                                      .arg(ui::colors::TEXT_PRIMARY(), rec.read ? "normal" : "bold"));
         tvl->addWidget(title_lbl);
 
-        auto* msg_lbl = new QLabel(rec.request.message.left(60));
+        auto* msg_lbl = new QLabel(rec.request.message);
+        msg_lbl->setTextFormat(Qt::PlainText);
+        msg_lbl->setWordWrap(true);
+        msg_lbl->setToolTip(Qt::convertFromPlainText(rec.request.message));
         msg_lbl->setStyleSheet(
             QString("color: %1; font-size: " + fincept::ui::fonts::px(-3) + "px; background: transparent;").arg(ui::colors::TEXT_SECONDARY()));
         tvl->addWidget(msg_lbl);

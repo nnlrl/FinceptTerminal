@@ -20,6 +20,7 @@ class PendingOrdersBadge : public QLabel {
     explicit PendingOrdersBadge(QWidget* parent = nullptr);
 
   protected:
+    void changeEvent(QEvent* event) override;
     void mousePressEvent(QMouseEvent* e) override;
 
   private:

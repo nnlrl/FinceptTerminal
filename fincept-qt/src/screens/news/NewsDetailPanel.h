@@ -82,6 +82,7 @@ class NewsDetailPanel : public QWidget {
     /// Re-apply tr() lookups to every widget whose text we keep a handle to.
     /// Called from changeEvent() on QEvent::LanguageChange.
     void retranslateUi();
+    void update_article_metadata(const services::NewsArticle& article);
 
     bool panel_open_ = false;
 
