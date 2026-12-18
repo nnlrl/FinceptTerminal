@@ -13,6 +13,7 @@
 #include "screens/markets/MarketsSymbolEntry.h"
 #include "services/backtesting/BacktestingService.h"
 #include "ui/charts/ChartExport.h"
+#include "ui/market/MarketLabels.h"
 #include "ui/theme/Theme.h"
 #include "ui/widgets/PanelHeader.h"
 #include "ui/widgets/ThemeHelpers.h"
@@ -27,12 +28,12 @@
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QKeyEvent>
-#include <QTimer>
 #include <QLabel>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QStackedWidget>
 #include <QStyle>
+#include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -101,7 +102,7 @@ MarketPanel::MarketPanel(const MarketPanelConfig& config, MarketsQuoteStore* sto
     markets_set_sheet(this, mp_panel_ss()); // before any child exists
     setMinimumWidth(ui::metrics::width(200));
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Ignored);
-    setAccessibleName(config_.title);
+    setAccessibleName(config_.display_title());
     build_ui();
     if (store_)
         connect(store_, &MarketsQuoteStore::coverage_changed, this, &MarketPanel::update_badge);
@@ -114,7 +115,7 @@ void MarketPanel::build_ui() {
     vl->setSpacing(0);
 
     // Header — the shared panel header (ui::PanelHeader: tick + title + controls slot).
-    const ui::PanelHeaderParts hdr = ui::make_panel_header(config_.title.toUpper(), this);
+    const ui::PanelHeaderParts hdr = ui::make_panel_header(config_.display_title().toUpper(), this);
     header_ = hdr.header;
     title_label_ = hdr.title_label;
     // Left-drag = move the panel, double-click = maximise, right-click = panel menu.
@@ -209,8 +210,8 @@ void MarketPanel::update_config(const MarketPanelConfig& cfg) {
     const QString cur = view_->current_symbol();
     config_ = cfg;
     config_.columns = mcols::sanitize_ids(config_.columns.isEmpty() ? default_market_columns() : config_.columns);
-    title_label_->setText(config_.title.toUpper());
-    setAccessibleName(config_.title);
+    title_label_->setText(config_.display_title().toUpper());
+    setAccessibleName(config_.display_title());
     model_->set_symbols(config_.symbols);
     view_->apply_config(config_);
     if (!cur.isEmpty())
@@ -315,7 +316,8 @@ void MarketPanel::update_badge() {
     for (const QString& s : std::as_const(config_.symbols)) {
         const MarketRow* r = store_ ? store_->row(s) : nullptr;
         if (r && !r->error.isEmpty())
-            failed << QStringLiteral("%1: %2").arg(store_->display_name(s), r->error);
+            failed << QStringLiteral("%1: %2").arg(store_->display_name(s),
+                                                   ui::market_labels::quote_error(r->error, s));
     }
     const bool warn = !failed.isEmpty();
     const QString text = warn ? QStringLiteral("%1/%2").arg(total - failed.size()).arg(total) : QString::number(total);
@@ -505,7 +507,7 @@ void MarketPanel::open_add_row() {
         o.compact = true;
         o.clear_on_pick = true;
         o.recent_key = QStringLiteral("markets");
-        o.placeholder = tr("Add to %1: ticker, name or ISIN").arg(config_.title);
+        o.placeholder = tr("Add to %1: ticker, name or ISIN").arg(config_.display_title());
         add_entry_ = markets_make_symbol_entry(
             add_row_, o,
             [this](const QVector<MarketsSymbolPick>& picks) {
@@ -668,6 +670,8 @@ void MarketPanel::changeEvent(QEvent* event) {
 }
 
 void MarketPanel::retranslateUi() {
+    title_label_->setText(config_.display_title().toUpper());
+    setAccessibleName(config_.display_title());
     add_btn_->setToolTip(tr("Add a symbol to this panel (Insert)"));
     add_btn_->setAccessibleName(tr("Add a symbol to this panel"));
     menu_btn_->setToolTip(tr("Panel menu"));

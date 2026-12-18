@@ -5,8 +5,12 @@
 // mapping, "n/a" rules.
 
 #include "screens/markets/MarketColumns.h"
+#include "screens/markets/MarketPanelConfig.h"
 #include "screens/markets/MarketsLogic.h"
+#include "screens/watchlist/WatchlistColumns.h"
+#include "ui/market/MarketLabels.h"
 
+#include <QTranslator>
 #include <QtTest>
 
 #include <cmath>
@@ -19,6 +23,37 @@ using fincept::core::instrument::AssetClass;
 class TstMarketsLogic : public QObject {
     Q_OBJECT
   private slots:
+    // Native check in an isolated profile at 1280 and 800 px, 14 and 20 px text:
+    // switch languages with an edited screener range and US/Technology/Semiconductors selected.
+    // Compare the query, CSV, numeric order and signs for AAPL +1.23% and 0700.HK -2.31%.
+    // Filter an unknown symbol, clear, create and rename a watchlist, then reopen it.
+    // Check Asia Markets HK, an empty search, retry and the original endpoint identifiers.
+    void language_changes_labels_but_keeps_user_titles_and_column_keys() {
+        using namespace fincept::ui::market_labels;
+        QTranslator zh;
+        QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+        const auto user = MarketPanelConfig::make("Stock Indices", {"^GSPC"});
+        auto factory = user;
+        factory.builtin_title = true;
+        QCOMPARE(mcols::header(mcols::ChangePct), QStringLiteral("CHG %"));
+        QVERIFY(qApp->installTranslator(&zh));
+        QCOMPARE(factory.display_title(), QStringLiteral("股票指数"));
+        QCOMPARE(user.display_title(), QStringLiteral("Stock Indices"));
+        QCOMPARE(factory.title, user.title);
+        QCOMPARE(mcols::header(mcols::ChangePct), QStringLiteral("涨跌幅"));
+        QCOMPARE(mcols::id_at(mcols::ChangePct), QStringLiteral("change_pct"));
+        QCOMPARE(watchlist_columns::header(0), QStringLiteral("代码"));
+        QCOMPARE(watchlist_columns::id_at(0), QStringLiteral("symbol"));
+        QCOMPARE(catalog("Market Cap"), QStringLiteral("市值"));
+        QCOMPARE(classification("Technology"), QStringLiteral("科技"));
+        QCOMPARE(classification("Semiconductors"), QStringLiteral("半导体"));
+        QCOMPARE(classification("Unlisted sector"), QStringLiteral("Unlisted sector"));
+        QCOMPARE(QCoreApplication::translate("MarketsStatusBar", "%n failed", nullptr, 2), QStringLiteral("2 项失败"));
+        QVERIFY(qApp->removeTranslator(&zh));
+        QCOMPARE(factory.display_title(), user.title);
+        QCOMPARE(mcols::header(mcols::ChangePct), QStringLiteral("CHG %"));
+    }
+
     void canonical_panel_symbols_rewrites_only_known_forms() {
         bool changed = false;
         const QStringList in{"USDJPY=X", "EURUSD=X", "usdjpy=x", "LBR=F", "", "FOO BAR"};

@@ -169,6 +169,7 @@ QVector<MarketPanelConfig> MarketPanelStore::load() {
                               panel_store_canonicalise_symbols,
                               QStringLiteral("Canonicalised saved panel symbols (e.g. USDJPY=X -> JPY=X)"));
 
+    const auto defaults = build_defaults();
     QVector<MarketPanelConfig> panels;
     for (const auto& v : stored) {
         QJsonObject obj = v.toObject();
@@ -182,6 +183,13 @@ QVector<MarketPanelConfig> MarketPanelStore::load() {
         // Canonical in memory on every load (idempotent; the v2 pass above only
         // decides what is written back once).
         cfg.symbols = markets_logic::canonical_panel_symbols(stored_symbols);
+        // Legacy saves have no flag. Recognise only an unchanged factory panel.
+        cfg.builtin_title = obj.value("builtin_title").toBool();
+        if (!obj.contains("builtin_title")) {
+            for (const auto& def : defaults)
+                if (cfg.title == def.title && cfg.symbols == def.symbols)
+                    cfg.builtin_title = true;
+        }
         if (obj.contains("column_order")) {
             QStringList cols;
             for (const auto& col : obj["column_order"].toArray())
@@ -247,6 +255,7 @@ void MarketPanelStore::save(const QVector<MarketPanelConfig>& panels) {
         QJsonObject obj;
         obj["id"] = cfg.id;
         obj["title"] = cfg.title;
+        obj["builtin_title"] = cfg.builtin_title;
         obj["show_name"] = cfg.show_name;
         QJsonArray syms;
         for (const auto& s : cfg.symbols)
@@ -300,8 +309,10 @@ QVector<MarketPanelConfig> MarketPanelStore::build_defaults() {
     }
 
     // Distribute panels evenly across 3 columns
-    for (int i = 0; i < panels.size(); ++i)
+    for (int i = 0; i < panels.size(); ++i) {
         panels[i].column_index = i % 3;
+        panels[i].builtin_title = true;
+    }
 
     return panels;
 }

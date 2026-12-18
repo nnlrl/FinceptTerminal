@@ -7,6 +7,7 @@
 #include "ui/formatting/DateFormat.h"
 #include "ui/formatting/FormatSettings.h"
 #include "ui/formatting/NumberFormat.h"
+#include "ui/market/MarketLabels.h"
 #include "ui/tables/RangeBarDelegate.h"
 #include "ui/tables/SparklineDelegate.h"
 #include "ui/theme/Theme.h"
@@ -471,13 +472,16 @@ QString WatchlistModel::group_key_of(const WatchlistRowState& r) const {
 
 QString WatchlistModel::group_label(const QString& key) const {
     if (key.isEmpty())
-        return grouping_ == WatchlistGrouping::Custom ? tr("Ungrouped") : tr("Unclassified");
+        return grouping_ == WatchlistGrouping::Custom ? wlm_tr("Ungrouped") : wlm_tr("Unclassified");
     if (grouping_ == WatchlistGrouping::AssetClass)
         return wlm_asset_group_label(key);
     if (key.startsWith(QLatin1Char('#')))
         return wlm_asset_group_label(key.mid(1));
     if (grouping_ == WatchlistGrouping::Currency)
         return QStringLiteral("%1  %2").arg(key, fmt::currency_name(key));
+    if (grouping_ == WatchlistGrouping::Sector || grouping_ == WatchlistGrouping::Industry ||
+        grouping_ == WatchlistGrouping::Country)
+        return ui::market_labels::classification(key);
     return key;
 }
 
@@ -497,7 +501,7 @@ void WatchlistModel::rebuild_groups() {
         if (g < 0) {
             g = static_cast<int>(groups_.size());
             by_key.insert(key, g);
-            groups_.append(Group{key, group_label(key), {}});
+            groups_.append(Group{key, {}});
         }
         groups_[g].members.append(i);
     }
@@ -507,7 +511,7 @@ void WatchlistModel::rebuild_groups() {
         std::stable_sort(groups_.begin(), groups_.end(), [](const Group& a, const Group& b) {
             if (a.key.isEmpty() != b.key.isEmpty())
                 return b.key.isEmpty();
-            return QString::localeAwareCompare(a.label, b.label) < 0;
+            return QString::localeAwareCompare(a.key, b.key) < 0;
         });
     } else {
         std::stable_sort(groups_.begin(), groups_.end(),
@@ -1204,8 +1208,10 @@ QString WatchlistModel::cell_tooltip(const WatchlistRowState& r, int column) con
             if (r.has_quote && !q.exchange_name.isEmpty())
                 lines << q.exchange_name;
             if (!r.error.isEmpty())
-                lines << (r.has_quote ? tr("Last refresh failed — showing the last quote.\n%1").arg(r.error)
-                                      : tr("No quote: %1").arg(r.error));
+                lines << (r.has_quote
+                              ? wlm_tr("Last refresh failed — showing the last quote.\n%1")
+                                    .arg(ui::market_labels::quote_error(r.error, r.stock.symbol))
+                              : wlm_tr("No quote: %1").arg(ui::market_labels::quote_error(r.error, r.stock.symbol)));
             if (!r.stock.notes.isEmpty())
                 lines << QString() << r.stock.notes;
             return lines.join(QLatin1Char('\n'));
@@ -1214,55 +1220,58 @@ QString WatchlistModel::cell_tooltip(const WatchlistRowState& r, int column) con
         case WlCol::Change:
         case WlCol::ChangePct: {
             if (!r.has_quote)
-                return r.error.isEmpty() ? tr("Waiting for the first quote") : tr("No quote: %1").arg(r.error);
+                return r.error.isEmpty()
+                           ? wlm_tr("Waiting for the first quote")
+                           : wlm_tr("No quote: %1").arg(ui::market_labels::quote_error(r.error, r.stock.symbol));
             QStringList lines;
             const QTimeZone tz(q.exchange_timezone.toUtf8());
             if (q.market_time > 0)
-                lines << tr("As of %1 (%2)")
+                lines << wlm_tr("As of %1 (%2)")
                              .arg(fmt::date_time(q.market_time, fmt::DateStyle::Medium, false, tz),
                                   fmt::zone_label(QDateTime::fromSecsSinceEpoch(q.market_time), tz));
             else if (!q.market_date.isEmpty())
-                lines << tr("As of %1").arg(fmt::calendar_date(QDate::fromString(q.market_date, Qt::ISODate)));
+                lines << wlm_tr("As of %1").arg(fmt::calendar_date(QDate::fromString(q.market_date, Qt::ISODate)));
             const QString state = wlm_yahoo_state_label(q.market_state);
             if (!state.isEmpty())
-                lines << tr("Session: %1").arg(state);
+                lines << wlm_tr("Session: %1").arg(state);
             if (q.exchange_delay_min > 0)
-                lines << tr("Delayed %1 min").arg(q.exchange_delay_min);
-            lines << tr("Updated %1").arg(fmt::relative(r.quote_ms / 1000));
+                lines << wlm_tr("Delayed %1 min").arg(q.exchange_delay_min);
+            lines << wlm_tr("Updated %1").arg(fmt::relative(r.quote_ms / 1000));
             if (is_stale(r))
-                lines << tr("Stale: not refreshed recently.");
+                lines << wlm_tr("Stale: not refreshed recently.");
             if (!r.error.isEmpty())
-                lines << tr("Last refresh failed: %1").arg(r.error);
+                lines << wlm_tr("Last refresh failed: %1").arg(ui::market_labels::quote_error(r.error, r.stock.symbol));
             if (wlm_finite(q.previous_close))
-                lines << tr("Previous close %1").arg(fmt::price(q.previous_close, wlm_inst(r)));
+                lines << wlm_tr("Previous close %1").arg(fmt::price(q.previous_close, wlm_inst(r)));
             return lines.join(QLatin1Char('\n'));
         }
         case WlCol::DisplayPrice: {
             const QString ccy = r.currency();
             if (ccy.isEmpty())
-                return tr("The quote currency is unknown, so the price cannot be converted.");
+                return wlm_tr("The quote currency is unknown, so the price cannot be converted.");
             const auto fx = services::FxRateService::instance().quote(ccy, display_ccy_);
             if (!fx)
-                return tr("Waiting for the %1/%2 rate").arg(ccy, display_ccy_);
-            return tr("1 %1 = %2 %3, as of %4%5")
+                return wlm_tr("Waiting for the %1/%2 rate").arg(ccy, display_ccy_);
+            return wlm_tr("1 %1 = %2 %3, as of %4%5")
                 .arg(ccy, fmt::number(fx->rate, 6), display_ccy_, fmt::time(fx->as_of),
-                     fx->triangulated ? tr(" (via USD)") : QString());
+                     fx->triangulated ? wlm_tr(" (via USD)") : QString());
         }
         case WlCol::State: {
             const core::market::Venue* venue = nullptr;
             const auto st = session(r, &venue);
             if (!venue)
-                return r.has_quote && !q.market_state.isEmpty() ? tr("Session: %1").arg(
-                                                                      wlm_yahoo_state_label(q.market_state))
-                                                                : tr("Unknown exchange");
+                return r.has_quote && !q.market_state.isEmpty()
+                           ? wlm_tr("Session: %1").arg(wlm_yahoo_state_label(q.market_state))
+                           : wlm_tr("Unknown exchange");
             QStringList lines;
             lines << core::market::venue_display_name(*venue);
-            lines << tr("Local time %1").arg(fmt::FormatSettings::instance().locale().toString(
-                st.venue_local_now, fmt::date_pattern(fmt::DateStyle::Medium) + QLatin1Char(' ') +
-                                        fmt::time_pattern(false)));
+            lines << wlm_tr("Local time %1")
+                         .arg(fmt::FormatSettings::instance().locale().toString(
+                             st.venue_local_now,
+                             fmt::date_pattern(fmt::DateStyle::Medium) + QLatin1Char(' ') + fmt::time_pattern(false)));
             if (st.next_change_utc.isValid()) {
                 const QDateTime local = st.next_change_utc.toTimeZone(venue->tz);
-                lines << tr("%1 at %2 (in %3)")
+                lines << wlm_tr("%1 at %2 (in %3)")
                              .arg(core::market::session_state_label(st.next_state),
                                   fmt::FormatSettings::instance().locale().toString(local.time(),
                                                                                     fmt::time_pattern(false)),
@@ -1274,7 +1283,7 @@ QString WatchlistModel::cell_tooltip(const WatchlistRowState& r, int column) con
                     lines << h;
             }
             if (r.has_quote && !q.market_state.isEmpty())
-                lines << tr("Data source session: %1").arg(wlm_yahoo_state_label(q.market_state));
+                lines << wlm_tr("Data source session: %1").arg(wlm_yahoo_state_label(q.market_state));
             return lines.join(QLatin1Char('\n'));
         }
         case WlCol::Alert:
@@ -1284,7 +1293,9 @@ QString WatchlistModel::cell_tooltip(const WatchlistRowState& r, int column) con
         case WlCol::Earnings:
             if (r.has_info && r.info.earnings_date.isValid()) {
                 const qint64 days = QDate::currentDate().daysTo(r.info.earnings_date);
-                return days >= 0 ? tr("In %n day(s)", "", static_cast<int>(days)) : QString();
+                return days >= 0
+                           ? QCoreApplication::translate("WatchlistModel", "In %n day(s)", "", static_cast<int>(days))
+                           : QString();
             }
             return {};
         case WlCol::Perf1W:
@@ -1295,12 +1306,12 @@ QString WatchlistModel::cell_tooltip(const WatchlistRowState& r, int column) con
         case WlCol::Perf1Y:
         case WlCol::Vol20d:
             if (r.history == WatchlistHistoryState::Failed)
-                return tr("The daily history could not be loaded.");
+                return wlm_tr("The daily history could not be loaded.");
             if (r.perf.as_of.isValid())
-                return tr("From daily closes up to %1").arg(fmt::calendar_date(r.perf.as_of));
+                return wlm_tr("From daily closes up to %1").arg(fmt::calendar_date(r.perf.as_of));
             return {};
         case WlCol::MarketCap:
-            return r.has_info ? tr("Currency: %1").arg(core::market::major_currency(r.currency())) : QString();
+            return r.has_info ? wlm_tr("Currency: %1").arg(core::market::major_currency(r.currency())) : QString();
         default:
             return {};
     }
@@ -1376,6 +1387,8 @@ QVariant WatchlistModel::cell_data(const WatchlistRowState& r, int column, int r
     const WatchlistColKind kind = wcols::def(column).kind;
     switch (role) {
         case Qt::DisplayRole:
+            if (c == WlCol::Sector || c == WlCol::Industry || c == WlCol::Country)
+                return ui::market_labels::classification(display_text(r, column));
             return display_text(r, column);
         case Qt::EditRole: {
             const double v = value(r, column);
@@ -1426,7 +1439,10 @@ QVariant WatchlistModel::cell_data(const WatchlistRowState& r, int column, int r
         case FilterTextRole: {
             QStringList parts{r.stock.symbol, r.display_name(), r.stock.notes, r.stock.group_name};
             if (r.has_info)
-                parts << r.info.sector << r.info.industry << r.info.country;
+                parts << r.info.sector << r.info.industry << r.info.country
+                      << ui::market_labels::classification(r.info.sector)
+                      << ui::market_labels::classification(r.info.industry)
+                      << ui::market_labels::classification(r.info.country);
             if (r.has_quote)
                 parts << r.quote.exchange_name << r.quote.currency;
             return parts.join(QLatin1Char(' ')).toLower();
@@ -1494,7 +1510,7 @@ QVariant WatchlistModel::group_data(int group, int column, int role) const {
     switch (role) {
         case Qt::DisplayRole:
             if (c == WlCol::Symbol)
-                return QStringLiteral("%1  (%2)").arg(g.label).arg(g.members.size());
+                return QStringLiteral("%1  (%2)").arg(group_label(g.key)).arg(g.members.size());
             if (c == WlCol::Name) {
                 int up = 0;
                 int down = 0;
@@ -1505,7 +1521,7 @@ QVariant WatchlistModel::group_data(int group, int column, int role) const {
                     else if (wlm_finite(v) && v < 0)
                         ++down;
                 }
-                return tr("%1 up · %2 down").arg(up).arg(down);
+                return wlm_tr("%1 up · %2 down").arg(up).arg(down);
             }
             if (wlm_is_averaged(c)) {
                 const double v = average();
@@ -1533,9 +1549,11 @@ QVariant WatchlistModel::group_data(int group, int column, int role) const {
             return QColor(c == WlCol::Symbol ? colors::AMBER() : colors::TEXT_SECONDARY());
         case Qt::ToolTipRole:
             if (c == WlCol::Symbol || c == WlCol::Name)
-                return tr("%1 — %n symbol(s)", "", static_cast<int>(g.members.size())).arg(g.label);
+                return QCoreApplication::translate("WatchlistModel", "%1 — %n symbol(s)", "",
+                                                   static_cast<int>(g.members.size()))
+                    .arg(group_label(g.key));
             if (wlm_is_averaged(c))
-                return tr("Equal-weighted average of the group");
+                return wlm_tr("Equal-weighted average of the group");
             return {};
         case Qt::TextAlignmentRole:
             if (c == WlCol::Symbol || c == WlCol::Name)
@@ -1546,7 +1564,7 @@ QVariant WatchlistModel::group_data(int group, int column, int role) const {
         case GroupKeyRole:
             return g.key;
         case SortRole:
-            return g.label.toLower();
+            return g.key.toLower();
         case FlashRole:
             return 0.0;
         default:
@@ -1609,7 +1627,7 @@ QVariant WatchlistModel::headerData(int section, Qt::Orientation orientation, in
         return {};
     if (role == Qt::DisplayRole) {
         if (wlm_col(section) == WlCol::DisplayPrice)
-            return tr("LAST (%1)").arg(display_ccy_);
+            return wlm_tr("LAST (%1)").arg(display_ccy_);
         return wcols::header(section);
     }
     if (role == Qt::ToolTipRole)

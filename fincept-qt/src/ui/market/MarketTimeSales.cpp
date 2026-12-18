@@ -254,7 +254,9 @@ void MarketTimeSales::rebuild_cache() {
     p.setFont(tape_font);
 
     const int time_w = std::max(70, fm.horizontalAdvance(QStringLiteral("00:00:00")) + 4);
-    const int side_w = show_trade_side_ ? std::max(26, fm.horizontalAdvance(QStringLiteral("W")) + 8) : 0;
+    const QString side_label =
+        QCoreApplication::translate("MarketTimeSalesColumns", "S", "column header: trade side (buy/sell)");
+    const int side_w = show_trade_side_ ? std::max(26, fm.horizontalAdvance(side_label) + 8) : 0;
     const int price_x = time_w + 4;
     const int number_w = std::max(0, (w - price_x - side_w - 4) / 2);
 
@@ -265,8 +267,7 @@ void MarketTimeSales::rebuild_cache() {
                quote.isEmpty() ? tr("PRICE") : fincept::ui::formatting::header(tr("PRICE"), quote));
     p.drawText(QRect(price_x + number_w, 0, number_w, row_h), Qt::AlignRight | Qt::AlignVCenter, tr("QTY"));
     if (show_trade_side_) {
-        p.drawText(QRect(w - side_w - 4, 0, side_w, row_h), Qt::AlignCenter | Qt::AlignVCenter,
-                   tr("S", "column header: trade side (buy/sell)"));
+        p.drawText(QRect(w - side_w - 4, 0, side_w, row_h), Qt::AlignCenter | Qt::AlignVCenter, side_label);
     }
 
     const int count = std::min(static_cast<int>(snapshot.size()) - offset, max_rows);
