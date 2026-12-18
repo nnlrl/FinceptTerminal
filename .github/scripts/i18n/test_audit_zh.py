@@ -1,6 +1,7 @@
 """Exercise the public audit report using real Qt Linguist extraction."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -28,9 +29,10 @@ class AuditTest(unittest.TestCase):
             encoding="utf-8",
         )
 
-    def audit(self, *args, status=0):
+    def audit(self, *args, status=0, env=None):
         result = subprocess.run(
             [sys.executable, str(AUDIT), "--root", str(self.root), *args],
+            env=env,
             check=False,
             text=True,
             capture_output=True,
@@ -38,6 +40,19 @@ class AuditTest(unittest.TestCase):
         )
         self.assertEqual(result.returncode, status, result.stderr)
         return json.loads(result.stdout)
+
+    @unittest.skipIf(os.name == "nt", "symlink creation may require privileges")
+    def test_symlinked_temp_directory_preserves_source_locations(self):
+        self.screen.write_text('auto text = QObject::tr("Buy");')
+        real = self.root / "private" / "tmp"
+        real.mkdir(parents=True)
+        alias = self.root / "tmp"
+        alias.symlink_to(real, target_is_directory=True)
+        report = self.audit("markets", env={**os.environ, "TMPDIR": str(alias)})
+        self.assertEqual(
+            [(i["file"], i["line"], i["source"]) for i in report["issues"]],
+            [("markets/Orders.h", 1, "Buy")],
+        )
 
     def test_scoped_report_requires_qualified_context(self):
         self.screen.write_text(
