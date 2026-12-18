@@ -66724,6 +66724,11 @@ e.g. {"ticker":"AAPL"}</source>
         <translation>创建时间</translation>
     </message>
     <message>
+        <source>CREATED</source>
+        <comment>creation status</comment>
+        <translation>已创建</translation>
+    </message>
+    <message>
         <source>Schedule created</source>
         <translation>计划已创建</translation>
     </message>
@@ -72407,7 +72412,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>Created</source>
-        <translation>已创建</translation>
+        <translation>创建时间</translation>
     </message>
     <message>
         <source>%1 trained model(s)</source>
@@ -74998,8 +75003,8 @@ tools (market data, news, economics). The tool server is started if needed.</sou
         <translation>本地运行 · 需要几分钟 CPU 时间 · 需要 torch 和 stable-baselines3</translation>
     </message>
     <message>
-        <source>Training failed — see the log above.</source>
-        <translation>训练失败，请查看上方日志。</translation>
+        <source>Training failed — see the training log.</source>
+        <translation>训练失败，请查看训练日志。</translation>
     </message>
     <message>
         <source>Train Agent</source>

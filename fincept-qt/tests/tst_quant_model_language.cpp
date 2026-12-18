@@ -7,6 +7,18 @@
 class QuantModelLanguageTest : public QObject {
     Q_OBJECT
   private slots:
+    void creation_status_is_distinct_from_the_timestamp() {
+        QTranslator zh;
+        QVERIFY(zh.load(FINCEPT_ZH_QM));
+        QVERIFY(QCoreApplication::installTranslator(&zh));
+        const char* panel = "fincept::screens::QuantModulePanel";
+        QCOMPARE(QCoreApplication::translate(panel, "CREATED", "creation status"), "已创建");
+        QCOMPARE(QCoreApplication::translate(panel, "Created"), "创建时间");
+        QCOMPARE(QCoreApplication::translate(panel, "CREATED"), "创建时间");
+        QCoreApplication::removeTranslator(&zh);
+        QCOMPARE(QCoreApplication::translate(panel, "CREATED", "creation status"), "CREATED");
+    }
+
     void training_feedback_keeps_market_and_error_details() {
         QTranslator zh;
         QVERIFY(zh.load(FINCEPT_ZH_QM));
@@ -14,7 +26,7 @@ class QuantModelLanguageTest : public QObject {
         auto label = [](const char* text) {
             return QCoreApplication::translate("fincept::screens::QuantModulePanel", text);
         };
-        QCOMPARE(label("Training failed — see the log above."), "训练失败，请查看上方日志。");
+        QCOMPARE(label("Training failed — see the training log."), "训练失败，请查看训练日志。");
         QCOMPARE(label("The model could not be saved: %1").arg("EACCES: model_A.zip"),
                  "模型保存失败：EACCES: model_A.zip");
         QCOMPARE(label("Evaluated %1 on %2 — agent %3 vs buy & hold %4").arg("PPO", "SPY", "-3.25%", "+1.25%"),
@@ -25,6 +37,8 @@ class QuantModelLanguageTest : public QObject {
             return QCoreApplication::translate("fincept::services::quant::AIQuantLabService", text).arg("Q-42");
         };
         QCOMPARE(task("Task %1 stopped"), "任务 Q-42 已停止");
+        QCOMPARE(task("Task '%1' is not running (%2)").arg(QCoreApplication::translate("QuantLabLabels", "stopped")),
+                 "任务“Q-42”未运行（已停止）");
         QCOMPARE(task("Task %1 resumed from its last checkpoint"), "任务 Q-42 已从上一个检查点恢复");
         QCoreApplication::removeTranslator(&zh);
         QCOMPARE(label("TRAIN RL AGENT"), "TRAIN RL AGENT");

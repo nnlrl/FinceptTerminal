@@ -812,6 +812,18 @@ QString aiq_rd_elapsed(qint64 started_ms, qint64 finished_ms) {
     return AIQuantLabService::tr("%1 min").arg(mins);
 }
 
+QString aiq_rd_status_label(const QString& status) {
+    // Only localise registry states when formatting feedback. Keep wire values and diagnostics untouched.
+    static constexpr const char* states[] = {
+        QT_TRANSLATE_NOOP("QuantLabLabels", "running"), QT_TRANSLATE_NOOP("QuantLabLabels", "completed"),
+        QT_TRANSLATE_NOOP("QuantLabLabels", "failed"), QT_TRANSLATE_NOOP("QuantLabLabels", "stopped")};
+    for (const char* state : states) {
+        if (status == QLatin1String(state))
+            return QCoreApplication::translate("QuantLabLabels", state);
+    }
+    return status;
+}
+
 QJsonObject aiq_rd_not_found(const QString& task_id) {
     return {{"success", false}, {"error", AIQuantLabService::tr("Task '%1' not found in this session").arg(task_id)}};
 }
@@ -1141,9 +1153,8 @@ void AIQuantLabService::rd_agent_stop_task(const QString& task_id) {
         return;
     }
     if (it->status != QLatin1String("running") || !it->proc) {
-        rd_emit(
-            QStringLiteral("stop_task"),
-            {{"success", false}, {"error", tr("Task '%1' is not running (%2)").arg(task_id, it->status)}});
+        const QString error = tr("Task '%1' is not running (%2)").arg(task_id, aiq_rd_status_label(it->status));
+        rd_emit(QStringLiteral("stop_task"), {{"success", false}, {"error", error}});
         return;
     }
     // A real stop: the loop runs in that process, so killing it frees the CPU,
