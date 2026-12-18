@@ -79,7 +79,8 @@ def run_backtest(
     source = resolve_source(data_spec, fallback=fallback)
     resolved_data = {**data_spec, "source": source}
     try:
-        data = load_market_data(resolved_data)
+        saved_variant = expected_manifest.get("source_variant") if expected_manifest is not None else None
+        data = load_market_data(resolved_data, saved_variant=saved_variant)
     except UserError as exc:
         if expected_manifest is not None and exc.code == "no_data":
             raise UserError("data_snapshot_mismatch", "The saved data snapshot now has no rows.") from exc

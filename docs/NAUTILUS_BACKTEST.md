@@ -94,7 +94,12 @@ count and `snapshot_id`. Pass `{"source":"alpaca","snapshot_id":"…"}` as `data
 in `validate_strategy` or `run_backtest`, or use a fully ingested range selector
 with the same fields as `ingest_data`. A completed empty interval is cached
 but yields `no_data` when selected for a strategy. Retries download only
-unfinished intervals. Files live under
+unfinished intervals. New Alpaca backtests use a $0.000001 simulation price
+increment to preserve SIP prices recorded with six decimal places. Previous
+snapshot IDs and saved replays retain their original $0.01 increment. Re-run
+`ingest_data` with the same effective bounds to obtain a current snapshot ID
+from the existing catalog without downloading the cached intervals.
+Files live under
 `script-data/nautilus_backtest/catalog/` in the active data root.
 
 Alpaca's [historical trades](https://docs.alpaca.markets/us/reference/stocktradesingle-1)
@@ -121,7 +126,9 @@ JSON
 The empty request uses a deterministic synthetic uptrend. For SPY, first
 ingest the complete UTC minute-aligned interval as Alpaca `trades`, using the
 same range or the returned `{"source":"alpaca","snapshot_id":"…"}` selector.
-The comparison reads only the local catalog. Start with a short interval.
+The comparison reads only the local catalog. For a snapshot created with the
+original price increment, use the range selector or obtain a current snapshot
+ID with a cached ingest. Start with a short interval.
 The report identifies the source, exact selection, both snapshot hashes,
 strategy hash, and Nautilus version.
 
@@ -129,8 +136,10 @@ Both arms alternate buys and sells of 10 shares in minutes containing a trade
 at or after second 30. The trade arm submits at the first such trade and the
 OHLCV arm submits when the bar is available at close. The comparison drops the
 last eligible minute when necessary to finish flat. Each order incurs $1.25
-of fees and each arm starts with $10,000. The matched sample requires a single
-full fill for each scheduled order in both arms.
+of fees and each arm starts with $10,000. Each scheduled order must fill its
+full quantity at the trigger timestamp in both arms. When Nautilus splits an
+order into multiple executions at that timestamp, the report gives their
+quantity-weighted price, total commission, and execution count.
 
 The JSON lists both simulated fill prices and timestamps, signed price
 differences, side-adjusted slippage distributions in basis points and net PnL

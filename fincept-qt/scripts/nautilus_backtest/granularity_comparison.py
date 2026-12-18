@@ -61,28 +61,43 @@ def aggregate_minutes(data: MarketData) -> tuple[MarketData, list[tuple[Bar, int
                       source_variant={"method": "derived_ohlcv"}), eligible
 
 
+def scheduled_fill(executions: list[dict], side: str) -> tuple[Decimal, Decimal]:
+    quantity = sum(Decimal(fill["quantity"]) for fill in executions)
+    if quantity != SHARES or any(fill["side"] != side for fill in executions):
+        raise UserError("comparison_unmatched_fills", "Each scheduled order must fill its full quantity at its trigger.")
+    notional = sum(Decimal(fill["price"]) * Decimal(fill["quantity"]) for fill in executions)
+    commission = sum(Decimal(fill["commission"]) for fill in executions)
+    return notional / quantity, commission
+
+
 def paired_fills(
     eligible: list[tuple[Bar, int]], trade_fills: list[dict], bar_fills: list[dict]
 ) -> list[dict]:
-    if len(trade_fills) != len(eligible) or len(bar_fills) != len(eligible):
-        raise UserError("comparison_unmatched_fills", "Expected one full fill per scheduled order in each arm.")
+    trades_by_time = {ts: list(group) for ts, group in groupby(trade_fills, key=lambda fill: fill["ts_event"])}
+    bars_by_time = {ts: list(group) for ts, group in groupby(bar_fills, key=lambda fill: fill["ts_event"])}
+    if (trades_by_time.keys() != {trade_time for _, trade_time in eligible}
+            or bars_by_time.keys() != {bar.ts_init for bar, _ in eligible}):
+        raise UserError("comparison_unmatched_fills", "Expected executions at each scheduled trigger in both arms.")
     rows = []
-    for index, ((bar, trade_time), trade, bar_fill) in enumerate(zip(eligible, trade_fills, bar_fills, strict=True)):
+    for index, (bar, trade_time) in enumerate(eligible):
         side = "BUY" if index % 2 == 0 else "SELL"
-        if (trade["ts_event"] != trade_time or bar_fill["ts_event"] != bar.ts_init
-                or any(fill["side"] != side or Decimal(fill["quantity"]) != SHARES for fill in (trade, bar_fill))):
-            raise UserError("comparison_unmatched_fills", "Scheduled orders must match by minute, side and quantity.")
-        trade_price = Decimal(trade["price"])
-        bar_price = Decimal(bar_fill["price"])
+        trade_executions = trades_by_time[trade_time]
+        bar_executions = bars_by_time[bar.ts_init]
+        trade_price, trade_fee = scheduled_fill(trade_executions, side)
+        bar_price, bar_fee = scheduled_fill(bar_executions, side)
         bar_open = bar.open.as_decimal()
         rows.append({
             "minute_start_ns": str(bar.ts_event),
-            "trade_fill_ns": str(trade["ts_event"]),
-            "bar_fill_ns": str(bar_fill["ts_event"]),
+            "trade_fill_ns": str(trade_time),
+            "bar_fill_ns": str(bar.ts_init),
             "side": side,
             "quantity": str(SHARES),
-            "trade_fill_price": trade["price"],
-            "bar_fill_price": bar_fill["price"],
+            "trade_fill_price": str(trade_price),
+            "bar_fill_price": str(bar_price),
+            "trade_execution_count": len(trade_executions),
+            "bar_execution_count": len(bar_executions),
+            "trade_commission_usd": usd(trade_fee),
+            "bar_commission_usd": usd(bar_fee),
             "bar_open_price": str(bar.open),
             "bar_minus_trade_price": str(bar_price - trade_price),
             "bar_open_minus_trade_price": str(bar_open - trade_price),

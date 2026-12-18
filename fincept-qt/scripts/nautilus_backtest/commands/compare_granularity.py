@@ -21,6 +21,8 @@ def run(request: dict) -> dict:
     data = load_market_data(selector)
     if data.granularity != "trades":
         raise UserError("invalid_data", "The paired comparison requires an Alpaca trade snapshot.")
+    if "price_increment" not in data.source_variant:
+        raise UserError("legacy_snapshot", "Run ingest_data for the same range to obtain a current snapshot from the cache.")
     if any(bound % MINUTE_NS for bound in bounds(data.replay_spec)):
         raise UserError("invalid_data", "Use UTC minute-aligned bounds to avoid incomplete OHLCV buckets.")
     return compare(data, "alpaca", "catalog")

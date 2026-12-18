@@ -1,7 +1,7 @@
 """Shared contract and interval storage for remote historical prices."""
 
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 import json
@@ -100,6 +100,8 @@ class Series:
     granularity: str
     variant: dict
     precision: int
+    # A matching-instrument change can reuse the same normalized event files.
+    legacy_variant: dict | None = None
 
     @property
     def instrument(self) -> Equity:
@@ -115,7 +117,7 @@ class Series:
 
     @property
     def directory(self) -> Path:
-        semantics = {"source_variant": self.variant, "price_precision": self.precision}
+        semantics = {"source_variant": self.legacy_variant or self.variant, "price_precision": self.precision}
         key = sha256(canonical_json(semantics).encode()).hexdigest()
         return catalog_root() / self.source / self.symbol / self.granularity / key
 
@@ -196,7 +198,8 @@ def publish(series: Series, start: int, end: int, rows: list[Event]) -> None:
             raise UserError("provider_response", "Provider returned rows outside its completed interval.")
         if rows:
             catalog = ParquetDataCatalog(str(staging))
-            catalog.write_instruments([series.instrument])
+            storage_series = replace(series, variant=series.legacy_variant) if series.legacy_variant else series
+            catalog.write_instruments([storage_series.instrument])
             if series.bar_type:
                 catalog.write_bars(rows)
             else:
@@ -255,6 +258,9 @@ class HistoricalSource:
     def variant(self, granularity: str) -> dict:
         raise NotImplementedError
 
+    def legacy_variant(self, granularity: str) -> dict | None:
+        return None
+
     def effective_end(self, series: Series, now_ns: int) -> int:
         return now_ns
 
@@ -278,7 +284,8 @@ class HistoricalSource:
         granularity = request.get("granularity", self.granularities[0])
         if granularity not in self.granularities:
             raise UserError("invalid_data", f"Supported granularities for {self.source}: {', '.join(self.granularities)}.")
-        return Series(self.source, symbol, granularity, self.variant(granularity), self.precision)
+        return Series(self.source, symbol, granularity, self.variant(granularity), self.precision,
+                      self.legacy_variant(granularity))
 
     @property
     def snapshot_directory(self) -> Path:
@@ -294,7 +301,7 @@ class HistoricalSource:
                 or not isinstance(snapshot_id, str) or not re.fullmatch(r"[a-f0-9]{64}", snapshot_id)):
             raise UserError("invalid_data", "Specify only source and the snapshot_id returned by ingest_data.")
 
-    def load(self, request: dict) -> MarketData:
+    def load(self, request: dict, *, saved_variant: dict | None = None) -> MarketData:
         self.validate_selector(request)
         expected_hash = None
         if snapshot_id := request.get("snapshot_id"):
@@ -309,6 +316,16 @@ class HistoricalSource:
             except (OSError, KeyError, TypeError, ValueError) as exc:
                 raise UserError("catalog_corrupt", "The catalog snapshot manifest is invalid.") from exc
         series = self.series(request)
+        if snapshot_id:
+            # Old snapshot manifests predate the explicit simulation variant.
+            default_variant = series.legacy_variant or series.variant
+            saved_variant = manifest.get("source_variant", default_variant)
+            if saved_variant is None:
+                raise UserError("catalog_corrupt", "The catalog snapshot manifest is invalid.")
+        if saved_variant is not None and saved_variant != series.variant:
+            if series.legacy_variant is None or saved_variant != series.legacy_variant:
+                raise UserError("data_snapshot_mismatch", "The stored market data variant is unsupported.")
+            series = replace(series, variant=series.legacy_variant)
         start, end = bounds(request)
         rows = read_rows(series, segments(series.directory), start, end)
         result = series.data(rows, start, end)
@@ -347,6 +364,8 @@ class HistoricalSource:
             rows = read_rows(series, segments(series.directory), start, end)
             selector = series.selector(start, end)
             manifest = {"data": selector, "snapshot_hash": snapshot_hash(series.source, series.data(rows, start, end))}
+            if series.legacy_variant is not None:
+                manifest["source_variant"] = series.variant
             snapshot_id = sha256(canonical_json(manifest).encode()).hexdigest()
             atomic_write_text(self.snapshot_directory / f"{snapshot_id}.json", canonical_json(manifest) + "\n")
         return {
@@ -361,7 +380,8 @@ class HistoricalSource:
         result = []
         for symbol_dir in sorted(root.glob("*")):
             for granularity in self.granularities:
-                series = Series(self.source, symbol_dir.name, granularity, self.variant(granularity), self.precision)
+                series = Series(self.source, symbol_dir.name, granularity, self.variant(granularity), self.precision,
+                                self.legacy_variant(granularity))
                 if intervals := segments(series.directory):
                     result.append({
                         "source": self.source, "symbol": series.symbol, "granularity": granularity,
