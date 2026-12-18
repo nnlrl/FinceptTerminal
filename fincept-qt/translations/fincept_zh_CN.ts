@@ -9940,6 +9940,38 @@ ADB 数据免费 — 无需 API 密钥</translation>
         <source>No results found</source>
         <translation>未找到结果</translation>
     </message>
+    <message>
+        <source>Trade date:</source>
+        <translation>交易日期：</translation>
+    </message>
+    <message>
+        <source>A ticker is required</source>
+        <translation>请输入证券代码</translation>
+    </message>
+    <message>
+        <source>Quantity must be greater than 0</source>
+        <translation>数量必须大于 0</translation>
+    </message>
+    <message>
+        <source>Price must be greater than 0</source>
+        <translation>价格必须大于 0</translation>
+    </message>
+    <message>
+        <source>Ticker symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Quantity to buy</source>
+        <translation>买入数量</translation>
+    </message>
+    <message>
+        <source>Purchase price per share</source>
+        <translation>每股买入价</translation>
+    </message>
+    <message>
+        <source>Search unavailable - type the exact ticker (e.g. AAPL, RELIANCE.NS) and press ADD</source>
+        <translation>搜索不可用，请输入完整证券代码（如 AAPL、RELIANCE.NS），然后点击“添加”</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::AddDividendDialog</name>
@@ -9986,6 +10018,42 @@ ADB 数据免费 — 无需 API 密钥</translation>
     <message>
         <source>Required!</source>
         <translation>必填！</translation>
+    </message>
+    <message>
+        <source>Withholding tax:</source>
+        <translation>预扣税：</translation>
+    </message>
+    <message>
+        <source>Units entitled:</source>
+        <translation>享有股息的数量：</translation>
+    </message>
+    <message>
+        <source>Enter an amount greater than 0</source>
+        <translation>请输入大于 0 的金额</translation>
+    </message>
+    <message>
+        <source>Holding that paid the dividend</source>
+        <translation>派息证券</translation>
+    </message>
+    <message>
+        <source>Dividend amount per share</source>
+        <translation>每股股息</translation>
+    </message>
+    <message>
+        <source>Ex-dividend date</source>
+        <translation>除息日</translation>
+    </message>
+    <message>
+        <source>From the ledger: %1 units held at the start of %2 (the ex-date). Today's holding is %3.</source>
+        <translation>账本显示，%2（除息日）期初持有 %1 个单位，当前持有 %3 个单位。</translation>
+    </message>
+    <message>
+        <source>The ledger shows no %1 before %2 (the position may pre-date its transactions). Today's holding is filled in — correct it to the units you held on the ex-date.</source>
+        <translation>账本中没有 %2 之前的 %1 持仓记录（可能先有持仓，后开始记账）。已填入当前持仓，请改为除息日的实际持有数量。</translation>
+    </message>
+    <message>
+        <source>No %1 held on the ex-date according to the ledger — enter the units entitled.</source>
+        <translation>账本显示除息日未持有 %1，请输入享有股息的数量。</translation>
     </message>
 </context>
 <context>
@@ -14404,6 +14472,10 @@ This will remove all holdings and transactions.</source>
         <source>DELETE</source>
         <translation>删除</translation>
     </message>
+    <message>
+        <source>Confirm deletion</source>
+        <translation>确认删除</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::ConflictMonitorPanel</name>
@@ -15238,6 +15310,22 @@ This snapshot has been disabled. Pick another one, or Skip to start with a fresh
     <message>
         <source>CREATE</source>
         <translation>创建</translation>
+    </message>
+    <message>
+        <source>A portfolio name is required</source>
+        <translation>请输入投资组合名称</translation>
+    </message>
+    <message>
+        <source>Portfolio name</source>
+        <translation>投资组合名称</translation>
+    </message>
+    <message>
+        <source>Portfolio owner</source>
+        <translation>投资组合所有者</translation>
+    </message>
+    <message>
+        <source>Reporting currency</source>
+        <translation>报告币种</translation>
     </message>
 </context>
 <context>
@@ -23765,6 +23853,30 @@ It is stored encrypted and shared with all FRED-backed features (Settings &gt; C
     <message>
         <source>SAVE</source>
         <translation>保存</translation>
+    </message>
+    <message>
+        <source>Withholding tax:</source>
+        <translation>预扣税：</translation>
+    </message>
+    <message>
+        <source>Transaction quantity</source>
+        <translation>交易数量</translation>
+    </message>
+    <message>
+        <source>Transaction price</source>
+        <translation>成交价</translation>
+    </message>
+    <message>
+        <source>Transaction date</source>
+        <translation>交易日期</translation>
+    </message>
+    <message>
+        <source>Factor (new per old):</source>
+        <translation>比例（每股折合新股数）：</translation>
+    </message>
+    <message>
+        <source>Amount:</source>
+        <translation>金额：</translation>
     </message>
 </context>
 <context>
@@ -34888,6 +35000,22 @@ You can now import it using the BROWSE button.</source>
         <source>File selected: %1</source>
         <translation>已选择文件：%1</translation>
     </message>
+    <message>
+        <source>Choose a JSON file first — press BROWSE.</source>
+        <translation>请先点击“浏览”选择 JSON 文件。</translation>
+    </message>
+    <message>
+        <source>No existing portfolio to merge into. Choose 'Create new' instead.</source>
+        <translation>没有可合并的投资组合，请选择“新建”。</translation>
+    </message>
+    <message>
+        <source>Choose a portfolio JSON file</source>
+        <translation>选择投资组合 JSON 文件</translation>
+    </message>
+    <message>
+        <source>Portfolio to merge into</source>
+        <translation>合并到此投资组合</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::IncomeView</name>
@@ -43484,6 +43612,402 @@ Country examples: United States, China, Germany, India, Japan, World</source>
         <source>Close / Delete Position</source>
         <translation>平仓 / 删除持仓</translation>
     </message>
+    <message>
+        <source>Ticker. ⚠ = no live price or no FX rate (excluded from totals); ◷ = price from an earlier session.</source>
+        <translation>证券代码。⚠ 表示缺少实时报价或汇率（不计入合计），◷ 表示报价来自较早的交易时段。</translation>
+    </message>
+    <message>
+        <source>Instrument name.</source>
+        <translation>证券名称。</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Units held.</source>
+        <translation>持有数量。</translation>
+    </message>
+    <message>
+        <source>Last price in the instrument's quote currency.</source>
+        <translation>以证券报价币种计价的最新价。</translation>
+    </message>
+    <message>
+        <source>CCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Quote currency (minor units such as GBp are pence).</source>
+        <translation>报价币种。GBp 等表示辅币单位，GBp 为便士。</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>Spot rate: base-currency units per one unit of the holding's currency.</source>
+        <translation>即期汇率，即每单位持仓币种可兑换的本位币数量。</translation>
+    </message>
+    <message>
+        <source>Average cost per unit (fees included when the ledger explains the position), quote currency.</source>
+        <translation>以报价币种计价的单位平均成本。账本能还原持仓时包含费用。</translation>
+    </message>
+    <message>
+        <source>Market value in the holding's own currency.</source>
+        <translation>以持仓原币计价的市值。</translation>
+    </message>
+    <message>
+        <source>VALUE (LOCAL)</source>
+        <translation>原币市值</translation>
+    </message>
+    <message>
+        <source>Market value in the portfolio's base currency.</source>
+        <translation>以投资组合本位币计价的市值。</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>COST</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>Cost basis in the base currency (trade-date FX when recorded).</source>
+        <translation>以本位币计价的成本基础，优先使用已记录的交易日汇率。</translation>
+    </message>
+    <message>
+        <source>Unrealised P&amp;L in the base currency.</source>
+        <translation>以本位币计价的未实现盈亏。</translation>
+    </message>
+    <message>
+        <source>P&amp;L %</source>
+        <translation>盈亏率</translation>
+    </message>
+    <message>
+        <source>Unrealised P&amp;L as % of cost.</source>
+        <translation>未实现盈亏占成本的比例。</translation>
+    </message>
+    <message>
+        <source>PRICE P&amp;L</source>
+        <translation>价格损益</translation>
+    </message>
+    <message>
+        <source>Part of the unrealised P&amp;L from the price move in its own currency.</source>
+        <translation>未实现盈亏中由原币价格变动产生的部分。</translation>
+    </message>
+    <message>
+        <source>FX P&amp;L</source>
+        <translation>汇兑损益</translation>
+    </message>
+    <message>
+        <source>Part of the unrealised P&amp;L from the currency move since purchase (needs trade-date FX).</source>
+        <translation>未实现盈亏中由买入后汇率变动产生的部分，需要交易日汇率。</translation>
+    </message>
+    <message>
+        <source>DAY %</source>
+        <translation>日涨跌幅</translation>
+    </message>
+    <message>
+        <source>Price change since the previous close.</source>
+        <translation>相对前收盘价的涨跌幅。</translation>
+    </message>
+    <message>
+        <source>DAY P&amp;L</source>
+        <translation>当日盈亏</translation>
+    </message>
+    <message>
+        <source>Today's change of the position in the base currency.</source>
+        <translation>以本位币计价的持仓当日盈亏。</translation>
+    </message>
+    <message>
+        <source>Recent closes.</source>
+        <translation>近期收盘价。</translation>
+    </message>
+    <message>
+        <source>Share of the valued holdings (cash excluded).</source>
+        <translation>该持仓在已估值持仓中的占比（不含现金）。</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>RISK SHARE</source>
+        <translation>风险占比</translation>
+    </message>
+    <message>
+        <source>Share of the portfolio's variance this holding contributes (ex-ante).</source>
+        <translation>该持仓对投资组合方差的预期贡献占比。</translation>
+    </message>
+    <message>
+        <source>BETA</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>Beta vs the portfolio's benchmark (trailing daily returns, base currency).</source>
+        <translation>相对于组合基准的贝塔系数，按近期本位币日收益率计算。</translation>
+    </message>
+    <message>
+        <source>Annualised volatility in the base currency (currency risk included).</source>
+        <translation>以本位币计算的年化波动率，含汇率风险。</translation>
+    </message>
+    <message>
+        <source>VOL</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>COMP. VaR</source>
+        <translation>成分 VaR</translation>
+    </message>
+    <message>
+        <source>Component VaR: this holding's part of the parametric portfolio VaR, % of NAV.</source>
+        <translation>成分 VaR 为该持仓对投资组合参数法 VaR 的贡献，以占资产净值的百分比表示。</translation>
+    </message>
+    <message>
+        <source>REALISED</source>
+        <translation>已实现盈亏</translation>
+    </message>
+    <message>
+        <source>Realised P&amp;L on this symbol (portfolio lot method), base currency.</source>
+        <translation>该证券按组合指定的批次核算法计算的已实现盈亏，以本位币计价。</translation>
+    </message>
+    <message>
+        <source>DIVIDENDS</source>
+        <translation>股息</translation>
+    </message>
+    <message>
+        <source>Net dividends received, base currency.</source>
+        <translation>以本位币计价的实收净股息。</translation>
+    </message>
+    <message>
+        <source>Trailing dividend yield reported by the market data source.</source>
+        <translation>行情数据源提供的过去 12 个月股息率。</translation>
+    </message>
+    <message>
+        <source>YIELD</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>SECTOR</source>
+        <translation>行业板块</translation>
+    </message>
+    <message>
+        <source>Sector.</source>
+        <translation>所属行业板块。</translation>
+    </message>
+    <message>
+        <source>INDUSTRY</source>
+        <translation>细分行业</translation>
+    </message>
+    <message>
+        <source>Industry.</source>
+        <translation>所属细分行业。</translation>
+    </message>
+    <message>
+        <source>Asset class (from the quote type; * = guessed from the ticker).</source>
+        <translation>根据报价类型确定的资产类别，* 表示按证券代码推断。</translation>
+    </message>
+    <message>
+        <source>CLASS</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>COUNTRY</source>
+        <translation>国家或地区</translation>
+    </message>
+    <message>
+        <source>Country of the issuer.</source>
+        <translation>发行人所在国家或地区。</translation>
+    </message>
+    <message>
+        <source>EXCHANGE</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Listing exchange.</source>
+        <translation>上市交易所。</translation>
+    </message>
+    <message>
+        <source>52W RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>Last price within the 52-week low–high range.</source>
+        <translation>最新价在过去 52 周高低价区间中的位置。</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Market session and the date of the price.</source>
+        <translation>交易时段和报价日期。</translation>
+    </message>
+    <message>
+        <source>LOTS</source>
+        <translation>批次</translation>
+    </message>
+    <message>
+        <source>Open tax lots (long-term units in the tooltip).</source>
+        <translation>未平仓计税批次，悬停可查看长期持有数量。</translation>
+    </message>
+    <message>
+        <source>No live price: value, P&amp;L and weight are unknown and the position is left out of the totals.</source>
+        <translation>缺少实时报价，无法确定市值、盈亏及权重，该持仓不计入合计。</translation>
+    </message>
+    <message>
+        <source>No %1→%2 rate yet: base-currency figures are unknown and the position is left out of the totals.</source>
+        <translation>暂无 %1→%2 汇率，无法计算本位币金额，该持仓不计入合计。</translation>
+    </message>
+    <message>
+        <source>Price from the %1 session (others are from %2).</source>
+        <translation>报价来自 %1 交易时段，其他报价来自 %2。</translation>
+    </message>
+    <message>
+        <source>The %1→%2 rate is stale: base-currency figures (≈) use the last known rate.</source>
+        <translation>%1→%2 汇率已过期。本位币金额（≈）按最近已知汇率估算。</translation>
+    </message>
+    <message>
+        <source>The ledger does not reproduce this position: cost comes from the stored average price and realised figures may be partial.</source>
+        <translation>账本无法还原此持仓，成本按保存的均价计算，已实现盈亏可能不完整。</translation>
+    </message>
+    <message>
+        <source>%1 open lot(s); %2 units held long-term.</source>
+        <translation>%1 个未平仓批次，长期持有 %2 个单位。</translation>
+    </message>
+    <message>
+        <source>The whole unrealised P&amp;L, currency move included.</source>
+        <translation>全部未实现盈亏，含汇兑损益。</translation>
+    </message>
+    <message>
+        <source>Not valued — see the symbol's tooltip.</source>
+        <translation>尚未估值，请悬停查看证券代码提示。</translation>
+    </message>
+    <message>
+        <source>Price move: %1
+FX move (%2→%3 since purchase): %4</source>
+        <translation>价格损益：%1
+汇兑损益（买入以来 %2→%3）：%4</translation>
+    </message>
+    <message>
+        <source>FX move: %1</source>
+        <translation>汇兑损益：%1</translation>
+    </message>
+    <message>
+        <source>Split as of the last valuation; live ticks move the total only.</source>
+        <translation>损益分解截至上次估值，实时行情仅更新合计。</translation>
+    </message>
+    <message>
+        <source>Totals of every position, in %1.</source>
+        <translation>所有持仓合计，以 %1 计价。</translation>
+    </message>
+    <message>
+        <source>Not every foreign-currency holding has a trade-date FX rate for its cost, so the total cannot be split.</source>
+        <translation>部分外币持仓缺少计算成本所需的交易日汇率，无法分解总损益。</translation>
+    </message>
+    <message>
+        <source>TOTAL</source>
+        <translation>合计</translation>
+    </message>
+    <message>
+        <source>TOTAL (%1/%2 valued)</source>
+        <translation>合计（已估值 %1/%2）</translation>
+    </message>
+    <message>
+        <source>No positions yet — use BUY to add your first holding.</source>
+        <translation>暂无持仓，点击“买入”添加首笔持仓。</translation>
+    </message>
+    <message>
+        <source>%1 of %2 positions match the filter</source>
+        <translation>共 %2 项持仓，%1 项符合筛选条件</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n position(s)</source>
+        <translation>
+            <numerusform>%n 项持仓</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>⚠ %1 not valued (excluded from totals)</source>
+        <translation>⚠ %1 项未估值（不计入合计）</translation>
+    </message>
+    <message>
+        <source>values in %1 · right-click the header to choose columns</source>
+        <translation>以 %1 计价 · 右键单击表头选择列</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>显示列</translation>
+    </message>
+    <message>
+        <source>Reset to default columns</source>
+        <translation>恢复默认列</translation>
+    </message>
+    <message>
+        <source>Export visible columns (CSV)…</source>
+        <translation>导出可见列（CSV）…</translation>
+    </message>
+    <message>
+        <source>Export Positions</source>
+        <translation>导出持仓</translation>
+    </message>
+    <message>
+        <source>There are no positions to export.</source>
+        <translation>没有可导出的持仓。</translation>
+    </message>
+    <message>
+        <source>Buy more…</source>
+        <translation>加仓…</translation>
+    </message>
+    <message>
+        <source>Sell…</source>
+        <translation>卖出…</translation>
+    </message>
+    <message>
+        <source>Record split…</source>
+        <translation>记录拆并股…</translation>
+    </message>
+    <message>
+        <source>Open in</source>
+        <translation>打开方式</translation>
+    </message>
+    <message>
+        <source>Equity Research</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>Equity Trading</source>
+        <translation>股票交易</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Backtesting</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>Copy Symbol</source>
+        <translation>复制证券代码</translation>
+    </message>
+    <message>
+        <source>Choose columns…</source>
+        <translation>选择列…</translation>
+    </message>
+    <message>
+        <source>Edit Last Transaction…</source>
+        <translation>编辑最近一笔交易…</translation>
+    </message>
+    <message>
+        <source>Close Position…</source>
+        <translation>平仓…</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PortfolioCommandBar</name>
@@ -43599,6 +44123,82 @@ Country examples: United States, China, Germany, India, Japan, World</source>
         <source>Backtest Portfolio</source>
         <translation>回测投资组合</translation>
     </message>
+    <message>
+        <source>TAX LOTS</source>
+        <translation>计税批次</translation>
+    </message>
+    <message>
+        <source>INCOME</source>
+        <translation>收入</translation>
+    </message>
+    <message>
+        <source>Refresh portfolio data (F5)</source>
+        <translation>刷新投资组合数据（F5）</translation>
+    </message>
+    <message>
+        <source>Portfolio Settings…</source>
+        <translation>投资组合设置…</translation>
+    </message>
+    <message>
+        <source>Benchmark, risk-free rate, cash tracking, tax-lot method</source>
+        <translation>业绩基准、无风险利率、现金跟踪、计税批次核算法</translation>
+    </message>
+    <message>
+        <source>CASH</source>
+        <translation>资金</translation>
+    </message>
+    <message>
+        <source>SPLIT</source>
+        <translation>拆并股</translation>
+    </message>
+    <message>
+        <source>Record a deposit, withdrawal, fee, tax payment or interest</source>
+        <translation>记录入金、出金、费用、缴税或利息</translation>
+    </message>
+    <message>
+        <source>Record a stock split or reverse split</source>
+        <translation>记录拆股或合股</translation>
+    </message>
+    <message>
+        <source>Buy / add to a position  (Ctrl+B)</source>
+        <translation>买入或加仓（Ctrl+B）</translation>
+    </message>
+    <message>
+        <source>Buy or add to a position</source>
+        <translation>买入或加仓</translation>
+    </message>
+    <message>
+        <source>Sell / trim a position  (Ctrl+S)</source>
+        <translation>卖出或减仓（Ctrl+S）</translation>
+    </message>
+    <message>
+        <source>Sell or trim a position</source>
+        <translation>卖出或减仓</translation>
+    </message>
+    <message>
+        <source>Record a dividend payment  (Ctrl+D)</source>
+        <translation>记录股息（Ctrl+D）</translation>
+    </message>
+    <message>
+        <source>Record a dividend payment</source>
+        <translation>记录股息</translation>
+    </message>
+    <message>
+        <source>Open AI analysis of this portfolio</source>
+        <translation>打开此投资组合的 AI 分析</translation>
+    </message>
+    <message>
+        <source>Run a configured research agent against this portfolio</source>
+        <translation>使用已配置的研究智能体分析此投资组合</translation>
+    </message>
+    <message>
+        <source>NO PORTFOLIOS — CREATE ONE ▾</source>
+        <translation>暂无投资组合，点击创建 ▾</translation>
+    </message>
+    <message>
+        <source>Add a position first</source>
+        <translation>请先添加持仓</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PortfolioDetailWrapper</name>
@@ -43645,6 +44245,30 @@ Country examples: United States, China, Germany, India, Japan, World</source>
     <message>
         <source>DETAIL VIEW</source>
         <translation>详细视图</translation>
+    </message>
+    <message>
+        <source>INCOME</source>
+        <translation>收入</translation>
+    </message>
+    <message>
+        <source>Back to the portfolio workspace  (Esc)</source>
+        <translation>返回投资组合工作区（Esc）</translation>
+    </message>
+    <message>
+        <source>Back to the portfolio workspace</source>
+        <translation>返回投资组合工作区</translation>
+    </message>
+    <message>
+        <source>%1 · base %2</source>
+        <translation>%1 · 本位币 %2</translation>
+    </message>
+    <message>
+        <source>REPORTS</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>TAX LOTS &amp; REALISED GAINS</source>
+        <translation>计税批次与已实现收益</translation>
     </message>
 </context>
 <context>
@@ -45716,6 +46340,14 @@ in your portfolio</source>
         <source>OPEN SELL ORDER</source>
         <translation>打开卖出订单</translation>
     </message>
+    <message>
+        <source>Buy side</source>
+        <translation>买入方向</translation>
+    </message>
+    <message>
+        <source>Sell side</source>
+        <translation>卖出方向</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PortfolioPerfChart</name>
@@ -45949,6 +46581,266 @@ Expected format:
     <message>
         <source>Unclassified</source>
         <translation>未分类</translation>
+    </message>
+    <message>
+        <source>Export Failed</source>
+        <translation>导出失败</translation>
+    </message>
+    <message>
+        <source>Record Split</source>
+        <translation>记录拆并股</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Showing one sector only - click to show all positions</source>
+        <translation>当前仅显示一个行业板块，点击显示全部持仓</translation>
+    </message>
+    <message>
+        <source>Technical reason (for support):
+%1</source>
+        <translation>技术原因（供支持人员排查）：
+%1</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO DATA UNAVAILABLE</source>
+        <translation>投资组合数据不可用</translation>
+    </message>
+    <message>
+        <source>Unavailable: this profile's portfolio data cannot be read by this build.</source>
+        <translation>当前版本无法读取此用户配置下的投资组合数据。</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Sector allocation</source>
+        <translation>行业板块配置</translation>
+    </message>
+    <message>
+        <source>Performance &amp; risk</source>
+        <translation>绩效与风险</translation>
+    </message>
+    <message>
+        <source>Portfolio optimization</source>
+        <translation>投资组合优化</translation>
+    </message>
+    <message>
+        <source>QuantStats</source>
+        <translation>QuantStats</translation>
+    </message>
+    <message>
+        <source>Portfolio reports</source>
+        <translation>投资组合报告</translation>
+    </message>
+    <message>
+        <source>Custom indices</source>
+        <translation>自定义指数</translation>
+    </message>
+    <message>
+        <source>Risk management</source>
+        <translation>风险管理</translation>
+    </message>
+    <message>
+        <source>Tax lots</source>
+        <translation>计税批次</translation>
+    </message>
+    <message>
+        <source>Dividend income</source>
+        <translation>股息收入</translation>
+    </message>
+    <message>
+        <source>Financial planning</source>
+        <translation>财务规划</translation>
+    </message>
+    <message>
+        <source>Portfolio economics</source>
+        <translation>投资组合经济分析</translation>
+    </message>
+    <message>
+        <source>the download failed</source>
+        <translation>下载失败</translation>
+    </message>
+    <message>
+        <source>RISK DATA UNAVAILABLE</source>
+        <translation>风险数据不可用</translation>
+    </message>
+    <message>
+        <source>Price history for the risk figures could not be downloaded:
+%1
+Volatility, beta and VaR fall back to the portfolio's own history. Press ↻ (F5) to retry.</source>
+        <translation>无法下载计算风险指标所需的历史价格：
+%1
+波动率、贝塔系数和 VaR 改用组合自身的历史记录计算。点击 ↻（F5）重试。</translation>
+    </message>
+    <message>
+        <source>Risk figures use daily closes up to %1 (%2 observations, %3 of the book by weight), in %4.
+Benchmark: %5. Risk-free rate: %6.</source>
+        <translation>风险指标按截至 %1 的每日收盘价计算（%2 个观测值，覆盖组合权重的 %3），以 %4 计价。
+基准：%5。无风险利率：%6。</translation>
+    </message>
+    <message>
+        <source>unknown for this currency — 0 % used</source>
+        <translation>该币种无可用利率，暂按 0% 计算</translation>
+    </message>
+    <message>
+        <source>
+No price history (excluded): %1</source>
+        <translation>
+无历史价格（不计入）：%1</translation>
+    </message>
+    <message>
+        <source>
+Latest refresh failed — showing the previous result: %1</source>
+        <translation>
+最近一次刷新失败，显示上次结果：%1</translation>
+    </message>
+    <message>
+        <source>RISK DATA %1</source>
+        <translation>风险数据 %1</translation>
+    </message>
+    <message>
+        <source>The last refresh failed — values shown may be out of date.</source>
+        <translation>最近一次刷新失败，当前数值可能已过期。</translation>
+    </message>
+    <message>
+        <source>The last refresh failed — values shown may be out of date.
+%1</source>
+        <translation>最近一次刷新失败，当前数值可能已过期。
+%1</translation>
+    </message>
+    <message>
+        <source>Could not load this portfolio. Press ↻ (F5) to retry.</source>
+        <translation>无法加载此投资组合。点击 ↻（F5）重试。</translation>
+    </message>
+    <message>
+        <source>Could not load this portfolio: %1
+Press ↻ (F5) to retry.</source>
+        <translation>无法加载此投资组合：%1
+点击 ↻（F5）重试。</translation>
+    </message>
+    <message>
+        <source>Could not export the portfolio to:
+%1
+
+%2</source>
+        <translation>无法将投资组合导出至：
+%1
+
+%2</translation>
+    </message>
+    <message>
+        <source>
+
+Accepted formats (either one):
+1) Terminal export — a ledger of trades:
+{ "portfolio_name": "My Portfolio", "currency": "USD",
+  "transactions": [ {"date": "YYYY-MM-DD", "symbol": "AAPL",
+     "type": "BUY" | "SELL" | "DIVIDEND", "quantity": 10, "price": 150.0} ] }
+
+2) Holdings snapshot — each holding becomes a BUY:
+{ "name": "My Portfolio", "currency": "USD",
+  "holdings": [ {"symbol": "AAPL", "quantity": 10, "avg_cost": 150.0,
+     "date": "YYYY-MM-DD" (optional), "sector": "Technology" (optional)} ] }</source>
+        <translation>
+
+支持以下任一格式：
+1）终端导出的交易账本：
+{ "portfolio_name": "My Portfolio", "currency": "USD",
+  "transactions": [ {"date": "YYYY-MM-DD", "symbol": "AAPL",
+     "type": "BUY" | "SELL" | "DIVIDEND", "quantity": 10, "price": 150.0} ] }
+
+2）持仓快照，每项持仓转换为一笔买入交易：
+{ "name": "My Portfolio", "currency": "USD",
+  "holdings": [ {"symbol": "AAPL", "quantity": 10, "avg_cost": 150.0,
+     "date": "YYYY-MM-DD"（可选）, "sector": "Technology"（可选）} ] }</translation>
+    </message>
+    <message>
+        <source>… and %1 more</source>
+        <translation>…另有 %1 项</translation>
+    </message>
+    <message>
+        <source>Import Completed With Warnings</source>
+        <translation>导入完成，存在警告</translation>
+    </message>
+    <message>
+        <source>Imported %1 transaction(s), but %2 could not be applied:
+
+%3</source>
+        <translation>已导入 %1 笔交易，但有 %2 笔无法处理：
+
+%3</translation>
+    </message>
+    <message>
+        <source>COLUMNS ▾</source>
+        <translation>列 ▾</translation>
+    </message>
+    <message>
+        <source>Choose the columns of the positions table</source>
+        <translation>选择持仓表显示的列</translation>
+    </message>
+    <message>
+        <source>EXPORT</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Save the visible columns as CSV</source>
+        <translation>将可见列保存为 CSV</translation>
+    </message>
+    <message>
+        <source>Edit Transaction</source>
+        <translation>编辑交易</translation>
+    </message>
+    <message>
+        <source>No ledger rows recorded for %1.</source>
+        <translation>账本中没有 %1 的记录。</translation>
+    </message>
+    <message>
+        <source>Close Position</source>
+        <translation>平仓</translation>
+    </message>
+    <message>
+        <source>Close the entire %1 position (%2 units) at the last price of %3?
+
+A SELL transaction is recorded (no fees); the transaction history is kept. Use SELL to enter a different price, fees or taxes.</source>
+        <translation>按最新价 %3 卖出全部 %1 持仓（%2 个单位）？
+
+将记录一笔不含费用的卖出交易并保留交易历史。如需指定其他价格、费用或税费，请使用“卖出”。</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>Delete Transaction</source>
+        <translation>删除交易</translation>
+    </message>
+    <message>
+        <source>Delete %1 on %2?
+
+Positions, cash and history are re-derived from the remaining ledger rows. This cannot be undone.</source>
+        <translation>删除 %2 的交易“%1”？
+
+持仓、现金和历史数据将按剩余账本记录重新计算。此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>Export Ledger</source>
+        <translation>导出账本</translation>
+    </message>
+    <message>
+        <source>No transactions recorded for this portfolio yet.</source>
+        <translation>该投资组合暂无交易记录。</translation>
+    </message>
+    <message>
+        <source>Record a split of %1 with factor %2 effective %3?
+
+The position and its tax lots are re-derived from the ledger; the cost basis is unchanged. You can delete the SPLIT row later to undo it.</source>
+        <translation>记录 %1 的拆并股，比例为 %2，生效日为 %3？
+
+持仓和计税批次将根据账本重新计算，成本基础不变。之后可删除拆并股记录来撤销此次操作。</translation>
     </message>
 </context>
 <context>
@@ -46371,6 +47263,50 @@ Risk-free rate: %2 (%3).</source>
         <source>P&amp;L %1%2</source>
         <translation>P&amp;L %1%2</translation>
     </message>
+    <message>
+        <source>The last refresh failed — values shown may be out of date.</source>
+        <translation>最近一次刷新失败，当前数值可能已过期。</translation>
+    </message>
+    <message>
+        <source>STALE</source>
+        <translation>已过期</translation>
+    </message>
+    <message>
+        <source>Market data refreshed successfully.</source>
+        <translation>行情数据刷新成功。</translation>
+    </message>
+    <message>
+        <source>%1 of %2 positions valued</source>
+        <translation>已估值 %1/%2 项持仓</translation>
+    </message>
+    <message>
+        <source>NAV %1</source>
+        <translation>资产净值 %1</translation>
+    </message>
+    <message>
+        <source>Net asset value in %1, as of %2.</source>
+        <translation>截至 %2 的资产净值，以 %1 计价。</translation>
+    </message>
+    <message>
+        <source>P&amp;L %1</source>
+        <translation>盈亏 %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>⚠ VALUATION INCOMPLETE — %n POSITION(S) NOT VALUED</source>
+        <translation>
+            <numerusform>⚠ 估值不完整，有 %n 项持仓未估值</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>⚠ FX RATE STALE — %1</source>
+        <translation>⚠ 汇率已过期 — %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n LEDGER NOTE(S)</source>
+        <translation>
+            <numerusform>%n 条账本提示</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PortfolioTxnPanel</name>
@@ -46413,6 +47349,184 @@ Risk-free rate: %2 (%3).</source>
     <message>
         <source>%1 transactions</source>
         <translation>%1 笔交易</translation>
+    </message>
+    <message>
+        <source>CCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>Equity Research</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>Equity Trading</source>
+        <translation>股票交易</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Backtesting</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>SPLIT</source>
+        <translation>拆并股</translation>
+    </message>
+    <message>
+        <source>EXPORT</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>No transactions recorded for this portfolio yet.</source>
+        <translation>该投资组合暂无交易记录。</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>PRICE</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>QTY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>FEES</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>GROSS</source>
+        <translation>总额</translation>
+    </message>
+    <message>
+        <source>TAXES</source>
+        <translation>税费</translation>
+    </message>
+    <message>
+        <source>NET CASH</source>
+        <translation>净现金流</translation>
+    </message>
+    <message>
+        <source>NOTES</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>DIVIDEND</source>
+        <translation>股息</translation>
+    </message>
+    <message>
+        <source>DEPOSIT</source>
+        <translation>入金</translation>
+    </message>
+    <message>
+        <source>WITHDRAWAL</source>
+        <translation>出金</translation>
+    </message>
+    <message>
+        <source>FEE</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>TAX</source>
+        <translation>税款</translation>
+    </message>
+    <message>
+        <source>INTEREST</source>
+        <translation>利息</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>全部类型</translation>
+    </message>
+    <message>
+        <source>Filter by transaction type</source>
+        <translation>按交易类型筛选</translation>
+    </message>
+    <message>
+        <source>Filter symbol / notes…</source>
+        <translation>筛选证券代码或备注…</translation>
+    </message>
+    <message>
+        <source>Save the rows shown as CSV (machine-readable numbers)</source>
+        <translation>将当前显示的记录保存为 CSV（机器可读数值）</translation>
+    </message>
+    <message>
+        <source>Open %1 in</source>
+        <translation>在以下页面打开 %1</translation>
+    </message>
+    <message>
+        <source>Edit Transaction…</source>
+        <translation>编辑交易…</translation>
+    </message>
+    <message>
+        <source>Delete Transaction…</source>
+        <translation>删除交易…</translation>
+    </message>
+    <message>
+        <source>Export Rows Shown (CSV)…</source>
+        <translation>导出当前显示的记录（CSV）…</translation>
+    </message>
+    <message>
+        <source>Export Full Ledger (CSV)…</source>
+        <translation>导出完整账本（CSV）…</translation>
+    </message>
+    <message>
+        <source>%1-for-1</source>
+        <translation>1 股拆为 %1 股</translation>
+    </message>
+    <message>
+        <source>1-for-%1</source>
+        <translation>%1 股合为 1 股</translation>
+    </message>
+    <message>
+        <source>Not recorded on the row — the instrument's quote currency is assumed</source>
+        <translation>此记录未指定币种，按证券报价币种处理</translation>
+    </message>
+    <message>
+        <source>No trade-date FX recorded — the daily FX history is used when available</source>
+        <translation>未记录交易日汇率，有历史日汇率时将自动使用</translation>
+    </message>
+    <message>
+        <source>%1 of %2 rows</source>
+        <translation>显示 %1/%2 条</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n 条记录</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No transactions match the filter.</source>
+        <translation>没有符合筛选条件的交易。</translation>
     </message>
 </context>
 <context>
@@ -58522,6 +59636,30 @@ Save the feed anyway?</source>
     <message>
         <source>SELL</source>
         <translation>SELL</translation>
+    </message>
+    <message>
+        <source>Trade date:</source>
+        <translation>交易日期：</translation>
+    </message>
+    <message>
+        <source>Quantity must be greater than 0</source>
+        <translation>数量必须大于 0</translation>
+    </message>
+    <message>
+        <source>Price must be greater than 0</source>
+        <translation>价格必须大于 0</translation>
+    </message>
+    <message>
+        <source>You only hold %1</source>
+        <translation>当前仅持有 %1</translation>
+    </message>
+    <message>
+        <source>Quantity to sell</source>
+        <translation>卖出数量</translation>
+    </message>
+    <message>
+        <source>Sale price per share</source>
+        <translation>每股卖出价</translation>
     </message>
 </context>
 <context>
@@ -90697,6 +91835,244 @@ Next 7 days: %2</source>
         <source>The holdings of this portfolio could not be read.</source>
         <translation>无法读取该投资组合的持仓。</translation>
     </message>
+    <message>
+        <source>This profile's database cannot be read by this build of Fincept Terminal: its portfolio tables are missing or were created by a different (newer) version. Your data has not been changed. Open the profile with the build that created it, or use another profile.</source>
+        <translation>此版本的 Fincept Terminal 无法读取当前配置的数据库。投资组合表缺失，或由更高版本创建。数据未更改。请用创建此配置的版本打开，或改用其他配置。</translation>
+    </message>
+    <message>
+        <source>The local database refused the change, so nothing was saved. If this keeps happening, restart the terminal; the technical reason is in the details.</source>
+        <translation>本地数据库拒绝了更改，未保存任何内容。如果问题持续出现，请重启终端。详情中可查看技术原因。</translation>
+    </message>
+    <message>
+        <source>Your portfolios could not be loaded.</source>
+        <translation>无法加载投资组合。</translation>
+    </message>
+    <message>
+        <source>Could not create the portfolio "%1".</source>
+        <translation>无法创建投资组合“%1”。</translation>
+    </message>
+    <message>
+        <source>Could not delete the portfolio.</source>
+        <translation>无法删除投资组合。</translation>
+    </message>
+    <message>
+        <source>Benchmark must be a symbol (SPY) or a blend such as SPY:60,AGG:40.</source>
+        <translation>基准必须为单个代码（如 SPY）或一组加权代码（如 SPY:60,AGG:40）。</translation>
+    </message>
+    <message>
+        <source>Risk-free rate must be an annual fraction between -0.05 and 1 (0.035 = 3.5 %).</source>
+        <translation>无风险利率须以年化小数表示，范围为 -0.05 至 1（0.035 = 3.5%）。</translation>
+    </message>
+    <message>
+        <source>The long-term holding period must be between 1 and 36500 days.</source>
+        <translation>长期持有门槛必须在 1 至 36500 天之间。</translation>
+    </message>
+    <message>
+        <source>Could not save the settings.</source>
+        <translation>无法保存设置。</translation>
+    </message>
+    <message>
+        <source>Transaction</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>No portfolio selected.</source>
+        <translation>未选择投资组合。</translation>
+    </message>
+    <message>
+        <source>Unknown transaction type '%1'.</source>
+        <translation>未知交易类型“%1”。</translation>
+    </message>
+    <message>
+        <source>%1 rejected: fees and taxes must be 0 or more.</source>
+        <translation>%1被拒绝：费用和税费不能为负数。</translation>
+    </message>
+    <message>
+        <source>%1 rejected: the FX rate must be greater than 0 (or 0 = not recorded).</source>
+        <translation>%1被拒绝：汇率须大于 0（填 0 表示未记录）。</translation>
+    </message>
+    <message>
+        <source>%1 rejected: '%2' is not a currency code.</source>
+        <translation>%1被拒绝：“%2”不是有效的币种代码。</translation>
+    </message>
+    <message>
+        <source>%1 rejected: the date must be YYYY-MM-DD.</source>
+        <translation>%1被拒绝：日期格式须为 YYYY-MM-DD。</translation>
+    </message>
+    <message>
+        <source>%1 rejected: the date is in the future.</source>
+        <translation>%1被拒绝：日期不能晚于今天。</translation>
+    </message>
+    <message>
+        <source>%1 rejected: the amount must be greater than 0.</source>
+        <translation>%1被拒绝：金额须大于 0。</translation>
+    </message>
+    <message>
+        <source>%1 rejected: a symbol is required.</source>
+        <translation>%1被拒绝：请输入证券代码。</translation>
+    </message>
+    <message>
+        <source>%1 rejected: a quantity &gt; 0 and a price &gt; 0 are required.</source>
+        <translation>%1被拒绝：数量和价格均须大于 0。</translation>
+    </message>
+    <message>
+        <source>SPLIT rejected: the factor (new units per old unit) must be &gt; 0 and not 1.</source>
+        <translation>拆并股被拒绝：比例（每股折合新股数）须大于 0 且不能为 1。</translation>
+    </message>
+    <message>
+        <source>Dividend rejected: the amount per share must be greater than 0.</source>
+        <translation>股息记录被拒绝：每股金额须大于 0。</translation>
+    </message>
+    <message>
+        <source>Could not read the ledger to record the %1.</source>
+        <translation>无法读取账本，未能记录%1。</translation>
+    </message>
+    <message>
+        <source>Dividend rejected: the ledger shows no %1 held before %2 — enter the quantity.</source>
+        <translation>股息记录被拒绝：账本显示 %2 前未持有 %1，请输入持有数量。</translation>
+    </message>
+    <message>
+        <source>Could not read the portfolio to record the %1.</source>
+        <translation>无法读取投资组合，未能记录%1。</translation>
+    </message>
+    <message>
+        <source>SELL rejected: %1 is not held in this portfolio.</source>
+        <translation>卖出被拒绝：此组合未持有 %1。</translation>
+    </message>
+    <message>
+        <source>SELL rejected: cannot sell %1 %2 — only %3 held.</source>
+        <translation>卖出被拒绝：无法卖出 %1 个单位的 %2，当前仅持有 %3 个单位。</translation>
+    </message>
+    <message>
+        <source>SPLIT rejected: %1 is not held in this portfolio.</source>
+        <translation>拆并股被拒绝：此组合未持有 %1。</translation>
+    </message>
+    <message>
+        <source>Could not record the %1.</source>
+        <translation>无法记录%1。</translation>
+    </message>
+    <message>
+        <source>Could not record the %1 of %2.</source>
+        <translation>无法记录 %2 的%1。</translation>
+    </message>
+    <message>
+        <source>Edit rejected: quantity must be &gt; 0 and price ≥ 0.</source>
+        <translation>修改被拒绝：数量须大于 0，价格不能为负数。</translation>
+    </message>
+    <message>
+        <source>Could not read the ledger to apply the edit.</source>
+        <translation>无法读取账本，未能应用修改。</translation>
+    </message>
+    <message>
+        <source>Edit rejected: the transaction no longer exists.</source>
+        <translation>修改被拒绝：交易已不存在。</translation>
+    </message>
+    <message>
+        <source>Could not save the edit.</source>
+        <translation>无法保存修改。</translation>
+    </message>
+    <message>
+        <source>Edit rejected: fees, taxes and FX rate must be 0 or more.</source>
+        <translation>修改被拒绝：费用、税费和汇率不能为负数。</translation>
+    </message>
+    <message>
+        <source>Could not delete the transaction.</source>
+        <translation>无法删除交易。</translation>
+    </message>
+    <message>
+        <source>Dividend rejected: the holding quantity and the amount per share must both be greater than 0.</source>
+        <translation>股息记录被拒绝：持有数量和每股金额均须大于 0。</translation>
+    </message>
+    <message>
+        <source>Could not read the portfolio from the database.</source>
+        <translation>无法从数据库读取投资组合。</translation>
+    </message>
+    <message>
+        <source>Cannot open file: %1</source>
+        <translation>无法打开文件：%1</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1 (at byte %2)</source>
+        <translation>JSON 格式错误：%1（第 %2 字节）</translation>
+    </message>
+    <message>
+        <source>The file must contain a JSON object at the top level, not an array.</source>
+        <translation>文件最外层必须是 JSON 对象，不能是数组。</translation>
+    </message>
+    <message>
+        <source>'portfolio_name' (or 'name') is missing or empty.</source>
+        <translation>缺少“portfolio_name”（或“name”），或其值为空。</translation>
+    </message>
+    <message>
+        <source>'currency' must be a 3-letter ISO code (got %1).</source>
+        <translation>“currency”必须为三字母 ISO 币种代码（当前值为 %1）。</translation>
+    </message>
+    <message>
+        <source>No 'transactions' array and no 'holdings' array found.</source>
+        <translation>未找到“transactions”或“holdings”数组。</translation>
+    </message>
+    <message>
+        <source>'%1' is empty — nothing to import.</source>
+        <translation>“%1”为空，无内容可导入。</translation>
+    </message>
+    <message>
+        <source>%1[%2]: not an object.</source>
+        <translation>%1[%2]：不是对象。</translation>
+    </message>
+    <message>
+        <source>%1: 'type' must be one of %2 (got %3).</source>
+        <translation>%1：“type”须为 %2 中的一项（当前值为 %3）。</translation>
+    </message>
+    <message>
+        <source>%1: 'symbol' is missing.</source>
+        <translation>%1：缺少“symbol”。</translation>
+    </message>
+    <message>
+        <source>%1: %2 must be a number &gt; 0 (got %3).</source>
+        <translation>%1：%2 须为大于 0 的数字（当前值为 %3）。</translation>
+    </message>
+    <message>
+        <source>%1: '%2' must be a number ≥ 0 (got %3).</source>
+        <translation>%1：“%2”须为非负数（当前值为 %3）。</translation>
+    </message>
+    <message>
+        <source>%1: 'date' (YYYY-MM-DD) is missing.</source>
+        <translation>%1：缺少“date”（YYYY-MM-DD）。</translation>
+    </message>
+    <message>
+        <source>%1: date %2 is not YYYY-MM-DD.</source>
+        <translation>%1：日期 %2 不符合 YYYY-MM-DD 格式。</translation>
+    </message>
+    <message>
+        <source>%1: date %2 is in the future.</source>
+        <translation>%1：日期 %2 晚于今天。</translation>
+    </message>
+    <message>
+        <source>No portfolio selected to merge into.</source>
+        <translation>未选择要合并到的投资组合。</translation>
+    </message>
+    <message>
+        <source>SPLIT %1 on %2: nothing held at that date.</source>
+        <translation>%2 的 %1 拆并股记录：当日没有持仓。</translation>
+    </message>
+    <message>
+        <source>SELL %1 %2 on %3 exceeds the %4 held at that date.</source>
+        <translation>%3 卖出 %1 %2，超出当日持仓 %4。</translation>
+    </message>
+    <message>
+        <source>… and %1 more problem(s).</source>
+        <translation>…另有 %1 个问题。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing was imported — %n problem(s) found:</source>
+        <translation>
+            <numerusform>发现 %n 个问题，未导入任何内容：</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 %2: not saved — the database refused the row.</source>
+        <translation>%1 %2：数据库拒绝了这条记录，未保存。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::services::RiskCompositeService</name>
@@ -104456,6 +105832,864 @@ This is paper trading — no real money.</source>
     <message>
         <source>Port %1 could not be opened for the browser login — retry, or use the manual paste option</source>
         <translation>浏览器登录无法打开端口 %1，请重试或手动粘贴。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::CashMovementDialog</name>
+    <message>
+        <source>Amount:</source>
+        <translation>金额：</translation>
+    </message>
+    <message>
+        <source>Currency:</source>
+        <translation>币种：</translation>
+    </message>
+    <message>
+        <source>FX to %1:</source>
+        <translation>兑 %1 汇率：</translation>
+    </message>
+    <message>
+        <source>1 — same currency as the portfolio</source>
+        <translation>1（与投资组合同币种）</translation>
+    </message>
+    <message>
+        <source>Cash Movement</source>
+        <translation>资金变动</translation>
+    </message>
+    <message>
+        <source>RECORD CASH MOVEMENT</source>
+        <translation>记录资金变动</translation>
+    </message>
+    <message>
+        <source>Deposit (money in)</source>
+        <translation>入金（资金转入）</translation>
+    </message>
+    <message>
+        <source>Withdrawal (money out)</source>
+        <translation>出金（资金转出）</translation>
+    </message>
+    <message>
+        <source>Fee (custody, platform, account)</source>
+        <translation>费用（托管费、平台费、账户费）</translation>
+    </message>
+    <message>
+        <source>Tax payment</source>
+        <translation>缴税</translation>
+    </message>
+    <message>
+        <source>Interest received</source>
+        <translation>利息收入</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>类型：</translation>
+    </message>
+    <message>
+        <source>e.g. 5000</source>
+        <translation>例如 5000</translation>
+    </message>
+    <message>
+        <source>Tax withheld:</source>
+        <translation>预扣税：</translation>
+    </message>
+    <message>
+        <source>(none)</source>
+        <translation>（无）</translation>
+    </message>
+    <message>
+        <source>Related holding:</source>
+        <translation>关联持仓：</translation>
+    </message>
+    <message>
+        <source>Date:</source>
+        <translation>日期：</translation>
+    </message>
+    <message>
+        <source>Optional note</source>
+        <translation>可选备注</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>备注：</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>RECORD</source>
+        <translation>记录</translation>
+    </message>
+    <message>
+        <source>%1 per 1 %2 — blank = daily rate of the date</source>
+        <translation>1 %2 兑多少 %1，留空使用当日汇率</translation>
+    </message>
+    <message>
+        <source>An external flow: time- and money-weighted returns treat it as money moved in or out, not as performance.</source>
+        <translation>外部现金流。计算时间加权和资金加权收益率时，按资金转入或转出处理，不计入投资收益。</translation>
+    </message>
+    <message>
+        <source>Cash tracking is OFF for this portfolio — the movement is recorded, but cash is not counted in NAV until you turn tracking on in Settings.</source>
+        <translation>此组合已关闭现金跟踪。资金变动仍会记录，在设置中启用跟踪后，现金才计入资产净值。</translation>
+    </message>
+    <message>
+        <source>Income: counted in total return and in the INCOME view (net of the tax withheld).</source>
+        <translation>收入。扣除预扣税后计入总收益，并显示在“收入”视图中。</translation>
+    </message>
+    <message>
+        <source>A cost: counted in total fees / taxes and reduces the return.</source>
+        <translation>支出。计入费用或税费总额，并扣减收益。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::PortfolioSettingsDialog</name>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Portfolio Settings</source>
+        <translation>投资组合设置</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO SETTINGS — %1</source>
+        <translation>投资组合设置 — %1</translation>
+    </message>
+    <message>
+        <source>Base (reporting) currency: %1 — %2. Every value, return and risk figure is converted into it. It is fixed when the portfolio is created.</source>
+        <translation>本位币（报告币种）：%1 — %2。所有估值、收益和风险指标均按此币种计算，创建后不可更改。</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>业绩基准</translation>
+    </message>
+    <message>
+        <source>Default for %1: %2%3</source>
+        <translation>%1 默认基准：%2%3</translation>
+    </message>
+    <message>
+        <source> (total return)</source>
+        <translation>（全收益）</translation>
+    </message>
+    <message>
+        <source> (price index)</source>
+        <translation>（价格指数）</translation>
+    </message>
+    <message>
+        <source>Custom — one symbol, or a fixed-weight blend rebalanced daily</source>
+        <translation>自定义单一标的，或每日再平衡的固定权重组合</translation>
+    </message>
+    <message>
+        <source>Symbol (Yahoo)</source>
+        <translation>代码（Yahoo）</translation>
+    </message>
+    <message>
+        <source>Weight %</source>
+        <translation>权重 %</translation>
+    </message>
+    <message>
+        <source>+ ADD</source>
+        <translation>+ 添加</translation>
+    </message>
+    <message>
+        <source>REMOVE</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Risk-free rate (Sharpe, Sortino, alpha)</source>
+        <translation>无风险利率（夏普比率、索提诺比率、阿尔法）</translation>
+    </message>
+    <message>
+        <source>Automatic for %1</source>
+        <translation>自动选择 %1 对应利率</translation>
+    </message>
+    <message>
+        <source>Automatic rate now: %1 — %2.</source>
+        <translation>当前自动利率：%1 — %2。</translation>
+    </message>
+    <message>
+        <source>No automatic rate is available for %1: 0 % is used and the figures are flagged. Set an override to use your own.</source>
+        <translation>暂无 %1 对应的自动利率，暂按 0% 计算并标记相关指标。可手动设置利率。</translation>
+    </message>
+    <message>
+        <source>Override:</source>
+        <translation>手动指定：</translation>
+    </message>
+    <message>
+        <source>Book keeping</source>
+        <translation>记账设置</translation>
+    </message>
+    <message>
+        <source>Track cash (deposits / withdrawals are the external flows; cash counts in NAV)</source>
+        <translation>跟踪现金（入金和出金作为外部现金流，现金计入资产净值）</translation>
+    </message>
+    <message>
+        <source>FIFO — first in, first out</source>
+        <translation>FIFO — 先进先出</translation>
+    </message>
+    <message>
+        <source>LIFO — last in, first out</source>
+        <translation>LIFO — 后进先出</translation>
+    </message>
+    <message>
+        <source>HIFO — highest cost first</source>
+        <translation>HIFO — 高成本优先</translation>
+    </message>
+    <message>
+        <source>Average cost (pooled)</source>
+        <translation>平均成本法（合并计算）</translation>
+    </message>
+    <message>
+        <source>Specific lot (chosen per sale)</source>
+        <translation>指定批次法（卖出时选择）</translation>
+    </message>
+    <message>
+        <source>Tax-lot relief:</source>
+        <translation>计税批次核销方法：</translation>
+    </message>
+    <message>
+        <source> days</source>
+        <translation> 天</translation>
+    </message>
+    <message>
+        <source>Long-term after:</source>
+        <translation>长期持有门槛：</translation>
+    </message>
+    <message>
+        <source>Lots held longer than this count as long-term gains (365 days is the US rule; use your jurisdiction's).</source>
+        <translation>持有超过此天数的批次按长期收益计算。美国的门槛为 365 天，请按当地规定设置。</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Enter at least one benchmark symbol.</source>
+        <translation>请至少输入一个基准代码。</translation>
+    </message>
+    <message>
+        <source>Give the blend's symbols positive weights.</source>
+        <translation>请为组合基准中的各标的设置正权重。</translation>
+    </message>
+    <message>
+        <source>Not a valid benchmark: %1</source>
+        <translation>无效的基准：%1</translation>
+    </message>
+    <message>
+        <source>Blend (weights normalised): %1. Returns are converted into the base currency.</source>
+        <translation>组合基准（权重已归一化）：%1。收益率已折算至本位币。</translation>
+    </message>
+    <message>
+        <source>Returns are converted into the base currency.</source>
+        <translation>收益率已折算至本位币。</translation>
+    </message>
+    <message>
+        <source>Benchmark returns are converted into the base currency.</source>
+        <translation>基准收益率已折算至本位币。</translation>
+    </message>
+    <message>
+        <source>Sales consume the lot named on the SELL row (edit the transaction to choose it); any remainder is taken first in, first out.</source>
+        <translation>卖出时优先核销卖出记录指定的批次（可编辑交易进行选择），不足部分按先进先出法核销。</translation>
+    </message>
+    <message>
+        <source>Every unit carries the pooled average cost; holding periods are counted first in, first out.</source>
+        <translation>每个单位均按合并平均成本计价，持有期限按先进先出法计算。</translation>
+    </message>
+    <message>
+        <source>Decides which purchase a sale is matched with — and so the realised gain and its short / long-term split. No transaction is changed.</source>
+        <translation>决定卖出时匹配的买入批次，从而确定已实现收益及其长短期划分。不会更改交易记录。</translation>
+    </message>
+    <message>
+        <source>cash tracking changes what NAV includes and which rows are flows — the NAV history is replayed</source>
+        <translation>现金跟踪会改变资产净值的构成和现金流认定方式，将重新计算历史资产净值</translation>
+    </message>
+    <message>
+        <source>realised gains and tax lots are recomputed</source>
+        <translation>将重新计算已实现收益和计税批次</translation>
+    </message>
+    <message>
+        <source>On save: %1. Your transactions are not modified.</source>
+        <translation>保存后，%1。交易记录不会更改。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::SplitDialog</name>
+    <message>
+        <source>Optional note</source>
+        <translation>可选备注</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>备注：</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Record Split</source>
+        <translation>记录拆并股</translation>
+    </message>
+    <message>
+        <source>RECORD STOCK SPLIT</source>
+        <translation>记录拆股或合股</translation>
+    </message>
+    <message>
+        <source>A split changes the number of units, not the cost: the position's cost basis is kept and the average cost per unit is divided by the factor.</source>
+        <translation>拆并股只改变数量，持仓总成本不变，单位平均成本按拆并股比例折算。</translation>
+    </message>
+    <message>
+        <source>Holding:</source>
+        <translation>持仓：</translation>
+    </message>
+    <message>
+        <source>new for</source>
+        <translation>股新股对应</translation>
+    </message>
+    <message>
+        <source>old</source>
+        <translation>股原股</translation>
+    </message>
+    <message>
+        <source>Ratio:</source>
+        <translation>比例：</translation>
+    </message>
+    <message>
+        <source>Effective (ex-)date:</source>
+        <translation>生效日（除权日）：</translation>
+    </message>
+    <message>
+        <source>RECORD SPLIT</source>
+        <translation>记录拆并股</translation>
+    </message>
+    <message>
+        <source>A factor of 1 changes nothing.</source>
+        <translation>比例为 1，持仓不变。</translation>
+    </message>
+    <message>
+        <source>No holding selected.</source>
+        <translation>尚未选择持仓。</translation>
+    </message>
+    <message>
+        <source>%1-for-1 split (factor %2).</source>
+        <translation>每 1 股拆为 %1 股（比例 %2）。</translation>
+    </message>
+    <message>
+        <source>1-for-%1 reverse split (factor %2).</source>
+        <translation>每 %1 股合为 1 股（比例 %2）。</translation>
+    </message>
+    <message>
+        <source>If the position is unchanged until then: %1 → %2 units; average cost %3 → %4.</source>
+        <translation>若生效前持仓不变，数量将从 %1 变为 %2，平均成本将从 %3 变为 %4。</translation>
+    </message>
+    <message>
+        <source>%1-for-%2 split</source>
+        <translation>每 %2 股折合 %1 股</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::TaxLotsView</name>
+    <message>
+        <source>CCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>COST</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>REALISED</source>
+        <translation>已实现盈亏</translation>
+    </message>
+    <message>
+        <source> days</source>
+        <translation> 天</translation>
+    </message>
+    <message>
+        <source>Long-term after:</source>
+        <translation>长期持有门槛：</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>QTY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Relief method:</source>
+        <translation>批次核销方法：</translation>
+    </message>
+    <message>
+        <source>FIFO</source>
+        <translation>先进先出（FIFO）</translation>
+    </message>
+    <message>
+        <source>LIFO</source>
+        <translation>后进先出（LIFO）</translation>
+    </message>
+    <message>
+        <source>HIFO</source>
+        <translation>高成本优先（HIFO）</translation>
+    </message>
+    <message>
+        <source>Average cost</source>
+        <translation>平均成本法</translation>
+    </message>
+    <message>
+        <source>Specific lot</source>
+        <translation>指定批次法</translation>
+    </message>
+    <message>
+        <source>Replays the ledger with this method — a comparison, nothing is saved</source>
+        <translation>按此方法重算账本，仅用于比较，不保存结果</translation>
+    </message>
+    <message>
+        <source>Tax year:</source>
+        <translation>纳税年度：</translation>
+    </message>
+    <message>
+        <source>USE AS PORTFOLIO METHOD</source>
+        <translation>设为组合核算方法</translation>
+    </message>
+    <message>
+        <source>Save this method and threshold in the portfolio's settings</source>
+        <translation>将此方法和门槛保存到投资组合设置</translation>
+    </message>
+    <message>
+        <source>EXPORT CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>SHORT-TERM</source>
+        <translation>短期</translation>
+    </message>
+    <message>
+        <source>LONG-TERM</source>
+        <translation>长期</translation>
+    </message>
+    <message>
+        <source>UNREALISED ST</source>
+        <translation>短期未实现盈亏</translation>
+    </message>
+    <message>
+        <source>OPEN LOTS</source>
+        <translation>未平仓批次</translation>
+    </message>
+    <message>
+        <source>UNREALISED LT</source>
+        <translation>长期未实现盈亏</translation>
+    </message>
+    <message>
+        <source>OPENED</source>
+        <translation>买入日</translation>
+    </message>
+    <message>
+        <source>UNIT COST</source>
+        <translation>单位成本</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>FX AT PURCHASE</source>
+        <translation>买入汇率</translation>
+    </message>
+    <message>
+        <source>TERM</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>UNREALISED</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>PROCEEDS</source>
+        <translation>卖出净额</translation>
+    </message>
+    <message>
+        <source>SOLD</source>
+        <translation>卖出日</translation>
+    </message>
+    <message>
+        <source>GAIN</source>
+        <translation>收益</translation>
+    </message>
+    <message>
+        <source>GAIN (LOCAL)</source>
+        <translation>原币收益</translation>
+    </message>
+    <message>
+        <source>REALISED GAINS</source>
+        <translation>已实现收益</translation>
+    </message>
+    <message>
+        <source>Tax-lot Method</source>
+        <translation>计税批次核算法</translation>
+    </message>
+    <message>
+        <source>Use %1 with a %2-day long-term threshold for %3?
+
+Realised gains and lots are recomputed from the ledger; no transaction is changed.</source>
+        <translation>为 %3 采用%1，并将长期持有门槛设为 %2 天？
+
+将按账本重新计算已实现收益和计税批次，不更改交易记录。</translation>
+    </message>
+    <message>
+        <source>All years</source>
+        <translation>全部年份</translation>
+    </message>
+    <message>
+        <source>Some sales have no FX rate for the purchase or sale date: their base-currency gain is unknown and left out of the totals.</source>
+        <translation>部分卖出交易缺少买入日或卖出日汇率，无法计算本位币收益，未计入合计。</translation>
+    </message>
+    <message>
+        <source>… and %1 more ledger notes</source>
+        <translation>…另有 %1 条账本提示</translation>
+    </message>
+    <message>
+        <source>LONG</source>
+        <translation>长期</translation>
+    </message>
+    <message>
+        <source>SHORT</source>
+        <translation>短期</translation>
+    </message>
+    <message>
+        <source>%1 relief</source>
+        <translation>按%1核销</translation>
+    </message>
+    <message>
+        <source>partial — some values unknown</source>
+        <translation>部分数据未知，仅显示已知数值</translation>
+    </message>
+    <message>
+        <source>Short-term</source>
+        <translation>短期</translation>
+    </message>
+    <message>
+        <source>Long-term</source>
+        <translation>长期</translation>
+    </message>
+    <message>
+        <source>No sales recorded yet.</source>
+        <translation>暂无卖出记录。</translation>
+    </message>
+    <message>
+        <source>all years</source>
+        <translation>全部年份</translation>
+    </message>
+    <message>
+        <source>Lots held longer than %1 days.</source>
+        <translation>持有超过 %1 天的批次。</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>No lots or realised gains to export.</source>
+        <translation>没有可导出的批次或已实现收益。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::TradeCostsBox</name>
+    <message>
+        <source>FEES, TAXES &amp; CURRENCY (optional)</source>
+        <translation>费用、税费与币种（可选）</translation>
+    </message>
+    <message>
+        <source>Fees / commission:</source>
+        <translation>费用 / 佣金：</translation>
+    </message>
+    <message>
+        <source>Taxes / stamp duty:</source>
+        <translation>税费 / 印花税：</translation>
+    </message>
+    <message>
+        <source>Currency:</source>
+        <translation>币种：</translation>
+    </message>
+    <message>
+        <source>FX to %1:</source>
+        <translation>兑 %1 汇率：</translation>
+    </message>
+    <message>
+        <source>1 — same currency as the portfolio</source>
+        <translation>1（与投资组合同币种）</translation>
+    </message>
+    <message>
+        <source>Price, fees and taxes are in %1.</source>
+        <translation>价格、费用及税费均以 %1 计价。</translation>
+    </message>
+    <message>
+        <source>%1 per 1 %2 — blank = daily rate of the trade date</source>
+        <translation>1 %2 兑多少 %1，留空使用交易日汇率</translation>
+    </message>
+    <message>
+        <source>Price, fees and taxes are in %1%2. Recording the FX rate of the trade lets the P&amp;L be split into price and currency effects.</source>
+        <translation>价格、费用及税费均以 %1%2 计价。记录交易汇率后，可以区分价格损益与汇兑损益。</translation>
+    </message>
+    <message>
+        <source> (minor units)</source>
+        <translation>（辅币单位）</translation>
+    </message>
+    <message>
+        <source>'%1' is not a number.</source>
+        <translation>“%1”不是数字。</translation>
+    </message>
+    <message>
+        <source>Fees must be 0 or more.</source>
+        <translation>费用不能为负数。</translation>
+    </message>
+    <message>
+        <source>Taxes must be 0 or more.</source>
+        <translation>税费不能为负数。</translation>
+    </message>
+    <message>
+        <source>'%1' is not a currency code.</source>
+        <translation>“%1”不是有效的币种代码。</translation>
+    </message>
+    <message>
+        <source>Choose the trade currency before entering an FX rate.</source>
+        <translation>请输入交易币种后再填写汇率。</translation>
+    </message>
+    <message>
+        <source>The FX rate must be greater than 0 (or blank).</source>
+        <translation>汇率必须大于 0，也可留空。</translation>
+    </message>
+</context>
+<context>
+    <name>PortfolioCsv</name>
+    <message>
+        <source>Export CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>CSV Files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Export Failed</source>
+        <translation>导出失败</translation>
+    </message>
+    <message>
+        <source>Could not write %1:
+%2</source>
+        <translation>无法写入 %1：
+%2</translation>
+    </message>
+    <message>
+        <source>Write error while saving %1.</source>
+        <translation>保存 %1 时发生写入错误。</translation>
+    </message>
+</context>
+<context>
+    <name>PortfolioFormat</name>
+    <message>
+        <source>Cost converted at today's rate: the trade-date FX rate is unknown, so the P&amp;L cannot be split into price and FX parts. Record the FX rate on the BUY rows to enable it.</source>
+        <translation>交易日汇率未知，成本按当前汇率折算，无法区分价格损益和汇兑损益。请在买入记录中填写汇率。</translation>
+    </message>
+    <message>
+        <source>FX rate stale: %1 → %2</source>
+        <translation>汇率已过期：%1 → %2</translation>
+    </message>
+    <message>
+        <source>oldest rate as of %1</source>
+        <translation>最早的汇率截至 %1</translation>
+    </message>
+    <message>
+        <source>Converted figures use the last known rate and are approximate (≈).</source>
+        <translation>折算金额按最近已知汇率估算（≈）。</translation>
+    </message>
+    <message>
+        <source>Valuation incomplete: %1 of %2 positions valued</source>
+        <translation>估值不完整：已估值 %1/%2 项持仓</translation>
+    </message>
+    <message>
+        <source>no live price: %1</source>
+        <translation>缺少实时报价：%1</translation>
+    </message>
+    <message>
+        <source>no FX rate yet: %1</source>
+        <translation>暂无汇率：%1</translation>
+    </message>
+    <message>
+        <source>Totals, weights and risk cover the valued positions only.</source>
+        <translation>仅已估值持仓计入合计、权重与风险指标。</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>行业板块</translation>
+    </message>
+    <message>
+        <source>Industry</source>
+        <translation>细分行业</translation>
+    </message>
+    <message>
+        <source>Asset class</source>
+        <translation>资产类别</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>国家或地区</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Market cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>Unclassified</source>
+        <translation>未分类</translation>
+    </message>
+    <message>
+        <source>Cash</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>North America</source>
+        <translation>北美</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>Europe ex-UK</source>
+        <translation>欧洲（不含英国）</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>China / Hong Kong</source>
+        <translation>中国内地及香港</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>印度</translation>
+    </message>
+    <message>
+        <source>Asia-Pacific ex-Japan</source>
+        <translation>亚太（不含日本）</translation>
+    </message>
+    <message>
+        <source>Emerging markets</source>
+        <translation>新兴市场</translation>
+    </message>
+    <message>
+        <source>Equity</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Bonds</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>Commodities</source>
+        <translation>大宗商品</translation>
+    </message>
+    <message>
+        <source>Crypto</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>Cash &amp; equivalents</source>
+        <translation>现金及现金等价物</translation>
+    </message>
+    <message>
+        <source>Real estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Mega cap (≥ 200 bn USD)</source>
+        <translation>超大盘（≥ 2000 亿美元）</translation>
+    </message>
+    <message>
+        <source>Large cap (10–200 bn)</source>
+        <translation>大盘（100 亿至 2000 亿美元）</translation>
+    </message>
+    <message>
+        <source>Mid cap (2–10 bn)</source>
+        <translation>中盘（20 亿至 100 亿美元）</translation>
+    </message>
+    <message>
+        <source>Small cap (300 m–2 bn)</source>
+        <translation>小盘（3 亿至 20 亿美元）</translation>
+    </message>
+    <message>
+        <source>Micro cap (&lt; 300 m)</source>
+        <translation>微盘（&lt; 3 亿美元）</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+</context>
+<context>
+    <name>PortfolioLots</name>
+    <message>
+        <source>%1 %2: unreadable date '%3' — row ignored</source>
+        <translation>%1 %2：无法识别日期“%3”，已忽略此记录</translation>
+    </message>
+    <message>
+        <source>%1 %2: unknown type — row ignored</source>
+        <translation>%1 %2：未知交易类型，已忽略此记录</translation>
+    </message>
+    <message>
+        <source>%1 %2 on %3: no %4→base FX rate — base-currency figures for it are absent</source>
+        <translation>%3 %1 %2：缺少 %4 兑本位币的汇率，无法计算该笔交易的本位币金额</translation>
+    </message>
+    <message>
+        <source>%1 %2 on %3: non-numeric quantity/price — row ignored</source>
+        <translation>%3 %1 %2：数量或价格不是数字，已忽略此记录</translation>
+    </message>
+    <message>
+        <source>BUY %1 on %2: quantity must be &gt; 0 — row ignored</source>
+        <translation>%2 买入 %1：数量须大于 0，已忽略此记录</translation>
+    </message>
+    <message>
+        <source>SELL %1 on %2: quantity must be &gt; 0 — row ignored</source>
+        <translation>%2 卖出 %1：数量须大于 0，已忽略此记录</translation>
+    </message>
+    <message>
+        <source>SELL %1 on %2: lot %3 is not open — sold FIFO instead</source>
+        <translation>%2 卖出 %1：批次 %3 无剩余持仓，已改用先进先出法（FIFO）</translation>
+    </message>
+    <message>
+        <source>SELL %1 on %2: %3 units exceed the ledger's position — no realised gain computed for them (cost unknown)</source>
+        <translation>%2 卖出 %1：超出账本持仓 %3 个单位，因成本未知，超出部分不计已实现收益</translation>
+    </message>
+    <message>
+        <source>SPLIT %1 on %2: factor must be &gt; 0 — row ignored</source>
+        <translation>%2 拆并股 %1：比例须大于 0，已忽略此记录</translation>
     </message>
 </context>
 </TS>

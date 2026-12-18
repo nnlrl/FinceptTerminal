@@ -5,6 +5,7 @@
 // Part of the partial-class split of PortfolioService.cpp.
 
 #include "core/logging/Logger.h"
+#include "services/portfolio/PortfolioTxnLabels.h"
 #include "core/market/InstrumentCurrency.h"
 #include "python/PythonRunner.h"
 #include "services/portfolio/PortfolioService.h"
