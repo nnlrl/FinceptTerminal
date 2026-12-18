@@ -170,7 +170,9 @@ void EquityDividendsTab::build_ui() {
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setAlternatingRowColors(true);
     table_->verticalHeader()->hide();
-    table_->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    table_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+    table_->horizontalHeader()->setStretchLastSection(true);
+    table_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     ui::metrics::follow_row_height(table_, 22);
     table_->setMinimumHeight(ui::metrics::height(260));
     b3->addWidget(table_);

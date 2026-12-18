@@ -51,26 +51,36 @@ bool gov_svc_cancelled(const GovDataService::CancelToken& token) {
 // screens draw it through ui::colors::legible() / tint().
 
 static const QVector<GovProviderInfo> kProviders = {
-    {"us-treasury", "US Treasury", "U.S. Department of the Treasury",
-     "Treasury securities prices, auctions & market data", "#3B82F6", "United States", "US", "government_us_data.py"},
+    {"us-treasury", QT_TRANSLATE_NOOP("GovProvider", "US Treasury"),
+     QT_TRANSLATE_NOOP("GovProvider", "U.S. Department of the Treasury"),
+     QT_TRANSLATE_NOOP("GovProvider", "Treasury securities prices, auctions & market data"), "#3B82F6",
+     QT_TRANSLATE_NOOP("GovProvider", "United States"), "US", "government_us_data.py"},
 
-    {"us-congress", "US Congress", "United States Congress", "Congressional bills, resolutions & legislative activity",
-     "#8B5CF6", "United States", "US", "congress_gov_data.py"},
+    {"us-congress", QT_TRANSLATE_NOOP("GovProvider", "US Congress"),
+     QT_TRANSLATE_NOOP("GovProvider", "United States Congress"),
+     QT_TRANSLATE_NOOP("GovProvider", "Congressional bills, resolutions & legislative activity"), "#8B5CF6",
+     QT_TRANSLATE_NOOP("GovProvider", "United States"), "US", "congress_gov_data.py"},
 
-    {"canada-gov", "Canada Open Gov", "Government of Canada Open Data",
-     "Open data from Canadian federal departments & agencies", "#EF4444", "Canada", "CA", "canada_gov_api.py"},
+    {"canada-gov", QT_TRANSLATE_NOOP("GovProvider", "Canada Open Gov"),
+     QT_TRANSLATE_NOOP("GovProvider", "Government of Canada Open Data"),
+     QT_TRANSLATE_NOOP("GovProvider", "Open data from Canadian federal departments & agencies"), "#EF4444",
+     QT_TRANSLATE_NOOP("GovProvider", "Canada"), "CA", "canada_gov_api.py"},
 
-    {"swiss", "Swiss Open Data", "opendata.swiss", "Swiss federal open data portal (DE/FR/IT/EN)", "#E11D48",
-     "Switzerland", "CH", "swiss_gov_api.py"},
+    {"swiss", QT_TRANSLATE_NOOP("GovProvider", "Swiss Open Data"), "opendata.swiss",
+     QT_TRANSLATE_NOOP("GovProvider", "Swiss federal open data portal (DE/FR/IT/EN)"), "#E11D48",
+     QT_TRANSLATE_NOOP("GovProvider", "Switzerland"), "CH", "swiss_gov_api.py"},
 
-    {"france", "France Open Data", "data.gouv.fr", "French government APIs: geographic, datasets, company registry",
-     "#2563EB", "France", "FR", "french_gov_api.py"},
+    {"france", QT_TRANSLATE_NOOP("GovProvider", "France Open Data"), "data.gouv.fr",
+     QT_TRANSLATE_NOOP("GovProvider", "French government APIs: geographic, datasets, company registry"), "#2563EB",
+     QT_TRANSLATE_NOOP("GovProvider", "France"), "FR", "french_gov_api.py"},
 
-    {"hk", "Hong Kong Gov", "Data.gov.hk", "Hong Kong government open data portal", "#F43F5E", "Hong Kong", "HK",
-     "data_gov_hk_api.py"},
+    {"hk", QT_TRANSLATE_NOOP("GovProvider", "Hong Kong Gov"), "Data.gov.hk",
+     QT_TRANSLATE_NOOP("GovProvider", "Hong Kong government open data portal"), "#F43F5E",
+     QT_TRANSLATE_NOOP("GovProvider", "Hong Kong"), "HK", "data_gov_hk_api.py"},
 
-    {"openafrica", "openAFRICA", "openAFRICA Open Data Portal",
-     "African open data from organizations across the continent", "#F59E0B", "Africa", "AF",
+    {"openafrica", "openAFRICA", QT_TRANSLATE_NOOP("GovProvider", "openAFRICA Open Data Portal"),
+     QT_TRANSLATE_NOOP("GovProvider", "African open data from organizations across the continent"), "#F59E0B",
+     QT_TRANSLATE_NOOP("GovProvider", "Africa"), "AF",
      "openafrica_api.py"}, // native openAFRICA CKAN client (open.africa) — was wrongly canada_gov_api.py
 
     // NOTE: Spain (datos.gob.es) was REMOVED — it was mis-wired to canada_gov_api.py and
@@ -81,16 +91,20 @@ static const QVector<GovProviderInfo> kProviders = {
     // Multi-portal CKAN client: the panel lists the portals the script serves (`portals` command)
     // and passes the chosen one to every request. This entry used to run datagovuk_api.py, i.e.
     // data.gov.uk only, under an "8 portals" label.
-    {"universal-ckan", "CKAN Portals", "Universal CKAN Open Data Portals",
-     "11 CKAN portals: UK, Ireland, Italy, Netherlands, Australia, Latin America & more", "#14B8A6",
-     "Multi-Country", "CKAN", "universal_ckan_api.py"},
+    {"universal-ckan", QT_TRANSLATE_NOOP("GovProvider", "CKAN Portals"),
+     QT_TRANSLATE_NOOP("GovProvider", "Universal CKAN Open Data Portals"),
+     QT_TRANSLATE_NOOP("GovProvider",
+                       "11 CKAN portals: UK, Ireland, Italy, Netherlands, Australia, Latin America & more"),
+     "#14B8A6", QT_TRANSLATE_NOOP("GovProvider", "Multi-Country"), "CKAN", "universal_ckan_api.py"},
 
-    {"australia", "Australia Gov", "data.gov.au", "Australian government open data portal", "#0EA5E9", "Australia",
-     "AU", "datagov_au_api.py"},
+    {"australia", QT_TRANSLATE_NOOP("GovProvider", "Australia Gov"), "data.gov.au",
+     QT_TRANSLATE_NOOP("GovProvider", "Australian government open data portal"), "#0EA5E9",
+     QT_TRANSLATE_NOOP("GovProvider", "Australia"), "AU", "datagov_au_api.py"},
 
     // Appended (not inserted) so provider positions saved by older builds keep their meaning.
-    {"uk", "UK Open Data", "data.gov.uk", "UK government open data: publishers, popular publishers, datasets",
-     "#10B981", "United Kingdom", "UK", "datagovuk_api.py"},
+    {"uk", QT_TRANSLATE_NOOP("GovProvider", "UK Open Data"), "data.gov.uk",
+     QT_TRANSLATE_NOOP("GovProvider", "UK government open data: publishers, popular publishers, datasets"), "#10B981",
+     QT_TRANSLATE_NOOP("GovProvider", "United Kingdom"), "UK", "datagovuk_api.py"},
 };
 
 const QVector<GovProviderInfo>& GovDataService::providers() {

@@ -34,17 +34,47 @@ struct FedSeries {
 };
 
 static const QList<FedSeries> kFedReserveSeries = {
-    {"Effective Federal Funds Rate (EFFR)", "federal_funds_rate", {}, true,
-     "Percent (volume: USD billions)", "Daily", "Federal Reserve Bank of New York"},
-    {"SOFR Overnight Rate", "sofr_rate", {}, true, "Percent (volume: USD billions)", "Daily",
+    {QT_TRANSLATE_NOOP("EconPreset", "Effective Federal Funds Rate (EFFR)"),
+     "federal_funds_rate",
+     {},
+     true,
+     "Percent (volume: USD billions)",
+     "Daily",
      "Federal Reserve Bank of New York"},
-    {"Treasury Constant-Maturity Yields", "treasury_rates", {}, true, "Percent", "Daily",
+    {QT_TRANSLATE_NOOP("EconPreset", "SOFR Overnight Rate"),
+     "sofr_rate",
+     {},
+     true,
+     "Percent (volume: USD billions)",
+     "Daily",
+     "Federal Reserve Bank of New York"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Treasury Constant-Maturity Yields"),
+     "treasury_rates",
+     {},
+     true,
+     "Percent",
+     "Daily",
      "Federal Reserve H.15 Selected Interest Rates"},
-    {"Yield Curve (latest date)", "yield_curve", {}, true, "Percent", "Daily",
+    {QT_TRANSLATE_NOOP("EconPreset", "Yield Curve (latest date)"),
+     "yield_curve",
+     {},
+     true,
+     "Percent",
+     "Daily",
      "Federal Reserve H.15 Selected Interest Rates"},
-    {"Money Stock M1 / M2 (H.6)", "money_measures", {}, false, "Billions of dollars", "Monthly",
+    {QT_TRANSLATE_NOOP("EconPreset", "Money Stock M1 / M2 (H.6)"),
+     "money_measures",
+     {},
+     false,
+     "Billions of dollars",
+     "Monthly",
      "Federal Reserve H.6 Money Stock Measures"},
-    {"Fed Balance Sheet: SOMA Holdings", "central_bank_holdings", {}, false, "Billions of dollars", "Weekly",
+    {QT_TRANSLATE_NOOP("EconPreset", "Fed Balance Sheet: SOMA Holdings"),
+     "central_bank_holdings",
+     {},
+     false,
+     "Billions of dollars",
+     "Weekly",
      "Federal Reserve Bank of New York — SOMA"},
 };
 
@@ -71,7 +101,7 @@ void FederalReservePanel::build_controls(QHBoxLayout* thl) {
 
     series_combo_ = new QComboBox;
     for (const auto& s : kFedReserveSeries)
-        series_combo_->addItem(s.label, s.command);
+        add_preset(series_combo_, s.label, s.command);
     series_combo_->setMinimumHeight(26);
     series_combo_->setMinimumWidth(240);
 
@@ -83,7 +113,7 @@ void FederalReservePanel::on_fetch() {
     const int idx = series_combo_->currentIndex();
     const auto& series = kFedReserveSeries[idx];
 
-    show_loading(tr("Fetching Federal Reserve: %1…").arg(series.label));
+    show_loading(tr("Fetching Federal Reserve: %1…").arg(econ_labels::preset(series.label)));
     execute_query(kFederalReserveSourceId, kFederalReserveScript, series.command,
                   series.args, "fed_" + series.command);
 }
@@ -129,7 +159,7 @@ void FederalReservePanel::on_result(const QString& request_id, const services::E
     }
 
     if (clean.isEmpty()) {
-        show_error(tr("No data returned"));
+        show_empty(tr("No data returned"));
         return;
     }
 
@@ -138,7 +168,7 @@ void FederalReservePanel::on_result(const QString& request_id, const services::E
     for (const auto& fs : kFedReserveSeries)
         if (request_id == "fed_" + fs.command)
             series = &fs;
-    const QString title = "Federal Reserve: " + (series ? series->label : request_id.mid(4));
+    const QString title = "Federal Reserve: " + (series ? econ_labels::preset(series->label) : request_id.mid(4));
 
     SeriesMeta meta;
     if (series) {

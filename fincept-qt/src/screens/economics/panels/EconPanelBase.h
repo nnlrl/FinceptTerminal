@@ -31,6 +31,7 @@
 // to build_base_ui(container) instead.
 #pragma once
 
+#include "screens/economics/panels/EconLabels.h"
 #include "services/economics/EconomicsService.h"
 #include "ui/widgets/AutoLoadPane.h"
 #include "ui/widgets/PaginationBar.h"
@@ -59,6 +60,7 @@
 #include <utility>
 
 class QAction;
+class QComboBox;
 class QSplitter;
 class QTableView;
 class QThreadPool;
@@ -300,7 +302,12 @@ class EconPanelBase : public QWidget {
     virtual void retranslateUi();
 
     // ── Shared utilities ──────────────────────────────────────────────────────
-    /// Filter a QListWidget by hiding items that don't contain text (case-insensitive).
+    // Keep the untranslated preset available for restoring saved selections across languages.
+    static void add_preset(QComboBox* combo, const QString& label, const QVariant& data = {},
+                           const QString& suffix = {});
+    static QListWidgetItem* preset_item(const QString& label, const QString& suffix = {});
+
+    /// Filter by the display name, original preset or source identifier.
     static void filter_list(QListWidget* list, const QString& text);
 
     // ── Reusable token-based style helpers for sidebar panels ─────────────────

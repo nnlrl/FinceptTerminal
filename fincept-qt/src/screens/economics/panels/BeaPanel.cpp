@@ -45,53 +45,53 @@ struct BeaIndicatorDef {
 
 // ── GDP & Output ──────────────────────────────────────────────────────────────
 static const QList<BeaIndicatorDef> kGdpIndicators = {
-    {"Real GDP Growth (% Change)", "gdp_growth", "% change"},
-    {"Nominal GDP (Billions $)", "nominal_gdp", "Billions $"},
-    {"Real GDP (Chained 2017 $)", "real_gdp", "Billions $"},
-    {"GDP Price Index", "gdp_deflator", "Index"},
-    {"GDP Price Change (%)", "gdp_price_change", "% change"},
-    {"GDP per Capita (Current $)", "gdp_per_capita", "$ per capita"},
-    {"Gross Domestic Income (Billions $)", "gdi", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Real GDP Growth (% Change)"), "gdp_growth", "% change"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Nominal GDP (Billions $)"), "nominal_gdp", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Real GDP (Chained 2017 $)"), "real_gdp", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP Price Index"), "gdp_deflator", "Index"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP Price Change (%)"), "gdp_price_change", "% change"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP per Capita (Current $)"), "gdp_per_capita", "$ per capita"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gross Domestic Income (Billions $)"), "gdi", "Billions $"},
 };
 
 // ── Consumption & Investment ──────────────────────────────────────────────────
 static const QList<BeaIndicatorDef> kConsumptionIndicators = {
-    {"Personal Consumption Expenditures", "pce", "Billions $"},
-    {"PCE — Goods", "pce_goods", "Billions $"},
-    {"PCE — Services", "pce_services", "Billions $"},
-    {"Gross Private Domestic Investment", "gross_investment", "Billions $"},
-    {"Fixed Investment", "fixed_investment", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Personal Consumption Expenditures"), "pce", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "PCE — Goods"), "pce_goods", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "PCE — Services"), "pce_services", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gross Private Domestic Investment"), "gross_investment", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Fixed Investment"), "fixed_investment", "Billions $"},
 };
 
 // ── Trade & External ─────────────────────────────────────────────────────────
 static const QList<BeaIndicatorDef> kTradeIndicators = {
-    {"Net Exports (Billions $)", "net_exports", "Billions $"},
-    {"Exports of Goods & Services", "exports", "Billions $"},
-    {"Imports of Goods & Services", "imports", "Billions $"},
-    {"Current Account Balance", "current_account", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Net Exports (Billions $)"), "net_exports", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Exports of Goods & Services"), "exports", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Imports of Goods & Services"), "imports", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Current Account Balance"), "current_account", "Billions $"},
 };
 
 // ── Income & Saving ───────────────────────────────────────────────────────────
 static const QList<BeaIndicatorDef> kIncomeIndicators = {
-    {"Personal Income (Billions $)", "personal_income", "Billions $"},
-    {"Compensation of Employees", "compensation", "Billions $"},
-    {"Wages and Salaries", "wages_salaries", "Billions $"},
-    {"Disposable Personal Income", "disposable_income", "Billions $"},
-    {"Personal Saving (Billions $)", "personal_saving", "Billions $"},
-    {"Personal Saving Rate (%)", "saving_rate", "%"},
-    {"PCE Inflation (% Change)", "pce_inflation", "% change"},
-    {"Core PCE Inflation (ex F&E)", "core_pce_inflation", "% change"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Personal Income (Billions $)"), "personal_income", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Compensation of Employees"), "compensation", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Wages and Salaries"), "wages_salaries", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Disposable Personal Income"), "disposable_income", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Personal Saving (Billions $)"), "personal_saving", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Personal Saving Rate (%)"), "saving_rate", "%"},
+    {QT_TRANSLATE_NOOP("EconPreset", "PCE Inflation (% Change)"), "pce_inflation", "% change"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Core PCE Inflation (ex F&E)"), "core_pce_inflation", "% change"},
 };
 
 // ── Government ────────────────────────────────────────────────────────────────
 static const QList<BeaIndicatorDef> kGovtIndicators = {
-    {"Government Spending (Billions $)", "govt_spending", "Billions $"},
-    {"Federal Government Spending", "federal_spending", "Billions $"},
-    {"National Defense Spending", "defense_spending", "Billions $"},
-    {"Government Current Receipts", "govt_receipts", "Billions $"},
-    {"Personal Current Taxes", "personal_taxes", "Billions $"},
-    {"Taxes on Corporate Income", "corporate_taxes", "Billions $"},
-    {"Gross Saving (Billions $)", "gross_saving", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government Spending (Billions $)"), "govt_spending", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Federal Government Spending"), "federal_spending", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "National Defense Spending"), "defense_spending", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government Current Receipts"), "govt_receipts", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Personal Current Taxes"), "personal_taxes", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Taxes on Corporate Income"), "corporate_taxes", "Billions $"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gross Saving (Billions $)"), "gross_saving", "Billions $"},
 };
 
 struct BeaCategoryDef {
@@ -100,9 +100,11 @@ struct BeaCategoryDef {
 };
 
 static const QList<BeaCategoryDef> kBeaCategories = {
-    {"GDP & Output", &kGdpIndicators},       {"Consumption & Investment", &kConsumptionIndicators},
-    {"Trade & External", &kTradeIndicators}, {"Income & Saving", &kIncomeIndicators},
-    {"Government", &kGovtIndicators},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP & Output"), &kGdpIndicators},
+    {QT_TRANSLATE_NOOP("EconPreset", "Consumption & Investment"), &kConsumptionIndicators},
+    {QT_TRANSLATE_NOOP("EconPreset", "Trade & External"), &kTradeIndicators},
+    {QT_TRANSLATE_NOOP("EconPreset", "Income & Saving"), &kIncomeIndicators},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government"), &kGovtIndicators},
 };
 
 } // namespace
@@ -134,7 +136,7 @@ BeaPanel::BeaPanel(QWidget* parent) : EconPanelBase(kBeaSourceId, kBeaColor, par
     category_lbl_->setStyleSheet(ctrl_label_style()); // sidebar: outside the panel_style() container
     category_combo_ = new QComboBox;
     for (const auto& c : kBeaCategories)
-        category_combo_->addItem(c.label);
+        add_preset(category_combo_, c.label);
     category_combo_->setMinimumHeight(22);
     connect(category_combo_, &QComboBox::currentIndexChanged, this, &BeaPanel::on_category_changed);
     chl->addWidget(category_lbl_);
@@ -225,7 +227,7 @@ void BeaPanel::on_category_changed(int index) {
     const auto& inds = *kBeaCategories[index].indicators;
     for (const auto& ind : inds) {
         current_indicators_.append({ind.name, ind.id, ind.unit});
-        auto* item = new QListWidgetItem(ind.name + "  [" + ind.unit + "]");
+        auto* item = preset_item(ind.name, "  [" + econ_labels::metadata(ind.unit) + "]");
         item->setData(Qt::UserRole, ind.id);
         item->setToolTip(ind.id + " — " + ind.unit);
         indicator_list_->addItem(item);
@@ -281,9 +283,9 @@ void BeaPanel::on_result(const QString& request_id, const services::EconomicsRes
             show_error(result.error);
         } else if (result.error.contains("API key") || result.error.contains("UserID") ||
                    result.error.contains("register")) {
-            show_error(tr("BEA API key not configured.\n"
-                          "Add it in Settings > Credentials (BEA_API_KEY).\n"
-                          "Free registration at: www.bea.gov/data/api/register"));
+            show_error(QStringLiteral("[missing_key] ") + tr("BEA API key not configured.\n"
+                                                             "Add it in Settings > Credentials (BEA_API_KEY).\n"
+                                                             "Free registration at: www.bea.gov/data/api/register"));
         } else {
             show_error(result.error);
         }

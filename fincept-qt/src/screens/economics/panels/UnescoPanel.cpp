@@ -43,31 +43,38 @@ struct UnescoIndicatorDef {
 };
 
 static const QList<UnescoIndicatorDef> kEducationIndicators = {
-    {"Gross Enrolment Ratio, Primary", "GER.1"},    {"Gross Enrolment Ratio, Secondary", "GER.2"},
-    {"Gross Enrolment Ratio, Tertiary", "GER.3"},   {"Net Enrolment Rate, Primary", "NER.1"},
-    {"Net Enrolment Rate, Secondary", "NER.2"},     {"Youth Literacy Rate (15-24)", "LR.AG15T24"},
-    {"Adult Literacy Rate (15+)", "LR.AG15T99"},    {"Out-of-School Rate, Primary", "ROFST.H.1"},
-    {"Out-of-School Rate, Secondary", "ROFST.H.2"}, {"Government Expenditure on Education (% GDP)", "XGDP.FSGOV"},
-    {"Pupil-Teacher Ratio, Primary", "PTRHC.1"},    {"Trained Teachers, Primary (%)", "TRTP.1"},
-    {"Completion Rate, Primary", "CR.1"},           {"Completion Rate, Secondary", "CR.2"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gross Enrolment Ratio, Primary"), "GER.1"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gross Enrolment Ratio, Secondary"), "GER.2"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gross Enrolment Ratio, Tertiary"), "GER.3"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Net Enrolment Rate, Primary"), "NER.1"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Net Enrolment Rate, Secondary"), "NER.2"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Youth Literacy Rate (15-24)"), "LR.AG15T24"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Adult Literacy Rate (15+)"), "LR.AG15T99"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Out-of-School Rate, Primary"), "ROFST.H.1"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Out-of-School Rate, Secondary"), "ROFST.H.2"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government Expenditure on Education (% GDP)"), "XGDP.FSGOV"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Pupil-Teacher Ratio, Primary"), "PTRHC.1"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Trained Teachers, Primary (%)"), "TRTP.1"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Completion Rate, Primary"), "CR.1"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Completion Rate, Secondary"), "CR.2"},
 };
 
 static const QList<UnescoIndicatorDef> kScienceIndicators = {
-    {"R&D Expenditure (% GDP)", "XGDP.GERD"},
-    {"Researchers per million inhabitants", "RESEARCHERS.TOTAL.FTE"},
-    {"Technicians per million inhabitants", "TECHN.TOTAL.FTE"},
-    {"Patent Applications (residents)", "PAT.RESIDENT"},
-    {"Patent Applications (non-residents)", "PAT.NONRESIDENT"},
-    {"Scientific & Technical Journal Articles", "JA.SCITECHJ"},
-    {"High-tech Exports (% manufactured exports)", "HTECH.EXP"},
+    {QT_TRANSLATE_NOOP("EconPreset", "R&D Expenditure (% GDP)"), "XGDP.GERD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Researchers per million inhabitants"), "RESEARCHERS.TOTAL.FTE"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Technicians per million inhabitants"), "TECHN.TOTAL.FTE"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Patent Applications (residents)"), "PAT.RESIDENT"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Patent Applications (non-residents)"), "PAT.NONRESIDENT"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Scientific & Technical Journal Articles"), "JA.SCITECHJ"},
+    {QT_TRANSLATE_NOOP("EconPreset", "High-tech Exports (% manufactured exports)"), "HTECH.EXP"},
 };
 
 static const QList<UnescoIndicatorDef> kCultureIndicators = {
-    {"Cultural Employment (% total employment)", "CEMP.TOTAL"},
-    {"Cultural & Creative Industries (% GDP)", "CCIGDP.TOTAL"},
-    {"Museum Visitors per 1000 inhabitants", "MUS.VISIT"},
-    {"Feature Films Produced", "FF.PROD"},
-    {"Books Published (per million inhabitants)", "BOOKS.PUB"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Cultural Employment (% total employment)"), "CEMP.TOTAL"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Cultural & Creative Industries (% GDP)"), "CCIGDP.TOTAL"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Museum Visitors per 1000 inhabitants"), "MUS.VISIT"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Feature Films Produced"), "FF.PROD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Books Published (per million inhabitants)"), "BOOKS.PUB"},
 };
 
 // ── Constructor ───────────────────────────────────────────────────────────────
@@ -241,7 +248,7 @@ void UnescoPanel::on_theme_changed(int index) {
 
     for (const auto& ind : list) {
         current_indicators_.append({ind.name, ind.code});
-        auto* item = new QListWidgetItem(ind.name);
+        auto* item = preset_item(ind.name);
         item->setData(Qt::UserRole, ind.code);
         item->setToolTip(ind.code);
         indicator_list_->addItem(item);

@@ -175,7 +175,9 @@ void EquityEarningsTab::build_ui() {
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setAlternatingRowColors(true);
     table_->verticalHeader()->hide();
-    table_->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    table_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+    table_->horizontalHeader()->setStretchLastSection(true);
+    table_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     ui::metrics::follow_row_height(table_, 22);
     table_->setMinimumHeight(ui::metrics::height(260));
     b3->addWidget(table_);
@@ -341,7 +343,8 @@ void EquityEarningsTab::render() {
         surprise_chart_->set_value_formatter([](double v) { return en_uf::pct(v, 1, true); });
     }
     QStringList note;
-    note << tr("EPS in %1 (the reporting currency)").arg(eps_ccy.isEmpty() ? tr("the reporting currency") : eps_ccy);
+    note << (eps_ccy.isEmpty() ? tr("EPS in the reporting currency")
+                                : tr("EPS in %1 (the reporting currency)").arg(eps_ccy));
     note << tr("* report date estimated from the trading volume after the quarter end");
     note << tr("reactions from daily closes; fiscal quarters follow the fiscal year ending in %1")
                 .arg(QLocale().monthName(fy));

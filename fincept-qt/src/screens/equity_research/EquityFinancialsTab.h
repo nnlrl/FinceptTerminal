@@ -40,6 +40,9 @@ class EquityFinancialsTab : public QWidget {
     /// not route sections yet): "overview" | "income" | "balance" | "cashflow" | "ratios" | "peers".
     void show_section(const QString& key);
 
+  protected:
+    void changeEvent(QEvent* event) override;
+
   private slots:
     void on_financials_loaded(services::equity::FinancialsData data);
 
@@ -57,7 +60,11 @@ class EquityFinancialsTab : public QWidget {
     services::equity::StockInfo info_;
     EquityFinancialsView* view_ = nullptr;
     QFutureWatcher<FinBundlePtr>* watcher_ = nullptr;
-    QHash<QString, FinBundlePtr> memo_; ///< this session's results by symbol (LRU, kMemoSize)
+    struct Memo {
+        FinBundlePtr bundle;
+        bool needs_translation = false;
+    };
+    QHash<QString, Memo> memo_; ///< this session's results by symbol (LRU, kMemoSize)
     QStringList memo_order_;
     bool peers_pending_ = false;
     /// A failure that arrived while the statements replayed with it were still being computed.

@@ -1386,9 +1386,8 @@ void export_table_to_csv(QAbstractItemView* table, const QString& default_name, 
     if (!model || model->rowCount() == 0)
         return;
 
-    const QString path = QFileDialog::getSaveFileName(
-        parent, QCoreApplication::translate("GovDataProviderPanel", "Export CSV"), default_name,
-        QCoreApplication::translate("GovDataProviderPanel", "CSV Files (*.csv)"));
+    const QString path = QFileDialog::getSaveFileName(parent, GovDataProviderPanel::tr("Export CSV"), default_name,
+                                                      GovDataProviderPanel::tr("CSV Files (*.csv)"));
     if (path.isEmpty())
         return;
 
@@ -1396,8 +1395,8 @@ void export_table_to_csv(QAbstractItemView* table, const QString& default_name, 
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
         LOG_WARN("GovDataProviderPanel",
                  logf("CSV export failed", {{"path", log_path(path)}, {"error", file.errorString()}}));
-        QMessageBox::warning(parent, QCoreApplication::translate("GovDataProviderPanel", "Export failed"),
-                             QCoreApplication::translate("GovDataProviderPanel", "Unable to open file for writing."));
+        QMessageBox::warning(parent, GovDataProviderPanel::tr("Export failed"),
+                             GovDataProviderPanel::tr("Unable to open file for writing."));
         return;
     }
     QTextStream out(&file);

@@ -210,14 +210,14 @@ void MacroCalendarService::refresh(const QStringList& topics) {
     // server's IP ban. A sign-in lifts this (release_refusal).
     const QString key = auth::AuthManager::instance().session().api_key;
     if (key.isEmpty()) {
-        publish_refused(QStringLiteral("Sign in to Fincept to see the economic calendar."),
-                        auth::RefusalLatch::Kind::Access);
+        publish_refused(tr("Sign in to Fincept to see the economic calendar."), auth::RefusalLatch::Kind::Access);
         return;
     }
     if (HttpClient::instance().is_ip_blocked()) {
         fincept::datahub::DataHub::instance().publish_error(
-            topic, QStringLiteral("The Fincept API is temporarily refusing this network — the calendar resumes when "
-                                  "the block lifts."),
+            topic,
+            tr("The Fincept API is temporarily refusing this network — the calendar resumes when "
+               "the block lifts."),
             kMacroCalIpBlockRetry);
         return;
     }
@@ -247,7 +247,7 @@ void MacroCalendarService::refresh(const QStringList& topics) {
                 // unverified account or a forbidden route; 402 is the credit
                 // balance or an expired pass; 429 a plan limit.
                 if (status == 401) {
-                    self->publish_refused(QStringLiteral("Sign in to Fincept to load the economic calendar."),
+                    self->publish_refused(tr("Sign in to Fincept to load the economic calendar."),
                                           auth::RefusalLatch::Kind::Access);
                 } else if (status == 402) {
                     // The price this account's plan pays (the list price without a plan table;
@@ -263,21 +263,20 @@ void MacroCalendarService::refresh(const QStringList& topics) {
                             QString::fromLatin1(kMacroCalPlanCategory)),
                         auth::RefusalLatch::Kind::Credits);
                 } else if (status == 403 && HttpClient::instance().is_ip_blocked()) {
-                    hub.publish_error(topic, server.isEmpty() ? QStringLiteral("Fincept API refused (IP block)") : server,
+                    hub.publish_error(topic, server.isEmpty() ? tr("Fincept API refused (IP block)") : server,
                                       kMacroCalIpBlockRetry);
                 } else if (status == 403) {
-                    self->publish_refused(server.isEmpty()
-                                              ? QStringLiteral("This account cannot load the economic calendar (HTTP 403).")
-                                              : server,
-                                          auth::RefusalLatch::Kind::Access);
+                    self->publish_refused(
+                        server.isEmpty() ? tr("This account cannot load the economic calendar (HTTP 403).") : server,
+                        auth::RefusalLatch::Kind::Access);
                 } else {
                     QString msg;
                     if (status == 0)
-                        msg = QStringLiteral("Fincept API unreachable — %1").arg(server);
+                        msg = tr("Fincept API unreachable — %1").arg(server);
                     else if (!server.isEmpty())
                         msg = server;
                     else
-                        msg = QStringLiteral("Fincept API error (HTTP %1)").arg(status);
+                        msg = tr("Fincept API error (HTTP %1)").arg(status);
                     // DEBUG: the HTTP layer and DataHub already record this failure.
                     LOG_DEBUG("MacroCalendarService", logf("Economic calendar request failed", {{"error", msg}}));
                     hub.publish_error(topic, msg); // transient: the hub's ladder retries
@@ -289,7 +288,7 @@ void MacroCalendarService::refresh(const QStringList& topics) {
             if (root.contains(QStringLiteral("success")) && !root.value(QStringLiteral("success")).toBool()) {
                 QString msg = HttpClient::error_text_from_body(root);
                 if (msg.isEmpty())
-                    msg = QStringLiteral("Calendar request failed");
+                    msg = tr("Calendar request failed");
                 LOG_DEBUG("MacroCalendarService", logf("Economic calendar request failed", {{"error", msg}}));
                 hub.publish_error(topic, msg);
                 return;

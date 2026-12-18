@@ -47,160 +47,160 @@ struct CbBank {
 };
 
 static const QList<CbBank> kBanks = {
-    {"BOE — Bank of England",
+    {QT_TRANSLATE_NOOP("EconPreset", "BOE — Bank of England"),
      "boe_data.py",
      "boe",
      {
-         {"Bank Rate", "bank_rate"},
-         {"SONIA Overnight Rate", "sonia"},
-         {"Exchange Rates (GBP)", "exchange_rates"},
-         {"Monetary Aggregates (M0/M4)", "monetary_aggregates"},
-         {"Quoted Interest Rates", "quoted_rates"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Bank Rate"), "bank_rate"},
+         {QT_TRANSLATE_NOOP("EconPreset", "SONIA Overnight Rate"), "sonia"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (GBP)"), "exchange_rates"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Monetary Aggregates (M0/M4)"), "monetary_aggregates"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Quoted Interest Rates"), "quoted_rates"},
      }},
-    {"RBA — Reserve Bank of Australia",
+    {QT_TRANSLATE_NOOP("EconPreset", "RBA — Reserve Bank of Australia"),
      "rba_data.py",
      "rba",
      {
-         {"Cash Rate (F1)", "cash_rate"},
-         {"Bond Yields (F2)", "bond_yields"},
-         {"Exchange Rates (F11)", "exchange_rates"},
-         {"Inflation / CPI", "inflation"},
-         {"Lending Rates", "lending_rates"},
-         {"Monetary Aggregates", "monetary"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Cash Rate (F1)"), "cash_rate"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Bond Yields (F2)"), "bond_yields"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (F11)"), "exchange_rates"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Inflation / CPI"), "inflation"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Lending Rates"), "lending_rates"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Monetary Aggregates"), "monetary"},
      }},
-    {"BOC — Bank of Canada",
+    {QT_TRANSLATE_NOOP("EconPreset", "BOC — Bank of Canada"),
      "boc_data.py",
      "boc",
      {
-         {"Overnight Policy Rate", "policy_rate"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overnight Policy Rate"), "policy_rate"},
          {"CORRA", "corra"},
-         {"Prime Rate", "prime"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Prime Rate"), "prime"},
          {"USD/CAD", "usd"},
          {"EUR/CAD", "eur"},
      }},
-    {"Riksbank — Sweden",
+    {QT_TRANSLATE_NOOP("EconPreset", "Riksbank — Sweden"),
      "riksbank_data.py",
      "riksbank",
      {
-         {"Policy Rate", "policy_rate"},
-         {"Policy + Deposit + Lending", "policy_all"},
-         {"T-Bills (1M-6M)", "tbills"},
-         {"Mortgage Bond Yields", "mortgage"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Policy Rate"), "policy_rate"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Policy + Deposit + Lending"), "policy_all"},
+         {QT_TRANSLATE_NOOP("EconPreset", "T-Bills (1M-6M)"), "tbills"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Mortgage Bond Yields"), "mortgage"},
      }},
-    {"SNB — Swiss National Bank",
+    {QT_TRANSLATE_NOOP("EconPreset", "SNB — Swiss National Bank"),
      "snb_data.py",
      "snb",
      {
-         {"Policy Rate + SARON", "policy_rate"},
-         {"Bond Yields (Monthly)", "bond_yields"},
-         {"Bond Yields (Daily)", "bond_yields_d"},
-         {"CHF Exchange Rates", "exchange_rates"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Policy Rate + SARON"), "policy_rate"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Bond Yields (Monthly)"), "bond_yields"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Bond Yields (Daily)"), "bond_yields_d"},
+         {QT_TRANSLATE_NOOP("EconPreset", "CHF Exchange Rates"), "exchange_rates"},
      }},
-    {"Norges Bank — Norway",
+    {QT_TRANSLATE_NOOP("EconPreset", "Norges Bank — Norway"),
      "norges_bank_data.py",
      "norges",
      {
-         {"Policy Rate Announcements", "policy_rate"},
-         {"Exchange Rates (NOK)", "exchange_rates"},
-         {"NIBOR / Interest Rates", "interest_rates"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Policy Rate Announcements"), "policy_rate"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (NOK)"), "exchange_rates"},
+         {QT_TRANSLATE_NOOP("EconPreset", "NIBOR / Interest Rates"), "interest_rates"},
      }},
     // ── Central & Eastern Europe, Middle East, SE Asia ───────────────────────
     // These eight connectors ship in scripts/ and are also exposed to the AI
     // as data-connector MCP tools; this panel gives humans the same access.
     // None requires an API key. Commands match each script's dispatcher.
-    {"CNB — Czech National Bank",
+    {QT_TRANSLATE_NOOP("EconPreset", "CNB — Czech National Bank"),
      "cnb_data.py",
      "cnb",
      {
-         {"PRIBOR (History)", "pribor_history"},
-         {"PRIBOR (Year)", "pribor_year"},
-         {"PRIBOR (Latest)", "pribor"},
-         {"CZEONIA (Year)", "czeonia_year"},
-         {"CZEONIA (Latest)", "czeonia"},
-         {"Exchange Rates (Year)", "exchange_rates_y"},
-         {"Exchange Rates (Latest)", "exchange_rates"},
-         {"Monthly Average FX", "monthly_avg"},
-         {"Open Market Operations", "omo"},
-         {"Overview", "overview"},
+         {QT_TRANSLATE_NOOP("EconPreset", "PRIBOR (History)"), "pribor_history"},
+         {QT_TRANSLATE_NOOP("EconPreset", "PRIBOR (Year)"), "pribor_year"},
+         {QT_TRANSLATE_NOOP("EconPreset", "PRIBOR (Latest)"), "pribor"},
+         {QT_TRANSLATE_NOOP("EconPreset", "CZEONIA (Year)"), "czeonia_year"},
+         {QT_TRANSLATE_NOOP("EconPreset", "CZEONIA (Latest)"), "czeonia"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (Year)"), "exchange_rates_y"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (Latest)"), "exchange_rates"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Monthly Average FX"), "monthly_avg"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Open Market Operations"), "omo"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overview"), "overview"},
      }},
-    {"NBP — National Bank of Poland",
+    {QT_TRANSLATE_NOOP("EconPreset", "NBP — National Bank of Poland"),
      "nbp_data.py",
      "nbp",
      {
-         {"Exchange Rates (Range)", "range"},
-         {"Major Currencies", "major"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (Range)"), "range"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Major Currencies"), "major"},
          {"USD/PLN", "usd"},
          {"EUR/PLN", "eur"},
-         {"Bid/Ask Spreads", "bid_ask"},
-         {"Single Currency", "currency"},
-         {"Today", "today"},
-         {"Overview", "overview"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Bid/Ask Spreads"), "bid_ask"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Single Currency"), "currency"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Today"), "today"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overview"), "overview"},
      }},
-    {"MNB — National Bank of Hungary",
+    {QT_TRANSLATE_NOOP("EconPreset", "MNB — National Bank of Hungary"),
      "mnb_data.py",
      "mnb",
      {
-         {"Exchange Rates (Range)", "range"},
-         {"Major Currencies", "major"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (Range)"), "range"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Major Currencies"), "major"},
          {"USD/HUF", "usd"},
          {"EUR/HUF", "eur"},
-         {"Single Currency", "currency"},
-         {"Today", "today"},
-         {"Overview", "overview"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Single Currency"), "currency"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Today"), "today"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overview"), "overview"},
      }},
-    {"BNR — National Bank of Romania",
+    {QT_TRANSLATE_NOOP("EconPreset", "BNR — National Bank of Romania"),
      "bnr_data.py",
      "bnr",
      {
-         {"Exchange Rates (Year)", "year"},
-         {"Exchange Rates (Range)", "range"},
-         {"Single Currency", "currency"},
-         {"Major Currencies", "major"},
-         {"Today", "today"},
-         {"Overview", "overview"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (Year)"), "year"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (Range)"), "range"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Single Currency"), "currency"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Major Currencies"), "major"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Today"), "today"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overview"), "overview"},
      }},
-    {"HNB — Croatian National Bank",
+    {QT_TRANSLATE_NOOP("EconPreset", "HNB — Croatian National Bank"),
      "hnb_data.py",
      "hnb",
      {
-         {"Exchange Rates (Range)", "range"},
-         {"Single Currency", "currency"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (Range)"), "range"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Single Currency"), "currency"},
          {"USD/EUR", "usd"},
          {"GBP", "gbp"},
-         {"Today", "today"},
-         {"Overview", "overview"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Today"), "today"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overview"), "overview"},
      }},
-    {"TCMB — Central Bank of Türkiye",
+    {QT_TRANSLATE_NOOP("EconPreset", "TCMB — Central Bank of Türkiye"),
      "tcmb_data.py",
      "tcmb",
      {
-         {"Exchange Rates (Range)", "range"},
-         {"Major Currencies", "major"},
-         {"Single Currency", "currency"},
-         {"By Date", "date"},
-         {"Today", "today"},
-         {"Overview", "overview"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates (Range)"), "range"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Major Currencies"), "major"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Single Currency"), "currency"},
+         {QT_TRANSLATE_NOOP("EconPreset", "By Date"), "date"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Today"), "today"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overview"), "overview"},
      }},
-    {"BOI — Bank of Israel",
+    {QT_TRANSLATE_NOOP("EconPreset", "BOI — Bank of Israel"),
      "boi_data.py",
      "boi",
      {
-         {"All Exchange Rates", "all"},
+         {QT_TRANSLATE_NOOP("EconPreset", "All Exchange Rates"), "all"},
          {"USD/ILS", "usd"},
          {"EUR/ILS", "eur"},
-         {"Today", "today"},
-         {"Overview", "overview"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Today"), "today"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overview"), "overview"},
      }},
-    {"BNM — Bank Negara Malaysia",
+    {QT_TRANSLATE_NOOP("EconPreset", "BNM — Bank Negara Malaysia"),
      "bnm_data.py",
      "bnm",
      {
-         {"Overnight Policy Rate (OPR)", "opr"},
-         {"Major Currencies", "major"},
-         {"ASEAN Currencies", "asean"},
-         {"Single Currency", "currency"},
-         {"Trading Sessions", "sessions"},
-         {"Overview", "overview"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overnight Policy Rate (OPR)"), "opr"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Major Currencies"), "major"},
+         {QT_TRANSLATE_NOOP("EconPreset", "ASEAN Currencies"), "asean"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Single Currency"), "currency"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Trading Sessions"), "sessions"},
+         {QT_TRANSLATE_NOOP("EconPreset", "Overview"), "overview"},
      }},
 };
 
@@ -420,7 +420,7 @@ void GlobalCentralBanksPanel::build_controls(QHBoxLayout* thl) {
 
     bank_combo_ = new QComboBox;
     for (const auto& b : kBanks)
-        bank_combo_->addItem(b.label);
+        add_preset(bank_combo_, b.label);
     bank_combo_->setMinimumHeight(26);
     bank_combo_->setMinimumWidth(230);
 
@@ -475,7 +475,7 @@ void GlobalCentralBanksPanel::update_series_for_bank(int bank_idx) {
         return;
     series_combo_->clear();
     for (const auto& s : kBanks[bank_idx].series)
-        series_combo_->addItem(s.label, s.command);
+        add_preset(series_combo_, s.label, s.command);
     update_arg_controls();
 }
 
@@ -528,7 +528,7 @@ void GlobalCentralBanksPanel::on_fetch() {
         args << d.toString(Qt::ISODate);
     }
 
-    show_loading(tr("Fetching %1: %2…").arg(bank.label, series.label));
+    show_loading(tr("Fetching %1: %2…").arg(econ_labels::preset(bank.label), econ_labels::preset(series.label)));
     execute_query(kGlobalCentralBanksSourceId, bank.script, series.command, args,
                   bank.req_prefix + "_" + series.command);
 }
@@ -595,13 +595,13 @@ void GlobalCentralBanksPanel::on_result(const QString& request_id, const service
         },
         [this, data, matched_bank, matched_series, request_id](const QJsonArray& rows) {
             if (rows.isEmpty()) {
-                show_error(tr("No data returned"));
+                show_empty(tr("No data returned"));
                 return;
             }
 
-            const QString bank_name = matched_bank >= 0 ? kBanks[matched_bank].label : "";
+            const QString bank_name = matched_bank >= 0 ? econ_labels::preset(kBanks[matched_bank].label) : "";
             const QString series_name = (matched_bank >= 0 && matched_series >= 0)
-                                            ? kBanks[matched_bank].series[matched_series].label
+                                            ? econ_labels::preset(kBanks[matched_bank].series[matched_series].label)
                                             : request_id;
             const QString title = bank_name + ": " + series_name;
 

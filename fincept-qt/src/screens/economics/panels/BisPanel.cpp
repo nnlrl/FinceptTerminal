@@ -36,14 +36,14 @@ struct BisDataset {
 };
 
 static const QList<BisDataset> kBisDatasets = {
-    {"Central Bank Policy Rates", "WS_CBPOL", "e.g. US, GB, JP, DE", "US"},
-    {"Effective Exchange Rates (nominal, broad)", "WS_EER", "e.g. US, GB, JP", "US"},
-    {"Exchange Rates vs USD", "WS_XRU", "e.g. GB, JP, DE, AU", "GB"},
-    {"Total Credit to Non-Financial Sector", "WS_TC", "e.g. US, CN, JP", "US"},
-    {"Debt Service Ratios", "WS_DSR", "e.g. US, GB, DE", "US"},
-    {"Credit-to-GDP Gaps", "WS_CREDIT_GAP", "e.g. US, CN, JP", "US"},
-    {"Selected Property Prices", "WS_SPP", "e.g. US, GB, DE, AU", "US"},
-    {"Long Consumer Price Series", "WS_LONG_CPI", "e.g. US, GB, DE", "US"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Central Bank Policy Rates"), "WS_CBPOL", "e.g. US, GB, JP, DE", "US"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Effective Exchange Rates (nominal, broad)"), "WS_EER", "e.g. US, GB, JP", "US"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Exchange Rates vs USD"), "WS_XRU", "e.g. GB, JP, DE, AU", "GB"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Total Credit to Non-Financial Sector"), "WS_TC", "e.g. US, CN, JP", "US"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Debt Service Ratios"), "WS_DSR", "e.g. US, GB, DE", "US"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Credit-to-GDP Gaps"), "WS_CREDIT_GAP", "e.g. US, CN, JP", "US"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Selected Property Prices"), "WS_SPP", "e.g. US, GB, DE, AU", "US"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Long Consumer Price Series"), "WS_LONG_CPI", "e.g. US, GB, DE", "US"},
 };
 
 // ── Constructor ───────────────────────────────────────────────────────────────
@@ -69,7 +69,7 @@ void BisPanel::build_controls(QHBoxLayout* thl) {
 
     dataset_combo_ = new QComboBox;
     for (const auto& d : kBisDatasets)
-        dataset_combo_->addItem(d.label);
+        add_preset(dataset_combo_, d.label);
     dataset_combo_->setMinimumHeight(26);
     dataset_combo_->setMinimumWidth(230);
     connect(dataset_combo_, &QComboBox::currentIndexChanged, this, &BisPanel::on_dataset_changed);
@@ -141,7 +141,7 @@ void BisPanel::on_fetch() {
     if (!start.isEmpty() && !end.isEmpty())
         args << end;
 
-    show_loading(tr("Fetching BIS %1…").arg(ds.label));
+    show_loading(tr("Fetching BIS %1…").arg(econ_labels::preset(ds.label)));
     execute_query(kBisSourceId, kBisScript, "fetch_series", args,
                   "bis_" + ds.flow + "_" + country);
 }
@@ -185,6 +185,12 @@ void BisPanel::on_result(const QString& request_id, const services::EconomicsRes
     const QString title = "BIS: " + dataset_combo_->currentText() + " — " + country_input_->text().trimmed().toUpper();
 
     set_stats_visible(distinct_series.size() <= 1);
+    // Keep rate units independent of the translated series title.
+    if (request_id.startsWith(QStringLiteral("bis_WS_CBPOL_"))) {
+        SeriesMeta meta;
+        meta.percent = 1;
+        set_series_meta(meta);
+    }
     display(rows, title);
     LOG_DEBUG("BisPanel", QString("Displayed %1 rows for %2").arg(rows.size()).arg(request_id));
 }

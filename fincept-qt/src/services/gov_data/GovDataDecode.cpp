@@ -5,6 +5,7 @@
 
 #include "python/PythonRunner.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -35,7 +36,7 @@ QString gov_dec_script_error(const QJsonObject& obj) {
     if (explicit_failure) {
         if (msg.isEmpty())
             msg = obj.value(QStringLiteral("message")).toString();
-        return msg.isEmpty() ? QStringLiteral("Request failed") : msg;
+        return msg.isEmpty() ? QCoreApplication::translate("GovDataDecode", "Request failed") : msg;
     }
     return explicit_success ? QString() : msg;
 }
@@ -256,13 +257,15 @@ GovDataResult decode_reply(const python::PythonResult& py) {
         if (doc.isObject())
             msg = gov_dec_script_error(doc.object());
         if (msg.isEmpty())
-            msg = py.error.isEmpty() ? QStringLiteral("Script exited with code %1").arg(py.exit_code) : py.error;
+            msg = py.error.isEmpty()
+                      ? QCoreApplication::translate("GovDataDecode", "Script exited with code %1").arg(py.exit_code)
+                      : py.error;
         return fail(msg);
     }
     if (json_str.isEmpty())
-        return fail(QStringLiteral("No JSON output from script"));
+        return fail(QCoreApplication::translate("GovDataDecode", "No JSON output from script"));
     if (doc.isNull())
-        return fail(QStringLiteral("JSON parse error: %1").arg(parse_err.errorString()));
+        return fail(QCoreApplication::translate("GovDataDecode", "JSON parse error: %1").arg(parse_err.errorString()));
 
     if (doc.isObject()) {
         const QJsonObject obj = doc.object();
@@ -285,7 +288,7 @@ GovDataResult decode_cached(const QString& cached_text) {
     const QJsonDocument doc = QJsonDocument::fromJson(cached_text.toUtf8(), &err);
     if (err.error != QJsonParseError::NoError || !doc.isObject()) {
         result.success = false;
-        result.error = QStringLiteral("Cached answer unreadable");
+        result.error = QCoreApplication::translate("GovDataDecode", "Cached answer unreadable");
         return result;
     }
     result.success = true;

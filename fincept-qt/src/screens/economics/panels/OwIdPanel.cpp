@@ -28,9 +28,12 @@ struct OwIdSeries {
 };
 
 static const QList<OwIdSeries> kOwIdSeries = {
-    {"CO2 Emissions", "co2", "United States"}, {"CO2 Per Capita", "co2_per_capita", "United States"},
-    {"Energy Consumption", "energy", "China"}, {"Life Expectancy", "life_expectancy", "Japan"},
-    {"Poverty Headcount", "poverty", "World"}, {"GDP Per Capita", "gdp_per_capita", "Germany"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CO2 Emissions"), "co2", "United States"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CO2 Per Capita"), "co2_per_capita", "United States"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Energy Consumption"), "energy", "China"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Life Expectancy"), "life_expectancy", "Japan"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Poverty Headcount"), "poverty", "World"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP Per Capita"), "gdp_per_capita", "Germany"},
 };
 
 } // namespace
@@ -54,7 +57,7 @@ void OwIdPanel::build_controls(QHBoxLayout* thl) {
 
     series_combo_ = new QComboBox;
     for (const auto& s : kOwIdSeries)
-        series_combo_->addItem(s.label, s.command);
+        add_preset(series_combo_, s.label, s.command);
     series_combo_->setMinimumHeight(26);
     series_combo_->setMinimumWidth(180);
 
@@ -103,7 +106,7 @@ void OwIdPanel::on_fetch() {
         return;
     }
 
-    show_loading(tr("Fetching OWID: %1 — %2…").arg(series.label, country));
+    show_loading(tr("Fetching OWID: %1 — %2…").arg(econ_labels::preset(series.label), country));
 
     execute_query(kOwIdSourceId, kOwIdScript, series.command, {country, start, end},
                   "owid_" + series.command);
@@ -129,17 +132,17 @@ void OwIdPanel::on_result(const QString& request_id, const services::EconomicsRe
     QJsonArray rows = result.data["data"].toArray();
 
     if (rows.isEmpty()) {
-        show_error(tr("No data returned — try a different country or year range"));
+        show_empty(tr("No data returned — try a different country or year range"));
         return;
     }
 
     const QString title = result.data["title"].toString();
     const QString country = result.data["country"].toString();
     const QString display_title =
-        title.isEmpty()
-            ? ("OWID: " + (series_combo_->currentIndex() >= 0 ? kOwIdSeries[series_combo_->currentIndex()].label
-                                                              : request_id.mid(5)))
-            : (title + (country.isEmpty() || country == "All" ? "" : " — " + country));
+        title.isEmpty() ? ("OWID: " + (series_combo_->currentIndex() >= 0
+                                           ? econ_labels::preset(kOwIdSeries[series_combo_->currentIndex()].label)
+                                           : request_id.mid(5)))
+                        : (title + (country.isEmpty() || country == "All" ? "" : " — " + country));
 
     display(rows, display_title);
     LOG_DEBUG("OwIdPanel", QString("Displayed %1 rows: %2").arg(rows.size()).arg(display_title));

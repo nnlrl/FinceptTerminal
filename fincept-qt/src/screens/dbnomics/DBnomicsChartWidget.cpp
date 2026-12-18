@@ -118,8 +118,8 @@ static QString dbn_date_format(const QVector<services::DbnDataPoint>& series) {
             sub_annual = true;
     }
     if (daily)
-        return QStringLiteral("dd MMM yy");
-    return sub_annual ? QStringLiteral("MMM yyyy") : QStringLiteral("yyyy");
+        return QStringLiteral("yyyy-MM-dd");
+    return sub_annual ? QStringLiteral("yyyy-MM") : QStringLiteral("yyyy");
 }
 
 // X axis on real dates (DBnomics period_start_day). The previous index axis spaced a missing year like

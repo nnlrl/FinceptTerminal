@@ -58,6 +58,9 @@ namespace econ_panel_base_detail {
 
 using econ_table::Gran;
 
+constexpr int kPresetRole = Qt::UserRole + 100;
+constexpr int kSuffixRole = kPresetRole + 1;
+
 /// A query input that only filters the result on screen (mark_local_input): not in the signature.
 constexpr const char* kLocalInputProp = "econLocalInput";
 
@@ -206,13 +209,18 @@ QVariant read_input(QWidget* w) {
             return {};
         // The raw item data (not its string form): findData() compares QVariants, and the int data
         // of e.g. a "10 Years" item would never equal the string "10".
-        return QVariantMap{{QStringLiteral("d"), cb->currentData()}, {QStringLiteral("t"), cb->currentText()}};
+        const auto preset = cb->currentData(kPresetRole);
+        const auto text =
+            preset.isValid() ? preset.toString() + cb->currentData(kSuffixRole).toString() : cb->currentText();
+        return QVariantMap{{QStringLiteral("d"), cb->currentData()}, {QStringLiteral("t"), text}};
     }
     if (auto* lw = qobject_cast<QListWidget*>(w)) {
         const QListWidgetItem* it = lw->currentItem();
         if (!it)
             return {};
-        return QVariantMap{{QStringLiteral("d"), it->data(Qt::UserRole).toString()}, {QStringLiteral("t"), it->text()}};
+        const auto label = it->data(kPresetRole);
+        const auto text = label.isValid() ? label.toString() + it->data(kSuffixRole).toString() : it->text();
+        return QVariantMap{{QStringLiteral("d"), it->data(Qt::UserRole).toString()}, {QStringLiteral("t"), text}};
     }
     if (auto* dt = qobject_cast<QDateTimeEdit*>(w))
         return dt->dateTime().toString(Qt::ISODate);
@@ -236,6 +244,8 @@ bool apply_input(QWidget* w, const QVariant& v) {
         const QVariant d = m.value(QStringLiteral("d"));
         const QString t = m.value(QStringLiteral("t")).toString();
         int idx = usable_item_data(d) ? cb->findData(d) : -1;
+        if (idx < 0 && !t.isEmpty())
+            idx = cb->findData(t, kPresetRole);
         if (idx < 0 && !t.isEmpty())
             idx = cb->findText(t);
         if (idx >= 0) {
@@ -324,6 +334,14 @@ Failure classify_failure(const QString& raw_in) {
     if (plain.size() > 300)
         plain = plain.left(300) + QStringLiteral("…");
     f.message = plain;
+    if (plain == QLatin1String("No JSON output from script"))
+        f.message = EconPanelBase::tr("No JSON output from script");
+    else if (plain.startsWith(QLatin1String("JSON parse error: ")))
+        f.message =
+            EconPanelBase::tr("JSON parse error: %1").arg(plain.sliced(QLatin1String("JSON parse error: ").size()));
+    else if (plain.startsWith(QLatin1String("Script exited with code ")))
+        f.message = EconPanelBase::tr("Script exited with code %1")
+                        .arg(plain.sliced(QLatin1String("Script exited with code ").size()));
     if (raw.size() > plain.size() + 2)
         f.technical = raw.left(4000);
 
@@ -1795,7 +1813,7 @@ void EconPanelBase::apply_chart() {
     for (int i = 0; i < a.lines.size(); ++i) {
         const econ_table::Line& line = a.lines[i];
         ui::TimeSeriesChart::SeriesSpec spec;
-        spec.name = line.name;
+        spec.name = econ_labels::field(line.name);
         spec.id = line.name;
         // Thinned to the pixel width (min / max per pixel column, extremes kept); a zoom re-thins.
         spec.points = econ_table::decimate(line.points, line.points.first().x(), line.points.last().x(), px);
@@ -1815,8 +1833,8 @@ void EconPanelBase::apply_chart() {
     chart_->set_show_legend(!single);
     // Unrelated scales side by side: offer the =100 / % rebasing chips.
     chart_->set_show_mode_buttons(!single);
-    const QString units = meta_.units.trimmed();
-    chart_->set_title((single && units.isEmpty() ? a.lines.first().name : units).toUpper());
+    const QString units = econ_labels::metadata(meta_.units.trimmed());
+    chart_->set_title((single && units.isEmpty() ? econ_labels::field(a.lines.first().name) : units).toUpper());
     chart_->set_export_name(source_id_ + QLatin1Char('_') + (title_.isEmpty() ? QStringLiteral("series") : title_));
 
     // Range presets that suit the spacing of the observations.
@@ -1873,41 +1891,42 @@ void EconPanelBase::refine_chart() {
 }
 
 QString EconPanelBase::default_source() const {
-    static const QHash<QString, QString> kSources = {
-        {QStringLiteral("worldbank"), QStringLiteral("World Bank — World Development Indicators")},
-        {QStringLiteral("imf"), QStringLiteral("IMF — World Economic Outlook (DataMapper)")},
-        {QStringLiteral("fred"), QStringLiteral("FRED, Federal Reserve Bank of St. Louis")},
-        {QStringLiteral("fred_analytics"), QStringLiteral("FRED, Federal Reserve Bank of St. Louis")},
-        {QStringLiteral("oecd"), QStringLiteral("OECD")},
-        {QStringLiteral("ecb"), QStringLiteral("European Central Bank — Data Portal")},
-        {QStringLiteral("eurostat"), QStringLiteral("Eurostat")},
-        {QStringLiteral("bls"), QStringLiteral("U.S. Bureau of Labor Statistics")},
-        {QStringLiteral("census"), QStringLiteral("U.S. Census Bureau — ACS 5-year")},
-        {QStringLiteral("econdb"), QStringLiteral("EconDB")},
-        {QStringLiteral("trading_economics"), QStringLiteral("Trading Economics")},
-        {QStringLiteral("econ_calendar"), QStringLiteral("Forex Factory (scraped)")},
-        {QStringLiteral("bcb"), QStringLiteral("Banco Central do Brasil — SGS")},
-        {QStringLiteral("akshare_cn"), QStringLiteral("China NBS via AkShare")},
-        {QStringLiteral("ons"), QStringLiteral("UK Office for National Statistics")},
-        {QStringLiteral("global_cb"), QStringLiteral("National central bank statistics")},
-        {QStringLiteral("federal_reserve"), QStringLiteral("Federal Reserve / New York Fed")},
-        {QStringLiteral("fiscal_data"), QStringLiteral("U.S. Treasury — FiscalData")},
-        {QStringLiteral("nber"), QStringLiteral("NBER Business Cycle Dating Committee")},
-        {QStringLiteral("owid"), QStringLiteral("Our World in Data")},
-        {QStringLiteral("statcan"), QStringLiteral("Statistics Canada")},
-        {QStringLiteral("ilostat"), QStringLiteral("ILO — ILOSTAT")},
-        {QStringLiteral("un_comtrade"), QStringLiteral("UN Comtrade")},
-        {QStringLiteral("wb_health"), QStringLiteral("World Bank — Health, Nutrition & Population")},
-        {QStringLiteral("bis"), QStringLiteral("Bank for International Settlements")},
-        {QStringLiteral("adb"), QStringLiteral("Asian Development Bank — KIDB")},
-        {QStringLiteral("cftc"), QStringLiteral("CFTC — Commitments of Traders")},
-        {QStringLiteral("eia"), QStringLiteral("U.S. Energy Information Administration")},
-        {QStringLiteral("wto"), QStringLiteral("World Trade Organization")},
-        {QStringLiteral("unesco"), QStringLiteral("UNESCO Institute for Statistics")},
-        {QStringLiteral("bea"), QStringLiteral("U.S. Bureau of Economic Analysis — NIPA")},
-        {QStringLiteral("fincept"), QStringLiteral("Fincept")},
+    static const QHash<QString, const char*> kSources = {
+        {QStringLiteral("worldbank"), QT_TRANSLATE_NOOP("EconSource", "World Bank — World Development Indicators")},
+        {QStringLiteral("imf"), QT_TRANSLATE_NOOP("EconSource", "IMF — World Economic Outlook (DataMapper)")},
+        {QStringLiteral("fred"), QT_TRANSLATE_NOOP("EconSource", "FRED, Federal Reserve Bank of St. Louis")},
+        {QStringLiteral("fred_analytics"), QT_TRANSLATE_NOOP("EconSource", "FRED, Federal Reserve Bank of St. Louis")},
+        {QStringLiteral("oecd"), "OECD"},
+        {QStringLiteral("ecb"), QT_TRANSLATE_NOOP("EconSource", "European Central Bank — Data Portal")},
+        {QStringLiteral("eurostat"), QT_TRANSLATE_NOOP("EconSource", "Eurostat")},
+        {QStringLiteral("bls"), QT_TRANSLATE_NOOP("EconSource", "U.S. Bureau of Labor Statistics")},
+        {QStringLiteral("census"), QT_TRANSLATE_NOOP("EconSource", "U.S. Census Bureau — ACS 5-year")},
+        {QStringLiteral("econdb"), "EconDB"},
+        {QStringLiteral("trading_economics"), "Trading Economics"},
+        {QStringLiteral("econ_calendar"), QT_TRANSLATE_NOOP("EconSource", "Forex Factory (scraped)")},
+        {QStringLiteral("bcb"), QT_TRANSLATE_NOOP("EconSource", "Banco Central do Brasil — SGS")},
+        {QStringLiteral("akshare_cn"), QT_TRANSLATE_NOOP("EconSource", "China NBS via AkShare")},
+        {QStringLiteral("ons"), QT_TRANSLATE_NOOP("EconSource", "UK Office for National Statistics")},
+        {QStringLiteral("global_cb"), QT_TRANSLATE_NOOP("EconSource", "National central bank statistics")},
+        {QStringLiteral("federal_reserve"), QT_TRANSLATE_NOOP("EconSource", "Federal Reserve / New York Fed")},
+        {QStringLiteral("fiscal_data"), QT_TRANSLATE_NOOP("EconSource", "U.S. Treasury — FiscalData")},
+        {QStringLiteral("nber"), QT_TRANSLATE_NOOP("EconSource", "NBER Business Cycle Dating Committee")},
+        {QStringLiteral("owid"), "Our World in Data"},
+        {QStringLiteral("statcan"), QT_TRANSLATE_NOOP("EconSource", "Statistics Canada")},
+        {QStringLiteral("ilostat"), QT_TRANSLATE_NOOP("EconSource", "ILO — ILOSTAT")},
+        {QStringLiteral("un_comtrade"), "UN Comtrade"},
+        {QStringLiteral("wb_health"), QT_TRANSLATE_NOOP("EconSource", "World Bank — Health, Nutrition & Population")},
+        {QStringLiteral("bis"), QT_TRANSLATE_NOOP("EconSource", "Bank for International Settlements")},
+        {QStringLiteral("adb"), QT_TRANSLATE_NOOP("EconSource", "Asian Development Bank — KIDB")},
+        {QStringLiteral("cftc"), QT_TRANSLATE_NOOP("EconSource", "CFTC — Commitments of Traders")},
+        {QStringLiteral("eia"), QT_TRANSLATE_NOOP("EconSource", "U.S. Energy Information Administration")},
+        {QStringLiteral("wto"), QT_TRANSLATE_NOOP("EconSource", "World Trade Organization")},
+        {QStringLiteral("unesco"), QT_TRANSLATE_NOOP("EconSource", "UNESCO Institute for Statistics")},
+        {QStringLiteral("bea"), QT_TRANSLATE_NOOP("EconSource", "U.S. Bureau of Economic Analysis — NIPA")},
+        {QStringLiteral("fincept"), "Fincept"},
     };
-    return kSources.value(source_id_);
+    const char* source = kSources.value(source_id_);
+    return source ? QCoreApplication::translate("EconSource", source) : QString();
 }
 
 void EconPanelBase::refresh_provenance() {
@@ -1916,11 +1935,11 @@ void EconPanelBase::refresh_provenance() {
     const econ_table::Stats* st = analysis_ ? &analysis_->stats : nullptr;
     QStringList parts;
     if (!meta_.units.trimmed().isEmpty())
-        parts << tr("Units: %1").arg(meta_.units.trimmed());
+        parts << tr("Units: %1").arg(econ_labels::metadata(meta_.units.trimmed()));
     if (!freq_label_.isEmpty())
-        parts << freq_label_;
+        parts << econ_labels::metadata(freq_label_);
     if (!meta_.seasonal_adj.trimmed().isEmpty())
-        parts << meta_.seasonal_adj.trimmed();
+        parts << econ_labels::metadata(meta_.seasonal_adj.trimmed());
     const QString src = meta_.source.trimmed().isEmpty() ? default_source() : meta_.source.trimmed();
     if (!src.isEmpty())
         parts << tr("Source: %1").arg(src);
@@ -1982,7 +2001,7 @@ void EconPanelBase::export_csv() {
             return file.errorString();
         const QByteArray text = (header + econ_table::rows_text(rows, columns, order, true)).toUtf8();
         if (file.write(text) != text.size() || !file.commit())
-            return file.errorString().isEmpty() ? QStringLiteral("write failed") : file.errorString();
+            return file.errorString().isEmpty() ? tr("write failed") : file.errorString();
         return QString();
     }).then(this, [self, path](const QString& error) {
         if (!self || error.isEmpty())
@@ -2136,12 +2155,31 @@ void EconPanelBase::reapply_pending_inputs() {
 
 // ── Shared utilities ──────────────────────────────────────────────────────────
 
+void EconPanelBase::add_preset(QComboBox* combo, const QString& label, const QVariant& data, const QString& suffix) {
+    const auto text = econ_labels::preset(label) + suffix;
+    combo->addItem(text, data);
+    const int index = combo->count() - 1;
+    combo->setItemData(index, label, econ_pbd::kPresetRole);
+    combo->setItemData(index, suffix, econ_pbd::kSuffixRole);
+    combo->setItemData(index, text, Qt::ToolTipRole);
+}
+
+QListWidgetItem* EconPanelBase::preset_item(const QString& label, const QString& suffix) {
+    auto* item = new QListWidgetItem(econ_labels::preset(label) + suffix);
+    item->setData(econ_pbd::kPresetRole, label);
+    item->setData(econ_pbd::kSuffixRole, suffix);
+    item->setToolTip(item->text());
+    return item;
+}
+
 void EconPanelBase::filter_list(QListWidget* list, const QString& text) {
     if (!list)
         return;
     for (int i = 0; i < list->count(); ++i) {
         auto* item = list->item(i);
-        item->setHidden(!item->text().contains(text, Qt::CaseInsensitive));
+        item->setHidden(!item->text().contains(text, Qt::CaseInsensitive) &&
+                        !item->data(econ_pbd::kPresetRole).toString().contains(text, Qt::CaseInsensitive) &&
+                        !item->data(Qt::UserRole).toString().contains(text, Qt::CaseInsensitive));
     }
 }
 
@@ -2154,6 +2192,31 @@ void EconPanelBase::changeEvent(QEvent* event) {
 }
 
 void EconPanelBase::retranslateUi() {
+    for (auto* combo : findChildren<QComboBox*>()) {
+        for (int i = 0; i < combo->count(); ++i) {
+            const auto label = combo->itemData(i, econ_pbd::kPresetRole);
+            if (!label.isValid())
+                continue;
+            const auto text =
+                econ_labels::preset(label.toString()) + combo->itemData(i, econ_pbd::kSuffixRole).toString();
+            combo->setItemText(i, text);
+            combo->setItemData(i, text, Qt::ToolTipRole);
+        }
+    }
+    for (auto* list : findChildren<QListWidget*>()) {
+        for (int i = 0; i < list->count(); ++i) {
+            auto* item = list->item(i);
+            const auto label = item->data(econ_pbd::kPresetRole);
+            if (!label.isValid())
+                continue;
+            item->setText(econ_labels::preset(label.toString()) + item->data(econ_pbd::kSuffixRole).toString());
+            item->setToolTip(item->text());
+        }
+    }
+    if (model_) {
+        model_->reformat();
+        econ_table::fit_page_columns(table_, model_, ui::fonts::font_px(-3) * 30);
+    }
     // Toolbar buttons
     if (fetch_btn_)
         fetch_btn_->setText(tr("FETCH"));

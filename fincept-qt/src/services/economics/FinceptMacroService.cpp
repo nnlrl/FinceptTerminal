@@ -244,7 +244,7 @@ void FinceptMacroService::fetch(const QString& request_id, const QString& endpoi
                 res.status = FinceptMacroResult::Status::Error;
                 res.error = HttpClient::error_text_from_body(root);
                 if (res.error.isEmpty())
-                    res.error = QStringLiteral("The server reported a failure");
+                    res.error = tr("The server reported a failure");
                 LOG_WARN(fincept_macro_svc_detail::kFinceptMacroSvcTag, QString("/macro/%1 returned success=false").arg(endpoint));
                 serve_stale_or();
                 return;

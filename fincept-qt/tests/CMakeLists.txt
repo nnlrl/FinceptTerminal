@@ -894,6 +894,15 @@ fincept_add_test(tst_econ_table_analysis
     "${PROJECT_SOURCE_DIR}/src/screens/economics/panels/EconTableAnalysis.cpp"
     "${PROJECT_SOURCE_DIR}/src/ui/widgets/AutoLoadPolicy.cpp")
 
+fincept_add_test(tst_macro_language
+    tst_macro_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/screens/economics/panels/EconTableAnalysis.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/AutoLoadPolicy.cpp")
+target_link_libraries(tst_macro_language PRIVATE Qt6::Widgets)
+add_dependencies(tst_macro_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_macro_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_macro_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # Backtesting tab (QtCore only): the provider protocol (stderr progress lines, run outcome — a killed,
 # cancelled or envelope-less process is never an empty success), the request the screen sends (exact provider
 # keys, cost presets, fill timing, risk-free source, Monte Carlo / optimise / walk-forward settings, signature),
@@ -1448,6 +1457,8 @@ fincept_add_test(tst_equity_financials_analytics
     tst_equity_financials_analytics.cpp
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityFinancialsAnalytics.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityStatementModel.cpp")
+add_dependencies(tst_equity_financials_analytics FinceptTerminal_lrelease)
+target_compile_definitions(tst_equity_financials_analytics PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 
 # Only tests package the sample envelopes.
 fincept_add_test(tst_placeholder_data

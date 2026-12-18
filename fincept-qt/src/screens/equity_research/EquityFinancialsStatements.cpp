@@ -267,10 +267,17 @@ class FinStatementTableModel : public QAbstractTableModel {
             }
             if (role == Qt::ToolTipRole) {
                 QString t = QStringLiteral("%1 · %2").arg(fs_label(r), raw_.columns[k].tooltip);
-                if (fs_ok(rv))
-                    t += QStringLiteral("\n") + FsText::tr("As reported: %1 %2").arg(fs_fmt::number(rv, std::fabs(rv) < 100 ? 2 : 0), vs_.ccy);
-                else
-                    t += QStringLiteral("\n") + FsText::tr("Not reported for this period");
+                t += QLatin1Char('\n');
+                if (!fs_ok(rv)) {
+                    t += FsText::tr("Not reported for this period");
+                } else if (r.kind == fin_model::Kind::Ratio) {
+                    t += FsText::tr("As reported: %1").arg(fs_fmt::fraction_pct(rv, 2, false));
+                } else if (r.kind == fin_model::Kind::Shares) {
+                    t += FsText::tr("As reported: %1 shares").arg(fs_fmt::number(rv, 0));
+                } else {
+                    const int decimals = r.kind == fin_model::Kind::PerShare || std::fabs(rv) < 100 ? 2 : 0;
+                    t += FsText::tr("As reported: %1 %2").arg(fs_fmt::number(rv, decimals), vs_.ccy);
+                }
                 if (vs_.units == kFinCommonSize && fs_ok(v) && r.kind == fin_model::Kind::Amount)
                     t += QStringLiteral("\n") + (st_ == 1 ? FsText::tr("= %1 of total assets") : FsText::tr("= %1 of revenue"))
                                                     .arg(fs_fmt::fraction_pct(v, 2, false));
@@ -471,6 +478,7 @@ void FinStatementPage::build_ui() {
     table_panel_.body->addWidget(view_, 1);
     hint_ = new QLabel(table_panel_.frame);
     hint_->setObjectName(QStringLiteral("finNote"));
+    hint_->setWordWrap(true);
     hint_->setContentsMargins(8, 4, 8, 4);
     table_panel_.body->addWidget(hint_);
     split->addWidget(table_panel_.frame);
@@ -571,23 +579,11 @@ void FinStatementPage::fit_columns() {
     const QFontMetrics fm(ui::fonts::font(-2));
     const int ch = fm.horizontalAdvance(QLatin1Char('0'));
     auto* h = view_->horizontalHeader();
-    h->setMinimumSectionSize(ch * 4);
-    h->setSectionResizeMode(0, QHeaderView::Stretch);
-    const int n = model_->period_count();
-    const int period_w = std::max(ch * (vs_.units == kFinReported ? 11 : 9), fm.horizontalAdvance(QStringLiteral("LTM Q4 FY26")) + 16);
-    for (int c = 1; c <= n; ++c) {
-        h->setSectionResizeMode(c, QHeaderView::Fixed);
-        view_->setColumnWidth(c, period_w);
-    }
-    h->setSectionResizeMode(model_->trend_col(), QHeaderView::Fixed);
-    view_->setColumnWidth(model_->trend_col(), ch * 11);
-    for (int c : {model_->yoy_col(), model_->cagr_col()}) {
-        h->setSectionResizeMode(c, QHeaderView::Fixed);
-        view_->setColumnWidth(c, ch * 9);
-    }
+    // Size both the fiscal labels and the formatted amounts, including signs and parentheses.
+    // Let the table scroll locally instead of widening the entire Financials page.
+    h->setMinimumSectionSize(ch * 9);
+    h->setSectionResizeMode(QHeaderView::ResizeToContents);
     view_->verticalHeader()->setDefaultSectionSize(ui::metrics::height(24));
-    // Stretch needs a label column at least this wide before the period columns scroll.
-    view_->setMinimumWidth(std::min(ch * 34 + period_w * n + ch * 29, ui::metrics::width(900)));
 }
 
 int FinStatementPage::column_for(int analysis_index) const {
