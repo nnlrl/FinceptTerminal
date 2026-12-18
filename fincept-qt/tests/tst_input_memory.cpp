@@ -32,6 +32,7 @@ class TstInputMemory : public QObject {
   private slots:
     void storage_key_format();
     void positional_keys();
+    void legacy_combo_text_requires_a_unique_id_and_no_stored_data();
     void json_round_trip();
     void decode_rejects_bad_documents();
     void signature_is_key_order_independent();
@@ -205,6 +206,20 @@ void TstInputMemory::storage_key_format() {
              QStringLiteral("inputs/derivatives/bond"));
     QCOMPARE(imd::storage_key(QStringLiteral("economics"), QString()), QStringLiteral("inputs/economics"));
     QCOMPARE(imd::settings_category(), QStringLiteral("inputs"));
+}
+
+void TstInputMemory::legacy_combo_text_requires_a_unique_id_and_no_stored_data() {
+    const QVariantList ids{QStringLiteral("returns"), QStringLiteral("prices")};
+    const QString text = QStringLiteral("prices");
+    const auto old = imd::decode(imd::encode({{"type", QVariantMap{{"d", QVariant()}, {"t", text}}}}, {}));
+    const auto stored = old.inputs.value("type").toMap();
+    QCOMPARE(imd::legacy_combo_index(stored.value("d"), stored.value("t").toString(), ids), 1);
+    QCOMPARE(imd::legacy_combo_index({}, text, ids + QVariantList{text}), -1);
+    QCOMPARE(imd::legacy_combo_index({}, text.toUpper(), ids), -1);
+    QCOMPARE(imd::legacy_combo_index({}, {}, {QStringLiteral("")}), -1);
+    QCOMPARE(imd::legacy_combo_index({}, QStringLiteral("1"), {1}), -1);
+    for (const QVariant& data : QVariantList{QStringLiteral("returns"), QStringLiteral("gone"), 0, false})
+        QCOMPARE(imd::legacy_combo_index(data, text, ids), -1);
 }
 
 void TstInputMemory::positional_keys() {

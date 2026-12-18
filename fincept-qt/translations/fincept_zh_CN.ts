@@ -7448,6 +7448,34 @@ Technical details are in the log file:
         <source>Computation failed: </source>
         <translation>计算失败：</translation>
     </message>
+    <message>
+        <source>VaR / CVaR: the portfolio return at the %1% tail, per day — negative = loss.</source>
+        <translation>VaR / CVaR 表示投资组合在 %1% 尾部的单日收益率，负值表示亏损。</translation>
+    </message>
+    <message>
+        <source>The named series are not valid JSON: %1.</source>
+        <translation>命名序列的 JSON 格式无效：%1。</translation>
+    </message>
+    <message>
+        <source>%1: a value is not numeric.</source>
+        <translation>%1 中有非数值内容。</translation>
+    </message>
+    <message>
+        <source>Every series needs the same length: %1 has %2 values, %3 has %4.</source>
+        <translation>各序列的长度必须相同。%1 有 %2 个值，%3 有 %4 个值。</translation>
+    </message>
+    <message>
+        <source>Each series needs a name — write it as NAME: v1, v2, … (got '%1').</source>
+        <translation>请为每个序列命名，格式为 NAME: v1, v2, …（当前输入为“%1”）。</translation>
+    </message>
+    <message>
+        <source>Series '%1' appears twice.</source>
+        <translation>序列“%1”重复出现。</translation>
+    </message>
+    <message>
+        <source>%1: '%2' is not numeric.</source>
+        <translation>%1 中的“%2”不是数值。</translation>
+    </message>
 </context>
 <context>
     <name>Requirements</name>
@@ -57018,7 +57046,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>Step</source>
-        <translation>步长</translation>
+        <translation>步数</translation>
     </message>
     <message>
         <source>Last Status</source>
@@ -57262,7 +57290,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>L/S SHARPE</source>
-        <translation>多空 Sharpe</translation>
+        <translation>多空夏普比率</translation>
     </message>
     <message>
         <source>L/S MEAN RET</source>
@@ -57414,7 +57442,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>SHARPE</source>
-        <translation>夏普</translation>
+        <translation>夏普比率</translation>
     </message>
     <message>
         <source>MAX DD</source>
@@ -57422,11 +57450,11 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>SORTINO</source>
-        <translation>SORTINO</translation>
+        <translation>索提诺比率</translation>
     </message>
     <message>
         <source>CALMAR</source>
-        <translation>CALMAR</translation>
+        <translation>卡玛比率</translation>
     </message>
     <message>
         <source>INFO RATIO</source>
@@ -57450,7 +57478,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>Annual %1%  Sharpe %2  MaxDD %3%</source>
-        <translation>年化 %1%  Sharpe %2  最大回撤 %3%</translation>
+        <translation>年化收益率 %1%  夏普比率 %2  最大回撤 %3%</translation>
     </message>
     <message>
         <source>STRATEGY ID</source>
@@ -58278,7 +58306,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>Target Annualized Return</source>
-        <translation>目标年化回报</translation>
+        <translation>目标年化收益率</translation>
     </message>
     <message>
         <source>Long Only</source>
@@ -58378,7 +58406,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>  |  %1 OBS</source>
-        <translation>  |  %1 个观测</translation>
+        <translation>  |  %1 个观测值</translation>
     </message>
     <message>
         <source>OPTIMIZATION</source>
@@ -58506,7 +58534,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>MAX SHARPE @</source>
-        <translation>最大 SHARPE @</translation>
+        <translation>最大夏普比率对应点</translation>
     </message>
     <message>
         <source>Point #%1</source>
@@ -58534,7 +58562,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>MAX-SHARPE PORTFOLIO WEIGHTS  (★ Point #%1)</source>
-        <translation>最大 SHARPE 组合权重  (★ 第 %1 点)</translation>
+        <translation>最大夏普比率组合权重（★ 第 %1 点）</translation>
     </message>
     <message>
         <source>%1 frontier points  |  best Sharpe %2 @ point %3</source>
@@ -60508,7 +60536,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Z-Score / Residual Threshold</source>
-        <translation>Z-Score / 残差阈值</translation>
+        <translation>Z 分数 / 残差阈值</translation>
     </message>
     <message>
         <source>IQR Multiplier (IQR method)</source>
@@ -60576,7 +60604,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Actual</source>
-        <translation>实际</translation>
+        <translation>实际值</translation>
     </message>
     <message>
         <source>100-pt synthetic 'actual' series (level ~50)</source>
@@ -60588,7 +60616,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Predicted</source>
-        <translation>预测</translation>
+        <translation>预测值</translation>
     </message>
     <message>
         <source>100-pt synthetic 'predicted' series (similar shape, mild noise)</source>
@@ -60636,7 +60664,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Bootstrap Iterations</source>
-        <translation>Bootstrap 迭代次数</translation>
+        <translation>自助抽样次数</translation>
     </message>
     <message>
         <source>BUILD INTERVALS</source>
@@ -60648,11 +60676,11 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Building %1 prediction intervals...</source>
-        <translation>正在构建 %1 个预测区间…</translation>
+        <translation>正在使用%1构建预测区间…</translation>
     </message>
     <message>
         <source>Confidence Intervals</source>
-        <translation>置信区间</translation>
+        <translation>预测区间</translation>
     </message>
     <message>
         <source>Series values (&gt;= 30) — runs ADF + KPSS at each differencing order</source>
@@ -60732,7 +60760,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>HORIZON Δ</source>
-        <translation>预测期 Δ</translation>
+        <translation>预测期变化 Δ</translation>
     </message>
     <message>
         <source>FORECAST MIN</source>
@@ -60768,23 +60796,23 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>MAX |SCORE|</source>
-        <translation>最大 |SCORE|</translation>
+        <translation>最大绝对评分</translation>
     </message>
     <message>
         <source>SCORE σ</source>
-        <translation>SCORE σ</translation>
+        <translation>评分 σ</translation>
     </message>
     <message>
         <source>MIN SCORE</source>
-        <translation>最小 SCORE</translation>
+        <translation>最低评分</translation>
     </message>
     <message>
         <source>MAX SCORE</source>
-        <translation>最大 SCORE</translation>
+        <translation>最高评分</translation>
     </message>
     <message>
         <source>MEAN SCORE</source>
-        <translation>平均 SCORE</translation>
+        <translation>平均评分</translation>
     </message>
     <message>
         <source>Score</source>
@@ -60912,7 +60940,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>BOOT N</source>
-        <translation>Bootstrap N</translation>
+        <translation>自助抽样次数</translation>
     </message>
     <message>
         <source>n/a</source>
@@ -60948,11 +60976,11 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>ADF p</source>
-        <translation>ADF p</translation>
+        <translation>ADF p 值</translation>
     </message>
     <message>
         <source>KPSS p</source>
-        <translation>KPSS p</translation>
+        <translation>KPSS p 值</translation>
     </message>
     <message>
         <source>OBS USED</source>
@@ -61148,11 +61176,11 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>H₀: x does NOT Granger-cause y. p &lt; 0.05 ⇒ x carries predictive information about y at that lag.</source>
-        <translation>H₀：x 不 Granger 因果于 y。p &lt; 0.05 ⇒ x 在该滞后包含关于 y 的预测信息。</translation>
+        <translation>原假设 H₀ 为 x 不是 y 的格兰杰原因。p &lt; 0.05 表明在该滞后阶数下，x 对预测 y 有帮助。</translation>
     </message>
     <message>
         <source>TEST GRANGER CAUSALITY</source>
-        <translation>检验 Granger 因果关系</translation>
+        <translation>检验格兰杰因果关系</translation>
     </message>
     <message>
         <source>Granger test needs at least 30 observations in both series.</source>
@@ -61164,7 +61192,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>Granger Causality</source>
-        <translation>Granger 因果关系</translation>
+        <translation>格兰杰因果检验</translation>
     </message>
     <message>
         <source>Numeric values (&gt;= 8). Includes Jarque-Bera + Shapiro-Wilk normality tests.</source>
@@ -61328,7 +61356,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>VERDICT @ 5%</source>
-        <translation>结论 @ 5%</translation>
+        <translation>5% 水平下的结论</translation>
     </message>
     <message>
         <source>LAGS USED</source>
@@ -61444,7 +61472,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>x ⇒ y @ 5%</source>
-        <translation>x ⇒ y @ 5%</translation>
+        <translation>x ⇒ y（5% 水平）</translation>
     </message>
     <message>
         <source>IQR</source>
@@ -61480,11 +61508,11 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>JARQUE-BERA p</source>
-        <translation>JARQUE-BERA p</translation>
+        <translation>Jarque-Bera p 值</translation>
     </message>
     <message>
         <source>SHAPIRO-WILK p</source>
-        <translation>SHAPIRO-WILK p</translation>
+        <translation>Shapiro-Wilk p 值</translation>
     </message>
     <message>
         <source>NORMAL (BOTH)</source>
@@ -61652,7 +61680,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>Seasonal Naive</source>
-        <translation>季节性朴素法</translation>
+        <translation>季节性朴素预测</translation>
     </message>
     <message>
         <source>GluonTS backend ready</source>
@@ -61660,7 +61688,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>HORIZON %1 STEPS  |  %2 BOOTSTRAP PATHS  |  LAGS %3</source>
-        <translation>预测期 %1 步  |  %2 条 BOOTSTRAP 路径  |  滞后 %3</translation>
+        <translation>预测期 %1 步  |  %2 条自助抽样路径  |  滞后 %3 阶</translation>
     </message>
     <message>
         <source>FIRST P50</source>
@@ -61716,7 +61744,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>HORIZON %1 STEPS  |  %2 QUANTILES  |  %3 BOOTSTRAP PATHS</source>
-        <translation>预测期 %1 步  |  %2 个分位数  |  %3 条 BOOTSTRAP 路径</translation>
+        <translation>预测期 %1 步  |  %2 个分位数  |  %3 条自助抽样路径</translation>
     </message>
     <message>
         <source>PER-QUANTILE SUMMARY</source>
@@ -61752,7 +61780,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>STD</source>
-        <translation>STD</translation>
+        <translation>标准差</translation>
     </message>
     <message>
         <source>SKEW</source>
@@ -61772,7 +61800,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>KS p</source>
-        <translation>KS p</translation>
+        <translation>KS p 值</translation>
     </message>
     <message>
         <source>Best fit: %1 (AIC) / %2 (BIC)</source>
@@ -63421,6 +63449,1034 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     <message>
         <source>OPEN IN BACKTESTING TERMINAL</source>
         <translation>在回测终端中打开</translation>
+    </message>
+    <message>
+        <source>IC (FULL SAMPLE)</source>
+        <translation>IC（全样本）</translation>
+    </message>
+    <message>
+        <source>DAILY IC</source>
+        <translation>每日 IC</translation>
+    </message>
+    <message>
+        <source>Mean %1</source>
+        <translation>均值 %1</translation>
+    </message>
+    <message>
+        <source>Quantile analysis unavailable</source>
+        <translation>无法进行分位数分析</translation>
+    </message>
+    <message>
+        <source>COMPOSITE IC</source>
+        <translation>复合因子 IC</translation>
+    </message>
+    <message>
+        <source>COMPOSITE IC (IN-SAMPLE)</source>
+        <translation>复合因子 IC（样本内）</translation>
+    </message>
+    <message>
+        <source>WEIGHTS ON THE STANDARDISED FACTORS</source>
+        <translation>标准化因子权重</translation>
+    </message>
+    <message>
+        <source>COMPOSITE FACTOR (Z-SCORE UNITS)</source>
+        <translation>复合因子（以标准差为单位）</translation>
+    </message>
+    <message>
+        <source>Composite</source>
+        <translation>复合因子</translation>
+    </message>
+    <message>
+        <source>%1: %2 factors, composite IC %3</source>
+        <translation>%1：%2 个因子，复合因子 IC 为 %3</translation>
+    </message>
+    <message>
+        <source>%1: %2 factors combined</source>
+        <translation>%1：已合成 %2 个因子</translation>
+    </message>
+    <message>
+        <source>Scaled weights sum to %1% of capital to reach the target volatility (100% = fully invested).</source>
+        <translation>为达到目标波动率，调整后权重合计占资金的 %1%（100% 表示满仓）。</translation>
+    </message>
+    <message>
+        <source>UNSCALED WEIGHTS (FULLY INVESTED)</source>
+        <translation>调整前权重（满仓）</translation>
+    </message>
+    <message numerus="yes">
+        <source>RANKING  |  %n NAME(S)</source>
+        <translation>
+            <numerusform>排名  |  %n 只标的</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>In book</source>
+        <translation>已持仓</translation>
+    </message>
+    <message>
+        <source>Downloading prices and computing portfolio metrics…</source>
+        <translation>正在下载价格并计算投资组合指标…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and computing the covariance…</source>
+        <translation>正在下载价格并计算协方差…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and solving the mean-variance optimisation…</source>
+        <translation>正在下载价格并求解均值–方差优化问题…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and minimising the tail risk…</source>
+        <translation>正在下载价格并最小化尾部风险…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and tracing the frontier…</source>
+        <translation>正在下载价格并计算有效前沿…</translation>
+    </message>
+    <message>
+        <source>Computing the decay weights…</source>
+        <translation>正在计算衰减权重…</translation>
+    </message>
+    <message>
+        <source>SHARPE (ANN.)</source>
+        <translation>年化夏普比率</translation>
+    </message>
+    <message>
+        <source>ALPHA (TAIL)</source>
+        <translation>尾部概率 α</translation>
+    </message>
+    <message>
+        <source>SHARPE (DAILY)</source>
+        <translation>日夏普比率</translation>
+    </message>
+    <message>
+        <source>VaR (TAIL RETURN)</source>
+        <translation>VaR（尾部收益率）</translation>
+    </message>
+    <message>
+        <source>CVaR (TAIL RETURN)</source>
+        <translation>CVaR（尾部收益率）</translation>
+    </message>
+    <message>
+        <source>Sharpe (ann.) %1  |  Ann. Ret %2  |  Ann. Vol %3  |  CVaR %4  |  HHI %5</source>
+        <translation>年化夏普比率 %1  |  年化收益率 %2  |  年化波动率 %3  |  CVaR %4  |  HHI %5</translation>
+    </message>
+    <message>
+        <source>CORRELATION MATRIX  ·  %1 ASSETS</source>
+        <translation>相关系数矩阵  ·  %1 项资产</translation>
+    </message>
+    <message>
+        <source>CVaR @ α (TAIL RETURN)</source>
+        <translation>α 水平下的 CVaR（尾部收益率）</translation>
+    </message>
+    <message>
+        <source>VaR @ α (TAIL RETURN)</source>
+        <translation>α 水平下的 VaR（尾部收益率）</translation>
+    </message>
+    <message>
+        <source>VARIANCE (DAILY)</source>
+        <translation>日方差</translation>
+    </message>
+    <message>
+        <source>%1 — Sharpe (ann.) %2  |  Ann. Ret %3  |  Ann. Vol %4  |  CVaR %5</source>
+        <translation>%1 — 年化夏普比率 %2  |  年化收益率 %3  |  年化波动率 %4  |  CVaR %5</translation>
+    </message>
+    <message>
+        <source>BEST SHARPE (ANN.)</source>
+        <translation>最高年化夏普比率</translation>
+    </message>
+    <message>
+        <source>DAILY VOL RANGE</source>
+        <translation>日波动率范围</translation>
+    </message>
+    <message>
+        <source>EFFICIENT FRONTIER  ·  ANNUALISED  ·  ★ MAX SHARPE  ◆ MIN VARIANCE</source>
+        <translation>有效前沿  ·  年化  ·  ★ 最大夏普比率  ◆ 最小方差</translation>
+    </message>
+    <message>
+        <source>Annualised return (%)</source>
+        <translation>年化收益率（%）</translation>
+    </message>
+    <message>
+        <source>Annualised volatility (%)</source>
+        <translation>年化波动率（%）</translation>
+    </message>
+    <message>
+        <source>Sharpe (ann.)</source>
+        <translation>年化夏普比率</translation>
+    </message>
+    <message>
+        <source>%1 frontier points  |  best Sharpe (ann.) %2 @ %3</source>
+        <translation>%1 个前沿点  |  最高年化夏普比率 %2，位于 %3</translation>
+    </message>
+    <message>
+        <source>Half-life %1 obs  |  ESS %2 (%3 of n)  |  last/first %4</source>
+        <translation>半衰期 %1 个观测值  |  有效样本量 ESS %2（占 n 的 %3）  |  末项/首项 %4</translation>
+    </message>
+    <message>
+        <source>Fitting the forecast model…</source>
+        <translation>正在拟合预测模型…</translation>
+    </message>
+    <message>
+        <source>Penalty strength of the ridge, lasso and elasticnet models.</source>
+        <translation>ridge、lasso 和 elasticnet 模型的惩罚强度。</translation>
+    </message>
+    <message>
+        <source>Regularization α</source>
+        <translation>正则化系数 α</translation>
+    </message>
+    <message>
+        <source>Need at least 30 observations; you provided %1. Click LOAD SYNTHETIC SAMPLE for 200.</source>
+        <translation>至少需要 30 个观测值，当前有 %1 个。点击“加载合成样本”可载入 200 个。</translation>
+    </message>
+    <message>
+        <source>Scanning for anomalies…</source>
+        <translation>正在检测异常值…</translation>
+    </message>
+    <message>
+        <source>Used by the iqr method.</source>
+        <translation>用于 iqr 方法。</translation>
+    </message>
+    <message>
+        <source>IQR Multiplier</source>
+        <translation>四分位距倍数</translation>
+    </message>
+    <message>
+        <source>Expected share of anomalies; used by the isolation_forest method.</source>
+        <translation>预期异常值占比，用于 isolation_forest 方法。</translation>
+    </message>
+    <message>
+        <source>Anomaly Fraction</source>
+        <translation>异常值占比</translation>
+    </message>
+    <message>
+        <source>Decomposing trend and seasonality (STL)…</source>
+        <translation>正在分解趋势和季节项（STL）…</translation>
+    </message>
+    <message>
+        <source>Length of one seasonal cycle in observations: 21 = a trading month of daily prices, 5 = a trading week. 0 detects it from the autocorrelation.</source>
+        <translation>一个季节周期包含的观测值个数。日线数据中，21 约为一个交易月，5 为一个交易周。设为 0 可根据自相关自动识别。</translation>
+    </message>
+    <message>
+        <source>Period (0 = auto)</source>
+        <translation>周期（0 为自动）</translation>
+    </message>
+    <message>
+        <source>Scoring the forecast against the actuals…</source>
+        <translation>正在对照实际值评估预测…</translation>
+    </message>
+    <message>
+        <source>With a ticker as the source, each day's close is scored against the naive forecast (the previous close): the baseline any model has to beat.</source>
+        <translation>选择证券代码作为数据源时，以前一日收盘价作为当日的朴素预测值，与当日实际收盘价比较，作为评估模型的基准。</translation>
+    </message>
+    <message>
+        <source>Building prediction intervals…</source>
+        <translation>正在构建预测区间…</translation>
+    </message>
+    <message>
+        <source>Testing stationarity at each differencing order…</source>
+        <translation>正在逐阶差分并检验平稳性…</translation>
+    </message>
+    <message>
+        <source>ADF and KPSS run at every differencing order from 0 up to this one.</source>
+        <translation>从 0 阶到指定阶数，逐阶进行 ADF 和 KPSS 检验。</translation>
+    </message>
+    <message>
+        <source>Max Differencing d</source>
+        <translation>最高差分阶数 d</translation>
+    </message>
+    <message>
+        <source>HISTORY + %1-STEP FORECAST</source>
+        <translation>历史数据与未来 %1 步预测</translation>
+    </message>
+    <message>
+        <source>FORECAST BY STEP  ·  Δ VS LAST ACTUAL COLOURED</source>
+        <translation>逐步预测  ·  用颜色标示相对最后实际值的变化 Δ</translation>
+    </message>
+    <message>
+        <source>  |  ROBUST</source>
+        <translation>  |  稳健</translation>
+    </message>
+    <message>
+        <source>  |  NON-ROBUST</source>
+        <translation>  |  非稳健</translation>
+    </message>
+    <message>
+        <source>PERIOD %1%2  |  STL DECOMPOSITION%3</source>
+        <translation>周期 %1%2  |  STL 分解%3</translation>
+    </message>
+    <message>
+        <source>A component has no variance, so its strength is undefined.</source>
+        <translation>某个分量的方差为零，无法定义其强度。</translation>
+    </message>
+    <message>
+        <source>STL DECOMPOSITION  ·  PERIOD %1</source>
+        <translation>STL 分解  ·  周期 %1</translation>
+    </message>
+    <message>
+        <source>Observed</source>
+        <translation>观测值</translation>
+    </message>
+    <message>
+        <source>RESIDUAL</source>
+        <translation>残差</translation>
+    </message>
+    <message>
+        <source>SEASONAL</source>
+        <translation>季节项</translation>
+    </message>
+    <message>
+        <source>MAE %1  |  RMSE %2  |  R² %3  |  MAPE %4</source>
+        <translation>MAE %1  |  RMSE %2  |  R² %3  |  MAPE %4</translation>
+    </message>
+    <message>
+        <source>HISTORY + FORECAST  ·  %1% INTERVAL</source>
+        <translation>历史数据与预测  ·  %1% 预测区间</translation>
+    </message>
+    <message>
+        <source>Lower %1%</source>
+        <translation>%1% 下限</translation>
+    </message>
+    <message>
+        <source>Upper %1%</source>
+        <translation>%1% 上限</translation>
+    </message>
+    <message>
+        <source>INTERVAL BY STEP</source>
+        <translation>逐步预测区间</translation>
+    </message>
+    <message>
+        <source>Bootstrapping forecast paths…</source>
+        <translation>正在用自助法生成预测路径…</translation>
+    </message>
+    <message>
+        <source>Bootstrapping quantile paths…</source>
+        <translation>正在用自助法生成分位数路径…</translation>
+    </message>
+    <message>
+        <source>Fitting candidate distributions…</source>
+        <translation>正在拟合候选分布…</translation>
+    </message>
+    <message>
+        <source>Scoring the forecast against what happened…</source>
+        <translation>正在对照实际值评估预测…</translation>
+    </message>
+    <message>
+        <source>With a ticker as the source, the last 20 trading days are held out: their closes are scored against the naive forecast (the last close before them, held flat), with the history before them as the training series.</source>
+        <translation>选择证券代码作为数据源时，将最后 20 个交易日留作测试集，此前的数据用于训练。将训练期最后的收盘价作为每天的朴素预测值，与测试期的实际收盘价比较。</translation>
+    </message>
+    <message>
+        <source>Projecting the naive baseline…</source>
+        <translation>正在计算朴素预测基准…</translation>
+    </message>
+    <message>
+        <source>5 = a trading week of daily prices (each forecast day repeats the same weekday of the last week); 1 = the pure naive forecast, the last value held flat.</source>
+        <translation>对于日线数据，5 表示一个交易周，每个预测日沿用上周同一工作日的价格。1 表示始终沿用最后一个观测值。</translation>
+    </message>
+    <message>
+        <source>PROBABILISTIC FORECAST  ·  P10-P90 / P25-P75 BANDS, P50 LINE  ·  FROM THE LAST ACTUAL</source>
+        <translation>概率预测  ·  P10–P90 和 P25–P75 区间、P50 曲线  ·  从最后实际值开始</translation>
+    </message>
+    <message>
+        <source>QUANTILE FORECAST  ·  FROM THE LAST ACTUAL</source>
+        <translation>分位数预测  ·  从最后实际值开始</translation>
+    </message>
+    <message>
+        <source>MAE %1  RMSE %2  MAPE %3  Coverage %4</source>
+        <translation>MAE %1  RMSE %2  MAPE %3  覆盖率 %4</translation>
+    </message>
+    <message>
+        <source>MAE %1  RMSE %2  MAPE %3  Bias %4</source>
+        <translation>MAE %1  RMSE %2  MAPE %3  偏差 %4</translation>
+    </message>
+    <message>
+        <source>%1 FORECAST  ·  FROM THE LAST ACTUAL</source>
+        <translation>%1 预测  ·  从最后实际值开始</translation>
+    </message>
+    <message>
+        <source>Naive forecast</source>
+        <translation>朴素预测</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>2 years</source>
+        <translation>2 年</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>Ticker (daily prices)</source>
+        <translation>证券代码（日线）</translation>
+    </message>
+    <message>
+        <source>Custom series</source>
+        <translation>自定义序列</translation>
+    </message>
+    <message>
+        <source>Ticker: the analysis runs on the daily prices of the symbol(s) below.
+Custom series: it runs on the values you paste (or on a synthetic sample).</source>
+        <translation>证券代码：使用下方证券的日线价格进行分析。
+自定义序列：使用粘贴的数值或合成样本进行分析。</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Symbol, name or ISIN</source>
+        <translation>证券代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>Symbols, comma-separated (Enter to apply)</source>
+        <translation>证券代码用逗号分隔，按回车键应用</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Versus</source>
+        <translation>对比标的</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>时间范围</translation>
+    </message>
+    <message>
+        <source>Pick at least %1 symbols, or switch the source to Custom series.</source>
+        <translation>请至少选择 %1 个证券代码，或将数据源切换为“自定义序列”。</translation>
+    </message>
+    <message>
+        <source>Pick a symbol, or switch the source to Custom series.</source>
+        <translation>请选择证券代码，或将数据源切换为“自定义序列”。</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>Downloading %1 of daily prices for %2…</source>
+        <translation>正在下载 %2 的日线价格，时间范围为 %1…</translation>
+    </message>
+    <message>
+        <source> vs </source>
+        <translation> 对比 </translation>
+    </message>
+    <message>
+        <source>Could not download prices</source>
+        <translation>无法下载价格</translation>
+    </message>
+    <message>
+        <source>Only %1 common trading days for %2 — pick a longer period or other symbols.</source>
+        <translation>%2 仅有 %1 个共同交易日，请延长时间范围或选择其他证券。</translation>
+    </message>
+    <message>
+        <source>Not enough history</source>
+        <translation>历史数据不足</translation>
+    </message>
+    <message>
+        <source>Data: %1 · %2 of daily prices · %3 trading days · last %4</source>
+        <translation>数据：%1 · %2 的日线价格 · %3 个交易日 · 截至 %4</translation>
+    </message>
+    <message>
+        <source>No daily prices for %1: %2</source>
+        <translation>未获取到 %1 的日线价格：%2</translation>
+    </message>
+    <message>
+        <source>the data source did not answer</source>
+        <translation>数据源未响应</translation>
+    </message>
+    <message>
+        <source>No answer from the price source for %1 within %2 s — check the connection and press RETRY.</source>
+        <translation>%1 的价格数据源在 %2 秒内未响应，请检查网络连接并点击“重试”。</translation>
+    </message>
+    <message>
+        <source>Fitting the OLS regression…</source>
+        <translation>正在拟合 OLS 回归…</translation>
+    </message>
+    <message>
+        <source>Regressor</source>
+        <translation>解释变量</translation>
+    </message>
+    <message>
+        <source>Fitting the ARIMA model and forecasting…</source>
+        <translation>正在拟合 ARIMA 模型并预测…</translation>
+    </message>
+    <message>
+        <source>Running the ADF and KPSS tests…</source>
+        <translation>正在进行 ADF 和 KPSS 检验…</translation>
+    </message>
+    <message>
+        <source>ADF Regression</source>
+        <translation>ADF 回归</translation>
+    </message>
+    <message>
+        <source>KPSS Regression</source>
+        <translation>KPSS 回归</translation>
+    </message>
+    <message>
+        <source>Computing the ACF and PACF…</source>
+        <translation>正在计算 ACF 和 PACF…</translation>
+    </message>
+    <message>
+        <source>Testing Granger causality…</source>
+        <translation>正在进行格兰杰因果检验…</translation>
+    </message>
+    <message>
+        <source>Cause (x)</source>
+        <translation>原因变量（x）</translation>
+    </message>
+    <message>
+        <source>Computing statistics and normality tests…</source>
+        <translation>正在计算统计量并进行正态性检验…</translation>
+    </message>
+    <message>
+        <source>Cointegration</source>
+        <translation>协整</translation>
+    </message>
+    <message>
+        <source>Testing cointegration (Engle-Granger)…</source>
+        <translation>正在进行协整检验（Engle-Granger）…</translation>
+    </message>
+    <message>
+        <source>Leg X</source>
+        <translation>标的 X</translation>
+    </message>
+    <message>
+        <source>Leg Y price levels (&gt;= 30), e.g. the first ticker's closes</source>
+        <translation>标的 Y 的价格序列（至少 30 个值），例如第一个证券的收盘价</translation>
+    </message>
+    <message>
+        <source>y (Leg Y levels)</source>
+        <translation>y（标的 Y 价格）</translation>
+    </message>
+    <message>
+        <source>250-pt synthetic leg Y = 2 + 1.5·X + mean-reverting noise</source>
+        <translation>250 个合成观测值，Y = 2 + 1.5·X + 均值回归噪声</translation>
+    </message>
+    <message>
+        <source>Leg X price levels (same length and dates as y)</source>
+        <translation>标的 X 的价格序列（与 y 的长度和日期一致）</translation>
+    </message>
+    <message>
+        <source>x (Leg X levels)</source>
+        <translation>x（标的 X 价格）</translation>
+    </message>
+    <message>
+        <source>250-pt synthetic random walk (leg X of the same pair)</source>
+        <translation>250 个合成随机游走观测值（同一配对的标的 X）</translation>
+    </message>
+    <message>
+        <source>Deterministic terms of the cointegrating regression: c = constant, ct = constant + trend, ctt = constant + trend + quadratic trend, n = none</source>
+        <translation>协整回归的确定性项。c 为常数，ct 为常数和趋势，ctt 为常数、趋势和二次趋势，n 为无确定性项。</translation>
+    </message>
+    <message>
+        <source>Trend Terms</source>
+        <translation>趋势项</translation>
+    </message>
+    <message>
+        <source>Engle-Granger: H₀ = no cointegration. p &lt; 0.05 ⇒ the spread y − α − β·x mean-reverts. A custom series takes price levels of both legs on the same dates, not returns.</source>
+        <translation>Engle-Granger 检验的原假设 H₀ 为不存在协整。p &lt; 0.05 表明价差 y − α − β·x 具有均值回归特性。自定义序列请使用两个标的在相同日期的价格，勿填收益率。</translation>
+    </message>
+    <message>
+        <source>TEST COINTEGRATION</source>
+        <translation>检验协整</translation>
+    </message>
+    <message>
+        <source>Cointegration needs at least 30 observations in both legs.</source>
+        <translation>协整检验要求两个标的各有至少 30 个观测值。</translation>
+    </message>
+    <message>
+        <source>Testing cointegration on %1 paired observations (Engle-Granger)...</source>
+        <translation>正在对 %1 对观测值进行协整检验（Engle-Granger）…</translation>
+    </message>
+    <message>
+        <source>Rolling Beta</source>
+        <translation>滚动 β</translation>
+    </message>
+    <message>
+        <source>Rolling the beta regression…</source>
+        <translation>正在进行滚动 β 回归…</translation>
+    </message>
+    <message>
+        <source>Dependent y, e.g. the asset's daily returns (&gt;= 20)</source>
+        <translation>因变量 y，例如资产的日收益率（至少 20 个值）</translation>
+    </message>
+    <message>
+        <source>y (Asset)</source>
+        <translation>y（资产）</translation>
+    </message>
+    <message>
+        <source>250 synthetic asset returns whose beta steps from 0.6 to 1.4</source>
+        <translation>250 个合成资产收益率，β 从 0.6 跳升至 1.4</translation>
+    </message>
+    <message>
+        <source>Regressor x, e.g. the benchmark's daily returns (same length as y)</source>
+        <translation>解释变量 x，例如基准的日收益率（与 y 等长）</translation>
+    </message>
+    <message>
+        <source>x (Benchmark)</source>
+        <translation>x（基准）</translation>
+    </message>
+    <message>
+        <source>250 synthetic benchmark returns (pairs with the asset sample)</source>
+        <translation>250 个合成基准收益率（与资产样本配对）</translation>
+    </message>
+    <message>
+        <source>Each point is an OLS of y on x with an intercept over the trailing window; the first window − 1 points have no estimate.</source>
+        <translation>每个点均用截至该点的窗口数据进行含截距的 y 对 x 的 OLS 回归。前“窗口长度 − 1”个点没有估计值。</translation>
+    </message>
+    <message>
+        <source>RUN ROLLING REGRESSION</source>
+        <translation>执行滚动回归</translation>
+    </message>
+    <message>
+        <source>Rolling OLS needs at least 20 observations in both series.</source>
+        <translation>滚动 OLS 要求两个序列各有至少 20 个观测值。</translation>
+    </message>
+    <message>
+        <source>The window (%1) is longer than the series (%2 observations).</source>
+        <translation>窗口长度（%1）超过序列长度（%2 个观测值）。</translation>
+    </message>
+    <message>
+        <source>Rolling a %1-observation OLS window over %2 points...</source>
+        <translation>正在对 %2 个数据点进行窗口长度为 %1 的滚动 OLS 回归…</translation>
+    </message>
+    <message>
+        <source>Fitting the Markov regime model…</source>
+        <translation>正在拟合马尔可夫状态转换模型…</translation>
+    </message>
+    <message>
+        <source>Regimes</source>
+        <translation>状态转换</translation>
+    </message>
+    <message>
+        <source>Return series (&gt;= 60, and &gt;= 30 per regime) — returns, not prices</source>
+        <translation>收益率序列（至少 60 个值，每个状态至少 30 个值），请勿填价格</translation>
+    </message>
+    <message>
+        <source>600 synthetic daily returns alternating calm and turbulent spells</source>
+        <translation>600 个合成日收益率，平稳期与剧烈波动期交替出现</translation>
+    </message>
+    <message>
+        <source>Regimes (k)</source>
+        <translation>状态数（k）</translation>
+    </message>
+    <message>
+        <source>true: each regime has its own variance (volatility regimes). false: the regimes differ in mean only.</source>
+        <translation>是：各状态的方差不同（波动率状态）。否：各状态仅均值不同。</translation>
+    </message>
+    <message>
+        <source>Switching Variance</source>
+        <translation>方差随状态变化</translation>
+    </message>
+    <message>
+        <source>Markov-switching (Hamilton) mean / variance model. Regimes are numbered by volatility: regime 0 is the calmest.</source>
+        <translation>马尔可夫状态转换（Hamilton）均值/方差模型。按波动率给状态编号，状态 0 的波动率最低。</translation>
+    </message>
+    <message>
+        <source>FIT REGIME MODEL</source>
+        <translation>拟合状态转换模型</translation>
+    </message>
+    <message>
+        <source>A %1-regime model needs at least %2 returns; you provided %3.</source>
+        <translation>%1 状态模型至少需要 %2 个收益率，当前有 %3 个。</translation>
+    </message>
+    <message>
+        <source>Fitting a %1-regime Markov-switching model on %2 returns...</source>
+        <translation>正在用 %2 个收益率拟合含 %1 个状态的马尔可夫状态转换模型…</translation>
+    </message>
+    <message>
+        <source>Running the principal component analysis…</source>
+        <translation>正在进行主成分分析…</translation>
+    </message>
+    <message>
+        <source>One series per ticker: AAPL: 0.012, -0.004, …; MSFT: …  (&gt;= 2 series, same length, &gt;= 20 values)</source>
+        <translation>每个证券代码对应一个序列，如 AAPL: 0.012, -0.004, …; MSFT: …（至少 2 个等长序列，每个至少 20 个值）</translation>
+    </message>
+    <message>
+        <source>Named Series</source>
+        <translation>命名序列</translation>
+    </message>
+    <message>
+        <source>4 synthetic return series (SYN1–SYN4) driven by one common factor</source>
+        <translation>由同一个公共因子驱动的 4 个合成收益率序列（SYN1–SYN4）</translation>
+    </message>
+    <message>
+        <source>Of a custom series: prices are converted to simple returns before the decomposition. A ticker source always provides daily returns.</source>
+        <translation>自定义序列中的价格会在分解前转换为简单收益率。以证券代码为数据源时始终使用日收益率。</translation>
+    </message>
+    <message>
+        <source>Input Type</source>
+        <translation>输入类型</translation>
+    </message>
+    <message>
+        <source>Components</source>
+        <translation>主成分数</translation>
+    </message>
+    <message>
+        <source>true: correlation-matrix PCA (each series scaled to unit variance). false: covariance matrix (high-volatility series dominate).</source>
+        <translation>是：基于相关系数矩阵进行 PCA（各序列缩放至单位方差）。否：使用协方差矩阵（高波动率序列占主导）。</translation>
+    </message>
+    <message>
+        <source>Standardize</source>
+        <translation>标准化</translation>
+    </message>
+    <message>
+        <source>RUN PCA</source>
+        <translation>执行 PCA</translation>
+    </message>
+    <message>
+        <source>PCA needs at least 2 named series (NAME: values; NAME: values).</source>
+        <translation>PCA 至少需要 2 个命名序列（NAME: values; NAME: values）。</translation>
+    </message>
+    <message>
+        <source>PCA needs at least 20 values per series; you provided %1.</source>
+        <translation>PCA 要求每个序列至少有 20 个值，当前有 %1 个。</translation>
+    </message>
+    <message>
+        <source>Components (%1) cannot exceed the number of series (%2).</source>
+        <translation>主成分数（%1）不能超过序列数（%2）。</translation>
+    </message>
+    <message>
+        <source>Running PCA on %1 series × %2 observations...</source>
+        <translation>正在对 %1 个序列 × %2 个观测值进行 PCA…</translation>
+    </message>
+    <message>
+        <source>Decomposing the series (STL)…</source>
+        <translation>正在进行序列分解（STL）…</translation>
+    </message>
+    <message>
+        <source>STL Decompose</source>
+        <translation>STL 分解</translation>
+    </message>
+    <message>
+        <source>Time series values (&gt;= 24 and at least two full seasons)</source>
+        <translation>时间序列值（至少 24 个，且覆盖至少两个完整季节周期）</translation>
+    </message>
+    <message>
+        <source>Robust STL down-weights outliers so a few spikes do not bend the trend.</source>
+        <translation>稳健 STL 会降低离群值的权重，避免个别尖峰扭曲趋势。</translation>
+    </message>
+    <message>
+        <source>DECOMPOSE (STL)</source>
+        <translation>分解（STL）</translation>
+    </message>
+    <message>
+        <source>STL needs at least 24 observations; you provided %1.</source>
+        <translation>STL 至少需要 24 个观测值，当前有 %1 个。</translation>
+    </message>
+    <message>
+        <source>A period of %1 needs at least %2 observations (two full seasons); you provided %3.</source>
+        <translation>周期为 %1 时至少需要 %2 个观测值（两个完整季节周期），当前有 %3 个。</translation>
+    </message>
+    <message>
+        <source>ARIMA FORECAST  ·  95% INTERVAL  ·  FROM THE LAST ACTUAL</source>
+        <translation>ARIMA 预测  ·  95% 预测区间  ·  从最后实际值开始</translation>
+    </message>
+    <message>
+        <source>ACF BY LAG  ·  SIGNIFICANT IF |ACF| &gt; %1</source>
+        <translation>各滞后阶的 ACF  ·  |ACF| &gt; %1 时显著</translation>
+    </message>
+    <message>
+        <source>PACF BY LAG  ·  SIGNIFICANT IF |PACF| &gt; %1</source>
+        <translation>各滞后阶的 PACF  ·  |PACF| &gt; %1 时显著</translation>
+    </message>
+    <message>
+        <source>COINTEGRATED</source>
+        <translation>存在协整</translation>
+    </message>
+    <message>
+        <source>NOT COINTEGRATED</source>
+        <translation>未发现协整</translation>
+    </message>
+    <message>
+        <source>%1 AT 5%  |  EG t = %2  vs 5% CRITICAL %3  |  TREND TERMS '%4'</source>
+        <translation>5% 显著性水平下%1  |  EG t = %2，5% 临界值为 %3  |  趋势项“%4”</translation>
+    </message>
+    <message>
+        <source>EG p-VALUE</source>
+        <translation>EG p 值</translation>
+    </message>
+    <message>
+        <source>HEDGE RATIO β</source>
+        <translation>对冲比率 β</translation>
+    </message>
+    <message>
+        <source>SPREAD Z (LAST)</source>
+        <translation>最新价差 Z 分数</translation>
+    </message>
+    <message>
+        <source>%1 periods</source>
+        <translation>%1 期</translation>
+    </message>
+    <message>
+        <source>EG t-STATISTIC</source>
+        <translation>EG t 统计量</translation>
+    </message>
+    <message>
+        <source>CRITICAL 1%</source>
+        <translation>1% 临界值</translation>
+    </message>
+    <message>
+        <source>CRITICAL 5%</source>
+        <translation>5% 临界值</translation>
+    </message>
+    <message>
+        <source>CRITICAL 10%</source>
+        <translation>10% 临界值</translation>
+    </message>
+    <message>
+        <source>SPREAD ADF p (REF.)</source>
+        <translation>价差 ADF p 值（参考）</translation>
+    </message>
+    <message>
+        <source>Plain ADF p-value of the fitted spread, for reference only: it ignores that β was estimated and is too optimistic. The verdict uses the Engle-Granger p-value.</source>
+        <translation>拟合价差的普通 ADF p 值仅供参考。该检验忽略了 β 来自估计这一点，结果偏乐观。结论以 Engle-Granger 检验的 p 值为准。</translation>
+    </message>
+    <message>
+        <source>INTERCEPT α</source>
+        <translation>截距 α</translation>
+    </message>
+    <message>
+        <source>REGRESSION R²</source>
+        <translation>回归 R²</translation>
+    </message>
+    <message>
+        <source>SPREAD σ</source>
+        <translation>价差 σ</translation>
+    </message>
+    <message>
+        <source>SPREAD  ·  y − α − β·x  ·  MEAN AND ±2σ</source>
+        <translation>价差  ·  y − α − β·x  ·  均值和 ±2σ</translation>
+    </message>
+    <message>
+        <source>Spread</source>
+        <translation>价差</translation>
+    </message>
+    <message>
+        <source>SPREAD = %1  ·  LAST %2  ·  Z = (LAST − MEAN) / σ</source>
+        <translation>价差 = %1  ·  最新值 %2  ·  Z =（最新值 − 均值）/ σ</translation>
+    </message>
+    <message>
+        <source>%1 (p=%2)  ·  β=%3  ·  z=%4  ·  half-life %5</source>
+        <translation>%1（p=%2）  ·  β=%3  ·  z=%4  ·  半衰期 %5</translation>
+    </message>
+    <message>
+        <source>LAST β</source>
+        <translation>最新 β</translation>
+    </message>
+    <message>
+        <source>LAST α (PER PERIOD)</source>
+        <translation>最新 α（每期）</translation>
+    </message>
+    <message>
+        <source>LAST R²</source>
+        <translation>最新 R²</translation>
+    </message>
+    <message>
+        <source>WINDOWS FITTED</source>
+        <translation>已拟合窗口数</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>β MIN</source>
+        <translation>最小 β</translation>
+    </message>
+    <message>
+        <source>β MAX</source>
+        <translation>最大 β</translation>
+    </message>
+    <message>
+        <source>β MEAN</source>
+        <translation>平均 β</translation>
+    </message>
+    <message>
+        <source>ROLLING β  ·  %1-OBSERVATION WINDOW</source>
+        <translation>滚动 β  ·  窗口长度 %1 个观测值</translation>
+    </message>
+    <message>
+        <source>Mean β</source>
+        <translation>平均 β</translation>
+    </message>
+    <message>
+        <source>R² OF EACH WINDOW</source>
+        <translation>各窗口的 R²</translation>
+    </message>
+    <message>
+        <source>Obs / Date</source>
+        <translation>观测序号 / 日期</translation>
+    </message>
+    <message>
+        <source>Rolling β (window %1): last %2  ·  range %3 – %4</source>
+        <translation>滚动 β（窗口 %1）：最新值 %2  ·  范围 %3 – %4</translation>
+    </message>
+    <message>
+        <source>Regime 0 (calmest)</source>
+        <translation>状态 0（波动率最低）</translation>
+    </message>
+    <message>
+        <source>Regime 0 (lowest mean)</source>
+        <translation>状态 0（均值最低）</translation>
+    </message>
+    <message>
+        <source>Regime %1</source>
+        <translation>状态 %1</translation>
+    </message>
+    <message>
+        <source>CURRENT REGIME %1 OF %2  ·  P = %3  ·  REGIMES NUMBERED BY %4</source>
+        <translation>当前状态 %1，共 %2 个状态  ·  P = %3  ·  按%4编号</translation>
+    </message>
+    <message>
+        <source>CURRENT REGIME</source>
+        <translation>当前状态</translation>
+    </message>
+    <message>
+        <source>P(CURRENT)</source>
+        <translation>当前状态概率</translation>
+    </message>
+    <message>
+        <source>CONVERGED</source>
+        <translation>已收敛</translation>
+    </message>
+    <message>
+        <source>SWITCHING VARIANCE</source>
+        <translation>方差随状态变化</translation>
+    </message>
+    <message>
+        <source>REGIMES  ·  MEAN AND σ PER PERIOD  ·  DURATION IN PERIODS</source>
+        <translation>各状态  ·  每期均值和 σ  ·  持续时间以期为单位</translation>
+    </message>
+    <message>
+        <source>Exp. Duration</source>
+        <translation>预期持续期</translation>
+    </message>
+    <message>
+        <source>Regime</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Share of Time</source>
+        <translation>时间占比</translation>
+    </message>
+    <message>
+        <source>%1  ◀ current</source>
+        <translation>%1  ◀ 当前</translation>
+    </message>
+    <message>
+        <source>TRANSITION MATRIX  ·  P(TOMORROW = COLUMN | TODAY = ROW)</source>
+        <translation>转移矩阵  ·  P（明日状态为列 | 今日状态为行）</translation>
+    </message>
+    <message>
+        <source>From \ To</source>
+        <translation>起始状态 \ 目标状态</translation>
+    </message>
+    <message>
+        <source>SMOOTHED REGIME PROBABILITIES  ·  P(REGIME AT t | ALL DATA)</source>
+        <translation>平滑状态概率  ·  P（t 时刻的状态 | 全部数据）</translation>
+    </message>
+    <message>
+        <source>P(REGIME %1)</source>
+        <translation>P（状态 %1）</translation>
+    </message>
+    <message>
+        <source>P(REGIME 0)</source>
+        <translation>P（状态 0）</translation>
+    </message>
+    <message>
+        <source>Current regime %1 (p=%2)  ·  %3 regimes  ·  AIC %4</source>
+        <translation>当前状态 %1（p=%2）  ·  共 %3 个状态  ·  AIC %4</translation>
+    </message>
+    <message>
+        <source>%1 MATRIX  ·  %2 SERIES × %3 OBS  ·  INPUT %4  ·  %5 COMPONENTS</source>
+        <translation>%1矩阵  ·  %2 个序列 × %3 个观测值  ·  输入 %4  ·  %5 个主成分</translation>
+    </message>
+    <message>
+        <source>PC1 EXPLAINS</source>
+        <translation>第一主成分解释率</translation>
+    </message>
+    <message>
+        <source>FIRST %1 EXPLAIN</source>
+        <translation>前 %1 个主成分累计解释率</translation>
+    </message>
+    <message>
+        <source>PC1 EIGENVALUE</source>
+        <translation>第一主成分特征值</translation>
+    </message>
+    <message>
+        <source>MATRIX</source>
+        <translation>矩阵</translation>
+    </message>
+    <message>
+        <source>EXPLAINED VARIANCE BY COMPONENT  ·  %</source>
+        <translation>各主成分的方差解释率  ·  %</translation>
+    </message>
+    <message>
+        <source>Explained</source>
+        <translation>解释率</translation>
+    </message>
+    <message>
+        <source>LOADINGS  ·  SIGN-FIXED SO EACH COMPONENT SUMS ≥ 0</source>
+        <translation>载荷  ·  已调整符号，使每个主成分的载荷之和 ≥ 0</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>SCORES OF THE LAST OBSERVATION  ·  %1</source>
+        <translation>最后一个观测值的主成分得分  ·  %1</translation>
+    </message>
+    <message>
+        <source>PC1 explains %1  ·  first %2 explain %3</source>
+        <translation>第一主成分解释率 %1  ·  前 %2 个主成分累计解释率 %3</translation>
+    </message>
+    <message>
+        <source>Only %1 observations: rolling-IC statistics (std, ICIR, positive rate) need at least %2. IC shown is the full-sample correlation.</source>
+        <translation>只有 %1 个观测值。计算滚动 IC 统计量（标准差、ICIR 和正值占比）至少需要 %2 个观测值。此处的 IC 为全样本相关系数。</translation>
+    </message>
+    <message>
+        <source>Weights were estimated on these returns and the composite IC is measured on the same sample (in-sample); expect a lower IC out of sample.</source>
+        <translation>估计因子权重和计算复合因子 IC 使用了同一组收益率样本，样本外 IC 可能更低。</translation>
+    </message>
+    <message>
+        <source>obs %1</source>
+        <translation>观测 %1</translation>
+    </message>
+    <message>
+        <source>pure naive (repeat last)</source>
+        <translation>朴素法（沿用最后一个值）</translation>
+    </message>
+    <message>
+        <source>seasonal naive (s=%1)</source>
+        <translation>季节性朴素法（s=%1）</translation>
+    </message>
+    <message>
+        <source>x Granger-causes y at lag(s) [%1]</source>
+        <translation>在滞后阶数 [%1] 下，x 是 y 的格兰杰原因</translation>
+    </message>
+    <message>
+        <source>no Granger-causality from x to y at any tested lag</source>
+        <translation>在检验的所有滞后阶数下，均未发现 x 是 y 的格兰杰原因</translation>
+    </message>
+    <message>
+        <source>% of Portfolio</source>
+        <translation>投资组合占比 %</translation>
     </message>
 </context>
 <context>
@@ -124124,6 +125180,469 @@ This is paper trading — no real money.</source>
     <message>
         <source>Could not read the stored credentials: %1.</source>
         <translation>无法读取已保存的凭据：%1。</translation>
+    </message>
+</context>
+<context>
+    <name>QuantSeriesLabels</name>
+    <message>
+        <source>CALCULATE IC</source>
+        <translation>信息系数（IC）</translation>
+    </message>
+    <message>
+        <source>CALCULATE RISK METRICS</source>
+        <translation>风险指标</translation>
+    </message>
+    <message>
+        <source>GENERATE EVALUATION REPORT</source>
+        <translation>因子评价报告</translation>
+    </message>
+    <message>
+        <source>COMBINE FACTORS</source>
+        <translation>因子合成</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO METRICS</source>
+        <translation>投资组合指标</translation>
+    </message>
+    <message>
+        <source>COVARIANCE MATRIX</source>
+        <translation>协方差矩阵</translation>
+    </message>
+    <message>
+        <source>MEAN VARIANCE OPTIMIZE</source>
+        <translation>均值–方差优化</translation>
+    </message>
+    <message>
+        <source>MEAN CVAR OPTIMIZE</source>
+        <translation>均值–CVaR 优化</translation>
+    </message>
+    <message>
+        <source>EFFICIENT FRONTIER</source>
+        <translation>有效前沿</translation>
+    </message>
+    <message>
+        <source>EXP DECAY PROBABILITIES</source>
+        <translation>指数衰减概率</translation>
+    </message>
+    <message>
+        <source>FORECAST</source>
+        <translation>预测</translation>
+    </message>
+    <message>
+        <source>ANOMALY DETECTION</source>
+        <translation>异常值检测</translation>
+    </message>
+    <message>
+        <source>SEASONALITY</source>
+        <translation>季节性</translation>
+    </message>
+    <message>
+        <source>DECOMPOSE</source>
+        <translation>STL 分解</translation>
+    </message>
+    <message>
+        <source>METRICS</source>
+        <translation>预测指标</translation>
+    </message>
+    <message>
+        <source>CONFIDENCE INTERVALS</source>
+        <translation>预测区间</translation>
+    </message>
+    <message>
+        <source>STATIONARITY</source>
+        <translation>平稳性</translation>
+    </message>
+    <message>
+        <source>PROBABILISTIC FORECAST</source>
+        <translation>概率预测</translation>
+    </message>
+    <message>
+        <source>QUANTILE FORECAST</source>
+        <translation>分位数预测</translation>
+    </message>
+    <message>
+        <source>DISTRIBUTION FIT</source>
+        <translation>分布拟合</translation>
+    </message>
+    <message>
+        <source>EVALUATE FORECAST</source>
+        <translation>预测评估</translation>
+    </message>
+    <message>
+        <source>SEASONAL NAIVE</source>
+        <translation>季节性朴素预测</translation>
+    </message>
+    <message>
+        <source>STATIONARITY TESTS</source>
+        <translation>平稳性检验</translation>
+    </message>
+    <message>
+        <source>ACF PACF</source>
+        <translation>ACF 与 PACF</translation>
+    </message>
+    <message>
+        <source>GRANGER CAUSALITY</source>
+        <translation>格兰杰因果检验</translation>
+    </message>
+    <message>
+        <source>DESCRIPTIVE</source>
+        <translation>描述性统计</translation>
+    </message>
+    <message>
+        <source>COINTEGRATION</source>
+        <translation>协整检验</translation>
+    </message>
+    <message>
+        <source>ROLLING OLS</source>
+        <translation>滚动 OLS 回归</translation>
+    </message>
+    <message>
+        <source>REGIME SWITCHING</source>
+        <translation>状态转换</translation>
+    </message>
+    <message>
+        <source>true</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>false</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>prices</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>returns</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>6mo</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>1y</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>2y</source>
+        <translation>2 年</translation>
+    </message>
+    <message>
+        <source>3y</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5y</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>10y</source>
+        <translation>10 年</translation>
+    </message>
+    <message>
+        <source>max</source>
+        <translation>最长可用区间</translation>
+    </message>
+    <message>
+        <source>min_variance</source>
+        <translation>最小方差</translation>
+    </message>
+    <message>
+        <source>max_sharpe</source>
+        <translation>最大夏普比率</translation>
+    </message>
+    <message>
+        <source>target_return</source>
+        <translation>目标收益率</translation>
+    </message>
+    <message>
+        <source>min_cvar</source>
+        <translation>最小 CVaR</translation>
+    </message>
+    <message>
+        <source>linear</source>
+        <translation>线性回归（linear）</translation>
+    </message>
+    <message>
+        <source>ridge</source>
+        <translation>岭回归（ridge）</translation>
+    </message>
+    <message>
+        <source>lasso</source>
+        <translation>套索回归（lasso）</translation>
+    </message>
+    <message>
+        <source>elasticnet</source>
+        <translation>弹性网（elasticnet）</translation>
+    </message>
+    <message>
+        <source>knn</source>
+        <translation>K 近邻（knn）</translation>
+    </message>
+    <message>
+        <source>naive</source>
+        <translation>朴素预测（naive）</translation>
+    </message>
+    <message>
+        <source>drift</source>
+        <translation>漂移法（drift）</translation>
+    </message>
+    <message>
+        <source>holt_winters</source>
+        <translation>三次指数平滑（holt_winters）</translation>
+    </message>
+    <message>
+        <source>arima</source>
+        <translation>ARIMA（arima）</translation>
+    </message>
+    <message>
+        <source>zscore</source>
+        <translation>标准分数（zscore）</translation>
+    </message>
+    <message>
+        <source>iqr</source>
+        <translation>四分位距（iqr）</translation>
+    </message>
+    <message>
+        <source>isolation_forest</source>
+        <translation>孤立森林（isolation_forest）</translation>
+    </message>
+    <message>
+        <source>residual</source>
+        <translation>残差法（residual）</translation>
+    </message>
+    <message>
+        <source>bootstrap</source>
+        <translation>自助法（bootstrap）</translation>
+    </message>
+    <message>
+        <source>STATIONARY</source>
+        <translation>平稳</translation>
+    </message>
+    <message>
+        <source>NON-STATIONARY</source>
+        <translation>非平稳</translation>
+    </message>
+    <message>
+        <source>DIFFERENCE-STATIONARY (trend present)</source>
+        <translation>差分平稳（存在趋势）</translation>
+    </message>
+    <message>
+        <source>TREND-STATIONARY (no unit root rejected)</source>
+        <translation>趋势平稳（未拒绝单位根假设）</translation>
+    </message>
+    <message>
+        <source>no autocorrelation</source>
+        <translation>无自相关</translation>
+    </message>
+    <message>
+        <source>positive autocorrelation</source>
+        <translation>正自相关</translation>
+    </message>
+    <message>
+        <source>negative autocorrelation</source>
+        <translation>负自相关</translation>
+    </message>
+    <message>
+        <source>ascending variance</source>
+        <translation>方差升序</translation>
+    </message>
+    <message>
+        <source>ascending mean</source>
+        <translation>均值升序</translation>
+    </message>
+    <message>
+        <source>correlation</source>
+        <translation>相关系数</translation>
+    </message>
+    <message>
+        <source>covariance</source>
+        <translation>协方差</translation>
+    </message>
+    <message>
+        <source>mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>std</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>variance</source>
+        <translation>方差</translation>
+    </message>
+    <message>
+        <source>skewness</source>
+        <translation>偏度</translation>
+    </message>
+    <message>
+        <source>skew</source>
+        <translation>偏度</translation>
+    </message>
+    <message>
+        <source>kurtosis</source>
+        <translation>峰度</translation>
+    </message>
+    <message>
+        <source>excess kurtosis</source>
+        <translation>超额峰度</translation>
+    </message>
+    <message>
+        <source>Excellent</source>
+        <translation>优秀</translation>
+    </message>
+    <message>
+        <source>Good</source>
+        <translation>良好</translation>
+    </message>
+    <message>
+        <source>Fair</source>
+        <translation>一般</translation>
+    </message>
+    <message>
+        <source>Poor</source>
+        <translation>较差</translation>
+    </message>
+    <message>
+        <source>Very Poor</source>
+        <translation>很差</translation>
+    </message>
+    <message>
+        <source>equal_weight</source>
+        <translation>等权</translation>
+    </message>
+    <message>
+        <source>ic_weight</source>
+        <translation>按 IC 加权</translation>
+    </message>
+    <message>
+        <source>max_ic</source>
+        <translation>最大化 IC</translation>
+    </message>
+    <message>
+        <source>custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>TopK Dropout</source>
+        <translation>TopK 末位淘汰</translation>
+    </message>
+    <message>
+        <source>Enhanced Indexing</source>
+        <translation>指数增强</translation>
+    </message>
+    <message>
+        <source>Weight-Based Strategy</source>
+        <translation>权重策略</translation>
+    </message>
+    <message>
+        <source>Risk Parity</source>
+        <translation>风险平价</translation>
+    </message>
+    <message>
+        <source>Mean-Variance Optimization</source>
+        <translation>均值–方差优化</translation>
+    </message>
+    <message>
+        <source>daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>Long-only portfolios</source>
+        <translation>仅做多的投资组合</translation>
+    </message>
+    <message>
+        <source>Stock selection</source>
+        <translation>选股</translation>
+    </message>
+    <message>
+        <source>Momentum strategies</source>
+        <translation>动量策略</translation>
+    </message>
+    <message>
+        <source>Index enhancement</source>
+        <translation>指数增强</translation>
+    </message>
+    <message>
+        <source>Low tracking error</source>
+        <translation>低跟踪误差</translation>
+    </message>
+    <message>
+        <source>Institutional mandates</source>
+        <translation>机构委托</translation>
+    </message>
+    <message>
+        <source>Custom weighting</source>
+        <translation>自定义权重</translation>
+    </message>
+    <message>
+        <source>Risk parity</source>
+        <translation>风险平价</translation>
+    </message>
+    <message>
+        <source>Flexible allocation</source>
+        <translation>灵活配置</translation>
+    </message>
+    <message>
+        <source>Diversified portfolios</source>
+        <translation>分散化投资组合</translation>
+    </message>
+    <message>
+        <source>Risk-balanced allocation</source>
+        <translation>风险均衡配置</translation>
+    </message>
+    <message>
+        <source>Multi-asset</source>
+        <translation>多资产</translation>
+    </message>
+    <message>
+        <source>Classical portfolio theory</source>
+        <translation>经典投资组合理论</translation>
+    </message>
+    <message>
+        <source>Risk-return optimization</source>
+        <translation>风险收益优化</translation>
+    </message>
+    <message>
+        <source>Academic research</source>
+        <translation>学术研究</translation>
+    </message>
+    <message>
+        <source>Equal risk contribution from each asset</source>
+        <translation>各项资产的风险贡献相同</translation>
+    </message>
+    <message>
+        <source>Markowitz mean-variance optimal portfolio</source>
+        <translation>马科维茨均值–方差最优投资组合</translation>
+    </message>
+    <message>
+        <source>c</source>
+        <translation>c（常数）</translation>
+    </message>
+    <message>
+        <source>ct</source>
+        <translation>ct（常数和趋势）</translation>
+    </message>
+    <message>
+        <source>ctt</source>
+        <translation>ctt（常数、趋势和二次趋势）</translation>
+    </message>
+    <message>
+        <source>n</source>
+        <translation>n（无确定性项）</translation>
     </message>
 </context>
 <context>

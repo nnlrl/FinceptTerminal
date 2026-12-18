@@ -83,6 +83,22 @@ namespace fincept::ui {
 // ── Pure rules (QtCore only; unit-tested in tests/tst_input_memory.cpp) ──────
 namespace input_memory_detail {
 
+/// A non-editable combo can opt into "inputMemoryLegacyTextIsData" when its former
+/// literal labels have become stable string IDs. Never reinterpret a stored ID.
+inline int legacy_combo_index(const QVariant& stored, const QString& text, const QVariantList& ids) {
+    if (!stored.isNull() || text.isEmpty())
+        return -1;
+    int match = -1;
+    for (int i = 0; i < ids.size(); ++i) {
+        if (ids.at(i).typeId() != QMetaType::QString || ids.at(i).toString() != text)
+            continue;
+        if (match >= 0)
+            return -1;
+        match = i;
+    }
+    return match;
+}
+
 /// Version of the stored document.
 constexpr int kFormatVersion = 1;
 /// Settings category of every stored input set.

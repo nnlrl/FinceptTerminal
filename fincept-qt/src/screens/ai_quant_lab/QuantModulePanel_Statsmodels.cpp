@@ -9,6 +9,7 @@
 // series, a half-life of a spread that does not mean-revert); every figure here
 // goes through the *_safe formatters so null reads "—", never 0.
 #include "screens/ai_quant_lab/QuantModulePanel.h"
+#include "screens/ai_quant_lab/QuantModulePanel_SeriesLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -262,7 +263,7 @@ QLabel* sm_hint(const QString& text, QWidget* parent) {
 
 // Crosshair / tooltip title on an observation-number axis.
 std::function<QString(double)> sm_obs_label() {
-    return [](double v) { return QStringLiteral("obs %1").arg(static_cast<qlonglong>(std::llround(v))); };
+    return [](double v) { return QuantModulePanel::tr("obs %1").arg(static_cast<qlonglong>(std::llround(v))); };
 }
 
 } // namespace
@@ -315,7 +316,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
         oll->addWidget(add_sample_btn(ols_x, ols, 72, tr("100-pt synthetic regressor")));
 
         auto* ols_const = new QComboBox(ols);
-        ols_const->addItems({"true", "false"});
+        quant_series::add_options(ols_const, {"true", "false"});
         ols_const->setStyleSheet(combo_ss());
         combo_inputs_["sm_ols_const"] = ols_const;
         oll->addWidget(build_input_row(tr("Add Constant"), ols_const, ols));
@@ -344,7 +345,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
             QJsonObject params;
             params["y"] = y;
             params["x"] = x;
-            params["add_constant"] = combo_inputs_["sm_ols_const"]->currentText() == "true";
+            params["add_constant"] = combo_inputs_["sm_ols_const"]->currentData().toString() == "true";
             AIQuantLabService::instance().sm_ols(params);
         });
         oll->addWidget(ols_run);
@@ -447,7 +448,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
         stl->addWidget(build_input_row(tr("Differencing Order d"), st_d, st));
 
         auto* st_adf = new QComboBox(st);
-        st_adf->addItems({"c", "ct", "ctt", "n"});
+        quant_series::add_options(st_adf, {"c", "ct", "ctt", "n"});
         st_adf->setToolTip(
             tr("c = constant, ct = constant + trend, ctt = constant + trend + quadratic trend, n = no constant"));
         st_adf->setStyleSheet(combo_ss());
@@ -455,7 +456,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
         stl->addWidget(build_input_row(tr("ADF Regression"), st_adf, st));
 
         auto* st_kpss = new QComboBox(st);
-        st_kpss->addItems({"c", "ct"});
+        quant_series::add_options(st_kpss, {"c", "ct"});
         st_kpss->setToolTip(tr("c = constant only, ct = constant + trend"));
         st_kpss->setStyleSheet(combo_ss());
         combo_inputs_["sm_st_kpss_reg"] = st_kpss;
@@ -477,8 +478,8 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
             QJsonObject params;
             params["values"] = vals;
             params["d"] = int_inputs_["sm_st_d"]->value();
-            params["adf_regression"] = combo_inputs_["sm_st_adf_reg"]->currentText();
-            params["kpss_regression"] = combo_inputs_["sm_st_kpss_reg"]->currentText();
+            params["adf_regression"] = combo_inputs_["sm_st_adf_reg"]->currentData().toString();
+            params["kpss_regression"] = combo_inputs_["sm_st_kpss_reg"]->currentData().toString();
             AIQuantLabService::instance().sm_stationarity_tests(params);
         });
         stl->addWidget(st_run);
@@ -652,7 +653,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
                                           []() { return sm_sample_coint_leg(false); }));
 
         auto* co_trend = new QComboBox(co);
-        co_trend->addItems({"c", "ct", "ctt", "n"});
+        quant_series::add_options(co_trend, {"c", "ct", "ctt", "n"});
         co_trend->setToolTip(tr("Deterministic terms of the cointegrating regression: c = constant, ct = constant + "
                                 "trend, ctt = constant + trend + quadratic trend, n = none"));
         co_trend->setStyleSheet(combo_ss());
@@ -687,7 +688,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
             QJsonObject params;
             params["y"] = y;
             params["x"] = x;
-            params["trend"] = combo_inputs_["sm_co_trend"]->currentText();
+            params["trend"] = combo_inputs_["sm_co_trend"]->currentData().toString();
             AIQuantLabService::instance().sm_cointegration(params);
         });
         col->addWidget(co_run);
@@ -788,7 +789,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
         rsl->addWidget(build_input_row(tr("Regimes (k)"), rs_k, rs));
 
         auto* rs_sv = new QComboBox(rs);
-        rs_sv->addItems({"true", "false"});
+        quant_series::add_options(rs_sv, {"true", "false"});
         rs_sv->setToolTip(tr("true: each regime has its own variance (volatility regimes). false: the regimes differ "
                              "in mean only."));
         rs_sv->setStyleSheet(combo_ss());
@@ -820,7 +821,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
             QJsonObject params;
             params["values"] = vals;
             params["k_regimes"] = k;
-            params["switching_variance"] = combo_inputs_["sm_rs_switch_var"]->currentText() == "true";
+            params["switching_variance"] = combo_inputs_["sm_rs_switch_var"]->currentData().toString() == "true";
             AIQuantLabService::instance().sm_regime_switching(params);
         });
         rsl->addWidget(rs_run);
@@ -844,7 +845,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
                                           []() { return sm_sample_return_panel(); }));
 
         auto* pc_input = new QComboBox(pc);
-        pc_input->addItems({"returns", "prices"});
+        quant_series::add_options(pc_input, {"returns", "prices"});
         pc_input->setToolTip(tr("Of a custom series: prices are converted to simple returns before the "
                                 "decomposition. A ticker source always provides daily returns."));
         pc_input->setStyleSheet(combo_ss());
@@ -860,7 +861,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
         pcl->addWidget(build_input_row(tr("Components"), pc_ncomp, pc));
 
         auto* pc_std = new QComboBox(pc);
-        pc_std->addItems({"true", "false"});
+        quant_series::add_options(pc_std, {"true", "false"});
         pc_std->setToolTip(tr("true: correlation-matrix PCA (each series scaled to unit variance). false: covariance "
                               "matrix (high-volatility series dominate)."));
         pc_std->setStyleSheet(combo_ss());
@@ -895,11 +896,11 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
             QJsonObject params;
             params["series"] = series;
             params["n_components"] = ncomp;
-            params["standardize"] = combo_inputs_["sm_pca_standardize"]->currentText() == "true";
+            params["standardize"] = combo_inputs_["sm_pca_standardize"]->currentData().toString() == "true";
             // The ticker source hands over returns whatever the Input Type says.
             params["input_type"] = series_ticker_mode(QStringLiteral("pca"))
                                        ? QStringLiteral("returns")
-                                       : combo_inputs_["sm_pca_input"]->currentText();
+                                       : combo_inputs_["sm_pca_input"]->currentData().toString();
             AIQuantLabService::instance().sm_pca(params);
         });
         pcl->addWidget(pc_run);
@@ -934,7 +935,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
         connect(dc_sample, &QPushButton::clicked, dc_period, [dc_period]() { dc_period->setValue(0); });
 
         auto* dc_robust = new QComboBox(dc);
-        dc_robust->addItems({"true", "false"});
+        quant_series::add_options(dc_robust, {"true", "false"});
         dc_robust->setToolTip(tr("Robust STL down-weights outliers so a few spikes do not bend the trend."));
         dc_robust->setStyleSheet(combo_ss());
         combo_inputs_["sm_dc_robust"] = dc_robust;
@@ -964,7 +965,7 @@ QWidget* QuantModulePanel::build_statsmodels_panel() {
             QJsonObject params;
             params["values"] = vals;
             params["period"] = period;
-            params["robust"] = combo_inputs_["sm_dc_robust"]->currentText() == "true";
+            params["robust"] = combo_inputs_["sm_dc_robust"]->currentData().toString() == "true";
             AIQuantLabService::instance().sm_decompose(params);
         });
         dcl->addWidget(dc_run);
@@ -1004,8 +1005,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
     const QString accent = ui::colors::legible(module_.color);
 
     // Header strip — same shape as gs_quant / functime
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_series::command_title(command);
     if (d.contains("n_observations"))
         header_text += tr("  |  %1 OBS").arg(d.value("n_observations").toInt());
     results_layout_->addWidget(gs_section_header(header_text, accent));
@@ -1054,7 +1054,8 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
                                                                                 : QString(ui::colors::WARNING());
         QList<QWidget*> diag = {
             gs_make_card(tr("DURBIN-WATSON"), fmt_num_safe(dw, 3), this, dw_col),
-            gs_make_card(tr("AUTOCORR."), d.value("dw_interpretation").toString(QStringLiteral("—")).toUpper(), this,
+            gs_make_card(tr("AUTOCORR."),
+                         quant_series::label(d.value("dw_interpretation").toString(QStringLiteral("—"))), this,
                          dw_col),
             gs_make_card(tr("BREUSCH-PAGAN p"), fmt_num_safe(d.value("breusch_pagan_p"), 4), this),
             gs_make_card(tr("HOMOSCEDASTIC"),
@@ -1228,7 +1229,8 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
         const QString verdict = d.value("verdict").toString();
         const int d_ord = d.value("differencing_order").toInt();
 
-        auto* hdr = new QLabel(tr("VERDICT:  %1   |   DIFFERENCING d = %2").arg(verdict).arg(d_ord));
+        auto* hdr = new QLabel(
+            tr("VERDICT:  %1   |   DIFFERENCING d = %2").arg(quant_series::label(verdict)).arg(d_ord));
         const bool stationary = verdict.contains("STATIONARY") && !verdict.contains("NON-");
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
@@ -1285,7 +1287,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
         };
         results_layout_->addWidget(gs_card_row(kp_crit, this));
 
-        status_label_->setText(verdict);
+        status_label_->setText(quant_series::label(verdict));
         return;
     }
 
@@ -1387,19 +1389,25 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
         const bool any_causal = d.value("x_causes_y_at_any_lag").toBool();
         const QJsonArray causal_lags = d.value("causal_lags").toArray();
 
+        QStringList causal_strs;
+        for (const auto& v : causal_lags)
+            causal_strs << QString::number(v.toInt());
+        QString interpretation = d.value("interpretation").toString();
+        const QString lags = causal_strs.join(", ");
+        if (interpretation == "x Granger-causes y at lag(s) [" + lags + "]")
+            interpretation = tr("x Granger-causes y at lag(s) [%1]").arg(lags);
+        else if (interpretation == "no Granger-causality from x to y at any tested lag")
+            interpretation = tr("no Granger-causality from x to y at any tested lag");
+
         auto* hdr = new QLabel(tr("MAX LAG TESTED: %1   |   %2")
                                    .arg(d.value("max_lag").toInt())
-                                   .arg(d.value("interpretation").toString()));
+                                   .arg(interpretation));
         hdr->setWordWrap(true);
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(),
                                     any_causal ? ui::colors::POSITIVE() : ui::colors::TEXT_TERTIARY()));
         results_layout_->addWidget(hdr);
-
-        QStringList causal_strs;
-        for (const auto& v : causal_lags)
-            causal_strs << QString::number(v.toInt());
 
         QList<QWidget*> sum = {
             gs_make_card(tr("ANY CAUSAL LAG"), any_causal ? tr("YES") : tr("NO"), this,
@@ -1445,7 +1453,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
             results_layout_->addWidget(table);
         }
 
-        status_label_->setText(d.value("interpretation").toString());
+        status_label_->setText(interpretation);
         return;
     }
 
@@ -1731,7 +1739,8 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
         results_layout_->addWidget(sm_strip(tr("CURRENT REGIME %1 OF %2  ·  P = %3  ·  REGIMES NUMBERED BY %4")
                                                 .arg(cur)
                                                 .arg(k)
-                                                .arg(fmt_pct_safe(cur_p, 1), d.value("regime_order").toString().toUpper()),
+                                                .arg(fmt_pct_safe(cur_p, 1),
+                                                     quant_series::label(d.value("regime_order").toString())),
                                             ui::colors::legible(module_.color)));
 
         QList<QWidget*> top = {
@@ -1851,10 +1860,10 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
         const QString matrix = d.value("matrix").toString();
 
         results_layout_->addWidget(sm_strip(tr("%1 MATRIX  ·  %2 SERIES × %3 OBS  ·  INPUT %4  ·  %5 COMPONENTS")
-                                                .arg(matrix.toUpper())
+                                                .arg(quant_series::label(matrix))
                                                 .arg(d.value("n_assets").toInt())
                                                 .arg(d.value("n_observations").toInt())
-                                                .arg(d.value("input_type").toString().toUpper())
+                                                .arg(quant_series::label(d.value("input_type").toString()))
                                                 .arg(nc),
                                             ui::colors::legible(module_.color)));
 
@@ -1863,7 +1872,7 @@ void QuantModulePanel::display_statsmodels_result(const QString& command, const 
             gs_make_card(tr("FIRST %1 EXPLAIN").arg(nc), fmt_pct_safe(cum.isEmpty() ? QJsonValue() : cum.last(), 1),
                          this),
             gs_make_card(tr("PC1 EIGENVALUE"), fmt_num_safe(eig.at(0), 3), this),
-            gs_make_card(tr("MATRIX"), matrix.toUpper(), this),
+            gs_make_card(tr("MATRIX"), quant_series::label(matrix), this),
         };
         results_layout_->addWidget(gs_card_row(top, this));
 
