@@ -250,6 +250,117 @@
     </message>
 </context>
 <context>
+    <name>NewsLabels</name>
+    <message>
+        <source>MARKETS</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>EARNINGS</source>
+        <translation>财报</translation>
+    </message>
+    <message>
+        <source>ECONOMIC</source>
+        <translation>经济</translation>
+    </message>
+    <message>
+        <source>REGULATORY</source>
+        <translation>监管</translation>
+    </message>
+    <message>
+        <source>TECH</source>
+        <translation>科技</translation>
+    </message>
+    <message>
+        <source>ENERGY</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>CRYPTO</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>GEOPOLITICS</source>
+        <translation>地缘政治</translation>
+    </message>
+    <message>
+        <source>DEFENSE</source>
+        <translation>国防</translation>
+    </message>
+    <message>
+        <source>GLOBAL</source>
+        <translation>全球</translation>
+    </message>
+    <message>
+        <source>US</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>UK</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>EU</source>
+        <translation>欧盟</translation>
+    </message>
+    <message>
+        <source>EUROPE</source>
+        <translation>欧洲</translation>
+    </message>
+    <message>
+        <source>ASIA</source>
+        <translation>亚洲</translation>
+    </message>
+    <message>
+        <source>ASIA-PAC</source>
+        <translation>亚太</translation>
+    </message>
+    <message>
+        <source>CHINA</source>
+        <translation>中国</translation>
+    </message>
+    <message>
+        <source>JAPAN</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>KOREA</source>
+        <translation>韩国</translation>
+    </message>
+    <message>
+        <source>INDIA</source>
+        <translation>印度</translation>
+    </message>
+    <message>
+        <source>SEA</source>
+        <translation>东南亚</translation>
+    </message>
+    <message>
+        <source>ANZ</source>
+        <translation>澳新</translation>
+    </message>
+    <message>
+        <source>LATAM</source>
+        <translation>拉美</translation>
+    </message>
+    <message>
+        <source>MENA</source>
+        <translation>中东和北非</translation>
+    </message>
+    <message>
+        <source>AFRICA</source>
+        <translation>非洲</translation>
+    </message>
+    <message>
+        <source>CIS</source>
+        <translation>俄罗斯及独联体</translation>
+    </message>
+    <message>
+        <source>ME</source>
+        <translation>中东</translation>
+    </message>
+</context>
+<context>
     <name>NotesScreen</name>
     <message>
         <source>ALL NOTES</source>
@@ -11777,7 +11888,7 @@ Free key at: www.eia.gov/opendata/register.php</source>
     </message>
     <message>
         <source>LATEST NEWS</source>
-        <translation>最新新闻</translation>
+        <translation>最新资讯</translation>
     </message>
     <message>
         <source>REFRESH</source>
@@ -11785,11 +11896,11 @@ Free key at: www.eia.gov/opendata/register.php</source>
     </message>
     <message>
         <source>Search for a symbol to load news.</source>
-        <translation>搜索代码以加载新闻。</translation>
+        <translation>搜索证券代码以查看相关新闻。</translation>
     </message>
     <message>
         <source>%1 articles</source>
-        <translation>%1 篇文章</translation>
+        <translation>%1 条新闻</translation>
     </message>
     <message>
         <source>No news found for %1</source>
@@ -11802,6 +11913,66 @@ Free key at: www.eia.gov/opendata/register.php</source>
     <message>
         <source>READ FULL ARTICLE →</source>
         <translation>阅读全文 →</translation>
+    </message>
+    <message>
+        <source>Could not load news for %1. Press REFRESH to try again.</source>
+        <translation>无法加载 %1 的新闻。请点击“刷新”重试。</translation>
+    </message>
+    <message>
+        <source>Add a NewsAPI key in the Data Sources tab</source>
+        <translation>请在“数据源”中添加 NewsAPI 密钥</translation>
+    </message>
+    <message>
+        <source>OPEN IN NEWS ↗</source>
+        <translation>在新闻页打开 ↗</translation>
+    </message>
+    <message>
+        <source>Filter the News screen (all feeds) by this symbol</source>
+        <translation>在新闻页按当前证券代码筛选所有来源</translation>
+    </message>
+    <message>
+        <source>Auto (GNews → Yahoo)</source>
+        <translation>自动（GNews → Yahoo）</translation>
+    </message>
+    <message>
+        <source>News source</source>
+        <translation>新闻来源</translation>
+    </message>
+    <message>
+        <source>%1 articles — NewsAPI unavailable, showing GNews / Yahoo</source>
+        <translation>%1 条新闻 · NewsAPI 暂不可用，已显示 GNews / Yahoo 的结果</translation>
+    </message>
+    <message>
+        <source>TONE %1%2   ▲%3  ▼%4  •%5</source>
+        <translation>情绪 %1%2   ▲%3  ▼%4  •%5</translation>
+    </message>
+    <message>
+        <source>Mean finance-tuned VADER score of the headlines below (-1 bearish … +1 bullish). The Sentiment tab blends this with price momentum, weighting recent news more.</source>
+        <translation>以下标题的金融版 VADER 平均情绪得分（−1 为看跌，+1 为看涨）。“情绪”页会结合价格动量进行分析，并赋予近期新闻更高权重。</translation>
+    </message>
+    <message>
+        <source>BULLISH</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>BEARISH</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>NEUTRAL</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>Headline tone (finance-tuned VADER), -1 bearish … +1 bullish</source>
+        <translation>标题情绪（金融版 VADER），−1 为看跌，+1 为看涨</translation>
+    </message>
+    <message>
+        <source>Open in browser: %1</source>
+        <translation>在浏览器中打开：%1</translation>
+    </message>
+    <message>
+        <source>Open the full article in your browser</source>
+        <translation>在浏览器中阅读全文</translation>
     </message>
 </context>
 <context>
@@ -40872,6 +41043,18 @@ to place orders</source>
         <source>Max rows</source>
         <translation>最大行数</translation>
     </message>
+    <message>
+        <source>News feed failed: %1 — click refresh to retry</source>
+        <translation>新闻加载失败（%1），请点击刷新重试</translation>
+    </message>
+    <message>
+        <source>Click a headline to open the article</source>
+        <translation>点击标题打开原文</translation>
+    </message>
+    <message>
+        <source>No articles in this category</source>
+        <translation>该分类暂无新闻</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::NewsWidget</name>
@@ -40882,6 +41065,78 @@ to place orders</source>
     <message>
         <source>No news available.</source>
         <translation>暂无新闻。</translation>
+    </message>
+    <message>
+        <source>News feed failed: %1 — click refresh to retry</source>
+        <translation>新闻加载失败（%1），请点击刷新重试</translation>
+    </message>
+    <message>
+        <source>News region</source>
+        <translation>新闻地区</translation>
+    </message>
+    <message>
+        <source>Region of the publishing feed</source>
+        <translation>新闻源所属地区</translation>
+    </message>
+    <message>
+        <source>Minimum impact</source>
+        <translation>最低影响程度</translation>
+    </message>
+    <message>
+        <source>MY SYMBOLS</source>
+        <translation>我的持仓</translation>
+    </message>
+    <message>
+        <source>Only articles that name a symbol held in one of your portfolios</source>
+        <translation>仅显示提及投资组合中持仓证券的新闻</translation>
+    </message>
+    <message>
+        <source>All regions</source>
+        <translation>全部地区</translation>
+    </message>
+    <message>
+        <source>%1 feeds</source>
+        <translation>%1新闻源</translation>
+    </message>
+    <message>
+        <source>Global feeds</source>
+        <translation>全球新闻源</translation>
+    </message>
+    <message>
+        <source>Any impact</source>
+        <translation>不限影响程度</translation>
+    </message>
+    <message>
+        <source>Medium + high impact</source>
+        <translation>中高影响</translation>
+    </message>
+    <message>
+        <source>High impact only</source>
+        <translation>仅高影响</translation>
+    </message>
+    <message>
+        <source>No headlines match the filters.</source>
+        <translation>没有符合筛选条件的新闻。</translation>
+    </message>
+    <message>
+        <source>Bearish tone</source>
+        <translation>情绪看涨</translation>
+    </message>
+    <message>
+        <source>Bullish tone</source>
+        <translation>情绪看跌</translation>
+    </message>
+    <message>
+        <source>Neutral tone</source>
+        <translation>情绪中性</translation>
+    </message>
+    <message>
+        <source>HIGH IMPACT</source>
+        <translation>高影响</translation>
+    </message>
+    <message>
+        <source>MED</source>
+        <translation>中等影响</translation>
     </message>
 </context>
 <context>

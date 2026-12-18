@@ -291,6 +291,40 @@ fincept_add_test(tst_algo_backtest_reference
 target_link_libraries(tst_algo_backtest_reference PRIVATE Qt6::Gui)
 
 # Offscreen news controls. The test supplies a deterministic translation transport.
+fincept_add_test(tst_news_surfaces
+    tst_news_surfaces.cpp
+    "${PROJECT_SOURCE_DIR}/src/core/events/EventBus.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/market/MarketProfile.cpp"
+    "${PROJECT_SOURCE_DIR}/src/datahub/DataHub.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/dashboard/widgets/BaseWidget.h"
+    "${PROJECT_SOURCE_DIR}/src/screens/dashboard/widgets/NewsCategoryWidget.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/dashboard/widgets/NewsWidget.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityNewsTab.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquitySentimentTab.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/news/NewsCompactHeadline.h"
+    "${PROJECT_SOURCE_DIR}/src/services/equity/EquityResearchService.h"
+    "${PROJECT_SOURCE_DIR}/src/services/equity/EquitySentimentService.h"
+    "${PROJECT_SOURCE_DIR}/src/services/news/NewsHeadlineService.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/news/NewsLanguage.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/cache/CacheManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/CacheDatabase.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/SqliteSupport.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/LoadingOverlay.cpp")
+target_link_libraries(tst_news_surfaces PRIVATE Qt6::Widgets Qt6::Network Qt6::Sql Qt6::Concurrent)
+target_include_directories(tst_news_surfaces BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+add_dependencies(tst_news_surfaces FinceptTerminal_lrelease)
+target_compile_definitions(tst_news_surfaces PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_news_surfaces PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 fincept_add_test(tst_news_compact
     tst_news_compact.cpp
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"

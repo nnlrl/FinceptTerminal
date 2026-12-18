@@ -1,9 +1,12 @@
 #include "screens/equity_research/EquitySentimentTab.h"
 
+#include "screens/equity_research/EquityHeadline.h"
+#include "screens/news/NewsCompactHeadline.h"
 #include "services/equity/EquitySentimentService.h"
 #include "ui/theme/Theme.h"
 
 #include <QCoreApplication>
+#include <QDesktopServices>
 #include <QEvent>
 #include <QFontMetrics>
 #include <QFrame>
@@ -56,8 +59,7 @@ EquitySentimentTab::EquitySentimentTab(QWidget* parent) : QWidget(parent) {
     connect(&services::equity::EquitySentimentService::instance(),
             &services::equity::EquitySentimentService::sentiment_loaded, this,
             &EquitySentimentTab::on_sentiment_loaded);
-    // Headline links are rich text with an inline colour; rebuild them for a new theme once
-    // the change has settled (never inside theme_changed).
+    // Refresh the panel colours once the change has settled.
     connect(&ui::ThemeManager::instance(), &ui::ThemeManager::appearance_settled, this, [this]() {
         if (snapshot_loaded_ && cached_snapshot_.available)
             populate(cached_snapshot_);
@@ -100,7 +102,7 @@ void EquitySentimentTab::build_ui() {
                           // Headline rows sit on the raised background: their meta line and the
                           // neutral chip use the secondary text colour.
                           "QLabel#sentMeta { color:%8; font-size:" + fincept::ui::fonts::px(-5) + "px; background:transparent; border:0; }"
-                          "QLabel#sentHeadline { color:%2; font-size:" + fincept::ui::fonts::px(-3) + "px; background:transparent; border:0; }"
+                          "QPushButton#sentHeadline { text-align:left; padding:0; color:%2; font-size:" + fincept::ui::fonts::px(-3) + "px; background:transparent; border:0; }"
                           "QFrame#sentRow { background:%6; border:1px solid %7; }"
                           "QLabel#sentChip { font-size:" + fincept::ui::fonts::px(-5) + "px; font-weight:700; letter-spacing:1px; border:1px solid %8;"
                           " color:%8; padding:2px 0; background:transparent; }"
@@ -349,22 +351,18 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         text_col->setContentsMargins(0, 0, 0, 0);
         text_col->setSpacing(2);
 
-        auto* headline = new QLabel(article.title);
-        headline->setWordWrap(true);
+        auto* headline = new QPushButton;
         headline->setObjectName(QStringLiteral("sentHeadline"));
-        // Every scored headline carries its article URL, but the rows were dead text. Make the
-        // title open the article in the browser (http/https only — never hand a feed-supplied
-        // file:/custom scheme to the OS).
+        const auto title = equity_headline(article.title, article.publisher, services::equity::NewsProvider::Auto);
+        new NewsCompactHeadline(headline, title, {}, article.publisher + QStringLiteral(" · ") + article.published_date);
         const QUrl article_url(article.url);
         if (article_url.isValid() && (article_url.scheme() == QLatin1String("http") ||
                                       article_url.scheme() == QLatin1String("https"))) {
-            headline->setTextFormat(Qt::RichText);
-            headline->setText(QStringLiteral("<a href=\"%1\" style=\"color:%2; text-decoration:none;\">%3</a>")
-                                  .arg(QString::fromUtf8(article_url.toEncoded()).toHtmlEscaped(),
-                                       QString(ui::colors::TEXT_PRIMARY()), article.title.toHtmlEscaped()));
-            headline->setOpenExternalLinks(true);
             headline->setCursor(Qt::PointingHandCursor);
-            headline->setToolTip(article.url);
+            connect(headline, &QPushButton::clicked, headline, [article_url] { QDesktopServices::openUrl(article_url); });
+        } else {
+            headline->setFlat(true);
+            headline->setFocusPolicy(Qt::NoFocus);
         }
         text_col->addWidget(headline);
 
@@ -374,6 +372,8 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
             meta = meta.isEmpty() ? date : QString("%1 · %2").arg(meta, date);
         if (!meta.isEmpty()) {
             auto* meta_lbl = new QLabel(meta);
+            meta_lbl->setTextFormat(Qt::PlainText);
+            meta_lbl->setWordWrap(true);
             meta_lbl->setObjectName(QStringLiteral("sentMeta"));
             text_col->addWidget(meta_lbl);
         }

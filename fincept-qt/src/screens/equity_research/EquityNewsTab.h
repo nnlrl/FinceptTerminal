@@ -58,6 +58,7 @@ class EquityNewsTab : public QWidget {
 
     QVector<services::equity::NewsArticle> cached_articles_;
     bool news_loaded_ = false;
+    bool load_failed_ = false;
     bool news_fell_back_ = false; ///< NewsAPI was selected but the articles came from the Auto chain
 
     ui::LoadingOverlay* loading_overlay_ = nullptr;
