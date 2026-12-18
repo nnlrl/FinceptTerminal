@@ -167,7 +167,7 @@ void PolymarketAdapter::fetch_market(const pr::MarketKey& key) {
         service_->fetch_market_by_id(id);
     } else {
         emit error_occurred(QStringLiteral("fetch_market"),
-                            QStringLiteral("Polymarket fetch_market requires numeric market id"));
+                            tr("Polymarket fetch_market requires numeric market id"));
     }
 }
 
@@ -178,7 +178,7 @@ void PolymarketAdapter::fetch_event(const pr::MarketKey& key) {
         service_->fetch_event_by_id(id);
     } else {
         emit error_occurred(QStringLiteral("fetch_event"),
-                            QStringLiteral("Polymarket fetch_event requires numeric event id"));
+                            tr("Polymarket fetch_event requires numeric event id"));
     }
 }
 
@@ -193,7 +193,7 @@ void PolymarketAdapter::fetch_price_history(const QString& asset_id, const QStri
 void PolymarketAdapter::fetch_recent_trades(const pr::MarketKey& key, int limit) {
     if (key.market_id.isEmpty()) {
         emit error_occurred(QStringLiteral("fetch_recent_trades"),
-                            QStringLiteral("Polymarket trades require condition id"));
+                            tr("Polymarket trades require condition id"));
         return;
     }
     service_->fetch_trades(key.market_id, limit);
@@ -259,7 +259,7 @@ void PolymarketAdapter::reload_credentials() {
 }
 
 void PolymarketAdapter::stub_unsupported(const QString& ctx) {
-    emit error_occurred(ctx, QStringLiteral("Polymarket adapter: not supported in this call"));
+    emit error_occurred(ctx, tr("Polymarket adapter: not supported in this call"));
 }
 
 // ── Python bridge ───────────────────────────────────────────────────────────
@@ -357,7 +357,7 @@ void PolymarketAdapter::run_py(const QString& command, const QJsonObject& payloa
             if (doc.isNull() || !doc.isObject()) {
                 pm_audit_outcome(audit, false, false, audit.order_id, QString(),
                                  QStringLiteral("non-JSON reply: ") + perr.errorString());
-                emit self->error_occurred(ctx, QStringLiteral("Python response is not JSON: ") + perr.errorString());
+                emit self->error_occurred(ctx, tr("Python response is not JSON: ") + perr.errorString());
                 return;
             }
             const auto obj = doc.object();
@@ -365,7 +365,7 @@ void PolymarketAdapter::run_py(const QString& command, const QJsonObject& payloa
                 const QString msg = polymarket_error_with_detail(QString(), obj);
                 pm_audit_outcome(audit, false, true, audit.order_id, QString(),
                                  msg.isEmpty() ? QStringLiteral("Python command failed") : msg);
-                emit self->error_occurred(ctx, msg.isEmpty() ? QStringLiteral("Python command failed") : msg);
+                emit self->error_occurred(ctx, msg.isEmpty() ? tr("Python command failed") : msg);
                 return;
             }
             pm_audit_outcome(audit, true, true,
@@ -379,7 +379,7 @@ void PolymarketAdapter::run_py(const QString& command, const QJsonObject& payloa
 void PolymarketAdapter::ensure_api_creds(std::function<void(const pr::PolymarketCredentials&)> then,
                                          const QString& ctx) {
     if (!creds_ || !creds_->is_valid()) {
-        emit error_occurred(ctx, QStringLiteral("No Polymarket credentials — connect an account first"));
+        emit error_occurred(ctx, tr("No Polymarket credentials — connect an account first"));
         return;
     }
     if (!creds_->api_key.isEmpty()) {

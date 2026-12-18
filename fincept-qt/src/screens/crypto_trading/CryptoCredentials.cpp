@@ -367,7 +367,7 @@ void CryptoCredentials::on_totp_tick() {
     // regenerate only when it has rolled over.
     if (totp_remaining_ > 1) {
         --totp_remaining_;
-        totp_countdown_label_->setText(QString("(%1s)").arg(totp_remaining_));
+        totp_countdown_label_->setText(tr("(%1s)").arg(totp_remaining_));
         return;
     }
     totp_remaining_ = 0;
@@ -390,7 +390,7 @@ void CryptoCredentials::refresh_totp() {
             return;
         }
         self->totp_code_label_->setText(tr("CODE: %1").arg(r.code));
-        self->totp_countdown_label_->setText(QString("(%1s)").arg(r.valid_for));
+        self->totp_countdown_label_->setText(tr("(%1s)").arg(r.valid_for));
         self->totp_remaining_ = r.valid_for;
     });
 }

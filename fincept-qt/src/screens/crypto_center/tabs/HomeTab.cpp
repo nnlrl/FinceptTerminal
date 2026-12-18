@@ -62,7 +62,7 @@ QString cluster_label() {
                 return QStringLiteral("LOCALNET");
             if (url.contains(QStringLiteral("mainnet")))
                 return QStringLiteral("MAINNET");
-            return QStringLiteral("CUSTOM RPC");
+            return QCoreApplication::translate("HomeTab", "CUSTOM RPC");
         }
     }
     // No override — SolanaRpcClient falls back to Helius mainnet or the public

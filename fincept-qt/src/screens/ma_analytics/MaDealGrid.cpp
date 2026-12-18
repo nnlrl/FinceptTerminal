@@ -24,8 +24,6 @@ namespace {
 
 using fincept::ui::DataGridColumn;
 
-const QString kMaGridSample = QStringLiteral("Sample (illustrative)");
-
 QVector<DataGridColumn> ma_grid_columns(MaDealGrid::Kind kind) {
     auto pct = [](const QString& key, const QString& title) {
         auto c = DataGridColumn::number(key, title, 1, false);
@@ -101,7 +99,7 @@ QJsonArray ma_grid_sample(MaDealGrid::Kind kind) {
         QJsonObject o;
         for (const auto& p : kv)
             o.insert(QString::fromLatin1(p.first), p.second);
-        o.insert(QStringLiteral("source"), kMaGridSample);
+        o.insert(QStringLiteral("source"), QCoreApplication::translate("MaDealGrid", "Sample (illustrative)"));
         return o;
     };
     switch (kind) {

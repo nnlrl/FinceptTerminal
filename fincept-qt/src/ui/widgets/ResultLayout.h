@@ -75,6 +75,8 @@ struct Options {
     bool samples_default = false;
     /// Label of a bare scalar payload.
     QString result_label;
+    /// Optional domain-specific field labels. Return an empty string for the default wording.
+    std::function<QString(const QString&)> label_for;
 };
 
 struct Field {

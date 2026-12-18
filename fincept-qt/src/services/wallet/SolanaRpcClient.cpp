@@ -167,9 +167,9 @@ void SolanaRpcClient::post_rpc(const QString& method, const QJsonObject& params_
         if (reply->error() != QNetworkReply::NoError) {
             const bool timed_out = reply->error() == QNetworkReply::TimeoutError ||
                                    reply->error() == QNetworkReply::OperationCanceledError;
-            const QString err = timed_out ? QStringLiteral("RPC request timed out")
+            const QString err = timed_out ? tr("RPC request timed out")
                                           : rpc_client_redact_secrets(reply->errorString());
-            LOG_WARN("SolanaRpc", method + " failed: " + err);
+            LOG_WARN("SolanaRpc", method + " failed: " + (timed_out ? QStringLiteral("RPC request timed out") : err));
             callback(Result<QJsonObject>::err(err.toStdString()));
             return;
         }
@@ -177,13 +177,13 @@ void SolanaRpcClient::post_rpc(const QString& method, const QJsonObject& params_
         QJsonParseError pe;
         const auto doc = QJsonDocument::fromJson(payload, &pe);
         if (pe.error != QJsonParseError::NoError || !doc.isObject()) {
-            callback(Result<QJsonObject>::err("invalid JSON"));
+            callback(Result<QJsonObject>::err(tr("Invalid JSON").toStdString()));
             return;
         }
         const auto root = doc.object();
         if (root.contains(QStringLiteral("error"))) {
             const auto err_obj = root.value(QStringLiteral("error")).toObject();
-            const auto err_msg = err_obj.value(QStringLiteral("message")).toString(QStringLiteral("rpc error"));
+            const auto err_msg = err_obj.value(QStringLiteral("message")).toString(tr("rpc error"));
             callback(Result<QJsonObject>::err(err_msg.toStdString()));
             return;
         }

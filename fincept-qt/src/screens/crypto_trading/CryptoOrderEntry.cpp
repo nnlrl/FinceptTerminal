@@ -747,7 +747,7 @@ void CryptoOrderEntry::set_account_leverage(int lev, const QString& mode) {
     }
     if (lev_current_label_) {
         const QString lev_txt = lev > 0 ? QStringLiteral("%1x").arg(lev) : tr("unknown");
-        const QString mode_txt = account_margin_mode_.isEmpty() ? tr("unknown") : account_margin_mode_;
+        const QString mode_txt = account_margin_mode_.isEmpty() ? tr("unknown") : order_label(account_margin_mode_);
         lev_current_label_->setText(tr("Account now: leverage %1, margin %2").arg(lev_txt, mode_txt));
     }
     update_cost_preview();
@@ -840,7 +840,7 @@ void CryptoOrderEntry::apply_capabilities() {
             note = market_.sl_tp_reason;
         else if (gate && market_.sl_tp && market_.sl_tp_types.size() == 1)
             note = tr("On this market SL / TP can be attached to %1 orders only.")
-                       .arg(market_.sl_tp_types.first().toUpper());
+                       .arg(order_label(market_.sl_tp_types.first()));
         sltp_note_->setText(note);
         sltp_note_->setVisible(!note.isEmpty());
     }
@@ -884,9 +884,13 @@ QString CryptoOrderEntry::live_refusal(int order_type, bool has_sl_tp) const {
         if (!market_.sl_tp)
             return tr("⚠ %1").arg(market_.sl_tp_reason);
         static const char* kTypes[] = {"market", "limit", "stop", "stop_limit"};
-        if (!market_.sl_tp_types.contains(QString::fromLatin1(kTypes[order_type])))
+        if (!market_.sl_tp_types.contains(QString::fromLatin1(kTypes[order_type]))) {
+            QStringList types;
+            for (const auto& type : market_.sl_tp_types)
+                types << order_label(type);
             return tr("⚠ On %1 stop-loss / take-profit can only be attached to %2 orders")
-                .arg(market_.symbol, market_.sl_tp_types.join(QStringLiteral(" / ")).toUpper());
+                .arg(market_.symbol, types.join(QStringLiteral(" / ")));
+        }
     }
     return {};
 }
@@ -1284,7 +1288,7 @@ void CryptoOrderEntry::update_cost_preview() {
         static const char* kTypes[] = {"MARKET", "LIMIT", "STOP", "STOP-LIMIT"};
         QString desc = tr("%1 %2 %3 %4 %5")
                            .arg(is_paper_ ? tr("PAPER") : tr("LIVE"), is_buy_side_ ? tr("BUY") : tr("SELL"),
-                                QString::fromLatin1(kTypes[std::clamp(active_type_, 0, 3)]),
+                                order_label(QString::fromLatin1(kTypes[std::clamp(active_type_, 0, 3)])),
                                 qty > 0 ? format_size(qty) : tr("(no quantity)"), base);
         desc += tr(" on %1 market %2").arg(venue_.toUpper(), market_.valid() ? market_.symbol : current_symbol_);
         if ((active_type_ == 1 || active_type_ == 3) && price_edit_ && price_edit_->text().toDouble() > 0)

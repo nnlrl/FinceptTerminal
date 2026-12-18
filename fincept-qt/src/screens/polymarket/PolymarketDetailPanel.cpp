@@ -811,7 +811,7 @@ void PolymarketDetailPanel::on_submit_clicked() {
     // later .arg() would happily substitute into it.
     QStringList lines;
     lines << tr("%1  %2  ×  %3 shares  @  %4")
-                 .arg(ticket_side_, outcome.name, QString::number(size, 'f', 2),
+                 .arg(ExchangePresentation::order_label(ticket_side_), outcome.name, QString::number(size, 'f', 2),
                       presentation_.format_price(price));
     // The cents rendering above can round (and Kalshi's dollars view shows 2 dp) — state
     // the exact price that will be sent so the confirmation can't disagree with it.

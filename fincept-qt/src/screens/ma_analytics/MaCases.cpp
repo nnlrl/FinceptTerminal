@@ -157,11 +157,17 @@ void MAModulePanel::load_case(const MaCase& c) {
             } else if (auto* i = int_inputs_.value(key, nullptr)) {
                 i->setValue(it.value().toVariant().toInt());
             } else if (auto* cb = combo_inputs_.value(key, nullptr)) {
-                const QString t = it.value().toVariant().toString();
+                // InputMemory stores item data and display text. Older cases may only have text.
+                const QJsonObject saved = it.value().toObject();
+                const QString text = saved.value("t").toString(it.value().toVariant().toString());
+                const QVariant data = saved.value("d").toVariant();
+                int index = data.isValid() && !data.isNull() ? cb->findData(data) : cb->findData(text);
+                if (index < 0)
+                    index = cb->findText(text);
                 if (cb->isEditable())
-                    cb->setEditText(t);
-                else if (cb->findText(t) >= 0)
-                    cb->setCurrentText(t);
+                    cb->setEditText(text);
+                else if (index >= 0)
+                    cb->setCurrentIndex(index);
             } else if (auto* box = findChild<ui::SymbolSearchBox*>(key)) {
                 box->set_text(it.value().toVariant().toString());
             } else if (auto* mirror = findChild<QPlainTextEdit*>(key)) {
@@ -202,7 +208,8 @@ void MAModulePanel::compare_case(const MaCase& c) {
         const double bv = b.isDouble() ? b.toDouble() : std::nan("");
         const auto unit = fincept::ui::result::unit_for(o, path, key, std::isfinite(av) ? av : bv);
         QList<QStandardItem*> row;
-        row << new QStandardItem(fincept::ui::result::humanize(key));
+        const QString label = ma_fmt::ma_label(key);
+        row << new QStandardItem(label.isEmpty() ? fincept::ui::result::humanize(key) : label);
         row << new QStandardItem(a.isUndefined() ? QStringLiteral("-") : fincept::ui::result::format_value(a, unit, o));
         row << new QStandardItem(b.isUndefined() ? QStringLiteral("-") : fincept::ui::result::format_value(b, unit, o));
         row << new QStandardItem(std::isfinite(av) && std::isfinite(bv)
