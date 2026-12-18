@@ -5,6 +5,7 @@
 
 #include <QComboBox>
 #include <QCoreApplication>
+#include <QEvent>
 #include <QFormLayout>
 #include <QFutureWatcher>
 #include <QGroupBox>
@@ -73,6 +74,14 @@ void DatasetSourcesSection::showEvent(QShowEvent* event) {
     watcher->setFuture(QtConcurrent::run([]() { return sources::read_catalog_state(sources::catalog()); }));
 }
 
+bool DatasetSourcesSection::eventFilter(QObject* watched, QEvent* event) {
+    if (event->type() == QEvent::Resize || event->type() == QEvent::Show || event->type() == QEvent::FontChange) {
+        if (auto* label = qobject_cast<QLabel*>(watched); label && label->width() > 0)
+            label->setMinimumHeight(label->heightForWidth(label->width()));
+    }
+    return QWidget::eventFilter(watched, event);
+}
+
 void DatasetSourcesSection::show_catalog(const sources::CatalogState& state) {
     delete content_;
     content_ = new QWidget(this);
@@ -101,6 +110,7 @@ void DatasetSourcesSection::show_catalog(const sources::CatalogState& state) {
         auto* reason = new QLabel(row);
         reason->setTextFormat(Qt::PlainText);
         reason->setWordWrap(true);
+        reason->installEventFilter(this);
         auto* credentials = new QPushButton(tr("Open Credentials"), row);
         column->addWidget(combo);
         column->addWidget(reason);
@@ -118,6 +128,9 @@ void DatasetSourcesSection::show_catalog(const sources::CatalogState& state) {
             const auto& source = candidates->at(index);
             const auto& status = statuses.at(index);
             reason->setText(status.reason);
+            reason->setToolTip(status.reason.toHtmlEscaped());
+            if (reason->isVisible())
+                reason->setMinimumHeight(reason->heightForWidth(reason->width()));
             reason->setVisible(!status.reason.isEmpty());
             credentials->setProperty("credentialKey", source.credential);
             credentials->setVisible(!source.credential.isEmpty());

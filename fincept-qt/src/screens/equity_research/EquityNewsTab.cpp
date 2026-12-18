@@ -1,4 +1,5 @@
 // src/screens/equity_research/EquityNewsTab.cpp
+#include "ui/theme/Spacing.h"
 #include "screens/equity_research/EquityNewsTab.h"
 
 #include "core/events/EventBus.h"
@@ -149,11 +150,12 @@ void EquityNewsTab::build_ui() {
     hdr->setStyleSheet(
         QString("background:%1; border-bottom:2px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::AMBER()));
     auto* header = new QVBoxLayout(hdr);
-    header->setContentsMargins(12, 6, 12, 6);
-    header->setSpacing(6);
+    const int gap = ui::spacing::SM + ui::spacing::XS;
+    header->setContentsMargins(2 * gap, gap, 2 * gap, gap);
+    header->setSpacing(gap);
     auto* hl = new QHBoxLayout;
     header->addLayout(hl);
-    hl->setSpacing(10);
+    hl->setSpacing(ui::spacing::MD + ui::spacing::XS);
 
     title_lbl_ = new QLabel(tr("LATEST NEWS"));
     title_lbl_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700; letter-spacing:2px; "
@@ -184,7 +186,7 @@ void EquityNewsTab::build_ui() {
     // and tone summary cannot push the actions outside a narrow dock.
     auto* actions = new QHBoxLayout;
     header->addLayout(actions);
-    actions->setSpacing(8);
+    actions->setSpacing(ui::spacing::MD);
 
     // The research tab shows one provider's company-news search; the News screen
     // aggregates every RSS feed — hand the symbol over for the wider view.

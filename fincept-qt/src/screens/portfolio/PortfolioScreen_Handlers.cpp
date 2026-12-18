@@ -195,7 +195,7 @@ void PortfolioScreen::on_market_analytics(bool ok, const QString& error) {
     const auto a = svc.last_market_analytics(selected_id_);
     if (!ok && a.portfolio_id.isEmpty()) {
         if (sector_panel_)
-            sector_panel_->set_correlation_error(error.isEmpty() ? tr("the download failed") : error.left(300));
+            sector_panel_->set_correlation_error(error.isEmpty() ? tr("the download failed") : error);
         status_bar_->set_analytics_note(tr("RISK DATA UNAVAILABLE"),
                                         tr("Price history for the risk figures could not be downloaded:\n%1\n"
                                            "Volatility, beta and VaR fall back to the portfolio's own history. "

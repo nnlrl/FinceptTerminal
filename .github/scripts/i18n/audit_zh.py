@@ -71,7 +71,14 @@ def display_literals(code):
     for match in UI_LITERAL.finditer(code):
         yield match["call"], match["literal"], match.start("literal")
     for group in UI_GROUP.finditer(code):
-        for match in GROUP_LITERAL.finditer(group["body"]):
+        body = group["body"]
+        # Commas inside translate(context, source), tr(...).arg(...) or a
+        # nested constructor are not argument separators of the UI call.
+        masked = TOKEN.sub(lambda token: " " * len(token[0]), body)
+        for match in GROUP_LITERAL.finditer(body):
+            prefix = masked[: match.start()]
+            if prefix.count("(") != prefix.count(")"):
+                continue
             yield (
                 group["call"],
                 match["literal"],
