@@ -31,14 +31,47 @@ PYTHON=/tmp/fincept-nautilus-dev/bin/python3
 uv pip sync --only-binary :all: --python "$PYTHON" fincept-qt/resources/requirements-nautilus.txt
 ```
 
+## Ingest daily Yahoo Finance bars
+
+The default for a new terminal configuration and an unconfigured shell is
+`yfinance`. Change the terminal default under Settings › Credentials › Default
+Nautilus historical data source. Choose **Require a source** to require an
+explicit provider on each managed request. The shell uses the separate
+`FINCEPT_NAUTILUS_DEFAULT_SOURCE` variable. Set it to the empty string to require
+explicit source selection. An explicit request source takes precedence.
+
+```sh
+"$PYTHON" -B "$CLI" ingest_data <<'JSON'
+{"source":"yfinance","symbol":"SPY","granularity":"1d","start_ns":"2024-03-08T05:00:00Z","end_ns":"2024-03-12T04:00:00Z"}
+JSON
+```
+
+Yahoo Finance provides credential-free regular-session daily OHLCV for US
+equities and ETFs. `auto_adjust=False` preserves Yahoo's split-adjusted OHLC
+without applying dividend adjustment from Adjusted Close. The variant is
+`split_adjusted_no_dividends`. Select bars by their New York midnight bucket
+start, with an exclusive end. A daily bar becomes visible to strategies at the
+next New York midnight, and ingestion rejects ranges ending after the current
+New York midnight. [yfinance history](https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html)
+[Yahoo Finance price adjustment](https://help.yahoo.com/kb/SLN28256.html)
+
+`list_datasets` inspects local availability and coverage. Only explicit ingestion
+can contact Yahoo Finance for uncached intervals. An empty or malformed Yahoo
+response is an error and can be retried. Yahoo may revise prices after
+corporate actions. Reuse the stored snapshot for reproducibility and pass
+`{"source":"yfinance","snapshot_id":"…"}` to select it independently of later
+default changes. The catalog keeps each provider's bars in a separate series.
+
 ## Ingest historical Alpaca SIP data
 
-For terminal tools, save **Nautilus Alpaca Paper Data Key** and **Nautilus
-Alpaca Paper Data Secret** under Settings › Credentials. The shell CLI reads
-`FINCEPT_NAUTILUS_ALPACA_KEY` and `FINCEPT_NAUTILUS_ALPACA_SECRET` from its
-environment. `list_datasets` reports the configured source status and local
-intervals. Account access and SIP entitlement are checked when fetching is
-needed.
+The terminal uses the complete **Nautilus Alpaca Paper Data Key** and **Nautilus
+Alpaca Paper Data Secret** pair under Settings › Credentials if configured. When
+both dedicated entries are absent, it uses the existing **Alpaca Market Data Key ID**
+and **Alpaca Market Data Secret** pair. The shell checks the dedicated
+`FINCEPT_NAUTILUS_ALPACA_KEY` and `FINCEPT_NAUTILUS_ALPACA_SECRET` first, then
+`APCA_API_KEY_ID` and `APCA_API_SECRET_KEY` when both dedicated values are empty.
+Set both values in a pair. `list_datasets` reports local configuration and catalog
+coverage. Historical SIP permission is checked when an uncached request is fetched.
 
 ```sh
 printf '{}\n' | "$PYTHON" -B "$CLI" list_datasets
@@ -110,6 +143,8 @@ net PnL, while the opening-price projection produces $47.50. The synthetic
 example supplies no evidence about real SPY execution.
 
 ## Ingest historical Schwab bars
+
+Schwab remains an optional provider while the developer account is under review.
 
 Register a Schwab Trader API application with Market Data access and an HTTPS
 loopback callback such as `https://127.0.0.1`. In **Settings › Credentials**,

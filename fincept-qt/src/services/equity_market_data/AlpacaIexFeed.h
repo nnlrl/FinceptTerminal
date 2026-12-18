@@ -1,5 +1,6 @@
 #pragma once
 
+#include "config/AlpacaMarketDataCredentials.h"
 #include "core/result/Result.h"
 #include "trading/TradingTypes.h"
 
@@ -17,9 +18,6 @@
 #endif
 
 namespace fincept::services::equity {
-
-inline constexpr char kAlpacaDataKey[] = "APCA_API_KEY_ID";
-inline constexpr char kAlpacaDataSecret[] = "APCA_API_SECRET_KEY";
 
 struct IexCredentials {
     QString key;

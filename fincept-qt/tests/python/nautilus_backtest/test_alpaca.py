@@ -202,3 +202,18 @@ def test_configured_default_source_resolves_before_ingest(cli, monkeypatch):
     with pytest.raises(UserError) as failure:
         cli.execute(["--mcp", "ingest_data"], json.dumps(request))
     assert failure.value.code == "unknown_source"
+
+
+@pytest.mark.parametrize(("dedicated", "market", "status"), [
+    (("", ""), ("key", "secret"), "available"),
+    (("override", ""), ("key", "secret"), "missing_key"),
+    (("", "override"), ("key", "secret"), "missing_key"),
+    (("override", "override-secret"), ("", ""), "available"),
+    (("", ""), ("key", ""), "missing_key"),
+])
+def test_alpaca_discovers_complete_cli_market_data_credentials(cli, monkeypatch, dedicated, market, status):
+    for key, value in zip(("FINCEPT_NAUTILUS_ALPACA_KEY", "FINCEPT_NAUTILUS_ALPACA_SECRET",
+                           "APCA_API_KEY_ID", "APCA_API_SECRET_KEY"), (*dedicated, *market), strict=True):
+        monkeypatch.setenv(key, value)
+    sources = {source["source"]: source for source in cli.execute(["list_datasets"], "{}")["sources"]}
+    assert sources["alpaca"]["status"] == status

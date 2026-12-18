@@ -1,6 +1,5 @@
 """Alpaca historical SIP trades and native bars for US equities."""
 
-from datetime import datetime, timedelta
 from decimal import Decimal
 from email.utils import parsedate_to_datetime
 import json
@@ -10,11 +9,10 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
-from zoneinfo import ZoneInfo
 
 from nautilus_trader.model import AggressorSide, Bar, Price, Quantity, TradeId, TradeTick
 
-from ..historical import DAY, EPOCH, SECOND, Event, HistoricalSource, Series, datetime_ns, format_utc, parse_utc
+from ..historical import DAY, SECOND, Event, HistoricalSource, Series, format_utc, ny_midnight, parse_utc
 from ..protocol import UserError
 
 
@@ -64,14 +62,6 @@ def retry_delay(headers: dict, default: float, now_ns: int) -> float:
         except ValueError:
             pass
     return default
-
-
-def ny_midnight(ns: int, *, next_day: bool = False) -> int:
-    ny = ZoneInfo("America/New_York")
-    local_day = (EPOCH + timedelta(seconds=ns // SECOND)).astimezone(ny).date()
-    if next_day:
-        local_day += timedelta(days=1)
-    return datetime_ns(datetime.combine(local_day, datetime.min.time(), tzinfo=ny))
 
 
 def uint(value, bits: int) -> int:
@@ -148,16 +138,22 @@ class Alpaca(HistoricalSource):
 
     @staticmethod
     def credentials() -> tuple[str, str]:
-        return (
+        dedicated = (
             os.environ.get("FINCEPT_NAUTILUS_ALPACA_KEY", "").strip(),
             os.environ.get("FINCEPT_NAUTILUS_ALPACA_SECRET", "").strip(),
+        )
+        if any(dedicated):
+            return dedicated
+        return (
+            os.environ.get("APCA_API_KEY_ID", "").strip(),
+            os.environ.get("APCA_API_SECRET_KEY", "").strip(),
         )
 
     def status(self) -> dict:
         if all(self.credentials()):
             return {"status": "available"}
         return {"status": "missing_key", "reason":
-                "Configure the Alpaca paper-account key and secret in Settings > Credentials."}
+                "Configure a complete Alpaca Market Data or Nautilus Alpaca Paper Data pair in Settings > Credentials."}
 
     def variant(self, granularity: str) -> dict:
         variant = {"feed": "sip", "currency": "USD", "asof": "-", "normalization": 1}

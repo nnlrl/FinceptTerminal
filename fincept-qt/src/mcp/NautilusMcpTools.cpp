@@ -197,17 +197,12 @@ void NautilusMcpTools::call_cli(const QString& command, const QJsonObject& args,
     const bool uses_data = command == QStringLiteral("run_backtest") || command == QStringLiteral("validate_strategy");
     if (default_source_) {
         if (ingest && !resolved.contains("source")) {
-            const QString source = default_source_();
-            if (!source.isEmpty())
-                resolved.insert("source", source);
+            resolved.insert("source", default_source_());
         } else if (uses_data && resolved.value("data").isObject()) {
             auto data = resolved.value("data").toObject();
-            if (!data.contains("source")) {
-                const QString source = default_source_();
-                if (!source.isEmpty()) {
-                    data.insert("source", source);
-                    resolved.insert("data", data);
-                }
+            if (!data.contains("source") && !data.contains("path")) {
+                data.insert("source", default_source_());
+                resolved.insert("data", data);
             }
         }
     }

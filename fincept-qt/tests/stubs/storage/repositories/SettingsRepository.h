@@ -22,8 +22,11 @@ class SettingsRepository {
         values_.insert(key, value);
         return Result<void>::ok();
     }
-    Result<QString> get(const QString& key, const QString& default_val = {}) {
-        return Result<QString>::ok(values_.value(key, default_val));
+    enum class EmptyValue { UseDefault, Preserve };
+    Result<QString> get(const QString& key, const QString& default_val = {},
+                        EmptyValue empty_value = EmptyValue::UseDefault) {
+        const QString value = values_.value(key, default_val);
+        return Result<QString>::ok(value.isEmpty() && empty_value == EmptyValue::UseDefault ? default_val : value);
     }
     Result<void> remove(const QString& key) {
         values_.remove(key);

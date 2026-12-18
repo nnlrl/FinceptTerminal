@@ -33,7 +33,7 @@ def data_sources() -> dict[str, DataSource]:
 
 
 def resolve_source(request: dict, *, fallback: str | None = None) -> str:
-    source = request.get("source", fallback or os.environ.get("FINCEPT_NAUTILUS_DEFAULT_SOURCE"))
+    source = request.get("source", fallback or os.environ.get("FINCEPT_NAUTILUS_DEFAULT_SOURCE", "yfinance"))
     if not isinstance(source, str) or not source:
         raise UserError("invalid_data", "Specify a data source or configure a default historical data source.")
     return source

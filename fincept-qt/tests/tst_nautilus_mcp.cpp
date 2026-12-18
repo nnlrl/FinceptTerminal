@@ -70,6 +70,50 @@ class TestNautilusMcp : public QObject {
         QCOMPARE(future.result().data, QJsonValue(output));
     }
 
+    void alpaca_market_data_credentials_are_reused_as_an_indivisible_pair() {
+        using namespace fincept;
+        using namespace fincept::nautilus_data;
+
+        const QString key = QLatin1String(kAlpacaKey);
+        const QString secret = QLatin1String(kAlpacaSecret);
+        const QString market_key = QLatin1String(services::equity::kAlpacaDataKey);
+        const QString market_secret = QLatin1String(services::equity::kAlpacaDataSecret);
+        QHash<QString, SecretRead> stored{
+            {market_key, SecretRead::found_value(QStringLiteral("market-key"))},
+            {market_secret, SecretRead::found_value(QStringLiteral("market-secret"))},
+        };
+        QStringList reads;
+        const auto read = [&](const QString& name) {
+            reads.append(name);
+            return stored.value(name);
+        };
+        QProcessEnvironment env;
+        add_alpaca_credentials(env, read);
+        QCOMPARE(env.value(key), QStringLiteral("market-key"));
+        QCOMPARE(env.value(secret), QStringLiteral("market-secret"));
+        QVERIFY(!env.contains(market_key));
+        QVERIFY(!env.contains(market_secret));
+        QCOMPARE(reads, (QStringList{key, secret, market_key, market_secret}));
+
+        stored.insert(key, SecretRead::found_value(QStringLiteral("override-key")));
+        env.clear();
+        reads.clear();
+        add_alpaca_credentials(env, read);
+        QVERIFY(env.isEmpty());
+        QCOMPARE(reads, (QStringList{key, secret}));
+
+        stored.insert(secret, SecretRead::found_value(QStringLiteral("override-secret")));
+        add_alpaca_credentials(env, read);
+        QCOMPARE(env.value(key), QStringLiteral("override-key"));
+        QCOMPARE(env.value(secret), QStringLiteral("override-secret"));
+
+        stored.remove(key);
+        stored.insert(secret, SecretRead::failure(SecretRead::Error::Io));
+        env.clear();
+        add_alpaca_credentials(env, read);
+        QVERIFY(env.isEmpty());
+    }
+
     void historical_credentials_are_scoped_and_schwab_refresh_is_lazy() {
         int refreshes = 0;
         bool fail_next_schwab = false;
@@ -136,6 +180,20 @@ class TestNautilusMcp : public QObject {
         QTRY_VERIFY(run.isFinished());
         QVERIFY(run.result().success);
         QCOMPARE(launched.value("data").toObject().value("source").toString(), QStringLiteral("alpaca"));
+        QCOMPARE(refreshes, 1);
+
+        default_source = QStringLiteral("yfinance");
+        const auto daily = provider.call_tool_async(QStringLiteral("ingest_data"), {});
+        QTRY_VERIFY(daily.isFinished());
+        QVERIFY(daily.result().success);
+        QCOMPARE(launched.value("source").toString(), QStringLiteral("yfinance"));
+
+        default_source.clear();
+        const auto required = provider.call_tool_async(QStringLiteral("ingest_data"), {});
+        QTRY_VERIFY(required.isFinished());
+        QVERIFY(required.result().success);
+        QVERIFY(launched.contains("source"));
+        QVERIFY(launched.value("source").toString().isEmpty());
         QCOMPARE(refreshes, 1);
     }
 

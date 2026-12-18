@@ -151,6 +151,7 @@ void CredentialsSection::build_ui() {
     nautilus_source_->addItem(tr("Require a source"), QString{});
     nautilus_source_->addItem(tr("Alpaca"), QStringLiteral("alpaca"));
     nautilus_source_->addItem(tr("Schwab"), QStringLiteral("schwab"));
+    nautilus_source_->addItem(tr("Yahoo Finance (daily)"), QLatin1String(nautilus_data::kDefaultSource));
     vl->addWidget(nautilus_source_label_);
     vl->addWidget(nautilus_source_);
     vl->addSpacing(12);
@@ -402,7 +403,9 @@ void CredentialsSection::load_card_state(const QString& key) {
 }
 
 void CredentialsSection::reload() {
-    const auto source = SettingsRepository::instance().get(QLatin1String(nautilus_data::kDefaultSourceSetting));
+    const auto source = SettingsRepository::instance().get(
+        QLatin1String(nautilus_data::kDefaultSourceSetting), QLatin1String(nautilus_data::kDefaultSource),
+        SettingsRepository::EmptyValue::Preserve);
     const QSignalBlocker block(nautilus_source_);
     nautilus_source_->setEnabled(source.is_ok());
     nautilus_source_->setCurrentIndex(source.is_ok() ? nautilus_source_->findData(source.value()) : -1);
@@ -456,6 +459,7 @@ void CredentialsSection::retranslateUi() {
     nautilus_source_->setItemText(0, tr("Require a source"));
     nautilus_source_->setItemText(1, tr("Alpaca"));
     nautilus_source_->setItemText(2, tr("Schwab"));
+    nautilus_source_->setItemText(3, tr("Yahoo Finance (daily)"));
 
     if (title_)
         title_->setText(tr("API CREDENTIALS"));

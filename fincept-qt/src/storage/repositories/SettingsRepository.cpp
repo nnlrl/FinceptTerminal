@@ -33,7 +33,7 @@ Result<void> SettingsRepository::set(const QString& key, const QString& value, c
     return r;
 }
 
-Result<QString> SettingsRepository::get(const QString& key, const QString& default_val) {
+Result<QString> SettingsRepository::get(const QString& key, const QString& default_val, EmptyValue empty_value) {
     auto r = db().execute("SELECT value FROM settings WHERE key = ?", {key});
     if (r.is_err()) {
         // A failed read is NOT "never set". Reporting it as ok(default_val) made
@@ -50,7 +50,7 @@ Result<QString> SettingsRepository::get(const QString& key, const QString& defau
     if (!q.next())
         return Result<QString>::ok(default_val); // genuinely never set
     QString val = q.value(0).toString();
-    return Result<QString>::ok(val.isEmpty() ? default_val : val);
+    return Result<QString>::ok(val.isEmpty() && empty_value == EmptyValue::UseDefault ? default_val : val);
 }
 
 Result<void> SettingsRepository::remove(const QString& key) {

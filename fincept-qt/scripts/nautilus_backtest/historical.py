@@ -11,6 +11,7 @@ import re
 import shutil
 import tempfile
 import time
+from zoneinfo import ZoneInfo
 
 from fincept_paths import atomic_write_text, data_root
 from nautilus_trader.model import Bar, BarType, Currency, Equity, InstrumentId, Price, Symbol, TradeTick, Venue
@@ -49,6 +50,13 @@ Event = Bar | TradeTick
 def datetime_ns(value: datetime) -> int:
     delta = value - EPOCH
     return (delta.days * 86400 + delta.seconds) * SECOND + delta.microseconds * 1000
+
+
+def ny_midnight(ns: int, *, next_day: bool = False) -> int:
+    ny = ZoneInfo("America/New_York")
+    day = (EPOCH + timedelta(seconds=ns // SECOND)).astimezone(ny).date()
+    day += timedelta(days=next_day)
+    return datetime_ns(datetime.combine(day, datetime.min.time(), tzinfo=ny))
 
 
 def parse_utc(value: str) -> int:

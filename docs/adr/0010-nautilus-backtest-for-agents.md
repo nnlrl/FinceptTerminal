@@ -32,23 +32,28 @@ reach backtests by driving the UI or the `python` tool.
 - **Agent-written Python strategies run in an isolated subprocess**: no
   network, read-only data directory, time and memory limits.
 - **Granularity follows the data source.** Each source is used at the finest
-  level it offers (Schwab and akshare: bars; Alpaca and Binance: trade
+  level it offers (Yahoo Finance, Schwab and akshare: bars; Alpaca and Binance: trade
   ticks). A backtest may ask for coarser data; coarser bars come from the
   source's native bars, not aggregated ticks. The same rule applies to the
   live market-data panels (NNL-169): no target granularity is fixed; each
   panel shows the finest level its selected source provides and labels it.
 - **Each backtest names its data source** and records it; without one it uses
-  the default from settings. This differs from ADR 0009's single selection per
+  the default from settings, initially Yahoo Finance. The operator may require
+  explicit source selection. This differs from ADR 0009's single selection per
   dataset, because comparing the same strategy across sources is a
   first-class use.
 - **All data goes into a Nautilus Parquet catalog**, downloaded per requested
   time range, never full history up front. The old `.npz` price cache is
   untouched.
-- **First-phase markets and sources:** US equities (Schwab bars, plus a daily
-  job that keeps Schwab's ~48-day 1-minute window to build longer history;
-  Alpaca free-tier historical SIP trades), crypto (Binance spot and USDT
-  perpetuals, BTC and ETH, from data.binance.vision), China A-shares (akshare
-  daily bars). US is wired end to end and passes acceptance first.
+- **First-phase markets and sources:** US equities use Yahoo Finance for
+  credential-free native daily bars and Alpaca SIP for historical trades and
+  native minute and daily bars. The existing Alpaca Market Data credential pair
+  is reused if both Nautilus overrides are absent. Schwab remains selectable
+  with its OAuth flow and its developer account is under review. Yahoo prices
+  use the split-adjusted basis without dividend adjustment, with availability
+  recorded at the next New York midnight. Source and variant are frozen in
+  snapshots and backtest records. Future phases cover Binance spot and USDT
+  perpetuals (BTC and ETH) and akshare daily bars for China A-shares.
 - **Overfitting guard:** a backtest may belong to a *research*; reports apply
   a deflated-Sharpe discount by the research's attempt count, and mark
   backtests outside any research as not corrected for multiple testing.
@@ -160,6 +165,13 @@ satisfy the corresponding source requirements under the GPL terms incorporated
 by LGPL-3.0. AGPL §13 applies to remote users of the modified terminal.
 The process boundary is a reliability choice. Verify these obligations
 against the actual release packaging before distribution.
+
+### Public Yahoo Finance check
+
+A credential-free SPY import returned two native daily bars for March 8 and
+11, 2024, in an isolated Python 3.13 environment. This interval spans the
+New York daylight-saving transition. Offline tests cover timestamp conversion,
+local snapshot reuse, rate limiting and malformed provider responses.
 
 ### Account-dependent results
 

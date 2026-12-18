@@ -1,6 +1,5 @@
 """Schwab Market Data API regular-session native bars."""
 
-from datetime import datetime, timedelta
 from decimal import Decimal
 import json
 import os
@@ -8,11 +7,10 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
-from zoneinfo import ZoneInfo
 
 from nautilus_trader.model import Bar, Price, Quantity
 
-from ..historical import DAY, EPOCH, MAX_NS, SECOND, HistoricalSource, datetime_ns
+from ..historical import DAY, MAX_NS, SECOND, HistoricalSource, ny_midnight
 from ..protocol import UserError
 
 
@@ -45,13 +43,6 @@ def http_get(params: dict, access_token: str) -> tuple[int, bytes]:
             return exc.code, b""
     except (URLError, TimeoutError, OSError) as exc:
         raise UserError("provider_transient", "Schwab could not be reached. Retry the request.") from exc
-
-
-def ny_midnight(ns: int, *, next_day: bool = False) -> int:
-    ny = ZoneInfo("America/New_York")
-    day = (EPOCH + timedelta(seconds=ns // SECOND)).astimezone(ny).date()
-    day += timedelta(days=next_day)
-    return datetime_ns(datetime.combine(day, datetime.min.time(), tzinfo=ny))
 
 
 def price(value, precision: int) -> Price:

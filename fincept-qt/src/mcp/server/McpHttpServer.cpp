@@ -481,14 +481,16 @@ void McpHttpServer::discover_nautilus_tools() {
                 launch.prepare_environment = [allowed, ingest, list](QProcessEnvironment& env) {
                     // MCP uses the desktop setting, independent of the shell's local CLI setting.
                     env.remove(QStringLiteral("FINCEPT_NAUTILUS_DEFAULT_SOURCE"));
+                    // Drop inherited pairs. The desktop uses only explicitly scoped secure storage.
+                    env.remove(QLatin1String(services::equity::kAlpacaDataKey));
+                    env.remove(QLatin1String(services::equity::kAlpacaDataSecret));
+                    env.remove(QLatin1String(nautilus_data::kAlpacaKey));
+                    env.remove(QLatin1String(nautilus_data::kAlpacaSecret));
                     if (ingest || list) {
-                        for (const QString& key : nautilus_data::alpaca_credentials()) {
-                            if (!allowed.contains(key))
-                                continue;
-                            const SecretRead secret = SecureStorage::instance().read(key);
-                            if (secret.found() && !secret.value.isEmpty())
-                                env.insert(key, secret.value);
-                        }
+                        if (allowed.contains(QLatin1String(nautilus_data::kAlpacaKey)))
+                            nautilus_data::add_alpaca_credentials(env, [](const QString& key) {
+                                return SecureStorage::instance().read(key);
+                            });
                         if (allowed.contains(QLatin1String(nautilus_data::kSchwabStatus)))
                             schwab::OAuth::add_to_environment(env, ingest &&
                                 allowed.contains(QLatin1String(nautilus_data::kSchwabAccessToken)));
@@ -500,7 +502,9 @@ void McpHttpServer::discover_nautilus_tools() {
             },
             this, [](schwab::OAuth::Callback done) { schwab::OAuth::instance().refresh(std::move(done)); },
             []() {
-                const auto source = SettingsRepository::instance().get(QLatin1String(nautilus_data::kDefaultSourceSetting));
+                const auto source = SettingsRepository::instance().get(
+                    QLatin1String(nautilus_data::kDefaultSourceSetting), QLatin1String(nautilus_data::kDefaultSource),
+                    SettingsRepository::EmptyValue::Preserve);
                 if (source.is_err()) {
                     LOG_WARN("NautilusMcp", "Could not read the default Nautilus data source.");
                     return QString{};
