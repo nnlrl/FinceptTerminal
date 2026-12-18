@@ -4,12 +4,14 @@
 // (tests/data/backtesting/sample_{run_backtest,optimize,walk_forward,monte_carlo}.json, copied from
 // scripts/Analytics/backtesting/tests/data; override the folder with FINCEPT_BT_TEST_DATA), the v1
 // fallbacks on a hand-made v1 payload, and the export text (src/services/backtesting/BacktestExportText).
+#include "screens/backtesting/BtResearchLabels.h"
 #include "services/backtesting/BacktestExportText.h"
 #include "services/backtesting/BacktestResultModel.h"
 
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QTranslator>
 #include <QtTest/QtTest>
 
 #include <cmath>
@@ -39,6 +41,80 @@ class TestBacktestResultModel : public QObject {
     Q_OBJECT
 
   private slots:
+    // Native check in isolated profiles, 1280 and 800 px, 14 and 20 px fonts, both themes:
+    // open RUNS before saving anything, then open the SPY sample, tick a second run with a
+    // different currency and dates. Check the comparison warning, common date range, trades,
+    // fees and equity chart. Switch languages, reopen and compare the raw payload and CSV.
+    void saved_run_language() {
+        QJsonObject data = sample_data("sample_run_backtest.json");
+        QVERIFY(!data.isEmpty());
+        data.insert(QStringLiteral("strategyVersion"), QStringLiteral("sma_crossover-v2.1"));
+        const auto original = parse_backtest(data);
+        auto meta = bt_export_meta(original);
+        meta.generated_at = QStringLiteral("2026-11-17T12:00:00");
+        const QString trades = bt_trades_csv(original, meta);
+        // The CSV's final column is a human-readable explanation for undefined metrics.
+        // Only this column can vary with the language. Compare each machine key and value.
+        const auto metric_values = [&meta](const BtRun& run) {
+            QStringList values;
+            for (const auto& row : bt_metrics_csv(run, meta).split(QLatin1Char('\n'))) {
+                if (!row.isEmpty() && !row.startsWith(QLatin1Char('#')))
+                    values << row.section(QLatin1Char(','), 0, 1);
+            }
+            return values;
+        };
+        const QStringList metrics = metric_values(original);
+        QTranslator zh;
+        QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(QCoreApplication::installTranslator(&zh));
+        QCOMPARE(QCoreApplication::translate("fincept::screens::bt::BtRunsTab", "No saved runs yet"),
+                 QStringLiteral("暂无已保存的回测记录"));
+        QCOMPARE(QCoreApplication::translate("fincept::screens::bt::BtCompareView", "Nothing to compare yet"),
+                 QStringLiteral("暂无可比较的回测记录"));
+        QCOMPARE(QCoreApplication::translate("fincept::screens::bt::BtCompareView",
+                                             "Another currency than the baseline: no delta"),
+                 QStringLiteral("币种与基准不同，无法计算差额"));
+        QCOMPARE(QCoreApplication::translate("fincept::screens::bt::BtCompareView", "Sharpe"), QStringLiteral("夏普比率"));
+        const auto localized = parse_backtest(data);
+        QCOMPARE(localized.payload, data);
+        QCOMPARE(bt_trades_csv(localized, meta), trades);
+        QCOMPARE(metric_values(localized), metrics);
+        QCOMPARE(localized.metrics, original.metrics);
+        QCOMPARE(localized.why_blank(QStringLiteral("tradeStats.profitFactor")),
+                 QStringLiteral("没有亏损交易，盈利因子无上限（∞）"));
+        QCOMPARE(localized.engine_version, original.engine_version);
+        QCOMPARE(localized.provenance.strategy_type, original.provenance.strategy_type);
+        QCOMPARE(localized.provenance.parameters, original.provenance.parameters);
+        QCOMPARE(localized.provenance.first_bar, original.provenance.first_bar);
+        QCOMPARE(localized.provenance.last_bar, original.provenance.last_bar);
+        QCOMPARE(localized.metric(QStringLiteral("performance.sharpeRatio")), 0.9350912898153321);
+        QCOMPARE(localized.costs.total_costs, 1202.90048878005);
+        QVERIFY(QCoreApplication::removeTranslator(&zh));
+    }
+
+    void research_language() {
+        QTranslator zh;
+        QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(QCoreApplication::installTranslator(&zh));
+        QCOMPARE(fincept::screens::btview::research_field(QStringLiteral("trainStart")), QStringLiteral("训练起始日期"));
+        QCOMPARE(QCoreApplication::translate("fincept::screens::bt::BtWalkForwardView", "ANCHORED"),
+                 QStringLiteral("锚定"));
+        QCOMPARE(QCoreApplication::translate("BacktestCharts", "BUY %1").arg(QStringLiteral("SPY")),
+                 QStringLiteral("买入 SPY"));
+        QCOMPARE(QCoreApplication::translate("fincept::screens::bt::BtTabKit", "%n bar(s)", nullptr, 502),
+                 QStringLiteral("502 根 K 线"));
+        QCOMPARE(QCoreApplication::translate("fincept::screens::bt::BtAnalysisTab", "No market data"),
+                 QStringLiteral("缺少行情数据"));
+        const QString option = QStringLiteral("crossover_signals");
+        QCOMPARE(fincept::screens::btview::research_option(option), QStringLiteral("交叉信号"));
+        QCOMPARE(fincept::screens::btview::research_field(QStringLiteral("Custom_v3")), QStringLiteral("Custom_v3"));
+        QCOMPARE(fincept::screens::btview::research_option(QStringLiteral("RSI")), QStringLiteral("RSI"));
+        QCOMPARE(QCoreApplication::translate("fincept::screens::bt::BtWalkForwardView", "Out-of-sample return"),
+                 QStringLiteral("样本外收益率"));
+        QVERIFY(QCoreApplication::removeTranslator(&zh));
+        QCOMPARE(fincept::screens::btview::research_option(option), QStringLiteral("crossover_signals"));
+    }
+
     void time_parsing() {
         QCOMPARE(bt_time_ms(QStringLiteral("1970-01-02")), 86400000.0);
         QCOMPARE(bt_time_ms(QStringLiteral("2023-01-03")), 1672704000000.0);

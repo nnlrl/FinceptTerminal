@@ -1033,6 +1033,8 @@ fincept_add_test(tst_backtest_result_model
     tst_backtest_result_model.cpp
     "${PROJECT_SOURCE_DIR}/src/services/backtesting/BacktestResultModel.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/backtesting/BacktestExportText.cpp")
+add_dependencies(tst_backtest_result_model FinceptTerminal_lrelease)
+target_compile_definitions(tst_backtest_result_model PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 
 # src/ui/widgets/SensitivityGrid.h: the pure rules of the shared sensitivity grid (X2) — colour
 # scale position (diverging around the base cell, sequential, direction), export text, axes.

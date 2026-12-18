@@ -5,6 +5,8 @@
 
 #include "screens/backtesting/BacktestViews.h"
 
+#include "screens/backtesting/BtResearchLabels.h"
+#include "screens/backtesting/BtTabKit.h"
 #include "ui/charts/BarChart.h"
 #include "ui/charts/CandleChart.h"
 #include "ui/charts/DistributionChart.h"
@@ -35,10 +37,9 @@ namespace fmt = fincept::ui::formatting;
 using TS = ui::TimeSeriesChart;
 
 /// Translation context "BacktestCharts".
-class BtChartsText {
+class BacktestCharts {
     Q_DECLARE_TR_FUNCTIONS(BacktestCharts)
 };
-using CText = BtChartsText;
 
 /// Most trades marked on a chart; beyond this the markers hide the curve.
 constexpr int kMaxTradeMarkers = 500;
@@ -94,21 +95,21 @@ QString ch_trade_tooltip(const QJsonObject& t, bool entry, const FmtCtx& ctx) {
     QStringList lines;
     const QString sym = t.value(QStringLiteral("symbol")).toString();
     if (entry) {
-        lines << (is_short ? CText::tr("SHORT %1").arg(sym) : CText::tr("BUY %1").arg(sym));
-        lines << CText::tr("%1 @ %2")
+        lines << (is_short ? BacktestCharts::tr("SHORT %1").arg(sym) : BacktestCharts::tr("BUY %1").arg(sym));
+        lines << BacktestCharts::tr("%1 @ %2")
                      .arg(fmt::quantity(t.value(QStringLiteral("quantity")).toDouble()),
                           fmt::price(t.value(QStringLiteral("entryPrice")).toDouble(kNaN), inst));
     } else {
-        lines << (is_short ? CText::tr("COVER %1").arg(sym) : CText::tr("SELL %1").arg(sym));
-        lines << CText::tr("@ %1").arg(fmt::price(t.value(QStringLiteral("exitPrice")).toDouble(kNaN), inst));
+        lines << (is_short ? BacktestCharts::tr("COVER %1").arg(sym) : BacktestCharts::tr("SELL %1").arg(sym));
+        lines << BacktestCharts::tr("@ %1").arg(fmt::price(t.value(QStringLiteral("exitPrice")).toDouble(kNaN), inst));
         const QJsonValue pnl = t.value(QStringLiteral("pnl"));
         if (pnl.isDouble())
-            lines << CText::tr("P&L %1 (%2)")
+            lines << BacktestCharts::tr("P&L %1 (%2)")
                          .arg(format_value(pnl.toDouble(), Unit::SignedMoney, ctx),
                               format_json(t.value(QStringLiteral("pnlPercent")), Unit::SignedFraction, ctx));
         const QString reason = t.value(QStringLiteral("exitReason")).toString();
         if (!reason.isEmpty())
-            lines << CText::tr("Exit: %1").arg(reason);
+            lines << BacktestCharts::tr("Exit: %1").arg(bt::exit_reason_text(reason));
     }
     return lines.join(QLatin1Char('\n'));
 }
@@ -159,17 +160,17 @@ class OptimizationView : public QWidget {
   private:
     void build() {
         metrics_.append({QStringLiteral("objectiveValue"),
-                         CText::tr("Objective (%1)").arg(objective_name_.isEmpty() ? CText::tr("score") : objective_name_),
+                         BacktestCharts::tr("Objective (%1)").arg(objective_name_.isEmpty() ? BacktestCharts::tr("score") : objective_name_),
                          objective_name_ == QLatin1String("return"), false});
         const QJsonObject p0 = rows_.isEmpty() ? QJsonObject() : rows_.first().perf;
         const QVector<OptMetric> known = {
-            {QStringLiteral("totalReturn"), CText::tr("Total return"), true, false},
-            {QStringLiteral("sharpeRatio"), CText::tr("Sharpe"), false, false},
-            {QStringLiteral("sortinoRatio"), CText::tr("Sortino"), false, false},
-            {QStringLiteral("calmarRatio"), CText::tr("Calmar"), false, false},
-            {QStringLiteral("maxDrawdown"), CText::tr("Max drawdown"), true, true},
-            {QStringLiteral("winRate"), CText::tr("Win rate"), true, false},
-            {QStringLiteral("totalTrades"), CText::tr("Trades"), false, false},
+            {QStringLiteral("totalReturn"), BacktestCharts::tr("Total return"), true, false},
+            {QStringLiteral("sharpeRatio"), BacktestCharts::tr("Sharpe"), false, false},
+            {QStringLiteral("sortinoRatio"), BacktestCharts::tr("Sortino"), false, false},
+            {QStringLiteral("calmarRatio"), BacktestCharts::tr("Calmar"), false, false},
+            {QStringLiteral("maxDrawdown"), BacktestCharts::tr("Max drawdown"), true, true},
+            {QStringLiteral("winRate"), BacktestCharts::tr("Win rate"), true, false},
+            {QStringLiteral("totalTrades"), BacktestCharts::tr("Trades"), false, false},
         };
         for (const OptMetric& m : known)
             if (p0.value(m.key).isDouble())
@@ -189,12 +190,12 @@ class OptimizationView : public QWidget {
             bar->addWidget(l);
             bar->addWidget(combo);
         };
-        add_combo(CText::tr("METRIC"), metric_combo_);
+        add_combo(BacktestCharts::tr("METRIC"), metric_combo_);
         for (const OptMetric& m : metrics_)
             metric_combo_->addItem(m.label, m.key);
         if (names_.size() >= 2) {
-            add_combo(CText::tr("X"), x_combo_);
-            add_combo(CText::tr("Y"), y_combo_);
+            add_combo(BacktestCharts::tr("X"), x_combo_);
+            add_combo(BacktestCharts::tr("Y"), y_combo_);
             x_combo_->addItems(names_);
             y_combo_->addItems(names_);
             x_combo_->setCurrentIndex(0);
@@ -221,18 +222,18 @@ class OptimizationView : public QWidget {
                 cats << it.key();
                 vals << it.value().toDouble();
                 if (spread_.value(it.key()).isDouble())
-                    spread_txt << CText::tr("%1: %2").arg(it.key(), fmt::number(spread_.value(it.key()).toDouble(), 3));
+                    spread_txt << BacktestCharts::tr("%1: %2").arg(it.key(), fmt::number(spread_.value(it.key()).toDouble(), 3));
             }
             auto* sens = new ui::BarChart(this);
-            sens->set_data(cats, vals, CText::tr("Correlation with objective"));
+            sens->set_data(cats, vals, BacktestCharts::tr("Correlation with objective"));
             sens->set_orientation(Qt::Horizontal);
             sens->set_signed_colors(true);
             sens->set_show_values(true);
             sens->set_value_formatter([](double v) { return fmt::number(v, 2); });
             sens->setMinimumHeight(std::max(110, 36 + 26 * static_cast<int>(cats.size())));
-            vl->addWidget(ch_wrap(this, CText::tr("PARAMETER SENSITIVITY (CORRELATION WITH THE OBJECTIVE)"), sens), 1);
+            vl->addWidget(ch_wrap(this, BacktestCharts::tr("PARAMETER SENSITIVITY (CORRELATION WITH THE OBJECTIVE)"), sens), 1);
             if (!spread_txt.isEmpty())
-                vl->addWidget(ch_caption(this, CText::tr("Spread of the average objective across each parameter's "
+                vl->addWidget(ch_caption(this, BacktestCharts::tr("Spread of the average objective across each parameter's "
                                                           "values (captures non-linear effects): %1")
                                                    .arg(spread_txt.join(QStringLiteral(" · ")))));
         }
@@ -310,12 +311,12 @@ class OptimizationView : public QWidget {
             const int filled = static_cast<int>(std::count_if(rows_.cbegin(), rows_.cend(), [&](const OptRow& r) {
                 return r.params.contains(xn) && r.params.contains(yn);
             }));
-            caption_->setText(CText::tr("%1 (columns) × %2 (rows) · %3 combinations · %4")
+            caption_->setText(BacktestCharts::tr("%1 (columns) × %2 (rows) · %3 combinations · %4")
                                   .arg(xn, yn)
                                   .arg(filled)
-                                  .arg(names_.size() > 2 ? CText::tr("each cell shows the best combination of the "
+                                  .arg(names_.size() > 2 ? BacktestCharts::tr("each cell shows the best combination of the "
                                                                      "other parameters")
-                                                         : CText::tr("blank cells were not tested")));
+                                                         : BacktestCharts::tr("blank cells were not tested")));
         } else {
             // One parameter (or X == Y): the metric along it.
             const QString pn = x_combo_ ? x_combo_->currentText() : (names_.isEmpty() ? QString() : names_.first());
@@ -340,7 +341,7 @@ class OptimizationView : public QWidget {
             bars_->set_signed_colors(!m.lower_better && m.key != QLatin1String("totalTrades") &&
                                      m.key != QLatin1String("winRate"));
             bars_->set_value_formatter(f);
-            caption_->setText(CText::tr("%1 by %2 · %3 values").arg(m.label, pn).arg(cats.size()));
+            caption_->setText(BacktestCharts::tr("%1 by %2 · %3 values").arg(m.label, pn).arg(cats.size()));
         }
     }
 
@@ -370,12 +371,12 @@ QWidget* ch_walk_forward(QWidget* parent, const QJsonObject& p, const FmtCtx& ct
     vl->setSpacing(8);
 
     QStringList cats;
-    ui::BarSeries is{CText::tr("In-sample"), {}, {}};
-    ui::BarSeries oos{CText::tr("Out-of-sample"), {}, {}};
+    ui::BarSeries is{BacktestCharts::tr("In-sample"), {}, {}};
+    ui::BarSeries oos{BacktestCharts::tr("Out-of-sample"), {}, {}};
     bool any_is = false;
     for (const QJsonValue& v : windows) {
         const QJsonObject w = v.toObject();
-        cats << CText::tr("W%1").arg(w.value(QStringLiteral("window")).toInt());
+        cats << BacktestCharts::tr("W%1").arg(w.value(QStringLiteral("window")).toInt());
         const QJsonValue a = w.value(QStringLiteral("inSampleReturn"));
         any_is = any_is || a.isDouble();
         is.values << (a.isDouble() ? a.toDouble() * 100.0 : kNaN);
@@ -391,17 +392,17 @@ QWidget* ch_walk_forward(QWidget* parent, const QJsonObject& p, const FmtCtx& ct
     bars->set_show_values(windows.size() <= 12);
     bars->set_value_formatter([](double v) { return fmt::pct(v, 1, true); });
     bars->setMinimumHeight(240);
-    vl->addWidget(ch_wrap(host, CText::tr("RETURN PER WINDOW: IN-SAMPLE (OPTIMISED) VS OUT-OF-SAMPLE"), bars), 1);
+    vl->addWidget(ch_wrap(host, BacktestCharts::tr("RETURN PER WINDOW: IN-SAMPLE (OPTIMISED) VS OUT-OF-SAMPLE"), bars), 1);
 
     const QVector<QPointF> oos_eq = dated_points(p.value(QStringLiteral("oosEquity")).toArray(),
                                                  QStringLiteral("equity"));
     if (oos_eq.size() >= 2) {
         auto* c = new TS(host);
         c->set_utc(true);
-        c->set_title(CText::tr("STITCHED OUT-OF-SAMPLE EQUITY"));
+        c->set_title(BacktestCharts::tr("STITCHED OUT-OF-SAMPLE EQUITY"));
         c->set_export_name(QStringLiteral("walk_forward_oos_equity"));
         TS::SeriesSpec s;
-        s.name = CText::tr("Out-of-sample equity");
+        s.name = BacktestCharts::tr("Out-of-sample equity");
         s.points = oos_eq;
         s.style = TS::Style::Area;
         s.color = ui::ChartColorRole::Accent;
@@ -422,7 +423,7 @@ QWidget* ch_walk_forward(QWidget* parent, const QJsonObject& p, const FmtCtx& ct
         }
         c->setMinimumHeight(240);
         vl->addWidget(c, 1);
-        vl->addWidget(ch_caption(host, CText::tr("Each out-of-sample window traded with the parameters optimised on "
+        vl->addWidget(ch_caption(host, BacktestCharts::tr("Each out-of-sample window traded with the parameters optimised on "
                                                   "the window before it, chained end to end. Shaded: alternate "
                                                   "windows. Best parameters per window are in DETAILS.")));
     }
@@ -456,7 +457,7 @@ QWidget* ch_indicator(QWidget* parent, const QJsonObject& p) {
     const double ref = typical(comps.first().second);
     auto* c = new TS(parent);
     c->set_utc(true);
-    c->set_title(CText::tr("%1 (%2) · %3")
+    c->set_title(BacktestCharts::tr("%1 (%2) · %3")
                      .arg(p.value(QStringLiteral("indicator")).toString().toUpper(),
                           fmt::number(p.value(QStringLiteral("period")).toDouble(), 0),
                           p.value(QStringLiteral("symbol")).toString()));
@@ -510,10 +511,10 @@ QWidget* ch_signals(QWidget* parent, const QJsonObject& p, const QString& title)
                 const QJsonObject o = v.toObject();
                 date = o.value(QStringLiteral("date")).toString();
                 if (o.value(QStringLiteral("price")).isDouble())
-                    tip = CText::tr("Price %1").arg(fmt::price(o.value(QStringLiteral("price")).toDouble()));
+                    tip = BacktestCharts::tr("Price %1").arg(fmt::price(o.value(QStringLiteral("price")).toDouble()));
                 if (o.value(QStringLiteral("indicatorValue")).isDouble())
                     tip += (tip.isEmpty() ? QString() : QStringLiteral("\n")) +
-                           CText::tr("Indicator %1").arg(fmt::number(o.value(QStringLiteral("indicatorValue")).toDouble(), 2));
+                           BacktestCharts::tr("Indicator %1").arg(fmt::number(o.value(QStringLiteral("indicatorValue")).toDouble(), 2));
             }
             const double t = parse_time_ms(date);
             if (std::isfinite(t))
@@ -541,7 +542,7 @@ QWidget* ch_signals(QWidget* parent, const QJsonObject& p, const QString& title)
     c->set_title(title);
     c->set_export_name(QStringLiteral("signals"));
     TS::SeriesSpec s;
-    s.name = CText::tr("In position");
+    s.name = BacktestCharts::tr("In position");
     s.points = pos;
     s.style = TS::Style::Step;
     s.color = ui::ChartColorRole::Accent;
@@ -549,7 +550,7 @@ QWidget* ch_signals(QWidget* parent, const QJsonObject& p, const QString& title)
     const int sid = c->add_series(s);
     c->set_y_range(0, TS::Axis::Left, -0.1, 1.3);
     c->set_value_formatter(TS::Axis::Left, [](double v) {
-        return v >= 0.5 ? CText::tr("IN") : CText::tr("OUT");
+        return v >= 0.5 ? BacktestCharts::tr("IN") : BacktestCharts::tr("OUT");
     }, 0);
     int n = 0;
     for (const Ev& e : ev) {
@@ -559,7 +560,7 @@ QWidget* ch_signals(QWidget* parent, const QJsonObject& p, const QString& title)
         m.x = e.t;
         m.series = sid;
         m.kind = e.entry ? ui::ChartMarkerKind::Buy : ui::ChartMarkerKind::Sell;
-        m.tooltip = (e.entry ? CText::tr("Entry signal") : CText::tr("Exit signal")) +
+        m.tooltip = (e.entry ? BacktestCharts::tr("Entry signal") : BacktestCharts::tr("Exit signal")) +
                     (e.tip.isEmpty() ? QString() : QStringLiteral("\n") + e.tip);
         c->add_marker(m);
     }
@@ -575,14 +576,14 @@ QWidget* ch_labels(QWidget* parent, const QJsonObject& p) {
     QStringList cats;
     QVector<double> vals;
     for (const QString& k : keys) {
-        cats << CText::tr("Class %1").arg(k);
+        cats << BacktestCharts::tr("Class %1").arg(k);
         vals << dist.value(k).toDouble();
     }
     auto* bars = new ui::BarChart(parent);
-    bars->set_data(cats, vals, CText::tr("Bars"));
+    bars->set_data(cats, vals, BacktestCharts::tr("Bars"));
     bars->set_show_values(true);
     bars->set_value_formatter([](double v) { return fmt::number(v, 0); });
-    return ch_wrap(parent, CText::tr("CLASS DISTRIBUTION (%1)").arg(p.value(QStringLiteral("labelType")).toString()),
+    return ch_wrap(parent, BacktestCharts::tr("CLASS DISTRIBUTION (%1)").arg(p.value(QStringLiteral("labelType")).toString()),
                    bars);
 }
 
@@ -594,11 +595,11 @@ QWidget* ch_returns(QWidget* parent, const QJsonObject& p) {
         bool area;
         bool pct;
     };
-    const QString metric = p.value(QStringLiteral("metric")).toString();
+    const QString metric = research_option(p.value(QStringLiteral("metric")).toString());
     const QVector<Src> srcs = {
-        {"cumulativeReturns", CText::tr("Cumulative return"), 100.0, false, true},
-        {"drawdownSeries", CText::tr("Drawdown"), 100.0, true, true},
-        {"series", metric.isEmpty() ? CText::tr("Value") : CText::tr("Rolling %1").arg(metric), 1.0, false, false},
+        {"cumulativeReturns", BacktestCharts::tr("Cumulative return"), 100.0, false, true},
+        {"drawdownSeries", BacktestCharts::tr("Drawdown"), 100.0, true, true},
+        {"series", metric.isEmpty() ? BacktestCharts::tr("Value") : BacktestCharts::tr("Rolling %1").arg(metric), 1.0, false, false},
     };
     auto* c = new TS(parent);
     c->set_utc(true);
@@ -637,7 +638,8 @@ QWidget* ch_returns(QWidget* parent, const QJsonObject& p) {
         delete c;
         return nullptr;
     }
-    c->set_title(CText::tr("RETURNS ANALYSIS · %1").arg(p.value(QStringLiteral("analysisType")).toString()));
+    const QString analysis_type = research_option(p.value(QStringLiteral("analysisType")).toString());
+    c->set_title(BacktestCharts::tr("RETURNS ANALYSIS · %1").arg(analysis_type));
     return c;
 }
 
@@ -646,8 +648,8 @@ QWidget* ch_sweep(QWidget* parent, const QJsonObject& p) {
     if (results.isEmpty())
         return nullptr;
     QStringList cats;
-    ui::BarSeries mean{CText::tr("Mean"), {}, {}};
-    ui::BarSeries last{CText::tr("Last"), {}, {}};
+    ui::BarSeries mean{BacktestCharts::tr("Mean"), {}, {}};
+    ui::BarSeries last{BacktestCharts::tr("Last"), {}, {}};
     for (const QJsonValue& v : results) {
         const QJsonObject o = v.toObject();
         QStringList parts;
@@ -663,7 +665,7 @@ QWidget* ch_sweep(QWidget* parent, const QJsonObject& p) {
     bars->set_series({mean, last});
     bars->set_value_formatter([](double v) { return fmt::number(v, 2); });
     return ch_wrap(parent,
-                   CText::tr("%1 ACROSS PARAMETER VALUES").arg(p.value(QStringLiteral("indicator")).toString().toUpper()),
+                   BacktestCharts::tr("%1 ACROSS PARAMETER VALUES").arg(p.value(QStringLiteral("indicator")).toString().toUpper()),
                    bars);
 }
 
@@ -702,14 +704,14 @@ QWidget* ch_monte_carlo(QWidget* parent, const QJsonObject& p, const FmtCtx& ctx
     fan->set_fan(x, bands, median.size() == x.size() ? median : QVector<double>{});
     const double init = p.value(QStringLiteral("initialCapital")).toDouble(kNaN);
     if (std::isfinite(init))
-        fan->add_reference_line(init, CText::tr("Initial capital"));
+        fan->add_reference_line(init, BacktestCharts::tr("Initial capital"));
     bool fan_compact = ch_compact_axis({&median});
     for (const ui::FanBand& b : bands)
         fan_compact = fan_compact || ch_compact_axis({&b.lower, &b.upper});
     fan->set_value_formatter([ctx, fan_compact](double v) { return ch_money_tick(v, ctx, fan_compact); });
-    fan->set_x_formatter([](double v) { return CText::tr("Trade %1").arg(fmt::number(v, 0)); });
+    fan->set_x_formatter([](double v) { return BacktestCharts::tr("Trade %1").arg(fmt::number(v, 0)); });
     fan->setMinimumHeight(280);
-    vl->addWidget(ch_wrap(host, CText::tr("EQUITY AFTER EACH TRADE · 5–95% AND 25–75% OF PATHS, MEDIAN"), fan), 3);
+    vl->addWidget(ch_wrap(host, BacktestCharts::tr("EQUITY AFTER EACH TRADE · 5–95% AND 25–75% OF PATHS, MEDIAN"), fan), 3);
 
     auto* row = new QWidget(host);
     auto* grid = new QHBoxLayout(row);
@@ -722,23 +724,23 @@ QWidget* ch_monte_carlo(QWidget* parent, const QJsonObject& p, const FmtCtx& ctx
     const bool fin_compact = ch_compact_axis({&finals});
     fin->set_value_formatter([ctx, fin_compact](double v) { return ch_money_tick(v, ctx, fin_compact); });
     if (std::isfinite(init))
-        fin->add_marker(init, CText::tr("Start"), ui::DistributionChart::MarkerRole::Neutral);
-    fin->add_marker(st.value(QStringLiteral("finalP5")).toDouble(), CText::tr("P5"),
+        fin->add_marker(init, BacktestCharts::tr("Start"), ui::DistributionChart::MarkerRole::Neutral);
+    fin->add_marker(st.value(QStringLiteral("finalP5")).toDouble(), BacktestCharts::tr("P5"),
                     ui::DistributionChart::MarkerRole::VaR);
-    fin->add_marker(st.value(QStringLiteral("finalP50")).toDouble(), CText::tr("Median"),
+    fin->add_marker(st.value(QStringLiteral("finalP50")).toDouble(), BacktestCharts::tr("Median"),
                     ui::DistributionChart::MarkerRole::Median);
-    grid->addWidget(ch_wrap(row, CText::tr("FINAL EQUITY"), fin), 1);
+    grid->addWidget(ch_wrap(row, BacktestCharts::tr("FINAL EQUITY"), fin), 1);
     QVector<double> dd = to_vec(p.value(QStringLiteral("maxDrawdown")).toArray());
     for (double& d : dd)
         d *= -100.0;
     auto* ddc = new ui::DistributionChart(row);
     ddc->set_samples(dd);
     ddc->set_value_formatter([](double v) { return fmt::pct(v, 1, false); });
-    ddc->add_marker(-st.value(QStringLiteral("ddP95")).toDouble() * 100.0, CText::tr("P95"),
+    ddc->add_marker(-st.value(QStringLiteral("ddP95")).toDouble() * 100.0, BacktestCharts::tr("P95"),
                     ui::DistributionChart::MarkerRole::CVaR);
-    ddc->add_marker(-st.value(QStringLiteral("originalMaxDrawdown")).toDouble() * 100.0, CText::tr("Actual"),
+    ddc->add_marker(-st.value(QStringLiteral("originalMaxDrawdown")).toDouble() * 100.0, BacktestCharts::tr("Actual"),
                     ui::DistributionChart::MarkerRole::Accent);
-    grid->addWidget(ch_wrap(row, CText::tr("MAXIMUM DRAWDOWN"), ddc), 1);
+    grid->addWidget(ch_wrap(row, BacktestCharts::tr("MAXIMUM DRAWDOWN"), ddc), 1);
     row->setMinimumHeight(240);
     vl->addWidget(row, 2);
     return host;
@@ -760,8 +762,8 @@ ui::TimeSeriesChart* make_equity_chart(QWidget* parent, const QJsonObject& paylo
     c->set_zoom_enabled(interactive);
     c->set_show_mode_buttons(true);
     c->set_export_name(QStringLiteral("equity_curve"));
-    c->set_title(!eq.benchmark.isEmpty() && !bsym.isEmpty() ? CText::tr("EQUITY VS %1").arg(bsym.toUpper())
-                                                            : CText::tr("EQUITY"));
+    c->set_title(!eq.benchmark.isEmpty() && !bsym.isEmpty() ? BacktestCharts::tr("EQUITY VS %1").arg(bsym.toUpper())
+                                                            : BacktestCharts::tr("EQUITY"));
     c->set_range_presets(eq.intraday ? QStringList{QStringLiteral("1D"), QStringLiteral("1W"), QStringLiteral("1M"),
                                                    QStringLiteral("3M"), QStringLiteral("ALL")}
                                      : QStringList{QStringLiteral("3M"), QStringLiteral("6M"), QStringLiteral("YTD"),
@@ -770,7 +772,7 @@ ui::TimeSeriesChart* make_equity_chart(QWidget* parent, const QJsonObject& paylo
     const auto money_full = [ctx](double v) { return format_value(v, Unit::Money, ctx); };
 
     TS::SeriesSpec es;
-    es.name = CText::tr("Strategy");
+    es.name = BacktestCharts::tr("Strategy");
     es.xs = eq.t;
     es.ys = eq.equity;
     es.style = TS::Style::Line;
@@ -782,7 +784,7 @@ ui::TimeSeriesChart* make_equity_chart(QWidget* parent, const QJsonObject& paylo
 
     if (!eq.benchmark.isEmpty()) {
         TS::SeriesSpec bs;
-        bs.name = bsym.isEmpty() ? CText::tr("Benchmark") : bsym.toUpper();
+        bs.name = bsym.isEmpty() ? BacktestCharts::tr("Benchmark") : bsym.toUpper();
         bs.xs = eq.t;
         bs.ys = eq.benchmark;
         bs.style = TS::Style::Line;
@@ -796,12 +798,12 @@ ui::TimeSeriesChart* make_equity_chart(QWidget* parent, const QJsonObject& paylo
     const bool compact = ch_compact_axis({&eq.equity, &eq.benchmark});
     c->set_value_formatter(TS::Axis::Left, [ctx, compact](double v) { return ch_money_tick(v, ctx, compact); }, 0);
     if (std::isfinite(eq.equity.first()))
-        c->add_hline(eq.equity.first(), CText::tr("Start"), ui::ChartColorRole::Muted);
+        c->add_hline(eq.equity.first(), BacktestCharts::tr("Start"), ui::ChartColorRole::Muted);
 
     const int dd_pane = c->add_pane(0.32);
-    c->set_pane_title(dd_pane, CText::tr("Drawdown"));
+    c->set_pane_title(dd_pane, BacktestCharts::tr("Drawdown"));
     TS::SeriesSpec ds;
-    ds.name = CText::tr("Drawdown");
+    ds.name = BacktestCharts::tr("Drawdown");
     ds.xs = eq.t;
     ds.ys.reserve(eq.drawdown.size());
     for (double d : eq.drawdown)
@@ -856,15 +858,15 @@ QWidget* make_command_chart(QWidget* parent, const QString& command, const QJson
         return ch_indicator(parent, payload);
     if (command == QLatin1String("indicator_signals"))
         return ch_signals(parent, payload,
-                          CText::tr("%1 SIGNALS · %2")
+                          BacktestCharts::tr("%1 SIGNALS · %2")
                               .arg(payload.value(QStringLiteral("indicator")).toString().toUpper(),
-                                   payload.value(QStringLiteral("mode")).toString()));
+                                   research_option(payload.value(QStringLiteral("mode")).toString())));
     if (command == QLatin1String("signals"))
         return ch_signals(parent, payload,
-                          CText::tr("RANDOM SIGNALS · %1").arg(payload.value(QStringLiteral("generatorType")).toString()));
+                          BacktestCharts::tr("RANDOM SIGNALS · %1").arg(payload.value(QStringLiteral("generatorType")).toString()));
     if (command == QLatin1String("labels_to_signals"))
         return ch_signals(parent, payload,
-                          CText::tr("SIGNALS FROM %1 LABELS").arg(payload.value(QStringLiteral("labelType")).toString()));
+                          BacktestCharts::tr("SIGNALS FROM %1 LABELS").arg(payload.value(QStringLiteral("labelType")).toString()));
     if (command == QLatin1String("labels"))
         return ch_labels(parent, payload);
     if (command == QLatin1String("returns"))
@@ -911,7 +913,7 @@ bool load_trade_chart(ui::CandleChart* chart, const QJsonObject& payload, const 
     }
     if (bars.size() < 2) {
         chart->clear();
-        chart->set_state(ui::ChartState::Empty, CText::tr("No price data for %1").arg(symbol));
+        chart->set_state(ui::ChartState::Empty, BacktestCharts::tr("No price data for %1").arg(symbol));
         return false;
     }
     chart->set_state(ui::ChartState::Ready);
@@ -934,12 +936,12 @@ bool load_trade_chart(ui::CandleChart* chart, const QJsonObject& payload, const 
         const double pe = tr.value(QStringLiteral("entryPrice")).toDouble(kNaN);
         if (std::isfinite(te) && std::isfinite(pe))
             chart->add_trade_marker(te, pe, is_short ? ui::CandleChart::TradeSide::Sell : ui::CandleChart::TradeSide::Buy,
-                                    is_short ? CText::tr("S") : CText::tr("B"), ch_trade_tooltip(tr, true, ctx));
+                                    is_short ? BacktestCharts::tr("S") : BacktestCharts::tr("B"), ch_trade_tooltip(tr, true, ctx));
         const double tx = parse_time_ms(tr.value(QStringLiteral("exitDate")).toString());
         const double px = tr.value(QStringLiteral("exitPrice")).toDouble(kNaN);
         if (std::isfinite(tx) && std::isfinite(px))
             chart->add_trade_marker(tx, px, is_short ? ui::CandleChart::TradeSide::Buy : ui::CandleChart::TradeSide::Sell,
-                                    CText::tr("X"), ch_trade_tooltip(tr, false, ctx));
+                                    BacktestCharts::tr("X"), ch_trade_tooltip(tr, false, ctx));
     }
     chart->reset_view();
     return true;
