@@ -16,7 +16,6 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QCompleter>
-#include <QCoreApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QFontMetrics>
@@ -47,10 +46,6 @@
 namespace fincept::ui::formatting {
 
 namespace fmtpanel_detail {
-
-QString fmtpanel_tr(const char* text, const char* comment = nullptr, int n = -1) {
-    return QCoreApplication::translate("fincept::ui::formatting::FormatSettingsPanel", text, comment, n);
-}
 
 // ── Preview ─────────────────────────────────────────────────────────────────
 
@@ -85,7 +80,7 @@ QVector<FmtPanelCell> fmtpanel_preview_cells() {
     const QString display = display_currency();
     const QString dot = QStringLiteral(" \u00B7 ");
 
-    cells.append({fmtpanel_tr("Price"), price_with_symbol(351.71, InstrumentFmt{QStringLiteral("USD")}),
+    cells.append({FormatSettingsPanel::tr("Price"), price_with_symbol(351.71, InstrumentFmt{QStringLiteral("USD")}),
                   QStringLiteral("AAPL") + dot + QStringLiteral("USD")});
 
     // A total converted into the display currency, with its rate and time.
@@ -93,7 +88,7 @@ QVector<FmtPanelCell> fmtpanel_preview_cells() {
     const double from_usd = fmtpanel_sample_usd_per_unit(source);
     const double to_usd = fmtpanel_sample_usd_per_unit(display);
     FmtPanelCell total;
-    total.caption = fmtpanel_tr("Total, converted");
+    total.caption = FormatSettingsPanel::tr("Total, converted");
     if (to_usd > 0) {
         ConvertedMoney c;
         c.source_amount = 10000.0;
@@ -104,19 +99,20 @@ QVector<FmtPanelCell> fmtpanel_preview_cells() {
         c.as_of = QDateTime(QDate(2026, 11, 16), QTime(14, 32), QTimeZone(QTimeZone::UTC));
         c.converted = true;
         total.value = converted_money(c);
-        total.sub = money(10000.0, source) + dot + fx_note(c) + QLatin1Char(' ') + fmtpanel_tr("(sample)");
+        total.sub = money(10000.0, source) + dot + fx_note(c) + QLatin1Char(' ') + FormatSettingsPanel::tr("(sample)");
     } else {
         total.value = money(10000.0, display);
-        total.sub = fmtpanel_tr("total in %1 (sample)").arg(display);
+        total.sub = FormatSettingsPanel::tr("total in %1 (sample)").arg(display);
     }
     cells.append(total);
 
-    cells.append({fmtpanel_tr("Loss"), signed_money(-1234.56, display), fmtpanel_tr("negative amounts"), true});
-    cells.append({fmtpanel_tr("London quote"), price_with_symbol(117.70, InstrumentFmt{QStringLiteral("GBp")}),
+    cells.append({FormatSettingsPanel::tr("Loss"), signed_money(-1234.56, display),
+                  FormatSettingsPanel::tr("negative amounts"), true});
+    cells.append({FormatSettingsPanel::tr("London quote"), price_with_symbol(117.70, InstrumentFmt{QStringLiteral("GBp")}),
                   QStringLiteral("VOD.L") + dot + QStringLiteral("GBp")});
-    cells.append({fmtpanel_tr("Large amount"), money(12345678.0, QStringLiteral("INR"), Compact::FromSettings),
+    cells.append({FormatSettingsPanel::tr("Large amount"), money(12345678.0, QStringLiteral("INR"), Compact::FromSettings),
                   number(12345678.0, 0) + QStringLiteral(" INR")});
-    cells.append({fmtpanel_tr("Crypto price"), price_with_symbol(0.00001234, InstrumentFmt{QStringLiteral("USD")}),
+    cells.append({FormatSettingsPanel::tr("Crypto price"), price_with_symbol(0.00001234, InstrumentFmt{QStringLiteral("USD")}),
                   QStringLiteral("SHIB-USD") + dot + money_precise(0.00001234 * 2500000.0, QStringLiteral("USDT"))});
     return cells;
 }
@@ -130,7 +126,7 @@ class FmtPanelPreviewStrip : public QWidget {
         QSizePolicy sp(QSizePolicy::Preferred, QSizePolicy::Fixed);
         sp.setHeightForWidth(true);
         setSizePolicy(sp);
-        setAccessibleName(fmtpanel_tr("Preview"));
+        setAccessibleName(FormatSettingsPanel::tr("Preview"));
         refresh();
     }
 
@@ -309,7 +305,7 @@ class FmtPanelDecimalsDelegate : public QStyledItemDelegate {
     QWidget* createEditor(QWidget* parent, const QStyleOptionViewItem&, const QModelIndex&) const override {
         auto* s = new QSpinBox(parent);
         s->setRange(-1, 10);
-        s->setSpecialValueText(fmtpanel_tr("default"));
+        s->setSpecialValueText(FormatSettingsPanel::tr("default"));
         return s;
     }
     void setEditorData(QWidget* editor, const QModelIndex& index) const override {
@@ -334,7 +330,8 @@ const QStringList& fmtpanel_locale_names() {
 
 QString fmtpanel_locale_label(const QLocale& l) {
     return QStringLiteral("%1 (%2) \u2014 %3")
-        .arg(QLocale::languageToString(l.language()), QLocale::territoryToString(l.territory()),
+        .arg(FormatSettingsPanel::tr(QLocale::languageToString(l.language()).toUtf8().constData()),
+             FormatSettingsPanel::tr(QLocale::territoryToString(l.territory()).toUtf8().constData()),
              l.toString(1234567.89, 'f', 2));
 }
 
@@ -439,6 +436,7 @@ QComboBox* fmtpanel_combo(QWidget* parent) {
     auto* c = new QComboBox(parent);
     c->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
     c->setMinimumContentsLength(12);
+    QObject::connect(c, &QComboBox::currentTextChanged, c, &QWidget::setToolTip);
     return c;
 }
 } // namespace
@@ -451,7 +449,6 @@ void FormatSettingsPanel::build_currency_section(QVBoxLayout* root) {
     display_ccy_ = fmtpanel_combo(this);
     display_ccy_->setEditable(true);
     display_ccy_->setInsertPolicy(QComboBox::NoInsert);
-    display_ccy_->setMinimumContentsLength(18);
     display_hint_ = add_row(g, tr("Display currency"), display_ccy_,
                             tr("Totals and calculators use this currency. Prices stay in the instrument's own "
                                "currency, and a portfolio keeps its own base currency."));
@@ -531,7 +528,6 @@ void FormatSettingsPanel::build_numbers_section(QVBoxLayout* root) {
     build_section(root, tr("NUMBERS"), &g);
 
     locale_ = fmtpanel_combo(this);
-    locale_->setMinimumContentsLength(18);
     add_row(g, tr("Number locale"), locale_);
     connect(locale_, &QComboBox::activated, this, [this](int idx) {
         const QString name = locale_->itemData(idx).toString();
@@ -881,6 +877,7 @@ void FormatSettingsPanel::sync_from_settings() {
         if (idx < 0)
             idx = 0;
         display_ccy_->setCurrentIndex(idx);
+        display_ccy_->setToolTip(display_ccy_->itemText(idx));
         if (display_ccy_->lineEdit() && !display_ccy_->lineEdit()->hasFocus())
             display_ccy_->lineEdit()->setText(display_ccy_->itemText(idx));
     }
@@ -899,6 +896,7 @@ void FormatSettingsPanel::sync_from_settings() {
             }
         }
         locale_->setCurrentIndex(idx);
+        locale_->setToolTip(locale_->itemText(idx));
     }
 
     if (mode_ == Mode::Compact)

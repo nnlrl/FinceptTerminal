@@ -2,13 +2,16 @@
 #include "screens/equity_research/EquityNewsTab.h"
 
 #include "core/events/EventBus.h"
+#include "screens/equity_research/EquityHeadline.h"
+#include "screens/news/NewsCompactHeadline.h"
 #include "services/equity/EquityResearchService.h"
-#include "services/news/NewsService.h"
+#include "ui/formatting/DateFormat.h"
 #include "ui/theme/Theme.h"
 
 #include <QDesktopServices>
 #include <QFrame>
 #include <QHBoxLayout>
+#include <QMouseEvent>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QStandardItemModel>
@@ -27,6 +30,7 @@ EquityNewsTab::EquityNewsTab(QWidget* parent) : QWidget(parent) {
             [this](const services::equity::LoadFailure& f) {
                 if (f.leg != QLatin1String("News") || f.symbol != current_symbol_ || news_loaded_)
                     return;
+                load_failed_ = true;
                 if (loading_overlay_)
                     loading_overlay_->hide_loading();
                 if (status_label_) {
@@ -51,16 +55,28 @@ void EquityNewsTab::set_symbol(const QString& symbol) {
 // (Re)fetch the current symbol's news using the selected provider. Sole owner of
 // the news fetch — the screen no longer triggers it, so the dropdown is authoritative.
 void EquityNewsTab::start_fetch(bool force) {
-    if (current_symbol_.isEmpty())
-        return;
-    clear_cards();
-    news_loaded_ = false; // a REFRESH is a fresh load: its failure must reach the error handler
-    news_fell_back_ = false;
-    count_label_->setText("");
-    status_label_->setText(tr("Loading news…"));
+    // Refreshing the same query must not blank the last readable headlines
+    // if the provider is offline. Switching symbols/providers always clears them.
+    const bool retaining = force && !cached_articles_.isEmpty();
+    if (!retaining) {
+        clear_cards();
+        cached_articles_.clear();
+        count_label_->clear();
+        tone_label_->clear();
+        news_fell_back_ = false;
+    }
+    news_loaded_ = false;
+    load_failed_ = false;
     status_label_->setToolTip(QString());
     status_label_->show();
-    loading_overlay_->show_loading(tr("LOADING NEWS…"));
+    if (current_symbol_.isEmpty()) {
+        loading_overlay_->hide_loading();
+        status_label_->setText(tr("Search for a symbol to load news."));
+        return;
+    }
+    status_label_->setText(tr("Loading news…"));
+    if (!retaining)
+        loading_overlay_->show_loading(tr("LOADING NEWS…"));
     using NP = services::equity::NewsProvider;
     services::equity::EquityResearchService::instance().fetch_news(current_symbol_, 20,
                                                                    use_newsapi_ ? NP::NewsApi : NP::Auto, force);
@@ -132,9 +148,12 @@ void EquityNewsTab::build_ui() {
     auto* hdr = new QWidget(this);
     hdr->setStyleSheet(
         QString("background:%1; border-bottom:2px solid %2;").arg(ui::colors::BG_SURFACE(), ui::colors::AMBER()));
-    auto* hl = new QHBoxLayout(hdr);
-    hl->setContentsMargins(14, 8, 14, 8);
-    hl->setSpacing(12);
+    auto* header = new QVBoxLayout(hdr);
+    header->setContentsMargins(12, 6, 12, 6);
+    header->setSpacing(6);
+    auto* hl = new QHBoxLayout;
+    header->addLayout(hl);
+    hl->setSpacing(10);
 
     title_lbl_ = new QLabel(tr("LATEST NEWS"));
     title_lbl_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700; letter-spacing:2px; "
@@ -145,6 +164,7 @@ void EquityNewsTab::build_ui() {
     count_label_ = new QLabel("");
     count_label_->setStyleSheet(
         QString("color:%1; font-size:" + fincept::ui::fonts::px(-4) + "px; background:transparent; border:0;").arg(ui::colors::TEXT_TERTIARY()));
+    count_label_->setWordWrap(true);
     hl->addWidget(count_label_);
 
     company_label_ = new QLabel("");
@@ -155,9 +175,16 @@ void EquityNewsTab::build_ui() {
     // Aggregate tone of the headlines on screen (same model as the Sentiment tab).
     tone_label_ = new QLabel;
     tone_label_->setObjectName(QStringLiteral("newsToneSummary"));
+    tone_label_->setWordWrap(true);
     hl->addWidget(tone_label_);
 
     hl->addStretch();
+
+    // Give the provider switch its own row so a translated article count
+    // and tone summary cannot push the actions outside a narrow dock.
+    auto* actions = new QHBoxLayout;
+    header->addLayout(actions);
+    actions->setSpacing(8);
 
     // The research tab shows one provider's company-news search; the News screen
     // aggregates every RSS feed — hand the symbol over for the wider view.
@@ -175,7 +202,7 @@ void EquityNewsTab::build_ui() {
         EventBus::instance().publish("nav.open_symbol",
                                      {{"screen_id", QStringLiteral("news")}, {"symbol", current_symbol_}});
     });
-    hl->addWidget(open_news_btn_);
+    actions->addWidget(open_news_btn_);
 
     // ── Provider switch ─────────────────────────────────────────────────────────
     // "NewsAPI" stays disabled until a key is configured in the Data Sources tab.
@@ -197,7 +224,7 @@ void EquityNewsTab::build_ui() {
         use_newsapi_ = (idx == 1);
         start_fetch();
     });
-    hl->addWidget(provider_combo_);
+    actions->addWidget(provider_combo_, 1);
 
     refresh_btn_ = new QPushButton(tr("REFRESH"));
     refresh_btn_->setStyleSheet(QString("QPushButton { background:transparent; color:%1; border:1px solid %2; "
@@ -205,7 +232,7 @@ void EquityNewsTab::build_ui() {
                                         "QPushButton:hover { border-color:%3; color:%3; }")
                                     .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BORDER_DIM(), ui::colors::AMBER()));
     connect(refresh_btn_, &QPushButton::clicked, this, [this]() { start_fetch(/*force=*/true); });
-    hl->addWidget(refresh_btn_);
+    actions->addWidget(refresh_btn_);
     vl->addWidget(hdr);
 
     refresh_provider_availability(); // set the initial enabled state of the NewsAPI item
@@ -213,6 +240,7 @@ void EquityNewsTab::build_ui() {
     // ── Status label ──────────────────────────────────────────────────────────
     status_label_ = new QLabel(tr("Search for a symbol to load news."));
     status_label_->setAlignment(Qt::AlignCenter);
+    status_label_->setWordWrap(true);
     status_label_->setStyleSheet(
         QString("color:%1; font-size:" + fincept::ui::fonts::px(-2) + "px; padding:20px; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(status_label_);
@@ -236,8 +264,10 @@ void EquityNewsTab::build_ui() {
 void EquityNewsTab::clear_cards() {
     while (cards_layout_->count() > 1) {
         auto* item = cards_layout_->takeAt(0);
-        if (item->widget())
+        if (item->widget()) {
+            item->widget()->hide();
             item->widget()->deleteLater();
+        }
         delete item;
     }
 }
@@ -296,21 +326,30 @@ void EquityNewsTab::populate(const QVector<services::equity::NewsArticle>& artic
         auto* text_col = new QVBoxLayout;
         text_col->setSpacing(4);
 
-        auto* title_lbl = new QLabel(art.title);
-        title_lbl->setWordWrap(true);
+        auto* title_lbl = new QLabel;
         title_lbl->setObjectName(QStringLiteral("newsTitle"));
+        using Provider = services::equity::NewsProvider;
+        const auto provider = use_newsapi_ && !news_fell_back_ ? Provider::NewsApi : Provider::Auto;
+        const auto title = equity_headline(art.title, art.publisher, provider);
+        auto* pair = new NewsCompactHeadline(title_lbl);
+        pair->set_article(title, art.publisher + QStringLiteral(" · ") + art.published_date);
         text_col->addWidget(title_lbl);
 
         // Publisher + date
         auto* meta_hl = new QHBoxLayout;
         meta_hl->setSpacing(10);
         auto* pub_lbl = new QLabel(art.publisher.isEmpty() ? tr("Unknown Source") : art.publisher);
+        pub_lbl->setTextFormat(Qt::PlainText);
+        pub_lbl->setWordWrap(true);
         pub_lbl->setObjectName(QStringLiteral("newsPublisher"));
-        // "2026-11-08 · 5h ago": the age matters more to a trader than the date.
         const qint64 ts = services::equity::news_timestamp(art.published_date);
-        auto* date_lbl =
-            new QLabel(ts > 0 ? QStringLiteral("%1 · %2").arg(art.published_date.left(10), services::relative_time(ts))
-                              : art.published_date.left(10));
+        QString date_text = ts > 0 ? ui::formatting::date_time(ts) : art.published_date;
+        if (ts > 0 && qAbs(QDateTime::currentSecsSinceEpoch() - ts) < 7 * 86400)
+            date_text += QStringLiteral(" · ") + ui::formatting::relative(ts);
+        auto* date_lbl = new QLabel(date_text);
+        date_lbl->setWordWrap(true);
+        date_lbl->setTextFormat(Qt::PlainText);
+        date_lbl->setToolTip(art.published_date.toHtmlEscaped());
         date_lbl->setObjectName(QStringLiteral("newsDate"));
         meta_hl->addWidget(pub_lbl);
         meta_hl->addWidget(date_lbl);
@@ -338,6 +377,7 @@ void EquityNewsTab::populate(const QVector<services::equity::NewsArticle>& artic
         if (!art.description.isEmpty() && art.description != "N/A") {
             auto* desc_lbl = new QLabel(art.description);
             desc_lbl->setWordWrap(true);
+            desc_lbl->setTextFormat(Qt::PlainText);
             desc_lbl->setObjectName(QStringLiteral("newsDesc"));
             cl->addWidget(desc_lbl);
         }
@@ -375,7 +415,7 @@ void EquityNewsTab::populate(const QVector<services::equity::NewsArticle>& artic
 }
 
 bool EquityNewsTab::eventFilter(QObject* obj, QEvent* event) {
-    if (event->type() == QEvent::MouseButtonRelease) {
+    if (event->type() == QEvent::MouseButtonRelease && static_cast<QMouseEvent*>(event)->button() == Qt::LeftButton) {
         const QUrl url(obj->property("url").toString());
         if (url.isValid() && (url.scheme() == QLatin1String("https") || url.scheme() == QLatin1String("http"))) {
             QDesktopServices::openUrl(url);
@@ -397,6 +437,7 @@ void EquityNewsTab::on_news_loaded(QString symbol, fincept::services::equity::Ne
     loading_overlay_->hide_loading();
     cached_articles_ = articles;
     news_loaded_ = true;
+    load_failed_ = false;
     news_fell_back_ = fell_back;
     populate(articles);
 }
@@ -425,19 +466,27 @@ void EquityNewsTab::retranslateUi() {
     if (provider_combo_) {
         provider_combo_->setItemText(0, tr("Auto (GNews → Yahoo)"));
         provider_combo_->setToolTip(tr("News source"));
+        if (auto* model = qobject_cast<QStandardItemModel*>(provider_combo_->model())) {
+            if (auto* item = model->item(1); item && !item->isEnabled())
+                item->setToolTip(tr("Add a NewsAPI key in the Data Sources tab"));
+        }
     }
 
     if (status_label_) {
-        // Pick the appropriate idle text — never overwrite a live "Loading…"
-        // string mid-fetch (the next populate() call will replace it).
+        // Preserve the active loading or failure state when the locale changes.
         if (current_symbol_.isEmpty())
             status_label_->setText(tr("Search for a symbol to load news."));
+        else if (load_failed_)
+            status_label_->setText(tr("Could not load news for %1. Press REFRESH to try again.").arg(current_symbol_));
         else if (!news_loaded_)
             status_label_->setText(tr("Loading news…"));
     }
 
-    if (news_loaded_)
+    if (news_loaded_ || !cached_articles_.isEmpty()) {
         populate(cached_articles_);
+        if (!news_loaded_)
+            status_label_->show();
+    }
 }
 
 } // namespace fincept::screens

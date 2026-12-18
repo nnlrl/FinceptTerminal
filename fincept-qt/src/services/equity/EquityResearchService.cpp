@@ -908,6 +908,7 @@ static QString newsapi_query_for_symbol(const QString& symbol) {
 }
 
 void EquityResearchService::fetch_news(const QString& symbol, int count, NewsProvider provider, bool force) {
+    news_requests_.insert({symbol, provider}, ++news_generation_);
     // User-pressed REFRESH: the 10-minute cache would otherwise hand back the very
     // same articles the tab is already showing.
     if (force) {
@@ -924,6 +925,7 @@ void EquityResearchService::fetch_news(const QString& symbol, int count, NewsPro
             const QVariant ncv = fincept::CacheManager::instance().get("equity:news:newsapi:" + symbol);
             if (!ncv.isNull()) {
                 const QJsonArray arr = QJsonDocument::fromJson(ncv.toString().toUtf8()).array();
+                news_requests_.remove({symbol, provider});
                 emit news_loaded(symbol, NewsProvider::NewsApi, false, parse_news(arr));
                 return;
             }
@@ -941,6 +943,7 @@ void EquityResearchService::fetch_news_auto(const QString& symbol, int count, Ne
         const QVariant ncv = fincept::CacheManager::instance().get("equity:news:" + symbol);
         if (!ncv.isNull()) {
             const QJsonArray arr = QJsonDocument::fromJson(ncv.toString().toUtf8()).array();
+            news_requests_.remove({symbol, requested});
             emit news_loaded(symbol, requested, fell_back, parse_news(arr));
             return;
         }
@@ -959,11 +962,14 @@ void EquityResearchService::fetch_news_auto(const QString& symbol, int count, Ne
     eqrs_news_locale(symbol, &country, &language);
     const QString query = news_query_for_symbol(symbol);
 
+    const auto generation = news_requests_.value({symbol, requested});
     run_python("fetch_company_news.py",
                // GNews periods are h/d/m/y with "m" meaning minutes on Google News, so "1M"
                // returned zero articles for every symbol. 30 days gives a month of coverage.
                {"search", query, QString::number(count), QStringLiteral("30d"), language, country},
-               [this, symbol, count, requested, fell_back](bool ok, const QString& out) {
+               [this, symbol, count, requested, fell_back, generation](bool ok, const QString& out) {
+                   if (news_requests_.value({symbol, requested}) != generation)
+                       return;
                    if (ok) {
                        const auto obj = QJsonDocument::fromJson(python::extract_json(out).toUtf8()).object();
                        // GNews returns {"success":true,"data":[...]}. Only accept a
@@ -975,6 +981,7 @@ void EquityResearchService::fetch_news_auto(const QString& symbol, int count, Ne
                                    "equity:news:" + symbol,
                                    QVariant(QString::fromUtf8(QJsonDocument(arr).toJson(QJsonDocument::Compact))),
                                    kNewsTtlSec, "equity");
+                               news_requests_.remove({symbol, requested});
                                emit news_loaded(symbol, requested, fell_back, parse_news(arr));
                                return;
                            }
@@ -987,9 +994,13 @@ void EquityResearchService::fetch_news_auto(const QString& symbol, int count, Ne
 }
 
 void EquityResearchService::fetch_news_yfinance(const QString& symbol, int count, NewsProvider requested) {
+    const auto generation = news_requests_.value({symbol, requested});
     run_python_coded(
         "yfinance_data.py", {"news", symbol, QString::number(count)},
-        [this, symbol, requested](bool ok, const QString& out, const QString& code) {
+        [this, symbol, requested, generation](bool ok, const QString& out, const QString& code) {
+            if (news_requests_.value({symbol, requested}) != generation)
+                return;
+            news_requests_.remove({symbol, requested});
             if (!ok) {
                 report_failure(symbol, QStringLiteral("News"), {}, out, code,
                                tr("Failed to fetch news for %1").arg(symbol));
@@ -1055,9 +1066,12 @@ void EquityResearchService::fetch_news_newsapi(const QString& symbol, int count,
     req.setRawHeader("X-Api-Key", api_key.toUtf8()); // key in header, not the URL
     req.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("FinceptTerminal"));
 
+    const auto generation = news_requests_.value({symbol, NewsProvider::NewsApi});
     QNetworkReply* reply = news_nam_->get(req);
-    connect(reply, &QNetworkReply::finished, this, [this, reply, symbol, count]() {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, symbol, count, generation]() {
         reply->deleteLater();
+        if (news_requests_.value({symbol, NewsProvider::NewsApi}) != generation)
+            return;
         // Answered as a NewsAPI result flagged fell_back, so the News tab (on NewsAPI) shows it
         // and can say where the articles came from.
         const auto fall_back = [this, symbol, count]() { fetch_news_auto(symbol, count, NewsProvider::NewsApi); };
@@ -1098,6 +1112,7 @@ void EquityResearchService::fetch_news_newsapi(const QString& symbol, int count,
         fincept::CacheManager::instance().put(
             "equity:news:newsapi:" + symbol,
             QVariant(QString::fromUtf8(QJsonDocument(reshaped).toJson(QJsonDocument::Compact))), kNewsTtlSec, "equity");
+        news_requests_.remove({symbol, NewsProvider::NewsApi});
         emit news_loaded(symbol, NewsProvider::NewsApi, false, parse_news(reshaped));
     });
 }

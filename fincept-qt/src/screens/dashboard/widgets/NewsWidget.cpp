@@ -3,6 +3,8 @@
 #include "core/market/MarketProfile.h"
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
+#include "screens/news/NewsCompactHeadline.h"
+#include "screens/news/NewsLabels.h"
 #include "services/portfolio/PortfolioService.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/theme/Theme.h"
@@ -128,7 +130,7 @@ void NewsWidget::fill_regions() {
             regions << r;
     for (const auto& r : regions)
         if (!seen.contains(r))
-            region_->addItem(r == QLatin1String("GLOBAL") ? tr("Global feeds") : r, r);
+            region_->addItem(r == QLatin1String("GLOBAL") ? tr("Global feeds") : news_labels::region(r), r);
     const int idx = region_->findData(region_filter_);
     region_->setCurrentIndex(idx >= 0 ? idx : 0);
 
@@ -220,7 +222,10 @@ void NewsWidget::hideEvent(QHideEvent* e) {
 
 void NewsWidget::hub_subscribe() {
     auto& hub = datahub::DataHub::instance();
-    hub.subscribe(this, QString::fromLatin1(kNewsWidgetTopic), [this](const QVariant& v) {
+    hub.subscribe(this, QString::fromLatin1(kNewsWidgetTopic), [this](const QVariant&) {
+        // subscribe() queues its initial snapshot. A newer publication can
+        // already be on screen by the time that delivery reaches the tile.
+        const auto v = datahub::DataHub::instance().peek_raw(QString::fromLatin1(kNewsWidgetTopic));
         if (!v.canConvert<QVector<services::NewsArticle>>())
             return;
         set_loading(false);
@@ -258,8 +263,10 @@ void NewsWidget::populate(const QVector<services::NewsArticle>& articles) {
 
     while (news_layout_->count() > 1) {
         auto* item = news_layout_->takeAt(0);
-        if (item->widget())
+        if (item->widget()) {
+            item->widget()->hide();
             item->widget()->deleteLater();
+        }
         delete item;
     }
 
@@ -294,7 +301,7 @@ void NewsWidget::populate(const QVector<services::NewsArticle>& articles) {
         return;
     }
 
-    const int time_w = std::max(40, QFontMetrics(ui::fonts::font(-5)).horizontalAdvance(QStringLiteral("00m ago")) + 4);
+    const int time_w = QFontMetrics(ui::fonts::font(-5)).horizontalAdvance(QStringLiteral("00:00")) + 4;
     int rendered = 0;
     for (const auto* ap : shown) {
         if (rendered >= kMaxArticles)
@@ -317,12 +324,12 @@ void NewsWidget::populate(const QVector<services::NewsArticle>& articles) {
         sent->setToolTip(bull ? tr("Bullish tone") : bear ? tr("Bearish tone") : tr("Neutral tone"));
         rl->addWidget(sent, 0, Qt::AlignTop);
 
-        auto* time_lbl = new QLabel(article.sort_ts > 0 ? ui::formatting::relative(qint64(article.sort_ts))
-                                                        : article.time.left(5),
+        const bool dated = !article.undated && article.sort_ts > 0;
+        auto* time_lbl = new QLabel(dated ? ui::formatting::relative(qint64(article.sort_ts)) : article.time.left(5),
                                     row);
         time_lbl->setObjectName("nwTime");
-        time_lbl->setFixedWidth(time_w);
-        if (article.sort_ts > 0)
+        time_lbl->setMinimumWidth(time_w);
+        if (dated)
             time_lbl->setToolTip(ui::formatting::date_time(qint64(article.sort_ts)));
         rl->addWidget(time_lbl, 0, Qt::AlignTop);
 
@@ -330,10 +337,11 @@ void NewsWidget::populate(const QVector<services::NewsArticle>& articles) {
         auto* tl = new QVBoxLayout(text_col);
         tl->setContentsMargins(0, 0, 0, 0);
         tl->setSpacing(1);
-        auto* headline = new QLabel(article.headline, text_col);
+        auto* headline = new QLabel(text_col);
         headline->setObjectName("nwHead");
         headline->setProperty("high", article.impact == services::Impact::HIGH);
-        headline->setWordWrap(true);
+        auto* pair = new NewsCompactHeadline(headline);
+        pair->set_article(article, article.summary);
         tl->addWidget(headline);
         QStringList meta;
         if (article.impact == services::Impact::HIGH)
@@ -347,21 +355,18 @@ void NewsWidget::populate(const QVector<services::NewsArticle>& articles) {
         if (!article.source.isEmpty())
             meta << article.source.toHtmlEscaped();
         if (!article.region.isEmpty())
-            meta << article.region.toHtmlEscaped();
+            meta << news_labels::region(article.region).toHtmlEscaped();
         auto* meta_lbl = new QLabel(meta.join(QStringLiteral(" · ")), text_col);
         meta_lbl->setObjectName("nwMeta");
         meta_lbl->setTextFormat(Qt::RichText);
+        meta_lbl->setWordWrap(true);
         tl->addWidget(meta_lbl);
         rl->addWidget(text_col, 1);
 
-        // Click → open the article. Child labels are made transparent to the
-        // mouse so the click lands on the row, where eventFilter() sees it.
+        // Leave the labels mouse-sensitive for the full title, publication time
+        // and sentiment tooltips. Unhandled clicks propagate to the row.
         if (!article.link.isEmpty()) {
-            for (auto* lbl : row->findChildren<QLabel*>())
-                lbl->setAttribute(Qt::WA_TransparentForMouseEvents, true);
-            text_col->setAttribute(Qt::WA_TransparentForMouseEvents, true);
             row->setCursor(Qt::PointingHandCursor);
-            row->setToolTip(article.summary.isEmpty() ? article.headline : article.summary);
             row->setProperty(kNewsRowLinkProp, article.link);
             row->installEventFilter(this);
         }
@@ -387,6 +392,10 @@ void NewsWidget::retranslateUi() {
     BaseWidget::retranslateUi();
     set_title(tr("MARKET NEWS"));
     mine_->setText(tr("MY SYMBOLS"));
+    region_->setAccessibleName(tr("News region"));
+    region_->setToolTip(tr("Region of the publishing feed"));
+    impact_->setAccessibleName(tr("Minimum impact"));
+    mine_->setToolTip(tr("Only articles that name a symbol held in one of your portfolios"));
     fill_regions();
     populate(last_articles_);
 }

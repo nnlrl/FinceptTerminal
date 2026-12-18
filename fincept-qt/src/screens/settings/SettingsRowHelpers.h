@@ -2,8 +2,10 @@
 // SettingsRowHelpers.h — shared row/separator builders for settings sections.
 
 #include "screens/settings/SettingsStyles.h"
+#include "storage/secure/SecretRead.h"
 #include "ui/theme/Theme.h"
 
+#include <QCoreApplication>
 #include <QFrame>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -12,6 +14,11 @@
 #include <QWidget>
 
 namespace fincept::screens::settings_helpers {
+
+// SecretRead::reason() only returns fixed diagnostics, never a value or backend detail.
+inline QString secret_reason(const SecretRead& read) {
+    return QCoreApplication::translate("SettingsSecretRead", read.reason().toUtf8().constData());
+}
 
 inline QWidget* make_row(const QString& label, QWidget* control, const QString& description = {}) {
     auto* row = new QWidget(nullptr);

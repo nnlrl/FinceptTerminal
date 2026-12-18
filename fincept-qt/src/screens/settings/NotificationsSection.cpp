@@ -295,7 +295,9 @@ void NotificationsSection::build_ui() {
         arrow_lbl->setStyleSheet(QString("color: %1; background: transparent;").arg(ui::colors::TEXT_SECONDARY()));
         hl->addWidget(arrow_lbl);
 
-        auto* icon_lbl = new QLabel(def.icon.isEmpty() ? def.name.toUpper() : def.icon + "  " + def.name.toUpper());
+        const QString provider_name = tr(def.name.toUtf8().constData());
+        auto* icon_lbl = new QLabel(def.icon.isEmpty() ? provider_name.toUpper()
+                                                       : def.icon + "  " + provider_name.toUpper());
         icon_lbl->setStyleSheet(
             QString("color: %1; font-weight: bold; background: transparent;").arg(ui::colors::TEXT_PRIMARY()));
         hl->addWidget(icon_lbl, 1);
@@ -318,11 +320,10 @@ void NotificationsSection::build_ui() {
 
         for (const auto& fd : def.fields) {
             auto* field = new QLineEdit;
-            // Placeholders are concrete config examples (URLs, host names, phone
-            // numbers) — left untranslated. Field labels are UI text.
-            field->setPlaceholderText(fd.placeholder);
+            // Translate only static hints in provider_defs(), never the configured value.
+            field->setPlaceholderText(tr(fd.placeholder.toUtf8().constData()));
             field->setStyleSheet(input_ss());
-            field->setAccessibleName(QString("%1 — %2").arg(def.name, fd.label));
+            field->setAccessibleName(QString("%1 — %2").arg(provider_name, tr(fd.label.toUtf8().constData())));
             if (fd.is_password) {
                 field->setEchoMode(QLineEdit::Password);
                 // Bot tokens / SMTP passwords / Twilio auth tokens must not be
@@ -435,7 +436,7 @@ void NotificationsSection::build_ui() {
                     QString shown = err;
                     for (const QString& secret : secrets)
                         shown.replace(secret, QStringLiteral("••••"));
-                    status_ptr->setText("✗ " + shown.left(60));
+                    status_ptr->setText(tr("Send failed: %1").arg(shown.left(60)));
                     status_ptr->setStyleSheet(QString("color:%1;background:transparent;").arg(ui::colors::NEGATIVE()));
                 }
             });
@@ -676,9 +677,9 @@ void NotificationsSection::reload_provider(const QString& provider_id) {
                 if (sr.error == SecretRead::Error::Corrupt) {
                     damaged << fd.key;
                     damaged_labels << tr(fd.label.toUtf8().constData());
-                    damaged_reason = sr.reason();
+                    damaged_reason = settings_helpers::secret_reason(sr);
                 } else if (secret_reason.isEmpty()) {
-                    secret_reason = sr.reason();
+                    secret_reason = settings_helpers::secret_reason(sr);
                 }
                 continue;
             }
@@ -793,8 +794,7 @@ void NotificationsSection::retranslateUi() {
         row_flash_desc_->setText(
             tr("Notify on individual articles that are both FLASH priority and high market impact."));
 
-    // Per-provider: Test Send button + field row labels (provider names + icons
-    // are brand data, left as-is; placeholders are config examples, left as-is).
+    // Per-provider buttons and field labels.
     for (const auto& def : provider_defs()) {
         if (!provider_widgets_.contains(def.id))
             continue;
@@ -846,7 +846,8 @@ bool NotificationsSection::save_provider_fields(const QString& provider_id, cons
         const QString problem = notif_validate_field(fd.key, edit->text().trimmed());
         if (!problem.isEmpty()) {
             if (error_out)
-                *error_out = QString("%1 — %2: %3").arg(def->name, tr(fd.label.toUtf8().constData()), problem);
+                *error_out = QString("%1 — %2: %3").arg(tr(def->name.toUtf8().constData()),
+                                                           tr(fd.label.toUtf8().constData()), problem);
             return false;
         }
     }
