@@ -24,6 +24,8 @@
 #include <QVariantMap>
 #include <QWidget>
 
+#include <functional>
+
 class QBoxLayout;
 class QComboBox;
 class QDateEdit;
@@ -116,7 +118,8 @@ class DerivPricerPage : public QWidget {
     void on_symbol_picked(const fincept::core::instrument::Instrument& inst);
     void apply_rate_for_tenor();
     void apply_chain_iv(const DerivContext::ChainPtr& chain);
-    void set_market_status(const QString& text, bool warn = false);
+    void set_market_status(std::function<QString()> text, bool warn = false);
+    void refresh_market_status();
 
     // ── Compute + render (DerivPricerCompute.cpp) ──
     QJsonObject compute_view(const QString& view, QString* error) const;
@@ -186,6 +189,9 @@ class DerivPricerPage : public QWidget {
     // Equity option (pricing card)
     ui::SymbolSearchBox* sym_box_ = nullptr;
     QLabel* market_status_ = nullptr;
+    // The price and chain arrive independently. Re-render both in the current language.
+    std::function<QString()> quote_text_;
+    std::function<QString()> iv_text_;
     QString market_symbol_;
     QString market_ccy_ = QStringLiteral("USD");
     quint64 chain_request_ = 0;

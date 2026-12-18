@@ -1163,6 +1163,13 @@ fincept_add_test(tst_process_tree
 fincept_add_test(tst_python_stream_lines
     tst_python_stream_lines.cpp)
 
+# Real .qm lookups and mixed-script fallback with the bundled UI font.
+fincept_add_test(tst_zh_rendering tst_zh_rendering.cpp)
+target_link_libraries(tst_zh_rendering PRIVATE Qt6::Widgets)
+add_dependencies(tst_zh_rendering FinceptTerminal_lrelease)
+target_compile_definitions(tst_zh_rendering PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_zh_rendering PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # src/ui/theme/FontSizeText.h — font sizes written with the clamped-offset
 # marker and rewritten across base sizes (9→24→9, 24→9→24, any chain), plus Qt's
 # own stylesheet / HTML parsers reading the marker as whitespace (offscreen).

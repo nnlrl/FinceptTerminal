@@ -116,6 +116,7 @@ class AltInvestmentsScreen : public QWidget, public IStatefulScreen, public finc
     void setup_ui();
     void retranslateUi();
     QWidget* create_header();
+    QString header_subtitle() const;
     QWidget* create_left_panel(QWidget* parent);
     QWidget* create_center_panel(QWidget* parent);
     QWidget* create_right_panel(QWidget* parent);
