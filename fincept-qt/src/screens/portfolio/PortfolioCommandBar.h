@@ -64,7 +64,7 @@ class PortfolioCommandBar : public QWidget {
     void build_row2(QHBoxLayout* layout);
     void build_portfolio_selector();
     void build_trade_cluster(QHBoxLayout* layout);
-    void build_detail_tabs(QHBoxLayout* layout);
+    void build_detail_tabs(QLayout* layout);
     void build_tools_cluster(QHBoxLayout* layout);
     void build_overflow_menu();
     void toggle_dropdown();

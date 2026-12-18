@@ -1,5 +1,6 @@
 // src/screens/portfolio/PortfolioTxnPanel.cpp
 #include "screens/portfolio/PortfolioTxnPanel.h"
+#include "services/portfolio/PortfolioTxnLabels.h"
 
 #include "core/market/InstrumentCurrency.h"
 #include "screens/portfolio/PortfolioFormat.h"
@@ -41,29 +42,6 @@ QStringList txn_headers() {
             PortfolioTxnPanel::tr("QTY"),   PortfolioTxnPanel::tr("PRICE"), PortfolioTxnPanel::tr("CCY"),
             PortfolioTxnPanel::tr("GROSS"), PortfolioTxnPanel::tr("FEES"),  PortfolioTxnPanel::tr("TAXES"),
             PortfolioTxnPanel::tr("FX"),    PortfolioTxnPanel::tr("NET CASH"), PortfolioTxnPanel::tr("NOTES")};
-}
-
-QString txn_type_label(const QString& t) {
-    namespace tx = portfolio::txn;
-    if (t == tx::kBuy)
-        return PortfolioTxnPanel::tr("BUY");
-    if (t == tx::kSell)
-        return PortfolioTxnPanel::tr("SELL");
-    if (t == tx::kDividend)
-        return PortfolioTxnPanel::tr("DIVIDEND");
-    if (t == tx::kSplit)
-        return PortfolioTxnPanel::tr("SPLIT");
-    if (t == tx::kDeposit)
-        return PortfolioTxnPanel::tr("DEPOSIT");
-    if (t == tx::kWithdrawal)
-        return PortfolioTxnPanel::tr("WITHDRAWAL");
-    if (t == tx::kFee)
-        return PortfolioTxnPanel::tr("FEE");
-    if (t == tx::kTax)
-        return PortfolioTxnPanel::tr("TAX");
-    if (t == tx::kInterest)
-        return PortfolioTxnPanel::tr("INTEREST");
-    return t;
 }
 
 /// Cash effect of a row in its own currency (+ in, − out). NaN for a split.
@@ -152,7 +130,7 @@ void PortfolioTxnPanel::build_ui() {
     type_cb_ = new QComboBox(this);
     type_cb_->addItem(tr("All types"), QString());
     for (const QString& t : portfolio::txn::all_types())
-        type_cb_->addItem(txn_type_label(t), t);
+        type_cb_->addItem(portfolio::txn::label(t), t);
     type_cb_->setAccessibleName(tr("Filter by transaction type"));
     connect(type_cb_, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int) { populate(); });
     slot->addWidget(type_cb_);
@@ -357,7 +335,7 @@ void PortfolioTxnPanel::populate() {
         date_item->setForeground(QColor(ui::colors::TEXT_SECONDARY()));
         table_->setItem(r, kTxDate, date_item);
 
-        auto* type_item = new QTableWidgetItem(txn_type_label(type));
+        auto* type_item = new QTableWidgetItem(portfolio::txn::label(type));
         type_item->setForeground(txn_type_color(type));
         type_item->setFont(ui::fonts::font(-2, QFont::Bold));
         type_item->setData(kTxExportRole, type);
@@ -506,7 +484,7 @@ void PortfolioTxnPanel::retranslateUi() {
     if (type_cb_) {
         type_cb_->setItemText(0, tr("All types"));
         for (int i = 1; i < type_cb_->count(); ++i)
-            type_cb_->setItemText(i, txn_type_label(type_cb_->itemData(i).toString()));
+            type_cb_->setItemText(i, portfolio::txn::label(type_cb_->itemData(i).toString()));
     }
     table_->setHorizontalHeaderLabels(txn_headers());
     populate();

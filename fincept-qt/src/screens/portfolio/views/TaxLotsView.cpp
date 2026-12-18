@@ -197,7 +197,7 @@ void TaxLotsView::build_ui() {
             this, tr("Tax-lot Method"),
             tr("Use %1 with a %2-day long-term threshold for %3?\n\nRealised gains and lots are recomputed from the "
                "ledger; no transaction is changed.")
-                .arg(method)
+                .arg(method_cb_->currentText())
                 .arg(lt_spin_->value())
                 .arg(p.name),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
@@ -338,7 +338,7 @@ void TaxLotsView::render_open_lots() {
 
     auto* t_lots = kpis_->tile("lots");
     t_lots->set_value(QString::number(lots));
-    t_lots->set_sub_label(tr("%1 relief").arg(portfolio::lot_method_key(selected_method())));
+    t_lots->set_sub_label(tr("%1 relief").arg(method_cb_->currentText()));
     auto set_money = [&](const char* key, double v, bool partial) {
         auto* t = kpis_->tile(QString::fromLatin1(key));
         t->set_value(pfmt::smoney(v, base));
