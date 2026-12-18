@@ -4,6 +4,7 @@
 
 #include "core/config/AppPaths.h"
 #include "core/logging/Logger.h"
+#include "screens/ai_quant_lab/QuantModelLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -62,6 +63,14 @@ using namespace fincept::services::quant;
 using namespace fincept::screens::quant_styles;
 using namespace fincept::screens::quant_common;
 using namespace fincept::screens::quant_gs_helpers;
+
+namespace {
+QString model_input_error(const QJsonParseError& error) {
+    // Empty objects and arrays are valid JSON, but not valid feature sets or parameter grids.
+    return error.error == QJsonParseError::NoError ? QuantModulePanel::tr("Enter at least one key-value pair.")
+                                                  : error.errorString();
+}
+} // namespace
 
 // add_qlib_dataset(): QuantModulePanel_Common.h (shared with QuantModulePanel_Misc.cpp).
 
@@ -499,7 +508,7 @@ QWidget* QuantModulePanel::build_online_learning_panel() {
             if (perr.error != QJsonParseError::NoError || !doc.isObject() || doc.object().isEmpty()) {
                 display_error(tr("Features must be a non-empty JSON object like "
                                  "{\"close\":94.0,\"rsi\":55.0} — %1")
-                                  .arg(perr.errorString()));
+                                  .arg(model_input_error(perr)));
                 return;
             }
             // A blank / non-numeric target silently became 0.0 and corrupted the
@@ -546,7 +555,8 @@ QWidget* QuantModulePanel::build_online_learning_panel() {
             QJsonParseError perr{};
             const auto doc = QJsonDocument::fromJson(text_inputs_["ol_pred_feats"]->text().toUtf8(), &perr);
             if (perr.error != QJsonParseError::NoError || !doc.isObject() || doc.object().isEmpty()) {
-                display_error(tr("Features must be a non-empty JSON object — %1").arg(perr.errorString()));
+                display_error(tr("Features must be a non-empty JSON object — %1")
+                                  .arg(model_input_error(perr)));
                 return;
             }
             show_loading(tr("Predicting with %1...").arg(mid));
@@ -702,7 +712,7 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
         selvl->addWidget(build_input_row(tr("Models"), sel_models, sel_tab));
         auto* sel_task = new QComboBox(sel_tab);
         sel_task->setStyleSheet(combo_ss());
-        sel_task->addItems({"regression", "classification"});
+        quant_models::add_options(sel_task, {"regression", "classification"});
         combo_inputs_["ml_sel_task"] = sel_task;
         selvl->addWidget(build_input_row(tr("Task Type"), sel_task, sel_tab));
         auto* sel_run = make_run_button(tr("RUN MODEL SELECTION"), sel_tab);
@@ -716,7 +726,7 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
             if (!add_data_params(params))
                 return;
             params["model_ids"] = model_ids;
-            params["task_type"] = combo_inputs_["ml_sel_task"]->currentText();
+            params["task_type"] = combo_inputs_["ml_sel_task"]->currentData().toString();
             show_loading(tr("Training and ranking %1 candidate model(s) on %2...")
                              .arg(model_ids.size())
                              .arg(params["ticker"].toString()));
@@ -752,7 +762,7 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
         ens_method->setStyleSheet(combo_ss());
         // qlib_meta_learning.py implements voting and stacking only ("averaging" always failed
         // with "Unknown ensemble method"; for regressors "voting" already averages).
-        ens_method->addItems({"voting", "stacking"});
+        quant_models::add_options(ens_method, {"voting", "stacking"});
         combo_inputs_["ml_ens_method"] = ens_method;
         ensvl->addWidget(build_input_row(tr("Ensemble Method"), ens_method, ens_tab));
         set_default_action([this]() {
@@ -771,7 +781,7 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
                              .arg(keys.size()));
             QJsonObject params;
             params["model_keys"] = keys;
-            params["method"] = combo_inputs_["ml_ens_method"]->currentText();
+            params["method"] = combo_inputs_["ml_ens_method"]->currentData().toString();
             AIQuantLabService::instance().meta_create_ensemble(params);
         }, /*is_default=*/false);
         ensvl->addWidget(ens_run);
@@ -794,7 +804,7 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
         // The script defaulted to classification and the panel never said so.
         auto* tune_task = new QComboBox(tune_tab);
         tune_task->setStyleSheet(combo_ss());
-        tune_task->addItems({"regression", "classification"});
+        quant_models::add_options(tune_task, {"regression", "classification"});
         combo_inputs_["ml_tune_task"] = tune_task;
         tunevl->addWidget(build_input_row(tr("Task Type"), tune_task, tune_tab));
         auto* tune_grid = new QLineEdit(tune_tab);
@@ -805,7 +815,7 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
         tunevl->addWidget(build_input_row(tr("Param Grid (JSON)"), tune_grid, tune_tab));
         auto* tune_method = new QComboBox(tune_tab);
         tune_method->setStyleSheet(combo_ss());
-        tune_method->addItems({"grid", "random"});
+        quant_models::add_options(tune_method, {"grid", "random"});
         combo_inputs_["ml_tune_method"] = tune_method;
         tunevl->addWidget(build_input_row(tr("Search Method"), tune_method, tune_tab));
         auto* tune_run = make_run_button(tr("TUNE HYPERPARAMETERS"), tune_tab);
@@ -815,7 +825,7 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
             if (perr.error != QJsonParseError::NoError || !doc.isObject() || doc.object().isEmpty()) {
                 display_error(tr("Param Grid must be a non-empty JSON object like "
                                  "{\"n_estimators\":[50,100],\"max_depth\":[3,5]} — %1")
-                                  .arg(perr.errorString()));
+                                  .arg(model_input_error(perr)));
                 return;
             }
             QJsonObject params;
@@ -823,8 +833,8 @@ QWidget* QuantModulePanel::build_meta_learning_panel() {
                 return;
             params["model_id"] = combo_inputs_["ml_tune_model"]->currentText();
             params["param_grid"] = doc.object();
-            params["search_method"] = combo_inputs_["ml_tune_method"]->currentText();
-            params["task_type"] = combo_inputs_["ml_tune_task"]->currentText();
+            params["search_method"] = combo_inputs_["ml_tune_method"]->currentData().toString();
+            params["task_type"] = combo_inputs_["ml_tune_task"]->currentData().toString();
             show_loading(tr("%1 search over %2 hyperparameter(s) on %3 — this can take a while...")
                              .arg(combo_inputs_["ml_tune_method"]->currentText())
                              .arg(doc.object().size())
