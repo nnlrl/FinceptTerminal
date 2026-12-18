@@ -7,6 +7,7 @@
 #include <QJsonParseError>
 #include <QJsonValue>
 #include <QLocale>
+#include <QRegularExpression>
 #include <QStringList>
 
 #include <cmath>
@@ -17,6 +18,103 @@ namespace {
 
 QString bt_proto_tr(const char* text) {
     return QCoreApplication::translate("fincept::services::backtest::BtProgress", text);
+}
+
+// Only match progress messages emitted by the built-in Python providers. Keep the original
+// message on the protocol object and pass through unknown providers' text verbatim.
+QString bt_progress_message(const BtProgress& p) {
+    if (p.message.isEmpty())
+        return progress_phase_label(p.phase);
+    struct Message {
+        const char* phase;
+        QRegularExpression pattern;
+        const char* text;
+    };
+    static const Message known[] = {
+        {"data", QRegularExpression(QStringLiteral(R"(^Loading ([0-9]+) symbol\(s\)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Loading %1 symbol(s)")},
+        {"data", QRegularExpression(QStringLiteral(R"(^Loaded (.+)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Loaded %1")},
+        {"data", QRegularExpression(QStringLiteral(R"(^([0-9]+) of ([0-9]+) symbol\(s\) loaded from the cache$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "%1 of %2 symbol(s) loaded from the cache")},
+        {"data", QRegularExpression(QStringLiteral(R"(^([0-9]+) of ([0-9]+) symbol\(s\) loaded, ([0-9]+) download\(s\)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "%1 of %2 symbol(s) loaded, %3 download(s)")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Warm-up: ([0-9]+) bars$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Warm-up: %1 bars")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Warm-up ([0-9]+) / ([0-9]+)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Warm-up %1 / %2")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Running ([0-9]+) bars$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Running %1 bars")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Bar ([0-9]+) / ([0-9]+) \((.+)\)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Bar %1 / %2 (%3)")},
+        {"run", QRegularExpression(QStringLiteral(R"(^bar ([0-9]+) / ([0-9]+)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "bar %1 / %2")},
+        {"run", QRegularExpression(QStringLiteral(R"(^backtesting\.py: (.+) on (.+) \(([0-9]+) bars\)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "backtesting.py: %1 on %2 (%3 bars)")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Simulating (.+) on ([0-9]+) symbol\(s\)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Simulating %1 on %2 symbol(s)")},
+        {"run", QRegularExpression(QStringLiteral(R"(^(.+) on ([0-9]+) symbol\(s\)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "%1 on %2 symbol(s)")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Signals ready$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Signals ready")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Algorithm placed ([0-9]+) orders$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Algorithm placed %1 orders")},
+        {"run", QRegularExpression(QStringLiteral(R"(^bt decided ([0-9]+) rebalances$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "bt decided %1 rebalances")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Execution done$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Execution done")},
+        {"run", QRegularExpression(QStringLiteral(R"(^backtesting\.py run done$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "backtesting.py run done")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Reference run done$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Reference run done")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Simulation done$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Simulation done")},
+        {"run", QRegularExpression(QStringLiteral(R"(^Done$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Done")},
+        {"optimize", QRegularExpression(QStringLiteral(R"(^Optimising ([0-9]+) combinations$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Optimising %1 combinations")},
+        {"optimize", QRegularExpression(QStringLiteral(R"(^Optimising ([0-9]+) / ([0-9]+)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Optimising %1 / %2")},
+        {"optimize", QRegularExpression(QStringLiteral(R"(^([0-9]+) combinations evaluated$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "%1 combinations evaluated")},
+        {"walk_forward", QRegularExpression(QStringLiteral(R"(^([0-9]+) windows x ([0-9]+) combinations$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "%1 windows x %2 combinations")},
+        {"walk_forward", QRegularExpression(QStringLiteral(R"(^window ([0-9]+) / ([0-9]+): training ([0-9]+) / ([0-9]+)$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "window %1 / %2: training %3 / %4")},
+        {"walk_forward", QRegularExpression(QStringLiteral(R"(^window ([0-9]+) / ([0-9]+): testing$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "window %1 / %2: testing")},
+        {"walk_forward", QRegularExpression(QStringLiteral(R"(^walk-forward done$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "walk-forward done")},
+        {"monte_carlo", QRegularExpression(QStringLiteral(R"(^Resampling$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Resampling")},
+        {"monte_carlo", QRegularExpression(QStringLiteral(R"(^([0-9]+) paths$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "%1 paths")},
+        {"sweep", QRegularExpression(QStringLiteral(R"(^Sweeping (.+) over ([0-9]+) combinations$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Sweeping %1 over %2 combinations")},
+        {"sweep", QRegularExpression(QStringLiteral(R"(^Sweep done$)")),
+         QT_TRANSLATE_NOOP("fincept::services::backtest::BtProgress", "Sweep done")},
+    };
+    for (const auto& item : known) {
+        if (p.phase != QLatin1String(item.phase))
+            continue;
+        const auto match = item.pattern.match(p.message);
+        if (!match.hasMatch())
+            continue;
+        const QString text = bt_proto_tr(item.text);
+        switch (match.lastCapturedIndex()) {
+            case 1:
+                return text.arg(match.captured(1));
+            case 2:
+                return text.arg(match.captured(1), match.captured(2));
+            case 3:
+                return text.arg(match.captured(1), match.captured(2), match.captured(3));
+            case 4:
+                return text.arg(match.captured(1), match.captured(2), match.captured(3), match.captured(4));
+            default:
+                return text;
+        }
+    }
+    return p.message;
 }
 
 qint64 bt_proto_int(const QJsonValue& v, qint64 fallback) {
@@ -170,7 +268,7 @@ QString format_eta(double seconds) {
 
 QString progress_text(const BtProgress& p) {
     const QLocale loc;
-    QString text = p.message.isEmpty() ? progress_phase_label(p.phase) : p.message;
+    QString text = bt_progress_message(p);
     if (p.determinate()) {
         const QString counts = QStringLiteral("%1 / %2").arg(loc.toString(p.done), loc.toString(p.total));
         // Engines often put the counts in their message already ("Optimising 240 / 500").

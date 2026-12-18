@@ -1019,10 +1019,16 @@ fincept_add_test(tst_backtest_protocol
 fincept_add_test(tst_backtest_request
     tst_backtest_request.cpp
     "${PROJECT_SOURCE_DIR}/src/services/backtesting/BacktestRequest.cpp")
+add_dependencies(tst_backtest_protocol FinceptTerminal_lrelease)
+target_compile_definitions(tst_backtest_protocol PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+add_dependencies(tst_backtest_request FinceptTerminal_lrelease)
+target_compile_definitions(tst_backtest_request PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 fincept_add_test(tst_backtest_result_model
     tst_backtest_result_model.cpp
     "${PROJECT_SOURCE_DIR}/src/services/backtesting/BacktestResultModel.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/backtesting/BacktestExportText.cpp")
+add_dependencies(tst_backtest_result_model FinceptTerminal_lrelease)
+target_compile_definitions(tst_backtest_result_model PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 
 # src/ui/widgets/SensitivityGrid.h: the pure rules of the shared sensitivity grid (X2) — colour
 # scale position (diverging around the base cell, sequential, direction), export text, axes.
@@ -1068,6 +1074,12 @@ fincept_add_test(tst_alt_allocation_math
 # Due-diligence checklist templates: item ids unique and stable (saved statuses are keyed by id).
 fincept_add_test(tst_alt_dd_templates
     tst_alt_dd_templates.cpp)
+fincept_add_test(tst_alt_language tst_alt_language.cpp
+    ../src/screens/alt_investments/AltResultLabels.cpp)
+target_link_libraries(tst_alt_language PRIVATE Qt6::Widgets)
+add_dependencies(tst_alt_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_alt_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_alt_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 # M&A football field (src/screens/ma_analytics/MaFootballFieldMath.h, header-only): bridge from EV to
 # per-share, LBO value band by interpolation, DCF grid range, rows that cannot be converted.
 fincept_add_test(tst_ma_football_field

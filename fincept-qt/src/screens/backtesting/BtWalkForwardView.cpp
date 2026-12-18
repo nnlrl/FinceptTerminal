@@ -579,7 +579,11 @@ void BtWalkForwardView::render_kpis() {
     t_cov_->set_sub_label(std::isfinite(r.oos_coverage) ? tr("of the period traded out of sample") : QString());
 
     // MODE
-    const QString mode = r.mode.isEmpty() ? QString() : r.mode.toUpper();
+    QString mode = r.mode;
+    if (mode == QLatin1String("rolling"))
+        mode = tr("ROLLING");
+    else if (mode == QLatin1String("anchored"))
+        mode = tr("ANCHORED");
     t_mode_->set_state(mode.isEmpty() ? ui::StatTile::State::Error : ui::StatTile::State::Normal,
                        mode.isEmpty() ? tr("Mode not reported by %1").arg(engine_) : QString());
     t_mode_->set_value(mode.isEmpty() ? dash() : mode);

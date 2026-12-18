@@ -108,16 +108,19 @@ QString alt_live_button_text(const QString& action) {
 
 QString alt_live_tip(const QString& action) {
     if (action == QLatin1String("treasury"))
-        return alt_live_tr("Fill the Treasury par yield at this bond's maturity (U.S. Treasury daily curve, "
-                           "interpolated between tenors)");
+        return QCoreApplication::translate("AltInvestmentsScreen",
+            "Fill the Treasury par yield at this bond's maturity (U.S. Treasury daily curve, "
+            "interpolated between tenors)");
     if (action == QLatin1String("tbill"))
         return alt_live_tr("Fill the risk-free rate with the 3-month Treasury bill yield (U.S. Treasury daily curve)");
     if (action == QLatin1String("curve"))
-        return alt_live_tr("Fill spot (front contract) and the contracts nearest to 3, 6 and 12 months out "
-                           "(Yahoo Finance, delayed)");
+        return QCoreApplication::translate("AltInvestmentsScreen",
+            "Fill spot (front contract) and the contracts nearest to 3, 6 and 12 months out "
+            "(Yahoo Finance, delayed)");
     if (action == QLatin1String("context"))
-        return alt_live_tr("Show speculators' positioning (CFTC Commitments of Traders) and 36 months of World Bank "
-                           "monthly prices for this commodity");
+        return QCoreApplication::translate("AltInvestmentsScreen",
+            "Show speculators' positioning (CFTC Commitments of Traders) and 36 months of World Bank "
+            "monthly prices for this commodity");
     if (action == QLatin1String("quote"))
         return alt_live_tr("Fill the market price (and, for a preferred, the dividend rate) from Yahoo Finance");
     return alt_live_tr("Fill market cap, 24h volume and supply from CoinGecko's public API");

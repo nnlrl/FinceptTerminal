@@ -2,6 +2,7 @@
 // portfolio. See AltAllocationPanel.h.
 
 #include "screens/alt_investments/AltAllocationPanel.h"
+#include "screens/alt_investments/AltResultLabels.h"
 
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
@@ -414,6 +415,7 @@ void AltAllocationPanel::recompute() {
                             .arg(grid_->valid_row_count()));
 
     ui::result::Options o;
+    o.label_for = metric_label;
     o.kpi_paths = {QStringLiteral("total_value"), QStringLiteral("alternatives_value"),
                    QStringLiteral("alternatives_weight_pct"), QStringLiteral("unfunded_commitments"),
                    QStringLiteral("liquid_within_90_days"), QStringLiteral("unfunded_cover_multiple")};

@@ -14,6 +14,7 @@
 #include "ui/formatting/NumberFormat.h"
 #include "core/report/ReportBlocks.h"
 #include "screens/alt_investments/AltInvestmentsScreen.h"
+#include "screens/alt_investments/AltResultLabels.h"
 #include "services/python_cli/PythonCliService.h"
 #include "storage/cache/CacheManager.h"
 #include "ui/charts/ChartExport.h"
@@ -243,6 +244,11 @@ static QString stars_for(const QString& rating_str) {
 
 fincept::ui::result::Options AltInvestmentsScreen::result_options(const QString& command) const {
     ui::result::Options o;
+    o.label_for = [command](const QString& key) {
+        if (command == QLatin1String("eia") && key == QLatin1String("cap_rate"))
+            return alt::metric_label(QStringLiteral("eia_cap_rate"));
+        return alt::metric_label(key);
+    };
     o.unit_for = [](const QString&, const QString& key, double v) {
         return AltInvestmentsScreen::result_unit_for(key, v);
     };
@@ -322,7 +328,7 @@ void AltInvestmentsScreen::display_result(const QJsonObject& result, const QStri
     verdict_badge_->setStyleSheet(QString("color:%1; background:%2; font-size:" + fincept::ui::fonts::px(-1) + "px; font-weight:700;"
                                           " padding:4px 14px; letter-spacing:0.5px;")
                                       .arg(badge_color, badge_bg));
-    verdict_rec_->setText(rec);
+    verdict_rec_->setText(alt::analyzer_text(rec));
 
     last_result_ = result;
     last_command_ = command;
@@ -338,7 +344,7 @@ void AltInvestmentsScreen::display_result(const QJsonObject& result, const QStri
     if (!result_view_)
         return;
     result_view_->set_options(result_options(command));
-    result_view_->show_result(metrics, result);
+    result_view_->show_result(alt::display_metrics(metrics), result);
     add_analyzer_widgets(command, metrics);
     update_actions();
 }
@@ -462,18 +468,18 @@ static void alt_walk_blocks(const ui::result::Block& b, const QString& section, 
     case Kind::Kpis:
     case Kind::Fields:
         for (const auto& f : b.fields)
-            summary << QStringList{section.isEmpty() ? QStringLiteral("Result") : section, f.label,
+            summary << QStringList{section.isEmpty() ? AltInvestmentsScreen::tr("Result") : section, f.label,
                                    ui::result::format_value(f.value, f.unit, o)};
         break;
     case Kind::Caption:
-        summary << QStringList{section.isEmpty() ? QStringLiteral("Result") : section, b.title, b.text};
+        summary << QStringList{section.isEmpty() ? AltInvestmentsScreen::tr("Result") : section, b.title, b.text};
         break;
     case Kind::List:
         for (const QString& item : b.items)
-            summary << QStringList{here.isEmpty() ? QStringLiteral("Result") : here, QString(), item};
+            summary << QStringList{here.isEmpty() ? AltInvestmentsScreen::tr("Result") : here, QString(), item};
         break;
     case Kind::Table:
-        tables.append({here.isEmpty() ? QStringLiteral("Table") : here, b});
+        tables.append({here.isEmpty() ? AltInvestmentsScreen::tr("Table") : here, b});
         break;
     case Kind::Section:
         for (const auto& child : b.children)
@@ -491,7 +497,7 @@ QVector<AltInvestmentsScreen::ExportTable> AltInvestmentsScreen::export_tables()
     const QJsonObject metrics =
         last_result_.contains("metrics") ? last_result_["metrics"].toObject() : last_result_;
     const ui::result::Options o = result_options(last_command_);
-    const ui::result::Block root = ui::result::build(metrics, o);
+    const ui::result::Block root = ui::result::build(alt::display_metrics(metrics), o);
 
     ExportTable summary;
     summary.title = tr("Summary");

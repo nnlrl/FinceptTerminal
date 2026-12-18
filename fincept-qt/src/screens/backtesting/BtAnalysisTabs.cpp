@@ -59,20 +59,19 @@ QWidget* bt_at_spacer(QWidget* parent) {
 } // namespace
 
 QString bt_failure_title(const QString& code) {
-    auto t = [](const char* s) { return QCoreApplication::translate("fincept::screens::bt::BtAnalysisTab", s); };
     if (code == QLatin1String("DATA"))
-        return t("No market data");
+        return BtAnalysisTab::tr("No market data");
     if (code == QLatin1String("INPUT"))
-        return t("Check the inputs");
+        return BtAnalysisTab::tr("Check the inputs");
     if (code == QLatin1String("ENGINE"))
-        return t("The engine failed");
+        return BtAnalysisTab::tr("The engine failed");
     if (code == QLatin1String("MISSING_PACKAGE"))
-        return t("Library not installed");
+        return BtAnalysisTab::tr("Library not installed");
     if (code == QLatin1String("TIMEOUT"))
-        return t("Timed out");
+        return BtAnalysisTab::tr("Timed out");
     if (code == QLatin1String("NO_ENVELOPE") || code == QLatin1String("BAD_OUTPUT") || code == QLatin1String("PROCESS"))
-        return t("The engine stopped without a result");
-    return t("The run failed");
+        return BtAnalysisTab::tr("The engine stopped without a result");
+    return BtAnalysisTab::tr("The run failed");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
