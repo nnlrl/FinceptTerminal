@@ -76,6 +76,8 @@ class ConflictMonitorPanel : public QWidget {
 
     // Map
     fincept::ui::WorldMapWidget* map_widget_ = nullptr;
+    QLabel* map_title_ = nullptr;
+    QLabel* basemap_cap_ = nullptr;
     QComboBox* map_type_combo_ = nullptr; // basemap selector in the map toolbar
     QVector<fincept::services::geo::NewsEvent> events_; // the page on screen (map re-filters it)
     QSet<QString> hidden_categories_;

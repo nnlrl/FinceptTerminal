@@ -8,6 +8,7 @@
 #include "ui/widgets/LoadingSkeleton.h"
 
 #include <QAction>
+#include <QCoreApplication>
 #include <QCursor>
 #include <QGridLayout>
 #include <QHBoxLayout>
@@ -27,10 +28,18 @@ using namespace fincept::services::geo;
 /// `id` is the HDX organisation slug; the pills are their fields of work.
 static QVector<RelationshipNode> organization_nodes() {
     QVector<RelationshipNode> nodes;
-    nodes.append({"unhcr", "UNHCR", "organization", "", {"displacement", "refugees"}});
-    nodes.append({"wfp", "WFP", "organization", "", {"food security", "humanitarian"}});
-    nodes.append({"world-health-organization", "WHO", "organization", "", {"health", "humanitarian"}});
-    nodes.append({"fao", "FAO", "organization", "", {"food security", "agriculture"}});
+    nodes.append({"unhcr", "UNHCR", "organization", "",
+                  {QCoreApplication::translate("HdxTopic", "displacement"),
+                   QCoreApplication::translate("HdxTopic", "refugees")}});
+    nodes.append({"wfp", "WFP", "organization", "",
+                  {QCoreApplication::translate("HdxTopic", "food security"),
+                   QCoreApplication::translate("HdxTopic", "humanitarian")}});
+    nodes.append({"world-health-organization", "WHO", "organization", "",
+                  {QCoreApplication::translate("HdxTopic", "health"),
+                   QCoreApplication::translate("HdxTopic", "humanitarian")}});
+    nodes.append({"fao", "FAO", "organization", "",
+                  {QCoreApplication::translate("HdxTopic", "food security"),
+                   QCoreApplication::translate("HdxTopic", "agriculture")}});
     return nodes;
 }
 
@@ -400,14 +409,25 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
     name_hl->setContentsMargins(0, 0, 0, 0);
     name_hl->setSpacing(6);
 
-    auto* name = new QLabel(node.label.toUpper(), name_row);
+    auto* name = new QLabel(node.label, name_row);
     name->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;")
                             .arg(col_hex)
                             .arg(ui::fonts::SMALL.get())
                             .arg(ui::fonts::DATA_FAMILY));
     name_hl->addWidget(name, 1);
 
-    const QString badge_text = node.severity.isEmpty() ? node.type.toUpper() : node.severity.toUpper();
+    auto badge_label = [](const QString& code) {
+        if (code == "critical")
+            return tr("CRITICAL");
+        if (code == "high")
+            return tr("HIGH");
+        if (code == "medium")
+            return tr("MEDIUM");
+        if (code == "organization")
+            return tr("ORGANIZATION");
+        return code;
+    };
+    const QString badge_text = badge_label(node.severity.isEmpty() ? node.type : node.severity);
     auto* badge = new QLabel(badge_text, name_row);
     badge->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:700; font-family:%3;"
                                  "padding:2px 6px; background:%4; border:1px solid %5;"
@@ -421,7 +441,7 @@ QWidget* RelationshipPanel::build_node_card(const RelationshipNode& node, QWidge
     vl->addWidget(name_row);
 
     // Live figure (event count) when there is one, else the node type.
-    auto* type_lbl = new QLabel(detail.isEmpty() ? node.type.toUpper() : detail, card);
+    auto* type_lbl = new QLabel(detail.isEmpty() ? badge_label(node.type) : detail, card);
     type_lbl->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3;")
                                 .arg(ui::colors::TEXT_SECONDARY())
                                 .arg(ui::fonts::TINY.get())
@@ -510,7 +530,7 @@ void RelationshipPanel::show_node_menu(QWidget* card) {
 
 void RelationshipPanel::changeEvent(QEvent* event) {
     if (event->type() == QEvent::LanguageChange)
-        retranslateUi();
+        rebuild_sections();
     QWidget::changeEvent(event);
 }
 
@@ -573,7 +593,6 @@ void RelationshipPanel::retranslateUi() {
         sec_crisis_->setText(tr("EVENT CATEGORIES") + scope);
     if (sec_orgs_)
         sec_orgs_->setText(tr("ORGANIZATIONS"));
-    // Node-card entity names/types/connections are fixed data values (not translated).
 }
 
 } // namespace fincept::screens

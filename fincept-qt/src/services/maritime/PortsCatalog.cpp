@@ -152,7 +152,7 @@ void PortsCatalog::search_by_name(const QString& query, int limit) {
 
 void PortsCatalog::search_by_bbox(double min_lat, double max_lat, double min_lng, double max_lng, int limit) {
     if (max_lat <= min_lat || max_lng <= min_lng) {
-        emit error_occurred(QStringLiteral("bbox"), QStringLiteral("Invalid bbox"));
+        emit error_occurred(QStringLiteral("bbox"), tr("Invalid bbox"));
         return;
     }
     const QString context = bbox_context(min_lat, max_lat, min_lng, max_lng);

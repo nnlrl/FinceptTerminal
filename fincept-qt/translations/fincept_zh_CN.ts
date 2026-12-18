@@ -180,6 +180,536 @@
     </message>
 </context>
 <context>
+    <name>GeoEventCategory</name>
+    <message>
+        <source>Armed Conflict</source>
+        <translation>武装冲突</translation>
+    </message>
+    <message>
+        <source>Terrorism</source>
+        <translation>恐怖主义</translation>
+    </message>
+    <message>
+        <source>Protests</source>
+        <translation>抗议活动</translation>
+    </message>
+    <message>
+        <source>Civilian Violence</source>
+        <translation>针对平民的暴力</translation>
+    </message>
+    <message>
+        <source>Riots</source>
+        <translation>骚乱</translation>
+    </message>
+    <message>
+        <source>Political Violence</source>
+        <translation>政治暴力</translation>
+    </message>
+    <message>
+        <source>Crisis</source>
+        <translation>危机</translation>
+    </message>
+    <message>
+        <source>Explosions</source>
+        <translation>爆炸事件</translation>
+    </message>
+    <message>
+        <source>Strategic</source>
+        <translation>战略动向</translation>
+    </message>
+    <message>
+        <source>Diplomacy</source>
+        <translation>外交</translation>
+    </message>
+    <message>
+        <source>Diplomatic</source>
+        <translation>外交活动</translation>
+    </message>
+    <message>
+        <source>Maritime</source>
+        <translation>海事</translation>
+    </message>
+    <message>
+        <source>Elections</source>
+        <translation>选举</translation>
+    </message>
+    <message>
+        <source>Sanctions</source>
+        <translation>制裁</translation>
+    </message>
+    <message>
+        <source>Nuclear</source>
+        <translation>核问题</translation>
+    </message>
+    <message>
+        <source>Cyber</source>
+        <translation>网络安全</translation>
+    </message>
+    <message>
+        <source>Not Geopol</source>
+        <translation>非地缘政治事件</translation>
+    </message>
+    <message>
+        <source>Food Security</source>
+        <translation>粮食安全</translation>
+    </message>
+    <message>
+        <source>%1 (Unclassified)</source>
+        <translation>%1（未分类）</translation>
+    </message>
+</context>
+<context>
+    <name>GeoTradeField</name>
+    <message>
+        <source>Efficiency gains</source>
+        <translation>效率提升</translation>
+    </message>
+    <message>
+        <source>Comparative advantage</source>
+        <translation>比较优势</translation>
+    </message>
+    <message>
+        <source>Resource allocation</source>
+        <translation>资源配置</translation>
+    </message>
+    <message>
+        <source>Scale economies</source>
+        <translation>规模经济</translation>
+    </message>
+    <message>
+        <source>Quantitative benefit</source>
+        <translation>量化收益</translation>
+    </message>
+    <message>
+        <source>Consumer benefits</source>
+        <translation>消费者收益</translation>
+    </message>
+    <message>
+        <source>Variety</source>
+        <translation>商品多样性</translation>
+    </message>
+    <message>
+        <source>Lower prices</source>
+        <translation>价格下降</translation>
+    </message>
+    <message>
+        <source>Quality improvement</source>
+        <translation>质量改善</translation>
+    </message>
+    <message>
+        <source>Consumer surplus gain</source>
+        <translation>消费者剩余增加</translation>
+    </message>
+    <message>
+        <source>Growth benefits</source>
+        <translation>增长收益</translation>
+    </message>
+    <message>
+        <source>Technology transfer</source>
+        <translation>技术转移</translation>
+    </message>
+    <message>
+        <source>Productivity spillovers</source>
+        <translation>生产率溢出</translation>
+    </message>
+    <message>
+        <source>Investment flows</source>
+        <translation>投资流动</translation>
+    </message>
+    <message>
+        <source>Innovation incentives</source>
+        <translation>创新激励</translation>
+    </message>
+    <message>
+        <source>Adjustment costs</source>
+        <translation>调整成本</translation>
+    </message>
+    <message>
+        <source>Job displacement</source>
+        <translation>就业岗位流失</translation>
+    </message>
+    <message>
+        <source>Regional impacts</source>
+        <translation>地区影响</translation>
+    </message>
+    <message>
+        <source>Skill premiums</source>
+        <translation>技能溢价</translation>
+    </message>
+    <message>
+        <source>Adjustment period</source>
+        <translation>调整期</translation>
+    </message>
+    <message>
+        <source>Distributional effects</source>
+        <translation>分配效应</translation>
+    </message>
+    <message>
+        <source>Income inequality</source>
+        <translation>收入不平等</translation>
+    </message>
+    <message>
+        <source>Factor returns</source>
+        <translation>要素回报</translation>
+    </message>
+    <message>
+        <source>Sectoral shifts</source>
+        <translation>产业结构变化</translation>
+    </message>
+    <message>
+        <source>Compensation needs</source>
+        <translation>补偿需求</translation>
+    </message>
+    <message>
+        <source>Vulnerability risks</source>
+        <translation>脆弱性风险</translation>
+    </message>
+    <message>
+        <source>Import dependence</source>
+        <translation>进口依赖</translation>
+    </message>
+    <message>
+        <source>Economic security</source>
+        <translation>经济安全</translation>
+    </message>
+    <message>
+        <source>Policy autonomy</source>
+        <translation>政策自主性</translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Tariffs</source>
+        <translation>关税</translation>
+    </message>
+    <message>
+        <source>Mechanism</source>
+        <translation>作用机制</translation>
+    </message>
+    <message>
+        <source>Economic effects</source>
+        <translation>经济效应</translation>
+    </message>
+    <message>
+        <source>Revenue generation</source>
+        <translation>财政收入</translation>
+    </message>
+    <message>
+        <source>Protection level</source>
+        <translation>保护程度</translation>
+    </message>
+    <message>
+        <source>Welfare impact</source>
+        <translation>福利影响</translation>
+    </message>
+    <message>
+        <source>Quotas</source>
+        <translation>配额</translation>
+    </message>
+    <message>
+        <source>Export subsidies</source>
+        <translation>出口补贴</translation>
+    </message>
+    <message>
+        <source>Non tariff barriers</source>
+        <translation>非关税壁垒</translation>
+    </message>
+    <message>
+        <source>Types</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Effects</source>
+        <translation>影响</translation>
+    </message>
+    <message>
+        <source>Measurement difficulty</source>
+        <translation>衡量难度</translation>
+    </message>
+    <message>
+        <source>Free trade area</source>
+        <translation>自由贸易区</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>定义</translation>
+    </message>
+    <message>
+        <source>Examples</source>
+        <translation>实例</translation>
+    </message>
+    <message>
+        <source>Advantages</source>
+        <translation>优势</translation>
+    </message>
+    <message>
+        <source>Disadvantages</source>
+        <translation>劣势</translation>
+    </message>
+    <message>
+        <source>Economic impact</source>
+        <translation>经济影响</translation>
+    </message>
+    <message>
+        <source>Customs union</source>
+        <translation>关税同盟</translation>
+    </message>
+    <message>
+        <source>Common market</source>
+        <translation>共同市场</translation>
+    </message>
+    <message>
+        <source>Economic union</source>
+        <translation>经济联盟</translation>
+    </message>
+    <message>
+        <source>Foreign direct investment</source>
+        <translation>外国直接投资</translation>
+    </message>
+    <message>
+        <source>Expected change</source>
+        <translation>预期变化</translation>
+    </message>
+    <message>
+        <source>Mechanisms</source>
+        <translation>作用机制</translation>
+    </message>
+    <message>
+        <source>Sectoral impact</source>
+        <translation>行业影响</translation>
+    </message>
+    <message>
+        <source>Quantitative estimate</source>
+        <translation>量化估算</translation>
+    </message>
+    <message>
+        <source>Domestic investment</source>
+        <translation>国内投资</translation>
+    </message>
+    <message>
+        <source>Productivity gains</source>
+        <translation>生产率提升</translation>
+    </message>
+    <message>
+        <source>Aggregate employment</source>
+        <translation>总体就业</translation>
+    </message>
+    <message>
+        <source>Short term</source>
+        <translation>短期</translation>
+    </message>
+    <message>
+        <source>Long term</source>
+        <translation>长期</translation>
+    </message>
+    <message>
+        <source>Skill composition</source>
+        <translation>技能结构</translation>
+    </message>
+    <message>
+        <source>Wage effects</source>
+        <translation>工资效应</translation>
+    </message>
+    <message>
+        <source>Average wages</source>
+        <translation>平均工资</translation>
+    </message>
+    <message>
+        <source>Wage distribution</source>
+        <translation>工资分布</translation>
+    </message>
+    <message>
+        <source>Sectoral variation</source>
+        <translation>行业差异</translation>
+    </message>
+    <message>
+        <source>Skill premium changes</source>
+        <translation>技能溢价变化</translation>
+    </message>
+    <message>
+        <source>Gdp impact</source>
+        <translation>对 GDP 的影响</translation>
+    </message>
+    <message>
+        <source>Magnitude</source>
+        <translation>幅度</translation>
+    </message>
+    <message>
+        <source>Channels</source>
+        <translation>传导渠道</translation>
+    </message>
+    <message>
+        <source>Time horizon</source>
+        <translation>时间跨度</translation>
+    </message>
+    <message>
+        <source>Persistence</source>
+        <translation>持续性</translation>
+    </message>
+    <message>
+        <source>Sectoral growth</source>
+        <translation>行业增长</translation>
+    </message>
+    <message>
+        <source>Regional effects</source>
+        <translation>地区影响</translation>
+    </message>
+    <message>
+        <source>Trade elasticity</source>
+        <translation>贸易弹性</translation>
+    </message>
+    <message>
+        <source>Efficiency gain</source>
+        <translation>效率提升</translation>
+    </message>
+    <message>
+        <source>Imports pct gdp used</source>
+        <translation>采用的进口额占 GDP 比重（%）</translation>
+    </message>
+    <message>
+        <source>Imports pct gdp source</source>
+        <translation>进口额占 GDP 比重的数据来源</translation>
+    </message>
+    <message>
+        <source>Price increase</source>
+        <translation>价格上涨</translation>
+    </message>
+    <message>
+        <source>Import reduction</source>
+        <translation>进口量下降</translation>
+    </message>
+    <message>
+        <source>Domestic production</source>
+        <translation>国内生产</translation>
+    </message>
+    <message>
+        <source>Tariff revenue</source>
+        <translation>关税收入</translation>
+    </message>
+    <message>
+        <source>Welfare loss</source>
+        <translation>福利损失</translation>
+    </message>
+    <message>
+        <source>Price effect</source>
+        <translation>价格效应</translation>
+    </message>
+    <message>
+        <source>Quantity certainty</source>
+        <translation>数量确定性</translation>
+    </message>
+    <message>
+        <source>Rent distribution</source>
+        <translation>配额租金分配</translation>
+    </message>
+    <message>
+        <source>Supply response</source>
+        <translation>供给反应</translation>
+    </message>
+    <message>
+        <source>Export increase</source>
+        <translation>出口增加</translation>
+    </message>
+    <message>
+        <source>Domestic price rise</source>
+        <translation>国内价格上涨</translation>
+    </message>
+    <message>
+        <source>Fiscal cost</source>
+        <translation>财政成本</translation>
+    </message>
+    <message>
+        <source>Foreign welfare</source>
+        <translation>国外福利</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>Import demand elasticity</source>
+        <translation>进口需求弹性</translation>
+    </message>
+    <message>
+        <source>Domestic supply elasticity</source>
+        <translation>国内供给弹性</translation>
+    </message>
+    <message>
+        <source>Export supply elasticity</source>
+        <translation>出口供给弹性</translation>
+    </message>
+    <message>
+        <source>Units</source>
+        <translation>单位</translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation>透明度</translation>
+    </message>
+    <message>
+        <source>Administrative burden</source>
+        <translation>行政负担</translation>
+    </message>
+    <message>
+        <source>Flexibility</source>
+        <translation>灵活性</translation>
+    </message>
+    <message>
+        <source>Trade creation</source>
+        <translation>贸易创造</translation>
+    </message>
+    <message>
+        <source>Welfare effect</source>
+        <translation>福利效应</translation>
+    </message>
+    <message>
+        <source>Trade diversion</source>
+        <translation>贸易转移</translation>
+    </message>
+    <message>
+        <source>Net effect</source>
+        <translation>净效应</translation>
+    </message>
+    <message>
+        <source>Export sectors</source>
+        <translation>出口行业</translation>
+    </message>
+    <message>
+        <source>Import competing sectors</source>
+        <translation>与进口商品竞争的行业</translation>
+    </message>
+    <message>
+        <source>Service sectors</source>
+        <translation>服务业</translation>
+    </message>
+    <message>
+        <source>Technology sectors</source>
+        <translation>科技行业</translation>
+    </message>
+    <message>
+        <source>Aggregate welfare</source>
+        <translation>总体福利</translation>
+    </message>
+    <message>
+        <source>Time dimension</source>
+        <translation>时间维度</translation>
+    </message>
+    <message>
+        <source>Policy implications</source>
+        <translation>政策含义</translation>
+    </message>
+    <message>
+        <source>Measurement challenges</source>
+        <translation>衡量难点</translation>
+    </message>
+    <message>
+        <source>Missing input</source>
+        <translation>缺失的输入参数</translation>
+    </message>
+</context>
+<context>
     <name>GovDataProviderPanel</name>
     <message>
         <source>Export CSV</source>
@@ -196,6 +726,41 @@
     <message>
         <source>Unable to open file for writing.</source>
         <translation>无法打开文件进行写入。</translation>
+    </message>
+</context>
+<context>
+    <name>HdxTopic</name>
+    <message>
+        <source>conflict</source>
+        <translation>冲突</translation>
+    </message>
+    <message>
+        <source>humanitarian</source>
+        <translation>人道主义</translation>
+    </message>
+    <message>
+        <source>displacement</source>
+        <translation>流离失所</translation>
+    </message>
+    <message>
+        <source>food security</source>
+        <translation>粮食安全</translation>
+    </message>
+    <message>
+        <source>health</source>
+        <translation>卫生健康</translation>
+    </message>
+    <message>
+        <source>education</source>
+        <translation>教育</translation>
+    </message>
+    <message>
+        <source>refugees</source>
+        <translation>难民</translation>
+    </message>
+    <message>
+        <source>agriculture</source>
+        <translation>农业</translation>
     </message>
 </context>
 <context>
@@ -322,6 +887,114 @@
     <message>
         <source>Value</source>
         <translation>数值</translation>
+    </message>
+</context>
+<context>
+    <name>MaritimePlaceType</name>
+    <message>
+        <source>strait</source>
+        <translation>海峡</translation>
+    </message>
+    <message>
+        <source>canal</source>
+        <translation>运河</translation>
+    </message>
+    <message>
+        <source>cape</source>
+        <translation>海角</translation>
+    </message>
+    <message>
+        <source>port area</source>
+        <translation>港区</translation>
+    </message>
+    <message>
+        <source>port</source>
+        <translation>港口</translation>
+    </message>
+    <message>
+        <source>harbour</source>
+        <translation>港湾</translation>
+    </message>
+    <message>
+        <source>bay</source>
+        <translation>海湾</translation>
+    </message>
+    <message>
+        <source>sea</source>
+        <translation>海域</translation>
+    </message>
+    <message>
+        <source>ocean</source>
+        <translation>大洋</translation>
+    </message>
+    <message>
+        <source>river</source>
+        <translation>河流</translation>
+    </message>
+    <message>
+        <source>island</source>
+        <translation>岛屿</translation>
+    </message>
+    <message>
+        <source>city</source>
+        <translation>城市</translation>
+    </message>
+    <message>
+        <source>town</source>
+        <translation>城镇</translation>
+    </message>
+    <message>
+        <source>village</source>
+        <translation>村庄</translation>
+    </message>
+    <message>
+        <source>country</source>
+        <translation>国家/地区</translation>
+    </message>
+    <message>
+        <source>state</source>
+        <translation>州</translation>
+    </message>
+    <message>
+        <source>county</source>
+        <translation>县</translation>
+    </message>
+    <message>
+        <source>municipality</source>
+        <translation>市镇</translation>
+    </message>
+    <message>
+        <source>administrative</source>
+        <translation>行政区</translation>
+    </message>
+</context>
+<context>
+    <name>MaritimeScreen</name>
+    <message>
+        <source>position age unknown</source>
+        <translation>定位时间未知</translation>
+    </message>
+    <message>
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n min old</source>
+        <translation>
+            <numerusform>%n 分钟前</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n hour(s) old</source>
+        <translation>
+            <numerusform>%n 小时前</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) old</source>
+        <translation>
+            <numerusform>%n 天前</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -5432,6 +6105,17 @@ Technical details are in the log file:
     <message>
         <source>OTHERS</source>
         <translation>其他</translation>
+    </message>
+</context>
+<context>
+    <name>TradeAnalysisPanel</name>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
     </message>
 </context>
 <context>
@@ -11788,7 +12472,7 @@ This will remove all holdings and transactions.</source>
     </message>
     <message>
         <source>MAPPED</source>
-        <translation>已映射</translation>
+        <translation>已标注</translation>
     </message>
     <message>
         <source>NATIONS</source>
@@ -11830,7 +12514,7 @@ This will remove all holdings and transactions.</source>
     </message>
     <message>
         <source>SOURCE</source>
-        <translation>源</translation>
+        <translation>来源</translation>
     </message>
     <message>
         <source>OPEN SOURCE  ↗</source>
@@ -11843,6 +12527,60 @@ This will remove all holdings and transactions.</source>
     <message>
         <source>No country data.</source>
         <translation>无国家/地区数据。</translation>
+    </message>
+    <message>
+        <source>BASEMAP</source>
+        <translation>底图</translation>
+    </message>
+    <message>
+        <source>CONFLICT MAP</source>
+        <translation>冲突地图</translation>
+    </message>
+    <message>
+        <source>Matched keywords</source>
+        <translation>匹配的关键词</translation>
+    </message>
+    <message>
+        <source>Conflict events</source>
+        <translation>冲突事件</translation>
+    </message>
+    <message>
+        <source>Geopolitical events from the news-events API. Arrow keys move between events; the detail panel and the map selection follow the highlighted row.</source>
+        <translation>新闻事件 API 提供的地缘政治事件。按方向键切换事件，详情面板和地图会同步显示所选行对应的事件。</translation>
+    </message>
+    <message>
+        <source>Event</source>
+        <translation>事件</translation>
+    </message>
+    <message>
+        <source>Matched keywords: %1</source>
+        <translation>匹配的关键词：%1</translation>
+    </message>
+    <message>
+        <source>Keywords the event classifier matched: %1</source>
+        <translation>事件分类器匹配的关键词：%1</translation>
+    </message>
+    <message>
+        <source>Keywords: %1</source>
+        <translation>关键词：%1</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>来源：%1</translation>
+    </message>
+    <message>
+        <source>Every mapped category is hidden — click a legend entry to show it again</source>
+        <translation>所有地图类别均已隐藏，点击图例项可重新显示</translation>
+    </message>
+    <message numerus="yes">
+        <source>None of these %n event(s) carry coordinates</source>
+        <translation>
+            <numerusform>这 %n 起事件均无坐标</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
     </message>
 </context>
 <context>
@@ -22509,11 +23247,11 @@ fred.stlouisfed.org/docs/api/api_key.html</translation>
     </message>
     <message>
         <source>e.g. Ukraine</source>
-        <translation>例如 乌克兰</translation>
+        <translation>例如 Ukraine</translation>
     </message>
     <message>
         <source>e.g. Kyiv</source>
-        <translation>例如 基辅</translation>
+        <translation>例如 Kyiv</translation>
     </message>
     <message>
         <source>APPLY FILTERS</source>
@@ -22553,7 +23291,7 @@ fred.stlouisfed.org/docs/api/api_key.html</translation>
     </message>
     <message>
         <source>CREDITS: —</source>
-        <translation>额度：—</translation>
+        <translation>积分：—</translation>
     </message>
     <message>
         <source>READY</source>
@@ -22565,7 +23303,7 @@ fred.stlouisfed.org/docs/api/api_key.html</translation>
     </message>
     <message>
         <source>%1 MAPPED / %2 LOADED</source>
-        <translation>%1 已映射 / %2 已加载</translation>
+        <translation>%1 已标注 / %2 已加载</translation>
     </message>
     <message>
         <source>Events on map: %1
@@ -22577,11 +23315,251 @@ API 中的总数：%3</translation>
     </message>
     <message>
         <source>CREDITS: %1</source>
-        <translation>额度：%1</translation>
+        <translation>积分：%1</translation>
     </message>
     <message>
         <source>ERROR</source>
         <translation>错误</translation>
+    </message>
+    <message>
+        <source>AUTO ⟳ OFF</source>
+        <translation>自动 ⟳ 关</translation>
+    </message>
+    <message>
+        <source>PLANS</source>
+        <translation>套餐</translation>
+    </message>
+    <message>
+        <source>Credits are running low — see Plans &amp; Pricing</source>
+        <translation>积分余额偏低，查看套餐与价格</translation>
+    </message>
+    <message>
+        <source>Included with your Pro plan — no credits used</source>
+        <translation>已包含在 Pro 套餐内，不消耗积分</translation>
+    </message>
+    <message>
+        <source>AUTO ⟳ 5m</source>
+        <translation>自动 ⟳ 5 分钟</translation>
+    </message>
+    <message>
+        <source>OUT OF CREDITS</source>
+        <translation>积分不足</translation>
+    </message>
+    <message>
+        <source>◀ PREV</source>
+        <translation>◀ 上一页</translation>
+    </message>
+    <message>
+        <source>NEXT ▶</source>
+        <translation>下一页 ▶</translation>
+    </message>
+    <message>
+        <source>LOADING THE LATEST EVENTS…</source>
+        <translation>正在加载最新事件…</translation>
+    </message>
+    <message>
+        <source>Events not loaded yet — LOAD EVENTS (3 credits) plots them here</source>
+        <translation>尚未加载事件，点击“加载事件”（3 积分）在此绘制</translation>
+    </message>
+    <message>
+        <source>NOT LOADED</source>
+        <translation>尚未加载</translation>
+    </message>
+    <message>
+        <source>Events are loaded on request: LOAD EVENTS or ⟳ REFRESH (3 credits).</source>
+        <translation>事件按需加载。点击“加载事件”或“⟳ 刷新”（3 积分）。</translation>
+    </message>
+    <message>
+        <source>Filter by country</source>
+        <translation>按国家/地区筛选</translation>
+    </message>
+    <message>
+        <source>Filter by city</source>
+        <translation>按城市筛选</translation>
+    </message>
+    <message>
+        <source>Filter by event category</source>
+        <translation>按事件类别筛选</translation>
+    </message>
+    <message>
+        <source>⟳ REFRESH · 3 CR</source>
+        <translation>⟳ 刷新 · 3 积分</translation>
+    </message>
+    <message>
+        <source>Fetch the latest events for the filters and page on screen (3 credits)</source>
+        <translation>根据当前筛选条件和页码获取最新事件（3 积分）</translation>
+    </message>
+    <message>
+        <source>PAGE %1</source>
+        <translation>第 %1 页</translation>
+    </message>
+    <message>
+        <source>Newer events (previous page)</source>
+        <translation>较新的事件（上一页）</translation>
+    </message>
+    <message>
+        <source>Older events (next page) — each page uses API credits</source>
+        <translation>较早的事件（下一页），每页均消耗 API 积分</translation>
+    </message>
+    <message>
+        <source>Re-fetch the current events page every 5 minutes while this screen is visible. Each fetch uses API credits; off by default.</source>
+        <translation>页面可见时每 5 分钟重新获取当前页事件。每次请求均消耗 API 积分，默认关闭。</translation>
+    </message>
+    <message>
+        <source>Fincept API credit balance after the last events request</source>
+        <translation>上次事件请求后的 Fincept API 积分余额</translation>
+    </message>
+    <message>
+        <source>READY · %1 MIN OLD</source>
+        <translation>就绪 · %1 分钟前</translation>
+    </message>
+    <message>
+        <source>READY · JUST NOW</source>
+        <translation>就绪 · 刚刚</translation>
+    </message>
+    <message>
+        <source>Events fetched at %1 and reused without spending credits. ⟳ REFRESH fetches the latest (3 credits).</source>
+        <translation>正在使用 %1 获取的事件，不消耗积分。点击“⟳ 刷新”获取最新事件（3 积分）。</translation>
+    </message>
+    <message>
+        <source>Latest geopolitical events</source>
+        <translation>最新地缘政治事件</translation>
+    </message>
+    <message>
+        <source>All countries · all categories</source>
+        <translation>所有国家/地区 · 所有类别</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>筛选条件</translation>
+    </message>
+    <message>
+        <source>LOAD EVENTS</source>
+        <translation>加载事件</translation>
+    </message>
+    <message>
+        <source>BROWSE HDX DATA (FREE)</source>
+        <translation>浏览 HDX 数据（免费）</translation>
+    </message>
+    <message>
+        <source>Conflict, protest and crisis events from the Fincept news-event feed: plotted on the map, ranked by category and hotspot, newest first. Events are loaded on request — opening this screen never spends credits.</source>
+        <translation>Fincept 新闻事件源中的冲突、抗议和危机事件按时间倒序显示，并在地图上标出，提供类别和热点地区排名。事件按需加载，打开页面不消耗积分。</translation>
+    </message>
+    <message>
+        <source>%1 newest events</source>
+        <translation>最新 %1 起事件</translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation>页码</translation>
+    </message>
+    <message>
+        <source>Kept</source>
+        <translation>已保留</translation>
+    </message>
+    <message>
+        <source>Shown again on your next start, free</source>
+        <translation>下次启动可免费查看</translation>
+    </message>
+    <message>
+        <source>WHAT LOAD FETCHES</source>
+        <translation>加载内容</translation>
+    </message>
+    <message>
+        <source>3 credits per load · balance %1</source>
+        <translation>每次加载消耗 3 积分，余额 %1</translation>
+    </message>
+    <message>
+        <source>3 credits per load</source>
+        <translation>每次加载消耗 3 积分</translation>
+    </message>
+    <message>
+        <source>LOAD EVENTS (3 CREDITS)</source>
+        <translation>加载事件（3 积分）</translation>
+    </message>
+    <message>
+        <source>No events match these filters</source>
+        <translation>没有符合筛选条件的事件</translation>
+    </message>
+    <message>
+        <source>The feed returned no events for this page.</source>
+        <translation>事件源未返回本页数据。</translation>
+    </message>
+    <message>
+        <source>Nothing was reported for %1 on this page. Widen the filters or clear them for the global feed.</source>
+        <translation>本页没有与“%1”相关的事件。请放宽筛选条件，或清除筛选以查看全球事件。</translation>
+    </message>
+    <message>
+        <source>CLEAR FILTERS</source>
+        <translation>清除筛选</translation>
+    </message>
+    <message>
+        <source>CLEAR FILTERS (3 CREDITS)</source>
+        <translation>清除筛选（3 积分）</translation>
+    </message>
+    <message>
+        <source>AS OF %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>The events of your last load (%1), shown without spending credits. ⟳ REFRESH fetches the latest (3 credits).</source>
+        <translation>显示上次加载的事件（%1），不消耗积分。点击“⟳ 刷新”获取最新事件（3 积分）。</translation>
+    </message>
+    <message>
+        <source>PAGE %1 / %2</source>
+        <translation>第 %1 页，共 %2 页</translation>
+    </message>
+    <message>
+        <source>Balance after the last request (it used %1 credits)</source>
+        <translation>上次请求后的余额（该次消耗 %1 积分）</translation>
+    </message>
+    <message>
+        <source>Fincept API credit balance</source>
+        <translation>Fincept API 积分余额</translation>
+    </message>
+    <message>
+        <source>Hidden on the map — click to show these events again</source>
+        <translation>已在地图上隐藏，点击可重新显示此类事件</translation>
+    </message>
+    <message>
+        <source>Click to hide these events on the map</source>
+        <translation>点击在地图上隐藏此类事件</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept to load geopolitical events</source>
+        <translation>请登录 Fincept 以加载地缘政治事件</translation>
+    </message>
+    <message>
+        <source>Out of Fincept credits — events cannot load (3 credits per update)</source>
+        <translation>Fincept 积分不足，无法加载事件（每次更新需 3 积分）</translation>
+    </message>
+    <message>
+        <source>Events could not be loaded (network) — APPLY FILTERS retries</source>
+        <translation>事件加载失败（网络错误），点击“应用筛选”重试</translation>
+    </message>
+    <message>
+        <source>Events could not be loaded: %1</source>
+        <translation>事件加载失败：%1</translation>
+    </message>
+    <message>
+        <source>ERROR: %1</source>
+        <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>%1
+
+%2
+
+Click APPLY FILTERS to retry.</source>
+        <translation>%1
+
+%2
+
+点击“应用筛选”重试。</translation>
+    </message>
+    <message>
+        <source>Out of Fincept credits — loading events costs 3 credits. Top up or change your plan (PLANS in the status bar), then retry.</source>
+        <translation>Fincept 积分不足。加载事件需 3 积分。请点击状态栏中的“套餐”，充值或更改套餐后重试。</translation>
     </message>
 </context>
 <context>
@@ -23778,6 +24756,62 @@ The selector shows all CKAN portals covered by the universal provider.</source>
     <message>
         <source>%1 datasets</source>
         <translation>%1 个数据集</translation>
+    </message>
+    <message>
+        <source>HDX data could not be loaded: %1 — adjust the query or retry.</source>
+        <translation>HDX 数据加载失败：%1。请调整查询条件或重试。</translation>
+    </message>
+    <message>
+        <source>LOAD MORE</source>
+        <translation>加载更多</translation>
+    </message>
+    <message>
+        <source>Fetch %1 more datasets for this view</source>
+        <translation>为当前视图再获取 %1 个数据集</translation>
+    </message>
+    <message>
+        <source>HDX datasets</source>
+        <translation>HDX 数据集</translation>
+    </message>
+    <message>
+        <source>Humanitarian Data Exchange datasets. Press Enter on a row to open it on data.humdata.org.</source>
+        <translation>人道主义数据交换平台的数据集。选中一行并按回车键，在 data.humdata.org 上打开。</translation>
+    </message>
+    <message>
+        <source>SEARCHING THE HUMANITARIAN DATA EXCHANGE…</source>
+        <translation>正在搜索人道主义数据交换平台…</translation>
+    </message>
+    <message>
+        <source>Country (or ISO3 code). Leave empty to search by topic instead.</source>
+        <translation>国家/地区（或 ISO3 代码）。留空则按主题搜索。</translation>
+    </message>
+    <message>
+        <source>Source: &lt;a href="https://data.humdata.org"&gt;Humanitarian Data Exchange (HDX)&lt;/a&gt;, OCHA. Each dataset carries its own licence and attribution — open the dataset page before redistributing or citing it.</source>
+        <translation>数据来源：联合国人道主义事务协调厅（OCHA）的&lt;a href="https://data.humdata.org"&gt;人道主义数据交换平台（HDX）&lt;/a&gt;。各数据集的许可和署名要求不同，转发或引用前请查看对应的数据集页面。</translation>
+    </message>
+    <message>
+        <source>Licence: %1</source>
+        <translation>许可：%1</translation>
+    </message>
+    <message>
+        <source>since %1</source>
+        <translation>自 %1 起</translation>
+    </message>
+    <message>
+        <source>%1 of %2 datasets</source>
+        <translation>已显示 %1 个数据集，共 %2 个</translation>
+    </message>
+    <message>
+        <source>No HDX datasets matched this query</source>
+        <translation>未找到符合条件的 HDX 数据集</translation>
+    </message>
+    <message>
+        <source>Try a broader term or a different country.</source>
+        <translation>请尝试更宽泛的关键词或其他国家/地区。</translation>
+    </message>
+    <message>
+        <source>Free public data — no Fincept credits</source>
+        <translation>免费公开数据，不消耗 Fincept 积分</translation>
     </message>
 </context>
 <context>
@@ -26779,7 +27813,7 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>CREDITS: —</source>
-        <translation>额度：—</translation>
+        <translation>积分：—</translation>
     </message>
     <message>
         <source>GLOBAL VIEW (200 VESSELS)</source>
@@ -26827,7 +27861,7 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>TRADE CORRIDORS</source>
-        <translation>贸易走廊</translation>
+        <translation>贸易航线</translation>
     </message>
     <message>
         <source>Route</source>
@@ -26871,11 +27905,11 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>From</source>
-        <translation>起点</translation>
+        <translation>出发港</translation>
     </message>
     <message>
         <source>To</source>
-        <translation>终点</translation>
+        <translation>目的港</translation>
     </message>
     <message>
         <source>Progress</source>
@@ -26911,7 +27945,7 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>e.g. Strait of Malacca</source>
-        <translation>例如 马六甲海峡</translation>
+        <translation>例如 Strait of Malacca</translation>
     </message>
     <message>
         <source>SEARCH PLACES</source>
@@ -26927,11 +27961,11 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>▾ ADVANCED: RAW BBOX</source>
-        <translation>▾ 高级：原始 BBOX</translation>
+        <translation>▾ 高级：边界框坐标</translation>
     </message>
     <message>
         <source>▸ ADVANCED: RAW BBOX</source>
-        <translation>▸ 高级：原始 BBOX</translation>
+        <translation>▸ 高级：边界框坐标</translation>
     </message>
     <message>
         <source>MIN LATITUDE</source>
@@ -26959,7 +27993,7 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>e.g. Rotterdam</source>
-        <translation>例如 鹿特丹</translation>
+        <translation>例如 Rotterdam</translation>
     </message>
     <message>
         <source>SEARCH PORTS</source>
@@ -27039,7 +28073,7 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>Set a valid bbox in AREA SEARCH first.</source>
-        <translation>请先在“区域搜索”中设置有效的 bbox。</translation>
+        <translation>请先在“搜索区域”中设置有效的边界框。</translation>
     </message>
     <message>
         <source>LOADING GLOBAL...</source>
@@ -27051,7 +28085,7 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>INVALID BBOX</source>
-        <translation>BBOX 无效</translation>
+        <translation>边界框无效</translation>
     </message>
     <message>
         <source>SEARCHING...</source>
@@ -27139,7 +28173,7 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>CREDITS: %1</source>
-        <translation>额度：%1</translation>
+        <translation>积分：%1</translation>
     </message>
     <message>
         <source>NO HISTORY</source>
@@ -27156,6 +28190,526 @@ to reset your PIN and regain access.</source>
     <message>
         <source>HISTORY: %1 (%2 positions)</source>
         <translation>历史：%1（%2 个位置）</translation>
+    </message>
+    <message>
+        <source>BASEMAP</source>
+        <translation>底图</translation>
+    </message>
+    <message>
+        <source>AUTO ⟳ OFF</source>
+        <translation>自动 ⟳ 关</translation>
+    </message>
+    <message>
+        <source>PLANS</source>
+        <translation>套餐</translation>
+    </message>
+    <message>
+        <source>Credits are running low — see Plans &amp; Pricing</source>
+        <translation>积分余额偏低，查看套餐与价格</translation>
+    </message>
+    <message>
+        <source>AUTO ⟳ 5m</source>
+        <translation>自动 ⟳ 5 分钟</translation>
+    </message>
+    <message>
+        <source>OUT OF CREDITS</source>
+        <translation>积分不足</translation>
+    </message>
+    <message>
+        <source>FLEET INTELLIGENCE</source>
+        <translation>船队概况</translation>
+    </message>
+    <message>
+        <source>LOADED</source>
+        <translation>已加载</translation>
+    </message>
+    <message>
+        <source>IN REGION</source>
+        <translation>区域内</translation>
+    </message>
+    <message>
+        <source>MOVING</source>
+        <translation>航行中</translation>
+    </message>
+    <message>
+        <source>AVG SPEED</source>
+        <translation>平均航速</translation>
+    </message>
+    <message>
+        <source>DEST PORTS</source>
+        <translation>目的港</translation>
+    </message>
+    <message>
+        <source>LIVE VESSEL MAP</source>
+        <translation>实时船位图</translation>
+    </message>
+    <message>
+        <source>⟳ REFRESH</source>
+        <translation>⟳ 刷新</translation>
+    </message>
+    <message>
+        <source>CHOKEPOINTS</source>
+        <translation>航运要道</translation>
+    </message>
+    <message>
+        <source>SHOW ALL VESSELS</source>
+        <translation>显示全部船舶</translation>
+    </message>
+    <message>
+        <source>UPDATED:</source>
+        <translation>更新时间：</translation>
+    </message>
+    <message>
+        <source>Vessel positions</source>
+        <translation>船舶位置</translation>
+    </message>
+    <message>
+        <source>Voyage history of IMO %1</source>
+        <translation>IMO %1 的历史航迹</translation>
+    </message>
+    <message>
+        <source>LOAD HISTORY</source>
+        <translation>加载航迹</translation>
+    </message>
+    <message>
+        <source>LOAD POSITIONS</source>
+        <translation>加载船位</translation>
+    </message>
+    <message>
+        <source>SHOW PORTS &amp; CHOKEPOINTS (FREE)</source>
+        <translation>显示港口和航运要道（免费）</translation>
+    </message>
+    <message>
+        <source>Every reported position of this vessel: the trail on the map, speed over ground and the fixes in the table. Loaded on request.</source>
+        <translation>按需加载该船舶上报的全部位置，包括地图航迹、对地航速和定位点列表。</translation>
+    </message>
+    <message>
+        <source>%1 credits per history</source>
+        <translation>每次查询航迹消耗 %1 积分</translation>
+    </message>
+    <message>
+        <source>LOAD HISTORY (%1 CREDITS)</source>
+        <translation>加载航迹（%1 积分）</translation>
+    </message>
+    <message>
+        <source>Live vessel positions</source>
+        <translation>实时船位</translation>
+    </message>
+    <message>
+        <source>AIS positions of the ships in an area: plotted on the map with speed, heading and route progress, the busiest trade corridors and fleet statistics. Loaded on request — opening this screen never spends credits.</source>
+        <translation>在地图上查看区域内船舶的 AIS 位置、航速、船艏向和航程进度，以及最繁忙的贸易航线和船队统计。按需加载，打开页面不消耗积分。</translation>
+    </message>
+    <message>
+        <source>Area</source>
+        <translation>区域</translation>
+    </message>
+    <message>
+        <source>Global view — 200 ships spread worldwide</source>
+        <translation>全球视图，展示分布在世界各地的 200 艘船</translation>
+    </message>
+    <message>
+        <source>%1° … %2° N, %3° … %4° E</source>
+        <translation>%1° … %2° N，%3° … %4° E</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>或</translation>
+    </message>
+    <message>
+        <source>a key shipping lane on the right, or draw an area</source>
+        <translation>选择右侧主要航道，或在地图上绘制区域</translation>
+    </message>
+    <message>
+        <source>%1 credits per area search · balance %2</source>
+        <translation>每次区域搜索消耗 %1 积分，余额 %2</translation>
+    </message>
+    <message>
+        <source>%1 credits per area search</source>
+        <translation>每次区域搜索消耗 %1 积分</translation>
+    </message>
+    <message>
+        <source>LOAD GLOBAL VIEW (%1 CREDITS)</source>
+        <translation>加载全球视图（%1 积分）</translation>
+    </message>
+    <message>
+        <source>LOAD THIS AREA (%1 CREDITS)</source>
+        <translation>加载此区域（%1 积分）</translation>
+    </message>
+    <message>
+        <source>Pick an area, a key shipping lane or the global view first.</source>
+        <translation>请先选择区域、主要航道或全球视图。</translation>
+    </message>
+    <message>
+        <source>Nothing to load</source>
+        <translation>暂无可加载的内容</translation>
+    </message>
+    <message>
+        <source>OPENING THE LAST RESULT</source>
+        <translation>正在打开上次结果</translation>
+    </message>
+    <message>
+        <source>IMO numbers are 7 digits (e.g. 9344745).</source>
+        <translation>IMO 编号应为 7 位数字（例如 9344745）。</translation>
+    </message>
+    <message>
+        <source>INVALID IMO</source>
+        <translation>IMO 编号无效</translation>
+    </message>
+    <message>
+        <source>No corridors in this load</source>
+        <translation>本次未发现贸易航线</translation>
+    </message>
+    <message>
+        <source>None of the loaded vessels reports both a departure and a destination port. Load a busier area to see its trade corridors.</source>
+        <translation>已加载的船舶均未同时报告出发港和目的港。请加载更繁忙的区域以查看贸易航线。</translation>
+    </message>
+    <message>
+        <source>No vessel positions reported in this area</source>
+        <translation>此区域暂无船位报告</translation>
+    </message>
+    <message>
+        <source>Cached copy, %1 min old — ⟳ REFRESH fetches the latest (uses credits)</source>
+        <translation>缓存于 %1 分钟前，点击“⟳ 刷新”获取最新数据（消耗积分）</translation>
+    </message>
+    <message>
+        <source>AS OF %1 · ⟳ REFRESH = 8 CR</source>
+        <translation>截至 %1 · ⟳ 刷新需 8 积分</translation>
+    </message>
+    <message>
+        <source>Vessel positions of your last load (%1), shown without spending credits. ⟳ REFRESH fetches the latest (8 credits).</source>
+        <translation>显示上次加载的船位（%1），不消耗积分。点击“⟳ 刷新”获取最新数据（8 积分）。</translation>
+    </message>
+    <message>
+        <source>READY (table: newest %1 of %2, map: %3)</source>
+        <translation>就绪（表格显示最新 %1 条，共 %2 条，地图显示 %3 条）</translation>
+    </message>
+    <message>
+        <source>UNAVAILABLE</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>No positions recorded for IMO %1.</source>
+        <translation>暂无 IMO %1 的船位记录。</translation>
+    </message>
+    <message>
+        <source>The server has no positions recorded for IMO %1.</source>
+        <translation>服务器没有 IMO %1 的船位记录。</translation>
+    </message>
+    <message>
+        <source>No voyage history</source>
+        <translation>暂无历史航迹</translation>
+    </message>
+    <message>
+        <source>History unavailable: %1</source>
+        <translation>无法获取历史航迹：%1</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept to load vessel positions</source>
+        <translation>请登录 Fincept 以加载船位</translation>
+    </message>
+    <message>
+        <source>Out of Fincept credits — a vessel area search costs 8 credits</source>
+        <translation>Fincept 积分不足，每次区域搜索需 8 积分</translation>
+    </message>
+    <message>
+        <source>Vessel positions could not be loaded (network / timeout) — ⟳ REFRESH retries</source>
+        <translation>船位加载失败（网络错误或超时），点击“⟳ 刷新”重试</translation>
+    </message>
+    <message>
+        <source>Vessel search failed: %1</source>
+        <translation>船舶搜索失败：%1</translation>
+    </message>
+    <message>
+        <source>Out of Fincept credits. Top up or change your plan (PLANS in the top bar), then retry — a failed request is not charged.</source>
+        <translation>Fincept 积分不足。请点击顶部的“套餐”充值或更改套餐后重试，失败的请求不扣费。</translation>
+    </message>
+    <message>
+        <source>Out of Fincept credits</source>
+        <translation>Fincept 积分不足</translation>
+    </message>
+    <message>
+        <source>LOCAL DATA</source>
+        <translation>本地数据</translation>
+    </message>
+    <message>
+        <source>Fincept Marine API health checks are disabled in this build.</source>
+        <translation>此版本已停用 Fincept Marine API 健康检查。</translation>
+    </message>
+    <message>
+        <source>NOT CONFIGURED</source>
+        <translation>未配置</translation>
+    </message>
+    <message>
+        <source>The server has no marine database configured, so vessel searches cannot return data.</source>
+        <translation>服务器未配置海事数据库，船舶搜索无法返回数据。</translation>
+    </message>
+    <message>
+        <source>DB OFFLINE</source>
+        <translation>数据库离线</translation>
+    </message>
+    <message>
+        <source>The server did not report the marine database status.</source>
+        <translation>服务器未报告海事数据库状态。</translation>
+    </message>
+    <message>
+        <source>The marine database is unreachable (%1); vessel searches will fail until it is back.</source>
+        <translation>无法连接海事数据库（%1），恢复连接后才能搜索船舶。</translation>
+    </message>
+    <message>
+        <source>The marine database is offline on the server — vessel data unavailable</source>
+        <translation>服务器上的海事数据库已离线，无法获取船舶数据</translation>
+    </message>
+    <message>
+        <source>No record count while the marine database is offline.</source>
+        <translation>海事数据库离线时无法获取记录数。</translation>
+    </message>
+    <message>
+        <source>Vessels on corridor: %1</source>
+        <translation>航线船舶数：%1</translation>
+    </message>
+    <message>
+        <source>Under way (&gt; 0.5 kn): %1 of %2</source>
+        <translation>航行中（&gt; 0.5 kn）：%1 / %2</translation>
+    </message>
+    <message>
+        <source>Avg speed: %1  ·  Avg progress: %2</source>
+        <translation>平均航速：%1  ·  平均进度：%2</translation>
+    </message>
+    <message>
+        <source>%1 kn</source>
+        <translation>%1 kn</translation>
+    </message>
+    <message numerus="yes">
+        <source>CORRIDOR: %1 (%n vessel(s))</source>
+        <translation>
+            <numerusform>航线：%1（%n 艘船）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>SELECTED VESSEL</source>
+        <translation>所选船舶</translation>
+    </message>
+    <message>
+        <source>IMO %1</source>
+        <translation>IMO %1</translation>
+    </message>
+    <message>
+        <source>stationary</source>
+        <translation>静止</translation>
+    </message>
+    <message>
+        <source>under way</source>
+        <translation>航行中</translation>
+    </message>
+    <message>
+        <source>fresh</source>
+        <translation>近期上报</translation>
+    </message>
+    <message numerus="yes">
+        <source>older than %n h</source>
+        <translation>
+            <numerusform>超过 %n 小时</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Reported %1</source>
+        <translation>上报时间：%1</translation>
+    </message>
+    <message>
+        <source>The API did not report a position timestamp for this vessel.</source>
+        <translation>API 未返回该船舶的定位时间。</translation>
+    </message>
+    <message>
+        <source>progress</source>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <source>No route progress reported</source>
+        <translation>暂无航程进度报告</translation>
+    </message>
+    <message>
+        <source>Position: %1, %2  ·  %3</source>
+        <translation>位置：%1, %2  ·  %3</translation>
+    </message>
+    <message>
+        <source>Reported %1 UTC</source>
+        <translation>上报时间：%1 UTC</translation>
+    </message>
+    <message>
+        <source>ORIGIN: %1</source>
+        <translation>出发港：%1</translation>
+    </message>
+    <message>
+        <source>DEST: %1</source>
+        <translation>目的港：%1</translation>
+    </message>
+    <message>
+        <source>Click to show this fix on the map</source>
+        <translation>点击在地图上查看此定位点</translation>
+    </message>
+    <message>
+        <source>Too few timestamped positions to chart the speed</source>
+        <translation>带时间戳的定位点过少，无法绘制航速图</translation>
+    </message>
+    <message>
+        <source>HISTORY: %1 · IMO %2 (%3 positions)</source>
+        <translation>航迹：%1 · IMO %2（%3 个定位点）</translation>
+    </message>
+    <message>
+        <source>Reported</source>
+        <translation>上报时间</translation>
+    </message>
+    <message>
+        <source>%1
+IMO %2
+Position reported: %3 (%4)</source>
+        <translation>%1
+IMO %2
+船位上报时间：%3（%4）</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>Fincept API credit balance after the last vessel request</source>
+        <translation>上次船舶查询后的 Fincept API 积分余额</translation>
+    </message>
+    <message>
+        <source>Select a corridor to show only its vessels in the table and on the map</source>
+        <translation>选择航线后，表格和地图将仅显示该航线上的船舶</translation>
+    </message>
+    <message>
+        <source>Trade corridors</source>
+        <translation>贸易航线</translation>
+    </message>
+    <message>
+        <source>Departure → destination port pairs of the loaded vessels, busiest first. Click one to show only its vessels.</source>
+        <translation>按繁忙程度排列已加载船舶的出发港和目的港组合。点击航线可仅显示该航线的船舶。</translation>
+    </message>
+    <message>
+        <source>Show the world's major ports (Natural Earth, offline)</source>
+        <translation>显示全球主要港口（Natural Earth 离线数据）</translation>
+    </message>
+    <message>
+        <source>Show the maritime chokepoints: straits and canals carrying most seaborne trade</source>
+        <translation>显示承担大部分海运贸易的海峡和运河等航运要道</translation>
+    </message>
+    <message>
+        <source>POSITIONS</source>
+        <translation>定位点</translation>
+    </message>
+    <message>
+        <source>FIRST FIX</source>
+        <translation>首次定位</translation>
+    </message>
+    <message>
+        <source>LAST FIX</source>
+        <translation>末次定位</translation>
+    </message>
+    <message>
+        <source>AVG SPEED (KN)</source>
+        <translation>平均航速（kn）</translation>
+    </message>
+    <message>
+        <source>MAX SPEED (KN)</source>
+        <translation>最高航速（kn）</translation>
+    </message>
+    <message>
+        <source>SPEED OVER GROUND (KN)</source>
+        <translation>对地航速（kn）</translation>
+    </message>
+    <message>
+        <source>Vessels not loaded yet — 8 credits per area search</source>
+        <translation>尚未加载船位，每次区域搜索需 8 积分</translation>
+    </message>
+    <message>
+        <source>Vessel positions are loaded on request (8 credits per area search).</source>
+        <translation>船位按需加载，每次区域搜索消耗 8 积分。</translation>
+    </message>
+    <message>
+        <source>SPEED (KN)</source>
+        <translation>航速（kn）</translation>
+    </message>
+    <message>
+        <source>HEADING</source>
+        <translation>船艏向</translation>
+    </message>
+    <message>
+        <source>DRAUGHT (M)</source>
+        <translation>吃水（m）</translation>
+    </message>
+    <message>
+        <source>ROUTE PROGRESS</source>
+        <translation>航程进度</translation>
+    </message>
+    <message>
+        <source>FIX AGE</source>
+        <translation>距上次定位</translation>
+    </message>
+    <message>
+        <source>Place search results</source>
+        <translation>地点搜索结果</translation>
+    </message>
+    <message>
+        <source>Click or press Enter on a place to load vessels in its bounding box.</source>
+        <translation>点击地点或按回车键，加载该地点边界框内的船舶。</translation>
+    </message>
+    <message>
+        <source>Port search results</source>
+        <translation>港口搜索结果</translation>
+    </message>
+    <message>
+        <source>Click or press Enter on a port to plot it on the map.</source>
+        <translation>点击港口或按回车键，在地图上标出该港口。</translation>
+    </message>
+    <message>
+        <source>Drop the corridor filter and show the whole loaded fleet again</source>
+        <translation>清除航线筛选，重新显示已加载的全部船舶</translation>
+    </message>
+    <message>
+        <source>Load the vessels in %1 (8 credits)</source>
+        <translation>加载 %1 区域内的船舶（8 积分）</translation>
+    </message>
+    <message>
+        <source>Key shipping lanes — click one to load its vessels (8 credits).</source>
+        <translation>点击主要航道加载船舶（8 积分）。</translation>
+    </message>
+    <message>
+        <source>Top 20</source>
+        <translation>前 20 名</translation>
+    </message>
+    <message>
+        <source>The 20 busiest container ports — click one to plot it (free).</source>
+        <translation>最繁忙的 20 个集装箱港口，点击即可在地图上标出（免费）。</translation>
+    </message>
+    <message>
+        <source>Kept</source>
+        <translation>已保留</translation>
+    </message>
+    <message>
+        <source>Shown again on your next start, free</source>
+        <translation>下次启动可免费查看</translation>
+    </message>
+    <message>
+        <source>WHAT LOAD FETCHES</source>
+        <translation>加载内容</translation>
+    </message>
+    <message>
+        <source>%1
+bbox: %2,%3 → %4,%5</source>
+        <translation>%1
+边界框：%2,%3 → %4,%5</translation>
+    </message>
+    <message>
+        <source>%1
+UN/LOCODE: %2</source>
+        <translation>%1
+UN/LOCODE：%2</translation>
+    </message>
+    <message>
+        <source>NOT LOADED</source>
+        <translation>尚未加载</translation>
     </message>
 </context>
 <context>
@@ -41952,6 +43506,202 @@ Account: %2</source>
         <source>datasets</source>
         <translation>数据集</translation>
     </message>
+    <message>
+        <source>LOADING</source>
+        <translation>加载中</translation>
+    </message>
+    <message>
+        <source>LOADING…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>NOT LOADED</source>
+        <translation>尚未加载</translation>
+    </message>
+    <message>
+        <source>WHAT LOAD FETCHES</source>
+        <translation>加载内容</translation>
+    </message>
+    <message>
+        <source>HDX datasets</source>
+        <translation>HDX 数据集</translation>
+    </message>
+    <message>
+        <source>Waiting for the live event statistics.</source>
+        <translation>正在等待实时事件统计数据。</translation>
+    </message>
+    <message>
+        <source>Fetch the live country and category statistics of the news-event feed (two lists, 3 Fincept credits each).</source>
+        <translation>获取新闻事件源中各国家/地区和类别的实时统计数据（两份列表，每份消耗 3 个 Fincept 积分）。</translation>
+    </message>
+    <message>
+        <source>%1 events</source>
+        <translation>%1 起事件</translation>
+    </message>
+    <message>
+        <source>LOADING EVENT STATISTICS…</source>
+        <translation>正在加载事件统计…</translation>
+    </message>
+    <message>
+        <source>LOADING LIVE EVENT STATISTICS…</source>
+        <translation>正在加载实时事件统计…</translation>
+    </message>
+    <message>
+        <source>Most active countries and event categories</source>
+        <translation>事件最多的国家/地区和事件类别</translation>
+    </message>
+    <message>
+        <source>Load event statistics or open the Monitor tab for event counts.</source>
+        <translation>请加载事件统计，或打开“监测”标签页查看事件数量。</translation>
+    </message>
+    <message>
+        <source>LOAD EVENT STATISTICS</source>
+        <translation>加载事件统计</translation>
+    </message>
+    <message>
+        <source>Live statistics could not be loaded</source>
+        <translation>实时统计加载失败</translation>
+    </message>
+    <message>
+        <source>6 credits per load (countries + categories)</source>
+        <translation>每次加载消耗 6 积分（国家/地区和类别）</translation>
+    </message>
+    <message>
+        <source>RETRY (6 CREDITS)</source>
+        <translation>重试（6 积分）</translation>
+    </message>
+    <message>
+        <source>Cards for the busiest countries and event categories of the news-event feed, ranked by event count with a relative severity band. Load events on the MONITOR tab to see the counts of that page here for free.</source>
+        <translation>按事件数量排列新闻事件源中最活跃的国家/地区和事件类别，并标注相对严重程度。在“监测”标签页加载事件后，可在这里免费查看该页的统计。</translation>
+    </message>
+    <message>
+        <source>3 credits</source>
+        <translation>3 积分</translation>
+    </message>
+    <message>
+        <source>Countries list</source>
+        <translation>国家/地区列表</translation>
+    </message>
+    <message>
+        <source>Categories list</source>
+        <translation>类别列表</translation>
+    </message>
+    <message>
+        <source>6 hours — reopening is free</source>
+        <translation>6 小时内可免费重新打开</translation>
+    </message>
+    <message>
+        <source>Kept for</source>
+        <translation>保留时间</translation>
+    </message>
+    <message>
+        <source>Not loaded automatically — 6 credits per load</source>
+        <translation>不会自动加载，每次加载消耗 6 积分</translation>
+    </message>
+    <message>
+        <source>LOAD LIVE STATISTICS (6 CREDITS)</source>
+        <translation>加载实时统计（6 积分）</translation>
+    </message>
+    <message>
+        <source>  ·  LATEST %1 EVENTS</source>
+        <translation>  ·  最新 %1 起事件</translation>
+    </message>
+    <message>
+        <source>No entries in this list.</source>
+        <translation>此列表暂无条目。</translation>
+    </message>
+    <message>
+        <source>MOST ACTIVE COUNTRIES</source>
+        <translation>事件最多的国家/地区</translation>
+    </message>
+    <message>
+        <source>EVENT CATEGORIES</source>
+        <translation>事件类别</translation>
+    </message>
+    <message>
+        <source>Click to browse %1 datasets on HDX</source>
+        <translation>点击浏览 HDX 上与 %1 相关的数据集</translation>
+    </message>
+    <message>
+        <source>Click for related events and HDX datasets</source>
+        <translation>点击查看相关事件和 HDX 数据集</translation>
+    </message>
+    <message>
+        <source>Show %1 events in Monitor</source>
+        <translation>在“监测”中查看 %1 的事件</translation>
+    </message>
+    <message>
+        <source>Browse %1 datasets on HDX</source>
+        <translation>在 HDX 上浏览 %1 的数据集</translation>
+    </message>
+    <message>
+        <source>Browse HDX datasets: %1</source>
+        <translation>浏览 HDX 数据集：%1</translation>
+    </message>
+    <message>
+        <source>PLACEHOLDER</source>
+        <translation>占位数据</translation>
+    </message>
+    <message>
+        <source>Fetching the live event statistics.</source>
+        <translation>正在获取实时事件统计。</translation>
+    </message>
+    <message>
+        <source>LATEST %1 EVENTS</source>
+        <translation>最新 %1 起事件</translation>
+    </message>
+    <message>
+        <source>Counts of the events page loaded on the Monitor tab (no credits). LOAD LIVE STATISTICS ranks the whole feed.</source>
+        <translation>显示“监测”标签页当前已加载的事件统计（免费）。点击“加载实时统计”查看整个事件源的排名。</translation>
+    </message>
+    <message>
+        <source>The live statistics are loaded on request (6 credits).</source>
+        <translation>实时统计按需加载（6 积分）。</translation>
+    </message>
+    <message>
+        <source>LOAD LIVE STATISTICS · 6 CR</source>
+        <translation>加载实时统计 · 6 积分</translation>
+    </message>
+    <message>
+        <source>Load country and category statistics.</source>
+        <translation>加载国家/地区和类别统计。</translation>
+    </message>
+    <message>
+        <source>Counts of %1 example events on the Monitor tab.</source>
+        <translation>“监测”标签页中 %1 起示例事件的统计。</translation>
+    </message>
+    <message>
+        <source>Example country and category statistics.</source>
+        <translation>国家/地区和类别的示例统计。</translation>
+    </message>
+    <message>
+        <source>Counts of the %1 events on the Monitor tab, with severity relative to the busiest entry (critical ≥ 50 %, high ≥ 20 % of its events). LOAD LIVE STATISTICS ranks the whole feed. Click a card for its events in the Monitor and its HDX datasets.</source>
+        <translation>“监测”标签页中 %1 起事件的统计。严重程度按事件数相对于最高值的比例划分（极高 ≥ 50 %，高 ≥ 20 %）。点击“加载实时统计”查看整个事件源的排名。点击卡片查看对应事件和 HDX 数据集。</translation>
+    </message>
+    <message>
+        <source>Live event statistics: the most active countries and event categories of the news-event feed, with severity relative to the busiest entry (critical ≥ 50 %, high ≥ 20 % of its events). Click a card for its events in the Monitor and its HDX datasets.</source>
+        <translation>实时事件统计显示新闻事件源中事件最多的国家/地区和类别。严重程度按事件数相对于最高值的比例划分（极高 ≥ 50 %，高 ≥ 20 %）。点击卡片查看对应事件和 HDX 数据集。</translation>
+    </message>
+    <message>
+        <source>COUNTRIES: %1  |  CATEGORIES: %2  |  ORGANIZATIONS: %3</source>
+        <translation>国家/地区：%1  ｜  类别：%2  ｜  组织：%3</translation>
+    </message>
+    <message>
+        <source>CRITICAL</source>
+        <translation>极高</translation>
+    </message>
+    <message>
+        <source>HIGH</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>MEDIUM</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>ORGANIZATION</source>
+        <translation>组织</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::ReportBuilderScreen</name>
@@ -46982,6 +48732,218 @@ Create a real ticket and our team will respond within 24 hours.</source>
     <message>
         <source>Error</source>
         <translation>错误</translation>
+    </message>
+    <message>
+        <source>RUNNING ANALYSIS…</source>
+        <translation>正在分析…</translation>
+    </message>
+    <message>
+        <source>Unknown analysis.</source>
+        <translation>未知的分析类型。</translation>
+    </message>
+    <message>
+        <source>EFFICIENCY GAIN</source>
+        <translation>效率提升</translation>
+    </message>
+    <message>
+        <source>vs autarky, % of real income</source>
+        <translation>相对于自给自足状态，占实际收入的百分比</translation>
+    </message>
+    <message>
+        <source>CONSUMER SURPLUS GAIN</source>
+        <translation>消费者剩余增加</translation>
+    </message>
+    <message>
+        <source>% of GDP (input)</source>
+        <translation>占 GDP 的百分比（输入值）</translation>
+    </message>
+    <message>
+        <source>BENEFITS</source>
+        <translation>收益</translation>
+    </message>
+    <message>
+        <source>COSTS</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>NET WELFARE</source>
+        <translation>净福利</translation>
+    </message>
+    <message>
+        <source>PRICE RISE (TARIFF)</source>
+        <translation>价格涨幅（关税）</translation>
+    </message>
+    <message>
+        <source>IMPORTS (TARIFF)</source>
+        <translation>进口量（关税）</translation>
+    </message>
+    <message>
+        <source>elasticity 1.5</source>
+        <translation>弹性为 1.5</translation>
+    </message>
+    <message>
+        <source>DOMESTIC OUTPUT</source>
+        <translation>国内产出</translation>
+    </message>
+    <message>
+        <source>DEADWEIGHT LOSS</source>
+        <translation>无谓损失</translation>
+    </message>
+    <message>
+        <source>% of pre-tariff import bill</source>
+        <translation>占征税前进口额的百分比</translation>
+    </message>
+    <message>
+        <source>EXPORTS (SUBSIDY)</source>
+        <translation>出口量（补贴）</translation>
+    </message>
+    <message>
+        <source>FISCAL COST</source>
+        <translation>财政成本</translation>
+    </message>
+    <message>
+        <source>% of export value</source>
+        <translation>占出口额的百分比</translation>
+    </message>
+    <message>
+        <source>Domestic price</source>
+        <translation>国内价格</translation>
+    </message>
+    <message>
+        <source>Trade volume</source>
+        <translation>贸易量</translation>
+    </message>
+    <message>
+        <source>Tariff</source>
+        <translation>关税</translation>
+    </message>
+    <message>
+        <source>Export subsidy</source>
+        <translation>出口补贴</translation>
+    </message>
+    <message>
+        <source>TARIFFS</source>
+        <translation>关税</translation>
+    </message>
+    <message>
+        <source>QUOTAS</source>
+        <translation>配额</translation>
+    </message>
+    <message>
+        <source>EXPORT SUBSIDIES</source>
+        <translation>出口补贴</translation>
+    </message>
+    <message>
+        <source>NON-TARIFF BARRIERS</source>
+        <translation>非关税壁垒</translation>
+    </message>
+    <message>
+        <source>COMPARISON</source>
+        <translation>对比</translation>
+    </message>
+    <message>
+        <source>RECOMMENDATION</source>
+        <translation>建议</translation>
+    </message>
+    <message>
+        <source>TRADE CREATION</source>
+        <translation>贸易创造</translation>
+    </message>
+    <message>
+        <source>TRADE DIVERSION</source>
+        <translation>贸易转移</translation>
+    </message>
+    <message>
+        <source>NET EFFECT</source>
+        <translation>净效应</translation>
+    </message>
+    <message>
+        <source>creation − diversion</source>
+        <translation>贸易创造 − 贸易转移</translation>
+    </message>
+    <message>
+        <source>Trade creation</source>
+        <translation>贸易创造</translation>
+    </message>
+    <message>
+        <source>Trade diversion</source>
+        <translation>贸易转移</translation>
+    </message>
+    <message>
+        <source>INTEGRATION LEVEL</source>
+        <translation>一体化程度</translation>
+    </message>
+    <message>
+        <source>CREATION VS DIVERSION</source>
+        <translation>贸易创造与贸易转移</translation>
+    </message>
+    <message>
+        <source>MOTIVATIONS</source>
+        <translation>动因</translation>
+    </message>
+    <message>
+        <source>SUCCESS FACTORS</source>
+        <translation>成功因素</translation>
+    </message>
+    <message>
+        <source>GDP LEVEL GAIN</source>
+        <translation>GDP 水平提升</translation>
+    </message>
+    <message>
+        <source>permanent, over 10-15 years</source>
+        <translation>10 至 15 年内实现的永久性提升</translation>
+    </message>
+    <message>
+        <source>GDP GAIN</source>
+        <translation>GDP 增量</translation>
+    </message>
+    <message>
+        <source>FDI INCREASE</source>
+        <translation>外国直接投资（FDI）增长</translation>
+    </message>
+    <message>
+        <source>over 5 years</source>
+        <translation>5 年内</translation>
+    </message>
+    <message>
+        <source>PRODUCTIVITY</source>
+        <translation>生产率</translation>
+    </message>
+    <message>
+        <source>over 5-10 years</source>
+        <translation>5 至 10 年内</translation>
+    </message>
+    <message>
+        <source>RECOMMENDED SUPPORTING POLICIES</source>
+        <translation>配套政策建议</translation>
+    </message>
+    <message>
+        <source>INVESTMENT</source>
+        <translation>投资</translation>
+    </message>
+    <message>
+        <source>EMPLOYMENT &amp; WAGES</source>
+        <translation>就业与工资</translation>
+    </message>
+    <message>
+        <source>GROWTH</source>
+        <translation>增长</translation>
+    </message>
+    <message>
+        <source>SHOW RAW JSON</source>
+        <translation>显示原始 JSON</translation>
+    </message>
+    <message>
+        <source>HIDE RAW JSON</source>
+        <translation>隐藏原始 JSON</translation>
+    </message>
+    <message>
+        <source>The analysis did not return a result.</source>
+        <translation>分析未返回结果。</translation>
+    </message>
+    <message>
+        <source>The analysis did not return a result. Check the inputs and run it again.</source>
+        <translation>分析未返回结果。请检查输入后重新运行。</translation>
     </message>
 </context>
 <context>
@@ -57327,6 +59289,39 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>fincept::services::geo::GeopoliticsService</name>
+    <message>
+        <source>Sign in to Fincept to load geopolitics events.</source>
+        <translation>请登录 Fincept 以加载地缘政治事件。</translation>
+    </message>
+    <message>
+        <source>Out of Fincept credits (3 per update). Top up or upgrade in Plans &amp; Pricing, then refresh — paused until then.</source>
+        <translation>Fincept 积分不足，每次更新需 3 积分。请在“套餐与价格”中充值或升级后刷新，当前已暂停更新。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::maritime::MaritimeService</name>
+    <message>
+        <source>Out of Fincept credits (1 per vessel update). Top up or upgrade in Plans &amp; Pricing, then refresh — paused until then.</source>
+        <translation>Fincept 积分不足，每次更新船位需 1 积分。请在“套餐与价格”中充值或升级后刷新，当前已暂停更新。</translation>
+    </message>
+    <message>
+        <source>No vessel data returned</source>
+        <translation>未返回船舶数据</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept to load vessel data.</source>
+        <translation>请登录 Fincept 以加载船舶数据。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::maritime::PortsCatalog</name>
+    <message>
+        <source>Invalid bbox</source>
+        <translation>边界框无效</translation>
+    </message>
+</context>
+<context>
     <name>fincept::surface::Surface3DWidget</name>
     <message>
         <source>3D NOT APPLICABLE</source>
@@ -64137,6 +66132,81 @@ It downloads several GB and runs in the background, so you can keep using the te
     </message>
 </context>
 <context>
+    <name>fincept::ui::WorldMapWidget</name>
+    <message>
+        <source>MAP</source>
+        <translation>地图</translation>
+    </message>
+    <message>
+        <source>SATELLITE</source>
+        <translation>卫星</translation>
+    </message>
+    <message>
+        <source>NIGHT LIGHTS</source>
+        <translation>夜间灯光</translation>
+    </message>
+    <message>
+        <source>World map</source>
+        <translation>世界地图</translation>
+    </message>
+    <message>
+        <source>Drag to pan, scroll or press + / - to zoom, arrow keys to move. Click a marker for its details; click a numbered cluster to zoom into it.</source>
+        <translation>拖动或按方向键移动地图，滚动鼠标滚轮或按 + / - 缩放。点击标记查看详情，点击带数字的标记群放大该区域。</translation>
+    </message>
+    <message>
+        <source>Port: %1</source>
+        <translation>港口：%1</translation>
+    </message>
+    <message>
+        <source>Chokepoint: %1</source>
+        <translation>航运要道：%1</translation>
+    </message>
+    <message>
+        <source>Offline base map is missing from this build</source>
+        <translation>此版本缺少离线底图</translation>
+    </message>
+    <message>
+        <source>Loading map…</source>
+        <translation>正在加载地图…</translation>
+    </message>
+    <message>
+        <source>%1 imagery unreachable — showing the offline map, retrying</source>
+        <translation>无法获取%1影像，已显示离线地图，正在重试</translation>
+    </message>
+    <message>
+        <source>%1 imagery unreachable (%2) — showing the offline map, retrying</source>
+        <translation>无法获取%1影像（%2），已显示离线地图，正在重试</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 千米</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 米</translation>
+    </message>
+    <message>
+        <source>Imagery: %1</source>
+        <translation>影像来源：%1</translation>
+    </message>
+    <message>
+        <source>Made with Natural Earth</source>
+        <translation>底图数据来自 Natural Earth</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) here — click to zoom in</source>
+        <translation>
+            <numerusform>此处有 %n 项，点击放大</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>… and %n more</source>
+        <translation>
+            <numerusform>…另有 %n 项</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::algo::BacktestReportPanel</name>
     <message>
         <source>Run a backtest to see performance, equity curve and trades.</source>
@@ -67352,6 +69422,17 @@ Score = 50 + 25 × average z (0 = deep risk-off, 100 = strong risk-on), from dai
         <source>“%1” is too large.</source>
         <comment>parse_amount error</comment>
         <translation>“%1”超出允许范围。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::map::ImageryTiles</name>
+    <message>
+        <source>timed out</source>
+        <translation>请求超时</translation>
+    </message>
+    <message>
+        <source>unreadable image</source>
+        <translation>无法读取影像</translation>
     </message>
 </context>
 <context>

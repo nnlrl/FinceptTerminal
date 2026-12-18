@@ -171,10 +171,15 @@ void MaritimeScreen::retranslateUi() {
     // Top bar
     if (brand_label_)
         brand_label_->setText(tr("FINCEPT MARITIME INTELLIGENCE"));
-    // credits_label_ / vessel_count_label_ carry live counts and refresh on the
-    // next data update; only their idle defaults are re-applied here.
-    if (credits_label_ && credits_label_->text() == QStringLiteral("CREDITS: —"))
+    if (last_credits_ >= 0)
+        update_credits(last_credits_);
+    else if (credits_label_)
         credits_label_->setText(tr("CREDITS: —"));
+    if (map_type_combo_) {
+        const auto labels = ui::WorldMapWidget::basemap_labels();
+        for (int i = 0; i < labels.size(); ++i)
+            map_type_combo_->setItemText(i, labels[i]);
+    }
 
     // Left panel
     if (global_btn_)
@@ -243,8 +248,19 @@ void MaritimeScreen::retranslateUi() {
         place_query_edit_->setPlaceholderText(tr("e.g. Strait of Malacca"));
     if (place_btn_)
         place_btn_->setText(tr("SEARCH PLACES"));
-    if (place_table_)
+    if (place_table_) {
         place_table_->setHorizontalHeaderLabels({tr("Place"), tr("Type")});
+        const bool sorted = place_table_->isSortingEnabled();
+        place_table_->setSortingEnabled(false);
+        for (int row = 0; row < place_table_->rowCount(); ++row) {
+            const auto* name = place_table_->item(row, 0);
+            auto* type = place_table_->item(row, 1);
+            const int index = name ? name->data(Qt::UserRole).toInt() : -1;
+            if (type && index >= 0 && index < place_results_.size())
+                type->setText(place_type_label(place_results_[index].type));
+        }
+        place_table_->setSortingEnabled(sorted);
+    }
     if (area_toggle_)
         area_toggle_->setText(area_toggle_->isChecked() ? tr("▾ ADVANCED: RAW BBOX") : tr("▸ ADVANCED: RAW BBOX"));
     if (coord_min_lat_cap_)
@@ -310,7 +326,7 @@ void MaritimeScreen::set_status(const QString& text, const char* tone) {
     if (!status_label_)
         return;
     status_label_->setText(text);
-    status_label_->setToolTip(QString()); // drop any earlier error detail
+    status_label_->setToolTip(text); // full status when the bar is narrow
     mt_set_tone(status_label_, tone);
 }
 
