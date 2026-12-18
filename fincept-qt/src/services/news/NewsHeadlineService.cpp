@@ -1,5 +1,6 @@
 #include "services/news/NewsHeadlineService.h"
 
+#include "core/config/RssHeadlineConsent.h"
 #include "services/news/NewsLanguage.h"
 #include "services/news/NewsService.h"
 #include "storage/cache/CacheManager.h"
@@ -34,8 +35,44 @@ void NewsHeadlineService::pause_requests(int delay_ms) {
         pause_.start(delay_ms);
 }
 
+QString RSSFeed::article_feed_id() const {
+    return public_feed ? id : rss_consent::scope(id, url);
+}
+
+bool NewsHeadlineService::auto_translate(const RSSFeed& feed) {
+    return feed.public_feed || rss_consent::allowed(feed.article_feed_id());
+}
+
+bool NewsHeadlineService::set_auto_translate(const RSSFeed& feed, bool enabled) {
+    if (feed.public_feed)
+        return false;
+    const bool saved = rss_consent::set_allowed(feed.id, feed.url, enabled);
+    const auto id = feed.article_feed_id();
+    if (!enabled || !saved) {
+        // Discard old work even if the user opts back in before a reply or
+        // retry arrives. A request already handed to the network cannot be unsent.
+        const auto revoked = [&id](const Job& job) { return !job.first.public_feed && job.first.feed_id == id; };
+        pending_.removeIf(revoked);
+        for (auto* timers : {&active_, &cooling_}) {
+            for (const auto& job : timers->keys()) {
+                if (!revoked(job))
+                    continue;
+                auto* timer = timers->take(job);
+                timer->stop();
+                timer->deleteLater();
+            }
+        }
+        for (const auto& job : failures_.keys())
+            if (revoked(job))
+                failures_.remove(job);
+        dispatch();
+    }
+    emit consent_changed(id);
+    return saved;
+}
+
 bool NewsHeadlineService::Key::allowed() const {
-    return public_feed && !feed_id.isEmpty() && !original.trimmed().isEmpty();
+    return !feed_id.isEmpty() && !original.trimmed().isEmpty() && (public_feed || rss_consent::allowed(feed_id));
 }
 
 QString NewsHeadlineService::Key::cache_key() const {
@@ -48,6 +85,9 @@ NewsHeadline NewsHeadlineService::cached(const NewsArticle& article) {
     const Key key{article.feed_id, article.public_feed, article.headline};
     if (key.allowed()) {
         if (const auto data = CacheManager::instance().try_get(key.cache_key())) {
+            // History reads can overlap revocation while waiting for the database.
+            if (!key.allowed())
+                return {article.headline, {}, {}};
             const auto obj = QJsonDocument::fromJson(data->toUtf8()).object();
             return {article.headline, obj["en"].toString(), obj["zh-CN"].toString()};
         }
@@ -139,9 +179,12 @@ void NewsHeadlineService::retry_later(const Job& job) {
     // Two automatic retries. After that only a fresh view request may restart
     // the cycle, and a repaint during the cooldown cannot bypass it.
     const int failures = ++failures_[job];
-    cooling_.insert(job);
+    auto* timer = new QTimer(this);
+    timer->setSingleShot(true);
+    cooling_.insert(job, timer);
     const int delay = failures == 1 ? 1000 : failures == 2 ? 4000 : 60000;
-    QTimer::singleShot(delay, this, [this, job, failures] {
+    connect(timer, &QTimer::timeout, this, [this, job, failures, timer] {
+        timer->deleteLater();
         cooling_.remove(job);
         if (failures > 2 || !job.first.allowed()) {
             failures_.remove(job);
@@ -150,6 +193,7 @@ void NewsHeadlineService::retry_later(const Job& job) {
         enqueue(job, Priority::Background);
         dispatch();
     });
+    timer->start(delay);
 }
 
 void NewsHeadlineService::finish(const Job& job, bool ok, QString translated, const QString& detected) {

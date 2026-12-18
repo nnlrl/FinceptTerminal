@@ -44,8 +44,20 @@ void AltInvestmentsScreen::setup_ui() {
     root->setSpacing(0);
     root->addWidget(create_header());
 
+    // Preserve the usable widths of the three panels without forcing a narrow window
+    // to grow beyond the viewport. Keep the catalogue counts in view when scrolling.
+    auto* scroll = new QScrollArea(this);
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    auto* body = new QWidget;
+    auto* content = new QVBoxLayout(body);
+    content->setContentsMargins(0, 0, 0, 0);
+    content->setSpacing(0);
+    scroll->setWidget(body);
+    root->addWidget(scroll, 1);
+
     // Modes: the analyzer catalogue (page 0) and the workbench panels, each built on first use.
-    root->addWidget(create_mode_strip());
+    content->addWidget(create_mode_strip());
     mode_stack_ = new QStackedWidget(this);
     mode_stack_->setObjectName(QStringLiteral("altModeStack"));
 
@@ -88,8 +100,8 @@ void AltInvestmentsScreen::setup_ui() {
     splitter->setSizes({left_w, form_w, 4000});
 
     mode_stack_->addWidget(splitter);
-    root->addWidget(mode_stack_, 1);
-    root->addWidget(create_status_bar());
+    content->addWidget(mode_stack_, 1);
+    content->addWidget(create_status_bar());
 
     // Esc stops a running analysis. Enabled only while one runs (set_loading), so it never takes Esc
     // from a field or a grid cell being edited.
@@ -117,22 +129,17 @@ QWidget* AltInvestmentsScreen::create_header() {
     tc->setSpacing(1);
     header_title_ = new QLabel(tr("ALTERNATIVE INVESTMENTS"), bar);
     header_title_->setObjectName("altHeaderTitle");
-    // Counts come from the catalog: the label used to hard-code "27 ANALYZERS" while only 24 exist.
-    int analyzer_total = 0;
-    for (const auto& cat : categories_)
-        analyzer_total += static_cast<int>(cat.analyzers.size());
-    header_sub_ = new QLabel(tr("%1 ANALYZERS  \xB7  %2 ASSET CLASSES  \xB7  MULTI-ASSET ANALYTICS")
-                                 .arg(analyzer_total)
-                                 .arg(categories_.size()),
-                             bar);
+    header_title_->setWordWrap(true);
+    header_sub_ = new QLabel(header_subtitle(), bar);
+    header_sub_->setWordWrap(true);
     header_sub_->setObjectName("altHeaderSub");
     tc->addWidget(header_title_);
     tc->addWidget(header_sub_);
-    hl->addLayout(tc);
-    hl->addStretch(1);
+    hl->addLayout(tc, 1);
 
     header_badge_ = new QLabel(tr("LOCAL PYTHON ANALYTICS"), bar);
     header_badge_->setObjectName("altHeaderBadge");
+    header_badge_->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
     header_badge_->setToolTip(tr("Every analysis runs on this computer from the numbers you enter; nothing is "
                                  "sent to a server."));
     hl->addWidget(header_badge_);

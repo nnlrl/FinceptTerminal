@@ -46,6 +46,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace fincept::screens::deriv {
 
@@ -92,7 +93,7 @@ void DerivPricerPage::build() {
     auto* scroll = new QScrollArea(this);
     scroll->setObjectName(QStringLiteral("derivScroll"));
     scroll->setWidgetResizable(true);
-    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     root->addWidget(scroll, 1);
     auto* content = new QWidget;
     scroll->setWidget(content); // still empty: moving it is free
@@ -162,6 +163,9 @@ void DerivPricerPage::apply_responsive() {
     // The page width less the content margins and a vertical scroll bar (reserved either way,
     // so the decision never depends on whether the content scrolls).
     const int avail = width() - m.left() - m.right() - style()->pixelMetric(QStyle::PM_ScrollBarExtent);
+    // At large font sizes even a single three-field card can exceed the viewport.
+    if (market_status_)
+        market_status_->setFixedWidth(qBound(1, avail - 24, form_.span_px(3)));
     int lead = 0;
     for (const CardRow& r : card_rows_)
         for (QWidget* c : r.cards)
@@ -355,13 +359,19 @@ QWidget* DerivPricerPage::build_equity(QWidget* parent) {
     market_status_ = new QLabel(gh);
     market_status_->setObjectName(QStringLiteral("derivStatusLine"));
     market_status_->setWordWrap(true);
-    market_status_->setText(tr("Optional: pick a symbol to fill spot, dividend yield, the Treasury rate at this tenor "
-                               "and the chain's implied volatility. Typed values are never cleared."));
+    market_status_->setTextFormat(Qt::PlainText);
+    set_market_status([] {
+        return tr("Optional: pick a symbol to fill spot, dividend yield, the Treasury rate at this tenor "
+                  "and the chain's implied volatility. Typed values are never cleared.");
+    });
     m->addWidget(market_status_, 2, 0, 1, 3);
     form_.add_wide(market_status_, 3);
     connect(sym_box_, &ui::SymbolSearchBox::instrument_picked, this, &DerivPricerPage::on_symbol_picked);
     connect(sym_box_, &ui::SymbolSearchBox::unresolved, this,
-            [this](const QStringList&, const QString& msg) { set_market_status(msg, true); });
+            [this](const QStringList&, const QString& msg) {
+                iv_text_ = {};
+                set_market_status([msg] { return msg; }, true);
+            });
 
     QGridLayout* g = grid_in(card.body, &gh);
     opt_type_ = make_combo(gh, {tr("Call"), tr("Put")});
@@ -929,6 +939,7 @@ void DerivPricerPage::changeEvent(QEvent* e) {
 
 void DerivPricerPage::retranslate() {
     book_.apply();
+    refresh_market_status();
     for (int i = 0; i < instr_btns_.size(); ++i)
         instr_btns_[i]->setText(instrument_name(i));
     update_equity_rows(); // the model-dependent captions and note
@@ -1000,10 +1011,19 @@ void DerivPricerPage::restore_state(const QVariantMap& state) {
 
 // ── Load from market (D2) ────────────────────────────────────────────────────
 
-void DerivPricerPage::set_market_status(const QString& text, bool warn) {
-    if (!market_status_)
+void DerivPricerPage::refresh_market_status() {
+    if (!market_status_ || !quote_text_)
         return;
+    QString text = quote_text_();
+    if (iv_text_)
+        text += QStringLiteral(" · ") + iv_text_();
     market_status_->setText(text);
+    market_status_->setToolTip(text);
+}
+
+void DerivPricerPage::set_market_status(std::function<QString()> text, bool warn) {
+    quote_text_ = std::move(text);
+    refresh_market_status();
     market_status_->setObjectName(warn ? QStringLiteral("derivChip") : QStringLiteral("derivStatusLine"));
     market_status_->setProperty("tone", warn ? QStringLiteral("warn") : QString());
     market_status_->style()->unpolish(market_status_);
@@ -1016,7 +1036,10 @@ void DerivPricerPage::on_symbol_picked(const core::instrument::Instrument& inst)
         return;
     market_symbol_ = sym;
     market_ccy_ = inst.currency.isEmpty() ? QStringLiteral("USD") : inst.currency;
-    set_market_status(tr("Fetching price for %1…").arg(inst.display.isEmpty() ? sym : inst.display));
+    iv_text_ = {};
+    set_market_status([name = inst.display.isEmpty() ? sym : inst.display] {
+        return tr("Fetching price for %1…").arg(name);
+    });
     QPointer<DerivPricerPage> self(this);
     services::MarketDataService::instance().fetch_quotes(
         {sym}, [self, sym](bool ok, QVector<services::QuoteData> quotes) {
@@ -1027,7 +1050,9 @@ void DerivPricerPage::on_symbol_picked(const core::instrument::Instrument& inst)
                 if (x.price > 0)
                     q = &x;
             if (!ok || !q) {
-                self->set_market_status(tr("No price found for %1 - type the spot yourself.").arg(sym), true);
+                self->set_market_status([sym] {
+                    return tr("No price found for %1 - type the spot yourself.").arg(sym);
+                }, true);
                 return;
             }
             self->opt_spot_->setValue(q->price);
@@ -1036,9 +1061,10 @@ void DerivPricerPage::on_symbol_picked(const core::instrument::Instrument& inst)
             QString when;
             if (q->market_time > 0)
                 when = QDateTime::fromSecsSinceEpoch(q->market_time).toString(QStringLiteral("d MMM HH:mm"));
-            self->set_market_status(tr("%1 spot %2 %3%4 (delayed quote)")
-                                        .arg(sym, num(q->price, 2), self->market_ccy_,
-                                             when.isEmpty() ? QString() : tr(" as of %1").arg(when)));
+            self->set_market_status([sym, price = q->price, ccy = self->market_ccy_, when] {
+                return tr("%1 spot %2 %3%4 (delayed quote)")
+                    .arg(sym, num(price, 2), ccy, when.isEmpty() ? QString() : tr(" as of %1").arg(when));
+            });
             self->apply_rate_for_tenor();
         });
     // Dividend yield, name, currency and the 52-week range from the shared company snapshot
@@ -1126,8 +1152,10 @@ void DerivPricerPage::apply_chain_iv(const DerivContext::ChainPtr& chain) {
     if (!(iv > 0))
         return;
     opt_vol_->setValue(iv * 100.0);
-    set_market_status(market_status_->text() + QLatin1String(" · ") +
-                      tr("IV %1 from the %2 smile (%3)").arg(vol_pct(iv), x.date.toString(Qt::ISODate), chain->source_label));
+    iv_text_ = [iv, date = x.date, source = chain->source_label] {
+        return tr("IV %1 from the %2 smile (%3)").arg(vol_pct(iv), date.toString(Qt::ISODate), source);
+    };
+    refresh_market_status();
 }
 
 void DerivPricerPage::load_contract(const ContractRef& c) {
@@ -1155,9 +1183,12 @@ void DerivPricerPage::load_contract(const ContractRef& c) {
     iv_type_->setCurrentIndex(c.is_call ? 0 : 1);
     if (c.mid > 0)
         iv_price_->setValue(c.mid);
-    set_market_status(tr("%1 %2 %3 %4 from the chain: mid %5, IV %6 (carry %7 implied by put-call parity).")
-                          .arg(c.symbol, c.expiry_label, num(c.strike, 2), c.is_call ? tr("call") : tr("put"),
-                               num(c.mid, 2), vol_pct(c.iv), pct_points(c.q * 100.0)));
+    iv_text_ = {};
+    set_market_status([c] {
+        return tr("%1 %2 %3 %4 from the chain: mid %5, IV %6 (carry %7 implied by put-call parity).")
+            .arg(c.symbol, c.expiry_label, num(c.strike, 2), c.is_call ? tr("call") : tr("put"), num(c.mid, 2),
+                 vol_pct(c.iv), pct_points(c.q * 100.0));
+    });
     update_equity_rows();
     on_calculate();
 }

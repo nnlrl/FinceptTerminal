@@ -33,6 +33,11 @@ NewsFeedModel::NewsFeedModel(QObject* parent) : QAbstractListModel(parent) {
     qRegisterMetaType<services::NewsArticle>("NewsArticle");
     qRegisterMetaType<services::NewsCluster>("NewsCluster");
 
+    connect(&services::NewsHeadlineService::instance(), &services::NewsHeadlineService::consent_changed, this,
+            [this](const QString&) {
+                if (rowCount() > 0)
+                    emit dataChanged(index(0), index(rowCount() - 1), {Qt::DisplayRole, Qt::ToolTipRole});
+            });
     connect(&services::NewsHeadlineService::instance(), &services::NewsHeadlineService::updated, this,
             [this](const QString& feed_id, const QString& headline) {
                 if (view_mode_ != QLatin1String("WIRE"))

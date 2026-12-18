@@ -4008,8 +4008,8 @@ to load available endpoints</source>
         <translation>另类投资</translation>
     </message>
     <message>
-        <source>27 ANALYZERS  �  10 ASSET CLASSES  �  MULTI-ASSET ANALYTICS</source>
-        <translation>27 个分析器  �  10 个资产类别  �  多资产分析</translation>
+        <source>%1 ANALYZERS  ·  %2 ASSET CLASSES  ·  MULTI-ASSET ANALYTICS</source>
+        <translation>%1 个分析器  ·  %2 个资产类别  ·  多资产分析</translation>
     </message>
     <message>
         <source>PYTHON ANALYTICS ENGINE</source>
@@ -7663,6 +7663,45 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
     <message>
         <source>Error [%1]: %2</source>
         <translation>错误 [%1]：%2</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivPricerPage</name>
+    <message>
+        <source>Optional: pick a symbol to fill spot, dividend yield, the Treasury rate at this tenor and the chain's implied volatility. Typed values are never cleared.</source>
+        <translation>可选取标的，自动填入现价、股息率、对应期限的国债利率和期权链的隐含波动率（IV）。已输入的数值不会被清空。</translation>
+    </message>
+    <message>
+        <source>Fetching price for %1…</source>
+        <translation>正在获取 %1 的价格…</translation>
+    </message>
+    <message>
+        <source>No price found for %1 - type the spot yourself.</source>
+        <translation>未找到 %1 的报价，请手动输入现价。</translation>
+    </message>
+    <message>
+        <source>%1 spot %2 %3%4 (delayed quote)</source>
+        <translation>%1 现价 %2 %3%4（延迟行情）</translation>
+    </message>
+    <message>
+        <source> as of %1</source>
+        <translation>，截至 %1</translation>
+    </message>
+    <message>
+        <source>IV %1 from the %2 smile (%3)</source>
+        <translation>隐含波动率（IV）%1，来自 %2 到期的波动率微笑（%3）</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3 %4 from the chain: mid %5, IV %6 (carry %7 implied by put-call parity).</source>
+        <translation>期权链中的 %1 %2 %3 %4期权，中间价 %5，隐含波动率（IV）%6（由看涨看跌平价推算的隐含收益率为 %7）。</translation>
+    </message>
+    <message>
+        <source>call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>put</source>
+        <translation>看跌</translation>
     </message>
 </context>
 <context>
@@ -30107,6 +30146,14 @@ Save the feed anyway?</source>
 </context>
 <context>
     <name>fincept::screens::RssFeedManagerDialog</name>
+    <message>
+        <source>Automatically send this feed’s headlines to Google Translate</source>
+        <translation>将该订阅源的新闻标题发送至 Google 自动翻译</translation>
+    </message>
+    <message>
+        <source>Could not save the headline translation setting.</source>
+        <translation>无法保存标题翻译设置。</translation>
+    </message>
     <message>
         <source>RSS Feed Sources</source>
         <translation>RSS 订阅源</translation>
