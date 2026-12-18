@@ -4,17 +4,15 @@
 
 #include <QEvent>
 #include <QLabel>
-#include <QPointer>
 #include <QPushButton>
 #include <QVBoxLayout>
 
-#include <algorithm>
 #include <utility>
 
 namespace fincept::screens {
 
 NewsDetailText::NewsDetailText(Translate translate, std::function<QString()> language, QWidget* parent, int timeout_ms)
-    : QWidget(parent), translate_(std::move(translate)), language_(std::move(language)) {
+    : QWidget(parent), translation_(std::move(translate), timeout_ms), language_(std::move(language)) {
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     action_ = new QPushButton(this);
@@ -26,9 +24,6 @@ NewsDetailText::NewsDetailText(Translate translate, std::function<QString()> lan
     text_->setWordWrap(true);
     text_->setTextFormat(Qt::PlainText);
     layout->addWidget(text_);
-    timeout_.setSingleShot(true);
-    timeout_.setInterval(timeout_ms);
-    connect(&timeout_, &QTimer::timeout, this, &NewsDetailText::fail);
     connect(action_, &QPushButton::clicked, this, [this]() {
         if (translated_)
             show_original();
@@ -57,8 +52,7 @@ void NewsDetailText::changeEvent(QEvent* event) {
 
 void NewsDetailText::show_original() {
     // The same article can be closed and reopened while its request is in flight.
-    ++generation_;
-    timeout_.stop();
+    translation_.cancel();
     translated_ = false;
     text_->setText(original_.isEmpty() ? tr("No summary or article text available.") : original_);
     action_->setText(tr("TRANSLATE"));
@@ -69,49 +63,21 @@ void NewsDetailText::show_original() {
 void NewsDetailText::translate() {
     action_->setEnabled(false);
     action_->setText(tr("TRANSLATING…"));
-    translate_part(0, language_(), {});
-}
-
-void NewsDetailText::translate_part(qsizetype start, const QString& target, QString result) {
-    // Keep long bodies in bounded, sequential requests. A failed or abandoned
-    // reading never replaces the original with a partial result.
-    constexpr qsizetype limit = 4000;
-    qsizetype end = std::min(start + limit, original_.size());
-    if (end < original_.size()) {
-        const auto space = QStringView(original_).sliced(start, limit).lastIndexOf(QLatin1Char(' '));
-        if (space > limit / 2)
-            end = start + space + 1;
-        else if (original_.at(end).isLowSurrogate())
-            --end;
-    }
-    timeout_.start();
-    auto reply = [self = QPointer(this), request = ++generation_, target, end, result = std::move(result)](
-                      bool ok, QString text, QString) mutable {
-        if (!self || self->generation_ != request)
-            return;
-        if (!ok || text.trimmed().isEmpty()) {
-            self->fail();
+    translation_.start(original_, language_(), [this](bool ok, const QString& result) {
+        if (!ok) {
+            fail();
             return;
         }
-        result += text;
-        if (end < self->original_.size()) {
-            if (self->original_.at(end - 1).isSpace() && !result.back().isSpace())
-                result += QLatin1Char(' ');
-            self->translate_part(end, target, std::move(result));
+        action_->setEnabled(true);
+        if (result.trimmed() == original_.trimmed()) {
+            action_->setText(tr("TEXT UNCHANGED — RETRY"));
             return;
         }
-        self->timeout_.stop();
-        self->action_->setEnabled(true);
-        if (result.trimmed() == self->original_.trimmed()) {
-            self->action_->setText(tr("TEXT UNCHANGED — RETRY"));
-            return;
-        }
-        self->translated_ = true;
-        self->text_->setText(result);
-        self->action_->setText(tr("SHOW ORIGINAL"));
-        self->action_->setToolTip({});
-    };
-    translate_(original_.mid(start, end - start), target, std::move(reply));
+        translated_ = true;
+        text_->setText(result);
+        action_->setText(tr("SHOW ORIGINAL"));
+        action_->setToolTip({});
+    });
 }
 
 void NewsDetailText::fail() {

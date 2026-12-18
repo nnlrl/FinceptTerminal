@@ -1,6 +1,6 @@
 #include "screens/equity_research/EquitySentimentTab.h"
 
-#include "screens/equity_research/EquityHeadline.h"
+#include "services/equity/EquityHeadline.h"
 #include "screens/news/NewsCompactHeadline.h"
 #include "services/equity/EquitySentimentService.h"
 #include "ui/theme/Theme.h"
@@ -366,7 +366,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
 
         auto* headline = new QPushButton;
         headline->setObjectName(QStringLiteral("sentHeadline"));
-        const auto title = equity_headline(article.title, article.publisher, services::equity::NewsProvider::Auto);
+        const auto title = services::equity_headline(article.title, article.publisher, services::equity::NewsProvider::Auto);
         new NewsCompactHeadline(headline, title, {}, article.publisher + QStringLiteral(" · ") + article.published_date);
         const QUrl article_url(article.url);
         if (article_url.isValid() && (article_url.scheme() == QLatin1String("http") ||

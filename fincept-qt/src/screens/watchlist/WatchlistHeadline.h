@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ui/theme/Spacing.h"
-#include "screens/equity_research/EquityHeadline.h"
+#include "services/equity/EquityHeadline.h"
 #include "screens/news/NewsCompactHeadline.h"
 
 #include <QListWidget>
@@ -28,7 +28,7 @@ class WatchlistHeadline final : public QWidget {
         auto* label = new QLabel(this);
         label->setObjectName("newsTitle");
         auto* pair = new NewsCompactHeadline(label);
-        const auto headline = equity_headline(article.title, article.publisher, services::equity::NewsProvider::Auto);
+        const auto headline = services::equity_headline(article.title, article.publisher, services::equity::NewsProvider::Auto);
         pair->set_article(headline,
                           article.description.isEmpty() ? meta : meta + QLatin1Char('\n') + article.description);
         layout->addWidget(label);

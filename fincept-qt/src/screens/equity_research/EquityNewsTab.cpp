@@ -3,7 +3,7 @@
 #include "screens/equity_research/EquityNewsTab.h"
 
 #include "core/events/EventBus.h"
-#include "screens/equity_research/EquityHeadline.h"
+#include "services/equity/EquityHeadline.h"
 #include "screens/news/NewsCompactHeadline.h"
 #include "services/equity/EquityResearchService.h"
 #include "ui/formatting/DateFormat.h"
@@ -332,7 +332,7 @@ void EquityNewsTab::populate(const QVector<services::equity::NewsArticle>& artic
         title_lbl->setObjectName(QStringLiteral("newsTitle"));
         using Provider = services::equity::NewsProvider;
         const auto provider = use_newsapi_ && !news_fell_back_ ? Provider::NewsApi : Provider::Auto;
-        const auto title = equity_headline(art.title, art.publisher, provider);
+        const auto title = services::equity_headline(art.title, art.publisher, provider);
         auto* pair = new NewsCompactHeadline(title_lbl);
         pair->set_article(title, art.publisher + QStringLiteral(" · ") + art.published_date);
         text_col->addWidget(title_lbl);
