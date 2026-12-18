@@ -95260,11 +95260,11 @@ It downloads several GB and runs in the background, so you can keep using the te
     </message>
     <message>
         <source>SHARPE</source>
-        <translation>夏普</translation>
+        <translation>夏普比率</translation>
     </message>
     <message>
         <source>SORTINO</source>
-        <translation>SORTINO</translation>
+        <translation>索提诺比率</translation>
     </message>
     <message>
         <source>MAX DRAWDOWN</source>
@@ -95272,7 +95272,7 @@ It downloads several GB and runs in the background, so you can keep using the te
     </message>
     <message>
         <source>CALMAR</source>
-        <translation>CALMAR</translation>
+        <translation>卡玛比率</translation>
     </message>
     <message>
         <source>WIN RATE</source>
@@ -95284,7 +95284,7 @@ It downloads several GB and runs in the background, so you can keep using the te
     </message>
     <message>
         <source>TRADES</source>
-        <translation>交易笔数</translation>
+        <translation>交易</translation>
     </message>
     <message>
         <source>EXPECTANCY</source>
@@ -95340,11 +95340,11 @@ It downloads several GB and runs in the background, so you can keep using the te
     </message>
     <message>
         <source>P&amp;L</source>
-        <translation>P&amp;L</translation>
+        <translation>盈亏</translation>
     </message>
     <message>
         <source>P&amp;L %</source>
-        <translation>P&amp;L %</translation>
+        <translation>盈亏率（%）</translation>
     </message>
     <message>
         <source>Bars</source>
@@ -95413,6 +95413,596 @@ It downloads several GB and runs in the background, so you can keep using the te
     <message>
         <source>Holding period</source>
         <translation>持有期</translation>
+    </message>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>Sortino</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>Calmar</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>Max drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>买</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <translation>卖</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Commission</source>
+        <translation>佣金</translation>
+    </message>
+    <message>
+        <source>Slippage</source>
+        <translation>滑点</translation>
+    </message>
+    <message>
+        <source>Stop-loss</source>
+        <translation>止损</translation>
+    </message>
+    <message>
+        <source>Take-profit</source>
+        <translation>止盈</translation>
+    </message>
+    <message>
+        <source>Trailing stop</source>
+        <translation>移动止损</translation>
+    </message>
+    <message>
+        <source>CAGR</source>
+        <translation>复合年增长率（CAGR）</translation>
+    </message>
+    <message>
+        <source>Total costs</source>
+        <translation>总成本</translation>
+    </message>
+    <message>
+        <source>No backtest yet</source>
+        <translation>尚未回测</translation>
+    </message>
+    <message>
+        <source>COSTS</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>Borrow</source>
+        <translation>借券费</translation>
+    </message>
+    <message>
+        <source>Turnover</source>
+        <translation>换手率</translation>
+    </message>
+    <message>
+        <source>QTY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>final %1</source>
+        <translation>期末 %1</translation>
+    </message>
+    <message>
+        <source>Longest drawdown</source>
+        <translation>最长回撤期</translation>
+    </message>
+    <message>
+        <source>Closed trades</source>
+        <translation>已平仓交易</translation>
+    </message>
+    <message>
+        <source>Expectancy</source>
+        <translation>每笔期望盈亏</translation>
+    </message>
+    <message>
+        <source>Payoff ratio</source>
+        <translation>盈亏比</translation>
+    </message>
+    <message>
+        <source>LONG</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>SHORT</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>EXIT</source>
+        <translation>离场</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>MONTHLY</source>
+        <translation>月度</translation>
+    </message>
+    <message>
+        <source>RUN BACKTEST</source>
+        <translation>开始回测</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n bar(s)</source>
+        <translation>
+            <numerusform>%n 根 K 线</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>End of data</source>
+        <translation>数据结束</translation>
+    </message>
+    <message>
+        <source>Costs</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>ENTRY PX</source>
+        <translation>入场价</translation>
+    </message>
+    <message>
+        <source>EXIT PX</source>
+        <translation>离场价</translation>
+    </message>
+    <message>
+        <source>EXIT REASON</source>
+        <translation>离场原因</translation>
+    </message>
+    <message>
+        <source>NET P&amp;L</source>
+        <translation>净盈亏</translation>
+    </message>
+    <message>
+        <source>Backtest progress</source>
+        <translation>回测进度</translation>
+    </message>
+    <message>
+        <source>Run a backtest to see net-of-cost performance, the equity curve against buy &amp; hold, trades and monthly returns.</source>
+        <translation>进行回测后，可查看扣除成本的绩效、与买入并持有策略对比的净值曲线、交易明细和月度收益率。</translation>
+    </message>
+    <message>
+        <source>Queued</source>
+        <translation>已排队</translation>
+    </message>
+    <message>
+        <source>Backtest failed</source>
+        <translation>回测失败</translation>
+    </message>
+    <message>
+        <source>Backtest cancelled.</source>
+        <translation>回测已取消。</translation>
+    </message>
+    <message>
+        <source>Exit rule</source>
+        <translation>离场规则</translation>
+    </message>
+    <message>
+        <source>took %1 s</source>
+        <translation>耗时 %1 秒</translation>
+    </message>
+    <message>
+        <source>took %1 min %2 s</source>
+        <translation>耗时 %1 分 %2 秒</translation>
+    </message>
+    <message>
+        <source>As of %1 (remembered — RUN BACKTEST refreshes it)</source>
+        <translation>截至 %1（已保存，点击“开始回测”刷新）</translation>
+    </message>
+    <message>
+        <source>Ran %1</source>
+        <translation>已回测 %1</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>net of costs (%1)</source>
+        <translation>已扣除成本（%1）</translation>
+    </message>
+    <message>
+        <source>GROSS — no costs</source>
+        <translation>毛收益（未计成本）</translation>
+    </message>
+    <message>
+        <source>venue unknown</source>
+        <translation>交易场所未知</translation>
+    </message>
+    <message numerus="yes">
+        <source>⚠ %n WARNING(S)</source>
+        <translation>
+            <numerusform>⚠ %n 条警告</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Warnings and assumptions of this result</source>
+        <translation>本次回测的警告和假设</translation>
+    </message>
+    <message>
+        <source>Final equity over initial capital, after commission, taxes and slippage.</source>
+        <translation>扣除佣金、税费和滑点后，期末净值相对初始资金的收益率。</translation>
+    </message>
+    <message>
+        <source>Compound annual growth over the tested calendar period.</source>
+        <translation>回测自然时间区间内的复合年增长率。</translation>
+    </message>
+    <message>
+        <source>short period — extrapolated</source>
+        <translation>区间较短，年化值由外推得到</translation>
+    </message>
+    <message>
+        <source>Excess return over the risk-free rate per unit of volatility, annualised (%1).</source>
+        <translation>每单位波动率对应的年化超额收益率（相对于无风险利率，%1）。</translation>
+    </message>
+    <message>
+        <source>daily returns × √%1</source>
+        <translation>日收益率 × √%1</translation>
+    </message>
+    <message>
+        <source>bar returns × √%1 bars a year</source>
+        <translation>K 线收益率 × √%1（每年 K 线数）</translation>
+    </message>
+    <message>
+        <source>rf %1</source>
+        <translation>无风险利率 %1</translation>
+    </message>
+    <message>
+        <source>Largest fall from a running equity peak, on every bar.</source>
+        <translation>逐根 K 线计算的净值相对历史峰值的最大跌幅。</translation>
+    </message>
+    <message>
+        <source>Share of closed trades with a positive net P&amp;L.</source>
+        <translation>已平仓交易中净盈亏为正的比例。</translation>
+    </message>
+    <message>
+        <source>%1 W / %2 L</source>
+        <translation>%1 胜 / %2 负</translation>
+    </message>
+    <message>
+        <source>Gross profit over gross loss of net trade P&amp;L (below 1 loses money).</source>
+        <translation>按每笔交易净盈亏计算的盈利合计与亏损合计之比（低于 1 表示亏损）。</translation>
+    </message>
+    <message>
+        <source>Closed round trips.</source>
+        <translation>已完成开仓和平仓的交易。</translation>
+    </message>
+    <message>
+        <source>avg %1 bars</source>
+        <translation>平均 %1 根 K 线</translation>
+    </message>
+    <message>
+        <source>Share of bars with an open position.</source>
+        <translation>持仓的 K 线占比。</translation>
+    </message>
+    <message>
+        <source>turnover %1×</source>
+        <translation>换手 %1 倍</translation>
+    </message>
+    <message>
+        <source>Strategy return minus buying at the first evaluated bar and holding to the end, with the same costs.</source>
+        <translation>策略收益率减去在首根评估 K 线买入并持有至期末的收益率，两者采用相同成本。</translation>
+    </message>
+    <message>
+        <source>buy &amp; hold %1</source>
+        <translation>买入并持有 %1</translation>
+    </message>
+    <message>
+        <source>No equity curve</source>
+        <translation>无净值曲线</translation>
+    </message>
+    <message>
+        <source>Equity (net) vs buy &amp; hold</source>
+        <translation>净值（扣费后）与买入并持有对比</translation>
+    </message>
+    <message>
+        <source>Strategy (net)</source>
+        <translation>策略（扣费后）</translation>
+    </message>
+    <message>
+        <source>Buy &amp; hold</source>
+        <translation>买入并持有</translation>
+    </message>
+    <message>
+        <source>Underwater %</source>
+        <translation>回撤率（%）</translation>
+    </message>
+    <message>
+        <source>Capital</source>
+        <translation>资金</translation>
+    </message>
+    <message>
+        <source>Entry %1 @ %2</source>
+        <translation>入场 %1 @ %2</translation>
+    </message>
+    <message>
+        <source>Exit (%1) @ %2 · net %3</source>
+        <translation>离场（%1）@ %2 · 净盈亏 %3</translation>
+    </message>
+    <message>
+        <source>No price data in the result</source>
+        <translation>回测记录中无价格数据</translation>
+    </message>
+    <message>
+        <source>%1 entry: %2 @ %3</source>
+        <translation>%1入场：%2 @ %3</translation>
+    </message>
+    <message>
+        <source>Long</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>Short</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>Exit (%1): %2 @ %3 · net %4</source>
+        <translation>离场（%1）：%2 @ %3 · 净盈亏 %4</translation>
+    </message>
+    <message>
+        <source>Distribution of daily returns (%1 days)</source>
+        <translation>日收益率分布（%1 天）</translation>
+    </message>
+    <message>
+        <source>Distribution of bar returns (%1 bars)</source>
+        <translation>K 线收益率分布（%1 根 K 线）</translation>
+    </message>
+    <message>
+        <source>5th pct</source>
+        <translation>第 5 百分位数</translation>
+    </message>
+    <message>
+        <source>ENTRY</source>
+        <translation>入场</translation>
+    </message>
+    <message>
+        <source>GROSS P&amp;L</source>
+        <translation>毛盈亏</translation>
+    </message>
+    <message>
+        <source>BARS</source>
+        <translation>K 线数</translation>
+    </message>
+    <message>
+        <source>MAE %</source>
+        <translation>MAE（%）</translation>
+    </message>
+    <message>
+        <source>MFE %</source>
+        <translation>MFE（%）</translation>
+    </message>
+    <message>
+        <source>NET %</source>
+        <translation>净收益率（%）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n closed trade(s)</source>
+        <translation>
+            <numerusform>%n 笔已平仓交易</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No closed trades.</source>
+        <translation>无已平仓交易。</translation>
+    </message>
+    <message>
+        <source>Before commission, taxes, slippage and borrow fees.</source>
+        <translation>未扣除佣金、税费、滑点和借券费。</translation>
+    </message>
+    <message>
+        <source>Gross return</source>
+        <translation>毛收益率</translation>
+    </message>
+    <message>
+        <source>Net return</source>
+        <translation>净收益率</translation>
+    </message>
+    <message>
+        <source>Cost drag</source>
+        <translation>成本拖累</translation>
+    </message>
+    <message>
+        <source>Net minus gross return.</source>
+        <translation>净收益率减去毛收益率。</translation>
+    </message>
+    <message>
+        <source>Commission + taxes + slippage + borrow over every fill.</source>
+        <translation>所有成交的佣金、税费、滑点和借券费之和。</translation>
+    </message>
+    <message>
+        <source>Fees &amp; taxes</source>
+        <translation>手续费及税费</translation>
+    </message>
+    <message>
+        <source>Price given up against the reference price on market fills.</source>
+        <translation>市价成交相对于参考价格的不利价差。</translation>
+    </message>
+    <message>
+        <source>Stock-borrow fee on shorts.</source>
+        <translation>卖空时支付的借券费。</translation>
+    </message>
+    <message>
+        <source>Traded value over average equity.</source>
+        <translation>成交金额与平均净值之比。</translation>
+    </message>
+    <message>
+        <source>Turnover / year</source>
+        <translation>年换手率</translation>
+    </message>
+    <message>
+        <source>Bought at the first evaluated bar's open with the same costs, sold at the end.</source>
+        <translation>在首根评估 K 线开盘时买入，期末卖出，采用相同成本。</translation>
+    </message>
+    <message>
+        <source>Buy &amp; hold max DD</source>
+        <translation>买入并持有最大回撤</translation>
+    </message>
+    <message>
+        <source>Cost preset</source>
+        <translation>成本预设</translation>
+    </message>
+    <message>
+        <source>The cost model of this run (an approximation of a typical retail schedule).</source>
+        <translation>本次回测的成本模型（近似常见的个人投资者费率）。</translation>
+    </message>
+    <message>
+        <source>%1 % · %2 / unit · %3 / order</source>
+        <translation>%1% · 每单位 %2 · 每笔委托 %3</translation>
+    </message>
+    <message>
+        <source>Taxes buy / sell</source>
+        <translation>买入 / 卖出税费</translation>
+    </message>
+    <message>
+        <source>%1 bp + %2 × ATR</source>
+        <translation>%1 bp + %2 × ATR</translation>
+    </message>
+    <message>
+        <source>Slippage model</source>
+        <translation>滑点模型</translation>
+    </message>
+    <message>
+        <source>Lot size</source>
+        <translation>每手数量</translation>
+    </message>
+    <message>
+        <source>NONE — gross result</source>
+        <translation>无（毛收益）</translation>
+    </message>
+    <message>
+        <source>No commission, taxes or slippage were applied.</source>
+        <translation>未计佣金、税费或滑点。</translation>
+    </message>
+    <message>
+        <source>Fill model: signals on the close of a bar fill at the next bar's open, moved adversely by the slippage; stop-loss / trailing stops are resting orders against each bar's range (a gap fills at the open), take-profit is a limit; a bar that touches both counts as a stop. Equity is marked on every close; a position still open at the end is closed at the last close.</source>
+        <translation>成交模型：收盘时产生的信号按下一根 K 线开盘价成交，并按滑点向不利方向调整。止损和移动止损为挂单，按每根 K 线的价格区间判断，跳空时按开盘价成交。止盈采用限价单。同一根 K 线同时触及止盈和止损时按止损处理。每根 K 线收盘时计算净值，期末未平仓头寸按最后收盘价平仓。</translation>
+    </message>
+    <message>
+        <source>Timeframe</source>
+        <translation>K 线周期</translation>
+    </message>
+    <message>
+        <source>Venue / currency</source>
+        <translation>交易场所 / 币种</translation>
+    </message>
+    <message>
+        <source>Bars per year</source>
+        <translation>每年 K 线数</translation>
+    </message>
+    <message>
+        <source>From the exchange calendar.</source>
+        <translation>根据交易所日历计算。</translation>
+    </message>
+    <message>
+        <source>Sharpe / Sortino basis</source>
+        <translation>夏普 / 索提诺比率计算依据</translation>
+    </message>
+    <message>
+        <source>daily closes × √%1</source>
+        <translation>每日收盘价 × √%1</translation>
+    </message>
+    <message>
+        <source>bar returns × √%1</source>
+        <translation>K 线收益率 × √%1</translation>
+    </message>
+    <message>
+        <source>Intraday runs of 20+ trading days are measured on their daily closes, like every other Sharpe in the terminal.</source>
+        <translation>日内回测涵盖至少 20 个交易日时，按每日收盘价计算，与终端其他夏普比率的口径一致。</translation>
+    </message>
+    <message>
+        <source>Risk-free</source>
+        <translation>无风险利率</translation>
+    </message>
+    <message>
+        <source>Volatility (ann.)</source>
+        <translation>年化波动率</translation>
+    </message>
+    <message>
+        <source>%1 d · %2 bars</source>
+        <translation>%1 天 · %2 根 K 线</translation>
+    </message>
+    <message>
+        <source>Average net P&amp;L per closed trade.</source>
+        <translation>每笔已平仓交易的平均净盈亏。</translation>
+    </message>
+    <message>
+        <source>Average win over average loss.</source>
+        <translation>平均盈利与平均亏损之比。</translation>
+    </message>
+    <message>
+        <source>Avg MAE / MFE</source>
+        <translation>平均 MAE / MFE</translation>
+    </message>
+    <message>
+        <source>Maximum adverse / favourable excursion while in a trade, % of the entry price.</source>
+        <translation>持仓期间最大不利 / 有利波动，占入场价的百分比。</translation>
+    </message>
+    <message>
+        <source>Skipped entries</source>
+        <translation>跳过的入场信号</translation>
+    </message>
+    <message>
+        <source>Cancel the backtest</source>
+        <translation>取消回测</translation>
+    </message>
+    <message>
+        <source>EXPORT CSV…</source>
+        <translation>导出 CSV…</translation>
+    </message>
+    <message>
+        <source>Export the trades as CSV</source>
+        <translation>将交易明细导出为 CSV</translation>
+    </message>
+    <message>
+        <source>Plain numbers, ISO times in the exchange's zone and a currency column</source>
+        <translation>纯数字、交易所所在时区的 ISO 格式时间以及币种列</translation>
+    </message>
+    <message>
+        <source>ASSUMPTIONS / WARNINGS</source>
+        <translation>假设与警告</translation>
+    </message>
+    <message>
+        <source>DISTRIBUTION</source>
+        <translation>分布</translation>
+    </message>
+    <message>
+        <source>PRICE &amp;&amp; TRADES</source>
+        <translation>价格与交易</translation>
+    </message>
+    <message>
+        <source>NET RETURN</source>
+        <translation>净收益率</translation>
+    </message>
+    <message>
+        <source>EXPOSURE</source>
+        <translation>敞口</translation>
+    </message>
+    <message>
+        <source>VS BUY &amp; HOLD</source>
+        <translation>对比买入并持有</translation>
     </message>
 </context>
 <context>
@@ -147977,6 +148567,5661 @@ It stops monitoring immediately. Its alert history is kept.</source>
     <message>
         <source>The analysis failed unexpectedly. Check the inputs and try again.</source>
         <translation>分析意外失败，请检查输入后重试。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtAnalysisTab</name>
+    <message>
+        <source>about %1 s</source>
+        <translation>约 %1 秒</translation>
+    </message>
+    <message>
+        <source>about %1 min</source>
+        <translation>约 %1 分钟</translation>
+    </message>
+    <message>
+        <source>No market data</source>
+        <translation>缺少行情数据</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>The engine failed</source>
+        <translation>引擎执行失败</translation>
+    </message>
+    <message>
+        <source>Library not installed</source>
+        <translation>未安装依赖库</translation>
+    </message>
+    <message>
+        <source>Timed out</source>
+        <translation>操作超时</translation>
+    </message>
+    <message>
+        <source>The engine stopped without a result</source>
+        <translation>引擎已停止，未返回结果</translation>
+    </message>
+    <message>
+        <source>The run failed</source>
+        <translation>回测失败</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>RUN OPTIMISATION</source>
+        <translation>开始优化</translation>
+    </message>
+    <message>
+        <source>RUN WALK-FORWARD</source>
+        <translation>开始滚动验证</translation>
+    </message>
+    <message>
+        <source>RUN MONTE CARLO</source>
+        <translation>开始蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>执行</translation>
+    </message>
+    <message>
+        <source>%1 does not offer this analysis.</source>
+        <translation>%1 不支持此分析。</translation>
+    </message>
+    <message>
+        <source>Queue full</source>
+        <translation>队列已满</translation>
+    </message>
+    <message>
+        <source>Queued (%1) — waiting for the run in progress</source>
+        <translation>已排队（%1）— 正在等待当前回测完成</translation>
+    </message>
+    <message>
+        <source>Starting %1…</source>
+        <translation>正在启动%1…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtCompareTab</name>
+    <message>
+        <source>Run %1</source>
+        <translation>回测 %1</translation>
+    </message>
+    <message>
+        <source>not a backtest</source>
+        <translation>非回测记录</translation>
+    </message>
+    <message>
+        <source>Run %1 (%2)</source>
+        <translation>回测 %1（%2）</translation>
+    </message>
+    <message>
+        <source>could not be read</source>
+        <translation>无法读取</translation>
+    </message>
+    <message>
+        <source>Run %1 (loading…)</source>
+        <translation>回测 %1（加载中…）</translation>
+    </message>
+    <message>
+        <source>The run history is not available yet.</source>
+        <translation>暂时无法读取回测记录。</translation>
+    </message>
+    <message>
+        <source>Could not list the saved runs: %1</source>
+        <translation>无法列出已保存的回测记录：%1</translation>
+    </message>
+    <message>
+        <source>No other saved backtest to add: run one first.</source>
+        <translation>没有其他已保存的回测可添加，请先进行一次回测。</translation>
+    </message>
+    <message>
+        <source>%1 runs is the maximum: remove one first</source>
+        <translation>最多可比较 %1 次回测，请先移除一条</translation>
+    </message>
+    <message>
+        <source>COMPARE holds at most %1 runs: remove one first.</source>
+        <translation>最多可比较 %1 次回测，请先移除一条。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtCompareView</name>
+    <message>
+        <source>Nothing to compare yet</source>
+        <translation>暂无可比较的回测记录</translation>
+    </message>
+    <message>
+        <source>Another currency than the baseline: no delta</source>
+        <translation>币种与基准不同，无法计算差额</translation>
+    </message>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>Total return</source>
+        <translation>总收益率</translation>
+    </message>
+    <message>
+        <source>Sortino</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>Calmar</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>Max drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Win rate</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>Trades</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>METRIC</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Initial capital</source>
+        <translation>初始资金</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>Engine</source>
+        <translation>引擎</translation>
+    </message>
+    <message>
+        <source>Run %1</source>
+        <translation>回测 %1</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>回测区间</translation>
+    </message>
+    <message>
+        <source>Interval</source>
+        <translation>K 线周期</translation>
+    </message>
+    <message>
+        <source>Commission</source>
+        <translation>佣金</translation>
+    </message>
+    <message>
+        <source>Slippage</source>
+        <translation>滑点</translation>
+    </message>
+    <message>
+        <source>Cost model</source>
+        <translation>成本模型</translation>
+    </message>
+    <message>
+        <source>Fill timing</source>
+        <translation>成交时点</translation>
+    </message>
+    <message>
+        <source>Position sizing</source>
+        <translation>仓位管理方式</translation>
+    </message>
+    <message>
+        <source>Position size</source>
+        <translation>仓位大小</translation>
+    </message>
+    <message>
+        <source>Sizing</source>
+        <translation>仓位设置</translation>
+    </message>
+    <message>
+        <source>Leverage</source>
+        <translation>杠杆</translation>
+    </message>
+    <message>
+        <source>Short selling</source>
+        <translation>卖空</translation>
+    </message>
+    <message>
+        <source>Risk-free rate</source>
+        <translation>无风险利率</translation>
+    </message>
+    <message>
+        <source>Stop-loss</source>
+        <translation>止损</translation>
+    </message>
+    <message>
+        <source>Take-profit</source>
+        <translation>止盈</translation>
+    </message>
+    <message>
+        <source>Trailing stop</source>
+        <translation>移动止损</translation>
+    </message>
+    <message>
+        <source>Weights</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Synthetic data allowed</source>
+        <translation>允许使用合成数据</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Param · %1</source>
+        <translation>参数 · %1</translation>
+    </message>
+    <message>
+        <source>CAGR</source>
+        <translation>复合年增长率（CAGR）</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Profit factor</source>
+        <translation>盈利因子</translation>
+    </message>
+    <message>
+        <source>Exposure (time in market)</source>
+        <translation>敞口（持仓时间占比）</translation>
+    </message>
+    <message>
+        <source>Total costs</source>
+        <translation>总成本</translation>
+    </message>
+    <message>
+        <source>ADD RUN</source>
+        <translation>添加回测</translation>
+    </message>
+    <message>
+        <source>Run a second backtest or tick runs in RUNS.</source>
+        <translation>请再进行一次回测，或在“回测记录”中勾选记录。</translation>
+    </message>
+    <message>
+        <source>RUNS IN COMPARISON</source>
+        <translation>参与比较的回测</translation>
+    </message>
+    <message>
+        <source>+ ADD RUN</source>
+        <translation>+ 添加回测</translation>
+    </message>
+    <message>
+        <source>Add a run to the comparison (2 to 6 runs)</source>
+        <translation>添加回测记录以进行比较（2 至 6 条）</translation>
+    </message>
+    <message>
+        <source>Set as baseline</source>
+        <translation>设为基准</translation>
+    </message>
+    <message>
+        <source>Open (make it the active run)</source>
+        <translation>打开（设为当前回测）</translation>
+    </message>
+    <message>
+        <source>Remove from the comparison</source>
+        <translation>从比较中移除</translation>
+    </message>
+    <message>
+        <source>Click a run for SET AS BASELINE, OPEN or REMOVE. Deltas in METRICS are against the baseline (★).</source>
+        <translation>点击一条回测记录可设为基准、打开或移除。“指标”中的差值均相对于基准（★）。</translation>
+    </message>
+    <message>
+        <source>EQUITY, REBASED TO 100</source>
+        <translation>净值（以 100 为基准）</translation>
+    </message>
+    <message>
+        <source>METRICS</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Not reported for this run</source>
+        <translation>本次回测未提供</translation>
+    </message>
+    <message>
+        <source>%1 vs the baseline: %2</source>
+        <translation>%1 相对基准：%2</translation>
+    </message>
+    <message>
+        <source>Best of the compared runs</source>
+        <translation>参与比较的回测中的最优值</translation>
+    </message>
+    <message>
+        <source>Each run's own period; deltas (▲ / ▼) are against the baseline; bold = best of the runs for that metric.</source>
+        <translation>各次回测采用各自的区间。差值（▲ / ▼）相对于基准，粗体表示该指标的最优值。</translation>
+    </message>
+    <message>
+        <source>WHAT DIFFERS</source>
+        <translation>输入差异</translation>
+    </message>
+    <message>
+        <source>Only the first %1 of the %2 runs are compared.</source>
+        <translation>仅比较 %2 条回测记录中的前 %1 条。</translation>
+    </message>
+    <message>
+        <source>%1 run(s) could not be loaded and show no data.</source>
+        <translation>有 %1 条回测记录加载失败，无法显示数据。</translation>
+    </message>
+    <message>
+        <source>The runs are in different currencies: money values (costs) are not comparable; returns and the rebased equity are.</source>
+        <translation>回测币种不同，金额（成本）不可直接比较。收益率和基准化净值仍可比较。</translation>
+    </message>
+    <message>
+        <source>The runs cover different periods: the chart is cut to the common range, but each run's metrics cover its own period.</source>
+        <translation>回测区间不同，图表仅展示共同区间，各项指标仍按各自的完整区间计算。</translation>
+    </message>
+    <message>
+        <source>(baseline)</source>
+        <translation>（基准）</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>引擎：%1</translation>
+    </message>
+    <message>
+        <source>As of: %1</source>
+        <translation>截至：%1</translation>
+    </message>
+    <message>
+        <source>Currency: %1</source>
+        <translation>币种：%1</translation>
+    </message>
+    <message>
+        <source>Period: %1 → %2</source>
+        <translation>区间：%1 → %2</translation>
+    </message>
+    <message>
+        <source>Could not be loaded</source>
+        <translation>无法加载</translation>
+    </message>
+    <message>
+        <source>currency %1</source>
+        <translation>币种 %1</translation>
+    </message>
+    <message>
+        <source>different period: %1</source>
+        <translation>区间不同：%1</translation>
+    </message>
+    <message>
+        <source>not loaded</source>
+        <translation>未加载</translation>
+    </message>
+    <message>
+        <source>%1 runs</source>
+        <translation>%1 次回测</translation>
+    </message>
+    <message>
+        <source>None of the runs has an equity curve</source>
+        <translation>所有回测均缺少净值曲线</translation>
+    </message>
+    <message>
+        <source>Each curve is rebased to 100 at the start of the common range %1 → %2 (zoom out to see each run's full history). LOG in the chart header for long histories.</source>
+        <translation>各曲线在共同区间 %1 → %2 的起点归一至 100。缩小图表可查看完整历史，长周期可在图表顶部选择对数刻度。</translation>
+    </message>
+    <message>
+        <source>The runs share no common date range: each curve is rebased at its own start.</source>
+        <translation>各回测没有共同的日期区间，曲线分别以各自的起点为基准。</translation>
+    </message>
+    <message>
+        <source>This run could not be loaded</source>
+        <translation>无法加载此回测记录</translation>
+    </message>
+    <message>
+        <source>%1 runs · baseline %2</source>
+        <translation>%1 次回测 · 基准 %2</translation>
+    </message>
+    <message>
+        <source>INPUT</source>
+        <translation>输入项</translation>
+    </message>
+    <message>
+        <source>%1 inputs differ</source>
+        <translation>%1 项输入不同</translation>
+    </message>
+    <message>
+        <source>No recorded input differs between these runs: the results differ only through data updates or the engine itself.</source>
+        <translation>各回测记录中的输入均相同，结果差异仅来自数据更新或引擎本身。</translation>
+    </message>
+    <message>
+        <source>The inputs of these runs were not recorded, so they cannot be compared.</source>
+        <translation>未记录这些回测的输入，无法比较。</translation>
+    </message>
+    <message>
+        <source>Only the inputs that differ are listed; values that differ from the baseline (★) are highlighted.</source>
+        <translation>仅列出不同的输入项，与基准（★）不同的值会高亮显示。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtCostsView</name>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Commission</source>
+        <translation>佣金</translation>
+    </message>
+    <message>
+        <source>Slippage</source>
+        <translation>滑点</translation>
+    </message>
+    <message>
+        <source>Total costs</source>
+        <translation>总成本</translation>
+    </message>
+    <message>
+        <source>%1 of notional per fill</source>
+        <translation>每笔成交按名义金额的 %1 收取</translation>
+    </message>
+    <message>
+        <source>%1 per share</source>
+        <translation>每股 %1</translation>
+    </message>
+    <message>
+        <source>%1 per fill</source>
+        <translation>每笔成交 %1</translation>
+    </message>
+    <message>
+        <source>%1 of the price per fill</source>
+        <translation>每笔成交按价格的 %1 计算</translation>
+    </message>
+    <message>
+        <source>%1 × daily volatility (20 bars)</source>
+        <translation>%1 × 日波动率（20 根 K 线）</translation>
+    </message>
+    <message>
+        <source>next bar's open</source>
+        <translation>下一根 K 线的开盘价</translation>
+    </message>
+    <message>
+        <source>next bar's close</source>
+        <translation>下一根 K 线的收盘价</translation>
+    </message>
+    <message>
+        <source>the signal bar's close</source>
+        <translation>信号所在 K 线的收盘价</translation>
+    </message>
+    <message>
+        <source>GROSS RESULT</source>
+        <translation>毛盈亏</translation>
+    </message>
+    <message>
+        <source>COMMISSION</source>
+        <translation>佣金</translation>
+    </message>
+    <message>
+        <source>TOTAL COSTS</source>
+        <translation>总成本</translation>
+    </message>
+    <message>
+        <source>COSTS / GROSS PROFIT</source>
+        <translation>成本 / 毛利</translation>
+    </message>
+    <message>
+        <source>SLIPPAGE</source>
+        <translation>滑点</translation>
+    </message>
+    <message>
+        <source>ANNUAL TURNOVER</source>
+        <translation>年换手率</translation>
+    </message>
+    <message>
+        <source>COST DRAG</source>
+        <translation>成本拖累</translation>
+    </message>
+    <message>
+        <source>FILLS</source>
+        <translation>成交笔数</translation>
+    </message>
+    <message>
+        <source>TRADED NOTIONAL</source>
+        <translation>成交名义金额</translation>
+    </message>
+    <message>
+        <source>GROSS → NET</source>
+        <translation>毛盈亏 → 净盈亏</translation>
+    </message>
+    <message>
+        <source>Net P&amp;L</source>
+        <translation>净盈亏</translation>
+    </message>
+    <message>
+        <source>No backtest yet</source>
+        <translation>尚未回测</translation>
+    </message>
+    <message>
+        <source>BY YEAR</source>
+        <translation>按年统计</translation>
+    </message>
+    <message>
+        <source>COSTS</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>NOTIONAL</source>
+        <translation>名义金额</translation>
+    </message>
+    <message>
+        <source>TURNOVER</source>
+        <translation>换手率</translation>
+    </message>
+    <message>
+        <source>COST MODEL</source>
+        <translation>成本模型</translation>
+    </message>
+    <message>
+        <source>NOT MODELLED</source>
+        <translation>未纳入模型</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Gross P&amp;L</source>
+        <translation>毛盈亏</translation>
+    </message>
+    <message>
+        <source>Borrow</source>
+        <translation>借券费</translation>
+    </message>
+    <message>
+        <source>Traded notional</source>
+        <translation>成交名义金额</translation>
+    </message>
+    <message>
+        <source>Turnover</source>
+        <translation>换手率</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>GROSS RESULT — no commission or slippage was applied. Turnover and traded notional below show what costs would act on.</source>
+        <translation>毛盈亏未扣除佣金或滑点。下方的换手率和成交名义金额可用于估算成本影响。</translation>
+    </message>
+    <message>
+        <source>%1 does not itemise its costs: the P&amp;L is net of whatever the engine charged.</source>
+        <translation>%1 未分项列出成本，盈亏已扣除引擎收取的各项费用。</translation>
+    </message>
+    <message>
+        <source>This engine</source>
+        <translation>该引擎</translation>
+    </message>
+    <message>
+        <source>%1 of capital</source>
+        <translation>占资金的 %1</translation>
+    </message>
+    <message>
+        <source>Commission + slippage + borrow over the run</source>
+        <translation>回测期间的佣金、滑点和借券费之和</translation>
+    </message>
+    <message>
+        <source>Inside the fill prices: this engine does not itemise slippage</source>
+        <translation>滑点已计入成交价，引擎未单独列示</translation>
+    </message>
+    <message>
+        <source>inside fill prices</source>
+        <translation>已计入成交价</translation>
+    </message>
+    <message>
+        <source>Adverse fill-price difference (half the spread included), in money</source>
+        <translation>成交价向不利方向偏移产生的金额（含一半买卖价差）</translation>
+    </message>
+    <message>
+        <source>computed here</source>
+        <translation>本地计算</translation>
+    </message>
+    <message>
+        <source>Total costs as a share of the winning trades' gross profit</source>
+        <translation>总成本占所有盈利交易毛利的比例</translation>
+    </message>
+    <message>
+        <source>a year</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>a year · approx.</source>
+        <translation>每年 · 估算值</translation>
+    </message>
+    <message>
+        <source>Annual return lost to costs, percentage points</source>
+        <translation>成本导致的年化收益率降幅，以百分点计</translation>
+    </message>
+    <message>
+        <source>of equity a year</source>
+        <translation>每年占净值的比例</translation>
+    </message>
+    <message>
+        <source>of equity a year · computed</source>
+        <translation>每年占净值的比例 · 计算值</translation>
+    </message>
+    <message>
+        <source>Traded notional per year, in multiples of equity</source>
+        <translation>年成交名义金额相对于净值的倍数</translation>
+    </message>
+    <message>
+        <source>from the trades</source>
+        <translation>根据交易记录计算</translation>
+    </message>
+    <message>
+        <source>Sum of |quantity × price| over every fill</source>
+        <translation>各笔成交的「数量 × 价格」绝对值之和</translation>
+    </message>
+    <message>
+        <source>2 per round trip</source>
+        <translation>每次开平仓计 2 笔</translation>
+    </message>
+    <message>
+        <source>The engine reported no gross or net P&amp;L</source>
+        <translation>引擎未提供毛盈亏或净盈亏</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>Slippage is inside the fill prices, so the gross P&amp;L already includes it.</source>
+        <translation>滑点已计入成交价，因此毛盈亏已包含滑点。</translation>
+    </message>
+    <message>
+        <source>Other: P&amp;L the engine booked outside commission, slippage and borrow (financing, dividends, rounding).</source>
+        <translation>其他：引擎在佣金、滑点和借券费之外计入的损益（融资、股息和舍入差异）。</translation>
+    </message>
+    <message>
+        <source>Costs took %1 of the gross result.</source>
+        <translation>成本占毛盈亏的 %1。</translation>
+    </message>
+    <message>
+        <source>net %1</source>
+        <translation>净额 %1</translation>
+    </message>
+    <message>
+        <source>No costs by year in this run</source>
+        <translation>本次回测无年度成本明细</translation>
+    </message>
+    <message>
+        <source>Traded notional of the year in multiples of its average equity.</source>
+        <translation>全年成交名义金额相对于当年平均净值的倍数。</translation>
+    </message>
+    <message>
+        <source>Sum of |quantity × price| over the year's fills.</source>
+        <translation>全年各笔成交的「数量 × 价格」绝对值之和。</translation>
+    </message>
+    <message>
+        <source>Commission and slippage stacked per calendar year.</source>
+        <translation>按自然年堆叠显示佣金和滑点。</translation>
+    </message>
+    <message>
+        <source>Commission per calendar year (slippage is not itemised).</source>
+        <translation>按自然年显示佣金（滑点未单独列示）。</translation>
+    </message>
+    <message>
+        <source>computed from the trades</source>
+        <translation>根据交易记录计算</translation>
+    </message>
+    <message>
+        <source>This engine did not report its cost model</source>
+        <translation>引擎未提供成本模型</translation>
+    </message>
+    <message>
+        <source>in fills</source>
+        <translation>计入成交价</translation>
+    </message>
+    <message>
+        <source>itemised</source>
+        <translation>单独列示</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Min commission</source>
+        <translation>最低佣金</translation>
+    </message>
+    <message>
+        <source>Spread</source>
+        <translation>买卖价差</translation>
+    </message>
+    <message>
+        <source>%1 (half paid per fill)</source>
+        <translation>%1（每笔成交承担一半）</translation>
+    </message>
+    <message>
+        <source>%1 a year</source>
+        <translation>每年 %1</translation>
+    </message>
+    <message>
+        <source>Borrow rate</source>
+        <translation>借券费率</translation>
+    </message>
+    <message>
+        <source>Annual fee on the value of short positions</source>
+        <translation>按空头持仓市值收取的年费</translation>
+    </message>
+    <message>
+        <source>Financing</source>
+        <translation>融资</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Day count</source>
+        <translation>计息天数</translation>
+    </message>
+    <message>
+        <source>Fills at</source>
+        <translation>成交时点</translation>
+    </message>
+    <message>
+        <source>Reported</source>
+        <translation>引擎提供值</translation>
+    </message>
+    <message>
+        <source>commission %1 · slippage %2 · borrow %3</source>
+        <translation>佣金 %1 · 滑点 %2 · 借券费 %3</translation>
+    </message>
+    <message>
+        <source>not reported</source>
+        <translation>未提供</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtExposureView</name>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>ANNUAL TURNOVER</source>
+        <translation>年换手率</translation>
+    </message>
+    <message>
+        <source>No backtest yet</source>
+        <translation>尚未回测</translation>
+    </message>
+    <message>
+        <source>This engine</source>
+        <translation>该引擎</translation>
+    </message>
+    <message>
+        <source>of equity a year</source>
+        <translation>每年占净值的比例</translation>
+    </message>
+    <message>
+        <source>from the trades</source>
+        <translation>根据交易记录计算</translation>
+    </message>
+    <message>
+        <source>CASH</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>Final equity minus the market value of the positions</source>
+        <translation>期末净值减去持仓市值</translation>
+    </message>
+    <message>
+        <source>Derived from the open trade (the engine did not report positions)</source>
+        <translation>根据未平仓交易推算（引擎未提供持仓）</translation>
+    </message>
+    <message>
+        <source>Short position</source>
+        <translation>空头持仓</translation>
+    </message>
+    <message>
+        <source>AVG GROSS</source>
+        <translation>平均总敞口</translation>
+    </message>
+    <message>
+        <source>TIME IN MARKET</source>
+        <translation>持仓时间占比</translation>
+    </message>
+    <message>
+        <source>AVG NET</source>
+        <translation>平均净敞口</translation>
+    </message>
+    <message>
+        <source>MAX GROSS</source>
+        <translation>最大总敞口</translation>
+    </message>
+    <message>
+        <source>AVG POSITIONS</source>
+        <translation>平均持仓数</translation>
+    </message>
+    <message>
+        <source>MAX POSITIONS</source>
+        <translation>最大持仓数</translation>
+    </message>
+    <message>
+        <source>LONG SHARE</source>
+        <translation>多头占比</translation>
+    </message>
+    <message>
+        <source>NOT REPORTED</source>
+        <translation>未提供</translation>
+    </message>
+    <message>
+        <source>EXPOSURE · % OF EQUITY</source>
+        <translation>敞口 · 占净值比例</translation>
+    </message>
+    <message>
+        <source>POSITIONS AT END OF RUN</source>
+        <translation>回测期末持仓</translation>
+    </message>
+    <message>
+        <source>AVG PRICE</source>
+        <translation>均价</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>MARKET VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>QTY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>UNREALISED P&amp;L</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>from the exposure series</source>
+        <translation>来自敞口序列</translation>
+    </message>
+    <message>
+        <source>Share of the bars with a position open</source>
+        <translation>持仓的 K 线占比</translation>
+    </message>
+    <message>
+        <source>Average gross exposure (long + short market value) as a share of equity</source>
+        <translation>平均总敞口（多空持仓市值之和）占净值的比例</translation>
+    </message>
+    <message>
+        <source>Highest gross exposure as a share of equity (above 100 % = leverage)</source>
+        <translation>总敞口占净值的最高比例（超过 100% 表示使用杠杆）</translation>
+    </message>
+    <message>
+        <source>Average net exposure (long − short) as a share of equity</source>
+        <translation>平均净敞口（多头减空头）占净值的比例</translation>
+    </message>
+    <message>
+        <source>Average number of open positions over the run (time-weighted)</source>
+        <translation>回测期间的平均持仓数（按时间加权）</translation>
+    </message>
+    <message>
+        <source>Most positions open at the same time</source>
+        <translation>同时持有的最大仓位数</translation>
+    </message>
+    <message>
+        <source>Share of the time in the market spent long</source>
+        <translation>持仓时间中持有多头的比例</translation>
+    </message>
+    <message>
+        <source>Traded notional per year, in multiples of the average equity</source>
+        <translation>年成交名义金额相对于平均净值的倍数</translation>
+    </message>
+    <message>
+        <source>This run has no equity curve</source>
+        <translation>本次回测无净值曲线</translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation>敞口</translation>
+    </message>
+    <message>
+        <source>Gross</source>
+        <translation>总敞口</translation>
+    </message>
+    <message>
+        <source>Net</source>
+        <translation>净敞口</translation>
+    </message>
+    <message>
+        <source>max %1</source>
+        <translation>最大值 %1</translation>
+    </message>
+    <message>
+        <source>%1 does not report exposure over time. The equity curve is shown with the periods a position was open shaded (from the trades); time in market comes from the metrics.</source>
+        <translation>%1 未提供敞口时间序列。净值曲线的阴影表示根据交易记录确定的持仓区间，持仓时间占比取自回测指标。</translation>
+    </message>
+    <message>
+        <source>EQUITY · IN-MARKET SPANS</source>
+        <translation>净值 · 持仓区间</translation>
+    </message>
+    <message>
+        <source>Equity</source>
+        <translation>净值</translation>
+    </message>
+    <message>
+        <source>never in the market</source>
+        <translation>全程空仓</translation>
+    </message>
+    <message>
+        <source>%1 in-market spans</source>
+        <translation>%1 个持仓区间</translation>
+    </message>
+    <message>
+        <source>Cash</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>Open positions (from the trades)</source>
+        <translation>未平仓头寸（根据交易记录）</translation>
+    </message>
+    <message>
+        <source>Open positions</source>
+        <translation>未平仓头寸</translation>
+    </message>
+    <message>
+        <source>%1 open · equity %2</source>
+        <translation>持仓 %1 个 · 净值 %2</translation>
+    </message>
+    <message>
+        <source>Flat at the end of the run: everything is in cash.</source>
+        <translation>回测结束时空仓，全部为现金。</translation>
+    </message>
+    <message>
+        <source>Derived from the open trades: the engine did not report end-of-run positions.</source>
+        <translation>引擎未提供期末持仓，已根据未平仓交易推算。</translation>
+    </message>
+    <message>
+        <source>Weights are shares of the final equity; the CASH row is equity minus the positions.</source>
+        <translation>权重为各项占期末净值的比例。现金等于净值减去持仓市值。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtMonteCarloTab</name>
+    <message>
+        <source>RUN MONTE CARLO</source>
+        <translation>开始蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>METHOD</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <source>SEED</source>
+        <translation>随机种子</translation>
+    </message>
+    <message>
+        <source>the strategy</source>
+        <translation>该策略</translation>
+    </message>
+    <message>
+        <source>HOW IT WILL RUN</source>
+        <translation>验证方式</translation>
+    </message>
+    <message>
+        <source> bars</source>
+        <translation> 根 K 线</translation>
+    </message>
+    <message>
+        <source>PATHS</source>
+        <translation>路径数</translation>
+    </message>
+    <message>
+        <source>BLOCK</source>
+        <translation>区块长度</translation>
+    </message>
+    <message>
+        <source>Block length of the block bootstrap</source>
+        <translation>区块自助抽样的区块长度</translation>
+    </message>
+    <message>
+        <source>A path that ever falls this far below the initial capital counts as ruined</source>
+        <translation>若某条路径的净值相对初始资金的跌幅曾达到该阈值，则视为破产</translation>
+    </message>
+    <message>
+        <source>RUIN</source>
+        <translation>破产阈值</translation>
+    </message>
+    <message>
+        <source>The same seed gives the same paths</source>
+        <translation>相同种子生成相同路径</translation>
+    </message>
+    <message numerus="yes">
+        <source>resamples the %n closed trade(s) of the backtest</source>
+        <translation>
+            <numerusform>对回测中已平仓的 %n 笔交易重采样</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>resamples the backtest's closed trades</source>
+        <translation>对回测中已平仓的交易重采样</translation>
+    </message>
+    <message numerus="yes">
+        <source>resamples the %n bar return(s) of the backtest</source>
+        <translation>
+            <numerusform>对回测中 %n 根 K 线的收益率重采样</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>resamples the backtest's bar returns</source>
+        <translation>对回测的各根 K 线收益率重采样</translation>
+    </message>
+    <message>
+        <source>%1 paths · %2 · %3</source>
+        <translation>%1 条路径 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Monte Carlo</source>
+        <translation>蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>Re-runs the backtest of %1 and resamples it into %2 alternative equity paths: the spread of outcomes, the probability of a loss and of ruin, and where the actual run falls among them.</source>
+        <translation>重新回测%1，并重采样生成 %2 条模拟净值路径，展示结果分布、亏损和破产概率，以及实际回测在其中的位置。</translation>
+    </message>
+    <message>
+        <source>Method</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <source>Paths</source>
+        <translation>路径数</translation>
+    </message>
+    <message>
+        <source>Ruin level</source>
+        <translation>破产阈值</translation>
+    </message>
+    <message>
+        <source>Seed</source>
+        <translation>随机种子</translation>
+    </message>
+    <message>
+        <source>Needs at least 10 closed trades; this run has %1 — use RETURN BOOTSTRAP or BLOCK BOOTSTRAP.</source>
+        <translation>至少需要 10 笔已平仓交易，本次仅有 %1 笔。请改用收益率自助抽样或区块自助抽样。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtMonteCarloView</name>
+    <message>
+        <source>Total return</source>
+        <translation>总收益率</translation>
+    </message>
+    <message>
+        <source>Max drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>期初</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>FINAL EQUITY</source>
+        <translation>期末净值</translation>
+    </message>
+    <message>
+        <source>PATHS</source>
+        <translation>路径</translation>
+    </message>
+    <message>
+        <source>Method</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <source>Paths</source>
+        <translation>路径数</translation>
+    </message>
+    <message>
+        <source>Ruin level</source>
+        <translation>破产阈值</translation>
+    </message>
+    <message>
+        <source>Seed</source>
+        <translation>随机种子</translation>
+    </message>
+    <message>
+        <source>CAGR</source>
+        <translation>复合年增长率（CAGR）</translation>
+    </message>
+    <message>
+        <source>Trade bootstrap (with replacement)</source>
+        <translation>交易自助抽样（有放回）</translation>
+    </message>
+    <message>
+        <source>Trade shuffle (same trades, new order)</source>
+        <translation>交易顺序重排（交易相同，顺序不同）</translation>
+    </message>
+    <message>
+        <source>Return bootstrap (per bar)</source>
+        <translation>收益率自助抽样（按 K 线）</translation>
+    </message>
+    <message>
+        <source>Block bootstrap (mean block %1)</source>
+        <translation>区块自助抽样（平均区块长度 %1）</translation>
+    </message>
+    <message>
+        <source>Block bootstrap</source>
+        <translation>区块自助抽样</translation>
+    </message>
+    <message>
+        <source>No Monte Carlo yet</source>
+        <translation>尚未进行蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>Choose a resampling method above and run it: the active run's trades or returns are resampled into many alternative paths, and the spread of outcomes appears here.</source>
+        <translation>在上方选择重采样方法并开始模拟。系统将对当前回测的交易或收益率重采样，生成多条模拟路径，并在此展示结果分布。</translation>
+    </message>
+    <message>
+        <source>MEDIAN FINAL</source>
+        <translation>期末净值中位数</translation>
+    </message>
+    <message>
+        <source>P5 FINAL</source>
+        <translation>期末净值 P5</translation>
+    </message>
+    <message>
+        <source>P95 FINAL</source>
+        <translation>期末净值 P95</translation>
+    </message>
+    <message>
+        <source>PROB. OF LOSS</source>
+        <translation>亏损概率</translation>
+    </message>
+    <message>
+        <source>PROB. OF RUIN</source>
+        <translation>破产概率</translation>
+    </message>
+    <message>
+        <source>MAX DD P50</source>
+        <translation>最大回撤 P50</translation>
+    </message>
+    <message>
+        <source>MAX DD P95</source>
+        <translation>最大回撤 P95</translation>
+    </message>
+    <message>
+        <source>ORIGINAL RUN</source>
+        <translation>原始回测</translation>
+    </message>
+    <message>
+        <source>5 % of the simulated paths ended below this.</source>
+        <translation>5% 的模拟路径期末净值低于此值。</translation>
+    </message>
+    <message>
+        <source>5 % of the simulated paths ended above this.</source>
+        <translation>5% 的模拟路径期末净值高于此值。</translation>
+    </message>
+    <message>
+        <source>Share of the paths that ended below the starting capital.</source>
+        <translation>期末净值低于初始资金的路径占比。</translation>
+    </message>
+    <message>
+        <source>Share of the paths that fell below the ruin level at any point.</source>
+        <translation>净值曾跌破破产阈值的路径占比。</translation>
+    </message>
+    <message>
+        <source>Where the realised run's final equity falls among the simulated finals.</source>
+        <translation>实际回测的期末净值在各模拟路径中的位置。</translation>
+    </message>
+    <message>
+        <source>FAN</source>
+        <translation>扇形图</translation>
+    </message>
+    <message>
+        <source>FAN: percentile bands. PATHS: the original run's path over the percentile lines and sample paths.</source>
+        <translation>扇形图显示分位区间，路径图在分位线和抽样路径上叠加原始回测路径。</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Step</source>
+        <translation>步数</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>原始回测</translation>
+    </message>
+    <message>
+        <source>PERCENTILES</source>
+        <translation>百分位数</translation>
+    </message>
+    <message>
+        <source>SIMULATION</source>
+        <translation>模拟设置</translation>
+    </message>
+    <message>
+        <source>Final equity</source>
+        <translation>期末净值</translation>
+    </message>
+    <message>
+        <source>MAX DRAWDOWN</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>this engine</source>
+        <translation>该引擎</translation>
+    </message>
+    <message>
+        <source>The simulation returned no percentile bands: the run may have too few trades or bars to resample.</source>
+        <translation>模拟未返回分位区间，可能是可供重采样的交易笔数或 K 线数不足。</translation>
+    </message>
+    <message>
+        <source>No simulated paths</source>
+        <translation>无模拟路径</translation>
+    </message>
+    <message>
+        <source>Block bootstrap keeps the dependence inside blocks of about %1; longer memory and regime changes are not captured.</source>
+        <translation>区块自助抽样保留约 %1 长的区块内的相关性，无法反映更长期的依赖关系和市场状态变化。</translation>
+    </message>
+    <message>
+        <source>the block length</source>
+        <translation>区块长度</translation>
+    </message>
+    <message>
+        <source>Resampling assumes trades / returns are independent; serial correlation and regime change are not captured (use BLOCK BOOTSTRAP to keep short-range dependence).</source>
+        <translation>重采样假设各笔交易或各期收益率相互独立，无法反映序列相关性和市场状态变化。可用区块自助抽样保留短期依赖关系。</translation>
+    </message>
+    <message>
+        <source>Trade shuffle reorders the same trades: every path ends at the same final equity (multiplication commutes), so the final-equity percentiles are identical by construction. Only the path, the drawdowns and the risk of ruin vary.</source>
+        <translation>交易重排只改变相同交易的顺序。由于乘法满足交换律，各路径的期末净值及其分位数均相同，只有路径、回撤和破产风险会变化。</translation>
+    </message>
+    <message>
+        <source>Only %1 paths: the tail percentiles (P5, P95) are noisy.</source>
+        <translation>仅有 %1 条路径，尾部分位数（P5、P95）波动较大。</translation>
+    </message>
+    <message>
+        <source>Identical in every path (trade shuffle)</source>
+        <translation>所有路径均相同（交易重排）</translation>
+    </message>
+    <message>
+        <source>Not reported by %1</source>
+        <translation>%1 未提供</translation>
+    </message>
+    <message>
+        <source>%1 vs start</source>
+        <translation>相对期初 %1</translation>
+    </message>
+    <message>
+        <source>paths ending below the start</source>
+        <translation>期末低于期初的路径</translation>
+    </message>
+    <message>
+        <source>falls below %1 of the start</source>
+        <translation>跌至期初的 %1 以下</translation>
+    </message>
+    <message>
+        <source>ruin level not reported</source>
+        <translation>未提供破产阈值</translation>
+    </message>
+    <message>
+        <source>half of the paths go deeper</source>
+        <translation>一半路径的回撤更深</translation>
+    </message>
+    <message>
+        <source>1 path in 20 goes deeper</source>
+        <translation>每 20 条路径中有 1 条回撤更深</translation>
+    </message>
+    <message>
+        <source>Undefined for a trade shuffle (every path ends the same)</source>
+        <translation>交易重排时无定义（各路径终值相同）</translation>
+    </message>
+    <message>
+        <source>final %1</source>
+        <translation>期末 %1</translation>
+    </message>
+    <message>
+        <source>P%1</source>
+        <translation>P%1</translation>
+    </message>
+    <message>
+        <source>luckier than 90 % of resamples</source>
+        <translation>好于 90% 的重采样结果</translation>
+    </message>
+    <message>
+        <source>unluckier than 90 % of resamples</source>
+        <translation>差于 90% 的重采样结果</translation>
+    </message>
+    <message>
+        <source>a typical path</source>
+        <translation>典型路径</translation>
+    </message>
+    <message>
+        <source>Original run</source>
+        <translation>原始回测</translation>
+    </message>
+    <message>
+        <source>bar %1</source>
+        <translation>第 %1 根 K 线</translation>
+    </message>
+    <message>
+        <source>trade %1</source>
+        <translation>第 %1 笔交易</translation>
+    </message>
+    <message>
+        <source>Original final</source>
+        <translation>原始期末净值</translation>
+    </message>
+    <message>
+        <source>Ruin</source>
+        <translation>破产阈值</translation>
+    </message>
+    <message>
+        <source>%1 paths</source>
+        <translation>%1 条路径</translation>
+    </message>
+    <message>
+        <source>Bands: 5–95 and 25–75 percentiles of equity at each step; lines: the median and the original run.</source>
+        <translation>色带为各步净值的第 5–95 和第 25–75 百分位区间，曲线为中位数和原始回测。</translation>
+    </message>
+    <message>
+        <source>Bands: 5–95 and 25–75 percentiles of equity at each step; line: the median.</source>
+        <translation>色带为各步净值的第 5–95 和第 25–75 百分位区间，曲线为中位数。</translation>
+    </message>
+    <message>
+        <source>The original run ended at %1 (dashed line).</source>
+        <translation>原始回测期末净值为 %1（虚线）。</translation>
+    </message>
+    <message>
+        <source>PATHS shows the original run's whole path.</source>
+        <translation>“路径”显示原始回测的完整路径。</translation>
+    </message>
+    <message>
+        <source>%1 did not report the original path.</source>
+        <translation>%1 未提供原始路径。</translation>
+    </message>
+    <message>
+        <source>Sample path</source>
+        <translation>抽样路径</translation>
+    </message>
+    <message>
+        <source>Computed here from the %1 sampled values</source>
+        <translation>本地根据 %1 个抽样值计算</translation>
+    </message>
+    <message>
+        <source>Computed here from the %1 sampled drawdowns</source>
+        <translation>本地根据 %1 个抽样回撤值计算</translation>
+    </message>
+    <message>
+        <source>Identical in every path by construction (trade shuffle)</source>
+        <translation>因交易重排，各路径数值必然相同</translation>
+    </message>
+    <message>
+        <source>Computed here from the final-equity percentile over %1 years</source>
+        <translation>本地根据 %1 年的期末净值分位数计算</translation>
+    </message>
+    <message>
+        <source>Not reported (no dated horizon)</source>
+        <translation>未提供（缺少起止日期）</translation>
+    </message>
+    <message>
+        <source>The shallowest 5 % of paths</source>
+        <translation>回撤最浅的 5% 路径</translation>
+    </message>
+    <message>
+        <source>finals identical</source>
+        <translation>期末净值相同</translation>
+    </message>
+    <message>
+        <source>The same seed reproduces the same paths</source>
+        <translation>相同种子可重现相同路径</translation>
+    </message>
+    <message>
+        <source>Mean block</source>
+        <translation>平均区块长度</translation>
+    </message>
+    <message>
+        <source>Horizon</source>
+        <translation>时间跨度</translation>
+    </message>
+    <message>
+        <source>Trades resampled</source>
+        <translation>重采样交易笔数</translation>
+    </message>
+    <message>
+        <source>Fewer than 30 trades: the resampled spread is unreliable</source>
+        <translation>不足 30 笔交易，重采样结果的离散程度不可靠</translation>
+    </message>
+    <message>
+        <source>Start capital</source>
+        <translation>初始资金</translation>
+    </message>
+    <message>
+        <source>below %1 of the start</source>
+        <translation>低于期初的 %1</translation>
+    </message>
+    <message>
+        <source>Original max DD</source>
+        <translation>原始最大回撤</translation>
+    </message>
+    <message>
+        <source>Prob. of doubling</source>
+        <translation>翻倍概率</translation>
+    </message>
+    <message>
+        <source>Prob. max DD &gt; 20 %</source>
+        <translation>最大回撤超过 20% 的概率</translation>
+    </message>
+    <message>
+        <source>Max DD P99</source>
+        <translation>最大回撤 P99</translation>
+    </message>
+    <message>
+        <source>Every reshuffled path ends at %1: the trades are the same, only their order changes, and the compounded result does not depend on the order. The drawdown distribution on the right is what this method measures.</source>
+        <translation>每条重排路径的期末净值均为 %1。交易内容相同，只有顺序变化，复利结果与顺序无关。右侧回撤分布反映此方法衡量的风险。</translation>
+    </message>
+    <message>
+        <source>identical by construction</source>
+        <translation>按构造必然相同</translation>
+    </message>
+    <message>
+        <source>Final values not reported by %1</source>
+        <translation>%1 未提供终值</translation>
+    </message>
+    <message>
+        <source>%1 values</source>
+        <translation>%1 个值</translation>
+    </message>
+    <message>
+        <source>Drawdowns not reported by %1</source>
+        <translation>%1 未提供回撤</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtOptimizeTab</name>
+    <message>
+        <source>RUN OPTIMISATION</source>
+        <translation>开始优化</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>last 20 %</source>
+        <translation>末尾 20%</translation>
+    </message>
+    <message>
+        <source>last 30 %</source>
+        <translation>末尾 30%</translation>
+    </message>
+    <message>
+        <source>OBJECTIVE</source>
+        <translation>目标函数</translation>
+    </message>
+    <message>
+        <source>What the search ranks the parameter sets by</source>
+        <translation>按此指标对参数组合排序</translation>
+    </message>
+    <message>
+        <source>METHOD</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <source>Cap on evaluated sets (random sampling beyond it)</source>
+        <translation>最多评估的组合数，超出时随机抽样</translation>
+    </message>
+    <message>
+        <source>MAX RUNS</source>
+        <translation>回测上限</translation>
+    </message>
+    <message>
+        <source>HOLD-OUT</source>
+        <translation>留出集</translation>
+    </message>
+    <message>
+        <source>Keep the end of the period out of the search and report the best set on it</source>
+        <translation>搜索时排除期末的一段数据，随后用该数据检验最优参数组合</translation>
+    </message>
+    <message>
+        <source>Random sampling and the overfitting statistics are repeatable with the same seed</source>
+        <translation>相同种子可重现随机抽样和过拟合统计结果</translation>
+    </message>
+    <message>
+        <source>SEED</source>
+        <translation>随机种子</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 combinations · %2 runs · %3 · up to %n worker(s)</source>
+        <translation>
+            <numerusform>%1 种组合 · %2 次回测 · %3 · 最多 %n 个工作进程</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Parameter optimisation</source>
+        <translation>参数优化</translation>
+    </message>
+    <message>
+        <source>Runs %1 over a grid of its parameters and ranks the sets by the objective — with the deflated Sharpe ratio, the probability of backtest overfitting and a hold-out test next to the best set.</source>
+        <translation>在参数网格上反复回测%1，按目标函数对组合排序，并列出最优组合、经折减的夏普比率、回测过拟合概率及留出集检验结果。</translation>
+    </message>
+    <message>
+        <source>the strategy</source>
+        <translation>该策略</translation>
+    </message>
+    <message>
+        <source>%1 … %2 step %3</source>
+        <translation>%1 至 %2，步长 %3</translation>
+    </message>
+    <message>
+        <source>Engine</source>
+        <translation>引擎</translation>
+    </message>
+    <message>
+        <source>WHAT WILL BE SEARCHED</source>
+        <translation>搜索范围</translation>
+    </message>
+    <message>
+        <source>The strategy has no numeric parameter to optimise.</source>
+        <translation>该策略没有可优化的数值参数。</translation>
+    </message>
+    <message>
+        <source>%1 combinations — narrow the ranges or raise the steps (max 200,000).</source>
+        <translation>共 %1 种组合，请缩小范围或增大步长（上限 200,000）。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtOptimizeView</name>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>Objective (%1)</source>
+        <translation>目标函数（%1）</translation>
+    </message>
+    <message>
+        <source>Total return</source>
+        <translation>总收益率</translation>
+    </message>
+    <message>
+        <source>Sortino</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>Calmar</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>Max drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Win rate</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>Trades</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>METRIC</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Y</source>
+        <translation>Y</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>执行</translation>
+    </message>
+    <message>
+        <source>OBJECTIVE</source>
+        <translation>目标函数</translation>
+    </message>
+    <message>
+        <source>HOLD-OUT</source>
+        <translation>留出集</translation>
+    </message>
+    <message>
+        <source>CAGR</source>
+        <translation>复合年增长率（CAGR）</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Profit factor</source>
+        <translation>盈利因子</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>this engine</source>
+        <translation>该引擎</translation>
+    </message>
+    <message>
+        <source>Not reported by %1</source>
+        <translation>%1 未提供</translation>
+    </message>
+    <message>
+        <source>%1 values</source>
+        <translation>%1 个值</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>开启</translation>
+    </message>
+    <message>
+        <source>SHARPE</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>SORTINO</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>CALMAR</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>RETURN</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>MAX DD</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Max drawdown (negated)</source>
+        <translation>最大回撤（取负值）</translation>
+    </message>
+    <message>
+        <source>OMEGA</source>
+        <translation>欧米伽比率</translation>
+    </message>
+    <message>
+        <source>Omega</source>
+        <translation>欧米伽比率</translation>
+    </message>
+    <message>
+        <source>PROFIT FACTOR</source>
+        <translation>盈利因子</translation>
+    </message>
+    <message>
+        <source>WIN RATE</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>SQN</source>
+        <translation>SQN</translation>
+    </message>
+    <message>
+        <source>Objective</source>
+        <translation>目标函数</translation>
+    </message>
+    <message>
+        <source>No optimisation yet</source>
+        <translation>尚未优化</translation>
+    </message>
+    <message>
+        <source>Set the parameter ranges above and run the optimisation: the best sets, the objective surface and the overfitting checks appear here.</source>
+        <translation>在上方设置参数范围并开始优化，即可在此查看最优组合、目标函数曲面和过拟合检验结果。</translation>
+    </message>
+    <message>
+        <source>BEST OBJECTIVE</source>
+        <translation>最优目标值</translation>
+    </message>
+    <message>
+        <source>BEST SET</source>
+        <translation>最优组合</translation>
+    </message>
+    <message>
+        <source>RUNS</source>
+        <translation>回测次数</translation>
+    </message>
+    <message>
+        <source>DEFLATED SHARPE</source>
+        <translation>折减夏普比率</translation>
+    </message>
+    <message>
+        <source>EXP. MAX SHARPE (NULL)</source>
+        <translation>预期最大夏普比率（零假设）</translation>
+    </message>
+    <message>
+        <source>PBO</source>
+        <translation>PBO</translation>
+    </message>
+    <message>
+        <source>HOLD-OUT OBJECTIVE</source>
+        <translation>留出集目标值</translation>
+    </message>
+    <message>
+        <source>IS → OOS DROP</source>
+        <translation>样本内至样本外降幅</translation>
+    </message>
+    <message>
+        <source>Deflated Sharpe ratio: the probability that the best set's true Sharpe is above zero once the number of trials is accounted for. 95 % or more = very unlikely to be luck.</source>
+        <translation>折减夏普比率表示考虑尝试次数后，最优组合真实夏普比率大于零的概率。达到 95% 表示结果极不可能来自运气。</translation>
+    </message>
+    <message>
+        <source>The highest Sharpe ratio expected from the same number of strategies with no skill at all. The best set has to beat it to mean anything.</source>
+        <translation>同等数量、没有预测能力的策略所能达到的预期最高夏普比率。最优组合需超过该值才有意义。</translation>
+    </message>
+    <message>
+        <source>Probability of backtest overfitting: the share of train / test splits in which the best in-sample set ranked below the median out of sample. Above 50 % = mostly noise.</source>
+        <translation>回测过拟合概率（PBO）指样本内最优组合在样本外排名低于中位数的训练与测试划分占比。超过 50% 表示大部分表现可能来自噪声。</translation>
+    </message>
+    <message>
+        <source>The objective of the in-sample best set on the hold-out period it never saw.</source>
+        <translation>样本内最优组合在未参与优化的留出期内的目标值。</translation>
+    </message>
+    <message>
+        <source>Hold-out (out-of-sample) objective minus the in-sample objective of the same set.</source>
+        <translation>同一组合的留出集（样本外）目标值减去样本内目标值。</translation>
+    </message>
+    <message>
+        <source>SURFACE</source>
+        <translation>目标函数曲面</translation>
+    </message>
+    <message>
+        <source>Parameter across the columns</source>
+        <translation>各列对应的参数</translation>
+    </message>
+    <message>
+        <source>Parameter down the rows (the same as X: one bar per value)</source>
+        <translation>各行对应的参数（与 X 相同时，每个取值对应一根柱）</translation>
+    </message>
+    <message>
+        <source>What each cell shows: the best value over the other parameters</source>
+        <translation>单元格显示其余参数组合下的最优值</translation>
+    </message>
+    <message>
+        <source>OVERFITTING</source>
+        <translation>过拟合</translation>
+    </message>
+    <message>
+        <source>CHANGE</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>IN-SAMPLE</source>
+        <translation>样本内</translation>
+    </message>
+    <message>
+        <source>OUT-OF-SAMPLE</source>
+        <translation>样本外</translation>
+    </message>
+    <message>
+        <source>TOP SETS</source>
+        <translation>优选组合</translation>
+    </message>
+    <message>
+        <source>APPLY</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Copy the selected parameter set into the strategy setup (Enter)</source>
+        <translation>将所选参数组合复制到策略设置（Enter）</translation>
+    </message>
+    <message>
+        <source>Backtest the selected parameter set; it becomes the active run</source>
+        <translation>使用所选参数组合回测并将其设为当前回测</translation>
+    </message>
+    <message>
+        <source>Outside the top %1: shown because it was picked on the surface</source>
+        <translation>排名在前 %1 名之外，因在曲面上选中而显示</translation>
+    </message>
+    <message>
+        <source>Select a set: APPLY (Enter) copies it into the strategy setup, RUN backtests it as the active run. Clicking a surface cell selects its set here.</source>
+        <translation>选中组合后，点击“应用”（Enter）将其复制到策略设置，点击“执行”进行回测并设为当前回测。点击曲面上的单元格可在此选中对应组合。</translation>
+    </message>
+    <message>
+        <source>STABILITY</source>
+        <translation>稳定性</translation>
+    </message>
+    <message>
+        <source>PARAMETER SPREAD (OBJECTIVE RANGE ACROSS EACH PARAMETER'S VALUES)</source>
+        <translation>参数影响（不同参数取值下的目标值极差）</translation>
+    </message>
+    <message>
+        <source>Correlation</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>Objective spread</source>
+        <translation>目标值极差</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>PLATEAU SCORE</source>
+        <translation>平台得分</translation>
+    </message>
+    <message>
+        <source>SENSITIVITY (CORRELATION WITH THE OBJECTIVE)</source>
+        <translation>敏感度（与目标函数的相关性）</translation>
+    </message>
+    <message>
+        <source>The engine returned no evaluated parameter set.</source>
+        <translation>引擎未返回已评估的参数组合。</translation>
+    </message>
+    <message>
+        <source>No parameter set was evaluated</source>
+        <translation>未评估任何参数组合</translation>
+    </message>
+    <message>
+        <source>Best of %1 trials: expect an optimistic bias; confirm with WALK-FORWARD.</source>
+        <translation>这是 %1 次尝试中的最优结果，可能偏乐观。请用滚动验证确认。</translation>
+    </message>
+    <message>
+        <source>Searched %1 of %2 combinations (%3): the surface has untested cells.</source>
+        <translation>已搜索 %2 种组合中的 %1 种（%3），曲面上仍有未测试的单元格。</translation>
+    </message>
+    <message>
+        <source>sampled</source>
+        <translation>已抽样</translation>
+    </message>
+    <message>
+        <source>Not computed by %1</source>
+        <translation>%1 未计算</translation>
+    </message>
+    <message>
+        <source>BEST %1</source>
+        <translation>最优%1</translation>
+    </message>
+    <message>
+        <source>No objective value was reported</source>
+        <translation>未提供目标值</translation>
+    </message>
+    <message>
+        <source>Sharpe %1</source>
+        <translation>夏普比率 %1</translation>
+    </message>
+    <message>
+        <source>return %1</source>
+        <translation>收益率 %1</translation>
+    </message>
+    <message>
+        <source>max DD %1</source>
+        <translation>最大回撤 %1</translation>
+    </message>
+    <message>
+        <source>No best parameter set was reported</source>
+        <translation>未提供最优参数组合</translation>
+    </message>
+    <message>
+        <source>truncated</source>
+        <translation>已截断</translation>
+    </message>
+    <message>
+        <source>%1 sets evaluated in %2 s</source>
+        <translation>在 %2 秒内评估了 %1 个组合</translation>
+    </message>
+    <message>
+        <source>very unlikely to be luck</source>
+        <translation>极不可能出于偶然</translation>
+    </message>
+    <message>
+        <source>inconclusive (below 95 %)</source>
+        <translation>尚无定论（低于 95%）</translation>
+    </message>
+    <message>
+        <source>likely luck</source>
+        <translation>可能出于偶然</translation>
+    </message>
+    <message>
+        <source>best of %1 trials (%2 effective)</source>
+        <translation>%1 次尝试中的最优值（有效次数 %2）</translation>
+    </message>
+    <message>
+        <source>best of %1 trials</source>
+        <translation>%1 次尝试中的最优值</translation>
+    </message>
+    <message>
+        <source>best Sharpe %1 does not beat it</source>
+        <translation>最优夏普比率 %1 未超过此值</translation>
+    </message>
+    <message>
+        <source>low overfitting risk</source>
+        <translation>过拟合风险低</translation>
+    </message>
+    <message>
+        <source>high: mostly noise</source>
+        <translation>风险高，主要为噪声</translation>
+    </message>
+    <message>
+        <source>moderate</source>
+        <translation>中等</translation>
+    </message>
+    <message>
+        <source>HOLD-OUT %1</source>
+        <translation>留出集%1</translation>
+    </message>
+    <message>
+        <source>No hold-out in this run</source>
+        <translation>本次回测未设置留出集</translation>
+    </message>
+    <message>
+        <source>The hold-out did not report %1</source>
+        <translation>留出集未提供%1</translation>
+    </message>
+    <message>
+        <source>in-sample %1 · split %2</source>
+        <translation>样本内 %1 · 划分点 %2</translation>
+    </message>
+    <message>
+        <source>Needs the in-sample and out-of-sample %1</source>
+        <translation>需要样本内和样本外的%1</translation>
+    </message>
+    <message>
+        <source>%1 of in-sample</source>
+        <translation>为样本内的 %1</translation>
+    </message>
+    <message>
+        <source>No numeric parameter varied in this optimisation, so there is no surface. %1 parameter set(s) were evaluated: see TOP SETS.</source>
+        <translation>本次优化中没有数值参数发生变化，因此无曲面。共评估 %1 个参数组合，详见“优选组合”。</translation>
+    </message>
+    <message>
+        <source>%1 by %2: each bar is the best value over the other parameters. Click a bar to select its set in TOP SETS.</source>
+        <translation>%1 随 %2 的变化：每根柱表示其余参数组合下的最优值。点击柱可在“优选组合”中选中相应组合。</translation>
+    </message>
+    <message>
+        <source>Rows %1, columns %2 · %3 of %4 cells evaluated · colour centred on the median.</source>
+        <translation>行 %1，列 %2 · 已评估 %3 / %4 个单元格 · 色阶以中位数为中心。</translation>
+    </message>
+    <message>
+        <source>Each cell is the best %1 over the other parameters.</source>
+        <translation>每个单元格显示其余参数组合下最优的%1。</translation>
+    </message>
+    <message>
+        <source>Outlined: the best set. Click a cell to select its set in TOP SETS.</source>
+        <translation>边框标出最优组合。点击单元格可在“优选组合”中选中对应组合。</translation>
+    </message>
+    <message>
+        <source>%1 (OBJ.)</source>
+        <translation>%1（目标值）</translation>
+    </message>
+    <message>
+        <source>TRADES</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>top %1 of %2</source>
+        <translation>共 %2 组，前 %1 组</translation>
+    </message>
+    <message>
+        <source>NOT COMPUTED</source>
+        <translation>未计算</translation>
+    </message>
+    <message>
+        <source>Deflated Sharpe</source>
+        <translation>折减夏普比率</translation>
+    </message>
+    <message>
+        <source>Trials</source>
+        <translation>尝试次数</translation>
+    </message>
+    <message>
+        <source>p = %1 · %2</source>
+        <translation>p = %1 · %2</translation>
+    </message>
+    <message>
+        <source>significant at 5 %</source>
+        <translation>在 5% 水平上显著</translation>
+    </message>
+    <message>
+        <source>not significant</source>
+        <translation>不显著</translation>
+    </message>
+    <message>
+        <source>significant</source>
+        <translation>显著</translation>
+    </message>
+    <message>
+        <source>Significance (naive z-test)</source>
+        <translation>显著性（简单 z 检验）</translation>
+    </message>
+    <message>
+        <source>Overfitting statistics were not computed by %1. The best of %2 trials is an optimistic estimate: the more sets are tried, the higher the best one scores by chance alone. Confirm the set with WALK-FORWARD or a HOLD-OUT.</source>
+        <translation>%1 未计算过拟合统计量。%2 次尝试中的最优结果偏乐观，尝试的组合越多，单凭偶然因素取得的最高分也越高。请用滚动验证或留出集确认。</translation>
+    </message>
+    <message>
+        <source>The naive z-test compares the best set with the average set; it does not correct for the number of trials, so it overstates significance.</source>
+        <translation>简单 z 检验将最优组合与平均水平比较，未按尝试次数校正，因此会高估显著性。</translation>
+    </message>
+    <message>
+        <source>Probability that the best set's true Sharpe is above zero after deflating for %1 trials</source>
+        <translation>针对 %1 次尝试折减后，最优组合真实夏普比率大于零的概率</translation>
+    </message>
+    <message>
+        <source>Probabilistic Sharpe</source>
+        <translation>概率夏普比率</translation>
+    </message>
+    <message>
+        <source>The same test without the multiple-testing deflation</source>
+        <translation>同一检验，未针对多重检验进行折减</translation>
+    </message>
+    <message>
+        <source>Expected max Sharpe (null)</source>
+        <translation>预期最大夏普比率（零假设）</translation>
+    </message>
+    <message>
+        <source>The best Sharpe that %1 strategies with no skill would show by chance</source>
+        <translation>%1 个无预测能力的策略仅凭偶然因素能达到的最高夏普比率</translation>
+    </message>
+    <message>
+        <source>Best Sharpe</source>
+        <translation>最优夏普比率</translation>
+    </message>
+    <message>
+        <source>Trials · effective</source>
+        <translation>尝试次数 · 有效次数</translation>
+    </message>
+    <message>
+        <source>Correlated parameter sets count as fewer independent trials</source>
+        <translation>参数组合之间存在相关性，有效独立尝试次数较少</translation>
+    </message>
+    <message>
+        <source>Prob. out-of-sample loss</source>
+        <translation>样本外亏损概率</translation>
+    </message>
+    <message>
+        <source>Share of the train / test splits in which the in-sample best set lost money out of sample</source>
+        <translation>样本内最优组合在样本外亏损的训练与测试划分占比</translation>
+    </message>
+    <message>
+        <source>Sharpe dispersion</source>
+        <translation>夏普比率离散度</translation>
+    </message>
+    <message>
+        <source>Standard deviation of the Sharpe ratio across the trials</source>
+        <translation>各次尝试的夏普比率标准差</translation>
+    </message>
+    <message>
+        <source>LIKELY OVERFIT</source>
+        <translation>可能过拟合</translation>
+    </message>
+    <message>
+        <source>CHECK</source>
+        <translation>需检查</translation>
+    </message>
+    <message>
+        <source>LOW RISK</source>
+        <translation>低风险</translation>
+    </message>
+    <message>
+        <source>INCOMPLETE</source>
+        <translation>数据不完整</translation>
+    </message>
+    <message>
+        <source>PBO %1: in %1 of the train / test splits the best in-sample set ranked below the median out of sample — the optimisation mostly picked noise. Confirm with WALK-FORWARD.</source>
+        <translation>PBO 为 %1：有 %1 的训练与测试划分中，样本内最优组合的样本外排名低于中位数，优化主要选中了噪声。请用滚动验证确认。</translation>
+    </message>
+    <message>
+        <source>PBO %1: in %1 of the train / test splits the best in-sample set ranked below the median out of sample — part of the edge is selection luck.</source>
+        <translation>PBO 为 %1：有 %1 的训练与测试划分中，样本内最优组合的样本外排名低于中位数，部分优势源于选择时的偶然性。</translation>
+    </message>
+    <message>
+        <source>PBO %1: the best in-sample set ranked below the median out of sample in only %1 of the train / test splits — the ranking carries over.</source>
+        <translation>PBO 为 %1：仅有 %1 的训练与测试划分中，样本内最优组合的样本外排名低于中位数，排名具有延续性。</translation>
+    </message>
+    <message>
+        <source>PBO was not computed.</source>
+        <translation>未计算 PBO。</translation>
+    </message>
+    <message>
+        <source>PBO was not computed: %1</source>
+        <translation>未计算 PBO：%1</translation>
+    </message>
+    <message>
+        <source>Deflated Sharpe %1: after accounting for %2 trials the best Sharpe is very unlikely to be luck.</source>
+        <translation>折减夏普比率为 %1：考虑 %2 次尝试后，最优夏普比率极不可能出于偶然。</translation>
+    </message>
+    <message>
+        <source>Deflated Sharpe %1: after accounting for %2 trials the best Sharpe could still be luck (below the 95 % bar).</source>
+        <translation>折减夏普比率为 %1：考虑 %2 次尝试后，最优夏普比率仍可能出于偶然（未达到 95% 阈值）。</translation>
+    </message>
+    <message>
+        <source>Deflated Sharpe %1: after accounting for %2 trials the best Sharpe (%3) is no better than the best of %2 strategies with no skill would show (%4).</source>
+        <translation>折减夏普比率为 %1：考虑 %2 次尝试后，最优夏普比率（%3）未超过 %2 个无预测能力策略的预期最优值（%4）。</translation>
+    </message>
+    <message>
+        <source>The two disagree: the best Sharpe is significant, but which set comes out best is not stable across periods. Prefer a set from a broad plateau of the surface.</source>
+        <translation>两项检验结论不一致。最优夏普比率显著，但不同时段的最优组合不稳定。宜优先选择曲面上宽阔平台内的组合。</translation>
+    </message>
+    <message>
+        <source>The %1 trials behave like %2 independent ones (neighbouring sets are correlated).</source>
+        <translation>相邻组合存在相关性，%1 次尝试相当于 %2 次独立尝试。</translation>
+    </message>
+    <message>
+        <source>Method: %1</source>
+        <translation>方法：%1</translation>
+    </message>
+    <message>
+        <source>No hold-out in this run. Set HOLD-OUT in the settings above to keep the last part of the period unseen by the optimiser and test the best set on it.</source>
+        <translation>本次未设置留出集。可在上方设置“留出集”，将末段数据排除在优化之外，用于检验最优组合。</translation>
+    </message>
+    <message>
+        <source>Split date</source>
+        <translation>划分日期</translation>
+    </message>
+    <message>
+        <source>Hold-out</source>
+        <translation>留出集</translation>
+    </message>
+    <message>
+        <source>last %1 of the bars</source>
+        <translation>末尾 %1 的 K 线</translation>
+    </message>
+    <message>
+        <source>Best set (in-sample part)</source>
+        <translation>最优组合（样本内部分）</translation>
+    </message>
+    <message>
+        <source>Same as the full-period best</source>
+        <translation>与全期最优组合相同</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>The best set changes when the last part of the data is left out</source>
+        <translation>排除末段数据后，最优组合发生了变化</translation>
+    </message>
+    <message>
+        <source>The optimiser saw only the bars before the split; OUT-OF-SAMPLE is the same set on the bars after it.</source>
+        <translation>优化器仅使用划分点之前的 K 线，样本外结果来自同一组合在划分点之后的表现。</translation>
+    </message>
+    <message>
+        <source>Parameter spread not reported by %1</source>
+        <translation>%1 未提供参数影响范围</translation>
+    </message>
+    <message>
+        <source>The best set has no evaluated neighbour on the grid, so the plateau score is undefined.</source>
+        <translation>最优组合在网格中没有已评估的相邻组合，平台得分无定义。</translation>
+    </message>
+    <message>
+        <source>Plateau score not reported by %1.</source>
+        <translation>%1 未提供平台得分。</translation>
+    </message>
+    <message>
+        <source>NO PLATEAU SCORE</source>
+        <translation>无平台得分</translation>
+    </message>
+    <message>
+        <source>a broad plateau: nearby settings work almost as well</source>
+        <translation>宽阔平台：附近参数的表现几乎同样好</translation>
+    </message>
+    <message>
+        <source>a slope: performance falls away around the best set</source>
+        <translation>斜坡：离开最优组合后表现下降</translation>
+    </message>
+    <message>
+        <source>an isolated peak: small changes lose most of the edge (a sign of overfitting)</source>
+        <translation>孤立峰值：参数稍有变化即失去大部分优势，可能存在过拟合</translation>
+    </message>
+    <message>
+        <source>Plateau score %1: the best set's %2 neighbours average %3 of its objective — %4.</source>
+        <translation>平台得分 %1：最优组合的 %2 个相邻组合的平均目标值为其目标值的 %3，%4。</translation>
+    </message>
+    <message>
+        <source>BROAD PLATEAU</source>
+        <translation>宽阔平台</translation>
+    </message>
+    <message>
+        <source>ISOLATED PEAK</source>
+        <translation>孤立峰值</translation>
+    </message>
+    <message>
+        <source>SLOPE</source>
+        <translation>斜坡</translation>
+    </message>
+    <message>
+        <source>strong</source>
+        <translation>强</translation>
+    </message>
+    <message>
+        <source>weak</source>
+        <translation>弱</translation>
+    </message>
+    <message>
+        <source>no clear direction</source>
+        <translation>方向不明确</translation>
+    </message>
+    <message>
+        <source>higher value → higher objective</source>
+        <translation>参数值越高 → 目标值越高</translation>
+    </message>
+    <message>
+        <source>higher value → lower objective</source>
+        <translation>参数值越高 → 目标值越低</translation>
+    </message>
+    <message>
+        <source>Correlation of %1 with the objective across the evaluated sets</source>
+        <translation>已评估组合中 %1 与目标函数的相关性</translation>
+    </message>
+    <message>
+        <source>Sensitivity</source>
+        <translation>敏感度</translation>
+    </message>
+    <message>
+        <source>not reported by %1</source>
+        <translation>%1 未提供</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtOverviewView</name>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>BUY %1</source>
+        <translation>买入 %1</translation>
+    </message>
+    <message>
+        <source>SHORT %1</source>
+        <translation>卖空 %1</translation>
+    </message>
+    <message>
+        <source>COVER %1</source>
+        <translation>买入平仓 %1</translation>
+    </message>
+    <message>
+        <source>SELL %1</source>
+        <translation>卖出 %1</translation>
+    </message>
+    <message>
+        <source>P&amp;L %1 (%2)</source>
+        <translation>盈亏 %1（%2）</translation>
+    </message>
+    <message>
+        <source>Exit: %1</source>
+        <translation>离场原因：%1</translation>
+    </message>
+    <message>
+        <source>Total return</source>
+        <translation>总收益率</translation>
+    </message>
+    <message>
+        <source>Sortino</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>Max drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Win rate</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>期初</translation>
+    </message>
+    <message>
+        <source>EQUITY VS %1</source>
+        <translation>净值与 %1 对比</translation>
+    </message>
+    <message>
+        <source>EQUITY</source>
+        <translation>净值</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>CAGR</source>
+        <translation>复合年增长率（CAGR）</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Profit factor</source>
+        <translation>盈利因子</translation>
+    </message>
+    <message>
+        <source>Total costs</source>
+        <translation>总成本</translation>
+    </message>
+    <message>
+        <source>No backtest yet</source>
+        <translation>尚未回测</translation>
+    </message>
+    <message>
+        <source>Traded notional per year, in multiples of equity</source>
+        <translation>年成交名义金额相对于净值的倍数</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>This run has no equity curve</source>
+        <translation>本次回测无净值曲线</translation>
+    </message>
+    <message>
+        <source>Final equity</source>
+        <translation>期末净值</translation>
+    </message>
+    <message>
+        <source>Correlation</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>TRADES</source>
+        <translation>交易明细</translation>
+    </message>
+    <message>
+        <source>Started with %1</source>
+        <translation>初始资金 %1</translation>
+    </message>
+    <message>
+        <source>No calendar-year returns in this run</source>
+        <translation>本次回测无自然年收益率</translation>
+    </message>
+    <message>
+        <source>Best year</source>
+        <translation>最佳年份</translation>
+    </message>
+    <message>
+        <source>Worst year</source>
+        <translation>最差年份</translation>
+    </message>
+    <message>
+        <source>Positive months</source>
+        <translation>盈利月份</translation>
+    </message>
+    <message>
+        <source>No monthly returns in this run</source>
+        <translation>本次回测无月度收益率</translation>
+    </message>
+    <message>
+        <source>Deepest fall from a peak (trough date)</source>
+        <translation>从峰值起的最大跌幅（谷底日期）</translation>
+    </message>
+    <message>
+        <source>Longest drawdown</source>
+        <translation>最长回撤期</translation>
+    </message>
+    <message>
+        <source>VaR 95 (1 bar)</source>
+        <translation>95% VaR（1 根 K 线）</translation>
+    </message>
+    <message>
+        <source>CVaR 95 (1 bar)</source>
+        <translation>95% CVaR（1 根 K 线）</translation>
+    </message>
+    <message>
+        <source>%1 + %2 open</source>
+        <translation>%1 笔已平仓 + %2 笔未平仓</translation>
+    </message>
+    <message>
+        <source>Closed trades</source>
+        <translation>已平仓交易</translation>
+    </message>
+    <message>
+        <source>Expectancy</source>
+        <translation>每笔期望盈亏</translation>
+    </message>
+    <message>
+        <source>Avg hold</source>
+        <translation>平均持仓时长</translation>
+    </message>
+    <message>
+        <source>Payoff ratio</source>
+        <translation>盈亏比</translation>
+    </message>
+    <message>
+        <source>%1 return</source>
+        <translation>%1 收益率</translation>
+    </message>
+    <message>
+        <source>Excess return</source>
+        <translation>超额收益率</translation>
+    </message>
+    <message>
+        <source>Total return minus the benchmark's, percentage points</source>
+        <translation>总收益率减去基准收益率，以百分点计</translation>
+    </message>
+    <message>
+        <source>Alpha</source>
+        <translation>阿尔法（α）</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>贝塔（β）</translation>
+    </message>
+    <message>
+        <source>Information ratio</source>
+        <translation>信息比率</translation>
+    </message>
+    <message>
+        <source>Time in market</source>
+        <translation>持仓时间占比</translation>
+    </message>
+    <message>
+        <source>Avg gross exposure</source>
+        <translation>平均总敞口</translation>
+    </message>
+    <message>
+        <source>Cost drag / yr</source>
+        <translation>年化成本拖累</translation>
+    </message>
+    <message>
+        <source>Annual return lost to costs</source>
+        <translation>成本造成的年化收益率损失</translation>
+    </message>
+    <message>
+        <source>Annual turnover</source>
+        <translation>年换手率</translation>
+    </message>
+    <message>
+        <source>ongoing</source>
+        <translation>持续中</translation>
+    </message>
+    <message>
+        <source>Drawdown #%1: %2 from the %3 peak to the %4 trough · click for RISK</source>
+        <translation>第 %1 次回撤：从 %3 的峰值至 %4 的谷底，回撤 %2 · 点击查看风险</translation>
+    </message>
+    <message>
+        <source>LONG</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>SHORT</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>未平仓</translation>
+    </message>
+    <message>
+        <source>%1 open since %2: unrealised P&amp;L marked at %3 · click for TRADES</source>
+        <translation>%1 自 %2 起持仓，未实现盈亏按 %3 计价 · 点击查看交易明细</translation>
+    </message>
+    <message>
+        <source>%1 %2 → %3 · exit: %4 · click for TRADES</source>
+        <translation>%1 %2 → %3 · 离场原因：%4 · 点击查看交易明细</translation>
+    </message>
+    <message>
+        <source>Open the assumptions and data behind these results</source>
+        <translation>查看本次回测的假设与数据</translation>
+    </message>
+    <message>
+        <source>VIEW</source>
+        <translation>查看</translation>
+    </message>
+    <message>
+        <source>Entry / exit markers on the equity line. Off by default above %1 trades; then the newest %2 trades are marked.</source>
+        <translation>在净值曲线上标示入场和离场点。交易超过 %1 笔时默认关闭，开启后仅标示最近 %2 笔。</translation>
+    </message>
+    <message>
+        <source>EXPOSURE · COSTS</source>
+        <translation>敞口 · 成本</translation>
+    </message>
+    <message>
+        <source>RETURNS</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>RISK</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>VS BENCHMARK</source>
+        <translation>与基准比较</translation>
+    </message>
+    <message>
+        <source>MONTHLY · LAST %1 YEARS</source>
+        <translation>月度 · 最近 %1 年</translation>
+    </message>
+    <message>
+        <source>Click a month for PERFORMANCE; the charts zoom to it and TRADES is filtered to it</source>
+        <translation>点击月份查看绩效，图表将缩放至该月，交易明细也将筛选为该月记录</translation>
+    </message>
+    <message>
+        <source>TOP DRAWDOWNS</source>
+        <translation>主要回撤</translation>
+    </message>
+    <message>
+        <source>DEPTH</source>
+        <translation>回撤幅度</translation>
+    </message>
+    <message>
+        <source>LENGTH</source>
+        <translation>持续时间</translation>
+    </message>
+    <message>
+        <source>PEAK</source>
+        <translation>峰值</translation>
+    </message>
+    <message>
+        <source>RECOVERY</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>LAST TRADES</source>
+        <translation>最近交易</translation>
+    </message>
+    <message>
+        <source>EXIT</source>
+        <translation>离场</translation>
+    </message>
+    <message>
+        <source>P&amp;L %</source>
+        <translation>盈亏率</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>%1 WARNINGS</source>
+        <translation>%1 条警告</translation>
+    </message>
+    <message>
+        <source>1 WARNING</source>
+        <translation>1 条警告</translation>
+    </message>
+    <message>
+        <source>DATA NOTE</source>
+        <translation>数据说明</translation>
+    </message>
+    <message>
+        <source>%1  ·  +%2 more</source>
+        <translation>%1 · 另有 %2 条</translation>
+    </message>
+    <message>
+        <source>%1 → %2 · %3 bars</source>
+        <translation>%1 → %2 · %3 根 K 线</translation>
+    </message>
+    <message>
+        <source>Drawdown #%1 · %2</source>
+        <translation>第 %1 次回撤 · %2</translation>
+    </message>
+    <message>
+        <source>%1 y</source>
+        <translation>%1 年</translation>
+    </message>
+    <message>
+        <source>VS %1</source>
+        <translation>对比 %1</translation>
+    </message>
+    <message>
+        <source>from the equity curve</source>
+        <translation>根据净值曲线计算</translation>
+    </message>
+    <message>
+        <source>%1 open</source>
+        <translation>%1 笔未平仓</translation>
+    </message>
+    <message>
+        <source>in %1</source>
+        <translation>%1 期间</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtPerformanceView</name>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>No backtest yet</source>
+        <translation>尚未回测</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>No calendar-year returns in this run</source>
+        <translation>本次回测无自然年收益率</translation>
+    </message>
+    <message>
+        <source>Best year</source>
+        <translation>最佳年份</translation>
+    </message>
+    <message>
+        <source>Worst year</source>
+        <translation>最差年份</translation>
+    </message>
+    <message>
+        <source>Positive months</source>
+        <translation>盈利月份</translation>
+    </message>
+    <message>
+        <source>No monthly returns in this run</source>
+        <translation>本次回测无月度收益率</translation>
+    </message>
+    <message>
+        <source>in %1</source>
+        <translation>%1 期间</translation>
+    </message>
+    <message>
+        <source>MONTHLY RETURNS</source>
+        <translation>月度收益率</translation>
+    </message>
+    <message>
+        <source>BENCHMARK</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>EXCESS</source>
+        <translation>超额收益率</translation>
+    </message>
+    <message>
+        <source>STRATEGY</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Colour scale clamped at ±10 % a month. Click a month: the charts zoom to it and TRADES is filtered to it</source>
+        <translation>色阶范围为月收益率 ±10%。点击月份，图表将缩放至该月，交易明细也将筛选为该月记录</translation>
+    </message>
+    <message>
+        <source>YEARLY RETURNS</source>
+        <translation>年度收益率</translation>
+    </message>
+    <message>
+        <source>Click a year: OVERVIEW zooms to it and TRADES is filtered to it</source>
+        <translation>点击年份，概览将缩放至该年，交易明细也将筛选为该年记录</translation>
+    </message>
+    <message>
+        <source>ROLLING</source>
+        <translation>滚动指标</translation>
+    </message>
+    <message>
+        <source>Volatility (annualised)</source>
+        <translation>年化波动率</translation>
+    </message>
+    <message>
+        <source>RETURN DISTRIBUTION</source>
+        <translation>收益率分布</translation>
+    </message>
+    <message>
+        <source>DAILY</source>
+        <translation>日度</translation>
+    </message>
+    <message>
+        <source>MONTHLY</source>
+        <translation>月度</translation>
+    </message>
+    <message>
+        <source>WEEKLY</source>
+        <translation>周度</translation>
+    </message>
+    <message>
+        <source>PERIOD STATISTICS</source>
+        <translation>分期统计</translation>
+    </message>
+    <message>
+        <source>DIFFERENCE</source>
+        <translation>差值</translation>
+    </message>
+    <message>
+        <source>STATISTIC</source>
+        <translation>统计量</translation>
+    </message>
+    <message>
+        <source>Year total</source>
+        <translation>全年合计</translation>
+    </message>
+    <message>
+        <source>Excess</source>
+        <translation>超额收益率</translation>
+    </message>
+    <message>
+        <source>This run has no benchmark monthly returns</source>
+        <translation>本次回测无基准月度收益率</translation>
+    </message>
+    <message>
+        <source>No overlapping months</source>
+        <translation>没有重叠的月份</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>excess over %1</source>
+        <translation>相对 %1 的超额收益率</translation>
+    </message>
+    <message>
+        <source>strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>%1 · %2 y</source>
+        <translation>%1 · %2 年</translation>
+    </message>
+    <message>
+        <source>compounded from the months</source>
+        <translation>根据月收益率复合计算</translation>
+    </message>
+    <message>
+        <source>Too few bars for rolling statistics</source>
+        <translation>K 线不足，无法计算滚动指标</translation>
+    </message>
+    <message>
+        <source>Too few bars for a %1-bar window</source>
+        <translation>K 线不足，无法构建 %1 根 K 线的窗口</translation>
+    </message>
+    <message>
+        <source>Rolling Sharpe</source>
+        <translation>滚动夏普比率</translation>
+    </message>
+    <message>
+        <source>Rolling volatility</source>
+        <translation>滚动波动率</translation>
+    </message>
+    <message>
+        <source>Rolling beta</source>
+        <translation>滚动贝塔系数</translation>
+    </message>
+    <message>
+        <source>Beta vs %1</source>
+        <translation>相对 %1 的贝塔系数</translation>
+    </message>
+    <message>
+        <source>Rolling drawdown</source>
+        <translation>滚动回撤</translation>
+    </message>
+    <message>
+        <source>Drawdown (no benchmark)</source>
+        <translation>回撤（无基准）</translation>
+    </message>
+    <message>
+        <source>%1-bar window</source>
+        <translation>%1 根 K 线窗口</translation>
+    </message>
+    <message>
+        <source>Window %1 bars, as computed by the engine.</source>
+        <translation>窗口为 %1 根 K 线，由引擎计算。</translation>
+    </message>
+    <message>
+        <source>Window %1 bars, computed here from the bar returns (risk-free rate 0, %2 periods a year): the engine did not report rolling metrics.</source>
+        <translation>窗口为 %1 根 K 线。引擎未提供滚动指标，已根据各根 K 线的收益率在本地计算（无风险利率为 0，每年 %2 期）。</translation>
+    </message>
+    <message>
+        <source>BAR</source>
+        <translation>每根 K 线</translation>
+    </message>
+    <message>
+        <source>Too few returns for a distribution</source>
+        <translation>收益率样本不足，无法绘制分布</translation>
+    </message>
+    <message>
+        <source>VaR 95</source>
+        <translation>95% VaR</translation>
+    </message>
+    <message>
+        <source>CVaR 95</source>
+        <translation>95% CVaR</translation>
+    </message>
+    <message>
+        <source>bar</source>
+        <translation>单根 K 线</translation>
+    </message>
+    <message>
+        <source>daily</source>
+        <translation>日</translation>
+    </message>
+    <message>
+        <source>monthly</source>
+        <translation>月</translation>
+    </message>
+    <message>
+        <source>weekly</source>
+        <translation>周</translation>
+    </message>
+    <message>
+        <source>%1 %2 returns</source>
+        <translation>%1 个%2收益率</translation>
+    </message>
+    <message>
+        <source>Mean %1 · σ %2 · skew %3 · VaR 95 %4 · CVaR 95 %5 (historical, not a forecast)</source>
+        <translation>均值 %1 · σ %2 · 偏度 %3 · 95% VaR %4 · 95% CVaR %5（历史统计，不代表预测）</translation>
+    </message>
+    <message>
+        <source>No benchmark in this run</source>
+        <translation>本次回测未设置基准</translation>
+    </message>
+    <message>
+        <source>Best bar</source>
+        <translation>最佳单根 K 线</translation>
+    </message>
+    <message>
+        <source>Best day</source>
+        <translation>最佳单日</translation>
+    </message>
+    <message>
+        <source>Worst bar</source>
+        <translation>最差单根 K 线</translation>
+    </message>
+    <message>
+        <source>Worst day</source>
+        <translation>最差单日</translation>
+    </message>
+    <message>
+        <source>Best week</source>
+        <translation>最佳单周</translation>
+    </message>
+    <message>
+        <source>Worst week</source>
+        <translation>最差单周</translation>
+    </message>
+    <message>
+        <source>Best month</source>
+        <translation>最佳单月</translation>
+    </message>
+    <message>
+        <source>Worst month</source>
+        <translation>最差单月</translation>
+    </message>
+    <message>
+        <source>Calendar years; the first and last may be partial</source>
+        <translation>按自然年统计，首尾两年可能不完整</translation>
+    </message>
+    <message>
+        <source>Positive bars</source>
+        <translation>盈利 K 线数</translation>
+    </message>
+    <message>
+        <source>Positive days</source>
+        <translation>盈利天数</translation>
+    </message>
+    <message>
+        <source>Avg up bar</source>
+        <translation>上涨 K 线平均涨幅</translation>
+    </message>
+    <message>
+        <source>Avg up day</source>
+        <translation>上涨日平均涨幅</translation>
+    </message>
+    <message>
+        <source>Avg down bar</source>
+        <translation>下跌 K 线平均跌幅</translation>
+    </message>
+    <message>
+        <source>Avg down day</source>
+        <translation>下跌日平均跌幅</translation>
+    </message>
+    <message>
+        <source>Longest win streak</source>
+        <translation>最长连涨</translation>
+    </message>
+    <message>
+        <source>Consecutive bars with a positive return</source>
+        <translation>收益率连续为正的 K 线数</translation>
+    </message>
+    <message>
+        <source>Longest loss streak</source>
+        <translation>最长连跌</translation>
+    </message>
+    <message>
+        <source>Consecutive bars with a negative return</source>
+        <translation>收益率连续为负的 K 线数</translation>
+    </message>
+    <message>
+        <source>Up capture</source>
+        <translation>上行捕获率</translation>
+    </message>
+    <message>
+        <source>Strategy return on the benchmark's up bars, relative to the benchmark (100 % = the same)</source>
+        <translation>基准上涨的 K 线期间，策略收益率与基准收益率之比（100% 表示持平）</translation>
+    </message>
+    <message>
+        <source>Down capture</source>
+        <translation>下行捕获率</translation>
+    </message>
+    <message>
+        <source>Strategy return on the benchmark's down bars, relative to the benchmark (lower is better)</source>
+        <translation>基准下跌的 K 线期间，策略收益率与基准收益率之比（越低越好）</translation>
+    </message>
+    <message>
+        <source>vs %1</source>
+        <translation>相对 %1</translation>
+    </message>
+    <message>
+        <source>no benchmark</source>
+        <translation>无基准</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtRangeEditor</name>
+    <message>
+        <source>This strategy has no numeric parameters to search.</source>
+        <translation>该策略没有可搜索的数值参数。</translation>
+    </message>
+    <message>
+        <source>MAX</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>MIN</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>PARAMETER</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>STEP</source>
+        <translation>步长</translation>
+    </message>
+    <message>
+        <source>VALUES</source>
+        <translation>取值</translation>
+    </message>
+    <message>
+        <source>%1 minimum</source>
+        <translation>%1 最小值</translation>
+    </message>
+    <message>
+        <source>%1 maximum</source>
+        <translation>%1 最大值</translation>
+    </message>
+    <message>
+        <source>%1 step</source>
+        <translation>%1 步长</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtResearchTab</name>
+    <message>
+        <source>METRIC</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>MAX</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>MIN</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>STEP</source>
+        <translation>步长</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>执行</translation>
+    </message>
+    <message>
+        <source>Queue full</source>
+        <translation>队列已满</translation>
+    </message>
+    <message>
+        <source>rolling</source>
+        <translation>滚动</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>Indicator</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Indicator signals</source>
+        <translation>指标信号</translation>
+    </message>
+    <message>
+        <source>Signal generators</source>
+        <translation>信号生成器</translation>
+    </message>
+    <message>
+        <source>ML labels</source>
+        <translation>机器学习标签</translation>
+    </message>
+    <message>
+        <source>Labels → signals</source>
+        <translation>标签转信号</translation>
+    </message>
+    <message>
+        <source>CV splits</source>
+        <translation>交叉验证划分</translation>
+    </message>
+    <message>
+        <source>Returns analysis</source>
+        <translation>收益分析</translation>
+    </message>
+    <message>
+        <source>Indicator sweep</source>
+        <translation>指标参数扫描</translation>
+    </message>
+    <message>
+        <source>Computes the indicator on the symbol and charts it with its statistics.</source>
+        <translation>计算标的的指标，并展示图表和统计量。</translation>
+    </message>
+    <message>
+        <source>Entry and exit signals from an indicator rule, over the price.</source>
+        <translation>根据指标规则生成入场和离场信号，叠加在价格图上。</translation>
+    </message>
+    <message>
+        <source>Random entry / exit generators: a no-skill benchmark for a strategy's signals.</source>
+        <translation>随机生成入场和离场信号，为策略信号提供无预测能力的对照基准。</translation>
+    </message>
+    <message>
+        <source>Machine-learning labels (future-move classes) for every bar.</source>
+        <translation>为每根 K 线生成机器学习标签，标示未来走势类别。</translation>
+    </message>
+    <message>
+        <source>Turns ML labels into entry / exit signals.</source>
+        <translation>将机器学习标签转换为入场和离场信号。</translation>
+    </message>
+    <message>
+        <source>Cross-validation splits (train / test spans) of the period.</source>
+        <translation>将所选区间划分为交叉验证的训练期和测试期。</translation>
+    </message>
+    <message>
+        <source>Return statistics, drawdowns, ranges or a rolling metric of the symbol.</source>
+        <translation>分析标的的收益统计、回撤、区间或滚动指标。</translation>
+    </message>
+    <message>
+        <source>Runs the indicator over a range of periods and compares the results.</source>
+        <translation>在一系列周期上计算指标并比较结果。</translation>
+    </message>
+    <message>
+        <source>Bollinger Bands</source>
+        <translation>布林带</translation>
+    </message>
+    <message>
+        <source>Stochastic</source>
+        <translation>随机指标</translation>
+    </message>
+    <message>
+        <source>Z-Score</source>
+        <translation>Z 分数</translation>
+    </message>
+    <message>
+        <source>crossover_signals</source>
+        <translation>交叉信号</translation>
+    </message>
+    <message>
+        <source>threshold_signals</source>
+        <translation>阈值信号</translation>
+    </message>
+    <message>
+        <source>breakout_signals</source>
+        <translation>突破信号</translation>
+    </message>
+    <message>
+        <source>mean_reversion_signals</source>
+        <translation>均值回归信号</translation>
+    </message>
+    <message>
+        <source>signal_filter</source>
+        <translation>信号过滤</translation>
+    </message>
+    <message>
+        <source>RollingSplitter</source>
+        <translation>滚动窗口划分</translation>
+    </message>
+    <message>
+        <source>ExpandingSplitter</source>
+        <translation>扩展窗口划分</translation>
+    </message>
+    <message>
+        <source>PurgedKFoldSplitter</source>
+        <translation>剔除式 K 折划分</translation>
+    </message>
+    <message>
+        <source>returns_stats</source>
+        <translation>收益统计</translation>
+    </message>
+    <message>
+        <source>drawdowns</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>ranges</source>
+        <translation>区间</translation>
+    </message>
+    <message>
+        <source>sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>sortino</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>calmar</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>omega</source>
+        <translation>欧米伽比率</translation>
+    </message>
+    <message>
+        <source>info_ratio</source>
+        <translation>信息比率</translation>
+    </message>
+    <message>
+        <source>downside_risk</source>
+        <translation>下行风险</translation>
+    </message>
+    <message>
+        <source>total</source>
+        <translation>总收益率</translation>
+    </message>
+    <message>
+        <source>annualized</source>
+        <translation>年化收益率</translation>
+    </message>
+    <message>
+        <source>volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>donchian</source>
+        <translation>唐奇安通道</translation>
+    </message>
+    <message>
+        <source>bbands</source>
+        <translation>布林带</translation>
+    </message>
+    <message>
+        <source>keltner</source>
+        <translation>肯特纳通道</translation>
+    </message>
+    <message>
+        <source>above</source>
+        <translation>高于</translation>
+    </message>
+    <message>
+        <source>below</source>
+        <translation>低于</translation>
+    </message>
+    <message>
+        <source>mstd</source>
+        <translation>移动标准差</translation>
+    </message>
+    <message>
+        <source>zscore</source>
+        <translation>Z 分数</translation>
+    </message>
+    <message>
+        <source>TOOL</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>INDICATOR TYPE</source>
+        <translation>指标类型</translation>
+    </message>
+    <message>
+        <source>PERIOD</source>
+        <translation>周期</translation>
+    </message>
+    <message>
+        <source>INDICATOR</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>SIGNAL MODE</source>
+        <translation>信号模式</translation>
+    </message>
+    <message>
+        <source>FAST PERIOD</source>
+        <translation>快线周期</translation>
+    </message>
+    <message>
+        <source>SLOW PERIOD</source>
+        <translation>慢线周期</translation>
+    </message>
+    <message>
+        <source>MA TYPE</source>
+        <translation>均线类型</translation>
+    </message>
+    <message>
+        <source>Indicator period (the base period in signal_filter mode)</source>
+        <translation>指标周期（信号过滤模式下为基础周期）</translation>
+    </message>
+    <message>
+        <source>LOWER THRESHOLD</source>
+        <translation>下限阈值</translation>
+    </message>
+    <message>
+        <source>UPPER THRESHOLD</source>
+        <translation>上限阈值</translation>
+    </message>
+    <message>
+        <source>CHANNEL</source>
+        <translation>通道</translation>
+    </message>
+    <message>
+        <source>Z ENTRY (σ)</source>
+        <translation>入场 Z 值（σ）</translation>
+    </message>
+    <message>
+        <source>Z EXIT (σ)</source>
+        <translation>离场 Z 值（σ）</translation>
+    </message>
+    <message>
+        <source>FILTER INDICATOR</source>
+        <translation>过滤指标</translation>
+    </message>
+    <message>
+        <source>FILTER PERIOD</source>
+        <translation>过滤周期</translation>
+    </message>
+    <message>
+        <source>FILTER THRESHOLD</source>
+        <translation>过滤阈值</translation>
+    </message>
+    <message>
+        <source>FILTER TYPE</source>
+        <translation>过滤类型</translation>
+    </message>
+    <message>
+        <source>GENERATOR TYPE</source>
+        <translation>生成器类型</translation>
+    </message>
+    <message>
+        <source>COUNT (n)</source>
+        <translation>数量（n）</translation>
+    </message>
+    <message>
+        <source>ENTRY PROB</source>
+        <translation>入场概率</translation>
+    </message>
+    <message>
+        <source>EXIT PROB</source>
+        <translation>离场概率</translation>
+    </message>
+    <message>
+        <source>MIN HOLD (bars)</source>
+        <translation>最短持仓（K 线数）</translation>
+    </message>
+    <message>
+        <source>MAX HOLD (bars)</source>
+        <translation>最长持仓（K 线数）</translation>
+    </message>
+    <message>
+        <source>LABEL TYPE</source>
+        <translation>标签类型</translation>
+    </message>
+    <message>
+        <source>ENTRY LABEL</source>
+        <translation>入场标签</translation>
+    </message>
+    <message>
+        <source>Label value that opens a position (1 = up move)</source>
+        <translation>触发开仓的标签值（1 表示上涨）</translation>
+    </message>
+    <message>
+        <source>EXIT LABEL</source>
+        <translation>离场标签</translation>
+    </message>
+    <message>
+        <source>Label value that closes it (-1 = down move)</source>
+        <translation>触发平仓的标签值（-1 表示下跌）</translation>
+    </message>
+    <message>
+        <source>HORIZON</source>
+        <translation>预测期</translation>
+    </message>
+    <message>
+        <source>WINDOW</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>THRESHOLD</source>
+        <translation>阈值</translation>
+    </message>
+    <message>
+        <source>ALPHA</source>
+        <translation>阿尔法（α）</translation>
+    </message>
+    <message>
+        <source>SPLITTER TYPE</source>
+        <translation>划分方式</translation>
+    </message>
+    <message>
+        <source>WINDOW LENGTH</source>
+        <translation>窗口长度</translation>
+    </message>
+    <message>
+        <source>MIN TRAIN LENGTH</source>
+        <translation>最短训练期</translation>
+    </message>
+    <message>
+        <source>TEST LENGTH</source>
+        <translation>测试期长度</translation>
+    </message>
+    <message>
+        <source>STEP SIZE</source>
+        <translation>步长</translation>
+    </message>
+    <message>
+        <source>N SPLITS</source>
+        <translation>划分数</translation>
+    </message>
+    <message>
+        <source>PURGE LENGTH</source>
+        <translation>剔除期长度</translation>
+    </message>
+    <message>
+        <source>EMBARGO LENGTH</source>
+        <translation>隔离期长度</translation>
+    </message>
+    <message>
+        <source>ANALYSIS TYPE</source>
+        <translation>分析类型</translation>
+    </message>
+    <message>
+        <source>CHART</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>ROWS</source>
+        <translation>数据行</translation>
+    </message>
+    <message>
+        <source>The %1 tool failed.</source>
+        <translation>%1 工具执行失败。</translation>
+    </message>
+    <message>
+        <source>%1 does not offer this tool</source>
+        <translation>%1 不支持此工具</translation>
+    </message>
+    <message>
+        <source>%1 does not offer this tool.</source>
+        <translation>%1 不支持此工具。</translation>
+    </message>
+    <message>
+        <source>Enter a symbol in the setup first.</source>
+        <translation>请先在设置中输入证券代码。</translation>
+    </message>
+    <message>
+        <source>The sweep's MIN is above its MAX.</source>
+        <translation>扫描范围的最小值大于最大值。</translation>
+    </message>
+    <message>
+        <source>%1 On %2 (the first symbol of the setup), with %3.</source>
+        <translation>%1 标的为 %2（设置中的第一个代码），使用 %3。</translation>
+    </message>
+    <message>
+        <source>%1 does not offer this tool. Pick another engine in the setup (VectorBT offers all eight).</source>
+        <translation>%1 不支持此工具。请在设置中选择其他引擎（VectorBT 支持全部八种工具）。</translation>
+    </message>
+    <message>
+        <source>Runs the indicator for every period from MIN to MAX and compares the results of each period in one chart and table.</source>
+        <translation>按最小值至最大值之间的各个周期计算指标，在同一张图表和表格中比较各周期的结果。</translation>
+    </message>
+    <message>
+        <source>One pass per period: up to a minute</source>
+        <translation>每个周期计算一次，最长约需一分钟</translation>
+    </message>
+    <message>
+        <source>RUN SWEEP</source>
+        <translation>开始扫描</translation>
+    </message>
+    <message>
+        <source>The run controller is not available.</source>
+        <translation>回测控制器不可用。</translation>
+    </message>
+    <message>
+        <source>Not available</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>The run queue is full.</source>
+        <translation>回测队列已满。</translation>
+    </message>
+    <message>
+        <source>Running %1 on %2…</source>
+        <translation>正在对 %2 执行%1…</translation>
+    </message>
+    <message>
+        <source>%1 has no chart: its result is the table below.</source>
+        <translation>%1 没有图表，结果见下表。</translation>
+    </message>
+    <message>
+        <source>This result has no row list.</source>
+        <translation>此结果没有明细行。</translation>
+    </message>
+    <message>
+        <source>Showing the first %1 of %2 rows (right-click: CSV of the shown rows).</source>
+        <translation>显示 %2 行中的前 %1 行（右键可将所示行导出为 CSV）。</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 fields.</source>
+        <translation>显示 %2 个字段中的 %1 个。</translation>
+    </message>
+    <message>
+        <source>Momentum</source>
+        <translation>动量</translation>
+    </message>
+    <message>
+        <source>Williams %R</source>
+        <translation>威廉指标（%R）</translation>
+    </message>
+    <message>
+        <source>Keltner</source>
+        <translation>肯特纳通道</translation>
+    </message>
+    <message>
+        <source>Donchian</source>
+        <translation>唐奇安通道</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtRiskView</name>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>No backtest yet</source>
+        <translation>尚未回测</translation>
+    </message>
+    <message>
+        <source>computed here</source>
+        <translation>本地计算</translation>
+    </message>
+    <message>
+        <source>This run has no equity curve</source>
+        <translation>本次回测无净值曲线</translation>
+    </message>
+    <message>
+        <source>DEPTH</source>
+        <translation>回撤幅度</translation>
+    </message>
+    <message>
+        <source>PEAK</source>
+        <translation>峰值</translation>
+    </message>
+    <message>
+        <source>RECOVERY</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>VaR 95</source>
+        <translation>95% VaR</translation>
+    </message>
+    <message>
+        <source>CVaR 95</source>
+        <translation>95% CVaR</translation>
+    </message>
+    <message>
+        <source>bar</source>
+        <translation>单根 K 线</translation>
+    </message>
+    <message>
+        <source>Worst bar</source>
+        <translation>最差单根 K 线</translation>
+    </message>
+    <message>
+        <source>ONGOING</source>
+        <translation>持续中</translation>
+    </message>
+    <message>
+        <source>%1 · %2 d</source>
+        <translation>%1 · %2 天</translation>
+    </message>
+    <message>
+        <source>Not recovered by the end of the run</source>
+        <translation>回测结束时尚未恢复</translation>
+    </message>
+    <message>
+        <source>Peak equity %1 → trough %2</source>
+        <translation>净值峰值 %1 → 谷底 %2</translation>
+    </message>
+    <message>
+        <source>Select to zoom the charts to this drawdown and filter TRADES to it</source>
+        <translation>选中后将图表缩放至本次回撤区间，并筛选该区间的交易明细</translation>
+    </message>
+    <message>
+        <source>during drawdown #%1</source>
+        <translation>第 %1 次回撤期间</translation>
+    </message>
+    <message>
+        <source>CVAR 95</source>
+        <translation>95% CVaR</translation>
+    </message>
+    <message>
+        <source>VAR 95</source>
+        <translation>95% VaR</translation>
+    </message>
+    <message>
+        <source>CVAR 99</source>
+        <translation>99% CVaR</translation>
+    </message>
+    <message>
+        <source>VAR 99</source>
+        <translation>99% VaR</translation>
+    </message>
+    <message>
+        <source>DOWNSIDE DEV</source>
+        <translation>下行偏差</translation>
+    </message>
+    <message>
+        <source>ULCER INDEX</source>
+        <translation>溃疡指数</translation>
+    </message>
+    <message>
+        <source>EXCESS KURTOSIS</source>
+        <translation>超额峰度</translation>
+    </message>
+    <message>
+        <source>SKEW</source>
+        <translation>偏度</translation>
+    </message>
+    <message>
+        <source>TAIL RATIO</source>
+        <translation>尾部比率</translation>
+    </message>
+    <message>
+        <source>WORST BAR</source>
+        <translation>最差单根 K 线</translation>
+    </message>
+    <message>
+        <source>UNDERWATER</source>
+        <translation>水下回撤</translation>
+    </message>
+    <message>
+        <source>DRAWDOWNS</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>TO TROUGH</source>
+        <translation>跌至谷底耗时</translation>
+    </message>
+    <message>
+        <source>TROUGH</source>
+        <translation>谷底</translation>
+    </message>
+    <message>
+        <source>TO RECOVER</source>
+        <translation>恢复耗时</translation>
+    </message>
+    <message>
+        <source>TOTAL</source>
+        <translation>合计</translation>
+    </message>
+    <message>
+        <source>No drawdown: the equity curve never fell below a previous peak.</source>
+        <translation>无回撤，净值曲线从未跌破此前峰值。</translation>
+    </message>
+    <message>
+        <source>TAIL · WORST 10 % OF BARS</source>
+        <translation>尾部 · 表现最差的 10% K 线</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>日</translation>
+    </message>
+    <message>
+        <source>1-bar historical Value at Risk: the 5th percentile of bar returns</source>
+        <translation>单根 K 线的历史风险价值，为 K 线收益率的第 5 百分位数</translation>
+    </message>
+    <message>
+        <source>Mean of the bar returns at or below VaR 95 (expected shortfall)</source>
+        <translation>不高于 95% VaR 的 K 线收益率均值（预期损失）</translation>
+    </message>
+    <message>
+        <source>1-bar historical Value at Risk: the 1st percentile of bar returns</source>
+        <translation>单根 K 线的历史风险价值，为 K 线收益率的第 1 百分位数</translation>
+    </message>
+    <message>
+        <source>Mean of the bar returns at or below VaR 99</source>
+        <translation>不高于 99% VaR 的 K 线收益率均值</translation>
+    </message>
+    <message>
+        <source>Annualised deviation of the negative bar returns</source>
+        <translation>负收益 K 线的年化偏差</translation>
+    </message>
+    <message>
+        <source>Root-mean-square drawdown: depth and duration of the losses together</source>
+        <translation>回撤的均方根，综合反映亏损幅度和持续时间</translation>
+    </message>
+    <message>
+        <source>Skewness of the bar returns (negative = a longer left tail)</source>
+        <translation>K 线收益率偏度（负值表示左尾更长）</translation>
+    </message>
+    <message>
+        <source>Excess kurtosis of the bar returns (0 = normal; higher = fatter tails)</source>
+        <translation>K 线收益率超额峰度（正态分布为 0，越高表示尾部越厚）</translation>
+    </message>
+    <message>
+        <source>|95th percentile| / |5th percentile| of the bar returns (&lt; 1: losses outsize gains)</source>
+        <translation>K 线收益率第 95 百分位数的绝对值 / 第 5 百分位数的绝对值（小于 1 表示亏损幅度大于盈利幅度）</translation>
+    </message>
+    <message>
+        <source>Worst single %1 return of the run</source>
+        <translation>回测中最差的单%1收益率</translation>
+    </message>
+    <message>
+        <source>%1 of bars below a peak</source>
+        <translation>%1 的 K 线低于前期峰值</translation>
+    </message>
+    <message>
+        <source>Max DD %1</source>
+        <translation>最大回撤 %1</translation>
+    </message>
+    <message>
+        <source>top %1 by depth</source>
+        <translation>按回撤幅度排名前 %1</translation>
+    </message>
+    <message>
+        <source> · %1 ongoing</source>
+        <translation> · %1 次仍在持续</translation>
+    </message>
+    <message>
+        <source> · from the equity curve</source>
+        <translation> · 根据净值曲线计算</translation>
+    </message>
+    <message>
+        <source>Too few bar returns for a tail</source>
+        <translation>K 线收益率样本不足，无法分析尾部</translation>
+    </message>
+    <message>
+        <source>1-bar historical VaR / CVaR from %1 returns; not a forecast.</source>
+        <translation>根据 %1 个收益率计算的单根 K 线历史 VaR / CVaR，不代表预测。</translation>
+    </message>
+    <message>
+        <source>VaR 99</source>
+        <translation>99% VaR</translation>
+    </message>
+    <message>
+        <source>Mean of worst 10 %</source>
+        <translation>最差 10% 的均值</translation>
+    </message>
+    <message>
+        <source>1 % quantile</source>
+        <translation>1% 分位数</translation>
+    </message>
+    <message>
+        <source>5 % quantile</source>
+        <translation>5% 分位数</translation>
+    </message>
+    <message>
+        <source>Bars at or below VaR 95</source>
+        <translation>收益率不高于 95% VaR 的 K 线数</translation>
+    </message>
+    <message>
+        <source>Bars in the tail</source>
+        <translation>尾部 K 线数</translation>
+    </message>
+    <message>
+        <source>%1 of %2 bars</source>
+        <translation>%2 根 K 线中的 %1 根</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtRunsTab</name>
+    <message>
+        <source>No saved runs yet</source>
+        <translation>暂无已保存的回测记录</translation>
+    </message>
+    <message>
+        <source>EQUITY</source>
+        <translation>净值</translation>
+    </message>
+    <message>
+        <source>Engine</source>
+        <translation>引擎</translation>
+    </message>
+    <message>
+        <source>Monte Carlo</source>
+        <translation>蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>Run %1</source>
+        <translation>回测 %1</translation>
+    </message>
+    <message>
+        <source>%1 runs</source>
+        <translation>%1 次回测</translation>
+    </message>
+    <message>
+        <source>SHARPE</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>RETURN</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>MAX DD</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>TRADES</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>STRATEGY</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>PERIOD</source>
+        <translation>回测区间</translation>
+    </message>
+    <message>
+        <source>Backtest</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>Optimise</source>
+        <translation>参数优化</translation>
+    </message>
+    <message>
+        <source>Walk-forward</source>
+        <translation>滚动验证</translation>
+    </message>
+    <message>
+        <source>Filter label, strategy, symbol, engine… (Ctrl+F)</source>
+        <translation>筛选标签、策略、证券代码、引擎…（Ctrl+F）</translation>
+    </message>
+    <message>
+        <source>Filter runs</source>
+        <translation>筛选回测记录</translation>
+    </message>
+    <message>
+        <source>All engines</source>
+        <translation>全部引擎</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>All types</source>
+        <translation>全部类型</translation>
+    </message>
+    <message>
+        <source>★ PINNED ONLY</source>
+        <translation>★ 仅看已固定</translation>
+    </message>
+    <message>
+        <source>Show only pinned (labelled) runs</source>
+        <translation>只显示已固定（有标签）的回测记录</translation>
+    </message>
+    <message>
+        <source>Compare the ticked runs (2 to %1) in COMPARE</source>
+        <translation>在“比较”中对比已勾选的回测（2 至 %1 条）</translation>
+    </message>
+    <message>
+        <source>SAVED RUNS</source>
+        <translation>已保存的回测记录</translation>
+    </message>
+    <message>
+        <source>Make this run the active run (Enter); the setup is not changed</source>
+        <translation>设为当前回测（Enter），不更改设置</translation>
+    </message>
+    <message>
+        <source>Load this run's inputs into the setup and run it</source>
+        <translation>载入此回测的输入并重新回测</translation>
+    </message>
+    <message>
+        <source>RE-RUN</source>
+        <translation>重新回测</translation>
+    </message>
+    <message>
+        <source>LOAD INPUTS</source>
+        <translation>载入输入</translation>
+    </message>
+    <message>
+        <source>Load this run's inputs into the setup</source>
+        <translation>将此回测的输入载入设置</translation>
+    </message>
+    <message>
+        <source>Give the run a label (a labelled run is pinned)</source>
+        <translation>为回测记录添加标签（带标签的记录将固定）</translation>
+    </message>
+    <message>
+        <source>RENAME</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>PIN</source>
+        <translation>固定</translation>
+    </message>
+    <message>
+        <source>Pinned runs are never dropped by the %1-run cap</source>
+        <translation>已固定的记录不受 %1 条回测记录上限的影响</translation>
+    </message>
+    <message>
+        <source>COMPARE</source>
+        <translation>比较</translation>
+    </message>
+    <message>
+        <source>Compare the ticked runs, or this run</source>
+        <translation>比较已勾选的回测或当前选中的回测</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Delete this saved run (Delete)</source>
+        <translation>删除此回测记录（Delete）</translation>
+    </message>
+    <message>
+        <source>LABEL</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>WHEN</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>ENGINE</source>
+        <translation>引擎</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>SYMBOLS</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Tick up to %1 runs, then COMPARE TICKED (Space toggles)</source>
+        <translation>最多勾选 %1 条记录，然后点击“比较已勾选记录”（空格键切换勾选）</translation>
+    </message>
+    <message>
+        <source>Pinned: never dropped by the run cap</source>
+        <translation>已固定，不受回测记录数量上限影响</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>Synthetic data</source>
+        <translation>合成数据</translation>
+    </message>
+    <message>
+        <source>No run matches the filters.</source>
+        <translation>没有符合筛选条件的回测记录。</translation>
+    </message>
+    <message>
+        <source>CLEAR FILTERS</source>
+        <translation>清除筛选</translation>
+    </message>
+    <message>
+        <source>OPEN makes a run the active run without changing the setup; RE-RUN loads its inputs and runs them. Tick runs for COMPARE. Pinned (★) runs are kept beyond the %1-run cap.</source>
+        <translation>“打开”将记录设为当前回测并保留原设置。“重新回测”会载入该记录的输入并执行回测。勾选记录可进行比较。已固定（★）的记录不受 %1 条上限影响。</translation>
+    </message>
+    <message>
+        <source>The run history is not available yet: the database has not been upgraded.</source>
+        <translation>数据库尚未升级，暂时无法查看回测记录。</translation>
+    </message>
+    <message>
+        <source>The run history could not be read: %1</source>
+        <translation>无法读取回测记录：%1</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Run history unavailable</source>
+        <translation>回测记录不可用</translation>
+    </message>
+    <message>
+        <source>Every completed run is saved here.</source>
+        <translation>每次完成的回测都会保存在这里。</translation>
+    </message>
+    <message>
+        <source>RUN BACKTEST</source>
+        <translation>开始回测</translation>
+    </message>
+    <message>
+        <source>%1 of %2 runs</source>
+        <translation>显示 %1 / %2 条回测记录</translation>
+    </message>
+    <message>
+        <source>UNPIN</source>
+        <translation>取消固定</translation>
+    </message>
+    <message>
+        <source>COMPARE TICKED (%1)</source>
+        <translation>比较已勾选记录（%1）</translation>
+    </message>
+    <message>
+        <source>At most %1 runs can be compared; untick one first.</source>
+        <translation>最多可比较 %1 条回测记录，请先取消勾选一条。</translation>
+    </message>
+    <message>
+        <source>Pin run</source>
+        <translation>固定回测记录</translation>
+    </message>
+    <message>
+        <source>Rename run</source>
+        <translation>重命名回测记录</translation>
+    </message>
+    <message>
+        <source>Label (a labelled run is pinned and kept beyond the %1-run cap; an empty label unpins it):</source>
+        <translation>标签（添加标签会固定记录，不受 %1 条上限影响。留空则取消固定）：</translation>
+    </message>
+    <message>
+        <source>Could not rename the run: %1</source>
+        <translation>无法重命名回测记录：%1</translation>
+    </message>
+    <message>
+        <source>Delete run</source>
+        <translation>删除回测记录</translation>
+    </message>
+    <message>
+        <source>Delete the saved run “%1”? This cannot be undone.</source>
+        <translation>确定删除回测记录“%1”吗？此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>Could not delete the run: %1</source>
+        <translation>无法删除回测记录：%1</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Re-run</source>
+        <translation>重新回测</translation>
+    </message>
+    <message>
+        <source>Load inputs</source>
+        <translation>载入输入</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>重命名…</translation>
+    </message>
+    <message>
+        <source>Pin…</source>
+        <translation>固定…</translation>
+    </message>
+    <message>
+        <source>Unpin</source>
+        <translation>取消固定</translation>
+    </message>
+    <message>
+        <source>Tick for compare</source>
+        <translation>勾选以比较</translation>
+    </message>
+    <message>
+        <source>Untick</source>
+        <translation>取消勾选</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>比较</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>删除…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtTabKit</name>
+    <message>
+        <source>Stop-loss</source>
+        <translation>止损</translation>
+    </message>
+    <message>
+        <source>Take-profit</source>
+        <translation>止盈</translation>
+    </message>
+    <message>
+        <source>Trailing stop</source>
+        <translation>移动止损</translation>
+    </message>
+    <message>
+        <source>Not reported for this run</source>
+        <translation>本次回测未提供</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>未平仓</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n bar(s)</source>
+        <translation>
+            <numerusform>%n 根 K 线</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Signal</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>End of data</source>
+        <translation>数据结束</translation>
+    </message>
+    <message>
+        <source>Rebalance</source>
+        <translation>再平衡</translation>
+    </message>
+    <message>
+        <source>Time limit</source>
+        <translation>持仓时限</translation>
+    </message>
+    <message>
+        <source>Margin call</source>
+        <translation>追加保证金</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtTradesView</name>
+    <message>
+        <source>P&amp;L %1 (%2)</source>
+        <translation>盈亏 %1（%2）</translation>
+    </message>
+    <message>
+        <source>Win rate</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>Trades</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>No backtest yet</source>
+        <translation>尚未回测</translation>
+    </message>
+    <message>
+        <source>COSTS</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>TIME IN MARKET</source>
+        <translation>持仓时间占比</translation>
+    </message>
+    <message>
+        <source>QTY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>This run has no equity curve</source>
+        <translation>本次回测无净值曲线</translation>
+    </message>
+    <message>
+        <source>Equity</source>
+        <translation>净值</translation>
+    </message>
+    <message>
+        <source>WIN RATE</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>TRADES</source>
+        <translation>交易明细</translation>
+    </message>
+    <message>
+        <source>Avg hold</source>
+        <translation>平均持仓时长</translation>
+    </message>
+    <message>
+        <source>LONG</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>SHORT</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>未平仓</translation>
+    </message>
+    <message>
+        <source>P&amp;L %</source>
+        <translation>盈亏率</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Unrealised P&amp;L: the position is still open, marked at %1</source>
+        <translation>未实现盈亏：持仓尚未平仓，按 %1 计价</translation>
+    </message>
+    <message>
+        <source>Net of costs. Gross %1 · costs %2</source>
+        <translation>已扣除成本。毛盈亏 %1 · 成本 %2</translation>
+    </message>
+    <message>
+        <source>Mark price (the position is still open)</source>
+        <translation>标记价格（尚未平仓）</translation>
+    </message>
+    <message>
+        <source>Open at the end of the run</source>
+        <translation>回测结束时未平仓</translation>
+    </message>
+    <message>
+        <source>%1 · %2 calendar days</source>
+        <translation>%1 · %2 个自然日</translation>
+    </message>
+    <message>
+        <source>Maximum adverse excursion: the worst open loss during the trade</source>
+        <translation>最大不利波动：交易期间的最大浮亏</translation>
+    </message>
+    <message>
+        <source>Maximum favourable excursion: the best open gain during the trade</source>
+        <translation>最大有利波动：交易期间的最大浮盈</translation>
+    </message>
+    <message>
+        <source>Commission %1 · slippage %2 · borrow %3</source>
+        <translation>佣金 %1 · 滑点 %2 · 借券费 %3</translation>
+    </message>
+    <message>
+        <source>Realised P&amp;L of all trades closed up to this one (exit order)</source>
+        <translation>截至本笔交易的累计已实现盈亏（按离场顺序）</translation>
+    </message>
+    <message>
+        <source>%1 (%2 open)</source>
+        <translation>%1（%2 笔未平仓）</translation>
+    </message>
+    <message>
+        <source>Winning closed trades / closed trades</source>
+        <translation>盈利的已平仓交易笔数 / 已平仓交易笔数</translation>
+    </message>
+    <message>
+        <source>Gross profit</source>
+        <translation>毛利</translation>
+    </message>
+    <message>
+        <source>Gross loss</source>
+        <translation>毛损</translation>
+    </message>
+    <message>
+        <source>Net P&amp;L (closed)</source>
+        <translation>净盈亏（已平仓）</translation>
+    </message>
+    <message>
+        <source>Open P&amp;L</source>
+        <translation>未平仓盈亏</translation>
+    </message>
+    <message>
+        <source>Unrealised, marked at the last bar</source>
+        <translation>未实现盈亏，按最后一根 K 线计价</translation>
+    </message>
+    <message>
+        <source>Costs</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>Net P&amp;L of %1 as a share of the initial capital (percentage points of the total return)</source>
+        <translation>%1 的净盈亏占初始资金的比例（对总收益率的贡献，以百分点计）</translation>
+    </message>
+    <message>
+        <source>Cumulative realised P&amp;L of %1's closed trades</source>
+        <translation>%1 已平仓交易的累计已实现盈亏</translation>
+    </message>
+    <message>
+        <source>Click to show %1's trades</source>
+        <translation>点击查看 %1 的交易明细</translation>
+    </message>
+    <message>
+        <source>Held %1</source>
+        <translation>持仓 %1</translation>
+    </message>
+    <message>
+        <source>MAE %1 · MFE %2</source>
+        <translation>MAE %1 · MFE %2</translation>
+    </message>
+    <message>
+        <source>Click to select the trade</source>
+        <translation>点击选中交易</translation>
+    </message>
+    <message>
+        <source>in the selected range</source>
+        <translation>所选区间内</translation>
+    </message>
+    <message>
+        <source>Filter: symbol, date, side, exit reason…  (Ctrl+F)</source>
+        <translation>筛选证券代码、日期、方向、离场原因…（Ctrl+F）</translation>
+    </message>
+    <message>
+        <source>Filter trades</source>
+        <translation>筛选交易</translation>
+    </message>
+    <message>
+        <source>ALL</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>LOSERS</source>
+        <translation>亏损</translation>
+    </message>
+    <message>
+        <source>WINNERS</source>
+        <translation>盈利</translation>
+    </message>
+    <message>
+        <source>BOTH</source>
+        <translation>多空</translation>
+    </message>
+    <message>
+        <source>Only this symbol's trades</source>
+        <translation>仅显示该标的的交易</translation>
+    </message>
+    <message>
+        <source>All symbols</source>
+        <translation>全部标的</translation>
+    </message>
+    <message>
+        <source>Only trades closed for this reason</source>
+        <translation>仅显示因该原因平仓的交易</translation>
+    </message>
+    <message>
+        <source>All exits</source>
+        <translation>全部离场原因</translation>
+    </message>
+    <message>
+        <source>CLEAR</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Remove the period filter set from another tab</source>
+        <translation>清除其他选项卡设置的区间筛选</translation>
+    </message>
+    <message>
+        <source>BY SYMBOL</source>
+        <translation>按标的</translation>
+    </message>
+    <message>
+        <source>PRICE + TRADES</source>
+        <translation>价格与交易</translation>
+    </message>
+    <message>
+        <source>Symbol shown on the price chart</source>
+        <translation>价格图中显示的标的</translation>
+    </message>
+    <message>
+        <source>P&amp;L PER TRADE</source>
+        <translation>每笔交易盈亏</translation>
+    </message>
+    <message>
+        <source>MAE vs P&amp;L</source>
+        <translation>MAE 与盈亏</translation>
+    </message>
+    <message>
+        <source>Winners</source>
+        <translation>盈利交易</translation>
+    </message>
+    <message>
+        <source>Losers</source>
+        <translation>亏损交易</translation>
+    </message>
+    <message>
+        <source>No closed trades to plot</source>
+        <translation>没有可绘制的已平仓交易</translation>
+    </message>
+    <message>
+        <source>Hold (bars)</source>
+        <translation>持仓时长（K 线数）</translation>
+    </message>
+    <message>
+        <source>MAE (%)</source>
+        <translation>MAE（%）</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Trade</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>P&amp;L (%)</source>
+        <translation>盈亏率（%）</translation>
+    </message>
+    <message>
+        <source>ENTRY DATE</source>
+        <translation>入场日期</translation>
+    </message>
+    <message>
+        <source>ENTRY PX</source>
+        <translation>入场价</translation>
+    </message>
+    <message>
+        <source>EXIT DATE</source>
+        <translation>离场日期</translation>
+    </message>
+    <message>
+        <source>EXIT PX</source>
+        <translation>离场价</translation>
+    </message>
+    <message>
+        <source>HOLD</source>
+        <translation>持仓时长</translation>
+    </message>
+    <message>
+        <source>MAE</source>
+        <translation>MAE</translation>
+    </message>
+    <message>
+        <source>MFE</source>
+        <translation>MFE</translation>
+    </message>
+    <message>
+        <source>CUM P&amp;L</source>
+        <translation>累计盈亏</translation>
+    </message>
+    <message>
+        <source>EXIT REASON</source>
+        <translation>离场原因</translation>
+    </message>
+    <message>
+        <source>Totals over the trades shown (the filters apply)</source>
+        <translation>当前显示的交易合计（已应用筛选条件）</translation>
+    </message>
+    <message>
+        <source>CONTRIBUTION</source>
+        <translation>收益贡献</translation>
+    </message>
+    <message>
+        <source>NET P&amp;L</source>
+        <translation>净盈亏</translation>
+    </message>
+    <message>
+        <source>AVG HOLD</source>
+        <translation>平均持仓时长</translation>
+    </message>
+    <message>
+        <source>No trades in this period</source>
+        <translation>该区间无交易</translation>
+    </message>
+    <message>
+        <source>The strategy never signalled. Widen the period or loosen the parameters.</source>
+        <translation>策略未产生信号，请扩大回测区间或放宽参数限制。</translation>
+    </message>
+    <message>
+        <source>%1 of %2 trades  ·  net %3</source>
+        <translation>显示 %1 / %2 笔交易 · 净盈亏 %3</translation>
+    </message>
+    <message>
+        <source>EQUITY · SELECTED TRADE</source>
+        <translation>净值 · 所选交易</translation>
+    </message>
+    <message>
+        <source>Fewer than two closed trades</source>
+        <translation>已平仓交易不足两笔</translation>
+    </message>
+    <message>
+        <source>%1 closed · %2 won</source>
+        <translation>%1 笔已平仓 · %2 笔盈利</translation>
+    </message>
+    <message>
+        <source>HOLD vs P&amp;L</source>
+        <translation>持仓时长与盈亏</translation>
+    </message>
+    <message>
+        <source>every %1th of %2</source>
+        <translation>共 %2 笔，每 %1 笔取一笔</translation>
+    </message>
+    <message>
+        <source>MAE not reported</source>
+        <translation>未提供 MAE</translation>
+    </message>
+    <message>
+        <source>The engine did not report MAE; holding period vs P&amp;L is shown instead</source>
+        <translation>引擎未提供 MAE，现显示持仓时长与盈亏的关系</translation>
+    </message>
+    <message>
+        <source>Worst open loss during the trade vs its final P&amp;L; ● winners, ■ losers</source>
+        <translation>交易期间最大浮亏与最终盈亏的关系，● 盈利，■ 亏损</translation>
+    </message>
+    <message>
+        <source>no price data in this run</source>
+        <translation>本次回测无价格数据</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtWalkForwardTab</name>
+    <message>
+        <source>RUN WALK-FORWARD</source>
+        <translation>开始滚动验证</translation>
+    </message>
+    <message>
+        <source>OBJECTIVE</source>
+        <translation>目标函数</translation>
+    </message>
+    <message>
+        <source>the strategy</source>
+        <translation>该策略</translation>
+    </message>
+    <message>
+        <source>Engine</source>
+        <translation>引擎</translation>
+    </message>
+    <message>
+        <source>rolling</source>
+        <translation>滚动</translation>
+    </message>
+    <message>
+        <source>anchored</source>
+        <translation>锚定</translation>
+    </message>
+    <message>
+        <source>WINDOWS</source>
+        <translation>窗口数</translation>
+    </message>
+    <message>
+        <source>Share of each window used to pick the parameters</source>
+        <translation>每个窗口中用于选择参数的数据占比</translation>
+    </message>
+    <message>
+        <source>TRAIN</source>
+        <translation>训练占比</translation>
+    </message>
+    <message>
+        <source>MODE</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>Rolling = fixed-length training windows; anchored = training grows from the start</source>
+        <translation>滚动模式使用固定长度的训练窗口，锚定模式从起点逐步扩展训练窗口</translation>
+    </message>
+    <message>
+        <source>Bars dropped between each training and test window (no leakage)</source>
+        <translation>在训练窗口和测试窗口之间剔除的 K 线数，避免数据泄漏</translation>
+    </message>
+    <message>
+        <source>PURGE</source>
+        <translation>剔除期</translation>
+    </message>
+    <message>
+        <source>Bars after each test window left out of later training windows</source>
+        <translation>每个测试窗口结束后，从后续训练窗口中排除的 K 线数</translation>
+    </message>
+    <message>
+        <source>EMBARGO</source>
+        <translation>隔离期</translation>
+    </message>
+    <message>
+        <source>%1 windows × %2 combinations = %3 runs · %4</source>
+        <translation>%1 个窗口 × %2 种组合 = %3 次回测 · %4</translation>
+    </message>
+    <message>
+        <source>Walk-forward analysis</source>
+        <translation>滚动验证</translation>
+    </message>
+    <message>
+        <source>Re-optimises %1 on each training window and tests the best set on the next, unseen window — the stitched out-of-sample curve is what the strategy would have earned without hindsight.</source>
+        <translation>在每个训练窗口重新优化%1，并用下一个未参与优化的窗口检验最优组合。拼接后的样本外曲线反映了不使用未来信息时的策略表现。</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>窗口数</translation>
+    </message>
+    <message>
+        <source>Training share</source>
+        <translation>训练占比</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>%1 / %2 bars</source>
+        <translation>%1 / %2 根 K 线</translation>
+    </message>
+    <message>
+        <source>Purge / embargo</source>
+        <translation>剔除期 / 隔离期</translation>
+    </message>
+    <message>
+        <source>HOW IT WILL RUN</source>
+        <translation>验证方式</translation>
+    </message>
+    <message>
+        <source>The strategy has no numeric parameter to re-optimise.</source>
+        <translation>该策略没有可重新优化的数值参数。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::bt::BtWalkForwardView</name>
+    <message>
+        <source>In-sample</source>
+        <translation>样本内</translation>
+    </message>
+    <message>
+        <source>Out-of-sample</source>
+        <translation>样本外</translation>
+    </message>
+    <message>
+        <source>W%1</source>
+        <translation>窗口 %1</translation>
+    </message>
+    <message>
+        <source>Out-of-sample equity</source>
+        <translation>样本外净值</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>期初</translation>
+    </message>
+    <message>
+        <source>PARAMETER</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>WINDOWS</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>TRAIN</source>
+        <translation>训练期</translation>
+    </message>
+    <message>
+        <source>MODE</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>NOT REPORTED</source>
+        <translation>未提供</translation>
+    </message>
+    <message>
+        <source>this engine</source>
+        <translation>该引擎</translation>
+    </message>
+    <message>
+        <source>Not reported by %1</source>
+        <translation>%1 未提供</translation>
+    </message>
+    <message>
+        <source>final %1</source>
+        <translation>期末 %1</translation>
+    </message>
+    <message>
+        <source>not reported by %1</source>
+        <translation>%1 未提供</translation>
+    </message>
+    <message>
+        <source>%1 was not reported per window.</source>
+        <translation>未按窗口提供 %1。</translation>
+    </message>
+    <message>
+        <source>%1 stayed at %2 in every window — stable.</source>
+        <translation>各窗口的 %1 均为 %2，表现稳定。</translation>
+    </message>
+    <message>
+        <source>%1 moved between %2 and %3 — stable.</source>
+        <translation>%1 在 %2 与 %3 之间变动，表现稳定。</translation>
+    </message>
+    <message>
+        <source>%1 varied between %2 and %3 — moderately stable.</source>
+        <translation>%1 在 %2 与 %3 之间变动，稳定性中等。</translation>
+    </message>
+    <message>
+        <source>%1 jumped %2 → %3 — unstable.</source>
+        <translation>%1 从 %2 跳至 %3，表现不稳定。</translation>
+    </message>
+    <message>
+        <source>No walk-forward yet</source>
+        <translation>尚未进行滚动验证</translation>
+    </message>
+    <message>
+        <source>Set the windows above and run the walk-forward: every window is optimised on its training span and traded on the following test span, and the out-of-sample results are chained here.</source>
+        <translation>在上方设置窗口并开始滚动验证。每个窗口先在训练期内优化，再在随后的测试期交易。各期样本外结果将在此拼接。</translation>
+    </message>
+    <message>
+        <source>OOS RETURN</source>
+        <translation>样本外收益率</translation>
+    </message>
+    <message>
+        <source>OOS SHARPE</source>
+        <translation>样本外夏普比率</translation>
+    </message>
+    <message>
+        <source>PROFITABLE WINDOWS</source>
+        <translation>盈利窗口</translation>
+    </message>
+    <message>
+        <source>WF EFFICIENCY</source>
+        <translation>滚动验证效率</translation>
+    </message>
+    <message>
+        <source>IS → OOS SHARPE</source>
+        <translation>样本内 → 样本外夏普比率</translation>
+    </message>
+    <message>
+        <source>OOS COVERAGE</source>
+        <translation>样本外覆盖率</translation>
+    </message>
+    <message>
+        <source>Out-of-sample returns of every test window, compounded end to end.</source>
+        <translation>将各测试窗口的样本外收益率依次复合计算。</translation>
+    </message>
+    <message>
+        <source>Walk-forward efficiency: annualised out-of-sample return divided by the annualised in-sample return of the optimised sets. Below 50 % most of the optimised edge did not survive.</source>
+        <translation>滚动验证效率为样本外年化收益率除以优化组合的样本内年化收益率。低于 50% 表示优化所得优势大部分未能延续。</translation>
+    </message>
+    <message>
+        <source>Mean out-of-sample Sharpe as a share of the mean in-sample Sharpe.</source>
+        <translation>样本外平均夏普比率与样本内平均夏普比率之比。</translation>
+    </message>
+    <message>
+        <source>Share of the period that was traded out of sample.</source>
+        <translation>样本外交易期占总区间的比例。</translation>
+    </message>
+    <message>
+        <source>FOLDS</source>
+        <translation>训练与测试划分</translation>
+    </message>
+    <message>
+        <source>One row per window: the optimiser saw only the muted training span; the accent test span was traded with the set it chose.</source>
+        <translation>每行代表一个窗口。优化器只使用浅色的训练期数据，突出显示的测试期使用选出的参数组合交易。</translation>
+    </message>
+    <message>
+        <source>OUT-OF-SAMPLE EQUITY</source>
+        <translation>样本外净值</translation>
+    </message>
+    <message>
+        <source>Each test window traded with the set optimised on the window before it, chained end to end. Shaded: alternate windows. Select a row in WINDOWS to zoom to it.</source>
+        <translation>每个测试窗口使用前一窗口优化得到的组合交易，净值首尾相接。阴影交替标示各窗口。在“窗口”中选中一行可缩放至该窗口。</translation>
+    </message>
+    <message>
+        <source>IN vs OUT</source>
+        <translation>样本内外对比</translation>
+    </message>
+    <message>
+        <source>In-sample return</source>
+        <translation>样本内收益率</translation>
+    </message>
+    <message>
+        <source>Out-of-sample return</source>
+        <translation>样本外收益率</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>Return of each window: optimised (in-sample) vs traded (out of sample).</source>
+        <translation>各窗口的收益率：优化期（样本内）与交易期（样本外）对比。</translation>
+    </message>
+    <message>
+        <source>BEST PARAMS</source>
+        <translation>最优参数</translation>
+    </message>
+    <message>
+        <source>IS RETURN</source>
+        <translation>样本内收益率</translation>
+    </message>
+    <message>
+        <source>IS SHARPE</source>
+        <translation>样本内夏普比率</translation>
+    </message>
+    <message>
+        <source>TEST</source>
+        <translation>测试期</translation>
+    </message>
+    <message>
+        <source>OOS MAX DD</source>
+        <translation>样本外最大回撤</translation>
+    </message>
+    <message>
+        <source>OOS TRADES</source>
+        <translation>样本外交易笔数</translation>
+    </message>
+    <message>
+        <source>Training span: %1</source>
+        <translation>训练期：%1</translation>
+    </message>
+    <message>
+        <source>Test span: %1</source>
+        <translation>测试期：%1</translation>
+    </message>
+    <message>
+        <source>Annualised: %1</source>
+        <translation>年化：%1</translation>
+    </message>
+    <message>
+        <source>PARAMETER STABILITY</source>
+        <translation>参数稳定性</translation>
+    </message>
+    <message>
+        <source>BY WINDOW</source>
+        <translation>按窗口</translation>
+    </message>
+    <message>
+        <source>RANGE</source>
+        <translation>范围</translation>
+    </message>
+    <message>
+        <source>READING</source>
+        <translation>解读</translation>
+    </message>
+    <message>
+        <source>STD</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>The engine returned no walk-forward window: the period may be too short for the number of windows and the warm-up of the strategy.</source>
+        <translation>引擎未返回滚动验证窗口。考虑到窗口数和策略预热期，所选区间可能过短。</translation>
+    </message>
+    <message>
+        <source>No window was evaluated</source>
+        <translation>未评估任何窗口</translation>
+    </message>
+    <message>
+        <source>Only %1 window(s): too few to judge how stable the strategy is out of sample.</source>
+        <translation>仅有 %1 个窗口，不足以判断策略的样本外稳定性。</translation>
+    </message>
+    <message>
+        <source>%1 did not report the stitched out-of-sample equity curve.</source>
+        <translation>%1 未提供拼接后的样本外净值曲线。</translation>
+    </message>
+    <message>
+        <source>No out-of-sample return was reported</source>
+        <translation>未提供样本外收益率</translation>
+    </message>
+    <message>
+        <source>avg %1 per window · σ %2</source>
+        <translation>每窗口平均 %1 · σ %2</translation>
+    </message>
+    <message>
+        <source>No out-of-sample Sharpe was reported</source>
+        <translation>未提供样本外夏普比率</translation>
+    </message>
+    <message>
+        <source>avg per window %1 · IS %2</source>
+        <translation>每窗口平均 %1 · 样本内 %2</translation>
+    </message>
+    <message>
+        <source>No window reported a return</source>
+        <translation>所有窗口均未提供收益率</translation>
+    </message>
+    <message>
+        <source>%1 of the windows made money</source>
+        <translation>%1 的窗口盈利</translation>
+    </message>
+    <message>
+        <source>OOS ÷ IS ann. return: below 50 %</source>
+        <translation>样本外与样本内年化收益率之比低于 50%</translation>
+    </message>
+    <message>
+        <source>OOS ÷ IS annualised return</source>
+        <translation>样本外年化收益率 ÷ 样本内年化收益率</translation>
+    </message>
+    <message>
+        <source>Needs the in-sample and out-of-sample Sharpe</source>
+        <translation>需要样本内和样本外的夏普比率</translation>
+    </message>
+    <message>
+        <source>OOS Sharpe = %1 of IS</source>
+        <translation>样本外夏普比率为样本内的 %1</translation>
+    </message>
+    <message>
+        <source>of the period traded out of sample</source>
+        <translation>样本外交易期占总区间的比例</translation>
+    </message>
+    <message>
+        <source>Mode not reported by %1</source>
+        <translation>%1 未提供模式</translation>
+    </message>
+    <message>
+        <source>purge %1</source>
+        <translation>剔除期 %1</translation>
+    </message>
+    <message>
+        <source>embargo %1</source>
+        <translation>隔离期 %1</translation>
+    </message>
+    <message>
+        <source>%1 windows × %2 parameter sets = %3 optimisation runs</source>
+        <translation>%1 个窗口 × %2 组参数 = %3 次优化回测</translation>
+    </message>
+    <message>
+        <source>%1 windows</source>
+        <translation>%1 个窗口</translation>
+    </message>
+    <message>
+        <source>Train (in-sample)</source>
+        <translation>训练期（样本内）</translation>
+    </message>
+    <message>
+        <source>Test (out-of-sample)</source>
+        <translation>测试期（样本外）</translation>
+    </message>
+    <message>
+        <source>purge %1 · embargo %2</source>
+        <translation>剔除期 %1 · 隔离期 %2</translation>
+    </message>
+    <message>
+        <source>%1 did not report the out-of-sample equity curve</source>
+        <translation>%1 未提供样本外净值曲线</translation>
+    </message>
+    <message>
+        <source>%1 did not report the best parameters per window.</source>
+        <translation>%1 未提供各窗口的最优参数。</translation>
+    </message>
+    <message>
+        <source>MIXED</source>
+        <translation>稳定性不一</translation>
+    </message>
+    <message>
+        <source>STABLE</source>
+        <translation>稳定</translation>
+    </message>
+    <message>
+        <source>UNSTABLE</source>
+        <translation>不稳定</translation>
+    </message>
+    <message>
+        <source>Parameters that jump between windows suggest the optimiser is fitting each period's noise; prefer a fixed value from the middle of the stable range.</source>
+        <translation>参数在窗口之间大幅跳变，表明优化器可能拟合了各期噪声。宜选择稳定区间中部的固定值。</translation>
+    </message>
+    <message>
+        <source>The optimiser picked similar values in every window: the edge does not depend on re-tuning.</source>
+        <translation>优化器在各窗口选出的值相近，策略优势无需反复调参即可维持。</translation>
+    </message>
+    <message>
+        <source>VALUE BY WINDOW</source>
+        <translation>各窗口取值</translation>
+    </message>
+    <message>
+        <source>%1 BY WINDOW</source>
+        <translation>各窗口的 %1</translation>
+    </message>
+    <message>
+        <source>ROLLING</source>
+        <translation>滚动</translation>
+    </message>
+    <message>
+        <source>ANCHORED</source>
+        <translation>锚定</translation>
+    </message>
+</context>
+<context>
+    <name>BacktestTearsheet</name>
+    <message>
+        <source>%1 bars</source>
+        <translation>%1 根 K 线</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>datetime</source>
+        <translation>日期时间</translation>
+    </message>
+    <message>
+        <source>timestamp</source>
+        <translation>时间戳</translation>
+    </message>
+    <message>
+        <source>time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>index</source>
+        <translation>序号</translation>
+    </message>
+    <message>
+        <source>window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>fold</source>
+        <translation>折次</translation>
+    </message>
+    <message>
+        <source>period</source>
+        <translation>周期</translation>
+    </message>
+    <message>
+        <source>totalBars</source>
+        <translation>K 线总数</translation>
+    </message>
+    <message>
+        <source>warmupBars</source>
+        <translation>预热 K 线数</translation>
+    </message>
+    <message>
+        <source>series</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>entryCount</source>
+        <translation>入场次数</translation>
+    </message>
+    <message>
+        <source>exitCount</source>
+        <translation>离场次数</translation>
+    </message>
+    <message>
+        <source>entrySignals</source>
+        <translation>入场信号</translation>
+    </message>
+    <message>
+        <source>exitSignals</source>
+        <translation>离场信号</translation>
+    </message>
+    <message>
+        <source>price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>fastMA</source>
+        <translation>快线</translation>
+    </message>
+    <message>
+        <source>slowMA</source>
+        <translation>慢线</translation>
+    </message>
+    <message>
+        <source>indicatorValue</source>
+        <translation>指标值</translation>
+    </message>
+    <message>
+        <source>filterValue</source>
+        <translation>过滤指标值</translation>
+    </message>
+    <message>
+        <source>threshold</source>
+        <translation>阈值</translation>
+    </message>
+    <message>
+        <source>upper</source>
+        <translation>上限</translation>
+    </message>
+    <message>
+        <source>lower</source>
+        <translation>下限</translation>
+    </message>
+    <message>
+        <source>totalSignals</source>
+        <translation>信号总数</translation>
+    </message>
+    <message>
+        <source>signalDensity</source>
+        <translation>信号密度</translation>
+    </message>
+    <message>
+        <source>trades</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>avgReturn</source>
+        <translation>平均收益率</translation>
+    </message>
+    <message>
+        <source>medianReturn</source>
+        <translation>收益率中位数</translation>
+    </message>
+    <message>
+        <source>winRate</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>bestTrade</source>
+        <translation>最佳交易</translation>
+    </message>
+    <message>
+        <source>worstTrade</source>
+        <translation>最差交易</translation>
+    </message>
+    <message>
+        <source>avgHoldingPeriod</source>
+        <translation>平均持仓期</translation>
+    </message>
+    <message>
+        <source>profitFactor</source>
+        <translation>盈利因子</translation>
+    </message>
+    <message>
+        <source>totalReturn</source>
+        <translation>总收益率</translation>
+    </message>
+    <message>
+        <source>cleanedEntryCount</source>
+        <translation>清理后入场次数</translation>
+    </message>
+    <message>
+        <source>cleanedExitCount</source>
+        <translation>清理后离场次数</translation>
+    </message>
+    <message>
+        <source>totalCombinations</source>
+        <translation>组合总数</translation>
+    </message>
+    <message>
+        <source>requestedCombinations</source>
+        <translation>请求组合数</translation>
+    </message>
+    <message>
+        <source>results</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>params</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>std</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>max</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>last</source>
+        <translation>最新值</translation>
+    </message>
+    <message>
+        <source>outputs</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>validBars</source>
+        <translation>有效 K 线数</translation>
+    </message>
+    <message>
+        <source>labeledBars</source>
+        <translation>已标注 K 线数</translation>
+    </message>
+    <message>
+        <source>sampleLabels</source>
+        <translation>标签样本</translation>
+    </message>
+    <message>
+        <source>lastLabels</source>
+        <translation>最近标签</translation>
+    </message>
+    <message>
+        <source>label</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>entryLabel</source>
+        <translation>入场标签</translation>
+    </message>
+    <message>
+        <source>exitLabel</source>
+        <translation>离场标签</translation>
+    </message>
+    <message>
+        <source>nSplits</source>
+        <translation>划分数</translation>
+    </message>
+    <message>
+        <source>splits</source>
+        <translation>验证划分</translation>
+    </message>
+    <message>
+        <source>trainStart</source>
+        <translation>训练起始日期</translation>
+    </message>
+    <message>
+        <source>trainEnd</source>
+        <translation>训练结束日期</translation>
+    </message>
+    <message>
+        <source>trainSize</source>
+        <translation>训练样本数</translation>
+    </message>
+    <message>
+        <source>trainRanges</source>
+        <translation>训练区间</translation>
+    </message>
+    <message>
+        <source>testStart</source>
+        <translation>测试起始日期</translation>
+    </message>
+    <message>
+        <source>testEnd</source>
+        <translation>测试结束日期</translation>
+    </message>
+    <message>
+        <source>testSize</source>
+        <translation>测试样本数</translation>
+    </message>
+    <message>
+        <source>returnBars</source>
+        <translation>收益率样本数</translation>
+    </message>
+    <message>
+        <source>periodsPerYear</source>
+        <translation>每年期数</translation>
+    </message>
+    <message>
+        <source>riskFreeRate</source>
+        <translation>无风险利率</translation>
+    </message>
+    <message>
+        <source>cumulativeReturns</source>
+        <translation>累计收益率</translation>
+    </message>
+    <message>
+        <source>totalDrawdowns</source>
+        <translation>回撤次数</translation>
+    </message>
+    <message>
+        <source>maxDrawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>avgDrawdown</source>
+        <translation>平均回撤</translation>
+    </message>
+    <message>
+        <source>activeDrawdown</source>
+        <translation>当前回撤</translation>
+    </message>
+    <message>
+        <source>activeDuration</source>
+        <translation>本次回撤时长</translation>
+    </message>
+    <message>
+        <source>drawdownSeries</source>
+        <translation>回撤序列</translation>
+    </message>
+    <message>
+        <source>records</source>
+        <translation>记录</translation>
+    </message>
+    <message>
+        <source>rank</source>
+        <translation>排名</translation>
+    </message>
+    <message>
+        <source>depth</source>
+        <translation>回撤幅度</translation>
+    </message>
+    <message>
+        <source>peakDate</source>
+        <translation>峰值日期</translation>
+    </message>
+    <message>
+        <source>troughDate</source>
+        <translation>谷底日期</translation>
+    </message>
+    <message>
+        <source>recoveryDate</source>
+        <translation>恢复日期</translation>
+    </message>
+    <message>
+        <source>toTroughBars</source>
+        <translation>跌至谷底 K 线数</translation>
+    </message>
+    <message>
+        <source>recoveryBars</source>
+        <translation>恢复 K 线数</translation>
+    </message>
+    <message>
+        <source>durationBars</source>
+        <translation>持续 K 线数</translation>
+    </message>
+    <message>
+        <source>durationDays</source>
+        <translation>持续天数</translation>
+    </message>
+    <message>
+        <source>peakEquity</source>
+        <translation>峰值净值</translation>
+    </message>
+    <message>
+        <source>troughEquity</source>
+        <translation>谷底净值</translation>
+    </message>
+    <message>
+        <source>totalRanges</source>
+        <translation>区间数</translation>
+    </message>
+    <message>
+        <source>avgDuration</source>
+        <translation>平均时长</translation>
+    </message>
+    <message>
+        <source>maxDuration</source>
+        <translation>最长时长</translation>
+    </message>
+    <message>
+        <source>coverage</source>
+        <translation>覆盖率</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>持续时间</translation>
+    </message>
+    <message>
+        <source>Return</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>dataPoints</source>
+        <translation>数据点数</translation>
+    </message>
+    <message>
+        <source>Start Date</source>
+        <translation>开始日期</translation>
+    </message>
+    <message>
+        <source>End Date</source>
+        <translation>结束日期</translation>
+    </message>
+</context>
+<context>
+    <name>BacktestCharts</name>
+    <message>
+        <source>BUY %1</source>
+        <translation>买入 %1</translation>
+    </message>
+    <message>
+        <source>SHORT %1</source>
+        <translation>卖空 %1</translation>
+    </message>
+    <message>
+        <source>COVER %1</source>
+        <translation>买入平仓 %1</translation>
+    </message>
+    <message>
+        <source>SELL %1</source>
+        <translation>卖出 %1</translation>
+    </message>
+    <message>
+        <source>P&amp;L %1 (%2)</source>
+        <translation>盈亏 %1（%2）</translation>
+    </message>
+    <message>
+        <source>Exit: %1</source>
+        <translation>离场原因：%1</translation>
+    </message>
+    <message>
+        <source>Objective (%1)</source>
+        <translation>目标函数（%1）</translation>
+    </message>
+    <message>
+        <source>score</source>
+        <translation>得分</translation>
+    </message>
+    <message>
+        <source>Total return</source>
+        <translation>总收益率</translation>
+    </message>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>Sortino</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>Calmar</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>Max drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Win rate</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>Trades</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>METRIC</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Y</source>
+        <translation>Y</translation>
+    </message>
+    <message>
+        <source>Correlation with objective</source>
+        <translation>与目标函数的相关性</translation>
+    </message>
+    <message>
+        <source>PARAMETER SENSITIVITY (CORRELATION WITH THE OBJECTIVE)</source>
+        <translation>参数敏感度（与目标函数的相关性）</translation>
+    </message>
+    <message>
+        <source>Spread of the average objective across each parameter's values (captures non-linear effects): %1</source>
+        <translation>各参数不同取值下目标函数均值的极差（可反映非线性影响）：%1</translation>
+    </message>
+    <message>
+        <source>%1 (columns) × %2 (rows) · %3 combinations · %4</source>
+        <translation>%1（列）× %2（行）· %3 种组合 · %4</translation>
+    </message>
+    <message>
+        <source>each cell shows the best combination of the other parameters</source>
+        <translation>每个单元格显示其余参数的最优组合</translation>
+    </message>
+    <message>
+        <source>blank cells were not tested</source>
+        <translation>空白单元格表示未测试</translation>
+    </message>
+    <message>
+        <source>%1 by %2 · %3 values</source>
+        <translation>%1 随 %2 的变化 · 共 %3 个值</translation>
+    </message>
+    <message>
+        <source>In-sample</source>
+        <translation>样本内</translation>
+    </message>
+    <message>
+        <source>Out-of-sample</source>
+        <translation>样本外</translation>
+    </message>
+    <message>
+        <source>W%1</source>
+        <translation>窗口 %1</translation>
+    </message>
+    <message>
+        <source>RETURN PER WINDOW: IN-SAMPLE (OPTIMISED) VS OUT-OF-SAMPLE</source>
+        <translation>各窗口收益率：样本内（优化）与样本外对比</translation>
+    </message>
+    <message>
+        <source>STITCHED OUT-OF-SAMPLE EQUITY</source>
+        <translation>样本外净值拼接曲线</translation>
+    </message>
+    <message>
+        <source>Out-of-sample equity</source>
+        <translation>样本外净值</translation>
+    </message>
+    <message>
+        <source>Each out-of-sample window traded with the parameters optimised on the window before it, chained end to end. Shaded: alternate windows. Best parameters per window are in DETAILS.</source>
+        <translation>各样本外窗口使用前一窗口优化得到的参数进行交易，净值首尾相接。阴影交替标示各窗口。每个窗口的最优参数见“详情”。</translation>
+    </message>
+    <message>
+        <source>Price %1</source>
+        <translation>价格 %1</translation>
+    </message>
+    <message>
+        <source>Indicator %1</source>
+        <translation>指标 %1</translation>
+    </message>
+    <message>
+        <source>In position</source>
+        <translation>持仓中</translation>
+    </message>
+    <message>
+        <source>IN</source>
+        <translation>入场</translation>
+    </message>
+    <message>
+        <source>OUT</source>
+        <translation>离场</translation>
+    </message>
+    <message>
+        <source>Entry signal</source>
+        <translation>入场信号</translation>
+    </message>
+    <message>
+        <source>Exit signal</source>
+        <translation>离场信号</translation>
+    </message>
+    <message>
+        <source>Class %1</source>
+        <translation>类别 %1</translation>
+    </message>
+    <message>
+        <source>Bars</source>
+        <translation>K 线数</translation>
+    </message>
+    <message>
+        <source>CLASS DISTRIBUTION (%1)</source>
+        <translation>类别分布（%1）</translation>
+    </message>
+    <message>
+        <source>Cumulative return</source>
+        <translation>累计收益率</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Rolling %1</source>
+        <translation>滚动%1</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>RETURNS ANALYSIS · %1</source>
+        <translation>收益分析 · %1</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Last</source>
+        <translation>最新值</translation>
+    </message>
+    <message>
+        <source>%1 ACROSS PARAMETER VALUES</source>
+        <translation>不同参数取值下的%1</translation>
+    </message>
+    <message>
+        <source>Initial capital</source>
+        <translation>初始资金</translation>
+    </message>
+    <message>
+        <source>Trade %1</source>
+        <translation>第 %1 笔交易</translation>
+    </message>
+    <message>
+        <source>EQUITY AFTER EACH TRADE · 5–95% AND 25–75% OF PATHS, MEDIAN</source>
+        <translation>每笔交易后的净值 · 路径的 5%–95% 和 25%–75% 分位区间及中位数</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>期初</translation>
+    </message>
+    <message>
+        <source>P5</source>
+        <translation>P5</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>FINAL EQUITY</source>
+        <translation>期末净值</translation>
+    </message>
+    <message>
+        <source>P95</source>
+        <translation>P95</translation>
+    </message>
+    <message>
+        <source>Actual</source>
+        <translation>实际值</translation>
+    </message>
+    <message>
+        <source>MAXIMUM DRAWDOWN</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>EQUITY VS %1</source>
+        <translation>净值与 %1 对比</translation>
+    </message>
+    <message>
+        <source>EQUITY</source>
+        <translation>净值</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>%1 SIGNALS · %2</source>
+        <translation>%1 信号 · %2</translation>
+    </message>
+    <message>
+        <source>RANDOM SIGNALS · %1</source>
+        <translation>随机信号 · %1</translation>
+    </message>
+    <message>
+        <source>SIGNALS FROM %1 LABELS</source>
+        <translation>根据 %1 标签生成的信号</translation>
+    </message>
+    <message>
+        <source>No price data for %1</source>
+        <translation>%1 无价格数据</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>买</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <translation>卖</translation>
     </message>
 </context>
 </TS>
