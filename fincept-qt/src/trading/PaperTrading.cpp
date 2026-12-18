@@ -10,6 +10,7 @@
 #include "storage/sqlite/Database.h"
 #include "storage/sqlite/SqliteSupport.h"
 #include "trading/BrokerAccount.h"
+#include "trading/OrderLabels.h"
 #include "trading/OrderMatcher.h"
 
 #include <QCoreApplication>
@@ -1078,15 +1079,12 @@ bool PtDelayedQuote::valid() const {
 
 namespace {
 
-QString pt_sim_tr(const char* text) {
-    return QCoreApplication::translate("PaperTrading", text);
-}
 
 QString pt_sim_age(qint64 ms) {
     const qint64 s = std::max<qint64>(0, ms / 1000);
     if (s < 120)
-        return pt_sim_tr("%1 s").arg(s);
-    return pt_sim_tr("%1 min").arg(s / 60);
+        return QCoreApplication::translate("PaperTrading", "%1 s").arg(s);
+    return QCoreApplication::translate("PaperTrading", "%1 min").arg(s / 60);
 }
 
 QString pt_sim_normalise_type(const QString& t) {
@@ -1131,17 +1129,21 @@ PtSimResult pt_submit_delayed_order(const PtSimRequest& r, const PtDelayedQuote&
     if (is_market) {
         if (!q.valid()) {
             audit_sim_refusal("no delayed price has arrived yet for a market order");
-            res.message = pt_sim_tr("No delayed price for %1 has arrived yet, so a MARKET order cannot be filled. Wait "
+            res.message =
+                QCoreApplication::translate(
+                    "PaperTrading", "No delayed price for %1 has arrived yet, so a MARKET order cannot be filled. Wait "
                                     "for its quote, or place a LIMIT order.")
-                              .arg(r.symbol);
+                    .arg(r.symbol);
             return res;
         }
         if (q.session_open && !fresh) {
             audit_sim_refusal("the delayed price feed is not updating (stale quote) for a market order");
-            res.message = pt_sim_tr("The latest delayed price for %1 was received %2 ago (limit %3) — the price feed "
+            res.message =
+                QCoreApplication::translate(
+                    "PaperTrading", "The latest delayed price for %1 was received %2 ago (limit %3) — the price feed "
                                     "is not updating, so a MARKET order cannot be filled. Use a LIMIT order, or try "
                                     "again when prices update.")
-                              .arg(r.symbol, pt_sim_age(now_ms - q.received_ms), pt_sim_age(max_quote_age_ms));
+                    .arg(r.symbol, pt_sim_age(now_ms - q.received_ms), pt_sim_age(max_quote_age_ms));
             return res;
         }
     }
@@ -1157,7 +1159,8 @@ PtSimResult pt_submit_delayed_order(const PtSimRequest& r, const PtDelayedQuote&
         order = pt_place_order(r.portfolio_id, r.symbol, r.side, type, r.quantity, price, r.stop_price, r.reduce_only,
                                r.exchange, r.product, r.source);
     } catch (const std::exception& e) {
-        res.message = pt_sim_tr("Order rejected: %1").arg(QString::fromUtf8(e.what()));
+        res.message =
+            QCoreApplication::translate("PaperTrading", "Order rejected: %1").arg(QString::fromUtf8(e.what()));
         return res;
     }
     res.order = order;
@@ -1169,11 +1172,13 @@ PtSimResult pt_submit_delayed_order(const PtSimRequest& r, const PtDelayedQuote&
             res.order.filled_qty = order.quantity;
             res.order.avg_price = q.price;
             res.outcome = PtSimOutcome::Filled;
-            res.message = pt_sim_tr("Simulated fill: %1 %2 %3 @ %4 — the latest delayed price, not a real execution.")
-                              .arg(r.side.toUpper())
-                              .arg(r.quantity)
-                              .arg(r.symbol)
-                              .arg(q.price, 0, 'f', 4);
+            res.message =
+                QCoreApplication::translate(
+                    "PaperTrading", "Simulated fill: %1 %2 %3 @ %4 — the latest delayed price, not a real execution.")
+                    .arg(order_labels::side(r.side))
+                    .arg(r.quantity)
+                    .arg(r.symbol)
+                    .arg(q.price, 0, 'f', 4);
         } catch (const std::exception& e) {
             LOG_WARN("PaperTrading", logf("Simulated fill failed, order cancelled",
                                           {{"order_id", order.id}, {"symbol", r.symbol}, {"error", e.what()}}));
@@ -1184,8 +1189,9 @@ PtSimResult pt_submit_delayed_order(const PtSimRequest& r, const PtDelayedQuote&
                                               {{"order_id", order.id}}));
             }
             res.outcome = PtSimOutcome::Rejected;
-            res.message = pt_sim_tr("The simulated fill failed and the order was cancelled: %1")
-                              .arg(QString::fromUtf8(e.what()));
+            res.message =
+                QCoreApplication::translate("PaperTrading", "The simulated fill failed and the order was cancelled: %1")
+                    .arg(QString::fromUtf8(e.what()));
         }
         return res;
     }
@@ -1193,9 +1199,11 @@ PtSimResult pt_submit_delayed_order(const PtSimRequest& r, const PtDelayedQuote&
     OrderMatcher::instance().add_order(order);
     if (is_market) {
         res.outcome = PtSimOutcome::QueuedForOpen;
-        res.message = pt_sim_tr("Market closed — %1 order for %2 queued. It fills at the first delayed price printed "
+        res.message =
+            QCoreApplication::translate(
+                "PaperTrading", "Market closed — %1 order for %2 queued. It fills at the first delayed price printed "
                                 "after the open.")
-                          .arg(r.side.toUpper(), r.symbol);
+                .arg(order_labels::side(r.side), r.symbol);
         return res;
     }
 
@@ -1212,20 +1220,25 @@ PtSimResult pt_submit_delayed_order(const PtSimRequest& r, const PtDelayedQuote&
             res.order = stored.value();
             res.trade = pt_sim_trade_of(r.portfolio_id, order.id);
             res.outcome = PtSimOutcome::Filled;
-            res.message = pt_sim_tr("Simulated fill: %1 %2 %3 @ %4 on the latest delayed price — not a real execution.")
-                              .arg(r.side.toUpper())
-                              .arg(r.quantity)
-                              .arg(r.symbol)
-                              .arg(res.order.avg_price.value_or(q.price), 0, 'f', 4);
+            res.message =
+                QCoreApplication::translate(
+                    "PaperTrading", "Simulated fill: %1 %2 %3 @ %4 on the latest delayed price — not a real execution.")
+                    .arg(order_labels::side(r.side))
+                    .arg(r.quantity)
+                    .arg(r.symbol)
+                    .arg(res.order.avg_price.value_or(q.price), 0, 'f', 4);
             return res;
         }
     }
     res.outcome = PtSimOutcome::Resting;
-    res.message = q.session_open
-                      ? pt_sim_tr("%1 %2 order for %3 is resting; it is checked against every new delayed price.")
-                            .arg(type.toUpper(), r.side.toUpper(), r.symbol)
-                      : pt_sim_tr("Market closed — %1 %2 order for %3 is resting and is checked from the open.")
-                            .arg(type.toUpper(), r.side.toUpper(), r.symbol);
+    res.message =
+        q.session_open
+            ? QCoreApplication::translate(
+                  "PaperTrading", "%1 %2 order for %3 is resting; it is checked against every new delayed price.")
+                  .arg(order_labels::type(type), order_labels::side(r.side), r.symbol)
+            : QCoreApplication::translate("PaperTrading",
+                                          "Market closed — %1 %2 order for %3 is resting and is checked from the open.")
+                  .arg(order_labels::type(type), order_labels::side(r.side), r.symbol);
     return res;
 }
 

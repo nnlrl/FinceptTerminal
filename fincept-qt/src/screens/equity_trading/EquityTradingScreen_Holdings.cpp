@@ -417,9 +417,8 @@ void EquityTradingScreen::on_import_holdings_requested(const QVector<trading::Br
                                  *answered = true;
                                  QObject::disconnect(*ok_conn);
                                  QObject::disconnect(*fail_conn);
-                                 QMessageBox::warning(self, self->tr("Import Holdings"),
-                                                      message + QLatin1Char('\n') +
-                                                          self->tr("Nothing was imported."));
+                                 QMessageBox::warning(self, tr("Import Holdings"),
+                                                      message + QLatin1Char('\n') + tr("Nothing was imported."));
                              });
         // Stamp the new portfolio with the broker account_id so live quotes
         // route through the broker (PortfolioService::build_summary).
@@ -432,9 +431,9 @@ void EquityTradingScreen::on_import_holdings_requested(const QVector<trading::Br
                 QObject::disconnect(*ok_conn);
                 QObject::disconnect(*fail_conn);
                 if (self && !*answered)
-                    QMessageBox::warning(self, self->tr("Import Holdings"),
-                                         self->tr("Portfolio \"%1\" could not be confirmed as created — nothing was "
-                                                  "imported. Check the Portfolio screen and retry.")
+                    QMessageBox::warning(self, tr("Import Holdings"),
+                                         tr("Portfolio \"%1\" could not be confirmed as created — nothing was "
+                                            "imported. Check the Portfolio screen and retry.")
                                              .arg(name));
             });
         }

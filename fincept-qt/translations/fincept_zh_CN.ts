@@ -51,6 +51,221 @@
     </message>
 </context>
 <context>
+    <name>EquityBottomPanel</name>
+    <message numerus="yes">
+        <source> (excl. %n without an FX rate)</source>
+        <translation>
+            <numerusform>（不含缺少汇率的 %n 项）</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>EquityOrderLabels</name>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>LONG</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>SHORT</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>SELL SHORT</source>
+        <translation>卖空</translation>
+    </message>
+    <message>
+        <source>BUY TO COVER</source>
+        <translation>买入平仓</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>LIMIT</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>STOP LOSS</source>
+        <translation>止损市价</translation>
+    </message>
+    <message>
+        <source>STOP LOSS LIMIT</source>
+        <translation>止损限价</translation>
+    </message>
+    <message>
+        <source>PAPER</source>
+        <translation>模拟盘</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实盘</translation>
+    </message>
+    <message>
+        <source>PARTIALLY FILLED</source>
+        <translation>部分成交</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>已挂单</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>新委托</translation>
+    </message>
+    <message>
+        <source>PENDING NEW</source>
+        <translation>待报</translation>
+    </message>
+    <message>
+        <source>PENDING</source>
+        <translation>待处理</translation>
+    </message>
+    <message>
+        <source>TRANSIT</source>
+        <translation>传输中</translation>
+    </message>
+    <message>
+        <source>PENDING CANCEL</source>
+        <translation>撤单中</translation>
+    </message>
+    <message>
+        <source>PENDING REPLACE</source>
+        <translation>改单中</translation>
+    </message>
+    <message>
+        <source>ACCEPTED</source>
+        <translation>已受理</translation>
+    </message>
+    <message>
+        <source>ACCEPTED FOR BIDDING</source>
+        <translation>已受理竞价委托</translation>
+    </message>
+    <message>
+        <source>TRIGGER PENDING</source>
+        <translation>待触发</translation>
+    </message>
+    <message>
+        <source>CALCULATED</source>
+        <translation>已计算</translation>
+    </message>
+    <message>
+        <source>FILLED</source>
+        <translation>全部成交</translation>
+    </message>
+    <message>
+        <source>CANCELLED</source>
+        <translation>已撤单</translation>
+    </message>
+    <message>
+        <source>REJECTED</source>
+        <translation>已拒单</translation>
+    </message>
+    <message>
+        <source>EXPIRED</source>
+        <translation>已过期</translation>
+    </message>
+    <message>
+        <source>CLOSED</source>
+        <translation>已关闭</translation>
+    </message>
+    <message>
+        <source>REPLACED</source>
+        <translation>已改单</translation>
+    </message>
+    <message>
+        <source>DONE FOR DAY</source>
+        <translation>当日已结束</translation>
+    </message>
+    <message>
+        <source>STOPPED</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>SUSPENDED</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <source>HELD</source>
+        <translation>已暂存</translation>
+    </message>
+    <message>
+        <source>VALIDATION PENDING</source>
+        <translation>待校验</translation>
+    </message>
+    <message>
+        <source>AMO REQ RECEIVED</source>
+        <translation>已收到盘后委托</translation>
+    </message>
+    <message>
+        <source>OPEN PENDING</source>
+        <translation>待挂单</translation>
+    </message>
+    <message>
+        <source>MODIFY VALIDATION PENDING</source>
+        <translation>改单待校验</translation>
+    </message>
+</context>
+<context>
+    <name>EquityPublicFeed</name>
+    <message>
+        <source>%1 has no public market data.</source>
+        <translation>%1 暂无公开行情。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance returned no quote.</source>
+        <translation>Yahoo Finance 未返回报价。</translation>
+    </message>
+    <message>
+        <source>%1 has no public price history.</source>
+        <translation>%1 暂无公开历史行情。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance returned no usable price history for %1 (%2, %3).</source>
+        <translation>Yahoo Finance 未返回 %1 的可用历史行情（%2，%3）。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance returned no price history for %1.</source>
+        <translation>Yahoo Finance 未返回 %1 的历史行情。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance did not answer in time - retrying automatically.</source>
+        <translation>Yahoo Finance 响应超时，正在自动重试。</translation>
+    </message>
+    <message>
+        <source>No symbol selected.</source>
+        <translation>尚未选择证券代码。</translation>
+    </message>
+    <message>
+        <source>%1 is an index with no known Yahoo Finance ticker - connect a broker in ACCOUNTS to see it.</source>
+        <translation>%1 是指数，未找到对应的 Yahoo Finance 代码。请在“账户”中连接券商以查看行情。</translation>
+    </message>
+    <message>
+        <source>%1 trades on %2. Yahoo Finance has no public data for exchange-traded derivatives or commodity contracts - connect a broker in ACCOUNTS to see it.</source>
+        <translation>%1 在 %2 交易。Yahoo Finance 不提供场内衍生品或商品合约的公开行情，请在“账户”中连接券商以查看。</translation>
+    </message>
+    <message>
+        <source>%1 is not a currency pair Yahoo Finance quotes.</source>
+        <translation>Yahoo Finance 不提供 %1 货币对的报价。</translation>
+    </message>
+    <message>
+        <source>%1 on Euronext: Yahoo Finance needs the market suffix (for example AIR.PA or ASML.AS).</source>
+        <translation>%1 在泛欧交易所上市，Yahoo Finance 需要市场后缀（如 AIR.PA 或 ASML.AS）。</translation>
+    </message>
+    <message>
+        <source>%1 is a derivative contract. Yahoo Finance has no public data for it - connect a broker in ACCOUNTS to see it.</source>
+        <translation>%1 是衍生品合约，Yahoo Finance 不提供其公开行情。请在“账户”中连接券商以查看。</translation>
+    </message>
+</context>
+<context>
     <name>EquitySentimentTab</name>
     <message>
         <source>ALIGNED</source>
@@ -71,6 +286,80 @@
     <message>
         <source>UNAVAILABLE</source>
         <translation>不可用</translation>
+    </message>
+</context>
+<context>
+    <name>EquitySymbolBox</name>
+    <message>
+        <source>Stock</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Fund</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>Index</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>Crypto</source>
+        <translation>加密货币</translation>
+    </message>
+    <message>
+        <source>Future</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Bond</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>Commodity</source>
+        <translation>商品</translation>
+    </message>
+    <message>
+        <source>%1 has no public market-data symbol</source>
+        <translation>%1 没有对应的公开行情代码</translation>
+    </message>
+    <message>
+        <source>%1 (%2) is now %3</source>
+        <translation>%1（%2）现已更名为 %3</translation>
+    </message>
+    <message>
+        <source>Symbol, name or ISIN…</source>
+        <translation>代码、名称或 ISIN…</translation>
+    </message>
+    <message>
+        <source>Add: ticker, name or ISIN…</source>
+        <translation>添加代码、名称或 ISIN…</translation>
+    </message>
+</context>
+<context>
+    <name>EquityTradingScreen</name>
+    <message>
+        <source>not tradable on %1</source>
+        <translation>无法在 %1 交易</translation>
+    </message>
+    <message>
+        <source>%1 s ago</source>
+        <translation>%1 秒前</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>%1 分钟前</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>%1 小时前</translation>
     </message>
 </context>
 <context>
@@ -761,6 +1050,13 @@
     <message>
         <source>agriculture</source>
         <translation>农业</translation>
+    </message>
+</context>
+<context>
+    <name>IBroker</name>
+    <message>
+        <source>Could not read the stored credential: %1.</source>
+        <translation>无法读取已保存的凭据（%1）。</translation>
     </message>
 </context>
 <context>
@@ -2125,6 +2421,37 @@
     <message>
         <source>this instrument</source>
         <translation>此标的</translation>
+    </message>
+</context>
+<context>
+    <name>MarketData</name>
+    <message>
+        <source>The broker returned no price history for %1 on the %2 timeframe.</source>
+        <translation>券商未返回 %1 的 %2 周期历史行情。</translation>
+    </message>
+    <message>
+        <source>The broker returned no market depth for %1.</source>
+        <translation>券商未返回 %1 的盘口。</translation>
+    </message>
+    <message>
+        <source>The broker returned no bid, ask or last price for %1.</source>
+        <translation>券商未返回 %1 的买价、卖价或最新价。</translation>
+    </message>
+    <message>
+        <source>The broker's depth for %1 has no bids or no asks.</source>
+        <translation>券商返回的 %1 盘口缺少买盘或卖盘。</translation>
+    </message>
+    <message>
+        <source>The broker returned no trades for %1.</source>
+        <translation>券商未返回 %1 的成交记录。</translation>
+    </message>
+    <message>
+        <source>The broker session has expired - reconnect the account in ACCOUNTS.</source>
+        <translation>券商会话已过期，请前往“账户”重新连接。</translation>
+    </message>
+    <message>
+        <source>No broker credentials are saved for this account - connect it in ACCOUNTS.</source>
+        <translation>该账户未保存券商凭据，请前往“账户”连接。</translation>
     </message>
 </context>
 <context>
@@ -3715,6 +4042,64 @@
     </message>
 </context>
 <context>
+    <name>PaperMarkService</name>
+    <message>
+        <source>The %1 to %2 exchange rate has not arrived yet (it is being fetched). %3 is priced in %1 and this paper account books cash in %2, so the order was not placed. Try again in a few seconds.</source>
+        <translation>%3 以 %1 计价，模拟账户以 %2 记账。正在获取 %1 兑 %2 汇率，暂未下单。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>%3 was not closed: it is priced in %1 and this paper account books cash in %2, and the %1 to %2 exchange rate has not arrived yet (it is being fetched). Nothing was booked — try the exit again in a few seconds.</source>
+        <translation>%3 未平仓。该标的以 %1 计价，模拟账户以 %2 记账。正在获取 %1 兑 %2 汇率，尚未记账。请稍后重新平仓。</translation>
+    </message>
+</context>
+<context>
+    <name>PaperTrading</name>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>Order rejected: %1</source>
+        <translation>委托被拒，原因是 %1</translation>
+    </message>
+    <message>
+        <source>Simulated fill: %1 %2 %3 @ %4 — the latest delayed price, not a real execution.</source>
+        <translation>模拟成交：%1 %2 %3 @ %4，按最新延迟报价撮合，无实际成交。</translation>
+    </message>
+    <message>
+        <source>The simulated fill failed and the order was cancelled: %1</source>
+        <translation>模拟成交失败，委托已撤销。原因是 %1</translation>
+    </message>
+    <message>
+        <source>Simulated fill: %1 %2 %3 @ %4 on the latest delayed price — not a real execution.</source>
+        <translation>模拟成交：%1 %2 %3 @ %4，按最新延迟报价撮合，无实际成交。</translation>
+    </message>
+    <message>
+        <source>%1 %2 order for %3 is resting; it is checked against every new delayed price.</source>
+        <translation>%3 的%1%2委托已挂单，每次收到新的延迟报价时检查成交条件。</translation>
+    </message>
+    <message>
+        <source>Market closed — %1 %2 order for %3 is resting and is checked from the open.</source>
+        <translation>已休市，%3 的%1%2委托已挂单，开市后开始检查成交条件。</translation>
+    </message>
+    <message>
+        <source>No delayed price for %1 has arrived yet, so a MARKET order cannot be filled. Wait for its quote, or place a LIMIT order.</source>
+        <translation>尚未收到 %1 的延迟报价，市价委托无法成交。请等待报价或改用限价委托。</translation>
+    </message>
+    <message>
+        <source>The latest delayed price for %1 was received %2 ago (limit %3) — the price feed is not updating, so a MARKET order cannot be filled. Use a LIMIT order, or try again when prices update.</source>
+        <translation>%1 的最新延迟报价收到于 %2 前（时限 %3）。行情未更新，市价委托无法成交。请改用限价委托或等报价更新后重试。</translation>
+    </message>
+    <message>
+        <source>Market closed — %1 order for %2 queued. It fills at the first delayed price printed after the open.</source>
+        <translation>已休市，%2 的%1委托已排队，将按开市后的首个延迟报价成交。</translation>
+    </message>
+</context>
+<context>
     <name>ParameterWidgetFactory</name>
     <message>
         <source>— select file —</source>
@@ -3790,6 +4175,21 @@
     <message>
         <source>TRADE</source>
         <translation>交易</translation>
+    </message>
+</context>
+<context>
+    <name>PortfolioReplication</name>
+    <message>
+        <source>price currency unknown — not counted</source>
+        <translation>计价币种未知，未计入</translation>
+    </message>
+    <message>
+        <source>no %1→%2 FX rate yet — not counted</source>
+        <translation>暂缺 %1→%2 汇率，未计入</translation>
+    </message>
+    <message>
+        <source>no %1→%2 FX rate — not placed</source>
+        <translation>缺少 %1→%2 汇率，未下单</translation>
     </message>
 </context>
 <context>
@@ -4739,6 +5139,122 @@ Technical details are in the log file:
     <message>
         <source>SQLite databases (*.db *.sqlite *.sqlite3 *.db3)</source>
         <translation>SQLite 数据库 (*.db *.sqlite *.sqlite3 *.db3)</translation>
+    </message>
+    <message>
+        <source>APP KEY</source>
+        <translation>应用密钥</translation>
+    </message>
+    <message>
+        <source>USER ID</source>
+        <translation>用户 ID</translation>
+    </message>
+    <message>
+        <source>CLIENT ID</source>
+        <translation>客户端 ID</translation>
+    </message>
+    <message>
+        <source>APP SECRET (EncryKey)</source>
+        <translation>应用私钥（EncryKey）</translation>
+    </message>
+    <message>
+        <source>EMAIL</source>
+        <translation>邮箱</translation>
+    </message>
+    <message>
+        <source>PIN</source>
+        <translation>PIN 码</translation>
+    </message>
+    <message>
+        <source>TOTP (current 6-digit code)</source>
+        <translation>TOTP（当前 6 位验证码）</translation>
+    </message>
+    <message>
+        <source>INTERACTIVE APP KEY</source>
+        <translation>交易应用密钥</translation>
+    </message>
+    <message>
+        <source>INTERACTIVE SECRET KEY</source>
+        <translation>交易应用私钥</translation>
+    </message>
+    <message>
+        <source>MARKET-DATA APP KEY</source>
+        <translation>行情应用密钥</translation>
+    </message>
+    <message>
+        <source>MARKET-DATA SECRET KEY</source>
+        <translation>行情应用私钥</translation>
+    </message>
+    <message>
+        <source>ACCESS TOKEN (from Kotak Neo portal)</source>
+        <translation>访问令牌（来自 Kotak Neo 门户）</translation>
+    </message>
+    <message>
+        <source>MOBILE NUMBER (10-digit or +91…)</source>
+        <translation>手机号（10 位或以 +91 开头）</translation>
+    </message>
+    <message>
+        <source>UCC (Client ID)</source>
+        <translation>UCC（客户 ID）</translation>
+    </message>
+    <message>
+        <source>MPIN</source>
+        <translation>MPIN</translation>
+    </message>
+    <message>
+        <source>TOTP SECRET (Base32)</source>
+        <translation>TOTP 密钥（Base32）</translation>
+    </message>
+    <message>
+        <source>CLIENT ID (UID)</source>
+        <translation>客户 ID（UID）</translation>
+    </message>
+    <message>
+        <source>API KEY</source>
+        <translation>API 密钥</translation>
+    </message>
+    <message>
+        <source>API SECRET</source>
+        <translation>API 私钥</translation>
+    </message>
+    <message>
+        <source>REQUEST CODE (from web login)</source>
+        <translation>请求码（来自网页登录）</translation>
+    </message>
+    <message>
+        <source>PASSWORD</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>VENDOR CODE</source>
+        <translation>供应商代码</translation>
+    </message>
+    <message>
+        <source>USER ID / API KEY</source>
+        <translation>用户 ID / API 密钥</translation>
+    </message>
+    <message>
+        <source>DATE OF BIRTH (DD/MM/YYYY)</source>
+        <translation>出生日期（日/月/年，DD/MM/YYYY）</translation>
+    </message>
+    <message>
+        <source>TOTP (current 6-digit code, if enabled)</source>
+        <translation>TOTP（如已启用，请输入当前 6 位验证码）</translation>
+    </message>
+    <message>
+        <source>TICKERALL API KEY</source>
+        <translation>Tickerall API 密钥</translation>
+    </message>
+    <message>
+        <source>MT5 SERVER (e.g. Exness-MT5Trial7)</source>
+        <translation>MT5 服务器（如 Exness-MT5Trial7）</translation>
+    </message>
+    <message>
+        <source>MT5 LOGIN</source>
+        <translation>MT5 登录账号</translation>
+    </message>
+    <message>
+        <source>MT5 PASSWORD</source>
+        <translation>MT5 密码</translation>
     </message>
 </context>
 <context>
@@ -21934,11 +22450,11 @@ Free key at: www.eia.gov/opendata/register.php</source>
     </message>
     <message>
         <source>PAPER</source>
-        <translation>模拟</translation>
+        <translation>模拟盘</translation>
     </message>
     <message>
         <source>LIVE</source>
-        <translation>实时</translation>
+        <translation>实盘</translation>
     </message>
     <message>
         <source>⚠ TOKEN EXPIRED — click ACCOUNTS</source>
@@ -21978,11 +22494,11 @@ Free key at: www.eia.gov/opendata/register.php</source>
     </message>
     <message>
         <source>Paper order queued: %1</source>
-        <translation>模拟订单已排队：%1</translation>
+        <translation>模拟委托已排队，%1</translation>
     </message>
     <message>
         <source>Order failed: %1</source>
-        <translation>订单失败：%1</translation>
+        <translation>下单失败，%1</translation>
     </message>
     <message>
         <source>Order queued for approval in Action Center</source>
@@ -21990,11 +22506,11 @@ Free key at: www.eia.gov/opendata/register.php</source>
     </message>
     <message>
         <source>Failed to queue order</source>
-        <translation>订单排队失败</translation>
+        <translation>委托排队失败</translation>
     </message>
     <message>
         <source>Order placed: %1</source>
-        <translation>订单已下达：%1</translation>
+        <translation>已提交委托 %1</translation>
     </message>
     <message>
         <source>Cancelled %1 order(s)%2</source>
@@ -22130,11 +22646,1179 @@ Free key at: www.eia.gov/opendata/register.php</source>
     </message>
     <message>
         <source>Order cancelled</source>
-        <translation>订单已取消</translation>
+        <translation>委托已取消</translation>
     </message>
     <message>
         <source>Strategy queued for approval (%1 legs)</source>
         <translation>策略已排队等待审批（%1 条腿）</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>Qty</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市价</translation>
+    </message>
+    <message numerus="yes">
+        <source> (excl. %n without an FX rate)</source>
+        <translation>
+            <numerusform>（不含缺少汇率的 %n 项）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>price currency</source>
+        <translation>计价币种</translation>
+    </message>
+    <message>
+        <source>Buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>LONG</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>SHORT</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>Buy %1</source>
+        <translation>买入 %1</translation>
+    </message>
+    <message>
+        <source>Sell %1</source>
+        <translation>卖出 %1</translation>
+    </message>
+    <message>
+        <source>Intraday — squared off at the close</source>
+        <translation>日内交易，收盘时平仓</translation>
+    </message>
+    <message>
+        <source>Delivery — carried overnight</source>
+        <translation>交割，隔夜持有</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>交易中</translation>
+    </message>
+    <message>
+        <source>updated %1</source>
+        <translation>更新于 %1</translation>
+    </message>
+    <message>
+        <source>Paper account ready — search any stock, ETF, index, FX pair, crypto or future above and trade it from the ticket. Prices are delayed public data (Yahoo Finance, typically 15 min) and every fill is simulated; nothing reaches a broker. Connect a broker in ACCOUNTS for live prices and real orders.</source>
+        <translation>模拟账户已就绪。可在上方搜索股票、ETF、指数、货币对、加密货币或期货并通过委托单交易。采用 Yahoo Finance 公开行情，通常延迟 15 分钟。所有成交均为模拟，委托不会发送给券商。获取实时行情或进行实盘交易，请在“账户”中连接券商。</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Dismiss the paper account note</source>
+        <translation>关闭模拟账户说明</translation>
+    </message>
+    <message>
+        <source>Stop-loss / take-profit are not supported on broadcast orders — nothing was sent. Clear SL/TP or place the order per account.</source>
+        <translation>多账户委托不支持止损或止盈，未发送任何委托。请清空止损和止盈，或逐个账户下单。</translation>
+    </message>
+    <message>
+        <source>Focused account</source>
+        <translation>当前账户</translation>
+    </message>
+    <message>
+        <source>Symbol search</source>
+        <translation>代码搜索</translation>
+    </message>
+    <message>
+        <source>Any symbol, name or ISIN in any market (/ or Ctrl+Shift+F to focus)</source>
+        <translation>搜索任意市场的代码、名称或 ISIN（按 / 或 Ctrl+Shift+F 定位）</translation>
+    </message>
+    <message>
+        <source>Paper or live trading mode</source>
+        <translation>模拟或实盘交易模式</translation>
+    </message>
+    <message>
+        <source>Broker connection status</source>
+        <translation>券商连接状态</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>Buy the selected symbol: the order ticket on the buy side (B)</source>
+        <translation>打开所选标的的买入委托单（B）</translation>
+    </message>
+    <message>
+        <source>Sell the selected symbol: the order ticket on the sell side (S)</source>
+        <translation>打开所选标的的卖出委托单（S）</translation>
+    </message>
+    <message>
+        <source>TICKET</source>
+        <translation>委托单</translation>
+    </message>
+    <message>
+        <source>Order ticket: show it and focus the quantity (T)</source>
+        <translation>显示委托单并定位到数量（T）</translation>
+    </message>
+    <message>
+        <source>Manage broker accounts (A)</source>
+        <translation>管理券商账户（A）</translation>
+    </message>
+    <message>
+        <source>WATCHLIST</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Show or fold the watchlist (W)</source>
+        <translation>显示或收起自选股（W）</translation>
+    </message>
+    <message>
+        <source>ALL ACCOUNTS</source>
+        <translation>全部账户</translation>
+    </message>
+    <message>
+        <source>All-accounts positions &amp; holdings, every connected broker (U)</source>
+        <translation>查看所有已连接券商账户的仓位和持股（U）</translation>
+    </message>
+    <message>
+        <source>FEEDS</source>
+        <translation>行情源</translation>
+    </message>
+    <message>
+        <source>Feed monitor (F)</source>
+        <translation>行情源监控（F）</translation>
+    </message>
+    <message>
+        <source>Cancel ALL pending orders on this account?</source>
+        <translation>撤销此账户的全部待成交委托？</translation>
+    </message>
+    <message>
+        <source>Cancel All Orders</source>
+        <translation>全部撤单</translation>
+    </message>
+    <message>
+        <source>%1  ·  built-in, no broker</source>
+        <translation>%1  ·  内置，无券商</translation>
+    </message>
+    <message>
+        <source>Simulated trading on delayed public prices — no order ever reaches a broker</source>
+        <translation>按延迟公开行情模拟交易，委托不会发送给券商</translation>
+    </message>
+    <message>
+        <source>Paper account settings…</source>
+        <translation>模拟账户设置…</translation>
+    </message>
+    <message>
+        <source>Manage broker accounts…</source>
+        <translation>管理券商账户…</translation>
+    </message>
+    <message>
+        <source>Built-in paper account: simulated fills on delayed public prices</source>
+        <translation>内置模拟账户按延迟公开行情模拟成交</translation>
+    </message>
+    <message>
+        <source>Focused account — orders from this screen go here</source>
+        <translation>当前账户，本页面提交的委托将发往该账户</translation>
+    </message>
+    <message>
+        <source>◐ DELAYED %1 MIN · YAHOO</source>
+        <translation>◐ 延迟 %1 分钟 · Yahoo</translation>
+    </message>
+    <message>
+        <source>◐ DELAYED · YAHOO</source>
+        <translation>◐ 延迟 · Yahoo</translation>
+    </message>
+    <message>
+        <source>◐ PUBLIC · YAHOO</source>
+        <translation>◐ 公开行情 · Yahoo</translation>
+    </message>
+    <message>
+        <source>◐ DELAYED</source>
+        <translation>◐ 延迟</translation>
+    </message>
+    <message>
+        <source>Prices, ranges, volume and charts are public market data from Yahoo Finance, typically delayed 15 minutes (crypto and FX are usually near real time). Paper fills are simulated on these prices.
+
+Connect a broker in ACCOUNTS for live prices, market depth and real orders. Click here to open ACCOUNTS.</source>
+        <translation>价格、区间、成交量和图表来自 Yahoo Finance 公开行情，通常延迟 15 分钟（加密货币和外汇通常接近实时）。模拟盘按此行情模拟成交。
+
+如需实时行情、盘口及实盘交易，请在“账户”中连接券商。点击此处打开“账户”。</translation>
+    </message>
+    <message>
+        <source>⚠ TOKEN EXPIRED — DELAYED YAHOO DATA</source>
+        <translation>⚠ 令牌已过期，使用 Yahoo 延迟行情</translation>
+    </message>
+    <message>
+        <source>⚠ EXPIRED · YAHOO</source>
+        <translation>⚠ 已过期 · Yahoo</translation>
+    </message>
+    <message>
+        <source>⚠ NO BROKER FEED — DELAYED YAHOO DATA</source>
+        <translation>⚠ 无券商行情，使用 Yahoo 延迟行情</translation>
+    </message>
+    <message>
+        <source>⚠ NO FEED · YAHOO</source>
+        <translation>⚠ 无行情源 · Yahoo</translation>
+    </message>
+    <message>
+        <source>◐ BROKER OFFLINE — DELAYED YAHOO DATA</source>
+        <translation>◐ 券商离线，使用 Yahoo 延迟行情</translation>
+    </message>
+    <message>
+        <source>◐ OFFLINE · YAHOO</source>
+        <translation>◐ 离线 · Yahoo</translation>
+    </message>
+    <message>
+        <source>⚠ STORED CREDENTIAL UNREADABLE — DELAYED YAHOO DATA</source>
+        <translation>⚠ 无法读取已保存的凭据，使用 Yahoo 延迟行情</translation>
+    </message>
+    <message>
+        <source>⚠ CREDENTIAL · YAHOO</source>
+        <translation>⚠ 凭据异常 · Yahoo</translation>
+    </message>
+    <message>
+        <source>◐ BROKER NOT CONNECTED — DELAYED YAHOO DATA</source>
+        <translation>◐ 券商未连接，使用 Yahoo 延迟行情</translation>
+    </message>
+    <message>
+        <source>◐ NO BROKER · YAHOO</source>
+        <translation>◐ 未连接券商 · Yahoo</translation>
+    </message>
+    <message>
+        <source>◐ DELAYED YAHOO DATA — CONNECT A BROKER FOR LIVE</source>
+        <translation>◐ Yahoo 延迟行情，连接券商可获取实时行情</translation>
+    </message>
+    <message>
+        <source>Prices, day range, volume and charts on this screen are delayed public market data from Yahoo Finance: %1.
+
+Connect a broker in ACCOUNTS for live prices, market depth and order placement. Click here to open ACCOUNTS.</source>
+        <translation>本页的价格、日内区间、成交量和图表来自 Yahoo Finance 延迟公开行情，%1。
+
+如需实时行情、盘口及下单功能，请在“账户”中连接券商。点击此处打开“账户”。</translation>
+    </message>
+    <message>
+        <source>
+
+Broker accounts connected: %1 of %2.</source>
+        <translation>
+
+已连接券商账户 %1 个，共 %2 个。</translation>
+    </message>
+    <message>
+        <source>⚠ TOKEN EXPIRED</source>
+        <translation>⚠ 令牌已过期</translation>
+    </message>
+    <message>
+        <source>The broker session has expired. Reconnect the account in ACCOUNTS.</source>
+        <translation>券商会话已过期。请在“账户”中重新连接。</translation>
+    </message>
+    <message>
+        <source>⚠ COULD NOT READ THE STORED CREDENTIAL — try again</source>
+        <translation>⚠ 无法读取已保存的凭据，请重试</translation>
+    </message>
+    <message>
+        <source>⚠ CREDENTIAL UNREADABLE</source>
+        <translation>⚠ 凭据无法读取</translation>
+    </message>
+    <message>
+        <source>⚠ NO MARKET DATA</source>
+        <translation>⚠ 无行情</translation>
+    </message>
+    <message>
+        <source>⚠ NO MARKET DATA — hover for details</source>
+        <translation>⚠ 无行情，悬停查看详情</translation>
+    </message>
+    <message>
+        <source>Unified Portfolio — All Accounts</source>
+        <translation>统一投资组合 · 全部账户</translation>
+    </message>
+    <message>
+        <source>%1 has no public market data</source>
+        <translation>%1 暂无公开行情</translation>
+    </message>
+    <message>
+        <source>No live price: paper MARKET orders fill on the broker feed, which is not connected. Use a LIMIT order, or reconnect the broker in ACCOUNTS.</source>
+        <translation>无实时价格。模拟市价委托按券商行情撮合，目前行情未连接。请改用限价委托，或在“账户”中重新连接券商。</translation>
+    </message>
+    <message>
+        <source>%1 does not accept this stop-loss / take-profit on the entry order — nothing was sent. Clear SL/TP and place a separate SL order.</source>
+        <translation>%1 不允许在开仓委托中附带该止损或止盈，未发送任何委托。请清空止损和止盈，另下止损单。</translation>
+    </message>
+    <message>
+        <source>No target accounts selected</source>
+        <translation>尚未选择目标账户</translation>
+    </message>
+    <message>
+        <source>Stop-loss / take-profit are not supported on multi-broker orders — nothing was sent. Clear SL/TP or place the order per account.</source>
+        <translation>多券商委托不支持止损或止盈，未发送任何委托。请清空止损和止盈，或逐个账户下单。</translation>
+    </message>
+    <message>
+        <source>Selected accounts no longer exist</source>
+        <translation>所选账户已不存在</translation>
+    </message>
+    <message>
+        <source>%1 %2 × %3 @ %4
+Type %5 · Product %6 · Exchange %7
+
+On %8 account(s)%9:
+
+%10</source>
+        <translation>%1 %2 × %3 @ %4
+类型 %5 · 产品 %6 · 交易所 %7
+
+共 %8 个账户%9：
+
+%10</translation>
+    </message>
+    <message>
+        <source>(broker default)</source>
+        <translation>（券商默认）</translation>
+    </message>
+    <message>
+        <source> — %1 LIVE</source>
+        <translation>，其中 %1 个为实盘</translation>
+    </message>
+    <message>
+        <source>
+
+Trigger %1</source>
+        <translation>
+
+触发价 %1</translation>
+    </message>
+    <message>
+        <source>Multi-Broker Order</source>
+        <translation>多券商委托</translation>
+    </message>
+    <message>
+        <source>%1 order(s) queued for approval</source>
+        <translation>%1 笔委托已提交审批</translation>
+    </message>
+    <message>
+        <source>Placing on %1 account(s)…</source>
+        <translation>正在为 %1 个账户下单…</translation>
+    </message>
+    <message>
+        <source>✓ %1 placed</source>
+        <translation>✓ 已提交 %1 笔</translation>
+    </message>
+    <message>
+        <source>, %1 queued</source>
+        <translation>，%1 笔已排队</translation>
+    </message>
+    <message>
+        <source>Limit</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>Market</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>Limit price</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>Intraday (MIS)</source>
+        <translation>日内（MIS）</translation>
+    </message>
+    <message>
+        <source>Delivery (CNC)</source>
+        <translation>交割（CNC）</translation>
+    </message>
+    <message>
+        <source>Margin (NRML)</source>
+        <translation>保证金（NRML）</translation>
+    </message>
+    <message>
+        <source>Paper order %1 cancelled</source>
+        <translation>模拟委托 %1 已撤销</translation>
+    </message>
+    <message>
+        <source>Paper order %1 was not cancelled — it is no longer open (filled?)</source>
+        <translation>模拟委托 %1 未撤销，已不在挂单中（可能已成交）</translation>
+    </message>
+    <message>
+        <source>Cancel failed: %1</source>
+        <translation>撤单失败，%1</translation>
+    </message>
+    <message>
+        <source>Order %1 cancelled</source>
+        <translation>委托 %1 已撤销</translation>
+    </message>
+    <message>
+        <source>Cancel of order %1 failed: %2</source>
+        <translation>委托 %1 撤单失败，%2</translation>
+    </message>
+    <message>
+        <source>no reason given</source>
+        <translation>未提供原因</translation>
+    </message>
+    <message>
+        <source>Paper order modified (re-placed as %1; it loses its time priority)</source>
+        <translation>模拟委托已修改（重新提交为 %1，不再保留原时间优先权）</translation>
+    </message>
+    <message>
+        <source>Modify refused: %1</source>
+        <translation>改单被拒，%1</translation>
+    </message>
+    <message>
+        <source>Order %1 modified</source>
+        <translation>委托 %1 已修改</translation>
+    </message>
+    <message>
+        <source>Modify of order %1 failed: %2</source>
+        <translation>委托 %1 修改失败，%2</translation>
+    </message>
+    <message>
+        <source>SIMULATED · delayed public price</source>
+        <translation>模拟成交 · 延迟公开报价</translation>
+    </message>
+    <message>
+        <source>SIMULATED · broker price</source>
+        <translation>模拟成交 · 券商报价</translation>
+    </message>
+    <message>
+        <source>Product conversion is available for paper accounts</source>
+        <translation>模拟账户可转换产品类型</translation>
+    </message>
+    <message>
+        <source>Convert to %1</source>
+        <translation>转为 %1</translation>
+    </message>
+    <message>
+        <source>Convert %1 to %2 (delivery)?
+
+This locks the full position value as cash and carries it overnight instead of auto-squaring at 15:30.</source>
+        <translation>将 %1 转为 %2（交割）？
+
+将按仓位全额冻结现金并持仓过夜，不再于 15:30 自动平仓。</translation>
+    </message>
+    <message>
+        <source>%1 converted to %2</source>
+        <translation>%1 已转为 %2</translation>
+    </message>
+    <message>
+        <source>Convert failed: %1</source>
+        <translation>转换失败，%1</translation>
+    </message>
+    <message>
+        <source>No %1 positions to square off</source>
+        <translation>没有可平仓的%1仓位</translation>
+    </message>
+    <message>
+        <source>losing</source>
+        <translation>亏损</translation>
+    </message>
+    <message>
+        <source>winning</source>
+        <translation>盈利</translation>
+    </message>
+    <message>
+        <source>Squared off %1 %2 position(s) (simulated)</source>
+        <translation>已模拟平仓 %1 个%2仓位</translation>
+    </message>
+    <message>
+        <source>, %1 refused — %2</source>
+        <translation>，%1 笔被拒，%2</translation>
+    </message>
+    <message>
+        <source>Squared off %1 %2 position(s)</source>
+        <translation>已平仓 %1 个%2仓位</translation>
+    </message>
+    <message>
+        <source>, %1 failed — %2</source>
+        <translation>，%1 笔失败，%2</translation>
+    </message>
+    <message>
+        <source>Paper: a SIMULATED fill on delayed public prices — nothing reaches a broker.</source>
+        <translation>模拟盘按延迟公开行情模拟成交，委托不会发送给券商。</translation>
+    </message>
+    <message>
+        <source>Order type "%1" is not available on this ticket — pick Market or Limit.</source>
+        <translation>此委托单不支持“%1”类型，请选择市价或限价。</translation>
+    </message>
+    <message>
+        <source>Enter a quantity.</source>
+        <translation>请输入数量。</translation>
+    </message>
+    <message>
+        <source>Quantity %1 is above this ticket's limit (%2).</source>
+        <translation>数量 %1 超过此委托单的上限（%2）。</translation>
+    </message>
+    <message>
+        <source>The minimum is one lot: %1.</source>
+        <translation>最少一手，即 %1。</translation>
+    </message>
+    <message>
+        <source>Quantity must be a multiple of the lot size (%1).</source>
+        <translation>数量必须为每手数量（%1）的整数倍。</translation>
+    </message>
+    <message>
+        <source>Enter a limit price.</source>
+        <translation>请输入限价。</translation>
+    </message>
+    <message>
+        <source>The limit is not a multiple of the tick (%1); the broker may reject or round it.</source>
+        <translation>限价不是最小变动单位（%1）的整数倍，券商可能拒单或将价格取整。</translation>
+    </message>
+    <message>
+        <source>Trade %1</source>
+        <translation>交易 %1</translation>
+    </message>
+    <message>
+        <source>No connected broker can trade %1, and it has no public price for a paper trade. Add or connect a broker for this market in ACCOUNTS.</source>
+        <translation>已连接的券商均不支持交易 %1，也没有可用于模拟交易的公开报价。请在“账户”中添加或连接支持该市场的券商。</translation>
+    </message>
+    <message>
+        <source>Exit %1 %2 %3 at market?</source>
+        <translation>以市价平仓 %1 %2 %3？</translation>
+    </message>
+    <message>
+        <source>Exit Position</source>
+        <translation>平仓</translation>
+    </message>
+    <message>
+        <source>Exit order placed: %1</source>
+        <translation>已提交平仓委托 %1</translation>
+    </message>
+    <message>
+        <source>No open positions to square off</source>
+        <translation>没有可平仓的仓位</translation>
+    </message>
+    <message>
+        <source>Square off: %1 done / queued%2 — %3</source>
+        <translation>平仓已完成或已排队 %1 笔%2，%3</translation>
+    </message>
+    <message>
+        <source>, %1 refused</source>
+        <translation>，%1 笔被拒</translation>
+    </message>
+    <message>
+        <source>No holdings to square off</source>
+        <translation>没有可卖出的持股</translation>
+    </message>
+    <message>
+        <source>Holdings: %1 done / queued%2 — %3</source>
+        <translation>持股已卖出或已排队 %1 项%2，%3</translation>
+    </message>
+    <message>
+        <source>Squared off %1 holding(s)%2</source>
+        <translation>已卖出 %1 项持股%2</translation>
+    </message>
+    <message>
+        <source>%1: no quantity to sell — refresh holdings</source>
+        <translation>%1 无可卖数量，请刷新持股</translation>
+    </message>
+    <message>
+        <source>Square Off Holding</source>
+        <translation>卖出持股</translation>
+    </message>
+    <message>
+        <source>Place a MARKET SELL of %1 × %2 (%3, delivery / CNC) to exit this holding?</source>
+        <translation>提交市价卖单 %1 × %2（%3，交割 / CNC）以卖出该持股？</translation>
+    </message>
+    <message>
+        <source>broker default</source>
+        <translation>券商默认</translation>
+    </message>
+    <message>
+        <source>Exit order placed for holding %1</source>
+        <translation>已提交 %1 的卖出委托</translation>
+    </message>
+    <message>
+        <source>Strategy cancelled — nothing was sent</source>
+        <translation>策略已取消，未发送任何委托</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>LIVE ORDER — real money.
+
+%1 on %2:
+
+%3
+
+The legs are sent one after another — this is NOT atomic. If a leg is rejected, the legs already sent stay open and you will be offered an unwind.</source>
+        <translation>实盘委托，使用真实资金。
+
+%1，账户 %2：
+
+%3
+
+各腿将依次提交，无法保证同时成功。若某一腿被拒，已提交的各腿将保留，届时可选择撤单并平仓。</translation>
+    </message>
+    <message>
+        <source>Confirm Strategy</source>
+        <translation>确认策略</translation>
+    </message>
+    <message>
+        <source>Send %1 legs</source>
+        <translation>发送 %1 条腿</translation>
+    </message>
+    <message>
+        <source>  ✓ %1 %2 — placed (order %3)</source>
+        <translation>  ✓ %1 %2 已提交（委托 %3）</translation>
+    </message>
+    <message>
+        <source>  ✗ %1 %2 — FAILED: %3</source>
+        <translation>  ✗ %1 %2 失败，%3</translation>
+    </message>
+    <message>
+        <source>Strategy Partially Placed</source>
+        <translation>策略仅部分提交成功</translation>
+    </message>
+    <message>
+        <source>%1: only %2 of %3 legs were placed. The placed legs are now UNHEDGED.
+
+%4
+
+Unwind cancels any unfilled remainder of the placed legs and closes what filled with opposite MARKET orders (same product). Fills are read from the broker's order book; a leg whose fill cannot be verified is reported, never guessed.</source>
+        <translation>%1 共 %3 条腿，仅 %2 条已提交，已提交的腿目前缺少对冲。
+
+%4
+
+撤单并平仓会撤销未成交部分，再以同产品的反向市价单平掉已成交部分。成交量以券商委托记录为准，无法核实的腿将单独提示，不会估算。</translation>
+    </message>
+    <message>
+        <source>Unwind placed legs</source>
+        <translation>撤单并平掉已提交的腿</translation>
+    </message>
+    <message>
+        <source>Keep positions</source>
+        <translation>保留仓位</translation>
+    </message>
+    <message>
+        <source>Unwinding %1 placed leg(s)…</source>
+        <translation>正在撤单并平掉已提交的 %1 条腿…</translation>
+    </message>
+    <message>
+        <source>Unwind: %1/%2 legs done</source>
+        <translation>撤单平仓进度 %1/%2 条腿</translation>
+    </message>
+    <message>
+        <source>Unwind Report</source>
+        <translation>撤单平仓报告</translation>
+    </message>
+    <message>
+        <source>All placed legs were unwound.
+
+</source>
+        <translation>已提交的各腿均已撤单平仓。
+
+</translation>
+    </message>
+    <message>
+        <source>Some legs could NOT be unwound — check them in the broker's terminal now.
+
+</source>
+        <translation>部分腿未能撤单平仓，请立即在券商终端核查。
+
+</translation>
+    </message>
+    <message>
+        <source>Pick the portfolio to import into (the list is still loading, or there is no portfolio yet).</source>
+        <translation>请选择导入目标投资组合（列表仍在加载，或尚无投资组合）。</translation>
+    </message>
+    <message>
+        <source>Nothing selected to import. Tick at least one row that has a Yahoo ticker and a quantity above zero.</source>
+        <translation>未选择导入项。请至少勾选一行有 Yahoo 代码且数量大于零的持股。</translation>
+    </message>
+    <message>
+        <source>No holdings were imported into "%1": the selected rows have no quantity or average price, or the portfolio could not record them.</source>
+        <translation>没有持股导入“%1”。所选行缺少数量或均价，或投资组合无法记入这些持股。</translation>
+    </message>
+    <message>
+        <source>Imported %1 of %2 selected holdings into "%3". The other %4 were skipped: no quantity or average price, or the portfolio could not record them.</source>
+        <translation>所选 %2 项持股中已将 %1 项导入“%3”。其余 %4 项缺少数量或均价，或投资组合无法记入，已跳过。</translation>
+    </message>
+    <message>
+        <source>Imported %1 holdings into "%2".</source>
+        <translation>已将 %1 项持股导入“%2”。</translation>
+    </message>
+    <message>
+        <source>Nothing was imported.</source>
+        <translation>未导入任何内容。</translation>
+    </message>
+    <message>
+        <source>Portfolio "%1" could not be confirmed as created — nothing was imported. Check the Portfolio screen and retry.</source>
+        <translation>无法确认投资组合“%1”已创建，未导入任何内容。请检查投资组合页面后重试。</translation>
+    </message>
+    <message>
+        <source>The paper account could not be created — the terminal database is not available.</source>
+        <translation>终端数据库不可用，无法创建模拟账户。</translation>
+    </message>
+    <message>
+        <source>The built-in paper account always simulates — it has no broker to go live with. Connect a broker in ACCOUNTS to trade live.</source>
+        <translation>内置模拟账户只能模拟交易，未关联实盘券商。请在“账户”中连接券商以进行实盘交易。</translation>
+    </message>
+    <message>
+        <source>Paper Account</source>
+        <translation>模拟账户</translation>
+    </message>
+    <message>
+        <source>The paper account is not available.</source>
+        <translation>模拟账户不可用。</translation>
+    </message>
+    <message>
+        <source>The built-in paper account simulates trading on delayed public prices. No order ever reaches a broker. Changing the starting balance or the currency starts the account over: positions, orders and history are cleared.</source>
+        <translation>内置模拟账户使用延迟公开行情模拟交易，不会向券商发送委托。更改初始余额或币种将重置账户，清空仓位、委托和历史记录。</translation>
+    </message>
+    <message>
+        <source>Cash now</source>
+        <translation>当前现金</translation>
+    </message>
+    <message>
+        <source>Account currency</source>
+        <translation>账户币种</translation>
+    </message>
+    <message>
+        <source>Starting balance</source>
+        <translation>初始余额</translation>
+    </message>
+    <message>
+        <source>Start over</source>
+        <translation>重置账户</translation>
+    </message>
+    <message>
+        <source>Set cash only</source>
+        <translation>仅设置现金</translation>
+    </message>
+    <message>
+        <source>Delete every position, order and fill and start with the balance above</source>
+        <translation>删除所有仓位、委托和成交记录，以上述余额重新开始</translation>
+    </message>
+    <message>
+        <source>Keep positions and history; set the available cash to the balance above</source>
+        <translation>保留仓位和历史记录，将可用现金设为上述余额</translation>
+    </message>
+    <message>
+        <source>Paper cash set to %1</source>
+        <translation>模拟现金已设为 %1</translation>
+    </message>
+    <message>
+        <source>Could not set the cash: %1</source>
+        <translation>无法设置现金，%1</translation>
+    </message>
+    <message>
+        <source>Start Over</source>
+        <translation>重置账户</translation>
+    </message>
+    <message>
+        <source>Delete every paper position, order and fill of "%1" and start again with %2?</source>
+        <translation>删除“%1”的所有模拟仓位、委托和成交记录，并以 %2 重新开始？</translation>
+    </message>
+    <message>
+        <source>Reset failed: %1</source>
+        <translation>重置失败，%1</translation>
+    </message>
+    <message>
+        <source>Paper account started over</source>
+        <translation>模拟账户已重置</translation>
+    </message>
+    <message>
+        <source>%1 has no public price, so a paper order cannot be simulated. %2</source>
+        <translation>%1 暂无公开报价，无法模拟下单。%2</translation>
+    </message>
+    <message>
+        <source>Paper account unavailable: %1</source>
+        <translation>模拟账户不可用，%1</translation>
+    </message>
+    <message>
+        <source>The %1 → %2 exchange rate has not arrived yet (it is being fetched); paper cash is booked in %2. Try again in a few seconds.</source>
+        <translation>正在获取 %1 → %2 汇率，模拟账户以 %2 记账。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>No delayed price has arrived yet — this order will be refused.</source>
+        <translation>尚未收到延迟报价，此委托将被拒绝。</translation>
+    </message>
+    <message>
+        <source>The market is closed — the order is queued and fills at the first delayed price printed after the open.</source>
+        <translation>当前已休市，委托将排队等待，按开市后首个延迟报价成交。</translation>
+    </message>
+    <message>
+        <source>Fills now at the latest delayed price (%1).</source>
+        <translation>立即按最新延迟报价（%1）成交。</translation>
+    </message>
+    <message>
+        <source>The delayed price is not updating — this order will be refused.</source>
+        <translation>延迟报价未更新，此委托将被拒绝。</translation>
+    </message>
+    <message>
+        <source>Rests and is checked against every new delayed price; a price already through the limit fills it now, at the limit.</source>
+        <translation>委托将挂单，每次收到新的延迟报价时检查成交条件。若当前价格已越过限价，则立即按限价成交。</translation>
+    </message>
+    <message>
+        <source>The market is closed — the order rests and is checked from the open.</source>
+        <translation>当前已休市，委托将挂单，开市后开始检查成交条件。</translation>
+    </message>
+    <message>
+        <source>unknown time</source>
+        <translation>时间未知</translation>
+    </message>
+    <message>
+        <source>Price source: Yahoo Finance public data, delayed %1 min · last trade %2 (local time).</source>
+        <translation>报价来自 Yahoo Finance 公开行情，延迟 %1 分钟 · 最近成交 %2（本地时间）。</translation>
+    </message>
+    <message>
+        <source>Price source: Yahoo Finance public data · last trade %1 (local time).</source>
+        <translation>报价来自 Yahoo Finance 公开行情 · 最近成交 %1（本地时间）。</translation>
+    </message>
+    <message>
+        <source>Cash is booked in %1: about %2 (%3; the fill uses the rate at that time).</source>
+        <translation>现金以 %1 记账，约 %2（%3，实际按成交时汇率换算）。</translation>
+    </message>
+    <message>
+        <source>Order value about %1.</source>
+        <translation>委托金额约 %1。</translation>
+    </message>
+    <message>
+        <source>%1: no open paper position</source>
+        <translation>%1 没有未平仓的模拟仓位</translation>
+    </message>
+    <message>
+        <source>%1: the %2 to %3 exchange rate has not arrived yet (it is being fetched), so the close cannot be booked in %3. Try again in a few seconds.</source>
+        <translation>%1 正在获取 %2 兑 %3 汇率，暂时无法以 %3 记入平仓交易。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>%1 has no public market data (Yahoo Finance has no symbol for it).</source>
+        <translation>%1 没有公开行情（Yahoo Finance 无对应代码）。</translation>
+    </message>
+    <message>
+        <source>%1 — switch to the paper account (no broker) to paper-trade it.</source>
+        <translation>%1，请切换到模拟账户（无需券商）进行模拟交易。</translation>
+    </message>
+    <message>
+        <source>waiting for the delayed quote…</source>
+        <translation>正在等待延迟报价…</translation>
+    </message>
+    <message>
+        <source>%1 · trades 24/7</source>
+        <translation>%1 · 全天候交易</translation>
+    </message>
+    <message>
+        <source>%1 OPEN · closes %2</source>
+        <translation>%1 交易中 · %2 收市</translation>
+    </message>
+    <message>
+        <source>%1 %2 · next change %3</source>
+        <translation>%1 %2 · 下次变更 %3</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source> · MARKET orders queue for the open</source>
+        <translation> · 市价委托排队等待开市</translation>
+    </message>
+    <message>
+        <source>No market depth: %1.</source>
+        <translation>无盘口，%1。</translation>
+    </message>
+    <message>
+        <source>● YAHOO FINANCE · DELAYED %1 MIN</source>
+        <translation>● Yahoo Finance · 延迟 %1 分钟</translation>
+    </message>
+    <message>
+        <source>● YAHOO FINANCE · PUBLIC DATA</source>
+        <translation>● Yahoo Finance · 公开行情</translation>
+    </message>
+    <message>
+        <source>Prices, ranges, volume and charts: public market data from Yahoo Finance, typically delayed 15 minutes. No depth without a live broker.</source>
+        <translation>价格、区间、成交量和图表来自 Yahoo Finance 公开行情，通常延迟 15 分钟。未连接实时券商行情时无盘口。</translation>
+    </message>
+    <message>
+        <source>%1 · %2/%3 symbols current</source>
+        <translation>%1 · %2/%3 个代码行情已更新</translation>
+    </message>
+    <message>
+        <source>waiting for prices</source>
+        <translation>等待报价</translation>
+    </message>
+    <message>
+        <source>broker</source>
+        <translation>券商</translation>
+    </message>
+    <message>
+        <source>● %1 · LIVE FEED</source>
+        <translation>● %1 · 实时行情</translation>
+    </message>
+    <message>
+        <source>Prices and depth from the %1 live feed</source>
+        <translation>价格和盘口来自 %1 实时行情</translation>
+    </message>
+    <message>
+        <source>No account</source>
+        <translation>无账户</translation>
+    </message>
+    <message>
+        <source>LIVE account: orders from this screen reach the broker</source>
+        <translation>实盘账户，本页委托将发送给券商</translation>
+    </message>
+    <message>
+        <source>Paper account: every fill is simulated, nothing reaches a broker</source>
+        <translation>模拟账户，所有成交均为模拟，委托不会发送给券商</translation>
+    </message>
+    <message>
+        <source>Buying power %1 · Equity %2</source>
+        <translation>购买力 %1 · 权益 %2</translation>
+    </message>
+    <message>
+        <source>Cash / available margin %1 · used margin %2 · equity %3</source>
+        <translation>现金 / 可用保证金 %1 · 已用保证金 %2 · 权益 %3</translation>
+    </message>
+    <message>
+        <source>Open P&amp;L %1%2</source>
+        <translation>浮动盈亏 %1%2</translation>
+    </message>
+    <message>
+        <source>%1 has no public market data, so it cannot be viewed or paper-traded here.</source>
+        <translation>%1 无公开行情，在此无法查看或模拟交易。</translation>
+    </message>
+    <message>
+        <source>%1 (%2) is not tradable on %3. Switch to the paper account (no broker) to view and paper-trade it.</source>
+        <translation>%1（%2）无法通过 %3 交易。请切换到模拟账户（无需券商）查看并模拟交易。</translation>
+    </message>
+    <message>
+        <source>Price Alert — %1</source>
+        <translation>价格提醒 · %1</translation>
+    </message>
+    <message>
+        <source>Price rises above</source>
+        <translation>价格上穿</translation>
+    </message>
+    <message>
+        <source>Price falls below</source>
+        <translation>价格下穿</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>触发条件</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>触发价</translation>
+    </message>
+    <message>
+        <source>Checked on public quotes by the Watchlist alert service.</source>
+        <translation>自选股提醒服务将根据公开报价检查触发条件。</translation>
+    </message>
+    <message>
+        <source>Alert saved for %1</source>
+        <translation>已保存 %1 的提醒</translation>
+    </message>
+    <message>
+        <source>Could not save the alert</source>
+        <translation>无法保存提醒</translation>
+    </message>
+    <message>
+        <source>No price history was returned for %1 on this timeframe.</source>
+        <translation>未返回 %1 在该周期的历史行情。</translation>
+    </message>
+    <message>
+        <source>NO DATA · %1 · %2</source>
+        <translation>暂无数据 · %1 · %2</translation>
+    </message>
+    <message>
+        <source>CHART UNAVAILABLE · %1 · %2</source>
+        <translation>图表不可用 · %1 · %2</translation>
+    </message>
+    <message>
+        <source>%1: %2 Try another timeframe.</source>
+        <translation>%1：%2 请尝试其他周期。</translation>
+    </message>
+    <message>
+        <source>No market depth for %1.
+
+%2</source>
+        <translation>%1 无盘口。
+
+%2</translation>
+    </message>
+    <message>
+        <source>NO LIVE QUOTES · %1</source>
+        <translation>无实时报价 · %1</translation>
+    </message>
+    <message>
+        <source>%1: no public quote. %2</source>
+        <translation>%1 无公开报价。%2</translation>
+    </message>
+    <message>
+        <source>NO QUOTE</source>
+        <translation>暂无报价</translation>
+    </message>
+    <message>
+        <source>LOADING %1 · %2</source>
+        <translation>正在加载 %1 · %2</translation>
+    </message>
+    <message>
+        <source>CHART UNAVAILABLE · %1</source>
+        <translation>图表不可用 · %1</translation>
+    </message>
+    <message>
+        <source>No market-data stream is running for %1.</source>
+        <translation>%1 的行情流未运行。</translation>
+    </message>
+    <message>
+        <source>NO RESPONSE · %1 · %2</source>
+        <translation>无响应 · %1 · %2</translation>
+    </message>
+    <message>
+        <source>%1 has not answered the price-history request for %2 yet. The chart fills in if an answer still arrives; otherwise check the account in ACCOUNTS or try another timeframe.</source>
+        <translation>%1 尚未响应 %2 的历史行情请求。收到响应后将显示图表，若仍无响应，请在“账户”中检查账户或尝试其他周期。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance (delayed public data)</source>
+        <translation>Yahoo Finance（延迟公开行情）</translation>
+    </message>
+    <message>
+        <source>The broker</source>
+        <translation>券商</translation>
+    </message>
+    <message>
+        <source>the paper account has no broker by design</source>
+        <translation>模拟账户不关联券商</translation>
+    </message>
+    <message>
+        <source>no broker account is connected</source>
+        <translation>尚未连接券商账户</translation>
+    </message>
+    <message>
+        <source>the stored credential of %1 could not be read (%2) — try again</source>
+        <translation>无法读取 %1 已保存的凭据（%2），请重试</translation>
+    </message>
+    <message>
+        <source>%1 has no saved broker credentials yet</source>
+        <translation>%1 尚未保存券商凭据</translation>
+    </message>
+    <message>
+        <source>the session token for %1 has expired</source>
+        <translation>%1 的会话令牌已过期</translation>
+    </message>
+    <message>
+        <source>%1 is not providing market data</source>
+        <translation>%1 未提供行情</translation>
+    </message>
+    <message>
+        <source>%1 is not providing market data (%2)</source>
+        <translation>%1 未提供行情（%2）</translation>
+    </message>
+    <message>
+        <source>%1 is disconnected</source>
+        <translation>%1 已断开连接</translation>
+    </message>
+    <message>
+        <source>the broker feed is not available</source>
+        <translation>券商行情不可用</translation>
+    </message>
+    <message>
+        <source>Pick the paper account in the account menu (no broker needed), or add a broker in ACCOUNTS.</source>
+        <translation>请在账户菜单选择模拟账户（无需券商），或在“账户”中添加券商。</translation>
+    </message>
+    <message>
+        <source>PAPER · DELAYED PRICES</source>
+        <translation>模拟盘 · 延迟行情</translation>
+    </message>
+    <message>
+        <source>No live broker feed: %1. Paper orders now fill on delayed public prices (Yahoo Finance, typically 15 min) — simulated, as always. Reconnect the broker in ACCOUNTS for live prices.</source>
+        <translation>无券商实时行情，%1。模拟委托将改用延迟公开行情（Yahoo Finance，通常延迟 15 分钟）模拟成交。请在“账户”中重新连接券商以获取实时行情。</translation>
+    </message>
+    <message>
+        <source>BROKER NOT CONNECTED</source>
+        <translation>未连接券商</translation>
+    </message>
+    <message>
+        <source>CREDENTIAL UNREADABLE</source>
+        <translation>凭据无法读取</translation>
+    </message>
+    <message>
+        <source>%1, so orders cannot be sent. Connect it in ACCOUNTS for live data, market depth and order placement.</source>
+        <translation>%1，无法发送委托。请在“账户”中连接券商以获取实时行情、盘口和下单功能。</translation>
+    </message>
+    <message>
+        <source>NO LIVE MARKET DATA</source>
+        <translation>无实时行情</translation>
+    </message>
+    <message>
+        <source>Prices here are delayed Yahoo Finance data: %1. Orders still go to the broker and may be rejected until it is reconnected in ACCOUNTS.</source>
+        <translation>此处显示 Yahoo Finance 延迟行情，%1。委托仍会发送给券商，在“账户”中重新连接之前可能被拒绝。</translation>
+    </message>
+    <message>
+        <source>Market depth needs a live broker connection.
+
+Prices on this screen are delayed public data from Yahoo Finance. Connect a broker in ACCOUNTS for live depth.</source>
+        <translation>查看盘口需要连接券商实时行情。
+
+本页价格为 Yahoo Finance 延迟公开行情。请在“账户”中连接券商以查看实时盘口。</translation>
+    </message>
+    <message>
+        <source>Nothing here yet. Place a paper order from the ticket — fills are simulated on delayed public prices.</source>
+        <translation>暂无记录。可在委托单中模拟下单，按延迟公开行情模拟成交。</translation>
+    </message>
+    <message>
+        <source>No account. Pick the paper account in the account menu, or add a broker in ACCOUNTS.</source>
+        <translation>没有账户。请在账户菜单选择模拟账户，或在“账户”中添加券商。</translation>
+    </message>
+    <message>
+        <source>Nothing to show: %1. Positions, holdings and orders load once the broker is reconnected in ACCOUNTS.</source>
+        <translation>暂无数据，%1。在“账户”中重新连接券商后将加载仓位、持股和委托。</translation>
+    </message>
+    <message>
+        <source>Time &amp; sales, auctions and the market calendar come from a live broker feed. Connect a broker in ACCOUNTS.</source>
+        <translation>成交记录、竞价和交易日历来自券商实时行情。请在“账户”中连接券商。</translation>
+    </message>
+    <message>
+        <source>Connect a broker for live prices, market depth and order placement (A)</source>
+        <translation>连接券商，获取实时行情、盘口和下单功能（A）</translation>
+    </message>
+    <message>
+        <source>%1 cannot trade %2</source>
+        <translation>%1 不支持交易 %2</translation>
+    </message>
+    <message>
+        <source>This broker</source>
+        <translation>该券商</translation>
+    </message>
+    <message>
+        <source>%1 has no public market data, so it cannot be watched here.</source>
+        <translation>%1 无公开行情，无法在此关注。</translation>
+    </message>
+    <message>
+        <source>%1 was not found in the broker's instrument list</source>
+        <translation>券商标的列表中未找到 %1</translation>
+    </message>
+    <message>
+        <source>RENAMED SYMBOLS</source>
+        <translation>已更名的代码</translation>
+    </message>
+    <message>
+        <source>%1. Nothing was changed: add the new symbol and remove the old row to switch.</source>
+        <translation>%1。未作更改，如需切换请添加新代码并移除旧行。</translation>
     </message>
 </context>
 <context>
@@ -33888,6 +35572,209 @@ the selected period. Use when comparing different currencies.</source>
     <message>
         <source>COST %1 %2</source>
         <translation>成本 %1 %2</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::PortfolioReplicationDialog</name>
+    <message>
+        <source>Qty</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>ORDERS SELECTED</source>
+        <translation>已选委托</translation>
+    </message>
+    <message>
+        <source>REQUIRED</source>
+        <translation>所需资金</translation>
+    </message>
+    <message>
+        <source>PAPER AVAILABLE</source>
+        <translation>模拟盘可用资金</translation>
+    </message>
+    <message>
+        <source>SHORTFALL</source>
+        <translation>资金缺口</translation>
+    </message>
+    <message>
+        <source>Replicate Portfolio → Paper</source>
+        <translation>复制投资组合到模拟盘</translation>
+    </message>
+    <message>
+        <source>Source account</source>
+        <translation>来源账户</translation>
+    </message>
+    <message>
+        <source>Target (paper)</source>
+        <translation>目标账户（模拟盘）</translation>
+    </message>
+    <message>
+        <source>Holdings</source>
+        <translation>持股</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>仓位</translation>
+    </message>
+    <message>
+        <source>Include:</source>
+        <translation>包含：</translation>
+    </message>
+    <message>
+        <source>Refresh plan</source>
+        <translation>刷新计划</translation>
+    </message>
+    <message>
+        <source>Read the source account again and rebuild the plan</source>
+        <translation>重新读取来源账户并生成计划</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>目标</translation>
+    </message>
+    <message>
+        <source>Est Price</source>
+        <translation>预估价格</translation>
+    </message>
+    <message>
+        <source>Est Value</source>
+        <translation>预估金额</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Top up paper balance</source>
+        <translation>补充模拟余额</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>REPLICATE</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>No paper accounts found. Create one via ACCOUNTS first.</source>
+        <translation>未找到模拟账户。请先在“账户”中创建。</translation>
+    </message>
+    <message>
+        <source>Loading source portfolio…</source>
+        <translation>正在加载来源投资组合…</translation>
+    </message>
+    <message>
+        <source>No credentials for source account</source>
+        <translation>来源账户缺少凭据</translation>
+    </message>
+    <message>
+        <source>The source account's holdings could not be read%1 — the plan below covers its positions only.</source>
+        <translation>无法读取来源账户的持股%1，下方计划仅包含仓位。</translation>
+    </message>
+    <message>
+        <source>The source account's positions could not be read%1 — the plan below covers its holdings only.</source>
+        <translation>无法读取来源账户的仓位%1，下方计划仅包含持股。</translation>
+    </message>
+    <message>
+        <source>Source account has no holdings or positions.</source>
+        <translation>来源账户没有持股或仓位。</translation>
+    </message>
+    <message>
+        <source>Holding</source>
+        <translation>持股</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>仓位</translation>
+    </message>
+    <message>
+        <source>%1 at %2</source>
+        <translation>%1，按 %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>partial: %n line(s) without an FX rate not counted</source>
+        <translation>
+            <numerusform>部分汇总，缺少汇率的 %n 行未计入</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>of %1 in the plan</source>
+        <translation>计划共 %1</translation>
+    </message>
+    <message>
+        <source>top up to place every selected order</source>
+        <translation>补足资金后可提交全部已选委托</translation>
+    </message>
+    <message>
+        <source>Not counted (no FX rate into %1 yet): %2</source>
+        <translation>暂缺兑 %1 的汇率，未计入 %2</translation>
+    </message>
+    <message>
+        <source>Top up paper balance to %1</source>
+        <translation>将模拟余额补至 %1</translation>
+    </message>
+    <message>
+        <source>Paper balance set to %1</source>
+        <translation>模拟余额已设为 %1</translation>
+    </message>
+    <message>
+        <source>Top up failed</source>
+        <translation>补充资金失败</translation>
+    </message>
+    <message>
+        <source>Confirm replication</source>
+        <translation>确认复制</translation>
+    </message>
+    <message>
+        <source>Place %1 paper order(s) into the target account?
+This is paper trading — no real money.</source>
+        <translation>向目标账户提交 %1 笔模拟委托？
+仅用于模拟交易，不涉及真实资金。</translation>
+    </message>
+    <message>
+        <source>PLACED</source>
+        <translation>已下单</translation>
+    </message>
+    <message>
+        <source>NOT PLACED</source>
+        <translation>未下单</translation>
+    </message>
+    <message>
+        <source>NOT PLACED · %1</source>
+        <translation>未下单 · %1</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>已跳过</translation>
+    </message>
+    <message>
+        <source>SKIPPED · %1</source>
+        <translation>已跳过 · %1</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>PAPER CASH NOW</source>
+        <translation>当前模拟现金</translation>
+    </message>
+    <message>
+        <source>Placed %1 · failed %2 · skipped %3 — each row's outcome is in the Status column. Use Refresh plan to replicate again.</source>
+        <translation>已下单 %1 笔 · 失败 %2 笔 · 跳过 %3 笔。每行结果见状态栏。如需再次复制，请刷新计划。</translation>
     </message>
 </context>
 <context>
@@ -53364,7 +55251,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>Connected as %1</source>
-        <translation>已以 %1 身份连接</translation>
+        <translation>当前连接身份为 %1</translation>
     </message>
     <message>
         <source> First-time setup (4 steps)</source>
@@ -53408,7 +55295,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>API SECRET</source>
-        <translation>API SECRET</translation>
+        <translation>API 私钥</translation>
     </message>
     <message>
         <source>Enter API Secret...</source>
@@ -53436,7 +55323,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>TOTP SECRET</source>
-        <translation>TOTP SECRET</translation>
+        <translation>TOTP 密钥</translation>
     </message>
     <message>
         <source>Base32 string</source>
@@ -53532,7 +55419,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>CLIENT ID</source>
-        <translation>CLIENT ID</translation>
+        <translation>客户端 ID</translation>
     </message>
     <message>
         <source>e.g. ABCXYZ-100</source>
@@ -53544,7 +55431,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>SECRET KEY</source>
-        <translation>SECRET KEY</translation>
+        <translation>私钥</translation>
     </message>
     <message>
         <source>Enter Secret Key...</source>
@@ -53696,30 +55583,369 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>Order Approval:</source>
-        <translation>订单审批:</translation>
+        <translation>委托审批：</translation>
     </message>
     <message>
         <source>Semi-Auto — require approval</source>
         <translation>半自动 — 需要审批</translation>
+    </message>
+    <message>
+        <source>Order approval mode</source>
+        <translation>委托审批模式</translation>
+    </message>
+    <message>
+        <source>One-click trading</source>
+        <translation>一键交易</translation>
+    </message>
+    <message>
+        <source>One-click trading for the selected account</source>
+        <translation>所选账户的一键交易</translation>
+    </message>
+    <message>
+        <source>RISK LIMITS…</source>
+        <translation>风险限额…</translation>
+    </message>
+    <message>
+        <source>Pre-trade limits applied to every order path (ticket, MCP, workflows, algos)</source>
+        <translation>所有下单渠道均执行交易前风控，包括委托单、MCP、工作流和算法。</translation>
+    </message>
+    <message>
+        <source>⚠  LIVE + One-click: BUY / SELL on the order ticket sends a real order immediately, with no confirmation dialog.</source>
+        <translation>⚠  实盘已开启一键交易。在委托单上点击买入或卖出会立即发送真实委托，不再弹窗确认。</translation>
+    </message>
+    <message>
+        <source>One-click trading for %1 — skip the confirmation dialog for LIVE orders from the order ticket</source>
+        <translation>为 %1 开启一键交易，跳过委托单的实盘下单确认窗口</translation>
+    </message>
+    <message>
+        <source>Enable One-click Trading</source>
+        <translation>开启一键交易</translation>
+    </message>
+    <message>
+        <source>Enable one-click trading for %1?
+
+LIVE orders placed from the order ticket on this account will be sent to the broker IMMEDIATELY when you press BUY / SELL — the order confirmation dialog (with the margin and fat-finger checks) will no longer be shown.
+
+Orders from AI agents, MCP tools, workflows and algos are not affected.</source>
+        <translation>为 %1 开启一键交易？
+
+开启后，在该账户的委托单上点击买入或卖出，实盘委托会立即发送给券商，不再显示包含保证金及误操作检查的确认窗口。
+
+AI 智能体、MCP 工具、工作流和算法发起的委托不受影响。</translation>
+    </message>
+    <message>
+        <source>Risk Limits</source>
+        <translation>风险限额</translation>
+    </message>
+    <message>
+        <source>The risk settings could not be read, so they cannot be edited safely right now.</source>
+        <translation>无法读取风控设置，暂时无法安全编辑。</translation>
+    </message>
+    <message>
+        <source>Pre-trade Risk Limits</source>
+        <translation>交易前风险限额</translation>
+    </message>
+    <message>
+        <source>Checked on every order path — order ticket, broadcasts, approvals, MCP tools, workflows, algos. 0 / empty = no limit. Orders that only reduce an open position are always allowed.</source>
+        <translation>所有下单渠道均会检查限额，包括委托单、多账户下单、审批、MCP 工具、工作流和算法。填 0 或留空表示不限制。仅减仓的委托始终允许。</translation>
+    </message>
+    <message>
+        <source>Each account's own currency</source>
+        <translation>各账户本币</translation>
+    </message>
+    <message>
+        <source>Limits currency</source>
+        <translation>限额币种</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>无限制</translation>
+    </message>
+    <message>
+        <source>Max order quantity</source>
+        <translation>单笔最大委托数量</translation>
+    </message>
+    <message>
+        <source>Once today's position P&amp;L on an account is at or below minus this amount, only position-reducing orders are accepted.</source>
+        <translation>当账户当日持仓亏损达到或超过该金额时，只接受减仓委托。</translation>
+    </message>
+    <message>
+        <source>account currency</source>
+        <translation>账户币种</translation>
+    </message>
+    <message>
+        <source>Max order value (%1)</source>
+        <translation>单笔最大委托金额（%1）</translation>
+    </message>
+    <message>
+        <source>Daily loss limit (%1)</source>
+        <translation>当日亏损限额（%1）</translation>
+    </message>
+    <message>
+        <source>e.g. YESBANK, NSE:IDEA</source>
+        <translation>如 YESBANK、NSE:IDEA</translation>
+    </message>
+    <message>
+        <source>Blocked symbols</source>
+        <translation>禁止交易的证券代码</translation>
+    </message>
+    <message>
+        <source>Reject absurd orders (quantity &gt; 10,000,000, or cash-segment value &gt; 10× available buying power)</source>
+        <translation>拒绝异常委托（数量超过 10,000,000，或现货委托金额超过可用购买力的 10 倍）</translation>
+    </message>
+    <message>
+        <source>Saving the risk limits failed — see the log.</source>
+        <translation>风险限额保存失败，请查看日志。</translation>
+    </message>
+    <message>
+        <source>Could not read the stored credential — try again</source>
+        <translation>无法读取已保存的凭据，请重试</translation>
+    </message>
+    <message>
+        <source>Nothing is saved for this account until the stored credential reads again, or every field is entered anew.</source>
+        <translation>在恢复读取已保存的凭据或重新填写所有字段前，不会保存该账户的任何变更。</translation>
+    </message>
+    <message>
+        <source>Stored credentials read again and filled in — check them, then connect</source>
+        <translation>已重新读取并填入凭据，请核对后连接</translation>
+    </message>
+    <message>
+        <source>Rename Account</source>
+        <translation>重命名账户</translation>
+    </message>
+    <message>
+        <source>Select an account first, then rename it.</source>
+        <translation>请先选择要重命名的账户。</translation>
+    </message>
+    <message>
+        <source>New account name:</source>
+        <translation>新账户名称：</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::equity::BasketOrdersDialog</name>
+    <message>
+        <source>Order Baskets</source>
+        <translation>篮子委托</translation>
+    </message>
+    <message>
+        <source>BASKETS</source>
+        <translation>委托篮子</translation>
+    </message>
+    <message>
+        <source>+ NEW</source>
+        <translation>+ 新建</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>e.g. Nifty Core 5</source>
+        <translation>如 Nifty 核心 5 股</translation>
+    </message>
+    <message>
+        <source>SAVE BASKET</source>
+        <translation>保存篮子</translation>
+    </message>
+    <message>
+        <source>Exch</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>Qty</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>LIMIT</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>DELIVERY</source>
+        <translation>交割</translation>
+    </message>
+    <message>
+        <source>INTRADAY</source>
+        <translation>日内</translation>
+    </message>
+    <message>
+        <source>MARGIN</source>
+        <translation>保证金</translation>
+    </message>
+    <message>
+        <source>+ ADD</source>
+        <translation>+ 添加</translation>
+    </message>
+    <message>
+        <source>EXECUTE ON</source>
+        <translation>执行账户</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实盘</translation>
+    </message>
+    <message>
+        <source>PAPER</source>
+        <translation>模拟盘</translation>
+    </message>
+    <message>
+        <source>EXECUTE BASKET</source>
+        <translation>执行篮子委托</translation>
+    </message>
+    <message>
+        <source>New Basket</source>
+        <translation>新建篮子</translation>
+    </message>
+    <message>
+        <source>Delete Basket</source>
+        <translation>删除篮子</translation>
+    </message>
+    <message>
+        <source>Delete basket '%1'?</source>
+        <translation>删除篮子“%1”？</translation>
+    </message>
+    <message>
+        <source>Unnamed</source>
+        <translation>未命名</translation>
+    </message>
+    <message>
+        <source>Basket saved</source>
+        <translation>篮子已保存</translation>
+    </message>
+    <message>
+        <source>LMT</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>MKT</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>CNC</source>
+        <translation>CNC</translation>
+    </message>
+    <message>
+        <source>NRML</source>
+        <translation>NRML</translation>
+    </message>
+    <message>
+        <source>MIS</source>
+        <translation>MIS</translation>
+    </message>
+    <message>
+        <source>Create or select a basket first</source>
+        <translation>请先创建或选择篮子</translation>
+    </message>
+    <message>
+        <source>Enter a limit price for %1</source>
+        <translation>请输入 %1 的限价</translation>
+    </message>
+    <message>
+        <source>Basket is empty — add legs first</source>
+        <translation>篮子为空，请先添加委托</translation>
+    </message>
+    <message>
+        <source>Select at least one account</source>
+        <translation>请至少选择一个账户</translation>
+    </message>
+    <message>
+        <source>Execute Basket</source>
+        <translation>执行篮子委托</translation>
+    </message>
+    <message>
+        <source>Execute '%1' (%2 leg(s)) on %3 account(s)?
+
+%4</source>
+        <translation>在 %3 个账户执行“%1”（共 %2 笔委托）？
+
+%4</translation>
+    </message>
+    <message>
+        <source>Could not queue the basket for approval — nothing was sent</source>
+        <translation>篮子无法提交审批，未发送任何委托</translation>
+    </message>
+    <message>
+        <source>%1 basket(s) queued for approval</source>
+        <translation>%1 个篮子已提交审批</translation>
+    </message>
+    <message>
+        <source>Executing on %1 account(s); %2 queued for approval…</source>
+        <translation>正在为 %1 个账户执行，另有 %2 个已提交审批…</translation>
+    </message>
+    <message>
+        <source>Executing on %1 account(s)…</source>
+        <translation>正在为 %1 个账户执行…</translation>
+    </message>
+    <message>
+        <source>✓ %1 leg(s) placed</source>
+        <translation>✓ 已提交 %1 笔委托</translation>
+    </message>
+    <message>
+        <source>, %1 basket(s) queued for approval</source>
+        <translation>，%1 个篮子已提交审批</translation>
+    </message>
+    <message>
+        <source> — ✗ %1 failed: %2</source>
+        <translation> — ✗ %1 笔失败，%2</translation>
     </message>
 </context>
 <context>
     <name>fincept::screens::equity::BroadcastOrderDialog</name>
     <message>
         <source>Broadcast Order</source>
-        <translation>广播订单</translation>
+        <translation>多账户下单</translation>
     </message>
     <message>
         <source>BROADCAST ORDER</source>
-        <translation>广播订单</translation>
+        <translation>多账户下单</translation>
     </message>
     <message>
         <source>BUY</source>
-        <translation>BUY</translation>
+        <translation>买入</translation>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>Select All</source>
@@ -53731,7 +55957,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>[PAPER]</source>
-        <translation>[模拟]</translation>
+        <translation>[模拟盘]</translation>
     </message>
     <message>
         <source>CANCEL</source>
@@ -53739,11 +55965,11 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>PLACE BUY</source>
-        <translation>下买单</translation>
+        <translation>提交买单</translation>
     </message>
     <message>
         <source>PLACE SELL</source>
-        <translation>下卖单</translation>
+        <translation>提交卖单</translation>
     </message>
     <message>
         <source>Select at least one account</source>
@@ -53777,20 +56003,44 @@ This action cannot be undone.</source>
         <source>Placing %1 order(s); %2 queued for approval...</source>
         <translation>正在下达 %1 笔订单；%2 笔已排队等待审批...</translation>
     </message>
+    <message>
+        <source>MKT</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>Could not queue the order for approval — nothing was sent</source>
+        <translation>委托无法提交审批，未发送任何委托</translation>
+    </message>
+    <message>
+        <source>%1 order(s) queued for approval; %2 could not be queued</source>
+        <translation>%1 笔委托已提交审批，%2 笔无法提交</translation>
+    </message>
+    <message>
+        <source> (%1 could not be queued)</source>
+        <translation>（%1 笔无法提交）</translation>
+    </message>
+    <message>
+        <source>  ·  %1 queued for approval</source>
+        <translation>  ·  %1 笔已提交审批</translation>
+    </message>
+    <message>
+        <source>Order #%1</source>
+        <translation>委托 #%1</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::equity::EquityBottomPanel</name>
     <message>
         <source>POSITIONS</source>
-        <translation>持仓</translation>
+        <translation>仓位</translation>
     </message>
     <message>
         <source>HOLDINGS</source>
-        <translation>持仓</translation>
+        <translation>持股</translation>
     </message>
     <message>
         <source>ORDERS</source>
-        <translation>订单</translation>
+        <translation>委托</translation>
     </message>
     <message>
         <source>FUNDS</source>
@@ -53802,7 +56052,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>TIME &amp; SALES</source>
-        <translation>成交明细</translation>
+        <translation>成交记录</translation>
     </message>
     <message>
         <source>AUCTIONS</source>
@@ -53834,15 +56084,15 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>LTP</source>
-        <translation>最新成交价</translation>
+        <translation>最新价</translation>
     </message>
     <message>
         <source>P&amp;L</source>
-        <translation>P&amp;L</translation>
+        <translation>盈亏</translation>
     </message>
     <message>
         <source>P&amp;L %</source>
-        <translation>P&amp;L %</translation>
+        <translation>盈亏率</translation>
     </message>
     <message>
         <source>Invested</source>
@@ -53854,7 +56104,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>Order ID</source>
-        <translation>订单 ID</translation>
+        <translation>委托编号</translation>
     </message>
     <message>
         <source>Type</source>
@@ -53894,7 +56144,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>Tape</source>
-        <translation>成交带</translation>
+        <translation>行情带</translation>
     </message>
     <message>
         <source>Open (ET)</source>
@@ -53918,7 +56168,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>CANCEL ALL ORDERS</source>
-        <translation>取消所有订单</translation>
+        <translation>全部撤单</translation>
     </message>
     <message>
         <source>IMPORT TO PORTFOLIO</source>
@@ -53990,7 +56240,7 @@ Are you sure?</source>
     </message>
     <message>
         <source>Cancel All Orders</source>
-        <translation>取消所有订单</translation>
+        <translation>全部撤单</translation>
     </message>
     <message>
         <source>This will cancel ALL pending orders.
@@ -54006,11 +56256,11 @@ Are you sure?</source>
     </message>
     <message>
         <source>EDIT</source>
-        <translation>编辑</translation>
+        <translation>改单</translation>
     </message>
     <message>
         <source>Modify Order</source>
-        <translation>修改订单</translation>
+        <translation>修改委托</translation>
     </message>
     <message>
         <source>QTY</source>
@@ -54022,7 +56272,7 @@ Are you sure?</source>
     </message>
     <message>
         <source>MODIFY</source>
-        <translation>修改</translation>
+        <translation>确认修改</translation>
     </message>
     <message>
         <source>CANCEL</source>
@@ -54030,11 +56280,11 @@ Are you sure?</source>
     </message>
     <message>
         <source>OPEN</source>
-        <translation>未结</translation>
+        <translation>开盘</translation>
     </message>
     <message>
         <source>CLOSE</source>
-        <translation>平仓</translation>
+        <translation>收盘</translation>
     </message>
     <message>
         <source>● MARKET --</source>
@@ -54056,6 +56306,348 @@ Are you sure?</source>
         <source>Opens %1</source>
         <translation>%1 开盘</translation>
     </message>
+    <message>
+        <source>account currency</source>
+        <translation>账户币种</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>MKT</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>Collapse panel</source>
+        <translation>收起面板</translation>
+    </message>
+    <message>
+        <source>Day P&amp;L</source>
+        <translation>当日盈亏</translation>
+    </message>
+    <message>
+        <source>Expand panel</source>
+        <translation>展开面板</translation>
+    </message>
+    <message>
+        <source>FILLS</source>
+        <translation>成交记录</translation>
+    </message>
+    <message>
+        <source>Fee</source>
+        <translation>手续费</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Realized P&amp;L</source>
+        <translation>已实现盈亏</translation>
+    </message>
+    <message>
+        <source>Avg Fill</source>
+        <translation>成交均价</translation>
+    </message>
+    <message>
+        <source>Filled</source>
+        <translation>已成交量</translation>
+    </message>
+    <message>
+        <source>Trigger</source>
+        <translation>触发价</translation>
+    </message>
+    <message>
+        <source>TODAY'S P&amp;L</source>
+        <translation>当日盈亏</translation>
+    </message>
+    <message>
+        <source>AVAILABLE BALANCE</source>
+        <translation>可用余额</translation>
+    </message>
+    <message>
+        <source>TOTAL EQUITY</source>
+        <translation>总权益</translation>
+    </message>
+    <message>
+        <source>USED MARGIN</source>
+        <translation>已用保证金</translation>
+    </message>
+    <message>
+        <source>HOLDINGS VALUE</source>
+        <translation>持股市值</translation>
+    </message>
+    <message>
+        <source>REALIZED P&amp;L</source>
+        <translation>已实现盈亏</translation>
+    </message>
+    <message>
+        <source>UNREALIZED P&amp;L</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>COLLATERAL</source>
+        <translation>抵押品</translation>
+    </message>
+    <message>
+        <source>MARGIN USED %</source>
+        <translation>保证金占用率</translation>
+    </message>
+    <message>
+        <source>OPENING BALANCE</source>
+        <translation>期初余额</translation>
+    </message>
+    <message>
+        <source>NET P&amp;L</source>
+        <translation>净盈亏</translation>
+    </message>
+    <message>
+        <source>PROFIT FACTOR</source>
+        <translation>盈利因子</translation>
+    </message>
+    <message>
+        <source>TOTAL TRADES</source>
+        <translation>总交易笔数</translation>
+    </message>
+    <message>
+        <source>WIN RATE</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>AVG LOSS</source>
+        <translation>平均亏损</translation>
+    </message>
+    <message>
+        <source>AVG WIN</source>
+        <translation>平均盈利</translation>
+    </message>
+    <message>
+        <source>LARGEST LOSS</source>
+        <translation>最大单笔亏损</translation>
+    </message>
+    <message>
+        <source>LARGEST WIN</source>
+        <translation>最大单笔盈利</translation>
+    </message>
+    <message>
+        <source>TOTAL CHARGES</source>
+        <translation>费用合计</translation>
+    </message>
+    <message>
+        <source>TURNOVER</source>
+        <translation>成交额</translation>
+    </message>
+    <message>
+        <source>Total P&amp;L  --</source>
+        <translation>总盈亏  --</translation>
+    </message>
+    <message>
+        <source>Square off all winning positions</source>
+        <translation>平掉所有盈利仓位</translation>
+    </message>
+    <message>
+        <source>Square off all losing positions</source>
+        <translation>平掉所有亏损仓位</translation>
+    </message>
+    <message>
+        <source>Buy / Add  %1</source>
+        <translation>买入 / 加仓  %1</translation>
+    </message>
+    <message>
+        <source>Buy / Cover  %1</source>
+        <translation>买入 / 平空  %1</translation>
+    </message>
+    <message>
+        <source>Sell / Reduce  %1</source>
+        <translation>卖出 / 减仓  %1</translation>
+    </message>
+    <message>
+        <source>Open %1 in Equity Research</source>
+        <translation>在个股研究中打开 %1</translation>
+    </message>
+    <message>
+        <source>News for %1</source>
+        <translation>%1 相关新闻</translation>
+    </message>
+    <message>
+        <source>REPLICATE → PAPER</source>
+        <translation>复制到模拟盘 →</translation>
+    </message>
+    <message>
+        <source>broker default exchange</source>
+        <translation>券商默认交易所</translation>
+    </message>
+    <message>
+        <source>
+… and %1 more</source>
+        <translation>
+…另有 %1 项</translation>
+    </message>
+    <message>
+        <source>Square Off All Holdings</source>
+        <translation>卖出全部持股</translation>
+    </message>
+    <message>
+        <source>This will place delivery (CNC) MARKET SELL orders to exit ALL %1 holding(s):
+
+%2%3
+
+Positions are NOT affected. Are you sure?</source>
+        <translation>将对以下全部 %1 项持股提交交割（CNC）市价卖出委托：
+
+%2%3
+
+其他仓位不受影响。确认执行？</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>No %1 to %2 exchange rate yet (it is being fetched): this row's money is not shown and is left out of the totals.</source>
+        <translation>正在获取 %1 兑 %2 汇率，此行金额暂不显示，也不计入汇总。</translation>
+    </message>
+    <message>
+        <source>price currency</source>
+        <translation>计价币种</translation>
+    </message>
+    <message>
+        <source>Simulated fills of the paper account</source>
+        <translation>模拟账户成交记录</translation>
+    </message>
+    <message>
+        <source>Total P&amp;L  %1</source>
+        <translation>总盈亏  %1</translation>
+    </message>
+    <message>
+        <source>Rows whose price currency has no exchange rate to %1 yet are not added in (never counted at 1:1).</source>
+        <translation>缺少计价币种兑 %1 汇率的行不计入汇总，不会按 1:1 折算。</translation>
+    </message>
+    <message>
+        <source>Square Off Losing Positions</source>
+        <translation>平掉亏损仓位</translation>
+    </message>
+    <message>
+        <source>Square Off Winning Positions</source>
+        <translation>平掉盈利仓位</translation>
+    </message>
+    <message>
+        <source>No open position is in profit right now — nothing to square off.</source>
+        <translation>当前没有盈利仓位，无需平仓。</translation>
+    </message>
+    <message>
+        <source>No open position is in loss right now — nothing to square off.</source>
+        <translation>当前没有亏损仓位，无需平仓。</translation>
+    </message>
+    <message>
+        <source>This will place MARKET orders to close these %1 position(s) currently in %2:
+
+%3%4
+
+Are you sure?</source>
+        <translation>将提交市价委托，平掉以下 %1 个当前%2的仓位：
+
+%3%4
+
+确认执行？</translation>
+    </message>
+    <message>
+        <source>loss</source>
+        <translation>亏损</translation>
+    </message>
+    <message>
+        <source>profit</source>
+        <translation>盈利</translation>
+    </message>
+    <message>
+        <source>Cancel paper order %1</source>
+        <translation>撤销模拟委托 %1</translation>
+    </message>
+    <message>
+        <source>Cancel Order</source>
+        <translation>撤单</translation>
+    </message>
+    <message>
+        <source>Cancel paper order %1?</source>
+        <translation>撤销模拟委托 %1？</translation>
+    </message>
+    <message>
+        <source>Modify paper order %1</source>
+        <translation>修改模拟委托 %1</translation>
+    </message>
+    <message>
+        <source>TRIGGER PRICE</source>
+        <translation>触发价</translation>
+    </message>
+    <message>
+        <source>Enter a valid quantity.</source>
+        <translation>请输入有效数量。</translation>
+    </message>
+    <message>
+        <source>Enter a valid price.</source>
+        <translation>请输入有效价格。</translation>
+    </message>
+    <message>
+        <source>Buy to cover %1</source>
+        <translation>买入平空 %1</translation>
+    </message>
+    <message>
+        <source>Sell to exit %1</source>
+        <translation>卖出平仓 %1</translation>
+    </message>
+    <message>
+        <source>Buy / cover %1 — opens an order ticket pre-filled with the held quantity</source>
+        <translation>买入平空 %1，打开已填入持仓数量的委托单</translation>
+    </message>
+    <message>
+        <source>Sell / exit %1 — opens an order ticket pre-filled with the held quantity</source>
+        <translation>卖出平仓 %1，打开已填入持仓数量的委托单</translation>
+    </message>
+    <message>
+        <source>→ CNC</source>
+        <translation>转 CNC</translation>
+    </message>
+    <message>
+        <source>Convert %1 to delivery</source>
+        <translation>将 %1 转为交割持仓</translation>
+    </message>
+    <message>
+        <source>Convert to CNC delivery (carry overnight, locks full cash)</source>
+        <translation>转为 CNC 交割持仓（隔夜持有，冻结全额资金）</translation>
+    </message>
+    <message>
+        <source>Square off holding %1</source>
+        <translation>卖出持股 %1</translation>
+    </message>
+    <message>
+        <source>Square off %1 — sells the full holding at market</source>
+        <translation>以市价卖出全部 %1 持股</translation>
+    </message>
+    <message>
+        <source>Modify order %1</source>
+        <translation>修改委托 %1</translation>
+    </message>
+    <message>
+        <source>Cancel order %1</source>
+        <translation>撤销委托 %1</translation>
+    </message>
+    <message>
+        <source>Cancel order %1?</source>
+        <translation>撤销委托 %1？</translation>
+    </message>
+    <message>
+        <source>CANCEL ORDER</source>
+        <translation>撤单</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::equity::EquityChart</name>
@@ -54063,12 +56655,74 @@ Are you sure?</source>
         <source>CHART</source>
         <translation>图表</translation>
     </message>
+    <message>
+        <source>Buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Buy @ %1</source>
+        <translation>以 %1 买入</translation>
+    </message>
+    <message>
+        <source>Sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>Sell @ %1</source>
+        <translation>以 %1 卖出</translation>
+    </message>
+    <message>
+        <source>Add to watchlist</source>
+        <translation>加入自选股</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::equity::EquityChartPanel</name>
+    <message>
+        <source>LONG</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>SHORT</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>Chart</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>LOADING CHART</source>
+        <translation>正在加载图表</translation>
+    </message>
+    <message>
+        <source>Chart · %1</source>
+        <translation>图表 · %1</translation>
+    </message>
+    <message>
+        <source>NO CHART DATA</source>
+        <translation>暂无图表数据</translation>
+    </message>
+    <message>
+        <source>EXIT</source>
+        <translation>平仓</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::equity::EquityCommandBar</name>
+    <message>
+        <source>Instrument</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>Market session</source>
+        <translation>交易时段</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::equity::EquityOrderBook</name>
     <message>
         <source>MARKET DEPTH</source>
-        <translation>市场深度</translation>
+        <translation>盘口</translation>
     </message>
     <message>
         <source>Spread: --</source>
@@ -54080,7 +56734,7 @@ Are you sure?</source>
     </message>
     <message>
         <source>No depth data</source>
-        <translation>无深度数据</translation>
+        <translation>暂无盘口数据</translation>
     </message>
     <message>
         <source>PRICE</source>
@@ -54094,6 +56748,52 @@ Are you sure?</source>
         <source>ORDERS</source>
         <translation>订单</translation>
     </message>
+    <message>
+        <source>Market depth</source>
+        <translation>盘口</translation>
+    </message>
+    <message>
+        <source>L1 · synthetic</source>
+        <translation>模拟一档盘口</translation>
+    </message>
+    <message>
+        <source>L2 · %1×%2</source>
+        <translation>买 %1 档 · 卖 %2 档</translation>
+    </message>
+    <message>
+        <source>%1  %2
+Size  %3
+Cumulative  %4</source>
+        <translation>%1  %2
+数量  %3
+累计  %4</translation>
+    </message>
+    <message>
+        <source>ASK</source>
+        <translation>卖价</translation>
+    </message>
+    <message>
+        <source>BID</source>
+        <translation>买价</translation>
+    </message>
+    <message>
+        <source>
+Orders  %1</source>
+        <translation>
+委托笔数  %1</translation>
+    </message>
+    <message>
+        <source>SIZE</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>TOTAL</source>
+        <translation>累计</translation>
+    </message>
+    <message>
+        <source>SPREAD</source>
+        <translation>价差</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::equity::EquityOrderEntry</name>
@@ -54103,15 +56803,15 @@ Are you sure?</source>
     </message>
     <message>
         <source>PAPER</source>
-        <translation>模拟</translation>
+        <translation>模拟盘</translation>
     </message>
     <message>
         <source>BUY</source>
-        <translation>BUY</translation>
+        <translation>买入</translation>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>MKT</source>
@@ -54123,11 +56823,11 @@ Are you sure?</source>
     </message>
     <message>
         <source>SL</source>
-        <translation>SL</translation>
+        <translation>止损</translation>
     </message>
     <message>
         <source>SL-L</source>
-        <translation>SL-L</translation>
+        <translation>止损限价</translation>
     </message>
     <message>
         <source>PRODUCT</source>
@@ -54183,7 +56883,7 @@ Are you sure?</source>
     </message>
     <message>
         <source>TP</source>
-        <translation>TP</translation>
+        <translation>止盈</translation>
     </message>
     <message>
         <source>Take Profit</source>
@@ -54255,7 +56955,7 @@ Are you sure?</source>
     </message>
     <message>
         <source>LEGS</source>
-        <translation>腿数</translation>
+        <translation>策略腿</translation>
     </message>
     <message>
         <source>Select a strategy</source>
@@ -54263,7 +56963,7 @@ Are you sure?</source>
     </message>
     <message>
         <source>PLACE STRATEGY</source>
-        <translation>下达策略</translation>
+        <translation>提交策略委托</translation>
     </message>
     <message>
         <source>- OPTIONS STRATEGY</source>
@@ -54303,7 +57003,7 @@ Are you sure?</source>
     </message>
     <message>
         <source>LIVE</source>
-        <translation>实时</translation>
+        <translation>实盘</translation>
     </message>
     <message>
         <source>Est: %1%2</source>
@@ -54320,6 +57020,495 @@ Are you sure?</source>
     <message>
         <source>Select a strategy and enter valid expiry / strike / width</source>
         <translation>选择策略并输入有效的到期日 / 行权价 / 价差宽度</translation>
+    </message>
+    <message>
+        <source>BASKETS</source>
+        <translation>委托篮子</translation>
+    </message>
+    <message>
+        <source>Order ticket</source>
+        <translation>委托单</translation>
+    </message>
+    <message>
+        <source>OPEN ACCOUNTS</source>
+        <translation>打开账户</translation>
+    </message>
+    <message>
+        <source>Open broker accounts</source>
+        <translation>打开券商账户</translation>
+    </message>
+    <message>
+        <source>LTP --</source>
+        <translation>最新价 --</translation>
+    </message>
+    <message>
+        <source>Bal --</source>
+        <translation>余额 --</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>LOTS</source>
+        <translation>手数</translation>
+    </message>
+    <message>
+        <source>Whole number of lots per leg — the quantity sent is lots × the contract lot size</source>
+        <translation>每条腿的手数须为整数，委托数量为手数乘以每手合约数量</translation>
+    </message>
+    <message>
+        <source>No confirmation from the broker — check the order book before retrying</source>
+        <translation>未收到券商确认，重试前请先检查委托记录</translation>
+    </message>
+    <message>
+        <source>Order entry ticket</source>
+        <translation>委托单</translation>
+    </message>
+    <message>
+        <source>Buy side</source>
+        <translation>买入方向</translation>
+    </message>
+    <message>
+        <source>Sell side</source>
+        <translation>卖出方向</translation>
+    </message>
+    <message>
+        <source>Limit order</source>
+        <translation>限价委托</translation>
+    </message>
+    <message>
+        <source>Market order</source>
+        <translation>市价委托</translation>
+    </message>
+    <message>
+        <source>Stop-loss market order</source>
+        <translation>止损市价委托</translation>
+    </message>
+    <message>
+        <source>Stop-loss limit order</source>
+        <translation>止损限价委托</translation>
+    </message>
+    <message>
+        <source>Product type</source>
+        <translation>产品类型</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Stop loss price</source>
+        <translation>止损价</translation>
+    </message>
+    <message>
+        <source>Take profit price</source>
+        <translation>止盈价</translation>
+    </message>
+    <message>
+        <source>Submit order</source>
+        <translation>提交委托</translation>
+    </message>
+    <message>
+        <source>Broadcast order to multiple accounts</source>
+        <translation>向多个账户下单</translation>
+    </message>
+    <message>
+        <source>Target broker accounts</source>
+        <translation>目标券商账户</translation>
+    </message>
+    <message>
+        <source>Saved order baskets</source>
+        <translation>已保存的委托篮子</translation>
+    </message>
+    <message>
+        <source>Last traded price</source>
+        <translation>最新成交价</translation>
+    </message>
+    <message>
+        <source>Available balance</source>
+        <translation>可用余额</translation>
+    </message>
+    <message>
+        <source>Estimated order value</source>
+        <translation>预估委托金额</translation>
+    </message>
+    <message>
+        <source>Order status</source>
+        <translation>委托状态</translation>
+    </message>
+    <message>
+        <source>Place options strategy</source>
+        <translation>提交期权策略委托</translation>
+    </message>
+    <message>
+        <source>Buy side (Ctrl+Shift+B)</source>
+        <translation>买入（Ctrl+Shift+B）</translation>
+    </message>
+    <message>
+        <source>Sell side (Ctrl+Shift+S)</source>
+        <translation>卖出（Ctrl+Shift+S）</translation>
+    </message>
+    <message>
+        <source>Quantity (Ctrl+Shift+Q to focus, Esc to clear the ticket)</source>
+        <translation>数量（Ctrl+Shift+Q 定位，Esc 清空委托单）</translation>
+    </message>
+    <message>
+        <source>Ticket cleared</source>
+        <translation>委托单已清空</translation>
+    </message>
+    <message>
+        <source>This broker does not accept SL/TP on the entry order for this product — place a separate SL order</source>
+        <translation>该券商不允许此产品的开仓委托附带止损或止盈，请另下止损单</translation>
+    </message>
+    <message>
+        <source>Buy %1</source>
+        <translation>买入 %1</translation>
+    </message>
+    <message>
+        <source>Sell %1</source>
+        <translation>卖出 %1</translation>
+    </message>
+    <message>
+        <source>Bal %1</source>
+        <translation>余额 %1</translation>
+    </message>
+    <message>
+        <source>Cash %1</source>
+        <translation>现金 %1</translation>
+    </message>
+    <message>
+        <source>Margin: %1</source>
+        <translation>保证金：%1</translation>
+    </message>
+    <message>
+        <source>Intraday — squared off at the close</source>
+        <translation>日内交易，收盘时平仓</translation>
+    </message>
+    <message>
+        <source>Delivery — carried overnight</source>
+        <translation>交割，隔夜持有</translation>
+    </message>
+    <message>
+        <source>Simulated: 0.05% fee per fill, no slippage model.</source>
+        <translation>模拟盘每笔成交收取 0.05% 手续费，未模拟滑点。</translation>
+    </message>
+    <message>
+        <source>Paper account — fills are SIMULATED at delayed public prices (typically 15 min). No order reaches a broker or an exchange.</source>
+        <translation>模拟账户按延迟公开行情（通常延迟 15 分钟）模拟成交。不会向券商或交易所发送委托。</translation>
+    </message>
+    <message>
+        <source>Lot of %1</source>
+        <translation>每手 %1</translation>
+    </message>
+    <message>
+        <source>○ PAPER · SIMULATED</source>
+        <translation>○ 模拟盘 · 模拟成交</translation>
+    </message>
+    <message>
+        <source>● LIVE · REAL ORDERS</source>
+        <translation>● 实盘 · 真实委托</translation>
+    </message>
+    <message>
+        <source>Paper: every fill is simulated, nothing reaches a broker</source>
+        <translation>模拟盘的成交均为模拟，不会发送给券商</translation>
+    </message>
+    <message>
+        <source>LIVE: orders from this ticket reach the broker</source>
+        <translation>实盘委托将发送给券商</translation>
+    </message>
+    <message>
+        <source>Quantity is not a number (use plain digits, no separators)</source>
+        <translation>数量必须为数字，请勿使用分隔符</translation>
+    </message>
+    <message>
+        <source>This market trades in lots of %1 — enter a multiple of %1</source>
+        <translation>该市场每手 %1，请输入 %1 的整数倍</translation>
+    </message>
+    <message>
+        <source>Enter a valid limit price</source>
+        <translation>请输入有效限价</translation>
+    </message>
+    <message>
+        <source>Enter a valid trigger price</source>
+        <translation>请输入有效触发价</translation>
+    </message>
+    <message>
+        <source>Stop loss is not a valid price</source>
+        <translation>止损价无效</translation>
+    </message>
+    <message>
+        <source>Take profit is not a valid price</source>
+        <translation>止盈价无效</translation>
+    </message>
+    <message>
+        <source>Orders need a broker account</source>
+        <translation>下单需要券商账户</translation>
+    </message>
+    <message>
+        <source>Selected broker accounts no longer exist — pick targets again</source>
+        <translation>所选券商账户已不存在，请重新选择</translation>
+    </message>
+    <message>
+        <source>[LIVE]</source>
+        <translation>[实盘]</translation>
+    </message>
+    <message>
+        <source>[PAPER]</source>
+        <translation>[模拟盘]</translation>
+    </message>
+    <message>
+        <source>No active accounts</source>
+        <translation>无可用账户</translation>
+    </message>
+    <message>
+        <source>BROKERS: %1 SELECTED ▾</source>
+        <translation>券商：已选 %1 个 ▾</translation>
+    </message>
+    <message>
+        <source>BROKERS: FOCUSED ▾</source>
+        <translation>券商：当前账户 ▾</translation>
+    </message>
+    <message>
+        <source>Orders go to the focused account. Click to pick multiple brokers.</source>
+        <translation>委托将发送至当前账户。点击可选择多个券商。</translation>
+    </message>
+    <message>
+        <source>BUY/SELL will fire this order on %1 account(s)</source>
+        <translation>点击买入或卖出会向 %1 个账户发送该委托</translation>
+    </message>
+    <message>
+        <source>Limit price %1 taken from market depth</source>
+        <translation>已从盘口填入限价 %1</translation>
+    </message>
+    <message>
+        <source>LTP -- (waiting for a delayed quote)</source>
+        <translation>最新价 --（等待延迟报价）</translation>
+    </message>
+    <message>
+        <source>DELAYED</source>
+        <translation>延迟</translation>
+    </message>
+    <message>
+        <source>DELAYED %1m</source>
+        <translation>延迟 %1 分钟</translation>
+    </message>
+    <message>
+        <source>LTP %1 · %2</source>
+        <translation>最新价 %1 · %2</translation>
+    </message>
+    <message>
+        <source>  ⚠ NOT UPDATING</source>
+        <translation>  ⚠ 已停止更新</translation>
+    </message>
+    <message>
+        <source>LTP %1</source>
+        <translation>最新价 %1</translation>
+    </message>
+    <message>
+        <source>LTP %1  ⚠ STALE</source>
+        <translation>最新价 %1  ⚠ 已过期</translation>
+    </message>
+    <message>
+        <source>No delayed quote has arrived for over %1 min — the public price feed is not updating. MARKET orders are refused until it does.</source>
+        <translation>已超过 %1 分钟未收到延迟报价，公开行情停止更新。恢复前将拒绝市价委托。</translation>
+    </message>
+    <message>
+        <source>This price has not updated for over %1s — the feed may be down or the market closed. Do not treat it as the live price.</source>
+        <translation>报价已超过 %1 秒未更新，可能是行情中断或市场休市。请勿将其视为实时价格。</translation>
+    </message>
+    <message>
+        <source>Last traded price — delayed public data, not live</source>
+        <translation>最新成交价来自延迟公开行情，并非实时价格</translation>
+    </message>
+    <message>
+        <source>Est: %1</source>
+        <translation>预估：%1</translation>
+    </message>
+    <message>
+        <source>In %1: ≈ %2</source>
+        <translation>折合 %1 约 %2</translation>
+    </message>
+    <message>
+        <source>In %1: %2 (no %3→%1 rate yet)</source>
+        <translation>折合 %1：%2（暂缺 %3→%1 汇率）</translation>
+    </message>
+    <message>
+        <source>Cash is booked in %1 at the FX rate of the fill.</source>
+        <translation>现金按成交时汇率以 %1 记账。</translation>
+    </message>
+    <message>
+        <source>At the current FX rate; the broker converts at its own rate.</source>
+        <translation>按当前汇率估算，券商将按自己的汇率换算。</translation>
+    </message>
+    <message>
+        <source>Buying power after: %1</source>
+        <translation>剩余购买力：%1</translation>
+    </message>
+    <message>
+        <source>⚠ Exceeds buying power by %1</source>
+        <translation>⚠ 超出购买力 %1</translation>
+    </message>
+    <message>
+        <source>Enter expiry, ATM strike, a whole number of lots (and width where required).</source>
+        <translation>请输入到期日、平值行权价、整数手数，必要时填写价差宽度。</translation>
+    </message>
+    <message>
+        <source>%1 lot(s) × %2 per leg</source>
+        <translation>%1 手 × 每腿 %2</translation>
+    </message>
+    <message>
+        <source>%1 %2 lot(s) %3 @%4 %5</source>
+        <translation>%1 %2 手 %3 @%4 %5</translation>
+    </message>
+    <message>
+        <source>Quantity unknown — %1</source>
+        <translation>数量未知，%1</translation>
+    </message>
+    <message>
+        <source>Max P: %1</source>
+        <translation>最大盈利：%1</translation>
+    </message>
+    <message>
+        <source>Max L: %1</source>
+        <translation>最大亏损：%1</translation>
+    </message>
+    <message>
+        <source>BE-: %1</source>
+        <translation>下方盈亏平衡点：%1</translation>
+    </message>
+    <message>
+        <source>BE+: %1</source>
+        <translation>上方盈亏平衡点：%1</translation>
+    </message>
+    <message>
+        <source>Select a strategy and enter valid expiry / strike / lots / width</source>
+        <translation>请选择策略并填写有效的到期日、行权价、手数和价差宽度</translation>
+    </message>
+    <message>
+        <source>ORDER TICKET</source>
+        <translation>委托单</translation>
+    </message>
+    <message>
+        <source>SL-M</source>
+        <translation>止损市价</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::equity::EquityQuoteSnapshot</name>
+    <message>
+        <source>DELAYED</source>
+        <translation>延迟</translation>
+    </message>
+    <message>
+        <source>Quote</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>Market snapshot</source>
+        <translation>行情快照</translation>
+    </message>
+    <message>
+        <source>PREV CLOSE</source>
+        <translation>昨收</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>DAY RANGE</source>
+        <translation>日内区间</translation>
+    </message>
+    <message>
+        <source>52W RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>  (%1× 3-month avg)</source>
+        <translation>  （近 3 个月均量的 %1 倍）</translation>
+    </message>
+    <message>
+        <source>Last trade %1 %2</source>
+        <translation>最近成交 %1 %2</translation>
+    </message>
+    <message>
+        <source>delayed %1 min</source>
+        <translation>延迟 %1 分钟</translation>
+    </message>
+    <message>
+        <source>real-time feed</source>
+        <translation>实时行情</translation>
+    </message>
+    <message>
+        <source>updated %1</source>
+        <translation>更新于 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::equity::EquitySymbolBox</name>
+    <message>
+        <source>No instrument matches “%1”. Try a ticker (AAPL, VOD.L, RELIANCE.NS), a name, an index (NIFTY 50) or a pair (EUR/USD, BTC-USD).</source>
+        <translation>找不到与“%1”匹配的标的。请尝试代码（AAPL、VOD.L、RELIANCE.NS）、名称、指数（NIFTY 50）或交易对（EUR/USD、BTC-USD）。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::equity::EquityTickerBar</name>
+    <message>
+        <source>B:--</source>
+        <translation>买:--</translation>
+    </message>
+    <message>
+        <source>A:--</source>
+        <translation>卖:--</translation>
+    </message>
+    <message>
+        <source>S:--</source>
+        <translation>价差:--</translation>
+    </message>
+    <message>
+        <source>H:--</source>
+        <translation>高:--</translation>
+    </message>
+    <message>
+        <source>L:--</source>
+        <translation>低:--</translation>
+    </message>
+    <message>
+        <source>Vol:--</source>
+        <translation>量:--</translation>
+    </message>
+    <message>
+        <source>B:%1</source>
+        <translation>买:%1</translation>
+    </message>
+    <message>
+        <source>A:%1</source>
+        <translation>卖:%1</translation>
+    </message>
+    <message>
+        <source>S:%1</source>
+        <translation>价差:%1</translation>
+    </message>
+    <message>
+        <source>H:%1</source>
+        <translation>高:%1</translation>
+    </message>
+    <message>
+        <source>L:%1</source>
+        <translation>低:%1</translation>
+    </message>
+    <message>
+        <source>Vol:%1</source>
+        <translation>量:%1</translation>
     </message>
 </context>
 <context>
@@ -54342,11 +57531,192 @@ Are you sure?</source>
     </message>
     <message>
         <source>LTP</source>
-        <translation>LTP</translation>
+        <translation>最新价</translation>
     </message>
     <message>
         <source>CHG%</source>
-        <translation>CHG%</translation>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>News for %1</source>
+        <translation>%1 相关新闻</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Active watchlist</source>
+        <translation>当前自选股列表</translation>
+    </message>
+    <message>
+        <source>New / Rename / Delete watchlist</source>
+        <translation>新建 / 重命名 / 删除自选股列表</translation>
+    </message>
+    <message>
+        <source>Filter rows...</source>
+        <translation>筛选行…</translation>
+    </message>
+    <message>
+        <source>TREND</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <source>Watchlist actions</source>
+        <translation>自选股操作</translation>
+    </message>
+    <message>
+        <source>Filter watchlist</source>
+        <translation>筛选自选股</translation>
+    </message>
+    <message>
+        <source>Add symbol to watchlist</source>
+        <translation>添加代码到自选股</translation>
+    </message>
+    <message>
+        <source>Symbol count</source>
+        <translation>代码数</translation>
+    </message>
+    <message>
+        <source>Watchlist symbols</source>
+        <translation>自选股代码</translation>
+    </message>
+    <message>
+        <source>New watchlist…</source>
+        <translation>新建自选股列表…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>重命名…</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>New Watchlist</source>
+        <translation>新建自选股列表</translation>
+    </message>
+    <message>
+        <source>Rename Watchlist</source>
+        <translation>重命名自选股列表</translation>
+    </message>
+    <message>
+        <source>Delete "%1"?</source>
+        <translation>删除“%1”？</translation>
+    </message>
+    <message>
+        <source>Delete Watchlist</source>
+        <translation>删除自选股列表</translation>
+    </message>
+    <message>
+        <source>Buy %1…</source>
+        <translation>买入 %1…</translation>
+    </message>
+    <message>
+        <source>Sell %1…</source>
+        <translation>卖出 %1…</translation>
+    </message>
+    <message>
+        <source>Show chart</source>
+        <translation>显示图表</translation>
+    </message>
+    <message>
+        <source>Open in Equity Research</source>
+        <translation>在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>Add price alert…</source>
+        <translation>添加价格提醒…</translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation>移除 %1</translation>
+    </message>
+    <message>
+        <source>not on broker</source>
+        <translation>券商不支持</translation>
+    </message>
+    <message>
+        <source>not found</source>
+        <translation>未找到</translation>
+    </message>
+    <message>
+        <source>rate-limited</source>
+        <translation>请求受限</translation>
+    </message>
+    <message>
+        <source>retrying</source>
+        <translation>正在重试</translation>
+    </message>
+    <message>
+        <source>no public data</source>
+        <translation>无公开数据</translation>
+    </message>
+    <message>
+        <source>offline</source>
+        <translation>离线</translation>
+    </message>
+    <message>
+        <source>no quote</source>
+        <translation>暂无报价</translation>
+    </message>
+    <message>
+        <source>%1 is not updating: %2
+Showing the last price received.</source>
+        <translation>%1 未更新，%2
+显示最近收到的报价。</translation>
+    </message>
+    <message>
+        <source>%1: no update for over %2 minutes — showing the last price received.</source>
+        <translation>%1 已超过 %2 分钟未更新，显示最近收到的报价。</translation>
+    </message>
+    <message>
+        <source>%1: no quote. %2</source>
+        <translation>%1 暂无报价。%2</translation>
+    </message>
+    <message>
+        <source>%1: waiting for the first quote</source>
+        <translation>%1 正在等待首个报价</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::equity::EquityWorkspace</name>
+    <message>
+        <source>TICKET</source>
+        <translation>委托单</translation>
+    </message>
+    <message>
+        <source>WATCHLIST</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>CHART · BLOTTER</source>
+        <translation>图表 · 委托记录</translation>
+    </message>
+    <message>
+        <source>Screen zones</source>
+        <translation>页面分区</translation>
+    </message>
+    <message>
+        <source>Show the watchlist (W)</source>
+        <translation>显示自选股（W）</translation>
+    </message>
+    <message>
+        <source>TRADE · Esc closes</source>
+        <translation>交易 · Esc 关闭</translation>
+    </message>
+    <message>
+        <source>Close the order ticket (Esc)</source>
+        <translation>关闭委托单（Esc）</translation>
+    </message>
+    <message>
+        <source>Close the order ticket</source>
+        <translation>关闭委托单</translation>
     </message>
 </context>
 <context>
@@ -59614,6 +62984,21 @@ X-API-Key: xyz</translation>
     <message>
         <source>No data</source>
         <translation>无数据</translation>
+    </message>
+</context>
+<context>
+    <name>ChinaEquityService</name>
+    <message>
+        <source>Unable to read the selected A-share data source.</source>
+        <translation>无法读取所选 A 股数据源。</translation>
+    </message>
+    <message>
+        <source>Unavailable: %1</source>
+        <translation>不可用，%1</translation>
+    </message>
+    <message>
+        <source>Unavailable: the selected source has no live A-share adapter.</source>
+        <translation>不可用，所选数据源尚未接入 A 股实时行情。</translation>
     </message>
 </context>
 <context>
@@ -66995,7 +70380,7 @@ to edit properties</source>
     <name>fincept::screens::OrderConfirmDialog</name>
     <message>
         <source>Confirm Order</source>
-        <translation>确认订单</translation>
+        <translation>确认委托</translation>
     </message>
     <message>
         <source>Est. value</source>
@@ -67003,11 +70388,183 @@ to edit properties</source>
     </message>
     <message>
         <source>Send Order</source>
-        <translation>发送订单</translation>
+        <translation>发送委托</translation>
     </message>
     <message>
         <source>⚠  SEMI-AUTO — review before sending</source>
         <translation>⚠  半自动 — 发送前请审核</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实盘</translation>
+    </message>
+    <message>
+        <source>PAPER</source>
+        <translation>模拟盘</translation>
+    </message>
+    <message>
+        <source>Trigger</source>
+        <translation>触发价</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>(broker default)</source>
+        <translation>（券商默认）</translation>
+    </message>
+    <message>
+        <source>Limit price</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>⚠  LIVE ORDER — real money. Review before sending.</source>
+        <translation>⚠  实盘委托，使用真实资金。发送前请仔细核对。</translation>
+    </message>
+    <message>
+        <source>PAPER ORDER — a SIMULATED fill on DELAYED public prices. Nothing is sent to a broker or an exchange.</source>
+        <translation>模拟委托，按延迟公开行情模拟成交。不会发送给券商或交易所。</translation>
+    </message>
+    <message>
+        <source>PAPER ORDER — simulated. Review before sending.</source>
+        <translation>模拟委托，发送前请核对。</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Stop loss</source>
+        <translation>止损</translation>
+    </message>
+    <message>
+        <source>Take profit</source>
+        <translation>止盈</translation>
+    </message>
+    <message>
+        <source>Validity</source>
+        <translation>有效期</translation>
+    </message>
+    <message>
+        <source>Reference LTP</source>
+        <translation>参考最新成交价</translation>
+    </message>
+    <message>
+        <source>Price currency</source>
+        <translation>计价币种</translation>
+    </message>
+    <message>
+        <source>Est. value in %1</source>
+        <translation>预估金额（%1）</translation>
+    </message>
+    <message>
+        <source>At the current rate; the broker converts at its own rate.</source>
+        <translation>按当前汇率估算，券商将按自己的汇率换算。</translation>
+    </message>
+    <message>
+        <source>FX rate</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>%1 (no %2→%3 rate yet)</source>
+        <translation>%1（暂缺 %2→%3 汇率）</translation>
+    </message>
+    <message>
+        <source>Est. margin</source>
+        <translation>预估保证金</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>limit price</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>trigger price</source>
+        <translation>触发价</translation>
+    </message>
+    <message>
+        <source>⚠  The %1 (%2) is %3 away from the last traded price (%4). Check for a typo before sending.</source>
+        <translation>⚠  %1（%2）与最新成交价（%4）相差 %3。请检查是否输入有误。</translation>
+    </message>
+    <message>
+        <source>Don't ask again for paper orders</source>
+        <translation>模拟委托不再询问</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Cancel order</source>
+        <translation>取消下单</translation>
+    </message>
+    <message>
+        <source>SIMULATE BUY</source>
+        <translation>模拟买入</translation>
+    </message>
+    <message>
+        <source>SIMULATE SELL</source>
+        <translation>模拟卖出</translation>
+    </message>
+    <message>
+        <source>SEND BUY ORDER</source>
+        <translation>发送买入委托</translation>
+    </message>
+    <message>
+        <source>SEND SELL ORDER</source>
+        <translation>发送卖出委托</translation>
+    </message>
+    <message>
+        <source>Send order to broker</source>
+        <translation>向券商发送委托</translation>
+    </message>
+    <message>
+        <source>Margin unavailable</source>
+        <translation>保证金不可用</translation>
+    </message>
+    <message>
+        <source>— (timeout)</source>
+        <translation>—（超时）</translation>
     </message>
 </context>
 <context>
@@ -67800,6 +71357,38 @@ Score = 50 + 25 × average z (0 = deep risk-off, 100 = strong risk-on), from dai
         <source>Alpaca broker market data is active with this key. Close the broker connection to resume IEX.</source>
         <translation>此 Key ID 正在用于 Alpaca 券商行情。关闭券商连接后，此处会恢复 IEX 实时行情。</translation>
     </message>
+    <message>
+        <source>IEX stream disconnected. Reconnecting…</source>
+        <translation>IEX 行情连接已断开，正在重新连接…</translation>
+    </message>
+    <message>
+        <source>IEX stream connection failed. Reconnecting…</source>
+        <translation>IEX 行情连接失败，正在重新连接…</translation>
+    </message>
+    <message>
+        <source>IEX stream authentication timed out. Reconnecting…</source>
+        <translation>IEX 行情认证超时，正在重新连接…</translation>
+    </message>
+    <message>
+        <source>IEX live data requires Qt WebSockets.</source>
+        <translation>IEX 实时行情需要 Qt WebSockets。</translation>
+    </message>
+    <message>
+        <source>Alpaca IEX rejected the stream (code %1). Check credentials and access, then retry.</source>
+        <translation>Alpaca IEX 拒绝了行情订阅（代码 %1）。请检查凭据和权限后重试。</translation>
+    </message>
+    <message>
+        <source>IEX history request failed (HTTP %1).</source>
+        <translation>IEX 历史行情请求失败（HTTP %1）。</translation>
+    </message>
+    <message>
+        <source>IEX history request failed. Check your connection and retry.</source>
+        <translation>IEX 历史行情请求失败。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>Invalid IEX history response.</source>
+        <translation>IEX 历史行情响应无效。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::services::equity::AlpacaIexService</name>
@@ -67814,6 +71403,26 @@ Score = 50 + 25 × average z (0 = deep risk-off, 100 = strong risk-on), from dai
     <message>
         <source>Missing Alpaca key. Add the ID and secret in Settings › Credentials.</source>
         <translation>缺 key。请在设置 › 凭证中添加 Alpaca 密钥 ID 和密钥。</translation>
+    </message>
+    <message>
+        <source>Could not read Alpaca market data credentials.</source>
+        <translation>无法读取 Alpaca 行情凭据。</translation>
+    </message>
+    <message>
+        <source>Could not read the selected market data source.</source>
+        <translation>无法读取所选行情源。</translation>
+    </message>
+    <message>
+        <source>Alpaca IEX is unavailable for the selected data source.</source>
+        <translation>所选数据源不支持 Alpaca IEX。</translation>
+    </message>
+    <message>
+        <source>Choose a U.S. stock symbol.</source>
+        <translation>请选择美股代码。</translation>
+    </message>
+    <message>
+        <source>Alpaca Basic allows 30 streaming symbols. Close another IEX tile to free a slot.</source>
+        <translation>Alpaca Basic 最多可同时订阅 30 个代码。请关闭另一个 IEX 面板以腾出名额。</translation>
     </message>
 </context>
 <context>
@@ -69614,6 +73223,58 @@ Score = 50 + 25 × average z (0 = deep risk-off, 100 = strong risk-on), from dai
         <source>Archive unavailable: Eastmoney does not identify the trading date of its split trades.</source>
         <translation>存档不可用，东方财富分笔成交未提供交易日期。</translation>
     </message>
+    <message>
+        <source>Eastmoney · Split trades · Polls every %1 s · Lots · Shanghai time · Trade date unavailable</source>
+        <translation>东方财富 · 分笔成交 · 每 %1 秒刷新 · 手 · 上海时间 · 未提供交易日期</translation>
+    </message>
+    <message>
+        <source>Tencent · Five-level snapshot · Polls every %1 s · Size in lots</source>
+        <translation>腾讯 · 五档盘口快照 · 每 %1 秒刷新 · 数量单位为手</translation>
+    </message>
+    <message>
+        <source>Choose a Shanghai or Shenzhen A-share symbol. Beijing is unavailable.</source>
+        <translation>请选择沪深 A 股代码。暂不支持北交所。</translation>
+    </message>
+    <message>
+        <source>Eastmoney split-trade snapshot has an invalid observation time.</source>
+        <translation>东方财富分笔成交快照的采集时间无效。</translation>
+    </message>
+    <message>
+        <source>Eastmoney split trades are ahead of the Shanghai clock.</source>
+        <translation>东方财富分笔成交时间晚于当前上海时间。</translation>
+    </message>
+    <message>
+        <source>Eastmoney did not return a valid split-trade snapshot for this symbol.</source>
+        <translation>东方财富未返回该代码的有效分笔成交快照。</translation>
+    </message>
+    <message>
+        <source>Eastmoney returned an invalid split-trade row.</source>
+        <translation>东方财富返回的分笔成交记录无效。</translation>
+    </message>
+    <message>
+        <source>Eastmoney returned invalid split-trade time, price, or size.</source>
+        <translation>东方财富分笔成交的时间、价格或数量无效。</translation>
+    </message>
+    <message>
+        <source>Tencent did not return a quote for this symbol.</source>
+        <translation>腾讯未返回该代码的报价。</translation>
+    </message>
+    <message>
+        <source>Tencent returned an invalid five-level snapshot.</source>
+        <translation>腾讯返回的五档盘口快照无效。</translation>
+    </message>
+    <message>
+        <source>Tencent did not include a valid quote timestamp.</source>
+        <translation>腾讯未提供有效的报价时间戳。</translation>
+    </message>
+    <message>
+        <source>Tencent did not include all five bid and ask fields.</source>
+        <translation>腾讯返回的买卖五档盘口字段不完整。</translation>
+    </message>
+    <message>
+        <source>Market data request timed out.</source>
+        <translation>行情请求超时。</translation>
+    </message>
 </context>
 <context>
     <name>LaunchpadTemplates</name>
@@ -69926,6 +73587,110 @@ Score = 50 + 25 × average z (0 = deep risk-off, 100 = strong risk-on), from dai
     <message>
         <source>Needs setup</source>
         <translation>需要配置</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::trading::AccountManager</name>
+    <message>
+        <source>Could not read the stored credential: %1. The terminal retries automatically.</source>
+        <translation>无法读取已保存的凭据（%1）。终端将自动重试。</translation>
+    </message>
+    <message>
+        <source>Paper (delayed prices)</source>
+        <translation>模拟盘（延迟行情）</translation>
+    </message>
+    <message>
+        <source>The starting balance must be a positive amount.</source>
+        <translation>初始余额必须大于零。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::trading::ExchangeDaemonPool</name>
+    <message>
+        <source>The exchange service stopped after repeated failed starts (%1). Nothing was sent. Check Settings &gt; Python Environment, then restart the terminal.</source>
+        <translation>交易所服务多次启动失败，已停止（%1）。未发送任何请求。请检查“设置 &gt; Python 环境”，再重启终端。</translation>
+    </message>
+    <message>
+        <source>Python could not be started: %1</source>
+        <translation>无法启动 Python（%1）</translation>
+    </message>
+    <message>
+        <source>the exchange service crashed</source>
+        <translation>交易所服务崩溃</translation>
+    </message>
+    <message>
+        <source>the exchange service exited (code %1)</source>
+        <translation>交易所服务已退出（代码 %1）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::trading::ExchangeSession</name>
+    <message>
+        <source>Could not read the stored credential: %1.</source>
+        <translation>无法读取已保存的凭据（%1）。</translation>
+    </message>
+    <message>
+        <source>wallet %1</source>
+        <translation>钱包 %1</translation>
+    </message>
+    <message>
+        <source>wallet %1…%2</source>
+        <translation>钱包 %1…%2</translation>
+    </message>
+    <message>
+        <source>no API key</source>
+        <translation>无 API 密钥</translation>
+    </message>
+    <message>
+        <source>stored keys unreadable</source>
+        <translation>已保存的密钥无法读取</translation>
+    </message>
+    <message>
+        <source>API key %1…%2</source>
+        <translation>API 密钥 %1…%2</translation>
+    </message>
+    <message>
+        <source>API key ****</source>
+        <translation>API 密钥 ****</translation>
+    </message>
+    <message>
+        <source>Live prices from %1 are unavailable: %2</source>
+        <translation>无法获取 %1 的实时行情（%2）</translation>
+    </message>
+    <message>
+        <source>Live prices are unavailable: the streaming script is missing from this installation.</source>
+        <translation>无法获取实时行情，当前安装缺少行情推送脚本。</translation>
+    </message>
+    <message>
+        <source>Live prices are unavailable: the exchange streaming library (ccxt) is not installed. Open Settings &gt; Python Environment to install it.</source>
+        <translation>无法获取实时行情，尚未安装交易所行情推送库 ccxt。请前往“设置 &gt; Python 环境”安装。</translation>
+    </message>
+    <message>
+        <source>Live prices are unavailable: %1 is not supported for streaming.</source>
+        <translation>无法获取实时行情，暂不支持 %1 的行情推送。</translation>
+    </message>
+    <message>
+        <source>Live prices from %1 stopped: %2</source>
+        <translation>%1 的实时行情已中断（%2）</translation>
+    </message>
+    <message>
+        <source>Live prices from %1 stopped and could not be restarted.</source>
+        <translation>%1 的实时行情已中断，无法重新启动。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::trading::auth::RedirectServer</name>
+    <message>
+        <source>Port %1 is in use — close the other Fincept Terminal's broker login (or the program using the port) and retry, or use the manual paste option</source>
+        <translation>端口 %1 已占用。请关闭另一终端的券商登录窗口或占用该端口的程序后重试，也可手动粘贴。</translation>
+    </message>
+    <message>
+        <source>Port %1 is blocked (reserved by the system or by security software) — free the port and retry, or use the manual paste option</source>
+        <translation>端口 %1 受限，可能由系统或安全软件保留。请释放端口后重试，也可手动粘贴。</translation>
+    </message>
+    <message>
+        <source>Port %1 could not be opened for the browser login — retry, or use the manual paste option</source>
+        <translation>浏览器登录无法打开端口 %1，请重试或手动粘贴。</translation>
     </message>
 </context>
 <context>

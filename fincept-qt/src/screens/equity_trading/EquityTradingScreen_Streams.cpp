@@ -423,7 +423,9 @@ namespace {
 bool eqt_reason_is_no_data(const QString& reason) {
     return reason.contains(QLatin1String("no price"), Qt::CaseInsensitive) ||
            reason.contains(QLatin1String("no usable price"), Qt::CaseInsensitive) ||
-           reason.contains(QLatin1String("no data"), Qt::CaseInsensitive);
+           reason.contains(QLatin1String("no data"), Qt::CaseInsensitive) ||
+           reason.contains(QStringLiteral("暂无公开历史行情")) ||
+           (reason.contains(QStringLiteral("未返回")) && reason.contains(QStringLiteral("历史行情")));
 }
 } // namespace
 

@@ -8,13 +8,13 @@
 #include "trading/AccountManager.h"
 #include "trading/BrokerRegistry.h"
 #include "trading/OptionsStrategyBuilder.h"
+#include "trading/OrderLabels.h"
 #include "ui/formatting/FormatWidgets.h"
 #include "ui/formatting/NumberFormat.h"
 #include "ui/theme/Theme.h"
 #include "ui/widgets/PanelHeader.h"
 
 #include <QCheckBox>
-#include <QSignalBlocker>
 #include <QDateTime>
 #include <QFrame>
 #include <QGridLayout>
@@ -25,6 +25,7 @@
 #include <QPointer>
 #include <QScrollArea>
 #include <QShortcut>
+#include <QSignalBlocker>
 #include <QStyle>
 #include <QTimer>
 #include <QToolButton>
@@ -147,7 +148,7 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     // Order type toggle buttons
     auto* type_row = new QHBoxLayout;
     type_row->setSpacing(4);
-    const QString type_labels[] = {tr("MKT"), tr("LMT"), tr("SL"), tr("SL-L")};
+    const QString type_labels[] = {tr("MKT"), tr("LMT"), tr("SL-M"), tr("SL-L")};
     for (int i = 0; i < 4; ++i) {
         type_btns_[i] = new QPushButton(type_labels[i]);
         type_btns_[i]->setObjectName("eqOeTypeBtn");
@@ -545,6 +546,8 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     // Status
     status_label_ = new QLabel("");
     status_label_->setObjectName("eqOeStatus");
+    status_label_->setTextFormat(Qt::PlainText);
+    status_label_->setTextInteractionFlags(Qt::TextSelectableByMouse);
     status_label_->setWordWrap(true);
     form->addWidget(status_label_);
 
@@ -1671,12 +1674,12 @@ void EquityOrderEntry::refresh_strategy_preview() {
 
     QStringList lines;
     if (!strat.name.isEmpty())
-        lines << strat.name;
+        lines << strategy_combo_->currentText();
     if (resolved) {
         // SIDE qty CONTRACT · EXCHANGE (in placement order: SELL legs first)
         for (const auto& o : basket.orders)
             lines << QString("%1 %2 %3 · %4")
-                         .arg(QString(trading::order_side_str(o.side)).toUpper(), format_quantity(o.quantity),
+                         .arg(trading::order_labels::side(trading::order_side_str(o.side)), format_quantity(o.quantity),
                               o.symbol, o.exchange);
         if (contract_lot > 0.0)
             lines << tr("%1 lot(s) × %2 per leg").arg(format_quantity(lots), format_quantity(contract_lot));
@@ -1684,7 +1687,7 @@ void EquityOrderEntry::refresh_strategy_preview() {
         for (const auto& leg : strat.legs) {
             // SIDE lots SYMBOL @strike type
             lines << tr("%1 %2 lot(s) %3 @%4 %5")
-                         .arg(QString(trading::order_side_str(leg.side)).toUpper())
+                         .arg(trading::order_labels::side(trading::order_side_str(leg.side)))
                          .arg(leg.quantity, 0, 'f', 0)
                          .arg(leg.symbol)
                          .arg(leg.strike, 0, 'f', 0)
@@ -1763,7 +1766,7 @@ void EquityOrderEntry::retranslateUi() {
     }
 
     // Order type segmented control
-    const QString type_labels[] = {tr("MKT"), tr("LMT"), tr("SL"), tr("SL-L")};
+    const QString type_labels[] = {tr("MKT"), tr("LMT"), tr("SL-M"), tr("SL-L")};
     for (int i = 0; i < 4; ++i)
         if (type_btns_[i])
             type_btns_[i]->setText(type_labels[i]);
