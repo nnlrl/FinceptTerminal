@@ -38,6 +38,7 @@ class PolymarketOrderBook : public QWidget {
     void changeEvent(QEvent* event) override;
 
   private:
+    void update_book_labels();
     void rebuild_cache();
     // Number of ask/bid levels actually painted, derived from the current widget
     // height. Both the painter and the click hit-test MUST use this so a click

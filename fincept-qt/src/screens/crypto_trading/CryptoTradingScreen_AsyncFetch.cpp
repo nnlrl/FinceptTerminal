@@ -416,8 +416,8 @@ void CryptoTradingScreen::on_apply_leverage(int leverage, const QString& mode) {
         text += mk.margin_scope == QLatin1String("account")
                     ? tr("Margin mode   %1 — on %2 this applies to the WHOLE ACCOUNT: every market and every "
                          "open position\n")
-                          .arg(mode, ctx.exchange.toUpper())
-                    : tr("Margin mode   %1 — for %2\n").arg(mode, mk.symbol);
+                          .arg(crypto::order_label(mode), ctx.exchange.toUpper())
+                    : tr("Margin mode   %1 — for %2\n").arg(crypto::order_label(mode), mk.symbol);
     text += tr("\nThe exchange's values are read back afterwards.");
     QMessageBox box(QMessageBox::Warning, tr("Change Leverage / Margin Mode"), text, QMessageBox::Yes | QMessageBox::No,
                     this);
@@ -470,7 +470,7 @@ void CryptoTradingScreen::on_apply_leverage(int leverage, const QString& mode) {
         if (mode_change)
             run(QStringLiteral("set_margin_mode"),
                 QJsonObject{{"symbol", mk.symbol}, {"mode", mode}, {"leverage", leverage}},
-                tr("Margin mode %1").arg(mode), false, mode);
+                tr("Margin mode %1").arg(crypto::order_label(mode)), false, mode);
         if (lev_change)
             run(QStringLiteral("set_leverage"), QJsonObject{{"symbol", mk.symbol}, {"leverage", leverage}},
                 tr("Leverage %1x").arg(leverage), true, QString::number(leverage));

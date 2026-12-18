@@ -413,7 +413,7 @@ void KalshiAdapter::list_tags() {
 
 void KalshiAdapter::fetch_market(const pr::MarketKey& key) {
     if (key.market_id.isEmpty()) {
-        emit error_occurred(QStringLiteral("fetch_market"), QStringLiteral("Kalshi fetch_market requires a ticker"));
+        emit error_occurred(QStringLiteral("fetch_market"), tr("Kalshi fetch_market requires a ticker"));
         return;
     }
     rest_->fetch_market(key.market_id);
@@ -422,7 +422,7 @@ void KalshiAdapter::fetch_market(const pr::MarketKey& key) {
 void KalshiAdapter::fetch_event(const pr::MarketKey& key) {
     if (key.event_id.isEmpty()) {
         emit error_occurred(QStringLiteral("fetch_event"),
-                            QStringLiteral("Kalshi fetch_event requires an event_ticker"));
+                            tr("Kalshi fetch_event requires an event_ticker"));
         return;
     }
     rest_->fetch_event(key.event_id);
@@ -432,7 +432,7 @@ void KalshiAdapter::fetch_order_book(const QString& asset_id) {
     const auto [ticker, side] = split_asset_id(asset_id);
     if (ticker.isEmpty()) {
         emit error_occurred(QStringLiteral("fetch_order_book"),
-                            QStringLiteral("Kalshi asset_id must be '<ticker>:yes|no'"));
+                            tr("Kalshi asset_id must be '<ticker>:yes|no'"));
         return;
     }
     rest_->fetch_order_book(ticker, 20);
@@ -442,7 +442,7 @@ void KalshiAdapter::fetch_price_history(const QString& asset_id, const QString& 
     const auto [ticker, side] = split_asset_id(asset_id);
     if (ticker.isEmpty()) {
         emit error_occurred(QStringLiteral("fetch_price_history"),
-                            QStringLiteral("Kalshi asset_id must be '<ticker>:yes|no'"));
+                            tr("Kalshi asset_id must be '<ticker>:yes|no'"));
         return;
     }
     last_history_asset_id_ = asset_id;
@@ -495,7 +495,7 @@ void KalshiAdapter::fetch_price_history(const QString& asset_id, const QString& 
 
 void KalshiAdapter::fetch_recent_trades(const pr::MarketKey& key, int limit) {
     if (key.market_id.isEmpty()) {
-        emit error_occurred(QStringLiteral("fetch_recent_trades"), QStringLiteral("Kalshi trades require a ticker"));
+        emit error_occurred(QStringLiteral("fetch_recent_trades"), tr("Kalshi trades require a ticker"));
         return;
     }
     rest_->fetch_market_trades(key.market_id, limit);
@@ -544,7 +544,7 @@ QString KalshiAdapter::account_label() const {
 }
 
 void KalshiAdapter::stub_unsupported(const QString& ctx) {
-    emit error_occurred(ctx, QStringLiteral("Kalshi adapter: not supported in this call"));
+    emit error_occurred(ctx, tr("Kalshi adapter: not supported in this call"));
 }
 
 // prediction_kalshi.py also exposes a `decrease_order` command. It's reachable
@@ -562,7 +562,7 @@ QJsonObject KalshiAdapter::creds_to_json() const {
 void KalshiAdapter::run_py(const QString& command, const QJsonObject& extra,
                            std::function<void(const QJsonObject&)> on_ok, const QString& ctx) {
     if (!creds_.is_valid()) {
-        emit error_occurred(ctx, QStringLiteral("No Kalshi credentials — connect an account first"));
+        emit error_occurred(ctx, tr("No Kalshi credentials — connect an account first"));
         return;
     }
     QJsonObject payload = creds_to_json();
@@ -665,7 +665,7 @@ void KalshiAdapter::run_py(const QString& command, const QJsonObject& extra,
                 kx_audit_outcome(audit, false, false, audit.order_id, QString(),
                                  QStringLiteral("non-JSON reply: ") + perr.errorString());
                 emit self->error_occurred(ctx,
-                                          QStringLiteral("Kalshi bridge: non-JSON response — ") + perr.errorString());
+                                          tr("Kalshi bridge: non-JSON response — ") + perr.errorString());
                 return;
             }
             const auto obj = doc.object();
@@ -673,7 +673,7 @@ void KalshiAdapter::run_py(const QString& command, const QJsonObject& extra,
                 const QString msg = kalshi_error_with_detail(QString(), obj);
                 kx_audit_outcome(audit, false, true, audit.order_id, QString(),
                                  msg.isEmpty() ? QStringLiteral("Kalshi command failed") : msg);
-                emit self->error_occurred(ctx, msg.isEmpty() ? QStringLiteral("Kalshi command failed") : msg);
+                emit self->error_occurred(ctx, msg.isEmpty() ? tr("Kalshi command failed") : msg);
                 return;
             }
             kx_audit_outcome(audit, true, true,
@@ -777,14 +777,14 @@ void KalshiAdapter::fetch_user_activity(int limit) {
 void KalshiAdapter::place_order(const pr::OrderRequest& req) {
     const auto [ticker, side] = split_asset_id(req.asset_id);
     if (ticker.isEmpty()) {
-        emit error_occurred(QStringLiteral("place_order"), QStringLiteral("Kalshi asset_id must be '<ticker>:yes|no'"));
+        emit error_occurred(QStringLiteral("place_order"), tr("Kalshi asset_id must be '<ticker>:yes|no'"));
         return;
     }
 
     // Kalshi trades whole contracts; int(req.size) below would silently truncate 5.9 -> 5.
     if (req.size < 1.0 || std::abs(req.size - std::round(req.size)) > 1e-9) {
         emit error_occurred(QStringLiteral("place_order"),
-                            QStringLiteral("Kalshi orders are whole contracts (size must be an integer >= 1)"));
+                            tr("Kalshi orders are whole contracts (size must be an integer >= 1)"));
         return;
     }
 
@@ -802,7 +802,7 @@ void KalshiAdapter::place_order(const pr::OrderRequest& req) {
         kalshi_type = QStringLiteral("market");
     } else {
         emit error_occurred(QStringLiteral("place_order"),
-                            QStringLiteral("Kalshi: order type %1 is not supported — use GTC").arg(type_code));
+                            tr("Kalshi: order type %1 is not supported — use GTC").arg(type_code));
         return;
     }
 
@@ -820,14 +820,14 @@ void KalshiAdapter::place_order(const pr::OrderRequest& req) {
     const double cents_rounded = std::round(cents_exact);
     if (std::abs(cents_exact - cents_rounded) > 1e-6 || cents_rounded < 1.0 || cents_rounded > 99.0) {
         emit error_occurred(QStringLiteral("place_order"),
-                            QStringLiteral("Kalshi prices are whole cents from 0.01 to 0.99 — %1 is not; order not sent")
+                            tr("Kalshi prices are whole cents from 0.01 to 0.99 — %1 is not; order not sent")
                                 .arg(QString::number(req.price, 'f', 4)));
         return;
     }
     const int price_cents = int(cents_rounded);
     if (side != QStringLiteral("yes") && side != QStringLiteral("no")) {
         emit error_occurred(QStringLiteral("place_order"),
-                            QStringLiteral("Kalshi asset_id must end in ':yes' or ':no' — order not sent"));
+                            tr("Kalshi asset_id must end in ':yes' or ':no' — order not sent"));
         return;
     }
     if (side == QStringLiteral("yes"))
@@ -877,7 +877,7 @@ void KalshiAdapter::cancel_all_for_market(const pr::MarketKey& key, const QStrin
     // cancels). Empty result set is a silent success.
     if (key.market_id.isEmpty()) {
         emit error_occurred(QStringLiteral("cancel_all_for_market"),
-                            QStringLiteral("Kalshi cancel-all requires a ticker"));
+                            tr("Kalshi cancel-all requires a ticker"));
         return;
     }
     const QString ticker = key.market_id;
@@ -961,13 +961,13 @@ void KalshiAdapter::amend_order(const QString& order_id, const QString& side, in
     const QString outcome = side.trimmed().toLower();
     if (outcome != QStringLiteral("yes") && outcome != QStringLiteral("no")) {
         emit error_occurred(QStringLiteral("amend_order"),
-                            QStringLiteral("Kalshi amend needs the order's outcome (yes/no), got \"%1\" — not sent")
+                            tr("Kalshi amend needs the order's outcome (yes/no), got \"%1\" — not sent")
                                 .arg(side));
         return;
     }
     if (price_cents < 1 || price_cents > 99) {
         emit error_occurred(QStringLiteral("amend_order"),
-                            QStringLiteral("Kalshi prices are 1-99 cents, got %1 — not sent").arg(price_cents));
+                            tr("Kalshi prices are 1-99 cents, got %1 — not sent").arg(price_cents));
         return;
     }
     QJsonObject extra;

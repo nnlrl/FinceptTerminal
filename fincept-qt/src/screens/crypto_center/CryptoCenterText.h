@@ -7,6 +7,7 @@
 
 #include "ui/theme/Theme.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QString>
 
@@ -23,18 +24,18 @@ inline QString font_stack() {
 /// How long ago `ts_ms` (epoch ms) was: "45s ago", "3m ago", "2h ago", "4d ago"; "never" for 0.
 inline QString relative_time(qint64 ts_ms) {
     if (ts_ms == 0)
-        return QStringLiteral("never");
+        return QCoreApplication::translate("CryptoCenterText", "never");
     const auto delta = QDateTime::currentMSecsSinceEpoch() - ts_ms;
     if (delta < 0)
-        return QStringLiteral("just now");
+        return QCoreApplication::translate("CryptoCenterText", "just now");
     const auto seconds = delta / 1000;
     if (seconds < 60)
-        return QStringLiteral("%1s ago").arg(seconds);
+        return QCoreApplication::translate("CryptoCenterText", "%1s ago").arg(seconds);
     if (seconds < 3600)
-        return QStringLiteral("%1m ago").arg(seconds / 60);
+        return QCoreApplication::translate("CryptoCenterText", "%1m ago").arg(seconds / 60);
     if (seconds < 86400)
-        return QStringLiteral("%1h ago").arg(seconds / 3600);
-    return QStringLiteral("%1d ago").arg(seconds / 86400);
+        return QCoreApplication::translate("CryptoCenterText", "%1h ago").arg(seconds / 3600);
+    return QCoreApplication::translate("CryptoCenterText", "%1d ago").arg(seconds / 86400);
 }
 
 /// An on-chain amount in base units (a decimal integer string) in whole tokens; 0 when empty or

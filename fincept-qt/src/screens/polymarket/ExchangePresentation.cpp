@@ -21,6 +21,85 @@ static QString pm_tr(const char* text) {
     return QCoreApplication::translate("ExchangePresentation", text);
 }
 
+QString ExchangePresentation::view_label(const QString& value) {
+    const QString key = value.toUpper();
+    if (key == QLatin1String("TRENDING"))
+        return pm_tr("TRENDING");
+    if (key == QLatin1String("MARKETS"))
+        return pm_tr("MARKETS");
+    if (key == QLatin1String("EVENTS"))
+        return pm_tr("EVENTS");
+    if (key == QLatin1String("SPORTS"))
+        return pm_tr("SPORTS");
+    if (key == QLatin1String("RESOLVED"))
+        return pm_tr("RESOLVED");
+    if (key == QLatin1String("SETTLED"))
+        return pm_tr("SETTLED");
+    if (key == QLatin1String("HISTORY"))
+        return pm_tr("HISTORY");
+    return value;
+}
+
+QString ExchangePresentation::exchange_state(const QString& value) {
+    const QString key = value.toUpper();
+    if (key == QLatin1String("OPEN"))
+        return pm_tr("OPEN");
+    if (key == QLatin1String("CLOSED"))
+        return pm_tr("CLOSED");
+    if (key == QLatin1String("PAUSED"))
+        return pm_tr("PAUSED");
+    if (key == QLatin1String("MAINT"))
+        return pm_tr("MAINT");
+    if (key == QLatin1String("OFF"))
+        return pm_tr("OFF");
+    return value;
+}
+
+QString ExchangePresentation::order_label(const QString& value) {
+    const QString key = value.toUpper();
+    if (key == QLatin1String("BUY"))
+        return pm_tr("BUY");
+    if (key == QLatin1String("SELL"))
+        return pm_tr("SELL");
+    if (key == QLatin1String("MARKET"))
+        return pm_tr("MARKET");
+    if (key == QLatin1String("LIMIT"))
+        return pm_tr("LIMIT");
+    if (key == QLatin1String("RESTING"))
+        return pm_tr("RESTING");
+    if (key == QLatin1String("EXECUTED"))
+        return pm_tr("EXECUTED");
+    if (key == QLatin1String("LIVE"))
+        return pm_tr("LIVE");
+    if (key == QLatin1String("MATCHED"))
+        return pm_tr("MATCHED");
+    if (key == QLatin1String("UNMATCHED"))
+        return pm_tr("UNMATCHED");
+    if (key == QLatin1String("DELAYED"))
+        return pm_tr("DELAYED");
+    if (key == QLatin1String("CANCELED"))
+        return pm_tr("CANCELED");
+    if (key == QLatin1String("CANCELLED"))
+        return pm_tr("CANCELLED");
+    if (key == QLatin1String("FILLED"))
+        return pm_tr("FILLED");
+    if (key == QLatin1String("EXPIRED"))
+        return pm_tr("EXPIRED");
+    if (key == QLatin1String("REJECTED"))
+        return pm_tr("REJECTED");
+    if (key == QLatin1String("PARTIAL"))
+        return pm_tr("PARTIAL");
+    if (key == QLatin1String("PARTIALLY_FILLED"))
+        return pm_tr("PARTIALLY_FILLED");
+    if (key == QLatin1String("OPEN"))
+        return pm_tr("OPEN ORDER");
+    if (key == QLatin1String("PENDING"))
+        return pm_tr("PENDING ORDER");
+    if (key == QLatin1String("CLOSED"))
+        return pm_tr("CLOSED ORDER");
+    return value;
+}
+
 // ── Formatters ──────────────────────────────────────────────────────────────
 
 QString ExchangePresentation::format_price(double prob) const {
@@ -107,7 +186,7 @@ ExchangePresentation::StatusBadge ExchangePresentation::status_badge(const pred:
     // ACTIVE / INACTIVE badges.
     if (exchange_id == QStringLiteral("kalshi") && !kalshi_status.isEmpty()) {
         if (kalshi_status == QStringLiteral("determined")) {
-            return {pm_tr("SETTLED"), done_fg, done_bg,
+            return {pm_tr("DETERMINED"), done_fg, done_bg,
                     pm_tr("Outcome determined. Payouts are being processed.")};
         }
         if (kalshi_status == QStringLiteral("settled") || kalshi_status == QStringLiteral("finalized")) {
@@ -137,6 +216,7 @@ ExchangePresentation::StatusBadge ExchangePresentation::status_badge(const pred:
                 tip += pm_tr(" Close time: ") + market.end_date_iso + QStringLiteral(".");
             return {pm_tr("PENDING"), QColor(colors::TEXT_DIM()), no_bg, tip};
         }
+        return {market.extras.value("status").toString(), QColor(colors::TEXT_DIM()), no_bg, {}};
     }
 
     if (market.closed) {
@@ -166,7 +246,7 @@ ExchangePresentation ExchangePresentation::for_polymarket() {
     p.default_view = QStringLiteral("MARKETS");
     p.category_mode = CategoryMode::Chips;
     p.category_visible_cap = 12;
-    p.chart_y_label = QStringLiteral("PROBABILITY");
+    p.chart_y_label = pm_tr("PROBABILITY");
     p.has_open_interest = true;
     p.has_polymarket_extras = true;
     p.has_leaderboard = true;
@@ -193,7 +273,7 @@ ExchangePresentation ExchangePresentation::for_kalshi() {
     // scale. Drop into a dropdown so users can scan + filter.
     p.category_mode = CategoryMode::ComboBox;
     p.category_visible_cap = 0; // unused in combobox mode
-    p.chart_y_label = QStringLiteral("PRICE");
+    p.chart_y_label = pm_tr("PRICE");
     // Kalshi exposes open_interest_fp per market — surface it. Polymarket
     // also has it via a separate data endpoint; the detail panel renders
     // both through the same OI box.
@@ -220,7 +300,7 @@ ExchangePresentation ExchangePresentation::for_id(const QString& exchange_id) {
         ExchangePresentation p = for_polymarket();
         p.exchange_id = QStringLiteral("fincept");
         // Sample markets only, no trading — the brand in the status bar / dialogs says so.
-        p.display_name = QStringLiteral("Fincept (Demo)");
+        p.display_name = pm_tr("Fincept (Demo)");
         p.currency = QStringLiteral("FNCPT"); // demo markets settle in $FNCPT (printed as the code)
         p.view_names = {QStringLiteral("MARKETS"), QStringLiteral("EVENTS")};
         p.default_view = QStringLiteral("MARKETS");

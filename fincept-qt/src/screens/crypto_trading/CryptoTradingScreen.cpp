@@ -538,7 +538,7 @@ void CryptoTradingScreen::update_clock() {
     if (connected && ws_error_label_)
         ws_error_label_->setVisible(false); // the stream is back: the failure no longer applies
 
-    ws_status_->setText(connected ? tr("LIVE") : tr("OFFLINE"));
+    ws_status_->setText(connected ? tr("CONNECTED") : tr("OFFLINE"));
     ws_status_->setProperty("ws", connected ? "live" : "offline");
     ws_status_->style()->unpolish(ws_status_);
     ws_status_->style()->polish(ws_status_);
@@ -562,7 +562,7 @@ void CryptoTradingScreen::retranslateUi() {
     // maps to the connecting placeholder.
     if (ws_status_) {
         if (last_ws_status_label_state_ == 1)
-            ws_status_->setText(tr("LIVE"));
+            ws_status_->setText(tr("CONNECTED"));
         else if (last_ws_status_label_state_ == 0)
             ws_status_->setText(tr("OFFLINE"));
         else

@@ -42,8 +42,7 @@ int PolymarketOrderBook::header_height() const {
 
 PolymarketOrderBook::PolymarketOrderBook(QWidget* parent) : QWidget(parent) {
     setMinimumHeight(200);
-    setAccessibleName(tr("Order book"));
-    setToolTip(tr("Click a price level to load it into the trade ticket."));
+    update_book_labels();
 
     connect(&ui::ThemeManager::instance(), &ui::ThemeManager::theme_changed, this, [this](const ui::ThemeTokens&) {
         cache_dirty_ = true;
@@ -58,6 +57,17 @@ PolymarketOrderBook::PolymarketOrderBook(QWidget* parent) : QWidget(parent) {
             update();
         }
     });
+}
+
+void PolymarketOrderBook::update_book_labels() {
+    setAccessibleName(tr("Order book"));
+    QString tip = tr("Click a price level to load it into the trade ticket.");
+    {
+        QMutexLocker lock(&mutex_);
+        if (!bids_.isEmpty() || !asks_.isEmpty())
+            tip.prepend(tr("Received %1 bid levels and %2 ask levels. ").arg(bids_.size()).arg(asks_.size()));
+    }
+    setToolTip(tip);
 }
 
 void PolymarketOrderBook::set_data(const PredictionOrderBook& book) {
@@ -81,6 +91,8 @@ void PolymarketOrderBook::set_data(const PredictionOrderBook& book) {
     spread_ = (best_bid > 0 && best_ask > 0) ? (best_ask - best_bid) : 0;
 
     cache_dirty_ = true;
+    lock.unlock();
+    update_book_labels();
 }
 
 void PolymarketOrderBook::clear() {
@@ -91,6 +103,8 @@ void PolymarketOrderBook::clear() {
     loading_ = false;
     error_.clear();
     cache_dirty_ = true;
+    lock.unlock();
+    update_book_labels();
     update();
 }
 
@@ -102,6 +116,8 @@ void PolymarketOrderBook::set_loading() {
     loading_ = true;
     error_.clear();
     cache_dirty_ = true;
+    lock.unlock();
+    update_book_labels();
     update();
 }
 
@@ -345,6 +361,7 @@ void PolymarketOrderBook::rebuild_cache() {
 
 void PolymarketOrderBook::changeEvent(QEvent* event) {
     if (event->type() == QEvent::LanguageChange) {
+        update_book_labels();
         // Painted text reads tr() at paint time; invalidate the cached pixmap
         // so the next repaint re-evaluates the new language.
         cache_dirty_ = true;

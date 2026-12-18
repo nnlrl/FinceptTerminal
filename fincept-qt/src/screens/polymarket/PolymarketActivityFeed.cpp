@@ -62,7 +62,7 @@ void apply_row(QTableWidget* table, int row, const PredictionTrade& t, const Exc
     outcome_item->setText(t.outcome.isEmpty() ? QStringLiteral("—") : t.outcome);
 
     auto* side_item = pm_feed_cell(table, row, 2);
-    side_item->setText(t.side);
+    side_item->setText(ExchangePresentation::order_label(t.side));
     side_item->setForeground(
         QColor(t.side.compare("BUY", Qt::CaseInsensitive) == 0 ? colors::POSITIVE() : colors::NEGATIVE()));
 
