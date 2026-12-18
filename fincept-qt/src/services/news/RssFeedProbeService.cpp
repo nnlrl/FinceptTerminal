@@ -98,11 +98,17 @@ RssProbeResult classify(QByteArray body) {
 }
 
 QString age_text(qint64 secs) {
-    if (secs < 3600)
-        return QCoreApplication::translate("RssFeedProbeService", "%n min ago", "", int(std::max<qint64>(secs, 0) / 60));
-    if (secs < 2 * 86400)
-        return QCoreApplication::translate("RssFeedProbeService", "%n h ago", "", int(secs / 3600));
-    return QCoreApplication::translate("RssFeedProbeService", "%n day(s) ago", "", int(secs / 86400));
+    if (secs < 3600) {
+        // Qt 6.8 lupdate hangs on the inline division in the numerus argument.
+        const int minutes = int(std::max<qint64>(secs, 0) / 60);
+        return QCoreApplication::translate("RssFeedProbeService", "%n min ago", "", minutes);
+    }
+    if (secs < 2 * 86400) {
+        const int hours = int(secs / 3600);
+        return QCoreApplication::translate("RssFeedProbeService", "%n h ago", "", hours);
+    }
+    const int days = int(secs / 86400);
+    return QCoreApplication::translate("RssFeedProbeService", "%n day(s) ago", "", days);
 }
 
 } // namespace rss_probe_detail

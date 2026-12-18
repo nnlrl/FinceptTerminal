@@ -290,6 +290,12 @@ fincept_add_test(tst_algo_backtest_reference
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
 target_link_libraries(tst_algo_backtest_reference PRIVATE Qt6::Gui)
 
+fincept_add_test(tst_news_headlines
+    tst_news_headlines.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/news/NewsHeadlineService.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/news/NewsLanguage.cpp")
+target_link_libraries(tst_news_headlines PRIVATE Qt6::Network)
+
 # src/services/news — language detection, ticker tagging, analytics maths.
 fincept_add_test(tst_news_nlp
     tst_news_nlp.cpp

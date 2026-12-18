@@ -375,7 +375,7 @@ void NewsFeedPanel::build_skeleton() {
     skel_layout->addWidget(head);
 
     // Placeholder rows, the height of a WIRE row of NewsFeedDelegate.
-    const int row_h = std::max(26, QFontMetrics(ui::fonts::font(-2)).height() + 10);
+    const int row_h = 2 * QFontMetrics(ui::fonts::font(-2)).height() + 10;
     for (int i = 0; i < 12; ++i) {
         auto* row = new QWidget(skeleton_overlay_);
         row->setFixedHeight(row_h);

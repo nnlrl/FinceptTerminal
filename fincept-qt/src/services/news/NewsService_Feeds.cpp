@@ -50,6 +50,7 @@ RSSFeed news_builtin_feed(const char* id, const char* name, const char* url, con
     f.tier = tier;
     f.lang = QString::fromLatin1(lang);
     f.default_enabled = on;
+    f.public_feed = true;
     return f;
 }
 
@@ -601,6 +602,7 @@ fincept::services::RSSFeed apply_overlay(const fincept::services::RSSFeed& base,
     // themselves is never one of those and is kept.
     const auto retired = fincept::services::NewsService::retired_builtin_urls().value(base.id);
     merged.url = retired.contains(patch.url.trimmed()) ? base.url : patch.url;
+    merged.public_feed = base.public_feed && patch.is_builtin && merged.url == base.url;
     merged.category = patch.category;
     merged.region = patch.region;
     merged.source = patch.source;
