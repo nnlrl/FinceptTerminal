@@ -2434,6 +2434,7 @@ set(SCREEN_SOURCES
     src/screens/alt_investments/AltInvestmentsScreen_Forms.cpp
     src/screens/alt_investments/AltInvestmentsScreen_Analysis.cpp
     src/screens/alt_investments/AltInvestmentsScreen_Live.cpp
+    src/screens/alt_investments/AltResultLabels.cpp
     src/screens/alt_investments/AltWorkbenchKit.cpp
     src/screens/alt_investments/AltPrivateMarketsPanel.cpp
     src/screens/alt_investments/AltRealEstatePanel.cpp
@@ -2724,6 +2725,7 @@ set_source_files_properties(
     src/screens/alt_investments/AltInvestmentsScreen_Forms.cpp
     src/screens/alt_investments/AltInvestmentsScreen_Analysis.cpp
     src/screens/alt_investments/AltInvestmentsScreen_Live.cpp
+    src/screens/alt_investments/AltResultLabels.cpp
     src/screens/alt_investments/AltWorkbenchKit.cpp
     src/screens/alt_investments/AltPrivateMarketsPanel.cpp
     src/screens/alt_investments/AltRealEstatePanel.cpp

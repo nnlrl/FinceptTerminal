@@ -124,6 +124,7 @@ class AltInvestmentsScreen : public QWidget, public IStatefulScreen, public finc
     /// ANALYZERS | PRIVATE MARKETS | REAL ESTATE | ... — the workbench panels (AltPanels.h) beside the
     /// analyzer catalogue; a panel is created the first time its mode is chosen.
     QWidget* create_mode_strip();
+    void retranslate_modes();
     void set_mode(int index);
     /// Stable key of mode `index` ("private_markets") and back (0 = analyzers when unknown).
     QString mode_id(int index) const;

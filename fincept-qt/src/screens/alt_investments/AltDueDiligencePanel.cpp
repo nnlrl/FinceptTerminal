@@ -2,6 +2,7 @@
 // due-diligence checklists. See AltDueDiligencePanel.h.
 
 #include "screens/alt_investments/AltDueDiligencePanel.h"
+#include "screens/alt_investments/AltResultLabels.h"
 
 #include "core/logging/Logger.h"
 #include "core/report/ReportBlocks.h"
@@ -348,13 +349,21 @@ QWidget* AltDueDiligencePanel::build_credit_tab(QWidget* parent) {
     credit_pane_->set_start([this](quint64 id) {
         const QJsonObject p = credit_payload(); // microseconds: delivered at once
         if (p.contains(QStringLiteral("problem")))
-            credit_pane_->fail(id, p.value(QStringLiteral("problem")).toString(), tr("Check the inputs"));
+            credit_pane_->fail(id, analyzer_text(p.value(QStringLiteral("problem")).toString()), tr("Check the inputs"));
         else
             credit_pane_->deliver(id, p);
     });
     credit_pane_->set_render([this](const QJsonValue& payload, const QDateTime&, bool) {
         credit_last_ = payload.toObject();
         ui::result::Options o;
+        o.label_for = [](const QString& key) {
+            if (key == QLatin1String("schedule")) {
+                const auto label = metric_label(QStringLiteral("loan_schedule"));
+                if (!label.isEmpty())
+                    return label;
+            }
+            return metric_label(key);
+        };
         o.kpi_paths = {QStringLiteral("yield_pct"), QStringLiteral("loss_adjusted_yield_pct"), QStringLiteral("spread_bps"),
                        QStringLiteral("modified_duration"), QStringLiteral("expected_loss_pct"),
                        QStringLiteral("cumulative_pd_pct")};

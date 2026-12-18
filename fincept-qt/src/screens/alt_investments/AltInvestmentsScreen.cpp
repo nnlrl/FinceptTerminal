@@ -7,6 +7,7 @@
 //   - AltInvestmentsScreen_Forms.cpp    — field / method tables, form building, input storage
 //   - AltInvestmentsScreen_Analysis.cpp — running the analysis, result display, copy / export
 #include "screens/alt_investments/AltInvestmentsScreen.h"
+#include "screens/alt_investments/AltResultLabels.h"
 
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
@@ -321,6 +322,7 @@ QString AltInvestmentsScreen::header_subtitle() const {
 
 void AltInvestmentsScreen::retranslateUi() {
     categories_ = build_categories();
+    retranslate_modes();
     // Fixed chrome labels
     if (header_title_)
         header_title_->setText(tr("ALTERNATIVE INVESTMENTS"));
@@ -376,6 +378,15 @@ fincept::ui::result::Unit AltInvestmentsScreen::result_unit_for(const QString& k
     using U = fincept::ui::result::Unit;
     // Keys whose words would mislead the rules below (checked first).
     static const QHash<QString, U> kExact = {
+        // Small currency amounts must not be mistaken for fractions (e.g. -0.50 call premium).
+        {"trading_premium", U::Money},           {"conversion_premium_dollar", U::Money},
+        {"capital_gain_potential", U::Money},    {"after_tax_premium", U::Money},
+        {"premium_income", U::Money},            {"surrender_charge_dollars", U::Money},
+        {"charge_dollar", U::Money},             {"mgmt_fee", U::Money},
+        {"perf_fee", U::Money},                  {"cumulative_fees", U::Money},
+        {"difference", U::Money},                {"price_difference", U::Money},
+        {"downside_protection", U::Fraction},    {"called_capital_ratio", U::Fraction},
+        {"additional_risk_from_fx", U::Fraction}, {"volume_to_market_cap", U::Fraction},
         {"loan_to_value", U::Fraction},          {"cash_on_cash_year1", U::Fraction},
         {"annual_debt_service", U::Money},       {"debt_service", U::Money},
         {"equity_required", U::Money},           {"bond_floor", U::Money},
@@ -487,7 +498,7 @@ QString AltInvestmentsScreen::plain_error(const QString& raw_in) {
         return tr("This method needs more data than the form provides: %1").arg(raw);
     if (raw.startsWith(QLatin1String("No JSON output")) || raw.startsWith(QLatin1String("Invalid JSON")))
         return tr("The analysis did not return a readable result. Try again; details: %1").arg(raw);
-    return raw;
+    return alt::analyzer_text(raw);
 }
 
 // ── States ───────────────────────────────────────────────────────────────────

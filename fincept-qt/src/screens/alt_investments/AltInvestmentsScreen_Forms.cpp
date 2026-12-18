@@ -14,6 +14,7 @@
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
 #include "screens/alt_investments/AltInvestmentsScreen.h"
+#include "screens/alt_investments/AltResultLabels.h"
 #include "ui/formatting/AmountInput.h"
 #include "ui/formatting/FormatWidgets.h"
 #include "ui/formatting/NumberFormat.h"
@@ -724,6 +725,12 @@ static QString alt_flow_type(const QString& raw) {
         {"residual value", "nav"},
         {"fair value", "nav"},
     };
+    if (v == alt_tr("Call").toLower())
+        return QStringLiteral("call");
+    if (v == alt_tr("Distribution").toLower())
+        return QStringLiteral("distribution");
+    if (v == alt_tr("NAV").toLower())
+        return QStringLiteral("nav");
     return kTypes.value(v);
 }
 
@@ -737,12 +744,14 @@ static ui::DataGridEditor* alt_make_flow_grid(QWidget* parent) {
                          {"dist", "distribution"},    {"dist.", "distribution"},  {"return of capital", "distribution"},
                          {"proceeds", "distribution"}, {"net asset value", "nav"}, {"valuation", "nav"},
                          {"value", "nav"},            {"residual value", "nav"},  {"fair value", "nav"}};
-    type_col.tooltip = alt_tr("Call = capital paid in, Distribution = cash returned, NAV = the fund's value on "
-                              "that date (the latest NAV is used)");
+    type_col.tooltip = QCoreApplication::translate("AltInvestmentsScreen",
+            "Call = capital paid in, Distribution = cash returned, NAV = the fund's value on "
+            "that date (the latest NAV is used)");
     // Read like every money field ("2.5M", "1,250,000", "(500,000)"), in the user's number format.
     auto amount_col = DataGridColumn::amount("amount", alt_tr("AMOUNT"), QString(), 0);
-    amount_col.tooltip = alt_tr("Positive amounts; the type gives the direction (a negative amount pasted without a "
-                                "type is read as a call)");
+    amount_col.tooltip = QCoreApplication::translate("AltInvestmentsScreen",
+            "Positive amounts; the type gives the direction (a negative amount pasted without a "
+            "type is read as a call)");
     QVector<DataGridColumn> cols = {DataGridColumn::date("date", alt_tr("DATE")), type_col, amount_col,
                                     DataGridColumn::text("note", alt_tr("NOTE"))};
     auto* grid = new ui::DataGridEditor(cols, parent);
@@ -921,11 +930,11 @@ void AltInvestmentsScreen::rebuild_form() {
             field_widgets_.insert(key, le);
         } else if (f.type == AltField::Combo) {
             auto* cb = new QComboBox(col);
-            for (const auto& item : f.combo_items.split('|'))
-                cb->addItem(item.trimmed());
-            cb->setCurrentText(vals.value(key).toString());
+            alt::fill_choices(cb, f.combo_items.split('|'), vals.value(key).toString());
             cb->setAccessibleName(f.label);
-            connect(cb, &QComboBox::currentTextChanged, this, [this, key](const QString& t) { store_input(key, t); });
+            connect(cb, &QComboBox::currentIndexChanged, this, [this, key, cb](int) {
+                store_input(key, cb->currentData().toString());
+            });
             alt_enter_runs(cb, this, &AltInvestmentsScreen::on_analyze);
             cl->addWidget(cb);
             field_widgets_.insert(key, cb);
@@ -1066,8 +1075,10 @@ QJsonObject AltInvestmentsScreen::input_echo() const {
             break;
         }
         case AltField::Text:
-        case AltField::Combo:
             shown = v.toString();
+            break;
+        case AltField::Combo:
+            shown = alt::analyzer_text(v.toString());
             break;
         case AltField::CashFlows:
         case AltField::Series: {

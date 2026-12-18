@@ -7284,6 +7284,54 @@ Technical details are in the log file:
         <source>The position book could not be read or written.</source>
         <translation>无法读写持仓簿。</translation>
     </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>Copy the figures, inputs and table as tab-separated text</source>
+        <translation>将指标、输入和表格复制为制表符分隔的文本</translation>
+    </message>
+    <message>
+        <source>Save the figures, inputs and table as a CSV file</source>
+        <translation>将指标、输入和表格保存为 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Save the result as a PNG image</source>
+        <translation>将结果保存为 PNG 图片</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Input: %1</source>
+        <translation>输入：%1</translation>
+    </message>
+    <message>
+        <source>IMAGE</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>Inputs</source>
+        <translation>输入参数</translation>
+    </message>
+    <message>
+        <source>The fund book is not available yet: this version's database update has not run. Restart the terminal to apply it.</source>
+        <translation>基金台账暂不可用。本版本的数据库更新尚未运行，请重启终端以应用更新。</translation>
+    </message>
+    <message>
+        <source>The fund book could not be read or written.</source>
+        <translation>无法读写基金台账。</translation>
+    </message>
 </context>
 <context>
     <name>QuantLibChoice</name>
@@ -12881,6 +12929,446 @@ Deploy live?</source>
     <message>
         <source>Analysis failed</source>
         <translation>分析失败</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Section</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>Fetching…</source>
+        <translation>正在获取…</translation>
+    </message>
+    <message>
+        <source>METHOD</source>
+        <translation>分析方法</translation>
+    </message>
+    <message>
+        <source>LOCAL PYTHON ANALYTICS</source>
+        <translation>本地 Python 分析</translation>
+    </message>
+    <message>
+        <source>INPUTS</source>
+        <translation>输入参数</translation>
+    </message>
+    <message>
+        <source>RESULTS</source>
+        <translation>分析结果</translation>
+    </message>
+    <message>
+        <source>RESET TO EXAMPLE</source>
+        <translation>恢复示例</translation>
+    </message>
+    <message>
+        <source>IMAGE</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>The analysis failed without saying why. Check the inputs and try again.</source>
+        <translation>分析失败，未提供原因。请检查输入后重试。</translation>
+    </message>
+    <message>
+        <source>Analysis cancelled.</source>
+        <translation>分析已取消。</translation>
+    </message>
+    <message>
+        <source>The analysis took longer than %1 seconds and was stopped. Press ANALYZE to try again; if it keeps happening, restart the terminal.</source>
+        <translation>分析耗时超过 %1 秒，已停止。请点击“分析”重试，如问题持续，请重启终端。</translation>
+    </message>
+    <message>
+        <source>The Python analytics are not ready yet. Finish the Python setup (the bar at the top of the window), then press ANALYZE again.
+
+%1</source>
+        <translation>Python 分析环境尚未就绪。请先按窗口顶部提示完成 Python 设置，再点击“分析”。
+
+%1</translation>
+    </message>
+    <message>
+        <source>Enter at least 12 monthly returns, oldest first - %1 usable rows were entered.</source>
+        <translation>请按时间先后输入至少 12 个月的收益率，当前有 %1 行有效数据。</translation>
+    </message>
+    <message>
+        <source>A date could not be read. Use YYYY-MM-DD, for example 2024-03-31.
+
+%1</source>
+        <translation>无法读取日期。请使用 YYYY-MM-DD 格式，例如 2024-03-31。
+
+%1</translation>
+    </message>
+    <message>
+        <source>An input of 0 (or a negative value) made the calculation impossible. Check the inputs that must be above 0 - price, income, rates, years.</source>
+        <translation>部分输入为零或负数，无法计算。请检查价格、收入、利率和年数等须为正数的参数。</translation>
+    </message>
+    <message>
+        <source>This method needs more data than the form provides: %1</source>
+        <translation>此方法还需要表单未提供的数据：%1</translation>
+    </message>
+    <message>
+        <source>The analysis did not return a readable result. Try again; details: %1</source>
+        <translation>分析结果无法读取，请重试。详情：%1</translation>
+    </message>
+    <message>
+        <source>COULD NOT ANALYZE</source>
+        <translation>无法分析</translation>
+    </message>
+    <message>
+        <source>Run the analyzer (Enter)</source>
+        <translation>运行分析器（Enter）</translation>
+    </message>
+    <message>
+        <source>Stop the running analysis (Esc)</source>
+        <translation>停止当前分析（Esc）</translation>
+    </message>
+    <message>
+        <source>Opening the product guide…</source>
+        <translation>正在打开产品指南…</translation>
+    </message>
+    <message>
+        <source>Analyzing %1…</source>
+        <translation>正在分析%1…</translation>
+    </message>
+    <message>
+        <source>Pick an analyzer.</source>
+        <translation>请选择分析器。</translation>
+    </message>
+    <message>
+        <source>Enter at least one dated capital call (and a later distribution or NAV) in the cash-flow grid.</source>
+        <translation>请在现金流表格中至少输入一笔带日期的出资缴款，以及其后的分配或净值。</translation>
+    </message>
+    <message>
+        <source>Enter the monthly returns in the grid - type them, paste a column from a spreadsheet or import a CSV.</source>
+        <translation>请在表格中输入月收益率，可直接输入、从电子表格粘贴一列或导入 CSV。</translation>
+    </message>
+    <message>
+        <source>PRODUCT GUIDE</source>
+        <translation>产品指南</translation>
+    </message>
+    <message>
+        <source>General product guide: the same text for every input, not an analysis of your numbers.</source>
+        <translation>通用产品指南，内容与输入无关，不对输入数据进行分析。</translation>
+    </message>
+    <message>
+        <source>Typical range for the rating</source>
+        <translation>该评级的典型区间</translation>
+    </message>
+    <message>
+        <source>This bond</source>
+        <translation>本债券</translation>
+    </message>
+    <message>
+        <source>Credit spread</source>
+        <translation>信用利差</translation>
+    </message>
+    <message>
+        <source>vs the typical range of its rating</source>
+        <translation>与该评级的典型区间对比</translation>
+    </message>
+    <message>
+        <source>Called</source>
+        <translation>已催缴</translation>
+    </message>
+    <message>
+        <source>Uncalled</source>
+        <translation>未催缴</translation>
+    </message>
+    <message>
+        <source>Commitment</source>
+        <translation>认缴额</translation>
+    </message>
+    <message>
+        <source>called vs uncalled</source>
+        <translation>已催缴与未催缴金额对比</translation>
+    </message>
+    <message>
+        <source>Figures</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Inputs</source>
+        <translation>输入参数</translation>
+    </message>
+    <message>
+        <source>Product guide: general text about this kind of product, the same whatever is entered - not a rating of any product.</source>
+        <translation>产品指南仅介绍此类产品的一般情况，内容与输入无关，不构成产品评级。</translation>
+    </message>
+    <message>
+        <source>Computed locally from the inputs above (Python analytics on this computer).</source>
+        <translation>根据以上输入在本机使用 Python 计算。</translation>
+    </message>
+    <message>
+        <source>Summary</source>
+        <translation>摘要</translation>
+    </message>
+    <message>
+        <source>Product guide: general text, the same for every input</source>
+        <translation>产品指南：内容通用，与输入无关</translation>
+    </message>
+    <message>
+        <source>COPIED</source>
+        <translation>已复制</translation>
+    </message>
+    <message>
+        <source>General product guide - the same for every input, not an analysis of your numbers</source>
+        <translation>通用产品指南，内容与输入无关，不对输入数据进行分析</translation>
+    </message>
+    <message>
+        <source>Product guide: general reading about this kind of product. It is the same text whatever you enter, so there is nothing to fill in, and it is not a rating of any product you hold.</source>
+        <translation>产品指南介绍此类产品的一般情况。内容与输入无关，无需填表，也不构成对所持产品的评级。</translation>
+    </message>
+    <message>
+        <source>No inputs - press ANALYZE to open the guide.</source>
+        <translation>无需输入参数，点击“分析”打开指南。</translation>
+    </message>
+    <message>
+        <source>VALUES ARE</source>
+        <translation>数值单位</translation>
+    </message>
+    <message>
+        <source>Percent (1.2 = 1.2%)</source>
+        <translation>百分数（1.2 = 1.2%）</translation>
+    </message>
+    <message>
+        <source>Decimals (0.012 = 1.2%)</source>
+        <translation>小数（0.012 = 1.2%）</translation>
+    </message>
+    <message>
+        <source>Return units</source>
+        <translation>收益率单位</translation>
+    </message>
+    <message>
+        <source>Dates were ignored: only %1 of %2 rows have one.</source>
+        <translation>已忽略日期，%2 行中仅 %1 行有日期。</translation>
+    </message>
+    <message>
+        <source>%1 rows</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>Every analysis runs on this computer from the numbers you enter; nothing is sent to a server.</source>
+        <translation>所有分析均使用输入的数据在本机运行，不向服务器发送这些数据。</translation>
+    </message>
+    <message>
+        <source>Analyzer</source>
+        <translation>分析器</translation>
+    </message>
+    <message>
+        <source>Analysis method</source>
+        <translation>分析方法</translation>
+    </message>
+    <message>
+        <source>Put this analyzer's example inputs back (your entries for it are replaced)</source>
+        <translation>恢复此分析器的示例输入（将替换当前输入）</translation>
+    </message>
+    <message>
+        <source>Reset inputs to the example</source>
+        <translation>恢复示例输入</translation>
+    </message>
+    <message>
+        <source>Run the selected analyzer</source>
+        <translation>运行所选分析器</translation>
+    </message>
+    <message>
+        <source>Copy the result (inputs, figures and tables) as tab-separated text</source>
+        <translation>复制结果（输入、指标和表格）为制表符分隔的文本</translation>
+    </message>
+    <message>
+        <source>Save the result (inputs, figures and tables) as a CSV file</source>
+        <translation>将结果（输入、指标和表格）保存为 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Save the result page as a PNG image</source>
+        <translation>将结果页保存为 PNG 图片</translation>
+    </message>
+    <message>
+        <source>Inputs changed since this result - press ANALYZE to update it.</source>
+        <translation>输入已更改，点击“分析”更新结果。</translation>
+    </message>
+    <message>
+        <source>Analysis stopped</source>
+        <translation>分析已停止</translation>
+    </message>
+    <message>
+        <source>Run it again with the inputs on the left.</source>
+        <translation>使用左侧输入重新运行。</translation>
+    </message>
+    <message>
+        <source>Price covered calls on live option chains, with payoff and Greeks, in the Derivatives tab.</source>
+        <translation>在“衍生品”页使用实时期权链为备兑看涨期权定价，并查看损益和希腊字母指标。</translation>
+    </message>
+    <message>
+        <source>OPEN DERIVATIVES</source>
+        <translation>打开衍生品</translation>
+    </message>
+    <message>
+        <source>LIVE DATA (free sources, on request)</source>
+        <translation>实时数据（免费来源，按需获取）</translation>
+    </message>
+    <message>
+        <source>Futures market</source>
+        <translation>期货市场</translation>
+    </message>
+    <message>
+        <source>Preferred ticker (e.g. JPM-PD)</source>
+        <translation>优先股代码（如 JPM-PD）</translation>
+    </message>
+    <message>
+        <source>Stock: ticker or name</source>
+        <translation>股票代码或名称</translation>
+    </message>
+    <message>
+        <source>CoinGecko id (bitcoin, ethereum, solana)</source>
+        <translation>CoinGecko ID（bitcoin、ethereum、solana）</translation>
+    </message>
+    <message>
+        <source>CoinGecko coin id</source>
+        <translation>CoinGecko 币种 ID</translation>
+    </message>
+    <message>
+        <source>The Treasury curve could not be loaded. Enter the yield by hand.</source>
+        <translation>无法加载国债收益率曲线，请手动输入收益率。</translation>
+    </message>
+    <message>
+        <source>The Treasury curve has no yield for that maturity. Enter it by hand.</source>
+        <translation>国债曲线缺少该期限的收益率，请手动输入。</translation>
+    </message>
+    <message>
+        <source>Risk-free rate: 3-month T-bill %1% · %2 · %3</source>
+        <translation>无风险利率：3 个月期美国国库券 %1% · %2 · %3</translation>
+    </message>
+    <message>
+        <source>Treasury par yield at %1 years: %2% (interpolated between curve tenors) · %3 · %4</source>
+        <translation>%1 年期国债平价收益率：%2%（在曲线期限之间插值） · %3 · %4</translation>
+    </message>
+    <message>
+        <source> · saved copy (%1)</source>
+        <translation> · 已保存的副本（%1）</translation>
+    </message>
+    <message>
+        <source>No futures prices for %1 right now. Enter them by hand.</source>
+        <translation>暂时没有 %1 的期货价格，请手动输入。</translation>
+    </message>
+    <message>
+        <source>spot = front contract %1</source>
+        <translation>现货取近月合约 %1 的价格</translation>
+    </message>
+    <message>
+        <source>%1 m = %2</source>
+        <translation>%1 个月 = %2</translation>
+    </message>
+    <message>
+        <source>The %1 curve had no usable prices. Enter them by hand.</source>
+        <translation>%1 曲线无可用价格，请手动输入。</translation>
+    </message>
+    <message>
+        <source>CFTC %1: speculators net %2 %3 contracts</source>
+        <translation>CFTC %1：投机者净%2 %3 张合约</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source> (%1 on the week)</source>
+        <translation>（本周变动 %1）</translation>
+    </message>
+    <message>
+        <source>World Bank %1: %2 %3 (%4), 36-month range %5 - %6</source>
+        <translation>世界银行 %1：%2 %3（%4），36 个月区间 %5 至 %6</translation>
+    </message>
+    <message>
+        <source>, %1% over 12 months</source>
+        <translation>，过去 12 个月变动 %1%</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>Enter a ticker first.</source>
+        <translation>请先输入证券代码。</translation>
+    </message>
+    <message>
+        <source>No price for %1. Enter it by hand.</source>
+        <translation>没有 %1 的价格，请手动输入。</translation>
+    </message>
+    <message>
+        <source>price %1 %2</source>
+        <translation>价格 %1 %2</translation>
+    </message>
+    <message>
+        <source>dividend rate from a %1 yield on the price (%2 per share a year)</source>
+        <translation>按市价股息率 %1 推算股息率（每股每年 %2）</translation>
+    </message>
+    <message>
+        <source>no dividend figure: enter the dividend rate by hand</source>
+        <translation>无股息数据，请手动输入股息率</translation>
+    </message>
+    <message>
+        <source>Enter a CoinGecko coin id first (bitcoin, ethereum).</source>
+        <translation>请先输入 CoinGecko 币种 ID（如 bitcoin、ethereum）。</translation>
+    </message>
+    <message>
+        <source>market cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>24h volume</source>
+        <translation>24 小时成交额</translation>
+    </message>
+    <message>
+        <source>circulating supply</source>
+        <translation>流通量</translation>
+    </message>
+    <message>
+        <source>maximum supply</source>
+        <translation>最大供应量</translation>
+    </message>
+    <message>
+        <source>no maximum supply (uncapped): enter one to model dilution</source>
+        <translation>供应量无上限，请输入假设上限以模拟稀释</translation>
+    </message>
+    <message>
+        <source>%1 (%2): %3 · CoinGecko (USD) · as of %4</source>
+        <translation>%1（%2）：%3 · CoinGecko (USD) · 截至 %4</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>表格</translation>
     </message>
 </context>
 <context>
@@ -137053,6 +137541,7530 @@ It stops monitoring immediately. Its alert history is kept.</source>
     <message>
         <source>Failed to write file (disk full?): %1</source>
         <translation>无法写入文件（磁盘可能已满）：%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::alt::AltAllocationPanel</name>
+    <message>
+        <source>No portfolio (alternatives only)</source>
+        <translation>不选投资组合（仅另类资产）</translation>
+    </message>
+    <message>
+        <source>The portfolio could not be valued (%1). Alternatives are shown on their own.</source>
+        <translation>无法为投资组合估值（%1）。仅显示另类资产。</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Loading portfolios…</source>
+        <translation>正在加载投资组合…</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>OPEN PORTFOLIO</source>
+        <translation>打开投资组合</translation>
+    </message>
+    <message>
+        <source>OTHER ALTERNATIVE HOLDINGS</source>
+        <translation>其他另类资产持仓</translation>
+    </message>
+    <message>
+        <source>LIQUIDITY</source>
+        <translation>流动性</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>Locked</source>
+        <translation>锁定</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>How soon the holding can be turned into cash (notice and redemption terms, lock-ups)</source>
+        <translation>持仓变现所需时间（提前通知期、赎回条款、锁定期）</translation>
+    </message>
+    <message>
+        <source>UNFUNDED</source>
+        <translation>未出资额</translation>
+    </message>
+    <message>
+        <source>Commitment not yet called (blank = none)</source>
+        <translation>尚未催缴的认缴额（留空表示无）</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>CLASS</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>holdings the Portfolio tab does not price: direct property, a hedge fund, art; private-market funds come from PRIVATE MARKETS</source>
+        <translation>投资组合页未定价的持仓，如直接持有的房产、对冲基金和艺术品。私募市场基金来自“私募市场”页</translation>
+    </message>
+    <message>
+        <source>Reading the portfolio and the fund book…</source>
+        <translation>正在读取投资组合和基金台账…</translation>
+    </message>
+    <message>
+        <source>Could not save the holdings - your edits stay on screen.</source>
+        <translation>持仓保存失败，编辑内容仍保留在页面上。</translation>
+    </message>
+    <message>
+        <source>No portfolio chosen: alternatives only.</source>
+        <translation>未选择投资组合，仅显示另类资产。</translation>
+    </message>
+    <message>
+        <source>%1 portfolio holding(s) without a price are left out.</source>
+        <translation>已排除投资组合中 %1 项无价格的持仓。</translation>
+    </message>
+    <message>
+        <source>Funds in another currency are left out (no conversion here): %1.</source>
+        <translation>已排除其他币种的基金（此处不换汇）：%1。</translation>
+    </message>
+    <message>
+        <source>No NAV statement yet, counted at zero value: %1.</source>
+        <translation>以下基金尚无净值报告，按零估值：%1。</translation>
+    </message>
+    <message>
+        <source>Amounts in %1. Stress: listed assets move, private NAVs are held (they lag), calls are paid from listed assets, no distributions.</source>
+        <translation>金额单位为 %1。压力情景下，上市资产价格变化，私募资产净值因披露滞后保持不变。变现上市资产以缴付出资，假设无分配。</translation>
+    </message>
+    <message>
+        <source>Values in %1, the portfolio's base currency. %2 row(s) used.</source>
+        <translation>按投资组合本位币 %1 计价。已采用 %2 行。</translation>
+    </message>
+    <message>
+        <source>Alternatives allocation and liquidity</source>
+        <translation>另类资产配置与流动性</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>合计</translation>
+    </message>
+    <message>
+        <source>Alternatives</source>
+        <translation>另类资产</translation>
+    </message>
+    <message>
+        <source>Alternatives weight</source>
+        <translation>另类资产占比</translation>
+    </message>
+    <message>
+        <source>Unfunded</source>
+        <translation>未出资额</translation>
+    </message>
+    <message>
+        <source>Cover by 90-day liquidity</source>
+        <translation>90 天流动性覆盖倍数</translation>
+    </message>
+    <message>
+        <source>Liquidity ladder (cumulative)</source>
+        <translation>流动性阶梯（累计）</translation>
+    </message>
+    <message>
+        <source>% of total</source>
+        <translation>占总额百分比</translation>
+    </message>
+    <message>
+        <source>Horizon</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>Stress: the denominator effect</source>
+        <translation>压力测试：分母效应</translation>
+    </message>
+    <message>
+        <source>Alternatives weight %</source>
+        <translation>另类资产占比 (%)</translation>
+    </message>
+    <message>
+        <source>Liquid within 90 days</source>
+        <translation>90 天内可变现</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>情景</translation>
+    </message>
+    <message>
+        <source>Cover (x)</source>
+        <translation>覆盖倍数 (x)</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::alt::AltDueDiligencePanel</name>
+    <message>
+        <source> · saved copy</source>
+        <translation> · 已保存的副本</translation>
+    </message>
+    <message>
+        <source> bp</source>
+        <translation> bp</translation>
+    </message>
+    <message>
+        <source>Margin over the base rate</source>
+        <translation>高于基准利率的利差</translation>
+    </message>
+    <message>
+        <source>SPREAD</source>
+        <translation>利差</translation>
+    </message>
+    <message>
+        <source>BASE RATE FLOOR</source>
+        <translation>基准利率下限</translation>
+    </message>
+    <message>
+        <source>Minimum base rate</source>
+        <translation>最低基准利率</translation>
+    </message>
+    <message>
+        <source>Annual coupon of a fixed-rate loan</source>
+        <translation>固定利率贷款的年票息率</translation>
+    </message>
+    <message>
+        <source>FIXED COUPON</source>
+        <translation>固定票面利率</translation>
+    </message>
+    <message>
+        <source>REFERENCE YIELD (FIXED)</source>
+        <translation>参考收益率（固定）</translation>
+    </message>
+    <message>
+        <source>Treasury / swap yield at the same maturity, for the spread of a fixed-rate loan (0 = no spread shown)</source>
+        <translation>同期限国债或掉期收益率，用于计算固定利率贷款的利差（0 表示不显示利差）</translation>
+    </message>
+    <message>
+        <source> yrs</source>
+        <translation> 年</translation>
+    </message>
+    <message>
+        <source>MATURITY</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>Years to final repayment</source>
+        <translation>距最终还款的年数</translation>
+    </message>
+    <message>
+        <source>Semi-annual</source>
+        <translation>每半年</translation>
+    </message>
+    <message>
+        <source>Payment frequency</source>
+        <translation>付款频率</translation>
+    </message>
+    <message>
+        <source>PAYMENTS</source>
+        <translation>付款频率</translation>
+    </message>
+    <message>
+        <source>AMORTISATION A YEAR</source>
+        <translation>年摊还比例</translation>
+    </message>
+    <message>
+        <source>Straight-line repayment, % of the original face each year; the rest at maturity</source>
+        <translation>按原始面值的固定比例逐年等额偿还本金，余额到期偿还</translation>
+    </message>
+    <message>
+        <source>EXPECTED REPAYMENT (TAKEOUT)</source>
+        <translation>预计还款（再融资）</translation>
+    </message>
+    <message>
+        <source>Years until you expect the loan to be refinanced at par (0 = held to maturity)</source>
+        <translation>预计按面值再融资前的年数（0 表示持有至到期）</translation>
+    </message>
+    <message>
+        <source>DEFAULT PROBABILITY A YEAR</source>
+        <translation>年违约概率</translation>
+    </message>
+    <message>
+        <source>Your estimate of the annual probability of default</source>
+        <translation>您估计的年度违约概率</translation>
+    </message>
+    <message>
+        <source>LOSS GIVEN DEFAULT</source>
+        <translation>违约损失率</translation>
+    </message>
+    <message>
+        <source>Share of the exposure lost in a default (1 - recovery)</source>
+        <translation>违约时的敞口损失比例（1 − 回收率）</translation>
+    </message>
+    <message>
+        <source>CALCULATE</source>
+        <translation>计算</translation>
+    </message>
+    <message>
+        <source>Floating coupons hold today's base rate flat (no forward curve is assumed). Expected loss is PD x LGD a year; the loss-adjusted yield subtracts it from the yield.</source>
+        <translation>浮动票息假设当前基准利率不变（未采用远期曲线）。年度预期损失率为 PD × LGD，收益率扣除该损失率即为损失调整后收益率。</translation>
+    </message>
+    <message>
+        <source>LOAN ANALYTICS</source>
+        <translation>贷款分析</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Balance</source>
+        <translation>余额</translation>
+    </message>
+    <message>
+        <source>Interest</source>
+        <translation>利息</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>期次</translation>
+    </message>
+    <message>
+        <source>Principal</source>
+        <translation>本金</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>Private credit: loan analytics</source>
+        <translation>私人信贷：贷款分析</translation>
+    </message>
+    <message>
+        <source>Yield</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>Loss-adjusted yield</source>
+        <translation>损失调整后收益率</translation>
+    </message>
+    <message>
+        <source>Spread</source>
+        <translation>利差</translation>
+    </message>
+    <message>
+        <source>Modified duration</source>
+        <translation>修正久期</translation>
+    </message>
+    <message>
+        <source>yrs</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Expected loss a year</source>
+        <translation>年度预期损失率</translation>
+    </message>
+    <message>
+        <source>Cumulative default probability</source>
+        <translation>累计违约概率</translation>
+    </message>
+    <message>
+        <source>Coupon</source>
+        <translation>票面利率</translation>
+    </message>
+    <message>
+        <source>Payments</source>
+        <translation>付款次数</translation>
+    </message>
+    <message>
+        <source>Cash-flow schedule</source>
+        <translation>现金流计划表</translation>
+    </message>
+    <message>
+        <source>Floating coupons hold today's base rate flat. Expected loss = PD x LGD a year; the loss-adjusted yield subtracts it from the yield.</source>
+        <translation>浮动票息假设当前基准利率不变。年度预期损失率 = PD × LGD，收益率扣除该损失率即为损失调整后收益率。</translation>
+    </message>
+    <message>
+        <source>CHECKLIST</source>
+        <translation>核查清单</translation>
+    </message>
+    <message>
+        <source>Saved checklist</source>
+        <translation>已保存的清单</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>Start a checklist from a template</source>
+        <translation>从模板新建清单</translation>
+    </message>
+    <message>
+        <source>RENAME</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>Rename this checklist</source>
+        <translation>重命名此清单</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Delete this checklist</source>
+        <translation>删除此清单</translation>
+    </message>
+    <message>
+        <source>Copy as a Markdown checklist</source>
+        <translation>复制为 Markdown 清单</translation>
+    </message>
+    <message>
+        <source>Save as a CSV file (section, item, status, note)</source>
+        <translation>保存为 CSV 文件（分组、项目、状态、备注）</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Section</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>%1 checks</source>
+        <translation>%1 个核查项</translation>
+    </message>
+    <message>
+        <source>No due-diligence checklist yet</source>
+        <translation>暂无尽职调查清单</translation>
+    </message>
+    <message>
+        <source>Start one per fund or deal you are reviewing: mark each check done, n/a or an issue and keep notes. Saved on this computer only.</source>
+        <translation>为每只基金或每笔交易建立清单，将各项标为已完成、不适用或有问题，并添加备注。仅保存在本机。</translation>
+    </message>
+    <message>
+        <source>TEMPLATES</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>NEW PRIVATE EQUITY CHECKLIST</source>
+        <translation>新建私募股权清单</translation>
+    </message>
+    <message>
+        <source>NEW PRIVATE CREDIT CHECKLIST</source>
+        <translation>新建私人信贷清单</translation>
+    </message>
+    <message>
+        <source>A working list drawn from public due-diligence questionnaires, not legal advice</source>
+        <translation>本清单参考公开尽职调查问卷编制，不构成法律意见</translation>
+    </message>
+    <message>
+        <source>CHECK</source>
+        <translation>核查项</translation>
+    </message>
+    <message>
+        <source>NOTE</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Loading checklists…</source>
+        <translation>正在加载清单…</translation>
+    </message>
+    <message>
+        <source>Saved checklists could not be read.</source>
+        <translation>无法读取已保存的清单。</translation>
+    </message>
+    <message>
+        <source>Double-click to write a note</source>
+        <translation>双击填写备注</translation>
+    </message>
+    <message>
+        <source>Saved %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>Fund or deal name:</source>
+        <translation>基金或交易名称：</translation>
+    </message>
+    <message>
+        <source>New checklist</source>
+        <translation>新建清单</translation>
+    </message>
+    <message>
+        <source>Could not save - your edits stay on screen</source>
+        <translation>保存失败，编辑内容仍保留在页面上</translation>
+    </message>
+    <message>
+        <source>Saved</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>Rename checklist</source>
+        <translation>重命名清单</translation>
+    </message>
+    <message>
+        <source>Delete checklist</source>
+        <translation>删除清单</translation>
+    </message>
+    <message>
+        <source>Delete the checklist "%1" and its notes?</source>
+        <translation>删除清单“%1”及其备注？</translation>
+    </message>
+    <message>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>Could not save - try again</source>
+        <translation>保存失败，请重试</translation>
+    </message>
+    <message>
+        <source>%1 of %2 applicable checks done (%3%)  ·  %4 issue(s)  ·  %5 not applicable</source>
+        <translation>适用项已完成 %1/%2（%3%）  ·  %4 项有问题  ·  %5 项不适用</translation>
+    </message>
+    <message>
+        <source>Due diligence: %1</source>
+        <translation>尽职调查：%1</translation>
+    </message>
+    <message>
+        <source>issue</source>
+        <translation>有问题</translation>
+    </message>
+    <message>
+        <source>Checklist</source>
+        <translation>清单</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>核查项</translation>
+    </message>
+    <message>
+        <source>A working list drawn from public due-diligence questionnaires, not legal advice.</source>
+        <translation>本清单参考公开尽职调查问卷编制，不构成法律意见。</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>PRIVATE CREDIT</source>
+        <translation>私人信贷</translation>
+    </message>
+    <message>
+        <source>DUE DILIGENCE</source>
+        <translation>尽职调查</translation>
+    </message>
+    <message>
+        <source>FACE AMOUNT</source>
+        <translation>面值</translation>
+    </message>
+    <message>
+        <source>Principal you hold</source>
+        <translation>持有的本金</translation>
+    </message>
+    <message>
+        <source>PRICE (% OF PAR)</source>
+        <translation>价格（占面值 %）</translation>
+    </message>
+    <message>
+        <source>What you pay, % of face</source>
+        <translation>支付价格占面值的百分比</translation>
+    </message>
+    <message>
+        <source>UPFRONT FEE / OID</source>
+        <translation>前端费 / 原始发行折价（OID）</translation>
+    </message>
+    <message>
+        <source>Fee received at close, % of face (raises the yield)</source>
+        <translation>交割时收到的费用，占面值的百分比（提高收益率）</translation>
+    </message>
+    <message>
+        <source>Floating (base + spread)</source>
+        <translation>浮动（基准利率 + 利差）</translation>
+    </message>
+    <message>
+        <source>Fixed</source>
+        <translation>固定</translation>
+    </message>
+    <message>
+        <source>Coupon type</source>
+        <translation>票息类型</translation>
+    </message>
+    <message>
+        <source>COUPON</source>
+        <translation>票面利率</translation>
+    </message>
+    <message>
+        <source>BASE RATE (TODAY)</source>
+        <translation>当前基准利率</translation>
+    </message>
+    <message>
+        <source>The loan's reference rate today (e.g. 3-month SOFR); held flat over the life</source>
+        <translation>贷款当前参考利率（如 3 个月 SOFR），假设存续期内不变</translation>
+    </message>
+    <message>
+        <source>3-MONTH T-BILL</source>
+        <translation>3 个月期美国国库券</translation>
+    </message>
+    <message>
+        <source>Fill the base rate with the 3-month Treasury bill yield (U.S. Treasury daily curve) - close to, not the same as, SOFR</source>
+        <translation>使用美国财政部每日收益率曲线中的 3 个月期国库券收益率填入基准利率。该收益率接近 SOFR，但两者有别</translation>
+    </message>
+    <message>
+        <source>Fetching…</source>
+        <translation>正在获取…</translation>
+    </message>
+    <message>
+        <source>The Treasury curve could not be loaded.</source>
+        <translation>无法加载美国国债收益率曲线。</translation>
+    </message>
+    <message>
+        <source>No 3-month yield on the curve.</source>
+        <translation>收益率曲线缺少 3 个月期数据。</translation>
+    </message>
+    <message>
+        <source>3-month T-bill %1% · %2 · %3</source>
+        <translation>3 个月期美国国库券 %1% · %2 · %3</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::alt::AltFundAnalyticsPanel</name>
+    <message>
+        <source>RETURN SERIES</source>
+        <translation>收益率序列</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Returns I enter or paste</source>
+        <translation>手动输入或粘贴收益率</translation>
+    </message>
+    <message>
+        <source>A ticker (Yahoo Finance)</source>
+        <translation>证券代码（Yahoo Finance）</translation>
+    </message>
+    <message>
+        <source>Optional: SPY, AGG, ACWI… (downloads prices)</source>
+        <translation>可选：SPY、AGG、ACWI…（将下载价格）</translation>
+    </message>
+    <message>
+        <source>Annual risk-free rate for Sharpe, Sortino and alpha</source>
+        <translation>用于计算夏普比率、索提诺比率和阿尔法的年化无风险利率</translation>
+    </message>
+    <message>
+        <source> months</source>
+        <translation> 个月</translation>
+    </message>
+    <message>
+        <source>Illiquid series: also show unsmoothed figures</source>
+        <translation>低流动性序列：同时显示去平滑数据</translation>
+    </message>
+    <message>
+        <source>Geltner first-order unsmoothing for appraisal-based or lagged NAVs (private real estate, private credit, some hedge funds): removes the autocorrelation that makes reported volatility look low</source>
+        <translation>对依赖评估或披露滞后的净值（私募房地产、私人信贷和部分对冲基金）使用 Geltner 一阶去平滑法，消除导致报告波动率偏低的自相关</translation>
+    </message>
+    <message>
+        <source>SOURCE</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>BENCHMARK</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>RISK-FREE</source>
+        <translation>无风险利率</translation>
+    </message>
+    <message>
+        <source>ROLLING WINDOW</source>
+        <translation>滚动窗口</translation>
+    </message>
+    <message>
+        <source>Fund or ETF: QAI, DBMF, HDG…</source>
+        <translation>基金或 ETF：QAI、DBMF、HDG…</translation>
+    </message>
+    <message>
+        <source>TICKER</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>PERIOD</source>
+        <translation>区间</translation>
+    </message>
+    <message>
+        <source>MONTHLY RETURNS IN</source>
+        <translation>月收益率单位</translation>
+    </message>
+    <message>
+        <source>percent (1.5 = +1.5%)</source>
+        <translation>百分数（1.5 = +1.5%）</translation>
+    </message>
+    <message>
+        <source>decimals (0.015)</source>
+        <translation>小数（0.015）</translation>
+    </message>
+    <message>
+        <source>MONTH (optional)</source>
+        <translation>月份（可选）</translation>
+    </message>
+    <message>
+        <source>RETURN</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>One row per month. Paste a column of returns, or date + return.</source>
+        <translation>每月一行。可粘贴一列收益率，或日期和收益率两列。</translation>
+    </message>
+    <message>
+        <source>Illustrative example returns - replace them with your fund's monthly returns.</source>
+        <translation>此处为示例收益率，请替换为您基金的月收益率。</translation>
+    </message>
+    <message>
+        <source>FUND ANALYTICS</source>
+        <translation>基金分析</translation>
+    </message>
+    <message>
+        <source>CAGR</source>
+        <translation>复合年增长率（CAGR）</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>Sortino</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>Max drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>VaR 95% (1 month)</source>
+        <translation>95% VaR（1 个月）</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>Alpha (annual)</source>
+        <translation>阿尔法（年化）</translation>
+    </message>
+    <message>
+        <source>Up capture</source>
+        <translation>上涨捕获率</translation>
+    </message>
+    <message>
+        <source>Down capture</source>
+        <translation>下跌捕获率</translation>
+    </message>
+    <message>
+        <source>GROWTH OF 100 AND DRAWDOWN</source>
+        <translation>初始值 100 的增长与回撤</translation>
+    </message>
+    <message>
+        <source>ROLLING RETURN AND VOLATILITY</source>
+        <translation>滚动收益率与波动率</translation>
+    </message>
+    <message>
+        <source>MONTHLY RETURNS (%)</source>
+        <translation>月收益率 (%)</translation>
+    </message>
+    <message>
+        <source>DISTRIBUTION OF MONTHLY RETURNS (%)</source>
+        <translation>月收益率分布 (%)</translation>
+    </message>
+    <message>
+        <source>Computing the return statistics…</source>
+        <translation>正在计算收益率统计数据…</translation>
+    </message>
+    <message>
+        <source>Growth of 100</source>
+        <translation>初始值 100 的增长</translation>
+    </message>
+    <message>
+        <source>Monthly returns</source>
+        <translation>月收益率</translation>
+    </message>
+    <message>
+        <source>Fund analytics</source>
+        <translation>基金分析</translation>
+    </message>
+    <message>
+        <source>Return statistics, benchmark comparison (beta, alpha, capture), rolling figures and the monthly grid. Not run automatically: it downloads prices from Yahoo Finance.</source>
+        <translation>统计收益率、对比基准（贝塔、阿尔法与捕获率）、计算滚动指标并展示月度表格。需从 Yahoo Finance 下载价格，请手动运行。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance prices · no credits</source>
+        <translation>Yahoo Finance 价格 · 不消耗积分</translation>
+    </message>
+    <message>
+        <source>Fund</source>
+        <translation>基金</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n month(s) entered</source>
+        <translation>
+            <numerusform>已输入 %n 个月</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>WHAT WILL BE ANALYSED</source>
+        <translation>分析内容</translation>
+    </message>
+    <message>
+        <source>Could not analyse the series</source>
+        <translation>无法分析该序列</translation>
+    </message>
+    <message>
+        <source>%1 months</source>
+        <translation>%1 个月</translation>
+    </message>
+    <message>
+        <source>unsmoothed %1</source>
+        <translation>去平滑后 %1</translation>
+    </message>
+    <message>
+        <source>CVaR %1</source>
+        <translation>CVaR %1</translation>
+    </message>
+    <message>
+        <source>no benchmark</source>
+        <translation>无基准</translation>
+    </message>
+    <message>
+        <source>vs %1</source>
+        <translation>与 %1 对比</translation>
+    </message>
+    <message>
+        <source>Unsmoothed with rho = %1 (lag-1 autocorrelation).</source>
+        <translation>已去平滑，ρ = %1（一阶自相关系数）。</translation>
+    </message>
+    <message>
+        <source>%1 (same months)</source>
+        <translation>%1（相同月份）</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Rolling %1-month return</source>
+        <translation>滚动 %1 个月收益率</translation>
+    </message>
+    <message>
+        <source>Rolling volatility (annual)</source>
+        <translation>滚动波动率（年化）</translation>
+    </message>
+    <message>
+        <source>VaR 95%</source>
+        <translation>95% VaR</translation>
+    </message>
+    <message>
+        <source>CVaR 95%</source>
+        <translation>95% CVaR</translation>
+    </message>
+    <message>
+        <source>Statistic</source>
+        <translation>统计指标</translation>
+    </message>
+    <message>
+        <source>%1 unsmoothed</source>
+        <translation>%1（去平滑后）</translation>
+    </message>
+    <message>
+        <source>Cumulative return</source>
+        <translation>累计收益率</translation>
+    </message>
+    <message>
+        <source>Volatility (annual)</source>
+        <translation>波动率（年化）</translation>
+    </message>
+    <message>
+        <source>Best month</source>
+        <translation>最佳月份</translation>
+    </message>
+    <message>
+        <source>Worst month</source>
+        <translation>最差月份</translation>
+    </message>
+    <message>
+        <source>Positive months</source>
+        <translation>正收益月份</translation>
+    </message>
+    <message>
+        <source>Beta vs %1</source>
+        <translation>相对 %1 的贝塔系数</translation>
+    </message>
+    <message>
+        <source>Correlation</source>
+        <translation>相关系数</translation>
+    </message>
+    <message>
+        <source>R squared</source>
+        <translation>决定系数 R²</translation>
+    </message>
+    <message>
+        <source>Tracking error</source>
+        <translation>跟踪误差</translation>
+    </message>
+    <message>
+        <source>Information ratio</source>
+        <translation>信息比率</translation>
+    </message>
+    <message>
+        <source>Fund analytics: %1</source>
+        <translation>基金分析：%1</translation>
+    </message>
+    <message>
+        <source>Up / down capture</source>
+        <translation>上涨 / 下跌捕获率</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>Months</source>
+        <translation>月数</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>起始</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>结束</translation>
+    </message>
+    <message>
+        <source>Risk-free (annual)</source>
+        <translation>无风险利率（年化）</translation>
+    </message>
+    <message>
+        <source>3Y</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5Y</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>10Y</source>
+        <translation>10 年</translation>
+    </message>
+    <message>
+        <source>MAX</source>
+        <translation>全部</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::alt::AltPrivateMarketsPanel</name>
+    <message>
+        <source> yrs</source>
+        <translation> 年</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>Yield</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance prices · no credits</source>
+        <translation>Yahoo Finance 价格 · 不消耗积分</translation>
+    </message>
+    <message>
+        <source>Fund</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>Unfunded</source>
+        <translation>未出资额</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>RUN PME</source>
+        <translation>计算 PME</translation>
+    </message>
+    <message>
+        <source>Download the index prices (Yahoo Finance) and compare the fund with them</source>
+        <translation>下载 Yahoo Finance 指数价格并与基金比较</translation>
+    </message>
+    <message>
+        <source>Total-return index (adjusted close). Not run automatically: it downloads prices.</source>
+        <translation>全收益指数（复权收盘价）。需下载价格，请手动运行。</translation>
+    </message>
+    <message>
+        <source>KS-PME</source>
+        <translation>KS-PME</translation>
+    </message>
+    <message>
+        <source>Direct Alpha</source>
+        <translation>直接阿尔法</translation>
+    </message>
+    <message>
+        <source>Fund IRR</source>
+        <translation>基金 IRR</translation>
+    </message>
+    <message>
+        <source>Long-Nickels PME IRR</source>
+        <translation>Long-Nickels PME 内部收益率</translation>
+    </message>
+    <message>
+        <source>PME+ IRR</source>
+        <translation>PME+ 内部收益率</translation>
+    </message>
+    <message>
+        <source>Index return</source>
+        <translation>指数收益率</translation>
+    </message>
+    <message>
+        <source>FUND VALUE VS THE SAME CASH FLOWS IN THE INDEX</source>
+        <translation>基金价值与相同现金流投资指数的价值对比</translation>
+    </message>
+    <message>
+        <source>Downloading index prices and computing the PME…</source>
+        <translation>正在下载指数价格并计算 PME…</translation>
+    </message>
+    <message>
+        <source>Fund vs index</source>
+        <translation>基金与指数对比</translation>
+    </message>
+    <message>
+        <source>COMMITMENT PACING</source>
+        <translation>认缴节奏</translation>
+    </message>
+    <message>
+        <source>Share of the uncalled commitment called in year 1, 2, 3 … (in %); the last value repeats for the remaining years</source>
+        <translation>第 1、2、3… 年催缴金额占尚未催缴认缴额的比例（%），后续年份沿用最后一个数值</translation>
+    </message>
+    <message>
+        <source>Bow: how late distributions come (higher = later; about 2.5 for buyout)</source>
+        <translation>分配曲率：数值越大，分配越晚（并购基金约为 2.5）</translation>
+    </message>
+    <message>
+        <source>Annual growth of the NAV</source>
+        <translation>净值年增长率</translation>
+    </message>
+    <message>
+        <source>Minimum annual distribution rate (income funds)</source>
+        <translation>最低年度分配率（收益型基金）</translation>
+    </message>
+    <message>
+        <source>Commit the same amount every year for this many years (a programme)</source>
+        <translation>连续多少年按相同金额逐年认缴</translation>
+    </message>
+    <message>
+        <source>COMMITMENT PER FUND</source>
+        <translation>每只基金认缴额</translation>
+    </message>
+    <message>
+        <source>FUND LIFE</source>
+        <translation>基金存续期</translation>
+    </message>
+    <message>
+        <source>BOW</source>
+        <translation>分配曲率</translation>
+    </message>
+    <message>
+        <source>CALL RATES (%)</source>
+        <translation>催缴比例 (%)</translation>
+    </message>
+    <message>
+        <source>NAV GROWTH</source>
+        <translation>净值增长率</translation>
+    </message>
+    <message>
+        <source>YIELD</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>VINTAGES (YEARLY)</source>
+        <translation>认缴批次（每年一期）</translation>
+    </message>
+    <message>
+        <source>Peak net outflow</source>
+        <translation>净流出峰值</translation>
+    </message>
+    <message>
+        <source>Peak in year</source>
+        <translation>峰值年份</translation>
+    </message>
+    <message>
+        <source>Cash breakeven</source>
+        <translation>现金收支平衡</translation>
+    </message>
+    <message>
+        <source>Total called</source>
+        <translation>累计催缴额</translation>
+    </message>
+    <message>
+        <source>Total distributed</source>
+        <translation>累计分配额</translation>
+    </message>
+    <message>
+        <source>Multiple</source>
+        <translation>倍数</translation>
+    </message>
+    <message>
+        <source>PROJECTED CALLS AND DISTRIBUTIONS BY YEAR</source>
+        <translation>各年预计催缴额与分配额</translation>
+    </message>
+    <message>
+        <source>Projecting calls, distributions and NAV…</source>
+        <translation>正在预测催缴额、分配额和净值…</translation>
+    </message>
+    <message>
+        <source>Calls and distributions</source>
+        <translation>催缴与分配</translation>
+    </message>
+    <message>
+        <source>THE WHOLE BOOK</source>
+        <translation>全部基金</translation>
+    </message>
+    <message>
+        <source>Pooled IRR</source>
+        <translation>合并 IRR</translation>
+    </message>
+    <message>
+        <source>Pooled TVPI</source>
+        <translation>合并 TVPI</translation>
+    </message>
+    <message>
+        <source>Pooled DPI</source>
+        <translation>合并 DPI</translation>
+    </message>
+    <message>
+        <source>Committed</source>
+        <translation>认缴额</translation>
+    </message>
+    <message>
+        <source>COMMITMENT BY STRATEGY</source>
+        <translation>按策略划分认缴额</translation>
+    </message>
+    <message>
+        <source>COMMITMENT BY VINTAGE</source>
+        <translation>按设立年份划分认缴额</translation>
+    </message>
+    <message>
+        <source>Pooling every fund in the book…</source>
+        <translation>正在汇总台账中的所有基金…</translation>
+    </message>
+    <message>
+        <source>By strategy</source>
+        <translation>按策略</translation>
+    </message>
+    <message>
+        <source>By vintage</source>
+        <translation>按设立年份</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Vintage</source>
+        <translation>设立年份</translation>
+    </message>
+    <message>
+        <source>No fund yet. ADD a fund and paste its cash flows, or start from the illustrative example fund.</source>
+        <translation>暂无基金。请添加基金并粘贴现金流，或从示例基金开始。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n fund(s). Cash flows stay on this computer (not synced).</source>
+        <translation>
+            <numerusform>共 %n 只基金。现金流仅保存在本机，不同步。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>CASH FLOWS · %1</source>
+        <translation>现金流 · %1</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n flow(s)</source>
+        <translation>
+            <numerusform>%n 笔现金流</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>e.g. Example Partners Fund IV</source>
+        <translation>如 Example Partners Fund IV</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Vintage year</source>
+        <translation>设立年份</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Commitment (in that currency)</source>
+        <translation>认缴额（按该币种计）</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Give the fund a name.</source>
+        <translation>请输入基金名称。</translation>
+    </message>
+    <message>
+        <source>Add a fund</source>
+        <translation>添加基金</translation>
+    </message>
+    <message>
+        <source>Example Buyout Fund (illustrative)</source>
+        <translation>并购基金（示例）</translation>
+    </message>
+    <message>
+        <source>Illustrative sample cash flows - replace them with a real fund's, or delete this fund.</source>
+        <translation>此为示例现金流，请替换为实际基金的现金流，或删除此基金。</translation>
+    </message>
+    <message>
+        <source>Edit fund</source>
+        <translation>编辑基金</translation>
+    </message>
+    <message>
+        <source>Delete fund</source>
+        <translation>删除基金</translation>
+    </message>
+    <message>
+        <source>Delete "%1" and all its cash flows from this computer? This cannot be undone.</source>
+        <translation>从本机删除“%1”及其全部现金流？此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>Editing…</source>
+        <translation>正在编辑…</translation>
+    </message>
+    <message>
+        <source>Saved %1 flow(s) · %2 row(s) not valid, not saved</source>
+        <translation>已保存 %1 笔现金流 · %2 行无效，未保存</translation>
+    </message>
+    <message numerus="yes">
+        <source>Saved · %n flow(s)</source>
+        <translation>
+            <numerusform>已保存 · %n 笔现金流</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Public market equivalent</source>
+        <translation>公开市场等价法（PME）</translation>
+    </message>
+    <message>
+        <source>Compares this fund with the same cash flows invested in %1: Kaplan-Schoar PME, Long-Nickels PME IRR, PME+ and Direct Alpha. Not run automatically: it downloads the index's price history from Yahoo Finance.</source>
+        <translation>比较该基金与相同现金流投资 %1 的表现，计算 Kaplan-Schoar PME、Long-Nickels PME 内部收益率、PME+ 和直接阿尔法。需从 Yahoo Finance 下载指数历史价格，请手动运行。</translation>
+    </message>
+    <message>
+        <source>Index</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>WHAT WILL BE COMPARED</source>
+        <translation>比较内容</translation>
+    </message>
+    <message>
+        <source>Could not compute the fund's performance</source>
+        <translation>无法计算基金业绩</translation>
+    </message>
+    <message>
+        <source>The fund book is not available</source>
+        <translation>无法读取基金台账</translation>
+    </message>
+    <message>
+        <source>No fund selected</source>
+        <translation>未选择基金</translation>
+    </message>
+    <message>
+        <source>Add a fund and its dated capital calls, distributions and NAV statements to see IRR, TVPI, DPI and the J-curve. The example fund is illustrative.</source>
+        <translation>添加基金及带日期的出资、分配和净值记录，即可查看 IRR、TVPI、DPI 和 J 曲线。示例基金仅供演示。</translation>
+    </message>
+    <message>
+        <source>Cash flows stay on this computer</source>
+        <translation>现金流仅保存在本机</translation>
+    </message>
+    <message>
+        <source>ADD FUND</source>
+        <translation>添加基金</translation>
+    </message>
+    <message>
+        <source>to %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>total value / paid-in</source>
+        <translation>总价值 / 实缴额</translation>
+    </message>
+    <message>
+        <source>distributed / paid-in</source>
+        <translation>已分配额 / 实缴额</translation>
+    </message>
+    <message>
+        <source>NAV / paid-in</source>
+        <translation>净值 / 实缴额</translation>
+    </message>
+    <message>
+        <source>%1 of commitment</source>
+        <translation>占认缴额的 %1</translation>
+    </message>
+    <message>
+        <source>statement %1</source>
+        <translation>报告日期 %1</translation>
+    </message>
+    <message>
+        <source>no NAV entered</source>
+        <translation>未输入净值</translation>
+    </message>
+    <message>
+        <source>set the commitment</source>
+        <translation>请设置认缴额</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ledger row(s) were not valid and were left out.</source>
+        <translation>
+            <numerusform>已排除 %n 行无效台账记录。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Net cash (distributed - paid-in)</source>
+        <translation>净现金流（分配额 − 实缴额）</translation>
+    </message>
+    <message>
+        <source>Year end</source>
+        <translation>年末</translation>
+    </message>
+    <message>
+        <source>IRR</source>
+        <translation>IRR</translation>
+    </message>
+    <message>
+        <source>Fund performance: %1</source>
+        <translation>基金业绩：%1</translation>
+    </message>
+    <message>
+        <source>Valuation date</source>
+        <translation>估值日期</translation>
+    </message>
+    <message>
+        <source>Cash flows</source>
+        <translation>现金流</translation>
+    </message>
+    <message>
+        <source>IRR: dated cash flows, actual/365 (Excel XIRR convention).</source>
+        <translation>IRR 按现金流实际日期计算，计息基准为实际天数/365（沿用 Excel XIRR 惯例）。</translation>
+    </message>
+    <message>
+        <source>Could not load prices for %1 - PME not shown; fund metrics above are unaffected. (%2)</source>
+        <translation>无法加载 %1 价格，暂不显示 PME。上方基金指标不受影响。（%2）</translation>
+    </message>
+    <message>
+        <source>PME not available</source>
+        <translation>暂无 PME 数据</translation>
+    </message>
+    <message>
+        <source>Pick a fund with cash flows (or add the illustrative example fund) to compare it with a public index.</source>
+        <translation>请选择有现金流记录的基金（或添加示例基金），与公开市场指数比较。</translation>
+    </message>
+    <message>
+        <source>fund beat %1</source>
+        <translation>基金跑赢 %1</translation>
+    </message>
+    <message>
+        <source>fund lagged %1</source>
+        <translation>基金跑输 %1</translation>
+    </message>
+    <message>
+        <source>a year over %1</source>
+        <translation>相对 %1 的年化超额收益</translation>
+    </message>
+    <message>
+        <source>%1 to %2</source>
+        <translation>%1 至 %2</translation>
+    </message>
+    <message>
+        <source>Index: %1, %2.</source>
+        <translation>指数：%1，%2。</translation>
+    </message>
+    <message>
+        <source>Fund: NAV + distributions to date</source>
+        <translation>基金：净值 + 累计分配额</translation>
+    </message>
+    <message>
+        <source>Same calls in %1, net of distributions</source>
+        <translation>以相同缴款投资 %1，扣除分配额</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>What it says</source>
+        <translation>含义</translation>
+    </message>
+    <message>
+        <source>Index-compounded distributions plus NAV over index-compounded calls; above 1 = the fund beat the index</source>
+        <translation>按指数复利累积的分配额与净值之和，除以按指数复利累积的出资额；大于 1 表示基金跑赢指数</translation>
+    </message>
+    <message>
+        <source>Annual excess return over the index (Gredil, Griffiths &amp; Stucke 2014)</source>
+        <translation>相对指数的年化超额收益率（Gredil、Griffiths 和 Stucke，2014）</translation>
+    </message>
+    <message>
+        <source>The fund's own dated IRR</source>
+        <translation>基金按实际日期计算的 IRR</translation>
+    </message>
+    <message>
+        <source>IRR had the calls bought the index and distributions sold it</source>
+        <translation>假设出资时买入指数，分配时卖出指数所得的 IRR</translation>
+    </message>
+    <message>
+        <source>Distributions scaled so the index position ends at the fund's NAV</source>
+        <translation>调整分配额，使期末指数持仓价值等于基金净值</translation>
+    </message>
+    <message>
+        <source>Index total return</source>
+        <translation>指数总收益率</translation>
+    </message>
+    <message>
+        <source>Over the fund's life</source>
+        <translation>基金存续期内</translation>
+    </message>
+    <message>
+        <source>Public market equivalent: %1 vs %2</source>
+        <translation>公开市场等价法：%1 与 %2 对比</translation>
+    </message>
+    <message>
+        <source>Call rates are percentages between 0 and 100, separated by commas (e.g. 25, 33.3, 50).</source>
+        <translation>催缴比例应为 0 到 100 之间的百分数，用英文逗号分隔（如 25, 33.3, 50）。</translation>
+    </message>
+    <message>
+        <source>Enter at least one call rate (e.g. 25, 33.3, 50).</source>
+        <translation>请至少输入一个催缴比例（如 25, 33.3, 50）。</translation>
+    </message>
+    <message>
+        <source>Could not project the commitments</source>
+        <translation>无法预测认缴计划</translation>
+    </message>
+    <message>
+        <source>largest cumulative net cash out</source>
+        <translation>最大累计净现金流出额</translation>
+    </message>
+    <message>
+        <source>Year %1</source>
+        <translation>第 %1 年</translation>
+    </message>
+    <message>
+        <source>not reached</source>
+        <translation>尚未达到</translation>
+    </message>
+    <message>
+        <source>cumulative net cash back to zero</source>
+        <translation>累计净现金流回到零</translation>
+    </message>
+    <message>
+        <source>(distributions + final NAV) / calls</source>
+        <translation>（分配额 + 期末净值）/ 催缴额</translation>
+    </message>
+    <message>
+        <source>Y%1</source>
+        <translation>第 %1 年</translation>
+    </message>
+    <message>
+        <source>Calls (out)</source>
+        <translation>出资（流出）</translation>
+    </message>
+    <message>
+        <source>Distributions (in)</source>
+        <translation>分配（流入）</translation>
+    </message>
+    <message>
+        <source>Calls</source>
+        <translation>催缴额</translation>
+    </message>
+    <message>
+        <source>Cumulative</source>
+        <translation>累计</translation>
+    </message>
+    <message>
+        <source>Distributions</source>
+        <translation>分配额</translation>
+    </message>
+    <message>
+        <source>Net cash</source>
+        <translation>净现金流</translation>
+    </message>
+    <message>
+        <source>Commitment pacing (Takahashi-Alexander)</source>
+        <translation>认缴节奏（Takahashi-Alexander 模型）</translation>
+    </message>
+    <message>
+        <source>Cash breakeven year</source>
+        <translation>现金收支平衡年份</translation>
+    </message>
+    <message>
+        <source>Commitment per fund</source>
+        <translation>每只基金认缴额</translation>
+    </message>
+    <message>
+        <source>Fund life (years)</source>
+        <translation>基金存续期（年）</translation>
+    </message>
+    <message>
+        <source>Call rates (%)</source>
+        <translation>催缴比例 (%)</translation>
+    </message>
+    <message>
+        <source>Bow</source>
+        <translation>分配曲率</translation>
+    </message>
+    <message>
+        <source>NAV growth</source>
+        <translation>净值增长率</translation>
+    </message>
+    <message>
+        <source>Vintages</source>
+        <translation>认缴批次</translation>
+    </message>
+    <message>
+        <source>Could not pool the book</source>
+        <translation>无法汇总基金台账</translation>
+    </message>
+    <message>
+        <source>The book is empty</source>
+        <translation>基金台账为空</translation>
+    </message>
+    <message>
+        <source>Add funds and their cash flows to see pooled IRR and TVPI, unfunded commitments and the split by strategy and vintage.</source>
+        <translation>添加基金及现金流后，可查看合并 IRR 和 TVPI、未出资额，以及按策略和设立年份划分的构成。</translation>
+    </message>
+    <message>
+        <source>The example fund is illustrative</source>
+        <translation>示例基金仅供演示</translation>
+    </message>
+    <message>
+        <source>%1 funds only</source>
+        <translation>仅限 %1 计价的基金</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n fund(s)</source>
+        <translation>
+            <numerusform>%n 只基金</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 funds (%2): IRR %3, TVPI %4, NAV %5, unfunded %6, committed %7</source>
+        <translation>%1 只基金（%2）：IRR %3，TVPI %4，净值 %5，未出资额 %6，认缴额 %7</translation>
+    </message>
+    <message>
+        <source>Ccy</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Private markets book</source>
+        <translation>私募市场基金台账</translation>
+    </message>
+    <message>
+        <source>Commitment</source>
+        <translation>认缴额</translation>
+    </message>
+    <message>
+        <source>NAV</source>
+        <translation>净值（NAV）</translation>
+    </message>
+    <message>
+        <source>PERFORMANCE</source>
+        <translation>业绩</translation>
+    </message>
+    <message>
+        <source>PME</source>
+        <translation>PME</translation>
+    </message>
+    <message>
+        <source>PACING</source>
+        <translation>认缴节奏</translation>
+    </message>
+    <message>
+        <source>BOOK</source>
+        <translation>汇总</translation>
+    </message>
+    <message>
+        <source>FUND BOOK</source>
+        <translation>基金台账</translation>
+    </message>
+    <message>
+        <source>ADD</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Add a fund (name, strategy, vintage, commitment)</source>
+        <translation>添加基金（名称、策略、设立年份、认缴额）</translation>
+    </message>
+    <message>
+        <source>EDIT</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Loading the fund book…</source>
+        <translation>正在加载基金台账…</translation>
+    </message>
+    <message>
+        <source>ADD EXAMPLE FUND</source>
+        <translation>添加示例基金</translation>
+    </message>
+    <message>
+        <source>Adds an illustrative fund with sample cash flows (clearly named as an example) so every view has something to show; replace or delete it any time</source>
+        <translation>添加名称带示例标记的基金和示例现金流，供各视图展示，可随时替换或删除</translation>
+    </message>
+    <message>
+        <source>CASH FLOWS</source>
+        <translation>现金流</translation>
+    </message>
+    <message>
+        <source>FUND PERFORMANCE</source>
+        <translation>基金业绩</translation>
+    </message>
+    <message>
+        <source>IRR (dated)</source>
+        <translation>IRR（按实际日期）</translation>
+    </message>
+    <message>
+        <source>TVPI</source>
+        <translation>TVPI</translation>
+    </message>
+    <message>
+        <source>DPI</source>
+        <translation>DPI</translation>
+    </message>
+    <message>
+        <source>RVPI</source>
+        <translation>RVPI</translation>
+    </message>
+    <message>
+        <source>Paid-in</source>
+        <translation>实缴额</translation>
+    </message>
+    <message>
+        <source>Distributed</source>
+        <translation>已分配额</translation>
+    </message>
+    <message>
+        <source>J-CURVE: CUMULATIVE PAID-IN, DISTRIBUTED, NAV AND NET CASH</source>
+        <translation>J 曲线：累计实缴额、分配额、净值与净现金流</translation>
+    </message>
+    <message>
+        <source>YEAR-END FIGURES</source>
+        <translation>年末数据</translation>
+    </message>
+    <message>
+        <source>Computing the fund's performance…</source>
+        <translation>正在计算基金业绩…</translation>
+    </message>
+    <message>
+        <source>J-curve</source>
+        <translation>J 曲线</translation>
+    </message>
+    <message>
+        <source>PUBLIC MARKET EQUIVALENT</source>
+        <translation>公开市场等价法（PME）</translation>
+    </message>
+    <message>
+        <source>INDEX</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>Index or ETF: SPY, ^GSPC, IWM, ACWI…</source>
+        <translation>指数或 ETF：SPY、^GSPC、IWM、ACWI…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::alt::AltRealEstatePanel</name>
+    <message>
+        <source> bp</source>
+        <translation> bp</translation>
+    </message>
+    <message>
+        <source> yrs</source>
+        <translation> 年</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>TICKER</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Y%1</source>
+        <translation>第 %1 年</translation>
+    </message>
+    <message>
+        <source>PRO FORMA</source>
+        <translation>财务预测</translation>
+    </message>
+    <message>
+        <source>REIT COMPARISON</source>
+        <translation>REIT 对比</translation>
+    </message>
+    <message>
+        <source>PROPERTY INPUTS</source>
+        <translation>物业参数</translation>
+    </message>
+    <message>
+        <source>Put the example property's inputs back</source>
+        <translation>恢复示例物业的输入参数</translation>
+    </message>
+    <message>
+        <source>PURCHASE</source>
+        <translation>购置</translation>
+    </message>
+    <message>
+        <source>Purchase price</source>
+        <translation>购入价格</translation>
+    </message>
+    <message>
+        <source>Closing costs</source>
+        <translation>交割费用</translation>
+    </message>
+    <message>
+        <source>INCOME (YEAR 1, ANNUAL)</source>
+        <translation>收入（首年全年）</translation>
+    </message>
+    <message>
+        <source>Gross potential rent</source>
+        <translation>潜在租金总额</translation>
+    </message>
+    <message>
+        <source>Other income</source>
+        <translation>其他收入</translation>
+    </message>
+    <message>
+        <source>Rent growth / yr</source>
+        <translation>租金年增长率</translation>
+    </message>
+    <message>
+        <source>Vacancy and credit loss</source>
+        <translation>空置与信用损失</translation>
+    </message>
+    <message>
+        <source>EXPENSES (YEAR 1, ANNUAL)</source>
+        <translation>费用（首年全年）</translation>
+    </message>
+    <message>
+        <source>Operating expenses</source>
+        <translation>运营费用</translation>
+    </message>
+    <message>
+        <source>Expense growth / yr</source>
+        <translation>费用年增长率</translation>
+    </message>
+    <message>
+        <source>Management fee (of EGI)</source>
+        <translation>管理费率（占有效总收入）</translation>
+    </message>
+    <message>
+        <source>Capex reserve</source>
+        <translation>资本支出准备金</translation>
+    </message>
+    <message>
+        <source>FINANCING</source>
+        <translation>融资</translation>
+    </message>
+    <message>
+        <source>Loan to value</source>
+        <translation>贷款价值比</translation>
+    </message>
+    <message>
+        <source>Interest rate</source>
+        <translation>利率</translation>
+    </message>
+    <message>
+        <source>Amortisation (0 = interest only)</source>
+        <translation>摊还期（0 表示只付息）</translation>
+    </message>
+    <message>
+        <source>Interest-only years</source>
+        <translation>只付息年数</translation>
+    </message>
+    <message>
+        <source>Loan fees</source>
+        <translation>贷款费用</translation>
+    </message>
+    <message>
+        <source>EXIT</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>Hold period</source>
+        <translation>持有期</translation>
+    </message>
+    <message>
+        <source>Exit cap rate</source>
+        <translation>退出资本化率</translation>
+    </message>
+    <message>
+        <source>Selling costs</source>
+        <translation>出售费用</translation>
+    </message>
+    <message>
+        <source>SENSITIVITY STEPS</source>
+        <translation>敏感性分析步长</translation>
+    </message>
+    <message>
+        <source>Exit cap step</source>
+        <translation>退出资本化率步长</translation>
+    </message>
+    <message>
+        <source>Rent growth step</source>
+        <translation>租金增长率步长</translation>
+    </message>
+    <message>
+        <source>Levered IRR</source>
+        <translation>杠杆后 IRR</translation>
+    </message>
+    <message>
+        <source>Unlevered IRR</source>
+        <translation>无杠杆 IRR</translation>
+    </message>
+    <message>
+        <source>Equity multiple</source>
+        <translation>股本倍数</translation>
+    </message>
+    <message>
+        <source>Going-in cap</source>
+        <translation>初始资本化率</translation>
+    </message>
+    <message>
+        <source>Cash-on-cash Y1</source>
+        <translation>首年现金回报率</translation>
+    </message>
+    <message>
+        <source>DSCR (min)</source>
+        <translation>最低偿债覆盖率（DSCR）</translation>
+    </message>
+    <message>
+        <source>LTV</source>
+        <translation>贷款价值比（LTV）</translation>
+    </message>
+    <message>
+        <source>Debt yield</source>
+        <translation>债务收益率</translation>
+    </message>
+    <message>
+        <source>CASH FLOW TO EQUITY BY YEAR (EXIT PROCEEDS IN THE LAST YEAR)</source>
+        <translation>各年股权现金流（最后一年含退出所得）</translation>
+    </message>
+    <message>
+        <source>YEARLY PRO FORMA</source>
+        <translation>逐年财务预测</translation>
+    </message>
+    <message>
+        <source>Building the pro forma…</source>
+        <translation>正在生成财务预测…</translation>
+    </message>
+    <message>
+        <source>Cash flow to equity</source>
+        <translation>股权现金流</translation>
+    </message>
+    <message>
+        <source>Levered IRR: exit cap x rent growth</source>
+        <translation>杠杆后 IRR：退出资本化率 × 租金增长率</translation>
+    </message>
+    <message>
+        <source>Rows: exit cap rate; columns: rent growth; the middle cell is the base case.</source>
+        <translation>行表示退出资本化率，列表示租金增长率，中心单元格为基准情景。</translation>
+    </message>
+    <message>
+        <source>Check the property inputs</source>
+        <translation>请检查物业参数</translation>
+    </message>
+    <message>
+        <source>on %1 equity</source>
+        <translation>投入股本 %1</translation>
+    </message>
+    <message>
+        <source>NOI Y1 %1</source>
+        <translation>首年 NOI %1</translation>
+    </message>
+    <message>
+        <source>Y1 %1</source>
+        <translation>首年 %1</translation>
+    </message>
+    <message>
+        <source>no debt</source>
+        <translation>无负债</translation>
+    </message>
+    <message>
+        <source>loan %1</source>
+        <translation>贷款 %1</translation>
+    </message>
+    <message>
+        <source>Exit: sale %1, net of costs %2, loan repaid %3, equity back %4.</source>
+        <translation>退出：售价 %1，扣费后 %2，偿还贷款 %3，收回股本 %4。</translation>
+    </message>
+    <message>
+        <source>Cash flow after debt service</source>
+        <translation>还本付息后现金流</translation>
+    </message>
+    <message>
+        <source>Exit equity (sale less costs and loan)</source>
+        <translation>退出所得股本（售价扣除费用和贷款）</translation>
+    </message>
+    <message>
+        <source>EGI</source>
+        <translation>有效总收入（EGI）</translation>
+    </message>
+    <message>
+        <source>Rent + other</source>
+        <translation>租金 + 其他收入</translation>
+    </message>
+    <message>
+        <source>Vacancy</source>
+        <translation>空置损失</translation>
+    </message>
+    <message>
+        <source>Capex</source>
+        <translation>资本支出</translation>
+    </message>
+    <message>
+        <source>Debt service</source>
+        <translation>还本付息额</translation>
+    </message>
+    <message>
+        <source>NOI</source>
+        <translation>净营业收入（NOI）</translation>
+    </message>
+    <message>
+        <source>Opex + mgmt</source>
+        <translation>运营费 + 管理费</translation>
+    </message>
+    <message>
+        <source>CF after debt</source>
+        <translation>偿债后现金流</translation>
+    </message>
+    <message>
+        <source>DSCR</source>
+        <translation>偿债覆盖率（DSCR）</translation>
+    </message>
+    <message>
+        <source>Loan balance</source>
+        <translation>贷款余额</translation>
+    </message>
+    <message>
+        <source>IRR sensitivity</source>
+        <translation>IRR 敏感性</translation>
+    </message>
+    <message>
+        <source>exit cap rate x rent growth</source>
+        <translation>退出资本化率 × 租金增长率</translation>
+    </message>
+    <message>
+        <source>Exit cap</source>
+        <translation>退出资本化率</translation>
+    </message>
+    <message>
+        <source>Rent growth</source>
+        <translation>租金增长率</translation>
+    </message>
+    <message>
+        <source>Each cell is the full model re-run with that exit cap and rent growth; colours centre on the base case.</source>
+        <translation>各单元格均按相应退出资本化率和租金增长率重新运行完整模型，色阶以基准情景为中心。</translation>
+    </message>
+    <message>
+        <source>Property pro forma</source>
+        <translation>物业财务预测</translation>
+    </message>
+    <message>
+        <source>Equity</source>
+        <translation>股本</translation>
+    </message>
+    <message>
+        <source>Exit equity</source>
+        <translation>退出所得股本</translation>
+    </message>
+    <message>
+        <source>ADD REITS</source>
+        <translation>添加 REIT</translation>
+    </message>
+    <message>
+        <source>REIT ticker or name: O, PLD, Prologis… (up to %1)</source>
+        <translation>REIT 代码或名称：O、PLD、Prologis…（最多 %1 只）</translation>
+    </message>
+    <message>
+        <source>RUN COMPARISON</source>
+        <translation>运行比较</translation>
+    </message>
+    <message>
+        <source>FFO / SHARE (OPTIONAL)</source>
+        <translation>每股 FFO（可选）</translation>
+    </message>
+    <message>
+        <source>Funds from operations per share from the REIT's own report (annual). Yahoo Finance does not provide FFO; P/FFO is shown only where you enter it.</source>
+        <translation>请填写 REIT 年报披露的每股运营资金（FFO）。Yahoo Finance 不提供 FFO，仅在填写后显示 P/FFO。</translation>
+    </message>
+    <message>
+        <source>Example list - replace it with yours. FFO per share is optional.</source>
+        <translation>请将示例列表替换为您的列表。每股 FFO 可选填。</translation>
+    </message>
+    <message>
+        <source>LISTED REITS</source>
+        <translation>上市 REIT</translation>
+    </message>
+    <message>
+        <source>Loading REIT data from Yahoo Finance…</source>
+        <translation>正在从 Yahoo Finance 加载 REIT 数据…</translation>
+    </message>
+    <message>
+        <source>At most %1 REITs per comparison: %2 not added.</source>
+        <translation>每次最多可比较 %1 只 REIT，未添加 %2。</translation>
+    </message>
+    <message>
+        <source>Listed REIT comparison</source>
+        <translation>上市 REIT 对比</translation>
+    </message>
+    <message>
+        <source>Price, dividend yield, market cap, debt / equity, price / book, net debt / EBITDA and 1-year total return of each REIT, from Yahoo Finance; P/FFO where you entered FFO per share. Not run automatically: it calls a rate-limited free source.</source>
+        <translation>从 Yahoo Finance 获取各 REIT 的价格、股息率、市值、债务权益比、市净率、净债务 / EBITDA 和一年总收益率。填入每股 FFO 后会显示 P/FFO。免费数据源有频率限制，请手动运行。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance · no credits</source>
+        <translation>Yahoo Finance · 不消耗积分</translation>
+    </message>
+    <message>
+        <source>REITs</source>
+        <translation>REIT</translation>
+    </message>
+    <message>
+        <source>none yet - add some above</source>
+        <translation>暂无，请在上方添加</translation>
+    </message>
+    <message>
+        <source>WHAT WILL BE LOADED</source>
+        <translation>将加载的数据</translation>
+    </message>
+    <message>
+        <source>Add at least one REIT ticker above.</source>
+        <translation>请在上方至少添加一个 REIT 代码。</translation>
+    </message>
+    <message>
+        <source>Nothing to compare</source>
+        <translation>暂无可比较的项目</translation>
+    </message>
+    <message>
+        <source>REIT data not available</source>
+        <translation>暂无 REIT 数据</translation>
+    </message>
+    <message>
+        <source>Dividend yield</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>Market cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Ticker</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>1y total return</source>
+        <translation>一年总收益率</translation>
+    </message>
+    <message>
+        <source>Debt / equity</source>
+        <translation>债务权益比</translation>
+    </message>
+    <message>
+        <source>Net debt / EBITDA</source>
+        <translation>净债务 / EBITDA</translation>
+    </message>
+    <message>
+        <source>Price / book</source>
+        <translation>市净率</translation>
+    </message>
+    <message>
+        <source>FFO / share</source>
+        <translation>每股 FFO</translation>
+    </message>
+    <message>
+        <source>P / FFO</source>
+        <translation>P / FFO</translation>
+    </message>
+    <message>
+        <source>"-" = not derivable from the free data for that REIT.</source>
+        <translation>“-”表示无法根据该 REIT 的免费数据计算。</translation>
+    </message>
+    <message>
+        <source>Source: Yahoo Finance.</source>
+        <translation>来源：Yahoo Finance。</translation>
+    </message>
+    <message>
+        <source>RESET TO EXAMPLE</source>
+        <translation>恢复示例</translation>
+    </message>
+</context>
+<context>
+    <name>AltAllocation</name>
+    <message>
+        <source>Private equity</source>
+        <translation>私募股权</translation>
+    </message>
+    <message>
+        <source>Venture</source>
+        <translation>风险投资</translation>
+    </message>
+    <message>
+        <source>Private credit</source>
+        <translation>私人信贷</translation>
+    </message>
+    <message>
+        <source>Real estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Infrastructure</source>
+        <translation>基础设施</translation>
+    </message>
+    <message>
+        <source>Hedge funds</source>
+        <translation>对冲基金</translation>
+    </message>
+    <message>
+        <source>Commodities</source>
+        <translation>大宗商品</translation>
+    </message>
+    <message>
+        <source>Collectibles</source>
+        <translation>收藏品</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Listed equity</source>
+        <translation>上市股票</translation>
+    </message>
+    <message>
+        <source>Bonds</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>Listed commodities</source>
+        <translation>上市大宗商品</translation>
+    </message>
+    <message>
+        <source>Crypto</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>Cash</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>Listed real estate</source>
+        <translation>上市房地产资产</translation>
+    </message>
+    <message>
+        <source>Private-market funds</source>
+        <translation>私募市场基金</translation>
+    </message>
+    <message>
+        <source>Within a day</source>
+        <translation>一天内</translation>
+    </message>
+    <message>
+        <source>Within a month</source>
+        <translation>一个月内</translation>
+    </message>
+    <message>
+        <source>Within a quarter</source>
+        <translation>一个季度内</translation>
+    </message>
+    <message>
+        <source>Within a year</source>
+        <translation>一年内</translation>
+    </message>
+    <message>
+        <source>Locked (over a year)</source>
+        <translation>锁定超过一年</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>今日</translation>
+    </message>
+    <message>
+        <source>Listed -20%, 25% of unfunded called</source>
+        <translation>上市资产下跌 20%，催缴未出资额的 25%</translation>
+    </message>
+    <message>
+        <source>Listed -40%, 50% of unfunded called</source>
+        <translation>上市资产下跌 40%，催缴未出资额的 50%</translation>
+    </message>
+</context>
+<context>
+    <name>AltCommentary</name>
+    <message>
+        <source>"Covered calls are a tax-inefficient way to reduce equity exposure. Just hold fewer shares."</source>
+        <translation>“用备兑看涨期权降低股票敞口的税务效率很低。直接减少持股即可。”</translation>
+    </message>
+    <message>
+        <source>"Daily rebalancing + volatility = decay"</source>
+        <translation>“每日再平衡加上波动就会产生损耗”</translation>
+    </message>
+    <message>
+        <source>"If you can't explain it, don't buy it. Structured products fail this test."</source>
+        <translation>“解释不清的产品就别买。结构性产品过不了这一关。”</translation>
+    </message>
+    <message>
+        <source>"If you hold overnight, you're doing it wrong"</source>
+        <translation>“持仓过夜就是用错了”</translation>
+    </message>
+    <message>
+        <source>"Just buy low-cost index funds in a taxable account - you'll do better"</source>
+        <translation>“直接在应税账户买低成本指数基金，结果会更好”</translation>
+    </message>
+    <message>
+        <source>"Leveraged ETFs are weapons of wealth destruction"</source>
+        <translation>“杠杆 ETF 是摧毁财富的武器”</translation>
+    </message>
+    <message>
+        <source>"Tax deferral is not worth 2% annual fees plus ordinary income tax"</source>
+        <translation>“为递延纳税付出 2% 年费和普通所得税并不值得”</translation>
+    </message>
+    <message>
+        <source>"The only people making money on VAs are the insurance companies and salespeople"</source>
+        <translation>“只有保险公司和销售人员能从变额年金中赚钱”</translation>
+    </message>
+    <message>
+        <source>"Variable annuities are sold, not bought"</source>
+        <translation>“变额年金靠推销，很少有人主动购买”</translation>
+    </message>
+    <message>
+        <source>"Why pay extra taxes and transaction costs to cap your upside? Just hold fewer shares."</source>
+        <translation>“为何多付税费和交易成本来限制上涨收益？直接减少持股即可。”</translation>
+    </message>
+    <message>
+        <source>$10K annual limit</source>
+        <translation>每年上限 1 万美元</translation>
+    </message>
+    <message>
+        <source>%1 row(s) were not a valid monthly return and were left out.</source>
+        <translation>已排除 %1 行无效月收益率。</translation>
+    </message>
+    <message>
+        <source>%1% portfolio loss from seemingly small move</source>
+        <translation>看似微小的变动导致投资组合损失 %1%</translation>
+    </message>
+    <message>
+        <source>0-10% (emergency fund only)</source>
+        <translation>0% 至 10%（仅限应急资金）</translation>
+    </message>
+    <message>
+        <source>0.03-0.10% (index fund expense ratio)</source>
+        <translation>0.03% 至 0.10%（指数基金费率）</translation>
+    </message>
+    <message>
+        <source>0.03-0.50% depending on plan</source>
+        <translation>0.03% 至 0.50%，视计划而定</translation>
+    </message>
+    <message>
+        <source>1-year minimum hold</source>
+        <translation>至少持有 1 年</translation>
+    </message>
+    <message>
+        <source>10% adverse move on both longs and shorts</source>
+        <translation>多头、空头均出现 10% 的不利变动</translation>
+    </message>
+    <message>
+        <source>10% in safe assets</source>
+        <translation>10% 配置安全资产</translation>
+    </message>
+    <message>
+        <source>1st: Max 401k/IRA (tax-advantaged + lower costs)</source>
+        <translation>首选：用足 401k / IRA 额度（税收优惠且费用较低）</translation>
+    </message>
+    <message>
+        <source>20-50% of portfolio</source>
+        <translation>投资组合的 20% 至 50%</translation>
+    </message>
+    <message>
+        <source>2nd: Taxable index funds (lower cost, better tax treatment)</source>
+        <translation>其次：应税账户中的指数基金（费用更低、税务待遇更优）</translation>
+    </message>
+    <message>
+        <source>3-month penalty &lt; 5 years</source>
+        <translation>不足 5 年罚息 3 个月</translation>
+    </message>
+    <message>
+        <source>3rd: I Bonds, TIPS, Muni bonds (specific needs)</source>
+        <translation>第三：I 系列储蓄债券、TIPS、市政债券（针对特定需求）</translation>
+    </message>
+    <message>
+        <source>4th: Fixed immediate annuity if need guaranteed income</source>
+        <translation>第四：需要保证收入时选择固定即期年金</translation>
+    </message>
+    <message>
+        <source>50-100 bps higher expenses common in SRI funds</source>
+        <translation>SRI 基金费用通常高出 50 至 100 个基点</translation>
+    </message>
+    <message>
+        <source>A monthly return of -100% or worse is not a valid return</source>
+        <translation>月收益率必须大于 -100%。</translation>
+    </message>
+    <message>
+        <source>ACCOUNT TYPE: Toxic in taxable accounts</source>
+        <translation>账户类型：对应税账户非常不利</translation>
+    </message>
+    <message>
+        <source>AVOID - Especially in taxable accounts</source>
+        <translation>应避免，尤其是应税账户</translation>
+    </message>
+    <message>
+        <source>AVOID for almost everyone</source>
+        <translation>几乎所有人都应避免</translation>
+    </message>
+    <message>
+        <source>Add at least one REIT ticker (for example O, PLD, SPG).</source>
+        <translation>请至少添加一个 REIT 代码（如 O、PLD、SPG）。</translation>
+    </message>
+    <message>
+        <source>Add the fund's cash flows first.</source>
+        <translation>请先添加基金现金流。</translation>
+    </message>
+    <message>
+        <source>Add the fund's cash flows: dated capital calls, distributions and NAV statements.</source>
+        <translation>请添加带日期的基金出资、分配与净值记录。</translation>
+    </message>
+    <message>
+        <source>Adult Entertainment</source>
+        <translation>成人娱乐</translation>
+    </message>
+    <message>
+        <source>Age-based target-date fund</source>
+        <translation>按年龄配置的目标日期基金</translation>
+    </message>
+    <message>
+        <source>Alcohol</source>
+        <translation>酒类</translation>
+    </message>
+    <message>
+        <source>All cash flows are on the same day, so there is no period to earn a rate over.</source>
+        <translation>所有现金流均发生在同一天，缺少计算收益率的时间区间。</translation>
+    </message>
+    <message>
+        <source>Already maxed 401k, IRA, HSA, 529</source>
+        <translation>已用足 401k、IRA、HSA、529 额度</translation>
+    </message>
+    <message>
+        <source>Already tax-efficient, preserve tax-deferred space</source>
+        <translation>税务效率已较高，可保留递延纳税账户空间</translation>
+    </message>
+    <message>
+        <source>Amortisation and interest-only years cannot be negative.</source>
+        <translation>摊还期与只付息年数不能为负。</translation>
+    </message>
+    <message>
+        <source>Annual model; exit value = NOI of year %1 / exit cap; debt service monthly, summed by year.</source>
+        <translation>年度模型。退出价值 = 第 %1 年净营业收入 / 退出资本化率。还本付息按月计算，按年汇总。</translation>
+    </message>
+    <message>
+        <source>Annuity</source>
+        <translation>年金</translation>
+    </message>
+    <message>
+        <source>Approach 2 (Index + Donate) often most efficient</source>
+        <translation>方案二（指数基金加捐赠）通常效率最高</translation>
+    </message>
+    <message>
+        <source>Appropriate allocation</source>
+        <translation>配置合适</translation>
+    </message>
+    <message>
+        <source>Asset location can add %1% annually</source>
+        <translation>账户配置可带来每年 %1% 的额外收益</translation>
+    </message>
+    <message>
+        <source>At %1% inflation, purchasing power drops to %2% by year %3</source>
+        <translation>通胀率为 %1% 时，第 %3 年购买力降至 %2%</translation>
+    </message>
+    <message>
+        <source>At least one futures price is required</source>
+        <translation>请至少提供一个期货价格。</translation>
+    </message>
+    <message>
+        <source>At most %1 tickers per comparison.</source>
+        <translation>每次最多可比较 %1 个证券代码。</translation>
+    </message>
+    <message>
+        <source>Attractive - Crediting rate above market (book &gt; market scenario)</source>
+        <translation>有吸引力，结算利率高于市场利率（账面价值高于市值）</translation>
+    </message>
+    <message>
+        <source>Avoid - use stock/bond mix</source>
+        <translation>应避免，可采用股债组合</translation>
+    </message>
+    <message>
+        <source>Avoid non-cumulative preferreds entirely</source>
+        <translation>完全避开非累积优先股</translation>
+    </message>
+    <message>
+        <source>BEST for most investors</source>
+        <translation>对多数投资者最有利</translation>
+    </message>
+    <message>
+        <source>BONDS - mandatory payment vs optional dividend</source>
+        <translation>债券占优，票息必须支付，股息可选择支付</translation>
+    </message>
+    <message>
+        <source>Banks profit, investors lose - always avoid</source>
+        <translation>银行获利，投资者受损，应始终避开</translation>
+    </message>
+    <message>
+        <source>Benchmark comparison over the %1 months both series cover.</source>
+        <translation>按两个序列共同覆盖的 %1 个月与基准比较。</translation>
+    </message>
+    <message>
+        <source>Bequest value</source>
+        <translation>遗赠价值</translation>
+    </message>
+    <message>
+        <source>Better tax treatment (LTCG preserved)</source>
+        <translation>税务待遇更优（保留长期资本利得待遇）</translation>
+    </message>
+    <message>
+        <source>Bond</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>Buy SRI mutual fund</source>
+        <translation>买入 SRI 共同基金</translation>
+    </message>
+    <message>
+        <source>Buy stocks + bonds separately - transparent, liquid, low-cost</source>
+        <translation>分别买入股票与债券，透明、流动性好且成本低</translation>
+    </message>
+    <message>
+        <source>COMMISSION DRIVEN: Salesperson makes 5-7% upfront</source>
+        <translation>佣金驱动：销售人员可获得 5% 至 7% 的前端佣金</translation>
+    </message>
+    <message>
+        <source>COMPLEXITY: Difficult to understand and compare</source>
+        <translation>复杂性：难以理解和比较</translation>
+    </message>
+    <message>
+        <source>COMPLEXITY: Intentionally confusing to hide costs</source>
+        <translation>复杂性：刻意增加理解难度以隐藏成本</translation>
+    </message>
+    <message>
+        <source>COMPLEXITY: Rolling positions, assignment risk</source>
+        <translation>复杂性：涉及展期与被行权风险</translation>
+    </message>
+    <message>
+        <source>CREDIT RISK: Depends on issuer solvency</source>
+        <translation>信用风险：取决于发行人的偿付能力</translation>
+    </message>
+    <message>
+        <source>Call feature limits upside - issuer wins, you lose</source>
+        <translation>赎回条款限制上涨空间，发行人获益而投资者受损</translation>
+    </message>
+    <message>
+        <source>Call rates are fractions of the uncalled commitment between 0 and 1 (e.g. 0.25, 0.333, 0.5).</source>
+        <translation>催缴比例为尚未催缴认缴额的 0 至 1 倍（如 0.25、0.333、0.5）。</translation>
+    </message>
+    <message>
+        <source>Can be suspended without default</source>
+        <translation>可暂停派息而不构成违约</translation>
+    </message>
+    <message>
+        <source>Cannot be suspended - default if missed</source>
+        <translation>不可暂停支付，漏付即构成违约</translation>
+    </message>
+    <message>
+        <source>Capital loss if called</source>
+        <translation>赎回时会产生资本损失</translation>
+    </message>
+    <message>
+        <source>Capped</source>
+        <translation>触及上限</translation>
+    </message>
+    <message>
+        <source>Capped at strike</source>
+        <translation>上涨收益以行权价为限</translation>
+    </message>
+    <message>
+        <source>Cash flow after debt service is negative in %1 year(s): equity must fund the shortfall.</source>
+        <translation>有 %1 年的偿债后现金流为负，需用股本补足缺口。</translation>
+    </message>
+    <message>
+        <source>Community Development</source>
+        <translation>社区发展</translation>
+    </message>
+    <message>
+        <source>Complex, expensive, illiquid - avoid entirely</source>
+        <translation>结构复杂、成本高、流动性差，应完全避开</translation>
+    </message>
+    <message>
+        <source>Consider balanced stock/bond mix instead</source>
+        <translation>可考虑均衡的股债配置</translation>
+    </message>
+    <message>
+        <source>Consider hard currency (USD) EM bonds or hedge FX exposure</source>
+        <translation>可考虑硬通货（USD）计价的新兴市场债券，或对冲汇率风险</translation>
+    </message>
+    <message>
+        <source>Consider inflation-adjusted (TIPS-based) annuities or self-insurance with inflation-protected bonds</source>
+        <translation>可考虑通胀挂钩年金（基于 TIPS）或使用通胀保值债券自行保障</translation>
+    </message>
+    <message>
+        <source>Consider smaller allocation</source>
+        <translation>可考虑降低配置比例</translation>
+    </message>
+    <message>
+        <source>Consider tax-deferred if space available</source>
+        <translation>若额度允许，可考虑递延纳税账户</translation>
+    </message>
+    <message>
+        <source>Convertibles capture only %1% of equity upside on average</source>
+        <translation>可转债平均仅捕获股票涨幅的 %1%</translation>
+    </message>
+    <message>
+        <source>Cost basis as entered</source>
+        <translation>采用输入的成本基础</translation>
+    </message>
+    <message>
+        <source>Costs and tax treatment make VAs poor choice; simple index funds superior</source>
+        <translation>费用和税务待遇使变额年金缺乏吸引力，简单的指数基金更优</translation>
+    </message>
+    <message>
+        <source>Covered calls are most tax-efficient in tax-deferred accounts or on stock already held over a year</source>
+        <translation>在递延纳税账户中或对已持有超过一年的股票使用备兑看涨期权，税务效率最高</translation>
+    </message>
+    <message>
+        <source>Cumulative</source>
+        <translation>累积型</translation>
+    </message>
+    <message>
+        <source>DIY screening - exclude specific stocks</source>
+        <translation>自行筛选，排除特定股票</translation>
+    </message>
+    <message>
+        <source>Daily rebalancing makes returns path-dependent: in choppy markets a leveraged fund lags its multiple of the index (volatility decay); in a strong trend it can exceed it</source>
+        <translation>每日再平衡使收益具有路径依赖性。震荡市场中杠杆基金往往落后于指数收益的相应倍数（波动损耗），强趋势中则可能超出。</translation>
+    </message>
+    <message>
+        <source>Deferred until redemption or maturity</source>
+        <translation>递延至赎回或到期时</translation>
+    </message>
+    <message>
+        <source>Deflation floor</source>
+        <translation>通缩保护下限</translation>
+    </message>
+    <message>
+        <source>Difficult to diversify</source>
+        <translation>难以分散投资</translation>
+    </message>
+    <message>
+        <source>Direct impact on causes</source>
+        <translation>直接影响所关注的公益事业</translation>
+    </message>
+    <message>
+        <source>Diversified within constraints</source>
+        <translation>在限制范围内分散投资</translation>
+    </message>
+    <message>
+        <source>Dividend suspension risk makes preferreds less reliable than bonds</source>
+        <translation>暂停派息风险使优先股的可靠性低于债券</translation>
+    </message>
+    <message>
+        <source>Dividend yield = annual dividend rate / price; debt / equity = total debt / book equity; 1-year total return from adjusted closes (dividends reinvested).</source>
+        <translation>股息率 = 年股息 / 股价，债务权益比 = 总债务 / 账面股本。一年总收益率按复权收盘价计算，假设股息再投资。</translation>
+    </message>
+    <message>
+        <source>Dividends already cut</source>
+        <translation>已削减股息</translation>
+    </message>
+    <message>
+        <source>Enter a positive face amount, price and maturity.</source>
+        <translation>请输入大于零的面值、价格和到期期限。</translation>
+    </message>
+    <message>
+        <source>Enter at least %1 monthly returns (one per month).</source>
+        <translation>请至少输入 %1 个月的收益率，每月一条。</translation>
+    </message>
+    <message>
+        <source>Enter the commitment (a positive amount).</source>
+        <translation>请输入正数认缴额。</translation>
+    </message>
+    <message>
+        <source>Enter the fund's or ETF's ticker.</source>
+        <translation>请输入基金或 ETF 代码。</translation>
+    </message>
+    <message>
+        <source>Enter the purchase price (a positive amount).</source>
+        <translation>请输入正数购入价。</translation>
+    </message>
+    <message>
+        <source>Enter the year-1 gross potential rent (a positive annual amount).</source>
+        <translation>请输入首年潜在租金总额（年金额须为正数）。</translation>
+    </message>
+    <message>
+        <source>Environmental Protection</source>
+        <translation>环境保护</translation>
+    </message>
+    <message>
+        <source>Equity</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Excellent - Near-full equity participation</source>
+        <translation>优秀，几乎完全参与股票涨幅</translation>
+    </message>
+    <message>
+        <source>Exempt</source>
+        <translation>免税</translation>
+    </message>
+    <message>
+        <source>Expensive, tax-inefficient, illiquid - rarely makes sense</source>
+        <translation>成本高、税务效率低、流动性差，很少适用</translation>
+    </message>
+    <message>
+        <source>Expired premium is a short-term capital gain, taxed at ordinary rates</source>
+        <translation>期权到期未行权的权利金属于短期资本利得，按普通所得税率纳税</translation>
+    </message>
+    <message>
+        <source>FFO / AFFO are not in Yahoo Finance's data: P/FFO is shown only where you entered FFO per share.</source>
+        <translation>Yahoo Finance 未提供 FFO / AFFO，仅在输入每股 FFO 后显示 P/FFO。</translation>
+    </message>
+    <message>
+        <source>Fees consume %1% of total wealth created - massive drag</source>
+        <translation>费用消耗了新增财富的 %1%，显著拖累收益</translation>
+    </message>
+    <message>
+        <source>Floor</source>
+        <translation>触及下限</translation>
+    </message>
+    <message>
+        <source>Floor protection activated - received %1% vs %2% index loss</source>
+        <translation>触发保底条款，指数收益率为 %2%，实际记入 %1%</translation>
+    </message>
+    <message>
+        <source>For %1 years to retirement: Appropriate allocation. Stable value good for near-retirees, terrible for young accumulators.</source>
+        <translation>距退休 %1 年：配置合适。稳定价值基金适合临近退休者，不适合年轻的财富积累者。</translation>
+    </message>
+    <message>
+        <source>For %1 years to retirement: Avoid - use stock/bond mix. Stable value good for near-retirees, terrible for young accumulators.</source>
+        <translation>距退休 %1 年：应避免，可采用股债组合。稳定价值基金适合临近退休者，不适合年轻的财富积累者。</translation>
+    </message>
+    <message>
+        <source>For %1 years to retirement: Consider smaller allocation. Stable value good for near-retirees, terrible for young accumulators.</source>
+        <translation>距退休 %1 年：可考虑降低配置比例。稳定价值基金适合临近退休者，不适合年轻的财富积累者。</translation>
+    </message>
+    <message>
+        <source>Fossil Fuels</source>
+        <translation>化石燃料</translation>
+    </message>
+    <message>
+        <source>Full - sell anytime</source>
+        <translation>充分，可随时卖出</translation>
+    </message>
+    <message>
+        <source>Full control</source>
+        <translation>完全自主控制</translation>
+    </message>
+    <message>
+        <source>Full diversification</source>
+        <translation>充分分散投资</translation>
+    </message>
+    <message>
+        <source>Fund life must be between 2 and 30 years.</source>
+        <translation>基金存续期须为 2 至 30 年。</translation>
+    </message>
+    <message>
+        <source>Funds in %1 currencies: pooled figures are per currency (no FX conversion).</source>
+        <translation>基金涉及 %1 种货币，按币种分别汇总，不做汇率换算。</translation>
+    </message>
+    <message>
+        <source>Gains taxed as ordinary income (37% top bracket)</source>
+        <translation>收益按普通所得纳税（最高税率 37%）</translation>
+    </message>
+    <message>
+        <source>Gambling</source>
+        <translation>博彩</translation>
+    </message>
+    <message>
+        <source>Gender Diversity</source>
+        <translation>性别多元化</translation>
+    </message>
+    <message>
+        <source>General product guide: the same text for every input. It is background reading, not an analysis of the numbers you entered.</source>
+        <translation>产品指南仅提供通用背景资料，内容与输入无关，不对输入数据进行分析。</translation>
+    </message>
+    <message>
+        <source>Good</source>
+        <translation>良好</translation>
+    </message>
+    <message>
+        <source>Good - Most equity upside captured</source>
+        <translation>良好，捕获大部分股票涨幅</translation>
+    </message>
+    <message>
+        <source>Growth must be between -90 % and 200 % a year.</source>
+        <translation>年增长率须在 -90% 至 200% 之间。</translation>
+    </message>
+    <message>
+        <source>Guaranteed for life</source>
+        <translation>终身保证给付</translation>
+    </message>
+    <message>
+        <source>HIDDEN FEES: 2-4% embedded costs</source>
+        <translation>隐性费用：内含成本为 2% 至 4%</translation>
+    </message>
+    <message>
+        <source>HIGH COSTS: 2-3% annual fees destroy returns</source>
+        <translation>高成本：2% 至 3% 的年费侵蚀收益</translation>
+    </message>
+    <message>
+        <source>HIGH COSTS: Expense ratios 0.75-1.5% + trading costs</source>
+        <translation>高成本：费率为 0.75% 至 1.5%，另有交易成本</translation>
+    </message>
+    <message>
+        <source>Heads they win, tails you lose</source>
+        <translation>无论涨跌，发行人都占优</translation>
+    </message>
+    <message>
+        <source>Held &lt;= 1 year: an assigned call realises a short-term gain; an unqualified call also suspends the holding period, delaying long-term treatment.</source>
+        <translation>持有不超过 1 年时，被行权产生短期利得。不符合条件的看涨期权还会暂停持有期计算，延迟长期利得待遇。</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>High (access anytime)</source>
+        <translation>高，可随时取用</translation>
+    </message>
+    <message>
+        <source>High (expenses + underperformance)</source>
+        <translation>高（费用与业绩落后）</translation>
+    </message>
+    <message>
+        <source>High - Large potential losses if wrap fails</source>
+        <translation>高，保障合约失效可能造成重大损失</translation>
+    </message>
+    <message>
+        <source>High - riders, subaccounts, fees</source>
+        <translation>高，涉及附加险、子账户与费用</translation>
+    </message>
+    <message>
+        <source>High gross exposure amplifies volatility even if net exposure is zero. Leverage magnifies errors and can cause forced liquidations.</source>
+        <translation>即便净敞口为零，较高的总敞口也会放大波动。杠杆放大判断失误的后果，还可能导致被迫平仓。</translation>
+    </message>
+    <message>
+        <source>High leverage - Significant risk amplification</source>
+        <translation>高杠杆，风险显著放大</translation>
+    </message>
+    <message>
+        <source>High spread - Speculative grade (B)</source>
+        <translation>高利差，投机级（B）</translation>
+    </message>
+    <message>
+        <source>High tax bracket + will be in lower bracket in retirement</source>
+        <translation>目前适用高税率，退休后税率将降低</translation>
+    </message>
+    <message>
+        <source>Higher expenses (50-100 bps)</source>
+        <translation>费用高出 50 至 100 个基点</translation>
+    </message>
+    <message>
+        <source>Highly Suitable</source>
+        <translation>非常适合</translation>
+    </message>
+    <message>
+        <source>Hit cap - received %1% vs %2% index gain (capped)</source>
+        <translation>触及上限，指数上涨 %2%，实际记入 %1%</translation>
+    </message>
+    <message>
+        <source>Hold fewer shares + bonds/cash if want less risk</source>
+        <translation>若要降低风险，可减少持股并增加债券或现金</translation>
+    </message>
+    <message>
+        <source>Hold in tax-deferred account (IRA, 401k) to avoid phantom income tax</source>
+        <translation>在递延纳税账户（IRA、401k）中持有，避免为未收现收益缴税</translation>
+    </message>
+    <message>
+        <source>I Bonds</source>
+        <translation>I 系列储蓄债券</translation>
+    </message>
+    <message>
+        <source>I Bonds defer all tax; TIPS have annual phantom income</source>
+        <translation>I 系列储蓄债券所有税款均可递延，TIPS 每年有未收现应税收益</translation>
+    </message>
+    <message>
+        <source>ILLIQUIDITY: No secondary market</source>
+        <translation>流动性差：没有二级市场</translation>
+    </message>
+    <message>
+        <source>ILLIQUIDITY: Surrender charges lock up money</source>
+        <translation>流动性差：退保费限制资金流动</translation>
+    </message>
+    <message>
+        <source>IRR needs at least one capital call and a later distribution or NAV.</source>
+        <translation>计算 IRR 至少需要一笔出资缴款，以及其后的分配或净值。</translation>
+    </message>
+    <message>
+        <source>IRR needs money going in and money coming back (a call and a later distribution or NAV).</source>
+        <translation>计算 IRR 需要资金流出和流入（先出资，再分配或记录净值）。</translation>
+    </message>
+    <message>
+        <source>If in high tax bracket, consider for fixed income</source>
+        <translation>处于高税率档时，可考虑用于固定收益配置</translation>
+    </message>
+    <message>
+        <source>Inconsistent with growth objectives</source>
+        <translation>不符合增长目标</translation>
+    </message>
+    <message>
+        <source>Index Fund</source>
+        <translation>指数基金</translation>
+    </message>
+    <message>
+        <source>Index fund + active proxy voting</source>
+        <translation>指数基金加积极参与代理投票</translation>
+    </message>
+    <message>
+        <source>Index fund + charitable giving</source>
+        <translation>指数基金加慈善捐赠</translation>
+    </message>
+    <message>
+        <source>Index fund beats VA despite "tax deferral" - fees and ordinary income tax kill VA</source>
+        <translation>尽管变额年金可递延纳税，费用和普通所得税仍使其表现逊于指数基金</translation>
+    </message>
+    <message>
+        <source>Inflation annuity pays less initially (%1 vs %2), but catches up at year %3</source>
+        <translation>通胀挂钩年金初始给付较低（%1 对 %2），但在第 %3 年追平</translation>
+    </message>
+    <message>
+        <source>Inflation protection prevents %1% loss of purchasing power</source>
+        <translation>通胀保护可避免 %1% 的购买力损失</translation>
+    </message>
+    <message>
+        <source>Issuer calls when rates fall - you lose high-yielding asset and must reinvest at lower rates</source>
+        <translation>利率下行时发行人行使赎回权，投资者失去高收益资产，须以较低利率再投资</translation>
+    </message>
+    <message>
+        <source>Keep tax-efficient assets in taxable accounts</source>
+        <translation>在应税账户持有税务效率较高的资产</translation>
+    </message>
+    <message>
+        <source>LTCG preserved</source>
+        <translation>保留长期资本利得待遇</translation>
+    </message>
+    <message>
+        <source>LTV must be a share between 0 and 100 %.</source>
+        <translation>贷款价值比（LTV）须在 0 至 100% 之间。</translation>
+    </message>
+    <message>
+        <source>Labor Practices</source>
+        <translation>劳工实践</translation>
+    </message>
+    <message>
+        <source>Leveraged ETFs guaranteed to underperform due to math - stay away</source>
+        <translation>从数学上看，杠杆 ETF 必然表现落后，应远离</translation>
+    </message>
+    <message>
+        <source>Limited control over screening</source>
+        <translation>对筛选的控制有限</translation>
+    </message>
+    <message>
+        <source>Limited impact</source>
+        <translation>影响有限</translation>
+    </message>
+    <message>
+        <source>Local Currency (EM)</source>
+        <translation>本币（新兴市场）</translation>
+    </message>
+    <message>
+        <source>Local currency bonds have AMPLIFIED risk from FX volatility</source>
+        <translation>汇率波动放大本币债券风险</translation>
+    </message>
+    <message>
+        <source>Long horizon - massive opportunity cost vs stocks</source>
+        <translation>期限长，相对股票的机会成本很高</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>Low - Minimal disconnect</source>
+        <translation>低，偏离很小</translation>
+    </message>
+    <message>
+        <source>Low - prospectus 100+ pages</source>
+        <translation>低，说明书超过 100 页</translation>
+    </message>
+    <message>
+        <source>Low - simple</source>
+        <translation>低，结构简单</translation>
+    </message>
+    <message>
+        <source>Low cost</source>
+        <translation>低成本</translation>
+    </message>
+    <message>
+        <source>Low cost (index expenses)</source>
+        <translation>低成本（指数基金费用）</translation>
+    </message>
+    <message>
+        <source>Low leverage - Conservative</source>
+        <translation>低杠杆，较保守</translation>
+    </message>
+    <message>
+        <source>Low premium - In-the-money, equity-like behavior</source>
+        <translation>溢价较低，处于价内，表现接近股票</translation>
+    </message>
+    <message>
+        <source>Low risk - Investment grade sovereign</source>
+        <translation>低风险，投资级主权债券</translation>
+    </message>
+    <message>
+        <source>Low risk, but gains being smoothed/deferred</source>
+        <translation>风险低，但收益被平滑或递延</translation>
+    </message>
+    <message>
+        <source>Low spread - Investment grade quality</source>
+        <translation>利差较低，达到投资级</translation>
+    </message>
+    <message>
+        <source>Lower cost (no insurance fees)</source>
+        <translation>成本较低（无保险费用）</translation>
+    </message>
+    <message>
+        <source>Lower transaction costs</source>
+        <translation>交易成本更低</translation>
+    </message>
+    <message>
+        <source>MISUNDERSTOOD: Investors think 2x = double returns (WRONG)</source>
+        <translation>常见误解：投资者误以为 2 倍杠杆等于双倍收益</translation>
+    </message>
+    <message>
+        <source>Maintain upside participation</source>
+        <translation>保留上涨收益</translation>
+    </message>
+    <message>
+        <source>Management fee accrued monthly on NAV; performance fee crystallised annually above the high-water mark grown at the hurdle (hard hurdle).</source>
+        <translation>管理费按净值逐月计提。业绩报酬按年结算，仅对超出按门槛收益率增长的高水位线部分计提（硬门槛）。</translation>
+    </message>
+    <message>
+        <source>Marginal</source>
+        <translation>勉强适合</translation>
+    </message>
+    <message>
+        <source>Market and book values aligned</source>
+        <translation>市值与账面价值一致</translation>
+    </message>
+    <message>
+        <source>Market returns</source>
+        <translation>市场收益率</translation>
+    </message>
+    <message>
+        <source>Matches low risk tolerance</source>
+        <translation>符合较低的风险承受能力</translation>
+    </message>
+    <message>
+        <source>Max out I Bonds first for small investors</source>
+        <translation>小额投资者优先用足 I 系列储蓄债券额度</translation>
+    </message>
+    <message>
+        <source>Max these out BEFORE considering VA</source>
+        <translation>先用足这些额度，再考虑变额年金</translation>
+    </message>
+    <message>
+        <source>Medium horizon - opportunity cost significant</source>
+        <translation>中等期限，机会成本显著</translation>
+    </message>
+    <message>
+        <source>Meets the common 1.25x lender minimum</source>
+        <translation>达到贷款人常用的 1.25 倍最低要求</translation>
+    </message>
+    <message>
+        <source>Minor penalty - acceptable for emergency funds</source>
+        <translation>罚息较少，用于应急资金尚可接受</translation>
+    </message>
+    <message>
+        <source>Missed dividends accumulate</source>
+        <translation>未付股息累积</translation>
+    </message>
+    <message>
+        <source>Moderate</source>
+        <translation>中等</translation>
+    </message>
+    <message>
+        <source>Moderate leverage - Typical for market neutral</source>
+        <translation>杠杆适中，为市场中性策略常见水平</translation>
+    </message>
+    <message>
+        <source>Moderate premium - Balanced hybrid</source>
+        <translation>转股溢价适中，股债特征均衡</translation>
+    </message>
+    <message>
+        <source>Moderate risk - Lower investment grade</source>
+        <translation>中等风险，较低投资级</translation>
+    </message>
+    <message>
+        <source>Moderate spread - Lower investment grade / high BB</source>
+        <translation>利差适中，处于较低投资级或 BB 级上沿</translation>
+    </message>
+    <message>
+        <source>Moderate tax drag</source>
+        <translation>税负拖累适中</translation>
+    </message>
+    <message>
+        <source>Money market = treasury - 0.50%, short-term bond = treasury + 0.50% (assumed)</source>
+        <translation>假设货币市场利率 = 国债收益率 − 0.50%，短债利率 = 国债收益率 + 0.50%</translation>
+    </message>
+    <message>
+        <source>More flexible</source>
+        <translation>更灵活</translation>
+    </message>
+    <message>
+        <source>Mortality credits (live longer than average)</source>
+        <translation>死亡率红利（寿命超过平均水平时）</translation>
+    </message>
+    <message>
+        <source>Municipal</source>
+        <translation>市政债券</translation>
+    </message>
+    <message>
+        <source>Municipal bonds if in 24%+ tax bracket</source>
+        <translation>适用 24% 及以上税率时考虑市政债券</translation>
+    </message>
+    <message>
+        <source>Must live %1 years to recover premium</source>
+        <translation>需再生存 %1 年才能收回保费</translation>
+    </message>
+    <message>
+        <source>Must pay or default</source>
+        <translation>必须支付，否则违约</translation>
+    </message>
+    <message>
+        <source>Must wait for payment</source>
+        <translation>必须等待付款</translation>
+    </message>
+    <message>
+        <source>N/A - Perpetual preferred</source>
+        <translation>不适用，永续优先股</translation>
+    </message>
+    <message>
+        <source>NEVER hold leveraged ETFs - avoid entirely</source>
+        <translation>不持有杠杆 ETF，应完全避开</translation>
+    </message>
+    <message>
+        <source>NOI does not cover debt service - the property needs cash from the owner</source>
+        <translation>净营业收入不足以偿债，业主需补充现金</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>偏窄</translation>
+    </message>
+    <message>
+        <source>Need guaranteed income rider (but annuitize regular annuity instead)</source>
+        <translation>需要保证收入附加险（也可将普通年金转为定期领取）</translation>
+    </message>
+    <message>
+        <source>No NAV statement entered: the remaining value is counted as zero (realised figures only).</source>
+        <translation>未输入净值报告，剩余价值按零计算，仅计已实现部分。</translation>
+    </message>
+    <message>
+        <source>No credit risk (Treasury backed)</source>
+        <translation>无信用风险（美国财政部担保）</translation>
+    </message>
+    <message>
+        <source>No dates given: months are numbered from the first row; the monthly grid is not shown.</source>
+        <translation>未提供日期，将从第一行起按月编号，不显示月度表格。</translation>
+    </message>
+    <message>
+        <source>No management needed</source>
+        <translation>无需管理</translation>
+    </message>
+    <message>
+        <source>No market price risk</source>
+        <translation>无市价风险</translation>
+    </message>
+    <message>
+        <source>No performance drag</source>
+        <translation>无业绩拖累</translation>
+    </message>
+    <message>
+        <source>No rate between -99.99 % and 100,000 % makes the cash flows add up to zero.</source>
+        <translation>在 -99.99% 至 100,000% 之间，找不到能使现金流现值之和为零的利率。</translation>
+    </message>
+    <message>
+        <source>No risk of assignment issues</source>
+        <translation>无被行权风险</translation>
+    </message>
+    <message>
+        <source>No yield fits these cash flows and price.</source>
+        <translation>无法根据这些现金流和价格求得收益率。</translation>
+    </message>
+    <message>
+        <source>Non-tradable</source>
+        <translation>不可交易</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Not practical for most</source>
+        <translation>对多数人不具可行性</translation>
+    </message>
+    <message>
+        <source>Nuclear Power</source>
+        <translation>核能</translation>
+    </message>
+    <message>
+        <source>ONLY FOR DAY TRADERS: Designed for intraday speculation, not investing</source>
+        <translation>仅适合日内交易者：为日内投机设计，不适合投资</translation>
+    </message>
+    <message>
+        <source>OPPORTUNITY COST: Cap upside for small premium</source>
+        <translation>机会成本：为少量权利金而限制上涨收益</translation>
+    </message>
+    <message>
+        <source>OPPORTUNITY COST: Miss upside vs direct equity</source>
+        <translation>机会成本：相比直接持股会错失部分涨幅</translation>
+    </message>
+    <message>
+        <source>On average, EIA captures only %1% of market upside - massive opportunity cost</source>
+        <translation>股票指数挂钩年金平均仅捕获市场涨幅的 %1%，机会成本很高</translation>
+    </message>
+    <message>
+        <source>Only if expect to live past 90 AND no bequest motive</source>
+        <translation>仅适合预期寿命超过 90 岁且无遗赠意愿的人</translation>
+    </message>
+    <message>
+        <source>Option commissions + spreads</source>
+        <translation>期权佣金加买卖价差</translation>
+    </message>
+    <message>
+        <source>Options market makers (different business model)</source>
+        <translation>期权做市商（业务模式不同）</translation>
+    </message>
+    <message>
+        <source>PATH DEPENDENT: Returns depend on sequence, not just start/end</source>
+        <translation>路径依赖：收益取决于涨跌顺序，起点和终点不足以决定收益</translation>
+    </message>
+    <message>
+        <source>PME needs at least one capital call.</source>
+        <translation>计算 PME 至少需要一笔出资缴款。</translation>
+    </message>
+    <message>
+        <source>PME+ is not defined here: the NAV is larger than the index value of all calls.</source>
+        <translation>净值超过全部缴款投资指数的价值，无法计算 PME+。</translation>
+    </message>
+    <message>
+        <source>PME+ needs at least one distribution.</source>
+        <translation>计算 PME+ 至少需要一笔分配。</translation>
+    </message>
+    <message>
+        <source>Partial</source>
+        <translation>部分参与</translation>
+    </message>
+    <message>
+        <source>Partial participation - captured %1% of upside</source>
+        <translation>部分参与，获得涨幅的 %1%</translation>
+    </message>
+    <message>
+        <source>Penalties before 59.5</source>
+        <translation>59.5 岁前有罚金</translation>
+    </message>
+    <message>
+        <source>Performance varies widely; some SRI funds match benchmarks</source>
+        <translation>业绩差异较大，部分 SRI 基金能跟上基准</translation>
+    </message>
+    <message>
+        <source>Perpetual preferreds have duration risk instead</source>
+        <translation>永续优先股面临久期风险</translation>
+    </message>
+    <message>
+        <source>Poor - Limited equity participation (concern)</source>
+        <translation>较差，参与股票上涨的程度有限，需注意</translation>
+    </message>
+    <message>
+        <source>Portfolio not "clean"</source>
+        <translation>投资组合仍含不符合要求的资产</translation>
+    </message>
+    <message>
+        <source>Potential underperformance</source>
+        <translation>业绩可能落后</translation>
+    </message>
+    <message>
+        <source>Precise values alignment</source>
+        <translation>准确契合价值观</translation>
+    </message>
+    <message>
+        <source>Preferreds suffer like common stock holders</source>
+        <translation>优先股持有人和普通股持有人一样受损</translation>
+    </message>
+    <message>
+        <source>Price falls, you lose</source>
+        <translation>价格下跌，投资者亏损</translation>
+    </message>
+    <message>
+        <source>Private-capital metrics need at least one capital call (a dated amount paid in)</source>
+        <translation>计算私募资本指标至少需要一笔带日期的出资缴款。</translation>
+    </message>
+    <message>
+        <source>Professional day traders ONLY (not investors)</source>
+        <translation>仅限专业日内交易者，不适合投资者</translation>
+    </message>
+    <message>
+        <source>Professional screening</source>
+        <translation>专业筛选</translation>
+    </message>
+    <message>
+        <source>Purchase limits</source>
+        <translation>购买限额</translation>
+    </message>
+    <message>
+        <source>Qualified dividends (15%) + LTCG (20%)</source>
+        <translation>合格股息（15%）及长期资本利得（20%）</translation>
+    </message>
+    <message>
+        <source>Questionable</source>
+        <translation>存疑</translation>
+    </message>
+    <message>
+        <source>REITs and commodities → tax-deferred only</source>
+        <translation>REIT 和大宗商品仅放在递延纳税账户中</translation>
+    </message>
+    <message>
+        <source>Rebalancing complexity</source>
+        <translation>再平衡复杂</translation>
+    </message>
+    <message>
+        <source>Reduced diversification</source>
+        <translation>分散化程度降低</translation>
+    </message>
+    <message>
+        <source>Reduced exposure to 10-20% of market</source>
+        <translation>减少对 10% 至 20% 市场的敞口</translation>
+    </message>
+    <message>
+        <source>Reinvestment risk</source>
+        <translation>再投资风险</translation>
+    </message>
+    <message>
+        <source>Renewable Energy</source>
+        <translation>可再生能源</translation>
+    </message>
+    <message>
+        <source>Requires separate donation decision</source>
+        <translation>需另行决定捐赠事宜</translation>
+    </message>
+    <message>
+        <source>Rising rates create market &lt; book. Wrap hides losses but increases risk.</source>
+        <translation>利率上行导致市值低于账面价值。保障合约掩盖亏损，但风险增加。</translation>
+    </message>
+    <message>
+        <source>SRI funds tend to underperform by 0.5-1.5% annually</source>
+        <translation>SRI 基金每年通常落后 0.5% 至 1.5%</translation>
+    </message>
+    <message>
+        <source>Screening constraints reduce diversification</source>
+        <translation>筛选限制降低分散化程度</translation>
+    </message>
+    <message>
+        <source>Screening cost is rough estimate</source>
+        <translation>筛选成本为粗略估计</translation>
+    </message>
+    <message>
+        <source>Security called, you lose</source>
+        <translation>证券被赎回，投资者受损</translation>
+    </message>
+    <message>
+        <source>Self-Insurance</source>
+        <translation>自行保障</translation>
+    </message>
+    <message>
+        <source>Self-Insurance (if TIPS)</source>
+        <translation>自行保障（若用 TIPS）</translation>
+    </message>
+    <message>
+        <source>Self-Insurance preferred - more flexibility, similar income</source>
+        <translation>自行保障更优，灵活性更高，收入相近</translation>
+    </message>
+    <message>
+        <source>Self-Insurance preferred - significant bequest value remains</source>
+        <translation>自行保障更有优势，仍保留较高的遗赠价值</translation>
+    </message>
+    <message>
+        <source>Shareholder influence</source>
+        <translation>发挥股东影响力</translation>
+    </message>
+    <message>
+        <source>Short horizon - principal protection valuable</source>
+        <translation>期限短，本金保护有价值</translation>
+    </message>
+    <message>
+        <source>Short-term bond fund</source>
+        <translation>短期债券基金</translation>
+    </message>
+    <message>
+        <source>Short-term gains if called</source>
+        <translation>被行权时按短期利得处理</translation>
+    </message>
+    <message>
+        <source>Significant - continues paying after TIPS depleted</source>
+        <translation>显著，TIPS 耗尽后仍继续给付</translation>
+    </message>
+    <message>
+        <source>Significant for taxable accounts</source>
+        <translation>对应税账户影响显著</translation>
+    </message>
+    <message>
+        <source>Significant unrealized losses - wrap protecting participants</source>
+        <translation>未实现亏损显著，参与人受保障合约保护</translation>
+    </message>
+    <message>
+        <source>Simple - one fund</source>
+        <translation>简单，只需一只基金</translation>
+    </message>
+    <message>
+        <source>Simpler to implement</source>
+        <translation>更易实施</translation>
+    </message>
+    <message>
+        <source>Small premium not worth giving up unlimited upside</source>
+        <translation>少量权利金不足以补偿放弃无限上涨空间的代价</translation>
+    </message>
+    <message>
+        <source>Spot price required</source>
+        <translation>请提供现货价格。</translation>
+    </message>
+    <message>
+        <source>Stock held &gt; 1 year: assignment of a qualified covered call keeps long-term treatment (premium added to proceeds). Unqualified calls can still affect losses.</source>
+        <translation>持股超过 1 年时，符合条件的备兑看涨期权被行权后仍按长期利得处理（权利金计入卖出所得）。不符合条件的期权仍可能影响亏损处理。</translation>
+    </message>
+    <message>
+        <source>Study after study shows leveraged ETFs lose money for buy-and-hold</source>
+        <translation>多项研究显示，买入并持有杠杆 ETF 会造成亏损</translation>
+    </message>
+    <message>
+        <source>Suitable</source>
+        <translation>适合</translation>
+    </message>
+    <message>
+        <source>Surrender charges for %1 years</source>
+        <translation>前 %1 年收取退保费</translation>
+    </message>
+    <message>
+        <source>Surrender charges lock up money and create exit costs</source>
+        <translation>退保费用限制资金流动并增加退出成本</translation>
+    </message>
+    <message>
+        <source>Surrender charges trap your money - early exit costs thousands</source>
+        <translation>退保费用限制资金流动，提前退出的成本可达数千</translation>
+    </message>
+    <message>
+        <source>Suspend dividend, no consequences</source>
+        <translation>暂停派息不产生违约后果</translation>
+    </message>
+    <message>
+        <source>TAX DEFERRAL MYTH: Index funds already tax-efficient</source>
+        <translation>递延纳税误区：指数基金本身已有较高税务效率</translation>
+    </message>
+    <message>
+        <source>TAX DISASTER: Converts LTCG to short-term ordinary income</source>
+        <translation>税务劣势：长期资本利得转为短期普通所得</translation>
+    </message>
+    <message>
+        <source>TAX INEFFICIENCY: Often ordinary income treatment</source>
+        <translation>税务效率低：通常按普通所得处理</translation>
+    </message>
+    <message>
+        <source>TAX TRAP: Converts LTCG (20%) to ordinary income (37%)</source>
+        <translation>税务陷阱：长期资本利得（20%）转为普通所得（37%）</translation>
+    </message>
+    <message>
+        <source>TIPS ladder preferred unless longevity insurance needed</source>
+        <translation>如无需长寿保障，优先考虑阶梯式 TIPS 组合</translation>
+    </message>
+    <message>
+        <source>TIPS maintain purchasing power across all inflation scenarios</source>
+        <translation>各种通胀情景下 TIPS 均能维持购买力</translation>
+    </message>
+    <message>
+        <source>TRACKING ERROR: Often fail to match stated leverage</source>
+        <translation>跟踪误差：常无法实现标称杠杆倍数</translation>
+    </message>
+    <message>
+        <source>TRANSACTION COSTS: Commissions + bid-ask spreads</source>
+        <translation>交易成本：佣金与买卖价差</translation>
+    </message>
+    <message>
+        <source>Takahashi &amp; Alexander (2002) model; projections from your assumptions, not a forecast.</source>
+        <translation>采用 Takahashi 与 Alexander（2002）模型，结果由输入假设推算，不代表实际预测。</translation>
+    </message>
+    <message>
+        <source>Tax deduction for donations</source>
+        <translation>捐赠可抵税</translation>
+    </message>
+    <message>
+        <source>Tax inefficient, costly, caps upside</source>
+        <translation>税务效率低、成本高、上涨收益受限</translation>
+    </message>
+    <message>
+        <source>Tax treatment alone makes this strategy unviable for most investors</source>
+        <translation>仅税务处理一项就使此策略不适合多数投资者</translation>
+    </message>
+    <message>
+        <source>Tax-deferred (traditional) or tax-free (Roth)</source>
+        <translation>递延纳税（传统账户）或免税（Roth 账户）</translation>
+    </message>
+    <message>
+        <source>Tax-deferred until redemption</source>
+        <translation>递延纳税至赎回时</translation>
+    </message>
+    <message>
+        <source>Tax-exempt accounts (401k, IRA) - avoid tax problem</source>
+        <translation>免税账户（401k、IRA），可避开税务问题</translation>
+    </message>
+    <message>
+        <source>Tax-free if used for qualified education</source>
+        <translation>用于符合条件的教育支出可免税</translation>
+    </message>
+    <message>
+        <source>Tax-free income</source>
+        <translation>免税收入</translation>
+    </message>
+    <message>
+        <source>Taxable</source>
+        <translation>应税债券</translation>
+    </message>
+    <message>
+        <source>The benchmark overlaps fewer than %1 months of the series; no comparison shown.</source>
+        <translation>基准与该序列重叠不足 %1 个月，不显示比较结果。</translation>
+    </message>
+    <message>
+        <source>The book is empty: add a fund and its cash flows.</source>
+        <translation>台账为空，请添加基金及其现金流。</translation>
+    </message>
+    <message>
+        <source>The bow must be positive (around 2-3 for buyout funds).</source>
+        <translation>分配曲率必须为正数（并购基金约为 2 至 3）。</translation>
+    </message>
+    <message>
+        <source>The exit cap rate must be above 0.</source>
+        <translation>退出资本化率必须大于零。</translation>
+    </message>
+    <message>
+        <source>The hold period must be between 1 and 30 years.</source>
+        <translation>持有期须为 1 至 30 年。</translation>
+    </message>
+    <message>
+        <source>The loan covers the whole purchase: there is no equity to earn a return on.</source>
+        <translation>贷款覆盖全部购置成本，没有可用于计算回报的股本。</translation>
+    </message>
+    <message>
+        <source>The series is too autocorrelated (rho = %1) to unsmooth.</source>
+        <translation>序列自相关性过高（ρ = %1），无法去平滑。</translation>
+    </message>
+    <message>
+        <source>The yfinance package is missing, so REIT data cannot be loaded.</source>
+        <translation>缺少 yfinance 包，无法加载 REIT 数据。</translation>
+    </message>
+    <message>
+        <source>The yfinance package is missing, so index prices cannot be loaded.</source>
+        <translation>缺少 yfinance 包，无法加载指数价格。</translation>
+    </message>
+    <message>
+        <source>The yfinance package is missing, so prices cannot be loaded.</source>
+        <translation>缺少 yfinance 包，无法加载价格。</translation>
+    </message>
+    <message>
+        <source>This approach often superior</source>
+        <translation>这种方法通常更优</translation>
+    </message>
+    <message>
+        <source>Time consuming</source>
+        <translation>耗时</translation>
+    </message>
+    <message>
+        <source>Tobacco</source>
+        <translation>烟草</translation>
+    </message>
+    <message>
+        <source>Typical VA costs 2-3% annually - destroys returns over time</source>
+        <translation>变额年金的典型年费率为 2% 至 3%，会长期侵蚀收益</translation>
+    </message>
+    <message>
+        <source>Unattractive - Not adequately compensating for duration risk</source>
+        <translation>吸引力不足，未充分补偿久期风险</translation>
+    </message>
+    <message>
+        <source>Unlimited on 90% position</source>
+        <translation>90% 的持仓上涨空间不限</translation>
+    </message>
+    <message>
+        <source>Unrealized gains - participants not receiving full benefit</source>
+        <translation>有未实现收益，参与人未完全受益</translation>
+    </message>
+    <message>
+        <source>Unsuitable</source>
+        <translation>不适合</translation>
+    </message>
+    <message>
+        <source>Up 10%, Down 10% (repeat)</source>
+        <translation>上涨 10%，下跌 10%（重复）</translation>
+    </message>
+    <message>
+        <source>Up 20%, Down 15%</source>
+        <translation>上涨 20%，下跌 15%</translation>
+    </message>
+    <message>
+        <source>VOLATILITY DECAY: Daily rebalancing + volatility = guaranteed underperformance</source>
+        <translation>波动损耗：每日再平衡叠加波动，必然导致表现落后</translation>
+    </message>
+    <message>
+        <source>Variable Annuity</source>
+        <translation>变额年金</translation>
+    </message>
+    <message>
+        <source>Very High</source>
+        <translation>极高</translation>
+    </message>
+    <message>
+        <source>Very Low (surrender charges)</source>
+        <translation>极低，需支付退保费</translation>
+    </message>
+    <message>
+        <source>Very high</source>
+        <translation>很高</translation>
+    </message>
+    <message>
+        <source>Very high leverage - Excessive risk</source>
+        <translation>杠杆极高，风险过大</translation>
+    </message>
+    <message>
+        <source>Very high premium - Expensive, limited equity participation</source>
+        <translation>溢价极高，价格昂贵且股票上涨参与度有限</translation>
+    </message>
+    <message>
+        <source>Very high risk - Distressed sovereign</source>
+        <translation>风险极高，主权债务陷入困境</translation>
+    </message>
+    <message>
+        <source>Very high spread - Highly speculative / distressed</source>
+        <translation>利差极高，投机性很强或陷入困境</translation>
+    </message>
+    <message>
+        <source>Very high tax drag, must shelter</source>
+        <translation>税负拖累很大，需利用税收优惠账户</translation>
+    </message>
+    <message>
+        <source>Very high transaction costs</source>
+        <translation>交易成本很高</translation>
+    </message>
+    <message>
+        <source>Very long time horizon (20+ years)</source>
+        <translation>投资期限很长（20 年以上）</translation>
+    </message>
+    <message>
+        <source>Very short-term traders (already short-term gains)</source>
+        <translation>超短线交易者（本来就是短期利得）</translation>
+    </message>
+    <message>
+        <source>Volatility decay destroys value - NOT for investors</source>
+        <translation>波动损耗侵蚀价值，不适合投资者</translation>
+    </message>
+    <message>
+        <source>Want leverage? Use futures or options (cheaper, more efficient)</source>
+        <translation>如需杠杆，可使用成本更低、效率更高的期货或期权</translation>
+    </message>
+    <message>
+        <source>Weapons/Defense</source>
+        <translation>武器与国防</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>偏宽</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance adjusted close (dividends reinvested)</source>
+        <translation>Yahoo Finance 复权收盘价（股息再投资）</translation>
+    </message>
+    <message>
+        <source>Yes (if TIPS-based)</source>
+        <translation>有（若基于 TIPS）</translation>
+    </message>
+    <message>
+        <source>Yield (minimum distribution rate) must be between 0 and 100 %.</source>
+        <translation>收益率（最低分配率）须在 0 至 100% 之间。</translation>
+    </message>
+    <message>
+        <source>Your benchmark</source>
+        <translation>输入的基准</translation>
+    </message>
+    <message>
+        <source>Your series</source>
+        <translation>输入的序列</translation>
+    </message>
+    <message>
+        <source>Zero</source>
+        <translation>零</translation>
+    </message>
+    <message>
+        <source>Zero (or minimal)</source>
+        <translation>零或极低</translation>
+    </message>
+    <message>
+        <source>aggressive</source>
+        <translation>进取型</translation>
+    </message>
+    <message>
+        <source>backwardation</source>
+        <translation>期货贴水</translation>
+    </message>
+    <message>
+        <source>cash</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>commodities</source>
+        <translation>大宗商品</translation>
+    </message>
+    <message>
+        <source>conservative</source>
+        <translation>保守型</translation>
+    </message>
+    <message>
+        <source>contango</source>
+        <translation>期货升水</translation>
+    </message>
+    <message>
+        <source>energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>flat</source>
+        <translation>平坦</translation>
+    </message>
+    <message>
+        <source>high</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>high_yield_bonds</source>
+        <translation>高收益债券</translation>
+    </message>
+    <message>
+        <source>low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>中等</translation>
+    </message>
+    <message>
+        <source>mixed</source>
+        <translation>混合</translation>
+    </message>
+    <message>
+        <source>moderate</source>
+        <translation>稳健型</translation>
+    </message>
+    <message>
+        <source>municipal_bonds</source>
+        <translation>市政债券</translation>
+    </message>
+    <message>
+        <source>neutral</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>prices supplied with the request</source>
+        <translation>请求中提供的价格</translation>
+    </message>
+    <message>
+        <source>reits</source>
+        <translation>房地产投资信托（REIT）</translation>
+    </message>
+    <message>
+        <source>stocks</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>tax_deferred</source>
+        <translation>递延纳税账户</translation>
+    </message>
+    <message>
+        <source>tax_free</source>
+        <translation>免税账户</translation>
+    </message>
+    <message>
+        <source>taxable</source>
+        <translation>应税账户</translation>
+    </message>
+    <message>
+        <source>tips</source>
+        <translation>TIPS 美国通胀保值国债</translation>
+    </message>
+    <message>
+        <source>very_efficient</source>
+        <translation>税务效率很高</translation>
+    </message>
+    <message>
+        <source>very_inefficient</source>
+        <translation>税务效率很低</translation>
+    </message>
+    <message>
+        <source>LOCAL</source>
+        <translation>本币（LOCAL）</translation>
+    </message>
+</context>
+<context>
+    <name>AltDueDiligence</name>
+    <message>
+        <source>Real estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Firm and team</source>
+        <translation>机构与团队</translation>
+    </message>
+    <message>
+        <source>Ownership and economics of the manager are documented</source>
+        <translation>已记录管理人的股权结构和利益分配机制</translation>
+    </message>
+    <message>
+        <source>Key persons named, time commitment and key-person clause reviewed</source>
+        <translation>已明确关键人员，审查其时间投入和关键人条款</translation>
+    </message>
+    <message>
+        <source>Senior staff turnover over the last five years explained</source>
+        <translation>已说明过去五年高管变动原因</translation>
+    </message>
+    <message>
+        <source>References taken (investors, portfolio companies, former staff)</source>
+        <translation>已向投资者、被投企业和前员工征询意见</translation>
+    </message>
+    <message>
+        <source>Background checks on principals (regulatory, litigation, press)</source>
+        <translation>已对负责人开展背景调查（监管、诉讼和媒体报道）</translation>
+    </message>
+    <message>
+        <source>Terms and alignment</source>
+        <translation>条款与利益一致性</translation>
+    </message>
+    <message>
+        <source>Management fee basis and step-downs understood</source>
+        <translation>已了解管理费计费基础和递减机制</translation>
+    </message>
+    <message>
+        <source>Carry / performance fee, hurdle, catch-up and waterfall modelled</source>
+        <translation>已对业绩报酬、门槛收益率、追补和分配顺序建模</translation>
+    </message>
+    <message>
+        <source>Manager's own commitment (amount and form) confirmed</source>
+        <translation>已确认管理人自身的认缴金额和出资形式</translation>
+    </message>
+    <message>
+        <source>Fund expenses and offsets (transaction, monitoring fees) listed</source>
+        <translation>已列明基金费用和可抵扣费用（交易费、监控费）</translation>
+    </message>
+    <message>
+        <source>Side letters and most-favoured-nation rights reviewed</source>
+        <translation>已审阅附函和最惠待遇条款</translation>
+    </message>
+    <message>
+        <source>Operations and controls</source>
+        <translation>运营与内控</translation>
+    </message>
+    <message>
+        <source>Independent administrator and its scope confirmed</source>
+        <translation>已确认独立基金行政管理人及其职责范围</translation>
+    </message>
+    <message>
+        <source>Auditor named; last audited statements and opinion read</source>
+        <translation>已明确审计机构，阅读最近一期经审计报表和审计意见</translation>
+    </message>
+    <message>
+        <source>Valuation policy, frequency and independence reviewed</source>
+        <translation>已审查估值政策、频率与独立性</translation>
+    </message>
+    <message>
+        <source>Cash controls: dual signatures, segregation of duties</source>
+        <translation>资金管控采取双签和职责分离措施</translation>
+    </message>
+    <message>
+        <source>Cyber security and business continuity plans seen</source>
+        <translation>已查阅网络安全和业务连续性计划</translation>
+    </message>
+    <message>
+        <source>Legal, tax and compliance</source>
+        <translation>法律、税务与合规</translation>
+    </message>
+    <message>
+        <source>Offering documents and agreement read by counsel</source>
+        <translation>法律顾问已审阅募集文件和协议</translation>
+    </message>
+    <message>
+        <source>Manager's registration and regulatory history checked</source>
+        <translation>已核查管理人的注册信息和监管记录</translation>
+    </message>
+    <message>
+        <source>Conflicts of interest and allocation policy reviewed</source>
+        <translation>已审查利益冲突和投资机会分配政策</translation>
+    </message>
+    <message>
+        <source>Tax treatment for this investor (structure, withholding, reporting) confirmed</source>
+        <translation>已确认该投资者的税务处理方式（架构、代扣和申报）</translation>
+    </message>
+    <message>
+        <source>AML / KYC and sanctions procedures in place</source>
+        <translation>已建立反洗钱、客户尽职调查及制裁筛查程序</translation>
+    </message>
+    <message>
+        <source>Reporting and liquidity</source>
+        <translation>报告与流动性</translation>
+    </message>
+    <message>
+        <source>Reporting frequency, content and timeliness agreed</source>
+        <translation>已约定报告频率、内容和提交时限</translation>
+    </message>
+    <message>
+        <source>Position-level transparency available</source>
+        <translation>可获取逐项持仓明细</translation>
+    </message>
+    <message>
+        <source>Redemption / transfer terms, gates and lock-ups understood</source>
+        <translation>已了解赎回与转让条款、赎回限制和锁定期</translation>
+    </message>
+    <message>
+        <source>Private equity fund</source>
+        <translation>私募股权基金</translation>
+    </message>
+    <message>
+        <source>Strategy and track record</source>
+        <translation>策略与历史业绩</translation>
+    </message>
+    <message>
+        <source>Deal-level track record with gross and net IRR / TVPI / DPI</source>
+        <translation>已取得各项目费前和费后的 IRR、TVPI 与 DPI</translation>
+    </message>
+    <message>
+        <source>Value creation split: earnings growth, multiple, leverage</source>
+        <translation>已分解价值增长来源（盈利增长、估值倍数和杠杆）</translation>
+    </message>
+    <message>
+        <source>Prior funds compared with a public index (PME)</source>
+        <translation>已用公开市场等价法（PME）将过往基金与公开市场指数比较</translation>
+    </message>
+    <message>
+        <source>Loss ratio and the worst deals explained</source>
+        <translation>已说明亏损比例和表现最差的项目</translation>
+    </message>
+    <message>
+        <source>Pipeline and sourcing edge for this fund</source>
+        <translation>本基金的储备项目和项目获取优势</translation>
+    </message>
+    <message>
+        <source>Use of fund-level leverage (subscription lines, NAV loans)</source>
+        <translation>基金层面的杠杆使用情况（认缴额度贷款、净值贷款）</translation>
+    </message>
+    <message>
+        <source>Venture capital fund</source>
+        <translation>风险投资基金</translation>
+    </message>
+    <message>
+        <source>Stage, sector focus and ownership targets consistent with past funds</source>
+        <translation>投资阶段、行业重点与目标持股比例和过往基金一致</translation>
+    </message>
+    <message>
+        <source>Reserve policy for follow-on rounds</source>
+        <translation>后续轮次投资的资金预留政策</translation>
+    </message>
+    <message>
+        <source>Returns concentration: share of value from the top deals</source>
+        <translation>收益集中度：头部项目贡献的价值比例</translation>
+    </message>
+    <message>
+        <source>Unrealised marks checked against last round terms and preferences</source>
+        <translation>已对照最近一轮融资条款和优先权核实未实现投资估值</translation>
+    </message>
+    <message>
+        <source>Access to follow-on and co-investment rights</source>
+        <translation>是否享有后续投资权和共同投资权</translation>
+    </message>
+    <message>
+        <source>Private credit fund</source>
+        <translation>私人信贷基金</translation>
+    </message>
+    <message>
+        <source>Credit process and portfolio</source>
+        <translation>授信流程与投资组合</translation>
+    </message>
+    <message>
+        <source>Underwriting standards: leverage, coverage, covenants</source>
+        <translation>授信标准（杠杆、偿债覆盖和约束条款）</translation>
+    </message>
+    <message>
+        <source>Default, recovery and non-accrual history through a downturn</source>
+        <translation>经济下行期的违约、回收和停止计息记录</translation>
+    </message>
+    <message>
+        <source>Workout team and restructuring experience</source>
+        <translation>问题贷款处置团队与重组经验</translation>
+    </message>
+    <message>
+        <source>Borrower, sector and sponsor concentration limits</source>
+        <translation>借款人、行业和发起人集中度上限</translation>
+    </message>
+    <message>
+        <source>Floating-rate exposure, floors and borrower interest cover under higher rates</source>
+        <translation>浮息敞口、利率下限和利率上升时借款人的利息保障倍数</translation>
+    </message>
+    <message>
+        <source>Fund-level leverage and its terms</source>
+        <translation>基金层面的杠杆及其条款</translation>
+    </message>
+    <message>
+        <source>Property and market</source>
+        <translation>物业与市场</translation>
+    </message>
+    <message>
+        <source>Title, zoning and environmental reports</source>
+        <translation>产权、土地用途规划与环境报告</translation>
+    </message>
+    <message>
+        <source>Building condition survey and capex plan</source>
+        <translation>建筑状况调查和资本支出计划</translation>
+    </message>
+    <message>
+        <source>Rent roll, lease expiries and tenant credit</source>
+        <translation>租金明细、租约到期日与租户信用</translation>
+    </message>
+    <message>
+        <source>Market rents, vacancy and new supply checked</source>
+        <translation>已核查市场租金、空置率和新增供应</translation>
+    </message>
+    <message>
+        <source>Debt terms: DSCR / LTV covenants, maturity and hedging</source>
+        <translation>债务条款（DSCR / LTV 约束、到期日和对冲）</translation>
+    </message>
+    <message>
+        <source>Exit cap rate assumption tested against sales evidence</source>
+        <translation>已用成交数据检验退出资本化率假设</translation>
+    </message>
+    <message>
+        <source>Hedge fund</source>
+        <translation>对冲基金</translation>
+    </message>
+    <message>
+        <source>Strategy and risk</source>
+        <translation>策略与风险</translation>
+    </message>
+    <message>
+        <source>Monthly net returns since inception, audited where possible</source>
+        <translation>成立以来的月度净收益率，尽可能采用经审计数据</translation>
+    </message>
+    <message>
+        <source>Worst drawdowns and recovery explained</source>
+        <translation>已说明最大回撤和恢复情况</translation>
+    </message>
+    <message>
+        <source>Risk limits: gross / net exposure, VaR, stop-losses</source>
+        <translation>风险限额（总敞口、净敞口、VaR 和止损）</translation>
+    </message>
+    <message>
+        <source>Strategy capacity and current assets</source>
+        <translation>策略容量和当前资产规模</translation>
+    </message>
+    <message>
+        <source>Prime brokers, counterparties and custody of assets</source>
+        <translation>主经纪商、交易对手与资产托管</translation>
+    </message>
+    <message>
+        <source>Share of hard-to-value positions and side pockets</source>
+        <translation>难以估值的持仓和侧袋资产占比</translation>
+    </message>
+    <message>
+        <source>Digital asset fund</source>
+        <translation>数字资产基金</translation>
+    </message>
+    <message>
+        <source>Custody and market risk</source>
+        <translation>托管与市场风险</translation>
+    </message>
+    <message>
+        <source>Custodian, key management and proof of reserves</source>
+        <translation>托管方、密钥管理和储备证明</translation>
+    </message>
+    <message>
+        <source>Trading venues and counterparty limits</source>
+        <translation>交易场所与交易对手限额</translation>
+    </message>
+    <message>
+        <source>Staking, lending and DeFi exposure and their risks</source>
+        <translation>质押、借贷与 DeFi 敞口及相关风险</translation>
+    </message>
+    <message>
+        <source>Pricing sources for illiquid tokens</source>
+        <translation>低流动性代币的定价来源</translation>
+    </message>
+    <message>
+        <source>Regulatory status of the assets and the manager in each jurisdiction</source>
+        <translation>各司法辖区对资产和管理人的监管情况</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>Issue</source>
+        <translation>有问题</translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation>不适用</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>待处理</translation>
+    </message>
+</context>
+<context>
+    <name>AltInvestmentsScreen</name>
+    <message>
+        <source>NOTE</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>RETURN</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>FUND ANALYTICS</source>
+        <translation>基金分析</translation>
+    </message>
+    <message>
+        <source>Bonds &amp; Fixed Income</source>
+        <translation>债券与固定收益</translation>
+    </message>
+    <message>
+        <source>High-Yield Bonds</source>
+        <translation>高收益债券</translation>
+    </message>
+    <message>
+        <source>Yield and credit spread vs the rating's range, default probability by rating</source>
+        <translation>对照评级区间查看收益率与信用利差，按评级估计违约概率</translation>
+    </message>
+    <message>
+        <source>Emerging Market Bonds</source>
+        <translation>新兴市场债券</translation>
+    </message>
+    <message>
+        <source>Yield spread, sovereign default risk, local-currency risk</source>
+        <translation>收益率利差、主权违约风险、本币风险</translation>
+    </message>
+    <message>
+        <source>Convertible Bonds</source>
+        <translation>可转换债券</translation>
+    </message>
+    <message>
+        <source>Commodities</source>
+        <translation>大宗商品</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Alternatives</source>
+        <translation>另类资产</translation>
+    </message>
+    <message>
+        <source>3-MONTH T-BILL</source>
+        <translation>3 个月期美国国库券</translation>
+    </message>
+    <message>
+        <source>Conversion premium, bond floor, upside participation</source>
+        <translation>转股溢价、债底、上涨参与度</translation>
+    </message>
+    <message>
+        <source>Preferred Stocks</source>
+        <translation>优先股</translation>
+    </message>
+    <message>
+        <source>Current yield, yield to call and call risk; dividend-safety guide</source>
+        <translation>当期收益率、赎回收益率、赎回风险与股息安全性指南</translation>
+    </message>
+    <message>
+        <source>Real Estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Direct Property</source>
+        <translation>直接持有物业</translation>
+    </message>
+    <message>
+        <source>NOI and cap rate, financing (debt service, DSCR, LTV, levered IRR), DCF valuation</source>
+        <translation>净营业收入（NOI）、资本化率、融资（还本付息、DSCR、LTV、杠杆后 IRR）与 DCF 估值</translation>
+    </message>
+    <message>
+        <source>Hedge Funds</source>
+        <translation>对冲基金</translation>
+    </message>
+    <message>
+        <source>Hedge Fund (Monthly Returns)</source>
+        <translation>对冲基金（月收益率）</translation>
+    </message>
+    <message>
+        <source>CAGR, volatility, Sharpe, drawdown - gross and net of fees, from your monthly returns</source>
+        <translation>根据月收益率计算费前和费后的 CAGR、波动率、夏普比率与回撤</translation>
+    </message>
+    <message>
+        <source>Managed Futures / CTA</source>
+        <translation>管理期货 / CTA</translation>
+    </message>
+    <message>
+        <source>Fee drag of management and performance fees over a horizon</source>
+        <translation>管理费与业绩报酬在投资期内对收益的拖累</translation>
+    </message>
+    <message>
+        <source>Market Neutral</source>
+        <translation>市场中性</translation>
+    </message>
+    <message>
+        <source>Net and gross exposure, leverage and its risk amplification</source>
+        <translation>净敞口、总敞口、杠杆及其对风险的放大作用</translation>
+    </message>
+    <message>
+        <source>Natural Resources</source>
+        <translation>自然资源</translation>
+    </message>
+    <message>
+        <source>Futures basis: contango / backwardation, annualised basis, roll yield</source>
+        <translation>期货基差：升水与贴水、年化基差及展期收益</translation>
+    </message>
+    <message>
+        <source>Private Capital</source>
+        <translation>私募资本</translation>
+    </message>
+    <message>
+        <source>Private Equity / Venture Capital</source>
+        <translation>私募股权 / 风险投资</translation>
+    </message>
+    <message>
+        <source>IRR, TVPI, DPI, RVPI from your dated cash flows and NAV</source>
+        <translation>根据带日期的现金流和净值计算 IRR、TVPI、DPI、RVPI</translation>
+    </message>
+    <message>
+        <source>Annuities</source>
+        <translation>年金</translation>
+    </message>
+    <message>
+        <source>Fixed Annuity</source>
+        <translation>固定年金</translation>
+    </message>
+    <message>
+        <source>Payouts and their return, inflation erosion, vs a self-managed portfolio</source>
+        <translation>给付额及其回报、通胀侵蚀，以及与自主管理投资组合的比较</translation>
+    </message>
+    <message>
+        <source>Variable Annuity</source>
+        <translation>变额年金</translation>
+    </message>
+    <message>
+        <source>Total fee drag, tax deferral, surrender schedule, vs alternatives</source>
+        <translation>总费用影响、递延纳税、退保费用表及替代方案比较</translation>
+    </message>
+    <message>
+        <source>Equity-Indexed Annuity</source>
+        <translation>股票指数挂钩年金</translation>
+    </message>
+    <message>
+        <source>Credited return, upside limits of cap and participation, surrender charges</source>
+        <translation>记入收益率、收益上限与参与率对上涨收益的限制、退保费</translation>
+    </message>
+    <message>
+        <source>Inflation-Indexed Annuity</source>
+        <translation>通胀挂钩年金</translation>
+    </message>
+    <message>
+        <source>vs fixed annuity, vs TIPS ladder, longevity break-even</source>
+        <translation>与固定年金和阶梯式 TIPS 组合比较，测算收支平衡年龄</translation>
+    </message>
+    <message>
+        <source>Structured Products</source>
+        <translation>结构化产品</translation>
+    </message>
+    <message>
+        <source>Structured Notes (product guide)</source>
+        <translation>结构性票据（产品指南）</translation>
+    </message>
+    <message>
+        <source>Product guide - general reading on structured notes, not an analysis of your inputs</source>
+        <translation>产品指南介绍结构性票据的一般知识，不分析输入数据</translation>
+    </message>
+    <message>
+        <source>Leveraged ETFs (2x/3x)</source>
+        <translation>杠杆 ETF（2x/3x）</translation>
+    </message>
+    <message>
+        <source>Volatility decay and the expected drag for your leverage and volatility</source>
+        <translation>波动损耗及给定杠杆和波动率下的预期收益拖累</translation>
+    </message>
+    <message>
+        <source>Inflation Protected</source>
+        <translation>抗通胀资产</translation>
+    </message>
+    <message>
+        <source>TIPS - Inflation-Linked Treasuries</source>
+        <translation>TIPS 美国通胀保值国债</translation>
+    </message>
+    <message>
+        <source>Real yield, inflation scenarios, tax efficiency</source>
+        <translation>实际收益率、通胀情景与税务效率</translation>
+    </message>
+    <message>
+        <source>I-Bonds - Series I Savings Bonds</source>
+        <translation>I-Bonds 美国 I 系列储蓄债券</translation>
+    </message>
+    <message>
+        <source>Composite rate, early redemption penalty, vs TIPS</source>
+        <translation>综合利率、提前赎回罚息及与 TIPS 的比较</translation>
+    </message>
+    <message>
+        <source>Stable Value Funds</source>
+        <translation>稳定价值基金</translation>
+    </message>
+    <message>
+        <source>Market-to-book ratio, crediting rate, suitability</source>
+        <translation>市账比、结算利率与适合度</translation>
+    </message>
+    <message>
+        <source>Strategies &amp; Analysis</source>
+        <translation>策略与分析</translation>
+    </message>
+    <message>
+        <source>Covered Call Strategy</source>
+        <translation>备兑看涨期权策略</translation>
+    </message>
+    <message>
+        <source>Tax consequences, opportunity cost, premium income</source>
+        <translation>税务影响、机会成本与权利金收入</translation>
+    </message>
+    <message>
+        <source>Performance vs benchmark, screening and expense costs</source>
+        <translation>相对基准表现、筛选成本和费用</translation>
+    </message>
+    <message>
+        <source>SRI / ESG Funds</source>
+        <translation>SRI / ESG 基金</translation>
+    </message>
+    <message>
+        <source>Tax-Efficient Asset Location</source>
+        <translation>税务优化账户配置</translation>
+    </message>
+    <message>
+        <source>Optimal account placement, value added, municipal bond decision</source>
+        <translation>最优账户配置、增值效果与市政债券投资决策</translation>
+    </message>
+    <message>
+        <source>Digital Assets</source>
+        <translation>数字资产</translation>
+    </message>
+    <message>
+        <source>Cryptocurrency</source>
+        <translation>加密货币</translation>
+    </message>
+    <message>
+        <source>Implied price, supply inflation, volume / market cap</source>
+        <translation>隐含价格、供应量增速与成交额市值比</translation>
+    </message>
+    <message>
+        <source>BOND NAME</source>
+        <translation>债券名称</translation>
+    </message>
+    <message>
+        <source>PAR VALUE ($)</source>
+        <translation>面值 ($)</translation>
+    </message>
+    <message>
+        <source>MARKET PRICE ($)</source>
+        <translation>市场价格 ($)</translation>
+    </message>
+    <message>
+        <source>COUPON RATE (%)</source>
+        <translation>票面利率 (%)</translation>
+    </message>
+    <message>
+        <source>MATURITY (years)</source>
+        <translation>到期期限（年）</translation>
+    </message>
+    <message>
+        <source>TREASURY YIELD, SAME TENOR (%)</source>
+        <translation>同期限国债收益率 (%)</translation>
+    </message>
+    <message>
+        <source>CREDIT RATING</source>
+        <translation>信用评级</translation>
+    </message>
+    <message>
+        <source>FACE VALUE ($)</source>
+        <translation>面值 ($)</translation>
+    </message>
+    <message>
+        <source>CREDIT SPREAD (%)</source>
+        <translation>信用利差 (%)</translation>
+    </message>
+    <message>
+        <source>RECOVERY IN DEFAULT (%)</source>
+        <translation>违约回收率 (%)</translation>
+    </message>
+    <message>
+        <source>SOVEREIGN RATING</source>
+        <translation>主权信用评级</translation>
+    </message>
+    <message>
+        <source>LOCAL CURRENCY VOLATILITY VS USD (%)</source>
+        <translation>本币兑 USD 汇率波动率 (%)</translation>
+    </message>
+    <message>
+        <source>FX / BOND RETURN CORRELATION</source>
+        <translation>汇率与债券收益率相关系数</translation>
+    </message>
+    <message>
+        <source>STOCK PRICE ($)</source>
+        <translation>股价 ($)</translation>
+    </message>
+    <message>
+        <source>CONVERSION RATIO (shares per bond)</source>
+        <translation>转股比例（股/张）</translation>
+    </message>
+    <message>
+        <source>ISSUER CREDIT SPREAD (%)</source>
+        <translation>发行人信用利差 (%)</translation>
+    </message>
+    <message>
+        <source>SECURITY NAME</source>
+        <translation>证券名称</translation>
+    </message>
+    <message>
+        <source>DIVIDEND RATE (% of par)</source>
+        <translation>股息率（占面值 %）</translation>
+    </message>
+    <message>
+        <source>CALL PRICE ($)</source>
+        <translation>赎回价格 ($)</translation>
+    </message>
+    <message>
+        <source>YEARS TO FIRST CALL (0 = not callable)</source>
+        <translation>距首次赎回年数（0 表示不可赎回）</translation>
+    </message>
+    <message>
+        <source>PROPERTY NAME</source>
+        <translation>物业名称</translation>
+    </message>
+    <message>
+        <source>PURCHASE PRICE ($)</source>
+        <translation>购入价格 ($)</translation>
+    </message>
+    <message>
+        <source>GROSS RENT ($/yr)</source>
+        <translation>年租金总额 ($)</translation>
+    </message>
+    <message>
+        <source>VACANCY (%)</source>
+        <translation>空置率 (%)</translation>
+    </message>
+    <message>
+        <source>OPERATING EXPENSES ($/yr)</source>
+        <translation>年运营费用 ($)</translation>
+    </message>
+    <message>
+        <source>LOAN AMOUNT ($)</source>
+        <translation>贷款金额 ($)</translation>
+    </message>
+    <message>
+        <source>MORTGAGE RATE (%)</source>
+        <translation>按揭利率 (%)</translation>
+    </message>
+    <message>
+        <source>AMORTISATION (years)</source>
+        <translation>摊还期限（年）</translation>
+    </message>
+    <message>
+        <source>HOLD PERIOD (years)</source>
+        <translation>持有期限（年）</translation>
+    </message>
+    <message>
+        <source>NOI GROWTH (%/yr)</source>
+        <translation>NOI 年增长率 (%)</translation>
+    </message>
+    <message>
+        <source>EXIT CAP RATE (%)</source>
+        <translation>退出资本化率 (%)</translation>
+    </message>
+    <message>
+        <source>DISCOUNT RATE (%)</source>
+        <translation>折现率 (%)</translation>
+    </message>
+    <message>
+        <source>FUND NAME</source>
+        <translation>基金名称</translation>
+    </message>
+    <message>
+        <source>MONTHLY GROSS RETURNS (oldest first, 12 or more)</source>
+        <translation>月度费前收益率（按时间先后，至少 12 个月）</translation>
+    </message>
+    <message>
+        <source>MANAGEMENT FEE (%/yr)</source>
+        <translation>年管理费率 (%)</translation>
+    </message>
+    <message>
+        <source>PERFORMANCE FEE (%)</source>
+        <translation>业绩报酬比例 (%)</translation>
+    </message>
+    <message>
+        <source>HURDLE RATE (%/yr)</source>
+        <translation>年化门槛收益率 (%)</translation>
+    </message>
+    <message>
+        <source>RISK-FREE RATE (%/yr)</source>
+        <translation>年化无风险利率 (%)</translation>
+    </message>
+    <message>
+        <source>GROSS RETURN (%/yr)</source>
+        <translation>年化费前收益率 (%)</translation>
+    </message>
+    <message>
+        <source>HORIZON (years)</source>
+        <translation>投资期限（年）</translation>
+    </message>
+    <message>
+        <source>LONG EXPOSURE (x capital)</source>
+        <translation>多头敞口（资本倍数）</translation>
+    </message>
+    <message>
+        <source>SHORT EXPOSURE (x capital)</source>
+        <translation>空头敞口（资本倍数）</translation>
+    </message>
+    <message>
+        <source>COMMODITY NAME</source>
+        <translation>商品名称</translation>
+    </message>
+    <message>
+        <source>SPOT PRICE ($)</source>
+        <translation>现货价格 ($)</translation>
+    </message>
+    <message>
+        <source>3-MONTH FUTURES ($)</source>
+        <translation>3 个月期货价格 ($)</translation>
+    </message>
+    <message>
+        <source>6-MONTH FUTURES ($)</source>
+        <translation>6 个月期货价格 ($)</translation>
+    </message>
+    <message>
+        <source>12-MONTH FUTURES ($)</source>
+        <translation>12 个月期货价格 ($)</translation>
+    </message>
+    <message>
+        <source>CASH FLOWS AND NAV</source>
+        <translation>现金流与净值</translation>
+    </message>
+    <message>
+        <source>COMMITMENT ($)</source>
+        <translation>认缴额 ($)</translation>
+    </message>
+    <message>
+        <source>ANNUITY NAME</source>
+        <translation>年金名称</translation>
+    </message>
+    <message>
+        <source>PREMIUM ($)</source>
+        <translation>保费 ($)</translation>
+    </message>
+    <message>
+        <source>ANNUAL PAYOUT RATE (%)</source>
+        <translation>年给付率 (%)</translation>
+    </message>
+    <message>
+        <source>PAYOUT TERM (years)</source>
+        <translation>给付期限（年）</translation>
+    </message>
+    <message>
+        <source>ASSUMED INFLATION (%/yr)</source>
+        <translation>假设年通胀率 (%)</translation>
+    </message>
+    <message>
+        <source>SELF-MANAGED PORTFOLIO RETURN (%/yr)</source>
+        <translation>自管投资组合年收益率 (%)</translation>
+    </message>
+    <message>
+        <source>SELF-MANAGED WITHDRAWAL (% of premium/yr)</source>
+        <translation>自管账户年提取比例（占保费 %）</translation>
+    </message>
+    <message>
+        <source>M&amp;E FEE (%/yr)</source>
+        <translation>年死亡与费用风险费率 (%)</translation>
+    </message>
+    <message>
+        <source>INVESTMENT FEE (%/yr)</source>
+        <translation>年投资费率 (%)</translation>
+    </message>
+    <message>
+        <source>ADMIN FEE (%/yr)</source>
+        <translation>年行政管理费率 (%)</translation>
+    </message>
+    <message>
+        <source>SURRENDER PERIOD (years)</source>
+        <translation>退保收费期（年）</translation>
+    </message>
+    <message>
+        <source>FIRST-YEAR SURRENDER CHARGE (%)</source>
+        <translation>首年退保费率 (%)</translation>
+    </message>
+    <message>
+        <source>ORDINARY INCOME TAX RATE (%)</source>
+        <translation>普通所得税率 (%)</translation>
+    </message>
+    <message>
+        <source>PRODUCT NAME</source>
+        <translation>产品名称</translation>
+    </message>
+    <message>
+        <source>INDEX RETURN (%)</source>
+        <translation>指数收益率 (%)</translation>
+    </message>
+    <message>
+        <source>PARTICIPATION (%)</source>
+        <translation>参与率 (%)</translation>
+    </message>
+    <message>
+        <source>CAP RATE (%)</source>
+        <translation>收益率上限 (%)</translation>
+    </message>
+    <message>
+        <source>FLOOR RATE (%)</source>
+        <translation>收益率下限 (%)</translation>
+    </message>
+    <message>
+        <source>REAL PAYOUT RATE (%)</source>
+        <translation>实际给付率 (%)</translation>
+    </message>
+    <message>
+        <source>PURCHASE AGE (years)</source>
+        <translation>购买年龄（岁）</translation>
+    </message>
+    <message>
+        <source>FIXED ANNUITY PAYOUT RATE (%)</source>
+        <translation>固定年金给付率 (%)</translation>
+    </message>
+    <message>
+        <source>TIPS REAL YIELD (%)</source>
+        <translation>TIPS 实际收益率 (%)</translation>
+    </message>
+    <message>
+        <source>LEVERAGE (x)</source>
+        <translation>杠杆倍数 (x)</translation>
+    </message>
+    <message>
+        <source>INDEX RETURN (%/yr)</source>
+        <translation>指数年化收益率 (%)</translation>
+    </message>
+    <message>
+        <source>INDEX VOLATILITY (%/yr)</source>
+        <translation>指数年化波动率 (%)</translation>
+    </message>
+    <message>
+        <source>HOLDING PERIOD (years)</source>
+        <translation>持有期限（年）</translation>
+    </message>
+    <message>
+        <source>EXPENSE RATIO (%/yr)</source>
+        <translation>年费率 (%)</translation>
+    </message>
+    <message>
+        <source>REAL COUPON (%)</source>
+        <translation>实际票面利率 (%)</translation>
+    </message>
+    <message>
+        <source>FIXED RATE (%)</source>
+        <translation>固定利率 (%)</translation>
+    </message>
+    <message>
+        <source>SEMIANNUAL CPI-U INFLATION (%)</source>
+        <translation>半年 CPI-U 通胀率 (%)</translation>
+    </message>
+    <message>
+        <source>YEARS HELD</source>
+        <translation>已持有年数</translation>
+    </message>
+    <message>
+        <source>BOOK VALUE ($)</source>
+        <translation>账面价值 ($)</translation>
+    </message>
+    <message>
+        <source>MARKET VALUE ($)</source>
+        <translation>市场价值 ($)</translation>
+    </message>
+    <message>
+        <source>CREDITING RATE (%)</source>
+        <translation>结算利率 (%)</translation>
+    </message>
+    <message>
+        <source>UNDERLYING PORTFOLIO YIELD (%)</source>
+        <translation>底层投资组合收益率 (%)</translation>
+    </message>
+    <message>
+        <source>WRAP FEE (%)</source>
+        <translation>保障费率 (%)</translation>
+    </message>
+    <message>
+        <source>TREASURY YIELD (%)</source>
+        <translation>国债收益率 (%)</translation>
+    </message>
+    <message>
+        <source>INVESTOR AGE</source>
+        <translation>投资者年龄</translation>
+    </message>
+    <message>
+        <source>RETIREMENT AGE</source>
+        <translation>退休年龄</translation>
+    </message>
+    <message>
+        <source>RISK TOLERANCE</source>
+        <translation>风险承受能力</translation>
+    </message>
+    <message>
+        <source>POSITION NAME</source>
+        <translation>持仓名称</translation>
+    </message>
+    <message>
+        <source>STRIKE PRICE ($)</source>
+        <translation>行权价 ($)</translation>
+    </message>
+    <message>
+        <source>PREMIUM PER SHARE ($)</source>
+        <translation>每股权利金 ($)</translation>
+    </message>
+    <message>
+        <source>SHARES</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>COST BASIS PER SHARE ($)</source>
+        <translation>每股成本基础 ($)</translation>
+    </message>
+    <message>
+        <source>DAYS HELD</source>
+        <translation>已持有天数</translation>
+    </message>
+    <message>
+        <source>FUND RETURN (%/yr)</source>
+        <translation>基金年收益率 (%)</translation>
+    </message>
+    <message>
+        <source>BENCHMARK RETURN (%/yr)</source>
+        <translation>基准年收益率 (%)</translation>
+    </message>
+    <message>
+        <source>PERIOD (years)</source>
+        <translation>期限（年）</translation>
+    </message>
+    <message>
+        <source>FUND EXPENSE RATIO (%)</source>
+        <translation>基金费率 (%)</translation>
+    </message>
+    <message>
+        <source>INDEX FUND EXPENSE RATIO (%)</source>
+        <translation>指数基金费率 (%)</translation>
+    </message>
+    <message>
+        <source>FUND HOLDINGS</source>
+        <translation>基金持仓数</translation>
+    </message>
+    <message>
+        <source>BENCHMARK HOLDINGS</source>
+        <translation>基准持仓数</translation>
+    </message>
+    <message>
+        <source>ASSET NAME</source>
+        <translation>资产名称</translation>
+    </message>
+    <message>
+        <source>ASSET CLASS</source>
+        <translation>资产类别</translation>
+    </message>
+    <message>
+        <source>MARGINAL TAX BRACKET (%)</source>
+        <translation>边际税率 (%)</translation>
+    </message>
+    <message>
+        <source>ASSET VALUE ($)</source>
+        <translation>资产价值 ($)</translation>
+    </message>
+    <message>
+        <source>YEARS</source>
+        <translation>年数</translation>
+    </message>
+    <message>
+        <source>MUNICIPAL BOND YIELD (%)</source>
+        <translation>市政债券收益率 (%)</translation>
+    </message>
+    <message>
+        <source>TAXABLE BOND YIELD (%)</source>
+        <translation>应税债券收益率 (%)</translation>
+    </message>
+    <message>
+        <source>MARKET CAP ($B)</source>
+        <translation>市值（十亿） ($)</translation>
+    </message>
+    <message>
+        <source>24H VOLUME ($B)</source>
+        <translation>24 小时成交额（十亿） ($)</translation>
+    </message>
+    <message>
+        <source>CIRCULATING SUPPLY (M)</source>
+        <translation>流通量（百万）</translation>
+    </message>
+    <message>
+        <source>MAX SUPPLY (M)</source>
+        <translation>最大供应量（百万）</translation>
+    </message>
+    <message>
+        <source>Yield and credit spread</source>
+        <translation>收益率与信用利差</translation>
+    </message>
+    <message>
+        <source>Default probability (by rating)</source>
+        <translation>违约概率（按评级）</translation>
+    </message>
+    <message>
+        <source>Yield spread</source>
+        <translation>收益率利差</translation>
+    </message>
+    <message>
+        <source>Sovereign default risk</source>
+        <translation>主权违约风险</translation>
+    </message>
+    <message>
+        <source>Local-currency risk</source>
+        <translation>本币风险</translation>
+    </message>
+    <message>
+        <source>Conversion premium</source>
+        <translation>转股溢价</translation>
+    </message>
+    <message>
+        <source>Bond floor</source>
+        <translation>债底</translation>
+    </message>
+    <message>
+        <source>Upside participation</source>
+        <translation>上涨参与度</translation>
+    </message>
+    <message>
+        <source>Current yield and yield to call</source>
+        <translation>当期收益率与赎回收益率</translation>
+    </message>
+    <message>
+        <source>Call risk</source>
+        <translation>赎回风险</translation>
+    </message>
+    <message>
+        <source>Product guide: dividend safety</source>
+        <translation>产品指南：股息安全性</translation>
+    </message>
+    <message>
+        <source>Income summary (NOI, cap rate)</source>
+        <translation>收入摘要（NOI、资本化率）</translation>
+    </message>
+    <message>
+        <source>Financing (DSCR, LTV, levered IRR)</source>
+        <translation>融资（DSCR、LTV、杠杆后 IRR）</translation>
+    </message>
+    <message>
+        <source>DCF valuation</source>
+        <translation>DCF 估值</translation>
+    </message>
+    <message>
+        <source>Gross vs net performance</source>
+        <translation>费前与费后业绩对比</translation>
+    </message>
+    <message>
+        <source>Fee impact</source>
+        <translation>费用影响</translation>
+    </message>
+    <message>
+        <source>Exposure and leverage risk</source>
+        <translation>敞口与杠杆风险</translation>
+    </message>
+    <message>
+        <source>Futures basis (3-month)</source>
+        <translation>期货基差（3 个月）</translation>
+    </message>
+    <message>
+        <source>Term structure and roll yield</source>
+        <translation>期限结构与展期收益率</translation>
+    </message>
+    <message>
+        <source>Key metrics</source>
+        <translation>关键指标</translation>
+    </message>
+    <message>
+        <source>Payouts and return</source>
+        <translation>给付额与回报</translation>
+    </message>
+    <message>
+        <source>Inflation erosion</source>
+        <translation>通胀侵蚀</translation>
+    </message>
+    <message>
+        <source>vs a self-managed portfolio</source>
+        <translation>与自主管理投资组合比较</translation>
+    </message>
+    <message>
+        <source>Total annual cost</source>
+        <translation>年度总成本</translation>
+    </message>
+    <message>
+        <source>Tax deferral vs index fund</source>
+        <translation>递延纳税与指数基金比较</translation>
+    </message>
+    <message>
+        <source>Surrender schedule</source>
+        <translation>退保费用表</translation>
+    </message>
+    <message>
+        <source>Product guide: variable annuities</source>
+        <translation>产品指南：变额年金</translation>
+    </message>
+    <message>
+        <source>Credited return</source>
+        <translation>记入收益率</translation>
+    </message>
+    <message>
+        <source>Upside limitation</source>
+        <translation>上涨收益限制</translation>
+    </message>
+    <message>
+        <source>Surrender charges</source>
+        <translation>退保费用</translation>
+    </message>
+    <message>
+        <source>Compare to fixed annuity</source>
+        <translation>与固定年金比较</translation>
+    </message>
+    <message>
+        <source>Compare to TIPS ladder</source>
+        <translation>与阶梯式 TIPS 组合比较</translation>
+    </message>
+    <message>
+        <source>Longevity break-even</source>
+        <translation>收支平衡年龄</translation>
+    </message>
+    <message>
+        <source>Inflation protection value</source>
+        <translation>通胀保护价值</translation>
+    </message>
+    <message>
+        <source>Product guide: structured notes</source>
+        <translation>产品指南：结构性票据</translation>
+    </message>
+    <message>
+        <source>Volatility decay</source>
+        <translation>波动损耗</translation>
+    </message>
+    <message>
+        <source>Product guide: leveraged ETFs</source>
+        <translation>产品指南：杠杆 ETF</translation>
+    </message>
+    <message>
+        <source>Real yield</source>
+        <translation>实际收益率</translation>
+    </message>
+    <message>
+        <source>Inflation scenarios</source>
+        <translation>通胀情景</translation>
+    </message>
+    <message>
+        <source>Tax efficiency</source>
+        <translation>税务效率</translation>
+    </message>
+    <message>
+        <source>Composite rate</source>
+        <translation>综合利率</translation>
+    </message>
+    <message>
+        <source>Early redemption penalty</source>
+        <translation>提前赎回罚息</translation>
+    </message>
+    <message>
+        <source>Compare to TIPS</source>
+        <translation>与 TIPS 比较</translation>
+    </message>
+    <message>
+        <source>Product guide: I-bond taxes</source>
+        <translation>产品指南：I 系列储蓄债券税务</translation>
+    </message>
+    <message>
+        <source>Market-to-book</source>
+        <translation>市账比</translation>
+    </message>
+    <message>
+        <source>Crediting rate</source>
+        <translation>结算利率</translation>
+    </message>
+    <message>
+        <source>Suitability</source>
+        <translation>适合度</translation>
+    </message>
+    <message>
+        <source>Tax consequences</source>
+        <translation>税务影响</translation>
+    </message>
+    <message>
+        <source>Opportunity cost</source>
+        <translation>机会成本</translation>
+    </message>
+    <message>
+        <source>Alternative strategy</source>
+        <translation>替代策略</translation>
+    </message>
+    <message>
+        <source>Product guide: covered calls</source>
+        <translation>产品指南：备兑看涨期权</translation>
+    </message>
+    <message>
+        <source>Performance vs benchmark</source>
+        <translation>与基准的业绩对比</translation>
+    </message>
+    <message>
+        <source>Screening impact</source>
+        <translation>筛选影响</translation>
+    </message>
+    <message>
+        <source>Expenses</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>Product guide: SRI approaches</source>
+        <translation>产品指南：社会责任投资（SRI）方法</translation>
+    </message>
+    <message>
+        <source>Optimal location</source>
+        <translation>最优账户配置</translation>
+    </message>
+    <message>
+        <source>Value added</source>
+        <translation>增值效果</translation>
+    </message>
+    <message>
+        <source>Municipal bond decision</source>
+        <translation>市政债券投资决策</translation>
+    </message>
+    <message>
+        <source>Fundamental metrics</source>
+        <translation>基本面指标</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>出资缴款</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation>分配</translation>
+    </message>
+    <message>
+        <source>NAV</source>
+        <translation>净值（NAV）</translation>
+    </message>
+    <message>
+        <source>AMOUNT</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>paste from a spreadsheet: date, amount (calls negative) or date, type, amount</source>
+        <translation>从电子表格粘贴日期和金额（出资为负），或日期、类型和金额</translation>
+    </message>
+    <message>
+        <source>DATE (optional)</source>
+        <translation>日期（可选）</translation>
+    </message>
+    <message>
+        <source>paste a column of returns, or dates and returns</source>
+        <translation>粘贴一列收益率，或日期和收益率两列</translation>
+    </message>
+    <message>
+        <source>ANALYZERS</source>
+        <translation>分析器</translation>
+    </message>
+    <message>
+        <source>Single-instrument calculators and product guides by asset class</source>
+        <translation>按资产类别查看单项投资计算器和产品指南</translation>
+    </message>
+    <message>
+        <source>PRIVATE MARKETS</source>
+        <translation>私募市场</translation>
+    </message>
+    <message>
+        <source>Your funds' dated calls, distributions and NAV: IRR, TVPI / DPI / RVPI, J-curve, PME against an index, commitment pacing, the whole book</source>
+        <translation>根据基金的出资、分配与净值记录，查看 IRR、TVPI / DPI / RVPI、J 曲线、相对指数的 PME、认缴节奏和全部基金汇总</translation>
+    </message>
+    <message>
+        <source>REAL ESTATE</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Multi-year property pro forma with financing and exit, sensitivity, and a listed-REIT comparison</source>
+        <translation>多年期物业财务预测，含融资、退出、敏感性分析和上市 REIT 对比</translation>
+    </message>
+    <message>
+        <source>A fund's or liquid alternative's returns against a benchmark: risk, drawdown, capture, rolling statistics</source>
+        <translation>比较基金或高流动性另类投资与基准的收益，分析风险、回撤、捕获率和滚动指标</translation>
+    </message>
+    <message>
+        <source>ALLOCATION &amp; LIQUIDITY</source>
+        <translation>配置与流动性</translation>
+    </message>
+    <message>
+        <source>The alternatives sleeve inside a portfolio: allocation, liquidity ladder, unfunded commitments, stress</source>
+        <translation>投资组合中的另类资产配置、流动性阶梯、未出资额与压力测试</translation>
+    </message>
+    <message>
+        <source>CREDIT &amp; DUE DILIGENCE</source>
+        <translation>信贷与尽职调查</translation>
+    </message>
+    <message>
+        <source>Private credit analytics and due-diligence checklists</source>
+        <translation>私人信贷分析与尽职调查清单</translation>
+    </message>
+    <message>
+        <source>TREASURY YIELD</source>
+        <translation>国债收益率</translation>
+    </message>
+    <message>
+        <source>FUTURES CURVE</source>
+        <translation>期货曲线</translation>
+    </message>
+    <message>
+        <source>MARKET CONTEXT</source>
+        <translation>市场概况</translation>
+    </message>
+    <message>
+        <source>QUOTE</source>
+        <translation>行情</translation>
+    </message>
+    <message>
+        <source>COINGECKO</source>
+        <translation>CoinGecko</translation>
+    </message>
+    <message>
+        <source>Fill the risk-free rate with the 3-month Treasury bill yield (U.S. Treasury daily curve)</source>
+        <translation>用美国财政部每日收益率曲线的 3 个月期国库券收益率填入无风险利率</translation>
+    </message>
+    <message>
+        <source>Fill the market price (and, for a preferred, the dividend rate) from Yahoo Finance</source>
+        <translation>从 Yahoo Finance 填入市价（优先股同时填入股息率）</translation>
+    </message>
+    <message>
+        <source>Fill market cap, 24h volume and supply from CoinGecko's public API</source>
+        <translation>通过 CoinGecko 公开 API 填入市值、24 小时成交额和供应量</translation>
+    </message>
+    <message>
+        <source>WTI crude oil (CL)</source>
+        <translation>WTI 原油 (CL)</translation>
+    </message>
+    <message>
+        <source>Brent crude oil (BZ)</source>
+        <translation>布伦特原油 (BZ)</translation>
+    </message>
+    <message>
+        <source>Natural gas (NG)</source>
+        <translation>天然气 (NG)</translation>
+    </message>
+    <message>
+        <source>RBOB gasoline (RB)</source>
+        <translation>RBOB 汽油 (RB)</translation>
+    </message>
+    <message>
+        <source>Heating oil (HO)</source>
+        <translation>取暖油 (HO)</translation>
+    </message>
+    <message>
+        <source>Gold (GC)</source>
+        <translation>黄金 (GC)</translation>
+    </message>
+    <message>
+        <source>Silver (SI)</source>
+        <translation>白银 (SI)</translation>
+    </message>
+    <message>
+        <source>Copper (HG)</source>
+        <translation>铜 (HG)</translation>
+    </message>
+    <message>
+        <source>Corn (ZC)</source>
+        <translation>玉米 (ZC)</translation>
+    </message>
+    <message>
+        <source>Soybeans (ZS)</source>
+        <translation>大豆 (ZS)</translation>
+    </message>
+    <message>
+        <source>Wheat (ZW)</source>
+        <translation>小麦 (ZW)</translation>
+    </message>
+    <message>
+        <source>Call = capital paid in, Distribution = cash returned, NAV = the fund's value on that date (the latest NAV is used)</source>
+        <translation>出资缴款为实缴资本，分配为收回现金，净值为基金在该日的价值（采用最新净值）</translation>
+    </message>
+    <message>
+        <source>Positive amounts; the type gives the direction (a negative amount pasted without a type is read as a call)</source>
+        <translation>金额填正数，类别决定方向。粘贴时未指定类别的负数视为出资缴款</translation>
+    </message>
+    <message>
+        <source>Fill the Treasury par yield at this bond's maturity (U.S. Treasury daily curve, interpolated between tenors)</source>
+        <translation>填入与该债券期限相同的国债平价收益率（根据美国财政部每日曲线在各期限间插值）</translation>
+    </message>
+    <message>
+        <source>Fill spot (front contract) and the contracts nearest to 3, 6 and 12 months out (Yahoo Finance, delayed)</source>
+        <translation>填入现货（近月合约）及距离 3、6、12 个月最近的合约价格（Yahoo Finance 延迟数据）</translation>
+    </message>
+    <message>
+        <source>Show speculators' positioning (CFTC Commitments of Traders) and 36 months of World Bank monthly prices for this commodity</source>
+        <translation>查看该商品的投机者持仓（CFTC 交易者持仓报告）与世界银行过去 36 个月的月度价格</translation>
+    </message>
+</context>
+<context>
+    <name>AltMetric</name>
+    <message>
+        <source>actual_spread</source>
+        <translation>实际利差</translation>
+    </message>
+    <message>
+        <source>additional_risk_from_fx</source>
+        <translation>汇率带来的额外风险</translation>
+    </message>
+    <message>
+        <source>adequately_compensated</source>
+        <translation>风险补偿是否充分</translation>
+    </message>
+    <message>
+        <source>adjusted_principal</source>
+        <translation>调整后本金</translation>
+    </message>
+    <message>
+        <source>admin_fee</source>
+        <translation>行政管理费率</translation>
+    </message>
+    <message>
+        <source>advantage</source>
+        <translation>优势</translation>
+    </message>
+    <message>
+        <source>advantages_of_alternative</source>
+        <translation>替代方案的优势</translation>
+    </message>
+    <message>
+        <source>adverse_scenario</source>
+        <translation>不利情景</translation>
+    </message>
+    <message>
+        <source>after_tax_premium</source>
+        <translation>税后权利金</translation>
+    </message>
+    <message>
+        <source>after_tax_real_yield</source>
+        <translation>税后实际收益率</translation>
+    </message>
+    <message>
+        <source>age</source>
+        <translation>年龄</translation>
+    </message>
+    <message>
+        <source>alternative</source>
+        <translation>替代方案</translation>
+    </message>
+    <message>
+        <source>alternative_1_index_fund_taxable</source>
+        <translation>方案一：应税账户指数基金</translation>
+    </message>
+    <message>
+        <source>alternative_2_401k_or_ira</source>
+        <translation>方案二：401(k) 或 IRA</translation>
+    </message>
+    <message>
+        <source>alternative_3_muni_bonds</source>
+        <translation>方案三：市政债券</translation>
+    </message>
+    <message>
+        <source>alternative_accounts</source>
+        <translation>备选账户</translation>
+    </message>
+    <message>
+        <source>amortization_smoothing</source>
+        <translation>摊销平滑调整</translation>
+    </message>
+    <message>
+        <source>amount</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>amount_invested</source>
+        <translation>投资金额</translation>
+    </message>
+    <message>
+        <source>analysis_alternative</source>
+        <translation>替代方案分析</translation>
+    </message>
+    <message>
+        <source>analysis_conclusion</source>
+        <translation>分析结论</translation>
+    </message>
+    <message>
+        <source>analysis_criticism</source>
+        <translation>局限性</translation>
+    </message>
+    <message>
+        <source>analysis_finding</source>
+        <translation>分析发现</translation>
+    </message>
+    <message>
+        <source>analysis_guidance</source>
+        <translation>分析指引</translation>
+    </message>
+    <message>
+        <source>analysis_insight</source>
+        <translation>分析要点</translation>
+    </message>
+    <message>
+        <source>analysis_lesson</source>
+        <translation>分析启示</translation>
+    </message>
+    <message>
+        <source>analysis_note</source>
+        <translation>分析说明</translation>
+    </message>
+    <message>
+        <source>analysis_preference</source>
+        <translation>优选方案</translation>
+    </message>
+    <message>
+        <source>analysis_quote</source>
+        <translation>观点摘录</translation>
+    </message>
+    <message>
+        <source>analysis_quotes</source>
+        <translation>观点摘录</translation>
+    </message>
+    <message>
+        <source>analysis_recommendation</source>
+        <translation>分析建议</translation>
+    </message>
+    <message>
+        <source>analysis_summary</source>
+        <translation>分析摘要</translation>
+    </message>
+    <message>
+        <source>analysis_verdict</source>
+        <translation>分析结论</translation>
+    </message>
+    <message>
+        <source>analysis_warning</source>
+        <translation>风险提示</translation>
+    </message>
+    <message>
+        <source>annual_alpha_bps</source>
+        <translation>年化阿尔法（基点）</translation>
+    </message>
+    <message>
+        <source>annual_cost</source>
+        <translation>年度成本</translation>
+    </message>
+    <message>
+        <source>annual_coupon</source>
+        <translation>年度票息</translation>
+    </message>
+    <message>
+        <source>annual_debt_service</source>
+        <translation>年度还本付息额</translation>
+    </message>
+    <message>
+        <source>annual_default_probability</source>
+        <translation>年违约概率</translation>
+    </message>
+    <message>
+        <source>annual_dividend</source>
+        <translation>年度股息</translation>
+    </message>
+    <message>
+        <source>annual_fees</source>
+        <translation>年度费用</translation>
+    </message>
+    <message>
+        <source>annual_income</source>
+        <translation>年收入</translation>
+    </message>
+    <message>
+        <source>annual_payout</source>
+        <translation>年给付额</translation>
+    </message>
+    <message>
+        <source>annual_tax_drag</source>
+        <translation>年度税负拖累</translation>
+    </message>
+    <message>
+        <source>annual_underperformance</source>
+        <translation>年度落后幅度</translation>
+    </message>
+    <message>
+        <source>annualized_basis</source>
+        <translation>年化基差率</translation>
+    </message>
+    <message>
+        <source>annualized_roll_yield</source>
+        <translation>年化展期收益率</translation>
+    </message>
+    <message>
+        <source>annualized_volatility</source>
+        <translation>年化波动率</translation>
+    </message>
+    <message>
+        <source>annuity_advantage</source>
+        <translation>年金优势</translation>
+    </message>
+    <message>
+        <source>annuity_advantage_if_live_to_90</source>
+        <translation>活到 90 岁时的年金优势</translation>
+    </message>
+    <message>
+        <source>annuity_option</source>
+        <translation>年金方案</translation>
+    </message>
+    <message>
+        <source>annuity_pros</source>
+        <translation>年金优势</translation>
+    </message>
+    <message>
+        <source>approach_1_sri_mutual_funds</source>
+        <translation>方法一：SRI 共同基金</translation>
+    </message>
+    <message>
+        <source>approach_2_index_plus_donate</source>
+        <translation>方法二：指数基金加捐赠</translation>
+    </message>
+    <message>
+        <source>approach_3_direct_exclusion</source>
+        <translation>方法三：直接排除</translation>
+    </message>
+    <message>
+        <source>approach_4_proxy_voting</source>
+        <translation>方法四：代理投票</translation>
+    </message>
+    <message>
+        <source>asset_class</source>
+        <translation>资产类别</translation>
+    </message>
+    <message>
+        <source>assumed_value</source>
+        <translation>假设价值</translation>
+    </message>
+    <message>
+        <source>assumptions</source>
+        <translation>假设</translation>
+    </message>
+    <message>
+        <source>asymmetric_outcome</source>
+        <translation>非对称结果</translation>
+    </message>
+    <message>
+        <source>attribution</source>
+        <translation>归因</translation>
+    </message>
+    <message>
+        <source>average_downside_participation</source>
+        <translation>平均下跌参与率</translation>
+    </message>
+    <message>
+        <source>average_participation_rate</source>
+        <translation>平均参与率</translation>
+    </message>
+    <message>
+        <source>average_upside_capture</source>
+        <translation>平均上涨捕获率</translation>
+    </message>
+    <message>
+        <source>base_costs</source>
+        <translation>基础费用</translation>
+    </message>
+    <message>
+        <source>basis</source>
+        <translation>基差</translation>
+    </message>
+    <message>
+        <source>basis_percentage</source>
+        <translation>基差率</translation>
+    </message>
+    <message>
+        <source>benchmark_expense_ratio</source>
+        <translation>基准费率</translation>
+    </message>
+    <message>
+        <source>benchmark_holdings</source>
+        <translation>基准持仓数</translation>
+    </message>
+    <message>
+        <source>benchmark_return</source>
+        <translation>基准收益率</translation>
+    </message>
+    <message>
+        <source>benchmark_value</source>
+        <translation>基准价值</translation>
+    </message>
+    <message>
+        <source>bequest_option</source>
+        <translation>遗赠选择权</translation>
+    </message>
+    <message>
+        <source>bequest_value</source>
+        <translation>可遗赠价值</translation>
+    </message>
+    <message>
+        <source>best_month_return</source>
+        <translation>最佳月份收益率</translation>
+    </message>
+    <message>
+        <source>better_alternative</source>
+        <translation>更优替代方案</translation>
+    </message>
+    <message>
+        <source>better_alternatives</source>
+        <translation>更优替代方案</translation>
+    </message>
+    <message>
+        <source>bond_coupon</source>
+        <translation>债券票息</translation>
+    </message>
+    <message>
+        <source>bond_currency</source>
+        <translation>债券币种</translation>
+    </message>
+    <message>
+        <source>bond_floor</source>
+        <translation>债底</translation>
+    </message>
+    <message>
+        <source>bond_volatility_only</source>
+        <translation>债券自身波动率</translation>
+    </message>
+    <message>
+        <source>bonds</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>book_value</source>
+        <translation>账面价值</translation>
+    </message>
+    <message>
+        <source>bottom_line</source>
+        <translation>结论</translation>
+    </message>
+    <message>
+        <source>break_even_age</source>
+        <translation>收支平衡年龄</translation>
+    </message>
+    <message>
+        <source>break_even_years</source>
+        <translation>回本所需年数</translation>
+    </message>
+    <message>
+        <source>breakeven_stock_increase</source>
+        <translation>盈亏平衡所需股价涨幅</translation>
+    </message>
+    <message>
+        <source>breakeven_years</source>
+        <translation>回本所需年数</translation>
+    </message>
+    <message>
+        <source>cagr</source>
+        <translation>复合年增长率（CAGR）</translation>
+    </message>
+    <message>
+        <source>call_date</source>
+        <translation>赎回日期</translation>
+    </message>
+    <message>
+        <source>call_price</source>
+        <translation>赎回价格</translation>
+    </message>
+    <message>
+        <source>call_risk_level</source>
+        <translation>赎回风险等级</translation>
+    </message>
+    <message>
+        <source>callable</source>
+        <translation>是否可赎回</translation>
+    </message>
+    <message>
+        <source>called_capital</source>
+        <translation>已催缴资本</translation>
+    </message>
+    <message>
+        <source>called_capital_ratio</source>
+        <translation>已催缴比例</translation>
+    </message>
+    <message>
+        <source>cap_rate</source>
+        <translation>资本化率</translation>
+    </message>
+    <message>
+        <source>capital_gain_potential</source>
+        <translation>潜在资本利得</translation>
+    </message>
+    <message>
+        <source>cash_flow</source>
+        <translation>现金流</translation>
+    </message>
+    <message>
+        <source>cash_flow_after_debt</source>
+        <translation>偿债后现金流</translation>
+    </message>
+    <message>
+        <source>cash_flow_ledger</source>
+        <translation>现金流台账</translation>
+    </message>
+    <message>
+        <source>cash_on_cash_year1</source>
+        <translation>首年现金回报率</translation>
+    </message>
+    <message>
+        <source>cash_or_bonds</source>
+        <translation>现金或债券</translation>
+    </message>
+    <message>
+        <source>caveat</source>
+        <translation>注意事项</translation>
+    </message>
+    <message>
+        <source>charge_dollar</source>
+        <translation>费用金额</translation>
+    </message>
+    <message>
+        <source>circulating_supply</source>
+        <translation>流通量</translation>
+    </message>
+    <message>
+        <source>commodity_sector</source>
+        <translation>商品板块</translation>
+    </message>
+    <message>
+        <source>common_negative_screens</source>
+        <translation>常见负面筛选条件</translation>
+    </message>
+    <message>
+        <source>common_positive_screens</source>
+        <translation>常见正面筛选条件</translation>
+    </message>
+    <message>
+        <source>common_stock</source>
+        <translation>普通股</translation>
+    </message>
+    <message>
+        <source>complexity</source>
+        <translation>复杂度</translation>
+    </message>
+    <message>
+        <source>components</source>
+        <translation>构成</translation>
+    </message>
+    <message>
+        <source>composite_rate</source>
+        <translation>综合利率</translation>
+    </message>
+    <message>
+        <source>conclusion</source>
+        <translation>结论</translation>
+    </message>
+    <message>
+        <source>cons</source>
+        <translation>缺点</translation>
+    </message>
+    <message>
+        <source>conversion_premium_dollar</source>
+        <translation>转股溢价金额</translation>
+    </message>
+    <message>
+        <source>conversion_premium_percent</source>
+        <translation>转股溢价率</translation>
+    </message>
+    <message>
+        <source>conversion_value</source>
+        <translation>转股价值</translation>
+    </message>
+    <message>
+        <source>convertible_return</source>
+        <translation>可转债收益率</translation>
+    </message>
+    <message>
+        <source>convertible_value</source>
+        <translation>可转债价值</translation>
+    </message>
+    <message>
+        <source>cost</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>cost_basis_note</source>
+        <translation>成本基础说明</translation>
+    </message>
+    <message>
+        <source>cost_basis_per_share</source>
+        <translation>每股成本基础</translation>
+    </message>
+    <message>
+        <source>cost_of_higher_expenses</source>
+        <translation>较高费用造成的成本</translation>
+    </message>
+    <message>
+        <source>cost_over_time</source>
+        <translation>长期成本</translation>
+    </message>
+    <message>
+        <source>coupon_rate</source>
+        <translation>票面利率</translation>
+    </message>
+    <message>
+        <source>covered_call_return</source>
+        <translation>备兑看涨期权收益率</translation>
+    </message>
+    <message>
+        <source>credit_rating</source>
+        <translation>信用评级</translation>
+    </message>
+    <message>
+        <source>credit_spread</source>
+        <translation>信用利差</translation>
+    </message>
+    <message>
+        <source>credited_return</source>
+        <translation>记入收益率</translation>
+    </message>
+    <message>
+        <source>crediting_parameters</source>
+        <translation>收益计入参数</translation>
+    </message>
+    <message>
+        <source>crediting_rate</source>
+        <translation>结算利率</translation>
+    </message>
+    <message>
+        <source>crossover_age</source>
+        <translation>交叉年龄</translation>
+    </message>
+    <message>
+        <source>crossover_year</source>
+        <translation>交叉年份</translation>
+    </message>
+    <message>
+        <source>cumulative_default_probability</source>
+        <translation>累计违约概率</translation>
+    </message>
+    <message>
+        <source>cumulative_distributed</source>
+        <translation>累计分配额</translation>
+    </message>
+    <message>
+        <source>cumulative_feature</source>
+        <translation>股息是否累积</translation>
+    </message>
+    <message>
+        <source>cumulative_fees</source>
+        <translation>累计费用</translation>
+    </message>
+    <message>
+        <source>cumulative_paid_in</source>
+        <translation>累计实缴额</translation>
+    </message>
+    <message>
+        <source>cumulative_return</source>
+        <translation>累计收益率</translation>
+    </message>
+    <message>
+        <source>cumulative_shortfall</source>
+        <translation>累计差额</translation>
+    </message>
+    <message>
+        <source>currency_type</source>
+        <translation>货币类型</translation>
+    </message>
+    <message>
+        <source>current_bond_price</source>
+        <translation>当前债券价格</translation>
+    </message>
+    <message>
+        <source>current_covered_call</source>
+        <translation>当前备兑看涨期权</translation>
+    </message>
+    <message>
+        <source>current_nav</source>
+        <translation>当前净值</translation>
+    </message>
+    <message>
+        <source>current_price</source>
+        <translation>当前价格</translation>
+    </message>
+    <message>
+        <source>current_value</source>
+        <translation>当前价值</translation>
+    </message>
+    <message>
+        <source>current_yield</source>
+        <translation>当期收益率</translation>
+    </message>
+    <message>
+        <source>curve_shape</source>
+        <translation>曲线形态</translation>
+    </message>
+    <message>
+        <source>date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>days_to_roll</source>
+        <translation>距展期天数</translation>
+    </message>
+    <message>
+        <source>dcf_value</source>
+        <translation>DCF 估值</translation>
+    </message>
+    <message>
+        <source>death_benefit_rider</source>
+        <translation>身故给付附加险</translation>
+    </message>
+    <message>
+        <source>debt_service</source>
+        <translation>还本付息额</translation>
+    </message>
+    <message>
+        <source>debt_yield</source>
+        <translation>债务收益率</translation>
+    </message>
+    <message>
+        <source>decay</source>
+        <translation>损耗</translation>
+    </message>
+    <message>
+        <source>default_probability_5yr</source>
+        <translation>五年违约概率</translation>
+    </message>
+    <message>
+        <source>difference</source>
+        <translation>差额</translation>
+    </message>
+    <message>
+        <source>difference_percentage</source>
+        <translation>差异比例</translation>
+    </message>
+    <message>
+        <source>discount_factor</source>
+        <translation>折现因子</translation>
+    </message>
+    <message>
+        <source>discount_rate</source>
+        <translation>折现率</translation>
+    </message>
+    <message>
+        <source>distributed_capital</source>
+        <translation>已分配资本</translation>
+    </message>
+    <message>
+        <source>diversification_cost</source>
+        <translation>分散化成本</translation>
+    </message>
+    <message>
+        <source>diversification_ratio</source>
+        <translation>分散化比率</translation>
+    </message>
+    <message>
+        <source>dividend_suspension_allowed</source>
+        <translation>是否允许暂停派息</translation>
+    </message>
+    <message>
+        <source>downside_cushion</source>
+        <translation>下跌缓冲</translation>
+    </message>
+    <message>
+        <source>downside_protection</source>
+        <translation>下跌保护</translation>
+    </message>
+    <message>
+        <source>dpi</source>
+        <translation>分配倍数（DPI）</translation>
+    </message>
+    <message>
+        <source>dscr</source>
+        <translation>偿债覆盖率（DSCR）</translation>
+    </message>
+    <message>
+        <source>dscr_assessment</source>
+        <translation>偿债覆盖率评估</translation>
+    </message>
+    <message>
+        <source>dscr_year1</source>
+        <translation>首年偿债覆盖率</translation>
+    </message>
+    <message>
+        <source>education_benefit</source>
+        <translation>教育优惠</translation>
+    </message>
+    <message>
+        <source>effective_gross_income</source>
+        <translation>有效总收入</translation>
+    </message>
+    <message>
+        <source>eia_cap_rate</source>
+        <translation>收益率上限</translation>
+    </message>
+    <message>
+        <source>ending_value_before_tax</source>
+        <translation>税前期末价值</translation>
+    </message>
+    <message>
+        <source>equity_multiple</source>
+        <translation>股本倍数</translation>
+    </message>
+    <message>
+        <source>equity_required</source>
+        <translation>所需股本</translation>
+    </message>
+    <message>
+        <source>estimated_market_excluded</source>
+        <translation>预计排除的市场比例</translation>
+    </message>
+    <message>
+        <source>estimated_tax_drag</source>
+        <translation>估计税负拖累</translation>
+    </message>
+    <message>
+        <source>excess_spread</source>
+        <translation>超额利差</translation>
+    </message>
+    <message>
+        <source>exit_cap_rate</source>
+        <translation>退出资本化率</translation>
+    </message>
+    <message>
+        <source>exit_proceeds</source>
+        <translation>退出所得</translation>
+    </message>
+    <message>
+        <source>exit_value</source>
+        <translation>退出价值</translation>
+    </message>
+    <message>
+        <source>expected_fund_annual_return</source>
+        <translation>基金预期年收益率</translation>
+    </message>
+    <message>
+        <source>expected_fund_total_return</source>
+        <translation>基金预期总收益率</translation>
+    </message>
+    <message>
+        <source>expected_loss</source>
+        <translation>预期损失</translation>
+    </message>
+    <message>
+        <source>expected_loss_rate</source>
+        <translation>预期损失率</translation>
+    </message>
+    <message>
+        <source>expected_path</source>
+        <translation>预期路径</translation>
+    </message>
+    <message>
+        <source>expected_recovery_rate</source>
+        <translation>预期回收率</translation>
+    </message>
+    <message>
+        <source>expected_return</source>
+        <translation>预期收益率</translation>
+    </message>
+    <message>
+        <source>expense_premium</source>
+        <translation>超额费率</translation>
+    </message>
+    <message>
+        <source>expense_premium_bps</source>
+        <translation>超额费率（基点）</translation>
+    </message>
+    <message>
+        <source>expense_ratio</source>
+        <translation>费率</translation>
+    </message>
+    <message>
+        <source>expense_ratio_drag</source>
+        <translation>费用拖累</translation>
+    </message>
+    <message>
+        <source>expiry_months</source>
+        <translation>到期期限（月）</translation>
+    </message>
+    <message>
+        <source>federal_tax</source>
+        <translation>联邦税</translation>
+    </message>
+    <message>
+        <source>fee_drag_annual</source>
+        <translation>年度费用拖累</translation>
+    </message>
+    <message>
+        <source>fee_model</source>
+        <translation>收费模式</translation>
+    </message>
+    <message>
+        <source>fee_structure</source>
+        <translation>费用结构</translation>
+    </message>
+    <message>
+        <source>fee_terms</source>
+        <translation>收费条款</translation>
+    </message>
+    <message>
+        <source>final_purchasing_power</source>
+        <translation>最终购买力</translation>
+    </message>
+    <message>
+        <source>final_value</source>
+        <translation>最终价值</translation>
+    </message>
+    <message>
+        <source>final_year_real_payout</source>
+        <translation>末年实际给付额</translation>
+    </message>
+    <message>
+        <source>financial_stress_scenario</source>
+        <translation>财务压力情景</translation>
+    </message>
+    <message>
+        <source>fixed_annuity_initial</source>
+        <translation>固定年金初始给付</translation>
+    </message>
+    <message>
+        <source>fixed_annuity_real_value_end</source>
+        <translation>固定年金期末实际价值</translation>
+    </message>
+    <message>
+        <source>fixed_rate</source>
+        <translation>固定利率</translation>
+    </message>
+    <message>
+        <source>flexibility</source>
+        <translation>灵活性</translation>
+    </message>
+    <message>
+        <source>floor_rate</source>
+        <translation>保底利率</translation>
+    </message>
+    <message>
+        <source>fund_age</source>
+        <translation>基金存续年数</translation>
+    </message>
+    <message>
+        <source>fund_holdings</source>
+        <translation>基金持仓数</translation>
+    </message>
+    <message>
+        <source>futures_price</source>
+        <translation>期货价格</translation>
+    </message>
+    <message>
+        <source>fx_bond_correlation</source>
+        <translation>汇率与债券收益率相关系数</translation>
+    </message>
+    <message>
+        <source>fx_volatility</source>
+        <translation>汇率波动率</translation>
+    </message>
+    <message>
+        <source>gain_per_share</source>
+        <translation>每股收益</translation>
+    </message>
+    <message>
+        <source>gross</source>
+        <translation>费前</translation>
+    </message>
+    <message>
+        <source>gross_annual_return</source>
+        <translation>年化费前收益率</translation>
+    </message>
+    <message>
+        <source>gross_cagr</source>
+        <translation>费前 CAGR</translation>
+    </message>
+    <message>
+        <source>gross_exposure</source>
+        <translation>总敞口</translation>
+    </message>
+    <message>
+        <source>gross_portfolio_yield</source>
+        <translation>投资组合毛收益率</translation>
+    </message>
+    <message>
+        <source>gross_rent_multiplier</source>
+        <translation>总租金乘数</translation>
+    </message>
+    <message>
+        <source>gross_return_annual</source>
+        <translation>年化费前收益率</translation>
+    </message>
+    <message>
+        <source>gross_value</source>
+        <translation>费前价值</translation>
+    </message>
+    <message>
+        <source>gross_wealth</source>
+        <translation>费前资产</translation>
+    </message>
+    <message>
+        <source>gross_wealth_final</source>
+        <translation>期末费前资产</translation>
+    </message>
+    <message>
+        <source>growth_of_100</source>
+        <translation>初始值 100 的增长</translation>
+    </message>
+    <message>
+        <source>guaranteed_withdrawal_benefit</source>
+        <translation>保证提取给付</translation>
+    </message>
+    <message>
+        <source>guide</source>
+        <translation>产品指南</translation>
+    </message>
+    <message>
+        <source>guide_note</source>
+        <translation>指南说明</translation>
+    </message>
+    <message>
+        <source>guide_title</source>
+        <translation>指南标题</translation>
+    </message>
+    <message>
+        <source>hold_period_years</source>
+        <translation>持有期（年）</translation>
+    </message>
+    <message>
+        <source>holding_period_days</source>
+        <translation>持有期（天）</translation>
+    </message>
+    <message>
+        <source>holding_years</source>
+        <translation>持有年数</translation>
+    </message>
+    <message>
+        <source>hurdle_rate</source>
+        <translation>门槛收益率</translation>
+    </message>
+    <message>
+        <source>i_bond_cons</source>
+        <translation>I 系列储蓄债券缺点</translation>
+    </message>
+    <message>
+        <source>i_bond_pros</source>
+        <translation>I 系列储蓄债券优点</translation>
+    </message>
+    <message>
+        <source>i_bond_rate</source>
+        <translation>I 系列储蓄债券利率</translation>
+    </message>
+    <message>
+        <source>if_rates_fall</source>
+        <translation>利率下降时</translation>
+    </message>
+    <message>
+        <source>if_rates_rise</source>
+        <translation>利率上升时</translation>
+    </message>
+    <message>
+        <source>if_suspended</source>
+        <translation>暂停派息时</translation>
+    </message>
+    <message>
+        <source>implied_cap_rate</source>
+        <translation>隐含资本化率</translation>
+    </message>
+    <message>
+        <source>index_annual_return</source>
+        <translation>指数年化收益率</translation>
+    </message>
+    <message>
+        <source>index_fund_taxable</source>
+        <translation>应税账户指数基金</translation>
+    </message>
+    <message>
+        <source>index_return</source>
+        <translation>指数收益率</translation>
+    </message>
+    <message>
+        <source>index_total_return</source>
+        <translation>指数总收益率</translation>
+    </message>
+    <message>
+        <source>index_volatility</source>
+        <translation>指数波动率</translation>
+    </message>
+    <message>
+        <source>indexed_annuity_real_value_end</source>
+        <translation>挂钩年金期末实际价值</translation>
+    </message>
+    <message>
+        <source>indexed_minus_fixed_over_term</source>
+        <translation>全期挂钩年金与固定年金给付差额</translation>
+    </message>
+    <message>
+        <source>inflation_adjustment</source>
+        <translation>通胀调整额</translation>
+    </message>
+    <message>
+        <source>inflation_annuity_income</source>
+        <translation>通胀挂钩年金收入</translation>
+    </message>
+    <message>
+        <source>inflation_indexed_initial</source>
+        <translation>通胀挂钩年金初始给付</translation>
+    </message>
+    <message>
+        <source>inflation_protection</source>
+        <translation>通胀保护</translation>
+    </message>
+    <message>
+        <source>inflation_rate</source>
+        <translation>通胀率</translation>
+    </message>
+    <message>
+        <source>inflation_scenario</source>
+        <translation>通胀情景</translation>
+    </message>
+    <message>
+        <source>initial_annual_payout</source>
+        <translation>初始年给付额</translation>
+    </message>
+    <message>
+        <source>initial_charge</source>
+        <translation>初始费率</translation>
+    </message>
+    <message>
+        <source>initial_investment</source>
+        <translation>初始投资额</translation>
+    </message>
+    <message>
+        <source>initial_payout</source>
+        <translation>初始给付额</translation>
+    </message>
+    <message>
+        <source>initial_payout_ratio</source>
+        <translation>初始给付比率</translation>
+    </message>
+    <message>
+        <source>initial_premium</source>
+        <translation>初始保费</translation>
+    </message>
+    <message>
+        <source>initial_surrender_charge</source>
+        <translation>初始退保费率</translation>
+    </message>
+    <message>
+        <source>initial_value</source>
+        <translation>初始价值</translation>
+    </message>
+    <message>
+        <source>interest_rate</source>
+        <translation>利率</translation>
+    </message>
+    <message>
+        <source>internal_rate_of_return</source>
+        <translation>内部收益率</translation>
+    </message>
+    <message>
+        <source>interpretation</source>
+        <translation>解读</translation>
+    </message>
+    <message>
+        <source>investment_mgmt_fee</source>
+        <translation>投资管理费率</translation>
+    </message>
+    <message>
+        <source>investor_profile</source>
+        <translation>投资者概况</translation>
+    </message>
+    <message>
+        <source>investor_risk</source>
+        <translation>投资者风险</translation>
+    </message>
+    <message>
+        <source>irr</source>
+        <translation>内部收益率（IRR）</translation>
+    </message>
+    <message>
+        <source>key_problems</source>
+        <translation>主要问题</translation>
+    </message>
+    <message>
+        <source>leverage_assessment</source>
+        <translation>杠杆评估</translation>
+    </message>
+    <message>
+        <source>leverage_ratio</source>
+        <translation>杠杆率</translation>
+    </message>
+    <message>
+        <source>leverage_times_index_return</source>
+        <translation>杠杆倍数 × 指数收益率</translation>
+    </message>
+    <message>
+        <source>leveraged_final</source>
+        <translation>杠杆后期末价值</translation>
+    </message>
+    <message>
+        <source>leveraged_return</source>
+        <translation>杠杆后收益率</translation>
+    </message>
+    <message>
+        <source>levered_cash_flow</source>
+        <translation>杠杆后现金流</translation>
+    </message>
+    <message>
+        <source>levered_irr</source>
+        <translation>杠杆后 IRR</translation>
+    </message>
+    <message>
+        <source>liquidity</source>
+        <translation>流动性</translation>
+    </message>
+    <message>
+        <source>liquidity_tier</source>
+        <translation>流动性等级</translation>
+    </message>
+    <message>
+        <source>loan_amount</source>
+        <translation>贷款金额</translation>
+    </message>
+    <message>
+        <source>loan_balance</source>
+        <translation>贷款余额</translation>
+    </message>
+    <message>
+        <source>loan_balance_at_exit</source>
+        <translation>退出时贷款余额</translation>
+    </message>
+    <message>
+        <source>loan_term_years</source>
+        <translation>贷款期限（年）</translation>
+    </message>
+    <message>
+        <source>loan_to_value</source>
+        <translation>贷款价值比</translation>
+    </message>
+    <message>
+        <source>longevity_insurance</source>
+        <translation>长寿保障</translation>
+    </message>
+    <message>
+        <source>management_fee</source>
+        <translation>管理费率</translation>
+    </message>
+    <message>
+        <source>market_cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>market_comparisons</source>
+        <translation>市场对比</translation>
+    </message>
+    <message>
+        <source>market_rate_bonds</source>
+        <translation>市场债券利率</translation>
+    </message>
+    <message>
+        <source>market_structure</source>
+        <translation>市场结构</translation>
+    </message>
+    <message>
+        <source>market_to_book_ratio</source>
+        <translation>市账比</translation>
+    </message>
+    <message>
+        <source>market_value</source>
+        <translation>市场价值</translation>
+    </message>
+    <message>
+        <source>market_yield</source>
+        <translation>市场收益率</translation>
+    </message>
+    <message>
+        <source>max_drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>method</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <source>mgmt_fee</source>
+        <translation>管理费</translation>
+    </message>
+    <message>
+        <source>min_dscr</source>
+        <translation>最低偿债覆盖率</translation>
+    </message>
+    <message>
+        <source>moic</source>
+        <translation>投资资本倍数（MOIC）</translation>
+    </message>
+    <message>
+        <source>money_market_rate</source>
+        <translation>货币市场利率</translation>
+    </message>
+    <message>
+        <source>monthly_payment</source>
+        <translation>月供</translation>
+    </message>
+    <message>
+        <source>months</source>
+        <translation>月数</translation>
+    </message>
+    <message>
+        <source>mortality_credit</source>
+        <translation>死亡率红利</translation>
+    </message>
+    <message>
+        <source>mortality_credit_pct</source>
+        <translation>死亡率红利比例</translation>
+    </message>
+    <message>
+        <source>mortality_expense_fee</source>
+        <translation>死亡与费用风险费率</translation>
+    </message>
+    <message>
+        <source>municipal_yield</source>
+        <translation>市政债券收益率</translation>
+    </message>
+    <message>
+        <source>nav_date</source>
+        <translation>净值日期</translation>
+    </message>
+    <message>
+        <source>net_cagr</source>
+        <translation>费后 CAGR</translation>
+    </message>
+    <message>
+        <source>net_cash_flow</source>
+        <translation>净现金流</translation>
+    </message>
+    <message>
+        <source>net_exposure</source>
+        <translation>净敞口</translation>
+    </message>
+    <message>
+        <source>net_if_surrendered</source>
+        <translation>退保净额</translation>
+    </message>
+    <message>
+        <source>net_of_fees</source>
+        <translation>费后</translation>
+    </message>
+    <message>
+        <source>net_return</source>
+        <translation>净收益率</translation>
+    </message>
+    <message>
+        <source>net_to_participant</source>
+        <translation>参与人净收益率</translation>
+    </message>
+    <message>
+        <source>net_value</source>
+        <translation>费后价值</translation>
+    </message>
+    <message>
+        <source>net_value_if_surrendered</source>
+        <translation>退保净值</translation>
+    </message>
+    <message>
+        <source>net_wealth</source>
+        <translation>费后资产</translation>
+    </message>
+    <message>
+        <source>net_wealth_final</source>
+        <translation>期末费后资产</translation>
+    </message>
+    <message>
+        <source>noi</source>
+        <translation>净营业收入（NOI）</translation>
+    </message>
+    <message>
+        <source>noi_margin</source>
+        <translation>净营业收入率</translation>
+    </message>
+    <message>
+        <source>noi_year1</source>
+        <translation>首年净营业收入</translation>
+    </message>
+    <message>
+        <source>note</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>occupancy_rate</source>
+        <translation>出租率</translation>
+    </message>
+    <message>
+        <source>operating_expense_ratio</source>
+        <translation>运营费用率</translation>
+    </message>
+    <message>
+        <source>opportunity_cost</source>
+        <translation>机会成本</translation>
+    </message>
+    <message>
+        <source>optimal_account</source>
+        <translation>最优账户</translation>
+    </message>
+    <message>
+        <source>optimal_location_value</source>
+        <translation>最优配置价值</translation>
+    </message>
+    <message>
+        <source>outcome</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>outperformance</source>
+        <translation>超额表现</translation>
+    </message>
+    <message>
+        <source>overall</source>
+        <translation>总体评价</translation>
+    </message>
+    <message>
+        <source>participation_rate</source>
+        <translation>参与率</translation>
+    </message>
+    <message>
+        <source>payout_term_years</source>
+        <translation>给付期限（年）</translation>
+    </message>
+    <message>
+        <source>penalty_amount</source>
+        <translation>罚息金额</translation>
+    </message>
+    <message>
+        <source>penalty_applies</source>
+        <translation>是否适用罚息</translation>
+    </message>
+    <message>
+        <source>penalty_rate</source>
+        <translation>罚息率</translation>
+    </message>
+    <message>
+        <source>penalty_rate_of_gain</source>
+        <translation>额外税负占收益比例</translation>
+    </message>
+    <message>
+        <source>percentage_loss</source>
+        <translation>损失比例</translation>
+    </message>
+    <message>
+        <source>percentage_lost_to_fees</source>
+        <translation>费用造成的损失比例</translation>
+    </message>
+    <message>
+        <source>perf_fee</source>
+        <translation>业绩报酬</translation>
+    </message>
+    <message>
+        <source>performance_fee</source>
+        <translation>业绩报酬比例</translation>
+    </message>
+    <message>
+        <source>portfolio_impact</source>
+        <translation>投资组合影响</translation>
+    </message>
+    <message>
+        <source>positive_months_rate</source>
+        <translation>正收益月份占比</translation>
+    </message>
+    <message>
+        <source>potential_inflation</source>
+        <translation>潜在通胀率</translation>
+    </message>
+    <message>
+        <source>pre_tax_real_yield</source>
+        <translation>税前实际收益率</translation>
+    </message>
+    <message>
+        <source>preferred</source>
+        <translation>优先股</translation>
+    </message>
+    <message>
+        <source>preferred_dividend</source>
+        <translation>优先股股息</translation>
+    </message>
+    <message>
+        <source>preferred_type</source>
+        <translation>优先股类型</translation>
+    </message>
+    <message>
+        <source>premium_boost</source>
+        <translation>权利金增益</translation>
+    </message>
+    <message>
+        <source>premium_collected</source>
+        <translation>权利金比例</translation>
+    </message>
+    <message>
+        <source>premium_income</source>
+        <translation>权利金收入</translation>
+    </message>
+    <message>
+        <source>premium_paid</source>
+        <translation>已缴保费</translation>
+    </message>
+    <message>
+        <source>premium_to_floor</source>
+        <translation>相对底价溢价</translation>
+    </message>
+    <message>
+        <source>present_value</source>
+        <translation>现值</translation>
+    </message>
+    <message>
+        <source>price_difference</source>
+        <translation>价差</translation>
+    </message>
+    <message>
+        <source>price_per_token</source>
+        <translation>每枚代币价格</translation>
+    </message>
+    <message>
+        <source>primary_floor</source>
+        <translation>主要支撑来源</translation>
+    </message>
+    <message>
+        <source>proof_in_pudding</source>
+        <translation>实证依据</translation>
+    </message>
+    <message>
+        <source>pros</source>
+        <translation>优点</translation>
+    </message>
+    <message>
+        <source>protection_level</source>
+        <translation>保护程度</translation>
+    </message>
+    <message>
+        <source>protection_summary</source>
+        <translation>保护效果摘要</translation>
+    </message>
+    <message>
+        <source>purchase_price</source>
+        <translation>购入价格</translation>
+    </message>
+    <message>
+        <source>purchasing_power_lost</source>
+        <translation>购买力损失</translation>
+    </message>
+    <message>
+        <source>purchasing_power_ratio</source>
+        <translation>购买力比率</translation>
+    </message>
+    <message>
+        <source>pv_cash_flows</source>
+        <translation>现金流现值</translation>
+    </message>
+    <message>
+        <source>pv_terminal_value</source>
+        <translation>终值现值</translation>
+    </message>
+    <message>
+        <source>rate_advantage</source>
+        <translation>利率占优产品</translation>
+    </message>
+    <message>
+        <source>rate_difference_vs_tips</source>
+        <translation>与 TIPS 的利率差</translation>
+    </message>
+    <message>
+        <source>real_return</source>
+        <translation>实际收益率</translation>
+    </message>
+    <message>
+        <source>reason</source>
+        <translation>原因</translation>
+    </message>
+    <message>
+        <source>recommendation</source>
+        <translation>建议</translation>
+    </message>
+    <message>
+        <source>recovery_rate</source>
+        <translation>回收率</translation>
+    </message>
+    <message>
+        <source>relative_value</source>
+        <translation>相对价值</translation>
+    </message>
+    <message>
+        <source>rent_growth</source>
+        <translation>租金增长率</translation>
+    </message>
+    <message>
+        <source>required_spread</source>
+        <translation>所需利差</translation>
+    </message>
+    <message>
+        <source>result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>results</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>retirement_age</source>
+        <translation>退休年龄</translation>
+    </message>
+    <message>
+        <source>rider_costs</source>
+        <translation>附加险费用</translation>
+    </message>
+    <message>
+        <source>risk_amplification</source>
+        <translation>风险放大倍数</translation>
+    </message>
+    <message>
+        <source>risk_assessment</source>
+        <translation>风险评估</translation>
+    </message>
+    <message>
+        <source>risk_increase_percentage</source>
+        <translation>风险增幅</translation>
+    </message>
+    <message>
+        <source>risk_level</source>
+        <translation>风险等级</translation>
+    </message>
+    <message>
+        <source>risk_reason</source>
+        <translation>风险评估依据</translation>
+    </message>
+    <message>
+        <source>risk_tolerance</source>
+        <translation>风险承受能力</translation>
+    </message>
+    <message>
+        <source>risk_tolerance_suitability</source>
+        <translation>风险承受能力匹配度</translation>
+    </message>
+    <message>
+        <source>roll_yield</source>
+        <translation>展期收益率</translation>
+    </message>
+    <message>
+        <source>rvpi</source>
+        <translation>剩余价值倍数（RVPI）</translation>
+    </message>
+    <message>
+        <source>scenario</source>
+        <translation>情景</translation>
+    </message>
+    <message>
+        <source>scenario_1_not_called</source>
+        <translation>情景一：未被行权</translation>
+    </message>
+    <message>
+        <source>scenario_2_stock_called</source>
+        <translation>情景二：股票因行权被卖出</translation>
+    </message>
+    <message>
+        <source>scenarios</source>
+        <translation>情景</translation>
+    </message>
+    <message>
+        <source>schedule</source>
+        <translation>费用表</translation>
+    </message>
+    <message>
+        <source>screening_cost_estimate</source>
+        <translation>筛选成本估计</translation>
+    </message>
+    <message>
+        <source>self_insurance_option</source>
+        <translation>自保方案</translation>
+    </message>
+    <message>
+        <source>shares</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>sharpe_ratio</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>short_term_bond_rate</source>
+        <translation>短期债券利率</translation>
+    </message>
+    <message>
+        <source>situation</source>
+        <translation>情况</translation>
+    </message>
+    <message>
+        <source>sortino_ratio</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>sovereign_rating</source>
+        <translation>主权信用评级</translation>
+    </message>
+    <message>
+        <source>spot_price</source>
+        <translation>现货价格</translation>
+    </message>
+    <message>
+        <source>spread</source>
+        <translation>利差</translation>
+    </message>
+    <message>
+        <source>spread_assessment</source>
+        <translation>利差评估</translation>
+    </message>
+    <message>
+        <source>spread_basis_points</source>
+        <translation>利差（基点）</translation>
+    </message>
+    <message>
+        <source>spread_over_treasuries</source>
+        <translation>相对国债利差</translation>
+    </message>
+    <message>
+        <source>sri_expense_ratio</source>
+        <translation>SRI 费率</translation>
+    </message>
+    <message>
+        <source>sri_fund_return</source>
+        <translation>SRI 基金收益率</translation>
+    </message>
+    <message>
+        <source>sri_value</source>
+        <translation>SRI 价值</translation>
+    </message>
+    <message>
+        <source>state_local_tax</source>
+        <translation>州税和地方税</translation>
+    </message>
+    <message>
+        <source>stock_price</source>
+        <translation>股价</translation>
+    </message>
+    <message>
+        <source>stock_return</source>
+        <translation>股票收益率</translation>
+    </message>
+    <message>
+        <source>stock_value</source>
+        <translation>股票价值</translation>
+    </message>
+    <message>
+        <source>straight_bond_value</source>
+        <translation>纯债价值</translation>
+    </message>
+    <message>
+        <source>strike_premium</source>
+        <translation>行权价溢价</translation>
+    </message>
+    <message>
+        <source>suboptimal_location_value</source>
+        <translation>次优配置价值</translation>
+    </message>
+    <message>
+        <source>subtotal</source>
+        <translation>小计</translation>
+    </message>
+    <message>
+        <source>suggested_allocation</source>
+        <translation>建议配置</translation>
+    </message>
+    <message>
+        <source>suitability_assessment</source>
+        <translation>适合度评估</translation>
+    </message>
+    <message>
+        <source>surrender_charge_dollars</source>
+        <translation>退保费用金额</translation>
+    </message>
+    <message>
+        <source>surrender_charge_pct</source>
+        <translation>退保费率</translation>
+    </message>
+    <message>
+        <source>surrender_period_years</source>
+        <translation>退保收费期（年）</translation>
+    </message>
+    <message>
+        <source>survival_probability</source>
+        <translation>存续概率</translation>
+    </message>
+    <message>
+        <source>tax_efficiency_ratio</source>
+        <translation>税务效率比率</translation>
+    </message>
+    <message>
+        <source>tax_equivalent_yield</source>
+        <translation>税收等价收益率</translation>
+    </message>
+    <message>
+        <source>tax_if_called</source>
+        <translation>被行权时的税额</translation>
+    </message>
+    <message>
+        <source>tax_if_long_term</source>
+        <translation>长期持有税额</translation>
+    </message>
+    <message>
+        <source>tax_on_coupon</source>
+        <translation>票息税额</translation>
+    </message>
+    <message>
+        <source>tax_on_gains</source>
+        <translation>收益应缴税款</translation>
+    </message>
+    <message>
+        <source>tax_on_phantom_income</source>
+        <translation>未收现收益税额</translation>
+    </message>
+    <message>
+        <source>tax_penalty_from_call</source>
+        <translation>行权额外税负</translation>
+    </message>
+    <message>
+        <source>tax_profile</source>
+        <translation>税务特征</translation>
+    </message>
+    <message>
+        <source>tax_rate</source>
+        <translation>税率</translation>
+    </message>
+    <message>
+        <source>tax_rate_on_premium</source>
+        <translation>权利金税率</translation>
+    </message>
+    <message>
+        <source>tax_treatment</source>
+        <translation>税务处理</translation>
+    </message>
+    <message>
+        <source>taxable_yield</source>
+        <translation>应税债券收益率</translation>
+    </message>
+    <message>
+        <source>term_structure</source>
+        <translation>期限结构</translation>
+    </message>
+    <message>
+        <source>terminal_value</source>
+        <translation>终值</translation>
+    </message>
+    <message>
+        <source>terminal_value_benchmark</source>
+        <translation>基准期末价值</translation>
+    </message>
+    <message>
+        <source>terminal_value_sri</source>
+        <translation>SRI 期末价值</translation>
+    </message>
+    <message>
+        <source>time_horizon_suitability</source>
+        <translation>投资期限适合度</translation>
+    </message>
+    <message>
+        <source>time_horizon_years</source>
+        <translation>投资期限（年）</translation>
+    </message>
+    <message>
+        <source>time_period_years</source>
+        <translation>期限（年）</translation>
+    </message>
+    <message>
+        <source>time_reason</source>
+        <translation>期限评估依据</translation>
+    </message>
+    <message>
+        <source>tips_ladder_depletion_age</source>
+        <translation>TIPS 组合耗尽年龄</translation>
+    </message>
+    <message>
+        <source>tips_ladder_income</source>
+        <translation>阶梯式 TIPS 组合收入</translation>
+    </message>
+    <message>
+        <source>tips_ladder_pros</source>
+        <translation>阶梯式 TIPS 组合优势</translation>
+    </message>
+    <message>
+        <source>tips_yield</source>
+        <translation>TIPS 收益率</translation>
+    </message>
+    <message>
+        <source>total_annual_cost_dollars</source>
+        <translation>年度总费用</translation>
+    </message>
+    <message>
+        <source>total_annual_cost_pct</source>
+        <translation>年度总费率</translation>
+    </message>
+    <message>
+        <source>total_annual_tax</source>
+        <translation>年度税额合计</translation>
+    </message>
+    <message>
+        <source>total_fees_paid</source>
+        <translation>已付费用合计</translation>
+    </message>
+    <message>
+        <source>total_fees_per_100_invested</source>
+        <translation>每投资 100 的总费用</translation>
+    </message>
+    <message>
+        <source>total_fixed_payouts</source>
+        <translation>固定年金给付总额</translation>
+    </message>
+    <message>
+        <source>total_gain</source>
+        <translation>总收益</translation>
+    </message>
+    <message>
+        <source>total_income</source>
+        <translation>总收入</translation>
+    </message>
+    <message>
+        <source>total_indexed_payouts</source>
+        <translation>挂钩年金给付总额</translation>
+    </message>
+    <message>
+        <source>total_payouts</source>
+        <translation>累计给付额</translation>
+    </message>
+    <message>
+        <source>total_real_value_received</source>
+        <translation>实际收款总额</translation>
+    </message>
+    <message>
+        <source>total_return</source>
+        <translation>总回报</translation>
+    </message>
+    <message>
+        <source>total_value</source>
+        <translation>总价值</translation>
+    </message>
+    <message>
+        <source>total_volatility_with_fx</source>
+        <translation>含汇率风险的总波动率</translation>
+    </message>
+    <message>
+        <source>total_years</source>
+        <translation>总年数</translation>
+    </message>
+    <message>
+        <source>trading_premium</source>
+        <translation>交易溢价</translation>
+    </message>
+    <message>
+        <source>transaction_costs</source>
+        <translation>交易成本</translation>
+    </message>
+    <message>
+        <source>transparency</source>
+        <translation>透明度</translation>
+    </message>
+    <message>
+        <source>treasury_yield</source>
+        <translation>国债收益率</translation>
+    </message>
+    <message>
+        <source>tvpi</source>
+        <translation>总价值倍数（TVPI）</translation>
+    </message>
+    <message>
+        <source>typical_life_expectancy</source>
+        <translation>典型预期寿命</translation>
+    </message>
+    <message>
+        <source>typical_spread_range_bps</source>
+        <translation>典型利差区间（基点）</translation>
+    </message>
+    <message>
+        <source>uncalled_commitment</source>
+        <translation>未催缴认缴额</translation>
+    </message>
+    <message>
+        <source>unleveraged_final</source>
+        <translation>无杠杆期末价值</translation>
+    </message>
+    <message>
+        <source>unleveraged_return</source>
+        <translation>无杠杆收益率</translation>
+    </message>
+    <message>
+        <source>unlevered_irr</source>
+        <translation>无杠杆 IRR</translation>
+    </message>
+    <message>
+        <source>upside</source>
+        <translation>上涨潜力</translation>
+    </message>
+    <message>
+        <source>upside_capped</source>
+        <translation>上涨收益是否受限</translation>
+    </message>
+    <message>
+        <source>upside_capture_pct</source>
+        <translation>上涨捕获率</translation>
+    </message>
+    <message>
+        <source>upside_captured</source>
+        <translation>上涨捕获率</translation>
+    </message>
+    <message>
+        <source>upside_given_up</source>
+        <translation>放弃的上涨收益</translation>
+    </message>
+    <message>
+        <source>upside_lost</source>
+        <translation>损失的上涨收益</translation>
+    </message>
+    <message>
+        <source>vacancy_loss_amount</source>
+        <translation>空置损失</translation>
+    </message>
+    <message>
+        <source>value</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>value_added</source>
+        <translation>增值额</translation>
+    </message>
+    <message>
+        <source>value_added_percent</source>
+        <translation>增值比例</translation>
+    </message>
+    <message>
+        <source>value_difference_bps</source>
+        <translation>收益率差（基点）</translation>
+    </message>
+    <message>
+        <source>value_minus_price</source>
+        <translation>估值减购入价</translation>
+    </message>
+    <message>
+        <source>variable_annuity</source>
+        <translation>变额年金</translation>
+    </message>
+    <message>
+        <source>vintage_year</source>
+        <translation>设立年份</translation>
+    </message>
+    <message>
+        <source>volatility_drag_annual</source>
+        <translation>年度波动损耗</translation>
+    </message>
+    <message>
+        <source>volume_to_market_cap</source>
+        <translation>成交额与市值之比</translation>
+    </message>
+    <message>
+        <source>vs_bonds</source>
+        <translation>与债券对比</translation>
+    </message>
+    <message>
+        <source>vs_market_bond</source>
+        <translation>相对市场债券</translation>
+    </message>
+    <message>
+        <source>vs_money_market</source>
+        <translation>相对货币市场</translation>
+    </message>
+    <message>
+        <source>vs_short_bond</source>
+        <translation>相对短期债券</translation>
+    </message>
+    <message>
+        <source>vs_tips</source>
+        <translation>与 TIPS 对比</translation>
+    </message>
+    <message>
+        <source>wealth_given_up</source>
+        <translation>损失的财富</translation>
+    </message>
+    <message>
+        <source>when_might_make_sense</source>
+        <translation>可能适用的情形</translation>
+    </message>
+    <message>
+        <source>who_might_use</source>
+        <translation>潜在使用者</translation>
+    </message>
+    <message>
+        <source>winner</source>
+        <translation>占优方案</translation>
+    </message>
+    <message>
+        <source>winner_by_metric</source>
+        <translation>各指标占优方案</translation>
+    </message>
+    <message>
+        <source>worst_month_return</source>
+        <translation>最差月份收益率</translation>
+    </message>
+    <message>
+        <source>wrap_fee</source>
+        <translation>保障费率</translation>
+    </message>
+    <message>
+        <source>year</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>yearly_breakdown</source>
+        <translation>逐年明细</translation>
+    </message>
+    <message>
+        <source>yearly_cash_flows</source>
+        <translation>逐年现金流</translation>
+    </message>
+    <message>
+        <source>years</source>
+        <translation>年数</translation>
+    </message>
+    <message>
+        <source>years_held</source>
+        <translation>已持有年数</translation>
+    </message>
+    <message>
+        <source>years_to_call</source>
+        <translation>距赎回年数</translation>
+    </message>
+    <message>
+        <source>years_to_expiry</source>
+        <translation>距到期年数</translation>
+    </message>
+    <message>
+        <source>years_to_half_purchasing_power</source>
+        <translation>购买力减半年数</translation>
+    </message>
+    <message>
+        <source>years_to_maturity</source>
+        <translation>距到期年数</translation>
+    </message>
+    <message>
+        <source>years_to_retirement</source>
+        <translation>距退休年数</translation>
+    </message>
+    <message>
+        <source>years_until_penalty_free</source>
+        <translation>距免罚息年数</translation>
+    </message>
+    <message>
+        <source>yield_compression</source>
+        <translation>收益率压缩</translation>
+    </message>
+    <message>
+        <source>yield_to_call</source>
+        <translation>赎回收益率</translation>
+    </message>
+    <message>
+        <source>yield_to_maturity</source>
+        <translation>到期收益率</translation>
+    </message>
+    <message>
+        <source>allocation</source>
+        <translation>资产配置</translation>
+    </message>
+    <message>
+        <source>alternatives_value</source>
+        <translation>另类资产价值</translation>
+    </message>
+    <message>
+        <source>alternatives_weight_pct</source>
+        <translation>另类资产占比</translation>
+    </message>
+    <message>
+        <source>annual_income_change</source>
+        <translation>年收入变动</translation>
+    </message>
+    <message>
+        <source>balance</source>
+        <translation>余额</translation>
+    </message>
+    <message>
+        <source>coupon_pct</source>
+        <translation>票面利率</translation>
+    </message>
+    <message>
+        <source>cover_multiple</source>
+        <translation>覆盖倍数</translation>
+    </message>
+    <message>
+        <source>cumulative_pct</source>
+        <translation>累计占比</translation>
+    </message>
+    <message>
+        <source>cumulative_pd_pct</source>
+        <translation>累计违约概率</translation>
+    </message>
+    <message>
+        <source>cumulative_value</source>
+        <translation>累计价值</translation>
+    </message>
+    <message>
+        <source>effective_yield_pct</source>
+        <translation>有效收益率</translation>
+    </message>
+    <message>
+        <source>expected_loss_pct</source>
+        <translation>预期损失率</translation>
+    </message>
+    <message>
+        <source>horizon</source>
+        <translation>变现期限</translation>
+    </message>
+    <message>
+        <source>interest</source>
+        <translation>利息</translation>
+    </message>
+    <message>
+        <source>liquid_within_90_days</source>
+        <translation>90 天内可变现</translation>
+    </message>
+    <message>
+        <source>liquidity_ladder</source>
+        <translation>流动性阶梯</translation>
+    </message>
+    <message>
+        <source>loan_schedule</source>
+        <translation>现金流计划表</translation>
+    </message>
+    <message>
+        <source>loss_adjusted_yield_pct</source>
+        <translation>损失调整后收益率</translation>
+    </message>
+    <message>
+        <source>macaulay_duration_years</source>
+        <translation>麦考利久期（年）</translation>
+    </message>
+    <message>
+        <source>modified_duration</source>
+        <translation>修正久期</translation>
+    </message>
+    <message>
+        <source>period</source>
+        <translation>期次</translation>
+    </message>
+    <message>
+        <source>principal</source>
+        <translation>本金</translation>
+    </message>
+    <message>
+        <source>rate_duration_years</source>
+        <translation>利率久期（年）</translation>
+    </message>
+    <message>
+        <source>rate_shocks</source>
+        <translation>利率冲击</translation>
+    </message>
+    <message>
+        <source>shock_bps</source>
+        <translation>利率冲击（基点）</translation>
+    </message>
+    <message>
+        <source>spread_bps</source>
+        <translation>利差（基点）</translation>
+    </message>
+    <message>
+        <source>stress_denominator_effect</source>
+        <translation>压力测试：分母效应</translation>
+    </message>
+    <message>
+        <source>unfunded_commitments</source>
+        <translation>未出资额</translation>
+    </message>
+    <message>
+        <source>unfunded_cover_multiple</source>
+        <translation>未出资额覆盖倍数</translation>
+    </message>
+    <message>
+        <source>value_change</source>
+        <translation>价值变动</translation>
+    </message>
+    <message>
+        <source>value_change_pct</source>
+        <translation>价值变动率</translation>
+    </message>
+    <message>
+        <source>weight_pct</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>weighted_average_life_years</source>
+        <translation>加权平均期限（年）</translation>
+    </message>
+    <message>
+        <source>yield_pct</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>yield_to_takeout_pct</source>
+        <translation>提前还款收益率</translation>
+    </message>
+</context>
+<context>
+    <name>AltPrivateMarketsPanel</name>
+    <message>
+        <source>NOTE</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Private credit</source>
+        <translation>私人信贷</translation>
+    </message>
+    <message>
+        <source>Real estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Infrastructure</source>
+        <translation>基础设施</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>出资缴款</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation>分配</translation>
+    </message>
+    <message>
+        <source>NAV</source>
+        <translation>净值（NAV）</translation>
+    </message>
+    <message>
+        <source>AMOUNT</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Buyout</source>
+        <translation>并购投资</translation>
+    </message>
+    <message>
+        <source>Venture capital</source>
+        <translation>风险投资</translation>
+    </message>
+    <message>
+        <source>Growth equity</source>
+        <translation>成长型股权投资</translation>
+    </message>
+    <message>
+        <source>Secondaries</source>
+        <translation>二手份额投资</translation>
+    </message>
+    <message>
+        <source>Fund of funds</source>
+        <translation>基金中的基金</translation>
+    </message>
+    <message>
+        <source>KIND</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Fee</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>A positive amount in the fund's currency; the kind gives the direction</source>
+        <translation>按基金币种填写正数，资金方向由类别决定</translation>
+    </message>
+    <message>
+        <source>Call = capital paid in, Distribution = cash paid back, NAV = the fund's reported value on that date, Fee = fees paid in (count as paid-in and against the commitment)</source>
+        <translation>出资缴款为实缴资本，分配为收回现金，净值为基金在该日报告的价值，费用为缴纳的费用（计入实缴额并抵减剩余认缴额）</translation>
+    </message>
+    <message>
+        <source>Paste from a spreadsheet: date, amount (calls negative) or date, kind, amount. Saved as you edit; rows that do not validate are not saved.</source>
+        <translation>从电子表格粘贴日期和金额（出资为负），或日期、类别和金额。编辑时自动保存，无效行不保存。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::alt::AltInvestmentsService</name>
+    <message>
+        <source>The analysis failed without a message.</source>
+        <translation>分析失败，未提供错误信息。</translation>
+    </message>
+    <message>
+        <source>The analysis took longer than %1 s and was stopped. Try again, or with fewer inputs.</source>
+        <translation>分析耗时超过 %1 秒，已停止。请重试或减少输入数据后再试。</translation>
+    </message>
+    <message>
+        <source>A Python package this analysis needs is missing. Open Settings &gt; Python Environment to repair it.</source>
+        <translation>缺少分析所需的 Python 包。请打开“设置 &gt; Python 环境”修复。</translation>
+    </message>
+    <message>
+        <source>The Python environment is not ready yet. It is set up in Settings &gt; Python Environment.</source>
+        <translation>Python 环境尚未就绪。请在“设置 &gt; Python 环境”中配置。</translation>
+    </message>
+    <message>
+        <source>The free data source is busy (rate limit). Try again in a minute.</source>
+        <translation>免费数据源已达到请求频率上限，请一分钟后重试。</translation>
+    </message>
+    <message>
+        <source>No reply from the data source (no connection?). Enter the values by hand or try again.</source>
+        <translation>数据源未响应，请检查网络连接，手动输入数值或重试。</translation>
+    </message>
+    <message>
+        <source>The analysis failed unexpectedly. Check the inputs and try again.</source>
+        <translation>分析意外失败，请检查输入后重试。</translation>
     </message>
 </context>
 </TS>

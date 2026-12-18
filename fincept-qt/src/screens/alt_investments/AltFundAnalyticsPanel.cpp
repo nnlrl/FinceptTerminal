@@ -1,5 +1,6 @@
 // AltFundAnalyticsPanel.cpp — see AltFundAnalyticsPanel.h.
 #include "screens/alt_investments/AltFundAnalyticsPanel.h"
+#include "screens/alt_investments/AltResultLabels.h"
 
 #include "core/instrument/Instrument.h"
 #include "screens/alt_investments/AltPanels.h"
@@ -178,8 +179,10 @@ void AltFundAnalyticsPanel::build_ui() {
     ticker_->set_placeholder(tr("Fund or ETF: QAI, DBMF, HDG…"));
     ticker_->set_text(QStringLiteral("QAI"));
     period_ = new QComboBox(ticker_box_);
-    for (const char* p : {"3y", "5y", "10y", "max"})
-        period_->addItem(QString::fromLatin1(p).toUpper(), QString::fromLatin1(p));
+    period_->addItem(tr("3Y"), QStringLiteral("3y"));
+    period_->addItem(tr("5Y"), QStringLiteral("5y"));
+    period_->addItem(tr("10Y"), QStringLiteral("10y"));
+    period_->addItem(tr("MAX"), QStringLiteral("max"));
     period_->setCurrentIndex(1);
     tb->addWidget(alt_wb_label(tr("TICKER"), "altWbFormLabel", ticker_box_), 0, 0);
     tb->addWidget(ticker_, 1, 0);
@@ -454,7 +457,7 @@ void AltFundAnalyticsPanel::start(quint64 id) {
         service_ids_.remove(id);
         if (!pane || r.cancelled)
             return;
-        r.ok ? pane->deliver(id, r.data) : pane->fail(id, r.error, tr("Could not analyse the series"));
+        r.ok ? pane->deliver(id, r.data) : pane->fail(id, analyzer_text(r.error), tr("Could not analyse the series"));
     });
     service_ids_.insert(id, sid);
 }
@@ -466,8 +469,10 @@ void AltFundAnalyticsPanel::render(const QJsonValue& payload) {
     const QJsonObject us = d.value(QStringLiteral("unsmoothed")).toObject();
     auto sv = [&s](const char* k) { return alt_wb_num(s.value(QLatin1String(k))); };
     auto rv = [&rel](const char* k) { return alt_wb_num(rel.value(QLatin1String(k))); };
-    const QString label = d.value(QStringLiteral("label")).toString();
-    const QString bench = rel.value(QStringLiteral("benchmark")).toString();
+    const QString series = d.value(QStringLiteral("label")).toString();
+    const QString index = rel.value(QStringLiteral("benchmark")).toString();
+    const QString label = series == QLatin1String("Your series") ? analyzer_text(series) : series;
+    const QString bench = index == QLatin1String("Your benchmark") ? analyzer_text(index) : index;
     alt_fa_set(kpis_, "cagr", alt_wb_pct(sv("cagr"), 2, true),
                tr("%1 months").arg(d.value(QStringLiteral("months")).toInt()));
     alt_fa_set(kpis_, "vol", alt_wb_pct(sv("annualized_volatility")),
@@ -486,7 +491,7 @@ void AltFundAnalyticsPanel::render(const QJsonValue& payload) {
     alt_fa_set(kpis_, "down", alt_wb_pct(rv("down_capture"), 0), vs);
     QStringList notes;
     for (const QJsonValue& n : d.value(QStringLiteral("notes")).toArray())
-        notes << n.toString();
+        notes << analyzer_text(n.toString());
     if (!us.isEmpty())
         notes << tr("Unsmoothed with rho = %1 (lag-1 autocorrelation).")
                      .arg(alt_wb_number(alt_wb_num(us.value(QStringLiteral("rho"))), 2));

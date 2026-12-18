@@ -494,19 +494,26 @@ QWidget* AltInvestmentsScreen::create_mode_strip() {
     const int n = int(sizeof(kAltModes) / sizeof(kAltModes[0]));
     mode_pages_.fill(nullptr, n);
     for (int i = 0; i < n; ++i) {
-        QString text = QCoreApplication::translate("AltInvestmentsScreen", kAltModes[i].label);
-        auto* b = new QPushButton(text.replace(QLatin1Char('&'), QLatin1String("&&")), strip);
+        auto* b = new QPushButton(strip);
         b->setObjectName(QStringLiteral("altModeBtn"));
         b->setCheckable(true);
         b->setChecked(i == 0);
         b->setCursor(Qt::PointingHandCursor);
-        b->setToolTip(QCoreApplication::translate("AltInvestmentsScreen", kAltModes[i].tip));
         connect(b, &QPushButton::clicked, this, [this, i]() { set_mode(i); });
         hl->addWidget(b);
         mode_btns_ << b;
     }
     hl->addStretch(1);
+    retranslate_modes();
     return strip;
+}
+
+void AltInvestmentsScreen::retranslate_modes() {
+    for (int i = 0; i < mode_btns_.size(); ++i) {
+        QString text = QCoreApplication::translate("AltInvestmentsScreen", kAltModes[i].label);
+        mode_btns_[i]->setText(text.replace(QLatin1Char('&'), QLatin1String("&&")));
+        mode_btns_[i]->setToolTip(QCoreApplication::translate("AltInvestmentsScreen", kAltModes[i].tip));
+    }
 }
 
 void AltInvestmentsScreen::set_mode(int index) {
