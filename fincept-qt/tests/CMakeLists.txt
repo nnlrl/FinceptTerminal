@@ -914,6 +914,29 @@ fincept_add_test(tst_econ_table_analysis
     "${PROJECT_SOURCE_DIR}/src/screens/economics/panels/EconTableAnalysis.cpp"
     "${PROJECT_SOURCE_DIR}/src/ui/widgets/AutoLoadPolicy.cpp")
 
+fincept_add_test(tst_crypto_language
+    tst_crypto_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatWidgets.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/crypto_trading/CryptoOrderEntry.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/agent/AgentActionScope.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/polymarket/ExchangePresentation.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/polymarket/PolymarketCommandBar.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/polymarket/PolymarketOrderBook.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_link_libraries(tst_crypto_language PRIVATE Qt6::Widgets Qt6::Concurrent Qt6::Network)
+target_include_directories(tst_crypto_language BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+add_dependencies(tst_crypto_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_crypto_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_crypto_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 fincept_add_test(tst_macro_language
     tst_macro_language.cpp
     "${PROJECT_SOURCE_DIR}/src/screens/economics/panels/EconTableAnalysis.cpp"

@@ -35,37 +35,37 @@ CryptoTickerBar::CryptoTickerBar(QWidget* parent) : QWidget(parent) {
     layout->addWidget(change_label_);
 
     // Bid / Ask / Spread cluster
-    bid_label_ = new QLabel("B:--");
+    bid_label_ = new QLabel(tr("B:") + QStringLiteral("--"));
     bid_label_->setObjectName("cryptoBid");
     layout->addWidget(bid_label_);
 
-    ask_label_ = new QLabel("A:--");
+    ask_label_ = new QLabel(tr("A:") + QStringLiteral("--"));
     ask_label_->setObjectName("cryptoAsk");
     layout->addWidget(ask_label_);
 
-    spread_label_ = new QLabel("S:--");
+    spread_label_ = new QLabel(tr("S:") + QStringLiteral("--"));
     spread_label_->setObjectName("cryptoSpreadInline");
     layout->addWidget(spread_label_);
 
     // High / Low / Volume
-    high_label_ = new QLabel("H:--");
+    high_label_ = new QLabel(tr("H:") + QStringLiteral("--"));
     high_label_->setObjectName("cryptoStatLabel");
     layout->addWidget(high_label_);
 
-    low_label_ = new QLabel("L:--");
+    low_label_ = new QLabel(tr("L:") + QStringLiteral("--"));
     low_label_->setObjectName("cryptoStatLabel");
     layout->addWidget(low_label_);
 
-    volume_label_ = new QLabel("Vol:--");
+    volume_label_ = new QLabel(tr("Vol:") + QStringLiteral("--"));
     volume_label_->setObjectName("cryptoStatLabel");
     layout->addWidget(volume_label_);
 
-    mark_price_label_ = new QLabel("Mk:--");
+    mark_price_label_ = new QLabel(tr("Mk:") + QStringLiteral("--"));
     mark_price_label_->setObjectName("cryptoStatLabel");
     mark_price_label_->setVisible(false);
     layout->addWidget(mark_price_label_);
 
-    index_price_label_ = new QLabel("Idx:--");
+    index_price_label_ = new QLabel(tr("Idx:") + QStringLiteral("--"));
     index_price_label_->setObjectName("cryptoStatLabel");
     index_price_label_->setVisible(false);
     layout->addWidget(index_price_label_);
@@ -87,12 +87,12 @@ void CryptoTickerBar::set_symbol(const QString& symbol) {
         // ignores a non-positive price, so nothing else would clear them).
         price_label_->setText(QStringLiteral("--"));
         change_label_->setText(QStringLiteral("--"));
-        bid_label_->setText(QStringLiteral("B:--"));
-        ask_label_->setText(QStringLiteral("A:--"));
-        spread_label_->setText(QStringLiteral("S:--"));
-        high_label_->setText(QStringLiteral("H:--"));
-        low_label_->setText(QStringLiteral("L:--"));
-        volume_label_->setText(QStringLiteral("Vol:--"));
+        bid_label_->setText(tr("B:") + QStringLiteral("--"));
+        ask_label_->setText(tr("A:") + QStringLiteral("--"));
+        spread_label_->setText(tr("S:") + QStringLiteral("--"));
+        high_label_->setText(tr("H:") + QStringLiteral("--"));
+        low_label_->setText(tr("L:") + QStringLiteral("--"));
+        volume_label_->setText(tr("Vol:") + QStringLiteral("--"));
         mark_price_label_->setVisible(false);
         index_price_label_->setVisible(false);
         last_price_text_.clear();
@@ -159,10 +159,10 @@ void CryptoTickerBar::render_quote() {
         last_positive_ = positive;
     }
 
-    set_if_changed(high_label_, last_high_text_, QStringLiteral("H:") + pair_price(high_, price_market_));
-    set_if_changed(low_label_, last_low_text_, QStringLiteral("L:") + pair_price(low_, price_market_));
+    set_if_changed(high_label_, last_high_text_, tr("H:") + pair_price(high_, price_market_));
+    set_if_changed(low_label_, last_low_text_, tr("L:") + pair_price(low_, price_market_));
     // Base-asset volume (a quantity), abbreviated per the user's compact-number scheme.
-    set_if_changed(volume_label_, last_volume_text_, QStringLiteral("Vol:") + fmt::volume(volume_));
+    set_if_changed(volume_label_, last_volume_text_, tr("Vol:") + fmt::volume(volume_));
 }
 
 void CryptoTickerBar::update_bid_ask(double bid, double ask, double spread) {
@@ -176,10 +176,10 @@ void CryptoTickerBar::update_bid_ask(double bid, double ask, double spread) {
 void CryptoTickerBar::render_bid_ask() {
     if (!has_bid_ask_)
         return;
-    set_if_changed(bid_label_, last_bid_text_, QStringLiteral("B:") + pair_price(bid_, price_market_));
-    set_if_changed(ask_label_, last_ask_text_, QStringLiteral("A:") + pair_price(ask_, price_market_));
+    set_if_changed(bid_label_, last_bid_text_, tr("B:") + pair_price(bid_, price_market_));
+    set_if_changed(ask_label_, last_ask_text_, tr("A:") + pair_price(ask_, price_market_));
     set_if_changed(spread_label_, last_spread_text_,
-                   QStringLiteral("S:") + pair_price_diff(spread_, ask_ > 0.0 ? ask_ : bid_, price_market_));
+                   tr("S:") + pair_price_diff(spread_, ask_ > 0.0 ? ask_ : bid_, price_market_));
 }
 
 void CryptoTickerBar::update_mark_price(double mark_price, double index_price) {
@@ -195,11 +195,11 @@ void CryptoTickerBar::render_mark() {
         return;
     }
     if (mark_ > 0) {
-        mark_price_label_->setText(QStringLiteral("Mk:") + pair_price(mark_, price_market_));
+        mark_price_label_->setText(tr("Mk:") + pair_price(mark_, price_market_));
         mark_price_label_->setVisible(true);
     }
     if (index_ > 0) {
-        index_price_label_->setText(QStringLiteral("Idx:") + pair_price(index_, price_market_));
+        index_price_label_->setText(tr("Idx:") + pair_price(index_, price_market_));
         index_price_label_->setVisible(true);
     }
 }

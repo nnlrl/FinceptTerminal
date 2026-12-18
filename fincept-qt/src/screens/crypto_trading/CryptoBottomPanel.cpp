@@ -265,6 +265,7 @@ constexpr int kExactValueRole = Qt::UserRole + 1;
 constexpr int kPnlCcyRole = Qt::UserRole + 2;
 /// Role on a live positions row's quantity cell: the contract size (base units
 /// per contract), so a mark-to-market patch values contracts correctly.
+constexpr int kPositionSideRole = Qt::UserRole + 4;
 constexpr int kContractSizeRole = Qt::UserRole + 3;
 
 namespace fmt = fincept::ui::formatting;
@@ -1311,7 +1312,8 @@ void CryptoBottomPanel::set_positions(const QVector<trading::PtPosition>& positi
         };
 
         set(0, pos.symbol);
-        set(1, pos.side.toUpper(), pos.side == "long" ? kColorPos() : kColorNeg());
+        set(1, order_label(pos.side), pos.side == "long" ? kColorPos() : kColorNeg());
+        ensure_item(positions_table_, i, 1)->setData(kPositionSideRole, pos.side);
         num(2, pos.quantity, format_size(pos.quantity));
         // Prices in the pair's quote asset (the symbol on the row names it).
         num(3, pos.entry_price, pair_price(pos.entry_price, pos.symbol));
@@ -1375,7 +1377,7 @@ void CryptoBottomPanel::update_position_prices(const QHash<QString, double>& las
         if (!side_item || !qty_item || !entry_item || !cur_item || !pnl_item)
             continue;
 
-        const bool is_long = side_item->text().compare("LONG", Qt::CaseInsensitive) == 0;
+        const bool is_long = side_item->data(kPositionSideRole).toString().compare("long", Qt::CaseInsensitive) == 0;
         // Prefer the exact values stashed by set_positions/set_live_positions;
         // fall back to the display text only for rows written by an older
         // path that didn't stash them.
@@ -1444,13 +1446,13 @@ void CryptoBottomPanel::set_orders(const QVector<trading::PtOrder>& orders) {
         };
 
         set(0, o.symbol);
-        set(1, o.side.toUpper(), o.side == "buy" ? kColorPos() : kColorNeg());
-        set(2, o.order_type.toUpper());
+        set(1, order_label(o.side), o.side == "buy" ? kColorPos() : kColorNeg());
+        set(2, order_label(o.order_type));
         style_item(put_num(orders_table_, i, 3, o.quantity, format_size(o.quantity)), QColor(), bg, kRight);
         style_item(put_num(orders_table_, i, 4, o.price ? *o.price : 0.0,
-                           o.price ? pair_price(*o.price, o.symbol) : QStringLiteral("MKT")),
+                           o.price ? pair_price(*o.price, o.symbol) : order_label("MARKET")),
                    QColor(), bg, kRight);
-        set(5, o.status.toUpper(), kColorSec());
+        set(5, order_label(o.status), kColorSec());
 
         auto* existing = qobject_cast<QPushButton*>(orders_table_->cellWidget(i, 6));
         if (existing) {
@@ -1521,7 +1523,7 @@ void CryptoBottomPanel::set_trades(const QVector<trading::PtTrade>& trades, cons
         };
 
         set(0, t.symbol);
-        set(1, t.side.toUpper(), t.side == "buy" ? kColorPos() : kColorNeg());
+        set(1, order_label(t.side), t.side == "buy" ? kColorPos() : kColorNeg());
         num(2, t.price, pair_price(t.price, t.symbol));
         num(3, t.quantity, format_size(t.quantity));
         num(4, t.fee, fmt::money_precise(t.fee, book_ccy), kColorSec());
@@ -1877,7 +1879,8 @@ void CryptoBottomPanel::set_live_positions(const QJsonArray& positions) {
         const double entry_px = p.value("entryPrice").toDouble();
         const double mark_px = p.value("markPrice").toDouble();
         set(0, sym);
-        set(1, side_str.toUpper(), side_str.contains("long") ? kColorPos() : kColorNeg());
+        set(1, order_label(side_str), side_str.contains("long") ? kColorPos() : kColorNeg());
+        ensure_item(positions_table_, i, 1)->setData(kPositionSideRole, side_str);
         num(2, contracts, format_size(contracts));
         num(3, entry_px, pair_price(entry_px, sym));
         num(4, mark_px, pair_price(mark_px, sym));
@@ -1937,19 +1940,19 @@ void CryptoBottomPanel::set_live_orders(const QJsonArray& orders) {
 
         const QString side_str = o.value("side").toString();
         set(0, o.value("symbol").toString());
-        set(1, side_str.toUpper(), side_str == "buy" ? kColorPos() : kColorNeg());
-        set(2, o.value("type").toString().toUpper());
+        set(1, order_label(side_str), side_str == "buy" ? kColorPos() : kColorNeg());
+        set(2, order_label(o.value("type").toString()));
         const double live_amt = o.value("amount").toDouble();
         style_item(put_num(orders_table_, i, 3, live_amt, format_size(live_amt)), QColor(), bg, kRight);
         // A market / plain-stop order has no limit price (ccxt: null) — show "MKT"
         // like the paper table instead of a misleading "0.00".
         const double live_px = o.value("price").toDouble();
         style_item(put_num(orders_table_, i, 4, live_px > 0.0 ? live_px : 0.0,
-                           live_px > 0.0 ? pair_price(live_px, o.value("symbol").toString()) : QStringLiteral("MKT")),
+                           live_px > 0.0 ? pair_price(live_px, o.value("symbol").toString()) : order_label("MARKET")),
                    QColor(), bg, kRight);
         // A cancel in flight keeps saying so until the exchange answers (set_order_cancelling).
         const bool cancelling = cancelling_ids_.contains(o.value("id").toString());
-        set(5, cancelling ? tr("CANCELLING…") : o.value("status").toString().toUpper(), kColorSec());
+        set(5, cancelling ? tr("CANCELLING…") : order_label(o.value("status").toString()), kColorSec());
 
         // The cancel must target the order's own market (its "symbol"), not the
         // screen's selected display pair — they differ on remapped venues.
@@ -2004,7 +2007,7 @@ void CryptoBottomPanel::set_order_cancelling(const QString& order_id, bool on) {
                 text.clear();
                 for (const auto& v : std::as_const(live_orders_))
                     if (v.toObject().value("id").toString() == order_id)
-                        text = v.toObject().value("status").toString().toUpper();
+                        text = order_label(v.toObject().value("status").toString());
             }
             status->setText(text);
         }
@@ -2078,7 +2081,7 @@ void CryptoBottomPanel::update_my_trades(const QJsonObject& json) {
 
         const QString sym = t.value("symbol").toString();
         set(0, sym);
-        set(1, side.toUpper(), side == "buy" ? kColorPos() : kColorNeg());
+        set(1, order_label(side), side == "buy" ? kColorPos() : kColorNeg());
         num(2, price, pair_price(price, sym));
         num(3, amount, format_size(amount));
         num(4, cost, fmt::money_in_column(cost, cost_ccys.value(i), cost_mix));

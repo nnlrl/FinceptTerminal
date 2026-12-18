@@ -90,6 +90,11 @@ struct ExchangePresentation {
     };
     StatusBadge status_badge(const fincept::services::prediction::PredictionMarket& market) const;
 
+    // UI labels only. Keep the venue's view and order keys for requests and selection.
+    static QString view_label(const QString& value);
+    static QString exchange_state(const QString& value);
+    static QString order_label(const QString& value);
+
     // Factories.
     static ExchangePresentation for_polymarket();
     static ExchangePresentation for_kalshi();

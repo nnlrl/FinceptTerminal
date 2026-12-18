@@ -474,7 +474,9 @@ void ActivityTab::rebuild_table() {
                 amount->setForeground(QColor(ui::colors::POSITIVE()));
         }
         table_->setItem(i, 3, amount);
-        auto* status = new QTableWidgetItem(a.status.isEmpty() ? QStringLiteral("—") : a.status);
+        const auto state = a.status.toLower();
+        const QString label = state == "failed" ? tr("Failed") : state == "confirmed" ? tr("Confirmed") : a.status;
+        auto* status = new QTableWidgetItem(label.isEmpty() ? QStringLiteral("—") : label);
         if (a.status.compare(QLatin1String("failed"), Qt::CaseInsensitive) == 0)
             status->setForeground(QColor(ui::colors::DANGER()));
         else if (a.status.compare(QLatin1String("confirmed"), Qt::CaseInsensitive) == 0)

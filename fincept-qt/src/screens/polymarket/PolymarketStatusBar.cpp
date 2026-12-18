@@ -1,5 +1,6 @@
 #include "screens/polymarket/PolymarketStatusBar.h"
 
+#include "screens/polymarket/ExchangePresentation.h"
 #include "ui/theme/Theme.h"
 
 #include <QHBoxLayout>
@@ -48,7 +49,7 @@ PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent), acc
     hl->addStretch(1);
 
     // View
-    view_label_ = new QLabel("MARKETS");
+    view_label_ = new QLabel(ExchangePresentation::view_label("MARKETS"));
     view_label_->setStyleSheet(
         QString("color: %1; font-size: " + fincept::ui::fonts::px(-6) + "px; font-weight: 600; background: transparent;").arg(colors::TEXT_TERTIARY()));
     hl->addWidget(view_label_);
@@ -85,7 +86,8 @@ PolymarketStatusBar::PolymarketStatusBar(QWidget* parent) : QWidget(parent), acc
 }
 
 void PolymarketStatusBar::set_view(const QString& view) {
-    view_label_->setText(view);
+    view_key_ = view;
+    view_label_->setText(ExchangePresentation::view_label(view));
 }
 
 void PolymarketStatusBar::set_count(int count, const QString& label) {
@@ -131,6 +133,7 @@ void PolymarketStatusBar::set_brand(const QString& name, const QColor& accent) {
 }
 
 void PolymarketStatusBar::set_exchange_status(const QString& status) {
+    status_key_ = status;
     if (status.isEmpty()) {
         exchange_status_->setVisible(false);
         return;
@@ -143,7 +146,7 @@ void PolymarketStatusBar::set_exchange_status(const QString& status) {
     else if (upper == QStringLiteral("CLOSED") || upper == QStringLiteral("OFF"))
         color = colors::DANGER();
 
-    exchange_status_->setText(upper);
+    exchange_status_->setText(ExchangePresentation::exchange_state(status));
     exchange_status_->setStyleSheet(QString("color: %1; font-size: " + fincept::ui::fonts::px(-6) + "px; font-weight: 700; background: transparent;"
                                             "padding: 0 4px; border: 1px solid %1;")
                                         .arg(color));
@@ -166,8 +169,8 @@ void PolymarketStatusBar::changeEvent(QEvent* event) {
 }
 
 void PolymarketStatusBar::retranslateUi() {
-    // Only the WS badge carries fixed UI text; brand / view / count / selected
-    // / exchange-status all reflect caller-supplied data and refresh on update.
+    set_view(view_key_);
+    set_exchange_status(status_key_);
     set_ws_status(ws_connected_);
 }
 

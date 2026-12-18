@@ -103,13 +103,13 @@ void SupplyChartPanel::build_ui() {
     chart_->setBackgroundRoundness(0);
 
     total_series_ = new QLineSeries;
-    total_series_->setName(QStringLiteral("Total"));
+    total_series_->setName(tr("Total"));
 
     circulating_series_ = new QLineSeries;
-    circulating_series_->setName(QStringLiteral("Circulating"));
+    circulating_series_->setName(tr("Circulating"));
 
     burned_series_ = new QLineSeries;
-    burned_series_->setName(QStringLiteral("Burned"));
+    burned_series_->setName(tr("Burned"));
 
     chart_->addSeries(total_series_);
     chart_->addSeries(circulating_series_);

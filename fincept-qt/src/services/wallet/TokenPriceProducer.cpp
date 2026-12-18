@@ -113,7 +113,7 @@ void TokenPriceProducer::refresh(const QStringList& topics) {
             // scheduler's refresh timeout with no error surfaced.
             for (auto it = topic_by_mint.constBegin(); it != topic_by_mint.constEnd(); ++it) {
                 for (const auto& t : it.value())
-                    hub.publish_error(t, QStringLiteral("invalid JSON from price API"));
+                    hub.publish_error(t, tr("invalid JSON from price API"));
             }
             return;
         }

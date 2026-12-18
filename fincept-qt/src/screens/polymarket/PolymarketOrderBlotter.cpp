@@ -551,7 +551,8 @@ void PolymarketOrderBlotter::rebuild_history() {
     history_table_->setRowCount(list.rows.size());
 
     const auto side_item = [&](const QString& action) {
-        auto* item = new QTableWidgetItem(action.isEmpty() ? QStringLiteral("—") : action);
+        auto* item = new QTableWidgetItem(action.isEmpty() ? QStringLiteral("—")
+                                                              : ExchangePresentation::order_label(action));
         if (action.isEmpty()) {
             item->setForeground(dim);
             item->setToolTip(tr("Kalshi reports only the outcome this positioned you for"));
@@ -621,11 +622,13 @@ void PolymarketOrderBlotter::rebuild_history() {
             history_table_->setItem(i, 1, market_item);
             history_table_->setItem(i, 2, side_item(r.value(QStringLiteral("action")).toString()));
             history_table_->setItem(i, 3, new QTableWidgetItem(r.value(QStringLiteral("outcome")).toString()));
-            history_table_->setItem(i, 4, new QTableWidgetItem(r.value(QStringLiteral("order_type")).toString()));
+            history_table_->setItem(i, 4, new QTableWidgetItem(
+                ExchangePresentation::order_label(r.value(QStringLiteral("order_type")).toString())));
             history_table_->setItem(i, 5, price_item(r.value(QStringLiteral("price")).toDouble()));
             history_table_->setItem(i, 6, right_item(count_text(r.value(QStringLiteral("size")).toDouble())));
             history_table_->setItem(i, 7, right_item(count_text(r.value(QStringLiteral("filled")).toDouble())));
-            history_table_->setItem(i, 8, new QTableWidgetItem(r.value(QStringLiteral("status")).toString()));
+            history_table_->setItem(i, 8, new QTableWidgetItem(
+                ExchangePresentation::order_label(r.value(QStringLiteral("status")).toString())));
             history_table_->setItem(i, 9, right_item(money_text(r.value(QStringLiteral("fees")).toDouble(), ccy)));
         }
     }
@@ -717,13 +720,13 @@ void PolymarketOrderBlotter::rebuild_rows() {
         market_item->setToolTip(tr("Order ID: %1").arg(o.order_id));
         table_->setItem(i, ColMarket, market_item);
 
-        auto* side_item = new QTableWidgetItem(o.side);
+        auto* side_item = new QTableWidgetItem(ExchangePresentation::order_label(o.side));
         side_item->setForeground(
             QColor(o.side.compare("BUY", Qt::CaseInsensitive) == 0 ? colors::POSITIVE() : colors::NEGATIVE()));
         table_->setItem(i, ColSide, side_item);
 
         table_->setItem(i, ColOutcome, new QTableWidgetItem(o.outcome));
-        table_->setItem(i, ColType, new QTableWidgetItem(o.order_type));
+        table_->setItem(i, ColType, new QTableWidgetItem(ExchangePresentation::order_label(o.order_type)));
 
         auto* price_item = new QTableWidgetItem(QString::number(o.price, 'f', price_decimals));
         price_item->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
@@ -751,10 +754,11 @@ void PolymarketOrderBlotter::rebuild_rows() {
             // Cancel sent, no answer from the exchange yet.
             auto* status_item = new QTableWidgetItem(tr("cancelling…"));
             status_item->setForeground(QColor(colors::WARNING()));
-            status_item->setToolTip(tr("Cancel sent — waiting for the exchange to confirm (was %1)").arg(o.status));
+            status_item->setToolTip(tr("Cancel sent — waiting for the exchange to confirm (was %1)")
+                                        .arg(ExchangePresentation::order_label(o.status)));
             table_->setItem(i, ColStatus, status_item);
         } else {
-            table_->setItem(i, ColStatus, new QTableWidgetItem(o.status));
+            table_->setItem(i, ColStatus, new QTableWidgetItem(ExchangePresentation::order_label(o.status)));
         }
 
         install_row_controls(i, o);
@@ -808,7 +812,7 @@ void PolymarketOrderBlotter::install_row_controls(int row, const OpenOrder& orde
     // Spell out exactly which order the ✕ targets — the row's own id, not the
     // selected row's.
     cancel_btn->setToolTip(tr("Cancel %1 %2 @ %3 (id %4)")
-                               .arg(order.side, order.outcome)
+                               .arg(ExchangePresentation::order_label(order.side), order.outcome)
                                .arg(order.price, 0, 'f', qBound(0, presentation_.price_decimal_places, 6))
                                .arg(order.order_id));
     cancel_btn->setAccessibleName(tr("Cancel order %1").arg(order.order_id));
@@ -849,7 +853,7 @@ void PolymarketOrderBlotter::on_cell_double_clicked(int row, int column) {
     const double new_price =
         QInputDialog::getDouble(this, tr("Amend price"),
                                 tr("New %1 limit price for this %2 %1 order (0.01 – 0.99):")
-                                    .arg(o.outcome.toUpper(), o.side.toUpper()),
+                                    .arg(o.outcome.toUpper(), ExchangePresentation::order_label(o.side)),
                                 o.price, 0.01, 0.99, 2, &ok);
     if (!ok)
         return;
