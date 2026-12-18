@@ -194,7 +194,7 @@ class EquityTradingScreen : public QWidget, public IGroupLinked, public IStatefu
     void on_stream_candles_for_symbol(const QString& account_id, const QString& symbol, const QString& timeframe,
                                       const QVector<trading::BrokerCandle>& candles);
     void on_stream_candles_failed(const QString& account_id, const QString& symbol, const QString& timeframe,
-                                  const QString& reason);
+                                  const QString& reason, bool no_data);
     void on_stream_orderbook_for_symbol(const QString& account_id, const QString& symbol,
                                         const QVector<QPair<double, double>>& bids,
                                         const QVector<QPair<double, double>>& asks, double spread, double spread_pct,

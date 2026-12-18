@@ -151,7 +151,7 @@ class AccountDataStream : public QObject {
     // bars, the session expired, ...). `reason` is user-readable: the broker's own
     // error text, an expired session spelled out, or "no price history".
     void candles_failed(const QString& account_id, const QString& symbol, const QString& timeframe,
-                        const QString& reason);
+                        const QString& reason, bool no_data);
     // fetch_orderbook() / fetch_time_sales() for `symbol` produced nothing; same
     // `reason` rules as candles_failed.
     void orderbook_failed(const QString& account_id, const QString& symbol, const QString& reason);

@@ -417,15 +417,12 @@ namespace {
 // File-local helpers carry an eqt_ prefix (screens are built outside the unity
 // batches, but the convention keeps them collision-proof anyway).
 
-// A failure reason that means "the source has no bars for this", not "the source
-// failed" — shown as NO DATA rather than CHART UNAVAILABLE. Matches the broker
-// stream's and the public feed's own wording.
+// Legacy broker / hub diagnostics. Controlled empty results are flagged
+// by their producer before translating the display text.
 bool eqt_reason_is_no_data(const QString& reason) {
     return reason.contains(QLatin1String("no price"), Qt::CaseInsensitive) ||
            reason.contains(QLatin1String("no usable price"), Qt::CaseInsensitive) ||
-           reason.contains(QLatin1String("no data"), Qt::CaseInsensitive) ||
-           reason.contains(QStringLiteral("暂无公开历史行情")) ||
-           (reason.contains(QStringLiteral("未返回")) && reason.contains(QStringLiteral("历史行情")));
+           reason.contains(QLatin1String("no data"), Qt::CaseInsensitive);
 }
 } // namespace
 
@@ -452,7 +449,7 @@ void EquityTradingScreen::on_stream_candles_for_symbol(const QString& account_id
         return;
     }
     if (candles.isEmpty()) { // the stream reports this as a failure; belt and braces
-        on_stream_candles_failed(account_id, symbol, timeframe, QString());
+        on_stream_candles_failed(account_id, symbol, timeframe, QString(), true);
         return;
     }
     chart_pending_key_.clear();   // answered — disarms the last-resort watchdog
@@ -461,7 +458,7 @@ void EquityTradingScreen::on_stream_candles_for_symbol(const QString& account_id
 }
 
 void EquityTradingScreen::on_stream_candles_failed(const QString& account_id, const QString& symbol,
-                                                   const QString& timeframe, const QString& reason) {
+                                                   const QString& timeframe, const QString& reason, bool empty_history) {
     if (!is_broker_chart_target(account_id, symbol, timeframe))
         return; // a failure for a series the user has already left
     chart_pending_key_.clear();
@@ -479,7 +476,7 @@ void EquityTradingScreen::on_stream_candles_failed(const QString& account_id, co
     const QString why = reason.trimmed().isEmpty()
                             ? tr("No price history was returned for %1 on this timeframe.").arg(symbol)
                             : reason.trimmed();
-    const bool no_data = reason.trimmed().isEmpty() || eqt_reason_is_no_data(why);
+    const bool no_data = empty_history || reason.trimmed().isEmpty() || eqt_reason_is_no_data(why);
     // The reason is the broker's own text (or an expired session spelled out).
     chart_->show_status(no_data ? EquityChartPanel::StatusKind::NoData : EquityChartPanel::StatusKind::Error,
                         no_data ? tr("NO DATA · %1 · %2").arg(symbol, timeframe)
@@ -664,7 +661,8 @@ void EquityTradingScreen::wire_public_feed() {
         chart_->set_candles(candles); // hides the status overlay
         chart_symbol_ = chart_key();
     };
-    sinks.chart_error = [this, is_current](const QString& sym, const QString& tf, const QString& reason) {
+    sinks.chart_error = [this, is_current](const QString& sym, const QString& tf, const QString& reason,
+                                           bool empty_history) {
         if (!is_current(sym, tf))
             return;
         if (chart_symbol_ == chart_key()) {
@@ -674,7 +672,7 @@ void EquityTradingScreen::wire_public_feed() {
         }
         chart_->clear_candles();
         chart_symbol_.clear();
-        const bool no_data = eqt_reason_is_no_data(reason);
+        const bool no_data = empty_history || eqt_reason_is_no_data(reason);
         // The reason is the hub's / Yahoo's own text, shown as delivered.
         chart_->show_status(no_data ? EquityChartPanel::StatusKind::NoData : EquityChartPanel::StatusKind::Error,
                             no_data ? tr("NO DATA · %1 · %2").arg(sym, tf) : tr("CHART UNAVAILABLE · %1").arg(sym),

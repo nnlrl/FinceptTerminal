@@ -100,7 +100,7 @@ class DataStreamManager : public QObject, public fincept::datahub::Producer {
     void candles_for_symbol(const QString& account_id, const QString& symbol, const QString& timeframe,
                             const QVector<BrokerCandle>& candles);
     void candles_failed(const QString& account_id, const QString& symbol, const QString& timeframe,
-                        const QString& reason);
+                        const QString& reason, bool no_data);
     void orderbook_failed(const QString& account_id, const QString& symbol, const QString& reason);
     void time_sales_failed(const QString& account_id, const QString& symbol, const QString& reason);
     // Results of AccountDataStream::fetch_auctions() / fetch_condition_codes().
