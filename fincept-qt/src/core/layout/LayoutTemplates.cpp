@@ -2,22 +2,23 @@
 
 #include "core/identity/Uuid.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 
 namespace fincept::layout {
 
 QList<LayoutTemplates::Persona> LayoutTemplates::personas() {
     return {
-        {QStringLiteral("equity_trader"), QStringLiteral("Equity Trader"),
-         QStringLiteral("Stock trading with watchlist, ticker chart, and order book.")},
-        {QStringLiteral("crypto_trader"), QStringLiteral("Crypto Trader"),
-         QStringLiteral("Live order book and chart for spot and perpetual markets.")},
-        {QStringLiteral("portfolio_manager"), QStringLiteral("Portfolio Manager"),
-         QStringLiteral("Holdings, allocation, risk and performance dashboard.")},
-        {QStringLiteral("research_analyst"), QStringLiteral("Research Analyst"),
-         QStringLiteral("Equity research with fundamentals, news, and financials.")},
-        {QStringLiteral("macro_economist"), QStringLiteral("Macro Economist"),
-         QStringLiteral("DBnomics series, economic calendar, world maps.")},
+        {QStringLiteral("equity_trader"), QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "Equity Trader")),
+         QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "Stock trading with watchlist, ticker chart, and order book."))},
+        {QStringLiteral("crypto_trader"), QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "Crypto Trader")),
+         QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "Live order book and chart for spot and perpetual markets."))},
+        {QStringLiteral("portfolio_manager"), QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "Portfolio Manager")),
+         QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "Holdings, allocation, risk and performance dashboard."))},
+        {QStringLiteral("research_analyst"), QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "Research Analyst")),
+         QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "Equity research with fundamentals, news, and financials."))},
+        {QStringLiteral("macro_economist"), QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "Macro Economist")),
+         QStringLiteral(QT_TRANSLATE_NOOP("LaunchpadTemplates", "DBnomics series, economic calendar, world maps."))},
     };
 }
 

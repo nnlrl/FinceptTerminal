@@ -7,6 +7,7 @@
 //
 // Part of the partial-class split of DocsScreen.cpp.
 
+#include "no_auth/Config.h"
 #include "screens/docs/DocsScreen.h"
 #include "screens/docs/DocsScreen_internal.h"
 #include "ui/theme/Theme.h"
@@ -543,6 +544,11 @@ QWidget* DocsScreen::page_settings() {
                                     "■  MCP Servers — Server management and configuration\n"
                                     "■  Notification preferences\n"
                                     "■  Keyboard shortcut customization")},
+#if FINCEPT_NO_AUTH
+            {tr("SECTIONS"), tr("Shell — General, Appearance, Notifications, Keybindings, Voice, Logging and Developer\n"
+                                "Profile — Profiles, Credentials, Data Sources, LLM Config, MCP Servers, Python Env, "
+                                "Storage & Cache")},
+#else
             {tr("SECTIONS"), tr("Shell:\n"
                                 "■  General — Language, currency, window behaviour\n"
                                 "■  Appearance — Theme, fonts, density, ticker and chat bubble\n"
@@ -558,6 +564,7 @@ QWidget* DocsScreen::page_settings() {
                                 "■  Python Env — Analytics runtime and packages\n"
                                 "■  Storage & Cache — Disk usage and cleanup\n"
                                 "■  Cloud Sync — Backup and sync")},
+#endif
             {tr("SKILL LEVELS"), tr("BEGINNER: Set your timezone and preferred market\n"
                                     "INTERMEDIATE: Configure API keys for data providers and LLM\n"
                                     "ADVANCED: Fine-tune LLM parameters, set up MCP servers\n"

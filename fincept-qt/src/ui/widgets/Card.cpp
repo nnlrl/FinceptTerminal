@@ -28,7 +28,9 @@ Card::Card(const QString& title, QWidget* parent) : QFrame(parent) {
 
     hl->addStretch();
 
-    auto* close_btn = new QPushButton("x");
+    auto* close_btn = new QPushButton(QStringLiteral("×"));
+    close_btn->setToolTip(tr("Close"));
+    close_btn->setAccessibleName(tr("Close"));
     metrics::follow_fixed_size(close_btn, 20, 20);
     close_btn->setStyleSheet(styles::card_close_button());
     connect(close_btn, &QPushButton::clicked, this, &Card::close_requested);

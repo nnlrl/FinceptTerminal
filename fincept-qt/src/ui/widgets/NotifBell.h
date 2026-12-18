@@ -15,6 +15,9 @@ class NotifBell : public QPushButton {
   signals:
     void bell_clicked();
 
+  protected:
+    void changeEvent(QEvent* event) override;
+
   private:
     void update_label();
     int unread_{0};

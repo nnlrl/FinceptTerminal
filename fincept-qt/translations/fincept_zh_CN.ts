@@ -199,6 +199,49 @@
     </message>
 </context>
 <context>
+    <name>LaunchpadTemplates</name>
+    <message>
+        <source>Equity Trader</source>
+        <translation>股票交易员</translation>
+    </message>
+    <message>
+        <source>Stock trading with watchlist, ticker chart, and order book.</source>
+        <translation>自选股、行情图和订单簿</translation>
+    </message>
+    <message>
+        <source>Crypto Trader</source>
+        <translation>加密资产交易员</translation>
+    </message>
+    <message>
+        <source>Live order book and chart for spot and perpetual markets.</source>
+        <translation>现货与永续合约实时订单簿和图表</translation>
+    </message>
+    <message>
+        <source>Portfolio Manager</source>
+        <translation>投资组合经理</translation>
+    </message>
+    <message>
+        <source>Holdings, allocation, risk and performance dashboard.</source>
+        <translation>持仓、配置、风险与绩效仪表盘</translation>
+    </message>
+    <message>
+        <source>Research Analyst</source>
+        <translation>研究分析师</translation>
+    </message>
+    <message>
+        <source>Equity research with fundamentals, news, and financials.</source>
+        <translation>个股基本面、新闻和财务分析</translation>
+    </message>
+    <message>
+        <source>Macro Economist</source>
+        <translation>宏观经济学家</translation>
+    </message>
+    <message>
+        <source>DBnomics series, economic calendar, world maps.</source>
+        <translation>DBnomics 序列、经济日历和世界地图</translation>
+    </message>
+</context>
+<context>
     <name>MAModulePanel</name>
     <message>
         <source>YES</source>
@@ -393,6 +436,57 @@
     <message>
         <source>GENERAL</source>
         <translation>常规</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationDelivery</name>
+    <message>
+        <source>The service reported that the message was not delivered</source>
+        <translation>服务返回消息未送达</translation>
+    </message>
+    <message>
+        <source>Not delivered: %1</source>
+        <translation>未送达：%1</translation>
+    </message>
+    <message>
+        <source>Could not reach the service</source>
+        <translation>无法连接服务</translation>
+    </message>
+    <message>
+        <source>the request timed out</source>
+        <translation>请求超时</translation>
+    </message>
+    <message>
+        <source>Could not reach the service: %1</source>
+        <translation>无法连接服务：%1</translation>
+    </message>
+    <message>
+        <source>Rate limited (HTTP 429)</source>
+        <translation>请求频率超限（HTTP 429）</translation>
+    </message>
+    <message>
+        <source>Service error (HTTP %1)</source>
+        <translation>服务错误（HTTP %1）</translation>
+    </message>
+    <message>
+        <source>Unexpected answer (HTTP %1)</source>
+        <translation>服务响应异常（HTTP %1）</translation>
+    </message>
+    <message>
+        <source>Rejected (HTTP %1)</source>
+        <translation>请求被拒绝（HTTP %1）</translation>
+    </message>
+    <message>
+        <source>Not configured</source>
+        <translation>尚未配置</translation>
+    </message>
+    <message>
+        <source>The email could not be sent</source>
+        <translation>邮件发送失败</translation>
+    </message>
+    <message>
+        <source>Refusing to send the SMTP password over an unencrypted connection. Use an https:// relay endpoint (or a relay on 127.0.0.1).</source>
+        <translation>无法通过未加密连接发送 SMTP 密码。请使用 https:// 中继地址或 127.0.0.1 上的中继服务。</translation>
     </message>
 </context>
 <context>
@@ -1119,6 +1213,121 @@ Technical details are in the log file:
     <message>
         <source>Computation failed: </source>
         <translation>计算失败：</translation>
+    </message>
+</context>
+<context>
+    <name>Requirements</name>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Checking sign-in…</source>
+        <translation>正在检查登录状态…</translation>
+    </message>
+    <message>
+        <source>Your saved sign-in is being confirmed — this view loads as soon as it is.</source>
+        <translation>正在确认已保存的登录信息，确认后将自动加载此页面。</translation>
+    </message>
+    <message>
+        <source>Sign in to load this view</source>
+        <translation>请登录后查看</translation>
+    </message>
+    <message>
+        <source>This view needs your Fincept account. Sign in again, then come back.</source>
+        <translation>此页面需要使用 Fincept 账户，请重新登录后返回。</translation>
+    </message>
+    <message>
+        <source>SIGN IN</source>
+        <translation>登录</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage</source>
+        <translation>无法读取安全存储</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. Your %2 key may already be saved — nothing needs to be entered again.</source>
+        <translation>无法读取安全存储：%1。你的 %2 密钥可能已保存，无需重新输入。</translation>
+    </message>
+    <message>
+        <source>unknown error</source>
+        <translation>未知错误</translation>
+    </message>
+    <message>
+        <source>Needs a %1 API key</source>
+        <translation>需要 %1 API 密钥</translation>
+    </message>
+    <message>
+        <source>Add %1 in Settings &gt; Credentials. It is stored encrypted on this computer; nothing else needs to change.</source>
+        <translation>请在“设置 &gt; 凭据”中添加 %1。密钥将加密保存在本机，无需更改其他设置。</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; CREDENTIALS</source>
+        <translation>打开设置 &gt; 凭据</translation>
+    </message>
+    <message>
+        <source>No AI model configured</source>
+        <translation>尚未配置 AI 模型</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; LLM CONFIG</source>
+        <translation>打开设置 &gt; LLM 配置</translation>
+    </message>
+    <message>
+        <source>Python is not set up yet</source>
+        <translation>Python 环境尚未就绪</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; PYTHON ENV</source>
+        <translation>打开设置 &gt; Python 环境</translation>
+    </message>
+    <message>
+        <source>Could not read the stored credential.</source>
+        <translation>无法读取已保存的凭据。</translation>
+    </message>
+    <message>
+        <source>%1 Your broker credentials may already be saved — nothing needs to be entered again.</source>
+        <translation>%1 券商凭据可能已保存，无需重新输入。</translation>
+    </message>
+    <message>
+        <source>%1 Your %2 credentials may already be saved — nothing needs to be entered again.</source>
+        <translation>%1 你的 %2 凭据可能已保存，无需重新输入。</translation>
+    </message>
+    <message>
+        <source>No broker account connected</source>
+        <translation>尚未连接券商账户</translation>
+    </message>
+    <message>
+        <source>No %1 account connected</source>
+        <translation>尚未连接 %1 账户</translation>
+    </message>
+    <message>
+        <source>Connect a broker account (Equity Trading &gt; Accounts) to load this view.</source>
+        <translation>请在“股票交易 &gt; 账户”中连接券商账户，以加载此页面。</translation>
+    </message>
+    <message>
+        <source>OPEN ACCOUNTS</source>
+        <translation>打开账户</translation>
+    </message>
+    <message>
+        <source>Not enough credits</source>
+        <translation>积分不足</translation>
+    </message>
+    <message>
+        <source>One run costs %1 credits; your balance is %2.</source>
+        <translation>每次运行需要 %1 积分，你的余额为 %2 积分。</translation>
+    </message>
+    <message>
+        <source>VIEW PLANS</source>
+        <translation>查看套餐</translation>
+    </message>
+    <message>
+        <source>Choose a provider and a model in Settings &gt; LLM Config — this view sends its request to that model.</source>
+        <translation>请在“设置 &gt; LLM 配置”中选择服务商和模型。此页面会将请求发送至该模型。</translation>
+    </message>
+    <message>
+        <source>The analytics environment is still being prepared. Settings &gt; Python Env shows its progress; this view loads as soon as it is ready.</source>
+        <translation>正在准备分析环境。可在“设置 &gt; Python 环境”中查看进度，就绪后将自动加载此页面。</translation>
     </message>
 </context>
 <context>
@@ -2811,6 +3020,13 @@ Markets, equities, portfolio, macro insights.</source>
     </message>
 </context>
 <context>
+    <name>fincept::notifications::NotificationService</name>
+    <message>
+        <source>Provider '%1' not found</source>
+        <translation>找不到通知服务“%1”</translation>
+    </message>
+</context>
+<context>
     <name>fincept::python::PythonSetupManager</name>
     <message>
         <source>musl libc detected — Fincept Terminal needs a glibc-based Linux. The Python 3.11 runtime is published for glibc only, and several analytics libraries (PyTorch among them) ship no musl wheels.</source>
@@ -3456,6 +3672,74 @@ Direct download: %1
     <message>
         <source>LEGAL</source>
         <translation>法律</translation>
+    </message>
+    <message>
+        <source>Development build — opens the releases page.</source>
+        <translation>开发版将打开发行页面。</translation>
+    </message>
+    <message>
+        <source>FINCEPT TERMINAL ENTERPRISE</source>
+        <translation>FINCEPT TERMINAL ENTERPRISE</translation>
+    </message>
+    <message>
+        <source>41 modules · private &amp; proprietary datasets</source>
+        <translation>41 个模块 · 私有及专有数据集</translation>
+    </message>
+    <message>
+        <source>Multi-agent research · AI credits included</source>
+        <translation>多智能体研究 · 含 AI 积分</translation>
+    </message>
+    <message>
+        <source>SSO/SAML, audit logs &amp; SLA-backed support</source>
+        <translation>SSO/SAML、审计日志及有 SLA 保障的支持服务</translation>
+    </message>
+    <message>
+        <source>Separate product &amp; account · no copyleft</source>
+        <translation>独立产品和账户 · 不适用 Copyleft 条款</translation>
+    </message>
+    <message>
+        <source>SEE ENTERPRISE ↗</source>
+        <translation>查看企业版 ↗</translation>
+    </message>
+    <message>
+        <source>COMPARE EDITIONS</source>
+        <translation>比较版本</translation>
+    </message>
+    <message>
+        <source>Copy System Info</source>
+        <translation>复制系统信息</translation>
+    </message>
+    <message>
+        <source>Copy version and OS details to the clipboard for bug reports</source>
+        <translation>将版本和操作系统信息复制到剪贴板，用于报告问题</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>已复制</translation>
+    </message>
+    <message>
+        <source>Fincept Enterprise</source>
+        <translation>Fincept Enterprise</translation>
+    </message>
+    <message>
+        <source>Documentation</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Contributing Guide</source>
+        <translation>贡献指南</translation>
+    </message>
+    <message>
+        <source>UPDATING TO v%1…</source>
+        <translation>正在更新至 v%1…</translation>
+    </message>
+    <message>
+        <source>UPDATE AVAILABLE — v%1</source>
+        <translation>有可用更新 · v%1</translation>
+    </message>
+    <message>
+        <source>Show the update</source>
+        <translation>查看更新</translation>
     </message>
 </context>
 <context>
@@ -6943,6 +7227,70 @@ This will remove all holdings and transactions.</source>
         <source>Check your internet connection. Try refreshing the screen or restarting the terminal.</source>
         <translation>请检查您的互联网连接。请尝试刷新界面或重启终端。</translation>
     </message>
+    <message>
+        <source>Primary support channel</source>
+        <translation>主要支持渠道</translation>
+    </message>
+    <message>
+        <source>COMMUNITY</source>
+        <translation>社区</translation>
+    </message>
+    <message>
+        <source>Discussion and peer help</source>
+        <translation>参与讨论，获取其他用户的帮助</translation>
+    </message>
+    <message>
+        <source>ISSUE TRACKER</source>
+        <translation>问题跟踪</translation>
+    </message>
+    <message>
+        <source>Bug reports and feature requests</source>
+        <translation>报告问题和提出功能需求</translation>
+    </message>
+    <message>
+        <source>IN-APP TICKETS</source>
+        <translation>终端内工单</translation>
+    </message>
+    <message>
+        <source>Support tab</source>
+        <translation>支持选项卡</translation>
+    </message>
+    <message>
+        <source>Open a tracked ticket from inside the terminal</source>
+        <translation>在终端内提交工单并跟踪进度</translation>
+    </message>
+    <message>
+        <source>Discuss custom requirements ↗</source>
+        <translation>洽谈定制需求 ↗</translation>
+    </message>
+    <message>
+        <source>ENTERPRISE — CUSTOM REQUIREMENTS</source>
+        <translation>企业版定制需求</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise — the private edition for funds, family offices and research desks. Separate product, separate account. For partnerships write to support@fincept.in.</source>
+        <translation>Fincept Terminal Enterprise 是面向基金、家族办公室和研究部门的私有版本，产品和账户均独立。合作事宜请联系 support@fincept.in。</translation>
+    </message>
+    <message>
+        <source>Send an email to support</source>
+        <translation>向支持团队发送邮件</translation>
+    </message>
+    <message>
+        <source>Open the Fincept Discord server</source>
+        <translation>打开 Fincept Discord 服务器</translation>
+    </message>
+    <message>
+        <source>Open the GitHub issue tracker</source>
+        <translation>打开 GitHub 问题跟踪页面</translation>
+    </message>
+    <message>
+        <source>Open Support Tab</source>
+        <translation>打开支持选项卡</translation>
+    </message>
+    <message>
+        <source>Open the in-app support tickets tab</source>
+        <translation>打开终端内的支持工单选项卡</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::CrashRecoveryDialog</name>
@@ -9514,7 +9862,7 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
     </message>
     <message>
         <source>PRO</source>
-        <translation>专业版</translation>
+        <translation>专业</translation>
     </message>
     <message>
         <source>GETTING STARTED</source>
@@ -9550,7 +9898,7 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
     </message>
     <message>
         <source>Watchlist</source>
-        <translation>自选列表</translation>
+        <translation>自选股</translation>
     </message>
     <message>
         <source>TRADING</source>
@@ -9824,7 +10172,7 @@ After login, you'll land on the Dashboard — your home base.</source>
 ■  以访客身份继续（功能有限）
 ■  使用现有凭据登录
 
-登录后，您将进入仪表板——您的主基地。</translation>
+登录后，您将进入仪表盘——您的主基地。</translation>
     </message>
     <message>
         <source>THE INTERFACE</source>
@@ -9842,7 +10190,7 @@ Use the Navigate menu (in toolbar) to access 30+ additional screens organized by
         <translation>终端有四个主要区域：
 
 工具栏（顶部）——文件、导航、视图、帮助菜单 + 会话信息
-标签栏——14 个主标签：仪表板、市场、加密货币、投资组合等
+标签栏——14 个主标签：仪表盘、市场、加密货币、投资组合等
 内容区——活动屏幕填充此区域
 状态栏（底部）——版本、市场指标、连接状态
 
@@ -9884,7 +10232,7 @@ Manage your plan from Settings or the Pricing screen.</source>
     </message>
     <message>
         <source>Explore the Dashboard, set up a watchlist, browse market data</source>
-        <translation>探索仪表板、设置自选列表、浏览市场数据</translation>
+        <translation>探索仪表盘、设置自选股、浏览市场数据</translation>
     </message>
     <message>
         <source>Configure broker connections, set up paper trading, explore analytics</source>
@@ -9946,7 +10294,7 @@ Refresh All — Refresh all active data feeds</source>
 ■  Tools — Report Builder, Node Editor, Code Editor, Excel, Notes</source>
         <translation>访问以子菜单组织的 30 多个屏幕：
 ■  市场与数据——筛选器、经济、DBnomics、AkShare、政府数据
-■  交易与投资组合——股票交易、衍生品、自选列表
+■  交易与投资组合——股票交易、衍生品、自选股
 ■  研究——股票研究、并购、地缘政治、曲面分析
 ■  工具——报告生成器、节点编辑器、代码编辑器、Excel、笔记</translation>
     </message>
@@ -9966,7 +10314,7 @@ Screenshot (Ctrl+P) — Capture to file</source>
     </message>
     <message>
         <source>DASHBOARD</source>
-        <translation>仪表板</translation>
+        <translation>仪表盘</translation>
     </message>
     <message>
         <source>Your home base — customizable widget grid with live market data</source>
@@ -9978,7 +10326,7 @@ Screenshot (Ctrl+P) — Capture to file</source>
     </message>
     <message>
         <source>The Dashboard is your primary workspace. It features a draggable widget grid where you can arrange market widgets, a scrolling ticker bar showing live prices, a market pulse panel with sector performance, and a status bar showing connection state.</source>
-        <translation>仪表板是您的主要工作区。它具有可拖动的小部件网格（可排列市场小部件）、显示实时价格的滚动行情条、显示行业表现的市场脉搏面板，以及显示连接状态的状态栏。</translation>
+        <translation>仪表盘是您的主要工作区。它具有可拖动的小部件网格（可排列市场小部件）、显示实时价格的滚动行情条、显示行业表现的市场脉搏面板，以及显示连接状态的状态栏。</translation>
     </message>
     <message>
         <source>AVAILABLE WIDGETS</source>
@@ -10003,7 +10351,7 @@ Screenshot (Ctrl+P) — Capture to file</source>
 ■  Commodities — Gold, oil, silver, natural gas
 ■  Portfolio Summary — Holdings overview with allocation</source>
         <translation>■  股票报价——任意标的的实时价格、涨跌、成交量
-■  自选列表——您跟踪的标的及实时更新
+■  自选股——您跟踪的标的及实时更新
 ■  涨跌榜——本交易时段最大涨幅和跌幅
 ■  市场情绪——多空指标和恐慌/贪婪指数
 ■  新闻——带情绪标签的最新头条
@@ -10030,7 +10378,7 @@ Screenshot (Ctrl+P) — Capture to file</source>
 ■  Portfolio management: Use portfolio summary + risk metrics + performance
 ■  Sector rotation: Combine sector heatmap + top movers + indices</source>
         <translation>■  早间例程：查看涨跌榜、回顾隔夜新闻、扫描经济日历
-■  主动交易：固定股票报价 + 快速交易小部件，监控自选列表
+■  主动交易：固定股票报价 + 快速交易小部件，监控自选股
 ■  投资组合管理：使用投资组合摘要 + 风险指标 + 绩效
 ■  行业轮动：结合行业热力图 + 涨跌榜 + 指数</translation>
     </message>
@@ -10040,7 +10388,7 @@ Screenshot (Ctrl+P) — Capture to file</source>
     </message>
     <message>
         <source>Customize your grid layout. Add multiple watchlists for different sectors. Use the market pulse panel.</source>
-        <translation>自定义您的网格布局。为不同行业添加多个自选列表。使用市场脉搏面板。</translation>
+        <translation>自定义您的网格布局。为不同行业添加多个自选股。使用市场脉搏面板。</translation>
     </message>
     <message>
         <source>Build specialized layouts for different strategies (day trading vs swing). Use risk metrics + performance together.</source>
@@ -10048,7 +10396,7 @@ Screenshot (Ctrl+P) — Capture to file</source>
     </message>
     <message>
         <source>Create multi-monitor layouts. Combine dashboard with algo trading feeds. Use economic calendar for event-driven setups.</source>
-        <translation>创建多显示器布局。将仪表板与算法交易数据源结合。使用经济日历进行事件驱动型布局。</translation>
+        <translation>创建多显示器布局。将仪表盘与算法交易数据源结合。使用经济日历进行事件驱动型布局。</translation>
     </message>
     <message>
         <source>MARKETS</source>
@@ -10158,7 +10506,7 @@ PRO: Combine news sentiment with quantitative signals for alpha generation</sour
     </message>
     <message>
         <source>WATCHLIST</source>
-        <translation>自选列表</translation>
+        <translation>自选股</translation>
     </message>
     <message>
         <source>Track your favorite instruments with live quotes</source>
@@ -10166,7 +10514,7 @@ PRO: Combine news sentiment with quantitative signals for alpha generation</sour
     </message>
     <message>
         <source>The Watchlist screen lets you create and manage multiple watchlists, each with live price quotes, change indicators, and quick access to detailed analysis.</source>
-        <translation>自选列表屏幕让您创建和管理多个自选列表，每个列表都配有实时价格报价、涨跌指标，以及快速访问详细分析的入口。</translation>
+        <translation>“自选股”页面可创建和管理多个自选股列表，每个列表都配有实时价格报价、涨跌指标，以及快速访问详细分析的入口。</translation>
     </message>
     <message>
         <source>■  Multiple named watchlists (Favorites, Day Trades, Swing, etc.)
@@ -10175,21 +10523,21 @@ PRO: Combine news sentiment with quantitative signals for alpha generation</sour
 ■  Color-coded performance (green/red)
 ■  Click to navigate to detailed chart/analysis
 ■  Persistent storage — watchlists saved between sessions</source>
-        <translation>■  多个命名的自选列表（收藏、日内交易、波段等）
+        <translation>■  多个命名的自选股（收藏、日内交易、波段等）
 ■  实时价格、涨跌额、涨跌幅、成交量
 ■  轻松添加/移除标的
 ■  颜色编码的表现（绿色/红色）
 ■  点击导航至详细图表/分析
-■  持久化存储 — 自选列表在会话间保存</translation>
+■  持久化存储 — 自选股在会话间保存</translation>
     </message>
     <message>
         <source>■  Organize by strategy: separate watchlists for day trades, swing trades, long-term
 ■  Sector watchlists: group symbols by industry for sector rotation
 ■  Earnings watchlist: track companies reporting this week
 ■  Correlation pairs: group correlated instruments together</source>
-        <translation>■  按策略组织：为日内交易、波段交易、长期投资分别建立自选列表
-■  行业自选列表：按行业分组标的，用于行业轮动
-■  财报自选列表：追踪本周发布财报的公司
+        <translation>■  按策略组织：为日内交易、波段交易、长期投资分别建立自选股
+■  行业自选股：按行业分组标的，用于行业轮动
+■  财报自选股：追踪本周发布财报的公司
 ■  相关性配对：将相关联的金融工具分组在一起</translation>
     </message>
     <message>
@@ -10197,10 +10545,10 @@ PRO: Combine news sentiment with quantitative signals for alpha generation</sour
 INTERMEDIATE: Multiple watchlists organized by strategy or sector
 ADVANCED: Use watchlists as a pre-screened universe for your scanning
 PRO: Dynamic watchlists driven by screener output and quantitative filters</source>
-        <translation>初级：用您熟悉的 5-10 个标的创建第一个自选列表
-中级：按策略或行业组织多个自选列表
-高级：将自选列表作为预筛选的标的池用于扫描
-专业：由筛选器输出和量化过滤器驱动的动态自选列表</translation>
+        <translation>初级：用您熟悉的 5-10 个标的创建第一个自选股
+中级：按策略或行业组织多个自选股
+高级：将自选股作为预筛选的标的池用于扫描
+专业：由筛选器输出和量化过滤器驱动的动态自选股</translation>
     </message>
     <message>
         <source>CRYPTO TRADING</source>
@@ -10212,7 +10560,7 @@ PRO: Dynamic watchlists driven by screener output and quantitative filters</sour
     </message>
     <message>
         <source>A full-featured crypto trading terminal supporting 10+ exchanges with real-time WebSocket feeds. Features OHLC charts, order book depth, order entry with market/limit/stop orders, watchlist, and a paper trading engine for risk-free practice.</source>
-        <translation>功能齐全的加密货币交易终端，支持 10 多家交易所及实时 WebSocket 数据流。具备 OHLC 图表、订单簿深度、市价/限价/止损订单的下单功能、自选列表，以及用于无风险练习的模拟交易引擎。</translation>
+        <translation>功能齐全的加密货币交易终端，支持 10 多家交易所及实时 WebSocket 数据流。具备 OHLC 图表、订单簿深度、市价/限价/止损订单的下单功能、自选股，以及用于无风险练习的模拟交易引擎。</translation>
     </message>
     <message>
         <source>SUPPORTED EXCHANGES</source>
@@ -10242,7 +10590,7 @@ Gate  |  KuCoin  |  MEXC  |  HTX
 ■  Bottom Panel — Open orders, order history, positions, balances</source>
         <translation>■  命令栏 — 交易所选择器、标的输入、模拟/实盘切换、API 配置
 ■  行情栏 — 实时价格、24小时涨跌、最高/最低、成交量
-■  自选列表 — 8 个以上默认交易对及实时价格
+■  自选股 — 8 个以上默认交易对及实时价格
 ■  OHLC 图表 — 多时间周期的K线图
 ■  下单 — 市价、限价、止损限价，含 SL/TP
 ■  订单簿 — 实时买卖盘深度可视化
@@ -10368,7 +10716,7 @@ INTERMEDIATE: Modify strategy parameters, run scanner on your watchlist
 ADVANCED: Build custom strategies, combine multiple signals, set risk limits
 PRO: Deploy multi-strategy portfolios, optimize parameters, run live with real capital</source>
         <translation>初级：探索预构建策略，理解入场/出场逻辑
-中级：修改策略参数，在您的自选列表上运行扫描器
+中级：修改策略参数，在您的自选股上运行扫描器
 高级：构建自定义策略，组合多个信号，设置风险限额
 专业：部署多策略组合，优化参数，用真实资金实盘运行</translation>
     </message>
@@ -11723,6 +12071,1134 @@ PRO: Enterprise account management, team usage tracking</source>
 中级：监控额度使用、规划API调用预算
 高级：优化使用模式以提升成本效益
 专业级：企业账户管理、团队用量跟踪</translation>
+    </message>
+    <message>
+        <source>Screener</source>
+        <translation>选股器</translation>
+    </message>
+    <message>
+        <source>Crypto Center</source>
+        <translation>加密资产中心</translation>
+    </message>
+    <message>
+        <source>Equity Trading</source>
+        <translation>股票交易</translation>
+    </message>
+    <message>
+        <source>F&amp;O</source>
+        <translation>期货与期权</translation>
+    </message>
+    <message>
+        <source>Agent Config</source>
+        <translation>智能体配置</translation>
+    </message>
+    <message>
+        <source>Agent Config › Runs</source>
+        <translation>智能体配置 › 运行</translation>
+    </message>
+    <message>
+        <source>Asia Markets</source>
+        <translation>亚洲市场</translation>
+    </message>
+    <message>
+        <source>Trade Viz</source>
+        <translation>交易可视化</translation>
+    </message>
+    <message>
+        <source>Data Sources</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Relationship Map</source>
+        <translation>关系图谱</translation>
+    </message>
+    <message>
+        <source>File Manager</source>
+        <translation>文件管理器</translation>
+    </message>
+    <message>
+        <source>No topics match</source>
+        <translation>未找到匹配的主题</translation>
+    </message>
+    <message>
+        <source>Still reading the pages not opened yet for "%1"…</source>
+        <translation>正在其余尚未打开的页面中搜索“%1”…</translation>
+    </message>
+    <message>
+        <source>No topic title or page text contains "%1".</source>
+        <translation>主题标题和正文均未包含“%1”。</translation>
+    </message>
+    <message>
+        <source>CLEAR SEARCH</source>
+        <translation>清除搜索</translation>
+    </message>
+    <message>
+        <source>OR START WITH</source>
+        <translation>也可从这里开始</translation>
+    </message>
+    <message>
+        <source>Search topics…  (Ctrl+F)</source>
+        <translation>搜索主题…  (Ctrl+F)</translation>
+    </message>
+    <message>
+        <source>Search documentation topics</source>
+        <translation>搜索文档主题</translation>
+    </message>
+    <message>
+        <source>Matches topic titles and page text. Enter opens the first match, Down moves into the list, Esc clears.</source>
+        <translation>搜索主题标题和正文。按 Enter 打开首个匹配项，按 ↓ 进入列表，按 Esc 清除搜索。</translation>
+    </message>
+    <message>
+        <source>OPEN SCREEN</source>
+        <translation>打开页面</translation>
+    </message>
+    <message>
+        <source>Open the screen this topic describes</source>
+        <translation>打开本主题介绍的页面</translation>
+    </message>
+    <message>
+        <source>Welcome guide</source>
+        <translation>欢迎指南</translation>
+    </message>
+    <message>
+        <source>First steps</source>
+        <translation>快速入门</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts guide</source>
+        <translation>键盘快捷键指南</translation>
+    </message>
+    <message>
+        <source>Guide: Dashboard</source>
+        <translation>仪表盘指南</translation>
+    </message>
+    <message>
+        <source>Guide: Markets</source>
+        <translation>市场行情指南</translation>
+    </message>
+    <message>
+        <source>Guide: News</source>
+        <translation>新闻指南</translation>
+    </message>
+    <message>
+        <source>Guide: Watchlist</source>
+        <translation>自选股指南</translation>
+    </message>
+    <message>
+        <source>Guide: Screener</source>
+        <translation>选股器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Crypto Trading</source>
+        <translation>加密资产交易指南</translation>
+    </message>
+    <message>
+        <source>Guide: Crypto Center</source>
+        <translation>加密资产中心指南</translation>
+    </message>
+    <message>
+        <source>Guide: Equity Trading</source>
+        <translation>股票交易指南</translation>
+    </message>
+    <message>
+        <source>Guide: F&amp;O</source>
+        <translation>期货与期权指南</translation>
+    </message>
+    <message>
+        <source>Paper trading guide</source>
+        <translation>模拟交易指南</translation>
+    </message>
+    <message>
+        <source>Guide: Algo Trading</source>
+        <translation>算法交易指南</translation>
+    </message>
+    <message>
+        <source>Guide: Backtesting</source>
+        <translation>回测指南</translation>
+    </message>
+    <message>
+        <source>Guide: Equity Research</source>
+        <translation>个股研究指南</translation>
+    </message>
+    <message>
+        <source>Guide: Surface Analytics</source>
+        <translation>曲面分析指南</translation>
+    </message>
+    <message>
+        <source>Guide: Derivatives</source>
+        <translation>衍生品指南</translation>
+    </message>
+    <message>
+        <source>Guide: Portfolio</source>
+        <translation>投资组合指南</translation>
+    </message>
+    <message>
+        <source>Guide: M&amp;A Analytics</source>
+        <translation>并购分析指南</translation>
+    </message>
+    <message>
+        <source>Guide: AI Quant Lab</source>
+        <translation>AI 量化实验室指南</translation>
+    </message>
+    <message>
+        <source>Guide: QuantLib Suite</source>
+        <translation>QuantLib 工具集指南</translation>
+    </message>
+    <message>
+        <source>Guide: AI Chat</source>
+        <translation>AI 对话指南</translation>
+    </message>
+    <message>
+        <source>Guide: Agent Config</source>
+        <translation>智能体配置指南</translation>
+    </message>
+    <message>
+        <source>Guide: Alpha Arena</source>
+        <translation>Alpha 竞技场指南</translation>
+    </message>
+    <message>
+        <source>Guide: Agent Config › Runs</source>
+        <translation>智能体运行指南</translation>
+    </message>
+    <message>
+        <source>Guide: DBnomics</source>
+        <translation>DBnomics 指南</translation>
+    </message>
+    <message>
+        <source>Guide: Economics</source>
+        <translation>宏观经济指南</translation>
+    </message>
+    <message>
+        <source>Guide: AkShare Data</source>
+        <translation>AKShare 数据指南</translation>
+    </message>
+    <message>
+        <source>Guide: Government Data</source>
+        <translation>政府数据指南</translation>
+    </message>
+    <message>
+        <source>Guide: Asia Markets</source>
+        <translation>亚洲市场指南</translation>
+    </message>
+    <message>
+        <source>Guide: Trade Visualization</source>
+        <translation>交易可视化指南</translation>
+    </message>
+    <message>
+        <source>Guide: Data Sources</source>
+        <translation>数据源指南</translation>
+    </message>
+    <message>
+        <source>Guide: Geopolitics</source>
+        <translation>地缘政治指南</translation>
+    </message>
+    <message>
+        <source>Guide: Maritime</source>
+        <translation>海事指南</translation>
+    </message>
+    <message>
+        <source>Guide: Prediction Markets</source>
+        <translation>预测市场指南</translation>
+    </message>
+    <message>
+        <source>Guide: Alt. Investments</source>
+        <translation>另类投资指南</translation>
+    </message>
+    <message>
+        <source>Guide: Relationship Map</source>
+        <translation>关系图谱指南</translation>
+    </message>
+    <message>
+        <source>Guide: Report Builder</source>
+        <translation>报告生成器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Node Editor</source>
+        <translation>节点编辑器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Code Editor</source>
+        <translation>代码编辑器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Excel</source>
+        <translation>Excel 指南</translation>
+    </message>
+    <message>
+        <source>Guide: Notes</source>
+        <translation>笔记指南</translation>
+    </message>
+    <message>
+        <source>Guide: MCP Servers</source>
+        <translation>MCP 服务器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Data Mapping</source>
+        <translation>数据映射指南</translation>
+    </message>
+    <message>
+        <source>Guide: File Manager</source>
+        <translation>文件管理器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Settings</source>
+        <translation>设置指南</translation>
+    </message>
+    <message>
+        <source>Guide: Profile</source>
+        <translation>个人资料指南</translation>
+    </message>
+    <message>
+        <source>Docs</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Fincept Notebook — Python research notebooks with a live kernel</source>
+        <translation>Fincept Notebook · 带交互式内核的 Python 研究笔记本</translation>
+    </message>
+    <message>
+        <source>The Code tab is a research notebook: code and text (markdown) cells saved as standard .ipynb files. Each notebook has one persistent Python kernel, so the variables a cell creates are there for the next cell, as in Jupyter. DataFrames show as sortable tables and matplotlib charts appear inline. Opening a notebook shows its saved outputs and never runs anything — running is always your action.</source>
+        <translation>“代码”选项卡提供研究笔记本，代码单元格和文本（Markdown）单元格以标准 .ipynb 文件保存。每个笔记本有独立且持续运行的 Python 内核，和 Jupyter 一样，后续单元格可使用前面创建的变量。DataFrame 显示为可排序的表格，matplotlib 图表直接嵌入页面。打开笔记本只会显示已保存的输出，代码须由你手动运行。</translation>
+    </message>
+    <message>
+        <source>START</source>
+        <translation>开始使用</translation>
+    </message>
+    <message>
+        <source>■  With no notebook open the editor shows the start page: NEW NOTEBOOK, OPEN…, your recent notebooks and the templates as cards (featured first)
+■  Templates cover finance, economics, trading, portfolio and quant work; opening one makes your own copy and runs nothing. LIVE DATA marks templates that download market data
+■  A notebook you had not saved when the terminal closed is offered back with RESTORE</source>
+        <translation>■  未打开笔记本时，编辑器显示起始页，可新建、打开或选择最近使用的笔记本，模板以卡片展示，精选模板排在前面
+■  模板涵盖金融、经济、交易、投资组合和量化研究。打开模板会创建个人副本，不执行代码。“实时数据”表示该模板会下载行情
+■  若终端关闭时有未保存的笔记本，可点击“恢复”找回</translation>
+    </message>
+    <message>
+        <source>LAYOUT</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <source>■  COMMAND BAR — the notebook name (● when unsaved), NEW / OPEN / SAVE ▾ (save as, export as .py or as an HTML page with outputs, close), RUN, RUN ALL, STOP, RESTART, INSERT ▾, find, and the kernel badge: Python version · environment · state (OFF, STARTING, IDLE, BUSY, or PYTHON NOT SET UP)
+■  RAIL (Ctrl+B) — LIBRARY: recent notebooks, templates by category and your own notebooks, with a preview and OPEN; OUTLINE: text headings and code cells, click to jump; VARIABLES: name, type, shape and value of everything in the kernel, double-click to see it in the inspector
+■  INSPECTOR (Ctrl+Shift+I) — HELP: the signature and docstring of the name under the cursor, from the live kernel (Ctrl+I); OUTPUT: one table, figure or long text shown large; HISTORY: every run of this session with its time, duration and outcome
+■  STATUS BAR — kernel · environment · last run · cells · cursor · save state · file path</source>
+        <translation>■  命令栏显示笔记本名称（● 表示未保存），提供新建、打开、保存 ▾（另存为、导出 .py 或含输出的 HTML 页面、关闭）、运行、全部运行、停止、重启、插入 ▾ 和查找功能。内核标识显示 Python 版本、环境和状态（关闭、启动中、空闲、忙碌或 Python 未配置）
+■  侧栏 (Ctrl+B) 中的“资料库”可预览和打开近期笔记本、分类模板和个人笔记本。“大纲”列出文本标题和代码单元格，点击可跳转。“变量”显示内核中各对象的名称、类型、形状和值，双击可在检查器中查看
+■  检查器 (Ctrl+Shift+I) 的“帮助”从当前内核读取光标处名称的签名和文档字符串 (Ctrl+I)。“输出”放大显示表格、图形或长文本。“历史记录”列出本次会话每次运行的时间、耗时和结果
+■  状态栏显示内核、环境、上次运行、单元格、光标、保存状态和文件路径</translation>
+    </message>
+    <message>
+        <source>RUNNING CELLS</source>
+        <translation>运行单元格</translation>
+    </message>
+    <message>
+        <source>■  Ctrl+Enter runs the cell, Shift+Enter runs it and selects the next, Alt+Enter runs it and inserts a cell below, Ctrl+Shift+Enter runs every code cell top to bottom and stops at the first error
+■  RUN ▾ also runs all above or all below the selected cell, or restarts the kernel and runs all
+■  Output streams into the cell while it runs; the value of the last line is shown as in Jupyter; an error shows its traceback
+■  STOP (I, I) interrupts the running cell and cancels the queued ones; RESTART (0, 0) starts a fresh session and clears the variables; a cell that passes the time limit per cell (kernel menu) is stopped</source>
+        <translation>■  Ctrl+Enter 运行当前单元格，Shift+Enter 运行后选中下一个，Alt+Enter 运行后在下方插入单元格，Ctrl+Shift+Enter 从上到下运行所有代码单元格，遇到第一个错误即停止
+■  “运行 ▾”还可运行所选单元格上方或下方的全部代码，或重启内核后全部运行
+■  运行时输出会逐步显示在单元格内，最后一行的值按 Jupyter 的方式显示，出错时显示回溯信息
+■  “停止”(I, I) 中断当前单元格并取消排队的单元格。“重启”(0, 0) 开始新会话并清空变量。若单元格超过内核菜单中设置的运行时限，系统会停止运行该单元格</translation>
+    </message>
+    <message>
+        <source>EDITING</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>■  Command mode (Esc) / edit mode (Enter), as in Jupyter: Up / Down or K / J select a cell, A / B insert above / below, D, D deletes (Z brings it back), X / C / V cut, copy and paste, M / Y switch text / code, O hides the output, L shows line numbers, Alt+Up / Alt+Down move the cell, F2 renames it
+■  Tab or Ctrl+Space completes names from the live kernel, Ctrl+/ comments lines, Ctrl+F finds in the notebook
+■  INSERT ▾ adds ready-made data snippets: load prices for a symbol, plot the series, a returns &amp; risk table, call a data connector, read a CSV — inserting runs nothing
+■  ⋯ ▾ → Keyboard shortcuts lists every key in the inspector</source>
+        <translation>■  和 Jupyter 一样，按 Esc 进入命令模式，按 Enter 进入编辑模式。↑ / ↓ 或 K / J 选择单元格，A / B 在上方或下方插入，D, D 删除（Z 恢复），X / C / V 剪切、复制和粘贴，M / Y 切换文本或代码，O 隐藏输出，L 显示行号，Alt+Up / Alt+Down 移动单元格，F2 重命名
+■  Tab 或 Ctrl+Space 使用当前内核补全名称，Ctrl+/ 注释行，Ctrl+F 在笔记本内查找
+■  “插入 ▾”可添加现成的数据处理代码片段，包括按代码加载行情、绘制时间序列、生成收益与风险表、调用数据连接器或读取 CSV。插入时不会运行代码
+■  选择“⋯ ▾ → 键盘快捷键”可在检查器中查看所有快捷键</translation>
+    </message>
+    <message>
+        <source>ENVIRONMENTS</source>
+        <translation>运行环境</translation>
+    </message>
+    <message>
+        <source>■  NUMPY2 — the default analytics environment (pandas, numpy 2, scipy, statsmodels, yfinance, …)
+■  NUMPY1 — vectorbt, backtesting.py, bt, ffn, PyPortfolioOpt
+■  Pick it from the kernel badge; the choice is saved with the notebook and relative file paths resolve against the notebook's folder</source>
+        <translation>■  NUMPY2 为默认分析环境，包含 pandas、numpy 2、scipy、statsmodels、yfinance 等
+■  NUMPY1 包含 vectorbt、backtesting.py、bt、ffn、PyPortfolioOpt
+■  点击内核标识选择环境，选择结果随笔记本保存。相对路径以笔记本所在文件夹为基准</translation>
+    </message>
+    <message>
+        <source>FILES</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>■  NEW / OPEN / SAVE (Ctrl+N / Ctrl+O / Ctrl+S, Ctrl+Shift+S saves as); outputs are saved in the .ipynb
+■  Autosave (on by default, ⋯ menu) writes a saved notebook back to its file every minute; a notebook not saved yet is kept as a recovery copy
+■  Notebooks saved in the terminal's file storage appear in the File Manager, which opens .ipynb files back in this tab</source>
+        <translation>■  新建、打开、保存分别使用 Ctrl+N、Ctrl+O、Ctrl+S，Ctrl+Shift+S 另存为。输出保存在 .ipynb 文件中
+■  自动保存默认开启，可在 ⋯ 菜单中调整。已保存的笔记本每分钟写回原文件，尚未保存的笔记本则保留恢复副本
+■  存入终端文件存储区的笔记本会出现在文件管理器中，打开 .ipynb 文件将返回此选项卡</translation>
+    </message>
+    <message>
+        <source>Multi-sheet spreadsheet with an Excel-compatible formula engine</source>
+        <translation>支持多工作表和兼容 Excel 的公式引擎</translation>
+    </message>
+    <message>
+        <source>A workbook of sheets with formulas, imported from or saved to .xlsx and .csv. Formulas follow Excel's rules: operator precedence, error values (#DIV/0!, #VALUE!, #REF!, #NAME?, #N/A) that propagate instead of turning into 0, and references to other sheets (Sheet2!A1, 'My Sheet'!B2:C9).</source>
+        <translation>工作簿可包含多张带公式的工作表，支持导入和保存 .xlsx 与 .csv 文件。公式遵循 Excel 的运算优先级和跨表引用规则（如 Sheet2!A1、'My Sheet'!B2:C9）。错误值（#DIV/0!、#VALUE!、#REF!、#NAME?、#N/A）会继续传递，不会变成 0。</translation>
+    </message>
+    <message>
+        <source>FUNCTIONS</source>
+        <translation>函数</translation>
+    </message>
+    <message>
+        <source>■  Aggregates: SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, MEDIAN, STDEV, VAR, LARGE, SMALL, PRODUCT, SUMPRODUCT, SUMIF, COUNTIF, AVERAGEIF, CORREL
+■  Financial: NPV, IRR, XNPV, XIRR, PMT, PV, FV, NPER, RATE
+■  Logic &amp; lookup: IF, IFERROR, IFNA, AND, OR, NOT, VLOOKUP, HLOOKUP, INDEX, MATCH
+■  Math &amp; text: ROUND / ROUNDUP / ROUNDDOWN, INT, MOD, ABS, SQRT, POWER, LN, LOG, EXP, CONCAT, LEFT, RIGHT, MID, LEN, TRIM, UPPER, LOWER, VALUE
+Hover the formula bar for the complete list.</source>
+        <translation>■  聚合：SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, MEDIAN, STDEV, VAR, LARGE, SMALL, PRODUCT, SUMPRODUCT, SUMIF, COUNTIF, AVERAGEIF, CORREL
+■  财务：NPV, IRR, XNPV, XIRR, PMT, PV, FV, NPER, RATE
+■  逻辑与查找：IF, IFERROR, IFNA, AND, OR, NOT, VLOOKUP, HLOOKUP, INDEX, MATCH
+■  数学与文本：ROUND / ROUNDUP / ROUNDDOWN, INT, MOD, ABS, SQRT, POWER, LN, LOG, EXP, CONCAT, LEFT, RIGHT, MID, LEN, TRIM, UPPER, LOWER, VALUE
+将鼠标悬停在公式栏上可查看完整列表。</translation>
+    </message>
+    <message>
+        <source>■  Undo / redo (Ctrl+Z / Ctrl+Y) for edits, paste, clear and row/column changes
+■  Copy/paste with Excel and Google Sheets: values go out as text; pasted figures such as 1,234.50, $1,234, 12.5% or (1,200) count as numbers
+■  Pasting inside the terminal keeps formulas and shifts relative references; Ctrl+Shift+V pastes values only
+■  Inserting or deleting rows and columns updates formula references
+■  The status bar shows SUM / AVG / COUNT of the selection</source>
+        <translation>■  编辑、粘贴、清除和行列更改均可撤销或重做 (Ctrl+Z / Ctrl+Y)
+■  支持与 Excel 和 Google Sheets 互相复制粘贴。复制的值以文本格式输出，粘贴的 1,234.50、$1,234、12.5% 或 (1,200) 等内容会被识别为数字
+■  在终端内粘贴可保留公式并调整相对引用，Ctrl+Shift+V 仅粘贴值
+■  插入或删除行列会更新公式引用
+■  状态栏显示选区的 SUM / AVG / COUNT</translation>
+    </message>
+    <message>
+        <source>■  .xlsx import keeps formulas, dates, percentages and number formats; a formula the engine cannot evaluate shows the value saved in the file (in italics)
+■  .xlsx export writes numbers, dates and formulas as real cells; Ctrl+S saves an open workbook in place
+■  CSV import detects comma / semicolon / tab; CSV export writes computed values</source>
+        <translation>■  导入 .xlsx 时保留公式、日期、百分比和数字格式。引擎无法计算的公式会以斜体显示文件保存的值
+■  导出 .xlsx 时，数字、日期和公式会以对应的单元格类型写入。按 Ctrl+S 可原位保存当前工作簿
+■  导入 CSV 时自动识别逗号、分号或制表符，导出时写入计算后的值</translation>
+    </message>
+    <message>
+        <source>Turn any JSON API into a standard record (OHLCV, QUOTE, POSITION, …)</source>
+        <translation>将任意 JSON API 的数据转换为标准记录（OHLCV、QUOTE、POSITION 等）</translation>
+    </message>
+    <message>
+        <source>Data Mapping calls an HTTP API you describe, extracts fields with JSONPath and validates the result against a standard schema. Saved mappings can be run again from the MAPPINGS list; results are stored with a response cache.</source>
+        <translation>数据映射会按你的配置调用 HTTP API，使用 JSONPath 提取字段，并按标准结构验证结果。可从“映射”列表重新运行已保存的映射，系统会保存结果并缓存响应。</translation>
+    </message>
+    <message>
+        <source>WORKFLOW</source>
+        <translation>工作流</translation>
+    </message>
+    <message>
+        <source>■  API CONFIG — URL, method, auth, headers, JSON body; TEST API REQUEST fetches a sample response
+■  SCHEMA — OHLCV, QUOTE, TICK, ORDER, POSITION, PORTFOLIO or INSTRUMENT
+■  FIELD MAPPING — double-click a node of the sample response to use its path; optional transform (to_number, unix_to_iso, upper, …) and default
+■  CACHE — reuse a stored result for N seconds instead of calling the API
+■  TEST &amp; SAVE — runs the real engine on the sample and lists what did not map</source>
+        <translation>■  API 配置包括 URL、方法、身份验证、请求头和 JSON 请求体。点击“测试 API 请求”获取示例响应
+■  结构可选 OHLCV、QUOTE、TICK、ORDER、POSITION、PORTFOLIO 或 INSTRUMENT
+■  字段映射时双击示例响应的节点即可使用其路径，还可设置转换（to_number、unix_to_iso、upper 等）和默认值
+■  缓存可在 N 秒内复用已存结果，避免重复调用 API
+■  “测试并保存”使用实际引擎处理示例，并列出未映射的内容</translation>
+    </message>
+    <message>
+        <source>TEMPLATES</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>■  Ready-made mappings for CoinGecko, Binance, Kraken, Yahoo, Alpha Vantage, Twelve Data, Finnhub, CoinMarketCap, Alpaca, Tradier and DBnomics
+■  Put your API key in AUTH VALUE; {AUTH} in the URL, headers or body is replaced by it when the request is sent</source>
+        <translation>■  提供 CoinGecko、Binance、Kraken、Yahoo、Alpha Vantage、Twelve Data、Finnhub、CoinMarketCap、Alpaca、Tradier 和 DBnomics 的现成映射
+■  请将 API 密钥填入“认证值”。发送请求时，URL、请求头和请求体中的 {AUTH} 将被替换为该密钥</translation>
+    </message>
+    <message>
+        <source>■  The AUTH VALUE is stored unencrypted in the local database — use a scoped key
+■  Requests run only when you press TEST or RUN; there is no scheduler</source>
+        <translation>■  认证值以明文存储在本地数据库中，请使用权限受限的密钥
+■  仅在点击“测试”或“运行”时发起请求，不支持定时调度</translation>
+    </message>
+    <message>
+        <source>Data connector command center</source>
+        <translation>数据连接器管理中心</translation>
+    </message>
+    <message>
+        <source>Data Sources is where you browse, configure and test the connectors that feed the terminal: market data providers, databases, cloud storage, files, APIs and alternative-data feeds.</source>
+        <translation>在“数据源”中可以浏览、配置和测试终端使用的连接器，包括行情数据源、数据库、云存储、文件、API 和另类数据源。</translation>
+    </message>
+    <message>
+        <source>■  CATALOG — every built-in Python data connector: add a missing API key inline, pick a command, run it and view the result as a table or JSON, export CSV or copy the equivalent AI tool call
+■  CONNECTORS — searchable catalogue grouped by category, with the fields each connector needs
+■  + ADD CONNECTION — configure a connector with your own credentials
+■  TEST — verify a saved connection before relying on it
+■  SAVED CONNECTIONS — edit, enable/disable or delete; ENABLE ALL / DISABLE ALL
+■  IMPORT / EXPORT — move connection definitions between machines</source>
+        <translation>■  目录列出所有内置 Python 数据连接器。可直接补充 API 密钥，选择并运行命令，以表格或 JSON 查看结果，导出 CSV 或复制等效的 AI 工具调用
+■  “连接器”提供按类别分组的可搜索目录，并列出每个连接器所需的字段
+■  点击“+ 添加连接”可使用自己的凭据配置连接器
+■  点击“测试”可在使用前验证已保存的连接
+■  在“已保存的连接”中可编辑、启用、停用或删除连接，也可全部启用或停用
+■  导入和导出可在不同设备之间迁移连接定义</translation>
+    </message>
+    <message>
+        <source>CATEGORIES</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>■  Market data, alternative data, open banking
+■  Relational, NoSQL, time-series databases and search / warehouse engines
+■  Cloud storage and file sources
+■  API streaming</source>
+        <translation>■  行情数据、另类数据和开放银行
+■  关系型、NoSQL、时间序列数据库及搜索和数据仓库引擎
+■  云存储和文件数据源
+■  API 流式数据</translation>
+    </message>
+    <message>
+        <source>TIPS</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>■  Keys for the built-in providers can also be managed in Settings → Credentials</source>
+        <translation>■  内置数据源的密钥也可在“设置 → 凭据”中管理</translation>
+    </message>
+    <message>
+        <source>398+ stock endpoints for Chinese A/B shares, Hong Kong and US markets</source>
+        <translation>覆盖中国 A 股、B 股、港股和美股的 398 个以上股票数据接口</translation>
+    </message>
+    <message>
+        <source>ASIA MARKETS</source>
+        <translation>亚洲市场</translation>
+    </message>
+    <message>
+        <source>The Asia Markets terminal is an explorer over the AKShare stock endpoints. Pick a category, choose an endpoint, enter a symbol if it needs one, and press EXECUTE.</source>
+        <translation>亚洲市场终端用于浏览 AKShare 股票数据接口。请选择类别和接口，按需输入证券代码，然后点击“执行”。</translation>
+    </message>
+    <message>
+        <source>■  Realtime and Historical quotes
+■  Financial statements and Holdings
+■  Fund Flow and Boards (sector / concept boards)
+■  Margin / HSGT (Stock Connect)
+■  Hot &amp; News</source>
+        <translation>■  实时和历史行情
+■  财务报表和持仓
+■  资金流向与板块（行业或概念板块）
+■  融资融券及沪深港通（HSGT）
+■  热点与新闻</translation>
+    </message>
+    <message>
+        <source>USAGE</source>
+        <translation>使用方法</translation>
+    </message>
+    <message>
+        <source>■  Use the endpoint search box to find a function by name
+■  Symbols are entered in the market's own format, e.g. 000001
+■  Results can be shown as a TABLE or as raw JSON; REFRESH re-runs the query
+■  Cached results are marked "(cached)"</source>
+        <translation>■  在接口搜索框中按名称查找函数
+■  按对应市场的格式输入证券代码，例如 000001
+■  结果可显示为表格或原始 JSON，点击“刷新”可重新查询
+■  缓存结果会标注“（已缓存）”</translation>
+    </message>
+    <message>
+        <source>Bilateral trade flows as a chord diagram</source>
+        <translation>用弦图展示双边贸易流向</translation>
+    </message>
+    <message>
+        <source>TRADE VIZ</source>
+        <translation>贸易可视化</translation>
+    </message>
+    <message>
+        <source>Trade Viz shows a country's annual merchandise trade with its partners as a chord diagram, next to a ranking table of the partners. Values are in USD millions.</source>
+        <translation>贸易可视化使用弦图展示一国与贸易伙伴之间的年度商品贸易，并列出伙伴排名。金额单位为百万美元。</translation>
+    </message>
+    <message>
+        <source>DATA</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>The figures come from UN Comtrade through the Economics service. A small static US snapshot is shown only while the live data for your selection is unavailable.</source>
+        <translation>数据来自经济服务接入的联合国商品贸易统计数据库（UN Comtrade）。仅当所选实时数据不可用时，页面才显示一小份美国静态数据快照。</translation>
+    </message>
+    <message>
+        <source>Corporate intelligence graph for a company</source>
+        <translation>企业情报关系图谱</translation>
+    </message>
+    <message>
+        <source>RELATIONSHIP MAP</source>
+        <translation>关系图谱</translation>
+    </message>
+    <message>
+        <source>Search for an asset (for example AAPL, Tesla or RELIANCE) and press ANALYZE to build a graph of the company and the entities around it.</source>
+        <translation>搜索标的（如 AAPL、Tesla 或 RELIANCE），点击“分析”即可生成该公司及其关联实体的关系图谱。</translation>
+    </message>
+    <message>
+        <source>■  Peers, institutional holders, mutual funds, insiders, officers and analysts as connected nodes
+■  Select a node to see its details (market cap, P/E, ROE, margins, growth, …)
+■  FILTERS and LEGEND panels to focus on the relationships you care about
+■  Layouts — FORCE, LAYERED and RADIAL; FIT (or Home) zooms to the whole graph
+■  A data-quality indicator shows how complete the result is</source>
+        <translation>■  图中节点包括同行、机构持有人、共同基金、内部人士、高管和分析师
+■  选择节点查看市值、市盈率（P/E）、净资产收益率（ROE）、利润率和增长率等详情
+■  通过“筛选”和“图例”面板聚焦所需关系
+■  支持力导向、分层和放射状布局。点击“适应窗口”或按 Home 可查看全图
+■  数据质量指示器显示结果的完整程度</translation>
+    </message>
+    <message>
+        <source>AGENT CONFIG › RUNS</source>
+        <translation>智能体配置 › 运行</translation>
+    </message>
+    <message>
+        <source>Run Claude Code and Codex agents locally, wired to the terminal's tools</source>
+        <translation>在本机运行 Claude Code 和 Codex 智能体并连接终端工具</translation>
+    </message>
+    <message>
+        <source>The Runs area of Agent Config (formerly the Agent Workbench) runs Claude Code or OpenAI Codex CLI agents on this machine as background tasks that use the terminal's own tools over MCP. Runs keep going when the screen is closed. Find it in Agent Config under RUN (Alt+2) and CONNECT (Alt+3).</source>
+        <translation>“智能体配置”中的“运行”（原智能体工作台）可将 Claude Code 或 OpenAI Codex CLI 智能体作为后台任务在本机运行，通过 MCP 调用终端工具。关闭页面后仍会继续运行。入口位于“智能体配置”下的“运行”(Alt+2) 和“连接”(Alt+3)。</translation>
+    </message>
+    <message>
+        <source>TABS</source>
+        <translation>选项卡</translation>
+    </message>
+    <message>
+        <source>■  RUNS — every run of every engine (coding agents, agentic tasks, chat) in one list
+■  NEW RUN — write a task and follow the live transcript
+■  SCHEDULES — recurring runs (e.g. a morning brief)
+■  HARNESSES — the coding agents the terminal supports: paths, default models, sign-in
+■  CONNECT — the terminal's MCP server for standalone agents</source>
+        <translation>■  “运行”汇总所有引擎的运行记录，包括编程智能体、智能体任务和对话
+■  “新建运行”可输入任务并实时跟踪执行记录
+■  “计划”可设置重复运行，例如每日晨报
+■  “Harness”列出终端支持的编程智能体及其路径、默认模型和登录信息
+■  “连接”提供独立智能体可用的终端 MCP 服务器</translation>
+    </message>
+    <message>
+        <source>SETUP</source>
+        <translation>配置</translation>
+    </message>
+    <message>
+        <source>■  Install the Claude Code or Codex CLI; set its path on HARNESSES and the workspace folder under SETTINGS
+■  Agents call the same tools AI Chat uses; actions that change data ask first</source>
+        <translation>■  安装 Claude Code 或 Codex CLI，在“Harness”中设置路径，在“设置”中指定工作区文件夹
+■  智能体可调用 AI 对话使用的同一组工具，更改数据前会先请求确认</translation>
+    </message>
+    <message>
+        <source>Everything the terminal has saved for you, in one place</source>
+        <translation>集中查看终端保存的所有文件</translation>
+    </message>
+    <message>
+        <source>FILE MANAGER</source>
+        <translation>文件管理器</translation>
+    </message>
+    <message>
+        <source>The File Manager lists the files the terminal tracks — exports, backtest results, notebooks, connector configurations and files you uploaded — in one sortable table, with a storage bar showing how much space they use (a guideline only: the terminal never deletes your files).</source>
+        <translation>文件管理器以可排序表格列出终端跟踪的文件，包括导出文件、回测结果、笔记本、连接器配置和上传文件。存储条显示已用空间，仅供参考，终端不会自动删除你的文件。</translation>
+    </message>
+    <message>
+        <source>■  Search by name, type or source, filter chips by the tool that created a file, sort by any column (newest first by default)
+■  The newest file is previewed when the screen opens; click any file for an inline preview — text and JSON as text, CSV as a table; other files offer the app that opens them
+■  UPLOAD FILES copies your own files into terminal storage; right-click → Save a Copy exports one back out
+■  Select several files for bulk delete (you are asked to confirm); F2 renames
+■  Open a file in the screen that understands it — a notebook in the Code Editor, a spreadsheet in Excel, a .fincept report in the Report Builder</source>
+        <translation>■  按名称、类型或来源搜索，按创建文件的工具筛选，点击任一列即可排序，默认按时间从新到旧排列
+■  打开页面时预览最新文件，点击其他文件可直接预览。文本和 JSON 以文本显示，CSV 以表格显示，其他文件可查看对应的打开应用
+■  “上传文件”会将文件复制到终端存储区，右键选择“保存副本”可将文件导出
+■  多选文件可批量删除，操作前需确认。按 F2 可重命名
+■  在相应页面打开文件，例如用代码编辑器打开笔记本，用 Excel 打开电子表格，用报告生成器打开 .fincept 报告</translation>
+    </message>
+    <message>
+        <source>Shell:
+■  General — Language, currency, window behaviour
+■  Appearance — Theme, fonts, density, ticker and chat bubble
+■  Notifications — Alert channels (Telegram, Discord, Slack, email, …)
+■  Keybindings — Rebind every shortcut
+■  Voice — Speech-to-text and text-to-speech
+■  Logging and Developer — Log levels, DataHub inspector, experimental options
+
+Profile:
+■  Profiles — Separate profiles with isolated data
+■  Credentials — API keys for data providers and exchanges
+■  Security — PIN, auto-lock and audit log
+■  Data Sources, LLM Config, MCP Servers — Connectors, AI providers, tool servers
+■  Python Env — Analytics runtime and packages
+■  Storage &amp; Cache — Disk usage and cleanup
+■  Cloud Sync — Backup and sync</source>
+        <translation>终端界面
+■  常规：语言、货币、窗口行为
+■  外观：主题、字体、密度、行情滚动条和对话气泡
+■  通知：提醒渠道（Telegram、Discord、Slack、电子邮件等）
+■  快捷键：重新绑定任意快捷键
+■  语音：语音转文字和文字转语音
+■  日志与开发者：日志级别、DataHub 检查器和实验性选项
+
+配置文件
+■  配置文件：数据相互隔离的独立配置
+■  凭据：数据源和交易所的 API 密钥
+■  安全：PIN、自动锁定和审计日志
+■  数据源、LLM 配置和 MCP 服务器：连接器、AI 服务商和工具服务器
+■  Python 环境：分析运行环境和软件包
+■  存储与缓存：磁盘占用和清理
+■  云同步：备份和同步</translation>
+    </message>
+    <message>
+        <source>■  Overview — Account details, edit profile, credit balance and plan
+■  Usage — 30-day summary, daily usage and your most-used endpoints
+■  Security — API key (show / copy / regenerate), verification status, login history
+■  Billing — Current plan, credit balance and payment history, with UPGRADE TO PRO (free accounts) or MANAGE PLAN (paid) opening Plans &amp; Pricing
+■  Support — Contact details; open tickets from the Support screen
+■  Logout and delete account</source>
+        <translation>■  概览：账户详情、编辑个人资料、积分余额和套餐
+■  用量：30 天汇总、每日用量和最常用的接口
+■  安全：API 密钥（显示、复制、重新生成）、验证状态和登录历史
+■  账单：当前套餐、积分余额和付款历史。免费账户可点击“升级到 Pro”，付费账户可点击“管理套餐”打开“套餐与价格”
+■  支持：联系方式，可从“支持”页面提交工单
+■  退出登录和删除账户</translation>
+    </message>
+    <message>
+        <source>■  Monitor your plan and credit balance
+■  Move from Free to Pro ($10/month) when you need more credits
+■  Track API usage to stay within limits
+■  Review past payments in the payment history table</source>
+        <translation>■  查看套餐和积分余额
+■  当需要更多积分时，可从免费套餐升级到 Pro（每月 10 美元）
+■  跟踪 API 用量，避免超限
+■  在付款历史表中查看以往付款</translation>
+    </message>
+    <message>
+        <source>BEGINNER: Check your account status and plan
+INTERMEDIATE: Monitor credit usage, plan API call budget
+ADVANCED: Optimize usage patterns for cost efficiency
+PRO: Budget credits across workflows using per-endpoint usage</source>
+        <translation>入门：检查账户状态和套餐
+中级：监控积分消耗，规划 API 调用预算
+高级：优化使用方式以降低成本
+专业：根据各接口用量为不同工作流分配积分</translation>
+    </message>
+    <message>
+        <source>v%1  |  Native C++ Financial Intelligence Terminal</source>
+        <translation>v%1  |  原生 C++ 金融智能终端</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal is a professional-grade desktop financial intelligence platform built in native C++ with Qt6. It provides institutional-quality market data, trading capabilities, quantitative research tools, and AI-powered analytics — all in a single unified terminal interface.
+
+With 50+ integrated screens, real-time WebSocket feeds, embedded Python analytics, and 20+ broker integrations, Fincept Terminal bridges the gap between retail and institutional tooling.</source>
+        <translation>Fincept Terminal 是使用原生 C++ 和 Qt6 构建的专业桌面金融智能平台，在统一界面中提供机构级行情数据、交易功能、量化研究工具和 AI 辅助分析。
+
+Fincept Terminal 集成了 50 多个页面、实时 WebSocket 数据流、内嵌 Python 分析功能和 20 多家券商，让个人用户也能使用机构级工具。</translation>
+    </message>
+    <message>
+        <source>■  Live and historical market data from your own brokers and data sources
+■  Multi-exchange crypto trading (Kraken, HyperLiquid, Binance, etc.)
+■  Paper trading engine with simulated order matching
+■  1300+ Python analytics scripts (equity, portfolio, derivatives)
+■  18-module QuantLib quantitative analysis suite (590+ endpoints)
+■  AI Quant Lab with ML models, factor discovery, HFT, RL trading
+■  Multiple AI agent frameworks (Geopolitics, Economic, Hedge Fund)
+■  Agent Config — agents, teams and runs (Claude Code / Codex agents on the terminal's tools)
+■  Visual node editor for workflow automation
+■  DBnomics access to 100+ data providers, 500K+ datasets
+■  Surface analytics for derivatives, fixed income, credit, risk
+■  Report builder with drag-and-drop components
+■  Backtesting with 6 providers and 50+ strategies
+■  Algorithmic trading with strategy builder and scanner</source>
+        <translation>■  从自己的券商和数据源获取实时及历史行情
+■  支持多家交易所的加密资产交易（Kraken、HyperLiquid、Binance 等）
+■  可模拟订单撮合的模拟交易引擎
+■  1300 多个 Python 分析脚本，涵盖股票、投资组合和衍生品
+■  包含 18 个模块的 QuantLib 量化分析套件（590 多个接口）
+■  AI 量化实验室提供机器学习模型、因子发现、高频交易和强化学习交易
+■  多种 AI 智能体框架，涵盖地缘政治、经济和对冲基金
+■  智能体配置可管理智能体、团队和运行，Claude Code / Codex 智能体可调用终端工具
+■  用于工作流自动化的可视化节点编辑器
+■  通过 DBnomics 访问 100 多个数据源和 50 多万个数据集
+■  衍生品、固定收益、信用和风险曲面分析
+■  支持拖放组件的报告生成器
+■  6 个回测引擎和 50 多种策略
+■  支持策略构建和扫描的算法交易</translation>
+    </message>
+    <message>
+        <source>When you first launch Fincept Terminal, you'll see the login screen. You can:
+
+■  Register a new account with your email (confirm it with the verification code we email you)
+■  Continue with Google
+■  Log in with existing credentials (plus your two-factor code, if enabled)
+
+After login you set a 6-digit PIN that unlocks the terminal — it also locks after a period of inactivity, or on demand with Ctrl+L. You land on the Dashboard — your home base. Free accounts see Plans &amp; Pricing once per release; CONTINUE WITH FREE goes straight in.</source>
+        <translation>首次启动 Fincept Terminal 时会显示登录页面。可选择以下方式：
+
+■  用邮箱注册新账户，并输入邮件中的验证码完成验证
+■  使用 Google 继续
+■  使用已有凭据登录。如已启用双重验证，还需输入验证码
+
+登录后请设置用于解锁终端的 6 位数 PIN。终端闲置一段时间后会自动锁定，也可按 Ctrl+L 手动锁定。登录后会进入仪表盘。免费账户在每个版本会看到一次“套餐与价格”，点击“继续免费使用”即可直接进入。</translation>
+    </message>
+    <message>
+        <source>The terminal is a dockable workspace:
+
+TOOLBAR (top) — File, Navigate, View and Help menus + session info
+PANELS — every screen opens as a panel you can tab, split, float, or tear off into its own window (right-click a panel tab)
+SEARCH (Ctrl+K, or click the box in the header) — type a symbol, a screen or what you want to do and press Enter; no prefix is needed
+STATUS BAR (bottom) — Version, market indicators, connection status
+
+Use the Navigate menu to open any of the 50+ screens, organized by category: Markets &amp; Data, Trading &amp; Portfolio, Crypto, Research &amp; Intelligence, and Tools. Click the coloured dot in a panel header to link panels so they share their selected symbol.</source>
+        <translation>终端提供可停靠的工作区。
+
+顶部工具栏包含文件、导航、视图和帮助菜单，以及会话信息。
+各页面以面板形式打开，可通过右键点击面板标签进行分组、拆分、浮动或分离为独立窗口。
+按 Ctrl+K 或点击页眉搜索框，输入代码、页面或操作后按 Enter 即可打开，无需前缀。
+底部状态栏显示版本、市场指标和连接状态。
+
+通过“导航”菜单可打开 50 多个页面，按市场与数据、交易与投资组合、加密资产、研究与情报、工具等类别分组。点击面板标题栏的彩色圆点可让多个面板联动，共享所选证券代码。</translation>
+    </message>
+    <message>
+        <source>F11  — Toggle fullscreen
+F10  — Focus mode (hide toolbar/status bars for maximum screen space)
+F5   — Refresh current screen
+Ctrl+P — Take screenshot (saved to home directory)
+
+See the Keyboard Shortcuts topic for the full list. Every binding can be changed in Settings → Keybindings.</source>
+        <translation>F11  切换全屏
+F10  专注模式（隐藏工具栏和状态栏以扩大显示区域）
+F5  刷新当前页面
+Ctrl+P  截屏并保存到主目录
+
+完整列表见“键盘快捷键”主题。可在“设置 → 快捷键”中更改所有按键绑定。</translation>
+    </message>
+    <message>
+        <source>Your Fincept account has two plans. Credits pay for cloud analytics, AI and premium data calls:
+
+■  FREE — signup credits and community support; start right away
+■  PRO — $10/month: a monthly credit allowance, higher limits, every cloud analytics module and priority support
+
+Open Plans &amp; Pricing from the plan badge in the toolbar, Profile → Billing or the command palette (Ctrl+Shift+P → "plans"). Your balance and payment history are under Profile → Billing.
+
+Firms and teams: Fincept Terminal Enterprise is the private edition — a separate product with its own accounts (fincept.in/enterprise).</source>
+        <translation>Fincept 账户有两种套餐。积分可用于云端分析、AI 和高级数据调用。
+
+■  免费套餐提供注册积分和社区支持，注册即可使用
+■  Pro 每月 10 美元，提供每月积分、更高限额、全部云端分析模块和优先支持
+
+点击工具栏的套餐标识、选择“个人资料 → 账单”，或在命令面板按 Ctrl+Shift+P 后输入 "plans"，即可打开“套餐与价格”。余额和付款历史可在“个人资料 → 账单”中查看。
+
+Fincept Terminal Enterprise 是面向企业和团队的私有版本，产品和账户均独立（fincept.in/enterprise）。</translation>
+    </message>
+    <message>
+        <source>Focus window 1–9</source>
+        <translation>聚焦窗口 1–9</translation>
+    </message>
+    <message>
+        <source>Move window to monitor 1–9</source>
+        <translation>将窗口移至显示器 1–9</translation>
+    </message>
+    <message>
+        <source>COMMAND BAR NAVIGATION</source>
+        <translation>命令栏导航</translation>
+    </message>
+    <message>
+        <source>NEWS SCREEN</source>
+        <translation>新闻页面</translation>
+    </message>
+    <message>
+        <source>WINDOWS &amp; PANELS</source>
+        <translation>窗口与面板</translation>
+    </message>
+    <message>
+        <source>COMMAND BAR</source>
+        <translation>命令栏</translation>
+    </message>
+    <message>
+        <source>Ctrl+\  —  Toggle the command bar. Type a function code or a verb to do almost anything in the terminal; type "?" to list the actions available.</source>
+        <translation>Ctrl+\  切换命令栏。输入功能代码或命令即可执行终端中的大多数操作，输入 "?" 可列出可用操作。</translation>
+    </message>
+    <message>
+        <source>MENUS</source>
+        <translation>菜单</translation>
+    </message>
+    <message>
+        <source>FILE — New Window, Move to Monitor, Close Window / Close All Windows, New / Open / Save / Save As layout, Import / Export layout, File Manager, Refresh All
+NAVIGATE — Markets &amp; Data, Trading &amp; Portfolio, Crypto, Research &amp; Intelligence and Tools sub-menus, plus Docs, Support and About
+VIEW — Component Browser, Fullscreen, Focus Mode, Always on Top, Float Panel, Quick Switch (workspace perspectives), Refresh Screen, Take Screenshot
+HELP — About, Help Center, Contact Us, Terms of Service, Privacy Policy, Trademarks, Check for Updates, Logout</source>
+        <translation>文件：新建窗口、移至显示器、关闭窗口或关闭所有窗口、新建或打开布局、保存布局或另存为、导入或导出布局、文件管理器、全部刷新
+导航：市场与数据、交易与投资组合、加密资产、研究与情报、工具等子菜单，以及文档、支持和关于
+视图：组件浏览器、全屏、专注模式、始终置顶、浮动面板、快速切换工作区视图、刷新页面、截屏
+帮助：关于、帮助中心、联系我们、服务条款、隐私政策、商标、检查更新、退出登录</translation>
+    </message>
+    <message>
+        <source>CUSTOMIZING</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Every binding above can be changed in Settings → Keybindings. This page shows the bindings currently in effect.</source>
+        <translation>可在“设置 → 快捷键”中更改上述所有按键绑定。此页显示当前生效的快捷键。</translation>
+    </message>
+    <message>
+        <source>Equity screener — predefined screens and a custom criteria builder</source>
+        <translation>选股器支持预设筛选方案和自定义条件</translation>
+    </message>
+    <message>
+        <source>SCREENER</source>
+        <translation>选股器</translation>
+    </message>
+    <message>
+        <source>The Screener runs Yahoo Finance equity screens. Pick one of the predefined screens or build your own criteria, then sort, export or act on the results.</source>
+        <translation>选股器使用 Yahoo Finance 的股票筛选服务。可选择预设方案或自定义筛选条件，然后对结果进行排序、导出或其他操作。</translation>
+    </message>
+    <message>
+        <source>PREDEFINED SCREENS</source>
+        <translation>预设筛选方案</translation>
+    </message>
+    <message>
+        <source>■  22 ready-made screens: day gainers / losers, most actives, 52-week gainers, high dividend yield, regional movers and more
+■  US LARGE-CAP BASKET — the previous fixed large-cap list with live quotes</source>
+        <translation>■  22 种现成方案，包括当日涨跌幅榜、成交活跃榜、52 周涨幅榜、高股息率和地区异动等
+■  美股大盘股篮子沿用之前固定的大盘股名单，提供实时行情</translation>
+    </message>
+    <message>
+        <source>CUSTOM CRITERIA</source>
+        <translation>自定义条件</translation>
+    </message>
+    <message>
+        <source>■  Build a screen from 76 fields (valuation, profitability, growth, size, price action, …)
+■  Region, exchange, sector, industry and peer-group pickers
+■  Save a screen and run it again later</source>
+        <translation>■  可使用 76 个字段构建筛选条件，涵盖估值、盈利能力、增长、规模、价格走势等
+■  可按地区、交易所、板块、行业和同业组选择
+■  可保存筛选方案，稍后再次运行</translation>
+    </message>
+    <message>
+        <source>WORKING WITH RESULTS</source>
+        <translation>处理结果</translation>
+    </message>
+    <message>
+        <source>■  Sortable results table
+■  CSV export
+■  Add symbols to a watchlist
+■  Open in… Equity Research, Equity Trading, News and other screens</source>
+        <translation>■  结果表支持排序
+■  导出 CSV
+■  将证券代码加入自选股
+■  在个股研究、股票交易、新闻等页面打开</translation>
+    </message>
+    <message>
+        <source>CRYPTO CENTER</source>
+        <translation>加密资产中心</translation>
+    </message>
+    <message>
+        <source>Wallet hub with holdings, trading and activity</source>
+        <translation>集中管理钱包持仓、交易和活动</translation>
+    </message>
+    <message>
+        <source>Crypto Center is the wallet-centred companion to Crypto Trading. Connect a wallet with CONNECT WALLET and a holdings bar stays visible above the tabs while you work.</source>
+        <translation>加密资产中心以钱包为核心，与加密资产交易页面配合使用。点击“连接钱包”后，持仓栏会持续显示在选项卡上方。</translation>
+    </message>
+    <message>
+        <source>■  HOME — Holdings and token overview panels
+■  TRADE — Swap tokens from the connected wallet
+■  ACTIVITY — History of the actions taken from this wallet
+■  MARKETS, STAKE, ROADMAP — Market list, staking and what is coming next
+■  SETTINGS — Mode toggle, data-provider key and slippage</source>
+        <translation>■  主页：持仓和代币概览
+■  交易：使用已连接的钱包兑换代币
+■  活动：此钱包的操作历史
+■  市场、质押、路线图：查看市场列表、质押信息及后续计划
+■  设置：模式切换、数据源密钥和滑点</translation>
+    </message>
+    <message>
+        <source>SAFETY</source>
+        <translation>安全提示</translation>
+    </message>
+    <message>
+        <source>■  Wallet actions open a confirmation summary before anything is signed — read it
+■  If the connection is not completed the screen tells you why and stays disconnected</source>
+        <translation>■  钱包操作在签名前会显示确认摘要，请仔细阅读
+■  如连接未完成，页面会说明原因并保持断开状态</translation>
+    </message>
+    <message>
+        <source>EQUITY TRADING</source>
+        <translation>股票交易</translation>
+    </message>
+    <message>
+        <source>Multi-account broker trading terminal</source>
+        <translation>多账户券商交易终端</translation>
+    </message>
+    <message>
+        <source>Equity Trading connects to one or more broker accounts at the same time. Every connected account keeps its own market-data stream, portfolio and credentials, and orders are routed per account in either PAPER or LIVE mode.</source>
+        <translation>股票交易可同时连接一个或多个券商账户。每个账户有独立的行情数据流、投资组合和凭据。订单按账户分别发送至模拟盘或实盘。</translation>
+    </message>
+    <message>
+        <source>CONNECTING A BROKER</source>
+        <translation>连接券商</translation>
+    </message>
+    <message>
+        <source>■  Click ACCOUNTS to add a broker account, enter its API credentials (or complete the broker's sign-in) and press CONNECT
+■  The connection chip shows how many accounts are connected; a TOKEN EXPIRED notice means the broker session needs renewing — click ACCOUNTS again
+■  20+ brokers are supported, including Zerodha, Angel One, Upstox, Fyers, Dhan, Interactive Brokers, Alpaca and Tradier</source>
+        <translation>■  点击“账户”添加券商账户，输入 API 凭据或完成券商登录，然后点击“连接”
+■  连接标识显示已连接的账户数。出现“令牌已过期”表示需要续期券商会话，请再次点击“账户”
+■  支持 20 多家券商，包括 Zerodha、Angel One、Upstox、Fyers、Dhan、Interactive Brokers、Alpaca 和 Tradier</translation>
+    </message>
+    <message>
+        <source>■  Ticker bar and symbol search (Ctrl+Shift+F focuses the symbol box)
+■  Watchlist, chart and order book for the selected symbol
+■  Order entry — a BUY/SELL form tailored to the broker you are using
+■  Bottom panel — Positions, Holdings, Orders, Funds and Stats tabs</source>
+        <translation>■  行情滚动条和代码搜索（按 Ctrl+Shift+F 聚焦代码输入框）
+■  自选股、所选标的的图表和订单簿
+■  下单区提供适配当前券商的买入和卖出表单
+■  底部面板包含持仓、持股、订单、资金和统计选项卡</translation>
+    </message>
+    <message>
+        <source>MULTI-ACCOUNT TOOLS</source>
+        <translation>多账户工具</translation>
+    </message>
+    <message>
+        <source>■  UNIFIED — a portfolio view across every connected account
+■  FEEDS — monitor the market-data streams
+■  Basket orders — build named baskets of order legs and execute them on one or several accounts
+■  Broadcast order — place the same order on every account you tick
+■  Portfolio replication — copy a broker account's portfolio into a PAPER account 1:1
+■  Cancel All Orders — cancels pending orders on the focused account (asks first)</source>
+        <translation>■  汇总视图展示所有已连接账户的投资组合
+■  数据流面板用于监控行情数据流
+■  篮子订单可将多笔委托组合为命名篮子，在一个或多个账户执行
+■  广播订单向每个勾选的账户提交相同订单
+■  投资组合复制功能可将券商账户的投资组合按 1:1 复制到模拟账户
+■  “撤销全部订单”会在确认后撤销当前账户的待成交订单</translation>
+    </message>
+    <message>
+        <source>Click the coloured dot in the panel header to join a link group: picking a symbol in a linked Watchlist, News or Research panel loads it here.</source>
+        <translation>点击面板标题栏的彩色圆点加入联动组。在关联的自选股、新闻或研究面板中选择证券代码，此处会自动加载对应标的。</translation>
+    </message>
+    <message>
+        <source>SYMBOL LINKING</source>
+        <translation>证券代码联动</translation>
+    </message>
+    <message>
+        <source>Futures &amp; options analytics in seven sub-tabs</source>
+        <translation>七个子选项卡提供期货与期权分析</translation>
+    </message>
+    <message>
+        <source>The F&amp;O screen is a Sensibull-style analytics workspace for index and stock derivatives. Each sub-tab is built the first time you open it, so the screen starts quickly with the option chain.</source>
+        <translation>期货与期权页面提供类似 Sensibull 的指数和股票衍生品分析工作区。子选项卡首次打开时才会创建，进入页面即可快速查看期权链。</translation>
+    </message>
+    <message>
+        <source>SUB-TABS</source>
+        <translation>子选项卡</translation>
+    </message>
+    <message>
+        <source>■  Chain — option chain with strike-level quotes and open interest
+■  Builder — assemble multi-leg strategies from templates and see the payoff chart
+■  OI Analytics — open-interest build-up, max pain, intraday and multi-strike OI
+■  Multi-Straddle — compare straddle premiums side by side
+■  FII/DII — institutional flow charts
+■  Screener — scan the derivatives universe for set-ups
+■  Positions — your open F&amp;O positions</source>
+        <translation>■  期权链：查看各行权价的报价和未平仓量
+■  策略构建：基于模板组合多腿策略并查看损益图
+■  未平仓量分析：持仓累积、最大痛点、日内及多个行权价的未平仓量
+■  多组跨式策略：并排比较跨式组合权利金
+■  FII/DII：机构资金流向图
+■  筛选器：在衍生品中扫描交易机会
+■  持仓：当前期货和期权持仓</translation>
+    </message>
+    <message>
+        <source>F&amp;O joins colour link groups, so the underlying follows the linked panels.</source>
+        <translation>期货与期权页面支持按颜色分组联动，标的会随关联面板的选择同步变化。</translation>
+    </message>
+    <message>
+        <source>AGENT CONFIG</source>
+        <translation>智能体配置</translation>
+    </message>
+    <message>
+        <source>Agent Config provides one workspace for creating, managing, and orchestrating AI agents with specialized financial capabilities.</source>
+        <translation>智能体配置提供统一工作区，可创建、管理和编排具备专业金融能力的 AI 智能体。</translation>
+    </message>
+    <message>
+        <source>VIEWS</source>
+        <translation>视图</translation>
+    </message>
+    <message>
+        <source>■  Agents — Browse and manage configured agents
+■  Create — Build new agents with custom capabilities
+■  Teams — Organize agents into collaborative teams
+■  Workflows — Define multi-step agent pipelines
+■  Planner — AI task planning and decomposition
+■  Tools — Manage tools available to agents
+■  Runs — Start a run and follow runs in progress and past runs
+■  Chat — Interact with agents in conversation
+■  Schedules — Runs that start on a schedule
+■  Harnesses — Claude Code / Codex agents running on this machine
+■  Connect — Connect an outside agent to the terminal's tools
+■  System — System-level agent configuration</source>
+        <translation>■  智能体：浏览和管理已配置的智能体
+■  创建：构建具备自定义能力的新智能体
+■  团队：将智能体组成协作团队
+■  工作流：定义多步骤智能体流程
+■  规划器：使用 AI 规划和分解任务
+■  工具：管理智能体可用的工具
+■  运行：启动新运行，跟踪进行中的运行并查看历史记录
+■  对话：与智能体交谈
+■  计划：按预定时间启动运行
+■  Harness：在本机运行的 Claude Code / Codex 智能体
+■  连接：让外部智能体调用终端工具
+■  系统：系统级智能体配置</translation>
+    </message>
+    <message>
+        <source>AI models compete as traders on the same market</source>
+        <translation>AI 模型在同一市场中进行交易竞赛</translation>
+    </message>
+    <message>
+        <source>Alpha Arena runs a trading competition between AI models: each model receives the same market data on a fixed cadence, decides its own trades and is scored on the results. Competitions run on a paper exchange by default; live trading on Hyperliquid is an explicit opt-in.</source>
+        <translation>Alpha Arena 举办 AI 模型交易竞赛。各模型按相同频率接收同一份行情数据，自主决定交易，并根据结果评分。竞赛默认在模拟交易所进行，只有明确选择后才会在 Hyperliquid 实盘交易。</translation>
+    </message>
+    <message>
+        <source>■  NEW COMPETITION wizard — pick models, symbols, starting capital and cadence
+■  Leaderboard — equity, return %, max drawdown, Sharpe, unrealised P&amp;L, positions and tokens used per model
+■  Equity curves for every model
+■  Per-model MODEL CHAT (its reasoning), POSITIONS, TRADES, RISK and AUDIT tabs
+■  Keeps running while the screen is closed; a PAPER / LIVE badge shows the venue</source>
+        <translation>■  “新建竞赛”向导用于选择模型、标的、初始资金和决策频率
+■  排行榜显示各模型的权益、收益率、最大回撤、夏普比率、未实现盈亏、持仓和 Token 用量
+■  各模型的权益曲线
+■  每个模型均有模型对话（推理过程）、持仓、交易、风险和审计选项卡
+■  关闭页面后竞赛仍会继续运行，模拟盘或实盘标识显示交易环境</translation>
+    </message>
+    <message>
+        <source>■  Compare how different models trade the same conditions
+■  Study model reasoning next to the trades it produced
+■  Stress-test an AI trading idea on paper before any capital is at risk</source>
+        <translation>■  比较不同模型在相同条件下的交易表现
+■  对照模型推理和实际交易进行研究
+■  在投入真实资金前，通过模拟交易对 AI 交易思路进行压力测试</translation>
+    </message>
+    <message>
+        <source>Shell — General, Appearance, Notifications, Keybindings, Voice, Logging and Developer
+Profile — Profiles, Credentials, Data Sources, LLM Config, MCP Servers, Python Env, Storage &amp; Cache</source>
+        <translation>终端界面包括常规、外观、通知、快捷键、语音、日志和开发者设置。
+配置文件下可管理个人配置、凭据、数据源、LLM 配置、MCP 服务器、Python 环境以及存储与缓存。</translation>
+    </message>
+    <message>
+        <source>LAUNCH</source>
+        <translation>启动</translation>
+    </message>
+    <message>
+        <source>Open a window or choose a layout from the launchpad. Use Ctrl+K to search for a screen or a symbol. Layouts and settings are kept in the local profile.</source>
+        <translation>在启动台打开窗口或选择布局。按 Ctrl+K 可搜索页面或证券代码。布局和设置保存在本地配置文件中。</translation>
+    </message>
+    <message>
+        <source>FILE — Manage windows, layouts and files
+NAVIGATE — Browse screens by category and open Docs
+VIEW — Fullscreen, Focus Mode, Float Panel, Refresh Screen, Take Screenshot
+HELP — About, Help Center, Contact Us, Terms of Service, Privacy Policy, Trademarks, Check for Updates</source>
+        <translation>文件：管理窗口、布局和文件
+导航：按类别浏览页面，打开文档
+视图：全屏、专注模式、浮动面板、刷新页面和截屏
+帮助：关于、帮助中心、联系我们、服务条款、隐私政策、商标和检查更新</translation>
     </message>
 </context>
 <context>
@@ -16304,6 +17780,178 @@ The selector shows all CKAN portals covered by the universal provider.</source>
         <source>GitHub</source>
         <translation>GitHub</translation>
     </message>
+    <message>
+        <source>&lt; BACK</source>
+        <translation>&lt; 返回</translation>
+    </message>
+    <message>
+        <source>Where to get help, and short answers to the problems people run into most.</source>
+        <translation>查看求助渠道和常见问题解答。</translation>
+    </message>
+    <message>
+        <source>GET HELP</source>
+        <translation>获取帮助</translation>
+    </message>
+    <message>
+        <source>Guides for every screen, in your browser.</source>
+        <translation>在浏览器中查看各页面的使用指南。</translation>
+    </message>
+    <message>
+        <source>Open Docs</source>
+        <translation>打开文档</translation>
+    </message>
+    <message>
+        <source>E-mail %1. Once signed in you can also open a support ticket.</source>
+        <translation>请发送邮件至 %1。登录后也可提交支持工单。</translation>
+    </message>
+    <message>
+        <source>Report a problem</source>
+        <translation>报告问题</translation>
+    </message>
+    <message>
+        <source>Send E-mail</source>
+        <translation>发送邮件</translation>
+    </message>
+    <message>
+        <source>Can't sign in?</source>
+        <translation>无法登录？</translation>
+    </message>
+    <message>
+        <source>Reset your password with a code sent to your e-mail.</source>
+        <translation>使用发送至邮箱的验证码重置密码。</translation>
+    </message>
+    <message>
+        <source>Guides for every screen, including the keyboard shortcuts.</source>
+        <translation>查看各页面的使用指南和键盘快捷键。</translation>
+    </message>
+    <message>
+        <source>E-mail %1.</source>
+        <translation>请发送邮件至 %1。</translation>
+    </message>
+    <message>
+        <source>Open a ticket and follow the replies in Support, or e-mail %1.</source>
+        <translation>可在“支持”中提交工单并查看回复，也可发送邮件至 %1。</translation>
+    </message>
+    <message>
+        <source>Open Support</source>
+        <translation>打开支持</translation>
+    </message>
+    <message>
+        <source>A 30-second walkthrough of the command bar, panel links and settings.</source>
+        <translation>用 30 秒了解命令栏、面板联动和设置。</translation>
+    </message>
+    <message>
+        <source>Welcome tour</source>
+        <translation>新手导览</translation>
+    </message>
+    <message>
+        <source>Start Tour</source>
+        <translation>开始导览</translation>
+    </message>
+    <message>
+        <source>Community</source>
+        <translation>社区</translation>
+    </message>
+    <message>
+        <source>Questions and discussion with other users on Discord.</source>
+        <translation>在 Discord 上向其他用户提问或参与讨论。</translation>
+    </message>
+    <message>
+        <source>FIX COMMON PROBLEMS</source>
+        <translation>常见问题排查</translation>
+    </message>
+    <message>
+        <source>Market data, charts or analytics stay empty</source>
+        <translation>行情、图表或分析页面一直空白</translation>
+    </message>
+    <message>
+        <source>They need Python libraries that install in the background; the PYTHON ENV chip in the status bar shows the progress. If it reads PYTHON ENV · SET UP or PYTHON ENV FAILED · RETRY, click it — Settings ▸ Python Env lists what is installed and adds the full library set some features need. Sources that need an API key read it from Settings ▸ Credentials.</source>
+        <translation>这些功能依赖在后台安装的 Python 库。可在状态栏的“Python 环境”中查看进度。若显示“Python 环境 · 设置”或“Python 环境失败 · 重试”，请点击该提示。在“设置 ▸ Python 环境”中可查看已安装的库，并补齐部分功能所需的完整库集。需要 API 密钥的数据源会从“设置 ▸ 凭据”读取密钥。</translation>
+    </message>
+    <message>
+        <source>Signed out, or told you are logged in on another device</source>
+        <translation>已退出登录，或提示账户已在其他设备登录</translation>
+    </message>
+    <message>
+        <source>Your account has one active session at a time: signing in on another computer ends the session on this one, and features that use it then say you were logged in from another device. To continue here, log out and sign in again — if the other session is still active, the SESSION CONFLICT page lets you log it out. A forgotten password is reset with FORGOT PASSWORD? on the sign-in screen.</source>
+        <translation>同一账户同时只能有一个活跃会话。在另一台电脑登录会结束本机会话，需要登录的功能会提示账户已在其他设备登录。若要继续使用本机，请退出后重新登录。若另一会话仍处于活跃状态，可在“会话冲突”页面将其注销。忘记密码时，请在登录页点击“忘记密码？”进行重置。</translation>
+    </message>
+    <message>
+        <source>How do I update the terminal?</source>
+        <translation>如何更新终端？</translation>
+    </message>
+    <message>
+        <source>The terminal checks for a new version each time it starts and every few hours while it is open, and offers it in an update window. Update now downloads and verifies it, installs it over this installation — your settings and data are kept — and restarts the terminal. To check yourself, use Help ▸ Check for Updates; an installation that cannot update itself gets a link to the download page instead.</source>
+        <translation>终端启动时会检查新版本，运行期间每隔几小时也会检查一次，发现新版本会弹窗提示。点击“立即更新”即可下载并验证新版本，覆盖安装后重启终端，设置和数据都会保留。也可通过“帮助 ▸ 检查更新”手动检查。无法自行更新的版本会提供下载页面链接。</translation>
+    </message>
+    <message>
+        <source>Change the theme or the text size</source>
+        <translation>更改主题或字号</translation>
+    </message>
+    <message>
+        <source>Settings ▸ Appearance: Colour Theme (Dark, Light or System), Font Size, Font Family and Content Density. Changes apply at once; press Save Settings to keep them for the next start.</source>
+        <translation>在“设置 ▸ 外观”中可调整颜色主题（深色、浅色或跟随系统）、字号、字体和内容密度。更改立即生效，点击“保存设置”可在下次启动时继续使用。</translation>
+    </message>
+    <message>
+        <source>Something crashed or misbehaves — what should I send?</source>
+        <translation>程序崩溃或运行异常时应提供哪些信息？</translation>
+    </message>
+    <message>
+        <source>About ▸ Diagnostics: Copy System Info puts your version and operating system on the clipboard, and Open Folder opens the crash dumps. Logs are in Settings ▸ Logging ▸ Open Log Folder. Paste the system info and the steps that led to the problem into a support ticket, and e-mail the files if support asks for them.</source>
+        <translation>在“关于 ▸ 诊断”中，点击“复制系统信息”可将版本和操作系统信息复制到剪贴板，点击“打开文件夹”可查看崩溃转储文件。要查看日志，请前往“设置 ▸ 日志 ▸ 打开日志文件夹”。请将系统信息和复现步骤粘贴到支持工单中，如支持团队要求，再通过邮件发送相关文件。</translation>
+    </message>
+    <message>
+        <source>Connect a broker or add an API key</source>
+        <translation>连接券商或添加 API 密钥</translation>
+    </message>
+    <message>
+        <source>For a broker, open Equity Trading, click ACCOUNTS, add the account, enter its API key and secret (or follow the broker's sign-in) and press CONNECT. Keys for data providers and other services go in Settings ▸ Credentials. Both are stored encrypted on this computer.</source>
+        <translation>连接券商时，请打开“股票交易”，点击“账户”添加账户，输入 API 密钥和密文或按券商指引登录，然后点击“连接”。数据源和其他服务的密钥请填入“设置 ▸ 凭据”。这两类凭据均会加密保存在本机。</translation>
+    </message>
+    <message>
+        <source>What uses credits, and what happens when they run out?</source>
+        <translation>哪些操作消耗积分？积分用完后怎么办？</translation>
+    </message>
+    <message>
+        <source>Fincept AI requests and the cloud analytics modules use credits, and some modules need a Pro plan. Your balance is shown in the toolbar, and Profile ▸ Usage lists what used credits over the last 30 days. When the balance runs out those requests are refused until you top up from Plans &amp; Pricing (click the plan badge in the toolbar); AI chat can also run on your own provider key from Settings ▸ LLM Config.</source>
+        <translation>Fincept AI 请求和云端分析模块会消耗积分，部分模块还需要 Pro 套餐。可在工具栏查看余额，在“个人资料 ▸ 用量”查看过去 30 天的积分消耗明细。余额用完后，相关请求会被拒绝。点击工具栏的套餐标识，在“套餐与价格”中充值后即可继续使用。AI 对话也可使用你在“设置 ▸ LLM 配置”中填写的服务商密钥。</translation>
+    </message>
+    <message>
+        <source>Reset the terminal or remove it</source>
+        <translation>重置或卸载终端</translation>
+    </message>
+    <message>
+        <source>Settings ▸ Storage &amp; Cache: Reset UI State restores window and panel layouts at the next start, Clear All Cache removes temporary data, and Delete All (Danger Zone) erases all local data except the encrypted API keys. To remove the terminal, uninstall it like any other app on your system — run Delete All first if you want your local data gone too.</source>
+        <translation>在“设置 ▸ 存储与缓存”中，“重置界面状态”会在下次启动时恢复窗口和面板布局，“清除所有缓存”会移除临时数据，“危险操作”下的“全部删除”会清除除已加密 API 密钥以外的所有本地数据。请按系统常规方式卸载终端。如需同时移除本地数据，请先执行“全部删除”。</translation>
+    </message>
+    <message>
+        <source>WHAT DATA THE TERMINAL COLLECTS</source>
+        <translation>终端收集哪些数据</translation>
+    </message>
+    <message>
+        <source>Broker and data-provider keys you save in the terminal are stored encrypted in its local database on this computer. The terminal sends usage information to Fincept to improve the product — app version, operating system and device type, how long and which screens are used, and error and performance reports — as described in the Privacy Policy.</source>
+        <translation>你在终端中保存的券商和数据源密钥会加密存储在本机数据库中。根据隐私政策，终端会向 Fincept 发送使用信息以改进产品，包括应用版本、操作系统和设备类型、使用的页面和时长，以及错误和性能报告。</translation>
+    </message>
+    <message>
+        <source>Privacy Policy</source>
+        <translation>隐私政策</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal %1</source>
+        <translation>Fincept Terminal %1</translation>
+    </message>
+    <message>
+        <source>About and diagnostics</source>
+        <translation>关于与诊断</translation>
+    </message>
+    <message>
+        <source>Contact</source>
+        <translation>联系我们</translation>
+    </message>
+    <message>
+        <source>In About ▸ Diagnostics, copy the system info and open the crash dump folder. Use Settings ▸ Logging ▸ Open Log Folder to find logs. When reporting a problem, include the system info and the steps to reproduce it.</source>
+        <translation>在“关于 ▸ 诊断”中可复制系统信息，打开崩溃转储文件夹。通过“设置 ▸ 日志 ▸ 打开日志文件夹”可找到日志。报告问题时，请附上系统信息和复现步骤。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::HoldingsBar</name>
@@ -16780,7 +18428,7 @@ All of your custom bindings will be lost.</source>
     <name>fincept::screens::LaunchpadScreen</name>
     <message>
         <source>Fincept Launchpad</source>
-        <translation>Fincept Launchpad</translation>
+        <translation>Fincept 启动台</translation>
     </message>
     <message>
         <source>Type to filter layouts…</source>
@@ -16845,6 +18493,78 @@ All of your custom bindings will be lost.</source>
     <message>
         <source>(No saved layouts yet — use 'layout save "&lt;name&gt;"' to save the current state)</source>
         <translation>（尚无已保存的布局——使用 'layout save "&lt;name&gt;"' 保存当前状态）</translation>
+    </message>
+    <message>
+        <source>Filter saved layouts</source>
+        <translation>筛选已保存的布局</translation>
+    </message>
+    <message>
+        <source>Recent layouts</source>
+        <translation>最近使用的布局</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise — the private edition for firms ↗</source>
+        <translation>Fincept Terminal Enterprise · 面向企业的私有版本 ↗</translation>
+    </message>
+    <message>
+        <source>Invalid Profile Name</source>
+        <translation>配置文件名称无效</translation>
+    </message>
+    <message>
+        <source>Use 1-32 characters: lowercase letters, digits, hyphen or underscore.</source>
+        <translation>请输入 1 至 32 个字符，仅限小写字母、数字、连字符或下划线。</translation>
+    </message>
+    <message>
+        <source>Switch to profile "%1"?
+
+Fincept Terminal will restart.</source>
+        <translation>切换到配置文件“%1”吗？
+
+Fincept Terminal 将重新启动。</translation>
+    </message>
+    <message>
+        <source>Could not restart Fincept Terminal with profile "%1".</source>
+        <translation>无法使用配置文件“%1”重启 Fincept Terminal。</translation>
+    </message>
+    <message>
+        <source>Cannot open layout</source>
+        <translation>无法打开布局</translation>
+    </message>
+    <message>
+        <source>That layout could not be loaded:
+%1</source>
+        <translation>无法加载此布局：
+%1</translation>
+    </message>
+    <message>
+        <source>(No saved layouts yet — save one with File ▸ Save Layout As…)</source>
+        <translation>（暂无已保存的布局，可通过“文件 ▸ 布局另存为…”保存布局）</translation>
+    </message>
+    <message>
+        <source>Cannot start from this template</source>
+        <translation>无法从此模板启动</translation>
+    </message>
+    <message>
+        <source>The template could not be saved:
+%1</source>
+        <translation>无法保存模板：
+%1</translation>
+    </message>
+    <message>
+        <source>No matching layouts</source>
+        <translation>没有匹配的布局</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Built-in</source>
+        <translation>内置</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
     </message>
 </context>
 <context>
@@ -20958,7 +22678,7 @@ Click '+ Add' to add one.</source>
     </message>
     <message>
         <source>Click the coloured dot in any panel header to add it to a link group. Panels in the same group share their selected symbol across windows — pick AAPL in a watchlist and your charts, research, and trading panels all switch.</source>
-        <translation>点击任意面板标题栏中的彩色圆点即可将其加入关联组。同一组内的面板会跨窗口共享所选代码——在自选列表中选择 AAPL，您的图表、研究和交易面板会全部切换。</translation>
+        <translation>点击任意面板标题栏中的彩色圆点即可将其加入关联组。同一组内的面板会跨窗口共享所选代码——在自选股中选择 AAPL，您的图表、研究和交易面板会全部切换。</translation>
     </message>
     <message>
         <source>Tip: groups are shared across windows, not just the active one.</source>
@@ -21007,6 +22727,34 @@ Click '+ Add' to add one.</source>
     <message>
         <source>Step %1 of %2</source>
         <translation>第 %1 步，共 %2 步</translation>
+    </message>
+    <message>
+        <source>Search (Ctrl+K)</source>
+        <translation>搜索 (Ctrl+K)</translation>
+    </message>
+    <message>
+        <source>Press Ctrl+K and type anything — a symbol, a screen, an action: e.g. "AAPL", "backtest" or "theme light". Enter opens it; Ctrl+Enter opens it beside the current panel.</source>
+        <translation>按 Ctrl+K 输入代码、页面或操作，例如 "AAPL"、"backtest" 或 "theme light"。按 Enter 打开，按 Ctrl+Enter 在当前面板旁打开。</translation>
+    </message>
+    <message>
+        <source>Tip: the command bar (Ctrl+\) still takes function codes and verbs such as "link panel red".</source>
+        <translation>提示：命令栏 (Ctrl+\) 仍支持功能代码和 "link panel red" 等命令。</translation>
+    </message>
+    <message>
+        <source>Open Settings (gear icon) to tune theme, hotkeys and broker credentials. Hotkeys are rebindable — every action in the registry can be assigned a key.</source>
+        <translation>打开“设置”（齿轮图标）可调整主题、快捷键和券商凭据。所有已注册的操作都可以重新绑定快捷键。</translation>
+    </message>
+    <message>
+        <source>Two editions</source>
+        <translation>两个版本</translation>
+    </message>
+    <message>
+        <source>You're on the free, open-source edition (AGPL-3.0). Your Fincept account is Free, or Pro at $10/month for monthly credits and higher limits. Fincept Terminal Enterprise is the private edition for funds and research desks — a separate product with its own accounts.</source>
+        <translation>你使用的是免费开源版本（AGPL-3.0）。Fincept 账户可选免费套餐，也可选择 Pro（每月 10 美元）获取每月积分和更高限额。Fincept Terminal Enterprise 是面向基金和研究部门的私有版本，产品和账户均独立。</translation>
+    </message>
+    <message>
+        <source>Tip: Ctrl+Shift+P → "plans" or "enterprise" — or use the Help menu.</source>
+        <translation>提示：按 Ctrl+Shift+P 后输入 "plans" 或 "enterprise"，也可使用“帮助”菜单。</translation>
     </message>
 </context>
 <context>
@@ -36730,6 +38478,22 @@ Create a real ticket and our team will respond within 24 hours.</source>
         <source>Email: support@fincept.in</source>
         <translation>电子邮件：support@fincept.in</translation>
     </message>
+    <message>
+        <source>This software is licensed under AGPL-3.0-or-later, and under no other licence. Fincept Terminal Enterprise is a separate closed-source product and is not covered by this licence.</source>
+        <translation>本软件仅依据 AGPL-3.0-or-later 许可协议授权。Fincept Terminal Enterprise 是独立的闭源产品，不适用此许可协议。</translation>
+    </message>
+    <message>
+        <source>Map data © OpenStreetMap contributors, available under the Open Database License (ODbL)</source>
+        <translation>地图数据 © OpenStreetMap 贡献者，依据开放数据库许可协议（ODbL）提供</translation>
+    </message>
+    <message>
+        <source>THIRD-PARTY SOFTWARE</source>
+        <translation>第三方软件</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal is built on the following open source components, used under their respective licenses:</source>
+        <translation>Fincept Terminal 使用以下开源组件，各组件均遵循各自的许可协议。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::TradingEconomicsPanel</name>
@@ -46847,6 +48611,57 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>fincept::ui::plan</name>
+    <message>
+        <source>Plans &amp; pricing — Pro is $10/month</source>
+        <translation>套餐与价格 · Pro 每月 10 美元</translation>
+    </message>
+    <message>
+        <source>Pro plan — included at no credit cost: %1.</source>
+        <translation>Pro 套餐已包含以下项目，无需消耗积分：%1。</translation>
+    </message>
+    <message>
+        <source>Saved this month: %1 credits.</source>
+        <translation>本月已节省 %1 积分。</translation>
+    </message>
+    <message>
+        <source>Click to see your plan, renew or add credits.</source>
+        <translation>点击查看套餐、续订或充值积分。</translation>
+    </message>
+    <message>
+        <source>Free plan — data calls are paid from your credits.</source>
+        <translation>免费套餐的数据调用需要消耗积分。</translation>
+    </message>
+    <message>
+        <source>Pro ($10/month) includes at no credit cost: %1.</source>
+        <translation>Pro（每月 10 美元）包含以下项目，无需消耗积分：%1。</translation>
+    </message>
+    <message>
+        <source>Last %1 days: Pro would have saved you %2 credits.</source>
+        <translation>过去 %1 天内，使用 Pro 可节省 %2 积分。</translation>
+    </message>
+    <message>
+        <source>%1 credits from your last pass come back when you renew.</source>
+        <translation>续订后将恢复上期剩余的 %1 积分。</translation>
+    </message>
+    <message>
+        <source>Click for Plans &amp; Pricing.</source>
+        <translation>点击查看套餐与价格。</translation>
+    </message>
+    <message>
+        <source>Fincept credit balance</source>
+        <translation>Fincept 积分余额</translation>
+    </message>
+    <message>
+        <source>Fincept credit balance. On Pro your data calls use no credits — the balance is kept for AI agents, research models and news analysis.</source>
+        <translation>Fincept 积分余额。Pro 套餐的数据调用无需消耗积分，余额可用于 AI 智能体、研究模型和新闻分析。</translation>
+    </message>
+    <message>
+        <source>Fincept credit balance. On Free every data call uses credits; on Pro ($10/month) data is included and credits are kept for AI.</source>
+        <translation>Fincept 积分余额。免费套餐每次调用数据都会消耗积分。Pro（每月 10 美元）已包含数据调用，积分可用于 AI。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::search::SearchField</name>
     <message>
         <source>Search</source>
@@ -47538,6 +49353,21 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>fincept::ui::DesktopNotifier</name>
+    <message>
+        <source>Show Fincept</source>
+        <translation>显示 Fincept</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>Fincept Alert</source>
+        <translation>Fincept 提醒</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::DockToolBar</name>
     <message>
         <source>Main Toolbar</source>
@@ -47589,6 +49419,37 @@ X-API-Key: xyz</translation>
     <message>
         <source>A storage error occurred in %1. The details are in the log.</source>
         <translation>%1发生存储错误，详情请查看日志。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::EmptyState</name>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>DETAILS ▾</source>
+        <translation>详情 ▾</translation>
+    </message>
+    <message>
+        <source>HIDE DETAILS ▴</source>
+        <translation>收起详情 ▴</translation>
+    </message>
+    <message>
+        <source>SAMPLE INPUTS</source>
+        <translation>示例输入</translation>
+    </message>
+    <message>
+        <source>Could not load</source>
+        <translation>加载失败</translation>
+    </message>
+    <message>
+        <source>Needs setup</source>
+        <translation>需要配置</translation>
     </message>
 </context>
 <context>
@@ -48260,6 +50121,164 @@ Click to cycle • Right-click for menu</source>
     </message>
 </context>
 <context>
+    <name>fincept::ui::AutoLoadPane</name>
+    <message numerus="yes">
+        <source>%n s</source>
+        <translation>
+            <numerusform>%n 秒</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n min</source>
+        <translation>
+            <numerusform>%n 分钟</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n h</source>
+        <translation>
+            <numerusform>%n 小时</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Not run yet</source>
+        <translation>尚未运行</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>No answer after %1 seconds. The source may be slow or unreachable — try again.</source>
+        <translation>%1 秒后仍未收到响应。数据源可能较慢或无法连接，请重试。</translation>
+    </message>
+    <message>
+        <source>Timed out</source>
+        <translation>已超时</translation>
+    </message>
+    <message>
+        <source>LOADING…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>The request failed.</source>
+        <translation>请求失败。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Queued — %n other load(s) ahead</source>
+        <translation>
+            <numerusform>正在排队，前面还有 %n 个加载任务</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Queued — starting next</source>
+        <translation>正在排队，即将开始</translation>
+    </message>
+    <message>
+        <source>Still working…</source>
+        <translation>仍在处理中…</translation>
+    </message>
+    <message>
+        <source>Live updates stopped — %1</source>
+        <translation>实时更新已停止，%1</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>No update for over %1 — showing the last data received.</source>
+        <translation>超过 %1 未更新，现显示上次收到的数据。</translation>
+    </message>
+    <message>
+        <source>RECONNECT</source>
+        <translation>重新连接</translation>
+    </message>
+    <message>
+        <source>Inputs changed — this result is for the previous inputs.</source>
+        <translation>输入已更改，当前结果基于之前的输入。</translation>
+    </message>
+    <message>
+        <source>RUN AGAIN</source>
+        <translation>重新运行</translation>
+    </message>
+    <message>
+        <source>Refresh failed — showing the result %1.</source>
+        <translation>刷新失败，现显示此前的结果（%1）。</translation>
+    </message>
+    <message>
+        <source>Saved result %1 — it may be out of date.</source>
+        <translation>已保存的结果（%1）可能已过期。</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>%1 · connecting…</source>
+        <translation>%1 · 正在连接…</translation>
+    </message>
+    <message>
+        <source>%1 · no update for over %2</source>
+        <translation>%1 · 已超过 %2 未更新</translation>
+    </message>
+    <message>
+        <source>%1 · updates stopped</source>
+        <translation>%1 · 更新已停止</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>Waiting for data…</source>
+        <translation>正在等待数据…</translation>
+    </message>
+    <message>
+        <source>%1 · refreshing…</source>
+        <translation>%1 · 正在刷新…</translation>
+    </message>
+    <message>
+        <source>%1 · refresh failed</source>
+        <translation>%1 · 刷新失败</translation>
+    </message>
+    <message>
+        <source>%1 · out of date</source>
+        <translation>%1 · 已过期</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>Queued…</source>
+        <translation>正在排队…</translation>
+    </message>
+    <message>
+        <source>The data source reported an error.</source>
+        <translation>数据源返回错误。</translation>
+    </message>
+    <message>
+        <source>Not updating</source>
+        <translation>已停止更新</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::Card</name>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::CommandBar</name>
     <message>
         <source>Dashboard</source>
@@ -48655,6 +50674,17 @@ Click to cycle • Right-click for menu</source>
     </message>
 </context>
 <context>
+    <name>fincept::ui::LoadingSkeleton</name>
+    <message>
+        <source>Loading</source>
+        <translation>正在加载</translation>
+    </message>
+    <message>
+        <source>%1 % done</source>
+        <translation>已完成 %1%</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::NavigationBar</name>
     <message>
         <source> LIVE</source>
@@ -48663,6 +50693,17 @@ Click to cycle • Right-click for menu</source>
     <message>
         <source>LOGOUT</source>
         <translation>退出登录</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::NotifBell</name>
+    <message>
+        <source>ALERTS</source>
+        <translation>提醒</translation>
+    </message>
+    <message>
+        <source>ALERTS [%1]</source>
+        <translation>提醒 [%1]</translation>
     </message>
 </context>
 <context>
@@ -48678,6 +50719,96 @@ Click to cycle • Right-click for menu</source>
     <message>
         <source>No notifications</source>
         <translation>无通知</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::PlanBenefitsView</name>
+    <message>
+        <source>Pro has saved you %1 credits this month — your data calls use none.</source>
+        <translation>本月 Pro 已为你节省 %1 积分，数据调用无需消耗积分。</translation>
+    </message>
+    <message>
+        <source>Your Pro plan is active: data calls use no credits, so your balance is kept for AI.</source>
+        <translation>你的 Pro 套餐已生效。数据调用无需消耗积分，余额可用于 AI。</translation>
+    </message>
+    <message>
+        <source>In the last %1 days you spent %2 credits on data. Pro would have saved %3 of them.</source>
+        <translation>过去 %1 天，你共花费 %2 积分调用数据。使用 Pro 可节省其中的 %3 积分。</translation>
+    </message>
+    <message>
+        <source>On Pro, market, macro and research data use no credits — your balance is kept for AI.</source>
+        <translation>使用 Pro 获取市场、宏观和研究数据无需消耗积分，余额可用于 AI。</translation>
+    </message>
+    <message>
+        <source>%1 credits from your last pass are waiting — renew Pro to get them back.</source>
+        <translation>续订 Pro 即可恢复上期剩余的 %1 积分。</translation>
+    </message>
+    <message>
+        <source>%1 credits from your last pass are waiting — renew Pro by %2 to get them back.</source>
+        <translation>在 %2 前续订 Pro 即可恢复上期剩余的 %1 积分。</translation>
+    </message>
+    <message>
+        <source>INCLUDED IN YOUR PLAN</source>
+        <translation>当前套餐已包含</translation>
+    </message>
+    <message>
+        <source>WHAT PRO ADDS</source>
+        <translation>Pro 新增权益</translation>
+    </message>
+    <message>
+        <source>Active</source>
+        <translation>已生效</translation>
+    </message>
+    <message>
+        <source>Available with Pro</source>
+        <translation>Pro 可用</translation>
+    </message>
+    <message>
+        <source>FREE</source>
+        <translation>免费版</translation>
+    </message>
+    <message>
+        <source>PRO</source>
+        <translation>专业版</translation>
+    </message>
+    <message>
+        <source>WHAT A CALL COSTS</source>
+        <translation>每次调用费用</translation>
+    </message>
+    <message>
+        <source>UPGRADE TO PRO</source>
+        <translation>升级到 Pro</translation>
+    </message>
+    <message>
+        <source>Open Plans &amp;&amp; Pricing</source>
+        <translation>查看套餐与价格</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::PlanHintLabel</name>
+    <message>
+        <source>%1 included — no credits used</source>
+        <translation>已包含 %1，无需消耗积分</translation>
+    </message>
+    <message>
+        <source>%1
+Your Pro plan: %2. Free accounts pay %3.</source>
+        <translation>%1
+你的 Pro 套餐收费为 %2。免费账户收费为 %3。</translation>
+    </message>
+    <message>
+        <source>Included with Pro</source>
+        <translation>Pro 套餐已包含</translation>
+    </message>
+    <message>
+        <source>%1 with Pro</source>
+        <translation>Pro 套餐收费为 %1</translation>
+    </message>
+    <message>
+        <source>%1
+Free: %2. Pro ($10/month): %3. Click to see Plans &amp; Pricing.</source>
+        <translation>%1
+免费套餐收费为 %2。Pro（每月 10 美元）收费为 %3。点击查看套餐与价格。</translation>
     </message>
 </context>
 <context>
@@ -48902,6 +51033,13 @@ It downloads several GB and runs in the background, so you can keep using the te
     <message>
         <source>Published %1 to group A · %2</source>
         <translation>已将 %1 发布至 A 组 · %2</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ScreenCommandBar</name>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
     </message>
 </context>
 <context>
@@ -50325,12 +52463,577 @@ to edit properties</source>
         <source>Orders awaiting approval — click to review</source>
         <translation>订单正在等待审批 — 点击查看</translation>
     </message>
+    <message>
+        <source>Action Center — no orders awaiting approval. Click for history and the kill switch.</source>
+        <translation>操作中心暂无待审批订单。点击查看历史记录或使用紧急撤单平仓功能。</translation>
+    </message>
+    <message>
+        <source>%1 order(s) awaiting approval — click to review</source>
+        <translation>有 %1 笔订单待审批，点击查看</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PendingOrdersPanel</name>
     <message>
         <source>PENDING ORDERS</source>
-        <translation>待处理订单</translation>
+        <translation>待审批订单</translation>
+    </message>
+    <message>
+        <source>Account:</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>待审批</translation>
+    </message>
+    <message>
+        <source>Approved</source>
+        <translation>已批准</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>已拒绝</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Expire after:</source>
+        <translation>审批时限</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> 分钟</translation>
+    </message>
+    <message>
+        <source>Approval window for newly queued orders. An order not approved in time is auto-rejected — it is never sent at a price that is minutes old.</source>
+        <translation>新入队订单的审批时限。超时未批准的订单将自动被拒绝，避免以几分钟前的价格发单。</translation>
+    </message>
+    <message>
+        <source>Pending order approval window in minutes</source>
+        <translation>订单审批时限（分钟）</translation>
+    </message>
+    <message>
+        <source>KILL SWITCH</source>
+        <translation>紧急撤单平仓</translation>
+    </message>
+    <message>
+        <source>Cancel every open order and square off every open position on all LIVE accounts</source>
+        <translation>撤销所有实盘账户的未成交订单并全部平仓</translation>
+    </message>
+    <message>
+        <source>Kill switch: cancel all orders and square off all positions on live accounts</source>
+        <translation>紧急撤单平仓：撤销实盘账户的所有订单并全部平仓</translation>
+    </message>
+    <message>
+        <source>PENDING</source>
+        <translation>待审批</translation>
+    </message>
+    <message>
+        <source>APPROVED</source>
+        <translation>已批准</translation>
+    </message>
+    <message>
+        <source>REJECTED</source>
+        <translation>已拒绝</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>APPROVE ALL</source>
+        <translation>全部批准</translation>
+    </message>
+    <message>
+        <source>REJECT ALL</source>
+        <translation>全部拒绝</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>Expires</source>
+        <translation>剩余时间</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Price Type</source>
+        <translation>价格类型</translation>
+    </message>
+    <message>
+        <source>Qty</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Approve all pending orders</source>
+        <translation>批准所有待审批订单</translation>
+    </message>
+    <message>
+        <source>Reject all pending orders</source>
+        <translation>拒绝所有待审批订单</translation>
+    </message>
+    <message>
+        <source>Approve All</source>
+        <translation>全部批准</translation>
+    </message>
+    <message>
+        <source>There are no pending orders to approve.</source>
+        <translation>没有可批准的待审批订单。</translation>
+    </message>
+    <message>
+        <source>ALL accounts</source>
+        <translation>所有账户</translation>
+    </message>
+    <message>
+        <source>Send %1 pending order(s) to the broker now?
+
+  Account scope: %2
+  %3 BUY  ·  %4 SELL
+
+Each order executes immediately. There is no per-order review.</source>
+        <translation>立即向券商发送 %1 笔待审批订单吗？
+
+  账户范围：%2
+  买入 %3 笔 · 卖出 %4 笔
+
+每笔订单都会立即执行，不再逐笔审核。</translation>
+    </message>
+    <message>
+        <source>
+
+⚠  %1 of these are past their approval window and will be REFUSED
+as expired rather than executed. Re-place them if you still want the trade.</source>
+        <translation>
+
+⚠  其中 %1 笔订单已超过审批时限，将因过期被拒绝，
+不会执行。如仍需交易，请重新下单。</translation>
+    </message>
+    <message>
+        <source>Reject All</source>
+        <translation>全部拒绝</translation>
+    </message>
+    <message>
+        <source>Select a specific account to reject all its pending orders.</source>
+        <translation>请先选择一个账户，再拒绝该账户的所有待审批订单。</translation>
+    </message>
+    <message>
+        <source>Rejection reason:</source>
+        <translation>拒绝原因</translation>
+    </message>
+    <message>
+        <source>Rejected by user</source>
+        <translation>用户拒绝</translation>
+    </message>
+    <message>
+        <source>All Accounts</source>
+        <translation>所有账户</translation>
+    </message>
+    <message>
+        <source>Queued %1</source>
+        <translation>%1 入队</translation>
+    </message>
+    <message>
+        <source>Auto-rejected at %1 if not approved</source>
+        <translation>如未获批准，将于 %1 自动拒绝</translation>
+    </message>
+    <message>
+        <source>Unknown queue time — this order cannot be approved</source>
+        <translation>入队时间未知，无法批准此订单</translation>
+    </message>
+    <message>
+        <source>trg %1</source>
+        <translation>触发价 %1</translation>
+    </message>
+    <message>
+        <source>Approve</source>
+        <translation>批准</translation>
+    </message>
+    <message>
+        <source>Approve %1 %2 %3</source>
+        <translation>批准%1 %2 %3</translation>
+    </message>
+    <message>
+        <source>Reject</source>
+        <translation>拒绝</translation>
+    </message>
+    <message>
+        <source>Reject %1 %2 %3</source>
+        <translation>拒绝%1 %2 %3</translation>
+    </message>
+    <message>
+        <source>any account</source>
+        <translation>所有账户</translation>
+    </message>
+    <message>
+        <source>No orders awaiting approval</source>
+        <translation>没有待审批订单</translation>
+    </message>
+    <message>
+        <source>Orders placed by AI agents, workflows, broadcasts and baskets on a Semi-Auto account wait here for your approval before they reach the broker. Nothing is waiting for %1.</source>
+        <translation>半自动账户中，AI 智能体、工作流、广播和篮子交易提交的订单须在此获批后才会发往券商。%1 当前没有待审批订单。</translation>
+    </message>
+    <message>
+        <source>SHOW HISTORY</source>
+        <translation>查看历史记录</translation>
+    </message>
+    <message>
+        <source>Approved and rejected orders of this account scope</source>
+        <translation>所选账户范围内已批准和已拒绝的订单</translation>
+    </message>
+    <message>
+        <source>No queued orders yet</source>
+        <translation>暂无排队记录</translation>
+    </message>
+    <message>
+        <source>When an agent, workflow, broadcast or basket places an order on a Semi-Auto account, it is queued here for approval. The account mode is set in Account Management.</source>
+        <translation>半自动账户中，智能体、工作流、广播或篮子交易提交的订单会在此排队等待审批。可在“账户管理”中设置账户模式。</translation>
+    </message>
+    <message>
+        <source>No approved orders</source>
+        <translation>暂无已批准订单</translation>
+    </message>
+    <message>
+        <source>No rejected orders</source>
+        <translation>暂无已拒绝订单</translation>
+    </message>
+    <message>
+        <source>No queued order for %1 has been approved yet.</source>
+        <translation>%1 尚无排队订单获批。</translation>
+    </message>
+    <message>
+        <source>No queued order for %1 has been rejected or expired.</source>
+        <translation>%1 尚无排队订单被拒绝或过期。</translation>
+    </message>
+    <message>
+        <source>SHOW ALL</source>
+        <translation>显示全部</translation>
+    </message>
+    <message>
+        <source>EXPIRED</source>
+        <translation>已过期</translation>
+    </message>
+    <message>
+        <source>%1h %2m</source>
+        <translation>%1 小时 %2 分钟</translation>
+    </message>
+    <message>
+        <source>unknown age</source>
+        <translation>入队时间未知</translation>
+    </message>
+    <message>
+        <source>%1s ago</source>
+        <translation>%1 秒前</translation>
+    </message>
+    <message>
+        <source>%1m ago</source>
+        <translation>%1 分钟前</translation>
+    </message>
+    <message>
+        <source>%1h %2m ago</source>
+        <translation>%1 小时 %2 分钟前</translation>
+    </message>
+    <message>
+        <source>%1d ago</source>
+        <translation>%1 天前</translation>
+    </message>
+    <message>
+        <source>Approve Order</source>
+        <translation>批准订单</translation>
+    </message>
+    <message>
+        <source>This order is no longer in the queue. Refreshing the list.</source>
+        <translation>此订单已不在队列中，正在刷新列表。</translation>
+    </message>
+    <message>
+        <source>This order was already %1 — nothing was sent.</source>
+        <translation>此订单的状态已变为“%1”，未发送订单。</translation>
+    </message>
+    <message>
+        <source>This order's approval window has closed — it was rejected as expired and nothing was sent. Re-place it if you still want the trade.</source>
+        <translation>此订单已超过审批时限，因过期被拒绝，未发送。如仍需交易，请重新下单。</translation>
+    </message>
+    <message>
+        <source>Send this order to the broker now?
+
+  Symbol:     %1
+  Exchange:   %2
+  Side:       %3
+  Quantity:   %4
+  Price type: %5
+  Order type: %6
+  Account:    %7
+  Strategy:   %8
+  Queued:     %9</source>
+        <translation>立即向券商发送此订单吗？
+
+  代码：%1
+  交易所：%2
+  方向：%3
+  数量：%4
+  价格类型：%5
+  订单类型：%6
+  账户：%7
+  策略：%8
+  入队时间：%9</translation>
+    </message>
+    <message>
+        <source>
+  Limit price: %1</source>
+        <translation>
+  限价：%1</translation>
+    </message>
+    <message>
+        <source>
+  Trigger:    %1</source>
+        <translation>
+  触发价：%1</translation>
+    </message>
+    <message>
+        <source>
+  Product:    %1</source>
+        <translation>
+  产品：%1</translation>
+    </message>
+    <message>
+        <source>
+  Mode:       LIVE — REAL MONEY</source>
+        <translation>
+  模式：实盘（真实资金）</translation>
+    </message>
+    <message>
+        <source>
+  Mode:       PAPER (simulated)</source>
+        <translation>
+  模式：模拟盘（模拟交易）</translation>
+    </message>
+    <message>
+        <source>
+  Expires in: %1</source>
+        <translation>
+  剩余审批时间：%1</translation>
+    </message>
+    <message>
+        <source>
+
+⚠  This order's approval window is about to close. If it closes while
+this dialog is open the order is refused, not sent.</source>
+        <translation>
+
+⚠  此订单即将超过审批时限。若在对话框打开期间超时，
+订单将被拒绝，不会发送。</translation>
+    </message>
+    <message>
+        <source>
+
+A MARKET order fills at the price when you approve, not the price
+that existed when it was queued.</source>
+        <translation>
+
+市价单按批准时的市场价格成交，
+与入队时的价格可能不同。</translation>
+    </message>
+    <message>
+        <source>Reject Order</source>
+        <translation>拒绝订单</translation>
+    </message>
+    <message>
+        <source>Kill Switch</source>
+        <translation>紧急撤单平仓</translation>
+    </message>
+    <message>
+        <source>The kill switch is already running — wait for its report.</source>
+        <translation>紧急撤单平仓正在执行，请等待报告。</translation>
+    </message>
+    <message>
+        <source>There is no active LIVE account — nothing to cancel or square off.
+
+Paper accounts are not touched by the kill switch; use SQUARE OFF ALL on the trading screen for those.</source>
+        <translation>没有活跃的实盘账户，无需撤单或平仓。
+
+紧急撤单平仓不影响模拟账户。请在交易页面使用“全部平仓”处理模拟账户。</translation>
+    </message>
+    <message>
+        <source>KILL SWITCH — real money.
+
+On EVERY active LIVE account below this will:
+  1. reject every order still waiting for approval here
+  2. cancel ALL open / pending orders at the broker
+  3. square off ALL open positions with MARKET orders
+
+Holdings (delivery stock already in your demat) are NOT sold. Paper accounts are skipped.
+Algo deployments and agents are NOT stopped by this — pause them separately.
+
+Accounts (%1):
+%2
+
+Type KILL to confirm.</source>
+        <translation>紧急撤单平仓涉及真实资金。
+
+将对下列每个活跃的实盘账户执行以下操作：
+  1. 拒绝此处所有待审批订单
+  2. 撤销券商处所有未成交或待处理订单
+  3. 以市价单平掉所有未平仓头寸
+
+不会卖出已交割至证券托管账户的股票，也不会处理模拟账户。
+已部署的算法和智能体仍会运行，请另行暂停。
+
+账户（%1 个）：
+%2
+
+请输入 KILL 确认。</translation>
+    </message>
+    <message>
+        <source>Not confirmed — nothing was done.</source>
+        <translation>未确认，未执行任何操作。</translation>
+    </message>
+    <message>
+        <source>• %1 [%2] — skipped (%3)%4</source>
+        <translation>• %1 [%2] · 已跳过（%3）%4</translation>
+    </message>
+    <message>
+        <source>, %1 queued rejected</source>
+        <translation>，已拒绝 %1 笔排队订单</translation>
+    </message>
+    <message>
+        <source>• %1 [%2] — %3: %4 orders cancelled (%5 failed), %6 positions closed (%7 failed), %8 queued rejected</source>
+        <translation>• %1 [%2] · %3：已撤单 %4 笔（失败 %5 笔），已平仓 %6 个头寸（失败 %7 个），已拒绝 %8 笔排队订单</translation>
+    </message>
+    <message>
+        <source>CHECK BROKER</source>
+        <translation>请在券商端核查</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>Kill switch finished. Every live account reported success.
+
+</source>
+        <translation>紧急撤单平仓已完成。所有实盘账户均报告成功。
+
+</translation>
+    </message>
+    <message>
+        <source>Kill switch finished WITH ERRORS. Verify the accounts marked CHECK BROKER in the broker's own terminal now.
+
+</source>
+        <translation>紧急撤单平仓已结束，但出现错误。请立即在券商终端核查标有“请在券商端核查”的账户。
+
+</translation>
+    </message>
+    <message>
+        <source>Kill Switch Report</source>
+        <translation>紧急撤单平仓报告</translation>
+    </message>
+    <message>
+        <source>The kill switch is already running.</source>
+        <translation>紧急撤单平仓正在执行。</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>LIMIT</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>SL</source>
+        <translation>止损限价（SL）</translation>
+    </message>
+    <message>
+        <source>SL-M</source>
+        <translation>止损市价（SL-M）</translation>
+    </message>
+    <message>
+        <source>placeorder</source>
+        <translation>普通订单</translation>
+    </message>
+    <message>
+        <source>smartorder</source>
+        <translation>智能订单</translation>
+    </message>
+    <message>
+        <source>placegttorder</source>
+        <translation>GTT 触发单</translation>
+    </message>
+    <message>
+        <source>basketorder</source>
+        <translation>篮子订单</translation>
+    </message>
+    <message>
+        <source>Basket (%1 orders)</source>
+        <translation>篮子（%1 笔订单）</translation>
+    </message>
+    <message>
+        <source>Multiple</source>
+        <translation>多种</translation>
+    </message>
+    <message>
+        <source>splitorder</source>
+        <translation>拆分订单</translation>
+    </message>
+    <message>
+        <source> (split: </source>
+        <translation> (每笔：</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::PaginationBar</name>
+    <message>
+        <source>rows</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>%1-%2 of %3</source>
+        <translation>第 %1–%2 行，共 %3 行</translation>
+    </message>
+    <message>
+        <source>0 rows</source>
+        <translation>0 行</translation>
+    </message>
+    <message>
+        <source>Page %1 / %2</source>
+        <translation>第 %1 / %2 页</translation>
     </message>
 </context>
 <context>

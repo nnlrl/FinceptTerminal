@@ -223,7 +223,8 @@ class EmptyStateSuggestion : public QAbstractButton {
         setText(es_button_text(s.label));
         setAccessibleName(s.label);
         setAccessibleDescription(s.secondary);
-        setToolTip(s.tooltip);
+        setToolTip(s.tooltip.isEmpty() ? (s.secondary.isEmpty() ? s.label : s.label + '\n' + s.secondary)
+                                       : s.tooltip);
         updateGeometry();
         update();
     }
@@ -512,7 +513,9 @@ EmptyState::EmptyState(QWidget* parent) : QWidget(parent) {
     suggestions_box_->hide();
     col->addWidget(suggestions_box_);
 
-    outer_->addWidget(column_, 0, Qt::AlignHCenter);
+    // Match the width used by measure(). AlignHCenter would shrink a wrapped label
+    // to its preferred width, adding unaccounted lines and clipping Chinese text.
+    outer_->addWidget(column_);
     outer_->addStretch(1);
 
     // The column's width and the fit follow the base font; re-fit once a change

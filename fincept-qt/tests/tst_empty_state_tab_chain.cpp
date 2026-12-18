@@ -4,6 +4,9 @@
 // without any "QWidget::setTabOrder: 'first' and 'second' must be in the same window" warning,
 // and once parented and shown the order must read DETAILS → rows → primary → secondary → suggestions.
 #include "ui/widgets/EmptyState.h"
+#include "ui/theme/ThemeManager.h"
+
+#include <QLabel>
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -120,6 +123,30 @@ class TstEmptyStateTabChain : public QObject {
         QVERIFY(QTest::qWaitForWindowExposed(&host));
         QVERIFY2(g_tab_order_warnings.isEmpty(), qPrintable(g_tab_order_warnings.join('\n')));
         QCOMPARE(chain_names(es), kExpected);
+    }
+
+    void approval_message_fits_at_large_font_size() {
+        using fincept::ui::EmptyState;
+        auto& theme = fincept::ui::ThemeManager::instance();
+        theme.apply_font("Helvetica", 24);
+        EmptyState es;
+        es.set_compact(true);
+        auto spec = EmptyState::no_data_spec(
+            QStringLiteral("没有待审批订单"),
+            QStringLiteral("半自动账户中，AI 智能体、工作流、广播和篮子交易提交的订单须在此获批后才会发往券商。"
+                           "所有账户当前没有待审批订单。"));
+        spec.secondary = QStringLiteral("查看历史记录");
+        es.apply(spec);
+        es.resize(800, 240);
+        es.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&es));
+        QCoreApplication::processEvents();
+        bool readable = false;
+        for (auto* label : es.findChildren<QLabel*>())
+            if (label->text() == spec.message && label->isVisible())
+                readable = label->height() >= label->heightForWidth(label->width());
+        theme.apply_font("Helvetica", fincept::ui::ThemeManager::kDefaultFontPx);
+        QVERIFY(readable);
     }
 
     void moved_between_windows() {

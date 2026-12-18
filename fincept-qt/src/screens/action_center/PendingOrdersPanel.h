@@ -55,6 +55,7 @@ class PendingOrdersPanel : public QWidget {
 
   private:
     void build_ui();
+    void update_action_hints();
     void retranslateUi();
     void reload_accounts(); // refresh the account selector from AccountManager
     void refresh();         // reload table + stats for the active filter

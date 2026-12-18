@@ -22,7 +22,7 @@ void WebhookProvider::save_fields(SettingsRepository& r, const QString& cat) {
 
 void WebhookProvider::send(const NotificationRequest& req, std::function<void(bool, QString)> cb) {
     if (!is_configured()) {
-        cb(false, "Not configured");
+        cb(false, not_configured_message());
         return;
     }
 
