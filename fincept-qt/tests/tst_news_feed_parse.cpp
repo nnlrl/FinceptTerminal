@@ -186,6 +186,17 @@ class TestNewsFeedParse : public QObject {
         QVERIFY(f.items[2].detail_text.isEmpty());
     }
 
+    void supplied_body_is_preserved_past_the_list_excerpt() {
+        const QByteArray body = QByteArray("A sentence. ").repeated(2500) + "Final paragraph.";
+        const Feed f = parse_feed(
+            "<rss xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel><item>"
+            "<title>Story</title><description>Short</description><content:encoded>" +
+            body + "</content:encoded></item></channel></rss>");
+        QCOMPARE(f.items.size(), 1);
+        QCOMPARE(f.items[0].summary, QStringLiteral("Short"));
+        QCOMPARE(f.items[0].detail_text, QStringLiteral("Short\n\n") + QString::fromUtf8(body));
+    }
+
     void parses_rdf() {
         const QByteArray xml =
             "<?xml version=\"1.0\"?><rdf:RDF xmlns=\"http://purl.org/rss/1.0/\" "

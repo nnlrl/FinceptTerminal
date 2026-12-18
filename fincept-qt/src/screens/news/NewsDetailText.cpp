@@ -78,9 +78,9 @@ void NewsDetailText::translate_part(qsizetype start, const QString& target, QStr
     constexpr qsizetype limit = 4000;
     qsizetype end = std::min(start + limit, original_.size());
     if (end < original_.size()) {
-        const auto space = original_.lastIndexOf(QLatin1Char(' '), end - 1);
-        if (space > start + limit / 2)
-            end = space + 1;
+        const auto space = QStringView(original_).sliced(start, limit).lastIndexOf(QLatin1Char(' '));
+        if (space > limit / 2)
+            end = start + space + 1;
         else if (original_.at(end).isLowSurrogate())
             --end;
     }

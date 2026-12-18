@@ -410,9 +410,7 @@ inline qint64 parse_time(const QString& text_in, int naive_offset_min = 0) {
 // ── Feed parsing ────────────────────────────────────────────────────────────
 
 /// Plain publisher text only. The list/search excerpt is kept separately.
-/// Bound retained text even if an item embeds a very large document.
 inline QString detail_text(const QString& title, const QString& summary, const QString& body) {
-    constexpr int max_chars = 24000;
     auto plain = [&](const QString& raw) {
         static const QRegularExpression hidden(
             QStringLiteral(R"(<(script|style)\b[^>]*>.*?(?:</\1\s*>|$))"),
@@ -431,10 +429,6 @@ inline QString detail_text(const QString& title, const QString& summary, const Q
         text = content;
     else if (!content.isEmpty())
         text += QStringLiteral("\n\n") + content;
-    if (text.size() > max_chars) {
-        text.truncate(max_chars - (text.at(max_chars).isLowSurrogate() ? 1 : 0));
-        text += QChar(0x2026);
-    }
     return text.isEmpty() ? QStringLiteral("") : text;
 }
 

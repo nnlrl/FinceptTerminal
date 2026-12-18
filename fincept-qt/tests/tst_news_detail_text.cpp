@@ -119,7 +119,7 @@ class TestNewsDetailText : public QObject {
         auto* label = view.findChild<QLabel*>();
         NewsArticle story;
         story.headline = "A headline";
-        story.detail_text = QStringLiteral("Summary\n\n") + QStringLiteral("More news. ").repeated(800);
+        story.detail_text = QStringLiteral("Summary\n\n") + QStringLiteral("More news. ").repeated(2500);
         view.set_article(story);
         button->click();
         QCOMPARE(parts.size(), 1);
