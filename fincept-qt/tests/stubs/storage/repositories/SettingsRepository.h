@@ -23,8 +23,11 @@ class SettingsRepository {
         return Result<void>::ok();
     }
     enum class EmptyValue { UseDefault, Preserve };
+    bool fail_reads = false;
     Result<QString> get(const QString& key, const QString& default_val = {},
                         EmptyValue empty_value = EmptyValue::UseDefault) {
+        if (fail_reads)
+            return Result<QString>::err("database is locked");
         const QString value = values_.value(key, default_val);
         return Result<QString>::ok(value.isEmpty() && empty_value == EmptyValue::UseDefault ? default_val : value);
     }

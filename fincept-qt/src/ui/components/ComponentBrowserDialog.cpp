@@ -6,6 +6,7 @@
 #include "ui/theme/Theme.h"
 #include "ui/widgets/ThemeHelpers.h"
 
+#include <QCoreApplication>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QKeyEvent>
@@ -119,7 +120,7 @@ void ComponentBrowserDialog::build_ui() {
     auto* all_item = new QListWidgetItem(tr("All"), category_list_);
     all_item->setData(Qt::UserRole, QString());
     for (const QString& c : ComponentCatalog::instance().categories()) {
-        auto* item = new QListWidgetItem(c, category_list_);
+        auto* item = new QListWidgetItem(QCoreApplication::translate("ComponentCatalog", c.toUtf8().constData()), category_list_);
         item->setData(Qt::UserRole, c);
     }
     category_list_->setCurrentRow(0);
@@ -157,10 +158,13 @@ void ComponentBrowserDialog::rebuild_cards() {
         // Empty active_category_ means "All" — show every category.
         if (!active_category_.isEmpty() && m.category != active_category_)
             continue;
-        if (!matches_query(m, search_query_))
+        ComponentMeta localized = m;
+        localized.title = QCoreApplication::translate("ComponentCatalog", m.title.toUtf8().constData());
+        localized.description = QCoreApplication::translate("ComponentCatalog", m.description.toUtf8().constData());
+        if (!matches_query(m, search_query_) && !matches_query(localized, search_query_))
             continue;
 
-        auto* card = new ComponentCard(m, grid_host_);
+        auto* card = new ComponentCard(localized, grid_host_);
         connect(card, &ComponentCard::activated, this, [this](const QString& id) {
             emit component_chosen(id);
             accept();
@@ -211,10 +215,14 @@ void ComponentBrowserDialog::retranslateUi() {
         title_label_->setText(tr("COMPONENT BROWSER"));
     if (search_)
         search_->setPlaceholderText(tr("Search components…"));
-    // Row 0 is the "All" sentinel — only its display text is translatable.
-    // Category-id rows carry data values (their UserRole id) and are left as-is.
-    if (category_list_ && category_list_->count() > 0)
+    if (category_list_ && category_list_->count() > 0) {
         category_list_->item(0)->setText(tr("All"));
+        for (int i = 1; i < category_list_->count(); ++i) {
+            auto* item = category_list_->item(i);
+            const auto id = item->data(Qt::UserRole).toString();
+            item->setText(QCoreApplication::translate("ComponentCatalog", id.toUtf8().constData()));
+        }
+    }
     // The count label embeds the live result count — rebuild_cards() re-applies
     // it with the active translator.
     rebuild_cards();

@@ -1,6 +1,7 @@
 #pragma once
 #include "core/result/Result.h"
 
+#include <QCoreApplication>
 #include <QKeySequence>
 #include <QString>
 #include <QStringList>
@@ -87,6 +88,15 @@ struct ActionDef {
     ActionPredicate predicate;   ///< Empty = always available.
     ActionHandler handler;       ///< Empty = no-op (placeholder).
     QList<ParameterSlot> parameter_slots;
+
+    // Keep source labels available for English search, logging and risk classification.
+    QString display_name() const {
+        if (id.startsWith("window.focus_"))
+            return QCoreApplication::translate("BuiltinActions", "Focus Window %1").arg(id.section('_', -1));
+        if (id.startsWith("window.move_to_monitor_"))
+            return QCoreApplication::translate("BuiltinActions", "Move Window to Monitor %1").arg(id.section('_', -1));
+        return QCoreApplication::translate("BuiltinActions", display.toUtf8().constData());
+    }
 };
 
 } // namespace fincept

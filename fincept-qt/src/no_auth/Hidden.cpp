@@ -32,6 +32,7 @@ bool is_hidden_entry(QStringView id) {
         u"settings.cloud_sync",
         u"settings.security",
         u"toolbar.account",
+        u"shell.logout",
         u"news.analyze",
         // Dashboard widget types and Fincept Macro datasets.
         u"maritime_vessels",

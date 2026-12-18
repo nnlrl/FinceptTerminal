@@ -1161,6 +1161,32 @@ fincept_add_test(tst_font_size_text
 target_link_libraries(tst_font_size_text PRIVATE Qt6::Widgets)
 set_tests_properties(tst_font_size_text PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# Real toolbar controls and command index against the embedded UI catalog.
+fincept_add_test(tst_navigation_language
+    tst_navigation_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/core/i18n/LanguageManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/command/CommandSeed.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/command/CommandRegistry.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/command/CommandRank.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/command/CommandIndex.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/command/CommandUsage.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/Hidden.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/navigation/FKeyBar.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/navigation/search/SearchField.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_link_libraries(tst_navigation_language PRIVATE Qt6::Widgets)
+target_include_directories(tst_navigation_language BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+target_compile_definitions(tst_navigation_language PRIVATE FINCEPT_NO_AUTH=1)
+set_tests_properties(tst_navigation_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+qt6_add_resources(tst_navigation_language "test_navigation_i18n"
+    PREFIX "/i18n"
+    BASE "${PROJECT_BINARY_DIR}"
+    FILES "${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 # src/ui/navigation/KeyRouting — the routing rule and the application router
 # against real QShortcut / QAction / widgets (offscreen platform).
 fincept_add_test(tst_key_routing

@@ -24,6 +24,7 @@ namespace {
 // chosen QScreen*. No signals — kept Q_OBJECT-free so MOC doesn't need to
 // see this anonymous-namespace type.
 class MonitorMapWidget : public QWidget {
+    Q_DECLARE_TR_FUNCTIONS(fincept::MonitorMapWidget)
   public:
     using ClickHandler = std::function<void(QScreen*)>;
 

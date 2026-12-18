@@ -90,14 +90,14 @@ void ComponentCard::build_ui() {
     auto* cat_row = new QHBoxLayout;
     cat_row->setContentsMargins(0, 0, 0, 0);
     cat_row->setSpacing(0);
-    auto* cat = new QLabel(meta_.category.toUpper(), body);
+    auto* cat = new QLabel(QCoreApplication::translate("ComponentCatalog", meta_.category.toUtf8().constData()).toUpper(), body);
     cat->setStyleSheet(
         QString("color:%1;font-size:" + fincept::ui::fonts::px(-4) + "px;letter-spacing:1.5px;font-weight:700;").arg(category_color(meta_.category)));
     cat_row->addWidget(cat);
     cat_row->addStretch(1);
     auto* stars = new QLabel(popularity_stars(meta_.popularity), body);
     stars->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fonts::px(-2) + "px;").arg(colors::AMBER()));
-    stars->setToolTip(QString("Use count: %1").arg(meta_.popularity));
+    stars->setToolTip(tr("Use count: %1").arg(meta_.popularity));
     cat_row->addWidget(stars);
     bl->addLayout(cat_row);
 
@@ -111,6 +111,7 @@ void ComponentCard::build_ui() {
     desc->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fonts::px(-3) + "px;").arg(colors::TEXT_SECONDARY()));
     const QString text = meta_.description.isEmpty() ? QStringLiteral(" ") : meta_.description;
     desc->setText(text);
+    desc->setToolTip(text);
     bl->addWidget(desc);
     bl->addStretch(1);
 

@@ -101,13 +101,13 @@ Result<void> handler_screenshot(const CommandContext& ctx) {
     if (!scr)
         scr = QApplication::primaryScreen();
     if (!scr)
-        return Result<void>::err("No screen available for screenshot");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "No screen available for screenshot").toStdString());
 
     QPixmap px = scr->grabWindow(ctx.focused_frame->winId());
     const QString path = QFileDialog::getSaveFileName(
-        ctx.focused_frame, "Save Screenshot",
+        ctx.focused_frame, QCoreApplication::translate("BuiltinActions", "Save Screenshot"),
         QDir::homePath() + QLatin1Char('/') + edition::screenshot_file_name(QDateTime::currentDateTime()),
-        "PNG Images (*.png)");
+        QCoreApplication::translate("BuiltinActions", "PNG Images (*.png)"));
     if (!path.isEmpty()) {
         px.save(path, "PNG");
         LOG_INFO(kBuiltinTag, QString("Screenshot saved: %1").arg(path));
@@ -158,7 +158,7 @@ Result<void> handler_toggle_debug_overlay(const CommandContext& ctx) {
 Result<void> handler_layout_save(const CommandContext& ctx) {
     const QString name = ctx.args.value(QStringLiteral("name")).toString().trimmed();
     if (name.isEmpty())
-        return Result<void>::err("Missing 'name' argument");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Missing 'name' argument").toStdString());
 
     // Phase 6 final: capture the live shell state via WorkspaceShell.
     // If a layout with the same name already exists, preserve its UUID +
@@ -193,12 +193,12 @@ Result<void> handler_layout_save_as(const CommandContext& ctx) {
 Result<void> handler_layout_switch(const CommandContext& ctx) {
     const QString name_or_id = ctx.args.value(QStringLiteral("name")).toString().trimmed();
     if (name_or_id.isEmpty())
-        return Result<void>::err("Missing 'name' argument");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Missing 'name' argument").toStdString());
     LayoutId id = LayoutCatalog::instance().find_by_name(name_or_id);
     if (id.is_null())
         id = LayoutId::from_string(name_or_id);
     if (id.is_null())
-        return Result<void>::err(("No layout named " + name_or_id).toStdString());
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "No layout named %1").arg(name_or_id).toStdString());
 
     auto r = LayoutCatalog::instance().load_workspace(id);
     if (r.is_err())
@@ -232,10 +232,10 @@ Result<void> handler_layout_export(const CommandContext& ctx) {
     const QString name = ctx.args.value(QStringLiteral("name")).toString().trimmed();
     const QString path = ctx.args.value(QStringLiteral("path")).toString().trimmed();
     if (name.isEmpty() || path.isEmpty())
-        return Result<void>::err("layout.export needs 'name' and 'path' arguments");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "layout.export needs 'name' and 'path' arguments").toStdString());
     LayoutId id = LayoutCatalog::instance().find_by_name(name);
     if (id.is_null())
-        return Result<void>::err(("No layout named " + name).toStdString());
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "No layout named %1").arg(name).toStdString());
     auto r = LayoutCatalog::instance().export_to(id, path);
     if (r.is_err())
         return Result<void>::err(r.error());
@@ -246,7 +246,7 @@ Result<void> handler_layout_export(const CommandContext& ctx) {
 Result<void> handler_layout_import(const CommandContext& ctx) {
     const QString path = ctx.args.value(QStringLiteral("path")).toString().trimmed();
     if (path.isEmpty())
-        return Result<void>::err("layout.import needs 'path' argument");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "layout.import needs 'path' argument").toStdString());
     auto r = LayoutCatalog::instance().import_from(path);
     if (r.is_err())
         return Result<void>::err(r.error());
@@ -331,12 +331,12 @@ Result<void> handler_tear_off(const CommandContext& ctx) {
         return Result<void>::ok();
     auto* router = ctx.focused_frame->dock_router();
     if (!router)
-        return Result<void>::err("Focused frame has no dock router");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Focused frame has no dock router").toStdString());
     const QString id = focused_panel_id_(ctx.focused_frame);
     if (id.isEmpty())
-        return Result<void>::err("No focused panel to tear off");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "No focused panel to tear off").toStdString());
     return router->tear_off_to_new_frame(id) ? Result<void>::ok()
-                                             : Result<void>::err("tear_off_to_new_frame returned false");
+                                             : Result<void>::err(QCoreApplication::translate("BuiltinActions", "tear_off_to_new_frame returned false").toStdString());
 }
 
 // ── Phase 7 polish: link.* actions ──────────────────────────────────────────
@@ -379,12 +379,12 @@ SymbolGroup parse_group_arg_(const QVariant& v) {
 Result<void> handler_link_set_group(const CommandContext& ctx) {
     auto* linked = focused_linked_(ctx);
     if (!linked)
-        return Result<void>::err("Focused panel does not support linking");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Focused panel does not support linking").toStdString());
     const SymbolGroup g = parse_group_arg_(ctx.args.value(QStringLiteral("group")));
     if (g == SymbolGroup::None)
-        return Result<void>::err("Missing or invalid 'group' argument (expect A..J)");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Missing or invalid 'group' argument (expect A..J)").toStdString());
     if (!SymbolGroupRegistry::instance().enabled(g))
-        return Result<void>::err(QString("Group %1 is disabled").arg(symbol_group_letter(g)).toStdString());
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Group %1 is disabled").arg(symbol_group_letter(g)).toStdString());
 
     linked->set_group(g);
     dock_router_link_defaults::mark_user_configured_links();
@@ -404,7 +404,7 @@ Result<void> handler_link_set_group(const CommandContext& ctx) {
 Result<void> handler_link_clear_group(const CommandContext& ctx) {
     auto* linked = focused_linked_(ctx);
     if (!linked)
-        return Result<void>::err("Focused panel does not support linking");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Focused panel does not support linking").toStdString());
     linked->set_group(SymbolGroup::None);
     dock_router_link_defaults::mark_user_configured_links();
     return Result<void>::ok();
@@ -418,10 +418,10 @@ Result<void> handler_link_publish_to_group(const CommandContext& ctx) {
     //           action; SymbolRef defaults match the most common case).
     const SymbolGroup g = parse_group_arg_(ctx.args.value(QStringLiteral("group")));
     if (g == SymbolGroup::None)
-        return Result<void>::err("Missing or invalid 'group' argument");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Missing or invalid 'group' argument").toStdString());
     const QString symbol = ctx.args.value(QStringLiteral("symbol")).toString().trimmed();
     if (symbol.isEmpty())
-        return Result<void>::err("Missing 'symbol' argument");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Missing 'symbol' argument").toStdString());
 
     SymbolRef ref;
     ref.symbol = symbol.toUpper();
@@ -435,10 +435,10 @@ Result<void> handler_move_to_frame(const CommandContext& ctx) {
         return Result<void>::ok();
     auto* router = ctx.focused_frame->dock_router();
     if (!router)
-        return Result<void>::err("Focused frame has no dock router");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Focused frame has no dock router").toStdString());
     const QString id = focused_panel_id_(ctx.focused_frame);
     if (id.isEmpty())
-        return Result<void>::err("No focused panel to move");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "No focused panel to move").toStdString());
 
     // The action expects a frame_index parameter (1-based, mirroring
     // Ctrl+1..9 ergonomics). Resolve the target frame; refuse if it's
@@ -446,20 +446,20 @@ Result<void> handler_move_to_frame(const CommandContext& ctx) {
     bool ok = false;
     const int frame_index = ctx.args.value(QStringLiteral("frame_index")).toInt(&ok);
     if (!ok || frame_index < 1)
-        return Result<void>::err("Missing or invalid frame_index argument");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Missing or invalid frame_index argument").toStdString());
 
     const auto frames = WindowRegistry::instance().frames();
     if (frame_index > frames.size())
-        return Result<void>::err("frame_index out of range");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "frame_index out of range").toStdString());
     auto* target_frame = frames.at(frame_index - 1);
     if (!target_frame || target_frame == ctx.focused_frame)
-        return Result<void>::err("Target frame is the same as the focused frame");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Target frame is the same as the focused frame").toStdString());
     if (!target_frame->dock_router())
-        return Result<void>::err("Target frame has no dock router");
+        return Result<void>::err(QCoreApplication::translate("BuiltinActions", "Target frame has no dock router").toStdString());
 
     return router->move_panel_to_frame(id, target_frame->dock_router())
                ? Result<void>::ok()
-               : Result<void>::err("move_panel_to_frame returned false");
+               : Result<void>::err(QCoreApplication::translate("BuiltinActions", "move_panel_to_frame returned false").toStdString());
 }
 
 Result<void> handler_focus_window_n(int n, const CommandContext&) {

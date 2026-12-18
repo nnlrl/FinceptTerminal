@@ -26,6 +26,7 @@ class GroupBadge : public QWidget {
     void group_change_requested(fincept::SymbolGroup g);
 
   protected:
+    void changeEvent(QEvent* event) override;
     void mousePressEvent(QMouseEvent* e) override;
     void contextMenuEvent(QContextMenuEvent* e) override;
     void paintEvent(QPaintEvent* e) override;

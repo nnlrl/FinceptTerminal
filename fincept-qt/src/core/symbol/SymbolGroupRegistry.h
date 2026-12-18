@@ -41,6 +41,7 @@ class SymbolGroupRegistry : public QObject {
     void reload();
 
     QString name(SymbolGroup g) const;
+    QString display_name(SymbolGroup g) const;
     QColor color(SymbolGroup g) const;
     bool enabled(SymbolGroup g) const;
 

@@ -4,6 +4,7 @@
 #include "storage/repositories/SettingsRepository.h"
 
 #include <QCoreApplication>
+#include <QLibraryInfo>
 #include <QLocale>
 #include <QTranslator>
 
@@ -11,14 +12,7 @@ namespace fincept::i18n {
 
 namespace {
 constexpr const char* kSettingsKey = "general.language";
-constexpr const char* kDefaultCode = "en";
-
-/// Set only for the duration of the startup set_language() call that follows a
-/// *failed* read of the persisted preference. The detected/default language is
-/// then applied for this session but never written back, so a transient DB
-/// error cannot overwrite the user's real saved language. Explicit switches
-/// (LanguageSwitcher, GeneralSection) always run with this false and persist.
-bool g_suppress_language_persist = false;
+constexpr const char* kDefaultCode = "zh_CN";
 } // namespace
 
 LanguageManager& LanguageManager::instance() {
@@ -64,6 +58,10 @@ QString LanguageManager::native_name(const QString& code) {
     return code;
 }
 
+void LanguageManager::use_startup_language() {
+    apply_language(QString::fromLatin1(kDefaultCode));
+}
+
 void LanguageManager::initialize() {
     // Read the persisted preference. If it's set (even to "en"), respect it
     // — the user has made an explicit choice we should not override.
@@ -72,71 +70,21 @@ void LanguageManager::initialize() {
     // whatever we fall back to must stay session-local.
     const bool read_failed = r.is_err();
     if (read_failed) {
-        LOG_ERROR("i18n", QString("settings read failed for '%1' — applying the detected language for this session "
+        LOG_ERROR("i18n", QString("settings read failed for '%1' — applying the default language for this session "
                                   "only, leaving the stored value untouched: %2")
                               .arg(QString::fromLatin1(kSettingsKey), QString::fromStdString(r.error())));
     }
-    QString code = read_failed ? QString() : r.value();
-
-    if (code.isEmpty()) {
-        // No saved preference — try the OS locale. The Settings save in
-        // set_language() will record whatever we picked, so subsequent runs
-        // skip this detection and honour the explicit value.
-        code = detect_system_language();
-        if (!code.isEmpty() && !read_failed)
-            LOG_INFO("i18n", QStringLiteral("First launch — detected system language: %1").arg(code));
-    }
-    if (code.isEmpty())
-        code = QString::fromLatin1(kDefaultCode);
-
-    g_suppress_language_persist = read_failed;
-    set_language(code);
-    g_suppress_language_persist = false;
-}
-
-QString LanguageManager::detect_system_language() {
-    const auto supported = supported_languages();
-
-    // QLocale returns a preference-ordered list. Use the underscore separator
-    // so the strings match our .qm naming convention (e.g. "zh_CN" not "zh-CN").
-    const QStringList preferred = QLocale::system().uiLanguages(QLocale::TagSeparator::Underscore);
-
-    for (const QString& ui : preferred) {
-        // Script-tagged locales first. macOS reports UI languages with a script
-        // subtag ("zh_Hant_TW", "zh_Hans_CN"), which never matches our
-        // region-coded .qm names directly — the loop below would strip it down
-        // to "zh" and the prefix fallback would then hand every Chinese system
-        // the Simplified build, including Traditional ones. QLocale resolves
-        // the likely territory for us ("zh_Hant_TW" → "zh_TW").
-        const QString resolved = QLocale(ui).name();
-        if (supported.contains(resolved))
-            return resolved;
-
-        // Strip script/region tags from longest to shortest (e.g.
-        // "zh_Hans_CN" → "zh_Hans" → "zh") and try each form against our
-        // supported set. This catches both exact matches ("zh_CN") and
-        // language-only matches ("en").
-        QString candidate = ui;
-        while (!candidate.isEmpty()) {
-            if (supported.contains(candidate))
-                return candidate;
-            const int last = candidate.lastIndexOf(QLatin1Char('_'));
-            if (last < 0)
-                break;
-            candidate = candidate.left(last);
-        }
-        // No exact or shorter match — fall back to any supported locale that
-        // shares the same language tag (e.g. system "fr_CA" → our "fr_FR").
-        const QString lang_prefix = ui.section(QLatin1Char('_'), 0, 0);
-        for (const QString& s : supported) {
-            if (s.section(QLatin1Char('_'), 0, 0) == lang_prefix)
-                return s;
-        }
-    }
-    return QString();
+    apply_language(read_failed || r.value().isEmpty() ? QString::fromLatin1(kDefaultCode) : r.value());
 }
 
 void LanguageManager::set_language(const QString& code) {
+    // Only explicit changes create a preference. A failed startup read must never
+    // replace the user's choice, even if the database is writable again.
+    SettingsRepository::instance().set(QString::fromLatin1(kSettingsKey), code, QStringLiteral("general"));
+    apply_language(code);
+}
+
+void LanguageManager::apply_language(const QString& code) {
     // No-op if already active. We still flow through the rest of the function
     // on a "different translator load" path (e.g. retry after a missing .qm).
     if (code == current_code_ && translator_) {
@@ -149,9 +97,25 @@ void LanguageManager::set_language(const QString& code) {
         translator_ = nullptr;
     }
 
+    if (qt_base_) {
+        QCoreApplication::removeTranslator(qt_base_);
+        delete qt_base_;
+        qt_base_ = nullptr;
+    }
+
     // English is the source language — no .qm shipped. Removing the previous
     // translator is enough to fall back to the in-source strings.
     if (code != QLatin1String("en")) {
+        // Standard dialogs, buttons and edit menus have their own Qt catalog.
+        auto* base = new QTranslator(qApp);
+        const QString name = QStringLiteral("qtbase_%1.qm").arg(code);
+        if (base->load(QStringLiteral(":/i18n/") + name) ||
+            base->load(name, QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
+            QCoreApplication::installTranslator(base);
+            qt_base_ = base;
+        } else {
+            delete base;
+        }
         auto* t = new QTranslator(qApp);
         const QString resource_path = QStringLiteral(":/i18n/fincept_%1.qm").arg(code);
         if (t->load(resource_path)) {
@@ -167,14 +131,6 @@ void LanguageManager::set_language(const QString& code) {
 
     current_code_ = code;
     QLocale::setDefault(QLocale(code));
-
-    // Persist the choice. The repository call is cheap; we accept the small
-    // overhead on startup so the value is always in sync with what's running.
-    // Suppressed only when initialize() is falling back after a failed read —
-    // set() is an INSERT OR REPLACE, so writing a guess there would destroy the
-    // language the user actually chose.
-    if (!g_suppress_language_persist)
-        SettingsRepository::instance().set(QString::fromLatin1(kSettingsKey), code, QStringLiteral("general"));
 
     emit language_changed(code);
 }

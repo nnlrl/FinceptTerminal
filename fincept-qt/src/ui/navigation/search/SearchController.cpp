@@ -5,6 +5,7 @@
 #include "core/command/CommandRegistry.h"
 #include "core/command/CommandSeed.h"
 #include "core/logging/Logger.h"
+#include "no_auth/Hidden.h"
 #include "services/instruments/InstrumentResolver.h"
 #include "ui/navigation/search/SearchInstruments.h"
 #include "ui/navigation/search/SearchSources.h"
@@ -879,8 +880,13 @@ void SearchController::build_empty_state() {
         } else {
             const int i = idx.find(e.id);
             r.chip = i >= 0 ? sc_chip(idx.entry(i).item) : e.group.toUpper();
-            if (i >= 0)
-                r.agent_risk = idx.entry(i).item.agent_risk;
+            if (i >= 0) {
+                const auto& item = idx.entry(i).item;
+                r.agent_risk = item.agent_risk;
+                r.title = item.title;
+                r.subtitle = sc_subtitle(item);
+                r.context = item.context;
+            }
         }
         Entry en;
         en.kind = Entry::Kind::Recent;
@@ -889,13 +895,23 @@ void SearchController::build_empty_state() {
         rows.append(r);
         entries_.insert(r.key, en);
     };
-    const auto pinned = usage.pinned();
+    // Usage is shared across editions and may include now-hidden screens.
+    const auto unavailable = [&idx](const cmd::CommandUsage::Entry& e) {
+        if (e.group == QLatin1String(cmd::groups::kSaved))
+            return e.id.startsWith("saved.agentrun.") && no_auth::is_hidden(u"chat_mode");
+        return e.group != QLatin1String(cmd::groups::kInstrument) && idx.find(e.id) < 0;
+    };
+    auto pinned = usage.pinned();
+    pinned.removeIf(unavailable);
     if (!pinned.isEmpty()) {
         add_heading(QString::fromLatin1(kGroupPinned), static_cast<int>(pinned.size()));
         for (const auto& e : pinned)
             add_usage_row(e, QString::fromLatin1(kGroupPinned));
     }
-    const auto recent = usage.recent(6);
+    auto recent = usage.recent(-1);
+    recent.removeIf(unavailable);
+    if (recent.size() > 6)
+        recent.resize(6);
     if (!recent.isEmpty()) {
         add_heading(QString::fromLatin1(kGroupRecent), static_cast<int>(recent.size()));
         for (const auto& e : recent)

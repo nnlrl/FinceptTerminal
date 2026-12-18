@@ -716,6 +716,238 @@ Ensure required fields (URL, host, or API key) are filled in.</source>
         <source>OK · %1 CU</source>
         <translation>OK · %1 CU</translation>
     </message>
+    <message>
+        <source>Fincept Terminal</source>
+        <translation>Fincept Terminal</translation>
+    </message>
+    <message>
+        <source>This profile's database was created by a newer or different version of Fincept Terminal.</source>
+        <translation>此配置文件的数据库由更新或不同版本的 Fincept Terminal 创建。</translation>
+    </message>
+    <message>
+        <source>This profile's database was created by a different version of Fincept Terminal and is missing data tables this version needs.</source>
+        <translation>此配置文件的数据库由其他版本的 Fincept Terminal 创建，缺少当前版本所需的数据表。</translation>
+    </message>
+    <message>
+        <source>Database: %1
+Its schema version: v%2. This version supports up to v%3.
+
+The file has not been modified.</source>
+        <translation>数据库：%1
+其结构版本为 v%2，当前版本最高支持 v%3。
+
+文件未发生更改。</translation>
+    </message>
+    <message>
+        <source>
+
+You can keep using it with the version that created it. This version can use a separate database of its own instead, starting empty; the data in the file above stays where it is and does not appear here.</source>
+        <translation>
+
+您可以用创建此数据库的版本继续使用它。当前版本可以单独使用一个空数据库。原文件中的数据将保留在原处，不会在这里显示。</translation>
+    </message>
+    <message>
+        <source>Use a separate database for this version</source>
+        <translation>为此版本使用独立数据库</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>
+
+This is already this version's own database, so there is no other database to switch to. Open it with the version of Fincept Terminal that created it.</source>
+        <translation>
+
+这已是当前版本的独立数据库，没有其他数据库可供切换。请用创建该数据库的 Fincept Terminal 版本打开它。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal cannot start: its database library is too old.</source>
+        <translation>数据库组件版本过旧，Fincept Terminal 无法启动。</translation>
+    </message>
+    <message>
+        <source>This copy uses SQLite %1, but version %2.%3 or newer is required. Install an official Fincept Terminal package, or update the system's Qt and SQLite packages.
+
+Nothing was changed.</source>
+        <translation>当前使用 SQLite %1，需要 %2.%3 或更高版本。请安装 Fincept Terminal 官方软件包，或更新系统的 Qt 与 SQLite 软件包。
+
+未做任何更改。</translation>
+    </message>
+    <message>
+        <source>(unknown)</source>
+        <translation>（未知）</translation>
+    </message>
+    <message>
+        <source>There is not enough free disk space to update the terminal database.</source>
+        <translation>磁盘空间不足，无法更新终端数据库。</translation>
+    </message>
+    <message>
+        <source>Updating needs free space for the new data and for a safety copy of the database, which is saved first. Your data has not been deleted.
+
+Free some space on the drive that holds:
+%1
+then choose Retry.</source>
+        <translation>更新需要为新数据和更新前的数据库备份预留空间。您的数据未被删除。
+
+请在以下文件所在的磁盘上释放空间，然后选择“重试”。
+%1</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal could not update its database to this version.</source>
+        <translation>Fincept Terminal 无法将数据库更新至当前版本。</translation>
+    </message>
+    <message>
+        <source>Database: %1
+
+</source>
+        <translation>数据库：%1
+
+</translation>
+    </message>
+    <message>
+        <source>A copy of the database made just before the update is here:
+%1
+
+</source>
+        <translation>更新前的数据库备份位于：
+%1
+
+</translation>
+    </message>
+    <message>
+        <source>Your data has not been deleted. The terminal will not start on a partly updated database. Technical details are in the log file:
+%1</source>
+        <translation>您的数据未被删除。为避免使用未完成更新的数据库，终端将停止启动。技术详情请查看日志：
+%1</translation>
+    </message>
+    <message>
+        <source>The terminal database file is not a valid database.</source>
+        <translation>终端数据库文件的格式无效。</translation>
+    </message>
+    <message>
+        <source>The terminal database is damaged and cannot be used safely.</source>
+        <translation>终端数据库已损坏，无法安全使用。</translation>
+    </message>
+    <message>
+        <source> Database: %1. Left unchanged (headless run); start the terminal normally to recover it.</source>
+        <translation>数据库：%1。无界面运行时未做改动，请正常启动终端进行恢复。</translation>
+    </message>
+    <message>
+        <source>Database: %1
+
+It will be moved aside, unchanged, to %2.corrupt-&lt;date-time&gt; in the same folder. Your saved broker accounts, API keys and other credentials, settings and portfolios are stored in that file: a new database starts empty, and they would have to be added again.</source>
+        <translation>数据库：%1
+
+原文件将完整保留在同一目录下，并改名为 %2.corrupt-&lt;date-time&gt;。此文件包含已保存的券商账户、API 密钥等凭据，以及设置和投资组合。新数据库为空，您需要重新添加这些内容。</translation>
+    </message>
+    <message>
+        <source>
+
+The latest backup was saved on %1:
+%2
+Restoring it brings your data back as it was at that time.</source>
+        <translation>
+
+最近一次备份的保存时间为 %1，位置如下。
+%2
+恢复备份将使数据回到当时的状态。</translation>
+    </message>
+    <message>
+        <source>Restore latest backup</source>
+        <translation>恢复最新备份</translation>
+    </message>
+    <message>
+        <source>Start with a new database</source>
+        <translation>使用新数据库启动</translation>
+    </message>
+    <message>
+        <source>The damaged database could not be moved aside.</source>
+        <translation>无法移走已损坏的数据库。</translation>
+    </message>
+    <message>
+        <source>Database: %1
+
+Close any other program that may be using it, then choose Retry.</source>
+        <translation>数据库：%1
+
+请关闭可能正在使用此数据库的其他程序，然后选择“重试”。</translation>
+    </message>
+    <message>
+        <source>The backup could not be restored.</source>
+        <translation>无法恢复备份。</translation>
+    </message>
+    <message>
+        <source>Backup: %1
+
+The damaged database was moved aside to:
+%2</source>
+        <translation>备份：%1
+
+已将损坏的数据库移至：
+%2</translation>
+    </message>
+    <message>
+        <source>Another Fincept Terminal is using this profile.</source>
+        <translation>另一个 Fincept Terminal 正在使用此配置文件。</translation>
+    </message>
+    <message>
+        <source>Close the other Fincept Terminal window, or any program that has this database open, then choose Retry.
+
+Database: %1</source>
+        <translation>请关闭其他 Fincept Terminal 窗口或打开此数据库的程序，然后选择“重试”。
+
+数据库：%1</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal cannot open its database.</source>
+        <translation>Fincept Terminal 无法打开数据库。</translation>
+    </message>
+    <message>
+        <source>The terminal database</source>
+        <translation>终端数据库</translation>
+    </message>
+    <message>
+        <source>
+
+Database: %1
+
+Fix the folder or its permissions, then choose Retry.</source>
+        <translation>
+
+数据库：%1
+
+请修复文件夹或其权限，然后选择“重试”。</translation>
+    </message>
+    <message>
+        <source>There is not enough free disk space to open the terminal database.</source>
+        <translation>磁盘空间不足，无法打开终端数据库。</translation>
+    </message>
+    <message>
+        <source>Free some space on the drive that holds:
+%1
+then choose Retry.</source>
+        <translation>请在以下文件所在的磁盘上释放空间，然后选择“重试”。
+%1</translation>
+    </message>
+    <message>
+        <source>
+
+Database: %1
+
+Technical details are in the log file:
+%2</source>
+        <translation>
+
+数据库：%1
+
+技术详情请查看日志文件：
+%2</translation>
+    </message>
 </context>
 <context>
     <name>QuantModulePanel</name>
@@ -910,11 +1142,11 @@ For long-form chats use the AI Chat tab.</source>
     </message>
     <message>
         <source>Markets</source>
-        <translation>市场</translation>
+        <translation>市场行情</translation>
     </message>
     <message>
         <source>Crypto Trading</source>
-        <translation>加密交易</translation>
+        <translation>加密资产交易</translation>
     </message>
     <message>
         <source>Equity Trading</source>
@@ -934,7 +1166,7 @@ For long-form chats use the AI Chat tab.</source>
     </message>
     <message>
         <source>Watchlist</source>
-        <translation>自选列表</translation>
+        <translation>自选股</translation>
     </message>
     <message>
         <source>News</source>
@@ -942,15 +1174,15 @@ For long-form chats use the AI Chat tab.</source>
     </message>
     <message>
         <source>AI Chat</source>
-        <translation>AI 聊天</translation>
+        <translation>AI 对话</translation>
     </message>
     <message>
         <source>Equity Research</source>
-        <translation>股票研究</translation>
+        <translation>个股研究</translation>
     </message>
     <message>
         <source>Economics</source>
-        <translation>经济</translation>
+        <translation>宏观经济</translation>
     </message>
     <message>
         <source>DBnomics</source>
@@ -958,7 +1190,7 @@ For long-form chats use the AI Chat tab.</source>
     </message>
     <message>
         <source>AkShare Data</source>
-        <translation>AkShare 数据</translation>
+        <translation>AKShare 数据</translation>
     </message>
     <message>
         <source>Asia Markets</source>
@@ -974,7 +1206,7 @@ For long-form chats use the AI Chat tab.</source>
     </message>
     <message>
         <source>Maritime</source>
-        <translation>航运</translation>
+        <translation>海事</translation>
     </message>
     <message>
         <source>Prediction Markets</source>
@@ -998,7 +1230,7 @@ For long-form chats use the AI Chat tab.</source>
     </message>
     <message>
         <source>Surface Analytics</source>
-        <translation>波动率曲面分析</translation>
+        <translation>曲面分析</translation>
     </message>
     <message>
         <source>QuantLib</source>
@@ -1082,7 +1314,7 @@ For long-form chats use the AI Chat tab.</source>
     </message>
     <message>
         <source>Contact</source>
-        <translation>联系</translation>
+        <translation>联系我们</translation>
     </message>
     <message>
         <source>Terms</source>
@@ -1103,6 +1335,130 @@ For long-form chats use the AI Chat tab.</source>
     <message>
         <source>Action Center</source>
         <translation>操作中心</translation>
+    </message>
+    <message>
+        <source>Trading screens open once: two order tickets for one account would be unsafe.</source>
+        <translation>交易页面只能打开一次，以免同一账户同时出现两张委托单。</translation>
+    </message>
+    <message>
+        <source>This screen opens once per window.</source>
+        <translation>此页面在每个窗口中只能打开一次。</translation>
+    </message>
+    <message>
+        <source>F&amp;O</source>
+        <translation>期货与期权</translation>
+    </message>
+    <message>
+        <source>Screener</source>
+        <translation>选股器</translation>
+    </message>
+    <message>
+        <source>Calendars</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>Crypto Center</source>
+        <translation>加密资产中心</translation>
+    </message>
+    <message>
+        <source>Agent Workbench</source>
+        <translation>智能体工作台</translation>
+    </message>
+    <message>
+        <source>Rename Tab…</source>
+        <translation>重命名选项卡…</translation>
+    </message>
+    <message>
+        <source>Rename Tab</source>
+        <translation>重命名选项卡</translation>
+    </message>
+    <message>
+        <source>New name:</source>
+        <translation>新名称：</translation>
+    </message>
+    <message>
+        <source>Duplicate Panel</source>
+        <translation>复制面板</translation>
+    </message>
+    <message>
+        <source>Re-dock Panel</source>
+        <translation>重新停靠面板</translation>
+    </message>
+    <message>
+        <source>Float Panel</source>
+        <translation>浮动面板</translation>
+    </message>
+    <message>
+        <source>Always on Top</source>
+        <translation>始终置顶</translation>
+    </message>
+    <message>
+        <source>Link to Group</source>
+        <translation>加入联动组</translation>
+    </message>
+    <message>
+        <source>(None)</source>
+        <translation>（无）</translation>
+    </message>
+    <message>
+        <source>  — disabled</source>
+        <translation>  — 已停用</translation>
+    </message>
+    <message>
+        <source>Tear off into new window</source>
+        <translation>移至新窗口</translation>
+    </message>
+    <message>
+        <source>Tear Off Panel</source>
+        <translation>将面板移至新窗口</translation>
+    </message>
+    <message>
+        <source>Move to window</source>
+        <translation>移至窗口</translation>
+    </message>
+    <message>
+        <source>Move Panel</source>
+        <translation>移动面板</translation>
+    </message>
+    <message>
+        <source>Window %1</source>
+        <translation>窗口 %1</translation>
+    </message>
+    <message>
+        <source>Copy Tab Title</source>
+        <translation>复制选项卡标题</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>关闭选项卡</translation>
+    </message>
+    <message>
+        <source>That window is no longer open.</source>
+        <translation>该窗口已关闭。</translation>
+    </message>
+    <message>
+        <source>That panel is no longer open.</source>
+        <translation>该面板已关闭。</translation>
+    </message>
+    <message>
+        <source>'%1' is still opening. Try again in a moment.</source>
+        <translation>“%1”仍在打开，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>'%1' is already open in that window.</source>
+        <translation>“%1”已在该窗口中打开。</translation>
+    </message>
+    <message>
+        <source>'%1' cannot be moved to another window.</source>
+        <translation>无法将“%1”移至其他窗口。</translation>
+    </message>
+    <message>
+        <source>Could not set up the new window.</source>
+        <translation>无法设置新窗口。</translation>
+    </message>
+    <message>
+        <source>This panel doesn't support symbol groups</source>
+        <translation>此面板不支持证券代码联动组</translation>
     </message>
 </context>
 <context>
@@ -1172,6 +1528,42 @@ For long-form chats use the AI Chat tab.</source>
     <message>
         <source>PNG Images (*.png)</source>
         <translation>PNG 图像 (*.png)</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>退出登录</translation>
+    </message>
+    <message>
+        <source>Log out of Fincept Terminal? You will need to sign in again to come back.</source>
+        <translation>确定退出 Fincept Terminal 账户？下次使用时需要重新登录。</translation>
+    </message>
+    <message>
+        <source>This screen has no manual refresh</source>
+        <translation>此页面不支持手动刷新</translation>
+    </message>
+    <message>
+        <source>your saved sign-in</source>
+        <translation>已保存的登录信息</translation>
+    </message>
+    <message>
+        <source>your PIN</source>
+        <translation>PIN 码</translation>
+    </message>
+    <message>
+        <source>Reset secure storage</source>
+        <translation>重置安全存储</translation>
+    </message>
+    <message>
+        <source>This erases every credential the terminal has saved on this computer: your sign-in, your PIN, API keys and broker logins. You then sign in again and re-enter them.
+
+Reset secure storage?</source>
+        <translation>此操作会清除终端在此计算机上保存的所有凭据，包括登录信息、PIN 码、API 密钥和券商登录信息。之后需要重新登录并输入凭据。
+
+是否重置安全存储？</translation>
+    </message>
+    <message>
+        <source>Secure storage could not be reset: %1</source>
+        <translation>无法重置安全存储：%1</translation>
     </message>
 </context>
 <context>
@@ -5497,6 +5889,46 @@ This cannot be undone.</source>
     <message>
         <source>Delete failed</source>
         <translation>删除失败</translation>
+    </message>
+    <message>
+        <source>Cannot restore this session</source>
+        <translation>无法恢复此会话</translation>
+    </message>
+    <message>
+        <source>%1
+
+This snapshot has been disabled. Pick another one, or Skip to start with a fresh workspace.</source>
+        <translation>%1
+
+此快照已停用。请选择其他快照，或选择“跳过”以新建工作区。</translation>
+    </message>
+    <message>
+        <source>The snapshot could not be read: %1</source>
+        <translation>无法读取快照：%1</translation>
+    </message>
+    <message>
+        <source>The snapshot is empty.</source>
+        <translation>快照为空。</translation>
+    </message>
+    <message>
+        <source>The snapshot is corrupt: %1</source>
+        <translation>快照已损坏：%1</translation>
+    </message>
+    <message>
+        <source>The snapshot contains no windows to restore.</source>
+        <translation>快照中没有可恢复的窗口。</translation>
+    </message>
+    <message>
+        <source>The workspace could not be applied — no windows were restored.</source>
+        <translation>无法应用工作区，未恢复任何窗口。</translation>
+    </message>
+    <message>
+        <source>Session partly restored</source>
+        <translation>会话已部分恢复</translation>
+    </message>
+    <message>
+        <source>Restored %1 of %2 windows from this session.</source>
+        <translation>已恢复此会话中 %2 个窗口中的 %1 个。</translation>
     </message>
 </context>
 <context>
@@ -39588,6 +40020,3808 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>CommandBar</name>
+    <message>
+        <source>Could not read your watchlists</source>
+        <translation>无法读取自选股</translation>
+    </message>
+    <message>
+        <source>No watchlist named “%1”</source>
+        <translation>没有名为“%1”的自选股列表</translation>
+    </message>
+    <message>
+        <source>My watchlist</source>
+        <translation>我的自选股</translation>
+    </message>
+    <message>
+        <source>Could not create the watchlist</source>
+        <translation>无法创建自选股列表</translation>
+    </message>
+    <message>
+        <source>%1 is already in %2</source>
+        <translation>%1 已在 %2 中</translation>
+    </message>
+    <message>
+        <source>Could not add %1 to %2</source>
+        <translation>无法将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>Added %1 to %2</source>
+        <translation>已将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>See a stock: quote, chart, news</source>
+        <translation>查看个股行情、图表和新闻</translation>
+    </message>
+    <message>
+        <source>Test a trading idea on history</source>
+        <translation>使用历史数据检验交易思路</translation>
+    </message>
+    <message>
+        <source>Change how the terminal looks</source>
+        <translation>调整终端外观</translation>
+    </message>
+    <message>
+        <source>Trade with your own account</source>
+        <translation>使用自己的账户交易</translation>
+    </message>
+    <message>
+        <source>Opens an order ticket to check — nothing is sent</source>
+        <translation>打开委托单供核对，不会提交委托</translation>
+    </message>
+    <message>
+        <source>Switches between the terminal and Chat Mode</source>
+        <translation>在终端和 Chat Mode 之间切换</translation>
+    </message>
+    <message>
+        <source>Fills the screen with this window</source>
+        <translation>将当前窗口切换为全屏</translation>
+    </message>
+    <message>
+        <source>Hides the bars for a distraction-free view</source>
+        <translation>隐藏工具栏和状态栏，专注于当前内容</translation>
+    </message>
+    <message>
+        <source>Keeps this window above the others</source>
+        <translation>让当前窗口始终置顶</translation>
+    </message>
+    <message>
+        <source>Saves a picture of this window</source>
+        <translation>保存当前窗口截图</translation>
+    </message>
+    <message>
+        <source>Opens the list of every screen, by category</source>
+        <translation>按类别列出所有页面</translation>
+    </message>
+    <message>
+        <source>Reloads the focused panel</source>
+        <translation>刷新当前面板</translation>
+    </message>
+    <message>
+        <source>Locks the terminal; your PIN unlocks it</source>
+        <translation>锁定终端，使用 PIN 码解锁</translation>
+    </message>
+    <message>
+        <source>Shows the short tour of the terminal again</source>
+        <translation>重新播放终端入门导览</translation>
+    </message>
+    <message>
+        <source>Opens Plans &amp; Pricing</source>
+        <translation>查看套餐与价格</translation>
+    </message>
+    <message>
+        <source>About Fincept Terminal Enterprise</source>
+        <translation>了解 Fincept Terminal 企业版</translation>
+    </message>
+    <message>
+        <source>Shows the command line at the bottom of the window</source>
+        <translation>在窗口底部显示命令行</translation>
+    </message>
+    <message>
+        <source>Opens the command palette</source>
+        <translation>打开命令面板</translation>
+    </message>
+    <message>
+        <source>Arranges the panels in a 2×2 grid</source>
+        <translation>将面板平铺为 2×2 网格</translation>
+    </message>
+    <message>
+        <source>Lets the focused panel fill the window</source>
+        <translation>让当前面板占满窗口</translation>
+    </message>
+    <message>
+        <source>Moves the focused panel into its own window</source>
+        <translation>将当前面板移至独立窗口</translation>
+    </message>
+    <message>
+        <source>Stops linking the focused panel's symbol</source>
+        <translation>取消当前面板的证券代码联动</translation>
+    </message>
+    <message>
+        <source>Opens a new window on the next monitor</source>
+        <translation>在下一台显示器上打开新窗口</translation>
+    </message>
+    <message>
+        <source>Starts a new saved layout</source>
+        <translation>创建新布局</translation>
+    </message>
+    <message>
+        <source>Developer tool</source>
+        <translation>开发者工具</translation>
+    </message>
+    <message>
+        <source>Runs “%1”</source>
+        <translation>执行“%1”</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Opens the %1 watchlist</source>
+        <translation>打开自选股列表“%1”</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Opens the %1 portfolio</source>
+        <translation>打开投资组合“%1”</translation>
+    </message>
+    <message>
+        <source>Backtest run</source>
+        <translation>回测记录</translation>
+    </message>
+    <message>
+        <source>Opens this saved run in Backtesting</source>
+        <translation>在回测页面打开这条记录</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <source>Restores the panels saved as %1</source>
+        <translation>恢复保存为“%1”的面板布局</translation>
+    </message>
+    <message>
+        <source>Agent run</source>
+        <translation>智能体运行</translation>
+    </message>
+    <message>
+        <source>Opens this run in Chat Mode</source>
+        <translation>在 Chat Mode 中打开此次运行</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>Opens this note in Notes</source>
+        <translation>在笔记页面打开此笔记</translation>
+    </message>
+    <message>
+        <source>Data source</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Opens %1 in Data Sources (needs an API key)</source>
+        <translation>在数据源中打开 %1（需要 API 密钥）</translation>
+    </message>
+    <message>
+        <source>Opens %1 in Data Sources</source>
+        <translation>在数据源中打开 %1</translation>
+    </message>
+    <message>
+        <source>STOCK</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>ETF</source>
+        <translation>ETF</translation>
+    </message>
+    <message>
+        <source>FUND</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>INDEX</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>CRYPTO</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>FUTURE</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>OPTION</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>BOND</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>COMMOD</source>
+        <translation>商品</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Chart</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Research</source>
+        <translation>研究</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>Buy…</source>
+        <translation>买入…</translation>
+    </message>
+    <message>
+        <source>Sell…</source>
+        <translation>卖出…</translation>
+    </message>
+    <message>
+        <source>Watch</source>
+        <translation>加入自选股</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Backtest</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>Compare</source>
+        <translation>对比</translation>
+    </message>
+    <message>
+        <source>Pin to header</source>
+        <translation>固定到顶部</translation>
+    </message>
+    <message>
+        <source>Copy symbol</source>
+        <translation>复制代码</translation>
+    </message>
+    <message>
+        <source>Open in new panel</source>
+        <translation>在新面板中打开</translation>
+    </message>
+    <message>
+        <source>No market data for this listing</source>
+        <translation>该标的暂无行情数据</translation>
+    </message>
+    <message>
+        <source>Opens %1 in Crypto Trading</source>
+        <translation>在加密资产交易中打开 %1</translation>
+    </message>
+    <message>
+        <source>Opens %1 in Equity Research</source>
+        <translation>在个股研究中打开 %1</translation>
+    </message>
+    <message>
+        <source>Shows the %1 chart in Crypto Trading</source>
+        <translation>在加密资产交易中显示 %1 的图表</translation>
+    </message>
+    <message>
+        <source>Shows the %1 chart in Equity Research</source>
+        <translation>在个股研究中显示 %1 的图表</translation>
+    </message>
+    <message>
+        <source>Shows news about %1</source>
+        <translation>查看 %1 的相关新闻</translation>
+    </message>
+    <message>
+        <source>Opens a BUY ticket for %1</source>
+        <translation>打开 %1 的买入委托单</translation>
+    </message>
+    <message>
+        <source>Opens a SELL ticket for %1</source>
+        <translation>打开 %1 的卖出委托单</translation>
+    </message>
+    <message>
+        <source>, quantity %1</source>
+        <translation>，数量 %1</translation>
+    </message>
+    <message>
+        <source>, limit %1</source>
+        <translation>，限价 %1</translation>
+    </message>
+    <message>
+        <source>, market</source>
+        <translation>，市价</translation>
+    </message>
+    <message>
+        <source> — nothing is sent</source>
+        <translation>，不会提交委托</translation>
+    </message>
+    <message>
+        <source>Adds %1 to your watchlist</source>
+        <translation>将 %1 加入自选股</translation>
+    </message>
+    <message>
+        <source>Adds %1 to the %2 watchlist</source>
+        <translation>将 %1 加入自选股列表“%2”</translation>
+    </message>
+    <message>
+        <source>Opens the %1 option chain in Derivatives</source>
+        <translation>在衍生品中打开 %1 的期权链</translation>
+    </message>
+    <message>
+        <source>Opens Backtesting with %1</source>
+        <translation>使用 %1 打开回测</translation>
+    </message>
+    <message>
+        <source>Opens Backtesting with %1 (strategy: %2)</source>
+        <translation>使用 %1 打开回测（策略为 %2）</translation>
+    </message>
+    <message>
+        <source>Compares %1 with %2 in Equity Research</source>
+        <translation>在个股研究中对比 %1 与 %2</translation>
+    </message>
+    <message>
+        <source>Pins %1 to the header strip</source>
+        <translation>将 %1 固定到顶部栏</translation>
+    </message>
+    <message>
+        <source>Copies %1 to the clipboard</source>
+        <translation>将 %1 复制到剪贴板</translation>
+    </message>
+    <message>
+        <source>Opens %1 beside the current panel</source>
+        <translation>在当前面板旁打开 %1</translation>
+    </message>
+    <message>
+        <source>No tradeable pair for %1</source>
+        <translation>%1 没有可交易的交易对</translation>
+    </message>
+    <message>
+        <source>No broker route for %1</source>
+        <translation>%1 没有可用的券商交易通道</translation>
+    </message>
+    <message>
+        <source>Could not add to the watchlist</source>
+        <translation>无法加入自选股</translation>
+    </message>
+    <message>
+        <source>Pinned %1 to the header</source>
+        <translation>已将 %1 固定到顶部栏</translation>
+    </message>
+    <message>
+        <source>Copied %1</source>
+        <translation>已复制 %1</translation>
+    </message>
+    <message>
+        <source>SCREEN</source>
+        <translation>页面</translation>
+    </message>
+    <message>
+        <source>TAB</source>
+        <translation>选项卡</translation>
+    </message>
+    <message>
+        <source>ACTION</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>SETTING</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>SAVED</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>DATA</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>HELP</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Opens %1</source>
+        <translation>打开 %1</translation>
+    </message>
+    <message>
+        <source>Opens %1 — %2</source>
+        <translation>打开 %1 · %2</translation>
+    </message>
+    <message>
+        <source>Opens %1 in %2</source>
+        <translation>在 %2 中打开 %1</translation>
+    </message>
+    <message>
+        <source>Opens Settings at %1</source>
+        <translation>打开“设置”中的 %1</translation>
+    </message>
+    <message>
+        <source>Opens this page in Docs</source>
+        <translation>在文档中打开此页</translation>
+    </message>
+    <message>
+        <source>Instruments</source>
+        <translation>交易品种</translation>
+    </message>
+    <message>
+        <source>Screens &amp; tabs</source>
+        <translation>页面和选项卡</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>Your items</source>
+        <translation>我的项目</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Pinned</source>
+        <translation>已固定</translation>
+    </message>
+    <message>
+        <source>Recent</source>
+        <translation>最近使用</translation>
+    </message>
+    <message>
+        <source>Try</source>
+        <translation>试一试</translation>
+    </message>
+    <message>
+        <source>New panel</source>
+        <translation>新面板</translation>
+    </message>
+    <message>
+        <source>LAYOUT</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <source>Open %1 beside %2</source>
+        <translation>在 %2 旁打开 %1</translation>
+    </message>
+    <message>
+        <source>Adds %1 next to %2 in this window</source>
+        <translation>在此窗口中将 %1 添加到 %2 旁边</translation>
+    </message>
+    <message>
+        <source>Replace %1 with %2</source>
+        <translation>将 %1 替换为 %2</translation>
+    </message>
+    <message>
+        <source>Closes %1 and opens %2 in its place</source>
+        <translation>关闭 %1，在原位置打开 %2</translation>
+    </message>
+    <message>
+        <source>Keep only %1</source>
+        <translation>仅保留 %1</translation>
+    </message>
+    <message>
+        <source>Closes every other panel in this window</source>
+        <translation>关闭此窗口中的其他面板</translation>
+    </message>
+    <message>
+        <source>AI</source>
+        <translation>AI</translation>
+    </message>
+    <message>
+        <source>Ask AI:</source>
+        <translation>询问 AI：</translation>
+    </message>
+    <message>
+        <source>Opens AI Chat with this question typed in — you press Send</source>
+        <translation>打开 AI 对话并填入此问题，按“发送”后提交</translation>
+    </message>
+    <message>
+        <source>ECON</source>
+        <translation>宏观</translation>
+    </message>
+    <message>
+        <source>Opens Economics</source>
+        <translation>打开宏观经济</translation>
+    </message>
+    <message>
+        <source>Searching symbols…</source>
+        <translation>正在搜索代码…</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>正在搜索…</translation>
+    </message>
+    <message>
+        <source>Show all %1 %2</source>
+        <translation>显示全部 %1 个%2</translation>
+    </message>
+    <message>
+        <source>No matches — symbol search is offline right now</source>
+        <translation>没有匹配结果，代码搜索当前离线</translation>
+    </message>
+    <message>
+        <source>No matches. Try a ticker (AAPL), a screen (portfolio) or what to do (dark theme)</source>
+        <translation>没有匹配结果。试试代码（AAPL）、页面（投资组合）或操作（深色主题）</translation>
+    </message>
+    <message>
+        <source>TRY</source>
+        <translation>试一试</translation>
+    </message>
+    <message>
+        <source>Enter types it</source>
+        <translation>按 Enter 填入</translation>
+    </message>
+    <message>
+        <source>Looking up %1…</source>
+        <translation>正在查找 %1…</translation>
+    </message>
+    <message>
+        <source>No symbol found for %1</source>
+        <translation>未找到与 %1 对应的代码</translation>
+    </message>
+    <message>
+        <source>Unpin</source>
+        <translation>取消固定</translation>
+    </message>
+    <message>
+        <source>Pin to the top of the empty box</source>
+        <translation>固定到空白搜索框的结果顶部</translation>
+    </message>
+    <message>
+        <source>Remove from recent</source>
+        <translation>从最近使用中移除</translation>
+    </message>
+    <message>
+        <source>Up to %1 pins — unpin one first</source>
+        <translation>最多固定 %1 项，请先取消固定一项</translation>
+    </message>
+    <message>
+        <source>Pinned — it shows when the box is empty</source>
+        <translation>已固定，搜索框为空时即可看到</translation>
+    </message>
+    <message>
+        <source>Unpinned</source>
+        <translation>已取消固定</translation>
+    </message>
+    <message>
+        <source>“%1” is no longer available</source>
+        <translation>“%1”已不可用</translation>
+    </message>
+</context>
+<context>
+    <name>CommandSeed</name>
+    <message>
+        <source>Dashboard</source>
+        <translation>仪表盘</translation>
+    </message>
+    <message>
+        <source>Main overview screen</source>
+        <translation>主概览页</translation>
+    </message>
+    <message>
+        <source>Markets</source>
+        <translation>市场行情</translation>
+    </message>
+    <message>
+        <source>Live market data</source>
+        <translation>实时市场行情</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>Financial news feed</source>
+        <translation>财经新闻快讯</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Portfolio management</source>
+        <translation>管理投资组合</translation>
+    </message>
+    <message>
+        <source>Backtesting</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>Strategy backtesting</source>
+        <translation>策略回测</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Manage watchlists</source>
+        <translation>管理自选股</translation>
+    </message>
+    <message>
+        <source>Crypto Trading</source>
+        <translation>加密资产交易</translation>
+    </message>
+    <message>
+        <source>Cryptocurrency trading</source>
+        <translation>交易加密货币</translation>
+    </message>
+    <message>
+        <source>AI Chat</source>
+        <translation>AI 对话</translation>
+    </message>
+    <message>
+        <source>AI assistant</source>
+        <translation>AI 助手</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>Notes and reports</source>
+        <translation>笔记与报告</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>个人资料</translation>
+    </message>
+    <message>
+        <source>User profile &amp; account</source>
+        <translation>用户资料和账户</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>Application settings</source>
+        <translation>应用设置</translation>
+    </message>
+    <message>
+        <source>Equity Trading</source>
+        <translation>股票交易</translation>
+    </message>
+    <message>
+        <source>Stock trading interface</source>
+        <translation>股票交易界面</translation>
+    </message>
+    <message>
+        <source>Algo Trading</source>
+        <translation>算法交易</translation>
+    </message>
+    <message>
+        <source>Algorithmic trading</source>
+        <translation>算法交易策略</translation>
+    </message>
+    <message>
+        <source>Alpha Arena</source>
+        <translation>Alpha 竞技场</translation>
+    </message>
+    <message>
+        <source>Trading competition platform</source>
+        <translation>交易竞赛平台</translation>
+    </message>
+    <message>
+        <source>Prediction Markets</source>
+        <translation>预测市场</translation>
+    </message>
+    <message>
+        <source>Polymarket + Kalshi prediction markets</source>
+        <translation>Polymarket 和 Kalshi 预测市场</translation>
+    </message>
+    <message>
+        <source>Derivatives</source>
+        <translation>衍生品</translation>
+    </message>
+    <message>
+        <source>Pricing, option chains, strategies, curves and credit</source>
+        <translation>定价、期权链、策略、曲线与信用</translation>
+    </message>
+    <message>
+        <source>F&amp;O</source>
+        <translation>期货与期权</translation>
+    </message>
+    <message>
+        <source>Option chain, strategy builder, OI analytics</source>
+        <translation>期权链、策略构建与未平仓量分析</translation>
+    </message>
+    <message>
+        <source>Equity Research</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>Equity research tools</source>
+        <translation>个股研究工具</translation>
+    </message>
+    <message>
+        <source>Screener</source>
+        <translation>选股器</translation>
+    </message>
+    <message>
+        <source>Stock screener</source>
+        <translation>股票筛选器</translation>
+    </message>
+    <message>
+        <source>Calendars</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>Earnings, IPO, split and economic calendars</source>
+        <translation>财报、IPO、拆股和经济日历</translation>
+    </message>
+    <message>
+        <source>M&amp;A Analytics</source>
+        <translation>并购分析</translation>
+    </message>
+    <message>
+        <source>Mergers and acquisitions</source>
+        <translation>兼并与收购</translation>
+    </message>
+    <message>
+        <source>Alt. Investments</source>
+        <translation>另类投资</translation>
+    </message>
+    <message>
+        <source>Alternative investment analysis</source>
+        <translation>另类投资分析</translation>
+    </message>
+    <message>
+        <source>Surface Analytics</source>
+        <translation>曲面分析</translation>
+    </message>
+    <message>
+        <source>Options vol surface &amp; correlation</source>
+        <translation>期权波动率曲面与相关性</translation>
+    </message>
+    <message>
+        <source>Economics</source>
+        <translation>宏观经济</translation>
+    </message>
+    <message>
+        <source>Economic indicators</source>
+        <translation>经济指标</translation>
+    </message>
+    <message>
+        <source>GOVT Data</source>
+        <translation>政府数据</translation>
+    </message>
+    <message>
+        <source>Government securities &amp; open data</source>
+        <translation>政府债券及开放数据</translation>
+    </message>
+    <message>
+        <source>DBnomics</source>
+        <translation>DBnomics</translation>
+    </message>
+    <message>
+        <source>Economic database</source>
+        <translation>经济数据库</translation>
+    </message>
+    <message>
+        <source>AKShare Data</source>
+        <translation>AKShare 数据</translation>
+    </message>
+    <message>
+        <source>Chinese financial data</source>
+        <translation>中国金融数据</translation>
+    </message>
+    <message>
+        <source>Asia Markets</source>
+        <translation>亚洲市场</translation>
+    </message>
+    <message>
+        <source>Asian market data</source>
+        <translation>亚洲市场数据</translation>
+    </message>
+    <message>
+        <source>Geopolitics</source>
+        <translation>地缘政治</translation>
+    </message>
+    <message>
+        <source>Geopolitical analysis</source>
+        <translation>地缘政治分析</translation>
+    </message>
+    <message>
+        <source>Maritime</source>
+        <translation>海事</translation>
+    </message>
+    <message>
+        <source>Maritime intelligence</source>
+        <translation>海事情报</translation>
+    </message>
+    <message>
+        <source>Relationship Map</source>
+        <translation>关系图谱</translation>
+    </message>
+    <message>
+        <source>Entity relationship mapping</source>
+        <translation>实体关系图谱</translation>
+    </message>
+    <message>
+        <source>AI Quant Lab</source>
+        <translation>AI 量化实验室</translation>
+    </message>
+    <message>
+        <source>Quantitative analysis lab</source>
+        <translation>量化分析实验室</translation>
+    </message>
+    <message>
+        <source>QuantLib</source>
+        <translation>QuantLib</translation>
+    </message>
+    <message>
+        <source>Quantitative finance suite</source>
+        <translation>量化金融工具集</translation>
+    </message>
+    <message>
+        <source>Agent Config</source>
+        <translation>智能体配置</translation>
+    </message>
+    <message>
+        <source>Configure AI agents</source>
+        <translation>配置 AI 智能体</translation>
+    </message>
+    <message>
+        <source>Agent runs (Workbench)</source>
+        <translation>智能体运行（工作台）</translation>
+    </message>
+    <message>
+        <source>Run Claude Code / Codex agents on live terminal data; schedules; connect external agents</source>
+        <translation>使用终端实时数据运行 Claude Code 或 Codex 智能体、安排定时运行并连接外部智能体</translation>
+    </message>
+    <message>
+        <source>MCP Servers</source>
+        <translation>MCP 服务器</translation>
+    </message>
+    <message>
+        <source>Model Context Protocol servers</source>
+        <translation>模型上下文协议服务器</translation>
+    </message>
+    <message>
+        <source>Node Editor</source>
+        <translation>节点编辑器</translation>
+    </message>
+    <message>
+        <source>Visual workflow editor</source>
+        <translation>可视化工作流编辑器</translation>
+    </message>
+    <message>
+        <source>Code Editor</source>
+        <translation>代码编辑器</translation>
+    </message>
+    <message>
+        <source>Code development and notebooks</source>
+        <translation>代码开发与笔记本</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>Excel workbook integration</source>
+        <translation>集成 Excel 工作簿</translation>
+    </message>
+    <message>
+        <source>Report Builder</source>
+        <translation>报告生成器</translation>
+    </message>
+    <message>
+        <source>Create reports</source>
+        <translation>创建报告</translation>
+    </message>
+    <message>
+        <source>Data Sources</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Manage data sources</source>
+        <translation>管理数据源</translation>
+    </message>
+    <message>
+        <source>Data Mapping</source>
+        <translation>数据映射</translation>
+    </message>
+    <message>
+        <source>API integration &amp; schema transform</source>
+        <translation>API 集成与数据结构转换</translation>
+    </message>
+    <message>
+        <source>Trade Visualization</source>
+        <translation>交易可视化</translation>
+    </message>
+    <message>
+        <source>Trade flow visualization</source>
+        <translation>交易流向可视化</translation>
+    </message>
+    <message>
+        <source>Crypto Center</source>
+        <translation>加密资产中心</translation>
+    </message>
+    <message>
+        <source>Solana wallet — $FNCPT and SOL balances</source>
+        <translation>Solana 钱包中的 $FNCPT 和 SOL 余额</translation>
+    </message>
+    <message>
+        <source>File Manager</source>
+        <translation>文件管理器</translation>
+    </message>
+    <message>
+        <source>Managed files and imports</source>
+        <translation>管理文件与导入内容</translation>
+    </message>
+    <message>
+        <source>Docs</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Terminal documentation</source>
+        <translation>终端文档</translation>
+    </message>
+    <message>
+        <source>Help Center</source>
+        <translation>帮助中心</translation>
+    </message>
+    <message>
+        <source>Help and FAQs</source>
+        <translation>帮助与常见问题</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>关于</translation>
+    </message>
+    <message>
+        <source>About Fincept Terminal</source>
+        <translation>关于 Fincept Terminal</translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation>支持</translation>
+    </message>
+    <message>
+        <source>Support tickets</source>
+        <translation>支持工单</translation>
+    </message>
+    <message>
+        <source>Contact</source>
+        <translation>联系我们</translation>
+    </message>
+    <message>
+        <source>Contact Fincept</source>
+        <translation>联系 Fincept</translation>
+    </message>
+    <message>
+        <source>Terms of Service</source>
+        <translation>服务条款</translation>
+    </message>
+    <message>
+        <source>Terms of service</source>
+        <translation>服务条款</translation>
+    </message>
+    <message>
+        <source>Privacy Policy</source>
+        <translation>隐私政策</translation>
+    </message>
+    <message>
+        <source>Privacy policy</source>
+        <translation>隐私政策</translation>
+    </message>
+    <message>
+        <source>Trademarks</source>
+        <translation>商标</translation>
+    </message>
+    <message>
+        <source>Trademark notices</source>
+        <translation>商标声明</translation>
+    </message>
+    <message>
+        <source>Chat Mode</source>
+        <translation>Chat Mode</translation>
+    </message>
+    <message>
+        <source>The full-window chat with agent runs (F9)</source>
+        <translation>全窗口对话和智能体运行（F9）</translation>
+    </message>
+    <message>
+        <source>Pricer</source>
+        <translation>定价器</translation>
+    </message>
+    <message>
+        <source>Chain &amp; Vol</source>
+        <translation>期权链与波动率</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>情景分析</translation>
+    </message>
+    <message>
+        <source>Curves</source>
+        <translation>曲线</translation>
+    </message>
+    <message>
+        <source>Credit</source>
+        <translation>信用</translation>
+    </message>
+    <message>
+        <source>Book</source>
+        <translation>持仓簿</translation>
+    </message>
+    <message>
+        <source>Bond pricer</source>
+        <translation>债券定价器</translation>
+    </message>
+    <message>
+        <source>Equity option pricer</source>
+        <translation>股票期权定价器</translation>
+    </message>
+    <message>
+        <source>FX option pricer</source>
+        <translation>外汇期权定价器</translation>
+    </message>
+    <message>
+        <source>Interest rate swap pricer</source>
+        <translation>利率互换定价器</translation>
+    </message>
+    <message>
+        <source>Credit default swap pricer</source>
+        <translation>信用违约互换定价器</translation>
+    </message>
+    <message>
+        <source>Reports library</source>
+        <translation>报告库</translation>
+    </message>
+    <message>
+        <source>Report editor</source>
+        <translation>报告编辑器</translation>
+    </message>
+    <message>
+        <source>Notes board</source>
+        <translation>笔记看板</translation>
+    </message>
+    <message>
+        <source>Notes wall</source>
+        <translation>笔记墙</translation>
+    </message>
+    <message>
+        <source>Notes list</source>
+        <translation>笔记列表</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>会话</translation>
+    </message>
+    <message>
+        <source>Agent runs</source>
+        <translation>智能体运行</translation>
+    </message>
+    <message>
+        <source>Monitor</source>
+        <translation>监控</translation>
+    </message>
+    <message>
+        <source>HDX Data</source>
+        <translation>HDX 数据</translation>
+    </message>
+    <message>
+        <source>Relations</source>
+        <translation>国际关系</translation>
+    </message>
+    <message>
+        <source>Trade</source>
+        <translation>贸易</translation>
+    </message>
+    <message>
+        <source>Vessel search</source>
+        <translation>船舶搜索</translation>
+    </message>
+    <message>
+        <source>Shipping area search</source>
+        <translation>航区搜索</translation>
+    </message>
+    <message>
+        <source>Port search</source>
+        <translation>港口搜索</translation>
+    </message>
+    <message>
+        <source>Valuation Toolkit</source>
+        <translation>估值工具箱</translation>
+    </message>
+    <message>
+        <source>Merger Analysis</source>
+        <translation>并购分析</translation>
+    </message>
+    <message>
+        <source>Deal Database</source>
+        <translation>交易数据库</translation>
+    </message>
+    <message>
+        <source>Startup Valuation</source>
+        <translation>初创企业估值</translation>
+    </message>
+    <message>
+        <source>Valuation Range Check</source>
+        <translation>估值区间核对</translation>
+    </message>
+    <message>
+        <source>Industry Metrics</source>
+        <translation>行业指标</translation>
+    </message>
+    <message>
+        <source>Advanced Analytics</source>
+        <translation>高级分析</translation>
+    </message>
+    <message>
+        <source>Deal Comparison</source>
+        <translation>交易对比</translation>
+    </message>
+    <message>
+        <source>Analyzers</source>
+        <translation>分析工具</translation>
+    </message>
+    <message>
+        <source>Private Markets</source>
+        <translation>私募市场</translation>
+    </message>
+    <message>
+        <source>Real Estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Fund Analytics</source>
+        <translation>基金分析</translation>
+    </message>
+    <message>
+        <source>Allocation &amp; Liquidity</source>
+        <translation>资产配置与流动性</translation>
+    </message>
+    <message>
+        <source>Credit &amp; Due Diligence</source>
+        <translation>信用与尽职调查</translation>
+    </message>
+    <message>
+        <source>QuantLib Core</source>
+        <translation>QuantLib 核心</translation>
+    </message>
+    <message>
+        <source>QuantLib Analysis</source>
+        <translation>QuantLib 分析</translation>
+    </message>
+    <message>
+        <source>QuantLib Curves</source>
+        <translation>QuantLib 曲线</translation>
+    </message>
+    <message>
+        <source>QuantLib Economics</source>
+        <translation>QuantLib 经济学</translation>
+    </message>
+    <message>
+        <source>QuantLib Instruments</source>
+        <translation>QuantLib 金融工具</translation>
+    </message>
+    <message>
+        <source>QuantLib Machine Learning</source>
+        <translation>QuantLib 机器学习</translation>
+    </message>
+    <message>
+        <source>QuantLib Models</source>
+        <translation>QuantLib 模型</translation>
+    </message>
+    <message>
+        <source>QuantLib Numerical</source>
+        <translation>QuantLib 数值计算</translation>
+    </message>
+    <message>
+        <source>QuantLib Physics</source>
+        <translation>QuantLib 物理</translation>
+    </message>
+    <message>
+        <source>QuantLib Portfolio</source>
+        <translation>QuantLib 投资组合</translation>
+    </message>
+    <message>
+        <source>QuantLib Pricing</source>
+        <translation>QuantLib 定价</translation>
+    </message>
+    <message>
+        <source>QuantLib Regulatory</source>
+        <translation>QuantLib 监管</translation>
+    </message>
+    <message>
+        <source>QuantLib Risk</source>
+        <translation>QuantLib 风险</translation>
+    </message>
+    <message>
+        <source>QuantLib Scheduling</source>
+        <translation>QuantLib 日程安排</translation>
+    </message>
+    <message>
+        <source>QuantLib Solver</source>
+        <translation>QuantLib 求解器</translation>
+    </message>
+    <message>
+        <source>QuantLib Statistics</source>
+        <translation>QuantLib 统计</translation>
+    </message>
+    <message>
+        <source>QuantLib Stochastic</source>
+        <translation>QuantLib 随机过程</translation>
+    </message>
+    <message>
+        <source>QuantLib Volatility</source>
+        <translation>QuantLib 波动率</translation>
+    </message>
+    <message>
+        <source>Agents</source>
+        <translation>智能体</translation>
+    </message>
+    <message>
+        <source>Create agent</source>
+        <translation>创建智能体</translation>
+    </message>
+    <message>
+        <source>Agent teams</source>
+        <translation>智能体团队</translation>
+    </message>
+    <message>
+        <source>Agent workflows</source>
+        <translation>智能体工作流</translation>
+    </message>
+    <message>
+        <source>Agent planner</source>
+        <translation>智能体规划器</translation>
+    </message>
+    <message>
+        <source>Agent tools</source>
+        <translation>智能体工具</translation>
+    </message>
+    <message>
+        <source>Agent chat</source>
+        <translation>智能体对话</translation>
+    </message>
+    <message>
+        <source>Agent system</source>
+        <translation>智能体系统</translation>
+    </message>
+    <message>
+        <source>New agent run</source>
+        <translation>新建智能体运行</translation>
+    </message>
+    <message>
+        <source>Agent schedules</source>
+        <translation>智能体定时计划</translation>
+    </message>
+    <message>
+        <source>Coding agents</source>
+        <translation>编程智能体</translation>
+    </message>
+    <message>
+        <source>Connect a coding agent</source>
+        <translation>连接编程智能体</translation>
+    </message>
+    <message>
+        <source>Schedules</source>
+        <translation>定时计划</translation>
+    </message>
+    <message>
+        <source>Harnesses</source>
+        <translation>Harness</translation>
+    </message>
+    <message>
+        <source>Connect external agents</source>
+        <translation>连接外部智能体</translation>
+    </message>
+    <message>
+        <source>News wire</source>
+        <translation>新闻快讯</translation>
+    </message>
+    <message>
+        <source>News stories</source>
+        <translation>新闻报道</translation>
+    </message>
+    <message>
+        <source>Market panels</source>
+        <translation>行情面板</translation>
+    </message>
+    <message>
+        <source>Heatmap</source>
+        <translation>热力图</translation>
+    </message>
+    <message>
+        <source>Top movers</source>
+        <translation>涨跌幅榜</translation>
+    </message>
+    <message>
+        <source>Backtest overview</source>
+        <translation>回测概览</translation>
+    </message>
+    <message>
+        <source>Backtest performance</source>
+        <translation>回测绩效</translation>
+    </message>
+    <message>
+        <source>Backtest risk</source>
+        <translation>回测风险</translation>
+    </message>
+    <message>
+        <source>Backtest trades</source>
+        <translation>回测成交</translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation>风险敞口</translation>
+    </message>
+    <message>
+        <source>Costs</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>Optimise</source>
+        <translation>参数优化</translation>
+    </message>
+    <message>
+        <source>Walk-forward</source>
+        <translation>滚动验证</translation>
+    </message>
+    <message>
+        <source>Monte Carlo</source>
+        <translation>蒙特卡洛</translation>
+    </message>
+    <message>
+        <source>Compare runs</source>
+        <translation>对比回测记录</translation>
+    </message>
+    <message>
+        <source>Assumptions</source>
+        <translation>回测假设</translation>
+    </message>
+    <message>
+        <source>Runs</source>
+        <translation>回测记录</translation>
+    </message>
+    <message>
+        <source>Research</source>
+        <translation>研究</translation>
+    </message>
+    <message>
+        <source>VectorBT engine</source>
+        <translation>VectorBT 引擎</translation>
+    </message>
+    <message>
+        <source>Backtesting.py engine</source>
+        <translation>Backtesting.py 引擎</translation>
+    </message>
+    <message>
+        <source>Zipline engine</source>
+        <translation>Zipline 引擎</translation>
+    </message>
+    <message>
+        <source>BT engine</source>
+        <translation>BT 引擎</translation>
+    </message>
+    <message>
+        <source>Fincept engine</source>
+        <translation>Fincept 引擎</translation>
+    </message>
+    <message>
+        <source>World Bank</source>
+        <translation>世界银行</translation>
+    </message>
+    <message>
+        <source>IMF</source>
+        <translation>IMF</translation>
+    </message>
+    <message>
+        <source>FRED</source>
+        <translation>FRED</translation>
+    </message>
+    <message>
+        <source>FRED Analytics</source>
+        <translation>FRED 分析</translation>
+    </message>
+    <message>
+        <source>Market Models</source>
+        <translation>市场模型</translation>
+    </message>
+    <message>
+        <source>OECD</source>
+        <translation>OECD</translation>
+    </message>
+    <message>
+        <source>ECB</source>
+        <translation>欧洲央行（ECB）</translation>
+    </message>
+    <message>
+        <source>Eurostat</source>
+        <translation>欧盟统计局</translation>
+    </message>
+    <message>
+        <source>BLS</source>
+        <translation>美国劳工统计局（BLS）</translation>
+    </message>
+    <message>
+        <source>US Census</source>
+        <translation>美国人口普查局</translation>
+    </message>
+    <message>
+        <source>EconDB</source>
+        <translation>EconDB</translation>
+    </message>
+    <message>
+        <source>Trading Economics</source>
+        <translation>Trading Economics</translation>
+    </message>
+    <message>
+        <source>Economic calendar</source>
+        <translation>经济日历</translation>
+    </message>
+    <message>
+        <source>BCB Brazil</source>
+        <translation>巴西央行（BCB）</translation>
+    </message>
+    <message>
+        <source>AkShare China</source>
+        <translation>AkShare 中国数据</translation>
+    </message>
+    <message>
+        <source>ONS UK</source>
+        <translation>英国国家统计局（ONS）</translation>
+    </message>
+    <message>
+        <source>Central Banks</source>
+        <translation>各国央行</translation>
+    </message>
+    <message>
+        <source>Federal Reserve</source>
+        <translation>美联储</translation>
+    </message>
+    <message>
+        <source>Fiscal Data</source>
+        <translation>财政数据</translation>
+    </message>
+    <message>
+        <source>NBER Cycles</source>
+        <translation>NBER 经济周期</translation>
+    </message>
+    <message>
+        <source>Our World In Data</source>
+        <translation>Our World In Data</translation>
+    </message>
+    <message>
+        <source>StatCan</source>
+        <translation>加拿大统计局</translation>
+    </message>
+    <message>
+        <source>ILO</source>
+        <translation>国际劳工组织（ILO）</translation>
+    </message>
+    <message>
+        <source>UN Comtrade</source>
+        <translation>联合国商品贸易统计数据库</translation>
+    </message>
+    <message>
+        <source>WB Health</source>
+        <translation>世界银行卫生数据</translation>
+    </message>
+    <message>
+        <source>BIS</source>
+        <translation>BIS</translation>
+    </message>
+    <message>
+        <source>ADB</source>
+        <translation>亚洲开发银行（ADB）</translation>
+    </message>
+    <message>
+        <source>CFTC</source>
+        <translation>CFTC</translation>
+    </message>
+    <message>
+        <source>EIA</source>
+        <translation>EIA</translation>
+    </message>
+    <message>
+        <source>WTO</source>
+        <translation>WTO</translation>
+    </message>
+    <message>
+        <source>UNESCO</source>
+        <translation>UNESCO</translation>
+    </message>
+    <message>
+        <source>BEA</source>
+        <translation>BEA</translation>
+    </message>
+    <message>
+        <source>Fincept Macro</source>
+        <translation>Fincept 宏观数据</translation>
+    </message>
+    <message>
+        <source>Sectors</source>
+        <translation>行业板块</translation>
+    </message>
+    <message>
+        <source>Performance &amp; Risk</source>
+        <translation>绩效与风险</translation>
+    </message>
+    <message>
+        <source>Optimize portfolio</source>
+        <translation>优化投资组合</translation>
+    </message>
+    <message>
+        <source>QuantStats</source>
+        <translation>QuantStats</translation>
+    </message>
+    <message>
+        <source>Portfolio reports</source>
+        <translation>投资组合报告</translation>
+    </message>
+    <message>
+        <source>Indices</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>Risk management</source>
+        <translation>风险管理</translation>
+    </message>
+    <message>
+        <source>Tax lots</source>
+        <translation>计税批次</translation>
+    </message>
+    <message>
+        <source>Income</source>
+        <translation>收益</translation>
+    </message>
+    <message>
+        <source>Planning</source>
+        <translation>规划</translation>
+    </message>
+    <message>
+        <source>Portfolio economics</source>
+        <translation>投资组合经济分析</translation>
+    </message>
+    <message>
+        <source>Company overview</source>
+        <translation>公司概览</translation>
+    </message>
+    <message>
+        <source>Financials</source>
+        <translation>财务报表</translation>
+    </message>
+    <message>
+        <source>Filings</source>
+        <translation>披露文件</translation>
+    </message>
+    <message>
+        <source>Analysis</source>
+        <translation>分析</translation>
+    </message>
+    <message>
+        <source>Technicals</source>
+        <translation>技术面</translation>
+    </message>
+    <message>
+        <source>Peers</source>
+        <translation>同业对比</translation>
+    </message>
+    <message>
+        <source>Company news</source>
+        <translation>公司新闻</translation>
+    </message>
+    <message>
+        <source>Sentiment</source>
+        <translation>市场情绪</translation>
+    </message>
+    <message>
+        <source>Valuation</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>Dividends</source>
+        <translation>股息</translation>
+    </message>
+    <message>
+        <source>Earnings</source>
+        <translation>财报</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Analyst ratings</source>
+        <translation>分析师评级</translation>
+    </message>
+    <message>
+        <source>Ownership</source>
+        <translation>股权结构</translation>
+    </message>
+    <message>
+        <source>Factor Discovery</source>
+        <translation>因子挖掘</translation>
+    </message>
+    <message>
+        <source>Model Library</source>
+        <translation>模型库</translation>
+    </message>
+    <message>
+        <source>Quant Lab backtesting</source>
+        <translation>量化实验室回测</translation>
+    </message>
+    <message>
+        <source>Live Signals</source>
+        <translation>实时信号</translation>
+    </message>
+    <message>
+        <source>Deep Agent</source>
+        <translation>深度智能体</translation>
+    </message>
+    <message>
+        <source>RL Trading</source>
+        <translation>强化学习交易</translation>
+    </message>
+    <message>
+        <source>Online Learning</source>
+        <translation>在线学习</translation>
+    </message>
+    <message>
+        <source>Meta Learning</source>
+        <translation>元学习</translation>
+    </message>
+    <message>
+        <source>High Frequency Trading</source>
+        <translation>高频交易</translation>
+    </message>
+    <message>
+        <source>Rolling Retraining</source>
+        <translation>滚动再训练</translation>
+    </message>
+    <message>
+        <source>Advanced Models</source>
+        <translation>高级模型</translation>
+    </message>
+    <message>
+        <source>Feature Engineering</source>
+        <translation>特征工程</translation>
+    </message>
+    <message>
+        <source>Portfolio Optimization</source>
+        <translation>投资组合优化</translation>
+    </message>
+    <message>
+        <source>Factor Evaluation</source>
+        <translation>因子评估</translation>
+    </message>
+    <message>
+        <source>Strategy Builder</source>
+        <translation>策略构建器</translation>
+    </message>
+    <message>
+        <source>Data Processors</source>
+        <translation>数据处理器</translation>
+    </message>
+    <message>
+        <source>Quant Reporting</source>
+        <translation>量化报告</translation>
+    </message>
+    <message>
+        <source>CFA Quant</source>
+        <translation>CFA 量化分析</translation>
+    </message>
+    <message>
+        <source>GS Quant</source>
+        <translation>GS Quant</translation>
+    </message>
+    <message>
+        <source>Statsmodels</source>
+        <translation>Statsmodels</translation>
+    </message>
+    <message>
+        <source>Functime</source>
+        <translation>Functime</translation>
+    </message>
+    <message>
+        <source>Fortitudo</source>
+        <translation>Fortitudo</translation>
+    </message>
+    <message>
+        <source>GluonTS</source>
+        <translation>GluonTS</translation>
+    </message>
+    <message>
+        <source>Equity derivative surfaces</source>
+        <translation>权益衍生品曲面</translation>
+    </message>
+    <message>
+        <source>Fixed income surfaces</source>
+        <translation>固收曲面</translation>
+    </message>
+    <message>
+        <source>FX surfaces</source>
+        <translation>外汇曲面</translation>
+    </message>
+    <message>
+        <source>Credit surfaces</source>
+        <translation>信用曲面</translation>
+    </message>
+    <message>
+        <source>Commodity surfaces</source>
+        <translation>商品曲面</translation>
+    </message>
+    <message>
+        <source>Risk surfaces</source>
+        <translation>风险曲面</translation>
+    </message>
+    <message>
+        <source>Macro surfaces</source>
+        <translation>宏观曲面</translation>
+    </message>
+    <message>
+        <source>F&amp;O option chain</source>
+        <translation>期货与期权链</translation>
+    </message>
+    <message>
+        <source>F&amp;O strategy builder</source>
+        <translation>期货与期权策略构建器</translation>
+    </message>
+    <message>
+        <source>Open interest</source>
+        <translation>未平仓量</translation>
+    </message>
+    <message>
+        <source>Multi-straddle</source>
+        <translation>多组跨式策略</translation>
+    </message>
+    <message>
+        <source>FII / DII</source>
+        <translation>境外及境内机构投资者（FII / DII）</translation>
+    </message>
+    <message>
+        <source>F&amp;O screener</source>
+        <translation>期货与期权筛选器</translation>
+    </message>
+    <message>
+        <source>F&amp;O positions</source>
+        <translation>期货与期权持仓</translation>
+    </message>
+    <message>
+        <source>Trading watchlist</source>
+        <translation>交易自选股</translation>
+    </message>
+    <message>
+        <source>Trading chart</source>
+        <translation>交易图表</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Holdings</source>
+        <translation>持有证券</translation>
+    </message>
+    <message>
+        <source>Orders</source>
+        <translation>委托</translation>
+    </message>
+    <message>
+        <source>Fills</source>
+        <translation>成交</translation>
+    </message>
+    <message>
+        <source>Funds</source>
+        <translation>资金</translation>
+    </message>
+    <message>
+        <source>Trading stats</source>
+        <translation>交易统计</translation>
+    </message>
+    <message>
+        <source>Crypto positions</source>
+        <translation>加密资产持仓</translation>
+    </message>
+    <message>
+        <source>Crypto orders</source>
+        <translation>加密资产委托</translation>
+    </message>
+    <message>
+        <source>Crypto order history</source>
+        <translation>加密资产历史委托</translation>
+    </message>
+    <message>
+        <source>Strategy builder</source>
+        <translation>策略构建器</translation>
+    </message>
+    <message>
+        <source>My strategies</source>
+        <translation>我的策略</translation>
+    </message>
+    <message>
+        <source>Scanner</source>
+        <translation>扫描器</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>提醒</translation>
+    </message>
+    <message>
+        <source>Algo dashboard</source>
+        <translation>算法交易仪表盘</translation>
+    </message>
+    <message>
+        <source>Universe</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>Trending markets</source>
+        <translation>热门市场</translation>
+    </message>
+    <message>
+        <source>Prediction markets list</source>
+        <translation>预测市场列表</translation>
+    </message>
+    <message>
+        <source>Prediction events</source>
+        <translation>预测事件</translation>
+    </message>
+    <message>
+        <source>Sports markets</source>
+        <translation>体育市场</translation>
+    </message>
+    <message>
+        <source>Resolved markets</source>
+        <translation>已结算市场</translation>
+    </message>
+    <message>
+        <source>Earnings calendar</source>
+        <translation>财报日历</translation>
+    </message>
+    <message>
+        <source>IPO calendar</source>
+        <translation>IPO 日历</translation>
+    </message>
+    <message>
+        <source>Splits calendar</source>
+        <translation>拆股日历</translation>
+    </message>
+    <message>
+        <source>US Treasury</source>
+        <translation>美国财政部</translation>
+    </message>
+    <message>
+        <source>US Congress</source>
+        <translation>美国国会</translation>
+    </message>
+    <message>
+        <source>Canada Open Gov</source>
+        <translation>加拿大开放政府数据</translation>
+    </message>
+    <message>
+        <source>Swiss Open Data</source>
+        <translation>瑞士开放数据</translation>
+    </message>
+    <message>
+        <source>France Open Data</source>
+        <translation>法国开放数据</translation>
+    </message>
+    <message>
+        <source>Hong Kong Gov</source>
+        <translation>香港政府数据</translation>
+    </message>
+    <message>
+        <source>openAFRICA</source>
+        <translation>openAFRICA</translation>
+    </message>
+    <message>
+        <source>CKAN Portals</source>
+        <translation>CKAN 门户</translation>
+    </message>
+    <message>
+        <source>Australia Gov</source>
+        <translation>澳大利亚政府数据</translation>
+    </message>
+    <message>
+        <source>UK Open Data</source>
+        <translation>英国开放数据</translation>
+    </message>
+    <message>
+        <source>Account overview</source>
+        <translation>账户概览</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>用量</translation>
+    </message>
+    <message>
+        <source>Account security</source>
+        <translation>账户安全</translation>
+    </message>
+    <message>
+        <source>Billing</source>
+        <translation>账单</translation>
+    </message>
+    <message>
+        <source>Account support</source>
+        <translation>账户支持</translation>
+    </message>
+    <message>
+        <source>Catalogue connectors</source>
+        <translation>连接器目录</translation>
+    </message>
+    <message>
+        <source>Saved connections</source>
+        <translation>已保存的连接</translation>
+    </message>
+    <message>
+        <source>General settings</source>
+        <translation>常规设置</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>主题</translation>
+    </message>
+    <message>
+        <source>Font size</source>
+        <translation>字号</translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <source>Density</source>
+        <translation>界面密度</translation>
+    </message>
+    <message>
+        <source>Animations</source>
+        <translation>动画</translation>
+    </message>
+    <message>
+        <source>Ticker bar</source>
+        <translation>行情滚动栏</translation>
+    </message>
+    <message>
+        <source>AI chat bubble</source>
+        <translation>AI 对话气泡</translation>
+    </message>
+    <message>
+        <source>Currency &amp; number format</source>
+        <translation>货币与数字格式</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Voice</source>
+        <translation>语音</translation>
+    </message>
+    <message>
+        <source>Logging</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation>开发者</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>配置文件</translation>
+    </message>
+    <message>
+        <source>API keys &amp; credentials</source>
+        <translation>API 密钥与凭据</translation>
+    </message>
+    <message>
+        <source>Security &amp; PIN</source>
+        <translation>安全与 PIN 码</translation>
+    </message>
+    <message>
+        <source>Data source settings</source>
+        <translation>数据源设置</translation>
+    </message>
+    <message>
+        <source>LLM models</source>
+        <translation>大语言模型（LLM）</translation>
+    </message>
+    <message>
+        <source>AI agents (MCP)</source>
+        <translation>AI 智能体（MCP）</translation>
+    </message>
+    <message>
+        <source>MCP server settings</source>
+        <translation>MCP 服务器设置</translation>
+    </message>
+    <message>
+        <source>Python environment</source>
+        <translation>Python 环境</translation>
+    </message>
+    <message>
+        <source>Storage &amp; cache</source>
+        <translation>存储与缓存</translation>
+    </message>
+    <message>
+        <source>Cloud sync</source>
+        <translation>云同步</translation>
+    </message>
+    <message>
+        <source>Welcome guide</source>
+        <translation>欢迎指南</translation>
+    </message>
+    <message>
+        <source>First steps</source>
+        <translation>快速入门</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts guide</source>
+        <translation>键盘快捷键指南</translation>
+    </message>
+    <message>
+        <source>Paper trading guide</source>
+        <translation>模拟交易指南</translation>
+    </message>
+    <message>
+        <source>Guide: Dashboard</source>
+        <translation>仪表盘指南</translation>
+    </message>
+    <message>
+        <source>Guide: Markets</source>
+        <translation>市场行情指南</translation>
+    </message>
+    <message>
+        <source>Guide: News</source>
+        <translation>新闻指南</translation>
+    </message>
+    <message>
+        <source>Guide: Watchlist</source>
+        <translation>自选股指南</translation>
+    </message>
+    <message>
+        <source>Guide: Screener</source>
+        <translation>选股器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Crypto Trading</source>
+        <translation>加密资产交易指南</translation>
+    </message>
+    <message>
+        <source>Guide: Crypto Center</source>
+        <translation>加密资产中心指南</translation>
+    </message>
+    <message>
+        <source>Guide: Equity Trading</source>
+        <translation>股票交易指南</translation>
+    </message>
+    <message>
+        <source>Guide: F&amp;O</source>
+        <translation>期货与期权指南</translation>
+    </message>
+    <message>
+        <source>Guide: Algo Trading</source>
+        <translation>算法交易指南</translation>
+    </message>
+    <message>
+        <source>Guide: Backtesting</source>
+        <translation>回测指南</translation>
+    </message>
+    <message>
+        <source>Guide: Equity Research</source>
+        <translation>个股研究指南</translation>
+    </message>
+    <message>
+        <source>Guide: Surface Analytics</source>
+        <translation>曲面分析指南</translation>
+    </message>
+    <message>
+        <source>Guide: Derivatives</source>
+        <translation>衍生品指南</translation>
+    </message>
+    <message>
+        <source>Guide: Portfolio</source>
+        <translation>投资组合指南</translation>
+    </message>
+    <message>
+        <source>Guide: M&amp;A Analytics</source>
+        <translation>并购分析指南</translation>
+    </message>
+    <message>
+        <source>Guide: AI Quant Lab</source>
+        <translation>AI 量化实验室指南</translation>
+    </message>
+    <message>
+        <source>Guide: QuantLib Suite</source>
+        <translation>QuantLib 工具集指南</translation>
+    </message>
+    <message>
+        <source>Guide: AI Chat</source>
+        <translation>AI 对话指南</translation>
+    </message>
+    <message>
+        <source>Guide: Agent Config</source>
+        <translation>智能体配置指南</translation>
+    </message>
+    <message>
+        <source>Guide: Alpha Arena</source>
+        <translation>Alpha 竞技场指南</translation>
+    </message>
+    <message>
+        <source>Guide: Agent Workbench</source>
+        <translation>智能体工作台指南</translation>
+    </message>
+    <message>
+        <source>Guide: DBnomics</source>
+        <translation>DBnomics指南</translation>
+    </message>
+    <message>
+        <source>Guide: Economics</source>
+        <translation>宏观经济指南</translation>
+    </message>
+    <message>
+        <source>Guide: AkShare Data</source>
+        <translation>AKShare 数据指南</translation>
+    </message>
+    <message>
+        <source>Guide: Government Data</source>
+        <translation>政府数据指南</translation>
+    </message>
+    <message>
+        <source>Guide: Asia Markets</source>
+        <translation>亚洲市场指南</translation>
+    </message>
+    <message>
+        <source>Guide: Trade Visualization</source>
+        <translation>交易可视化指南</translation>
+    </message>
+    <message>
+        <source>Guide: Data Sources</source>
+        <translation>数据源指南</translation>
+    </message>
+    <message>
+        <source>Guide: Geopolitics</source>
+        <translation>地缘政治指南</translation>
+    </message>
+    <message>
+        <source>Guide: Maritime</source>
+        <translation>海事指南</translation>
+    </message>
+    <message>
+        <source>Guide: Prediction Markets</source>
+        <translation>预测市场指南</translation>
+    </message>
+    <message>
+        <source>Guide: Alt. Investments</source>
+        <translation>另类投资指南</translation>
+    </message>
+    <message>
+        <source>Guide: Relationship Map</source>
+        <translation>关系图谱指南</translation>
+    </message>
+    <message>
+        <source>Guide: Report Builder</source>
+        <translation>报告生成器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Node Editor</source>
+        <translation>节点编辑器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Code Editor</source>
+        <translation>代码编辑器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Excel</source>
+        <translation>Excel指南</translation>
+    </message>
+    <message>
+        <source>Guide: Notes</source>
+        <translation>笔记指南</translation>
+    </message>
+    <message>
+        <source>Guide: MCP Servers</source>
+        <translation>MCP 服务器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Data Mapping</source>
+        <translation>数据映射指南</translation>
+    </message>
+    <message>
+        <source>Guide: File Manager</source>
+        <translation>文件管理器指南</translation>
+    </message>
+    <message>
+        <source>Guide: Settings</source>
+        <translation>设置指南</translation>
+    </message>
+    <message>
+        <source>Guide: Profile</source>
+        <translation>个人资料指南</translation>
+    </message>
+    <message>
+        <source>New window</source>
+        <translation>新建窗口</translation>
+    </message>
+    <message>
+        <source>Opens another terminal window</source>
+        <translation>打开另一个终端窗口</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>关闭窗口</translation>
+    </message>
+    <message>
+        <source>Closes this window (its layout is kept)</source>
+        <translation>关闭当前窗口并保留布局</translation>
+    </message>
+    <message>
+        <source>Close all windows</source>
+        <translation>关闭所有窗口</translation>
+    </message>
+    <message>
+        <source>Closes every terminal window</source>
+        <translation>关闭所有终端窗口</translation>
+    </message>
+    <message>
+        <source>New layout</source>
+        <translation>新建布局</translation>
+    </message>
+    <message>
+        <source>Starts a new saved layout</source>
+        <translation>创建新布局</translation>
+    </message>
+    <message>
+        <source>Open layout…</source>
+        <translation>打开布局…</translation>
+    </message>
+    <message>
+        <source>Opens the list of saved layouts</source>
+        <translation>打开已保存的布局列表</translation>
+    </message>
+    <message>
+        <source>Save layout</source>
+        <translation>保存布局</translation>
+    </message>
+    <message>
+        <source>Saves the current panels as a layout</source>
+        <translation>将当前面板保存为布局</translation>
+    </message>
+    <message>
+        <source>Save layout as…</source>
+        <translation>布局另存为…</translation>
+    </message>
+    <message>
+        <source>Saves the current panels under a new name</source>
+        <translation>用新名称保存当前面板布局</translation>
+    </message>
+    <message>
+        <source>Import layout</source>
+        <translation>导入布局</translation>
+    </message>
+    <message>
+        <source>Imports a layout file</source>
+        <translation>导入布局文件</translation>
+    </message>
+    <message>
+        <source>Export layout</source>
+        <translation>导出布局</translation>
+    </message>
+    <message>
+        <source>Exports the current layout to a file</source>
+        <translation>将当前布局导出为文件</translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <source>Checks whether a newer version is available</source>
+        <translation>检查是否有可用的新版本</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>退出登录</translation>
+    </message>
+    <message>
+        <source>Signs you out of Fincept</source>
+        <translation>退出 Fincept 账户</translation>
+    </message>
+    <message>
+        <source>Float panel: Watchlist</source>
+        <translation>浮动面板：自选股</translation>
+    </message>
+    <message>
+        <source>Opens Watchlist as a floating panel</source>
+        <translation>以浮动面板打开自选股</translation>
+    </message>
+    <message>
+        <source>Float panel: News</source>
+        <translation>浮动面板：新闻</translation>
+    </message>
+    <message>
+        <source>Opens News as a floating panel</source>
+        <translation>以浮动面板打开新闻</translation>
+    </message>
+    <message>
+        <source>Float panel: Markets</source>
+        <translation>浮动面板：市场行情</translation>
+    </message>
+    <message>
+        <source>Opens Markets as a floating panel</source>
+        <translation>以浮动面板打开市场行情</translation>
+    </message>
+    <message>
+        <source>Float panel: Portfolio</source>
+        <translation>浮动面板：投资组合</translation>
+    </message>
+    <message>
+        <source>Opens Portfolio as a floating panel</source>
+        <translation>以浮动面板打开投资组合</translation>
+    </message>
+    <message>
+        <source>Float panel: AI Chat</source>
+        <translation>浮动面板：AI 对话</translation>
+    </message>
+    <message>
+        <source>Opens AI Chat as a floating panel</source>
+        <translation>以浮动面板打开 AI 对话</translation>
+    </message>
+    <message>
+        <source>Workspace: Crypto trading</source>
+        <translation>工作区：加密资产交易</translation>
+    </message>
+    <message>
+        <source>Arranges the window for crypto trading</source>
+        <translation>将窗口切换为加密资产交易布局</translation>
+    </message>
+    <message>
+        <source>Workspace: Equity trading</source>
+        <translation>工作区：股票交易</translation>
+    </message>
+    <message>
+        <source>Arranges the window for equity trading</source>
+        <translation>将窗口切换为股票交易布局</translation>
+    </message>
+    <message>
+        <source>Workspace: Research</source>
+        <translation>工作区：研究</translation>
+    </message>
+    <message>
+        <source>Arranges the window for equity research</source>
+        <translation>将窗口切换为个股研究布局</translation>
+    </message>
+    <message>
+        <source>Workspace: Portfolio</source>
+        <translation>工作区：投资组合</translation>
+    </message>
+    <message>
+        <source>Arranges the window around your portfolio</source>
+        <translation>将窗口切换为投资组合布局</translation>
+    </message>
+    <message>
+        <source>Workspace: Markets</source>
+        <translation>工作区：市场行情</translation>
+    </message>
+    <message>
+        <source>Arranges the window around live markets</source>
+        <translation>将窗口切换为实时行情布局</translation>
+    </message>
+    <message>
+        <source>Workspace: Economics</source>
+        <translation>工作区：宏观经济</translation>
+    </message>
+    <message>
+        <source>Arranges the window for macro research</source>
+        <translation>将窗口切换为宏观研究布局</translation>
+    </message>
+    <message>
+        <source>Workspace: Quant</source>
+        <translation>工作区：量化</translation>
+    </message>
+    <message>
+        <source>Arranges the window for quant work</source>
+        <translation>将窗口切换为量化分析布局</translation>
+    </message>
+    <message>
+        <source>Switch to light theme</source>
+        <translation>切换到浅色主题</translation>
+    </message>
+    <message>
+        <source>Applies the Light theme now and keeps it</source>
+        <translation>立即应用并保存浅色主题</translation>
+    </message>
+    <message>
+        <source>Switch to dark theme</source>
+        <translation>切换到深色主题</translation>
+    </message>
+    <message>
+        <source>Applies the Dark theme now and keeps it</source>
+        <translation>立即应用并保存深色主题</translation>
+    </message>
+    <message>
+        <source>Use the system theme</source>
+        <translation>跟随系统主题</translation>
+    </message>
+    <message>
+        <source>Follows your computer's light / dark setting</source>
+        <translation>跟随计算机的浅色或深色设置</translation>
+    </message>
+    <message>
+        <source>Connect a broker</source>
+        <translation>连接券商</translation>
+    </message>
+    <message>
+        <source>Opens Equity Trading — connect or choose the account there</source>
+        <translation>打开股票交易，在该页连接或选择账户</translation>
+    </message>
+    <message>
+        <source>Switch to paper trading</source>
+        <translation>切换到模拟交易</translation>
+    </message>
+    <message>
+        <source>Opens Equity Trading — choose the PAPER account there</source>
+        <translation>打开股票交易，在该页选择模拟账户（PAPER）</translation>
+    </message>
+    <message>
+        <source>New notebook</source>
+        <translation>新建笔记本</translation>
+    </message>
+    <message>
+        <source>Opens the Code Editor with a new notebook</source>
+        <translation>在代码编辑器中新建笔记本</translation>
+    </message>
+    <message>
+        <source>Add dashboard widget</source>
+        <translation>添加仪表盘组件</translation>
+    </message>
+    <message>
+        <source>Opens the Dashboard widget picker</source>
+        <translation>打开仪表盘组件选择器</translation>
+    </message>
+    <message>
+        <source>New note</source>
+        <translation>新建笔记</translation>
+    </message>
+    <message>
+        <source>Opens Notes with a new note</source>
+        <translation>打开笔记页面并新建笔记</translation>
+    </message>
+    <message>
+        <source>New report</source>
+        <translation>新建报告</translation>
+    </message>
+    <message>
+        <source>Starts a new, empty report in the Report Builder</source>
+        <translation>在报告生成器中新建空白报告</translation>
+    </message>
+    <message>
+        <source>New data mapping</source>
+        <translation>新建数据映射</translation>
+    </message>
+    <message>
+        <source>Opens Data Mapping with a new mapping</source>
+        <translation>打开数据映射并新建映射</translation>
+    </message>
+    <message>
+        <source>New AI chat</source>
+        <translation>新建 AI 对话</translation>
+    </message>
+    <message>
+        <source>Opens AI Chat on a new conversation</source>
+        <translation>打开 AI 对话并新建会话</translation>
+    </message>
+    <message>
+        <source>New Alpha Arena competition</source>
+        <translation>新建 Alpha 竞技场竞赛</translation>
+    </message>
+    <message>
+        <source>Opens the Alpha Arena wizard; nothing runs until you start it there</source>
+        <translation>打开 Alpha 竞技场向导，手动启动后才会运行</translation>
+    </message>
+    <message>
+        <source>Export report</source>
+        <translation>导出报告</translation>
+    </message>
+    <message>
+        <source>Opens your reports to export one</source>
+        <translation>打开报告列表以选择导出内容</translation>
+    </message>
+    <message>
+        <source>New price alert</source>
+        <translation>新建价格提醒</translation>
+    </message>
+    <message>
+        <source>Opens Watchlist where alerts are set</source>
+        <translation>打开自选股并设置提醒</translation>
+    </message>
+    <message>
+        <source>New watchlist</source>
+        <translation>新建自选股列表</translation>
+    </message>
+    <message>
+        <source>Opens Watchlist to create a list</source>
+        <translation>打开自选股以创建列表</translation>
+    </message>
+    <message>
+        <source>New portfolio</source>
+        <translation>新建投资组合</translation>
+    </message>
+    <message>
+        <source>Opens Portfolio to create one</source>
+        <translation>打开投资组合页面以创建组合</translation>
+    </message>
+    <message>
+        <source>New algo strategy</source>
+        <translation>新建算法策略</translation>
+    </message>
+    <message>
+        <source>Opens the Algo Trading strategy builder</source>
+        <translation>打开算法交易策略构建器</translation>
+    </message>
+    <message>
+        <source>Run a backtest</source>
+        <translation>运行回测</translation>
+    </message>
+    <message>
+        <source>Opens Backtesting to set up and run a test</source>
+        <translation>打开回测页面，配置并运行回测</translation>
+    </message>
+    <message>
+        <source>Report a problem</source>
+        <translation>报告问题</translation>
+    </message>
+    <message>
+        <source>Opens Support to send a report</source>
+        <translation>打开支持页面以提交问题</translation>
+    </message>
+    <message>
+        <source>Replay the welcome tour</source>
+        <translation>重新播放欢迎导览</translation>
+    </message>
+    <message>
+        <source>Shows the short tour of the terminal again</source>
+        <translation>重新播放终端入门导览</translation>
+    </message>
+    <message>
+        <source>Help Center &amp; FAQ</source>
+        <translation>帮助中心与常见问题</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::search::SearchField</name>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Search symbols, screens, actions…</source>
+        <translation>搜索代码、页面、操作…</translation>
+    </message>
+    <message>
+        <source>Type a symbol, a screen, a setting or what you want to do. Results appear below.</source>
+        <translation>输入代码、页面、设置或要执行的操作，下方将显示搜索结果。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::search::SearchModel</name>
+    <message numerus="yes">
+        <source>%1, %n result(s)</source>
+        <translation><numerusform>%1，共 %n 条结果</numerusform></translation>
+    </message>
+    <message>
+        <source>More actions: %1 (Tab)</source>
+        <translation>更多操作：%1（Tab）</translation>
+    </message>
+    <message>
+        <source>Pinned</source>
+        <translation>已固定</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::search::SearchPopup</name>
+    <message>
+        <source>Search results</source>
+        <translation>搜索结果</translation>
+    </message>
+    <message>
+        <source>Use the up and down arrows to move, Enter to open, Tab for more actions, Escape to close.</source>
+        <translation>使用上下箭头选择，按 Enter 打开，按 Tab 查看更多操作，按 Esc 关闭。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::SecureStoreBlockedView</name>
+    <message>
+        <source>Secure storage unavailable</source>
+        <translation>安全存储不可用</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Sign in again</source>
+        <translation>重新登录</translation>
+    </message>
+    <message>
+        <source>Reset secure storage…</source>
+        <translation>重置安全存储…</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1.</source>
+        <translation>无法读取安全存储：%1。</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %1 and your other saved credentials are left as they are. The terminal stays locked and retries by itself; choose Retry to try again now.</source>
+        <translation>未做任何更改，%1 及其他已保存的凭据均保持原样。终端将保持锁定并自动重试。若要立即再试，请选择“重试”。</translation>
+    </message>
+    <message>
+        <source>The stored copy of %1 is damaged. Retry if another program was writing to the terminal database. Otherwise sign in again with your Fincept account: the damaged PIN record is cleared and you choose a new PIN. Other saved credentials are not erased.</source>
+        <translation>已保存的%1已损坏。如果其他程序正在写入终端数据库，请重试。否则，请使用 Fincept 账户重新登录，系统将清除损坏的 PIN 码记录，并由您设置新 PIN 码。其他已保存的凭据不会被删除。</translation>
+    </message>
+    <message>
+        <source>Your saved credentials were protected on another computer or user account, or the protection key was lost. They cannot be unlocked here. Resetting secure storage erases every saved credential (sign-in, PIN, API keys, broker logins) so you can enter them again.</source>
+        <translation>已保存的凭据受另一台计算机或用户账户保护，或保护密钥已丢失，因此无法在此解锁。重置安全存储将清除所有已保存的凭据（登录信息、PIN 码、API 密钥和券商登录信息），以便重新输入。</translation>
+    </message>
+    <message>
+        <source>Nothing was changed. Choose Retry to try again.</source>
+        <translation>未做任何更改。请选择“重试”。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::UpdateDialog</name>
+    <message numerus="yes">
+        <source>about %n s left</source>
+        <translation><numerusform>约剩 %n 秒</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>about %n min left</source>
+        <translation><numerusform>约剩 %n 分钟</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>about %n h left</source>
+        <translation><numerusform>约剩 %n 小时</numerusform></translation>
+    </message>
+    <message>
+        <source>Fincept Terminal was updated to version %1.</source>
+        <translation>Fincept Terminal 已更新至 %1。</translation>
+    </message>
+    <message>
+        <source>Finish the update</source>
+        <translation>完成更新</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>The update did not complete</source>
+        <translation>更新未完成</translation>
+    </message>
+    <message>
+        <source>The update to Fincept Terminal %1 did not complete.</source>
+        <translation>未能完成 Fincept Terminal %1 的更新。</translation>
+    </message>
+    <message>
+        <source>The version you had before (%1) is still installed and works as before.</source>
+        <translation>之前的版本（%1）仍已安装，可继续正常使用。</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal updated</source>
+        <translation>Fincept Terminal 已更新</translation>
+    </message>
+    <message>
+        <source>Software update</source>
+        <translation>软件更新</translation>
+    </message>
+    <message>
+        <source>You're running Fincept Terminal %1.</source>
+        <translation>当前运行的是 Fincept Terminal %1。</translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <source>Checking for updates…</source>
+        <translation>正在检查更新…</translation>
+    </message>
+    <message>
+        <source>You're up to date</source>
+        <translation>已是最新版本</translation>
+    </message>
+    <message>
+        <source>You're running the latest version (%1).</source>
+        <translation>当前运行的是最新版本（%1）。</translation>
+    </message>
+    <message>
+        <source>Update available</source>
+        <translation>有可用更新</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal %1 is available — you have %2.</source>
+        <translation>Fincept Terminal %1 已发布，当前版本为 %2。</translation>
+    </message>
+    <message>
+        <source>Later</source>
+        <translation>稍后</translation>
+    </message>
+    <message>
+        <source>The update installs over this installation. Your settings and data are kept, and the terminal restarts by itself.</source>
+        <translation>更新将覆盖当前安装，保留设置和数据。终端会自动重启。</translation>
+    </message>
+    <message>
+        <source>Update now</source>
+        <translation>立即更新</translation>
+    </message>
+    <message>
+        <source>This installation cannot be updated from inside the terminal. Download the new version from the release page.</source>
+        <translation>此安装方式不支持在终端内更新。请从发布页面下载新版本。</translation>
+    </message>
+    <message>
+        <source>Open download page</source>
+        <translation>打开下载页面</translation>
+    </message>
+    <message>
+        <source>Downloading update</source>
+        <translation>正在下载更新</translation>
+    </message>
+    <message>
+        <source>Downloading Fincept Terminal %1. The terminal restarts by itself once the update is installed.</source>
+        <translation>正在下载 Fincept Terminal %1。安装完成后终端会自动重启。</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Verifying update</source>
+        <translation>正在验证更新</translation>
+    </message>
+    <message>
+        <source>Making sure the download is complete and genuine.</source>
+        <translation>正在检查下载文件的完整性和真实性。</translation>
+    </message>
+    <message>
+        <source>Installing update</source>
+        <translation>正在安装更新</translation>
+    </message>
+    <message>
+        <source>Installing Fincept Terminal %1. Please wait — the terminal restarts by itself when it is done.</source>
+        <translation>正在安装 Fincept Terminal %1，请稍候。完成后终端会自动重启。</translation>
+    </message>
+    <message>
+        <source>Restarting Fincept Terminal…</source>
+        <translation>正在重启 Fincept Terminal…</translation>
+    </message>
+    <message>
+        <source>The update is ready. Fincept Terminal closes and opens again as version %1.</source>
+        <translation>更新已就绪。Fincept Terminal 将关闭并以 %1 版本重新启动。</translation>
+    </message>
+    <message>
+        <source>Could not check for updates</source>
+        <translation>无法检查更新</translation>
+    </message>
+    <message>
+        <source>Something went wrong while updating.</source>
+        <translation>更新时出错。</translation>
+    </message>
+    <message>
+        <source>Something went wrong while checking for updates.</source>
+        <translation>检查更新时出错。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal %1 is still installed and works as before.</source>
+        <translation>Fincept Terminal %1 仍已安装，可继续正常使用。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal %1 keeps working as before.</source>
+        <translation>Fincept Terminal %1 可继续正常使用。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Update</source>
+        <translation>Fincept Terminal 更新</translation>
+    </message>
+    <message>
+        <source>Release notes ↗</source>
+        <translation>发行说明 ↗</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>%1 downloaded</source>
+        <translation>已下载 %1</translation>
+    </message>
+    <message>
+        <source>%1/s</source>
+        <translation>%1/秒</translation>
+    </message>
+    <message>
+        <source>waiting for data…</source>
+        <translation>正在等待数据…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::TabBar</name>
+    <message>
+        <source>DASHBOARD</source>
+        <translation>仪表盘</translation>
+    </message>
+    <message>
+        <source>MARKETS</source>
+        <translation>市场行情</translation>
+    </message>
+    <message>
+        <source>CRYPTO</source>
+        <translation>加密交易</translation>
+    </message>
+    <message>
+        <source>EQUITY</source>
+        <translation>股票交易</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>NEWS</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>AI CHAT</source>
+        <translation>AI 对话</translation>
+    </message>
+    <message>
+        <source>BACKTEST</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>ALGO</source>
+        <translation>算法交易</translation>
+    </message>
+    <message>
+        <source>NODES</source>
+        <translation>节点</translation>
+    </message>
+    <message>
+        <source>CODE</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>QUANT LAB</source>
+        <translation>量化实验室</translation>
+    </message>
+    <message>
+        <source>QUANTLIB</source>
+        <translation>QuantLib</translation>
+    </message>
+    <message>
+        <source>SETTINGS</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>PROFILE</source>
+        <translation>个人资料</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ActionRegistry</name>
+    <message>
+        <source>Unknown action: %1</source>
+        <translation>未知操作：%1</translation>
+    </message>
+    <message>
+        <source>Action unavailable in current context: %1</source>
+        <translation>当前无法执行“%1”</translation>
+    </message>
+</context>
+<context>
+    <name>BuiltinActions</name>
+    <message>
+        <source>Toggle Chat Mode</source>
+        <translation>切换 Chat Mode</translation>
+    </message>
+    <message>
+        <source>Toggle Fullscreen</source>
+        <translation>切换全屏</translation>
+    </message>
+    <message>
+        <source>Toggle Focus Mode</source>
+        <translation>切换专注模式</translation>
+    </message>
+    <message>
+        <source>Toggle Always On Top</source>
+        <translation>切换窗口置顶</translation>
+    </message>
+    <message>
+        <source>Save Screenshot</source>
+        <translation>保存截图</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Component Browser</source>
+        <translation>组件浏览器</translation>
+    </message>
+    <message>
+        <source>Toggle Debug Overlay</source>
+        <translation>切换调试浮层</translation>
+    </message>
+    <message>
+        <source>Save Current Layout</source>
+        <translation>保存当前布局</translation>
+    </message>
+    <message>
+        <source>Save Layout As…</source>
+        <translation>布局另存为…</translation>
+    </message>
+    <message>
+        <source>Switch Layout</source>
+        <translation>切换布局</translation>
+    </message>
+    <message>
+        <source>New Layout</source>
+        <translation>新建布局</translation>
+    </message>
+    <message>
+        <source>Export Layout</source>
+        <translation>导出布局</translation>
+    </message>
+    <message>
+        <source>Import Layout</source>
+        <translation>导入布局</translation>
+    </message>
+    <message>
+        <source>Tile Current Layout 2x2</source>
+        <translation>按 2×2 平铺当前布局</translation>
+    </message>
+    <message>
+        <source>Fullscreen Focused Panel</source>
+        <translation>全屏显示当前面板</translation>
+    </message>
+    <message>
+        <source>Toggle Command Bar</source>
+        <translation>切换命令栏</translation>
+    </message>
+    <message>
+        <source>Open Command Palette</source>
+        <translation>打开命令面板</translation>
+    </message>
+    <message>
+        <source>Toggle Stress Load (N frames × M panels × K ticks/sec)</source>
+        <translation>切换压力测试负载（N 个窗口 × M 个面板 × 每秒 K 笔行情）</translation>
+    </message>
+    <message>
+        <source>Refresh Focused Panel</source>
+        <translation>刷新当前面板</translation>
+    </message>
+    <message>
+        <source>Cycle Panels Forward</source>
+        <translation>切换到下一个面板</translation>
+    </message>
+    <message>
+        <source>Cycle Panels Back</source>
+        <translation>切换到上一个面板</translation>
+    </message>
+    <message>
+        <source>Tear off panel into new window</source>
+        <translation>将面板移至新窗口</translation>
+    </message>
+    <message>
+        <source>Link Panel to Group</source>
+        <translation>将面板加入联动组</translation>
+    </message>
+    <message>
+        <source>Unlink Panel</source>
+        <translation>取消面板联动</translation>
+    </message>
+    <message>
+        <source>Publish Symbol to Group</source>
+        <translation>向联动组发布代码</translation>
+    </message>
+    <message>
+        <source>Move panel to window…</source>
+        <translation>将面板移至窗口…</translation>
+    </message>
+    <message>
+        <source>Cycle Windows Forward</source>
+        <translation>切换到下一个窗口</translation>
+    </message>
+    <message>
+        <source>Cycle Windows Back</source>
+        <translation>切换到上一个窗口</translation>
+    </message>
+    <message>
+        <source>New Window on Next Monitor</source>
+        <translation>在下一台显示器上新建窗口</translation>
+    </message>
+    <message>
+        <source>Focus Window %1</source>
+        <translation>切换到窗口 %1</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor %1</source>
+        <translation>将窗口移至显示器 %1</translation>
+    </message>
+    <message>
+        <source>Lock Terminal</source>
+        <translation>锁定终端</translation>
+    </message>
+    <message>
+        <source>Replay Welcome Tour</source>
+        <translation>重新播放欢迎导览</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise</source>
+        <translation>Fincept Terminal 企业版</translation>
+    </message>
+    <message>
+        <source>Plans &amp; Pricing</source>
+        <translation>套餐与价格</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <source>Panel</source>
+        <translation>面板</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>命令</translation>
+    </message>
+    <message>
+        <source>Terminal</source>
+        <translation>终端</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>联动</translation>
+    </message>
+    <message>
+        <source>Frame</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>Debug</source>
+        <translation>调试</translation>
+    </message>
+    <message>
+        <source>Layout name</source>
+        <translation>布局名称</translation>
+    </message>
+    <message>
+        <source>Layout name or UUID</source>
+        <translation>布局名称或 UUID</translation>
+    </message>
+    <message>
+        <source>Export path</source>
+        <translation>导出路径</translation>
+    </message>
+    <message>
+        <source>Import path</source>
+        <translation>导入路径</translation>
+    </message>
+    <message>
+        <source>Frame count</source>
+        <translation>窗口数</translation>
+    </message>
+    <message>
+        <source>Panels per frame</source>
+        <translation>每个窗口的面板数</translation>
+    </message>
+    <message>
+        <source>Ticks per second</source>
+        <translation>每秒行情笔数</translation>
+    </message>
+    <message>
+        <source>Group letter (A..J or None)</source>
+        <translation>组标识（A 至 J 或 None）</translation>
+    </message>
+    <message>
+        <source>Group letter (A..J)</source>
+        <translation>组标识（A 至 J）</translation>
+    </message>
+    <message>
+        <source>Symbol ticker</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Window number</source>
+        <translation>窗口编号</translation>
+    </message>
+    <message>
+        <source>No screen available for screenshot</source>
+        <translation>没有可供截图的显示器</translation>
+    </message>
+    <message>
+        <source>Missing 'name' argument</source>
+        <translation>缺少名称参数（name）</translation>
+    </message>
+    <message>
+        <source>layout.export needs 'name' and 'path' arguments</source>
+        <translation>layout.export 需要名称（name）和路径（path）参数</translation>
+    </message>
+    <message>
+        <source>layout.import needs 'path' argument</source>
+        <translation>layout.import 需要路径（path）参数</translation>
+    </message>
+    <message>
+        <source>Focused frame has no dock router</source>
+        <translation>当前窗口不支持面板停靠</translation>
+    </message>
+    <message>
+        <source>No focused panel to tear off</source>
+        <translation>请先选择要移至新窗口的面板</translation>
+    </message>
+    <message>
+        <source>tear_off_to_new_frame returned false</source>
+        <translation>无法将面板移至新窗口</translation>
+    </message>
+    <message>
+        <source>Focused panel does not support linking</source>
+        <translation>当前面板不支持联动</translation>
+    </message>
+    <message>
+        <source>Missing or invalid 'group' argument (expect A..J)</source>
+        <translation>缺少联动组参数（group）或参数无效，请输入 A 至 J</translation>
+    </message>
+    <message>
+        <source>Missing or invalid 'group' argument</source>
+        <translation>缺少联动组参数（group）或参数无效</translation>
+    </message>
+    <message>
+        <source>Missing 'symbol' argument</source>
+        <translation>缺少证券代码参数（symbol）</translation>
+    </message>
+    <message>
+        <source>No focused panel to move</source>
+        <translation>请先选择要移动的面板</translation>
+    </message>
+    <message>
+        <source>Missing or invalid frame_index argument</source>
+        <translation>缺少窗口编号（frame_index）或编号无效</translation>
+    </message>
+    <message>
+        <source>frame_index out of range</source>
+        <translation>窗口编号（frame_index）超出范围</translation>
+    </message>
+    <message>
+        <source>Target frame is the same as the focused frame</source>
+        <translation>目标窗口与当前窗口相同</translation>
+    </message>
+    <message>
+        <source>Target frame has no dock router</source>
+        <translation>目标窗口不支持面板停靠</translation>
+    </message>
+    <message>
+        <source>move_panel_to_frame returned false</source>
+        <translation>无法将面板移至目标窗口</translation>
+    </message>
+    <message>
+        <source>PNG Images (*.png)</source>
+        <translation>PNG 图片 (*.png)</translation>
+    </message>
+    <message>
+        <source>Group %1 is disabled</source>
+        <translation>%1 组已停用</translation>
+    </message>
+    <message>
+        <source>No layout named %1</source>
+        <translation>没有名为“%1”的布局</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::DockToolBar</name>
+    <message>
+        <source>Main Toolbar</source>
+        <translation>主工具栏</translation>
+    </message>
+</context>
+<context>
+    <name>DatabaseErrors</name>
+    <message>
+        <source>The database</source>
+        <translation>数据库</translation>
+    </message>
+    <message>
+        <source>%1 is being used by another task or program right now. Please try again in a moment.</source>
+        <translation>其他任务或程序正在使用%1，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>%1 is damaged and cannot be read reliably.</source>
+        <translation>%1已损坏，无法可靠读取。</translation>
+    </message>
+    <message>
+        <source>%1 is not a valid database file.</source>
+        <translation>%1不是有效的数据库文件。</translation>
+    </message>
+    <message>
+        <source>%1 cannot be changed. Check that its folder is not read-only and that your user account is allowed to write there.</source>
+        <translation>无法更改%1。请检查所在文件夹是否为只读，以及当前用户是否有写入权限。</translation>
+    </message>
+    <message>
+        <source>There is not enough free disk space to save changes to %1. Free some space and try again.</source>
+        <translation>磁盘空间不足，无法保存对%1的更改。请释放空间后重试。</translation>
+    </message>
+    <message>
+        <source>The computer reported a disk read or write error while using %1.</source>
+        <translation>使用%1时，系统报告磁盘读写错误。</translation>
+    </message>
+    <message>
+        <source>%1 could not be opened. Its folder may be missing, or your user account may not be allowed to use it.</source>
+        <translation>无法打开%1。所在文件夹可能不存在，或当前用户没有访问权限。</translation>
+    </message>
+    <message>
+        <source>%1 does not have the layout this version expects. Restart the terminal; if this keeps happening, the details are in the log.</source>
+        <translation>%1的结构与当前版本不匹配。请重启终端。若问题持续出现，请查看日志。</translation>
+    </message>
+    <message>
+        <source>The change was not saved because it conflicts with data that is already stored.</source>
+        <translation>更改与已保存的数据冲突，未能保存。</translation>
+    </message>
+    <message>
+        <source>A storage error occurred in %1. The details are in the log.</source>
+        <translation>%1发生存储错误，详情请查看日志。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::GroupBadge</name>
+    <message>
+        <source>Unlinked</source>
+        <translation>未联动</translation>
+    </message>
+    <message>
+        <source>Symbol link group: %1
+Click to cycle • Right-click for menu</source>
+        <translation>证券代码联动组：%1
+单击切换分组，右键打开菜单</translation>
+    </message>
+    <message>
+        <source>Unlink</source>
+        <translation>取消联动</translation>
+    </message>
+    <message>
+        <source>  — disabled</source>
+        <translation>  — 已停用</translation>
+    </message>
+    <message>
+        <source>Rename %1…</source>
+        <translation>重命名 %1…</translation>
+    </message>
+    <message>
+        <source>Rename Group</source>
+        <translation>重命名联动组</translation>
+    </message>
+    <message>
+        <source>New name for %1:</source>
+        <translation>%1 组的新名称：</translation>
+    </message>
+    <message>
+        <source>Change Colour for %1…</source>
+        <translation>更改 %1 的颜色…</translation>
+    </message>
+    <message>
+        <source>Group %1 Colour</source>
+        <translation>%1 组颜色</translation>
+    </message>
+    <message>
+        <source>Disable Slot %1</source>
+        <translation>停用 %1 组</translation>
+    </message>
+    <message>
+        <source>Enable Slot %1</source>
+        <translation>启用 %1 组</translation>
+    </message>
+    <message>
+        <source>Reset %1 to Defaults</source>
+        <translation>恢复 %1 组的默认设置</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::SymbolGroupRegistry</name>
+    <message>
+        <source>Group %1</source>
+        <translation>%1 组</translation>
+    </message>
+</context>
+<context>
+    <name>ComponentCatalog</name>
+    <message>
+        <source>Tools</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>Trading</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>Crypto</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>Community</source>
+        <translation>社区</translation>
+    </message>
+    <message>
+        <source>Research</source>
+        <translation>研究</translation>
+    </message>
+    <message>
+        <source>Core</source>
+        <translation>常用</translation>
+    </message>
+    <message>
+        <source>AI</source>
+        <translation>AI</translation>
+    </message>
+    <message>
+        <source>Geopolitics</source>
+        <translation>地缘政治</translation>
+    </message>
+    <message>
+        <source>QuantLib</source>
+        <translation>QuantLib</translation>
+    </message>
+    <message>
+        <source>Economics</source>
+        <translation>宏观经济</translation>
+    </message>
+    <message>
+        <source>Customizable widget grid — quotes, charts, news, notes</source>
+        <translation>自定义组件网格，查看行情、图表、新闻和笔记</translation>
+    </message>
+    <message>
+        <source>Cross-asset market overview and movers</source>
+        <translation>跨资产行情概览与涨跌幅榜</translation>
+    </message>
+    <message>
+        <source>Symbol lists with live quotes</source>
+        <translation>自选股列表及实时行情</translation>
+    </message>
+    <message>
+        <source>Global news wire with category filters and sentiment</source>
+        <translation>按类别和情绪筛选全球新闻快讯</translation>
+    </message>
+    <message>
+        <source>Connect your Solana wallet, view $FNCPT + SOL balances</source>
+        <translation>连接 Solana 钱包，查看 $FNCPT 和 SOL 余额</translation>
+    </message>
+    <message>
+        <source>Order entry + real-time book for Kraken / HyperLiquid</source>
+        <translation>Kraken 和 HyperLiquid 委托与实时盘口</translation>
+    </message>
+    <message>
+        <source>Multi-account equity trading across 16+ brokers</source>
+        <translation>支持 16 家以上券商的多账户股票交易</translation>
+    </message>
+    <message>
+        <source>Strategy runner, order router, and execution analytics</source>
+        <translation>运行策略、路由委托并分析执行情况</translation>
+    </message>
+    <message>
+        <source>Historical strategy simulation and reporting</source>
+        <translation>使用历史数据模拟策略并生成报告</translation>
+    </message>
+    <message>
+        <source>Order and position visualisation on price charts</source>
+        <translation>在价格图上查看委托和持仓</translation>
+    </message>
+    <message>
+        <source>Holdings, P&amp;L, allocation and performance attribution</source>
+        <translation>持有证券、盈亏、资产配置与绩效归因</translation>
+    </message>
+    <message>
+        <source>Fundamentals, technicals, peers, sentiment in one view</source>
+        <translation>综合查看基本面、技术面、同业与市场情绪</translation>
+    </message>
+    <message>
+        <source>Filter and rank stocks by fundamentals and technicals</source>
+        <translation>按基本面和技术指标筛选股票并排序</translation>
+    </message>
+    <message>
+        <source>Earnings, IPO, split and economic event calendars</source>
+        <translation>财报、IPO、拆股及经济事件日历</translation>
+    </message>
+    <message>
+        <source>Bond, option, swap and CDS pricing</source>
+        <translation>债券、期权、互换及 CDS 定价</translation>
+    </message>
+    <message>
+        <source>Option chain, strategy builder, OI analytics</source>
+        <translation>期权链、策略构建与未平仓量分析</translation>
+    </message>
+    <message>
+        <source>Volatility surfaces, Greeks, yield curves, correlation</source>
+        <translation>波动率曲面、希腊字母、收益率曲线与相关性</translation>
+    </message>
+    <message>
+        <source>Deal comparables, accretion/dilution, event studies</source>
+        <translation>可比交易、每股收益增厚与摊薄、事件研究</translation>
+    </message>
+    <message>
+        <source>Private markets, real assets, infrastructure screens</source>
+        <translation>私募市场、实物资产与基础设施筛选</translation>
+    </message>
+    <message>
+        <source>18 quantitative analysis tools — curves, models, risk</source>
+        <translation>曲线、模型和风险等 18 项量化分析工具</translation>
+    </message>
+    <message>
+        <source>ML factor discovery, HFT, RL trading, vision quant</source>
+        <translation>机器学习因子挖掘、高频交易、强化学习交易与视觉量化</translation>
+    </message>
+    <message>
+        <source>Competitive strategy arena with leaderboards</source>
+        <translation>策略竞赛与排行榜</translation>
+    </message>
+    <message>
+        <source>LLM agent framework configuration (hedge fund, macro)</source>
+        <translation>配置对冲基金、宏观等大语言模型智能体框架</translation>
+    </message>
+    <message>
+        <source>Claude Code / Codex agents on live terminal data, schedules</source>
+        <translation>使用终端实时数据运行 Claude Code 或 Codex 智能体，安排定时运行</translation>
+    </message>
+    <message>
+        <source>Model Context Protocol server management</source>
+        <translation>管理模型上下文协议服务器</translation>
+    </message>
+    <message>
+        <source>In-terminal chat with market-aware tool-use</source>
+        <translation>调用市场数据工具进行终端内对话</translation>
+    </message>
+    <message>
+        <source>Macro dashboards — FRED, IMF, World Bank, OECD</source>
+        <translation>FRED、IMF、世界银行和 OECD 宏观数据仪表盘</translation>
+    </message>
+    <message>
+        <source>80+ provider unified economic data browser</source>
+        <translation>统一浏览 80 多家供应商的经济数据</translation>
+    </message>
+    <message>
+        <source>China markets and alternative data</source>
+        <translation>中国市场及另类数据</translation>
+    </message>
+    <message>
+        <source>APAC market overview — JP, KR, IN, CN, SG, HK</source>
+        <translation>亚太市场概览，涵盖日本、韩国、印度、中国内地、新加坡和中国香港</translation>
+    </message>
+    <message>
+        <source>Relationship maps, conflicts, sanctions monitors</source>
+        <translation>关系图谱、冲突与制裁监控</translation>
+    </message>
+    <message>
+        <source>US/EU/UK government open-data feeds</source>
+        <translation>美国、欧盟和英国政府开放数据</translation>
+    </message>
+    <message>
+        <source>Vessel tracking, port activity, shipping flows</source>
+        <translation>船舶追踪、港口活动与航运流向</translation>
+    </message>
+    <message>
+        <source>Polymarket and Kalshi event odds + order book</source>
+        <translation>Polymarket 和 Kalshi 事件赔率及盘口</translation>
+    </message>
+    <message>
+        <source>Entity relationship graph explorer</source>
+        <translation>浏览实体关系图谱</translation>
+    </message>
+    <message>
+        <source>Visual workflow node editor with 12 node categories</source>
+        <translation>可视化工作流编辑器，提供 12 类节点</translation>
+    </message>
+    <message>
+        <source>In-app code cells — Python, SQL, shell</source>
+        <translation>终端内代码单元，支持 Python、SQL 和 Shell</translation>
+    </message>
+    <message>
+        <source>Spreadsheet grid with formulas, XLSX import/export</source>
+        <translation>电子表格、公式及 XLSX 导入导出</translation>
+    </message>
+    <message>
+        <source>PDF/HTML reports from terminal data</source>
+        <translation>使用终端数据创建 PDF 或 HTML 报告</translation>
+    </message>
+    <message>
+        <source>100+ connectors — APIs, DBs, websockets</source>
+        <translation>100 多种连接器，支持 API、数据库和 WebSocket</translation>
+    </message>
+    <message>
+        <source>Transform and route between data sources</source>
+        <translation>在不同数据源之间转换和传送数据</translation>
+    </message>
+    <message>
+        <source>Project-local file browser</source>
+        <translation>浏览当前项目的本地文件</translation>
+    </message>
+    <message>
+        <source>Markdown scratchpad with live preview</source>
+        <translation>可实时预览的 Markdown 笔记</translation>
+    </message>
+    <message>
+        <source>User profile and account</source>
+        <translation>用户资料和账户</translation>
+    </message>
+    <message>
+        <source>Preferences, keybindings, themes, voice, LLM</source>
+        <translation>偏好、快捷键、主题、语音与大语言模型</translation>
+    </message>
+    <message>
+        <source>Ticket + support</source>
+        <translation>工单与支持</translation>
+    </message>
+    <message>
+        <source>In-app documentation</source>
+        <translation>终端内置文档</translation>
+    </message>
+    <message>
+        <source>Version, license, credits</source>
+        <translation>版本、许可证与致谢</translation>
+    </message>
+    <message>
+        <source>Dashboard</source>
+        <translation>仪表盘指南</translation>
+    </message>
+    <message>
+        <source>Markets</source>
+        <translation>市场行情指南</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股指南</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻指南</translation>
+    </message>
+    <message>
+        <source>Crypto Center</source>
+        <translation>加密资产中心指南</translation>
+    </message>
+    <message>
+        <source>Crypto Trading</source>
+        <translation>加密资产交易指南</translation>
+    </message>
+    <message>
+        <source>Equity Trading</source>
+        <translation>股票交易指南</translation>
+    </message>
+    <message>
+        <source>Algo Trading</source>
+        <translation>算法交易指南</translation>
+    </message>
+    <message>
+        <source>Backtesting</source>
+        <translation>回测指南</translation>
+    </message>
+    <message>
+        <source>Trade Viz</source>
+        <translation>交易可视化指南</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合指南</translation>
+    </message>
+    <message>
+        <source>Equity Research</source>
+        <translation>个股研究指南</translation>
+    </message>
+    <message>
+        <source>Screener</source>
+        <translation>选股器指南</translation>
+    </message>
+    <message>
+        <source>Calendars</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>Derivatives</source>
+        <translation>衍生品指南</translation>
+    </message>
+    <message>
+        <source>F&amp;O</source>
+        <translation>期货与期权指南</translation>
+    </message>
+    <message>
+        <source>Surface Analytics</source>
+        <translation>曲面分析指南</translation>
+    </message>
+    <message>
+        <source>M&amp;A Analytics</source>
+        <translation>并购分析指南</translation>
+    </message>
+    <message>
+        <source>Alt. Investments</source>
+        <translation>另类投资指南</translation>
+    </message>
+    <message>
+        <source>QuantLib Suite</source>
+        <translation>QuantLib 工具集指南</translation>
+    </message>
+    <message>
+        <source>AI Quant Lab</source>
+        <translation>AI 量化实验室指南</translation>
+    </message>
+    <message>
+        <source>Alpha Arena</source>
+        <translation>Alpha 竞技场指南</translation>
+    </message>
+    <message>
+        <source>Agent Config</source>
+        <translation>智能体配置指南</translation>
+    </message>
+    <message>
+        <source>Agent Workbench</source>
+        <translation>智能体工作台指南</translation>
+    </message>
+    <message>
+        <source>MCP Servers</source>
+        <translation>MCP 服务器指南</translation>
+    </message>
+    <message>
+        <source>AI Chat</source>
+        <translation>AI 对话指南</translation>
+    </message>
+    <message>
+        <source>DBnomics</source>
+        <translation>DBnomics指南</translation>
+    </message>
+    <message>
+        <source>AkShare Data</source>
+        <translation>AKShare 数据指南</translation>
+    </message>
+    <message>
+        <source>Asia Markets</source>
+        <translation>亚洲市场指南</translation>
+    </message>
+    <message>
+        <source>Government Data</source>
+        <translation>政府数据指南</translation>
+    </message>
+    <message>
+        <source>Maritime</source>
+        <translation>海事指南</translation>
+    </message>
+    <message>
+        <source>Prediction Markets</source>
+        <translation>预测市场指南</translation>
+    </message>
+    <message>
+        <source>Relationship Map</source>
+        <translation>关系图谱指南</translation>
+    </message>
+    <message>
+        <source>Node Editor</source>
+        <translation>节点编辑器指南</translation>
+    </message>
+    <message>
+        <source>Code Editor</source>
+        <translation>代码编辑器指南</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel指南</translation>
+    </message>
+    <message>
+        <source>Report Builder</source>
+        <translation>报告生成器指南</translation>
+    </message>
+    <message>
+        <source>Data Sources</source>
+        <translation>数据源指南</translation>
+    </message>
+    <message>
+        <source>Data Mapping</source>
+        <translation>数据映射指南</translation>
+    </message>
+    <message>
+        <source>File Manager</source>
+        <translation>文件管理器指南</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>笔记指南</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>个人资料指南</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>设置指南</translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation>支持</translation>
+    </message>
+    <message>
+        <source>Docs</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>关于</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ComponentCard</name>
+    <message>
+        <source>Use count: %1</source>
+        <translation>使用次数：%1</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::CommandBar</name>
     <message>
         <source>Dashboard</source>
@@ -39849,12 +44083,52 @@ X-API-Key: xyz</translation>
         <source>No results found</source>
         <translation>未找到结果</translation>
     </message>
+    <message>
+        <source>↑↓ move · Enter open · Tab or → more actions · Ctrl+Enter new panel · Esc close</source>
+        <translation>↑↓ 选择 · Enter 打开 · Tab 或 → 更多操作 · Ctrl+Enter 新面板 · Esc 关闭</translation>
+    </message>
+    <message>
+        <source>Actions for %1</source>
+        <translation>%1 的可用操作</translation>
+    </message>
 </context>
 <context>
     <name>fincept::ui::CommandPalette</name>
     <message>
         <source>Search actions, layouts… (Esc to cancel, Enter to run)</source>
         <translation>搜索操作、布局…（Esc 取消，Enter 运行）</translation>
+    </message>
+    <message>
+        <source>Export Layout</source>
+        <translation>导出布局</translation>
+    </message>
+    <message>
+        <source>Fincept Layout (*.json);;All Files (*)</source>
+        <translation>Fincept 布局 (*.json);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Import Layout</source>
+        <translation>导入布局</translation>
+    </message>
+    <message>
+        <source>Fincept Layout (*.json *.flayout *.fwsp);;All Files (*)</source>
+        <translation>Fincept 布局 (*.json *.flayout *.fwsp);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Type: %1</source>
+        <translation>类型：%1</translation>
+    </message>
+    <message>
+        <source>%1 needs: %2</source>
+        <translation>%1 需要提供 %2</translation>
+    </message>
+    <message>
+        <source>Go to %1</source>
+        <translation>前往 %1</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>页面</translation>
     </message>
 </context>
 <context>
@@ -39993,6 +44267,30 @@ X-API-Key: xyz</translation>
         <source>Unknown command</source>
         <translation>未知命令</translation>
     </message>
+    <message>
+        <source>Opened %1</source>
+        <translation>已打开 %1</translation>
+    </message>
+    <message>
+        <source>Unknown command: '%1'</source>
+        <translation>未知命令“%1”</translation>
+    </message>
+    <message>
+        <source>Looking up %1…</source>
+        <translation>正在查找 %1…</translation>
+    </message>
+    <message>
+        <source>No symbol matches '%1'</source>
+        <translation>没有与“%1”匹配的代码</translation>
+    </message>
+    <message>
+        <source>'%1' is more than one listing (%2): type the exchange form</source>
+        <translation>“%1”对应多个上市标的（%2），请输入带交易所的代码</translation>
+    </message>
+    <message>
+        <source>Published %1 to group A · %2</source>
+        <translation>已将 %1 发布至 A 组 · %2</translation>
+    </message>
 </context>
 <context>
     <name>fincept::ui::SearchBar</name>
@@ -40029,6 +44327,18 @@ X-API-Key: xyz</translation>
     <message>
         <source>BUSY</source>
         <translation>忙碌</translation>
+    </message>
+    <message>
+        <source>OPEN SOURCE</source>
+        <translation>开源版</translation>
+    </message>
+    <message>
+        <source>ENTERPRISE ↗</source>
+        <translation>企业版 ↗</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise — the private edition for firms (opens fincept.in)</source>
+        <translation>Fincept Terminal 企业版，面向机构的私有版本（打开 fincept.in）</translation>
     </message>
 </context>
 <context>
@@ -40123,7 +44433,7 @@ X-API-Key: xyz</translation>
     </message>
     <message>
         <source>Economics</source>
-        <translation>经济</translation>
+        <translation>宏观经济</translation>
     </message>
     <message>
         <source>GOVT Data</source>
@@ -40171,7 +44481,7 @@ X-API-Key: xyz</translation>
     </message>
     <message>
         <source>Watchlist</source>
-        <translation>自选列表</translation>
+        <translation>自选股</translation>
     </message>
     <message>
         <source>Crypto</source>
@@ -40179,7 +44489,7 @@ X-API-Key: xyz</translation>
     </message>
     <message>
         <source>Crypto Center</source>
-        <translation>加密中心</translation>
+        <translation>加密资产中心</translation>
     </message>
     <message>
         <source>Research &amp; Intelligence</source>
@@ -40187,7 +44497,7 @@ X-API-Key: xyz</translation>
     </message>
     <message>
         <source>Equity Research</source>
-        <translation>股票研究</translation>
+        <translation>个股研究</translation>
     </message>
     <message>
         <source>M&amp;A Analytics</source>
@@ -40203,11 +44513,11 @@ X-API-Key: xyz</translation>
     </message>
     <message>
         <source>Maritime</source>
-        <translation>航运</translation>
+        <translation>海事</translation>
     </message>
     <message>
         <source>Surface Analytics</source>
-        <translation>波动率曲面分析</translation>
+        <translation>曲面分析</translation>
     </message>
     <message>
         <source>Tools</source>
@@ -40299,11 +44609,11 @@ X-API-Key: xyz</translation>
     </message>
     <message>
         <source>Markets</source>
-        <translation>市场</translation>
+        <translation>市场行情</translation>
     </message>
     <message>
         <source>Crypto Trading</source>
-        <translation>加密交易</translation>
+        <translation>加密资产交易</translation>
     </message>
     <message>
         <source>Algo Trading</source>
@@ -40311,7 +44621,7 @@ X-API-Key: xyz</translation>
     </message>
     <message>
         <source>AI Chat</source>
-        <translation>AI 聊天</translation>
+        <translation>AI 对话</translation>
     </message>
     <message>
         <source>Quick Switch</source>
@@ -40412,6 +44722,122 @@ X-API-Key: xyz</translation>
     <message>
         <source>Action Center</source>
         <translation>操作中心</translation>
+    </message>
+    <message>
+        <source>ENTERPRISE</source>
+        <translation>企业版</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise — the private edition for firms</source>
+        <translation>Fincept Terminal 企业版，面向机构的私有版本</translation>
+    </message>
+    <message>
+        <source>More — items that do not fit in the toolbar</source>
+        <translation>更多未能在工具栏中显示的项目</translation>
+    </message>
+    <message>
+        <source>More toolbar items</source>
+        <translation>更多工具栏项目</translation>
+    </message>
+    <message>
+        <source>AI WORKING</source>
+        <translation>AI 正在处理</translation>
+    </message>
+    <message>
+        <source>The AI is working on your request.</source>
+        <translation>AI 正在处理您的请求。</translation>
+    </message>
+    <message>
+        <source>The AI is working on your request: %1</source>
+        <translation>AI 正在处理您的请求：%1</translation>
+    </message>
+    <message>
+        <source>AI FINISHED</source>
+        <translation>AI 已完成</translation>
+    </message>
+    <message>
+        <source>The AI has finished.</source>
+        <translation>AI 已完成处理。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n agent run(s) in progress</source>
+        <translation><numerusform>%n 个智能体正在运行</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n agent run(s) waiting for your answer or approval</source>
+        <translation><numerusform>%n 个智能体正在等待您的答复或批准</numerusform></translation>
+    </message>
+    <message>
+        <source>Chat Mode</source>
+        <translation>Chat Mode</translation>
+    </message>
+    <message>
+        <source>Chat Mode: %1</source>
+        <translation>Chat Mode：%1</translation>
+    </message>
+    <message>
+        <source>Plan: %1 — Plans &amp;&amp; Pricing…</source>
+        <translation>套餐：%1，查看套餐与价格…</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise…</source>
+        <translation>Fincept Terminal 企业版…</translation>
+    </message>
+    <message>
+        <source>Chat Mode	F9</source>
+        <translation>Chat Mode	F9</translation>
+    </message>
+    <message numerus="yes">
+        <source>Chat Mode — %n run(s) need you	F9</source>
+        <translation><numerusform>Chat Mode · %n 个运行待处理	F9</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>Chat Mode — %n run(s) in progress	F9</source>
+        <translation><numerusform>Chat Mode · %n 个运行进行中	F9</numerusform></translation>
+    </message>
+    <message>
+        <source>Close Window</source>
+        <translation>关闭窗口</translation>
+    </message>
+    <message>
+        <source>Close All Windows</source>
+        <translation>关闭所有窗口</translation>
+    </message>
+    <message>
+        <source>Refresh Panel</source>
+        <translation>刷新面板</translation>
+    </message>
+    <message>
+        <source>Screener</source>
+        <translation>选股器</translation>
+    </message>
+    <message>
+        <source>Calendars</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>Search…	Ctrl+K</source>
+        <translation>搜索…	Ctrl+K</translation>
+    </message>
+    <message>
+        <source>Component Browser</source>
+        <translation>组件浏览器</translation>
+    </message>
+    <message>
+        <source>Save Workspace…</source>
+        <translation>保存工作区…</translation>
+    </message>
+    <message>
+        <source>Documentation</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Report a Problem</source>
+        <translation>报告问题</translation>
+    </message>
+    <message>
+        <source>Plans &amp;&amp; Pricing…</source>
+        <translation>套餐与价格…</translation>
     </message>
 </context>
 <context>

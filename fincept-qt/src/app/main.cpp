@@ -137,6 +137,7 @@
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/UpdateDialog.h"
 
+#include <QApplication>
 #include <QCoreApplication>
 #include <QDeadlineTimer>
 #include <QDir>
@@ -1450,6 +1451,8 @@ int main(int argc, char* argv[]) {
             LOG_ERROR("App", QStringLiteral("Database could not be opened path=%1 error=\"%2\"")
                                  .arg(fincept::privacy::redact_home(db_path),
                                       fincept::privacy::redact_text(QString::fromStdString(err)).left(300)));
+            if (!db_headless)
+                fincept::i18n::LanguageManager::instance().use_startup_language();
             const QString shown_path = QDir::toNativeSeparators(db_path);
 
             // ── Written by a newer or different build: refused, not modified ──
