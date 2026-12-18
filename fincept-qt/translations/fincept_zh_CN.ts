@@ -5186,6 +5186,14 @@ Yahoo 原始科目“%2” · %3</translation>
         <source>OPEN</source>
         <translation>打开</translation>
     </message>
+    <message>
+        <source>UPLOADED</source>
+        <translation>已上传</translation>
+    </message>
+    <message>
+        <source>REPORT BUILDER</source>
+        <translation>报告生成器</translation>
+    </message>
 </context>
 <context>
     <name>FnoChainState</name>
@@ -5208,6 +5216,285 @@ Yahoo 原始科目“%2” · %3</translation>
     <message>
         <source>A broker is connected — switch the Chain tab's source to it.</source>
         <translation>已连接券商，请在“期权链”中切换到该券商数据源。</translation>
+    </message>
+</context>
+<context>
+    <name>FormulaEngine</name>
+    <message>
+        <source>The result is not a finite number</source>
+        <translation>结果不是有限数</translation>
+    </message>
+    <message>
+        <source>Typed error value</source>
+        <translation>手动输入的错误值</translation>
+    </message>
+    <message>
+        <source>Invalid reference after sheet name '%1'</source>
+        <translation>工作表名称“%1”后的引用无效</translation>
+    </message>
+    <message>
+        <source>Unterminated text literal</source>
+        <translation>文本缺少结束引号</translation>
+    </message>
+    <message>
+        <source>Unknown error value</source>
+        <translation>未知错误值</translation>
+    </message>
+    <message>
+        <source>Invalid number</source>
+        <translation>数字无效</translation>
+    </message>
+    <message>
+        <source>Invalid sheet reference</source>
+        <translation>工作表引用无效</translation>
+    </message>
+    <message>
+        <source>Invalid reference '%1'</source>
+        <translation>引用“%1”无效</translation>
+    </message>
+    <message>
+        <source>Unexpected character '%1'</source>
+        <translation>意外字符“%1”</translation>
+    </message>
+    <message>
+        <source>Unexpected '%1'</source>
+        <translation>此处不应出现“%1”</translation>
+    </message>
+    <message>
+        <source>end of formula</source>
+        <translation>公式末尾</translation>
+    </message>
+    <message>
+        <source>Formula is nested too deeply</source>
+        <translation>公式嵌套层数过多</translation>
+    </message>
+    <message>
+        <source>A row reference needs a range, e.g. 1:3</source>
+        <translation>行引用需要指定范围，例如 1:3</translation>
+    </message>
+    <message>
+        <source>Invalid range</source>
+        <translation>范围无效</translation>
+    </message>
+    <message>
+        <source>A column reference needs a range, e.g. A:C</source>
+        <translation>列引用需要指定范围，例如 A:C</translation>
+    </message>
+    <message>
+        <source>Expected ',' or ')' in %1(...)</source>
+        <translation>%1(...) 中应有逗号“,”或右括号“)”</translation>
+    </message>
+    <message>
+        <source>Missing ')'</source>
+        <translation>缺少右括号“)”</translation>
+    </message>
+    <message>
+        <source>Empty formula</source>
+        <translation>公式为空</translation>
+    </message>
+    <message>
+        <source>Invalid formula</source>
+        <translation>公式无效</translation>
+    </message>
+    <message>
+        <source>"%1" is not a number</source>
+        <translation>“%1”不是数字</translation>
+    </message>
+    <message>
+        <source>"%1" is not TRUE/FALSE</source>
+        <translation>“%1”不是 TRUE 或 FALSE</translation>
+    </message>
+    <message>
+        <source>Unknown name: %1</source>
+        <translation>未知名称：%1</translation>
+    </message>
+    <message>
+        <source>A range can't be used as a single value here</source>
+        <translation>此处不能将区域用作单个值</translation>
+    </message>
+    <message>
+        <source>Unknown sheet: %1</source>
+        <translation>未知工作表：%1</translation>
+    </message>
+    <message>
+        <source>Range is too large</source>
+        <translation>区域过大</translation>
+    </message>
+    <message>
+        <source>Division by zero</source>
+        <translation>除数为零</translation>
+    </message>
+    <message>
+        <source>Zero raised to a negative power</source>
+        <translation>零的指数不能为负数</translation>
+    </message>
+    <message>
+        <source>Negative number raised to a fractional power</source>
+        <translation>负数的指数不能为分数</translation>
+    </message>
+    <message>
+        <source>Unknown function: %1</source>
+        <translation>未知函数：%1</translation>
+    </message>
+    <message>
+        <source>%1 takes %2 argument(s), got %3</source>
+        <translation>%1 需要 %2 个参数，实际传入 %3 个</translation>
+    </message>
+    <message>
+        <source>at least %1</source>
+        <translation>至少 %1</translation>
+    </message>
+    <message>
+        <source>Not enough numbers</source>
+        <translation>数值不足</translation>
+    </message>
+    <message>
+        <source>The lookup table must be a range</source>
+        <translation>查找表必须是单元格区域</translation>
+    </message>
+    <message>
+        <source>Index must be at least 1</source>
+        <translation>索引必须至少为 1</translation>
+    </message>
+    <message>
+        <source>Index is outside the lookup table</source>
+        <translation>索引超出查找表范围</translation>
+    </message>
+    <message>
+        <source>No match for %1</source>
+        <translation>找不到与 %1 匹配的值</translation>
+    </message>
+    <message>
+        <source>The criteria range must be a range</source>
+        <translation>条件区域必须是单元格区域</translation>
+    </message>
+    <message>
+        <source>The sum range must be a range</source>
+        <translation>求和区域必须是单元格区域</translation>
+    </message>
+    <message>
+        <source>No cells matched the criteria</source>
+        <translation>没有符合条件的单元格</translation>
+    </message>
+    <message>
+        <source>Values and dates must be the same size</source>
+        <translation>数值和日期数量必须相同</translation>
+    </message>
+    <message>
+        <source>"%1" is not a date</source>
+        <translation>“%1”不是日期</translation>
+    </message>
+    <message>
+        <source>No cash flows</source>
+        <translation>没有现金流</translation>
+    </message>
+    <message>
+        <source>A date precedes the first date</source>
+        <translation>存在早于首个日期的日期</translation>
+    </message>
+    <message>
+        <source>No numbers to average</source>
+        <translation>没有可求平均值的数值</translation>
+    </message>
+    <message>
+        <source>No numbers</source>
+        <translation>没有数值</translation>
+    </message>
+    <message>
+        <source>k is out of range</source>
+        <translation>k 超出范围</translation>
+    </message>
+    <message>
+        <source>Ranges must be the same size</source>
+        <translation>区域大小必须相同</translation>
+    </message>
+    <message>
+        <source>Not enough paired numbers</source>
+        <translation>配对数值不足</translation>
+    </message>
+    <message>
+        <source>A series has zero variance</source>
+        <translation>某个序列的方差为零</translation>
+    </message>
+    <message>
+        <source>Square root of a negative number</source>
+        <translation>负数不能开平方</translation>
+    </message>
+    <message>
+        <source>Logarithm of a non-positive number</source>
+        <translation>非正数不能取对数</translation>
+    </message>
+    <message>
+        <source>Invalid logarithm argument</source>
+        <translation>对数参数无效</translation>
+    </message>
+    <message>
+        <source>MOD by zero</source>
+        <translation>MOD 的除数为零</translation>
+    </message>
+    <message>
+        <source>No logical values</source>
+        <translation>没有逻辑值</translation>
+    </message>
+    <message>
+        <source>MATCH needs a single row or column</source>
+        <translation>MATCH 需要单行或单列</translation>
+    </message>
+    <message>
+        <source>Index is outside the range</source>
+        <translation>索引超出区域范围</translation>
+    </message>
+    <message>
+        <source>Rate of -100%</source>
+        <translation>利率为 -100%</translation>
+    </message>
+    <message>
+        <source>IRR needs both positive and negative cash flows</source>
+        <translation>IRR 需要同时包含正现金流和负现金流</translation>
+    </message>
+    <message>
+        <source>IRR did not converge</source>
+        <translation>IRR 未收敛</translation>
+    </message>
+    <message>
+        <source>Rate must be greater than -100%</source>
+        <translation>利率必须大于 -100%</translation>
+    </message>
+    <message>
+        <source>XIRR needs both positive and negative cash flows</source>
+        <translation>XIRR 需要同时包含正现金流和负现金流</translation>
+    </message>
+    <message>
+        <source>XIRR did not converge</source>
+        <translation>XIRR 未收敛</translation>
+    </message>
+    <message>
+        <source>Number of periods is zero</source>
+        <translation>期数为零</translation>
+    </message>
+    <message>
+        <source>Payment is zero</source>
+        <translation>每期付款额为零</translation>
+    </message>
+    <message>
+        <source>No number of periods solves these inputs</source>
+        <translation>找不到满足这些条件的期数</translation>
+    </message>
+    <message>
+        <source>RATE did not converge</source>
+        <translation>RATE 未收敛</translation>
+    </message>
+    <message>
+        <source>Length can't be negative</source>
+        <translation>长度不能为负数</translation>
+    </message>
+    <message>
+        <source>Invalid start or length</source>
+        <translation>起始位置或长度无效</translation>
+    </message>
+    <message>
+        <source>Circular reference</source>
+        <translation>循环引用</translation>
     </message>
 </context>
 <context>
@@ -5838,6 +6125,279 @@ Yahoo 原始科目“%2” · %3</translation>
     <message>
         <source>%1d</source>
         <translation>%1天</translation>
+    </message>
+</context>
+<context>
+    <name>NotebookDocument</name>
+    <message>
+        <source>not a JSON object</source>
+        <translation>不是 JSON 对象</translation>
+    </message>
+    <message>
+        <source>no "cells" array</source>
+        <translation>缺少“cells”数组</translation>
+    </message>
+</context>
+<context>
+    <name>NotebookStatusBar</name>
+    <message>
+        <source>Ln %1, Col %2</source>
+        <translation>第 %1 行，第 %2 列</translation>
+    </message>
+</context>
+<context>
+    <name>NotebookTemplates</name>
+    <message>
+        <source>Time Value of Money</source>
+        <translation>货币时间价值</translation>
+    </message>
+    <message>
+        <source>Present value, future value, NPV and IRR from first principles — the math behind every valuation, using only the Python standard library.</source>
+        <translation>仅用 Python 标准库，从基本原理推导现值、终值、净现值（NPV）和内部收益率（IRR），理解估值的数学基础。</translation>
+    </message>
+    <message>
+        <source>Financial Statement Ratios</source>
+        <translation>财务报表比率</translation>
+    </message>
+    <message>
+        <source>Turn an income statement and balance sheet into liquidity, profitability and leverage ratios with a tidy pandas DataFrame.</source>
+        <translation>使用 pandas DataFrame 整理利润表和资产负债表，计算流动性、盈利能力和杠杆比率。</translation>
+    </message>
+    <message>
+        <source>Inflation &amp; Real Returns</source>
+        <translation>通胀与实际收益率</translation>
+    </message>
+    <message>
+        <source>Read a CPI series, compute inflation, and learn why nominal returns lie — real vs nominal and the Rule of 72.</source>
+        <translation>读取 CPI 序列并计算通胀率，比较名义收益率与实际收益率，了解 72 法则。</translation>
+    </message>
+    <message>
+        <source>Yield Curve &amp; Recession Signal</source>
+        <translation>收益率曲线与衰退信号</translation>
+    </message>
+    <message>
+        <source>Build a Treasury yield curve, interpolate missing tenors with numpy, and detect the 10y-2y inversion that precedes recessions.</source>
+        <translation>构建美国国债收益率曲线，用 numpy 对缺失期限插值，识别经济衰退前可能出现的 10 年期与 2 年期收益率倒挂。</translation>
+    </message>
+    <message>
+        <source>Your First Watchlist &amp; Returns</source>
+        <translation>创建自选股并计算收益率</translation>
+    </message>
+    <message>
+        <source>Build a watchlist, compute daily returns and volatility, and rank winners and losers — pure standard library.</source>
+        <translation>仅用标准库创建自选股列表，计算日收益率和波动率，并按涨跌幅排序。</translation>
+    </message>
+    <message>
+        <source>Moving Average Crossover Backtest</source>
+        <translation>双均线交叉策略回测</translation>
+    </message>
+    <message>
+        <source>Backtest a fast/slow SMA crossover strategy on a price series, build the equity curve, and measure return, drawdown and Sharpe.</source>
+        <translation>用价格序列回测快慢简单移动平均线（SMA）交叉策略，绘制净值曲线，计算收益率、回撤和夏普比率。</translation>
+    </message>
+    <message>
+        <source>Dollar-Cost Averaging Simulator</source>
+        <translation>定投模拟器</translation>
+    </message>
+    <message>
+        <source>Simulate dollar-cost averaging vs a lump-sum investment over a volatile market and see which wins and why.</source>
+        <translation>在波动市场中模拟定期定额投资和一次性投资，比较表现并分析原因。</translation>
+    </message>
+    <message>
+        <source>Dividend Growth &amp; DRIP Compounding</source>
+        <translation>股息增长与股息再投资复利</translation>
+    </message>
+    <message>
+        <source>Model a dividend reinvestment plan (DRIP) with growing dividends and watch compounding snowball over decades with pandas.</source>
+        <translation>用 pandas 模拟股息增长下的股息再投资计划（DRIP），观察几十年的复利效应。</translation>
+    </message>
+    <message>
+        <source>Portfolio Weights &amp; Returns</source>
+        <translation>投资组合权重与收益率</translation>
+    </message>
+    <message>
+        <source>Allocate weights across assets, compute the weighted portfolio return, and see how drift forces rebalancing.</source>
+        <translation>分配资产权重，计算投资组合的加权收益率，了解权重漂移为何会产生再平衡需求。</translation>
+    </message>
+    <message>
+        <source>Mean-Variance Optimization</source>
+        <translation>均值方差优化</translation>
+    </message>
+    <message>
+        <source>Build the efficient frontier: covariance, thousands of simulated portfolios with numpy, and the max-Sharpe and min-volatility picks.</source>
+        <translation>计算协方差，用 numpy 模拟数千个投资组合并构建有效前沿，选出夏普比率最高和波动率最低的组合。</translation>
+    </message>
+    <message>
+        <source>Monte Carlo Price Simulation</source>
+        <translation>蒙特卡洛价格模拟</translation>
+    </message>
+    <message>
+        <source>Simulate thousands of Geometric Brownian Motion price paths with numpy, build a percentile cone, and estimate Value at Risk.</source>
+        <translation>用 numpy 模拟数千条几何布朗运动价格路径，绘制分位数锥形图，估算风险价值（VaR）。</translation>
+    </message>
+    <message>
+        <source>Pairs Trading: Spread Z-Score</source>
+        <translation>配对交易：价差 Z 分数</translation>
+    </message>
+    <message>
+        <source>Estimate a hedge ratio by least squares, build the spread z-score, and generate mean-reversion entry/exit signals with a simple P&amp;L.</source>
+        <translation>用最小二乘法估算对冲比率，计算价差 Z 分数，生成均值回归的进出场信号并估算盈亏。</translation>
+    </message>
+    <message>
+        <source>Prices, Returns &amp; Drawdowns</source>
+        <translation>价格、收益率与回撤</translation>
+    </message>
+    <message>
+        <source>Download real daily prices for any symbol, chart them with 50/200-day moving averages, study the return distribution and drawdowns, and summarise CAGR, volatility, Sharpe and max drawdown.</source>
+        <translation>下载任一标的的真实日线价格，绘制 50 日和 200 日均线，分析收益率分布和回撤，汇总复合年增长率、波动率、夏普比率和最大回撤。</translation>
+    </message>
+    <message>
+        <source>Portfolio Returns &amp; Risk vs a Benchmark</source>
+        <translation>投资组合与基准的收益和风险比较</translation>
+    </message>
+    <message>
+        <source>Weight a basket of real tickers, grow $10,000 against SPY, and measure return, volatility, Sharpe, beta, max drawdown, tracking error, correlations and rolling volatility.</source>
+        <translation>为一篮子真实标的分配权重，以 10,000 美元初始资金与 SPY 对比，计算收益率、波动率、夏普比率、贝塔系数、最大回撤、跟踪误差、相关性和滚动波动率。</translation>
+    </message>
+    <message>
+        <source>Factor Regression with ETF Proxies</source>
+        <translation>使用 ETF 代理变量进行因子回归</translation>
+    </message>
+    <message>
+        <source>Explain a stock's returns with market, size, value and momentum factors built from ETFs, using OLS with Newey-West errors, plus a rolling 126-day market beta.</source>
+        <translation>用 ETF 构建市场、规模、价值和动量因子，以普通最小二乘法（OLS）和 Newey-West 标准误解释个股收益率，计算 126 日滚动市场贝塔系数。</translation>
+    </message>
+    <message>
+        <source>Trend-Following Backtest on Real Prices</source>
+        <translation>基于真实价格的趋势跟踪回测</translation>
+    </message>
+    <message>
+        <source>Backtest a 50/200-day moving-average crossover on real prices with next-day execution and per-trade costs, compare it with buy &amp; hold, and list every trade.</source>
+        <translation>使用真实价格回测 50 日和 200 日均线交叉策略，按次日成交并计入每笔交易成本，与买入并持有策略对比，列出所有交易。</translation>
+    </message>
+    <message>
+        <source>Data Connectors from a Notebook</source>
+        <translation>从笔记本调用数据连接器</translation>
+    </message>
+    <message>
+        <source>Call the terminal's data connectors from Python: live quotes and price history from Yahoo, FX rates and crypto from keyless sources, error handling, and the connector catalogue.</source>
+        <translation>用 Python 调用终端数据连接器，从 Yahoo 获取实时报价和历史价格，从免密钥数据源获取汇率和加密货币行情，了解错误处理与连接器目录。</translation>
+    </message>
+    <message>
+        <source>Finance</source>
+        <translation>金融</translation>
+    </message>
+    <message>
+        <source>Economics</source>
+        <translation>经济</translation>
+    </message>
+    <message>
+        <source>Trading</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>Investing</source>
+        <translation>投资</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Quant</source>
+        <translation>量化</translation>
+    </message>
+    <message>
+        <source>Markets</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Beginner</source>
+        <translation>入门</translation>
+    </message>
+    <message>
+        <source>Intermediate</source>
+        <translation>进阶</translation>
+    </message>
+    <message>
+        <source>Hard</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>prices</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>returns</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>risk</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>correlation</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>factors</source>
+        <translation>因子</translation>
+    </message>
+    <message>
+        <source>regression</source>
+        <translation>回归</translation>
+    </message>
+    <message>
+        <source>backtest</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>trend</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <source>costs</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>connectors</source>
+        <translation>连接器</translation>
+    </message>
+    <message>
+        <source>quotes</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>fx</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>crypto</source>
+        <translation>加密货币</translation>
+    </message>
+    <message>
+        <source>moving-average</source>
+        <translation>移动平均线</translation>
     </message>
 </context>
 <context>
@@ -16345,6 +16905,120 @@ Free key at: data.bls.gov/registrationEngine/</source>
         <source>Empty markdown cell — click to edit</source>
         <translation>空 Markdown 单元格 — 点击编辑</translation>
     </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1m %2s</source>
+        <translation>%1 分 %2 秒</translation>
+    </message>
+    <message>
+        <source>Rendered markdown — double-click or press Enter to edit</source>
+        <translation>已渲染的 Markdown，双击或按 Enter 编辑</translation>
+    </message>
+    <message>
+        <source>Run #%1 of this kernel session</source>
+        <translation>本次内核会话中的第 %1 次运行</translation>
+    </message>
+    <message>
+        <source>Not run in this session</source>
+        <translation>本次会话中尚未运行</translation>
+    </message>
+    <message>
+        <source>Markdown cell</source>
+        <translation>Markdown 单元格</translation>
+    </message>
+    <message>
+        <source>QUEUED</source>
+        <translation>排队中</translation>
+    </message>
+    <message>
+        <source>Waiting for the cells before it to finish</source>
+        <translation>等待前面的单元格运行完毕</translation>
+    </message>
+    <message>
+        <source>Running — Esc then I, I (or the stop button) interrupts it</source>
+        <translation>正在运行，按 Esc 后连按两次 I，或点击停止按钮可中断</translation>
+    </message>
+    <message>
+        <source>Finished in %1</source>
+        <translation>已完成，耗时 %1</translation>
+    </message>
+    <message>
+        <source>✕ ERROR</source>
+        <translation>✕ 错误</translation>
+    </message>
+    <message>
+        <source>Failed after %1</source>
+        <translation>运行 %1 后失败</translation>
+    </message>
+    <message>
+        <source>■ STOPPED</source>
+        <translation>■ 已停止</translation>
+    </message>
+    <message>
+        <source>Interrupted after %1</source>
+        <translation>运行 %1 后中断</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>▸  %1 hidden — %2</source>
+        <translation>▸  已隐藏%1 — %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>▸  Output hidden — %n item(s). Click to show.</source>
+        <translation>
+            <numerusform>▸  已隐藏 %n 项输出。点击显示。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty text cell — double-click or press Enter to write</source>
+        <translation>空文本单元格，双击或按 Enter 输入</translation>
+    </message>
+    <message>
+        <source>Render this text cell (Ctrl+Enter)</source>
+        <translation>渲染此文本单元格（Ctrl+Enter）</translation>
+    </message>
+    <message>
+        <source>Run this cell (Ctrl+Enter)</source>
+        <translation>运行此单元格（Ctrl+Enter）</translation>
+    </message>
+    <message>
+        <source>Move up (Alt+Up)</source>
+        <translation>上移（Alt+Up）</translation>
+    </message>
+    <message>
+        <source>Move down (Alt+Down)</source>
+        <translation>下移（Alt+Down）</translation>
+    </message>
+    <message>
+        <source>Turn into a code cell (Y)</source>
+        <translation>转为代码单元格（Y）</translation>
+    </message>
+    <message>
+        <source>Turn into a text (markdown) cell (M)</source>
+        <translation>转为文本单元格（Markdown，M）</translation>
+    </message>
+    <message>
+        <source>Delete this cell (D, D) — undo from the status bar</source>
+        <translation>删除此单元格（D, D），可在状态栏撤销</translation>
+    </message>
+    <message>
+        <source>More: run above / below, insert, collapse, rename, copy…</source>
+        <translation>更多：运行上方或下方单元格、插入、折叠、重命名、复制…</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::CensusPanel</name>
@@ -16736,6 +17410,623 @@ CFTC 数据免费 — 无需 API 密钥</translation>
     <message>
         <source>KERNEL: BUSY</source>
         <translation>KERNEL：忙碌</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1m %2s</source>
+        <translation>%1 分 %2 秒</translation>
+    </message>
+    <message>
+        <source>The kernel stopped: %1</source>
+        <translation>内核已停止：%1</translation>
+    </message>
+    <message>
+        <source>Notebook cells — command mode: arrows select, Enter edits</source>
+        <translation>笔记本单元格 — 命令模式下用方向键选择，按 Enter 编辑</translation>
+    </message>
+    <message>
+        <source>The kernel is busy; show %1 again when the cell finishes.</source>
+        <translation>内核正忙，请在单元格运行完毕后重新查看 %1。</translation>
+    </message>
+    <message>
+        <source>Opening another notebook</source>
+        <translation>打开其他笔记本</translation>
+    </message>
+    <message>
+        <source>Could not open a notebook from:
+%1
+
+%2</source>
+        <translation>无法从以下位置打开笔记本：
+%1
+
+%2</translation>
+    </message>
+    <message>
+        <source>The file is not a notebook (.ipynb, nbformat 3 or 4): %1</source>
+        <translation>文件不是有效的笔记本（.ipynb，nbformat 3 或 4）：%1</translation>
+    </message>
+    <message>
+        <source>Creating a new notebook</source>
+        <translation>新建笔记本</translation>
+    </message>
+    <message>
+        <source># Untitled notebook
+
+What this notebook is for, and where its data comes from.</source>
+        <translation># 未命名笔记本
+
+在此说明笔记本的用途和数据来源。</translation>
+    </message>
+    <message>
+        <source>Closing the notebook</source>
+        <translation>关闭笔记本</translation>
+    </message>
+    <message>
+        <source>Notebooks (*.ipynb);;All files (*)</source>
+        <translation>笔记本 (*.ipynb);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Opening this template</source>
+        <translation>打开此模板</translation>
+    </message>
+    <message>
+        <source>Open Template</source>
+        <translation>打开模板</translation>
+    </message>
+    <message>
+        <source>Could not open "%1".
+
+%2</source>
+        <translation>无法打开“%1”。
+
+%2</translation>
+    </message>
+    <message>
+        <source>The bundled notebook is missing from this build.</source>
+        <translation>当前版本缺少此内置笔记本。</translation>
+    </message>
+    <message>
+        <source>Opened your copy of "%1". Nothing has run — press Ctrl+Shift+Enter to run it all.</source>
+        <translation>已打开“%1”的个人副本。尚未运行任何代码，按 Ctrl+Shift+Enter 全部运行。</translation>
+    </message>
+    <message>
+        <source>Restoring the unsaved notebook</source>
+        <translation>恢复未保存的笔记本</translation>
+    </message>
+    <message>
+        <source>The unsaved notebook could not be read.</source>
+        <translation>无法读取未保存的笔记本。</translation>
+    </message>
+    <message>
+        <source>Restored the notebook you had not saved (%1). Save it to keep it.</source>
+        <translation>已恢复未保存的笔记本（%1）。请保存以保留内容。</translation>
+    </message>
+    <message>
+        <source>This notebook</source>
+        <translation>此笔记本</translation>
+    </message>
+    <message>
+        <source>Unsaved Changes</source>
+        <translation>未保存的更改</translation>
+    </message>
+    <message>
+        <source>%1 has unsaved changes.</source>
+        <translation>%1 有未保存的更改。</translation>
+    </message>
+    <message>
+        <source>%1 will discard them.</source>
+        <translation>%1 将丢弃这些更改。</translation>
+    </message>
+    <message>
+        <source>Save Notebook As</source>
+        <translation>笔记本另存为</translation>
+    </message>
+    <message>
+        <source>Notebooks (*.ipynb)</source>
+        <translation>笔记本 (*.ipynb)</translation>
+    </message>
+    <message>
+        <source>Could not write to:
+%1
+
+%2</source>
+        <translation>无法写入以下位置：
+%1
+
+%2</translation>
+    </message>
+    <message>
+        <source>Export as Python Script</source>
+        <translation>导出为 Python 脚本</translation>
+    </message>
+    <message>
+        <source>Python scripts (*.py)</source>
+        <translation>Python 脚本 (*.py)</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Exported %1</source>
+        <translation>已导出 %1</translation>
+    </message>
+    <message>
+        <source>Export as HTML</source>
+        <translation>导出为 HTML</translation>
+    </message>
+    <message>
+        <source>HTML pages (*.html)</source>
+        <translation>HTML 页面 (*.html)</translation>
+    </message>
+    <message>
+        <source>Exported %1 with its saved outputs</source>
+        <translation>已导出 %1 及其已保存的输出</translation>
+    </message>
+    <message>
+        <source>Cell %1%2  ·  output %3</source>
+        <translation>单元格 %1%2  ·  输出 %3</translation>
+    </message>
+    <message>
+        <source>This cell is running — stop it (I, I) before deleting it.</source>
+        <translation>此单元格正在运行，请先按两次 I 停止，再删除。</translation>
+    </message>
+    <message>
+        <source>Cell deleted.</source>
+        <translation>已删除单元格。</translation>
+    </message>
+    <message>
+        <source>UNDO</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Cell copied — V pastes it below the selected cell.</source>
+        <translation>已复制单元格，按 V 可粘贴到所选单元格下方。</translation>
+    </message>
+    <message>
+        <source>Name shown in the outline (empty = its first line):</source>
+        <translation>大纲中的名称（留空则使用首行）：</translation>
+    </message>
+    <message>
+        <source>Render text	Ctrl+Enter</source>
+        <translation>渲染文本	Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run cell	Ctrl+Enter</source>
+        <translation>运行单元格	Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run all above</source>
+        <translation>运行上方所有单元格</translation>
+    </message>
+    <message>
+        <source>Run this cell and all below</source>
+        <translation>运行当前及下方所有单元格</translation>
+    </message>
+    <message>
+        <source>Insert code cell above	A</source>
+        <translation>在上方插入代码单元格	A</translation>
+    </message>
+    <message>
+        <source>Insert code cell below	B</source>
+        <translation>在下方插入代码单元格	B</translation>
+    </message>
+    <message>
+        <source>Insert text cell below</source>
+        <translation>在下方插入文本单元格</translation>
+    </message>
+    <message>
+        <source>Make it a code cell	Y</source>
+        <translation>转为代码单元格	Y</translation>
+    </message>
+    <message>
+        <source>Make it a text (markdown) cell	M</source>
+        <translation>转为文本单元格（Markdown）	M</translation>
+    </message>
+    <message>
+        <source>Hide the code</source>
+        <translation>隐藏代码</translation>
+    </message>
+    <message>
+        <source>Show the code</source>
+        <translation>显示代码</translation>
+    </message>
+    <message>
+        <source>Hide the output	O</source>
+        <translation>隐藏输出	O</translation>
+    </message>
+    <message>
+        <source>Show the output	O</source>
+        <translation>显示输出	O</translation>
+    </message>
+    <message>
+        <source>Clear the output</source>
+        <translation>清空输出</translation>
+    </message>
+    <message>
+        <source>Rename…	F2</source>
+        <translation>重命名…	F2</translation>
+    </message>
+    <message>
+        <source>Copy cell	C</source>
+        <translation>复制单元格	C</translation>
+    </message>
+    <message>
+        <source>Cut cell	X</source>
+        <translation>剪切单元格	X</translation>
+    </message>
+    <message>
+        <source>Paste below	V</source>
+        <translation>在下方粘贴	V</translation>
+    </message>
+    <message>
+        <source>Move up	Alt+Up</source>
+        <translation>上移	Alt+Up</translation>
+    </message>
+    <message>
+        <source>Move down	Alt+Down</source>
+        <translation>下移	Alt+Down</translation>
+    </message>
+    <message>
+        <source>Delete cell	D, D</source>
+        <translation>删除单元格	D, D</translation>
+    </message>
+    <message>
+        <source>Load Prices for a Symbol</source>
+        <translation>加载标的价格</translation>
+    </message>
+    <message>
+        <source>Find the instrument — stocks, ETFs, indices, FX, crypto, futures:</source>
+        <translation>查找标的（股票、ETF、指数、外汇、加密货币、期货）：</translation>
+    </message>
+    <message>
+        <source>Symbol or name, e.g. AAPL, Reliance, EUR/USD, BTC</source>
+        <translation>代码或名称，例如 AAPL、Reliance、EUR/USD、BTC</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>No market data symbol is known for this instrument.</source>
+        <translation>未找到该标的对应的行情代码。</translation>
+    </message>
+    <message>
+        <source>Snippet inserted — nothing ran. Ctrl+Enter runs it.</source>
+        <translation>已插入代码片段，尚未运行。按 Ctrl+Enter 运行。</translation>
+    </message>
+    <message>
+        <source>Python is not ready</source>
+        <translation>Python 尚未就绪</translation>
+    </message>
+    <message>
+        <source>[output truncated — only the first 2 MB were kept]
+</source>
+        <translation>[输出已截断，仅保留前 2 MB]
+</translation>
+    </message>
+    <message>
+        <source>Last run %1</source>
+        <translation>上次运行耗时 %1</translation>
+    </message>
+    <message>
+        <source>Last run failed after %1</source>
+        <translation>上次运行在 %1 后失败</translation>
+    </message>
+    <message>
+        <source>Last run hit the time limit</source>
+        <translation>上次运行已超时</translation>
+    </message>
+    <message>
+        <source>Last run interrupted after %1</source>
+        <translation>上次运行在 %1 后中断</translation>
+    </message>
+    <message>
+        <source>The kernel was restarted — run the cells above again to restore their variables.</source>
+        <translation>内核已重启，请重新运行上方单元格以恢复变量。</translation>
+    </message>
+    <message>
+        <source>RUN ABOVE</source>
+        <translation>运行上方单元格</translation>
+    </message>
+    <message>
+        <source>Stopped at the first error</source>
+        <translation>遇到第一个错误后已停止</translation>
+    </message>
+    <message>
+        <source>Stopped</source>
+        <translation>已停止</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 — %n queued cell(s) not run.</source>
+        <translation>
+            <numerusform>%1 — 队列中有 %n 个单元格未运行。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Interrupting…</source>
+        <translation>正在中断…</translation>
+    </message>
+    <message>
+        <source>Restart Kernel</source>
+        <translation>重启内核</translation>
+    </message>
+    <message>
+        <source>Restart the kernel? Its variables are lost; the outputs on the page stay.</source>
+        <translation>确定重启内核吗？变量将丢失，页面上的输出会保留。</translation>
+    </message>
+    <message>
+        <source>Kernel restarted — a fresh Python session, no variables.</source>
+        <translation>内核已重启，新 Python 会话中的变量已清空。</translation>
+    </message>
+    <message>
+        <source>Switch Environment</source>
+        <translation>切换环境</translation>
+    </message>
+    <message>
+        <source>Switching to %1 restarts the kernel; its variables are lost.</source>
+        <translation>切换到 %1 将重启内核，所有变量都会丢失。</translation>
+    </message>
+    <message>
+        <source>The kernel is busy running a cell; ask again (Ctrl+I) when it finishes.</source>
+        <translation>内核正在运行单元格，请在运行完成后重新查询（Ctrl+I）。</translation>
+    </message>
+    <message>
+        <source>Help comes from the live kernel. Run a cell first — the one that imports or defines %1 — then press Ctrl+I again.</source>
+        <translation>帮助内容由当前内核提供。请先运行导入或定义 %1 的单元格，再按 Ctrl+I。</translation>
+    </message>
+    <message>
+        <source>no matches</source>
+        <translation>无匹配结果</translation>
+    </message>
+    <message>
+        <source>PY %1 · %2</source>
+        <translation>Python %1 · %2</translation>
+    </message>
+    <message>
+        <source>PY · %1</source>
+        <translation>Python · %1</translation>
+    </message>
+    <message>
+        <source>PYTHON INSTALLING</source>
+        <translation>正在安装 Python</translation>
+    </message>
+    <message>
+        <source>PYTHON NOT SET UP</source>
+        <translation>尚未配置 Python</translation>
+    </message>
+    <message>
+        <source>OFF</source>
+        <translation>未启动</translation>
+    </message>
+    <message>
+        <source>The kernel starts when you run a cell and keeps your variables until it is restarted.</source>
+        <translation>运行单元格时内核自动启动，变量将保留至内核重启。</translation>
+    </message>
+    <message>
+        <source>STARTING</source>
+        <translation>正在启动</translation>
+    </message>
+    <message>
+        <source>Starting Python…</source>
+        <translation>正在启动 Python…</translation>
+    </message>
+    <message>
+        <source>IDLE</source>
+        <translation>空闲</translation>
+    </message>
+    <message>
+        <source>Ready. Variables are kept between cells.</source>
+        <translation>已就绪。变量可在单元格之间共享。</translation>
+    </message>
+    <message>
+        <source>BUSY</source>
+        <translation>忙碌</translation>
+    </message>
+    <message>
+        <source>Running a cell — I, I or STOP interrupts it.</source>
+        <translation>正在运行单元格，连按两次 I 或点击“停止”可中断。</translation>
+    </message>
+    <message>
+        <source>INTERRUPTING</source>
+        <translation>正在中断</translation>
+    </message>
+    <message>
+        <source>Waiting for the cell to stop.</source>
+        <translation>正在等待单元格停止。</translation>
+    </message>
+    <message>
+        <source>Environment %1 — click for environment, time limit, restart.</source>
+        <translation>环境 %1 — 点击可切换环境、设置时限或重启。</translation>
+    </message>
+    <message>
+        <source>KERNEL %1</source>
+        <translation>内核 %1</translation>
+    </message>
+    <message>
+        <source>numpy 1 environment: vectorbt, backtesting.py, bt, ffn, PyPortfolioOpt</source>
+        <translation>numpy 1 环境：vectorbt、backtesting.py、bt、ffn、PyPortfolioOpt</translation>
+    </message>
+    <message>
+        <source>Default environment: pandas, numpy 2, scipy, statsmodels, yfinance</source>
+        <translation>默认环境：pandas、numpy 2、scipy、statsmodels、yfinance</translation>
+    </message>
+    <message>
+        <source>Untitled notebook</source>
+        <translation>未命名笔记本</translation>
+    </message>
+    <message>
+        <source>Not saved yet — Ctrl+S saves it</source>
+        <translation>尚未保存，按 Ctrl+S 保存</translation>
+    </message>
+    <message>
+        <source>Save failed</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>New notebook</source>
+        <translation>新建笔记本</translation>
+    </message>
+    <message>
+        <source>Not saved yet</source>
+        <translation>尚未保存</translation>
+    </message>
+    <message>
+        <source>A recovery copy was kept at %1</source>
+        <translation>恢复副本已保存在 %1</translation>
+    </message>
+    <message>
+        <source>Ctrl+S saves it</source>
+        <translation>按 Ctrl+S 保存</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>未保存的更改</translation>
+    </message>
+    <message>
+        <source>Autosave is off — Ctrl+S</source>
+        <translation>自动保存已关闭，按 Ctrl+S 保存</translation>
+    </message>
+    <message>
+        <source>Saved automatically within a minute</source>
+        <translation>将在一分钟内自动保存</translation>
+    </message>
+    <message>
+        <source>Outputs not saved</source>
+        <translation>输出尚未保存</translation>
+    </message>
+    <message>
+        <source>Ctrl+S saves them</source>
+        <translation>按 Ctrl+S 保存输出</translation>
+    </message>
+    <message>
+        <source>Autosaved %1</source>
+        <translation>已自动保存 %1</translation>
+    </message>
+    <message>
+        <source>Saved %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>Saved</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>No notebook open</source>
+        <translation>未打开笔记本</translation>
+    </message>
+    <message>
+        <source>Cell %1 / %2  ·  %3 code  ·  %4 text</source>
+        <translation>单元格 %1 / %2  ·  代码 %3  ·  文本 %4</translation>
+    </message>
+    <message numerus="yes">
+        <source>Running cell %1 · %n queued</source>
+        <translation>
+            <numerusform>正在运行单元格 %1 · %n 个排队中</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Running cell %1</source>
+        <translation>正在运行单元格 %1</translation>
+    </message>
+    <message>
+        <source>Not run yet</source>
+        <translation>尚未运行</translation>
+    </message>
+    <message>
+        <source>LIBRARY</source>
+        <translation>笔记本库</translation>
+    </message>
+    <message>
+        <source>OUTLINE</source>
+        <translation>大纲</translation>
+    </message>
+    <message>
+        <source>VARIABLES</source>
+        <translation>变量</translation>
+    </message>
+    <message>
+        <source>Templates, recent and saved notebooks</source>
+        <translation>模板、最近打开及已保存的笔记本</translation>
+    </message>
+    <message>
+        <source>Headings and cells — click to jump</source>
+        <translation>标题和单元格，点击跳转</translation>
+    </message>
+    <message>
+        <source>Variables in the running kernel</source>
+        <translation>当前运行内核中的变量</translation>
+    </message>
+    <message>
+        <source>+  CODE</source>
+        <translation>+  代码</translation>
+    </message>
+    <message>
+        <source>Add a code cell at the end</source>
+        <translation>在末尾添加代码单元格</translation>
+    </message>
+    <message>
+        <source>+  TEXT</source>
+        <translation>+  文本</translation>
+    </message>
+    <message>
+        <source>Add a text (markdown) cell at the end</source>
+        <translation>在末尾添加文本单元格（Markdown）</translation>
+    </message>
+    <message>
+        <source>Code Editor</source>
+        <translation>代码编辑器</translation>
+    </message>
+    <message>
+        <source>Notebook library</source>
+        <translation>笔记本库</translation>
+    </message>
+    <message>
+        <source>Notebook outline</source>
+        <translation>笔记本大纲</translation>
+    </message>
+    <message>
+        <source>Notebook variables</source>
+        <translation>笔记本变量</translation>
+    </message>
+    <message>
+        <source>Notebook template</source>
+        <translation>笔记本模板</translation>
+    </message>
+    <message>
+        <source>Opens your own copy in the Code Editor; nothing runs</source>
+        <translation>在代码编辑器中打开个人副本，不会运行代码</translation>
+    </message>
+    <message>
+        <source>Notebook</source>
+        <translation>笔记本</translation>
+    </message>
+    <message>
+        <source>Opens this notebook in the Code Editor; nothing runs</source>
+        <translation>在代码编辑器中打开此笔记本，不会运行代码</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::CodeTextEdit</name>
+    <message>
+        <source>Cell source</source>
+        <translation>单元格源码</translation>
+    </message>
+    <message>
+        <source>Python source. Ctrl+Enter runs the cell, Shift+Enter runs it and moves to the next, Esc leaves the editor.</source>
+        <translation>Python 源码。按 Ctrl+Enter 运行，按 Shift+Enter 运行后移至下一格，按 Esc 退出编辑。</translation>
+    </message>
+    <message>
+        <source>Markdown source</source>
+        <translation>Markdown 源码</translation>
     </message>
 </context>
 <context>
@@ -34381,6 +35672,114 @@ CSV 导出仍可通过工具栏使用。</translation>
         <source>  |  Active: %1  |  %2 rows x %3 cols</source>
         <translation>  |  活动：%1  |  %2 行 x %3 列</translation>
     </message>
+    <message>
+        <source>Open failed</source>
+        <translation>打开失败</translation>
+    </message>
+    <message>
+        <source>The file no longer exists:
+%1</source>
+        <translation>文件已不存在：
+%1</translation>
+    </message>
+    <message>
+        <source>Opening another file</source>
+        <translation>打开其他文件</translation>
+    </message>
+    <message>
+        <source>Could not open file for reading:
+%1</source>
+        <translation>无法打开文件进行读取：
+%1</translation>
+    </message>
+    <message>
+        <source>Import failed</source>
+        <translation>导入失败</translation>
+    </message>
+    <message>
+        <source>Import truncated</source>
+        <translation>仅导入部分数据</translation>
+    </message>
+    <message>
+        <source>Only the first %1 rows were imported.</source>
+        <translation>仅导入了前 %1 行。</translation>
+    </message>
+    <message>
+        <source>Import a different file</source>
+        <translation>导入其他文件</translation>
+    </message>
+    <message>
+        <source>Spreadsheet Files (*.xlsx *.csv);;All Files (*)</source>
+        <translation>电子表格文件 (*.xlsx *.csv);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Legacy .xls is not supported — save it as .xlsx or .csv and import that.</source>
+        <translation>不支持旧版 .xls，请先另存为 .xlsx 或 .csv 再导入。</translation>
+    </message>
+    <message>
+        <source>Importing %1...</source>
+        <translation>正在导入 %1…</translation>
+    </message>
+    <message>
+        <source>No sheets could be read from:
+%1
+
+The file may be corrupt or in an unsupported format.</source>
+        <translation>无法从以下文件读取任何工作表：
+%1
+
+文件可能已损坏，或格式不受支持。</translation>
+    </message>
+    <message>
+        <source>This workbook is larger than the %1 × %2 import window; only that region was loaded.</source>
+        <translation>该工作簿超出 %1 × %2 的导入范围，仅加载了此范围内的数据。</translation>
+    </message>
+    <message>
+        <source>There is nothing to export.</source>
+        <translation>没有可导出的内容。</translation>
+    </message>
+    <message>
+        <source>Exporting %1...</source>
+        <translation>正在导出 %1…</translation>
+    </message>
+    <message>
+        <source>Could not build the workbook contents.</source>
+        <translation>无法生成工作簿内容。</translation>
+    </message>
+    <message>
+        <source>Could not write the workbook to:
+%1
+
+Check that the file is not open in another application and that you have write permission.</source>
+        <translation>无法将工作簿写入以下位置：
+%1
+
+请确认其他应用未打开该文件，且你有写入权限。</translation>
+    </message>
+    <message>
+        <source>"%1" has unsaved changes.
+
+%2 will discard them.</source>
+        <translation>“%1”有未保存的更改。
+
+%2 将丢弃这些更改。</translation>
+    </message>
+    <message>
+        <source>A sheet named "%1" already exists.</source>
+        <translation>名为“%1”的工作表已存在。</translation>
+    </message>
+    <message>
+        <source>File: %1%2  |  Sheets: %3</source>
+        <translation>文件：%1%2  |  工作表：%3</translation>
+    </message>
+    <message>
+        <source>Import spreadsheet</source>
+        <translation>导入电子表格</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>未保存的更改</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::FederalReservePanel</name>
@@ -34588,6 +35987,350 @@ from any screen. You can also upload files manually using the button above.</sou
     <message>
         <source>Type</source>
         <translation>类型</translation>
+    </message>
+    <message>
+        <source>Managed files</source>
+        <translation>已管理的文件</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Close preview</source>
+        <translation>关闭预览</translation>
+    </message>
+    <message>
+        <source>No files yet</source>
+        <translation>暂无文件</translation>
+    </message>
+    <message>
+        <source>Files are registered here when you export, save or generate output in a screen. UPLOAD FILES copies your own files in.</source>
+        <translation>在各页面导出、保存或生成的文件将登记在此。点击“上传文件”可将自己的文件复制到终端。</translation>
+    </message>
+    <message>
+        <source>Copy files from your computer into terminal storage</source>
+        <translation>将电脑上的文件复制到终端存储空间</translation>
+    </message>
+    <message>
+        <source>Code: notebooks you save</source>
+        <translation>代码编辑器：已保存的笔记本</translation>
+    </message>
+    <message>
+        <source>Excel: workbooks you save or export</source>
+        <translation>Excel：已保存或导出的工作簿</translation>
+    </message>
+    <message>
+        <source>Report Builder: saved reports</source>
+        <translation>报告生成器：已保存的报告</translation>
+    </message>
+    <message>
+        <source>Backtesting and Data Sources: exported results and configs</source>
+        <translation>回测和数据源：导出的结果及配置</translation>
+    </message>
+    <message>
+        <source>WHERE FILES COME FROM</source>
+        <translation>文件来源</translation>
+    </message>
+    <message>
+        <source>all sources</source>
+        <translation>所有来源</translation>
+    </message>
+    <message>
+        <source>No files match</source>
+        <translation>未找到匹配的文件</translation>
+    </message>
+    <message>
+        <source>No file from %1 is stored yet.</source>
+        <translation>尚未存储来自“%1”的文件。</translation>
+    </message>
+    <message>
+        <source>Nothing named or typed like "%1" in %2.</source>
+        <translation>在%2中未找到名称或类型与“%1”匹配的文件。</translation>
+    </message>
+    <message>
+        <source>SHOW ALL FILES</source>
+        <translation>显示所有文件</translation>
+    </message>
+    <message>
+        <source>Open in %1</source>
+        <translation>在 %1 中打开</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <source>Open with Default App</source>
+        <translation>用默认应用打开</translation>
+    </message>
+    <message>
+        <source>Show in Folder</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+    <message>
+        <source>Rename…  (F2)</source>
+        <translation>重命名…（F2）</translation>
+    </message>
+    <message>
+        <source>Save a Copy…</source>
+        <translation>保存副本…</translation>
+    </message>
+    <message>
+        <source>Delete  (Del)</source>
+        <translation>删除（Del）</translation>
+    </message>
+    <message>
+        <source>Delete %1 Files  (Del)</source>
+        <translation>删除 %1 个文件（Del）</translation>
+    </message>
+    <message>
+        <source>Upload Files</source>
+        <translation>上传文件</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) could not be copied into storage:
+%1</source>
+        <translation>
+            <numerusform>有 %n 个文件无法复制到存储空间：
+%1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>The stored file is missing from disk:
+%1
+
+Its index entry is stale — delete it and re-import.</source>
+        <translation>磁盘上找不到已存储的文件：
+%1
+
+索引记录已失效，请删除此记录并重新导入。</translation>
+    </message>
+    <message>
+        <source>Could not write to:
+%1
+
+Check that the folder exists and is writable.</source>
+        <translation>无法写入以下位置：
+%1
+
+请确认文件夹存在且有写入权限。</translation>
+    </message>
+    <message>
+        <source>Could not replace the existing file:
+%1
+
+It may be open in another program.</source>
+        <translation>无法替换已有文件：
+%1
+
+文件可能正在其他程序中打开。</translation>
+    </message>
+    <message>
+        <source>Could not finish writing:
+%1</source>
+        <translation>无法完成写入：
+%1</translation>
+    </message>
+    <message>
+        <source>Delete "%1"?</source>
+        <translation>确定删除“%1”吗？</translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete %n selected file(s)?</source>
+        <translation>
+            <numerusform>确定删除所选的 %n 个文件吗？</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>This cannot be undone.</source>
+        <translation>此操作无法撤销。</translation>
+    </message>
+    <message numerus="yes">
+        <source>
+… and %n more</source>
+        <translation>
+            <numerusform>
+…另有 %n 个文件</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) could not be deleted — they may be open in another program.</source>
+        <translation>
+            <numerusform>有 %n 个文件无法删除，可能正在其他程序中打开。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>New name:</source>
+        <translation>新名称：</translation>
+    </message>
+    <message>
+        <source>Rename File</source>
+        <translation>重命名文件</translation>
+    </message>
+    <message>
+        <source>"%1" is not a valid file name.</source>
+        <translation>“%1”不是有效的文件名。</translation>
+    </message>
+    <message>
+        <source>No application could open this file.</source>
+        <translation>没有应用可以打开此文件。</translation>
+    </message>
+    <message>
+        <source>Open File</source>
+        <translation>打开文件</translation>
+    </message>
+    <message>
+        <source>[... preview truncated at 64K characters ...]</source>
+        <translation>[…预览仅显示前 64K 个字符…]</translation>
+    </message>
+    <message>
+        <source>No text preview</source>
+        <translation>不支持文本预览</translation>
+    </message>
+    <message>
+        <source>This is a binary file (image, PDF, archive or office document). Your default app for it can open it.</source>
+        <translation>这是二进制文件（图像、PDF、压缩包或办公文档），可用默认应用打开。</translation>
+    </message>
+    <message>
+        <source>This file has no text preview here — it opens in %1.</source>
+        <translation>此处无法预览该文件的文本，可在 %1 中打开。</translation>
+    </message>
+    <message>
+        <source>OPEN IN %1</source>
+        <translation>在 %1 中打开</translation>
+    </message>
+    <message>
+        <source>OPEN WITH DEFAULT APP</source>
+        <translation>用默认应用打开</translation>
+    </message>
+    <message>
+        <source>The stored file could not be read — it may have been moved or deleted.</source>
+        <translation>无法读取已存储的文件，文件可能已移动或删除。</translation>
+    </message>
+    <message>
+        <source>Cannot preview this file</source>
+        <translation>无法预览此文件</translation>
+    </message>
+    <message>
+        <source>TRY AGAIN</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>SHOW IN FOLDER</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>空文件</translation>
+    </message>
+    <message>
+        <source>This file has no rows to show.</source>
+        <translation>此文件没有可显示的行。</translation>
+    </message>
+    <message>
+        <source>Storage used: %1 of a %2 budget</source>
+        <translation>已用空间：%1，建议上限：%2</translation>
+    </message>
+    <message>
+        <source>A guideline only — the terminal never deletes your files. Remove what you no longer need to keep backups small.</source>
+        <translation>此上限仅供参考，终端不会自动删除文件。可删除不再需要的文件以减小备份体积。</translation>
+    </message>
+    <message>
+        <source>%1 files selected</source>
+        <translation>已选中 %1 个文件</translation>
+    </message>
+    <message>
+        <source>Refresh the file list</source>
+        <translation>刷新文件列表</translation>
+    </message>
+    <message>
+        <source>Copy files into terminal storage</source>
+        <translation>将文件复制到终端存储空间</translation>
+    </message>
+    <message>
+        <source>Search files</source>
+        <translation>搜索文件</translation>
+    </message>
+    <message>
+        <source>Added</source>
+        <translation>添加时间</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Double-click or Enter opens a file · F2 renames · Del deletes · right-click for more</source>
+        <translation>双击或按 Enter 打开文件 · F2 重命名 · Del 删除 · 右键查看更多操作</translation>
+    </message>
+    <message>
+        <source>File Manager</source>
+        <translation>文件管理器</translation>
+    </message>
+    <message>
+        <source>Upload files</source>
+        <translation>上传文件</translation>
+    </message>
+    <message>
+        <source>Opens the File Manager's file picker</source>
+        <translation>打开文件管理器的文件选择窗口</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>BACKTESTING</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>NEWS</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>EQUITY RESEARCH</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>ALGO TRADING</source>
+        <translation>算法交易</translation>
+    </message>
+    <message>
+        <source>AI QUANT LAB</source>
+        <translation>AI 量化实验室</translation>
+    </message>
+    <message>
+        <source>NOTES</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>CODE EDITOR</source>
+        <translation>代码编辑器</translation>
+    </message>
+    <message>
+        <source>REPORT BUILDER</source>
+        <translation>报告生成器</translation>
+    </message>
+    <message>
+        <source>DATA SOURCES</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>WORKFLOW NODE</source>
+        <translation>工作流节点</translation>
     </message>
 </context>
 <context>
@@ -47650,6 +49393,804 @@ Matched to the feed topic "%1"</source>
     <message>
         <source>Show fewer</source>
         <translation>收起</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookCommandBar</name>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>未保存的更改</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>Run selected cell	Ctrl+Enter</source>
+        <translation>运行所选单元格	Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run all cells	Ctrl+Shift+Enter</source>
+        <translation>运行所有单元格	Ctrl+Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Run all above the selected cell</source>
+        <translation>运行所选单元格上方的所有单元格</translation>
+    </message>
+    <message>
+        <source>Run the selected cell and all below</source>
+        <translation>运行所选单元格及其下方所有单元格</translation>
+    </message>
+    <message>
+        <source>Restart the kernel and run all</source>
+        <translation>重启内核并全部运行</translation>
+    </message>
+    <message>
+        <source>NO NOTEBOOK OPEN</source>
+        <translation>未打开笔记本</translation>
+    </message>
+    <message>
+        <source>Kernel: %1</source>
+        <translation>内核：%1</translation>
+    </message>
+    <message>
+        <source>Save as…	Ctrl+Shift+S</source>
+        <translation>另存为…	Ctrl+Shift+S</translation>
+    </message>
+    <message>
+        <source>Export as Python script (.py)…</source>
+        <translation>导出为 Python 脚本 (.py)…</translation>
+    </message>
+    <message>
+        <source>Export as HTML page (with outputs)…</source>
+        <translation>导出为 HTML 页面（含输出）…</translation>
+    </message>
+    <message>
+        <source>Close notebook</source>
+        <translation>关闭笔记本</translation>
+    </message>
+    <message>
+        <source>Code cell below	B</source>
+        <translation>在下方插入代码单元格	B</translation>
+    </message>
+    <message>
+        <source>Text (markdown) cell below</source>
+        <translation>在下方插入文本单元格（Markdown）</translation>
+    </message>
+    <message>
+        <source>Data snippets</source>
+        <translation>数据代码片段</translation>
+    </message>
+    <message>
+        <source>Load prices for a symbol…</source>
+        <translation>加载标的价格…</translation>
+    </message>
+    <message>
+        <source>Plot the price series</source>
+        <translation>绘制价格序列</translation>
+    </message>
+    <message>
+        <source>Returns &amp; risk summary table</source>
+        <translation>收益与风险汇总表</translation>
+    </message>
+    <message>
+        <source>Call a data connector</source>
+        <translation>调用数据连接器</translation>
+    </message>
+    <message>
+        <source>Read a CSV file</source>
+        <translation>读取 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Python environment</source>
+        <translation>Python 环境</translation>
+    </message>
+    <message>
+        <source>NUMPY2  ·  pandas, numpy 2, scipy, statsmodels, yfinance</source>
+        <translation>NUMPY2  ·  pandas、numpy 2、scipy、statsmodels、yfinance</translation>
+    </message>
+    <message>
+        <source>NUMPY1  ·  vectorbt, backtesting.py, bt, ffn, PyPortfolioOpt</source>
+        <translation>NUMPY1  ·  vectorbt、backtesting.py、bt、ffn、PyPortfolioOpt</translation>
+    </message>
+    <message>
+        <source>Time limit per cell (%1)</source>
+        <translation>单元格运行时限（%1）</translation>
+    </message>
+    <message>
+        <source>Interrupt the running cell	I, I</source>
+        <translation>中断正在运行的单元格	I, I</translation>
+    </message>
+    <message>
+        <source>Restart the kernel (clears variables)	0, 0</source>
+        <translation>重启内核（清空变量）	0, 0</translation>
+    </message>
+    <message>
+        <source>Restart and run all</source>
+        <translation>重启并全部运行</translation>
+    </message>
+    <message>
+        <source>Shut the kernel down</source>
+        <translation>关闭内核</translation>
+    </message>
+    <message>
+        <source>Clear all outputs</source>
+        <translation>清空所有输出</translation>
+    </message>
+    <message>
+        <source>Line numbers	L</source>
+        <translation>行号	L</translation>
+    </message>
+    <message>
+        <source>Autosave every minute</source>
+        <translation>每分钟自动保存</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>New notebook (Ctrl+N)</source>
+        <translation>新建笔记本（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>Open a notebook file (Ctrl+O)</source>
+        <translation>打开笔记本文件（Ctrl+O）</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Save (Ctrl+S)</source>
+        <translation>保存（Ctrl+S）</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Run the selected cell (Ctrl+Enter; Shift+Enter runs and moves on)</source>
+        <translation>运行所选单元格（Ctrl+Enter，按 Shift+Enter 可在运行后移至下一格）</translation>
+    </message>
+    <message>
+        <source>RUN ALL</source>
+        <translation>全部运行</translation>
+    </message>
+    <message>
+        <source>Run every code cell, top to bottom, stopping at the first error (Ctrl+Shift+Enter)</source>
+        <translation>从上到下运行所有代码单元格，遇到第一个错误时停止（Ctrl+Shift+Enter）</translation>
+    </message>
+    <message>
+        <source>Interrupt the running cell and cancel the queued ones (I, I)</source>
+        <translation>中断当前单元格并取消排队中的单元格（I, I）</translation>
+    </message>
+    <message>
+        <source>STOP</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>RESTART</source>
+        <translation>重启</translation>
+    </message>
+    <message>
+        <source>Restart the kernel: a fresh Python session, variables cleared (0, 0)</source>
+        <translation>重启内核，开启新的 Python 会话并清空变量（0, 0）</translation>
+    </message>
+    <message>
+        <source>INSERT</source>
+        <translation>插入</translation>
+    </message>
+    <message>
+        <source>Insert a code or text cell, or a ready-made data snippet</source>
+        <translation>插入代码单元格、文本单元格或预设的数据代码片段</translation>
+    </message>
+    <message>
+        <source>EXPORT</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Save as, export as a Python script or an HTML page, close</source>
+        <translation>另存为、导出为 Python 脚本或 HTML 页面、关闭</translation>
+    </message>
+    <message>
+        <source>More ways to run: above, below, restart and run all</source>
+        <translation>更多运行方式：运行上方或下方单元格、重启并全部运行</translation>
+    </message>
+    <message>
+        <source>Show or hide the library / outline / variables rail (Ctrl+B)</source>
+        <translation>显示或隐藏笔记本库、大纲和变量侧栏（Ctrl+B）</translation>
+    </message>
+    <message>
+        <source>Show or hide the inspector: help, large output view, run history (Ctrl+Shift+I)</source>
+        <translation>显示或隐藏检查器，查看帮助、放大输出和运行历史（Ctrl+Shift+I）</translation>
+    </message>
+    <message>
+        <source>More: clear outputs, line numbers, autosave, keyboard shortcuts</source>
+        <translation>更多：清空输出、行号、自动保存、键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Find in notebook  (Ctrl+F)</source>
+        <translation>在笔记本中查找（Ctrl+F）</translation>
+    </message>
+    <message>
+        <source>Find in notebook</source>
+        <translation>在笔记本中查找</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookInspector</name>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Hide the inspector (Ctrl+Shift+I)</source>
+        <translation>隐藏检查器（Ctrl+Shift+I）</translation>
+    </message>
+    <message>
+        <source>Help for the name under the cursor</source>
+        <translation>查看光标处名称的帮助</translation>
+    </message>
+    <message>
+        <source>KEYBOARD</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Put the cursor on a name and press Ctrl+I for its help — it comes from the live kernel, so run the cell that imports it first.</source>
+        <translation>将光标置于名称上，按 Ctrl+I 查看帮助。帮助由当前内核提供，请先运行导入该名称的单元格。</translation>
+    </message>
+    <message>
+        <source>Ctrl+Enter</source>
+        <translation>Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run the cell</source>
+        <translation>运行单元格</translation>
+    </message>
+    <message>
+        <source>Run and select the next cell</source>
+        <translation>运行并选择下一格</translation>
+    </message>
+    <message>
+        <source>Shift+Enter</source>
+        <translation>Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Alt+Enter</source>
+        <translation>Alt+Enter</translation>
+    </message>
+    <message>
+        <source>Run and insert a cell below</source>
+        <translation>运行并在下方插入单元格</translation>
+    </message>
+    <message>
+        <source>Ctrl+Shift+Enter</source>
+        <translation>Ctrl+Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Run all</source>
+        <translation>全部运行</translation>
+    </message>
+    <message>
+        <source>Command mode / edit the selected cell</source>
+        <translation>进入命令模式 / 编辑所选单元格</translation>
+    </message>
+    <message>
+        <source>Esc / Enter</source>
+        <translation>Esc / Enter</translation>
+    </message>
+    <message>
+        <source>Select the cell above / below (command mode)</source>
+        <translation>选择上方 / 下方单元格（命令模式）</translation>
+    </message>
+    <message>
+        <source>Up / Down, K / J</source>
+        <translation>↑ / ↓、K / J</translation>
+    </message>
+    <message>
+        <source>A / B</source>
+        <translation>A / B</translation>
+    </message>
+    <message>
+        <source>Insert a cell above / below</source>
+        <translation>在上方 / 下方插入单元格</translation>
+    </message>
+    <message>
+        <source>D, D</source>
+        <translation>D, D</translation>
+    </message>
+    <message>
+        <source>Delete the cell (Z or UNDO brings it back)</source>
+        <translation>删除单元格（按 Z 或点击“撤销”可恢复）</translation>
+    </message>
+    <message>
+        <source>Cut / copy / paste cells</source>
+        <translation>剪切 / 复制 / 粘贴单元格</translation>
+    </message>
+    <message>
+        <source>X / C / V</source>
+        <translation>X / C / V</translation>
+    </message>
+    <message>
+        <source>M / Y</source>
+        <translation>M / Y</translation>
+    </message>
+    <message>
+        <source>Make the cell text (markdown) / code</source>
+        <translation>转为文本（Markdown）/ 代码单元格</translation>
+    </message>
+    <message>
+        <source>Hide or show the cell's output</source>
+        <translation>隐藏或显示单元格输出</translation>
+    </message>
+    <message>
+        <source>O</source>
+        <translation>O</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>Line numbers on / off</source>
+        <translation>显示 / 隐藏行号</translation>
+    </message>
+    <message>
+        <source>Alt+Up / Alt+Down</source>
+        <translation>Alt+Up / Alt+Down</translation>
+    </message>
+    <message>
+        <source>Move the cell</source>
+        <translation>移动单元格</translation>
+    </message>
+    <message>
+        <source>I, I</source>
+        <translation>I, I</translation>
+    </message>
+    <message>
+        <source>Interrupt the kernel</source>
+        <translation>中断内核</translation>
+    </message>
+    <message>
+        <source>Restart the kernel</source>
+        <translation>重启内核</translation>
+    </message>
+    <message>
+        <source>F2</source>
+        <translation>F2</translation>
+    </message>
+    <message>
+        <source>Rename the cell</source>
+        <translation>重命名单元格</translation>
+    </message>
+    <message>
+        <source>Complete a name, indent / dedent</source>
+        <translation>补全名称、增加 / 减少缩进</translation>
+    </message>
+    <message>
+        <source>Tab / Shift+Tab</source>
+        <translation>Tab / Shift+Tab</translation>
+    </message>
+    <message>
+        <source>Complete the name before the cursor</source>
+        <translation>补全光标前的名称</translation>
+    </message>
+    <message>
+        <source>Ctrl+Space</source>
+        <translation>Ctrl+Space</translation>
+    </message>
+    <message>
+        <source>Comment / uncomment lines</source>
+        <translation>注释 / 取消注释</translation>
+    </message>
+    <message>
+        <source>Ctrl+/</source>
+        <translation>Ctrl+/</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Ctrl+F, Enter, Shift+Enter</source>
+        <translation>Ctrl+F, Enter, Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Find in the notebook, next, previous</source>
+        <translation>在笔记本中查找、下一处、上一处</translation>
+    </message>
+    <message>
+        <source>Ctrl+S / Ctrl+Shift+S</source>
+        <translation>Ctrl+S / Ctrl+Shift+S</translation>
+    </message>
+    <message>
+        <source>Save / save as</source>
+        <translation>保存 / 另存为</translation>
+    </message>
+    <message>
+        <source>Ctrl+B / Ctrl+Shift+I</source>
+        <translation>Ctrl+B / Ctrl+Shift+I</translation>
+    </message>
+    <message>
+        <source>Rail / inspector</source>
+        <translation>侧栏 / 检查器</translation>
+    </message>
+    <message>
+        <source>Asking the kernel…</source>
+        <translation>正在查询内核…</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Not defined in the kernel. Run the cell that defines or imports it, then ask again.</source>
+        <translation>内核中尚未定义该名称。请先运行定义或导入它的单元格，再重新查询。</translation>
+    </message>
+    <message>
+        <source>shape %1</source>
+        <translation>形状 %1</translation>
+    </message>
+    <message>
+        <source>No documentation.</source>
+        <translation>暂无文档。</translation>
+    </message>
+    <message>
+        <source>%1 is not defined</source>
+        <translation>尚未定义 %1</translation>
+    </message>
+    <message>
+        <source>The kernel no longer has this variable.</source>
+        <translation>内核中已不存在此变量。</translation>
+    </message>
+    <message>
+        <source>Variable  %1</source>
+        <translation>变量  %1</translation>
+    </message>
+    <message>
+        <source>✓ done</source>
+        <translation>✓ 完成</translation>
+    </message>
+    <message>
+        <source>✕ error</source>
+        <translation>✕ 错误</translation>
+    </message>
+    <message>
+        <source>■ time limit</source>
+        <translation>■ 超时</translation>
+    </message>
+    <message>
+        <source>■ stopped</source>
+        <translation>■ 已停止</translation>
+    </message>
+    <message>
+        <source>HELP</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>OUTPUT</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>HISTORY</source>
+        <translation>历史</translation>
+    </message>
+    <message>
+        <source>Help for the name under the cursor (Ctrl+I) and the keyboard reference</source>
+        <translation>光标处名称的帮助（Ctrl+I）和快捷键说明</translation>
+    </message>
+    <message>
+        <source>A table, figure or value shown large</source>
+        <translation>放大显示表格、图形或变量值</translation>
+    </message>
+    <message>
+        <source>Every run of this session</source>
+        <translation>本次会话的所有运行记录</translation>
+    </message>
+    <message>
+        <source>CELL</source>
+        <translation>单元格</translation>
+    </message>
+    <message>
+        <source>RESULT</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>TOOK</source>
+        <translation>耗时</translation>
+    </message>
+    <message>
+        <source>Nothing shown large yet</source>
+        <translation>暂无放大显示的内容</translation>
+    </message>
+    <message>
+        <source>Click EXPAND on a table or figure, or double-click a variable in VARIABLES.</source>
+        <translation>点击表格或图形上的“展开”，或在“变量”中双击变量。</translation>
+    </message>
+    <message>
+        <source>No runs yet</source>
+        <translation>暂无运行记录</translation>
+    </message>
+    <message>
+        <source>Every cell you run in this session is listed here with its time and outcome.</source>
+        <translation>此处会列出本次会话中运行过的所有单元格及其运行时间和结果。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookLibraryPanel</name>
+    <message>
+        <source>Notebook library</source>
+        <translation>笔记本库</translation>
+    </message>
+    <message>
+        <source>~%1 MIN</source>
+        <translation>约 %1 分钟</translation>
+    </message>
+    <message>
+        <source>downloads market data</source>
+        <translation>会下载行情数据</translation>
+    </message>
+    <message>
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>%1 分钟前</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>%1 小时前</translation>
+    </message>
+    <message>
+        <source>yesterday</source>
+        <translation>昨天</translation>
+    </message>
+    <message>
+        <source>RECENT</source>
+        <translation>最近打开</translation>
+    </message>
+    <message>
+        <source>FEATURED</source>
+        <translation>精选</translation>
+    </message>
+    <message>
+        <source>TEMPLATES · %1</source>
+        <translation>模板 · %1</translation>
+    </message>
+    <message>
+        <source>MY NOTEBOOKS</source>
+        <translation>我的笔记本</translation>
+    </message>
+    <message>
+        <source>%1 (your copy)</source>
+        <translation>%1（个人副本）</translation>
+    </message>
+    <message>
+        <source>TEMPLATES</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>The template library is missing from this installation.</source>
+        <translation>当前安装缺少模板库。</translation>
+    </message>
+    <message>
+        <source>Tags: %1</source>
+        <translation>标签：%1</translation>
+    </message>
+    <message>
+        <source>Sections: %1</source>
+        <translation>章节：%1</translation>
+    </message>
+    <message>
+        <source>OPEN A COPY</source>
+        <translation>打开副本</translation>
+    </message>
+    <message>
+        <source>Opens your own copy; the template stays as shipped. Nothing runs until you run it.</source>
+        <translation>打开个人副本，内置模板保持不变。代码需手动运行。</translation>
+    </message>
+    <message>
+        <source>%1  ·  modified %2</source>
+        <translation>%1  ·  修改于 %2</translation>
+    </message>
+    <message>
+        <source>No headings.</source>
+        <translation>没有标题。</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Opens the notebook with its saved outputs. Nothing runs until you run it.</source>
+        <translation>打开笔记本及已保存的输出，代码需手动运行。</translation>
+    </message>
+    <message>
+        <source>Filter notebooks and templates…</source>
+        <translation>筛选笔记本和模板…</translation>
+    </message>
+    <message>
+        <source>Filter the library</source>
+        <translation>筛选笔记本库</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookOutlinePanel</name>
+    <message>
+        <source>Notebook outline</source>
+        <translation>笔记本大纲</translation>
+    </message>
+    <message>
+        <source>Rename cell…	F2</source>
+        <translation>重命名单元格…	F2</translation>
+    </message>
+    <message>
+        <source>No outline yet</source>
+        <translation>暂无大纲</translation>
+    </message>
+    <message>
+        <source>Headings of text cells and every code cell are listed here once a notebook is open.</source>
+        <translation>打开笔记本后，此处将列出文本单元格中的标题及所有代码单元格。</translation>
+    </message>
+    <message>
+        <source>(empty cell)</source>
+        <translation>（空单元格）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookStartView</name>
+    <message>
+        <source>RECENT</source>
+        <translation>最近打开</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Open your own copy of "%1". Nothing runs until you run it.</source>
+        <translation>打开“%1”的个人副本，代码需手动运行。</translation>
+    </message>
+    <message>
+        <source>LIVE DATA</source>
+        <translation>实时数据</translation>
+    </message>
+    <message>
+        <source>~%1 min</source>
+        <translation>约 %1 分钟</translation>
+    </message>
+    <message>
+        <source>FINCEPT NOTEBOOK</source>
+        <translation>Fincept 笔记本</translation>
+    </message>
+    <message>
+        <source>Python research notebooks for market data. A live kernel keeps your variables between cells; DataFrames show as sortable tables and matplotlib charts appear inline.</source>
+        <translation>用于行情研究的 Python 笔记本。内核会在单元格之间保留变量，DataFrame 显示为可排序的表格，matplotlib 图表直接显示在单元格中。</translation>
+    </message>
+    <message>
+        <source>NEW NOTEBOOK</source>
+        <translation>新建笔记本</translation>
+    </message>
+    <message>
+        <source>Start an empty notebook (Ctrl+N)</source>
+        <translation>新建空白笔记本（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>OPEN…</source>
+        <translation>打开…</translation>
+    </message>
+    <message>
+        <source>Open an .ipynb file (Ctrl+O)</source>
+        <translation>打开 .ipynb 文件（Ctrl+O）</translation>
+    </message>
+    <message>
+        <source>A notebook you had not saved was kept when the terminal closed (%1).</source>
+        <translation>终端关闭时保留了一份未保存的笔记本（%1）。</translation>
+    </message>
+    <message>
+        <source>RESTORE</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>START FROM A TEMPLATE</source>
+        <translation>从模板开始</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n template(s) · opening one makes your own copy</source>
+        <translation>
+            <numerusform>共 %n 个模板 · 打开时创建个人副本</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The template library is missing from this installation</source>
+        <translation>当前安装缺少模板库</translation>
+    </message>
+    <message>
+        <source>Keys:  Ctrl+Enter run  ·  Shift+Enter run and move on  ·  Alt+Enter run and insert  ·  Esc command mode  ·  A / B insert above / below  ·  D, D delete  ·  M / Y text / code  ·  I, I interrupt  ·  0, 0 restart  ·  Ctrl+F find  ·  Ctrl+I help for the name under the cursor</source>
+        <translation>快捷键：Ctrl+Enter 运行  ·  Shift+Enter 运行并移至下一格  ·  Alt+Enter 运行并插入  ·  Esc 命令模式  ·  A / B 在上方或下方插入  ·  D, D 删除  ·  M / Y 文本或代码  ·  I, I 中断  ·  0, 0 重启  ·  Ctrl+F 查找  ·  Ctrl+I 查看光标处名称的帮助</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookVariablesPanel</name>
+    <message>
+        <source>Double-click to see the value in the inspector</source>
+        <translation>双击可在检查器中查看值</translation>
+    </message>
+    <message>
+        <source>No variables yet</source>
+        <translation>暂无变量</translation>
+    </message>
+    <message>
+        <source>Variables appear here after you run a cell. The kernel keeps them until it is restarted or another notebook is opened.</source>
+        <translation>运行单元格后，变量会显示在此处。内核将保留变量，直至重启或打开其他笔记本。</translation>
+    </message>
+    <message>
+        <source>The kernel has no variables</source>
+        <translation>内核中没有变量</translation>
+    </message>
+    <message>
+        <source>Assign something in a cell — prices = …, df = … — and run it.</source>
+        <translation>请在单元格中为变量赋值（例如 prices = …、df = …）并运行。</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 variables</source>
+        <translation>已显示 %1 个变量，共 %2 个</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n variable(s) in the kernel</source>
+        <translation>
+            <numerusform>内核中有 %n 个变量</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>SHAPE</source>
+        <translation>形状</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Filter variables…</source>
+        <translation>筛选变量…</translation>
+    </message>
+    <message>
+        <source>Filter variables</source>
+        <translation>筛选变量</translation>
+    </message>
+    <message>
+        <source>Kernel variables</source>
+        <translation>内核变量</translation>
     </message>
 </context>
 <context>
@@ -70799,6 +73340,112 @@ Market data, charts and analytics stay unavailable until Python is set up. Start
         <source>Clear Cell</source>
         <translation>清除单元格</translation>
     </message>
+    <message>
+        <source>The built-in engine can't evaluate this formula (%1). Showing the value saved in the file — it will not update when its inputs change.</source>
+        <translation>内置引擎无法计算此公式（%1）。当前显示文件中保存的值，输入值变更后不会更新。</translation>
+    </message>
+    <message>
+        <source>Type a value or a formula starting with = and press Enter.
+Functions: %1</source>
+        <translation>输入数值或以 = 开头的公式，然后按 Enter。
+函数：%1</translation>
+    </message>
+    <message>
+        <source>Spreadsheet grid</source>
+        <translation>工作表网格</translation>
+    </message>
+    <message>
+        <source>Formula bar</source>
+        <translation>公式栏</translation>
+    </message>
+    <message>
+        <source>Active cell reference</source>
+        <translation>活动单元格引用</translation>
+    </message>
+    <message>
+        <source>Edit %1</source>
+        <translation>编辑 %1</translation>
+    </message>
+    <message>
+        <source>%1+ cells selected</source>
+        <translation>已选中至少 %1 个单元格</translation>
+    </message>
+    <message>
+        <source>COUNT %1</source>
+        <translation>计数 %1</translation>
+    </message>
+    <message>
+        <source>SUM %1  ·  AVG %2  ·  %3</source>
+        <translation>求和 %1  ·  平均值 %2  ·  %3</translation>
+    </message>
+    <message>
+        <source>Undo %1</source>
+        <translation>撤销 %1</translation>
+    </message>
+    <message>
+        <source>Redo %1</source>
+        <translation>重做 %1</translation>
+    </message>
+    <message>
+        <source>Paste Values</source>
+        <translation>粘贴值</translation>
+    </message>
+    <message>
+        <source>Clear Cells</source>
+        <translation>清空单元格</translation>
+    </message>
+    <message>
+        <source>Find…</source>
+        <translation>查找…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Insert %n row(s)</source>
+        <translation>
+            <numerusform>插入 %n 行</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete %n row(s)</source>
+        <translation>
+            <numerusform>删除 %n 行</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Insert %n column(s)</source>
+        <translation>
+            <numerusform>插入 %n 列</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete %n column(s)</source>
+        <translation>
+            <numerusform>删除 %n 列</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete rows</source>
+        <translation>删除行</translation>
+    </message>
+    <message>
+        <source>Delete columns</source>
+        <translation>删除列</translation>
+    </message>
+    <message>
+        <source>Paste values</source>
+        <translation>粘贴值</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>清空</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+    <message>
+        <source>Find text:</source>
+        <translation>查找内容：</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::StatCanPanel</name>
@@ -80835,6 +83482,64 @@ Keys are stored locally in encrypted secure storage.</source>
     <message>
         <source>idle</source>
         <translation>空闲</translation>
+    </message>
+    <message>
+        <source>Filter topics...</source>
+        <translation>筛选主题…</translation>
+    </message>
+    <message>
+        <source>Filter DataHub topics</source>
+        <translation>筛选 DataHub 主题</translation>
+    </message>
+    <message>
+        <source>Errors</source>
+        <translation>错误数</translation>
+    </message>
+    <message>
+        <source>No DataHub topics yet</source>
+        <translation>DataHub 暂无主题</translation>
+    </message>
+    <message>
+        <source>Topics appear here as screens subscribe to quotes, series and feeds. Open a market screen and come back.</source>
+        <translation>当页面订阅报价、时间序列和数据流时，主题将显示在这里。打开行情页面后再回来查看。</translation>
+    </message>
+    <message>
+        <source>No topics match “%1”</source>
+        <translation>没有与“%1”匹配的主题</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n topic(s) in the hub; none contains this text.</source>
+        <translation>
+            <numerusform>DataHub 中共有 %n 个主题，均不包含此文本。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>CLEAR FILTER</source>
+        <translation>清除筛选</translation>
+    </message>
+    <message>
+        <source>Last error (%1 ago): %2</source>
+        <translation>上次错误（%1 前）：%2</translation>
+    </message>
+    <message>
+        <source>error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>%1 h</source>
+        <translation>%1 小时</translation>
     </message>
 </context>
 <context>
@@ -94945,6 +97650,177 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>fincept::ui::DataGridEditor</name>
+    <message>
+        <source>%1 is not a number</source>
+        <translation>%1不是数字</translation>
+    </message>
+    <message>
+        <source>%1 missing</source>
+        <translation>缺少%1</translation>
+    </message>
+    <message>
+        <source>%1 not recognised</source>
+        <translation>无法识别%1</translation>
+    </message>
+    <message>
+        <source>%1 must be %2</source>
+        <translation>%1必须为 %2</translation>
+    </message>
+    <message>
+        <source>Ignored: %1</source>
+        <translation>已忽略：%1</translation>
+    </message>
+    <message>
+        <source>Could not open the file: %1</source>
+        <translation>无法打开文件：%1</translation>
+    </message>
+    <message>
+        <source>The file is larger than 20 MB - split it or paste the rows you need.</source>
+        <translation>文件大于 20 MB，请拆分文件或粘贴所需的行。</translation>
+    </message>
+    <message>
+        <source>The file has no rows.</source>
+        <translation>文件中没有数据行。</translation>
+    </message>
+    <message>
+        <source>+ ROW</source>
+        <translation>+ 添加行</translation>
+    </message>
+    <message>
+        <source>Add a row (Insert)</source>
+        <translation>添加一行（Insert）</translation>
+    </message>
+    <message>
+        <source>- ROW</source>
+        <translation>- 删除行</translation>
+    </message>
+    <message>
+        <source>Remove the selected rows (Ctrl+Delete)</source>
+        <translation>删除选中的行（Ctrl+Delete）</translation>
+    </message>
+    <message>
+        <source>PASTE</source>
+        <translation>粘贴</translation>
+    </message>
+    <message>
+        <source>Replace the rows with the table on the clipboard - copy the cells in Excel / Sheets first. Ctrl+V inside the grid pastes at the selected row.</source>
+        <translation>用剪贴板中的表格替换所有行。请先在 Excel 或 Sheets 中复制单元格。在表格内按 Ctrl+V 可从所选行开始粘贴。</translation>
+    </message>
+    <message>
+        <source>IMPORT CSV</source>
+        <translation>导入 CSV</translation>
+    </message>
+    <message>
+        <source>Replace the rows with a CSV / TSV file</source>
+        <translation>用 CSV / TSV 文件中的数据替换所有行</translation>
+    </message>
+    <message>
+        <source>Add row</source>
+        <translation>添加行</translation>
+    </message>
+    <message>
+        <source>Remove selected rows</source>
+        <translation>删除所选行</translation>
+    </message>
+    <message>
+        <source>Paste rows from the clipboard</source>
+        <translation>从剪贴板粘贴行</translation>
+    </message>
+    <message>
+        <source>Import rows from a CSV file</source>
+        <translation>从 CSV 文件导入行</translation>
+    </message>
+    <message>
+        <source>Data grid</source>
+        <translation>数据表格</translation>
+    </message>
+    <message>
+        <source>Clear selected cells</source>
+        <translation>清空所选单元格</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Paste at this row</source>
+        <translation>从此行开始粘贴</translation>
+    </message>
+    <message>
+        <source>Paste, replacing every row</source>
+        <translation>粘贴并替换所有行</translation>
+    </message>
+    <message>
+        <source>Import CSV...</source>
+        <translation>导入 CSV…</translation>
+    </message>
+    <message>
+        <source>Clear all rows</source>
+        <translation>清空所有行</translation>
+    </message>
+    <message>
+        <source>row</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>rows</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>%1 rows ignored: %2</source>
+        <translation>已忽略 %1 行：%2</translation>
+    </message>
+    <message>
+        <source>1 row ignored: %1</source>
+        <translation>已忽略 1 行：%1</translation>
+    </message>
+    <message>
+        <source>%1 rows</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>1 row</source>
+        <translation>1 行</translation>
+    </message>
+    <message>
+        <source>No rows yet.</source>
+        <translation>暂无数据行。</translation>
+    </message>
+    <message>
+        <source>only the first %1 rows were kept</source>
+        <translation>仅保留前 %1 行</translation>
+    </message>
+    <message>
+        <source>the clipboard has no text - copy the cells in your spreadsheet first</source>
+        <translation>剪贴板中没有文本，请先在电子表格中复制单元格</translation>
+    </message>
+    <message>
+        <source>nothing usable on the clipboard</source>
+        <translation>剪贴板中没有可用内容</translation>
+    </message>
+    <message>
+        <source>Import rows</source>
+        <translation>导入行</translation>
+    </message>
+    <message>
+        <source>Delimited text (*.csv *.tsv *.txt);;All files (*)</source>
+        <translation>分隔文本文件 (*.csv *.tsv *.txt);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>READING...</source>
+        <translation>正在读取…</translation>
+    </message>
+    <message>
+        <source>%1 rows imported from %2</source>
+        <translation>已从 %2 导入 %1 行</translation>
+    </message>
+    <message>
+        <source>1 row imported from %1</source>
+        <translation>已从 %1 导入 1 行</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::DesktopNotifier</name>
     <message>
         <source>Show Fincept</source>
@@ -102364,6 +105240,157 @@ Type KILL to confirm.</source>
     <message>
         <source> — the feed has no items</source>
         <translation> — 订阅源暂无内容</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbErrorOutput</name>
+    <message>
+        <source>Failed at line %1 of this cell</source>
+        <translation>此单元格第 %1 行运行失败</translation>
+    </message>
+    <message>
+        <source>GO TO LINE</source>
+        <translation>跳转到该行</translation>
+    </message>
+    <message>
+        <source>Traceback</source>
+        <translation>异常回溯</translation>
+    </message>
+    <message>
+        <source>HIDE TRACEBACK</source>
+        <translation>隐藏回溯</translation>
+    </message>
+    <message>
+        <source>SHOW TRACEBACK (%1 lines)</source>
+        <translation>显示回溯（%1 行）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbImageOutput</name>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>EXPAND</source>
+        <translation>展开</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>图形</translation>
+    </message>
+    <message>
+        <source>Click to view in the inspector</source>
+        <translation>点击可在检查器中查看</translation>
+    </message>
+    <message>
+        <source>FIGURE  ·  %1 × %2 px</source>
+        <translation>图形  ·  %1 × %2 px</translation>
+    </message>
+    <message>
+        <source>Show the figure at its actual size</source>
+        <translation>按原始大小显示图形</translation>
+    </message>
+    <message>
+        <source>FIT</source>
+        <translation>适应窗口</translation>
+    </message>
+    <message>
+        <source>Copy the figure</source>
+        <translation>复制图形</translation>
+    </message>
+    <message>
+        <source>SAVE PNG</source>
+        <translation>保存 PNG</translation>
+    </message>
+    <message>
+        <source>Save the figure as PNG</source>
+        <translation>将图形另存为 PNG</translation>
+    </message>
+    <message>
+        <source>Show this figure in the inspector</source>
+        <translation>在检查器中查看此图形</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbOutputView</name>
+    <message>
+        <source>[%1 output — not shown here]</source>
+        <translation>[%1 输出 — 此处不显示]</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbTableOutput</name>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the rows shown (tab-separated)</source>
+        <translation>复制已显示的行（以制表符分隔）</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Save the rows shown as CSV</source>
+        <translation>将已显示的行另存为 CSV</translation>
+    </message>
+    <message>
+        <source>EXPAND</source>
+        <translation>展开</translation>
+    </message>
+    <message>
+        <source>Show this table in the inspector</source>
+        <translation>在检查器中查看此表格</translation>
+    </message>
+    <message>
+        <source>Table output</source>
+        <translation>表格输出</translation>
+    </message>
+    <message>
+        <source>%1 rows × %2 columns</source>
+        <translation>%1 行 × %2 列</translation>
+    </message>
+    <message>
+        <source>showing the first %1 rows × %2 columns</source>
+        <translation>正在显示前 %1 行 × %2 列</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbTextOutput</name>
+    <message>
+        <source>STDERR</source>
+        <translation>标准错误</translation>
+    </message>
+    <message>
+        <source>Written to the error stream (warnings, logging, tracebacks of caught errors)</source>
+        <translation>写入标准错误流的内容（警告、日志、已捕获异常的回溯）</translation>
+    </message>
+    <message>
+        <source>Cell error stream</source>
+        <translation>单元格错误输出流</translation>
+    </message>
+    <message>
+        <source>Cell output</source>
+        <translation>单元格输出</translation>
+    </message>
+    <message>
+        <source>Show less  ·  only the last %1 of %2 lines are kept on screen</source>
+        <translation>收起  ·  屏幕仅保留最后 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>Show more  ·  last %1 of %2 lines</source>
+        <translation>显示更多  ·  最后 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>Show all %1 lines</source>
+        <translation>显示全部 %1 行</translation>
+    </message>
+    <message>
+        <source>Show less</source>
+        <translation>收起</translation>
     </message>
 </context>
 <context>
@@ -127000,6 +130027,57 @@ This is paper trading — no real money.</source>
     </message>
 </context>
 <context>
+    <name>fincept::python::PythonWorker</name>
+    <message>
+        <source>no handshake within %1 s</source>
+        <translation>%1 秒内未完成握手</translation>
+    </message>
+    <message>
+        <source> (Python setup is still running)</source>
+        <translation>（Python 仍在安装中）</translation>
+    </message>
+    <message>
+        <source>Market data daemon is not running</source>
+        <translation>行情数据守护进程未运行</translation>
+    </message>
+    <message>
+        <source>Market data daemon gave up after %1 restarts: %2</source>
+        <translation>行情数据守护进程重启 %1 次后已停止重试：%2</translation>
+    </message>
+    <message>
+        <source>crashed (exit code %1)</source>
+        <translation>进程崩溃（退出码 %1）</translation>
+    </message>
+    <message>
+        <source>exit code %1</source>
+        <translation>退出码 %1</translation>
+    </message>
+    <message>
+        <source>could not run the Python interpreter: %1</source>
+        <translation>无法运行 Python 解释器：%1</translation>
+    </message>
+    <message>
+        <source>Market data daemon exited: %1</source>
+        <translation>行情数据守护进程已退出：%1</translation>
+    </message>
+    <message>
+        <source>Market data daemon failed to start: %1</source>
+        <translation>行情数据守护进程启动失败：%1</translation>
+    </message>
+    <message>
+        <source>restarted after a request hung for over %1 s</source>
+        <translation>请求卡住超过 %1 秒后已重启</translation>
+    </message>
+    <message>
+        <source>Market data request timed out after %1 s</source>
+        <translation>行情数据请求在 %1 秒后超时</translation>
+    </message>
+    <message>
+        <source>sent a corrupt frame (%1 bytes)</source>
+        <translation>发送了损坏的数据帧（%1 字节）</translation>
+    </message>
+</context>
+<context>
     <name>fincept::relmap::RelInsiderActivityChart</name>
     <message>
         <source>No open-market insider buys or sells in the last 12 months</source>
@@ -131177,6 +134255,60 @@ This is paper trading — no real money.</source>
     <message>
         <source>SAVE</source>
         <translation>保存</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::NotebookKernel</name>
+    <message>
+        <source>The cell did not stop; the kernel was restarted and its variables were cleared.</source>
+        <translation>单元格未能停止，内核已重启，变量已清空。</translation>
+    </message>
+    <message>
+        <source>The notebook runner (notebook_cell_runner.py) is missing from this installation. Reinstall the terminal to restore it.</source>
+        <translation>当前安装缺少笔记本运行程序（notebook_cell_runner.py）。请重新安装终端以恢复该文件。</translation>
+    </message>
+    <message>
+        <source>Python could not be started: %1</source>
+        <translation>无法启动 Python：%1</translation>
+    </message>
+    <message>
+        <source>The kernel crashed.</source>
+        <translation>内核已崩溃。</translation>
+    </message>
+    <message>
+        <source>The kernel exited (code %1).</source>
+        <translation>内核已退出（退出码 %1）。</translation>
+    </message>
+    <message>
+        <source>Its variables were cleared.</source>
+        <translation>内核变量已清空。</translation>
+    </message>
+    <message>
+        <source>The kernel stopped; its variables were cleared.</source>
+        <translation>内核已停止，变量已清空。</translation>
+    </message>
+    <message>
+        <source>The kernel was shut down; the cell was stopped.</source>
+        <translation>内核已关闭，单元格已停止。</translation>
+    </message>
+    <message>
+        <source>Another cell is still running.</source>
+        <translation>另一个单元格仍在运行。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::NotebookLibraryService</name>
+    <message>
+        <source>The numpy1 environment (venv-numpy1) is not installed. Run the Python setup from Settings → Python Env, or switch the kernel back to NUMPY2.</source>
+        <translation>尚未安装 numpy1 环境（venv-numpy1）。请在“设置 → Python 环境”中安装 Python，或将内核切回 NUMPY2。</translation>
+    </message>
+    <message>
+        <source>Cancelled before it started</source>
+        <translation>启动前已取消</translation>
+    </message>
+    <message>
+        <source>The cell process exited with code %1</source>
+        <translation>单元格进程已退出，退出码为 %1</translation>
     </message>
 </context>
 <context>

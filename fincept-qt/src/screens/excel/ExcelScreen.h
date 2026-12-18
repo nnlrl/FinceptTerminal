@@ -99,6 +99,7 @@ class ExcelScreen : public QWidget, public IStatefulScreen, public ISectionLinke
 
     // Toolbar text widgets (cached for retranslateUi)
     QLabel* toolbar_title_ = nullptr;
+    QLabel* file_name_label_ = nullptr;
     QPushButton* import_btn_ = nullptr;
     QPushButton* export_btn_ = nullptr;
     QPushButton* export_csv_btn_ = nullptr;

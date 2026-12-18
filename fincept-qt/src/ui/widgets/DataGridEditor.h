@@ -148,10 +148,12 @@ class DataGridEditor : public QWidget {
     void changed();
 
   protected:
+    void changeEvent(QEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
 
   private:
     void build_ui();
+    void retranslate_ui();
     void restyle();
     void update_status();
     void copy_selection() const;

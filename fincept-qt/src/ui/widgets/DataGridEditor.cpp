@@ -768,6 +768,32 @@ void DataGridEditor::restyle() {
     }
 }
 
+void DataGridEditor::changeEvent(QEvent* event) {
+    QWidget::changeEvent(event);
+    if (event->type() == QEvent::LanguageChange) {
+        retranslate_ui();
+        last_note_.clear();
+        update_status();
+    }
+}
+
+void DataGridEditor::retranslate_ui() {
+    add_btn_->setText(tr("+ ROW"));
+    remove_btn_->setText(tr("- ROW"));
+    paste_btn_->setText(tr("PASTE"));
+    import_btn_->setText(importing_ ? tr("READING...") : tr("IMPORT CSV"));
+    add_btn_->setToolTip(tr("Add a row (Insert)"));
+    remove_btn_->setToolTip(tr("Remove the selected rows (Ctrl+Delete)"));
+    paste_btn_->setToolTip(tr("Replace the rows with the table on the clipboard - copy the cells in "
+                              "Excel / Sheets first. Ctrl+V inside the grid pastes at the selected row."));
+    import_btn_->setToolTip(tr("Replace the rows with a CSV / TSV file"));
+    add_btn_->setAccessibleName(tr("Add row"));
+    remove_btn_->setAccessibleName(tr("Remove selected rows"));
+    paste_btn_->setAccessibleName(tr("Paste rows from the clipboard"));
+    import_btn_->setAccessibleName(tr("Import rows from a CSV file"));
+    view_->setAccessibleName(tr("Data grid"));
+}
+
 void DataGridEditor::build_ui() {
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
@@ -776,23 +802,17 @@ void DataGridEditor::build_ui() {
     auto* bar = new QHBoxLayout;
     bar->setContentsMargins(0, 0, 0, 0);
     bar->setSpacing(4);
-    auto make_btn = [this](const QString& text, const QString& tip) {
-        auto* b = new QPushButton(text, this);
+    auto make_btn = [this]() {
+        auto* b = new QPushButton(this);
         b->setObjectName(QStringLiteral("dgeBtn"));
         b->setCursor(Qt::PointingHandCursor);
-        b->setToolTip(tip);
         b->setFocusPolicy(Qt::TabFocus);
         return b;
     };
-    add_btn_ = make_btn(tr("+ ROW"), tr("Add a row (Insert)"));
-    remove_btn_ = make_btn(tr("- ROW"), tr("Remove the selected rows (Ctrl+Delete)"));
-    paste_btn_ = make_btn(tr("PASTE"), tr("Replace the rows with the table on the clipboard - copy the cells in "
-                                          "Excel / Sheets first. Ctrl+V inside the grid pastes at the selected row."));
-    import_btn_ = make_btn(tr("IMPORT CSV"), tr("Replace the rows with a CSV / TSV file"));
-    add_btn_->setAccessibleName(tr("Add row"));
-    remove_btn_->setAccessibleName(tr("Remove selected rows"));
-    paste_btn_->setAccessibleName(tr("Paste rows from the clipboard"));
-    import_btn_->setAccessibleName(tr("Import rows from a CSV file"));
+    add_btn_ = make_btn();
+    remove_btn_ = make_btn();
+    paste_btn_ = make_btn();
+    import_btn_ = make_btn();
     bar->addWidget(add_btn_);
     bar->addWidget(remove_btn_);
     bar->addStretch(1);
@@ -818,7 +838,7 @@ void DataGridEditor::build_ui() {
     view_->verticalHeader()->setSectionResizeMode(QHeaderView::Fixed);
     view_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     view_->setContextMenuPolicy(Qt::CustomContextMenu);
-    view_->setAccessibleName(tr("Data grid"));
+    retranslate_ui();
     view_->installEventFilter(this);
     root->addWidget(view_, 1);
 
@@ -1047,9 +1067,9 @@ void DataGridEditor::update_status() {
         const int n = row_count();
         text = n == 0 ? tr("No rows yet.") : n == 1 ? tr("1 row") : tr("%1 rows").arg(n);
         if (!last_note_.isEmpty())
-            text += QStringLiteral("  \xB7  ") + last_note_;
+            text += QStringLiteral("  ·  ") + last_note_;
         if (!hint_.isEmpty())
-            text += QStringLiteral("  \xB7  ") + hint_;
+            text += QStringLiteral("  ·  ") + hint_;
     }
     const QString state = problems.isEmpty() ? QStringLiteral("ok") : QStringLiteral("bad");
     if (status_->property("state").toString() != state) {

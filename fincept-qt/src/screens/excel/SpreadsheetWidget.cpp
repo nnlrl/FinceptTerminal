@@ -7,6 +7,7 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QColor>
+#include <QEvent>
 #include <QFontMetrics>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -312,7 +313,8 @@ void SpreadsheetItem::setData(int role, const QVariant& value) {
 }
 
 const formula::Compiled& SpreadsheetItem::compiled() const {
-    if (!compiled_)
+    // Syntax diagnostics are localized. Retry a failed parse after a generation change.
+    if (!compiled_ || (!compiled_->error.isEmpty() && cached_gen_ != g_ssw_generation))
         compiled_ = std::make_shared<formula::Compiled>(fe::compile(raw_text_));
     return *compiled_;
 }
@@ -460,7 +462,7 @@ fe::Value SpreadsheetWidget::literal_or_cached(const SpreadsheetWidget* sheet, i
         return v;
     }
     // Only reachable inside a reference cycle (dependencies are evaluated first).
-    return fe::Value::err(fe::errors::cycle(), QStringLiteral("Circular reference"));
+    return fe::Value::err(fe::errors::cycle(), QCoreApplication::translate("FormulaEngine", "Circular reference"));
 }
 
 // Iterative depth-first evaluation: a dependency chain thousands of cells deep
@@ -477,7 +479,8 @@ fe::Value SpreadsheetWidget::evaluate_item(const SpreadsheetItem* root) const {
         fe::Value cell(const QString& sheet, int row, int col) override {
             const SpreadsheetWidget* s = sheet.isEmpty() ? sheet_ : sheet_->sheet_named(sheet);
             if (!s)
-                return fe::Value::err(fe::errors::ref(), QStringLiteral("Unknown sheet: %1").arg(sheet));
+                return fe::Value::err(fe::errors::ref(),
+                                      QCoreApplication::translate("FormulaEngine", "Unknown sheet: %1").arg(sheet));
             return home_->literal_or_cached(s, row, col);
         }
         int row_count(const QString& sheet) override {
@@ -561,7 +564,7 @@ fe::Value SpreadsheetWidget::evaluate_item(const SpreadsheetItem* root) const {
         stack.pop_back();
         fe::Value v;
         if (done.cycle) {
-            v = fe::Value::err(fe::errors::cycle(), QStringLiteral("Circular reference"));
+            v = fe::Value::err(fe::errors::cycle(), QCoreApplication::translate("FormulaEngine", "Circular reference"));
         } else {
             Context ctx(this, done.sheet);
             v = fe::evaluate(done.item->compiled(), ctx);
@@ -713,9 +716,6 @@ void SpreadsheetWidget::build_ui(int rows, int cols) {
 
     formula_bar_ = new QLineEdit(formula_row);
     formula_bar_->setObjectName("sswFormulaBar");
-    formula_bar_->setToolTip(tr("Type a value or a formula starting with = and press Enter.\n"
-                                "Functions: %1")
-                                 .arg(fe::supported_functions().join(QStringLiteral(", "))));
     connect(formula_bar_, &QLineEdit::returnPressed, this, &SpreadsheetWidget::on_formula_bar_return);
     fhl->addWidget(formula_bar_, 1);
 
@@ -762,12 +762,28 @@ void SpreadsheetWidget::build_ui(int rows, int cols) {
 
     root->addWidget(table_, 1);
 
-    table_->setAccessibleName(tr("Spreadsheet grid"));
-    formula_bar_->setAccessibleName(tr("Formula bar"));
-    cell_ref_label_->setAccessibleName(tr("Active cell reference"));
+    retranslate_ui();
     setTabOrder(formula_bar_, table_);
 
     install_shortcuts();
+}
+
+void SpreadsheetWidget::retranslate_ui() {
+    formula_bar_->setToolTip(tr("Type a value or a formula starting with = and press Enter.\n"
+                                "Functions: %1")
+                                 .arg(fe::supported_functions().join(QStringLiteral(", "))));
+    table_->setAccessibleName(tr("Spreadsheet grid"));
+    formula_bar_->setAccessibleName(tr("Formula bar"));
+    cell_ref_label_->setAccessibleName(tr("Active cell reference"));
+}
+
+void SpreadsheetWidget::changeEvent(QEvent* event) {
+    QWidget::changeEvent(event);
+    if (event->type() == QEvent::LanguageChange) {
+        retranslate_ui();
+        ssw_bump_generation(); // Re-evaluate localized diagnostics without rewriting cell contents.
+        recalculate();
+    }
 }
 
 // ── Keyboard shortcuts ───────────────────────────────────────────────────────

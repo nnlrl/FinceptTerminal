@@ -9,6 +9,7 @@
 #include "services/report_builder/ReportBuilderService.h"
 #include "ui/theme/Theme.h"
 #include "ui/widgets/EmptyState.h"
+#include "ui/widgets/FlowLayout.h"
 
 #include <QAbstractButton>
 #include <QAction>
@@ -59,13 +60,33 @@ constexpr int kFmSortRole = Qt::UserRole + 1; // numeric / ISO sort key
 constexpr int kFmMimeRole = Qt::UserRole + 2; // column 1: full mime type
 
 // Every sourceScreen tag a producer registers has a chip.
-const char* const kFmScreens[] = {"portfolio",    "backtesting", "news",          "equity_research", "algo_trading",
-                                  "ai_quant_lab", "notes",       "code_editor",   "report_builder",  "data_sources",
-                                  "excel",        "workflow_node", "file_manager"};
+struct FmSource {
+    const char* key;
+    const char* label;
+};
+constexpr FmSource kFmScreens[] = {
+    {"portfolio", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "PORTFOLIO")},
+    {"backtesting", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "BACKTESTING")},
+    {"news", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "NEWS")},
+    {"equity_research", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "EQUITY RESEARCH")},
+    {"algo_trading", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "ALGO TRADING")},
+    {"ai_quant_lab", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "AI QUANT LAB")},
+    {"notes", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "NOTES")},
+    {"code_editor", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "CODE EDITOR")},
+    {"report_builder", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "REPORT BUILDER")},
+    {"data_sources", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "DATA SOURCES")},
+    {"excel", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "EXCEL")},
+    {"workflow_node", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "WORKFLOW NODE")},
+    {"file_manager", QT_TRANSLATE_NOOP("fincept::screens::FileManagerScreen", "FILE MANAGER")},
+};
 
 QString fm_screen_label(const QString& key) {
-    return key.isEmpty() ? QCoreApplication::translate("FileManagerScreen", "UPLOADED")
-                         : QString(key).replace(QLatin1Char('_'), QLatin1Char(' ')).toUpper();
+    if (key.isEmpty())
+        return QCoreApplication::translate("FileManagerScreen", "UPLOADED");
+    for (const auto& source : kFmScreens)
+        if (key == QLatin1String(source.key))
+            return FileManagerScreen::tr(source.label);
+    return key;
 }
 
 // RFC-4180 CSV (quoted fields, "" escapes, line breaks inside quotes).
@@ -130,6 +151,10 @@ class FileManagerFilterProxy : public QSortFilterProxyModel {
         for (int c : {int(kFmName), int(kFmType), int(kFmSource)})
             if (m->index(row, c, parent).data().toString().contains(needle_, Qt::CaseInsensitive))
                 return true;
+        const auto source = m->index(row, kFmSource, parent).data(kFmSortRole).toString();
+        if (source.contains(needle_, Qt::CaseInsensitive) ||
+            QString(source).replace('_', ' ').contains(needle_, Qt::CaseInsensitive))
+            return true;
         return m->index(row, kFmType, parent).data(kFmMimeRole).toString().contains(needle_, Qt::CaseInsensitive);
     }
 
@@ -411,7 +436,7 @@ void FileManagerScreen::build_filter_bar(QVBoxLayout* root) {
     bl->addWidget(search_input_);
 
     auto* chips = new QWidget(bar);
-    auto* cl = new QHBoxLayout(chips);
+    auto* cl = new FlowLayout(chips);
     cl->setContentsMargins(0, 0, 0, 0);
     cl->setSpacing(4);
     chip_group_ = new QButtonGroup(this);
@@ -434,9 +459,8 @@ void FileManagerScreen::build_filter_bar(QVBoxLayout* root) {
         });
     };
     add_chip(QString());
-    for (const char* s : kFmScreens)
-        add_chip(QString::fromLatin1(s));
-    cl->addStretch();
+    for (const auto& source : kFmScreens)
+        add_chip(QString::fromLatin1(source.key));
     bl->addWidget(chips);
     root->addWidget(bar);
 }
@@ -468,6 +492,7 @@ QWidget* FileManagerScreen::build_preview_panel() {
 
     preview_title_ = new QLabel(preview_panel_);
     preview_title_->setObjectName("fmPreviewTitle");
+    preview_title_->setTextFormat(Qt::PlainText);
     preview_title_->setWordWrap(true);
     vl->addWidget(preview_title_);
     preview_meta_ = new QLabel(preview_panel_);
@@ -1039,14 +1064,13 @@ void FileManagerScreen::retranslateUi() {
     preview_header_label_->setText(tr("PREVIEW"));
     model_->setHorizontalHeaderLabels({tr("Name"), tr("Type"), tr("Source"), tr("Size"), tr("Added")});
     if (chip_group_)
-        for (auto* b : chip_group_->buttons())
-            if (b->property("screenFilter").toString().isEmpty())
-                b->setText(tr("All"));
+        for (auto* b : chip_group_->buttons()) {
+            const auto key = b->property("screenFilter").toString();
+            b->setText(key.isEmpty() ? tr("All") : fm_screen_label(key));
+        }
     table_->setToolTip(tr("Double-click or Enter opens a file · F2 renames · Del deletes · right-click for more"));
-    if (loaded_) {
-        update_stats();
-        apply_filter();
-    }
+    if (loaded_)
+        reload_model();
 }
 
 // ── IStatefulScreen ───────────────────────────────────────────────────────────

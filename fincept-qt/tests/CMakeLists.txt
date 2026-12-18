@@ -629,6 +629,30 @@ fincept_add_test(tst_markets_logic
     "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp")
 add_dependencies(tst_markets_logic FinceptTerminal_lrelease)
 target_compile_definitions(tst_markets_logic PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+fincept_add_test(tst_editor_language
+    tst_editor_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/core/config/AppPaths.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/config/ProfileManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/file_manager/FileManagerService.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/code_editor/NotebookDocument.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/excel/FormulaEngine.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/excel/SpreadsheetWidget.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/DataGridEditor.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_link_libraries(tst_editor_language PRIVATE Qt6::Widgets Qt6::Network Qt6::Concurrent)
+target_include_directories(tst_editor_language BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+add_dependencies(tst_editor_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_editor_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_editor_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # src/screens/code_editor — the notebook model (.ipynb read/write/migration, exports, outputs): Qt Core only.
 fincept_add_test(tst_notebook_document
     tst_notebook_document.cpp
