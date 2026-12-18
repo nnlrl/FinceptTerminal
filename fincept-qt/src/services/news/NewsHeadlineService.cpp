@@ -95,6 +95,24 @@ NewsHeadline NewsHeadlineService::cached(const NewsArticle& article) {
     return {article.headline, {}, {}};
 }
 
+std::function<bool(const NewsArticle&)> NewsHeadlineService::cached_matcher(const QString& text) {
+    // Avoid a cache DB round trip per article across a month of history.
+    // The JSON text only narrows candidate keys. Always re-check the actual
+    // fields through cached() with the current title and consent.
+    const auto json = QJsonDocument(QJsonArray{text}).toJson(QJsonDocument::Compact);
+    const auto literal = QString::fromUtf8(json.sliced(2, json.size() - 4)); // strip [" and "]
+    auto keys = CacheManager::instance().keys_containing(QStringLiteral("news_headlines"), literal);
+    return [text, keys = std::move(keys)](const NewsArticle& article) {
+        if (keys.isEmpty() || article.feed_id.isEmpty())
+            return false;
+        const Key key{article.feed_id, article.public_feed, article.headline};
+        if (!keys.contains(key.cache_key()))
+            return false;
+        const auto pair = cached(article);
+        return pair.english.contains(text, Qt::CaseInsensitive) || pair.simplified.contains(text, Qt::CaseInsensitive);
+    };
+}
+
 NewsHeadline NewsHeadlineService::lookup(const NewsArticle& article) const {
     const Key key{article.feed_id, article.public_feed, article.headline};
     if (!key.allowed())
