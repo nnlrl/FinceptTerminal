@@ -7,6 +7,7 @@
 #include "storage/sqlite/CacheDatabase.h"
 #include "core/logging/Logger.h"
 
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -29,6 +30,14 @@ NewsHeadlineService::NewsHeadlineService(Translate translate, int timeout_ms)
     : translate_(std::move(translate)), timeout_ms_(timeout_ms) {
     reads_.setMaxThreadCount(1);
     writes_.setMaxThreadCount(1); // preserve partial-to-complete write order without blocking reads
+    if (auto* app = QCoreApplication::instance()) {
+        connect(app, &QCoreApplication::aboutToQuit, this, [this] {
+            stopping_ = true;
+            reads_.clear();
+            if (!writes_.waitForDone(2000))
+                LOG_WARN("NewsHeadlines", "Pending headline writes at shutdown");
+        });
+    }
     pause_.setSingleShot(true);
     pause_.setTimerType(Qt::PreciseTimer);
     connect(&pause_, &QTimer::timeout, this, &NewsHeadlineService::dispatch);
@@ -144,7 +153,7 @@ NewsHeadline NewsHeadlineService::lookup(const NewsArticle& article) const {
 NewsHeadline NewsHeadlineService::request(const NewsArticle& article, Priority priority) {
     const Key key{article.feed_id, article.public_feed, article.headline};
     const NewsHeadline original{article.headline, {}, {}};
-    if (!key.allowed())
+    if (stopping_ || !key.allowed())
         return original;
     if (const auto* entry = entries_.object(key)) {
         prepare(key, article.lang, *entry, priority);
@@ -214,7 +223,7 @@ void NewsHeadlineService::enqueue(const Job& job, Priority priority) {
 }
 
 void NewsHeadlineService::dispatch() {
-    while (!pause_.isActive() && active_.size() < 3 && !pending_.isEmpty()) {
+    while (!stopping_ && !pause_.isActive() && active_.size() < 3 && !pending_.isEmpty()) {
         const auto job = pending_.takeFirst();
         if (!job.first.allowed() || !entries_.contains(job.first)) {
             failures_.remove(job);
@@ -268,7 +277,7 @@ void NewsHeadlineService::finish(const Job& job, bool ok, QString translated, co
     const auto& [key, target] = job;
     translated = translated.trimmed();
     auto* entry = entries_.object(key);
-    if (!entry || !key.allowed()) {
+    if (stopping_ || !entry || !key.allowed()) {
         failures_.remove(job);
         return;
     }

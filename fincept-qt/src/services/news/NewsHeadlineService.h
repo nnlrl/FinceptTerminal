@@ -75,6 +75,7 @@ class NewsHeadlineService : public QObject {
         quint64 token;
         Priority priority;
     };
+    bool stopping_ = false;
     QThreadPool reads_;
     QThreadPool writes_;
     QHash<Key, Load> loading_;

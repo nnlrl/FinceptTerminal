@@ -10,6 +10,7 @@
 #include <QSet>
 #include <QString>
 #include <QStringList>
+#include <QThreadPool>
 #include <QTimer>
 #include <QVector>
 
@@ -483,6 +484,7 @@ class NewsService : public QObject, public fincept::datahub::Producer {
     static void store_cache_async(const QVector<NewsArticle>& articles);
 
     QNetworkAccessManager* nam_ = nullptr;
+    QThreadPool history_writes_;
     QTimer* refresh_timer_ = nullptr;
     static constexpr int kArticleCacheTtlSec = 600; // 10 min
     int feed_count_ = 0;
