@@ -10,6 +10,7 @@
 // annualised (× √252) and `sharpe_ratio_daily` the per-period one; values that
 // cannot be computed are null and shown as "—".
 #include "screens/ai_quant_lab/QuantModulePanel.h"
+#include "screens/ai_quant_lab/QuantModulePanel_SeriesLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -115,10 +116,9 @@ FortAssetInputs build_fort_asset_row(const QString& key_prefix, QWidget* parent,
     text_inputs[key_prefix + "_tickers"] = tk;
 
     auto* per = new QComboBox(row);
-    per->addItems({"6mo", "1y", "2y", "3y", "5y", "10y", "max"});
-    per->setCurrentText("1y");
+    quant_series::add_options(per, {"6mo", "1y", "2y", "3y", "5y", "10y", "max"});
+    per->setCurrentIndex(per->findData("1y"));
     per->setStyleSheet(combo_ss());
-    set_text_width(per, 80);
     combo_inputs[key_prefix + "_period"] = per;
 
     hl->addWidget(tk, 1);
@@ -129,9 +129,8 @@ FortAssetInputs build_fort_asset_row(const QString& key_prefix, QWidget* parent,
 // Build a weights table: asset / weight / weight % with color-coded bars.
 QTableWidget* fort_weights_table(const QJsonArray& weights, QWidget* parent) {
     auto* table = new QTableWidget(weights.size(), 3, parent);
-    table->setHorizontalHeaderLabels({QCoreApplication::translate("QuantModulePanel", "Asset"),
-                                      QCoreApplication::translate("QuantModulePanel", "Weight"),
-                                      QCoreApplication::translate("QuantModulePanel", "% of Portfolio")});
+    table->setHorizontalHeaderLabels(
+        {QuantModulePanel::tr("Asset"), QuantModulePanel::tr("Weight"), QuantModulePanel::tr("% of Portfolio")});
     table->verticalHeader()->setVisible(false);
     table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table->setSelectionMode(QAbstractItemView::NoSelection);
@@ -216,7 +215,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
             }
             QJsonObject params;
             params["tickers"] = tk;
-            params["period"] = combo_inputs_["ft_pm_period"]->currentText();
+            params["period"] = combo_inputs_["ft_pm_period"]->currentData().toString();
             params["alpha"] = double_inputs_["ft_pm_alpha"]->value();
             const QString w_text = text_inputs_["ft_pm_weights"]->text().trimmed();
             if (!w_text.isEmpty()) {
@@ -260,7 +259,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
             }
             QJsonObject params;
             params["tickers"] = tk;
-            params["period"] = combo_inputs_["ft_cv_period"]->currentText();
+            params["period"] = combo_inputs_["ft_cv_period"]->currentData().toString();
             show_loading(tr("Fetching %1 and computing covariance...").arg(tk));
             AIQuantLabService::instance().fort_covariance_matrix(params);
         });
@@ -277,7 +276,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
         mvl->addWidget(build_input_row(tr("History Period"), mv_assets.period_combo, mv));
 
         auto* mv_obj = new QComboBox(mv);
-        mv_obj->addItems({"min_variance", "max_sharpe", "target_return"});
+        quant_series::add_options(mv_obj, {"min_variance", "max_sharpe", "target_return"});
         mv_obj->setStyleSheet(combo_ss());
         combo_inputs_["ft_mv_objective"] = mv_obj;
         mvl->addWidget(build_input_row(tr("Objective"), mv_obj, mv));
@@ -287,7 +286,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
         mvl->addWidget(build_input_row(tr("Target Annualized Return"), mv_target, mv));
 
         auto* mv_long = new QComboBox(mv);
-        mv_long->addItems({"true", "false"});
+        quant_series::add_options(mv_long, {"true", "false"});
         mv_long->setStyleSheet(combo_ss());
         combo_inputs_["ft_mv_long_only"] = mv_long;
         mvl->addWidget(build_input_row(tr("Long Only"), mv_long, mv));
@@ -308,12 +307,12 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
                 display_error(tr("Enter at least 2 tickers."));
                 return;
             }
-            const QString obj = combo_inputs_["ft_mv_objective"]->currentText();
+            const QString obj = combo_inputs_["ft_mv_objective"]->currentData().toString();
             QJsonObject params;
             params["tickers"] = tk;
-            params["period"] = combo_inputs_["ft_mv_period"]->currentText();
+            params["period"] = combo_inputs_["ft_mv_period"]->currentData().toString();
             params["objective"] = obj;
-            params["long_only"] = combo_inputs_["ft_mv_long_only"]->currentText() == "true";
+            params["long_only"] = combo_inputs_["ft_mv_long_only"]->currentData().toString() == "true";
             const double maxw = double_inputs_["ft_mv_max"]->value();
             if (maxw > 0.0)
                 params["max_weight"] = maxw;
@@ -330,7 +329,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
                 params["target_return"] =
                     std::pow(1.0 + double_inputs_["ft_mv_target"]->value() / 100.0, 1.0 / 252.0) - 1.0;
             }
-            show_loading(tr("Fetching %1 and solving %2...").arg(tk, obj));
+            show_loading(tr("Fetching %1 and solving %2...").arg(tk, quant_series::label(obj)));
             AIQuantLabService::instance().fort_mean_variance_optimize(params);
         });
         mvl->addWidget(mv_run);
@@ -346,7 +345,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
         cvol->addWidget(build_input_row(tr("History Period"), cv_opt_assets.period_combo, cvopt));
 
         auto* cvopt_obj = new QComboBox(cvopt);
-        cvopt_obj->addItems({"min_cvar", "target_return"});
+        quant_series::add_options(cvopt_obj, {"min_cvar", "target_return"});
         cvopt_obj->setStyleSheet(combo_ss());
         combo_inputs_["ft_cvopt_objective"] = cvopt_obj;
         cvol->addWidget(build_input_row(tr("Objective"), cvopt_obj, cvopt));
@@ -360,7 +359,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
         cvol->addWidget(build_input_row(tr("Target Annualized Return"), cvopt_target, cvopt));
 
         auto* cvopt_long = new QComboBox(cvopt);
-        cvopt_long->addItems({"true", "false"});
+        quant_series::add_options(cvopt_long, {"true", "false"});
         cvopt_long->setStyleSheet(combo_ss());
         combo_inputs_["ft_cvopt_long_only"] = cvopt_long;
         cvol->addWidget(build_input_row(tr("Long Only"), cvopt_long, cvopt));
@@ -377,13 +376,13 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
                 display_error(tr("Enter at least 2 tickers."));
                 return;
             }
-            const QString obj = combo_inputs_["ft_cvopt_objective"]->currentText();
+            const QString obj = combo_inputs_["ft_cvopt_objective"]->currentData().toString();
             QJsonObject params;
             params["tickers"] = tk;
-            params["period"] = combo_inputs_["ft_cvopt_period"]->currentText();
+            params["period"] = combo_inputs_["ft_cvopt_period"]->currentData().toString();
             params["objective"] = obj;
             params["alpha"] = double_inputs_["ft_cvopt_alpha"]->value();
-            params["long_only"] = combo_inputs_["ft_cvopt_long_only"]->currentText() == "true";
+            params["long_only"] = combo_inputs_["ft_cvopt_long_only"]->currentData().toString() == "true";
             const double maxw = double_inputs_["ft_cvopt_max"]->value();
             if (maxw > 0.0)
                 params["max_weight"] = maxw;
@@ -391,7 +390,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
                 params["target_return"] =
                     std::pow(1.0 + double_inputs_["ft_cvopt_target"]->value() / 100.0, 1.0 / 252.0) - 1.0;
             }
-            show_loading(tr("Fetching %1 and solving %2...").arg(tk, obj));
+            show_loading(tr("Fetching %1 and solving %2...").arg(tk, quant_series::label(obj)));
             AIQuantLabService::instance().fort_mean_cvar_optimize(params);
         });
         cvol->addWidget(cvopt_run);
@@ -414,7 +413,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
         efl->addWidget(build_input_row(tr("Frontier Points"), ef_n, ef));
 
         auto* ef_long = new QComboBox(ef);
-        ef_long->addItems({"true", "false"});
+        quant_series::add_options(ef_long, {"true", "false"});
         ef_long->setStyleSheet(combo_ss());
         combo_inputs_["ft_ef_long_only"] = ef_long;
         efl->addWidget(build_input_row(tr("Long Only"), ef_long, ef));
@@ -437,9 +436,9 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
             }
             QJsonObject params;
             params["tickers"] = tk;
-            params["period"] = combo_inputs_["ft_ef_period"]->currentText();
+            params["period"] = combo_inputs_["ft_ef_period"]->currentData().toString();
             params["n_points"] = int_inputs_["ft_ef_n_points"]->value();
-            params["long_only"] = combo_inputs_["ft_ef_long_only"]->currentText() == "true";
+            params["long_only"] = combo_inputs_["ft_ef_long_only"]->currentData().toString() == "true";
             const double maxw = double_inputs_["ft_ef_max"]->value();
             if (maxw > 0.0)
                 params["max_weight"] = maxw;
@@ -486,7 +485,7 @@ QWidget* QuantModulePanel::build_fortitudo_panel() {
             }
             QJsonObject params;
             params["tickers"] = tk;
-            params["period"] = combo_inputs_["ft_ed_period"]->currentText();
+            params["period"] = combo_inputs_["ft_ed_period"]->currentData().toString();
             params["half_life"] = int_inputs_["ft_ed_half_life"]->value();
             show_loading(
                 tr("Computing %1-day half-life decay on %2...").arg(int_inputs_["ft_ed_half_life"]->value()).arg(tk));
@@ -522,8 +521,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
     const QString accent = ui::colors::legible(module_.color);
 
     // Section header — same shape as other rich displays
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_series::command_title(command);
     if (d.contains("n_assets"))
         header_text += tr("  |  %1 ASSETS").arg(d.value("n_assets").toInt());
     if (d.contains("n_scenarios"))
@@ -613,10 +611,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
                 if (it.key() == "asset")
                     continue;
                 keys << it.key();
-                QString h = it.key();
-                if (!h.isEmpty())
-                    h[0] = h[0].toUpper();
-                headers << h;
+                headers << quant_series::label(it.key());
             }
             auto* mt = new QTableWidget(moments.size(), headers.size(), this);
             mt->setHorizontalHeaderLabels(headers);
@@ -704,7 +699,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
         const double hhi = hhi_v.toDouble();
 
         auto* hdr = new QLabel(tr("OBJECTIVE: %1   |   LONG-ONLY: %2")
-                                   .arg(objective.toUpper().replace('_', ' '))
+                                   .arg(quant_series::label(objective))
                                    .arg(d.value("long_only").toBool() ? tr("YES") : tr("NO")));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
@@ -750,7 +745,7 @@ void QuantModulePanel::display_fortitudo_result(const QString& command, const QJ
         }
 
         status_label_->setText(tr("%1 — Sharpe (ann.) %2  |  Ann. Ret %3  |  Ann. Vol %4  |  CVaR %5")
-                                   .arg(objective)
+                                   .arg(quant_series::label(objective))
                                    .arg(fmt_num_safe(sharpe, 3), fmt_pct_safe(ann_ret, 2),
                                         fmt_pct_safe(d.value("annualized_volatility"), 2), fmt_pct_safe(cvar, 3)));
         return;

@@ -151,6 +151,7 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
 
         // Stats label — hidden until training starts
         rl_progress_stats_ = new QLabel(page);
+        rl_progress_stats_->setWordWrap(true);
         rl_progress_stats_->setVisible(false);
         rl_progress_stats_->setStyleSheet(QString("color:%1; background:transparent; font-family:%2; font-size:%3px;")
                                               .arg(ui::colors::TEXT_SECONDARY())
@@ -210,24 +211,28 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
         auto* eval_path = new QLineEdit(page);
         eval_path->setObjectName(QStringLiteral("rlEvalModelPath"));
         eval_path->setPlaceholderText(tr("Model file (.zip) — filled in by the last TRAIN run"));
+        eval_path->setToolTip(eval_path->placeholderText());
         eval_path->setStyleSheet(input_ss());
         text_inputs_["rl_eval_path"] = eval_path;
         el->addWidget(build_input_row(tr("Model Path"), eval_path, page));
 
         auto* eval_ticker = new QLineEdit(page);
         eval_ticker->setPlaceholderText(tr("Optional — defaults to the ticker the model was trained on"));
+        eval_ticker->setToolTip(eval_ticker->placeholderText());
         eval_ticker->setStyleSheet(input_ss());
         text_inputs_["rl_eval_ticker"] = eval_ticker;
         el->addWidget(build_input_row(tr("Ticker"), eval_ticker, page));
 
         auto* eval_start = new QLineEdit(page);
         eval_start->setPlaceholderText(tr("Optional YYYY-MM-DD — default: the day after the training data"));
+        eval_start->setToolTip(eval_start->placeholderText());
         eval_start->setStyleSheet(input_ss());
         text_inputs_["rl_eval_start"] = eval_start;
         el->addWidget(build_input_row(tr("Start Date"), eval_start, page));
 
         auto* eval_end = new QLineEdit(page);
         eval_end->setPlaceholderText(tr("Optional YYYY-MM-DD — default: today"));
+        eval_end->setToolTip(eval_end->placeholderText());
         eval_end->setStyleSheet(input_ss());
         text_inputs_["rl_eval_end"] = eval_end;
         el->addWidget(build_input_row(tr("End Date"), eval_end, page));

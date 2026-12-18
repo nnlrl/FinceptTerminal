@@ -203,8 +203,9 @@ void QuantModulePanel::add_series_source(QWidget* page, QVBoxLayout* layout, Ser
     auto* mode = new QComboBox(page);
     mode->setObjectName(QStringLiteral("quantSeriesMode_") + view);
     mode->setProperty("quantMemoryName", QStringLiteral("src_mode"));
-    mode->addItem(tr("Ticker (daily prices)"));
-    mode->addItem(tr("Custom series"));
+    mode->setProperty("inputMemoryLegacyTextIsData", true);
+    mode->addItem(tr("Ticker (daily prices)"), QStringLiteral("Ticker (daily prices)"));
+    mode->addItem(tr("Custom series"), QStringLiteral("Custom series"));
     mode->setStyleSheet(combo_ss());
     mode->setToolTip(tr("Ticker: the analysis runs on the daily prices of the symbol(s) below.\n"
                         "Custom series: it runs on the values you paste (or on a synthetic sample)."));

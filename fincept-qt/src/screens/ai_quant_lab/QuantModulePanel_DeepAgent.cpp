@@ -2,6 +2,7 @@
 //
 // Deep Agent panel — tabbed: LangGraph Deep Analysis + RD-Agent Research.
 // Extracted from QuantModulePanel.cpp to keep that file maintainable.
+#include "screens/ai_quant_lab/QuantModelLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -150,7 +151,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
                                          "assess risks, and give a buy/sell/hold recommendation with price target\""));
         task_edit->setPlainText(tr("Conduct a full investment analysis of NVDA: research fundamentals, assess risks, "
                                    "and give a buy/sell/hold recommendation with a price target."));
-        task_edit->setFixedHeight(90);
+        task_edit->setMinimumHeight(qMax(90, task_edit->fontMetrics().lineSpacing() * 4));
         task_edit->setStyleSheet(QString("QTextEdit { background:%1; color:%2; border:1px solid %3;"
                                          "font-family:%4; font-size:%5px; padding:6px; }")
                                      .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
@@ -160,7 +161,8 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
 
         auto* agent_type = new QComboBox(da_w);
         // Shown while list_capabilities loads, and kept if it fails (probes below).
-        agent_type->addItems({"general", "research", "trading_strategy", "portfolio_management", "risk_assessment"});
+        quant_models::add_options(agent_type, {"general", "research", "trading_strategy",
+                                                "portfolio_management", "risk_assessment"});
         agent_type->setStyleSheet(combo_ss());
         combo_inputs_["agent_type"] = agent_type;
         da_vl->addWidget(build_input_row(tr("Agent Type"), agent_type, da_w));
@@ -208,7 +210,7 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
                             "calls the LLM several times; this typically takes a few minutes…"));
             QJsonObject params;
             params["task"] = task;
-            params["agent_type"] = agent_type->currentText();
+            params["agent_type"] = agent_type->currentData().toString();
             params["config"] = cfg;
             auto tid = thread_id->text().trimmed();
             if (!tid.isEmpty())
@@ -267,17 +269,17 @@ QWidget* QuantModulePanel::build_deep_agent_panel() {
                 QStringList names = types.keys();
                 if (names.removeOne(QStringLiteral("general")))
                     names.prepend(QStringLiteral("general"));
-                const QString current = agent_type->currentText();
+                const QString current = agent_type->currentData().toString();
                 agent_type->clear();
                 for (const QString& name : names) {
                     QStringList subs;
                     for (const auto& s : types.value(name).toArray())
                         subs << s.toString();
-                    agent_type->addItem(name);
+                    agent_type->addItem(quant_models::label(name), name);
                     agent_type->setItemData(agent_type->count() - 1, tr("Subagents: %1").arg(subs.join(", ")),
                                             Qt::ToolTipRole);
                 }
-                const int keep = agent_type->findText(current);
+                const int keep = agent_type->findData(current);
                 agent_type->setCurrentIndex(keep >= 0 ? keep : 0);
             }
             // Otherwise (failed or empty reply) the built-in list stays.
@@ -513,7 +515,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     fm_vl->addWidget(build_input_row(tr("Task Description"), fm_task, fm_w));
 
     auto* fm_market = new QComboBox(fm_w);
-    fm_market->addItems({"US", "CN", "EU", "IN", "JP", "HK", "GLOBAL"});
+    quant_models::add_options(fm_market, {"US", "CN", "EU", "IN", "JP", "HK", "GLOBAL"});
     fm_market->setStyleSheet(combo_ss());
     fm_vl->addWidget(build_input_row(tr("Target Market"), fm_market, fm_w));
 
@@ -544,7 +546,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                 status_txt->setText(tr("Factor mining started..."));
                 QJsonObject params;
                 params["task_description"] = desc_text;
-                params["target_market"] = fm_market->currentText();
+                params["target_market"] = fm_market->currentData().toString();
                 params["max_iterations"] = fm_iter->value();
                 params["target_ic"] = fm_ic->value();
                 params["config"] = cfg;
@@ -581,7 +583,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     mo_vl->addWidget(build_input_row(tr("Model Type"), mo_model, mo_w));
 
     auto* mo_target = new QComboBox(mo_w);
-    mo_target->addItems({"sharpe", "ic", "max_drawdown", "win_rate", "calmar_ratio"});
+    quant_models::add_options(mo_target, {"sharpe", "ic", "max_drawdown", "win_rate", "calmar_ratio"});
     mo_target->setStyleSheet(combo_ss());
     mo_vl->addWidget(build_input_row(tr("Optimize For"), mo_target, mo_w));
 
@@ -604,7 +606,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                 status_txt->setText(tr("Model optimization started..."));
                 QJsonObject params;
                 params["model_type"] = mo_model->currentText();
-                params["optimization_target"] = mo_target->currentText();
+                params["optimization_target"] = mo_target->currentData().toString();
                 params["max_iterations"] = mo_iter->value();
                 params["config"] = cfg;
                 apply_mcp(params);
@@ -642,7 +644,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
     qr_vl->addWidget(build_input_row(tr("Research Goal"), qr_goal, qr_w));
 
     auto* qr_market = new QComboBox(qr_w);
-    qr_market->addItems({"US", "CN", "EU", "IN", "JP", "HK", "GLOBAL"});
+    quant_models::add_options(qr_market, {"US", "CN", "EU", "IN", "JP", "HK", "GLOBAL"});
     qr_market->setStyleSheet(combo_ss());
     qr_vl->addWidget(build_input_row(tr("Target Market"), qr_market, qr_w));
 
@@ -670,7 +672,7 @@ QWidget* QuantModulePanel::build_rd_agent_tab(QComboBox* llm_combo) {
                 status_txt->setText(tr("Quant research started..."));
                 QJsonObject params;
                 params["research_goal"] = goal;
-                params["target_market"] = qr_market->currentText();
+                params["target_market"] = qr_market->currentData().toString();
                 params["max_iterations"] = qr_iter->value();
                 params["config"] = cfg;
                 apply_mcp(params);
