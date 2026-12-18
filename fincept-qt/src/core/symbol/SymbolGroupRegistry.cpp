@@ -134,6 +134,11 @@ void SymbolGroupRegistry::save_slot(SymbolGroup g) const {
     s.setValue(settings_key_for_active_profile(g, "enabled"), it->enabled);
 }
 
+QString SymbolGroupRegistry::display_name(SymbolGroup g) const {
+    const auto value = name(g);
+    return value == default_name(g) ? tr("Group %1").arg(symbol_group_letter(g)) : value;
+}
+
 QString SymbolGroupRegistry::name(SymbolGroup g) const {
     auto it = slots_.constFind(g);
     return it != slots_.constEnd() ? it->name : default_name(g);

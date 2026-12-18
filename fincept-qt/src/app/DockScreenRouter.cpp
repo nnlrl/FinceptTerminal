@@ -245,7 +245,7 @@ void DockScreenRouter::attach_group_badge_to_tab(const QString& id, QWidget* scr
         // Non-linked panel: still show the badge so the control is uniform,
         // but disable interaction — there is no IGroupLinked target.
         badge->setEnabled(false);
-        badge->setToolTip(QStringLiteral("This panel doesn't support symbol groups"));
+        badge->setToolTip(tr("This panel doesn't support symbol groups"));
     }
     // Insert at index 0 — before the icon/title label.
     layout->insertWidget(0, badge);

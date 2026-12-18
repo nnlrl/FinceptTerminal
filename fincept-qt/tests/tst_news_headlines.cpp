@@ -1,6 +1,9 @@
 #include "services/news/NewsHeadlineService.h"
 #include "services/news/NewsService.h"
 
+#include "storage/sqlite/CacheDatabase.h"
+
+#include <QTemporaryDir>
 #include <QTest>
 
 using namespace fincept::services;
@@ -9,6 +12,151 @@ class TestNewsHeadlines : public QObject {
     Q_OBJECT
 
   private slots:
+    void offline_restart_keeps_targets_separate_and_respects_title_revisions() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        auto& db = fincept::CacheDatabase::instance();
+        const auto path = dir.filePath("cache.db");
+        QVERIFY(db.open(path).is_ok());
+        NewsArticle article;
+        article.public_feed = true;
+        article.feed_id = "wire";
+        article.id = "unchanged";
+        article.headline = "La banque centrale baisse les taux";
+        {
+            NewsHeadlineService online([](QString, QString target, auto reply) {
+                reply(true, target == "en" ? "Central bank cuts rates" : "央行下调利率", "fr");
+            });
+            online.request(article);
+            NewsArticle partial = article;
+            partial.headline = "聯準會維持利率不變";
+            NewsHeadlineService interrupted([](QString, QString target, auto reply) {
+                if (target == "en")
+                    reply(true, "Fed holds rates steady", "zh-TW");
+            });
+            interrupted.request(partial);
+        }
+        db.close();
+        QVERIFY(db.open(path).is_ok());
+        const auto close = qScopeGuard([&] { db.close(); });
+        NewsHeadlineService offline([](QString, QString, auto) { QFAIL("unexpected automatic request"); });
+        const QStringList expected{"Central bank cuts rates", "央行下调利率"};
+        QCOMPARE(NewsHeadlineService::cached(article).lines(), expected);
+        QCOMPARE(offline.lookup(article).lines(), expected);
+        QCOMPARE(offline.request(article).lines(), expected);
+        auto partial = article;
+        partial.headline = "聯準會維持利率不變";
+        QCOMPARE(offline.lookup(partial).lines(), (QStringList{"Fed holds rates steady", partial.headline}));
+        NewsHeadlineService restored([](QString, QString target, auto reply) {
+            QCOMPARE(target, "zh-CN");
+            reply(true, "美联储维持利率不变", "zh-TW");
+        });
+        QCOMPARE(restored.request(partial).lines(), (QStringList{"Fed holds rates steady", "美联储维持利率不变"}));
+        article.feed_id = "second";
+        QCOMPARE(offline.lookup(article).lines(), QStringList{article.headline});
+        article.feed_id = "wire";
+        article.public_feed = false;
+        QCOMPARE(offline.request(article).lines(), QStringList{article.headline});
+        article.public_feed = true;
+        article.headline += " !";
+        QCOMPARE(offline.lookup(article).lines(), QStringList{article.headline});
+    }
+
+    void latest_visible_title_jumps_the_backlog_and_shares_inflight_work() {
+        NewsArticle article;
+        article.feed_id = "wire";
+        article.public_feed = true;
+        QStringList requests;
+        QList<NewsHeadlineService::Reply> replies;
+        NewsHeadlineService service([&](QString text, QString, auto reply) {
+            requests << text;
+            replies << reply;
+        });
+        for (int i = 0; i < 20; ++i) {
+            article.headline = QStringLiteral("Fed holds rates steady %1").arg(i);
+            QCOMPARE(service.request(article).lines(), QStringList{article.headline});
+        }
+        QVERIFY(!requests.isEmpty() && requests.size() < 20);
+        article.headline = "Fed holds rates steady 10"; // visible again in the detail view
+        service.request(article);
+        replies.takeFirst()(true, "美联储维持利率不变", "en");
+        QCOMPARE(requests.last(), article.headline);
+        service.request(article);
+        while (!replies.isEmpty())
+            replies.takeFirst()(true, "美联储维持利率不变", "en");
+        QCOMPARE(requests.count(article.headline), 1);
+        QCOMPARE(service.lookup(article).simplified, "美联储维持利率不变");
+    }
+
+    void disconnected_target_recovers_without_repeating_the_other_language() {
+        NewsArticle article;
+        article.feed_id = "wire";
+        article.public_feed = true;
+        article.headline = "La banque centrale baisse les taux";
+        bool connected = false;
+        QStringList targets;
+        NewsHeadlineService service([&](QString, QString target, auto reply) {
+            targets << target;
+            if (target == "en")
+                reply(true, "Central bank cuts rates", "fr");
+            else
+                reply(connected, connected ? "央行下调利率" : "", "fr");
+        });
+        const QStringList partial{"Central bank cuts rates", article.headline};
+        QCOMPARE(service.request(article).lines(), partial);
+        QCOMPARE(service.request(article).lines(), partial); // repaint during backoff
+        QCOMPARE(targets.count("zh-CN"), 1);
+        connected = true;
+        QTRY_COMPARE_WITH_TIMEOUT(service.lookup(article).simplified, "央行下调利率", 2500);
+        QCOMPARE(targets.count("en"), 1);
+        QCOMPARE(targets.count("zh-CN"), 2);
+        QCOMPARE(service.lookup(article).original, article.headline);
+    }
+
+    void rate_limit_defers_other_titles_but_not_reading() {
+        NewsArticle article;
+        article.feed_id = "wire";
+        article.public_feed = true;
+        article.headline = "Fed holds rates steady";
+        QStringList requests;
+        NewsHeadlineService::Reply first;
+        NewsHeadlineService service([&](QString text, QString, auto reply) {
+            requests << text;
+            if (requests.size() == 1)
+                first = reply;
+            else
+                reply(true, "利率下调", "en");
+        });
+        service.request(article);
+        service.pause_requests(250); // equivalent of HTTP 429 with Retry-After
+        first(false, {}, {});
+        article.headline = "Fed cuts rates";
+        QCOMPARE(service.request(article).lines(), QStringList{article.headline});
+        QTest::qWait(50);
+        QCOMPARE(requests.size(), 1);
+        QTRY_COMPARE_WITH_TIMEOUT(service.lookup(article).simplified, "利率下调", 1500);
+        QCOMPARE(requests.at(1), article.headline);
+    }
+
+    void late_timeout_reply_cannot_replace_a_retry_or_a_revision() {
+        NewsArticle article;
+        article.feed_id = "wire";
+        article.public_feed = true;
+        article.headline = "Fed holds rates steady";
+        QList<NewsHeadlineService::Reply> replies;
+        NewsHeadlineService service([&](QString, QString, auto reply) { replies << reply; }, 300);
+        service.request(article);
+        QTRY_COMPARE_WITH_TIMEOUT(replies.size(), 2, 2000);
+        replies.first()(true, "迟到的旧译文", "en");
+        QCOMPARE(service.lookup(article).lines(), QStringList{article.headline});
+        replies.last()(true, "美联储维持利率不变", "en");
+        QCOMPARE(service.lookup(article).simplified, "美联储维持利率不变");
+        article.headline = "Fed cuts rates";
+        QCOMPARE(service.request(article).lines(), QStringList{article.headline});
+        replies.first()(true, "迟到的旧译文", "en");
+        QCOMPARE(service.lookup(article).lines(), QStringList{article.headline});
+    }
+
     void public_headline_only() {
         NewsArticle article;
         article.id = "wire-1";

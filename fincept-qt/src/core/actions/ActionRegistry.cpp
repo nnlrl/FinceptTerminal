@@ -92,7 +92,7 @@ QList<const ActionDef*> ActionRegistry::match(const QString& prefix, int max_res
             tier_id_prefix.append(def);
             continue;
         }
-        if (def->display.toLower().startsWith(p)) {
+        if (def->display.toLower().startsWith(p) || def->display_name().startsWith(p, Qt::CaseInsensitive)) {
             tier_display_prefix.append(def);
             continue;
         }
@@ -134,11 +134,11 @@ Result<void> ActionRegistry::invoke(const QString& id, const CommandContext& ctx
     }
     const ActionDef* def = find(id);
     if (!def)
-        return Result<void>::err(("Unknown action: " + id).toStdString());
+        return Result<void>::err(tr("Unknown action: %1").arg(id).toStdString());
 
     if (def->predicate && !def->predicate(ctx)) {
         LOG_DEBUG(kActionRegistryTag, QString("Predicate denied invocation of %1").arg(id));
-        return Result<void>::err(("Action unavailable in current context: " + id).toStdString());
+        return Result<void>::err(tr("Action unavailable in current context: %1").arg(def->display_name()).toStdString());
     }
 
     Result<void> result = def->handler ? def->handler(ctx) : Result<void>::ok();

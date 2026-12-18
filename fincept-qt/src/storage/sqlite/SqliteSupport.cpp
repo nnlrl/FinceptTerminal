@@ -3,6 +3,7 @@
 #include "core/logging/Logger.h"
 #include "core/privacy/LogRedact.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -297,44 +298,44 @@ const char* kind_name(SqlErrorKind kind) {
 }
 
 QString user_message(SqlErrorKind kind, const QString& db_label) {
-    const QString label = db_label.isEmpty() ? QStringLiteral("The database") : db_label;
+    const QString label = db_label.isEmpty() ? QCoreApplication::translate("DatabaseErrors", "The database") : db_label;
     switch (kind) {
         case SqlErrorKind::None:
             return {};
         case SqlErrorKind::Busy:
         case SqlErrorKind::Locked:
-            return QStringLiteral("%1 is being used by another task or program right now. "
+            return QCoreApplication::translate("DatabaseErrors", "%1 is being used by another task or program right now. "
                                   "Please try again in a moment.")
                 .arg(label);
         case SqlErrorKind::Corrupt:
-            return QStringLiteral("%1 is damaged and cannot be read reliably.").arg(label);
+            return QCoreApplication::translate("DatabaseErrors", "%1 is damaged and cannot be read reliably.").arg(label);
         case SqlErrorKind::NotADb:
-            return QStringLiteral("%1 is not a valid database file.").arg(label);
+            return QCoreApplication::translate("DatabaseErrors", "%1 is not a valid database file.").arg(label);
         case SqlErrorKind::ReadOnly:
-            return QStringLiteral("%1 cannot be changed. Check that its folder is not read-only and that "
+            return QCoreApplication::translate("DatabaseErrors", "%1 cannot be changed. Check that its folder is not read-only and that "
                                   "your user account is allowed to write there.")
                 .arg(label);
         case SqlErrorKind::Full:
-            return QStringLiteral("There is not enough free disk space to save changes to %1. "
+            return QCoreApplication::translate("DatabaseErrors", "There is not enough free disk space to save changes to %1. "
                                   "Free some space and try again.")
                 .arg(label.left(1).toLower() + label.mid(1));
         case SqlErrorKind::IoErr:
-            return QStringLiteral("The computer reported a disk read or write error while using %1.")
+            return QCoreApplication::translate("DatabaseErrors", "The computer reported a disk read or write error while using %1.")
                 .arg(label.left(1).toLower() + label.mid(1));
         case SqlErrorKind::CantOpen:
-            return QStringLiteral("%1 could not be opened. Its folder may be missing, or your user account "
+            return QCoreApplication::translate("DatabaseErrors", "%1 could not be opened. Its folder may be missing, or your user account "
                                   "may not be allowed to use it.")
                 .arg(label);
         case SqlErrorKind::Schema:
-            return QStringLiteral("%1 does not have the layout this version expects. Restart the terminal; "
+            return QCoreApplication::translate("DatabaseErrors", "%1 does not have the layout this version expects. Restart the terminal; "
                                   "if this keeps happening, the details are in the log.")
                 .arg(label);
         case SqlErrorKind::Constraint:
-            return QStringLiteral("The change was not saved because it conflicts with data that is already stored.");
+            return QCoreApplication::translate("DatabaseErrors", "The change was not saved because it conflicts with data that is already stored.");
         case SqlErrorKind::Other:
             break;
     }
-    return QStringLiteral("A storage error occurred in %1. The details are in the log.")
+    return QCoreApplication::translate("DatabaseErrors", "A storage error occurred in %1. The details are in the log.")
         .arg(label.left(1).toLower() + label.mid(1));
 }
 

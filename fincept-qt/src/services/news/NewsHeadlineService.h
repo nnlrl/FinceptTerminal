@@ -1,8 +1,11 @@
 #pragma once
 
+#include <QCache>
 #include <QHash>
 #include <QObject>
+#include <QSet>
 #include <QStringList>
+#include <QTimer>
 
 #include <functional>
 #include <utility>
@@ -23,23 +26,48 @@ struct NewsHeadline {
 class NewsHeadlineService : public QObject {
     Q_OBJECT
   public:
+    enum class Priority { Visible, Background };
     using Reply = std::function<void(bool, QString, QString)>;
     using Translate = std::function<void(const QString&, const QString&, Reply)>;
 
     static NewsHeadlineService& instance();
-    explicit NewsHeadlineService(Translate translate);
-    NewsHeadline request(const NewsArticle& article);
+    explicit NewsHeadlineService(Translate translate, int timeout_ms = 25000);
+    /// Persistent cache only. Safe for a history search on a worker thread.
+    static NewsHeadline cached(const NewsArticle& article);
+    NewsHeadline request(const NewsArticle& article, Priority priority = Priority::Visible);
+    /// Defer all automatic requests while the translation endpoint throttles us.
+    void pause_requests(int delay_ms);
     NewsHeadline lookup(const NewsArticle& article) const;
 
   signals:
     void updated(const QString& feed_id, const QString& headline);
 
   private:
-    using Key = std::pair<QString, QString>; // feed id and exact original text
-    void request_target(const Key& key, const QString& target);
+    struct Key {
+        QString feed_id;
+        bool public_feed;
+        QString original;
+        bool operator==(const Key&) const = default;
+        friend size_t qHash(const Key& key, size_t seed = 0) noexcept {
+            return qHashMulti(seed, key.feed_id, key.public_feed, key.original);
+        }
+        QString cache_key() const;
+        bool allowed() const;
+    };
+    using Job = std::pair<Key, QString>; // one target per headline
+    void enqueue(const Job& job, Priority priority);
+    void dispatch();
+    void retry_later(const Job& job);
+    void finish(const Job& job, bool ok, QString translated, const QString& detected);
 
     Translate translate_;
-    QHash<Key, NewsHeadline> entries_;
+    QCache<Key, NewsHeadline> entries_{4096};
+    int timeout_ms_;
+    QTimer pause_;
+    QList<Job> pending_;
+    QHash<Job, QTimer*> active_;
+    QSet<Job> cooling_;
+    QHash<Job, int> failures_;
 };
 
 } // namespace fincept::services

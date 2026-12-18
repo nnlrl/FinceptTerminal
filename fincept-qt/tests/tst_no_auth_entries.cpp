@@ -52,7 +52,7 @@ class NoAuthEntriesTest : public QObject {
         CommandRegistry commands;
         commands.register_items(fincept::command::seed::all());
         for (const QString& id : QStringList{"screen:profile", "screen:support", "screen:chat_mode",
-                                             "intent.report_problem", "settings.cloud_sync", "settings.security"})
+                                             "intent.report_problem", "shell.logout", "settings.cloud_sync", "settings.security"})
             QCOMPARE(commands.contains(id), !kNoAuth);
 
         for (const QString& id : QStringList{"billing.plans", "frame.toggle_chat_mode", "terminal.lock_now"}) {

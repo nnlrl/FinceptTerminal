@@ -32,16 +32,13 @@ class LanguageManager : public QObject {
 
     /// Read the persisted choice from SettingsRepository and install the
     /// corresponding translator. Safe to call once on startup before any
-    /// windows are shown. When no preference has been saved yet (first
-    /// launch), falls back to detect_system_language() so users see the UI
-    /// in their OS locale immediately.
+    /// windows are shown. With no saved choice use Simplified Chinese,
+    /// independent of the operating system language.
     void initialize();
 
-    /// Walk QLocale::system().uiLanguages() (the user's preferred locales,
-    /// in order) and return the first one we ship a .qm for. Falls back to
-    /// the closest language match (e.g. system "fr_CA" → our "fr_FR") and
-    /// returns an empty string if nothing matches.
-    static QString detect_system_language();
+    /// When opening the settings database fails, translate the recovery UI
+    /// without reading from or writing to that database.
+    void use_startup_language();
 
     /// Switch language. Persists the choice, swaps the QTranslator, and emits
     /// language_changed. Qt itself posts QEvent::LanguageChange to every
@@ -55,8 +52,10 @@ class LanguageManager : public QObject {
 
   private:
     LanguageManager() = default;
+    void apply_language(const QString& code);
     QString current_code_;
     QTranslator* translator_ = nullptr;
+    QTranslator* qt_base_ = nullptr;
 };
 
 } // namespace fincept::i18n
