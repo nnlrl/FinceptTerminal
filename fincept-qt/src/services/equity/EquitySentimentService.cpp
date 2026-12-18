@@ -134,7 +134,8 @@ void EquitySentimentService::on_leg_failed(const LoadFailure& failure) {
     } else {
         return;
     }
-    failures_.append(QStringLiteral("%1: %2").arg(failure.leg, failure.message));
+    const QString source = failure.leg == QLatin1String("News") ? tr("News") : tr("Technicals");
+    failures_.append(QStringLiteral("%1: %2").arg(source, failure.message));
     try_finalize();
 }
 
@@ -354,7 +355,7 @@ void EquitySentimentService::finalize() {
         snap.status = QStringLiteral("unavailable");
         snap.label = QStringLiteral("NEUTRAL");
         snap.message =
-            QStringLiteral("No sentiment signal yet — news and price momentum are unavailable for this symbol.");
+            tr("No sentiment signal yet — news and price momentum are unavailable for this symbol.");
         if (!failures_.isEmpty()) // the real reason(s), e.g. "News: rate limited"
             snap.message += QStringLiteral("\n") + failures_.join(QStringLiteral("\n"));
     }
