@@ -49,6 +49,7 @@ using fincept::services::PortfolioAnalyticsService;
 #include <QLineSeries>
 #include <QPieSeries>
 #include <QPointer>
+#include <QRegularExpression>
 #include <QScatterSeries>
 #include <QSet>
 #include <QTabBar>
@@ -184,19 +185,46 @@ const OptStrategyRow kOptStrategies[] = {
 };
 constexpr int kOptStrategyCount = static_cast<int>(sizeof(kOptStrategies) / sizeof(kOptStrategies[0]));
 
+/// Display names only. English item data is the persisted input and script contract.
+QString opt_model_name(const QString& key) {
+    if (key == "Mean historical")
+        return PortfolioOptimizationView::tr("Mean historical");
+    if (key == "CAPM (equal-weight market proxy)")
+        return PortfolioOptimizationView::tr("CAPM (equal-weight market proxy)");
+    if (key == "James-Stein shrinkage")
+        return PortfolioOptimizationView::tr("James-Stein shrinkage");
+    if (key == "Sample covariance")
+        return PortfolioOptimizationView::tr("Sample covariance");
+    if (key == "Ledoit-Wolf shrinkage")
+        return PortfolioOptimizationView::tr("Ledoit-Wolf shrinkage");
+    if (key == "Downside semicovariance")
+        return PortfolioOptimizationView::tr("Downside semicovariance");
+    static const QRegularExpression span(QStringLiteral(R"(^Exponentially weighted( covariance)? \(span (\d+)\)$)"));
+    const auto match = span.match(key);
+    if (match.hasMatch())
+        return (match.captured(1).isEmpty() ? PortfolioOptimizationView::tr("Exponentially weighted (span %1)")
+                                            : PortfolioOptimizationView::tr("Exponentially weighted covariance (span %1)"))
+            .arg(match.captured(2));
+    return key;
+}
+
+void opt_translate_choices(QComboBox* combo) {
+    for (int i = 0; i < combo->count(); ++i)
+        combo->setItemText(i, PortfolioOptimizationView::tr(combo->itemData(i).toByteArray().constData()));
+}
+
 /// Display name of the payload's "strategy" key.
 QString opt_strategy_name(const QString& key) {
-    static const QHash<QString, QString> names = {
-        {QStringLiteral("max_sharpe"), QStringLiteral("Max Sharpe")},
-        {QStringLiteral("min_volatility"), QStringLiteral("Min Volatility")},
-        {QStringLiteral("risk_parity"), QStringLiteral("Risk Parity")},
-        {QStringLiteral("max_return"), QStringLiteral("Max Return")},
-        {QStringLiteral("equal_weight"), QStringLiteral("Equal Weight")},
-        {QStringLiteral("hrp"), QStringLiteral("HRP")},
-        {QStringLiteral("target_return"), QStringLiteral("Target Return")},
-        {QStringLiteral("black_litterman"), QStringLiteral("B-L Model")},
-    };
-    return names.value(key, key);
+    for (const auto& row : kOptStrategies)
+        if (key == QLatin1String(row.key))
+            return PortfolioOptimizationView::tr(row.label);
+    if (key == "max_return")
+        return PortfolioOptimizationView::tr("Max Return");
+    if (key == "target_return")
+        return PortfolioOptimizationView::tr("Target Return");
+    if (key == "black_litterman")
+        return PortfolioOptimizationView::tr("B-L Model");
+    return key;
 }
 
 /// Keeps what the BACKTEST tab draws from a provider result (the full result,
@@ -312,7 +340,10 @@ void PortfolioOptimizationView::build_ui() {
     opt_inputs_->track(QStringLiteral("target"), target_ret_spin_);
     opt_inputs_->track(QStringLiteral("max_wt"), max_w_spin_);
     opt_inputs_->track(QStringLiteral("min_wt"), min_w_spin_);
+    // Legacy selections only stored the English text. Restore them before translating.
     opt_inputs_->restore();
+    for (auto* combo : {method_cb_, returns_cb_, risk_model_cb_})
+        opt_translate_choices(combo);
     // An edit marks the remembered result as made from other inputs ("Inputs changed — RUN AGAIN").
     connect(opt_inputs_, &ui::InputMemory::changed, this, &PortfolioOptimizationView::apply_view_key);
 
@@ -385,7 +416,8 @@ QWidget* PortfolioOptimizationView::build_optimize_tab() {
         row->addWidget(label_slot);
         auto* cb = new QComboBox(w);
         cb->setObjectName(QStringLiteral("poCombo"));
-        cb->addItems(items);
+        for (const auto& key : items)
+            cb->addItem(key, key);
         cb->setMinimumHeight(24);
         row->addWidget(cb);
         return cb;
@@ -394,12 +426,14 @@ QWidget* PortfolioOptimizationView::build_optimize_tab() {
     // Method/returns/risk-model items are sent to Python — keep them in English: they
     // are the analytics service contract and part of the remembered inputs.
     method_cb_ = add_combo(row1, tr("METHOD:"), method_field_label_,
-                           {"Max Sharpe", "Min Volatility", "Risk Parity", "Max Return", "Equal Weight", "HRP",
-                            "Target Return", "B-L Model"});
+                           {QT_TR_NOOP("Max Sharpe"), QT_TR_NOOP("Min Volatility"), QT_TR_NOOP("Risk Parity"),
+                            QT_TR_NOOP("Max Return"), QT_TR_NOOP("Equal Weight"), QT_TR_NOOP("HRP"),
+                            QT_TR_NOOP("Target Return"), QT_TR_NOOP("B-L Model")});
     returns_cb_ = add_combo(row1, tr("RETURNS:"), returns_field_label_,
-                            {"Mean Historical", "EMA", "CAPM", "James-Stein"});
+                            {QT_TR_NOOP("Mean Historical"), "EMA", "CAPM", "James-Stein"});
     risk_model_cb_ = add_combo(row1, tr("RISK MODEL:"), risk_model_field_label_,
-                               {"Sample Covariance", "Ledoit-Wolf", "Semicovariance", "Exponential"});
+                               {QT_TR_NOOP("Sample Covariance"), "Ledoit-Wolf", QT_TR_NOOP("Semicovariance"),
+                                QT_TR_NOOP("Exponential")});
 
     // Target Return needs a target — the script supports one ("target_return").
     // Only visible for that method.
@@ -418,8 +452,8 @@ QWidget* PortfolioOptimizationView::build_optimize_tab() {
     row1->addStretch(1);
     target_ret_label_->setVisible(false);
     target_ret_spin_->setVisible(false);
-    connect(method_cb_, &QComboBox::currentTextChanged, this, [this](const QString& m) {
-        const bool is_target = (m == QLatin1String("Target Return"));
+    connect(method_cb_, &QComboBox::currentIndexChanged, this, [this]() {
+        const bool is_target = (method_cb_->currentData().toString() == QLatin1String("Target Return"));
         target_ret_label_->setVisible(is_target);
         target_ret_spin_->setVisible(is_target);
     });
@@ -1014,7 +1048,7 @@ void PortfolioOptimizationView::set_analytics(const portfolio::MarketAnalytics& 
 void PortfolioOptimizationView::set_target_return(double annual_return) {
     if (annual_return <= 0.0 || !method_cb_ || !target_ret_spin_)
         return;
-    const int idx = method_cb_->findText(QStringLiteral("Target Return"));
+    const int idx = method_cb_->findData(QStringLiteral("Target Return"));
     if (idx < 0)
         return;
     method_cb_->setCurrentIndex(idx);
@@ -1134,8 +1168,8 @@ void PortfolioOptimizationView::retranslateUi() {
         open_terminal_btn_->setText(tr("OPEN FULL BACKTESTING TERMINAL"));
     apply_state_texts();
 
-    // Combo items are English keys sent to Python (Max Sharpe, Risk Parity, etc.)
-    // and intentionally not translated. Tables and charts are rebuilt from data.
+    for (auto* combo : {method_cb_, returns_cb_, risk_model_cb_})
+        opt_translate_choices(combo);
     refresh_theme();
 }
 
@@ -1143,10 +1177,10 @@ void PortfolioOptimizationView::retranslateUi() {
 
 QString PortfolioOptimizationView::optimizer_signature() const {
     QVariantMap in;
-    in.insert(QStringLiteral("method"), method_cb_ ? method_cb_->currentText() : QString());
-    in.insert(QStringLiteral("returns"), returns_cb_ ? returns_cb_->currentText() : QString());
-    in.insert(QStringLiteral("risk_model"), risk_model_cb_ ? risk_model_cb_->currentText() : QString());
-    if (method_cb_ && method_cb_->currentText() == QLatin1String("Target Return") && target_ret_spin_)
+    in.insert(QStringLiteral("method"), method_cb_ ? method_cb_->currentData().toString() : QString());
+    in.insert(QStringLiteral("returns"), returns_cb_ ? returns_cb_->currentData().toString() : QString());
+    in.insert(QStringLiteral("risk_model"), risk_model_cb_ ? risk_model_cb_->currentData().toString() : QString());
+    if (method_cb_ && method_cb_->currentData().toString() == QLatin1String("Target Return") && target_ret_spin_)
         in.insert(QStringLiteral("target"), target_ret_spin_->value());
     in.insert(QStringLiteral("max_wt"), max_w_spin_ ? max_w_spin_->value() : 100.0);
     in.insert(QStringLiteral("min_wt"), min_w_spin_ ? min_w_spin_->value() : 0.0);
@@ -1180,10 +1214,10 @@ QString PortfolioOptimizationView::optimizer_args(QString* why) const {
     QJsonObject args;
     args["symbols"] = symbols_arr;
     args["weights"] = weights_arr;
-    args["method"] = method_cb_->currentText().toLower().replace(" ", "_");
-    args["returns_method"] = returns_cb_->currentText().toLower().replace(" ", "_");
-    args["risk_model"] = risk_model_cb_->currentText().toLower().replace(" ", "_");
-    if (method_cb_->currentText() == QLatin1String("Target Return"))
+    args["method"] = method_cb_->currentData().toString().toLower().replace(" ", "_");
+    args["returns_method"] = returns_cb_->currentData().toString().toLower().replace(" ", "_");
+    args["risk_model"] = risk_model_cb_->currentData().toString().toLower().replace(" ", "_");
+    if (method_cb_->currentData().toString() == QLatin1String("Target Return"))
         args["target_return"] = target_ret_spin_->value() / 100.0; // fraction, as the script expects
     if (max_w_spin_ && max_w_spin_->value() < 100.0)
         args["max_weight"] = max_w_spin_->value() / 100.0;
@@ -1266,9 +1300,9 @@ void PortfolioOptimizationView::render_tab(ResultTab tab, const QJsonObject& roo
 
 void PortfolioOptimizationView::render_optimize(const QJsonObject& root) {
     const auto opt_weights = root["weights"].toObject();
-    const double ret = root["expected_annual_return"].toDouble();
-    const double vol = root["annual_volatility"].toDouble();
-    const double sharpe = root["sharpe_ratio"].toDouble();
+    const double ret = root["expected_annual_return"].toDouble(portfolio::kAbsent);
+    const double vol = root["annual_volatility"].toDouble(portfolio::kAbsent);
+    const double sharpe = root["sharpe_ratio"].toDouble(portfolio::kAbsent);
     const QJsonObject cur = root["current"].toObject();
 
     // Symbols the optimizer actually had price history for. The script drops the
@@ -1341,35 +1375,25 @@ void PortfolioOptimizationView::render_optimize(const QJsonObject& root) {
 
     // ── Headline tiles: the result, and how it compares with today's mix ──────
     if (opt_kpis_) {
-        const bool have_cur = !cur.isEmpty();
-        const double cur_ret = cur["return"].toDouble();
-        const double cur_vol = cur["volatility"].toDouble();
-        const double cur_sharpe = cur["sharpe"].toDouble();
-        auto* t_ret = opt_kpis_->tile(QStringLiteral("ret"));
-        t_ret->set_state(ui::StatTile::State::Normal);
-        t_ret->set_value(ui::formatting::pct(ret * 100.0, 1));
-        auto* t_vol = opt_kpis_->tile(QStringLiteral("vol"));
-        t_vol->set_state(ui::StatTile::State::Normal);
-        t_vol->set_value(ui::formatting::pct(vol * 100.0, 1, false));
-        auto* t_sh = opt_kpis_->tile(QStringLiteral("sharpe"));
-        t_sh->set_state(ui::StatTile::State::Normal);
-        t_sh->set_value(ui::formatting::number(sharpe, 2));
-        if (have_cur) {
-            const double d_ret = (ret - cur_ret) * 100.0;
-            const double d_vol = (vol - cur_vol) * 100.0;
-            const double d_sh = sharpe - cur_sharpe;
-            t_ret->set_delta(d_ret, tr("%1 vs current").arg(ui::formatting::pp(d_ret, 1)));
-            t_ret->set_sub_label(tr("current %1").arg(ui::formatting::pct(cur_ret * 100.0, 1)));
-            t_vol->set_delta(d_vol, tr("%1 vs current").arg(ui::formatting::pp(d_vol, 1)));
-            t_vol->set_sub_label(tr("current %1").arg(ui::formatting::pct(cur_vol * 100.0, 1, false)));
-            t_sh->set_delta(d_sh, tr("%1 vs current").arg(ui::formatting::signed_number(d_sh, 2)));
-            t_sh->set_sub_label(tr("current %1").arg(ui::formatting::number(cur_sharpe, 2)));
-        } else {
-            for (auto* t : {t_ret, t_vol, t_sh}) {
-                t->clear_delta();
-                t->set_sub_label(QString());
+        auto metric = [&](const QString& key, double value, double current, bool pct, bool sign) {
+            auto* tile = opt_kpis_->tile(key);
+            auto format = [&](double v) {
+                return pct ? ui::formatting::pct(v * 100.0, 1, sign) : ui::formatting::number(v, 2);
+            };
+            tile->set_state(ui::StatTile::State::Normal);
+            tile->set_value(format(value));
+            tile->set_sub_label(std::isfinite(current) ? tr("current %1").arg(format(current)) : QString());
+            if (!std::isfinite(value) || !std::isfinite(current)) {
+                tile->clear_delta();
+                return;
             }
-        }
+            const double delta = (value - current) * (pct ? 100.0 : 1.0);
+            const QString text = pct ? ui::formatting::pp(delta, 1) : ui::formatting::signed_number(delta, 2);
+            tile->set_delta(delta, tr("%1 vs current").arg(text));
+        };
+        metric("ret", ret, cur["return"].toDouble(portfolio::kAbsent), true, true);
+        metric("vol", vol, cur["volatility"].toDouble(portfolio::kAbsent), true, false);
+        metric("sharpe", sharpe, cur["sharpe"].toDouble(portfolio::kAbsent), false, true);
         auto* t_to = opt_kpis_->tile(QStringLiteral("turnover"));
         t_to->set_state(ui::StatTile::State::Normal);
         t_to->set_value(ui::formatting::pct(turnover, 1, false));
@@ -1382,7 +1406,8 @@ void PortfolioOptimizationView::render_optimize(const QJsonObject& root) {
         parts << opt_strategy_name(root["strategy"].toString());
         const QString models = root["returns_model"].toString();
         if (!models.isEmpty())
-            parts << tr("%1 returns").arg(models) << tr("%1 risk").arg(root["risk_model"].toString());
+            parts << tr("%1 returns").arg(opt_model_name(models))
+                  << tr("%1 risk").arg(opt_model_name(root["risk_model"].toString()));
         if (root["risk_free_rate"].isDouble())
             parts << tr("risk-free %1").arg(ui::formatting::fraction_pct(root["risk_free_rate"].toDouble(), 2, false));
         const int obs = root["observations"].toInt();
@@ -1536,16 +1561,18 @@ void PortfolioOptimizationView::update_frontier(const QJsonObject& root) {
     opt_series->setColor(QColor(ui::colors::POSITIVE()));
     opt_series->setMarkerSize(10);
 
-    double max_sharpe = -1e9;
+    double max_sharpe = -std::numeric_limits<double>::infinity();
     double opt_x = 0.0, opt_y = 0.0;
 
     double min_x = 1e9, max_x = 0.0, min_y = 1e9, max_y = 0.0;
 
     for (const auto& v : pts) {
         const auto obj = v.toObject();
-        const double x = obj["volatility"].toDouble() * 100.0;
-        const double y = obj["return"].toDouble() * 100.0;
-        const double s = obj["sharpe"].toDouble();
+        const double x = obj["volatility"].toDouble(portfolio::kAbsent) * 100.0;
+        const double y = obj["return"].toDouble(portfolio::kAbsent) * 100.0;
+        const double s = obj["sharpe"].toDouble(portfolio::kAbsent);
+        if (!std::isfinite(x) || !std::isfinite(y))
+            continue;
         frontier_series->append(x, y);
         if (s > max_sharpe) {
             max_sharpe = s;
@@ -1558,7 +1585,8 @@ void PortfolioOptimizationView::update_frontier(const QJsonObject& root) {
         max_y = std::max(max_y, y);
     }
 
-    opt_series->append(opt_x, opt_y);
+    if (std::isfinite(max_sharpe))
+        opt_series->append(opt_x, opt_y);
 
     chart->addSeries(frontier_series);
     chart->addSeries(opt_series);
@@ -1566,7 +1594,7 @@ void PortfolioOptimizationView::update_frontier(const QJsonObject& root) {
     // Today's mix and each holding on its own, on the same axes — the distance from the
     // "Current" marker to the curve is what optimizing buys.
     QScatterSeries* cur_series = nullptr;
-    if (!frontier_current.isEmpty()) {
+    if (frontier_current["return"].isDouble() && frontier_current["volatility"].isDouble()) {
         cur_series = new QScatterSeries;
         cur_series->setName(tr("Current"));
         cur_series->setColor(QColor(ui::colors::CYAN()));
@@ -1592,7 +1620,7 @@ void PortfolioOptimizationView::update_frontier(const QJsonObject& root) {
         for (auto it = frontier_assets.begin(); it != frontier_assets.end(); ++it) {
             const auto o = it.value().toObject();
             const double ax = o["volatility"].toDouble() * 100.0;
-            const double ay = o["return"].toDouble() * 100.0;
+            const double ay = o["return"].toDouble(portfolio::kAbsent) * 100.0;
             if (!std::isfinite(ax) || !std::isfinite(ay) || ax <= 0.0)
                 continue;
             auto* s = new QScatterSeries;
@@ -1671,9 +1699,9 @@ void PortfolioOptimizationView::update_strategies(const QJsonObject& root) {
         strategies_table_->setRowHeight(r, opt_row_height(30));
 
         const auto obj = comparison.value(QLatin1String(row.key)).toObject();
-        const double ret = obj["return"].toDouble() * 100.0;
-        const double vol = obj["volatility"].toDouble() * 100.0;
-        const double sharpe = obj["sharpe"].toDouble();
+        const double ret = obj["return"].toDouble(portfolio::kAbsent) * 100.0;
+        const double vol = obj["volatility"].toDouble(portfolio::kAbsent) * 100.0;
+        const double sharpe = obj["sharpe"].toDouble(portfolio::kAbsent);
 
         auto set = [&](int col, const QString& text, const char* color = nullptr) {
             auto* item = new QTableWidgetItem(text);

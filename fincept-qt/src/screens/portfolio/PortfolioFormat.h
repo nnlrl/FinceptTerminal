@@ -9,6 +9,7 @@
 // the detail views put above their content.
 #pragma once
 
+#include "screens/equity_research/EquityResearchFormat.h"
 #include "screens/portfolio/PortfolioTypes.h"
 #include "services/portfolio/PortfolioAllocation.h"
 #include "ui/formatting/DateFormat.h"
@@ -31,10 +32,6 @@ namespace fincept::screens::pfmt {
 
 namespace uf = fincept::ui::formatting;
 using portfolio::kAbsent;
-
-inline QString tr_pf(const char* text, const char* disambiguation = nullptr, int n = -1) {
-    return QCoreApplication::translate("fincept::screens::PortfolioFormat", text, disambiguation, n);
-}
 
 inline QString dash() {
     return uf::placeholder();
@@ -168,8 +165,9 @@ inline bool fx_split_shown(const portfolio::PortfolioSummary& s) {
 
 /// Why a holding's FX P&L is "—" (fx_pnl NaN): its cost has no trade-date rate.
 inline QString fx_pnl_unknown_reason() {
-    return tr_pf("Cost converted at today's rate: the trade-date FX rate is unknown, so the P&L cannot be split "
-                 "into price and FX parts. Record the FX rate on the BUY rows to enable it.");
+    return QCoreApplication::translate(
+        "PortfolioFormat", "Cost converted at today's rate: the trade-date FX rate is unknown, so the P&L cannot be split "
+                           "into price and FX parts. Record the FX rate on the BUY rows to enable it.");
 }
 
 /// "≈ " when a converted total rests on a stale FX rate (R3: marked in the figure
@@ -184,10 +182,13 @@ inline QString approx_prefix(const portfolio::PortfolioSummary& s) {
 inline QString fx_stale_line(const portfolio::PortfolioSummary& s) {
     if (s.fx_stale.isEmpty())
         return {};
-    QString t = tr_pf("FX rate stale: %1 → %2").arg(s.fx_stale.join(QStringLiteral(", ")), base_ccy(s));
+    QString t = QCoreApplication::translate("PortfolioFormat", "FX rate stale: %1 → %2")
+                    .arg(s.fx_stale.join(QStringLiteral(", ")), base_ccy(s));
     if (s.fx_stale_as_of.isValid())
-        t += QStringLiteral(" — ") + tr_pf("oldest rate as of %1").arg(uf::date_time(s.fx_stale_as_of));
-    t += QStringLiteral(". ") + tr_pf("Converted figures use the last known rate and are approximate (≈).");
+        t += QStringLiteral(" — ") + QCoreApplication::translate("PortfolioFormat", "oldest rate as of %1")
+                                       .arg(uf::date_time(s.fx_stale_as_of));
+    t += QStringLiteral(". ") + QCoreApplication::translate(
+                                    "PortfolioFormat", "Converted figures use the last known rate and are approximate (≈).");
     return t;
 }
 
@@ -201,18 +202,21 @@ inline QString incomplete_line(const portfolio::PortfolioSummary& s) {
     if (s.complete)
         return {};
     const int missing = s.total_positions - s.valued_positions;
-    QString t = tr_pf("Valuation incomplete: %1 of %2 positions valued", nullptr)
+    QString t = QCoreApplication::translate("PortfolioFormat", "Valuation incomplete: %1 of %2 positions valued", nullptr)
                     .arg(s.valued_positions)
                     .arg(s.total_positions);
     QStringList why;
     if (!s.unpriced.isEmpty())
-        why << tr_pf("no live price: %1").arg(s.unpriced.join(QStringLiteral(", ")));
+        why << QCoreApplication::translate("PortfolioFormat", "no live price: %1")
+                   .arg(s.unpriced.join(QStringLiteral(", ")));
     if (!s.fx_missing.isEmpty())
-        why << tr_pf("no FX rate yet: %1").arg(s.fx_missing.join(QStringLiteral(", ")));
+        why << QCoreApplication::translate("PortfolioFormat", "no FX rate yet: %1")
+                   .arg(s.fx_missing.join(QStringLiteral(", ")));
     if (!why.isEmpty())
         t += QStringLiteral(" — ") + why.join(QStringLiteral("; "));
     if (missing > 0)
-        t += QStringLiteral(". ") + tr_pf("Totals, weights and risk cover the valued positions only.");
+        t += QStringLiteral(". ") + QCoreApplication::translate(
+                                        "PortfolioFormat", "Totals, weights and risk cover the valued positions only.");
     return t;
 }
 
@@ -221,21 +225,21 @@ inline QString dimension_name(portfolio::AllocationDimension d) {
     using AD = portfolio::AllocationDimension;
     switch (d) {
         case AD::Sector:
-            return tr_pf("Sector");
+            return QCoreApplication::translate("PortfolioFormat", "Sector");
         case AD::Industry:
-            return tr_pf("Industry");
+            return QCoreApplication::translate("PortfolioFormat", "Industry");
         case AD::AssetClass:
-            return tr_pf("Asset class");
+            return QCoreApplication::translate("PortfolioFormat", "Asset class");
         case AD::Country:
-            return tr_pf("Country");
+            return QCoreApplication::translate("PortfolioFormat", "Country");
         case AD::Region:
-            return tr_pf("Region");
+            return QCoreApplication::translate("PortfolioFormat", "Region");
         case AD::Currency:
-            return tr_pf("Currency");
+            return QCoreApplication::translate("PortfolioFormat", "Currency");
         case AD::Exchange:
-            return tr_pf("Exchange");
+            return QCoreApplication::translate("PortfolioFormat", "Exchange");
         case AD::MarketCap:
-            return tr_pf("Market cap");
+            return QCoreApplication::translate("PortfolioFormat", "Market cap");
     }
     return {};
 }
@@ -244,52 +248,59 @@ inline QString dimension_name(portfolio::AllocationDimension d) {
 inline QString slice_label(portfolio::AllocationDimension d, const QString& key) {
     using AD = portfolio::AllocationDimension;
     if (key.isEmpty())
-        return tr_pf("Unknown");
+        return QCoreApplication::translate("PortfolioFormat", "Unknown");
+    if (d == AD::Sector || d == AD::Industry) {
+        if (key == QLatin1String("Unclassified"))
+            return QCoreApplication::translate("PortfolioFormat", "Unclassified");
+        if (key == QLatin1String("Cash"))
+            return QCoreApplication::translate("PortfolioFormat", "Cash");
+        return equity_fmt::classification(key);
+    }
     if (d == AD::Region) {
         if (key == QLatin1String("north_america"))
-            return tr_pf("North America");
+            return QCoreApplication::translate("PortfolioFormat", "North America");
         if (key == QLatin1String("uk"))
-            return tr_pf("United Kingdom");
+            return QCoreApplication::translate("PortfolioFormat", "United Kingdom");
         if (key == QLatin1String("europe"))
-            return tr_pf("Europe ex-UK");
+            return QCoreApplication::translate("PortfolioFormat", "Europe ex-UK");
         if (key == QLatin1String("japan"))
-            return tr_pf("Japan");
+            return QCoreApplication::translate("PortfolioFormat", "Japan");
         if (key == QLatin1String("china"))
-            return tr_pf("China / Hong Kong");
+            return QCoreApplication::translate("PortfolioFormat", "China / Hong Kong");
         if (key == QLatin1String("india"))
-            return tr_pf("India");
+            return QCoreApplication::translate("PortfolioFormat", "India");
         if (key == QLatin1String("asia_pacific"))
-            return tr_pf("Asia-Pacific ex-Japan");
+            return QCoreApplication::translate("PortfolioFormat", "Asia-Pacific ex-Japan");
         if (key == QLatin1String("emerging"))
-            return tr_pf("Emerging markets");
+            return QCoreApplication::translate("PortfolioFormat", "Emerging markets");
     }
     if (d == AD::AssetClass) {
         if (key == QLatin1String("equity"))
-            return tr_pf("Equity");
+            return QCoreApplication::translate("PortfolioFormat", "Equity");
         if (key == QLatin1String("bond"))
-            return tr_pf("Bonds");
+            return QCoreApplication::translate("PortfolioFormat", "Bonds");
         if (key == QLatin1String("commodity"))
-            return tr_pf("Commodities");
+            return QCoreApplication::translate("PortfolioFormat", "Commodities");
         if (key == QLatin1String("crypto"))
-            return tr_pf("Crypto");
+            return QCoreApplication::translate("PortfolioFormat", "Crypto");
         if (key == QLatin1String("cash"))
-            return tr_pf("Cash & equivalents");
+            return QCoreApplication::translate("PortfolioFormat", "Cash & equivalents");
         if (key == QLatin1String("real_estate"))
-            return tr_pf("Real estate");
+            return QCoreApplication::translate("PortfolioFormat", "Real estate");
         if (key == QLatin1String("other"))
-            return tr_pf("Other");
+            return QCoreApplication::translate("PortfolioFormat", "Other");
     }
     if (d == AD::MarketCap) {
         if (key == QLatin1String("mega"))
-            return tr_pf("Mega cap (≥ 200 bn USD)");
+            return QCoreApplication::translate("PortfolioFormat", "Mega cap (≥ 200 bn USD)");
         if (key == QLatin1String("large"))
-            return tr_pf("Large cap (10–200 bn)");
+            return QCoreApplication::translate("PortfolioFormat", "Large cap (10–200 bn)");
         if (key == QLatin1String("mid"))
-            return tr_pf("Mid cap (2–10 bn)");
+            return QCoreApplication::translate("PortfolioFormat", "Mid cap (2–10 bn)");
         if (key == QLatin1String("small"))
-            return tr_pf("Small cap (300 m–2 bn)");
+            return QCoreApplication::translate("PortfolioFormat", "Small cap (300 m–2 bn)");
         if (key == QLatin1String("micro"))
-            return tr_pf("Micro cap (< 300 m)");
+            return QCoreApplication::translate("PortfolioFormat", "Micro cap (< 300 m)");
     }
     if (d == AD::Currency)
         return QStringLiteral("%1 — %2").arg(key, ui::formatting::currency_name(key));
@@ -313,7 +324,7 @@ class PortfolioNoticeBar : public QFrame {
         text_->setWordWrap(true);
         text_->setTextInteractionFlags(Qt::TextSelectableByMouse);
         h->addWidget(text_, 1);
-        retry_ = new QPushButton(tr_pf("RETRY"), this);
+        retry_ = new QPushButton(QCoreApplication::translate("PortfolioFormat", "RETRY"), this);
         retry_->setCursor(Qt::PointingHandCursor);
         retry_->setVisible(false);
         h->addWidget(retry_);

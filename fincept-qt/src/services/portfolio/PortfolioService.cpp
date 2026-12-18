@@ -10,6 +10,7 @@
 // Pure logic lives in PortfolioLots / PortfolioValuation / PortfolioPerformance /
 // PortfolioAllocation (unit-testable, no service state).
 #include "services/portfolio/PortfolioService.h"
+#include "services/portfolio/PortfolioTxnLabels.h"
 
 #include "core/logging/Logger.h"
 #include "core/market/InstrumentCurrency.h"
@@ -301,7 +302,7 @@ bool PortfolioService::record_transaction(const portfolio::Transaction& in, cons
     t.currency = t.currency.trimmed();
     const QString date_in = t.transaction_date;
     t.transaction_date = psd::normalise_trade_date(t.transaction_date);
-    const QString type_label = type.isEmpty() ? tr("Transaction") : type;
+    const QString type_label = type.isEmpty() ? tr("Transaction") : portfolio::txn::label(type);
 
     auto reject = [this, &pid](const QString& why) {
         fail(pid, why);

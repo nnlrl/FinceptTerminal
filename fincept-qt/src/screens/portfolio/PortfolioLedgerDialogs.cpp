@@ -395,22 +395,22 @@ CashMovementDialog::CashMovementDialog(const QString& base_ccy, bool track_cash,
     ok_btn_ = ldg_button(tr("RECORD"), true, ui::colors::INFO());
     ok_btn_->setDefault(true);
     connect(ok_btn_, &QPushButton::clicked, this, [this]() {
-        const QString err = QString("border:1px solid %1;").arg(ui::colors::DANGER());
-        if (!(ledger_parse_number(amount_edit_->text()) > 0)) {
-            amount_edit_->setStyleSheet(err);
-            amount_edit_->setFocus();
-            return;
-        }
-        if (!ldg_valid_ccy(ccy_cb_->currentText().trimmed())) {
-            ccy_cb_->setStyleSheet(err);
-            ccy_cb_->setFocus();
-            return;
-        }
+        auto invalid = [this](QWidget* field, const QString& message) {
+            field->setFocus();
+            effect_->setText(message);
+        };
+        if (!(ledger_parse_number(amount_edit_->text()) > 0))
+            return invalid(amount_edit_, tr("Enter an amount greater than 0."));
+        if (!ldg_valid_ccy(ccy_cb_->currentText().trimmed()))
+            return invalid(ccy_cb_, tr("Enter a valid currency code, e.g. EUR."));
         if (fx_edit_->isEnabled() && !fx_edit_->text().trimmed().isEmpty() &&
-            !(ledger_parse_number(fx_edit_->text()) > 0)) {
-            fx_edit_->setStyleSheet(err);
-            fx_edit_->setFocus();
-            return;
+            !(ledger_parse_number(fx_edit_->text()) > 0))
+            return invalid(fx_edit_, tr("The FX rate must be greater than 0 (or blank)."));
+        if (type_cb_->currentData().toString() == portfolio::txn::kInterest &&
+            !withheld_edit_->text().trimmed().isEmpty()) {
+            double withheld = 0;
+            if (!ldg_try_parse(withheld_edit_->text(), &withheld) || withheld < 0)
+                return invalid(withheld_edit_, tr("Enter a non-negative amount for tax withheld."));
         }
         accept();
     });
@@ -419,7 +419,8 @@ CashMovementDialog::CashMovementDialog(const QString& base_ccy, bool track_cash,
 
     connect(type_cb_, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int) { update_state(); });
     connect(ccy_cb_, &QComboBox::currentTextChanged, this, [this]() { update_state(); });
-    connect(amount_edit_, &QLineEdit::textEdited, this, [this]() { amount_edit_->setStyleSheet(QString()); });
+    for (QLineEdit* edit : {amount_edit_, fx_edit_, withheld_edit_})
+        connect(edit, &QLineEdit::textEdited, this, [this]() { update_state(); });
     update_state();
     amount_edit_->setFocus();
 }

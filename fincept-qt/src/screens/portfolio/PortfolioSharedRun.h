@@ -36,6 +36,7 @@
 #include "ui/widgets/AutoLoadPane.h"
 #include "ui/widgets/AutoLoadPolicy.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QHash>
 #include <QJsonArray>
@@ -251,7 +252,7 @@ class PortfolioSharedRun : public QObject {
         if (launch_)
             launch_(run_id); // may finish() / fail() synchronously
         else
-            fail(run_id, QStringLiteral("Nothing to run."));
+            fail(run_id, QCoreApplication::translate("PortfolioSharedRun", "Nothing to run."));
     }
 
     void leave(ui::AutoLoadPane* pane, quint64 id) {
