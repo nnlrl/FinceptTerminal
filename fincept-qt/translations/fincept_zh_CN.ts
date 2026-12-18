@@ -7526,6 +7526,50 @@ Technical details are in the log file:
         <source>Computation failed: </source>
         <translation>计算失败：</translation>
     </message>
+    <message>
+        <source>VaR / CVaR: the portfolio return at the %1% tail, per day — negative = loss.</source>
+        <translation>VaR / CVaR 表示投资组合在 %1% 尾部的单日收益率，负值表示亏损。</translation>
+    </message>
+    <message>
+        <source>The named series are not valid JSON: %1.</source>
+        <translation>命名序列的 JSON 格式无效：%1。</translation>
+    </message>
+    <message>
+        <source>%1: a value is not numeric.</source>
+        <translation>%1 中有非数值内容。</translation>
+    </message>
+    <message>
+        <source>Every series needs the same length: %1 has %2 values, %3 has %4.</source>
+        <translation>各序列的长度必须相同。%1 有 %2 个值，%3 有 %4 个值。</translation>
+    </message>
+    <message>
+        <source>Each series needs a name — write it as NAME: v1, v2, … (got '%1').</source>
+        <translation>请为每个序列命名，格式为 NAME: v1, v2, …（当前输入为“%1”）。</translation>
+    </message>
+    <message>
+        <source>Series '%1' appears twice.</source>
+        <translation>序列“%1”重复出现。</translation>
+    </message>
+    <message>
+        <source>%1: '%2' is not numeric.</source>
+        <translation>%1 中的“%2”不是数值。</translation>
+    </message>
+    <message>
+        <source>row %1</source>
+        <translation>第 %1 行</translation>
+    </message>
+    <message>
+        <source>epoch %1</source>
+        <translation>第 %1 轮</translation>
+    </message>
+    <message>
+        <source>%1 · Fincept's hosted model · included with your plan, no credits used</source>
+        <translation>%1 · Fincept 托管模型 · 已包含在套餐中，不消耗点数</translation>
+    </message>
+    <message>
+        <source>%1 · Fincept's hosted model, many calls per run · %2 on your plan</source>
+        <translation>%1 · 每次运行多次调用 Fincept 托管模型 · 当前套餐价格为 %2</translation>
+    </message>
 </context>
 <context>
     <name>ReportTool</name>
@@ -62832,7 +62876,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>Step</source>
-        <translation>步长</translation>
+        <translation>步数</translation>
     </message>
     <message>
         <source>Last Status</source>
@@ -63076,7 +63120,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>L/S SHARPE</source>
-        <translation>多空 Sharpe</translation>
+        <translation>多空夏普比率</translation>
     </message>
     <message>
         <source>L/S MEAN RET</source>
@@ -63100,7 +63144,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>Sharpe</source>
-        <translation>Sharpe</translation>
+        <translation>夏普比率</translation>
     </message>
     <message>
         <source>Win Rate</source>
@@ -63228,7 +63272,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>SHARPE</source>
-        <translation>夏普</translation>
+        <translation>夏普比率</translation>
     </message>
     <message>
         <source>MAX DD</source>
@@ -63236,11 +63280,11 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>SORTINO</source>
-        <translation>SORTINO</translation>
+        <translation>索提诺比率</translation>
     </message>
     <message>
         <source>CALMAR</source>
-        <translation>CALMAR</translation>
+        <translation>卡玛比率</translation>
     </message>
     <message>
         <source>INFO RATIO</source>
@@ -63264,7 +63308,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>Annual %1%  Sharpe %2  MaxDD %3%</source>
-        <translation>年化 %1%  Sharpe %2  最大回撤 %3%</translation>
+        <translation>年化收益率 %1%  夏普比率 %2  最大回撤 %3%</translation>
     </message>
     <message>
         <source>STRATEGY ID</source>
@@ -63458,7 +63502,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>Initial Capital ($)</source>
-        <translation>初始资本 ($)</translation>
+        <translation>初始资金 ($)</translation>
     </message>
     <message>
         <source>Top K Positions</source>
@@ -64092,7 +64136,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>Target Annualized Return</source>
-        <translation>目标年化回报</translation>
+        <translation>目标年化收益率</translation>
     </message>
     <message>
         <source>Long Only</source>
@@ -64192,7 +64236,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>  |  %1 OBS</source>
-        <translation>  |  %1 个观测</translation>
+        <translation>  |  %1 个观测值</translation>
     </message>
     <message>
         <source>OPTIMIZATION</source>
@@ -64320,7 +64364,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>MAX SHARPE @</source>
-        <translation>最大 SHARPE @</translation>
+        <translation>最大夏普比率对应点</translation>
     </message>
     <message>
         <source>Point #%1</source>
@@ -64348,7 +64392,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>MAX-SHARPE PORTFOLIO WEIGHTS  (★ Point #%1)</source>
-        <translation>最大 SHARPE 组合权重  (★ 第 %1 点)</translation>
+        <translation>最大夏普比率组合权重（★ 第 %1 点）</translation>
     </message>
     <message>
         <source>%1 frontier points  |  best Sharpe %2 @ point %3</source>
@@ -65368,7 +65412,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>GET PERFORMANCE</source>
-        <translation>获取绩效</translation>
+        <translation>查看表现</translation>
     </message>
     <message>
         <source>Predict</source>
@@ -65704,7 +65748,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>MAX SHARPE</source>
-        <translation>最大夏普</translation>
+        <translation>最大夏普比率</translation>
     </message>
     <message>
         <source>Max Sharpe</source>
@@ -65916,7 +65960,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>RL Algorithm</source>
-        <translation>RL 算法</translation>
+        <translation>强化学习算法</translation>
     </message>
     <message>
         <source>AAPL</source>
@@ -65936,7 +65980,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>step 0 / — · reward — · loss —</source>
-        <translation>步 0 / — · 奖励 — · 损失 —</translation>
+        <translation>步数 0 / — · 奖励 — · 损失 —</translation>
     </message>
     <message>
         <source>Training RL Agent...</source>
@@ -66322,7 +66366,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Z-Score / Residual Threshold</source>
-        <translation>Z-Score / 残差阈值</translation>
+        <translation>Z 分数 / 残差阈值</translation>
     </message>
     <message>
         <source>IQR Multiplier (IQR method)</source>
@@ -66390,7 +66434,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Actual</source>
-        <translation>实际</translation>
+        <translation>实际值</translation>
     </message>
     <message>
         <source>100-pt synthetic 'actual' series (level ~50)</source>
@@ -66402,7 +66446,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Predicted</source>
-        <translation>预测</translation>
+        <translation>预测值</translation>
     </message>
     <message>
         <source>100-pt synthetic 'predicted' series (similar shape, mild noise)</source>
@@ -66450,7 +66494,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Bootstrap Iterations</source>
-        <translation>Bootstrap 迭代次数</translation>
+        <translation>自助抽样次数</translation>
     </message>
     <message>
         <source>BUILD INTERVALS</source>
@@ -66462,11 +66506,11 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>Building %1 prediction intervals...</source>
-        <translation>正在构建 %1 个预测区间…</translation>
+        <translation>正在使用%1构建预测区间…</translation>
     </message>
     <message>
         <source>Confidence Intervals</source>
-        <translation>置信区间</translation>
+        <translation>预测区间</translation>
     </message>
     <message>
         <source>Series values (&gt;= 30) — runs ADF + KPSS at each differencing order</source>
@@ -66546,7 +66590,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>HORIZON Δ</source>
-        <translation>预测期 Δ</translation>
+        <translation>预测期变化 Δ</translation>
     </message>
     <message>
         <source>FORECAST MIN</source>
@@ -66582,23 +66626,23 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>MAX |SCORE|</source>
-        <translation>最大 |SCORE|</translation>
+        <translation>最大绝对评分</translation>
     </message>
     <message>
         <source>SCORE σ</source>
-        <translation>SCORE σ</translation>
+        <translation>评分 σ</translation>
     </message>
     <message>
         <source>MIN SCORE</source>
-        <translation>最小 SCORE</translation>
+        <translation>最低评分</translation>
     </message>
     <message>
         <source>MAX SCORE</source>
-        <translation>最大 SCORE</translation>
+        <translation>最高评分</translation>
     </message>
     <message>
         <source>MEAN SCORE</source>
-        <translation>平均 SCORE</translation>
+        <translation>平均评分</translation>
     </message>
     <message>
         <source>Score</source>
@@ -66726,7 +66770,7 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>BOOT N</source>
-        <translation>Bootstrap N</translation>
+        <translation>自助抽样次数</translation>
     </message>
     <message>
         <source>n/a</source>
@@ -66762,11 +66806,11 @@ Freq: %2  |  Window: %3 days  |  Next: %4%5</source>
     </message>
     <message>
         <source>ADF p</source>
-        <translation>ADF p</translation>
+        <translation>ADF p 值</translation>
     </message>
     <message>
         <source>KPSS p</source>
-        <translation>KPSS p</translation>
+        <translation>KPSS p 值</translation>
     </message>
     <message>
         <source>OBS USED</source>
@@ -66962,11 +67006,11 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>H₀: x does NOT Granger-cause y. p &lt; 0.05 ⇒ x carries predictive information about y at that lag.</source>
-        <translation>H₀：x 不 Granger 因果于 y。p &lt; 0.05 ⇒ x 在该滞后包含关于 y 的预测信息。</translation>
+        <translation>原假设 H₀ 为 x 不是 y 的格兰杰原因。p &lt; 0.05 表明在该滞后阶数下，x 对预测 y 有帮助。</translation>
     </message>
     <message>
         <source>TEST GRANGER CAUSALITY</source>
-        <translation>检验 Granger 因果关系</translation>
+        <translation>检验格兰杰因果关系</translation>
     </message>
     <message>
         <source>Granger test needs at least 30 observations in both series.</source>
@@ -66978,7 +67022,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>Granger Causality</source>
-        <translation>Granger 因果关系</translation>
+        <translation>格兰杰因果检验</translation>
     </message>
     <message>
         <source>Numeric values (&gt;= 8). Includes Jarque-Bera + Shapiro-Wilk normality tests.</source>
@@ -67142,7 +67186,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>VERDICT @ 5%</source>
-        <translation>结论 @ 5%</translation>
+        <translation>5% 水平下的结论</translation>
     </message>
     <message>
         <source>LAGS USED</source>
@@ -67258,7 +67302,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>x ⇒ y @ 5%</source>
-        <translation>x ⇒ y @ 5%</translation>
+        <translation>x ⇒ y（5% 水平）</translation>
     </message>
     <message>
         <source>IQR</source>
@@ -67294,11 +67338,11 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>JARQUE-BERA p</source>
-        <translation>JARQUE-BERA p</translation>
+        <translation>Jarque-Bera p 值</translation>
     </message>
     <message>
         <source>SHAPIRO-WILK p</source>
-        <translation>SHAPIRO-WILK p</translation>
+        <translation>Shapiro-Wilk p 值</translation>
     </message>
     <message>
         <source>NORMAL (BOTH)</source>
@@ -67466,7 +67510,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>Seasonal Naive</source>
-        <translation>季节性朴素法</translation>
+        <translation>季节性朴素预测</translation>
     </message>
     <message>
         <source>GluonTS backend ready</source>
@@ -67474,7 +67518,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>HORIZON %1 STEPS  |  %2 BOOTSTRAP PATHS  |  LAGS %3</source>
-        <translation>预测期 %1 步  |  %2 条 BOOTSTRAP 路径  |  滞后 %3</translation>
+        <translation>预测期 %1 步  |  %2 条自助抽样路径  |  滞后 %3 阶</translation>
     </message>
     <message>
         <source>FIRST P50</source>
@@ -67530,7 +67574,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>HORIZON %1 STEPS  |  %2 QUANTILES  |  %3 BOOTSTRAP PATHS</source>
-        <translation>预测期 %1 步  |  %2 个分位数  |  %3 条 BOOTSTRAP 路径</translation>
+        <translation>预测期 %1 步  |  %2 个分位数  |  %3 条自助抽样路径</translation>
     </message>
     <message>
         <source>PER-QUANTILE SUMMARY</source>
@@ -67566,7 +67610,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>STD</source>
-        <translation>STD</translation>
+        <translation>标准差</translation>
     </message>
     <message>
         <source>SKEW</source>
@@ -67586,7 +67630,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>KS p</source>
-        <translation>KS p</translation>
+        <translation>KS p 值</translation>
     </message>
     <message>
         <source>Best fit: %1 (AIC) / %2 (BIC)</source>
@@ -68626,7 +68670,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>EF: %1 portfolios  best Sharpe=%2</source>
-        <translation>EF：%1 个投资组合  最佳夏普=%2</translation>
+        <translation>有效前沿：%1 个投资组合，最高夏普比率为 %2</translation>
     </message>
     <message>
         <source>EXP. VOLATILITY</source>
@@ -68658,7 +68702,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>TIMESTEPS</source>
-        <translation>时间步</translation>
+        <translation>实际步数</translation>
     </message>
     <message>
         <source>MESSAGE</source>
@@ -68906,11 +68950,11 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>Train N</source>
-        <translation>训练 N</translation>
+        <translation>训练样本数</translation>
     </message>
     <message>
         <source>Test N</source>
-        <translation>测试 N</translation>
+        <translation>测试样本数</translation>
     </message>
     <message>
         <source>%1 result(s)  best=%2</source>
@@ -69235,6 +69279,2006 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     <message>
         <source>OPEN IN BACKTESTING TERMINAL</source>
         <translation>在回测终端中打开</translation>
+    </message>
+    <message>
+        <source>IC (FULL SAMPLE)</source>
+        <translation>IC（全样本）</translation>
+    </message>
+    <message>
+        <source>DAILY IC</source>
+        <translation>每日 IC</translation>
+    </message>
+    <message>
+        <source>Mean %1</source>
+        <translation>均值 %1</translation>
+    </message>
+    <message>
+        <source>Quantile analysis unavailable</source>
+        <translation>无法进行分位数分析</translation>
+    </message>
+    <message>
+        <source>COMPOSITE IC</source>
+        <translation>复合因子 IC</translation>
+    </message>
+    <message>
+        <source>COMPOSITE IC (IN-SAMPLE)</source>
+        <translation>复合因子 IC（样本内）</translation>
+    </message>
+    <message>
+        <source>WEIGHTS ON THE STANDARDISED FACTORS</source>
+        <translation>标准化因子权重</translation>
+    </message>
+    <message>
+        <source>COMPOSITE FACTOR (Z-SCORE UNITS)</source>
+        <translation>复合因子（以标准差为单位）</translation>
+    </message>
+    <message>
+        <source>Composite</source>
+        <translation>复合因子</translation>
+    </message>
+    <message>
+        <source>%1: %2 factors, composite IC %3</source>
+        <translation>%1：%2 个因子，复合因子 IC 为 %3</translation>
+    </message>
+    <message>
+        <source>%1: %2 factors combined</source>
+        <translation>%1：已合成 %2 个因子</translation>
+    </message>
+    <message>
+        <source>Scaled weights sum to %1% of capital to reach the target volatility (100% = fully invested).</source>
+        <translation>为达到目标波动率，调整后权重合计占资金的 %1%（100% 表示满仓）。</translation>
+    </message>
+    <message>
+        <source>UNSCALED WEIGHTS (FULLY INVESTED)</source>
+        <translation>调整前权重（满仓）</translation>
+    </message>
+    <message numerus="yes">
+        <source>RANKING  |  %n NAME(S)</source>
+        <translation>
+            <numerusform>排名  |  %n 只标的</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>In book</source>
+        <translation>已持仓</translation>
+    </message>
+    <message>
+        <source>Downloading prices and computing portfolio metrics…</source>
+        <translation>正在下载价格并计算投资组合指标…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and computing the covariance…</source>
+        <translation>正在下载价格并计算协方差…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and solving the mean-variance optimisation…</source>
+        <translation>正在下载价格并求解均值–方差优化问题…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and minimising the tail risk…</source>
+        <translation>正在下载价格并最小化尾部风险…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and tracing the frontier…</source>
+        <translation>正在下载价格并计算有效前沿…</translation>
+    </message>
+    <message>
+        <source>Computing the decay weights…</source>
+        <translation>正在计算衰减权重…</translation>
+    </message>
+    <message>
+        <source>SHARPE (ANN.)</source>
+        <translation>年化夏普比率</translation>
+    </message>
+    <message>
+        <source>ALPHA (TAIL)</source>
+        <translation>尾部概率 α</translation>
+    </message>
+    <message>
+        <source>SHARPE (DAILY)</source>
+        <translation>日夏普比率</translation>
+    </message>
+    <message>
+        <source>VaR (TAIL RETURN)</source>
+        <translation>VaR（尾部收益率）</translation>
+    </message>
+    <message>
+        <source>CVaR (TAIL RETURN)</source>
+        <translation>CVaR（尾部收益率）</translation>
+    </message>
+    <message>
+        <source>Sharpe (ann.) %1  |  Ann. Ret %2  |  Ann. Vol %3  |  CVaR %4  |  HHI %5</source>
+        <translation>年化夏普比率 %1  |  年化收益率 %2  |  年化波动率 %3  |  CVaR %4  |  HHI %5</translation>
+    </message>
+    <message>
+        <source>CORRELATION MATRIX  ·  %1 ASSETS</source>
+        <translation>相关系数矩阵  ·  %1 项资产</translation>
+    </message>
+    <message>
+        <source>CVaR @ α (TAIL RETURN)</source>
+        <translation>α 水平下的 CVaR（尾部收益率）</translation>
+    </message>
+    <message>
+        <source>VaR @ α (TAIL RETURN)</source>
+        <translation>α 水平下的 VaR（尾部收益率）</translation>
+    </message>
+    <message>
+        <source>VARIANCE (DAILY)</source>
+        <translation>日方差</translation>
+    </message>
+    <message>
+        <source>%1 — Sharpe (ann.) %2  |  Ann. Ret %3  |  Ann. Vol %4  |  CVaR %5</source>
+        <translation>%1 — 年化夏普比率 %2  |  年化收益率 %3  |  年化波动率 %4  |  CVaR %5</translation>
+    </message>
+    <message>
+        <source>BEST SHARPE (ANN.)</source>
+        <translation>最高年化夏普比率</translation>
+    </message>
+    <message>
+        <source>DAILY VOL RANGE</source>
+        <translation>日波动率范围</translation>
+    </message>
+    <message>
+        <source>EFFICIENT FRONTIER  ·  ANNUALISED  ·  ★ MAX SHARPE  ◆ MIN VARIANCE</source>
+        <translation>有效前沿  ·  年化  ·  ★ 最大夏普比率  ◆ 最小方差</translation>
+    </message>
+    <message>
+        <source>Annualised return (%)</source>
+        <translation>年化收益率（%）</translation>
+    </message>
+    <message>
+        <source>Annualised volatility (%)</source>
+        <translation>年化波动率（%）</translation>
+    </message>
+    <message>
+        <source>Sharpe (ann.)</source>
+        <translation>年化夏普比率</translation>
+    </message>
+    <message>
+        <source>%1 frontier points  |  best Sharpe (ann.) %2 @ %3</source>
+        <translation>%1 个前沿点  |  最高年化夏普比率 %2，位于 %3</translation>
+    </message>
+    <message>
+        <source>Half-life %1 obs  |  ESS %2 (%3 of n)  |  last/first %4</source>
+        <translation>半衰期 %1 个观测值  |  有效样本量 ESS %2（占 n 的 %3）  |  末项/首项 %4</translation>
+    </message>
+    <message>
+        <source>Fitting the forecast model…</source>
+        <translation>正在拟合预测模型…</translation>
+    </message>
+    <message>
+        <source>Penalty strength of the ridge, lasso and elasticnet models.</source>
+        <translation>ridge、lasso 和 elasticnet 模型的惩罚强度。</translation>
+    </message>
+    <message>
+        <source>Regularization α</source>
+        <translation>正则化系数 α</translation>
+    </message>
+    <message>
+        <source>Need at least 30 observations; you provided %1. Click LOAD SYNTHETIC SAMPLE for 200.</source>
+        <translation>至少需要 30 个观测值，当前有 %1 个。点击“加载合成样本”可载入 200 个。</translation>
+    </message>
+    <message>
+        <source>Scanning for anomalies…</source>
+        <translation>正在检测异常值…</translation>
+    </message>
+    <message>
+        <source>Used by the iqr method.</source>
+        <translation>用于 iqr 方法。</translation>
+    </message>
+    <message>
+        <source>IQR Multiplier</source>
+        <translation>四分位距倍数</translation>
+    </message>
+    <message>
+        <source>Expected share of anomalies; used by the isolation_forest method.</source>
+        <translation>预期异常值占比，用于 isolation_forest 方法。</translation>
+    </message>
+    <message>
+        <source>Anomaly Fraction</source>
+        <translation>异常值占比</translation>
+    </message>
+    <message>
+        <source>Decomposing trend and seasonality (STL)…</source>
+        <translation>正在分解趋势和季节项（STL）…</translation>
+    </message>
+    <message>
+        <source>Length of one seasonal cycle in observations: 21 = a trading month of daily prices, 5 = a trading week. 0 detects it from the autocorrelation.</source>
+        <translation>一个季节周期包含的观测值个数。日线数据中，21 约为一个交易月，5 为一个交易周。设为 0 可根据自相关自动识别。</translation>
+    </message>
+    <message>
+        <source>Period (0 = auto)</source>
+        <translation>周期（0 为自动）</translation>
+    </message>
+    <message>
+        <source>Scoring the forecast against the actuals…</source>
+        <translation>正在对照实际值评估预测…</translation>
+    </message>
+    <message>
+        <source>With a ticker as the source, each day's close is scored against the naive forecast (the previous close): the baseline any model has to beat.</source>
+        <translation>选择证券代码作为数据源时，以前一日收盘价作为当日的朴素预测值，与当日实际收盘价比较，作为评估模型的基准。</translation>
+    </message>
+    <message>
+        <source>Building prediction intervals…</source>
+        <translation>正在构建预测区间…</translation>
+    </message>
+    <message>
+        <source>Testing stationarity at each differencing order…</source>
+        <translation>正在逐阶差分并检验平稳性…</translation>
+    </message>
+    <message>
+        <source>ADF and KPSS run at every differencing order from 0 up to this one.</source>
+        <translation>从 0 阶到指定阶数，逐阶进行 ADF 和 KPSS 检验。</translation>
+    </message>
+    <message>
+        <source>Max Differencing d</source>
+        <translation>最高差分阶数 d</translation>
+    </message>
+    <message>
+        <source>HISTORY + %1-STEP FORECAST</source>
+        <translation>历史数据与未来 %1 步预测</translation>
+    </message>
+    <message>
+        <source>FORECAST BY STEP  ·  Δ VS LAST ACTUAL COLOURED</source>
+        <translation>逐步预测  ·  用颜色标示相对最后实际值的变化 Δ</translation>
+    </message>
+    <message>
+        <source>  |  ROBUST</source>
+        <translation>  |  稳健</translation>
+    </message>
+    <message>
+        <source>  |  NON-ROBUST</source>
+        <translation>  |  非稳健</translation>
+    </message>
+    <message>
+        <source>PERIOD %1%2  |  STL DECOMPOSITION%3</source>
+        <translation>周期 %1%2  |  STL 分解%3</translation>
+    </message>
+    <message>
+        <source>A component has no variance, so its strength is undefined.</source>
+        <translation>某个分量的方差为零，无法定义其强度。</translation>
+    </message>
+    <message>
+        <source>STL DECOMPOSITION  ·  PERIOD %1</source>
+        <translation>STL 分解  ·  周期 %1</translation>
+    </message>
+    <message>
+        <source>Observed</source>
+        <translation>观测值</translation>
+    </message>
+    <message>
+        <source>RESIDUAL</source>
+        <translation>残差</translation>
+    </message>
+    <message>
+        <source>SEASONAL</source>
+        <translation>季节项</translation>
+    </message>
+    <message>
+        <source>MAE %1  |  RMSE %2  |  R² %3  |  MAPE %4</source>
+        <translation>MAE %1  |  RMSE %2  |  R² %3  |  MAPE %4</translation>
+    </message>
+    <message>
+        <source>HISTORY + FORECAST  ·  %1% INTERVAL</source>
+        <translation>历史数据与预测  ·  %1% 预测区间</translation>
+    </message>
+    <message>
+        <source>Lower %1%</source>
+        <translation>%1% 下限</translation>
+    </message>
+    <message>
+        <source>Upper %1%</source>
+        <translation>%1% 上限</translation>
+    </message>
+    <message>
+        <source>INTERVAL BY STEP</source>
+        <translation>逐步预测区间</translation>
+    </message>
+    <message>
+        <source>Bootstrapping forecast paths…</source>
+        <translation>正在用自助法生成预测路径…</translation>
+    </message>
+    <message>
+        <source>Bootstrapping quantile paths…</source>
+        <translation>正在用自助法生成分位数路径…</translation>
+    </message>
+    <message>
+        <source>Fitting candidate distributions…</source>
+        <translation>正在拟合候选分布…</translation>
+    </message>
+    <message>
+        <source>Scoring the forecast against what happened…</source>
+        <translation>正在对照实际值评估预测…</translation>
+    </message>
+    <message>
+        <source>With a ticker as the source, the last 20 trading days are held out: their closes are scored against the naive forecast (the last close before them, held flat), with the history before them as the training series.</source>
+        <translation>选择证券代码作为数据源时，将最后 20 个交易日留作测试集，此前的数据用于训练。将训练期最后的收盘价作为每天的朴素预测值，与测试期的实际收盘价比较。</translation>
+    </message>
+    <message>
+        <source>Projecting the naive baseline…</source>
+        <translation>正在计算朴素预测基准…</translation>
+    </message>
+    <message>
+        <source>5 = a trading week of daily prices (each forecast day repeats the same weekday of the last week); 1 = the pure naive forecast, the last value held flat.</source>
+        <translation>对于日线数据，5 表示一个交易周，每个预测日沿用上周同一工作日的价格。1 表示始终沿用最后一个观测值。</translation>
+    </message>
+    <message>
+        <source>PROBABILISTIC FORECAST  ·  P10-P90 / P25-P75 BANDS, P50 LINE  ·  FROM THE LAST ACTUAL</source>
+        <translation>概率预测  ·  P10–P90 和 P25–P75 区间、P50 曲线  ·  从最后实际值开始</translation>
+    </message>
+    <message>
+        <source>QUANTILE FORECAST  ·  FROM THE LAST ACTUAL</source>
+        <translation>分位数预测  ·  从最后实际值开始</translation>
+    </message>
+    <message>
+        <source>MAE %1  RMSE %2  MAPE %3  Coverage %4</source>
+        <translation>MAE %1  RMSE %2  MAPE %3  覆盖率 %4</translation>
+    </message>
+    <message>
+        <source>MAE %1  RMSE %2  MAPE %3  Bias %4</source>
+        <translation>MAE %1  RMSE %2  MAPE %3  偏差 %4</translation>
+    </message>
+    <message>
+        <source>%1 FORECAST  ·  FROM THE LAST ACTUAL</source>
+        <translation>%1 预测  ·  从最后实际值开始</translation>
+    </message>
+    <message>
+        <source>Naive forecast</source>
+        <translation>朴素预测</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>2 years</source>
+        <translation>2 年</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>Ticker (daily prices)</source>
+        <translation>证券代码（日线）</translation>
+    </message>
+    <message>
+        <source>Custom series</source>
+        <translation>自定义序列</translation>
+    </message>
+    <message>
+        <source>Ticker: the analysis runs on the daily prices of the symbol(s) below.
+Custom series: it runs on the values you paste (or on a synthetic sample).</source>
+        <translation>证券代码：使用下方证券的日线价格进行分析。
+自定义序列：使用粘贴的数值或合成样本进行分析。</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Symbol, name or ISIN</source>
+        <translation>证券代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>Symbols, comma-separated (Enter to apply)</source>
+        <translation>证券代码用逗号分隔，按回车键应用</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Versus</source>
+        <translation>对比标的</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>时间范围</translation>
+    </message>
+    <message>
+        <source>Pick at least %1 symbols, or switch the source to Custom series.</source>
+        <translation>请至少选择 %1 个证券代码，或将数据源切换为“自定义序列”。</translation>
+    </message>
+    <message>
+        <source>Pick a symbol, or switch the source to Custom series.</source>
+        <translation>请选择证券代码，或将数据源切换为“自定义序列”。</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>Downloading %1 of daily prices for %2…</source>
+        <translation>正在下载 %2 的日线价格，时间范围为 %1…</translation>
+    </message>
+    <message>
+        <source> vs </source>
+        <translation> 对比 </translation>
+    </message>
+    <message>
+        <source>Could not download prices</source>
+        <translation>无法下载价格</translation>
+    </message>
+    <message>
+        <source>Only %1 common trading days for %2 — pick a longer period or other symbols.</source>
+        <translation>%2 仅有 %1 个共同交易日，请延长时间范围或选择其他证券。</translation>
+    </message>
+    <message>
+        <source>Not enough history</source>
+        <translation>历史数据不足</translation>
+    </message>
+    <message>
+        <source>Data: %1 · %2 of daily prices · %3 trading days · last %4</source>
+        <translation>数据：%1 · %2 的日线价格 · %3 个交易日 · 截至 %4</translation>
+    </message>
+    <message>
+        <source>No daily prices for %1: %2</source>
+        <translation>未获取到 %1 的日线价格：%2</translation>
+    </message>
+    <message>
+        <source>the data source did not answer</source>
+        <translation>数据源未响应</translation>
+    </message>
+    <message>
+        <source>No answer from the price source for %1 within %2 s — check the connection and press RETRY.</source>
+        <translation>%1 的价格数据源在 %2 秒内未响应，请检查网络连接并点击“重试”。</translation>
+    </message>
+    <message>
+        <source>Fitting the OLS regression…</source>
+        <translation>正在拟合 OLS 回归…</translation>
+    </message>
+    <message>
+        <source>Regressor</source>
+        <translation>解释变量</translation>
+    </message>
+    <message>
+        <source>Fitting the ARIMA model and forecasting…</source>
+        <translation>正在拟合 ARIMA 模型并预测…</translation>
+    </message>
+    <message>
+        <source>Running the ADF and KPSS tests…</source>
+        <translation>正在进行 ADF 和 KPSS 检验…</translation>
+    </message>
+    <message>
+        <source>ADF Regression</source>
+        <translation>ADF 回归</translation>
+    </message>
+    <message>
+        <source>KPSS Regression</source>
+        <translation>KPSS 回归</translation>
+    </message>
+    <message>
+        <source>Computing the ACF and PACF…</source>
+        <translation>正在计算 ACF 和 PACF…</translation>
+    </message>
+    <message>
+        <source>Testing Granger causality…</source>
+        <translation>正在进行格兰杰因果检验…</translation>
+    </message>
+    <message>
+        <source>Cause (x)</source>
+        <translation>原因变量（x）</translation>
+    </message>
+    <message>
+        <source>Computing statistics and normality tests…</source>
+        <translation>正在计算统计量并进行正态性检验…</translation>
+    </message>
+    <message>
+        <source>Cointegration</source>
+        <translation>协整</translation>
+    </message>
+    <message>
+        <source>Testing cointegration (Engle-Granger)…</source>
+        <translation>正在进行协整检验（Engle-Granger）…</translation>
+    </message>
+    <message>
+        <source>Leg X</source>
+        <translation>标的 X</translation>
+    </message>
+    <message>
+        <source>Leg Y price levels (&gt;= 30), e.g. the first ticker's closes</source>
+        <translation>标的 Y 的价格序列（至少 30 个值），例如第一个证券的收盘价</translation>
+    </message>
+    <message>
+        <source>y (Leg Y levels)</source>
+        <translation>y（标的 Y 价格）</translation>
+    </message>
+    <message>
+        <source>250-pt synthetic leg Y = 2 + 1.5·X + mean-reverting noise</source>
+        <translation>250 个合成观测值，Y = 2 + 1.5·X + 均值回归噪声</translation>
+    </message>
+    <message>
+        <source>Leg X price levels (same length and dates as y)</source>
+        <translation>标的 X 的价格序列（与 y 的长度和日期一致）</translation>
+    </message>
+    <message>
+        <source>x (Leg X levels)</source>
+        <translation>x（标的 X 价格）</translation>
+    </message>
+    <message>
+        <source>250-pt synthetic random walk (leg X of the same pair)</source>
+        <translation>250 个合成随机游走观测值（同一配对的标的 X）</translation>
+    </message>
+    <message>
+        <source>Deterministic terms of the cointegrating regression: c = constant, ct = constant + trend, ctt = constant + trend + quadratic trend, n = none</source>
+        <translation>协整回归的确定性项。c 为常数，ct 为常数和趋势，ctt 为常数、趋势和二次趋势，n 为无确定性项。</translation>
+    </message>
+    <message>
+        <source>Trend Terms</source>
+        <translation>趋势项</translation>
+    </message>
+    <message>
+        <source>Engle-Granger: H₀ = no cointegration. p &lt; 0.05 ⇒ the spread y − α − β·x mean-reverts. A custom series takes price levels of both legs on the same dates, not returns.</source>
+        <translation>Engle-Granger 检验的原假设 H₀ 为不存在协整。p &lt; 0.05 表明价差 y − α − β·x 具有均值回归特性。自定义序列请使用两个标的在相同日期的价格，勿填收益率。</translation>
+    </message>
+    <message>
+        <source>TEST COINTEGRATION</source>
+        <translation>检验协整</translation>
+    </message>
+    <message>
+        <source>Cointegration needs at least 30 observations in both legs.</source>
+        <translation>协整检验要求两个标的各有至少 30 个观测值。</translation>
+    </message>
+    <message>
+        <source>Testing cointegration on %1 paired observations (Engle-Granger)...</source>
+        <translation>正在对 %1 对观测值进行协整检验（Engle-Granger）…</translation>
+    </message>
+    <message>
+        <source>Rolling Beta</source>
+        <translation>滚动 β</translation>
+    </message>
+    <message>
+        <source>Rolling the beta regression…</source>
+        <translation>正在进行滚动 β 回归…</translation>
+    </message>
+    <message>
+        <source>Dependent y, e.g. the asset's daily returns (&gt;= 20)</source>
+        <translation>因变量 y，例如资产的日收益率（至少 20 个值）</translation>
+    </message>
+    <message>
+        <source>y (Asset)</source>
+        <translation>y（资产）</translation>
+    </message>
+    <message>
+        <source>250 synthetic asset returns whose beta steps from 0.6 to 1.4</source>
+        <translation>250 个合成资产收益率，β 从 0.6 跳升至 1.4</translation>
+    </message>
+    <message>
+        <source>Regressor x, e.g. the benchmark's daily returns (same length as y)</source>
+        <translation>解释变量 x，例如基准的日收益率（与 y 等长）</translation>
+    </message>
+    <message>
+        <source>x (Benchmark)</source>
+        <translation>x（基准）</translation>
+    </message>
+    <message>
+        <source>250 synthetic benchmark returns (pairs with the asset sample)</source>
+        <translation>250 个合成基准收益率（与资产样本配对）</translation>
+    </message>
+    <message>
+        <source>Each point is an OLS of y on x with an intercept over the trailing window; the first window − 1 points have no estimate.</source>
+        <translation>每个点均用截至该点的窗口数据进行含截距的 y 对 x 的 OLS 回归。前“窗口长度 − 1”个点没有估计值。</translation>
+    </message>
+    <message>
+        <source>RUN ROLLING REGRESSION</source>
+        <translation>执行滚动回归</translation>
+    </message>
+    <message>
+        <source>Rolling OLS needs at least 20 observations in both series.</source>
+        <translation>滚动 OLS 要求两个序列各有至少 20 个观测值。</translation>
+    </message>
+    <message>
+        <source>The window (%1) is longer than the series (%2 observations).</source>
+        <translation>窗口长度（%1）超过序列长度（%2 个观测值）。</translation>
+    </message>
+    <message>
+        <source>Rolling a %1-observation OLS window over %2 points...</source>
+        <translation>正在对 %2 个数据点进行窗口长度为 %1 的滚动 OLS 回归…</translation>
+    </message>
+    <message>
+        <source>Fitting the Markov regime model…</source>
+        <translation>正在拟合马尔可夫状态转换模型…</translation>
+    </message>
+    <message>
+        <source>Regimes</source>
+        <translation>状态转换</translation>
+    </message>
+    <message>
+        <source>Return series (&gt;= 60, and &gt;= 30 per regime) — returns, not prices</source>
+        <translation>收益率序列（至少 60 个值，每个状态至少 30 个值），请勿填价格</translation>
+    </message>
+    <message>
+        <source>600 synthetic daily returns alternating calm and turbulent spells</source>
+        <translation>600 个合成日收益率，平稳期与剧烈波动期交替出现</translation>
+    </message>
+    <message>
+        <source>Regimes (k)</source>
+        <translation>状态数（k）</translation>
+    </message>
+    <message>
+        <source>true: each regime has its own variance (volatility regimes). false: the regimes differ in mean only.</source>
+        <translation>是：各状态的方差不同（波动率状态）。否：各状态仅均值不同。</translation>
+    </message>
+    <message>
+        <source>Switching Variance</source>
+        <translation>方差随状态变化</translation>
+    </message>
+    <message>
+        <source>Markov-switching (Hamilton) mean / variance model. Regimes are numbered by volatility: regime 0 is the calmest.</source>
+        <translation>马尔可夫状态转换（Hamilton）均值/方差模型。按波动率给状态编号，状态 0 的波动率最低。</translation>
+    </message>
+    <message>
+        <source>FIT REGIME MODEL</source>
+        <translation>拟合状态转换模型</translation>
+    </message>
+    <message>
+        <source>A %1-regime model needs at least %2 returns; you provided %3.</source>
+        <translation>%1 状态模型至少需要 %2 个收益率，当前有 %3 个。</translation>
+    </message>
+    <message>
+        <source>Fitting a %1-regime Markov-switching model on %2 returns...</source>
+        <translation>正在用 %2 个收益率拟合含 %1 个状态的马尔可夫状态转换模型…</translation>
+    </message>
+    <message>
+        <source>Running the principal component analysis…</source>
+        <translation>正在进行主成分分析…</translation>
+    </message>
+    <message>
+        <source>One series per ticker: AAPL: 0.012, -0.004, …; MSFT: …  (&gt;= 2 series, same length, &gt;= 20 values)</source>
+        <translation>每个证券代码对应一个序列，如 AAPL: 0.012, -0.004, …; MSFT: …（至少 2 个等长序列，每个至少 20 个值）</translation>
+    </message>
+    <message>
+        <source>Named Series</source>
+        <translation>命名序列</translation>
+    </message>
+    <message>
+        <source>4 synthetic return series (SYN1–SYN4) driven by one common factor</source>
+        <translation>由同一个公共因子驱动的 4 个合成收益率序列（SYN1–SYN4）</translation>
+    </message>
+    <message>
+        <source>Of a custom series: prices are converted to simple returns before the decomposition. A ticker source always provides daily returns.</source>
+        <translation>自定义序列中的价格会在分解前转换为简单收益率。以证券代码为数据源时始终使用日收益率。</translation>
+    </message>
+    <message>
+        <source>Input Type</source>
+        <translation>输入类型</translation>
+    </message>
+    <message>
+        <source>Components</source>
+        <translation>主成分数</translation>
+    </message>
+    <message>
+        <source>true: correlation-matrix PCA (each series scaled to unit variance). false: covariance matrix (high-volatility series dominate).</source>
+        <translation>是：基于相关系数矩阵进行 PCA（各序列缩放至单位方差）。否：使用协方差矩阵（高波动率序列占主导）。</translation>
+    </message>
+    <message>
+        <source>Standardize</source>
+        <translation>标准化</translation>
+    </message>
+    <message>
+        <source>RUN PCA</source>
+        <translation>执行 PCA</translation>
+    </message>
+    <message>
+        <source>PCA needs at least 2 named series (NAME: values; NAME: values).</source>
+        <translation>PCA 至少需要 2 个命名序列（NAME: values; NAME: values）。</translation>
+    </message>
+    <message>
+        <source>PCA needs at least 20 values per series; you provided %1.</source>
+        <translation>PCA 要求每个序列至少有 20 个值，当前有 %1 个。</translation>
+    </message>
+    <message>
+        <source>Components (%1) cannot exceed the number of series (%2).</source>
+        <translation>主成分数（%1）不能超过序列数（%2）。</translation>
+    </message>
+    <message>
+        <source>Running PCA on %1 series × %2 observations...</source>
+        <translation>正在对 %1 个序列 × %2 个观测值进行 PCA…</translation>
+    </message>
+    <message>
+        <source>Decomposing the series (STL)…</source>
+        <translation>正在进行序列分解（STL）…</translation>
+    </message>
+    <message>
+        <source>STL Decompose</source>
+        <translation>STL 分解</translation>
+    </message>
+    <message>
+        <source>Time series values (&gt;= 24 and at least two full seasons)</source>
+        <translation>时间序列值（至少 24 个，且覆盖至少两个完整季节周期）</translation>
+    </message>
+    <message>
+        <source>Robust STL down-weights outliers so a few spikes do not bend the trend.</source>
+        <translation>稳健 STL 会降低离群值的权重，避免个别尖峰扭曲趋势。</translation>
+    </message>
+    <message>
+        <source>DECOMPOSE (STL)</source>
+        <translation>分解（STL）</translation>
+    </message>
+    <message>
+        <source>STL needs at least 24 observations; you provided %1.</source>
+        <translation>STL 至少需要 24 个观测值，当前有 %1 个。</translation>
+    </message>
+    <message>
+        <source>A period of %1 needs at least %2 observations (two full seasons); you provided %3.</source>
+        <translation>周期为 %1 时至少需要 %2 个观测值（两个完整季节周期），当前有 %3 个。</translation>
+    </message>
+    <message>
+        <source>ARIMA FORECAST  ·  95% INTERVAL  ·  FROM THE LAST ACTUAL</source>
+        <translation>ARIMA 预测  ·  95% 预测区间  ·  从最后实际值开始</translation>
+    </message>
+    <message>
+        <source>ACF BY LAG  ·  SIGNIFICANT IF |ACF| &gt; %1</source>
+        <translation>各滞后阶的 ACF  ·  |ACF| &gt; %1 时显著</translation>
+    </message>
+    <message>
+        <source>PACF BY LAG  ·  SIGNIFICANT IF |PACF| &gt; %1</source>
+        <translation>各滞后阶的 PACF  ·  |PACF| &gt; %1 时显著</translation>
+    </message>
+    <message>
+        <source>COINTEGRATED</source>
+        <translation>存在协整</translation>
+    </message>
+    <message>
+        <source>NOT COINTEGRATED</source>
+        <translation>未发现协整</translation>
+    </message>
+    <message>
+        <source>%1 AT 5%  |  EG t = %2  vs 5% CRITICAL %3  |  TREND TERMS '%4'</source>
+        <translation>5% 显著性水平下%1  |  EG t = %2，5% 临界值为 %3  |  趋势项“%4”</translation>
+    </message>
+    <message>
+        <source>EG p-VALUE</source>
+        <translation>EG p 值</translation>
+    </message>
+    <message>
+        <source>HEDGE RATIO β</source>
+        <translation>对冲比率 β</translation>
+    </message>
+    <message>
+        <source>SPREAD Z (LAST)</source>
+        <translation>最新价差 Z 分数</translation>
+    </message>
+    <message>
+        <source>%1 periods</source>
+        <translation>%1 期</translation>
+    </message>
+    <message>
+        <source>EG t-STATISTIC</source>
+        <translation>EG t 统计量</translation>
+    </message>
+    <message>
+        <source>CRITICAL 1%</source>
+        <translation>1% 临界值</translation>
+    </message>
+    <message>
+        <source>CRITICAL 5%</source>
+        <translation>5% 临界值</translation>
+    </message>
+    <message>
+        <source>CRITICAL 10%</source>
+        <translation>10% 临界值</translation>
+    </message>
+    <message>
+        <source>SPREAD ADF p (REF.)</source>
+        <translation>价差 ADF p 值（参考）</translation>
+    </message>
+    <message>
+        <source>Plain ADF p-value of the fitted spread, for reference only: it ignores that β was estimated and is too optimistic. The verdict uses the Engle-Granger p-value.</source>
+        <translation>拟合价差的普通 ADF p 值仅供参考。该检验忽略了 β 来自估计这一点，结果偏乐观。结论以 Engle-Granger 检验的 p 值为准。</translation>
+    </message>
+    <message>
+        <source>INTERCEPT α</source>
+        <translation>截距 α</translation>
+    </message>
+    <message>
+        <source>REGRESSION R²</source>
+        <translation>回归 R²</translation>
+    </message>
+    <message>
+        <source>SPREAD σ</source>
+        <translation>价差 σ</translation>
+    </message>
+    <message>
+        <source>SPREAD  ·  y − α − β·x  ·  MEAN AND ±2σ</source>
+        <translation>价差  ·  y − α − β·x  ·  均值和 ±2σ</translation>
+    </message>
+    <message>
+        <source>Spread</source>
+        <translation>价差</translation>
+    </message>
+    <message>
+        <source>SPREAD = %1  ·  LAST %2  ·  Z = (LAST − MEAN) / σ</source>
+        <translation>价差 = %1  ·  最新值 %2  ·  Z =（最新值 − 均值）/ σ</translation>
+    </message>
+    <message>
+        <source>%1 (p=%2)  ·  β=%3  ·  z=%4  ·  half-life %5</source>
+        <translation>%1（p=%2）  ·  β=%3  ·  z=%4  ·  半衰期 %5</translation>
+    </message>
+    <message>
+        <source>LAST β</source>
+        <translation>最新 β</translation>
+    </message>
+    <message>
+        <source>LAST α (PER PERIOD)</source>
+        <translation>最新 α（每期）</translation>
+    </message>
+    <message>
+        <source>LAST R²</source>
+        <translation>最新 R²</translation>
+    </message>
+    <message>
+        <source>WINDOWS FITTED</source>
+        <translation>已拟合窗口数</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>β MIN</source>
+        <translation>最小 β</translation>
+    </message>
+    <message>
+        <source>β MAX</source>
+        <translation>最大 β</translation>
+    </message>
+    <message>
+        <source>β MEAN</source>
+        <translation>平均 β</translation>
+    </message>
+    <message>
+        <source>ROLLING β  ·  %1-OBSERVATION WINDOW</source>
+        <translation>滚动 β  ·  窗口长度 %1 个观测值</translation>
+    </message>
+    <message>
+        <source>Mean β</source>
+        <translation>平均 β</translation>
+    </message>
+    <message>
+        <source>R² OF EACH WINDOW</source>
+        <translation>各窗口的 R²</translation>
+    </message>
+    <message>
+        <source>Obs / Date</source>
+        <translation>观测序号 / 日期</translation>
+    </message>
+    <message>
+        <source>Rolling β (window %1): last %2  ·  range %3 – %4</source>
+        <translation>滚动 β（窗口 %1）：最新值 %2  ·  范围 %3 – %4</translation>
+    </message>
+    <message>
+        <source>Regime 0 (calmest)</source>
+        <translation>状态 0（波动率最低）</translation>
+    </message>
+    <message>
+        <source>Regime 0 (lowest mean)</source>
+        <translation>状态 0（均值最低）</translation>
+    </message>
+    <message>
+        <source>Regime %1</source>
+        <translation>状态 %1</translation>
+    </message>
+    <message>
+        <source>CURRENT REGIME %1 OF %2  ·  P = %3  ·  REGIMES NUMBERED BY %4</source>
+        <translation>当前状态 %1，共 %2 个状态  ·  P = %3  ·  按%4编号</translation>
+    </message>
+    <message>
+        <source>CURRENT REGIME</source>
+        <translation>当前状态</translation>
+    </message>
+    <message>
+        <source>P(CURRENT)</source>
+        <translation>当前状态概率</translation>
+    </message>
+    <message>
+        <source>CONVERGED</source>
+        <translation>已收敛</translation>
+    </message>
+    <message>
+        <source>SWITCHING VARIANCE</source>
+        <translation>方差随状态变化</translation>
+    </message>
+    <message>
+        <source>REGIMES  ·  MEAN AND σ PER PERIOD  ·  DURATION IN PERIODS</source>
+        <translation>各状态  ·  每期均值和 σ  ·  持续时间以期为单位</translation>
+    </message>
+    <message>
+        <source>Exp. Duration</source>
+        <translation>预期持续期</translation>
+    </message>
+    <message>
+        <source>Regime</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Share of Time</source>
+        <translation>时间占比</translation>
+    </message>
+    <message>
+        <source>%1  ◀ current</source>
+        <translation>%1  ◀ 当前</translation>
+    </message>
+    <message>
+        <source>TRANSITION MATRIX  ·  P(TOMORROW = COLUMN | TODAY = ROW)</source>
+        <translation>转移矩阵  ·  P（明日状态为列 | 今日状态为行）</translation>
+    </message>
+    <message>
+        <source>From \ To</source>
+        <translation>起始状态 \ 目标状态</translation>
+    </message>
+    <message>
+        <source>SMOOTHED REGIME PROBABILITIES  ·  P(REGIME AT t | ALL DATA)</source>
+        <translation>平滑状态概率  ·  P（t 时刻的状态 | 全部数据）</translation>
+    </message>
+    <message>
+        <source>P(REGIME %1)</source>
+        <translation>P（状态 %1）</translation>
+    </message>
+    <message>
+        <source>P(REGIME 0)</source>
+        <translation>P（状态 0）</translation>
+    </message>
+    <message>
+        <source>Current regime %1 (p=%2)  ·  %3 regimes  ·  AIC %4</source>
+        <translation>当前状态 %1（p=%2）  ·  共 %3 个状态  ·  AIC %4</translation>
+    </message>
+    <message>
+        <source>%1 MATRIX  ·  %2 SERIES × %3 OBS  ·  INPUT %4  ·  %5 COMPONENTS</source>
+        <translation>%1矩阵  ·  %2 个序列 × %3 个观测值  ·  输入 %4  ·  %5 个主成分</translation>
+    </message>
+    <message>
+        <source>PC1 EXPLAINS</source>
+        <translation>第一主成分解释率</translation>
+    </message>
+    <message>
+        <source>FIRST %1 EXPLAIN</source>
+        <translation>前 %1 个主成分累计解释率</translation>
+    </message>
+    <message>
+        <source>PC1 EIGENVALUE</source>
+        <translation>第一主成分特征值</translation>
+    </message>
+    <message>
+        <source>MATRIX</source>
+        <translation>矩阵</translation>
+    </message>
+    <message>
+        <source>EXPLAINED VARIANCE BY COMPONENT  ·  %</source>
+        <translation>各主成分的方差解释率  ·  %</translation>
+    </message>
+    <message>
+        <source>Explained</source>
+        <translation>解释率</translation>
+    </message>
+    <message>
+        <source>LOADINGS  ·  SIGN-FIXED SO EACH COMPONENT SUMS ≥ 0</source>
+        <translation>载荷  ·  已调整符号，使每个主成分的载荷之和 ≥ 0</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>SCORES OF THE LAST OBSERVATION  ·  %1</source>
+        <translation>最后一个观测值的主成分得分  ·  %1</translation>
+    </message>
+    <message>
+        <source>PC1 explains %1  ·  first %2 explain %3</source>
+        <translation>第一主成分解释率 %1  ·  前 %2 个主成分累计解释率 %3</translation>
+    </message>
+    <message>
+        <source>Only %1 observations: rolling-IC statistics (std, ICIR, positive rate) need at least %2. IC shown is the full-sample correlation.</source>
+        <translation>只有 %1 个观测值。计算滚动 IC 统计量（标准差、ICIR 和正值占比）至少需要 %2 个观测值。此处的 IC 为全样本相关系数。</translation>
+    </message>
+    <message>
+        <source>Weights were estimated on these returns and the composite IC is measured on the same sample (in-sample); expect a lower IC out of sample.</source>
+        <translation>估计因子权重和计算复合因子 IC 使用了同一组收益率样本，样本外 IC 可能更低。</translation>
+    </message>
+    <message>
+        <source>obs %1</source>
+        <translation>观测 %1</translation>
+    </message>
+    <message>
+        <source>pure naive (repeat last)</source>
+        <translation>朴素法（沿用最后一个值）</translation>
+    </message>
+    <message>
+        <source>seasonal naive (s=%1)</source>
+        <translation>季节性朴素法（s=%1）</translation>
+    </message>
+    <message>
+        <source>x Granger-causes y at lag(s) [%1]</source>
+        <translation>在滞后阶数 [%1] 下，x 是 y 的格兰杰原因</translation>
+    </message>
+    <message>
+        <source>no Granger-causality from x to y at any tested lag</source>
+        <translation>在检验的所有滞后阶数下，均未发现 x 是 y 的格兰杰原因</translation>
+    </message>
+    <message>
+        <source>% of Portfolio</source>
+        <translation>投资组合占比 %</translation>
+    </message>
+    <message>
+        <source>REQUESTED</source>
+        <translation>请求步数</translation>
+    </message>
+    <message>
+        <source>OUT-OF-SAMPLE EVALUATION  |  %1  |  %2 → %3</source>
+        <translation>样本外评估  |  %1  |  %2 → %3</translation>
+    </message>
+    <message>
+        <source>AGENT RETURN</source>
+        <translation>智能体收益率</translation>
+    </message>
+    <message>
+        <source>BUY &amp; HOLD</source>
+        <translation>买入并持有</translation>
+    </message>
+    <message>
+        <source>EXCESS VS HOLD</source>
+        <translation>相对持有的超额收益</translation>
+    </message>
+    <message>
+        <source>TRAIN BARS</source>
+        <translation>训练集 K 线数</translation>
+    </message>
+    <message>
+        <source>TEST BARS</source>
+        <translation>测试集 K 线数</translation>
+    </message>
+    <message>
+        <source>EVAL EPISODES</source>
+        <translation>评估回合数</translation>
+    </message>
+    <message>
+        <source>Model saved to %1</source>
+        <translation>模型已保存至 %1</translation>
+    </message>
+    <message>
+        <source>The model could not be saved: %1</source>
+        <translation>模型保存失败：%1</translation>
+    </message>
+    <message>
+        <source>REPLAY  |  %1  |  %2 → %3</source>
+        <translation>回放  |  %1  |  %2 → %3</translation>
+    </message>
+    <message>
+        <source>BARS</source>
+        <translation>K 线数</translation>
+    </message>
+    <message>
+        <source>TRAINED ON</source>
+        <translation>训练区间</translation>
+    </message>
+    <message>
+        <source>Model %1</source>
+        <translation>模型 %1</translation>
+    </message>
+    <message>
+        <source>Evaluated %1 on %2 — agent %3 vs buy &amp; hold %4</source>
+        <translation>%1 在 %2 上的评估结果：智能体收益率 %3，买入并持有收益率 %4</translation>
+    </message>
+    <message>
+        <source>NO DATASET</source>
+        <translation>无数据集</translation>
+    </message>
+    <message>
+        <source>qlib (with its online module) is not installed</source>
+        <translation>未安装包含在线学习模块的 qlib</translation>
+    </message>
+    <message>
+        <source>Dataset %1: %2 → %3</source>
+        <translation>数据集 %1：%2 → %3</translation>
+    </message>
+    <message>
+        <source>qlib is installed but there is no local market dataset; build one with BUILD FROM YAHOO (Model Library, Factor Discovery, Live Signals)</source>
+        <translation>已安装 qlib，但缺少本地行情数据集。可在模型库、因子发现或实时信号中选择“从 Yahoo 构建”。</translation>
+    </message>
+    <message>
+        <source>No online models yet</source>
+        <translation>暂无在线模型</translation>
+    </message>
+    <message>
+        <source>An online model learns one sample at a time. Create one with the form above — it appears here.</source>
+        <translation>在线模型每次学习一个样本。用上方表单创建模型后，即可在这里查看。</translation>
+    </message>
+    <message>
+        <source>An online model learns one sample at a time. Create one and it is listed here.</source>
+        <translation>在线模型每次学习一个样本。创建后即可在这里查看。</translation>
+    </message>
+    <message>
+        <source>PREDICTIONS BY INPUT ROW</source>
+        <translation>逐行预测结果</translation>
+    </message>
+    <message>
+        <source>Dir. Hit Rate</source>
+        <translation>方向命中率</translation>
+    </message>
+    <message>
+        <source>DATA  |  %1  |  train %2  |  hold-out %3  |  target: %4</source>
+        <translation>数据  |  %1  |  训练集 %2  |  留出集 %3  |  目标：%4</translation>
+    </message>
+    <message>
+        <source>%1 daily bars (%2 → %3)  ·  %4 train / %5 hold-out rows  ·  %6 rows purged at the split so no training label overlaps the hold-out  ·  %7</source>
+        <translation>%1 根日 K 线（%2 → %3）  ·  训练集 %4 行，留出集 %5 行  ·  分割处剔除 %6 行，避免训练标签与留出集重叠  ·  %7</translation>
+    </message>
+    <message>
+        <source>baseline</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>HOLD-OUT ACCURACY</source>
+        <translation>留出集准确率</translation>
+    </message>
+    <message>
+        <source>HOLD-OUT R²</source>
+        <translation>留出集 R²</translation>
+    </message>
+    <message>
+        <source>BASELINE ACCURACY</source>
+        <translation>基准准确率</translation>
+    </message>
+    <message>
+        <source>BASELINE R²</source>
+        <translation>基准 R²</translation>
+    </message>
+    <message>
+        <source>BEATS BASELINE</source>
+        <translation>优于基准</translation>
+    </message>
+    <message>
+        <source>NO EDGE</source>
+        <translation>未优于基准</translation>
+    </message>
+    <message>
+        <source>VERDICT</source>
+        <translation>结论</translation>
+    </message>
+    <message>
+        <source>RANKING  |  %1  |  by %2 on the hold-out window</source>
+        <translation>排名  |  %1  |  按留出集的%2排序</translation>
+    </message>
+    <message>
+        <source>accuracy</source>
+        <translation>准确率</translation>
+    </message>
+    <message>
+        <source>NOT TRAINED  ·  %1</source>
+        <translation>未训练  ·  %1</translation>
+    </message>
+    <message>
+        <source>Best: %1 — %2 %3 vs baseline %4</source>
+        <translation>最佳模型：%1，%2 为 %3，基准为 %4</translation>
+    </message>
+    <message>
+        <source>MEMBERS</source>
+        <translation>成员数</translation>
+    </message>
+    <message>
+        <source>TASK</source>
+        <translation>任务</translation>
+    </message>
+    <message>
+        <source>ENSEMBLE ACCURACY</source>
+        <translation>集成模型准确率</translation>
+    </message>
+    <message>
+        <source>ENSEMBLE R²</source>
+        <translation>集成模型 R²</translation>
+    </message>
+    <message>
+        <source>BEST MEMBER</source>
+        <translation>最佳成员</translation>
+    </message>
+    <message>
+        <source>BASELINE</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>BEATS ITS MEMBERS</source>
+        <translation>优于所有成员</translation>
+    </message>
+    <message>
+        <source>NO GAIN OVER BEST MEMBER</source>
+        <translation>未优于最佳成员</translation>
+    </message>
+    <message>
+        <source>%1 ensemble</source>
+        <translation>%1集成</translation>
+    </message>
+    <message>
+        <source>HOLD-OUT SCORES  |  members, ensemble, baseline</source>
+        <translation>留出集得分  |  成员、集成模型与基准</translation>
+    </message>
+    <message>
+        <source>%1 ensemble: %2 vs best member %3</source>
+        <translation>%1集成：%2，最佳成员为 %3</translation>
+    </message>
+    <message>
+        <source>CV SCORE (%1)</source>
+        <translation>交叉验证得分（%1）</translation>
+    </message>
+    <message>
+        <source>%1 · %2 candidate(s)</source>
+        <translation>%1 · %2 组候选参数</translation>
+    </message>
+    <message>
+        <source>SEARCH</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>FOLDS</source>
+        <translation>折数</translation>
+    </message>
+    <message>
+        <source>MODEL KEY</source>
+        <translation>模型键</translation>
+    </message>
+    <message>
+        <source>%1 (tuned)</source>
+        <translation>%1（已调优）</translation>
+    </message>
+    <message>
+        <source>WALK-FORWARD CV  |  best parameters, %1 per fold</source>
+        <translation>滚动交叉验证  |  最佳参数下各折的 %1</translation>
+    </message>
+    <message>
+        <source>Fold %1</source>
+        <translation>第 %1 折</translation>
+    </message>
+    <message>
+        <source>%1 search: CV %2, hold-out %3 vs baseline %4</source>
+        <translation>%1搜索：交叉验证 %2，留出集 %3，基准 %4</translation>
+    </message>
+    <message>
+        <source>LAST BEST MODEL</source>
+        <translation>上次最佳模型</translation>
+    </message>
+    <message>
+        <source>STORED MODELS</source>
+        <translation>已保存模型数</translation>
+    </message>
+    <message>
+        <source>No trained models yet</source>
+        <translation>暂无已训练的模型</translation>
+    </message>
+    <message>
+        <source>Model Selection trains and ranks the candidates on one ticker; its results (and every tuning run) are listed here.</source>
+        <translation>“模型选择”会在同一标的上训练候选模型并排名。这里列出选择结果和每次调优结果。</translation>
+    </message>
+    <message>
+        <source>Hold-out</source>
+        <translation>留出集</translation>
+    </message>
+    <message>
+        <source>Horizon</source>
+        <translation>预测期</translation>
+    </message>
+    <message>
+        <source>%1  (best)</source>
+        <translation>%1（最佳）</translation>
+    </message>
+    <message>
+        <source>%1 d</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>R² </source>
+        <translation>R² </translation>
+    </message>
+    <message>
+        <source>acc </source>
+        <translation>准确率 </translation>
+    </message>
+    <message>
+        <source>TICKER</source>
+        <translation>股票代码</translation>
+    </message>
+    <message>
+        <source>FINAL TRAIN LOSS</source>
+        <translation>最终训练损失</translation>
+    </message>
+    <message>
+        <source>HOLD-OUT  |  %1  |  %2 sequences  |  %3-day forward return</source>
+        <translation>留出集  |  %1  |  %2 个序列  |  未来 %3 天收益率</translation>
+    </message>
+    <message>
+        <source>BASELINE RMSE</source>
+        <translation>基准 RMSE</translation>
+    </message>
+    <message>
+        <source>MSE / BASELINE</source>
+        <translation>MSE / 基准 MSE</translation>
+    </message>
+    <message>
+        <source>DIRECTION HIT RATE</source>
+        <translation>方向命中率</translation>
+    </message>
+    <message>
+        <source>BASELINE HIT RATE</source>
+        <translation>基准命中率</translation>
+    </message>
+    <message>
+        <source>IC (PRED vs ACTUAL)</source>
+        <translation>IC（预测值与实际值）</translation>
+    </message>
+    <message>
+        <source>HOLD-OUT: FORWARD RETURN, PREDICTED vs ACTUAL</source>
+        <translation>留出集未来收益率：预测值与实际值</translation>
+    </message>
+    <message>
+        <source>TRAINING LOSS BY EPOCH (standardised target)</source>
+        <translation>各轮训练损失（目标已标准化）</translation>
+    </message>
+    <message>
+        <source>DATA  ·  %1  ·  %2 bars %3  ·  train %4  ·  test %5  ·  %6-bar windows  ·  %7 rows purged at the split  ·  %8</source>
+        <translation>数据  ·  %1  ·  %2 根 K 线 %3  ·  训练集 %4  ·  测试集 %5  ·  每个窗口 %6 根 K 线  ·  分割处剔除 %7 行  ·  %8</translation>
+    </message>
+    <message>
+        <source>%1 on %2: hold-out MSE %3 × baseline</source>
+        <translation>%1 在 %2 上的留出集 MSE 为基准的 %3 倍</translation>
+    </message>
+    <message>
+        <source>Stochastic oscillator: %1 bars</source>
+        <translation>随机振荡指标：%1 根 K 线</translation>
+    </message>
+    <message>
+        <source>EFFICIENT FRONTIER  ·  IN THE UNITS OF THE INPUT RETURNS</source>
+        <translation>有效前沿  ·  单位与输入收益率一致</translation>
+    </message>
+    <message>
+        <source>Running the multi-agent analysis — several LLM calls, typically a few minutes…</source>
+        <translation>正在运行多智能体分析，需多次调用大语言模型，通常耗时几分钟…</translation>
+    </message>
+    <message>
+        <source>Multi-agent deep analysis</source>
+        <translation>多智能体深度分析</translation>
+    </message>
+    <message>
+        <source>A written research report: the orchestrator delegates the task to specialist agents (research, data analysis, risk, trading, portfolio) and combines their findings.</source>
+        <translation>协调智能体将任务分配给研究、数据分析、风险、交易和投资组合等专业智能体，汇总各方结论并生成研究报告。</translation>
+    </message>
+    <message>
+        <source>Calls the selected LLM profile many times · a few minutes · uses its tokens</source>
+        <translation>多次调用所选大语言模型 · 耗时几分钟 · 消耗该模型的 Token</translation>
+    </message>
+    <message>
+        <source>Conduct a full investment analysis of NVDA: research fundamentals, assess risks, and give a buy/sell/hold recommendation with a price target.</source>
+        <translation>请全面分析 NVDA 的投资价值，研究基本面、评估风险，并给出买入、卖出或持有建议及目标价。</translation>
+    </message>
+    <message>
+        <source>The Deep Agent is not available here (see the notice above).</source>
+        <translation>当前无法使用深度智能体（见上方提示）。</translation>
+    </message>
+    <message>
+        <source>Select an LLM profile before running (Settings &gt; LLM Config).</source>
+        <translation>请先在“设置 &gt; 大语言模型配置”中选择配置再运行。</translation>
+    </message>
+    <message>
+        <source>Running the multi-agent analysis — the orchestrator delegates to specialist agents and calls the LLM several times; this typically takes a few minutes…</source>
+        <translation>正在运行多智能体分析。协调智能体会将任务分配给专业智能体，并多次调用大语言模型，通常耗时几分钟…</translation>
+    </message>
+    <message>
+        <source>the deepagents library could not be loaded</source>
+        <translation>无法加载 deepagents 库</translation>
+    </message>
+    <message>
+        <source>Deep Agent library is not available (%1). A run uses the basic single-model fallback.</source>
+        <translation>深度智能体库不可用（%1）。运行时将改用基础单模型。</translation>
+    </message>
+    <message>
+        <source>Could not check Deep Agent availability: %1</source>
+        <translation>无法检查深度智能体是否可用：%1</translation>
+    </message>
+    <message>
+        <source>no diagnostic output</source>
+        <translation>无诊断输出</translation>
+    </message>
+    <message>
+        <source>Subagents: %1</source>
+        <translation>子智能体：%1</translation>
+    </message>
+    <message>
+        <source>A few minutes</source>
+        <translation>几分钟</translation>
+    </message>
+    <message>
+        <source>Checking the RD-Agent installation…</source>
+        <translation>正在检查 RD-Agent 的安装情况…</translation>
+    </message>
+    <message>
+        <source>START MCP TOOLS</source>
+        <translation>启动 MCP 工具</translation>
+    </message>
+    <message>
+        <source>Start the Fincept MCP tool server.
+Gives RD-Agent loops access to market data,
+financial news and economics tools.
+The server keeps running until the terminal exits.</source>
+        <translation>启动 Fincept MCP 工具服务器。
+RD-Agent 可在每轮迭代中使用行情、
+财经新闻和经济数据工具。
+服务器会持续运行至终端退出。</translation>
+    </message>
+    <message>
+        <source>MCP STATUS</source>
+        <translation>MCP 状态</translation>
+    </message>
+    <message>
+        <source>Report whether the MCP tool server is installed and which ports are live.</source>
+        <translation>检查是否已安装 MCP 工具服务器，并列出正在使用的端口。</translation>
+    </message>
+    <message>
+        <source>Querying MCP status...</source>
+        <translation>正在查询 MCP 状态…</translation>
+    </message>
+    <message>
+        <source>Use Fincept MCP tools</source>
+        <translation>使用 Fincept MCP 工具</translation>
+    </message>
+    <message>
+        <source>Give Factor Mining, Model Optimization and Quant Research runs the Fincept MCP
+tools (market data, news, economics). The tool server is started if needed.</source>
+        <translation>允许因子挖掘、模型优化和量化研究使用 Fincept MCP 工具
+（行情、新闻、经济数据）。需要时会自动启动工具服务器。</translation>
+    </message>
+    <message>
+        <source>Runs in the background for tens of minutes to hours · calls the selected LLM every iteration · follow it in Task Monitor</source>
+        <translation>后台运行数十分钟到数小时 · 每轮调用所选大语言模型 · 可在任务监控中查看进度</translation>
+    </message>
+    <message>
+        <source>Tens of minutes to hours in the background</source>
+        <translation>后台运行数十分钟到数小时</translation>
+    </message>
+    <message>
+        <source>Discover momentum-based alpha factors for US equities</source>
+        <translation>挖掘基于动量的美股 Alpha 因子</translation>
+    </message>
+    <message>
+        <source>Factor mining</source>
+        <translation>因子挖掘</translation>
+    </message>
+    <message>
+        <source>Proposes, codes, backtests and refines alpha factors until the target IC is reached; the factors it finds appear in Task Monitor (GET FACTORS).</source>
+        <translation>反复提出、编写、回测和改进 Alpha 因子，直到达到目标 IC。可在任务监控中点击“获取因子”查看结果。</translation>
+    </message>
+    <message>
+        <source>Model optimisation</source>
+        <translation>模型优化</translation>
+    </message>
+    <message>
+        <source>Tunes the model iteratively for the chosen target; the best models appear in Task Monitor (GET MODEL).</source>
+        <translation>针对所选目标迭代调优模型。可在任务监控中点击“获取模型”查看最佳模型。</translation>
+    </message>
+    <message>
+        <source>Build a quantitative equity strategy for mid-cap US stocks</source>
+        <translation>为美国中盘股构建量化交易策略</translation>
+    </message>
+    <message>
+        <source>Quant research</source>
+        <translation>量化研究</translation>
+    </message>
+    <message>
+        <source>Runs the whole pipeline end to end: factors, a model, a backtest, refined over the iterations; results in Task Monitor.</source>
+        <translation>依次挖掘因子、训练模型、开展回测，并在多轮迭代中改进。可在任务监控中查看结果。</translation>
+    </message>
+    <message>
+        <source>GET MODEL</source>
+        <translation>获取模型</translation>
+    </message>
+    <message>
+        <source>TASK STATUS</source>
+        <translation>任务状态</translation>
+    </message>
+    <message>
+        <source>No RD-Agent tasks in this session</source>
+        <translation>本次会话暂无 RD-Agent 任务</translation>
+    </message>
+    <message>
+        <source>Tasks you start in Factor Mining, Model Optimization or Quant Research are listed here with their progress, best IC and results.</source>
+        <translation>这里会列出你在因子挖掘、模型优化或量化研究中启动的任务，并显示进度、最佳 IC 和结果。</translation>
+    </message>
+    <message>
+        <source>Refreshing task list...</source>
+        <translation>正在刷新任务列表…</translation>
+    </message>
+    <message>
+        <source>Select a row or type a task ID first.</source>
+        <translation>请先选择一行或输入任务 ID。</translation>
+    </message>
+    <message>
+        <source>Select a task row (or paste a task ID) before using this action.</source>
+        <translation>请先选择一条任务或粘贴任务 ID，再执行此操作。</translation>
+    </message>
+    <message>
+        <source>Stopping %1...</source>
+        <translation>正在停止 %1…</translation>
+    </message>
+    <message>
+        <source>Select an LLM profile before resuming (Settings &gt; LLM Config).</source>
+        <translation>请先在“设置 &gt; 大语言模型配置”中选择配置再恢复任务。</translation>
+    </message>
+    <message>
+        <source>Resuming %1...</source>
+        <translation>正在恢复 %1…</translation>
+    </message>
+    <message>
+        <source>Loading factors for %1...</source>
+        <translation>正在加载 %1 的因子…</translation>
+    </message>
+    <message>
+        <source>Loading optimized model for %1...</source>
+        <translation>正在加载 %1 的优化模型…</translation>
+    </message>
+    <message>
+        <source>Querying %1...</source>
+        <translation>正在查询 %1…</translation>
+    </message>
+    <message>
+        <source>Scoring the instruments with the model…</source>
+        <translation>正在用模型为各标的评分…</translation>
+    </message>
+    <message>
+        <source>Reading the model's feature importance…</source>
+        <translation>正在读取模型的特征重要性…</translation>
+    </message>
+    <message>
+        <source>Train a model first in Model Library &gt; Train Model: its id is filled in here.</source>
+        <translation>请先在“模型库 &gt; 训练模型”中训练模型，模型 ID 会自动填入此处。</translation>
+    </message>
+    <message>
+        <source>Needs a trained model · about a minute, locally</source>
+        <translation>需要已训练的模型 · 本地运行，约 1 分钟</translation>
+    </message>
+    <message>
+        <source>Needs a trained model · about 25 s, locally</source>
+        <translation>需要已训练的模型 · 本地运行，约 25 秒</translation>
+    </message>
+    <message>
+        <source>Reading the dataset's prices — about 30 s…</source>
+        <translation>正在读取数据集中的价格，约需 30 秒…</translation>
+    </message>
+    <message>
+        <source>Signal data from the local dataset</source>
+        <translation>本地数据集的信号数据</translation>
+    </message>
+    <message>
+        <source>The instruments' prices and volumes over the recent window, read from the local qlib dataset, as a chart and a table.</source>
+        <translation>从本地 qlib 数据集读取各标的近期价格和成交量，并以图表和表格展示。</translation>
+    </message>
+    <message>
+        <source>Reads the local qlib dataset · about 30 s · no network</source>
+        <translation>读取本地 qlib 数据集 · 约 30 秒 · 无需联网</translation>
+    </message>
+    <message>
+        <source>Enter at least one instrument, e.g. aapl,msft.</source>
+        <translation>请至少输入一个标的，例如 aapl,msft。</translation>
+    </message>
+    <message>
+        <source>Enter at least one field, e.g. $close,$volume.</source>
+        <translation>请至少输入一个字段，例如 $close,$volume。</translation>
+    </message>
+    <message>
+        <source>Fetching %1 field(s) for %2 instrument(s)...</source>
+        <translation>正在获取 %2 个标的的 %1 个字段…</translation>
+    </message>
+    <message>
+        <source>Computing Alpha158 factors and their ICs — a minute or more…</source>
+        <translation>正在计算 Alpha158 因子及其 IC，需至少 1 分钟…</translation>
+    </message>
+    <message>
+        <source>Factor analysis</source>
+        <translation>因子分析</translation>
+    </message>
+    <message>
+        <source>The Alpha158 factors of the instruments over the window, ranked by their cross-sectional IC with the next day's return.</source>
+        <translation>计算各标的在所选窗口内的 Alpha158 因子，并按因子与次日收益率的截面 IC 排名。</translation>
+    </message>
+    <message>
+        <source>Local · about 1-2 minutes of CPU for a small pool · needs at least 5 instruments</source>
+        <translation>本地运行 · 小标的池约需 1 至 2 分钟 CPU 时间 · 至少需要 5 个标的</translation>
+    </message>
+    <message>
+        <source>Running factor analysis on %1 instrument(s)...</source>
+        <translation>正在分析 %1 个标的的因子…</translation>
+    </message>
+    <message>
+        <source>Feature importance of a trained model</source>
+        <translation>已训练模型的特征重要性</translation>
+    </message>
+    <message>
+        <source>Which features the model leans on (gain / split importance), ranked.</source>
+        <translation>按增益或分裂次数对特征排名，展示模型对各特征的依赖程度。</translation>
+    </message>
+    <message>
+        <source>Pick a trained model (Model Library &gt; Train Model saves one), or type its ID.</source>
+        <translation>请选择已训练的模型（可在“模型库 &gt; 训练模型”中保存），或输入模型 ID。</translation>
+    </message>
+    <message>
+        <source>Loading feature importance for %1...</source>
+        <translation>正在加载 %1 的特征重要性…</translation>
+    </message>
+    <message>
+        <source>Signals of a trained model</source>
+        <translation>已训练模型的信号</translation>
+    </message>
+    <message>
+        <source>The trained model's score for each instrument over the window, ranked: what it would buy and sell.</source>
+        <translation>按模型在所选窗口内对各标的的评分排序，展示其买卖信号。</translation>
+    </message>
+    <message>
+        <source>GENERATE MODEL SIGNALS</source>
+        <translation>生成模型信号</translation>
+    </message>
+    <message>
+        <source>Model Signals</source>
+        <translation>模型信号</translation>
+    </message>
+    <message>
+        <source>Instruments (optional; blank = the model's training universe)</source>
+        <translation>标的（可选，留空则使用模型训练时的标的池）</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD (blank: the last ~3 months of the dataset)</source>
+        <translation>YYYY-MM-DD（留空则取数据集最近约 3 个月）</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD (blank: the dataset's last day)</source>
+        <translation>YYYY-MM-DD（留空则取数据集最后一天）</translation>
+    </message>
+    <message>
+        <source>Scoring instruments with %1...</source>
+        <translation>正在用 %1 为各标的评分…</translation>
+    </message>
+    <message>
+        <source>Reading the model's performance…</source>
+        <translation>正在读取模型表现…</translation>
+    </message>
+    <message>
+        <source>Train an online model one sample at a time</source>
+        <translation>逐个样本训练在线模型</translation>
+    </message>
+    <message>
+        <source>Predict with an online model</source>
+        <translation>用在线模型预测</translation>
+    </message>
+    <message>
+        <source>Needs an online model: create one in the Create Model tab (its id is filled in here). With a model, this view opens on its running performance.</source>
+        <translation>需要在线模型。请在“创建模型”页创建，模型 ID 将自动填入。已有模型时，打开此页可查看实时表现。</translation>
+    </message>
+    <message>
+        <source>SHOW PERFORMANCE</source>
+        <translation>查看表现</translation>
+    </message>
+    <message>
+        <source>Local · river library</source>
+        <translation>本地运行 · 使用 river 库</translation>
+    </message>
+    <message>
+        <source>Enter the ID of a model created in the Create Model tab.</source>
+        <translation>请输入在“创建模型”页中创建的模型 ID。</translation>
+    </message>
+    <message>
+        <source>Loading performance for %1…</source>
+        <translation>正在加载 %1 的表现…</translation>
+    </message>
+    <message>
+        <source>Loading the online models…</source>
+        <translation>正在加载在线模型…</translation>
+    </message>
+    <message>
+        <source>Loading online models...</source>
+        <translation>正在加载在线模型…</translation>
+    </message>
+    <message>
+        <source>Creating %1 online model...</source>
+        <translation>正在创建 %1 在线模型…</translation>
+    </message>
+    <message>
+        <source>Features must be a non-empty JSON object like {"close":94.0,"rsi":55.0} — %1</source>
+        <translation>特征必须是非空 JSON 对象，例如 {"close":94.0,"rsi":55.0}。%1</translation>
+    </message>
+    <message>
+        <source>Target must be a number (e.g. 0.02).</source>
+        <translation>目标值必须是数字（例如 0.02）。</translation>
+    </message>
+    <message>
+        <source>Feeding one sample to %1...</source>
+        <translation>正在向 %1 输入一个样本…</translation>
+    </message>
+    <message>
+        <source>Enter a model ID.</source>
+        <translation>请输入模型 ID。</translation>
+    </message>
+    <message>
+        <source>Features must be a non-empty JSON object — %1</source>
+        <translation>特征必须是非空 JSON 对象。%1</translation>
+    </message>
+    <message>
+        <source>Predicting with %1...</source>
+        <translation>正在用 %1 预测…</translation>
+    </message>
+    <message>
+        <source>Loading performance for %1...</source>
+        <translation>正在加载 %1 的表现…</translation>
+    </message>
+    <message>
+        <source>Models are trained on the ticker's daily bars: 16 scale-free features (returns, volatility, RSI, MACD, Bollinger position, ATR, volume, drawdown); target = forward return over the horizon (classification: up / down). The last ~20% of the window is held out and scored against a naive baseline.</source>
+        <translation>模型基于该标的的日 K 线训练，使用 16 个无量纲特征，涵盖收益率、波动率、RSI、MACD、布林带位置、ATR、成交量和回撤。预测目标为预测期内的未来收益率（分类任务为涨跌方向）。窗口末尾约 20% 的数据留作评估，用于与简单基准比较。</translation>
+    </message>
+    <message>
+        <source>Ticker (Yahoo Finance symbol, e.g. AAPL, MSFT, SPY)</source>
+        <translation>股票代码（Yahoo Finance 代码，如 AAPL、MSFT、SPY）</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD — blank: 5 years before the end date</source>
+        <translation>YYYY-MM-DD（留空则取结束日期前 5 年）</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD — blank: today</source>
+        <translation>YYYY-MM-DD（留空则取今天）</translation>
+    </message>
+    <message>
+        <source> days</source>
+        <translation> 天</translation>
+    </message>
+    <message>
+        <source>Enter a ticker — the models are trained on its daily bars.</source>
+        <translation>请输入股票代码，模型将用该标的的日 K 线训练。</translation>
+    </message>
+    <message>
+        <source>Loading the candidate models…</source>
+        <translation>正在加载候选模型…</translation>
+    </message>
+    <message>
+        <source>Train every candidate on the same market data and rank them on the hold-out window.</source>
+        <translation>在同一份行情数据上训练所有候选模型，并按留出集表现排名。</translation>
+    </message>
+    <message>
+        <source>Loading candidate model catalog...</source>
+        <translation>正在加载候选模型目录…</translation>
+    </message>
+    <message>
+        <source>Model selection needs at least two candidates, e.g. lightgbm,xgboost.</source>
+        <translation>模型选择至少需要两个候选模型，例如 lightgbm,xgboost。</translation>
+    </message>
+    <message>
+        <source>Training and ranking %1 candidate model(s) on %2...</source>
+        <translation>正在用 %2 的数据训练 %1 个候选模型并排名…</translation>
+    </message>
+    <message>
+        <source>Loading the trained models…</source>
+        <translation>正在加载已训练的模型…</translation>
+    </message>
+    <message>
+        <source>Fits the ensemble on the data its members were trained on and scores it on the same hold-out window. A model id (e.g. lightgbm) means its latest trained key; all members must come from one dataset (ticker, window, horizon, task).</source>
+        <translation>使用成员模型的训练数据拟合集成模型，并在同一留出集上评分。模型 ID（如 lightgbm）对应最近训练的模型键。所有成员必须使用同一数据集，股票代码、时间窗口、预测期和任务都需一致。</translation>
+    </message>
+    <message>
+        <source>Model ids or keys, comma-separated (e.g. lightgbm,xgboost)</source>
+        <translation>用逗号分隔的模型 ID 或模型键（例如 lightgbm,xgboost）</translation>
+    </message>
+    <message>
+        <source>An ensemble needs at least two trained models (ids or keys from Model Selection).</source>
+        <translation>集成至少需要两个已训练的模型（填写“模型选择”中的 ID 或模型键）。</translation>
+    </message>
+    <message>
+        <source>Building a %1 ensemble from %2 model(s)...</source>
+        <translation>正在用 %2 个模型构建%1集成…</translation>
+    </message>
+    <message>
+        <source>Loading the earlier results…</source>
+        <translation>正在加载历史结果…</translation>
+    </message>
+    <message>
+        <source>Param Grid must be a non-empty JSON object like {"n_estimators":[50,100],"max_depth":[3,5]} — %1</source>
+        <translation>参数网格必须是非空 JSON 对象，例如 {"n_estimators":[50,100],"max_depth":[3,5]}。%1</translation>
+    </message>
+    <message>
+        <source>%1 search over %2 hyperparameter(s) on %3 — this can take a while...</source>
+        <translation>正在对 %3 的 %2 个超参数执行%1搜索，可能需要一段时间…</translation>
+    </message>
+    <message>
+        <source>Loading meta-learning results…</source>
+        <translation>正在加载元学习结果…</translation>
+    </message>
+    <message>
+        <source>Loading meta-learning results...</source>
+        <translation>正在加载元学习结果…</translation>
+    </message>
+    <message>
+        <source>Loading the retrain configs…</source>
+        <translation>正在加载再训练配置…</translation>
+    </message>
+    <message>
+        <source>Retrain Configs</source>
+        <translation>再训练配置</translation>
+    </message>
+    <message>
+        <source>Retrain configs are saved in %1. They do not run on their own: start one with Run Now.</source>
+        <translation>再训练配置保存在 %1。配置不会自动运行，请点击“立即运行”启动。</translation>
+    </message>
+    <message>
+        <source>REFRESH CONFIGS</source>
+        <translation>刷新配置</translation>
+    </message>
+    <message>
+        <source>Create Config</source>
+        <translation>创建配置</translation>
+    </message>
+    <message>
+        <source>Trading days (blank: up to 5 years)</source>
+        <translation>交易日数（留空则最多取 5 年）</translation>
+    </message>
+    <message>
+        <source>Sets the training segment of the generated LightGBM+Alpha158 config, inside the dataset chosen in the bar above: this many trading days ending the day before validation (validation = the year before the dataset's last year, test = its last year). A config file you supply defines its own segments, so the window does not apply to it.</source>
+        <translation>设置上方所选数据集中自动生成的 LightGBM+Alpha158 配置的训练区间。以验证期前一天为截止日，向前取指定数量的交易日。数据集倒数第二年用于验证，最后一年用于测试。自行提供的配置文件使用其自定义区间，不受此窗口限制。</translation>
+    </message>
+    <message>
+        <source>Step must be a positive whole number of trading days (got '%1').</source>
+        <translation>步长必须是正整数个交易日（当前输入为“%1”）。</translation>
+    </message>
+    <message>
+        <source>Window must be a positive whole number of trading days (got '%1').</source>
+        <translation>窗口长度必须是正整数个交易日（当前输入为“%1”）。</translation>
+    </message>
+    <message>
+        <source>Generating the rolling windows…</source>
+        <translation>正在生成滚动窗口…</translation>
+    </message>
+    <message>
+        <source>CREATE CONFIG</source>
+        <translation>创建配置</translation>
+    </message>
+    <message>
+        <source>Creating the retrain config %1…</source>
+        <translation>正在创建再训练配置 %1…</translation>
+    </message>
+    <message>
+        <source>Retraining — progress and per-window log above…</source>
+        <translation>正在重新训练，请查看上方进度和各窗口的日志…</translation>
+    </message>
+    <message>
+        <source>Run a rolling retrain</source>
+        <translation>运行滚动再训练</translation>
+    </message>
+    <message>
+        <source>Trains the config's model on each rolling window in turn and combines the results; each window's progress streams into the log above. Create a config first (Create Config tab) — its id is filled in here.</source>
+        <translation>依次在各滚动窗口上训练配置指定的模型并合并结果。上方日志实时显示每个窗口的进度。请先在“创建配置”页创建配置，配置 ID 会自动填入。</translation>
+    </message>
+    <message>
+        <source>Trains many models · can take tens of minutes of CPU · needs pyqlib + LightGBM</source>
+        <translation>训练多个模型 · 可能需要数十分钟 CPU 时间 · 需要 pyqlib 和 LightGBM</translation>
+    </message>
+    <message>
+        <source>Executes a full rolling retrain for a saved config. Each window trains independently; the progress bar and per-window log below update as each window starts. Long runs can take many minutes.</source>
+        <translation>按已保存的配置执行完整的滚动再训练。每个窗口独立训练，启动时更新下方进度条和日志。整个过程可能耗时数分钟以上。</translation>
+    </message>
+    <message>
+        <source>Model ID (must be in Retrain Configs)</source>
+        <translation>模型 ID（须在再训练配置中）</translation>
+    </message>
+    <message>
+        <source>Per-window training log appears here as the run progresses...</source>
+        <translation>运行期间将在这里逐个显示各窗口的训练日志…</translation>
+    </message>
+    <message>
+        <source>Retraining %1 — progress and per-window log above…</source>
+        <translation>正在重新训练 %1，请查看上方进度和各窗口的日志…</translation>
+    </message>
+    <message>
+        <source>Training the agent — progress and log above…</source>
+        <translation>正在训练智能体，请查看上方进度和日志…</translation>
+    </message>
+    <message>
+        <source>Train a reinforcement-learning trading agent</source>
+        <translation>训练强化学习交易智能体</translation>
+    </message>
+    <message>
+        <source>Trains the chosen algorithm on the ticker's daily bars, then compares its out-of-sample replay with buy-and-hold (return, Sharpe, drawdown, trades) and saves the model for EVALUATE.</source>
+        <translation>使用所选算法和标的的日 K 线训练智能体，比较样本外回放与买入并持有策略的收益率、夏普比率、回撤和交易次数，并保存模型供评估。</translation>
+    </message>
+    <message>
+        <source>Runs locally · several minutes of CPU · needs torch + stable-baselines3</source>
+        <translation>本地运行 · 需要几分钟 CPU 时间 · 需要 torch 和 stable-baselines3</translation>
+    </message>
+    <message>
+        <source>Training failed — see the log above.</source>
+        <translation>训练失败，请查看上方日志。</translation>
+    </message>
+    <message>
+        <source>Train Agent</source>
+        <translation>训练智能体</translation>
+    </message>
+    <message>
+        <source>e.g. AAPL — daily bars fetched from Yahoo Finance</source>
+        <translation>例如 AAPL，从 Yahoo Finance 获取日 K 线</translation>
+    </message>
+    <message>
+        <source>Enter a ticker (e.g. AAPL, SPY, MSFT) before training.</source>
+        <translation>训练前请输入股票代码（例如 AAPL、SPY、MSFT）。</translation>
+    </message>
+    <message>
+        <source>Training %1 on %2 — progress and log above; this can take several minutes…</source>
+        <translation>正在用 %2 的数据训练 %1，请查看上方进度和日志，可能需要几分钟…</translation>
+    </message>
+    <message>
+        <source>Replaying the saved model over daily bars…</source>
+        <translation>正在用日 K 线回放已保存的模型…</translation>
+    </message>
+    <message>
+        <source>Evaluate a saved RL agent</source>
+        <translation>评估已保存的强化学习智能体</translation>
+    </message>
+    <message>
+        <source>Replays a model saved by TRAIN over daily bars and compares it with buy-and-hold. Train an agent first (Train Agent tab) — its model is filled in here.</source>
+        <translation>使用日 K 线回放已保存的模型，并与买入并持有策略比较。请先在“训练智能体”页训练，模型将自动填入。</translation>
+    </message>
+    <message>
+        <source>EVALUATE SAVED MODEL</source>
+        <translation>评估已保存的模型</translation>
+    </message>
+    <message>
+        <source>Needs a saved model · runs locally in seconds</source>
+        <translation>需要已保存的模型 · 本地运行，耗时数秒</translation>
+    </message>
+    <message>
+        <source>Evaluate Saved Model</source>
+        <translation>评估已保存的模型</translation>
+    </message>
+    <message>
+        <source>Replays a model saved by TRAIN over daily bars and compares it with buy-and-hold. Leave the dates blank to use the bars after the model's training data (out of sample) up to today.</source>
+        <translation>使用日 K 线回放已保存的模型，并与买入并持有策略比较。日期留空则使用训练期结束后至今天的样本外数据。</translation>
+    </message>
+    <message>
+        <source>Model file (.zip) — filled in by the last TRAIN run</source>
+        <translation>模型文件（.zip），由上次训练自动填入</translation>
+    </message>
+    <message>
+        <source>Model Path</source>
+        <translation>模型路径</translation>
+    </message>
+    <message>
+        <source>Optional — defaults to the ticker the model was trained on</source>
+        <translation>可选，默认使用训练模型时的股票代码</translation>
+    </message>
+    <message>
+        <source>Optional YYYY-MM-DD — default: the day after the training data</source>
+        <translation>YYYY-MM-DD（默认训练期结束次日）</translation>
+    </message>
+    <message>
+        <source>Optional YYYY-MM-DD — default: today</source>
+        <translation>YYYY-MM-DD（默认为今天）</translation>
+    </message>
+    <message>
+        <source>Enter the path of a saved model — TRAIN RL AGENT fills it in when a run finishes.</source>
+        <translation>请输入已保存的模型路径。点击“训练 RL 智能体”完成训练后会自动填入。</translation>
+    </message>
+    <message>
+        <source>%1-day forward return</source>
+        <translation>未来 %1 天收益率</translation>
+    </message>
+    <message>
+        <source>%1-day forward return &gt; 0</source>
+        <translation>未来 %1 天收益率 &gt; 0</translation>
+    </message>
+    <message>
+        <source>step %1 / %2 · reward %3 · loss %4</source>
+        <translation>步数 %1 / %2 · 奖励 %3 · 损失 %4</translation>
+    </message>
+    <message>
+        <source>Enter at least one key-value pair.</source>
+        <translation>请至少输入一个键值对。</translation>
     </message>
 </context>
 <context>
@@ -130856,6 +132900,469 @@ This is paper trading — no real money.</source>
     </message>
 </context>
 <context>
+    <name>QuantSeriesLabels</name>
+    <message>
+        <source>CALCULATE IC</source>
+        <translation>信息系数（IC）</translation>
+    </message>
+    <message>
+        <source>CALCULATE RISK METRICS</source>
+        <translation>风险指标</translation>
+    </message>
+    <message>
+        <source>GENERATE EVALUATION REPORT</source>
+        <translation>因子评价报告</translation>
+    </message>
+    <message>
+        <source>COMBINE FACTORS</source>
+        <translation>因子合成</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO METRICS</source>
+        <translation>投资组合指标</translation>
+    </message>
+    <message>
+        <source>COVARIANCE MATRIX</source>
+        <translation>协方差矩阵</translation>
+    </message>
+    <message>
+        <source>MEAN VARIANCE OPTIMIZE</source>
+        <translation>均值–方差优化</translation>
+    </message>
+    <message>
+        <source>MEAN CVAR OPTIMIZE</source>
+        <translation>均值–CVaR 优化</translation>
+    </message>
+    <message>
+        <source>EFFICIENT FRONTIER</source>
+        <translation>有效前沿</translation>
+    </message>
+    <message>
+        <source>EXP DECAY PROBABILITIES</source>
+        <translation>指数衰减概率</translation>
+    </message>
+    <message>
+        <source>FORECAST</source>
+        <translation>预测</translation>
+    </message>
+    <message>
+        <source>ANOMALY DETECTION</source>
+        <translation>异常值检测</translation>
+    </message>
+    <message>
+        <source>SEASONALITY</source>
+        <translation>季节性</translation>
+    </message>
+    <message>
+        <source>DECOMPOSE</source>
+        <translation>STL 分解</translation>
+    </message>
+    <message>
+        <source>METRICS</source>
+        <translation>预测指标</translation>
+    </message>
+    <message>
+        <source>CONFIDENCE INTERVALS</source>
+        <translation>预测区间</translation>
+    </message>
+    <message>
+        <source>STATIONARITY</source>
+        <translation>平稳性</translation>
+    </message>
+    <message>
+        <source>PROBABILISTIC FORECAST</source>
+        <translation>概率预测</translation>
+    </message>
+    <message>
+        <source>QUANTILE FORECAST</source>
+        <translation>分位数预测</translation>
+    </message>
+    <message>
+        <source>DISTRIBUTION FIT</source>
+        <translation>分布拟合</translation>
+    </message>
+    <message>
+        <source>EVALUATE FORECAST</source>
+        <translation>预测评估</translation>
+    </message>
+    <message>
+        <source>SEASONAL NAIVE</source>
+        <translation>季节性朴素预测</translation>
+    </message>
+    <message>
+        <source>STATIONARITY TESTS</source>
+        <translation>平稳性检验</translation>
+    </message>
+    <message>
+        <source>ACF PACF</source>
+        <translation>ACF 与 PACF</translation>
+    </message>
+    <message>
+        <source>GRANGER CAUSALITY</source>
+        <translation>格兰杰因果检验</translation>
+    </message>
+    <message>
+        <source>DESCRIPTIVE</source>
+        <translation>描述性统计</translation>
+    </message>
+    <message>
+        <source>COINTEGRATION</source>
+        <translation>协整检验</translation>
+    </message>
+    <message>
+        <source>ROLLING OLS</source>
+        <translation>滚动 OLS 回归</translation>
+    </message>
+    <message>
+        <source>REGIME SWITCHING</source>
+        <translation>状态转换</translation>
+    </message>
+    <message>
+        <source>true</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>false</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>prices</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>returns</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>6mo</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>1y</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>2y</source>
+        <translation>2 年</translation>
+    </message>
+    <message>
+        <source>3y</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5y</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>10y</source>
+        <translation>10 年</translation>
+    </message>
+    <message>
+        <source>max</source>
+        <translation>最长可用区间</translation>
+    </message>
+    <message>
+        <source>min_variance</source>
+        <translation>最小方差</translation>
+    </message>
+    <message>
+        <source>max_sharpe</source>
+        <translation>最大夏普比率</translation>
+    </message>
+    <message>
+        <source>target_return</source>
+        <translation>目标收益率</translation>
+    </message>
+    <message>
+        <source>min_cvar</source>
+        <translation>最小 CVaR</translation>
+    </message>
+    <message>
+        <source>linear</source>
+        <translation>线性回归（linear）</translation>
+    </message>
+    <message>
+        <source>ridge</source>
+        <translation>岭回归（ridge）</translation>
+    </message>
+    <message>
+        <source>lasso</source>
+        <translation>套索回归（lasso）</translation>
+    </message>
+    <message>
+        <source>elasticnet</source>
+        <translation>弹性网（elasticnet）</translation>
+    </message>
+    <message>
+        <source>knn</source>
+        <translation>K 近邻（knn）</translation>
+    </message>
+    <message>
+        <source>naive</source>
+        <translation>朴素预测（naive）</translation>
+    </message>
+    <message>
+        <source>drift</source>
+        <translation>漂移法（drift）</translation>
+    </message>
+    <message>
+        <source>holt_winters</source>
+        <translation>三次指数平滑（holt_winters）</translation>
+    </message>
+    <message>
+        <source>arima</source>
+        <translation>ARIMA（arima）</translation>
+    </message>
+    <message>
+        <source>zscore</source>
+        <translation>标准分数（zscore）</translation>
+    </message>
+    <message>
+        <source>iqr</source>
+        <translation>四分位距（iqr）</translation>
+    </message>
+    <message>
+        <source>isolation_forest</source>
+        <translation>孤立森林（isolation_forest）</translation>
+    </message>
+    <message>
+        <source>residual</source>
+        <translation>残差法（residual）</translation>
+    </message>
+    <message>
+        <source>bootstrap</source>
+        <translation>自助法（bootstrap）</translation>
+    </message>
+    <message>
+        <source>STATIONARY</source>
+        <translation>平稳</translation>
+    </message>
+    <message>
+        <source>NON-STATIONARY</source>
+        <translation>非平稳</translation>
+    </message>
+    <message>
+        <source>DIFFERENCE-STATIONARY (trend present)</source>
+        <translation>差分平稳（存在趋势）</translation>
+    </message>
+    <message>
+        <source>TREND-STATIONARY (no unit root rejected)</source>
+        <translation>趋势平稳（未拒绝单位根假设）</translation>
+    </message>
+    <message>
+        <source>no autocorrelation</source>
+        <translation>无自相关</translation>
+    </message>
+    <message>
+        <source>positive autocorrelation</source>
+        <translation>正自相关</translation>
+    </message>
+    <message>
+        <source>negative autocorrelation</source>
+        <translation>负自相关</translation>
+    </message>
+    <message>
+        <source>ascending variance</source>
+        <translation>方差升序</translation>
+    </message>
+    <message>
+        <source>ascending mean</source>
+        <translation>均值升序</translation>
+    </message>
+    <message>
+        <source>correlation</source>
+        <translation>相关系数</translation>
+    </message>
+    <message>
+        <source>covariance</source>
+        <translation>协方差</translation>
+    </message>
+    <message>
+        <source>mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>std</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>variance</source>
+        <translation>方差</translation>
+    </message>
+    <message>
+        <source>skewness</source>
+        <translation>偏度</translation>
+    </message>
+    <message>
+        <source>skew</source>
+        <translation>偏度</translation>
+    </message>
+    <message>
+        <source>kurtosis</source>
+        <translation>峰度</translation>
+    </message>
+    <message>
+        <source>excess kurtosis</source>
+        <translation>超额峰度</translation>
+    </message>
+    <message>
+        <source>Excellent</source>
+        <translation>优秀</translation>
+    </message>
+    <message>
+        <source>Good</source>
+        <translation>良好</translation>
+    </message>
+    <message>
+        <source>Fair</source>
+        <translation>一般</translation>
+    </message>
+    <message>
+        <source>Poor</source>
+        <translation>较差</translation>
+    </message>
+    <message>
+        <source>Very Poor</source>
+        <translation>很差</translation>
+    </message>
+    <message>
+        <source>equal_weight</source>
+        <translation>等权</translation>
+    </message>
+    <message>
+        <source>ic_weight</source>
+        <translation>按 IC 加权</translation>
+    </message>
+    <message>
+        <source>max_ic</source>
+        <translation>最大化 IC</translation>
+    </message>
+    <message>
+        <source>custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>TopK Dropout</source>
+        <translation>TopK 末位淘汰</translation>
+    </message>
+    <message>
+        <source>Enhanced Indexing</source>
+        <translation>指数增强</translation>
+    </message>
+    <message>
+        <source>Weight-Based Strategy</source>
+        <translation>权重策略</translation>
+    </message>
+    <message>
+        <source>Risk Parity</source>
+        <translation>风险平价</translation>
+    </message>
+    <message>
+        <source>Mean-Variance Optimization</source>
+        <translation>均值–方差优化</translation>
+    </message>
+    <message>
+        <source>daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>Long-only portfolios</source>
+        <translation>仅做多的投资组合</translation>
+    </message>
+    <message>
+        <source>Stock selection</source>
+        <translation>选股</translation>
+    </message>
+    <message>
+        <source>Momentum strategies</source>
+        <translation>动量策略</translation>
+    </message>
+    <message>
+        <source>Index enhancement</source>
+        <translation>指数增强</translation>
+    </message>
+    <message>
+        <source>Low tracking error</source>
+        <translation>低跟踪误差</translation>
+    </message>
+    <message>
+        <source>Institutional mandates</source>
+        <translation>机构委托</translation>
+    </message>
+    <message>
+        <source>Custom weighting</source>
+        <translation>自定义权重</translation>
+    </message>
+    <message>
+        <source>Risk parity</source>
+        <translation>风险平价</translation>
+    </message>
+    <message>
+        <source>Flexible allocation</source>
+        <translation>灵活配置</translation>
+    </message>
+    <message>
+        <source>Diversified portfolios</source>
+        <translation>分散化投资组合</translation>
+    </message>
+    <message>
+        <source>Risk-balanced allocation</source>
+        <translation>风险均衡配置</translation>
+    </message>
+    <message>
+        <source>Multi-asset</source>
+        <translation>多资产</translation>
+    </message>
+    <message>
+        <source>Classical portfolio theory</source>
+        <translation>经典投资组合理论</translation>
+    </message>
+    <message>
+        <source>Risk-return optimization</source>
+        <translation>风险收益优化</translation>
+    </message>
+    <message>
+        <source>Academic research</source>
+        <translation>学术研究</translation>
+    </message>
+    <message>
+        <source>Equal risk contribution from each asset</source>
+        <translation>各项资产的风险贡献相同</translation>
+    </message>
+    <message>
+        <source>Markowitz mean-variance optimal portfolio</source>
+        <translation>马科维茨均值–方差最优投资组合</translation>
+    </message>
+    <message>
+        <source>c</source>
+        <translation>c（常数）</translation>
+    </message>
+    <message>
+        <source>ct</source>
+        <translation>ct（常数和趋势）</translation>
+    </message>
+    <message>
+        <source>ctt</source>
+        <translation>ctt（常数、趋势和二次趋势）</translation>
+    </message>
+    <message>
+        <source>n</source>
+        <translation>n（无确定性项）</translation>
+    </message>
+</context>
+<context>
     <name>RelationshipGraphModel</name>
     <message>
         <source>Real estate</source>
@@ -161026,6 +163533,336 @@ It stops monitoring immediately. Its alert history is kept.</source>
     <message>
         <source>S</source>
         <translation>卖</translation>
+    </message>
+</context>
+<context>
+    <name>QuantModelLabels</name>
+    <message>
+        <source>regression</source>
+        <translation>回归</translation>
+    </message>
+    <message>
+        <source>classification</source>
+        <translation>分类</translation>
+    </message>
+    <message>
+        <source>stacking</source>
+        <translation>堆叠</translation>
+    </message>
+    <message>
+        <source>voting</source>
+        <translation>投票</translation>
+    </message>
+    <message>
+        <source>random</source>
+        <translation>随机</translation>
+    </message>
+    <message>
+        <source>grid</source>
+        <translation>网格</translation>
+    </message>
+    <message>
+        <source>sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>max_drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>win_rate</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>calmar_ratio</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>ic</source>
+        <translation>IC</translation>
+    </message>
+    <message>
+        <source>general</source>
+        <translation>通用</translation>
+    </message>
+    <message>
+        <source>research</source>
+        <translation>研究</translation>
+    </message>
+    <message>
+        <source>trading_strategy</source>
+        <translation>交易策略</translation>
+    </message>
+    <message>
+        <source>portfolio_management</source>
+        <translation>投资组合管理</translation>
+    </message>
+    <message>
+        <source>risk_assessment</source>
+        <translation>风险评估</translation>
+    </message>
+    <message>
+        <source>GLOBAL</source>
+        <translation>全球</translation>
+    </message>
+    <message>
+        <source>gradient_boosting</source>
+        <translation>梯度提升</translation>
+    </message>
+    <message>
+        <source>ensemble</source>
+        <translation>集成学习</translation>
+    </message>
+    <message>
+        <source>train</source>
+        <translation>训练</translation>
+    </message>
+    <message>
+        <source>evaluate</source>
+        <translation>评估</translation>
+    </message>
+    <message>
+        <source>list_models</source>
+        <translation>模型列表</translation>
+    </message>
+    <message>
+        <source>create_model</source>
+        <translation>创建模型</translation>
+    </message>
+    <message>
+        <source>predict</source>
+        <translation>预测</translation>
+    </message>
+    <message>
+        <source>performance</source>
+        <translation>模型表现</translation>
+    </message>
+    <message>
+        <source>run_selection</source>
+        <translation>模型选择</translation>
+    </message>
+    <message>
+        <source>create_ensemble</source>
+        <translation>创建集成</translation>
+    </message>
+    <message>
+        <source>tune_hyperparameters</source>
+        <translation>超参数调优</translation>
+    </message>
+    <message>
+        <source>get_results</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>accuracy</source>
+        <translation>准确率</translation>
+    </message>
+    <message>
+        <source>r2</source>
+        <translation>R²</translation>
+    </message>
+    <message>
+        <source>majority class of the training window</source>
+        <translation>训练集多数类</translation>
+    </message>
+    <message>
+        <source>training-window mean return</source>
+        <translation>训练集平均收益率</translation>
+    </message>
+    <message>
+        <source>train_model</source>
+        <translation>训练模型</translation>
+    </message>
+    <message>
+        <source>select_features_by_ic</source>
+        <translation>按 IC 筛选特征</translation>
+    </message>
+    <message>
+        <source>evaluate_expression</source>
+        <translation>计算表达式</translation>
+    </message>
+    <message>
+        <source>moving_average</source>
+        <translation>移动平均线</translation>
+    </message>
+    <message>
+        <source>bollinger_bands</source>
+        <translation>布林带</translation>
+    </message>
+    <message>
+        <source>stochastic_oscillator</source>
+        <translation>随机振荡指标</translation>
+    </message>
+    <message>
+        <source>signal</source>
+        <translation>信号线</translation>
+    </message>
+    <message>
+        <source>histogram</source>
+        <translation>柱状图</translation>
+    </message>
+    <message>
+        <source>upper</source>
+        <translation>上轨</translation>
+    </message>
+    <message>
+        <source>middle</source>
+        <translation>中轨</translation>
+    </message>
+    <message>
+        <source>lower</source>
+        <translation>下轨</translation>
+    </message>
+    <message>
+        <source>returns</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>log_returns</source>
+        <translation>对数收益率</translation>
+    </message>
+    <message>
+        <source>momentum</source>
+        <translation>动量</translation>
+    </message>
+    <message>
+        <source>volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>efficient_frontier</source>
+        <translation>有效前沿</translation>
+    </message>
+    <message>
+        <source>Hierarchical Risk Parity</source>
+        <translation>层次风险平价</translation>
+    </message>
+    <message>
+        <source>Minimum Variance</source>
+        <translation>最小方差</translation>
+    </message>
+    <message>
+        <source>Maximum Sharpe Ratio</source>
+        <translation>最大夏普比率</translation>
+    </message>
+    <message>
+        <source>hierarchical_risk_parity</source>
+        <translation>层次风险平价</translation>
+    </message>
+    <message>
+        <source>minimum_variance</source>
+        <translation>最小方差</translation>
+    </message>
+    <message>
+        <source>maximum_sharpe</source>
+        <translation>最大夏普比率</translation>
+    </message>
+    <message>
+        <source>black_litterman</source>
+        <translation>Black-Litterman</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::quant::AIQuantLabService</name>
+    <message>
+        <source>Cancelled</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>Training process exited abnormally (exit=%1) after emitting result</source>
+        <translation>训练进程返回结果后异常退出（退出码 %1）</translation>
+    </message>
+    <message>
+        <source>Training ended without result</source>
+        <translation>训练已结束，未返回结果</translation>
+    </message>
+    <message>
+        <source>Retrain failed</source>
+        <translation>再训练失败</translation>
+    </message>
+    <message>
+        <source>Retrain ended without a result</source>
+        <translation>再训练已结束，未返回结果</translation>
+    </message>
+    <message>
+        <source>no diagnostic output</source>
+        <translation>无诊断输出</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>Task '%1' not found in this session</source>
+        <translation>本次会话中找不到任务“%1”</translation>
+    </message>
+    <message>
+        <source>%1 RD-Agent tasks are already running — stop one or wait for it to finish.</source>
+        <translation>已有 %1 个 RD-Agent 任务在运行，请停止其中一个或等待其完成。</translation>
+    </message>
+    <message>
+        <source>No LLM configured for AI Quant Lab — pick an LLM profile (Settings → LLM Config).</source>
+        <translation>AI 量化实验室尚未配置大语言模型，请在“设置 → 大语言模型配置”中选择配置。</translation>
+    </message>
+    <message>
+        <source>RD-Agent task started</source>
+        <translation>RD-Agent 任务已启动</translation>
+    </message>
+    <message>
+        <source>%1-%2 minutes</source>
+        <translation>%1 至 %2 分钟</translation>
+    </message>
+    <message>
+        <source>Python not available</source>
+        <translation>Python 不可用</translation>
+    </message>
+    <message>
+        <source>RD-Agent process exited (code %1) without a result</source>
+        <translation>RD-Agent 进程已退出（退出码 %1），未返回结果</translation>
+    </message>
+    <message>
+        <source>Process error: </source>
+        <translation>进程错误：</translation>
+    </message>
+    <message>
+        <source>RD-Agent task failed</source>
+        <translation>RD-Agent 任务失败</translation>
+    </message>
+    <message>
+        <source>Task '%1' is not running (%2)</source>
+        <translation>任务“%1”未运行（%2）</translation>
+    </message>
+    <message>
+        <source>Task %1 stopped</source>
+        <translation>任务 %1 已停止</translation>
+    </message>
+    <message>
+        <source>Task '%1' is already running</source>
+        <translation>任务“%1”已在运行</translation>
+    </message>
+    <message>
+        <source>Resume is supported for factor mining and model optimization tasks only</source>
+        <translation>仅因子挖掘和模型优化任务支持恢复</translation>
+    </message>
+    <message>
+        <source>No checkpoint for task '%1' yet — it stopped before its first iteration finished</source>
+        <translation>任务“%1”在首轮迭代完成前已停止，尚无检查点</translation>
+    </message>
+    <message>
+        <source>%1 RD-Agent tasks are already running</source>
+        <translation>已有 %1 个 RD-Agent 任务在运行</translation>
+    </message>
+    <message>
+        <source>No LLM configured for AI Quant Lab</source>
+        <translation>AI 量化实验室尚未配置大语言模型</translation>
+    </message>
+    <message>
+        <source>Task %1 resumed from its last checkpoint</source>
+        <translation>任务 %1 已从上一个检查点恢复</translation>
     </message>
 </context>
 </TS>

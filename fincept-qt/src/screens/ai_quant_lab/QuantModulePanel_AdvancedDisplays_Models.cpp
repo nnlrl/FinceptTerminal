@@ -7,6 +7,7 @@
 //
 // Part of the partial-class split of QuantModulePanel_AdvancedDisplays.cpp.
 
+#include "screens/ai_quant_lab/QuantModelLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
@@ -54,8 +55,7 @@ void QuantModulePanel::display_advanced_models_result(const QString& command, co
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_models::heading(command);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     if (command == "train_model") {
@@ -207,8 +207,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_models::heading(command);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     // ── select_features_by_ic ────────────────────────────────────────────────
@@ -265,7 +264,8 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
                 ++n;
             }
             const double mean = n > 0 ? sum / n : 0.0;
-            stats << gs_make_card(k.toUpper(), QString::number(mean, 'f', 4), this, gs_pos_neg_color(mean));
+            stats << gs_make_card(quant_models::heading(k), QString::number(mean, 'f', 4), this,
+                                  gs_pos_neg_color(mean));
         }
         results_layout_->addWidget(gs_card_row(stats, this));
 
@@ -279,7 +279,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
             QcChartSpec spec;
             QStringList names;
             for (const auto& k : keys)
-                names << k.toUpper();
+                names << quant_models::heading(k);
             spec.title = names.join(QStringLiteral(" / "));
             spec.xs = qc_x_positions(max_n).xs;
             spec.fmt = qc_fmt_auto();
@@ -289,7 +289,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
             const bool macd = keys.contains(QStringLiteral("histogram"));
             for (int c = 0; c < keys.size(); ++c) {
                 QcLine l;
-                l.name = keys[c].toUpper();
+                l.name = quant_models::heading(keys[c]);
                 l.ys = qc_values(series[keys[c]]);
                 if (macd && keys[c] == QLatin1String("histogram")) {
                     l.style = ui::TimeSeriesChart::Style::Bars;
@@ -312,7 +312,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
         auto* table = new QTableWidget(rows, keys.size() + 1, this);
         QStringList hdr = {tr("Index")};
         for (const auto& k : keys)
-            hdr << k.toUpper();
+            hdr << quant_models::heading(k);
         table->setHorizontalHeaderLabels(hdr);
         table->verticalHeader()->setVisible(false);
         table->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -370,7 +370,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
         const double mean = n > 0 ? sum / n : 0.0;
 
         QList<QWidget*> top = {
-            gs_make_card(tr("INDICATOR"), command.toUpper(), this),
+            gs_make_card(tr("INDICATOR"), quant_models::heading(command), this),
             gs_make_card(tr("OBSERVATIONS"), QString::number(n), this),
             gs_make_card(tr("MEAN"), QString::number(mean, 'f', 4), this, gs_pos_neg_color(mean)),
             gs_make_card(tr("RANGE"), n > 0 ? QString("[%1, %2]").arg(mn, 0, 'f', 4).arg(mx, 0, 'f', 4) : "—", this),
@@ -380,14 +380,14 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
         // The whole indicator series (warm-up NaNs are gaps), then the latest rows.
         {
             QcChartSpec spec;
-            spec.title = command.toUpper();
+            spec.title = quant_models::heading(command);
             spec.xs = qc_x_positions(series.size()).xs;
             spec.fmt = qc_fmt_auto();
             spec.x_label = [](double v) {
                 return QStringLiteral("#%1").arg(static_cast<qlonglong>(std::llround(v)));
             };
             QcLine l;
-            l.name = command.toUpper();
+            l.name = quant_models::heading(command);
             l.ys = qc_values(series);
             l.color = ui::ChartColorRole::Accent;
             spec.lines.append(l);
@@ -402,7 +402,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
         const int rows = latest.size();
         results_layout_->addWidget(qc_caption(qc_latest_caption(rows, series.size())));
         auto* table = new QTableWidget(rows, 2, this);
-        table->setHorizontalHeaderLabels({tr("Index"), command.toUpper()});
+        table->setHorizontalHeaderLabels({tr("Index"), quant_models::heading(command)});
         table->verticalHeader()->setVisible(false);
         table->setEditTriggers(QAbstractItemView::NoEditTriggers);
         table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
@@ -420,7 +420,7 @@ void QuantModulePanel::display_feature_engineering_result(const QString& command
             table->setRowHeight(r, row_px(22));
         }
         results_layout_->addWidget(table);
-        status_label_->setText(tr("%1: %2 obs").arg(command).arg(n));
+        status_label_->setText(tr("%1: %2 obs").arg(quant_models::heading(command)).arg(n));
         return;
     }
 
@@ -437,8 +437,7 @@ void QuantModulePanel::display_portfolio_opt_result(const QString& command, cons
 
     const QString accent = ui::colors::legible(module_.color);
     const QString method = payload.value("method").toString();
-    QString header_text = (method.isEmpty() ? command : method).toUpper();
-    header_text.replace('_', ' ');
+    const QString header_text = quant_models::heading(method.isEmpty() ? command : method);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     // Efficient frontier — special case: array of {return, volatility, sharpe, weights}
@@ -568,7 +567,7 @@ void QuantModulePanel::display_portfolio_opt_result(const QString& command, cons
     }
 
     status_label_->setText(tr("%1: %2 assets, vol=%3%")
-                               .arg(method.isEmpty() ? command : method)
+                               .arg(quant_models::label(method.isEmpty() ? command : method))
                                .arg(weights.size())
                                .arg(exp_vol * 100, 0, 'f', 2));
 }

@@ -7,6 +7,7 @@
 // Part of the partial-class split of QuantModulePanel_AdvancedDisplays.cpp.
 
 #include "screens/ai_quant_lab/QuantModulePanel.h"
+#include "screens/ai_quant_lab/QuantModulePanel_SeriesLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -54,8 +55,7 @@ void QuantModulePanel::display_factor_evaluation_result(const QString& command, 
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_series::command_title(command);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     // ── calculate_ic ─────────────────────────────────────────────────────────
@@ -108,7 +108,14 @@ void QuantModulePanel::display_factor_evaluation_result(const QString& command, 
         };
         results_layout_->addWidget(gs_card_row(moments, this));
 
-        const QString ic_note = payload.value("note").toString();
+        QString ic_note = payload.value("note").toString();
+        const int observations = payload.value("observations").toInt();
+        const int minimum = 2 * payload.value("rolling_window").toInt();
+        if (ic_note == QStringLiteral("Only %1 observations: rolling-IC statistics (std, ICIR, positive rate) need "
+                                      "at least %2. IC shown is the full-sample correlation.")
+                           .arg(observations).arg(minimum))
+            ic_note = tr("Only %1 observations: rolling-IC statistics (std, ICIR, positive rate) need at least %2. "
+                         "IC shown is the full-sample correlation.").arg(observations).arg(minimum);
         if (!ic_note.isEmpty()) {
             auto* note = gs_section_header(ic_note, accent);
             note->setWordWrap(true);
@@ -222,7 +229,7 @@ void QuantModulePanel::display_factor_evaluation_result(const QString& command, 
                          score >= 70   ? ui::colors::POSITIVE()
                          : score >= 40 ? ui::colors::WARNING()
                                        : ui::colors::NEGATIVE()),
-            gs_make_card(tr("RATING"), rating.toUpper(), this, verdict_color_for(rating)),
+            gs_make_card(tr("RATING"), quant_series::label(rating), this, verdict_color_for(rating)),
             gs_make_card(tr("PERIODS"), QString::number(rep.value("data_range").toObject().value("periods").toInt()),
                          this),
         };
@@ -275,7 +282,8 @@ void QuantModulePanel::display_factor_evaluation_result(const QString& command, 
             results_layout_->addWidget(gs_card_row(tu_cards, this));
         }
         status_label_->setText(
-            tr("%1: %2/100 (%3)").arg(rep.value("factor_name").toString()).arg(score, 0, 'f', 1).arg(rating));
+            tr("%1: %2/100 (%3)").arg(rep.value("factor_name").toString())
+                .arg(score, 0, 'f', 1).arg(quant_series::label(rating)));
         return;
     }
 
@@ -290,7 +298,7 @@ void QuantModulePanel::display_factor_evaluation_result(const QString& command, 
         const QJsonArray combined = payload.value("combined_factor").toArray();
 
         QList<QWidget*> top = {
-            gs_make_card(tr("METHOD"), method.toUpper(), this),
+            gs_make_card(tr("METHOD"), quant_series::label(method), this),
             gs_make_card(tr("FACTORS"), fmt_int_safe(payload.value("num_factors")), this),
             gs_make_card(tr("OBSERVATIONS"), fmt_int_safe(payload.value("observations")), this),
             gs_make_card(payload.value("in_sample").toBool() ? tr("COMPOSITE IC (IN-SAMPLE)") : tr("COMPOSITE IC"),
@@ -343,7 +351,11 @@ void QuantModulePanel::display_factor_evaluation_result(const QString& command, 
             results_layout_->addWidget(qc_series_chart(spec, this));
         }
 
-        const QString note_text = payload.value("note").toString();
+        QString note_text = payload.value("note").toString();
+        if (note_text == QLatin1String("Weights were estimated on these returns and the composite IC is measured "
+                                       "on the same sample (in-sample); expect a lower IC out of sample."))
+            note_text = tr("Weights were estimated on these returns and the composite IC is measured "
+                           "on the same sample (in-sample); expect a lower IC out of sample.");
         if (!note_text.isEmpty()) {
             auto* note = gs_section_header(note_text, ui::colors::WARNING());
             note->setWordWrap(true);
@@ -351,10 +363,10 @@ void QuantModulePanel::display_factor_evaluation_result(const QString& command, 
         }
         status_label_->setText(combined_ic.isDouble()
                                    ? tr("%1: %2 factors, composite IC %3")
-                                         .arg(method)
+                                         .arg(quant_series::label(method))
                                          .arg(weights.size())
                                          .arg(combined_ic.toDouble(), 0, 'f', 4)
-                                   : tr("%1: %2 factors combined").arg(method).arg(weights.size()));
+                                   : tr("%1: %2 factors combined").arg(quant_series::label(method)).arg(weights.size()));
         return;
     }
 
@@ -371,8 +383,7 @@ void QuantModulePanel::display_strategy_builder_result(const QString& command, c
 
     const QString accent = ui::colors::legible(module_.color);
     const QString stype = payload.value("strategy_type").toString();
-    QString header_text = (stype.isEmpty() ? command : stype).toUpper();
-    header_text.replace('_', ' ');
+    const QString header_text = stype.isEmpty() ? quant_series::command_title(command) : quant_series::label(stype);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     // portfolio_metrics — a flat dict of stats
@@ -427,7 +438,7 @@ void QuantModulePanel::display_strategy_builder_result(const QString& command, c
     // Strategy creation commands — common fields: strategy_id, strategy_type, config?, weights?, suitable_for[]
     QList<QWidget*> top = {
         gs_make_card(tr("STRATEGY ID"), payload.value("strategy_id").toString(), this),
-        gs_make_card(tr("TYPE"), stype, this),
+        gs_make_card(tr("TYPE"), quant_series::label(stype), this),
         gs_make_card(tr("STATUS"), tr("CREATED"), this, ui::colors::SUCCESS()),
         gs_make_card(tr("DESCRIPTION"), tr("↓ see below"), this, ui::colors::INFO()),
     };
@@ -455,7 +466,8 @@ void QuantModulePanel::display_strategy_builder_result(const QString& command, c
                                  ? payload.value("expected_volatility").toString()
                                  : fmt_pct_safe(payload.value("expected_volatility")),
                              this),
-                gs_make_card(tr("REBALANCE"), payload.value("rebalance_frequency").toString().toUpper(), this),
+                gs_make_card(tr("REBALANCE"),
+                             quant_series::label(payload.value("rebalance_frequency").toString()), this),
                 gs_make_card(tr("ASSETS"), QString::number(weights.size()), this),
             };
             results_layout_->addWidget(gs_card_row(rp, this));
@@ -561,7 +573,7 @@ void QuantModulePanel::display_strategy_builder_result(const QString& command, c
     // Description + suitable_for badges
     const QString desc = payload.value("description").toString();
     if (!desc.isEmpty()) {
-        auto* lbl = new QLabel(desc);
+        auto* lbl = new QLabel(quant_series::label(desc));
         lbl->setWordWrap(true);
         lbl->setStyleSheet(
             QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; padding:8px 10px; background:%2; border-left:3px solid %3;")
@@ -572,14 +584,14 @@ void QuantModulePanel::display_strategy_builder_result(const QString& command, c
     if (!sf.isEmpty()) {
         QStringList sf_list;
         for (const auto& v : sf)
-            sf_list << "• " + v.toString();
+            sf_list << "• " + quant_series::label(v.toString());
         auto* sf_lbl = new QLabel(tr("Suitable for:\n%1").arg(sf_list.join("\n")));
         sf_lbl->setWordWrap(true);
         sf_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-4) + "px; padding:6px 10px;").arg(ui::colors::TEXT_SECONDARY()));
         results_layout_->addWidget(sf_lbl);
     }
 
-    status_label_->setText(tr("%1 strategy created").arg(stype));
+    status_label_->setText(tr("%1 strategy created").arg(quant_series::label(stype)));
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
