@@ -741,7 +741,8 @@ void FinceptMacroPanel::on_macro_result(const services::FinceptMacroResult& r) {
                     continue;
                 const qint64 n = static_cast<qint64>(o.value(QStringLiteral("row_count")).toDouble());
                 ceic_country_combo_->addItem((no_auth::kNoAuth ? tr("%1  (%2 series)") : tr("%1  (%2 obs)"))
-                                                 .arg(fmpd::humanize_slug(slug), kLoc.toString(n)), slug);
+                                                 .arg(econ_labels::region(fmpd::humanize_slug(slug)), kLoc.toString(n)),
+                                             slug);
             }
             if constexpr (no_auth::kNoAuth)
                 ceic_country_combo_->setCurrentIndex(ceic_country_combo_->findData(QStringLiteral("united-states")));
@@ -780,7 +781,10 @@ void FinceptMacroPanel::on_macro_result(const services::FinceptMacroResult& r) {
                 continue;
             const qint64 pts = static_cast<qint64>(o.value(QStringLiteral("data_points")).toDouble());
             const QString name = o.value(QStringLiteral("name")).toString(fmpd::humanize_slug(slug));
-            items.append({tr("%1  (%2 pts)").arg(no_auth::kNoAuth ? name : fmpd::humanize_slug(slug)).arg(pts), slug});
+            items.append({tr("%1  (%2 pts)")
+                              .arg(no_auth::kNoAuth ? econ_labels::indicator(name) : fmpd::humanize_slug(slug))
+                              .arg(pts),
+                          slug});
         }
         std::sort(items.begin(), items.end(),
                   [](const QPair<QString, QString>& a, const QPair<QString, QString>& b) {
@@ -874,7 +878,7 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
     auto num = [](const QJsonObject& o, const char* key) { return o.value(QLatin1String(key)); };
 
     if (view == QLatin1String("cb_rates")) {
-        cols = {tr("Country"), tr("Policy Rate (%)"), tr("Last Move (bp)")};
+        cols = {QStringLiteral("Country"), tr("Policy Rate (%)"), tr("Last Move (bp)")};
         if constexpr (no_auth::kNoAuth)
             cols << tr("Observed On") << tr("Rate Since");
         else
@@ -892,7 +896,7 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.last_updated = fmpd::latest_scrape(r.rows);
         meta.note = tr("Rates in % · moves in basis points");
     } else if (view == QLatin1String("cds")) {
-        cols = {tr("Country"), tr("Code"), tr("CDS (bp)"), tr("Scraped")};
+        cols = {QStringLiteral("Country"), tr("Code"), tr("CDS (bp)"), tr("Scraped")};
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
             rows.append(QJsonObject{{cols[0], o.value(QStringLiteral("country_name"))},
@@ -903,8 +907,13 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.source = wgb_source;
         meta.last_updated = fmpd::latest_scrape(r.rows);
     } else if (view == QLatin1String("spreads")) {
-        cols = {tr("Country"),          tr("10Y Yield (%)"),     tr("Spread vs Germany (bp)"), tr("Spread vs US (bp)"),
-                tr("Spread vs China (bp)"), tr("Spread vs Japan (bp)"), tr("Scraped")};
+        cols = {QStringLiteral("Country"),
+                tr("10Y Yield (%)"),
+                tr("Spread vs Germany (bp)"),
+                tr("Spread vs US (bp)"),
+                tr("Spread vs China (bp)"),
+                tr("Spread vs Japan (bp)"),
+                tr("Scraped")};
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
             rows.append(QJsonObject{{cols[0], o.value(QStringLiteral("country"))},
@@ -918,7 +927,7 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.source = wgb_source;
         meta.last_updated = fmpd::latest_scrape(r.rows);
     } else if (view == QLatin1String("ratings")) {
-        cols = {tr("Country"), tr("S&P"), tr("Moody's"), tr("Fitch"), tr("DBRS"), tr("Scraped")};
+        cols = {QStringLiteral("Country"), tr("S&P"), tr("Moody's"), tr("Fitch"), tr("DBRS"), tr("Scraped")};
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
             rows.append(QJsonObject{{cols[0], o.value(QStringLiteral("country"))},
@@ -932,8 +941,8 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.last_updated = fmpd::latest_scrape(r.rows);
     } else if (view == QLatin1String("inverted")) {
         if constexpr (no_auth::kNoAuth) {
-            cols = {tr("Country"), tr("2Y Yield (%)"), tr("10Y Yield (%)"), tr("2Y − 10Y (bp)"),
-                    tr("Observation Date"), tr("Status")};
+            cols = {QStringLiteral("Country"), tr("2Y Yield (%)"),     tr("10Y Yield (%)"),
+                    tr("2Y − 10Y (bp)"),       tr("Observation Date"), tr("Status")};
             for (const auto& v : r.rows) {
                 const QJsonObject o = v.toObject();
                 const auto inverted = o.value(QStringLiteral("inverted"));
@@ -956,8 +965,8 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
             meta.last_updated = fmpd::latest_scrape(r.rows);
         }
     } else if (view == QLatin1String("forecast")) {
-        cols = {tr("Country"),           tr("Maturity"),          tr("Current Yield (%)"),
-                tr("Forecast Yield (%)"), tr("Implied Move (bp)"), tr("Scraped")};
+        cols = {QStringLiteral("Country"), tr("Maturity"),          tr("Current Yield (%)"),
+                tr("Forecast Yield (%)"),  tr("Implied Move (bp)"), tr("Scraped")};
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
             QJsonObject row{{cols[0], o.value(QStringLiteral("country"))},
@@ -975,8 +984,8 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.last_updated = fmpd::latest_scrape(r.rows);
         meta.note = tr("Implied move = forecast − current, in basis points");
     } else if (no_auth::kNoAuth && view == QLatin1String("country")) {
-        cols = {tr("Country"), tr("10Y Yield (%)"), tr("Yield Date"), tr("Policy Rate (%)"),
-                tr("Rate Observed On"), tr("Rate Since"), tr("Main Spread (bp)"), tr("Fetched")};
+        cols = {QStringLiteral("Country"), tr("10Y Yield (%)"), tr("Yield Date"),       tr("Policy Rate (%)"),
+                tr("Rate Observed On"),    tr("Rate Since"),    tr("Main Spread (bp)"), tr("Fetched")};
         const QString status = tr("Status");
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
@@ -995,7 +1004,7 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         const QString default_prob = tr("Default Prob. (%)");
         const QString spread = tr("Main Spread (bp)");
         const QString scraped = tr("Scraped");
-        cols = {tr("Country"), tr("10Y Yield (%)"), tr("Policy Rate (%)"), tr("Rate Since")};
+        cols = {QStringLiteral("Country"), tr("10Y Yield (%)"), tr("Policy Rate (%)"), tr("Rate Since")};
         if constexpr (!no_auth::kNoAuth)
             cols << rating << cds << default_prob;
         cols << spread << scraped;
@@ -1017,8 +1026,9 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.source = wgb_source;
         meta.last_updated = fmpd::latest_scrape(r.rows);
     } else if (view == QLatin1String("events")) {
-        cols = {tr("Date"),     tr("Time"),      tr("Country"),  tr("Event"),        tr("Ref. Period"), tr("Actual"),
-                tr("Consensus"), tr("Forecast"), tr("Previous"), tr("Revised From"), tr("Importance"),  tr("Category")};
+        cols = {tr("Date"),        tr("Time"),         QStringLiteral("Country"), tr("Event"),
+                tr("Ref. Period"), tr("Actual"),       tr("Consensus"),           tr("Forecast"),
+                tr("Previous"),    tr("Revised From"), tr("Importance"),          QStringLiteral("Category")};
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
             const int imp = o.value(QStringLiteral("importance")).toInt(0);
@@ -1051,7 +1061,12 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         if (total > r.rows.size())
             banners << tr("Showing the first %1 of %2 events — shorten DAYS or add filters.").arg(r.rows.size()).arg(total);
     } else if (view == QLatin1String("ceic_catalog")) {
-        cols = {tr("Indicator"), tr("Unit"), tr("Frequency"), tr("Category"), tr("Coverage"), tr("Slug"),
+        cols = {QStringLiteral("Indicator"),
+                QStringLiteral("Unit"),
+                QStringLiteral("Frequency"),
+                QStringLiteral("Category"),
+                tr("Coverage"),
+                tr("Slug"),
                 tr("Series ID")};
         for (const auto& v : r.rows) {
             const QJsonObject o = v.toObject();
@@ -1065,7 +1080,8 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         }
         meta.source = tr("CEIC via Fincept");
         if constexpr (no_auth::kNoAuth)
-            title = tr("Indicator catalogue — %1").arg(fmpd::humanize_slug(ceic_country_combo_->currentData().toString()));
+            title = tr("Indicator catalogue — %1")
+                        .arg(econ_labels::region(fmpd::humanize_slug(ceic_country_combo_->currentData().toString())));
         else
             title = tr("CEIC catalogue — %1").arg(ceic_country_combo_->currentText());
         const int total = r.payload.value(QStringLiteral("total_count")).toInt(static_cast<int>(r.rows.size()));
@@ -1079,9 +1095,9 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
         meta.source = tr("CEIC via Fincept");
         if (indicator.isEmpty()) {
             // latest_only: one row per series — a cross-section of the country's latest readings.
-            cols = {tr("Indicator"), tr("Period"), tr("Value"), tr("Series ID")};
+            cols = {QStringLiteral("Indicator"), tr("Period"), tr("Value"), tr("Series ID")};
             if constexpr (no_auth::kNoAuth)
-                cols.insert(3, tr("Unit"));
+                cols.insert(3, QStringLiteral("Unit"));
             for (const auto& v : r.rows) {
                 const QJsonObject o = v.toObject();
                 const QString sid = o.value(QStringLiteral("series_id")).toString();
@@ -1096,7 +1112,7 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
                 rows.append(row);
             }
             title = (no_auth::kNoAuth ? tr("Latest indicators — %1") : tr("CEIC — latest values, %1"))
-                        .arg(fmpd::humanize_slug(country));
+                        .arg(econ_labels::region(fmpd::humanize_slug(country)));
             if constexpr (!no_auth::kNoAuth)
                 meta.note = tr("Each row is a different indicator — units differ; see the CEIC Indicator Catalogue");
         } else {
@@ -1112,10 +1128,12 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
             }
             keep_order = false;
             stats = true;
-            title = tr("CEIC — %1, %2").arg(fmpd::humanize_slug(indicator), fmpd::humanize_slug(country));
+            title = tr("CEIC — %1, %2")
+                        .arg(fmpd::humanize_slug(indicator), econ_labels::region(fmpd::humanize_slug(country)));
             if constexpr (no_auth::kNoAuth) {
                 const QString name = r.rows.first().toObject().value(QStringLiteral("name")).toString();
-                title = tr("%1 — %2").arg(name, fmpd::humanize_slug(country));
+                title =
+                    tr("%1 — %2").arg(econ_labels::indicator(name), econ_labels::region(fmpd::humanize_slug(country)));
                 meta.units = r.meta.value(QStringLiteral("unit")).toString();
                 meta.frequency = r.meta.value(QStringLiteral("frequency")).toString();
             }
@@ -1133,7 +1151,9 @@ void FinceptMacroPanel::show_view_result(const services::FinceptMacroResult& r) 
                         meta.frequency = e.value(QStringLiteral("frequency")).toString();
                         const QString name = e.value(QStringLiteral("name")).toString();
                         if (!name.isEmpty())
-                            title = tr("CEIC — %1, %2").arg(name, fmpd::humanize_slug(country));
+                            title = tr("CEIC — %1, %2")
+                                        .arg(econ_labels::indicator(name),
+                                             econ_labels::region(fmpd::humanize_slug(country)));
                         labelled = true;
                         break;
                     }

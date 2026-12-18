@@ -1389,7 +1389,7 @@ void MarketModelsPanel::populate_cycle() {
     series(tile(cycle_equity_, "spx"), QStringLiteral("sp500"), mmd::plain(spx), false);
     if (StatTile* t = tile(cycle_equity_, "vix")) {
         series(t, QStringLiteral("vix"), mmd::plain(mmd::num(d, "vix")), false);
-        const QString mood = mmd::str(d, "market_sentiment");
+        const QString mood = econ_labels::market(mmd::str(d, "market_sentiment"));
         if (!mood.isEmpty())
             t->set_sub_label(mood);
         t->set_tooltip_text(tip_for(QStringLiteral("vix"),
@@ -1457,7 +1457,7 @@ void MarketModelsPanel::populate_cycle() {
 
     // ── Header and the missing-series line
     const QString as_of = mmd::str(d, "as_of");
-    const QString mood = mmd::str(d, "market_sentiment");
+    const QString mood = econ_labels::market(mmd::str(d, "market_sentiment"));
     QString head = tr("As of %1").arg(as_of.isEmpty() ? mmd::fmt::placeholder() : as_of);
     if (!mood.isEmpty())
         head += QStringLiteral("   ·   ") + tr("Market sentiment: %1").arg(mood);
@@ -2168,8 +2168,9 @@ void MarketModelsPanel::populate_curve() {
     // ── Tiles
     mmd::reset_tiles(curve_kpis_, mmd::kCurveTiles);
     if (!shape.isEmpty()) {
-        const QString shp = mmd::str(shape, "curve_shape");
-        const QString regime = mmd::str(shape, "slope_regime");
+        const QString raw_shape = mmd::str(shape, "curve_shape");
+        const QString shp = econ_labels::market(raw_shape);
+        const QString regime = econ_labels::market(mmd::str(shape, "slope_regime"));
         const double sm = mmd::num(shape, "short_maturity");
         const double mm = mmd::num(shape, "mid_maturity");
         const double lm = mmd::num(shape, "long_maturity");
@@ -2177,7 +2178,7 @@ void MarketModelsPanel::populate_curve() {
             t->set_value(shp.isEmpty() ? mmd::fmt::placeholder() : shp);
             if (!regime.isEmpty() && regime != shp)
                 t->set_sub_label(tr("slope: %1").arg(regime));
-            if (shp.contains(QLatin1String("Invert"), Qt::CaseInsensitive))
+            if (raw_shape.contains(QLatin1String("Invert"), Qt::CaseInsensitive))
                 t->set_tone(StatTile::Tone::Warning);
             t->set_tooltip_text(regime.isEmpty() ? shp : tr("%1\nSlope regime: %2").arg(shp, regime));
         }
@@ -2209,7 +2210,7 @@ void MarketModelsPanel::populate_curve() {
             t->set_tooltip_text(tr("Curvature: twice the belly yield minus the short and long yields"));
         }
         if (StatTile* t = tile("signal")) {
-            const QString signal = mmd::str(shape, "market_signal");
+            const QString signal = econ_labels::market(mmd::str(shape, "market_signal"));
             t->set_value(signal.isEmpty() ? mmd::fmt::placeholder() : signal);
             t->set_tooltip_text(signal);
         }
@@ -2222,8 +2223,8 @@ void MarketModelsPanel::populate_curve() {
 
     // ── Notes: signal, interpolation notes, the Nelson–Siegel fit, partial failures, conventions
     QStringList lines;
-    if (!shape.isEmpty() && !mmd::str(shape, "market_signal").isEmpty())
-        lines << tr("Signal: %1").arg(mmd::str(shape, "market_signal"));
+    if (!shape.isEmpty() && !econ_labels::market(mmd::str(shape, "market_signal")).isEmpty())
+        lines << tr("Signal: %1").arg(econ_labels::market(mmd::str(shape, "market_signal")));
     QStringList shape_notes;
     for (const QJsonValue& n : shape.value(QStringLiteral("notes")).toArray())
         shape_notes << n.toString();

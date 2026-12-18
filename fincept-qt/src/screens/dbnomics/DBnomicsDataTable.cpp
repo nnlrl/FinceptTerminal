@@ -1,6 +1,7 @@
 // src/screens/dbnomics/DBnomicsDataTable.cpp
 #include "screens/dbnomics/DBnomicsDataTable.h"
 
+#include "screens/economics/panels/EconLabels.h"
 #include "ui/formatting/NumberFormat.h"
 #include "ui/theme/Theme.h"
 #include "ui/widgets/EmptyState.h"
@@ -214,9 +215,9 @@ void DBnomicsDataTable::set_data(const QVector<services::DbnDataPoint>& series) 
             QStringList facts;
             for (const QString& f : {dp.unit, dp.frequency, dp.seasonal})
                 if (!f.isEmpty())
-                    facts << f;
+                    facts << econ_labels::metadata(f);
             if (!facts.isEmpty())
-                text += QStringLiteral("  ·  ") + facts.join(QStringLiteral(" · ")).toUpper();
+                text += QStringLiteral("  ·  ") + facts.join(QStringLiteral(" · "));
         }
         header_label_->setText(text);
         header_label_->setToolTip(text);

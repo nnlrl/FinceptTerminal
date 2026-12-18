@@ -28,11 +28,11 @@ struct FiscalSeries {
 };
 
 static const QList<FiscalSeries> kFiscalDataSeries = {
-    {"Debt to the Penny", "debt-to-penny", {"--all"}},
-    {"Avg Interest Rates", "avg-interest-rates", {"--all"}},
-    {"Interest Expense", "interest-expense", {"--all"}},
-    {"US Treasury Exchange Rates", "exchange-rates", {"--limit=250"}},
-    {"Record-Setting Auction Debt", "record-debt", {}},
+    {QT_TRANSLATE_NOOP("EconPreset", "Debt to the Penny"), "debt-to-penny", {"--all"}},
+    {QT_TRANSLATE_NOOP("EconPreset", "Avg Interest Rates"), "avg-interest-rates", {"--all"}},
+    {QT_TRANSLATE_NOOP("EconPreset", "Interest Expense"), "interest-expense", {"--all"}},
+    {QT_TRANSLATE_NOOP("EconPreset", "US Treasury Exchange Rates"), "exchange-rates", {"--limit=250"}},
+    {QT_TRANSLATE_NOOP("EconPreset", "Record-Setting Auction Debt"), "record-debt", {}},
 };
 
 FiscalDataPanel::FiscalDataPanel(QWidget* parent) : EconPanelBase(kFiscalDataSourceId, kFiscalDataColor, parent) {
@@ -51,7 +51,7 @@ void FiscalDataPanel::build_controls(QHBoxLayout* thl) {
 
     series_combo_ = new QComboBox;
     for (const auto& s : kFiscalDataSeries)
-        series_combo_->addItem(s.label, s.command);
+        add_preset(series_combo_, s.label, s.command);
     series_combo_->setMinimumHeight(26);
     series_combo_->setMinimumWidth(240);
 
@@ -63,7 +63,7 @@ void FiscalDataPanel::on_fetch() {
     const int idx = series_combo_->currentIndex();
     const auto& series = kFiscalDataSeries[idx];
 
-    show_loading(tr("Fetching FiscalData: %1…").arg(series.label));
+    show_loading(tr("Fetching FiscalData: %1…").arg(econ_labels::preset(series.label)));
 
     // EconomicsService::execute() prepends `command` to the argv — pass only
     // the extra flags here.
@@ -91,14 +91,21 @@ void FiscalDataPanel::on_result(const QString& request_id, const services::Econo
     QJsonArray rows = result.data["data"].toArray();
 
     if (rows.isEmpty()) {
-        show_error(tr("No data returned"));
+        show_empty(tr("No data returned"));
         return;
     }
 
     const int idx = series_combo_->currentIndex();
-    const QString title = "FiscalData: " + (idx >= 0 && idx < kFiscalDataSeries.size() ? kFiscalDataSeries[idx].label
-                                                                                       : request_id.mid(7));
+    const QString title =
+        "FiscalData: " + (idx >= 0 && idx < kFiscalDataSeries.size() ? econ_labels::preset(kFiscalDataSeries[idx].label)
+                                                                     : request_id.mid(7));
 
+    // Keep rate units independent of the translated series title.
+    if (request_id == QStringLiteral("fiscal_avg_interest_rates")) {
+        SeriesMeta meta;
+        meta.percent = 1;
+        set_series_meta(meta);
+    }
     display(rows, title);
     LOG_DEBUG("FiscalDataPanel", QString("Displayed %1 rows: %2").arg(rows.size()).arg(title));
 }

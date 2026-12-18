@@ -29,8 +29,9 @@ struct CensusDataset {
 };
 
 static const QList<CensusDataset> kCensusDatasets = {
-    {"Population by State (ACS)", "acs", "Total population estimate by US state"},
-    {"Housing by State (ACS)", "housing", "Housing units, occupancy & tenure by state"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Population by State (ACS)"), "acs", "Total population estimate by US state"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Housing by State (ACS)"), "housing",
+     "Housing units, occupancy & tenure by state"},
 };
 
 // Rename Census variable codes to human-readable labels
@@ -94,7 +95,7 @@ void CensusPanel::build_controls(QHBoxLayout* thl) {
 
     dataset_combo_ = new QComboBox;
     for (const auto& d : kCensusDatasets)
-        dataset_combo_->addItem(d.label, d.command);
+        add_preset(dataset_combo_, d.label, d.command);
     dataset_combo_->setMinimumHeight(26);
     dataset_combo_->setMinimumWidth(220);
     dataset_combo_->setToolTip(tr("ACS 5-year estimates, state level"));
@@ -107,7 +108,7 @@ void CensusPanel::on_fetch() {
     const int idx = dataset_combo_->currentIndex();
     const auto& dataset = kCensusDatasets[idx];
 
-    show_loading(tr("Fetching Census: %1…").arg(dataset.label));
+    show_loading(tr("Fetching Census: %1…").arg(econ_labels::preset(dataset.label)));
     execute_query(kCensusSourceId, kCensusScript, dataset.command, {},
                   "census_" + dataset.command);
 }
@@ -137,7 +138,8 @@ void CensusPanel::on_result(const QString& request_id, const services::Economics
 
     const int idx = dataset_combo_->currentIndex();
     const QString title =
-        "Census: " + (idx >= 0 && idx < kCensusDatasets.size() ? kCensusDatasets[idx].label : request_id.mid(7));
+        "Census: " + (idx >= 0 && idx < kCensusDatasets.size() ? econ_labels::preset(kCensusDatasets[idx].label)
+                                                               : request_id.mid(7));
     display(rows, title);
     LOG_DEBUG("CensusPanel", QString("Displayed %1 rows for %2").arg(rows.size()).arg(title));
 }

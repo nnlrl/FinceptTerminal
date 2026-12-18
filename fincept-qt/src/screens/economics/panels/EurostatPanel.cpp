@@ -39,19 +39,24 @@ struct EurostatDataset {
 };
 
 static const QList<EurostatDataset> kEurostatDatasets = {
-    {"Industrial Production", "industrial", true},
-    {"Retail Trade", "retail", true},
-    {"Energy Balance", "energy", true},
-    {"Trade in Goods", "trade", true},
-    {"Construction Output", "construction", true},
-    {"Tourism Statistics", "tourism", true},
+    {QT_TRANSLATE_NOOP("EconPreset", "Industrial Production"), "industrial", true},
+    {QT_TRANSLATE_NOOP("EconPreset", "Retail Trade"), "retail", true},
+    {QT_TRANSLATE_NOOP("EconPreset", "Energy Balance"), "energy", true},
+    {QT_TRANSLATE_NOOP("EconPreset", "Trade in Goods"), "trade", true},
+    {QT_TRANSLATE_NOOP("EconPreset", "Construction Output"), "construction", true},
+    {QT_TRANSLATE_NOOP("EconPreset", "Tourism Statistics"), "tourism", true},
 };
 
 static const QList<QPair<QString, QString>> kEurostatCountries = {
-    {"Germany", "DE"},     {"France", "FR"},      {"Italy", "IT"},          {"Spain", "ES"},   {"Netherlands", "NL"},
-    {"Poland", "PL"},      {"Belgium", "BE"},     {"Sweden", "SE"},         {"Austria", "AT"}, {"Denmark", "DK"},
-    {"Finland", "FI"},     {"Portugal", "PT"},    {"Czech Republic", "CZ"}, {"Romania", "RO"}, {"Hungary", "HU"},
-    {"EU27", "EU27_2020"}, {"Euro Area", "EA20"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Germany"), "DE"},        {QT_TRANSLATE_NOOP("EconPreset", "France"), "FR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Italy"), "IT"},          {QT_TRANSLATE_NOOP("EconPreset", "Spain"), "ES"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Netherlands"), "NL"},    {QT_TRANSLATE_NOOP("EconPreset", "Poland"), "PL"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Belgium"), "BE"},        {QT_TRANSLATE_NOOP("EconPreset", "Sweden"), "SE"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Austria"), "AT"},        {QT_TRANSLATE_NOOP("EconPreset", "Denmark"), "DK"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Finland"), "FI"},        {QT_TRANSLATE_NOOP("EconPreset", "Portugal"), "PT"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Czech Republic"), "CZ"}, {QT_TRANSLATE_NOOP("EconPreset", "Romania"), "RO"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Hungary"), "HU"},        {QT_TRANSLATE_NOOP("EconPreset", "EU27"), "EU27_2020"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Euro Area"), "EA20"},
 };
 
 } // namespace
@@ -147,13 +152,13 @@ void EurostatPanel::build_controls(QHBoxLayout* thl) {
 
     dataset_combo_ = new QComboBox;
     for (const auto& d : kEurostatDatasets)
-        dataset_combo_->addItem(d.label, d.command);
+        add_preset(dataset_combo_, d.label, d.command);
     dataset_combo_->setMinimumHeight(26);
     dataset_combo_->setMinimumWidth(180);
 
     country_combo_ = new QComboBox;
     for (const auto& c : kEurostatCountries)
-        country_combo_->addItem(c.first, c.second);
+        add_preset(country_combo_, c.first, c.second);
     country_combo_->setMinimumHeight(26);
 
     thl->addWidget(dataset_lbl_ = lbl(tr("DATASET")));
@@ -167,7 +172,8 @@ void EurostatPanel::on_fetch() {
     const auto& dataset = kEurostatDatasets[ds_idx];
     const QString country = country_combo_->currentData().toString();
 
-    show_loading(tr("Fetching Eurostat: %1 — %2…").arg(dataset.label, country_combo_->currentText()));
+    show_loading(
+        tr("Fetching Eurostat: %1 — %2…").arg(econ_labels::preset(dataset.label), country_combo_->currentText()));
 
     // EconomicsService::execute() prepends `command` to the argv itself. Passing
     // the command again here made the script read the command name as the
@@ -230,7 +236,7 @@ void EurostatPanel::on_result(const QString& request_id, const services::Economi
     const QString geo = single_label("geo");
     const QString ds_label = result.data["label"].toString();
     set_series_meta(meta);
-    const QString title = "Eurostat: " + (ds_label.isEmpty() ? dataset.label : ds_label) + " — " +
+    const QString title = "Eurostat: " + (ds_label.isEmpty() ? econ_labels::preset(dataset.label) : ds_label) + " — " +
                           (geo.isEmpty() ? country_combo_->currentText() : geo);
     display(rows, title);
     LOG_DEBUG("EurostatPanel", QString("Displayed %1 rows for %2").arg(rows.size()).arg(title));

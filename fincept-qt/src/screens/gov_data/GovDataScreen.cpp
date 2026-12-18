@@ -30,6 +30,10 @@ using namespace fincept::ui;
 
 // ── Dynamic stylesheet ──────────────────────────────────────────────────────
 
+static QString provider_text(const QString& label) {
+    return QCoreApplication::translate("GovProvider", label.toUtf8().constData());
+}
+
 static QString build_screen_style() {
     const auto& t = ThemeManager::instance().tokens();
 
@@ -167,7 +171,7 @@ QWidget* GovDataScreen::make_panel(int index) {
         // CKAN portals: the DATASETS tab opens on the portal's recently updated datasets until a
         // publisher is opened (command names as each script spells them).
         GovProviderOptions ckan_opts;
-        ckan_opts.source_label = prov.name;
+        ckan_opts.source_label = provider_text(prov.name);
         if (prov.id == "us-treasury") {
             panel = new GovDataTreasuryPanel(panel_stack_);
         } else if (prov.id == "us-congress") {
@@ -285,12 +289,6 @@ QWidget* GovDataScreen::build_sidebar() {
 
     for (const auto& prov : providers) {
         auto* item = new QListWidgetItem(provider_list_);
-        // Flag + name on first line, country on tooltip
-        item->setText(QString("%1  %2").arg(prov.flag, prov.name));
-        item->setToolTip(prov.description + "\n" + prov.country);
-        // Screen readers can't announce the flag emoji usefully — give the row
-        // a plain-text accessible label.
-        item->setData(Qt::AccessibleTextRole, QString("%1 — %2").arg(prov.name, prov.country));
         item->setData(Qt::UserRole, prov.id);
         item->setData(Qt::UserRole + 1, prov.color);
     }
@@ -362,10 +360,20 @@ void GovDataScreen::retranslateUi() {
     if (header_title_)
         header_title_->setText(tr("GOVERNMENT DATA EXPLORER"));
 
-    // Subtitle: when a provider is active, activate_provider() overwrites this
-    // with "{flag} {full_name}" — which is data, not translatable. Only set
-    // the default landing-page text when no provider has been selected yet.
-    if (header_subtitle_ && active_index_ < 0)
+    provider_list_->setAccessibleName(tr("Sovereign open-data portals"));
+    const auto& providers = services::GovDataService::providers();
+    for (int i = 0; i < provider_list_->count(); ++i) {
+        const auto& prov = providers[i];
+        auto* item = provider_list_->item(i);
+        const auto name = provider_text(prov.name);
+        const auto country = provider_text(prov.country);
+        item->setText(QString("%1  %2").arg(prov.flag, name));
+        item->setToolTip(name + "\n" + provider_text(prov.description) + "\n" + country);
+        item->setData(Qt::AccessibleTextRole, QString("%1 — %2").arg(name, country));
+    }
+    if (active_index_ >= 0)
+        update_provider_labels();
+    else
         header_subtitle_->setText(tr("Open government portals · %1 sovereign sources").arg(n_providers));
 
     if (provider_badge_)
@@ -433,6 +441,13 @@ void GovDataScreen::on_provider_selected(int row) {
     }
 }
 
+void GovDataScreen::update_provider_labels() {
+    const auto& prov = services::GovDataService::providers()[active_index_];
+    header_subtitle_->setText(QString("%1  %2").arg(prov.flag, provider_text(prov.full_name)));
+    status_portal_->setText(provider_text(prov.name));
+    status_country_->setText(provider_text(prov.country));
+}
+
 void GovDataScreen::activate_provider(int index) {
     const auto& providers = services::GovDataService::providers();
     if (index < 0 || index >= providers.size())
@@ -444,14 +459,7 @@ void GovDataScreen::activate_provider(int index) {
     // Store provider accent color so refresh_theme() can apply it
     active_provider_color_ = prov.color;
 
-    // Update toolbar subtitle text
-    header_subtitle_->setText(QString("%1  %2").arg(prov.flag, prov.full_name));
-
-    // Status bar
-    if (status_portal_)
-        status_portal_->setText(prov.name);
-    if (status_country_)
-        status_country_->setText(prov.country);
+    update_provider_labels();
 
     // Keep the sidebar highlight in step — restore_state()/programmatic
     // activation used to switch the panel without moving the list selection.

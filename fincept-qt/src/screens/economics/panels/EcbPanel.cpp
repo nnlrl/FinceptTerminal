@@ -34,24 +34,24 @@ struct EcbSeries {
 };
 
 static const QList<EcbSeries> kEcbSeries = {
-    {"EUR/USD Exchange Rate", "exchange_rates", "USD", "exchange_rates", "USD per EUR", "Daily",
-     "ECB euro reference rate", 0},
-    {"EUR/GBP Exchange Rate", "exchange_rates", "GBP", "exchange_rates", "GBP per EUR", "Daily",
-     "ECB euro reference rate", 0},
-    {"EUR/JPY Exchange Rate", "exchange_rates", "JPY", "exchange_rates", "JPY per EUR", "Daily",
-     "ECB euro reference rate", 0},
-    {"EUR/CHF Exchange Rate", "exchange_rates", "CHF", "exchange_rates", "CHF per EUR", "Daily",
-     "ECB euro reference rate", 0},
-    {"EUR/CNY Exchange Rate", "exchange_rates", "CNY", "exchange_rates", "CNY per EUR", "Daily",
-     "ECB euro reference rate", 0},
-    {"Euro Area HICP Inflation (annual rate, %)", "inflation", "", "inflation", "Annual rate of change, %", "Monthly",
-     "Not seasonally adjusted", 1},
-    {"Euro Area M1 (stock)", "money_supply", "M1", "money_supply", "EUR millions", "Monthly",
-     "Working-day and seasonally adjusted", 0},
-    {"Euro Area M2 (stock)", "money_supply", "M2", "money_supply", "EUR millions", "Monthly",
-     "Working-day and seasonally adjusted", 0},
-    {"Euro Area M3 (stock)", "money_supply", "M3", "money_supply", "EUR millions", "Monthly",
-     "Working-day and seasonally adjusted", 0},
+    {QT_TRANSLATE_NOOP("EconPreset", "EUR/USD Exchange Rate"), "exchange_rates", "USD", "exchange_rates", "USD per EUR",
+     "Daily", "ECB euro reference rate", 0},
+    {QT_TRANSLATE_NOOP("EconPreset", "EUR/GBP Exchange Rate"), "exchange_rates", "GBP", "exchange_rates", "GBP per EUR",
+     "Daily", "ECB euro reference rate", 0},
+    {QT_TRANSLATE_NOOP("EconPreset", "EUR/JPY Exchange Rate"), "exchange_rates", "JPY", "exchange_rates", "JPY per EUR",
+     "Daily", "ECB euro reference rate", 0},
+    {QT_TRANSLATE_NOOP("EconPreset", "EUR/CHF Exchange Rate"), "exchange_rates", "CHF", "exchange_rates", "CHF per EUR",
+     "Daily", "ECB euro reference rate", 0},
+    {QT_TRANSLATE_NOOP("EconPreset", "EUR/CNY Exchange Rate"), "exchange_rates", "CNY", "exchange_rates", "CNY per EUR",
+     "Daily", "ECB euro reference rate", 0},
+    {QT_TRANSLATE_NOOP("EconPreset", "Euro Area HICP Inflation (annual rate, %)"), "inflation", "", "inflation",
+     "Annual rate of change, %", "Monthly", "Not seasonally adjusted", 1},
+    {QT_TRANSLATE_NOOP("EconPreset", "Euro Area M1 (stock)"), "money_supply", "M1", "money_supply", "EUR millions",
+     "Monthly", "Working-day and seasonally adjusted", 0},
+    {QT_TRANSLATE_NOOP("EconPreset", "Euro Area M2 (stock)"), "money_supply", "M2", "money_supply", "EUR millions",
+     "Monthly", "Working-day and seasonally adjusted", 0},
+    {QT_TRANSLATE_NOOP("EconPreset", "Euro Area M3 (stock)"), "money_supply", "M3", "money_supply", "EUR millions",
+     "Monthly", "Working-day and seasonally adjusted", 0},
 };
 
 } // namespace
@@ -75,7 +75,7 @@ void EcbPanel::build_controls(QHBoxLayout* thl) {
 
     series_combo_ = new QComboBox;
     for (const auto& s : kEcbSeries)
-        series_combo_->addItem(s.label, s.command + "|" + s.arg);
+        add_preset(series_combo_, s.label, s.command + "|" + s.arg);
     series_combo_->setMinimumHeight(26);
     series_combo_->setMinimumWidth(220);
 
@@ -87,7 +87,7 @@ void EcbPanel::on_fetch() {
     const int idx = series_combo_->currentIndex();
     const auto& series = kEcbSeries[idx];
 
-    show_loading(tr("Fetching ECB data: %1…").arg(series.label));
+    show_loading(tr("Fetching ECB data: %1…").arg(econ_labels::preset(series.label)));
 
     // EconomicsService::execute() already prepends `command` to the argv, so
     // args must carry ONLY the extra positional arguments. Repeating the
@@ -149,7 +149,7 @@ void EcbPanel::on_result(const QString& request_id, const services::EconomicsRes
     }
 
     if (obs.isEmpty()) {
-        show_error(tr("No observations returned for %1").arg(series.label));
+        show_empty(tr("No observations returned for %1").arg(econ_labels::preset(series.label)));
         return;
     }
 
@@ -159,7 +159,7 @@ void EcbPanel::on_result(const QString& request_id, const services::EconomicsRes
     meta.seasonal_adj = series.seasonal;
     meta.percent = series.percent;
     set_series_meta(meta);
-    display(obs, "ECB: " + series.label);
+    display(obs, "ECB: " + econ_labels::preset(series.label));
     LOG_DEBUG("EcbPanel", QString("Displayed %1 observations for %2").arg(obs.size()).arg(series.label));
 }
 

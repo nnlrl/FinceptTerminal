@@ -29,16 +29,16 @@ struct OnsSeries {
 // D7G7 / L55O / CZBH are the 12-month inflation RATES (%), not the index levels — the labels used to
 // say "CPI All Items", inviting a reader to take 3.1 for an index value.
 static const QList<OnsSeries> kOnsSeries = {
-    {"GDP (Chained Volume, SA)", "gdp"},
-    {"CPI Inflation (12-month rate, %)", "cpi"},
-    {"CPIH Inflation (12-month rate, %)", "cpih"},
-    {"RPI Inflation (12-month rate, %)", "rpi"},
-    {"Unemployment Rate (%)", "unemployment"},
-    {"Employment Rate (%)", "employment"},
-    {"Trade Balance (BoP)", "trade_balance"},
-    {"House Prices (UK HPI average price)", "house_prices"},
-    {"Average Weekly Earnings", "avg_earnings"},
-    {"Public Sector Net Debt (% of GDP)", "public_debt"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP (Chained Volume, SA)"), "gdp"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CPI Inflation (12-month rate, %)"), "cpi"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CPIH Inflation (12-month rate, %)"), "cpih"},
+    {QT_TRANSLATE_NOOP("EconPreset", "RPI Inflation (12-month rate, %)"), "rpi"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Unemployment Rate (%)"), "unemployment"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Employment Rate (%)"), "employment"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Trade Balance (BoP)"), "trade_balance"},
+    {QT_TRANSLATE_NOOP("EconPreset", "House Prices (UK HPI average price)"), "house_prices"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Average Weekly Earnings"), "avg_earnings"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Public Sector Net Debt (% of GDP)"), "public_debt"},
 };
 
 OnsPanel::OnsPanel(QWidget* parent) : EconPanelBase(kOnsSourceId, kOnsColor, parent) {
@@ -57,7 +57,7 @@ void OnsPanel::build_controls(QHBoxLayout* thl) {
 
     series_combo_ = new QComboBox;
     for (const auto& s : kOnsSeries)
-        series_combo_->addItem(s.label, s.command);
+        add_preset(series_combo_, s.label, s.command);
     series_combo_->setMinimumHeight(26);
     series_combo_->setMinimumWidth(240);
 
@@ -69,7 +69,7 @@ void OnsPanel::on_fetch() {
     const int idx = series_combo_->currentIndex();
     const auto& series = kOnsSeries[idx];
 
-    show_loading(tr("Fetching ONS: %1…").arg(series.label));
+    show_loading(tr("Fetching ONS: %1…").arg(econ_labels::preset(series.label)));
     execute_query(kOnsSourceId, kOnsScript, series.command, {},
                   "ons_" + series.command);
 }
@@ -95,7 +95,7 @@ void OnsPanel::on_result(const QString& request_id, const services::EconomicsRes
     QJsonArray rows = result.data["data"].toArray();
 
     if (rows.isEmpty()) {
-        show_error(tr("No data returned"));
+        show_empty(tr("No data returned"));
         return;
     }
 
@@ -104,7 +104,7 @@ void OnsPanel::on_result(const QString& request_id, const services::EconomicsRes
     QString fallback = cmd;
     for (const auto& s : kOnsSeries)
         if (s.command == cmd)
-            fallback = s.label;
+            fallback = econ_labels::preset(s.label);
     const QString label = result.data["label"].toString();
     const QString unit = result.data["unit"].toString();
     const QString title = "ONS: " + (label.isEmpty() ? fallback : label);

@@ -23,31 +23,36 @@ static constexpr const char* kImfColor = "#3B82F6"; // blue
 // DataMapper /indicators list (checked 2026-11). WEO codes the DataMapper does not serve
 // (PCPIE, GGR_NGDP, NID_NGDP, NGSD_NGDP, TM_RPCH, TX_RPCH, TT) always came back without "values".
 static const QList<QPair<QString, QString>> kImfIndicators = {
-    {"Real GDP Growth (%)", "NGDP_RPCH"},
-    {"Nominal GDP (USD billions)", "NGDPD"},
-    {"GDP per capita (USD)", "NGDPDPC"},
-    {"GDP, PPP (intl $ billions)", "PPPGDP"},
-    {"GDP per capita, PPP (intl $)", "PPPPC"},
-    {"Inflation, End of Period (%)", "PCPIEPCH"},
-    {"Inflation, Average (%)", "PCPIPCH"},
-    {"Unemployment Rate (%)", "LUR"},
-    {"Current Account Balance (USD billions)", "BCA"},
-    {"Current Account Balance (% GDP)", "BCA_NGDPD"},
-    {"General Gov. Gross Debt (% GDP)", "GGXWDG_NGDP"},
-    {"General Gov. Net Lending (% GDP)", "GGXCNL_NGDP"},
-    {"Government Revenue (% GDP)", "rev"},
-    {"Government Expenditure (% GDP)", "exp"},
-    {"Government Primary Balance (% GDP)", "pb"},
-    {"Population (millions)", "LP"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Real GDP Growth (%)"), "NGDP_RPCH"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Nominal GDP (USD billions)"), "NGDPD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP per capita (USD)"), "NGDPDPC"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP, PPP (intl $ billions)"), "PPPGDP"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP per capita, PPP (intl $)"), "PPPPC"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Inflation, End of Period (%)"), "PCPIEPCH"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Inflation, Average (%)"), "PCPIPCH"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Unemployment Rate (%)"), "LUR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Current Account Balance (USD billions)"), "BCA"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Current Account Balance (% GDP)"), "BCA_NGDPD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "General Gov. Gross Debt (% GDP)"), "GGXWDG_NGDP"},
+    {QT_TRANSLATE_NOOP("EconPreset", "General Gov. Net Lending (% GDP)"), "GGXCNL_NGDP"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government Revenue (% GDP)"), "rev"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government Expenditure (% GDP)"), "exp"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government Primary Balance (% GDP)"), "pb"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Population (millions)"), "LP"},
 };
 
 // Curated country list
 static const QList<QPair<QString, QString>> kImfCountries = {
-    {"All Countries", ""}, {"United States", "USA"},  {"China", "CHN"},       {"Japan", "JPN"},
-    {"Germany", "DEU"},    {"United Kingdom", "GBR"}, {"France", "FRA"},      {"India", "IND"},
-    {"Brazil", "BRA"},     {"Canada", "CAN"},         {"South Korea", "KOR"}, {"Australia", "AUS"},
-    {"Russia", "RUS"},     {"Mexico", "MEX"},         {"Indonesia", "IDN"},   {"Saudi Arabia", "SAU"},
-    {"Turkey", "TUR"},     {"Netherlands", "NLD"},    {"Switzerland", "CHE"}, {"Argentina", "ARG"},
+    {QT_TRANSLATE_NOOP("EconPreset", "All Countries"), ""},  {QT_TRANSLATE_NOOP("EconPreset", "United States"), "USA"},
+    {QT_TRANSLATE_NOOP("EconPreset", "China"), "CHN"},       {QT_TRANSLATE_NOOP("EconPreset", "Japan"), "JPN"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Germany"), "DEU"},     {QT_TRANSLATE_NOOP("EconPreset", "United Kingdom"), "GBR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "France"), "FRA"},      {QT_TRANSLATE_NOOP("EconPreset", "India"), "IND"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Brazil"), "BRA"},      {QT_TRANSLATE_NOOP("EconPreset", "Canada"), "CAN"},
+    {QT_TRANSLATE_NOOP("EconPreset", "South Korea"), "KOR"}, {QT_TRANSLATE_NOOP("EconPreset", "Australia"), "AUS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Russia"), "RUS"},      {QT_TRANSLATE_NOOP("EconPreset", "Mexico"), "MEX"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Indonesia"), "IDN"},   {QT_TRANSLATE_NOOP("EconPreset", "Saudi Arabia"), "SAU"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Turkey"), "TUR"},      {QT_TRANSLATE_NOOP("EconPreset", "Netherlands"), "NLD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Switzerland"), "CHE"}, {QT_TRANSLATE_NOOP("EconPreset", "Argentina"), "ARG"},
 };
 
 } // namespace
@@ -82,7 +87,8 @@ ImfPanel::ImfPanel(QWidget* parent) : EconPanelBase(kImfSourceId, kImfColor, par
     indicator_list_ = new QListWidget;
     indicator_list_->setStyleSheet(list_style());
     for (const auto& pair : kImfIndicators) {
-        auto* item = new QListWidgetItem(pair.first, indicator_list_);
+        auto* item = preset_item(pair.first);
+        indicator_list_->addItem(item);
         item->setData(Qt::UserRole, pair.second);
     }
     indicator_list_->setCurrentRow(0);
@@ -111,7 +117,7 @@ void ImfPanel::build_controls(QHBoxLayout* thl) {
     country_lbl_->setObjectName(QStringLiteral("econCtrlLabel"));
     country_combo_ = new QComboBox;
     for (const auto& pair : kImfCountries)
-        country_combo_->addItem(pair.first, pair.second);
+        add_preset(country_combo_, pair.first, pair.second);
     country_combo_->setMinimumHeight(26);
     country_combo_->setMinimumWidth(140);
     // Default: one country — a series with a chart and stat cards; "All Countries" stays available.
@@ -153,7 +159,7 @@ void ImfPanel::on_result(const QString& request_id, const services::EconomicsRes
         // Response: {values: {CODE: {COUNTRY: {YEAR: value}}}}
         const QJsonObject values = result.data["values"].toObject();
         if (values.isEmpty()) {
-            show_error(tr("No data in response"));
+            show_empty(tr("No data in response"));
             return;
         }
 
@@ -186,7 +192,7 @@ void ImfPanel::on_result(const QString& request_id, const services::EconomicsRes
         // DataMapper serves the World Economic Outlook, whose current and future years are IMF
         // projections, not observations. They stay in the table (flagged) but never become "LATEST".
         SeriesMeta meta;
-        meta.frequency = tr("Annual");
+        meta.frequency = QStringLiteral("Annual");
         meta.stats_cutoff = QDate(QDate::currentDate().year() - 1, 12, 31);
         meta.note = tr("Years from %1 on are IMF WEO projections").arg(QDate::currentDate().year());
         const int open = static_cast<int>(indicator_name.lastIndexOf(QLatin1Char('(')));
