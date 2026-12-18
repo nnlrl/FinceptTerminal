@@ -36,6 +36,8 @@ class NewsHeadlineService : public QObject {
     bool set_auto_translate(const RSSFeed& feed, bool enabled);
     /// Persistent cache only. Safe for a history search on a worker thread.
     static NewsHeadline cached(const NewsArticle& article);
+    /// Prepare once per search pass, never triggering translation.
+    static std::function<bool(const NewsArticle&)> cached_matcher(const QString& text);
     NewsHeadline request(const NewsArticle& article, Priority priority = Priority::Visible);
     /// Defer all automatic requests while the translation endpoint throttles us.
     void pause_requests(int delay_ms);

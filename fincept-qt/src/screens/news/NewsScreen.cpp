@@ -20,6 +20,7 @@
 #include "services/markets/MarketDataService.h"
 #include "services/news/NewsCorrelationService.h"
 #include "services/news/NewsFeedParse.h"
+#include "services/news/NewsHeadlineService.h"
 #include "services/news/NewsNlpService.h"
 #include "services/news/NewsSymbolDirectory.h"
 #include "services/notifications/NotificationService.h"
@@ -877,6 +878,19 @@ void NewsScreen::connect_signals() {
     filter_coalesce_timer_->setSingleShot(true);
     filter_coalesce_timer_->setInterval(kFilterCoalesceMs);
     connect(filter_coalesce_timer_, &QTimer::timeout, this, &NewsScreen::apply_filters_async);
+
+    // A newly cached pair can bring an article into an active search. Consent
+    // changes also invalidate a running pass immediately, before its results
+    // can restore a revoked translation.
+    auto& headlines = services::NewsHeadlineService::instance();
+    connect(&headlines, &services::NewsHeadlineService::updated, this, [this] {
+        if (visible_ && !search_query_.isEmpty())
+            schedule_filters();
+    });
+    connect(&headlines, &services::NewsHeadlineService::consent_changed, this, [this] {
+        if (visible_ && !search_query_.isEmpty())
+            apply_filters_async();
+    });
 
     // Keyboard shortcuts via KeyConfigManager
     auto& km = KeyConfigManager::instance();
@@ -1791,6 +1805,7 @@ void NewsScreen::apply_filters_async() {
                                                    .arg(QRegularExpression::escape(symbol_base)))
                           : QRegularExpression();
         const QString fts_query = symbol_mode ? symbol_base.toLower() : search_lower;
+        const auto matches = NewsArticleRepository::search_matcher(fts_query, !symbol_mode);
         // 7D/30D history merge — off the UI thread (Database hands out per-thread
         // connections). Rows from the DB carry their persisted tone (or "unknown").
         if (time_range == "7D" || time_range == "30D") {
@@ -1813,7 +1828,7 @@ void NewsScreen::apply_filters_async() {
                 }
             };
             if (!fts_query.isEmpty()) {
-                auto fts_result = fincept::NewsArticleRepository::instance().search_fts(fts_query, cutoff, 1000);
+                auto fts_result = fincept::NewsArticleRepository::instance().search_fts(fts_query, cutoff, 1000, matches);
                 if (fts_result.is_ok())
                     merge_into(fts_result.value());
             } else {
@@ -1905,23 +1920,9 @@ void NewsScreen::apply_filters_async() {
                 }
                 if (!symbol_ok && has_symbol_re)
                     symbol_ok = symbol_re.match(a.headline).hasMatch() || symbol_re.match(a.summary).hasMatch();
-            } else if (!search_lower.isEmpty()) {
-                const QString hl = a.headline.toLower();
-                const QString sum = a.summary.toLower();
-                bool match = hl.contains(search_lower) || sum.contains(search_lower) ||
-                             a.source.toLower().contains(search_lower);
-                if (!match) {
-                    for (const auto& t : std::as_const(a.tickers)) {
-                        if (t.toLower().contains(search_lower)) {
-                            match = true;
-                            break;
-                        }
-                    }
-                }
-                if (!match) {
-                    ++rejected_search;
-                    continue;
-                }
+            } else if (!search_lower.isEmpty() && !matches(a)) {
+                ++rejected_search;
+                continue;
             }
             if (my_active && (my_matcher.empty() || !my_matcher.matches(a))) {
                 ++rejected_my;
@@ -2046,13 +2047,16 @@ void NewsScreen::apply_filters_async() {
             filtered = std::move(ranked);
         }
 
-        // WIRE view: the same headline from several sources is one row ("+N").
+        // Text searches show every distinct story, even when two publishers
+        // use the same headline. Browsing still collapses these into one row ("+N").
         // In the default view (no search / ticker / MY filter) one source also
         // shows at most kNewsSourceBurstPerHour stories per hour of publication,
         // so a burst (a wire's batch of press releases, a paper's daily dump)
         // cannot fill the screen; the order of what is shown is unchanged, and a
         // search still lists every match.
-        {
+        if (!search_lower.isEmpty()) {
+            out->wire = filtered;
+        } else {
             QHash<QString, int> lead_of; // duplicate key -> index into wire
             QVector<services::NewsArticle> wire;
             wire.reserve(filtered.size());
@@ -2066,7 +2070,7 @@ void NewsScreen::apply_filters_async() {
                 lead_of.insert(key, static_cast<int>(wire.size()));
                 wire.append(a);
             }
-            const bool default_view = (!symbol_mode || out->symbol_fallback) && search_lower.isEmpty() && !my_active;
+            const bool default_view = (!symbol_mode || out->symbol_fallback) && !my_active;
             out->wire = default_view ? nf::cap_per_source_hour(wire, kNewsSourceBurstPerHour) : std::move(wire);
         }
 
