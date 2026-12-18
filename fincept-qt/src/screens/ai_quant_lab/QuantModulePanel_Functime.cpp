@@ -8,6 +8,7 @@
 // STL payload). The script returns null for a value it cannot compute; figures
 // go through the *_safe formatters so null reads "—", never 0.
 #include "screens/ai_quant_lab/QuantModulePanel.h"
+#include "screens/ai_quant_lab/QuantModulePanel_SeriesLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -50,6 +51,17 @@ using namespace fincept::screens::quant_charts;
 using namespace fincept::screens::quant_advanced_helpers;
 
 namespace {
+
+// Only the synthetic observation stamp from _stamp(). Real dates and forecast steps stay intact.
+QString ft_stamp(const QString& stamp) {
+    if (!stamp.startsWith(QLatin1String("obs ")))
+        return stamp;
+    bool ok = false;
+    const auto number = stamp.mid(4).toUInt(&ok);
+    if (ok && stamp == QStringLiteral("obs %1").arg(number))
+        return QuantModulePanel::tr("obs %1").arg(number);
+    return stamp;
+}
 
 // A right-aligned table cell; null → "—".
 QTableWidgetItem* ft_num_cell(const QJsonValue& v, int decimals, const QString& color = {}) {
@@ -102,7 +114,7 @@ std::function<QString(double)> ft_x_label(const XAxis& hist) {
         return {};
     const double last = hist.xs.isEmpty() ? 0.0 : hist.xs.last();
     return [last](double x) {
-        return x <= last ? QStringLiteral("obs %1").arg(static_cast<qlonglong>(std::llround(x)))
+        return x <= last ? QuantModulePanel::tr("obs %1").arg(static_cast<qlonglong>(std::llround(x)))
                          : QStringLiteral("t+%1").arg(static_cast<qlonglong>(std::llround(x - last)));
     };
 }
@@ -149,7 +161,8 @@ QWidget* QuantModulePanel::build_functime_panel() {
             add_sample_btn(fc_vals, fc, 11, tr("200-pt synthetic series: trend + 30-pt seasonal cycle + noise")));
 
         auto* fc_model = new QComboBox(fc);
-        fc_model->addItems({"linear", "ridge", "lasso", "elasticnet", "knn", "naive", "drift", "holt_winters", "arima"});
+        quant_series::add_options(fc_model, {"linear", "ridge", "lasso", "elasticnet", "knn", "naive", "drift",
+                                             "holt_winters", "arima"});
         fc_model->setStyleSheet(combo_ss());
         combo_inputs_["fn_fc_model"] = fc_model;
         fcl->addWidget(build_input_row(tr("Model"), fc_model, fc));
@@ -195,9 +208,9 @@ QWidget* QuantModulePanel::build_functime_panel() {
                                   .arg(vals.size()));
                 return;
             }
-            const QString model = combo_inputs_["fn_fc_model"]->currentText();
+            const QString model = combo_inputs_["fn_fc_model"]->currentData().toString();
             show_loading(tr("Fitting %1 on %2 obs and projecting %3 steps...")
-                             .arg(model)
+                             .arg(quant_series::label(model))
                              .arg(vals.size())
                              .arg(int_inputs_["fn_fc_horizon"]->value()));
             QJsonObject params;
@@ -228,7 +241,7 @@ QWidget* QuantModulePanel::build_functime_panel() {
         anl->addWidget(add_sample_btn(an_vals, an, 21, tr("200-pt series — paste in your own outliers to test detection")));
 
         auto* an_method = new QComboBox(an);
-        an_method->addItems({"zscore", "iqr", "isolation_forest", "residual"});
+        quant_series::add_options(an_method, {"zscore", "iqr", "isolation_forest", "residual"});
         an_method->setStyleSheet(combo_ss());
         combo_inputs_["fn_an_method"] = an_method;
         anl->addWidget(build_input_row(tr("Detection Method"), an_method, an));
@@ -259,8 +272,8 @@ QWidget* QuantModulePanel::build_functime_panel() {
                 display_error(tr("Need at least 20 observations; you provided %1.").arg(vals.size()));
                 return;
             }
-            const QString method = combo_inputs_["fn_an_method"]->currentText();
-            show_loading(tr("Scanning %1 obs with %2...").arg(vals.size()).arg(method));
+            const QString method = combo_inputs_["fn_an_method"]->currentData().toString();
+            show_loading(tr("Scanning %1 obs with %2...").arg(vals.size()).arg(quant_series::label(method)));
             QJsonObject params;
             params["values"] = vals;
             params["method"] = method;
@@ -301,7 +314,7 @@ QWidget* QuantModulePanel::build_functime_panel() {
         connect(se_sample, &QPushButton::clicked, se_period, [se_period]() { se_period->setValue(0); });
 
         auto* se_robust = new QComboBox(se);
-        se_robust->addItems({"true", "false"});
+        quant_series::add_options(se_robust, {"true", "false"});
         se_robust->setStyleSheet(combo_ss());
         combo_inputs_["fn_se_robust"] = se_robust;
         sel->addWidget(build_input_row(tr("Robust STL"), se_robust, se));
@@ -322,7 +335,7 @@ QWidget* QuantModulePanel::build_functime_panel() {
             QJsonObject params;
             params["values"] = vals;
             params["period"] = int_inputs_["fn_se_period"]->value();
-            params["robust"] = combo_inputs_["fn_se_robust"]->currentText() == "true";
+            params["robust"] = combo_inputs_["fn_se_robust"]->currentData().toString() == "true";
             AIQuantLabService::instance().functime_seasonality(params);
         });
         sel->addWidget(se_run);
@@ -406,7 +419,7 @@ QWidget* QuantModulePanel::build_functime_panel() {
         cil->addWidget(add_sample_btn(ci_vals, ci, 51, tr("200-pt synthetic series with seasonality")));
 
         auto* ci_method = new QComboBox(ci);
-        ci_method->addItems({"bootstrap", "residual"});
+        quant_series::add_options(ci_method, {"bootstrap", "residual"});
         ci_method->setStyleSheet(combo_ss());
         combo_inputs_["fn_ci_method"] = ci_method;
         cil->addWidget(build_input_row(tr("Interval Method"), ci_method, ci));
@@ -448,8 +461,8 @@ QWidget* QuantModulePanel::build_functime_panel() {
                 display_error(tr("Need at least 30 observations; you provided %1.").arg(vals.size()));
                 return;
             }
-            const QString method = combo_inputs_["fn_ci_method"]->currentText();
-            show_loading(tr("Building %1 prediction intervals...").arg(method));
+            const QString method = combo_inputs_["fn_ci_method"]->currentData().toString();
+            show_loading(tr("Building %1 prediction intervals...").arg(quant_series::label(method)));
             QJsonObject params;
             params["values"] = vals;
             params["method"] = method;
@@ -533,8 +546,7 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
     const QString accent = ui::colors::legible(module_.color);
 
     // Section header strip — shared with GS Quant for visual consistency.
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_series::command_title(command);
     if (d.contains("n_observations"))
         header_text += tr("  |  %1 OBS").arg(d.value("n_observations").toInt());
     results_layout_->addWidget(gs_section_header(header_text, accent));
@@ -550,7 +562,8 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
         const QJsonValue last_fc = d.value("last_forecast");
 
         auto* hdr =
-            new QLabel(tr("MODEL %1  |  HORIZON %2 STEPS  |  LAGS %3").arg(model.toUpper()).arg(horizon).arg(lags));
+            new QLabel(tr("MODEL %1  |  HORIZON %2 STEPS  |  LAGS %3")
+                           .arg(quant_series::label(model)).arg(horizon).arg(lags));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
                                    "padding:8px 10px; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -624,7 +637,7 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
             for (int i = 0; i < forecast.size(); ++i) {
                 const auto o = forecast[i].toObject();
                 table->setItem(i, 0, new QTableWidgetItem(QString::number(i + 1)));
-                table->setItem(i, 1, new QTableWidgetItem(o.value("date").toString()));
+                table->setItem(i, 1, new QTableWidgetItem(ft_stamp(o.value("date").toString())));
                 table->setItem(i, 2,
                                ft_num_cell(o.value("value"), 4,
                                            ft_delta_color(ft_delta(o.value("value"), last_actual))));
@@ -635,7 +648,7 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
         }
 
         status_label_->setText(tr("%1 trained — R²=%2  |  forecast %3 → %4")
-                                   .arg(model)
+                                   .arg(quant_series::label(model))
                                    .arg(fmt_num_safe(r2, 3), fmt_num_safe(first_fc, 3), fmt_num_safe(last_fc, 3)));
         return;
     }
@@ -648,7 +661,7 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
         const int n_obs = d.value("n_observations").toInt();
 
         auto* hdr = new QLabel(tr("METHOD %1  |  %2 / %3 ANOMALIES (%4%)")
-                                   .arg(method.toUpper())
+                                   .arg(quant_series::label(method))
                                    .arg(n_anom)
                                    .arg(n_obs)
                                    .arg(rate, 0, 'f', 2));
@@ -700,7 +713,7 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
                 const auto o = anomalies[i].toObject();
                 const double score = o.value("score").toDouble();
                 table->setItem(i, 0, new QTableWidgetItem(QString::number(o.value("index").toInt())));
-                table->setItem(i, 1, new QTableWidgetItem(o.value("date").toString()));
+                table->setItem(i, 1, new QTableWidgetItem(ft_stamp(o.value("date").toString())));
                 table->setItem(i, 2, ft_num_cell(o.value("value"), 4));
                 table->setItem(i, 3,
                                ft_num_cell(o.value("score"), 3,
@@ -718,7 +731,8 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
         }
 
         status_label_->setText(
-            tr("%1: %2 anomalies in %3 obs (%4%)").arg(method).arg(n_anom).arg(n_obs).arg(rate, 0, 'f', 2));
+            tr("%1: %2 anomalies in %3 obs (%4%)")
+                .arg(quant_series::label(method)).arg(n_anom).arg(n_obs).arg(rate, 0, 'f', 2));
         return;
     }
 
@@ -825,7 +839,7 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
             spec.pane_fmts = {qc_fmt_auto(), qc_fmt_auto()};
             if (!x.time) {
                 spec.x_label = [](double v) {
-                    return QStringLiteral("obs %1").arg(static_cast<qlonglong>(std::llround(v)));
+                    return QuantModulePanel::tr("obs %1").arg(static_cast<qlonglong>(std::llround(v)));
                 };
             }
             results_layout_->addWidget(qc_series_chart(spec, this));
@@ -847,7 +861,7 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
                 const auto td = trend[i].toObject();
                 const auto sd = seasonal.size() > i ? seasonal[i].toObject() : QJsonObject{};
                 const auto rd = residual.size() > i ? residual[i].toObject() : QJsonObject{};
-                table->setItem(r, 0, new QTableWidgetItem(td.value("date").toString()));
+                table->setItem(r, 0, new QTableWidgetItem(ft_stamp(td.value("date").toString())));
                 table->setItem(r, 1, ft_num_cell(td.value("value"), 4));
                 table->setItem(r, 2, ft_num_cell(sd.value("value"), 4));
                 table->setItem(r, 3, ft_num_cell(rd.value("value"), 4));
@@ -914,7 +928,7 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
         const QJsonValue mean_w = d.value("mean_width");
 
         auto* hdr = new QLabel(tr("METHOD %1  |  CONFIDENCE %2%  |  HORIZON %3")
-                                   .arg(method.toUpper())
+                                   .arg(quant_series::label(method))
                                    .arg(conf * 100, 0, 'f', 1)
                                    .arg(horizon));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
@@ -979,7 +993,7 @@ void QuantModulePanel::display_functime_result(const QString& command, const QJs
             for (int i = 0; i < intervals.size(); ++i) {
                 const auto o = intervals[i].toObject();
                 table->setItem(i, 0, new QTableWidgetItem(QString::number(i + 1)));
-                table->setItem(i, 1, new QTableWidgetItem(o.value("date").toString()));
+                table->setItem(i, 1, new QTableWidgetItem(ft_stamp(o.value("date").toString())));
                 table->setItem(i, 2, ft_num_cell(o.value("lower"), 4, ui::colors::NEGATIVE()));
                 table->setItem(i, 3, ft_num_cell(o.value("point"), 4));
                 table->setItem(i, 4, ft_num_cell(o.value("upper"), 4, ui::colors::POSITIVE()));

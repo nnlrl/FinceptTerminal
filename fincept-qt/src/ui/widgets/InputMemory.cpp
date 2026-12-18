@@ -142,6 +142,12 @@ bool im_apply(QWidget* w, const QVariant& v) {
         }
         if (idx < 0 && !t.isEmpty())
             idx = cb->findText(t);
+        if (idx < 0 && !cb->isEditable() && cb->property("inputMemoryLegacyTextIsData").toBool()) {
+            QVariantList ids;
+            for (int i = 0; i < cb->count(); ++i)
+                ids.append(cb->itemData(i));
+            idx = imd::legacy_combo_index(d, t, ids);
+        }
         if (idx >= 0) {
             cb->setCurrentIndex(idx);
             return true;

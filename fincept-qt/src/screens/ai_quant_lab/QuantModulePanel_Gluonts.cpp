@@ -9,6 +9,7 @@
 // failed fit, a MAPE over all-zero actuals); figures go through the *_safe
 // formatters so null reads "—", never 0.
 #include "screens/ai_quant_lab/QuantModulePanel.h"
+#include "screens/ai_quant_lab/QuantModulePanel_SeriesLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -518,8 +519,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
     const QJsonObject d = payload.value("data").toObject();
     const QString accent = ui::colors::legible(module_.color);
 
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_series::command_title(command);
     if (d.contains("n_observations"))
         header_text += tr("  |  %1 OBS").arg(d.value("n_observations").toInt());
     results_layout_->addWidget(gs_section_header(header_text, accent));
@@ -899,9 +899,14 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
     if (command == "seasonal_naive") {
         const int horizon = d.value("horizon").toInt();
         const int season = d.value("season_length").toInt();
+        QString method = d.value("method").toString();
+        if (method == "pure naive (repeat last)")
+            method = tr("pure naive (repeat last)");
+        else if (method == QStringLiteral("seasonal naive (s=%1)").arg(season))
+            method = tr("seasonal naive (s=%1)").arg(season);
 
         auto* hdr = new QLabel(
-            tr("METHOD: %1   |   HORIZON %2 STEPS").arg(d.value("method").toString().toUpper()).arg(horizon));
+            tr("METHOD: %1   |   HORIZON %2 STEPS").arg(method).arg(horizon));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), accent));
@@ -933,7 +938,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
         const QJsonArray forecast = d.value("forecast").toArray();
         if (!forecast.isEmpty()) {
             QcForecast f;
-            f.title = tr("%1 FORECAST  ·  FROM THE LAST ACTUAL").arg(d.value("method").toString().toUpper());
+            f.title = tr("%1 FORECAST  ·  FROM THE LAST ACTUAL").arg(method);
             f.fc_x = qc_column(forecast, QStringLiteral("step"));
             f.point = qc_column(forecast, QStringLiteral("value"));
             f.point_name = tr("Naive forecast");
@@ -959,7 +964,7 @@ void QuantModulePanel::display_gluonts_result(const QString& command, const QJso
             results_layout_->addWidget(table);
         }
         status_label_->setText(tr("%1 — last %2 → forecast %3")
-                                   .arg(d.value("method").toString(), fmt_num_safe(last_actual, 3),
+                                   .arg(method, fmt_num_safe(last_actual, 3),
                                         fmt_num_safe(first_fc, 3)));
         return;
     }
