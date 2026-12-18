@@ -7,6 +7,7 @@
 #include "screens/equity_research/EquityFinancialsAnalytics.h"
 
 #include <QJsonObject>
+#include <QTranslator>
 #include <QtTest/QtTest>
 
 #include <cmath>
@@ -196,6 +197,9 @@ class TestEquityFinancialsAnalytics : public QObject {
     void bank_template_and_ratios();
     void negative_earnings();
     void missing_lines_say_why();
+    void chinese_statement_periods_and_amounts();
+    void chinese_loss_and_missing_values();
+    void chinese_financial_tabs();
 };
 
 void TestEquityFinancialsAnalytics::helpers() {
@@ -571,6 +575,62 @@ void TestEquityFinancialsAnalytics::missing_lines_say_why() {
     // Out-of-range periods are safe.
     QVERIFY(fin_an::income_waterfall(a, 7).isEmpty());
     QVERIFY(fin_an::kpis(a, -1).isEmpty());
+}
+
+void TestEquityFinancialsAnalytics::chinese_statement_periods_and_amounts() {
+    QTranslator zh;
+    QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+    QVERIFY(QCoreApplication::installTranslator(&zh));
+    using namespace fin_model;
+    const auto fd = fx_acme();
+    const auto annual = build(fd, Statement::CashFlow, Period::Annual, Template::Industrial);
+    QCOMPARE(annual.columns.last().label, QStringLiteral("FY2024"));
+    QVERIFY(annual.columns.last().tooltip.contains(QStringLiteral("财年")));
+    const int capex = find_row(annual.rows, QStringLiteral("Capital Expenditure"));
+    QVERIFY(capex >= 0);
+    QCOMPARE(annual.rows[capex].values.last(), -120.0);
+    const auto quarterly = build(fd, Statement::Income, Period::Quarterly, Template::Industrial);
+    QCOMPARE(quarterly.columns.last().label, QStringLiteral("Q1 FY25"));
+    QVERIFY(quarterly.columns.last().tooltip.contains(QStringLiteral("季度")));
+    const int shares = find_row(quarterly.rows, QStringLiteral("Diluted Average Shares"));
+    QVERIFY(shares >= 0);
+    const auto& label = quarterly.rows[shares].label;
+    QCOMPARE(QCoreApplication::translate("EquityFinancials", label.toUtf8().constData()), QStringLiteral("稀释加权平均股数"));
+}
+
+void TestEquityFinancialsAnalytics::chinese_loss_and_missing_values() {
+    QTranslator zh;
+    QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+    QVERIFY(QCoreApplication::installTranslator(&zh));
+    const auto loss = fin_an::analyse(fx_loss(), fin_model::Period::Annual);
+    QVERIFY(fx_near(fx_metric(loss, "roe", 1), -55.0 / 272.5));
+    QVERIFY(std::isnan(fx_metric(loss, "net_income_growth", 1)));
+    // The UI distinguishes non-meaningful growth (NM) from missing inputs (dash).
+    QVERIFY(fx_note(loss, "net_income_growth", 1).startsWith(QStringLiteral("NM")));
+    QVERIFY(fx_note(loss, "net_income_growth", 1).contains(QStringLiteral("亏损收窄")));
+    const auto sparse = fin_an::analyse(fx_sparse(), fin_model::Period::Annual);
+    QVERIFY(std::isnan(fx_metric(sparse, "gross_margin", 1)));
+    QVERIFY(fx_note(sparse, "gross_margin", 1).contains(QStringLiteral("未披露毛利润")));
+    QVERIFY(QCoreApplication::removeTranslator(&zh));
+    const auto english = fin_an::analyse(fx_loss(), fin_model::Period::Annual);
+    QVERIFY(fx_note(english, "net_income_growth", 1).contains(QStringLiteral("narrowed")));
+}
+
+void TestEquityFinancialsAnalytics::chinese_financial_tabs() {
+    QTranslator zh;
+    QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+    QVERIFY(QCoreApplication::installTranslator(&zh));
+    using App = QCoreApplication;
+    QCOMPARE(App::translate("EquityFinancials", "billions"), QStringLiteral("十亿"));
+    QCOMPARE(App::translate("EquityFinancials", "millions"), QStringLiteral("百万"));
+    QCOMPARE(App::translate("EquityFinancials", "crore"), QStringLiteral("千万"));
+    QCOMPARE(App::translate("EquityFinancials", "quoted in %1, reports in %2").arg("USD", "TWD"),
+             QStringLiteral("以 USD 报价，以 TWD 编制财报"));
+    QCOMPARE(App::translate("fincept::screens::EquityEarningsTab", "REPORTED"), QStringLiteral("披露日"));
+    QCOMPARE(App::translate("fincept::screens::EquityFinancialsView", "REPORTED"), QStringLiteral("披露值"));
+    QCOMPARE(App::translate("fincept::screens::EquityDividendsTab", "%n year(s)", nullptr, 3), QStringLiteral("3 年"));
+    QCOMPARE(App::translate("fincept::screens::EquityFilingsTab", " (%1M YTD)").arg(9), QStringLiteral("（年内累计 9 个月）"));
+    QCOMPARE(App::translate("EquityFilingsTab", "EPS (diluted)"), QStringLiteral("稀释每股收益"));
 }
 
 QTEST_GUILESS_MAIN(TestEquityFinancialsAnalytics)

@@ -1453,6 +1453,8 @@ fincept_add_test(tst_equity_financials_analytics
     tst_equity_financials_analytics.cpp
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityFinancialsAnalytics.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquityStatementModel.cpp")
+add_dependencies(tst_equity_financials_analytics FinceptTerminal_lrelease)
+target_compile_definitions(tst_equity_financials_analytics PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 
 # Only tests package the sample envelopes.
 fincept_add_test(tst_placeholder_data
