@@ -4,6 +4,8 @@
 #include "services/news/NewsLanguage.h"
 #include "services/news/NewsService.h"
 #include "storage/cache/CacheManager.h"
+#include "storage/sqlite/CacheDatabase.h"
+#include "core/logging/Logger.h"
 
 #include <QCryptographicHash>
 #include <QJsonArray>
@@ -25,9 +27,16 @@ QStringList NewsHeadline::lines(bool with_original) const {
 
 NewsHeadlineService::NewsHeadlineService(Translate translate, int timeout_ms)
     : translate_(std::move(translate)), timeout_ms_(timeout_ms) {
+    reads_.setMaxThreadCount(1);
+    writes_.setMaxThreadCount(1); // preserve partial-to-complete write order without blocking reads
     pause_.setSingleShot(true);
     pause_.setTimerType(Qt::PreciseTimer);
     connect(&pause_, &QTimer::timeout, this, &NewsHeadlineService::dispatch);
+}
+
+NewsHeadlineService::~NewsHeadlineService() {
+    reads_.waitForDone();
+    writes_.waitForDone();
 }
 
 void NewsHeadlineService::pause_requests(int delay_ms) {
@@ -53,6 +62,9 @@ bool NewsHeadlineService::set_auto_translate(const RSSFeed& feed, bool enabled) 
         // retry arrives. A request already handed to the network cannot be unsent.
         const auto revoked = [&id](const Job& job) { return !job.first.public_feed && job.first.feed_id == id; };
         pending_.removeIf(revoked);
+        for (const auto& key : loading_.keys())
+            if (!key.public_feed && key.feed_id == id)
+                loading_.remove(key);
         for (auto* timers : {&active_, &cooling_}) {
             for (const auto& job : timers->keys()) {
                 if (!revoked(job))
@@ -95,58 +107,96 @@ NewsHeadline NewsHeadlineService::cached(const NewsArticle& article) {
     return {article.headline, {}, {}};
 }
 
-std::function<bool(const NewsArticle&)> NewsHeadlineService::cached_matcher(const QString& text) {
+std::function<bool(const NewsArticle&)> NewsHeadlineService::cached_matcher(const QString& text, Snapshot pending) {
     // Avoid a cache DB round trip per article across a month of history.
     // The JSON text only narrows candidate keys. Always re-check the actual
     // fields through cached() with the current title and consent.
     const auto json = QJsonDocument(QJsonArray{text}).toJson(QJsonDocument::Compact);
     const auto literal = QString::fromUtf8(json.sliced(2, json.size() - 4)); // strip [" and "]
-    auto keys = CacheManager::instance().keys_containing(QStringLiteral("news_headlines"), literal);
-    return [text, keys = std::move(keys)](const NewsArticle& article) {
-        if (keys.isEmpty() || article.feed_id.isEmpty())
+    auto found = CacheManager::instance().keys_containing(QStringLiteral("news_headlines"), literal);
+    if (found.is_err())
+        LOG_WARN("NewsHeadlines", "Headline cache search unavailable: " + QString::fromStdString(found.error()));
+    QSet<QString> keys = found.is_ok() ? std::move(found.value()) : QSet<QString>{};
+    return [text, keys = std::move(keys), pending = std::move(pending)](const NewsArticle& article) {
+        if ((keys.isEmpty() && pending.isEmpty()) || article.feed_id.isEmpty())
             return false;
         const Key key{article.feed_id, article.public_feed, article.headline};
-        if (!keys.contains(key.cache_key()))
+        const auto digest = key.cache_key();
+        const auto it = pending.constFind(digest);
+        if (it == pending.cend() && !keys.contains(digest))
             return false;
-        const auto pair = cached(article);
+        if (!key.allowed())
+            return false;
+        const auto pair = it == pending.cend() ? cached(article) : *it;
         return pair.english.contains(text, Qt::CaseInsensitive) || pair.simplified.contains(text, Qt::CaseInsensitive);
     };
 }
 
 NewsHeadline NewsHeadlineService::lookup(const NewsArticle& article) const {
     const Key key{article.feed_id, article.public_feed, article.headline};
-    if (!key.allowed())
-        return {article.headline, {}, {}};
-    const auto* entry = entries_.object(key);
-    return entry ? *entry : cached(article);
+    if (key.allowed()) {
+        if (const auto* entry = entries_.object(key))
+            return *entry;
+    }
+    return {article.headline, {}, {}};
 }
 
 NewsHeadline NewsHeadlineService::request(const NewsArticle& article, Priority priority) {
     const Key key{article.feed_id, article.public_feed, article.headline};
+    const NewsHeadline original{article.headline, {}, {}};
     if (!key.allowed())
-        return {key.original, {}, {}};
-
-    auto* entry = entries_.object(key);
-    if (!entry) {
-        entry = new NewsHeadline(cached(article));
-        // Only guess on a cold miss. A cached partial response can already have
-        // corrected an inaccurate local language guess.
-        if (entry->english.isEmpty() && entry->simplified.isEmpty()) {
-            const QString lang = news_lang::detect(article.headline, article.lang).code;
-            if (lang == QLatin1String("en"))
-                entry->english = article.headline;
-            if (lang == QLatin1String("zh"))
-                entry->simplified = article.headline;
-        }
-        entries_.insert(key, entry);
+        return original;
+    if (const auto* entry = entries_.object(key)) {
+        prepare(key, article.lang, *entry, priority);
+    } else if (auto it = loading_.find(key); it != loading_.end()) {
+        if (priority == Priority::Visible)
+            it->priority = priority;
+    } else if (pending_writes_.contains(key.cache_key())) {
+        prepare(key, article.lang, pending_writes_.value(key.cache_key()), priority);
+    } else if (!CacheDatabase::instance().is_open()) {
+        prepare(key, article.lang, original, priority);
+    } else {
+        const auto token = ++next_token_;
+        loading_.insert(key, {token, priority});
+        reads_.start([this, key, token, lang = article.lang] {
+            NewsArticle identity;
+            identity.feed_id = key.feed_id;
+            identity.public_feed = key.public_feed;
+            identity.headline = key.original;
+            const auto pair = cached(identity);
+            QMetaObject::invokeMethod(this, [this, key, token, lang, pair] {
+                const auto load = loading_.find(key);
+                if (load == loading_.end() || load->token != token)
+                    return;
+                const auto priority = load->priority;
+                loading_.erase(load);
+                if (!key.allowed())
+                    return;
+                prepare(key, lang, pair, priority);
+                if (!pair.english.isEmpty() || !pair.simplified.isEmpty())
+                    emit updated(key.feed_id, key.original);
+            }, Qt::QueuedConnection);
+        }, priority == Priority::Visible ? 1 : 0);
     }
+    return lookup(article);
+}
 
-    if (entry->english.isEmpty())
+void NewsHeadlineService::prepare(const Key& key, const QString& lang, NewsHeadline pair, Priority priority) {
+    if (!entries_.contains(key)) {
+        if (pair.english.isEmpty() && pair.simplified.isEmpty()) {
+            const auto detected = news_lang::detect(key.original, lang).code;
+            if (detected == QLatin1String("en"))
+                pair.english = key.original;
+            if (detected == QLatin1String("zh"))
+                pair.simplified = key.original;
+        }
+        entries_.insert(key, new NewsHeadline(pair));
+    }
+    if (pair.english.isEmpty())
         enqueue({key, QStringLiteral("en")}, priority);
-    if (entry->simplified.isEmpty())
+    if (pair.simplified.isEmpty())
         enqueue({key, QStringLiteral("zh-CN")}, priority);
     dispatch();
-    return lookup(article);
 }
 
 void NewsHeadlineService::enqueue(const Job& job, Priority priority) {
@@ -248,12 +298,42 @@ void NewsHeadlineService::finish(const Job& job, bool ok, QString translated, co
         }
     }
     // Keep both targets, including partial results, through the 30-day history window.
-    const QJsonObject obj{{"en", result.english}, {"zh-CN", result.simplified}};
-    CacheManager::instance().put(key.cache_key(), QString::fromUtf8(QJsonDocument(obj).toJson(QJsonDocument::Compact)),
-                                 35 * 86400, "news_headlines");
+    persist(key, result, 2);
     if (!missing.isEmpty())
         enqueue({key, missing}, Priority::Visible);
     emit updated(key.feed_id, key.original);
+}
+
+void NewsHeadlineService::persist(const Key& key, const NewsHeadline& pair, int retries) {
+    const auto digest = key.cache_key();
+    // Keep failed writes searchable, bounded like the visible cache even
+    // when the storage layer is unavailable for the whole session.
+    if (pending_writes_.size() >= entries_.maxCost() && !pending_writes_.contains(digest))
+        pending_writes_.erase(pending_writes_.begin());
+    pending_writes_.insert(digest, pair);
+    if (!CacheDatabase::instance().is_open())
+        return;
+    writes_.start([this, key, digest, pair, retries] {
+        const QJsonObject obj{{"en", pair.english}, {"zh-CN", pair.simplified}};
+        const auto json = QString::fromUtf8(QJsonDocument(obj).toJson(QJsonDocument::Compact));
+        const auto result = CacheManager::instance().put_checked(digest, json, 35 * 86400, "news_headlines");
+        if (result.is_err())
+            LOG_WARN("NewsHeadlines", "Headline cache write failed: " + QString::fromStdString(result.error()));
+        QMetaObject::invokeMethod(this, [this, key, digest, pair, retries, ok = result.is_ok()] {
+            const auto current = pending_writes_.value(digest);
+            if (current.english != pair.english || current.simplified != pair.simplified)
+                return; // a more complete translation superseded this write
+            if (ok) {
+                pending_writes_.remove(digest);
+            } else if (retries > 0) {
+                QTimer::singleShot(1000, this, [this, key, digest, pair, retries] {
+                    const auto current = pending_writes_.value(digest);
+                    if (current.english == pair.english && current.simplified == pair.simplified)
+                        persist(key, pair, retries - 1);
+                });
+            }
+        }, Qt::QueuedConnection);
+    });
 }
 
 } // namespace fincept::services

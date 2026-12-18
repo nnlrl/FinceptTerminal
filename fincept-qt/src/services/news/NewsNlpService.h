@@ -37,6 +37,8 @@ struct NewsEnrichment {
 
 // ── Service ─────────────────────────────────────────────────────────────────
 
+class NewsHeadlineService;
+
 class NewsNlpService : public QObject {
     Q_OBJECT
   public:
@@ -46,6 +48,7 @@ class NewsNlpService : public QObject {
     using SentimentCallback = std::function<void(bool, NewsSentimentResult)>;
 
     static NewsNlpService& instance();
+    NewsHeadlineService& headlines() const { return *headlines_; }
 
     /// Entities (countries, orgs, people, tickers) + places for `articles`.
     ///
@@ -74,6 +77,7 @@ class NewsNlpService : public QObject {
 
   private:
     NewsNlpService();
+    NewsHeadlineService* headlines_ = nullptr;
 
     struct CacheEntry {
         size_t content_hash = 0;

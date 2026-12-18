@@ -168,9 +168,12 @@ class TestNewsSearch : public QObject {
         QVERIFY(!news_search_matcher("央行")(first));
         QVERIFY(history("央行", 1000).value().isEmpty());
         online.request(first);
+        QTRY_COMPARE(NewsHeadlineService::cached(first).simplified, "央行下调利率");
         QVERIFY(!news_search_matcher("央行")(second));
         QCOMPARE(history("央行", 1000, 1).value().size(), 1);
         online.request(second);
+        QTRY_COMPARE(NewsHeadlineService::cached(second).english, "Central bank lowers rates");
+        QTRY_COMPARE(NewsHeadlineService::cached(second).simplified, "央行下调利率");
         for (const auto& query : {"BANQUE", "lowers", "下调"}) {
             QVERIFY(news_search_matcher(query)(first));
             QVERIFY(news_search_matcher(query)(second));
@@ -215,7 +218,8 @@ class TestNewsSearch : public QObject {
         if (restart.isEmpty()) {
             QVERIFY(service.set_auto_translate(feed, true));
             QVERIFY(repo_.upsert_batch({article}).is_ok());
-            QCOMPARE(service.request(article).simplified, "美联储维持利率不变");
+            service.request(article);
+            QTRY_COMPARE(NewsHeadlineService::cached(article).simplified, "美联储维持利率不变");
             QCOMPARE(calls, 1);
         }
         for (const auto& query : {"Fed", "美联储", "Washington", "Statement", "SPY"}) {

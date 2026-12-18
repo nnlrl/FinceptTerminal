@@ -1791,7 +1791,8 @@ void NewsScreen::apply_filters_async() {
         my_symbols.removeDuplicates();
     }
 
-    (void)QtConcurrent::run([self, gen, live_copy = std::move(live_copy), stored_copy = std::move(stored_copy),
+    const auto pending = services::NewsHeadlineService::instance().pending_writes();
+    (void)QtConcurrent::run([self, gen, pending, live_copy = std::move(live_copy), stored_copy = std::move(stored_copy),
                              category, time_range, search_lower, sort, variant, lang_filter, region_filter,
                              priority_filter, unread_only, seen, window_from, window_to, symbol_mode, symbol_soft,
                              symbol_full, symbol_base, chart_symbol, holdings, my_active, my_symbols]() mutable {
@@ -1813,7 +1814,7 @@ void NewsScreen::apply_filters_async() {
                                                    .arg(QRegularExpression::escape(symbol_base)))
                           : QRegularExpression();
         const QString fts_query = symbol_mode ? symbol_base.toLower() : search_lower;
-        const auto matches = services::news_search_matcher(fts_query, !symbol_mode);
+        const auto matches = services::news_search_matcher(fts_query, !symbol_mode, pending);
         // 7D/30D history merge — off the UI thread (Database hands out per-thread
         // connections). Rows from the DB carry their persisted tone (or "unknown").
         if (time_range == "7D" || time_range == "30D") {

@@ -31,17 +31,22 @@ CacheManager& CacheManager::instance() {
 CacheManager::CacheManager(QObject* parent) : QObject(parent) {}
 
 void CacheManager::put(const QString& key, const QVariant& value, int ttl_seconds, const QString& category) {
+    (void)put_checked(key, value, ttl_seconds, category);
+}
+
+Result<void> CacheManager::put_checked(const QString& key, const QVariant& value, int ttl_seconds,
+                                       const QString& category) {
     if (key.isEmpty())
-        return;
+        return Result<void>::err("Missing cache key");
     auto& cdb = CacheDatabase::instance();
     if (!cdb.is_open())
-        return;
+        return Result<void>::err("Cache unavailable");
 
     const QString data = value.toString();
     const int size_bytes = data.toUtf8().size();
     // ON CONFLICT DO UPDATE preserves created_at and hit_count across re-puts of the same key.
     // (INSERT OR REPLACE would delete+insert, resetting those fields.)
-    cdb.execute("INSERT INTO unified_cache "
+    const auto result = cdb.execute("INSERT INTO unified_cache "
                 "(key, value, category, ttl_seconds, expires_at, size_bytes) "
                 "VALUES (?, ?, ?, ?, datetime('now', '+' || ? || ' seconds'), ?) "
                 "ON CONFLICT(key) DO UPDATE SET "
@@ -51,6 +56,7 @@ void CacheManager::put(const QString& key, const QVariant& value, int ttl_second
                 "  expires_at=excluded.expires_at, "
                 "  size_bytes=excluded.size_bytes",
                 {key, data, category, ttl_seconds, ttl_seconds, size_bytes});
+    return result.is_ok() ? Result<void>::ok() : Result<void>::err(result.error());
 }
 
 QVariant CacheManager::get(const QString& key) const {
@@ -82,23 +88,30 @@ std::optional<QString> CacheManager::try_get(const QString& key) const {
     return v.toString();
 }
 
-QSet<QString> CacheManager::keys_containing(const QString& category, const QString& text) const {
+Result<QSet<QString>> CacheManager::keys_containing(const QString& category, const QString& text) const {
+    using Keys = Result<QSet<QString>>;
     QSet<QString> keys;
     auto& cache = CacheDatabase::instance();
     if (!cache.is_open())
-        return keys;
-    QSqlQuery rows(cache.connection());
+        return Keys::err("Cache unavailable");
+    const auto connection = cache.connection();
+    if (!connection.isOpen())
+        return Keys::err("Cache connection unavailable");
+    QSqlQuery rows(connection);
     rows.setForwardOnly(true);
-    rows.prepare(QStringLiteral("SELECT key, value FROM unified_cache WHERE category = ? "
-                                "AND expires_at > datetime('now')"));
+    if (!rows.prepare(QStringLiteral("SELECT key, value FROM unified_cache WHERE category = ? "
+                                     "AND expires_at > datetime('now')")))
+        return Keys::err(rows.lastError().text().toStdString());
     rows.addBindValue(category);
-    if (rows.exec()) {
-        while (rows.next()) {
-            if (rows.value(1).toString().contains(text, Qt::CaseInsensitive))
-                keys.insert(rows.value(0).toString());
-        }
+    if (!rows.exec())
+        return Keys::err(rows.lastError().text().toStdString());
+    while (rows.next()) {
+        if (rows.value(1).toString().contains(text, Qt::CaseInsensitive))
+            keys.insert(rows.value(0).toString());
     }
-    return keys;
+    if (rows.lastError().isValid())
+        return Keys::err(rows.lastError().text().toStdString());
+    return Keys::ok(std::move(keys));
 }
 
 bool CacheManager::has(const QString& key) const {

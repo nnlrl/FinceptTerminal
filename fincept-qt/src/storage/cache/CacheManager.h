@@ -1,4 +1,6 @@
 #pragma once
+#include "core/result/Result.h"
+
 #include <QObject>
 #include <QSet>
 #include <QString>
@@ -15,6 +17,7 @@ class CacheManager : public QObject {
   public:
     static CacheManager& instance();
 
+    Result<void> put_checked(const QString& key, const QVariant& value, int ttl_seconds, const QString& category);
     void put(const QString& key, const QVariant& value, int ttl_seconds = 300, const QString& category = "general");
     /// Returns the cached value (as QString-convertible QVariant) or a null QVariant on miss/expiry.
     QVariant get(const QString& key) const;
@@ -22,7 +25,7 @@ class CacheManager : public QObject {
     /// — those two-round-trips duplicate work since get() already checks expiry.
     std::optional<QString> try_get(const QString& key) const;
     /// Stream one category, returning only unexpired keys whose stored text contains the literal.
-    QSet<QString> keys_containing(const QString& category, const QString& text) const;
+    Result<QSet<QString>> keys_containing(const QString& category, const QString& text) const;
     bool has(const QString& key) const;
     void remove(const QString& key);
     void remove_prefix(const QString& prefix);

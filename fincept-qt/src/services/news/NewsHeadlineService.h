@@ -4,6 +4,7 @@
 #include <QHash>
 #include <QObject>
 #include <QStringList>
+#include <QThreadPool>
 #include <QTimer>
 
 #include <functional>
@@ -32,12 +33,15 @@ class NewsHeadlineService : public QObject {
 
     static NewsHeadlineService& instance();
     explicit NewsHeadlineService(Translate translate, int timeout_ms = 25000);
+    ~NewsHeadlineService() override;
     static bool auto_translate(const RSSFeed& feed);
     bool set_auto_translate(const RSSFeed& feed, bool enabled);
     /// Persistent cache only. Safe for a history search on a worker thread.
     static NewsHeadline cached(const NewsArticle& article);
     /// Prepare once per search pass, never triggering translation.
-    static std::function<bool(const NewsArticle&)> cached_matcher(const QString& text);
+    using Snapshot = QHash<QString, NewsHeadline>;
+    Snapshot pending_writes() const { return pending_writes_; }
+    static std::function<bool(const NewsArticle&)> cached_matcher(const QString& text, Snapshot pending = {});
     NewsHeadline request(const NewsArticle& article, Priority priority = Priority::Visible);
     /// Defer all automatic requests while the translation endpoint throttles us.
     void pause_requests(int delay_ms);
@@ -65,6 +69,17 @@ class NewsHeadlineService : public QObject {
     void retry_later(const Job& job);
     void finish(const Job& job, bool ok, QString translated, const QString& detected);
 
+    void prepare(const Key& key, const QString& lang, NewsHeadline pair, Priority priority);
+    void persist(const Key& key, const NewsHeadline& pair, int retries);
+    struct Load {
+        quint64 token;
+        Priority priority;
+    };
+    QThreadPool reads_;
+    QThreadPool writes_;
+    QHash<Key, Load> loading_;
+    quint64 next_token_ = 0;
+    Snapshot pending_writes_;
     Translate translate_;
     QCache<Key, NewsHeadline> entries_{4096};
     int timeout_ms_;

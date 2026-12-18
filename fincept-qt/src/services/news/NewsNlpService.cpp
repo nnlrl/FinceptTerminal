@@ -65,7 +65,13 @@ NewsNlpService& NewsNlpService::instance() {
     return s;
 }
 
-NewsNlpService::NewsNlpService() = default;
+NewsNlpService::NewsNlpService() {
+    headlines_ = new NewsHeadlineService([this](const QString& title, const QString& target,
+                                                NewsHeadlineService::Reply reply) {
+        translate_text(title, target, std::move(reply));
+    });
+    headlines_->setParent(this);
+}
 
 size_t NewsNlpService::content_hash(const QString& headline, const QString& summary) {
     return qHashMulti(0, headline, summary);
@@ -234,10 +240,7 @@ void NewsNlpService::nearby_infrastructure(double lat, double lon, int radius_km
 }
 
 NewsHeadlineService& NewsHeadlineService::instance() {
-    static NewsHeadlineService service([](const QString& title, const QString& target, Reply reply) {
-        NewsNlpService::instance().translate_text(title, target, std::move(reply));
-    });
-    return service;
+    return NewsNlpService::instance().headlines();
 }
 
 void NewsNlpService::translate_text(const QString& text, const QString& target_lang, TranslateCallback cb) {
@@ -254,7 +257,7 @@ void NewsNlpService::translate_text(const QString& text, const QString& target_l
     headers.insert("User-Agent", "Mozilla/5.0");
     HttpClient::instance().post_form(
         news_nlp::gtx_translate_url(source, target_lang), {{QStringLiteral("q"), text}},
-        [cb, text, detected](Result<QJsonDocument> result) {
+        [this, cb, text, detected](Result<QJsonDocument> result) {
             const auto parsed = result.is_ok() ? news_nlp::parse_gtx_response(result.value())
                                                : std::optional<QPair<QString, QString>>();
             if (!parsed) {
@@ -263,9 +266,9 @@ void NewsNlpService::translate_text(const QString& text, const QString& target_l
                 if (HttpClient::response_status() == 429) {
                     const int seconds = HttpClient::response_header("Retry-After").trimmed().toInt();
                     const int delay_ms = seconds > 0 ? std::min(seconds, 86400) * 1000 : 60000;
-                    NewsHeadlineService::instance().pause_requests(delay_ms);
+                    headlines_->pause_requests(delay_ms);
                 } else if (HttpClient::response_status() == 0) {
-                    NewsHeadlineService::instance().pause_requests(2000);
+                    headlines_->pause_requests(2000);
                 }
                 LOG_WARN("NewsNlpService",
                          "Translation request failed: " + (result.is_err() ? QString::fromStdString(result.error())
