@@ -83,6 +83,8 @@ static QTableWidgetItem* ffn_make_item(const QString& text, Qt::Alignment align,
 
 /// Direction colour of a signed figure (the text carries the sign too).
 static QColor ffn_sign_color(double v) {
+    if (!std::isfinite(v))
+        return QColor(ui::colors::TEXT_TERTIARY());
     return QColor(v >= 0 ? ui::colors::POSITIVE() : ui::colors::NEGATIVE());
 }
 
@@ -195,7 +197,7 @@ static BenchStats compute_bench_stats(const QVector<double>& closes, double rf_r
     var /= (rets.size() - 1);
     s.volatility = std::sqrt(var) * std::sqrt(252.0);
 
-    s.sharpe = s.volatility > 1e-9 ? (s.cagr - rf_rate) / s.volatility : 0.0;
+    s.sharpe = s.volatility > 1e-9 ? (s.cagr - rf_rate) / s.volatility : portfolio::kAbsent;
 
     // Max drawdown: worst peak-to-trough decline
     double peak = closes.first();
@@ -714,7 +716,7 @@ void PortfolioFFNView::update_overview() {
     // in the weights — and summed every holding's up/down day counts into
     // meaningless totals.
     std::optional<double> total_ann_ret, total_ann_vol, total_sharpe, total_max_dd;
-    double total_best_day = 0, total_worst_day = 0;
+    double total_best_day = portfolio::kAbsent, total_worst_day = portfolio::kAbsent;
     QString best_sym, worst_sym;
     double best_ret = -1e9, worst_ret = 1e9;
 
@@ -722,9 +724,9 @@ void PortfolioFFNView::update_overview() {
         if (!ffn_data_.contains(h.symbol))
             continue;
         auto s = ffn_data_[h.symbol].toObject();
-        total_best_day = std::max(total_best_day, s["best_day"].toDouble());
-        total_worst_day = std::min(total_worst_day, s["worst_day"].toDouble());
-        double sym_ret = s["total_return"].toDouble();
+        total_best_day = std::fmax(total_best_day, s["best_day"].toDouble(portfolio::kAbsent));
+        total_worst_day = std::fmin(total_worst_day, s["worst_day"].toDouble(portfolio::kAbsent));
+        double sym_ret = s["total_return"].toDouble(portfolio::kAbsent);
         if (sym_ret > best_ret) {
             best_ret = sym_ret;
             best_sym = h.symbol;
@@ -755,7 +757,7 @@ void PortfolioFFNView::update_overview() {
         t->set_value(v ? text : QStringLiteral("--"));
         t->set_tone(signed_tone ? ffn_tone(v) : ui::StatTile::Tone::Neutral);
         t->set_sub_label(vs);
-        if (v && bench.valid) {
+        if (v && bench.valid && std::isfinite(bench_value)) {
             const double diff = as_points ? (*v - bench_value) * 100.0 : *v - bench_value;
             const QString d = as_points ? ui::formatting::pp(diff, 1) : ui::formatting::signed_number(diff, 2);
             t->set_delta(diff, tr("%1 vs %2").arg(d, benchmark_symbol_));
@@ -941,10 +943,10 @@ void PortfolioFFNView::update_optimization() {
                                                           QColor(ui::colors::TEXT_TERTIARY())));
             continue;
         }
-        const double total_ret = s["total_return"].toDouble();
-        const double vol = s["volatility"].toDouble();
-        const double sh = s["sharpe"].toDouble();
-        const double dd = s["max_drawdown"].toDouble();
+        const double total_ret = s["total_return"].toDouble(portfolio::kAbsent);
+        const double vol = s["volatility"].toDouble(portfolio::kAbsent);
+        const double sh = s["sharpe"].toDouble(portfolio::kAbsent);
+        const double dd = s["max_drawdown"].toDouble(portfolio::kAbsent);
 
         opt_stats_table_->setItem(r, 0, ffn_make_item(name, Qt::AlignLeft | Qt::AlignVCenter, QColor(ui::colors::AMBER())));
         opt_stats_table_->setItem(r, 1,

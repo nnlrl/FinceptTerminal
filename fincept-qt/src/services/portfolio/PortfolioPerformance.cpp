@@ -1,6 +1,7 @@
 // src/services/portfolio/PortfolioPerformance.cpp — see the header for the rules.
 #include "services/portfolio/PortfolioPerformance.h"
 
+#include <QCoreApplication>
 #include <QMap>
 
 #include <algorithm>
@@ -311,7 +312,9 @@ void compute_realised_metrics(const PerfInputs& in, ComputedMetrics& m) {
     while (end_idx > base_idx && ppd::perf_date(all[end_idx].date) > as_of)
         --end_idx;
     if (truncated)
-        m.notes << QStringLiteral("History starts %1 — shorter than the %2 window").arg(all[base_idx].date, m.window);
+        m.notes << QCoreApplication::translate("PortfolioPerformance",
+                                              "History starts %1 — shorter than the %2 window")
+                       .arg(all[base_idx].date, m.window);
 
     // Window series, cumulative rebased to the base point.
     QVector<TwrPoint> win;
@@ -340,11 +343,14 @@ void compute_realised_metrics(const PerfInputs& in, ComputedMetrics& m) {
     m.perf_start = win.first().date;
     m.perf_end = win.last().date;
     if (m.perf_suspect > 0)
-        m.notes << QStringLiteral("%1 period(s) moved more than 25 % — kept; check for unrecorded deposits, "
-                                  "withdrawals or bad prices")
+        m.notes << QCoreApplication::translate("PortfolioPerformance",
+                                              "%1 period(s) moved more than 25 % — kept; check for unrecorded "
+                                              "deposits, withdrawals or bad prices")
                        .arg(m.perf_suspect);
     if (m.perf_excluded > 0)
-        m.notes << QStringLiteral("%1 period(s) had no capital at risk or a flow of unknown FX — return undefined")
+        m.notes << QCoreApplication::translate("PortfolioPerformance",
+                                              "%1 period(s) had no capital at risk or a flow of unknown FX — "
+                                              "return undefined")
                        .arg(m.perf_excluded);
 
     // ── Compound the periods onto the calendar's trading days ────────────────
@@ -537,7 +543,9 @@ void compute_realised_metrics(const PerfInputs& in, ComputedMetrics& m) {
             }
         }
         if (unknown)
-            m.notes << QStringLiteral("Money-weighted return not computed: a flow in the window has no FX rate");
+            m.notes << QCoreApplication::translate("PortfolioPerformance",
+                                                  "Money-weighted return not computed: a flow in the window has "
+                                                  "no FX rate");
     }
 }
 

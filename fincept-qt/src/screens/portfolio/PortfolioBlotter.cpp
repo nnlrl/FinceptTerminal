@@ -483,17 +483,25 @@ class PfBlotterModel : public QAbstractTableModel {
                     s = QStringLiteral("◷ ") + s;
                 return s;
             }
-            case kPbName:
             case kPbSector:
-            case kPbIndustry:
+            case kPbIndustry: {
+                const auto dim = col == kPbSector ? portfolio::AllocationDimension::Sector
+                                                  : portfolio::AllocationDimension::Industry;
+                const QString key = text_attr(h, col);
+                return key.isEmpty() ? pfmt::dash() : pfmt::slice_label(dim, key);
+            }
+            case kPbName:
             case kPbCountry:
             case kPbExchange: {
                 const QString t = text_attr(h, col);
                 return t.isEmpty() ? pfmt::dash() : t;
             }
             case kPbAssetClass: {
-                const QString t = text_attr(h, col);
-                return t.isEmpty() ? pfmt::dash() : (class_guessed_.contains(h.symbol) ? t + QStringLiteral(" *") : t);
+                const QString key = text_attr(h, col);
+                if (key.isEmpty())
+                    return pfmt::dash();
+                const QString t = pfmt::slice_label(portfolio::AllocationDimension::AssetClass, key);
+                return (class_guessed_.contains(h.symbol) ? t + QStringLiteral(" *") : t);
             }
             case kPbCcy:
                 return qccy.isEmpty() ? pfmt::dash() : qccy;
@@ -546,7 +554,15 @@ class PfBlotterModel : public QAbstractTableModel {
             }
             case kPbStatus: {
                 QStringList parts;
-                if (!h.market_state.isEmpty())
+                if (h.market_state == "PRE")
+                    parts << PortfolioBlotter::tr("Pre-market");
+                else if (h.market_state == "REGULAR")
+                    parts << PortfolioBlotter::tr("Regular session");
+                else if (h.market_state == "POST")
+                    parts << PortfolioBlotter::tr("After hours");
+                else if (h.market_state == "CLOSED")
+                    parts << PortfolioBlotter::tr("Closed");
+                else if (!h.market_state.isEmpty())
                     parts << h.market_state;
                 if (!h.as_of.isEmpty())
                     parts << pfmt::date(h.as_of, ui::formatting::DateStyle::Short);

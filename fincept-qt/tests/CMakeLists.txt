@@ -251,6 +251,18 @@ fincept_add_test(tst_market_sessions
     "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
     "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp")
 
+fincept_add_test(tst_portfolio_language
+    tst_portfolio_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.h"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/portfolio/PortfolioPerformance.cpp")
+target_link_libraries(tst_portfolio_language PRIVATE Qt6::Widgets)
+add_dependencies(tst_portfolio_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_portfolio_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 # src/services/portfolio — ledger replay / tax lots and TWR / XIRR. Leaf TUs only.
 fincept_add_test(tst_portfolio_lots
     tst_portfolio_lots.cpp
@@ -258,6 +270,31 @@ fincept_add_test(tst_portfolio_lots
     "${PROJECT_SOURCE_DIR}/src/services/portfolio/PortfolioPerformance.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/market/InstrumentCurrency.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp")
+
+add_dependencies(tst_portfolio_lots FinceptTerminal_lrelease)
+target_compile_definitions(tst_portfolio_lots PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
+# Offline language round trip on a temporary portfolio database, without a sync engine.
+fincept_add_test(tst_portfolio_ledger
+    tst_portfolio_ledger.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/portfolio/PortfolioLots.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/market/InstrumentCurrency.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/repositories/PortfolioRepository.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/repositories/SettingsRepository.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sync/CloudSyncSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sync/SyncOutbox.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/Database.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/SqliteSupport.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/MigrationRunner.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v006_portfolio_multi.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v013_news_articles.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v022_portfolio_broker_link.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v055_portfolio_ledger.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_link_libraries(tst_portfolio_ledger PRIVATE Qt6::Sql)
+add_dependencies(tst_portfolio_ledger FinceptTerminal_lrelease)
+target_compile_definitions(tst_portfolio_ledger PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 
 # src/algo_engine — execution/cost model, performance metrics, session VWAP,
 # position risk limits, scan signal direction. Leaf TUs only.

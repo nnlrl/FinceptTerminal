@@ -35,10 +35,10 @@ namespace fincept::screens {
 // Risk Parity, Capped Weighted) all computed the same portfolio-weighted index;
 // indices already stored under them still compute through that fallback.
 static const QStringList kMethods = {
-    "Price Weighted",
-    "Portfolio Weighted",
-    "Equal Weighted",
-    "Geometric Mean",
+    QT_TRANSLATE_NOOP("fincept::screens::CustomIndexView", "Price Weighted"),
+    QT_TRANSLATE_NOOP("fincept::screens::CustomIndexView", "Portfolio Weighted"),
+    QT_TRANSLATE_NOOP("fincept::screens::CustomIndexView", "Equal Weighted"),
+    QT_TRANSLATE_NOOP("fincept::screens::CustomIndexView", "Geometric Mean"),
 };
 
 static QStringList method_descriptions() {

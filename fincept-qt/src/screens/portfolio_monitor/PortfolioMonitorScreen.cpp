@@ -1,6 +1,8 @@
 // PortfolioMonitorScreen.cpp — unified all-accounts positions & holdings.
 #include "screens/portfolio_monitor/PortfolioMonitorScreen.h"
 
+#include "trading/OrderLabels.h"
+
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
 #include "storage/repositories/SettingsRepository.h"
@@ -85,6 +87,17 @@ QString fmt_price(double v, const QString& symbol) {
 /// P&L as a percentage of the cost, signed ("+1.23%"): the sign, not only the colour.
 QString fmt_pct(double pct) {
     return ui::formatting::pct(pct, 2);
+}
+
+QString monitor_product(const QString& product) {
+    const auto key = product.toUpper();
+    if (key == "INTRADAY")
+        return PortfolioMonitorScreen::tr("INTRADAY");
+    if (key == "DELIVERY")
+        return PortfolioMonitorScreen::tr("DELIVERY");
+    if (key == "MARGIN")
+        return PortfolioMonitorScreen::tr("MARGIN");
+    return product;
 }
 
 QString fmt_qty(double v) {
@@ -614,8 +627,7 @@ void PortfolioMonitorScreen::fill_parent(QTreeWidgetItem* item, const AggRow& ro
     item->setText(ColLtp, row.ltp > 0 ? fmt_price(row.ltp, row.symbol) : QStringLiteral("—"));
     set_pnl_cell(item, ColPnl, row.pnl, fmt_money(row.pnl, true));
     const double base = row.w_avg_price * std::fabs(row.total_qty);
-    const double pct = base > 0 ? row.pnl / base * 100.0 : 0.0;
-    set_pnl_cell(item, ColPnlPct, row.pnl, fmt_pct(pct));
+    set_pnl_cell(item, ColPnlPct, row.pnl, base > 0 ? fmt_pct(row.pnl / base * 100.0) : QStringLiteral("—"));
 }
 
 void PortfolioMonitorScreen::rebuild_tree(QTreeWidget* tree, const QVector<AggRow>& rows, bool holdings,
@@ -660,13 +672,14 @@ void PortfolioMonitorScreen::rebuild_tree(QTreeWidget* tree, const QVector<AggRo
             if (holdings)
                 set_pnl_cell(child, ColProduct, c.day_pnl, fmt_money(c.day_pnl, true));
             else
-                child->setText(ColProduct, c.product + (c.side.isEmpty() ? QString() : "·" + c.side));
+                child->setText(ColProduct, monitor_product(c.product) +
+                                               (c.side.isEmpty() ? QString() : "·" + trading::order_labels::side(c.side)));
             child->setText(ColQty, fmt_qty(c.qty));
             child->setText(ColAvg, fmt_price(c.avg_price, row.symbol));
             child->setText(ColLtp, c.ltp > 0 ? fmt_price(c.ltp, row.symbol) : QStringLiteral("—"));
             set_pnl_cell(child, ColPnl, c.pnl, fmt_money(c.pnl, true));
             const double notional = c.avg_price * std::fabs(c.qty);
-            set_pnl_cell(child, ColPnlPct, c.pnl, fmt_pct(notional > 0 ? c.pnl / notional * 100.0 : 0.0));
+            set_pnl_cell(child, ColPnlPct, c.pnl, notional > 0 ? fmt_pct(c.pnl / notional * 100.0) : QStringLiteral("—"));
 
             auto* exit_btn = new QPushButton(tr("EXIT"));
             exit_btn->setCursor(Qt::PointingHandCursor);
@@ -717,7 +730,7 @@ void patch_row_items(QTreeWidgetItem* parent, const AggRow& row, bool holdings) 
         child->setText(ColLtp, c.ltp > 0 ? fmt_price(c.ltp, row.symbol) : QStringLiteral("—"));
         set_pnl_cell(child, ColPnl, c.pnl, fmt_money(c.pnl, true));
         const double notional = c.avg_price * std::fabs(c.qty);
-        set_pnl_cell(child, ColPnlPct, c.pnl, fmt_pct(notional > 0 ? c.pnl / notional * 100.0 : 0.0));
+        set_pnl_cell(child, ColPnlPct, c.pnl, notional > 0 ? fmt_pct(c.pnl / notional * 100.0) : QStringLiteral("—"));
     }
 }
 } // namespace
@@ -765,7 +778,7 @@ void PortfolioMonitorScreen::update_summary() {
     set(sum_holdings_pnl_, s.holdings_pnl, true);
     set(sum_invested_, s.invested, false, false);
     set(sum_current_, s.current, false, false);
-    sum_return_->setText(fmt_pct(s.return_pct));
+    sum_return_->setText(s.invested > 0 ? fmt_pct(s.return_pct) : QStringLiteral("—"));
     set_sign(sum_return_, s.return_pct);
     sum_accounts_->setText(tr("%1/%2 LIVE").arg(s.accounts_live).arg(s.accounts_total));
     // The account set / live count decides between "no account", "broker not
@@ -889,7 +902,7 @@ void PortfolioMonitorScreen::confirm_exit_child(const QString& account_id, const
                                                 double qty) {
     const auto ret =
         QMessageBox::question(this, tr("Exit Position"),
-                              tr("Square off %1 × %2 on %3 (%4)?").arg(fmt_qty(qty), symbol, broker_label, product),
+                              tr("Square off %1 × %2 on %3 (%4)?").arg(fmt_qty(qty), symbol, broker_label, monitor_product(product)),
                               QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (ret == QMessageBox::Yes)
         UnifiedPortfolioService::instance().exit_child(account_id, symbol, exchange, product);

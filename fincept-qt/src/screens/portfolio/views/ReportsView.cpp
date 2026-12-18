@@ -5,6 +5,7 @@
 #include "screens/portfolio/PortfolioFormat.h"
 #include "services/portfolio/PortfolioPerformance.h"
 #include "services/portfolio/PortfolioService.h"
+#include "services/portfolio/PortfolioTxnLabels.h"
 #include "ui/charts/BarChart.h"
 #include "ui/charts/ChartExport.h"
 #include "ui/formatting/FormatWidgets.h"
@@ -461,7 +462,9 @@ void ReportsView::fill_txn_table() {
         const QString ccy = !t.currency.isEmpty() ? t.currency : cash ? base : core::market::currency_for_symbol(t.symbol);
         const double amount = cash ? t.quantity : t.quantity * t.price;
         txn_table_->setItem(r, 0, new ui::NumericTableWidgetItem(pfmt::date(d, ui::formatting::DateStyle::Short), d.toJulianDay()));
-        txn_table_->setItem(r, 1, new QTableWidgetItem(type));
+        auto* type_item = new QTableWidgetItem(tx::label(type));
+        type_item->setData(Qt::UserRole, type);
+        txn_table_->setItem(r, 1, type_item);
         txn_table_->setItem(r, 2, new QTableWidgetItem(t.symbol));
         txn_table_->setItem(r, 3, rv_num(cash ? QString() : pfmt::qty(t.quantity), cash ? portfolio::kAbsent : t.quantity));
         txn_table_->setItem(r, 4, rv_num(cash || type == tx::kSplit ? QString() : pfmt::price(t.price, ccy, t.symbol),
@@ -660,6 +663,10 @@ void ReportsView::export_csv() {
             const auto* it = table->item(r, c);
             if (!it) {
                 row << QString();
+                continue;
+            }
+            if (table == txn_table_ && c == 1) {
+                row << it->data(Qt::UserRole).toString();
                 continue;
             }
             const QVariant v = it->data(kRvValueRole);

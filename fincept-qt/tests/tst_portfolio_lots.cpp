@@ -14,6 +14,7 @@
 #include <QDate>
 #include <QString>
 #include <QTest>
+#include <QTranslator>
 
 #include <cmath>
 
@@ -73,6 +74,7 @@ class TstPortfolioLots : public QObject {
     Q_OBJECT
 
   private slots:
+    void localized_ledger_warning();
     void method_keys();
     void fifo_relief_and_fees();
     void lifo_relief();
@@ -95,6 +97,22 @@ class TstPortfolioLots : public QObject {
     void xirr_known_answer();
     void windows_and_mwr();
 };
+
+void TstPortfolioLots::localized_ledger_warning() {
+    QTranslator zh;
+    QVERIFY(zh.load(FINCEPT_ZH_QM));
+    QVERIFY(qApp->installTranslator(&zh));
+    const auto sale = tpl_row("2025-01-10", "SELL", "AAPL", 3, 40);
+    const auto result = replay_ledger({sale}, tpl_opts(LotMethod::Fifo));
+    QCOMPARE(result.warnings.size(), 1);
+    const auto warning = result.warnings.first();
+    QVERIFY2(warning.contains("卖出") && warning.contains("AAPL") && warning.contains("2025-01-10") &&
+                 warning.contains("3") && warning.contains("成本未知"),
+             qPrintable(warning));
+    QCOMPARE(result.positions.value("AAPL").unmatched_sell_quantity, 3.);
+    QVERIFY(qApp->removeTranslator(&zh));
+    QVERIFY(replay_ledger({sale}, tpl_opts(LotMethod::Fifo)).warnings.first().startsWith("SELL AAPL"));
+}
 
 void TstPortfolioLots::method_keys() {
     QCOMPARE(lot_method_from_key("fifo"), LotMethod::Fifo);
