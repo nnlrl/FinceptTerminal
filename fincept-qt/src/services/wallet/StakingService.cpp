@@ -54,15 +54,15 @@ double StakingService::multiplier_for(Duration d) noexcept {
 QString StakingService::label_for(Duration d) {
     switch (d) {
         case Duration::ThreeMonths:
-            return QStringLiteral("3 MO");
+            return tr("3 MO");
         case Duration::SixMonths:
-            return QStringLiteral("6 MO");
+            return tr("6 MO");
         case Duration::OneYear:
-            return QStringLiteral("1 YR");
+            return tr("1 YR");
         case Duration::TwoYears:
-            return QStringLiteral("2 YR");
+            return tr("2 YR");
         case Duration::FourYears:
-            return QStringLiteral("4 YR");
+            return tr("4 YR");
     }
     return {};
 }

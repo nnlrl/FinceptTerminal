@@ -168,8 +168,8 @@ QString prepared_line(const QJsonObject& p) {
                                   p.value("base_ccy").toString())
                        : QStringLiteral("%1 %2").arg(p.value("amount_text").toString(), p.value("base_ccy").toString());
     QString line = QStringLiteral("%1 %2 %3 — %4")
-                       .arg(p.value("side").toString().toUpper(), size, m.symbol,
-                            p.value("type").toString().toUpper().replace(QLatin1Char('_'), QLatin1Char('-')));
+                       .arg(order_label(p.value("side").toString()), size, m.symbol,
+                            order_label(p.value("type").toString()));
     if (p.value("reduce_only").toBool(false))
         line += QCoreApplication::translate("CryptoTrading", ", reduce-only");
     if (!p.value("market_bound").toString().isEmpty())
@@ -686,10 +686,10 @@ void CryptoTradingScreen::on_order_submitted(const QString& side, const QString&
             order_entry_->reset_after_fill(
                 order_type == "market"
                     ? tr("Paper %1 %2 %3 filled at %4")
-                          .arg(side.toUpper(), crypto::format_size(qty), selected_symbol_,
+                          .arg(order_label(side), crypto::format_size(qty), selected_symbol_,
                                crypto::pair_price_with_unit(ticker.last, selected_symbol_))
                     : tr("Paper %1 %2 order placed: %3 %4")
-                          .arg(side.toUpper(), order_type.toUpper(), crypto::format_size(qty), selected_symbol_));
+                          .arg(order_label(side), order_label(order_type), crypto::format_size(qty), selected_symbol_));
             return;
         }
 
@@ -816,7 +816,7 @@ QString CryptoTradingScreen::order_confirm_text(const LiveContext& ctx, const QJ
     const QString requested = p.value("requested").toString();
     if (!requested.isEmpty() && requested != m.symbol)
         l << tr("               (selected pair: %1)").arg(requested);
-    l << tr("Order          %1 %2").arg(side, type);
+    l << tr("Order          %1 %2").arg(order_label(side), order_label(type));
     if (p.value("qty_unit").toString() == QLatin1String("contracts"))
         l << tr("Quantity       %1 contracts").arg(num_text(p.value("qty").toDouble()));
     else
@@ -861,7 +861,7 @@ QString CryptoTradingScreen::order_confirm_text(const LiveContext& ctx, const QJ
         l << tr("Market buy     sent as a spend of ≈ %1; the coins received depend on the fill price")
                  .arg(fmt::money(p.value("spend").toDouble(), quote));
     if (!p.value("margin_mode").toString().isEmpty())
-        l << tr("Margin mode    %1 (sent with the order)").arg(p.value("margin_mode").toString());
+        l << tr("Margin mode    %1 (sent with the order)").arg(order_label(p.value("margin_mode").toString()));
     if (p.value("leverage_sent").toInt() > 0)
         l << tr("Leverage       %1x (sent with the order)").arg(p.value("leverage_sent").toInt());
     if (p.value("reduce_only").toBool(false))
@@ -1013,8 +1013,8 @@ void CryptoTradingScreen::report_order_outcome(const LiveContext& ctx, const QJs
         const QString status = reply.value("status").toString();
         const QJsonArray mismatch = reply.value("mismatch").toArray();
         const QString line = tr("%1 accepted %2 %3 %4 — order %5%6")
-                                 .arg(ctx.exchange.toUpper(), side, type, symbol, id,
-                                      status.isEmpty() ? QString() : tr(", status %1").arg(status));
+                                 .arg(ctx.exchange.toUpper(), order_label(side), order_label(type), symbol, id,
+                                      status.isEmpty() ? QString() : tr(", status %1").arg(order_label(status)));
         if (!mismatch.isEmpty()) {
             QStringList diffs;
             for (const auto& d : mismatch)
@@ -1025,10 +1025,10 @@ void CryptoTradingScreen::report_order_outcome(const LiveContext& ctx, const QJs
                                      .arg(ctx.exchange.toUpper(), id, diffs.join(QLatin1Char('\n'))));
         } else if (status == QLatin1String("canceled") || status == QLatin1String("cancelled") ||
                    status == QLatin1String("rejected") || status == QLatin1String("expired")) {
-            QMessageBox::information(this, tr("Order %1").arg(status),
+            QMessageBox::information(this, tr("Order %1").arg(order_label(status)),
                                      tr("%1 accepted order %2 and reports it %3 (filled %4). An immediate-or-cancel "
                                         "or post-only order that cannot execute ends this way.")
-                                         .arg(ctx.exchange.toUpper(), id, status,
+                                         .arg(ctx.exchange.toUpper(), id, order_label(status),
                                               reply.value("filled").toVariant().toString()));
         }
         order_entry_->reset_after_fill(line);
@@ -1040,7 +1040,7 @@ void CryptoTradingScreen::report_order_outcome(const LiveContext& ctx, const QJs
         order_entry_->show_order_refusal(tr("⚠ Not placed: %1").arg(err));
         QMessageBox::warning(this, tr("Order Not Placed"),
                              tr("%1 did not place the %2 %3 order on %4:\n\n%5")
-                                 .arg(ctx.exchange.toUpper(), side, type, symbol, err));
+                                 .arg(ctx.exchange.toUpper(), order_label(side), order_label(type), symbol, err));
         return;
     }
     // Unknown: it may exist. Never re-send; refresh and look it up.
@@ -1057,7 +1057,8 @@ void CryptoTradingScreen::report_order_outcome(const LiveContext& ctx, const QJs
            "It MAY have been placed. Nothing was re-sent. Open Orders and Positions refresh now%6.\n\n"
            "If you enter the identical order again within 10 minutes it carries the same client order id, so an "
            "exchange that keeps ids unique rejects it as a duplicate.")
-            .arg(ctx.exchange.toUpper(), side, type, symbol, err.isEmpty() ? tr("no reply") : err,
+            .arg(ctx.exchange.toUpper(), order_label(side), order_label(type), symbol,
+                 err.isEmpty() ? tr("no reply") : err,
                  cid.isEmpty() ? tr("; this order carries no client order id, so check Open Orders")
                                : tr(", and the order is looked up by its client order id %1 in 3 s and again in "
                                     "10 s")
@@ -1091,7 +1092,8 @@ void CryptoTradingScreen::look_up_unconfirmed_order(const LiveContext& ctx, cons
                         self->order_entry_->show_notice(
                             tr("The unconfirmed order IS on %1: order %2, status %3, filled %4 of %5 — do not "
                                "place it again.")
-                                .arg(venue, o.value("id").toVariant().toString(), o.value("status").toString(),
+                                .arg(venue, o.value("id").toVariant().toString(),
+                                     order_label(o.value("status").toString()),
                                      o.value("filled").toVariant().toString(), o.value("amount").toVariant().toString()),
                             QStringLiteral("warning"));
                         self->refresh_live_data();
@@ -1326,7 +1328,7 @@ void CryptoTradingScreen::on_cancel_all_orders() {
                 for (int i = 0; i < scoped.size() && i < 15; ++i) {
                     const QJsonObject o = scoped[i].toObject();
                     lines << tr("%1 %2 %3 %4 @ %5 — id %6")
-                                 .arg(o.value("side").toString().toUpper(), o.value("type").toString().toUpper(),
+                                 .arg(order_label(o.value("side").toString()), order_label(o.value("type").toString()),
                                       o.value("amount").toVariant().toString(), o.value("symbol").toString(),
                                       o.value("price").toVariant().toString(), o.value("id").toVariant().toString());
                 }

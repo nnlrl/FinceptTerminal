@@ -125,7 +125,7 @@ void RealYieldService::refresh_yield_real(const QString& endpoint, const QString
         }
         const auto doc = QJsonDocument::fromJson(reply->readAll());
         if (!doc.isObject()) {
-            hub.publish_error(topic, QStringLiteral("malformed JSON"));
+            hub.publish_error(topic, tr("malformed JSON"));
             return;
         }
         const auto j = doc.object();
@@ -157,7 +157,7 @@ void RealYieldService::refresh_revenue_real(const QString& endpoint) {
         }
         const auto doc = QJsonDocument::fromJson(reply->readAll());
         if (!doc.isObject()) {
-            hub.publish_error(QString::fromLatin1(kTopicRevenue), QStringLiteral("malformed JSON"));
+            hub.publish_error(QString::fromLatin1(kTopicRevenue), tr("malformed JSON"));
             return;
         }
         const auto j = doc.object();

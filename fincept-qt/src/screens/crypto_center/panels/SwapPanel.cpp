@@ -513,7 +513,7 @@ void SwapPanel::showEvent(QShowEvent* e) {
     }
     resubscribe_prices();
     show_slippage();
-    route_label_->setText(QStringLiteral("PumpSwap (auto)"));
+    route_label_->setText(tr("PumpSwap (auto)"));
 }
 
 void SwapPanel::hideEvent(QHideEvent* e) {
@@ -873,7 +873,7 @@ void SwapPanel::recompute_estimate() {
                                  .arg(swp_format_token(est_out_min, dp))
                                  .arg(cc_fmt::money(est_usd, QStringLiteral("USD")));
     out_amount_label_->setText(out_text);
-    route_label_->setText(QStringLiteral("PumpSwap (auto)"));
+    route_label_->setText(tr("PumpSwap (auto)"));
     impact_label_->setText(tr("set by PumpSwap; capped by slippage"));
     show_slippage();
 
@@ -1356,7 +1356,7 @@ void SwapPanel::on_swap_clicked() {
                         return;
                     self->set_busy(false);
                     self->status_label_->setTextFormat(Qt::PlainText);
-                    self->status_label_->setText(self->tr("Cancelled."));
+                    self->status_label_->setText(tr("Cancelled."));
                 });
                 dlg->setAttribute(Qt::WA_DeleteOnClose);
                 dlg->open();

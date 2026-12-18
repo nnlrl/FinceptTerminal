@@ -483,7 +483,7 @@ void HoldingsBar::update_rpc_indicator() {
                                        .arg(read_error));
         return;
     }
-    rpc_indicator_->setText(label);
+    rpc_indicator_->setText(label == "PUBLIC" ? tr("PUBLIC") : label == "CUSTOM" ? tr("CUSTOM") : label);
     if (label == QStringLiteral("PUBLIC")) {
         rpc_indicator_->setToolTip(tr("Public Solana RPC. STREAM may degrade — add a Helius API key "
                                       "in Settings for reliable WebSocket subscriptions."));

@@ -106,7 +106,7 @@ QString FinceptInternalAdapter::display_name() const {
     // Shown in the Prediction Markets exchange selector next to the two real venues.
     // Every market it serves is sample data and every trading call fails ("program
     // not deployed"), so the name itself says it is a demo.
-    return QStringLiteral("Fincept Internal (Demo)");
+    return tr("Fincept Internal (Demo)");
 }
 
 ExchangeCapabilities FinceptInternalAdapter::capabilities() const {
@@ -330,7 +330,7 @@ bool FinceptInternalAdapter::has_credentials() const {
 }
 
 QString FinceptInternalAdapter::account_label() const {
-    return QStringLiteral("(connect wallet)");
+    return tr("(connect wallet)");
 }
 
 void FinceptInternalAdapter::fetch_balance() {
@@ -351,8 +351,8 @@ void FinceptInternalAdapter::place_order(const OrderRequest& /*req*/) {
 }
 
 void FinceptInternalAdapter::cancel_order(const QString& order_id) {
-    emit error_occurred(QStringLiteral("cancel_order"), QStringLiteral("fincept_market program not deployed"));
-    emit order_cancelled(order_id, /*ok=*/false, QStringLiteral("fincept_market program not deployed"));
+    emit error_occurred(QStringLiteral("cancel_order"), tr("fincept_market program not deployed"));
+    emit order_cancelled(order_id, /*ok=*/false, tr("fincept_market program not deployed"));
 }
 
 void FinceptInternalAdapter::cancel_all_for_market(const MarketKey& /*key*/, const QString& /*asset_id*/) {
@@ -462,9 +462,9 @@ void FinceptInternalAdapter::emit_demo_unavailable(const QString& context) {
     const bool demo = resolve_endpoint(&read_error).isEmpty() && read_error.isEmpty();
     const auto msg = !read_error.isEmpty() ? read_error
                      : demo
-                         ? QStringLiteral("Fincept Internal is a demo preview — sample markets only. Trading and "
+                         ? tr("Fincept Internal is a demo preview — sample markets only. Trading and "
                                           "account data are not available in this build.")
-                         : QStringLiteral("Fincept Internal live markets are not available yet — an endpoint is "
+                         : tr("Fincept Internal live markets are not available yet — an endpoint is "
                                           "configured, but the live HTTP client has not been implemented in this build.");
     QTimer::singleShot(0, this, [self, context, msg]() {
         if (!self)

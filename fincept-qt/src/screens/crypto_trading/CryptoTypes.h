@@ -36,6 +36,50 @@ using ui::market::pair_price_with_unit;
 using ui::market::pair_quote_ccy;
 using ui::market::pair_settle_ccy;
 
+// Display only. Never derive order parameters or mark-to-market direction from these labels.
+inline QString order_label(const QString& raw) {
+    const QString key = raw.toUpper().replace(QLatin1Char('_'), QLatin1Char('-'));
+    if (key == QLatin1String("BUY"))
+        return QCoreApplication::translate("CryptoTrading", "BUY");
+    if (key == QLatin1String("SELL"))
+        return QCoreApplication::translate("CryptoTrading", "SELL");
+    if (key == QLatin1String("LONG"))
+        return QCoreApplication::translate("CryptoTrading", "LONG");
+    if (key == QLatin1String("SHORT"))
+        return QCoreApplication::translate("CryptoTrading", "SHORT");
+    if (key == QLatin1String("LIMIT"))
+        return QCoreApplication::translate("CryptoTrading", "LIMIT");
+    if (key == QLatin1String("MARKET"))
+        return QCoreApplication::translate("CryptoTrading", "MARKET");
+    if (key == QLatin1String("STOP"))
+        return QCoreApplication::translate("CryptoTrading", "STOP");
+    if (key == QLatin1String("STOP-LIMIT"))
+        return QCoreApplication::translate("CryptoTrading", "STOP-LIMIT");
+    if (key == QLatin1String("PENDING"))
+        return QCoreApplication::translate("CryptoTrading", "PENDING");
+    if (key == QLatin1String("PARTIAL") || key == QLatin1String("PARTIALLY-FILLED"))
+        return QCoreApplication::translate("CryptoTrading", "PARTIAL");
+    if (key == QLatin1String("FILLED"))
+        return QCoreApplication::translate("CryptoTrading", "FILLED");
+    if (key == QLatin1String("REJECTED"))
+        return QCoreApplication::translate("CryptoTrading", "REJECTED");
+    if (key == QLatin1String("CANCELLED"))
+        return QCoreApplication::translate("CryptoTrading", "CANCELLED");
+    if (key == QLatin1String("CANCELED"))
+        return QCoreApplication::translate("CryptoTrading", "CANCELED");
+    if (key == QLatin1String("EXPIRED"))
+        return QCoreApplication::translate("CryptoTrading", "EXPIRED");
+    if (key == QLatin1String("OPEN"))
+        return QCoreApplication::translate("CryptoTrading", "OPEN");
+    if (key == QLatin1String("CLOSED"))
+        return QCoreApplication::translate("CryptoTrading", "CLOSED");
+    if (key == QLatin1String("CROSS"))
+        return QCoreApplication::translate("CryptoTrading", "CROSS");
+    if (key == QLatin1String("ISOLATED"))
+        return QCoreApplication::translate("CryptoTrading", "ISOLATED");
+    return raw;
+}
+
 // Market info data (funding rate, OI, fees)
 struct MarketInfoData {
     QString symbol; // the market these figures are for (prices / OI value in its quote asset)
@@ -95,22 +139,26 @@ struct ResolvedMarket {
 
     /// "BTC/USDT:USDT — perpetual swap, linear, settles USDT, 1 contract = 0.01 BTC"
     QString describe() const {
-        auto tr = [](const char* s) { return QCoreApplication::translate("CryptoTrading", s); };
         if (symbol.isEmpty())
-            return tr("no market");
-        QString kind_txt = kind == QLatin1String("spot")     ? tr("spot")
-                           : kind == QLatin1String("swap")   ? tr("perpetual swap")
-                           : kind == QLatin1String("future") ? tr("dated future")
-                           : kind == QLatin1String("option") ? tr("option")
-                                                             : kind;
+            return QCoreApplication::translate("CryptoTrading", "no market");
+        QString kind_txt = kind;
+        if (kind == QLatin1String("spot"))
+            kind_txt = QCoreApplication::translate("CryptoTrading", "spot");
+        else if (kind == QLatin1String("swap"))
+            kind_txt = QCoreApplication::translate("CryptoTrading", "perpetual swap");
+        else if (kind == QLatin1String("future"))
+            kind_txt = QCoreApplication::translate("CryptoTrading", "dated future");
+        else if (kind == QLatin1String("option"))
+            kind_txt = QCoreApplication::translate("CryptoTrading", "option");
         QStringList parts{kind_txt};
         if (is_contract()) {
-            parts << (inverse ? tr("inverse (coin-margined)") : tr("linear"));
+            parts << (inverse ? QCoreApplication::translate("CryptoTrading", "inverse (coin-margined)")
+                              : QCoreApplication::translate("CryptoTrading", "linear"));
             if (!settle.isEmpty())
-                parts << tr("settles %1").arg(settle);
+                parts << QCoreApplication::translate("CryptoTrading", "settles %1").arg(settle);
             if (contract_size > 0.0)
-                parts << (inverse ? tr("1 contract = %1 %2").arg(QString::number(contract_size, 'g', 12), quote)
-                                  : tr("1 contract = %1 %2").arg(QString::number(contract_size, 'g', 12), base));
+                parts << QCoreApplication::translate("CryptoTrading", "1 contract = %1 %2")
+                             .arg(QString::number(contract_size, 'g', 12), inverse ? quote : base);
         }
         return symbol + QStringLiteral(" — ") + parts.join(QStringLiteral(", "));
     }

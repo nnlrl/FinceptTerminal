@@ -303,7 +303,8 @@ void PolymarketCommandBar::rebuild_view_pills() {
     view_btns_.clear();
 
     for (const QString& name : presentation_.view_names) {
-        auto* btn = new QPushButton(name);
+        auto* btn = new QPushButton(ExchangePresentation::view_label(name));
+        btn->setProperty("viewKey", name);
         btn->setObjectName("polyViewBtn");
         btn->setCursor(Qt::PointingHandCursor);
         btn->setFixedHeight(48); // full bar height for flush underline
@@ -427,7 +428,7 @@ bool PolymarketCommandBar::eventFilter(QObject* watched, QEvent* event) {
 void PolymarketCommandBar::set_active_view(const QString& view) {
     active_view_ = view;
     for (auto* btn : view_btns_) {
-        btn->setProperty("active", btn->text() == view);
+        btn->setProperty("active", btn->property("viewKey").toString() == view);
         btn->style()->unpolish(btn);
         btn->style()->polish(btn);
     }
@@ -564,8 +565,10 @@ void PolymarketCommandBar::retranslateUi() {
     }
 
     // State-bearing widgets — re-derive from stored state so the new language
-    // is reflected. View pills + category chips carry exchange code values and
-    // are rebuilt from the presentation, not retranslated.
+    // is reflected. Category names supplied by the venue remain verbatim.
+    for (auto* btn : view_btns_)
+        btn->setText(ExchangePresentation::view_label(btn->property("viewKey").toString()));
+    rebuild_categories();
     set_ws_status(ws_connected_);
     set_account_status(account_connected_, account_label_);
 }

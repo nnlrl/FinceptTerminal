@@ -36,6 +36,39 @@ bool ma_model_verified(const QJsonObject& row) {
 MaDealsModel::MaDealsModel(QVector<MaColumn> columns, QString id_key, QObject* parent)
     : QAbstractTableModel(parent), columns_(std::move(columns)), id_key_(std::move(id_key)) {}
 
+QString MaDealsModel::choice_label(const QString& value) {
+    static const QHash<QString, const char*> labels = {
+        {QStringLiteral("Technology"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Technology")},
+        {QStringLiteral("Healthcare"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Healthcare")},
+        {QStringLiteral("Financial Services"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Financial Services")},
+        {QStringLiteral("Industrials"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Industrials")},
+        {QStringLiteral("Consumer Discretionary"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Consumer Discretionary")},
+        {QStringLiteral("Consumer Staples"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Consumer Staples")},
+        {QStringLiteral("Energy"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Energy")},
+        {QStringLiteral("Materials"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Materials")},
+        {QStringLiteral("Real Estate"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Real Estate")},
+        {QStringLiteral("Utilities"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Utilities")},
+        {QStringLiteral("Telecommunications"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Telecommunications")},
+        {QStringLiteral("Media"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Media")},
+        {QStringLiteral("Acquisition"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Acquisition")},
+        {QStringLiteral("Merger"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Merger")},
+        {QStringLiteral("Takeover"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Takeover")},
+        {QStringLiteral("Asset Purchase"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Asset Purchase")},
+        {QStringLiteral("Joint Venture"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Joint Venture")},
+        {QStringLiteral("Reverse Merger"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Reverse Merger")},
+        {QStringLiteral("Announced"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Announced")},
+        {QStringLiteral("Pending"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Pending")},
+        {QStringLiteral("Completed"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Completed")},
+        {QStringLiteral("Terminated"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Terminated")},
+        {QStringLiteral("Withdrawn"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Withdrawn")},
+        {QStringLiteral("SEC filing (completed by you)"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "SEC filing (completed by you)")},
+        {QStringLiteral("Manual"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "Manual")},
+        {QStringLiteral("SEC filing"), QT_TRANSLATE_NOOP("fincept::screens::MaDealsModel", "SEC filing")},
+    };
+    const auto* label = labels.value(value);
+    return label ? tr(label) : value;
+}
+
 void MaDealsModel::set_rows(const QJsonArray& rows) {
     beginResetModel();
     rows_.clear();
@@ -137,6 +170,8 @@ QString MaDealsModel::display_text(int row, int column) const {
             break;
     }
     const QJsonValue v = r.value(c.key);
+    if (v.isString() && (c.key == "industry" || c.key == "deal_status" || c.key == "source"))
+        return choice_label(v.toString());
     if (v.isString())
         return v.toString();
     if (v.isDouble())
@@ -154,6 +189,10 @@ QVariant MaDealsModel::data(const QModelIndex& index, int role) const {
     switch (role) {
         case Qt::DisplayRole:
             return display_text(index.row(), index.column());
+        case Qt::UserRole: // Also match the stored choice and status codes in the free-text filter.
+            if (c.kind == MaColumn::Kind::Verified)
+                return ma_model_verified(r) ? QStringLiteral("VERIFIED") : QStringLiteral("UNVERIFIED");
+            return c.kind == MaColumn::Kind::Text ? r.value(c.key).toString() : QVariant();
         case kSortRole: {
             if (numeric) {
                 const double v = ma_model_number(r, c.key);
@@ -161,6 +200,8 @@ QVariant MaDealsModel::data(const QModelIndex& index, int role) const {
             }
             if (c.kind == MaColumn::Kind::Verified)
                 return ma_model_verified(r) ? 1 : 0;
+            if (c.kind == MaColumn::Kind::Text && r.value(c.key).isString())
+                return r.value(c.key).toString().toLower();
             return display_text(index.row(), index.column()).toLower();
         }
         case Qt::TextAlignmentRole:

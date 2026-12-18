@@ -34,25 +34,24 @@ using namespace fincept::services::ma;
 
 namespace {
 
-#define MA_IND_TR(text) QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", text)
-
 /// One input of a sector's analyzer.
 struct MaSectorField {
     enum Kind { Number, Integer, YesNo };
-    const char* label;   ///< translated at build time (MAModulePanel context)
-    const char* key;     ///< JSON key sent to the script
-    double value;        ///< default
+    const char* label; ///< translated at build time (MAModulePanel context)
+    const char* key;   ///< JSON key sent to the script
+    double value;      ///< default
     double min;
     double max;
     int decimals;
     const char* suffix;
-    double send_scale;   ///< multiplied into the sent value (0.01: a percent input sent as a fraction)
-    bool money;          ///< label gets the live currency hint
+    double send_scale; ///< multiplied into the sent value (0.01: a percent input sent as a fraction)
+    bool money;        ///< label gets the live currency hint
     Kind kind;
 };
 
 struct MaSector {
     const char* id; ///< the script's sector name
+    const char* label;
     QVector<MaSectorField> fields;
 };
 
@@ -61,28 +60,49 @@ using F = MaSectorField;
 const QVector<MaSector>& ma_tech_sectors() {
     static const QVector<MaSector> s = {
         {"saas",
-         {{MA_IND_TR("ARR"), "arr", 100e6, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Growth Rate"), "growth", 40, -100, 500, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Gross Margin"), "gross_margin", 75, 0, 100, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Net Revenue Retention"), "nrr", 115, 50, 200, 0, "%", 0.01, false, F::Number},
-          {MA_IND_TR("CAC Payback (months)"), "cac_payback", 18, 0, 120, 0, " mo", 1, false, F::Number},
-          {MA_IND_TR("LTV/CAC Ratio"), "ltv_cac", 3.5, 0, 20, 1, "x", 1, false, F::Number},
-          {MA_IND_TR("Rule of 40 Score"), "rule_of_40", 55, -50, 200, 0, "", 1, false, F::Number}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "saas"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "ARR"), "arr", 100e6, 0, 1e15, 0, "", 1, true,
+           F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Growth Rate"), "growth", 40, -100, 500, 1, "%", 0.01,
+           false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Gross Margin"), "gross_margin", 75, 0, 100, 1, "%",
+           0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Net Revenue Retention"), "nrr", 115, 50, 200, 0, "%",
+           0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "CAC Payback (months)"), "cac_payback", 18, 0, 120, 0,
+           QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", " mo"), 1, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "LTV/CAC Ratio"), "ltv_cac", 3.5, 0, 20, 1, "x", 1,
+           false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Rule of 40 Score"), "rule_of_40", 55, -50, 200, 0, "",
+           1, false, F::Number}}},
         {"marketplace",
-         {{MA_IND_TR("Gross Merchandise Value"), "gmv", 800e6, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Take Rate"), "take_rate", 15, 0, 100, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Net Revenue"), "revenue", 120e6, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Liquidity Score (0-100)"), "liquidity_score", 70, 0, 100, 0, "", 1, false, F::Number},
-          {MA_IND_TR("Supply-side Retention"), "supply_side_retention", 80, 0, 100, 0, "%", 1, false, F::Number},
-          {MA_IND_TR("Demand-side Retention (repeat rate)"), "demand_side_retention", 75, 0, 100, 0, "%", 1, false,
-           F::Number}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "marketplace"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Gross Merchandise Value"), "gmv", 800e6, 0, 1e15, 0,
+           "", 1, true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Take Rate"), "take_rate", 15, 0, 100, 1, "%", 0.01,
+           false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Net Revenue"), "revenue", 120e6, 0, 1e15, 0, "", 1,
+           true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Liquidity Score (0-100)"), "liquidity_score", 70, 0,
+           100, 0, "", 1, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Supply-side Retention"), "supply_side_retention", 80,
+           0, 100, 0, "%", 1, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Demand-side Retention (repeat rate)"),
+           "demand_side_retention", 75, 0, 100, 0, "%", 1, false, F::Number}}},
         {"semiconductor",
-         {{MA_IND_TR("Revenue"), "revenue", 500e6, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Gross Margin"), "gross_margin", 55, 0, 100, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("R&D Intensity"), "r_and_d_pct", 18, 0, 100, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Design-win Backlog"), "design_win_backlog", 750e6, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Process Node (nm)"), "process_node", 7, 1, 250, 0, "", 1, false, F::Integer},
-          {MA_IND_TR("Fabless"), "fabless", 1, 0, 1, 0, "", 1, false, F::YesNo}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "semiconductor"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Revenue"), "revenue", 500e6, 0, 1e15, 0, "", 1, true,
+           F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Gross Margin"), "gross_margin", 55, 0, 100, 1, "%",
+           0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "R&D Intensity"), "r_and_d_pct", 18, 0, 100, 1, "%",
+           0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Design-win Backlog"), "design_win_backlog", 750e6, 0,
+           1e15, 0, "", 1, true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Process Node (nm)"), "process_node", 7, 1, 250, 0, "",
+           1, false, F::Integer},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Fabless"), "fabless", 1, 0, 1, 0, "", 1, false,
+           F::YesNo}}},
     };
     return s;
 }
@@ -90,33 +110,59 @@ const QVector<MaSector>& ma_tech_sectors() {
 const QVector<MaSector>& ma_healthcare_sectors() {
     static const QVector<MaSector> s = {
         {"pharma",
-         {{MA_IND_TR("Revenue"), "revenue", 5e9, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("EBITDA Margin"), "ebitda_margin", 35, 0, 100, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Pipeline NPV"), "pipeline_npv", 3e9, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Phase 3 Candidates"), "phase3_candidates", 5, 0, 50, 0, "", 1, false, F::Integer},
-          {MA_IND_TR("Patent Expiry Rev %"), "patent_expiry_revenue", 25, 0, 100, 0, "%", 0.01, false, F::Number},
-          {MA_IND_TR("R&D Spend"), "rd_spend", 800e6, 0, 1e15, 0, "", 1, true, F::Number}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "pharma"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Revenue"), "revenue", 5e9, 0, 1e15, 0, "", 1, true,
+           F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "EBITDA Margin"), "ebitda_margin", 35, 0, 100, 1, "%",
+           0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Pipeline NPV"), "pipeline_npv", 3e9, 0, 1e15, 0, "", 1,
+           true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Phase 3 Candidates"), "phase3_candidates", 5, 0, 50, 0,
+           "", 1, false, F::Integer},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Patent Expiry Rev %"), "patent_expiry_revenue", 25, 0,
+           100, 0, "%", 0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "R&D Spend"), "rd_spend", 800e6, 0, 1e15, 0, "", 1,
+           true, F::Number}}},
         {"biotech",
-         {{MA_IND_TR("Cash Position"), "cash_position", 350e6, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Monthly Burn"), "burn_rate", 15e6, 0, 1e13, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Pipeline Value"), "pipeline_value", 900e6, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Lead Program Phase (1-3)"), "lead_program_phase", 2, 1, 3, 0, "", 1, false, F::Integer},
-          {MA_IND_TR("Platform Value"), "platform_value", 0, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Partnership Revenue"), "partnership_revenue", 0, 0, 1e15, 0, "", 1, true, F::Number}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "biotech"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Cash Position"), "cash_position", 350e6, 0, 1e15, 0,
+           "", 1, true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Monthly Burn"), "burn_rate", 15e6, 0, 1e13, 0, "", 1,
+           true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Pipeline Value"), "pipeline_value", 900e6, 0, 1e15, 0,
+           "", 1, true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Lead Program Phase (1-3)"), "lead_program_phase", 2, 1,
+           3, 0, "", 1, false, F::Integer},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Platform Value"), "platform_value", 0, 0, 1e15, 0, "",
+           1, true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Partnership Revenue"), "partnership_revenue", 0, 0,
+           1e15, 0, "", 1, true, F::Number}}},
         {"devices",
-         {{MA_IND_TR("Revenue"), "revenue", 400e6, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Gross Margin"), "gross_margin", 65, 0, 100, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Clinical Evidence (0-100)"), "clinical_evidence_strength", 60, 0, 100, 0, "", 1, false,
-           F::Integer},
-          {MA_IND_TR("Regulatory Clearances (FDA, CE)"), "fda_clearances", 1, 0, 2, 0, "", 1, false, F::Integer},
-          {MA_IND_TR("Reimbursement Coverage"), "reimbursement_coverage", 70, 0, 100, 0, "%", 1, false, F::Number},
-          {MA_IND_TR("Installed Base (units)"), "installed_base", 5000, 0, 1e9, 0, "", 1, false, F::Integer},
-          {MA_IND_TR("Recurring Revenue"), "recurring_revenue_pct", 35, 0, 100, 0, "%", 1, false, F::Number}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "devices"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Revenue"), "revenue", 400e6, 0, 1e15, 0, "", 1, true,
+           F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Gross Margin"), "gross_margin", 65, 0, 100, 1, "%",
+           0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Clinical Evidence (0-100)"),
+           "clinical_evidence_strength", 60, 0, 100, 0, "", 1, false, F::Integer},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Regulatory Clearances (FDA, CE)"), "fda_clearances", 1,
+           0, 2, 0, "", 1, false, F::Integer},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Reimbursement Coverage"), "reimbursement_coverage", 70,
+           0, 100, 0, "%", 1, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Installed Base (units)"), "installed_base", 5000, 0,
+           1e9, 0, "", 1, false, F::Integer},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Recurring Revenue"), "recurring_revenue_pct", 35, 0,
+           100, 0, "%", 1, false, F::Number}}},
         {"services",
-         {{MA_IND_TR("Revenue"), "revenue", 700e6, 0, 1e15, 0, "", 1, true, F::Number},
-          {MA_IND_TR("EBITDA Margin"), "ebitda_margin", 16, 0, 100, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Same-store Growth"), "same_store_growth", 4, -50, 100, 1, "%", 1, false, F::Number},
-          {MA_IND_TR("Commercial Payor Mix"), "payor_mix_commercial", 55, 0, 100, 0, "%", 1, false, F::Number}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "services"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Revenue"), "revenue", 700e6, 0, 1e15, 0, "", 1, true,
+           F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "EBITDA Margin"), "ebitda_margin", 16, 0, 100, 1, "%",
+           0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Same-store Growth"), "same_store_growth", 4, -50, 100,
+           1, "%", 1, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Commercial Payor Mix"), "payor_mix_commercial", 55, 0,
+           100, 0, "%", 1, false, F::Number}}},
     };
     return s;
 }
@@ -124,34 +170,56 @@ const QVector<MaSector>& ma_healthcare_sectors() {
 const QVector<MaSector>& ma_finserv_sectors() {
     static const QVector<MaSector> s = {
         {"banking",
-         {{MA_IND_TR("Total Assets"), "total_assets", 50e9, 0, 1e18, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Deposits"), "deposits", 40e9, 0, 1e18, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Loans"), "loans", 30e9, 0, 1e18, 0, "", 1, true, F::Number},
-          {MA_IND_TR("ROE"), "roe", 12, -100, 200, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Net Interest Margin"), "nim", 3.2, 0, 20, 2, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Efficiency Ratio"), "efficiency_ratio", 58, 0, 200, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("CET1 Ratio"), "cet1_ratio", 12.5, 0, 30, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("NPL Ratio"), "npl_ratio", 0.8, 0, 30, 2, "%", 0.01, false, F::Number}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "banking"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Total Assets"), "total_assets", 50e9, 0, 1e18, 0, "",
+           1, true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Deposits"), "deposits", 40e9, 0, 1e18, 0, "", 1, true,
+           F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Loans"), "loans", 30e9, 0, 1e18, 0, "", 1, true,
+           F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "ROE"), "roe", 12, -100, 200, 1, "%", 0.01, false,
+           F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Net Interest Margin"), "nim", 3.2, 0, 20, 2, "%", 0.01,
+           false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Efficiency Ratio"), "efficiency_ratio", 58, 0, 200, 1,
+           "%", 0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "CET1 Ratio"), "cet1_ratio", 12.5, 0, 30, 1, "%", 0.01,
+           false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "NPL Ratio"), "npl_ratio", 0.8, 0, 30, 2, "%", 0.01,
+           false, F::Number}}},
         {"insurance",
-         {{MA_IND_TR("Gross Written Premium"), "gross_written_premium", 5e9, 0, 1e18, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Combined Ratio"), "combined_ratio", 95, 0, 200, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Loss Ratio"), "loss_ratio", 65, 0, 200, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Expense Ratio"), "expense_ratio", 30, 0, 200, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Investment Yield"), "investment_yield", 4.2, 0, 30, 2, "%", 0.01, false, F::Number},
-          {MA_IND_TR("ROE"), "roe", 12, -100, 200, 1, "%", 0.01, false, F::Number},
-          {MA_IND_TR("Book Value"), "book_value", 6e9, 0, 1e18, 0, "", 1, true, F::Number}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "insurance"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Gross Written Premium"), "gross_written_premium", 5e9,
+           0, 1e18, 0, "", 1, true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Combined Ratio"), "combined_ratio", 95, 0, 200, 1, "%",
+           0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Loss Ratio"), "loss_ratio", 65, 0, 200, 1, "%", 0.01,
+           false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Expense Ratio"), "expense_ratio", 30, 0, 200, 1, "%",
+           0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Investment Yield"), "investment_yield", 4.2, 0, 30, 2,
+           "%", 0.01, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "ROE"), "roe", 12, -100, 200, 1, "%", 0.01, false,
+           F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Book Value"), "book_value", 6e9, 0, 1e18, 0, "", 1,
+           true, F::Number}}},
         {"asset_management",
-         {{MA_IND_TR("Assets Under Management"), "aum", 80e9, 0, 1e18, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Net Flows"), "net_flows", 2e9, -1e18, 1e18, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Fee Rate (bps)"), "fee_rate", 45, 0, 500, 1, " bps", 1, false, F::Number},
-          {MA_IND_TR("Client Retention"), "client_retention", 92, 0, 100, 1, "%", 1, false, F::Number},
-          {MA_IND_TR("Revenue per Advisor"), "advisor_productivity", 1.5e6, 0, 1e12, 0, "", 1, true, F::Number},
-          {MA_IND_TR("Operating Margin"), "operating_margin", 32, -100, 100, 1, "%", 0.01, false, F::Number}}},
+         QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "asset_management"),
+         {{QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Assets Under Management"), "aum", 80e9, 0, 1e18, 0, "",
+           1, true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Net Flows"), "net_flows", 2e9, -1e18, 1e18, 0, "", 1,
+           true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Fee Rate (bps)"), "fee_rate", 45, 0, 500, 1, " bps", 1,
+           false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Client Retention"), "client_retention", 92, 0, 100, 1,
+           "%", 1, false, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Revenue per Advisor"), "advisor_productivity", 1.5e6,
+           0, 1e12, 0, "", 1, true, F::Number},
+          {QT_TRANSLATE_NOOP("fincept::screens::MAModulePanel", "Operating Margin"), "operating_margin", 32, -100, 100,
+           1, "%", 0.01, false, F::Number}}},
     };
     return s;
 }
-
-#undef MA_IND_TR
 
 } // namespace
 
@@ -186,7 +254,7 @@ QWidget* MAModulePanel::build_industry_panel() {
 
         auto* sector_combo = new QComboBox(tab);
         for (const MaSector& s : sectors)
-            sector_combo->addItem(QString::fromLatin1(s.id));
+            sector_combo->addItem(tr(s.label), QString::fromLatin1(s.id));
         sector_combo->setStyleSheet(combo_style);
         combo_inputs_[prefix + "_sector"] = sector_combo;
         tvl->addWidget(build_input_row(tr("Sector"), sector_combo, tab));
@@ -214,7 +282,7 @@ QWidget* MAModulePanel::build_industry_panel() {
                     int_inputs_[id] = sp;
                     pvl->addWidget(build_input_row(label, sp, page));
                 } else {
-                    auto* sp = make_double_spin(f.min, f.max, f.value, f.decimals, QString::fromLatin1(f.suffix), page);
+                    auto* sp = make_double_spin(f.min, f.max, f.value, f.decimals, tr(f.suffix), page);
                     double_inputs_[id] = sp;
                     pvl->addWidget(build_input_row(label, sp, page));
                 }
@@ -259,12 +327,11 @@ QWidget* MAModulePanel::build_industry_panel() {
                           tr("Calculating Healthcare Metrics..."),
                           [](const QJsonObject& p) { MAAnalyticsService::instance().calculate_healthcare_metrics(p); }),
                 QT_TR_NOOP("Healthcare"));
-    add_sub_tab(build_tab(QStringLiteral("fs"), ma_finserv_sectors(), tr("CALCULATE FINSERV METRICS"),
-                          tr("Calculating FinServ Metrics..."),
-                          [](const QJsonObject& p) {
-                              MAAnalyticsService::instance().calculate_financial_services_metrics(p);
-                          }),
-                QT_TR_NOOP("Financial Services"));
+    add_sub_tab(
+        build_tab(QStringLiteral("fs"), ma_finserv_sectors(), tr("CALCULATE FINSERV METRICS"),
+                  tr("Calculating FinServ Metrics..."),
+                  [](const QJsonObject& p) { MAAnalyticsService::instance().calculate_financial_services_metrics(p); }),
+        QT_TR_NOOP("Financial Services"));
 
     vl->addWidget(sub_tabs_);
 

@@ -1,4 +1,5 @@
 // src/screens/relationship_map/RelationshipLinkedViews.cpp
+#include "screens/relationship_map/RelationshipMapLabels.h"
 #include "screens/relationship_map/RelationshipLinkedViews.h"
 
 #include "screens/relationship_map/RelationshipMapCharts.h"
@@ -181,7 +182,7 @@ QString rlv_cell_text(const RlvCell& c) {
         case RlvFmt::Text:
             return c.text;
         case RlvFmt::Tag: {
-            const QString up = c.text.toUpper();
+            const QString up = map_label(c.text).toUpper();
             if (up.isEmpty())
                 return fmt::placeholder();
             if (c.tone > 0)
@@ -1256,7 +1257,7 @@ void RelationshipLinkedViews::fill_peers() {
         RlvRow r;
         r.node_id = node_id(RelGroup::Peers, p.ticker);
         QString tip = p.name.isEmpty() ? p.ticker : p.name;
-        const QString where = p.industry.isEmpty() ? p.sector : p.industry;
+        const QString where = p.industry.isEmpty() ? map_label(p.sector) : p.industry;
         if (!where.isEmpty())
             tip += QLatin1Char('\n') + where;
         r.cells = {rlv_text(p.ticker, tip),
@@ -1407,10 +1408,7 @@ void RelationshipLinkedViews::fill_holdings() {
     for (const auto& [key, weight] : f.sector_weights) {
         if (!(weight > 0))
             continue;
-        QString label = key;
-        label.replace(QLatin1Char('_'), QLatin1Char(' '));
-        if (!label.isEmpty())
-            label[0] = label[0].toUpper();
+        const QString label = sector_label(key);
         RlvRow r;
         r.node_id = node_id(RelGroup::Sectors, key);
         r.cells = {rlv_text(label), rlv_num(RlvFmt::Percent, weight * 100.0)};
@@ -1743,7 +1741,7 @@ void RelationshipLinkedViews::apply_page_mode(int page) {
         if (pg.mode == PageMode::Failed) {
             const QString source = st.source.isEmpty() ? tr("The source") : st.source;
             QString title;
-            QString message = st.note;
+            QString message = map_label(st.note);
             if (st.state == RelSectionState::Timeout) {
                 title = tr("Timed out");
                 if (message.isEmpty())
@@ -1768,7 +1766,7 @@ void RelationshipLinkedViews::apply_page_mode(int page) {
         } else {
             spec = ui::EmptyState::no_data_spec(tr("No %1 reported").arg(pg.what),
                                                 st.note.isEmpty() ? tr("The source returned nothing for this instrument.")
-                                                                  : st.note);
+                                                                  : map_label(st.note));
             spec.glyph_tone = ui::EmptyState::Tone::Neutral;
         }
         pg.state->apply(spec);

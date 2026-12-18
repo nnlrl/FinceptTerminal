@@ -11,6 +11,9 @@
 
 namespace fincept::screens::ma_fmt {
 
+/// Translated display name for a known result field, or empty to use its default label.
+QString ma_label(const QString& key);
+
 /// Result-layout rules for the analysis `context` (units, KPIs, hidden / consumed keys, matrix axes).
 fincept::ui::result::Options ma_result_options(const QString& context, const QJsonObject& payload,
                                                const QString& intrinsic);

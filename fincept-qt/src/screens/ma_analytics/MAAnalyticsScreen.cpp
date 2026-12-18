@@ -53,7 +53,22 @@ void MAAnalyticsScreen::changeEvent(QEvent* e) {
 }
 
 void MAAnalyticsScreen::retranslateUi() {
-    // Top bar (module quick-buttons carry data short_label — not translated)
+    modules_ = all_modules();
+    for (int i = 0; i < modules_.size() && i < quick_buttons_.size() && i < module_buttons_.size(); ++i) {
+        const auto& mod = modules_[i];
+        quick_buttons_[i]->setText(mod.short_label);
+        quick_buttons_[i]->setToolTip(mod.label);
+        quick_buttons_[i]->setAccessibleName(mod.label);
+        module_buttons_[i]->setText(mod.label);
+        module_buttons_[i]->setAccessibleName(tr("%1 module").arg(mod.label));
+    }
+    for (auto* label : findChildren<QLabel*>("maCategoryLabel"))
+        label->setText(modules_.at(label->property("maModuleIndex").toInt()).category);
+    if (status_bar_ && active_index_ >= 0 && active_index_ < modules_.size())
+        if (auto* value = status_bar_->findChild<QLabel*>("maStatusModule"))
+            value->setText(modules_[active_index_].label.toUpper());
+
+    // Top bar
     if (brand_label_)
         brand_label_->setText(tr("M&A ANALYTICS"));
     if (ready_label_)
@@ -95,7 +110,7 @@ void MAAnalyticsScreen::retranslateUi() {
     if (status_ready_val_)
         status_ready_val_->setText(tr("READY"));
 
-    // Right-panel category line (mod.label is data; "%1 module" is translatable)
+    // Right-panel category and capabilities
     update_right_panel();
 }
 
@@ -224,6 +239,7 @@ QWidget* MAAnalyticsScreen::build_left_sidebar() {
             last_cat = mod.category;
             auto* cat_label = new QLabel(mod.category, list_widget);
             cat_label->setObjectName("maCategoryLabel");
+            cat_label->setProperty("maModuleIndex", i);
             left_items_layout_->addWidget(cat_label);
         }
 

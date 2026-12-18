@@ -527,6 +527,14 @@ class Builder {
     Block build(const QJsonValue& payload);
 
   private:
+    QString humanize(const QString& key) const {
+        if (o_.label_for) {
+            const QString label = o_.label_for(key);
+            if (!label.isEmpty())
+                return label;
+        }
+        return fincept::ui::result::humanize(key);
+    }
     Field make_field(const QString& path, const QString& key, const QJsonValue& v, const QString& parent_key) const;
     Block plan_object(const QJsonObject& obj, const QString& path, const QString& key, int depth);
     void plan_object_array(const QJsonArray& arr, const QString& path, const QString& key, int depth,

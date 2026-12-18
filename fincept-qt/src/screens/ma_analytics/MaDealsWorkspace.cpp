@@ -82,7 +82,8 @@ class MaDealsProxy : public QSortFilterProxyModel {
         if (text_.isEmpty())
             return true;
         for (int c = 0; c < m->columnCount(parent); ++c)
-            if (m->index(row, c, parent).data(Qt::DisplayRole).toString().contains(text_, Qt::CaseInsensitive))
+            if (m->index(row, c, parent).data(Qt::DisplayRole).toString().contains(text_, Qt::CaseInsensitive) ||
+                m->index(row, c, parent).data(Qt::UserRole).toString().contains(text_, Qt::CaseInsensitive))
                 return true;
         return false;
     }
@@ -697,16 +698,17 @@ void MaDealsWorkspace::open_deal_dialog(const QJsonObject& deal, const QString& 
         if (f.kind == FieldKind::Choice) {
             auto* cb = new QComboBox(dlg);
             cb->setEditable(key == QLatin1String("industry"));
-            cb->addItems(f.choices);
+            for (const auto& choice : f.choices)
+                cb->addItem(MaDealsModel::choice_label(choice), choice);
             const QString cur = v.toString();
             if (!cur.isEmpty()) {
-                const int i = cb->findText(cur);
+                const int i = cb->findData(cur);
                 if (i >= 0)
                     cb->setCurrentIndex(i);
                 else if (cb->isEditable())
                     cb->setEditText(cur);
                 else {
-                    cb->addItem(cur);
+                    cb->addItem(cur, cur);
                     cb->setCurrentIndex(cb->count() - 1);
                 }
             }
@@ -816,7 +818,9 @@ void MaDealsWorkspace::open_deal_dialog(const QJsonObject& deal, const QString& 
             }
         }
         for (auto it = combos->constBegin(); it != combos->constEnd(); ++it) {
-            const QString text = it.value()->currentText().trimmed();
+            const auto* cb = it.value();
+            const QString text = cb->currentText() == cb->itemText(cb->currentIndex())
+                                     ? cb->currentData().toString() : cb->currentText().trimmed();
             if (!text.isEmpty())
                 fields.insert(it.key(), text);
             else if (!deal_id.isEmpty() && original.contains(it.key()))

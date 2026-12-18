@@ -126,7 +126,7 @@ void BuybackBurnService::refresh_buyback_epoch(const QString& endpoint) {
         }
         const auto doc = QJsonDocument::fromJson(reply->readAll());
         if (!doc.isObject()) {
-            hub.publish_error(QString::fromLatin1(kTopicBuybackEpoch), QStringLiteral("malformed JSON"));
+            hub.publish_error(QString::fromLatin1(kTopicBuybackEpoch), tr("malformed JSON"));
             return;
         }
         const auto j = doc.object();
@@ -169,7 +169,7 @@ void BuybackBurnService::refresh_burn_total(const QString& endpoint) {
         }
         const auto doc = QJsonDocument::fromJson(reply->readAll());
         if (!doc.isObject()) {
-            hub.publish_error(QString::fromLatin1(kTopicBurnTotal), QStringLiteral("malformed JSON"));
+            hub.publish_error(QString::fromLatin1(kTopicBurnTotal), tr("malformed JSON"));
             return;
         }
         const auto j = doc.object();
@@ -201,7 +201,7 @@ void BuybackBurnService::refresh_supply_history(const QString& endpoint) {
         }
         const auto doc = QJsonDocument::fromJson(reply->readAll());
         if (!doc.isObject()) {
-            hub.publish_error(QString::fromLatin1(kTopicSupplyHistory), QStringLiteral("malformed JSON"));
+            hub.publish_error(QString::fromLatin1(kTopicSupplyHistory), tr("malformed JSON"));
             return;
         }
         // Expected shape: { "points": [ { ts_ms, total_raw, circulating_raw, burned_raw, decimals }, ... ] }

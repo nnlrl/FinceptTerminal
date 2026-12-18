@@ -32,6 +32,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLineEdit>
+#include <QPlainTextEdit>
 #include <QRegularExpression>
 #include <QScrollArea>
 #include <QTableWidget>
@@ -528,6 +529,8 @@ void MAModulePanel::add_context_widgets(const QString& context, const QJsonObjec
             const QJsonObject o = m.toObject();
             ma_ff::Range r;
             r.label = o.value(QStringLiteral("method")).toString();
+            if (const QString method = ma_fmt::ma_label(r.label); !method.isEmpty())
+                r.label = method;
             r.low = ma_num(o, "low");
             r.high = ma_num(o, "high");
             r.mid = ma_num(o, "midpoint");
@@ -567,7 +570,9 @@ void MAModulePanel::add_context_widgets(const QString& context, const QJsonObjec
             ui::GaugeZone adequate{2.0, 3.5, ui::GaugeZone::Tone::Caution, tr("Adequate")};
             ui::GaugeZone strong{3.5, 5.0, ui::GaugeZone::Tone::Good, tr("Strong")};
             gauge->set_zones({weak, adequate, strong});
-            gauge->set_caption(payload.value(QStringLiteral("quality_rating")).toString());
+            const QString rating = payload.value(QStringLiteral("quality_rating")).toString();
+            const QString label = ma_fmt::ma_label(rating);
+            gauge->set_caption(label.isEmpty() ? rating : label);
             gauge->setMinimumHeight(130);
             gauge->setMaximumWidth(300);
             hl->addWidget(gauge);
@@ -577,7 +582,8 @@ void MAModulePanel::add_context_widgets(const QString& context, const QJsonObjec
             QStringList cats;
             QVector<double> vals;
             for (auto it = factors.constBegin(); it != factors.constEnd(); ++it) {
-                cats << fincept::ui::result::humanize(it.key());
+                const QString label = ma_fmt::ma_label(it.key());
+                cats << (label.isEmpty() ? fincept::ui::result::humanize(it.key()) : label);
                 vals << (it.value().isDouble() ? it.value().toDouble() : std::numeric_limits<double>::quiet_NaN());
             }
             auto* chart = new ui::BarChart(box);
@@ -715,7 +721,7 @@ void MAModulePanel::on_result_ready(const QString& context, const QJsonObject& p
         QString text = payload.value(QStringLiteral("message")).toString();
         if (text.isEmpty())
             text = payload.value(QStringLiteral("error")).toString();
-        pane_->fail(id, QString("[%1] %2").arg(context, text.isEmpty() ? tr("The analysis failed") : text));
+        pane_->fail(id, text.isEmpty() ? tr("The analysis failed") : tr("Analysis failed [%1]: %2").arg(context, text));
         return;
     }
     // A needs_data reply (nothing computed, no comparables yet) is delivered too: render_payload
@@ -748,14 +754,35 @@ void MAModulePanel::display_needs_data(const QJsonObject& needs) {
     if (!needs_empty_ || !result_view_)
         return;
     const QString context = pane_ ? pane_->view() : QString();
-    const QString title = needs.value(QStringLiteral("title")).toString();
+    QString title = needs.value(QStringLiteral("title")).toString();
+    QString message = needs.value(QStringLiteral("message")).toString();
     QList<QPair<QString, QString>> steps;
-    const QJsonArray arr = needs.value(QStringLiteral("steps")).toArray();
+    QJsonArray arr = needs.value(QStringLiteral("steps")).toArray();
+    // The Python adapters supply these two prompts. Preserve unfamiliar replies intact.
+    if (context == "regression" && title == "Not enough comparable companies for a regression") {
+        title = tr("Not enough comparable companies for a regression");
+        message = tr("Regression needs at least %1 companies with enterprise value, revenue and EBITDA. "
+                     "Only %2 are available, leaving insufficient degrees of freedom.")
+                      .arg(needs.value("need").toInt()).arg(needs.value("have").toInt());
+        arr = {tr("Enter comparable companies above (name, EV, revenue, EBITDA and growth), paste rows or import CSV."),
+               tr("Or verify deals with a deal value and target revenue / EBITDA or both valuation multiples.")};
+    } else if (context == "precedent_txns" && title == "No precedent transactions to compare with yet") {
+        title = tr("No precedent transactions to compare with yet");
+        const auto numbers = QRegularExpression(QStringLiteral("has ([0-9]+) deal.*?, ([0-9]+) verified, ([0-9]+) verified"))
+                                 .match(message);
+        if (numbers.hasMatch())
+            message = tr("Precedent analysis needs a verified EV/Revenue or EV/EBITDA multiple. "
+                         "Of %1 deals, %2 are verified and %3 verified deals have a multiple.")
+                          .arg(numbers.captured(1), numbers.captured(2), numbers.captured(3));
+        arr = {tr("Under Deal Database > Deals, enter a multiple or deal value and target revenue / EBITDA. "
+                  "Save to mark the deal verified."),
+               tr("Or enter comparable deals above, paste rows or import CSV.")};
+    }
     for (int i = 0; i < arr.size(); ++i)
         steps.append({QString::number(i + 1), arr.at(i).toString()});
     needs_empty_->set_glyph(QStringLiteral("◇"), ui::EmptyState::Tone::Info); // ◇
     needs_empty_->set_title(title.isEmpty() ? tr("Nothing to compare with yet") : title);
-    needs_empty_->set_message(needs.value(QStringLiteral("message")).toString());
+    needs_empty_->set_message(message);
     needs_empty_->set_details(steps, tr("HOW TO ADD THEM"));
     const bool sample = deal_grids_.value(context) != nullptr;
     needs_empty_->set_note(sample ? tr("The samples are illustrative figures, not your data") : QString(),
@@ -851,7 +878,7 @@ void MAModulePanel::on_error(const QString& context, const QString& message) {
     // Replies carry no request id, so it must not fail the run of the same analysis that replaced it.
     if (message == QLatin1String("Cancelled"))
         return;
-    pane_->fail(run_ids_.value(context), QString("[%1] %2").arg(context, message));
+    pane_->fail(run_ids_.value(context), tr("Analysis failed [%1]: %2").arg(context, message));
 }
 
 // ── Pane wiring ──────────────────────────────────────────────────────────────
@@ -1131,7 +1158,16 @@ void MAModulePanel::changeEvent(QEvent* event) {
 }
 
 void MAModulePanel::retranslateUi() {
-    // Header label/category come from module_ (data) — not translated here.
+    for (const auto& info : all_modules()) {
+        if (info.id != module_.id)
+            continue;
+        module_ = info;
+        if (header_title_)
+            header_title_->setText(module_.label.toUpper());
+        if (header_category_)
+            header_category_->setText(module_.category.toUpper());
+        break;
+    }
     // Re-apply sub-tab labels from their recorded source strings.
     if (sub_tabs_) {
         for (const auto& pair : sub_tab_sources_) {

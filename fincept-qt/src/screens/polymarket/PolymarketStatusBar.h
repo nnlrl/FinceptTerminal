@@ -46,6 +46,8 @@ class PolymarketStatusBar : public QWidget {
     QLabel* ws_label_ = nullptr;
 
     QColor accent_; // the exchange accent; the theme accent (Polymarket) until set_brand()
+    QString view_key_ = QStringLiteral("MARKETS");
+    QString status_key_;
     bool ws_connected_ = false;
 };
 
