@@ -267,7 +267,7 @@ QString ty_inline(TyInlineCtx& c, const QString& t) {
                 if (rp > 0) {
                     flush();
                     const QString alt = t.mid(i + 2, rb - i - 2);
-                    out += ty_esc(QStringLiteral("[") + ty_tr("image") +
+                    out += ty_esc(QStringLiteral("[") + QCoreApplication::translate("AiChat", "image") +
                                   (alt.isEmpty() ? QString() : QStringLiteral(": ") + alt) + QStringLiteral("]"));
                     i = rp + 1;
                     continue;
@@ -613,7 +613,8 @@ QVector<ToolRow> tool_rows(const QVector<ToolStep>& steps) {
                   : r.failed > 0 ? ToolStep::State::Failed
                   : r.jobs > 0   ? ToolStep::State::Job
                                  : ToolStep::State::Ok;
-        r.detail = r.failed > 0 ? (first_failure.isEmpty() ? ty_tr("no reason given") : first_failure)
+        r.detail = r.failed > 0 ? (first_failure.isEmpty() ? QCoreApplication::translate("AiChat", "no reason given")
+                                                           : first_failure)
                    : r.jobs > 0 ? r.job_id
                                 : note;
         rows.append(r);
@@ -856,11 +857,11 @@ int estimate_tokens(const QString& text) {
 
 QString turn_speaker(const Turn& t) {
     if (t.role == TurnRole::User)
-        return ty_tr("You");
+        return QCoreApplication::translate("AiChat", "You");
     if (t.role == TurnRole::Notice)
-        return ty_tr("Notice");
+        return QCoreApplication::translate("AiChat", "Notice");
     if (t.provider.compare(QLatin1String("fincept"), Qt::CaseInsensitive) == 0)
-        return ty_tr("Fincept LLM");
+        return QCoreApplication::translate("AiChat", "Fincept LLM");
     if (!t.route_label.isEmpty())
         return t.route_label;
     if (t.provider.startsWith(QLatin1String("harness:"))) {
@@ -869,16 +870,8 @@ QString turn_speaker(const Turn& t) {
         return t.model.isEmpty() ? name : name + QStringLiteral(" · ") + t.model;
     }
     if (t.provider.isEmpty())
-        return t.model.isEmpty() ? ty_tr("AI") : t.model;
+        return t.model.isEmpty() ? QCoreApplication::translate("AiChat", "AI") : t.model;
     return t.model.isEmpty() ? t.provider : t.provider + QStringLiteral(" / ") + t.model;
-}
-
-QString turn_markdown(const Turn& t) {
-    QString md = t.text;
-    if (t.role == TurnRole::Assistant && t.state == TurnState::Failed && !t.error.isEmpty())
-        md += (md.isEmpty() ? QString() : QStringLiteral("\n\n")) + QStringLiteral("**") + ty_tr("Error:") +
-              QStringLiteral("** ") + t.error;
-    return md.trimmed();
 }
 
 // ── Markdown ──────────────────────────────────────────────────────────────────
@@ -1289,17 +1282,17 @@ DateGroup date_group(const QDateTime& when, const QDate& today) {
 QString date_group_title(DateGroup g) {
     switch (g) {
         case DateGroup::Pinned:
-            return ty_tr("PINNED");
+            return QCoreApplication::translate("AiChat", "PINNED");
         case DateGroup::Today:
-            return ty_tr("TODAY");
+            return QCoreApplication::translate("AiChat", "TODAY");
         case DateGroup::Yesterday:
-            return ty_tr("YESTERDAY");
+            return QCoreApplication::translate("AiChat", "YESTERDAY");
         case DateGroup::ThisWeek:
-            return ty_tr("THIS WEEK");
+            return QCoreApplication::translate("AiChat", "THIS WEEK");
         case DateGroup::Older:
             break;
     }
-    return ty_tr("OLDER");
+    return QCoreApplication::translate("AiChat", "OLDER");
 }
 
 QString short_when(const QDateTime& when, const QDate& today) {
@@ -1455,7 +1448,7 @@ QVector<PromptTemplate> load_saved_prompts() {
         if (p.title.isEmpty())
             p.title = p.body.simplified().left(40);
         p.id = QStringLiteral("saved.") + QString::number(n++);
-        p.group = ty_tr("Saved");
+        p.group = QCoreApplication::translate("AiChat", "Saved");
         p.saved = true;
         out.append(p);
     }

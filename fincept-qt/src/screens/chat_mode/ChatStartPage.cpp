@@ -441,7 +441,6 @@ void ChatStartPage::Impl::build() {
     vl->addWidget(eyebrow);
     headline = new QLabel(column);
     headline->setObjectName(QStringLiteral("cspHeadline"));
-    headline->setAccessibleName(QStringLiteral("CHAT MODE"));
     vl->addWidget(headline);
     rule = new QFrame(column);
     rule->setObjectName(QStringLiteral("cspRule"));
@@ -553,6 +552,7 @@ void ChatStartPage::Impl::wire() {
 void ChatStartPage::Impl::retranslate() {
     eyebrow->setText(tr("FINCEPT AGENT"));
     headline->setText(tr("CHAT MODE"));
+    headline->setAccessibleName(headline->text());
     purpose->setText(tr("Long-running finance tasks with an agent: it plans, uses the terminal's tools, asks before it "
                         "acts, and keeps going while you work elsewhere. Pick an example or type below."));
     examples_header->set_title(tr("Start with an example"));

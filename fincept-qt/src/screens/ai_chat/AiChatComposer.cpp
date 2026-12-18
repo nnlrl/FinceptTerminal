@@ -538,20 +538,26 @@ void AicComposer::update_effort_button() {
         return;
     const bool costly = effort_ == QLatin1String("high") || effort_ == QLatin1String("xhigh") ||
                         effort_ == QLatin1String("max");
-    effort_btn_->setText(tr("EFFORT: %1").arg(effort_.toUpper()) +
+    const QString level = effort_ == QLatin1String("low")      ? tr("LOW")
+                          : effort_ == QLatin1String("medium") ? tr("MEDIUM")
+                          : effort_ == QLatin1String("high")   ? tr("HIGH")
+                          : effort_ == QLatin1String("xhigh")  ? tr("XHIGH")
+                          : effort_ == QLatin1String("max")    ? tr("MAX")
+                                                               : effort_;
+    effort_btn_->setText(tr("EFFORT: %1").arg(level) +
                          (costly && !no_auth::kNoAuth ? QStringLiteral(" +") : QString()));
     if constexpr (no_auth::kNoAuth) {
         effort_btn_->setToolTip((costly ? tr("Reasoning effort: %1. The model thinks longer before it answers.")
                                         : tr("Reasoning effort: %1. Raise it for hard, multi-step questions."))
-                                    .arg(effort_.toUpper()));
+                                    .arg(level));
     } else {
         effort_btn_->setToolTip(
             costly ? tr("Reasoning effort: %1. The model thinks longer before it answers. On the Fincept model each "
                         "step of an answer costs extra credits at this level.")
-                         .arg(effort_.toUpper())
+                         .arg(level)
                    : tr("Reasoning effort: %1. Raise it for hard, multi-step questions (HIGH and above cost extra "
                         "credits on the Fincept model).")
-                         .arg(effort_.toUpper()));
+                         .arg(level));
     }
     effort_btn_->setAccessibleName(tr("Reasoning effort"));
 }

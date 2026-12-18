@@ -138,6 +138,28 @@ QString agentic_created_text(const QString& iso) {
 }
 } // namespace
 
+static QString task_status_label(const QString& status) {
+    if (status == "running")
+        return AgenticTasksPanel::tr("RUNNING");
+    if (status == "paused")
+        return AgenticTasksPanel::tr("PAUSED");
+    if (status == "completed")
+        return AgenticTasksPanel::tr("COMPLETED");
+    if (status == "failed" || status == "error")
+        return AgenticTasksPanel::tr("FAILED");
+    if (status == "cancelled")
+        return AgenticTasksPanel::tr("CANCELLED");
+    if (status == "paused_for_input")
+        return AgenticTasksPanel::tr("PAUSED FOR INPUT");
+    if (status == "failed_budget")
+        return AgenticTasksPanel::tr("FAILED BUDGET");
+    if (status == "pause_requested")
+        return AgenticTasksPanel::tr("PAUSE REQUESTED");
+    if (status == "cancel_requested")
+        return AgenticTasksPanel::tr("CANCEL REQUESTED");
+    return status;
+}
+
 void AgenticTasksPanel::build_ui() {
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(12, 12, 12, 12);
@@ -411,7 +433,7 @@ void AgenticTasksPanel::wire_service() {
             int steps = t.value("steps").toArray().size();
             int current = t.value("current_step").toInt();
             const QString label = QString("%1 · %2/%3 · %4")
-                                      .arg(status.toUpper(), QString::number(current),
+                                      .arg(task_status_label(status), QString::number(current),
                                            QString::number(qMax(steps, current)), trunc(query, 60));
             auto* item = new QListWidgetItem(label);
             item->setData(kTaskIdRole, id);
@@ -723,7 +745,7 @@ void AgenticTasksPanel::render_budget(const QJsonObject& budget) {
     budget_wall_bar_->setValue(wall_pct);
     budget_steps_bar_->setValue(steps_pct);
 
-    budget_label_->setText(QString("BUDGET  ·  tokens %1/%2  ·  $%3/$%4  ·  %5s/%6s  ·  steps %7/%8")
+    budget_label_->setText(tr("BUDGET  ·  tokens %1/%2  ·  $%3/$%4  ·  %5s/%6s  ·  steps %7/%8")
                                .arg(QString::number(budget.value("tokens_used").toInt()),
                                     QString::number(budget.value("max_tokens").toInt()),
                                     QString::number(budget.value("cost_used").toDouble(), 'f', 2),
@@ -838,9 +860,7 @@ void AgenticTasksPanel::set_status_pill(const QString& status) {
         return;
     }
     const QString c = status_color_for(status);
-    QString label = status;
-    label.replace(QLatin1Char('_'), QLatin1Char(' '));
-    status_pill_->setText(label.toUpper());
+    status_pill_->setText(task_status_label(status));
     status_pill_->setStyleSheet(QString("QLabel { color:%1; background:%2; border:1px solid %1; border-radius:3px; "
                                         "padding:1px 8px; font-size:" + fincept::ui::fonts::px(-5) + "px; font-weight:700; "
                                         "letter-spacing:0.5px; }")

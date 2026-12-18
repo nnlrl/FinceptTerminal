@@ -25,6 +25,7 @@
 //   <span class="m">x^2</span>         inline math (\( … \) or $$ … $$ on one line)
 //   <b> <i> <s> <br>                    emphasis, strike, line break
 
+#include <QCoreApplication>
 #include <QDate>
 #include <QDateTime>
 #include <QJsonArray>
@@ -205,7 +206,14 @@ struct Turn {
 /// "YOU", "Claude Code · sonnet", "OpenAI / gpt-4o", "Fincept LLM" — the header name of a turn.
 QString turn_speaker(const Turn& t);
 /// Plain Markdown of one turn (COPY, ADD TO REPORT, QUOTE, conversation export).
-QString turn_markdown(const Turn& t);
+/// Preserve indentation and final newlines on the clipboard.
+inline QString turn_markdown(const Turn& t) {
+    QString md = t.text;
+    if (t.role == TurnRole::Assistant && t.state == TurnState::Failed && !t.error.isEmpty())
+        md += (md.isEmpty() ? QString() : QStringLiteral("\n\n")) + QStringLiteral("**") +
+              QCoreApplication::translate("AiChat", "Error:") + QStringLiteral("** ") + t.error;
+    return md;
+}
 
 // ── Markdown → blocks ─────────────────────────────────────────────────────────
 

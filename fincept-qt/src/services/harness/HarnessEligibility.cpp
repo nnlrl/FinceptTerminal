@@ -4,6 +4,7 @@
 
 #include "no_auth/Config.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -13,10 +14,6 @@ namespace fincept::harness {
 
 namespace harness_eligibility_detail {
 
-QString he_tr(const char* text) {
-    return QString::fromUtf8(text);
-}
-
 QString he_time(qint64 ms) {
     return QDateTime::fromMSecsSinceEpoch(ms).toString(QStringLiteral("HH:mm"));
 }
@@ -24,10 +21,11 @@ QString he_time(qint64 ms) {
 /// "ANTHROPIC_API_KEY" or "ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN".
 QString he_vars(const QStringList& vars) {
     if (vars.isEmpty())
-        return QStringLiteral("an API key");
+        return QCoreApplication::translate("HarnessEligibility", "an API key");
     if (vars.size() == 1)
         return vars.constFirst();
-    return vars.mid(0, vars.size() - 1).join(QStringLiteral(", ")) + QStringLiteral(" or ") + vars.constLast();
+    return vars.mid(0, vars.size() - 1).join(QStringLiteral(", ")) +
+           QCoreApplication::translate("HarnessEligibility", " or ") + vars.constLast();
 }
 
 } // namespace harness_eligibility_detail
@@ -92,20 +90,27 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
 
     // ── What the adapter can do on this OS ──
     if (!d.caps.chat) {
-        e.label = he_tr("Workbench only");
+        e.label = QCoreApplication::translate("HarnessEligibility", "Workbench only");
         if (!d.caps.enforced_read_only) {
             e.state = TerminalState::ReadOnlyUnverified;
-            e.reason = QStringLiteral("%1's read-only mode cannot be verified on this system without running it, so "
-                                      "terminal AI does not use it here. It stays available in the Agent Workbench.")
+            e.reason = QCoreApplication::translate(
+                           "HarnessEligibility",
+                           "%1's read-only mode cannot be verified on this system without running it, so "
+                           "terminal AI does not use it here. It stays available in the Agent Workbench.")
                            .arg(name);
         } else {
             e.state = TerminalState::ChatUnsupported;
-            e.reason = d.beta ? QStringLiteral("%1 support is in BETA: terminal AI uses it once its read-only mode has "
-                                               "been verified. It stays available in the Agent Workbench.")
-                                    .arg(name)
-                              : QStringLiteral("%1 cannot answer terminal AI yet. It stays available in the Agent "
-                                               "Workbench.")
-                                    .arg(name);
+            e.reason =
+                d.beta
+                    ? QCoreApplication::translate(
+                          "HarnessEligibility",
+                          "%1 support is in BETA: terminal AI uses it once its read-only mode has "
+                          "been verified. It stays available in the Agent Workbench.")
+                          .arg(name)
+                    : QCoreApplication::translate("HarnessEligibility",
+                                                  "%1 cannot answer terminal AI yet. It stays available in the Agent "
+                                                  "Workbench.")
+                          .arg(name);
         }
         e.docs_url.clear();
         return e;
@@ -116,14 +121,17 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
         if (!detecting && st.host_blocked) {
             // Flatpak without the host-command permission: the CLI could not even
             // be looked for — say that, and how to allow it again.
-            e.label = he_tr("No access to your system");
+            e.label = QCoreApplication::translate("HarnessEligibility", "No access to your system");
             e.reason = st.detect_error;
             e.docs_url.clear();
             return e;
         }
-        e.label = detecting ? he_tr("Detecting…") : he_tr("Not installed");
-        e.reason = detecting ? QStringLiteral("Looking for %1 on this computer.").arg(name)
-                             : QStringLiteral("%1 is not installed on this computer.").arg(name);
+        e.label = detecting ? QCoreApplication::translate("HarnessEligibility", "Detecting…")
+                            : QCoreApplication::translate("HarnessEligibility", "Not installed");
+        e.reason =
+            detecting
+                ? QCoreApplication::translate("HarnessEligibility", "Looking for %1 on this computer.").arg(name)
+                : QCoreApplication::translate("HarnessEligibility", "%1 is not installed on this computer.").arg(name);
         e.docs_url = d.install_url;
         return e;
     }
@@ -142,41 +150,55 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
         basis = QStringLiteral("subscription");
 
     if (basis.isEmpty()) {
-        e.label = he_tr("Workbench only");
+        e.label = QCoreApplication::translate("HarnessEligibility", "Workbench only");
         if (a.state == AuthState::SignedOut && in.key_vars_in_system.isEmpty()) {
             e.state = TerminalState::SignedOut;
-            e.label = he_tr("Signed out");
-            e.reason = QStringLiteral("%1 is not signed in. Terminal AI needs it to authenticate with an API key: set "
-                                      "%2 in your environment, or sign it in with an API key.")
+            e.label = QCoreApplication::translate("HarnessEligibility", "Signed out");
+            e.reason = QCoreApplication::translate(
+                           "HarnessEligibility",
+                           "%1 is not signed in. Terminal AI needs it to authenticate with an API key: set "
+                           "%2 in your environment, or sign it in with an API key.")
                            .arg(name, he_vars(d.terminal_key_env_vars));
             if constexpr (no_auth::kNoAuth)
-                e.reason = QStringLiteral("%1 is not signed in. Sign it in with a subscription or an API key.")
-                               .arg(name);
+                e.reason =
+                    QCoreApplication::translate("HarnessEligibility",
+                                                "%1 is not signed in. Sign it in with a subscription or an API key.")
+                        .arg(name);
         } else if (!in.key_vars_in_system.isEmpty()) {
             e.state = TerminalState::KeyStripped;
-            e.reason = QStringLiteral("An API key for %1 is set (%2), but your “subscription only” setting removes it "
-                                      "from its runs. Terminal AI needs the key — change that setting in Settings › "
-                                      "AI Agents. %1 stays available in the Agent Workbench.")
+            e.reason = QCoreApplication::translate(
+                           "HarnessEligibility",
+                           "An API key for %1 is set (%2), but your “subscription only” setting removes it "
+                           "from its runs. Terminal AI needs the key — change that setting in Settings › "
+                           "AI Agents. %1 stays available in the Agent Workbench.")
                            .arg(name, in.key_vars_in_system.join(QStringLiteral(", ")));
             if constexpr (no_auth::kNoAuth)
-                e.reason = QStringLiteral("The launch policy removes the API key for %1. Sign in with a subscription "
-                                          "or change the launch policy in Settings › AI Agents.")
+                e.reason = QCoreApplication::translate(
+                               "HarnessEligibility",
+                               "The launch policy removes the API key for %1. Sign in with a subscription "
+                               "or change the launch policy in Settings › AI Agents.")
                                .arg(name);
         } else {
             e.state = TerminalState::SubscriptionOnly;
-            const QString how = a.method == QLatin1String("subscription")
-                                    ? QStringLiteral("%1 is signed in with a personal %2 plan.")
-                                          .arg(name, a.plan.isEmpty() ? vendor : a.plan)
-                                    : QStringLiteral("%1 is not signed in with an API key.").arg(name);
+            const QString how =
+                a.method == QLatin1String("subscription")
+                    ? QCoreApplication::translate("HarnessEligibility", "%1 is signed in with a personal %2 plan.")
+                          .arg(name, a.plan.isEmpty() ? vendor : a.plan)
+                    : QCoreApplication::translate("HarnessEligibility", "%1 is not signed in with an API key.")
+                          .arg(name);
             e.reason = how + QLatin1Char(' ') +
-                       QStringLiteral("%1 does not allow other apps to route requests through a personal sign-in, so "
-                                      "terminal AI needs an API key: set %2 in your environment (or sign %3 in with "
-                                      "an API key). It stays available in the Agent Workbench.")
+                       QCoreApplication::translate(
+                           "HarnessEligibility",
+                           "%1 does not allow other apps to route requests through a personal sign-in, so "
+                           "terminal AI needs an API key: set %2 in your environment (or sign %3 in with "
+                           "an API key). It stays available in the Agent Workbench.")
                            .arg(vendor, he_vars(d.terminal_key_env_vars), name);
             if constexpr (no_auth::kNoAuth)
-                e.reason = QStringLiteral("%1 has no verified subscription or API-key sign-in. Check its sign-in "
-                                          "in Settings › AI Agents.")
-                               .arg(name);
+                e.reason =
+                    QCoreApplication::translate("HarnessEligibility",
+                                                "%1 has no verified subscription or API-key sign-in. Check its sign-in "
+                                                "in Settings › AI Agents.")
+                        .arg(name);
         }
         return e;
     }
@@ -196,13 +218,17 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
     if (until > in.now_ms) {
         e.state = TerminalState::CoolingDown;
         const bool rate = st.cooldown_until_ms > in.now_ms;
-        e.label = rate ? QStringLiteral("Rate limited until %1").arg(he_time(until))
-                       : QStringLiteral("Paused until %1").arg(he_time(until));
-        e.reason = rate ? QStringLiteral("%1 reported a rate limit; terminal AI uses the next model until %2.")
-                              .arg(name, he_time(until))
-                        : QStringLiteral("%1 did not use its API key on the last call; terminal AI uses the next model "
-                                         "until %2.")
-                              .arg(name, he_time(until));
+        e.label = rate ? QCoreApplication::translate("HarnessEligibility", "Rate limited until %1").arg(he_time(until))
+                       : QCoreApplication::translate("HarnessEligibility", "Paused until %1").arg(he_time(until));
+        e.reason =
+            rate ? QCoreApplication::translate("HarnessEligibility",
+                                               "%1 reported a rate limit; terminal AI uses the next model until %2.")
+                       .arg(name, he_time(until))
+                 : QCoreApplication::translate(
+                       "HarnessEligibility",
+                       "%1 did not use its API key on the last call; terminal AI uses the next model "
+                       "until %2.")
+                       .arg(name, he_time(until));
         e.eligible = false;
         return e;
     }
@@ -210,31 +236,41 @@ TerminalEligibility terminal_eligibility(const TerminalEligibilityInput& in) {
     // ── The user's consent and default switch (owner decision 2) ──
     if (!in.consent) {
         e.state = TerminalState::ConsentNeeded;
-        e.label = he_tr("Needs your OK");
-        e.reason = QStringLiteral("Confirm once that terminal AI may send your messages — and what its tools read in "
-                                  "the terminal — to %1.")
+        e.label = QCoreApplication::translate("HarnessEligibility", "Needs your OK");
+        e.reason = QCoreApplication::translate(
+                       "HarnessEligibility",
+                       "Confirm once that terminal AI may send your messages — and what its tools read in "
+                       "the terminal — to %1.")
                        .arg(vendor);
         return e;
     }
     e.usable = true;
     if (!in.enabled_for_terminal) {
         e.state = TerminalState::EligibleNotEnabled;
-        e.label = he_tr("Ready · not default");
+        e.label = QCoreApplication::translate("HarnessEligibility", "Ready · not default");
         if constexpr (no_auth::kNoAuth)
-            e.reason = QStringLiteral("Select this agent for terminal AI to start using it.");
+            e.reason = QCoreApplication::translate("HarnessEligibility",
+                                                   "Select this agent for terminal AI to start using it.");
         else
-            e.reason = QStringLiteral("Used where you choose it. Switch on “Use for terminal AI” to make it the default.");
+            e.reason = QCoreApplication::translate(
+                "HarnessEligibility",
+                "Used where you choose it. Switch on “Use for terminal AI” to make it the default.");
         return e;
     }
     e.state = TerminalState::Ready;
     e.usable_by_default = true;
-    e.label = he_tr("Ready");
+    e.label = QCoreApplication::translate("HarnessEligibility", "Ready");
     if (basis == QLatin1String("subscription"))
-        e.reason = QStringLiteral("%1 answers terminal AI with your %2 subscription.").arg(name, vendor);
+        e.reason =
+            QCoreApplication::translate("HarnessEligibility", "%1 answers terminal AI with your %2 subscription.")
+                .arg(name, vendor);
     else if (basis == QLatin1String("cloud"))
-        e.reason = QStringLiteral("%1 answers terminal AI with your cloud provider's key.").arg(name);
+        e.reason =
+            QCoreApplication::translate("HarnessEligibility", "%1 answers terminal AI with your cloud provider's key.")
+                .arg(name);
     else
-        e.reason = QStringLiteral("%1 answers terminal AI with your %2 API key.").arg(name, vendor);
+        e.reason = QCoreApplication::translate("HarnessEligibility", "%1 answers terminal AI with your %2 API key.")
+                       .arg(name, vendor);
     return e;
 }
 
@@ -252,8 +288,10 @@ QString subscription_session_refusal(const QString& harness_id, const QString& l
     const QString source = o.value(QStringLiteral("apiKeySource")).toString().trimmed().toLower();
     if (source != QLatin1String("none"))
         return {};
-    return QStringLiteral("Claude Code started without an API key (it is using a personal sign-in), so it may not "
-                          "answer terminal AI. Set ANTHROPIC_API_KEY for it, or keep using it in the Agent Workbench.");
+    return QCoreApplication::translate(
+        "HarnessEligibility",
+        "Claude Code started without an API key (it is using a personal sign-in), so it may not "
+        "answer terminal AI. Set ANTHROPIC_API_KEY for it, or keep using it in the Agent Workbench.");
 }
 
 } // namespace fincept::harness

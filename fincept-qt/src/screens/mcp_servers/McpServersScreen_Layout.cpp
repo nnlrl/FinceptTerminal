@@ -319,7 +319,9 @@ void McpServersScreen::populate_marketplace() {
         if (!filter.isEmpty() && e.category != filter)
             continue;
         if (!search.isEmpty() && !e.name.contains(search, Qt::CaseInsensitive) &&
-            !e.description.contains(search, Qt::CaseInsensitive) && !e.category.contains(search, Qt::CaseInsensitive))
+            !e.description.contains(search, Qt::CaseInsensitive) &&
+            !e.display_description().contains(search, Qt::CaseInsensitive) &&
+            !e.category.contains(search, Qt::CaseInsensitive))
             continue;
         matched.append(i);
     }
@@ -389,7 +391,7 @@ void McpServersScreen::populate_marketplace() {
             vl->addWidget(name_lbl);
 
             // Description (2 lines max via elide)
-            auto* desc_lbl = new QLabel(e.description);
+            auto* desc_lbl = new QLabel(e.display_description());
             desc_lbl->setObjectName("mktCardDesc");
             desc_lbl->setWordWrap(true);
             desc_lbl->setMaximumHeight(2 * QFontMetrics(ui::fonts::font()).lineSpacing() + 8); // ~2 lines
@@ -578,7 +580,9 @@ QWidget* McpServersScreen::build_server_card(const McpServerConfig& s) {
                         if (r.is_err()) {
                             const QString msg = QString::fromStdString(r.error());
                             LOG_ERROR("McpServers", "Start failed: " + msg);
-                            QMessageBox::warning(self, tr("Server Failed to Start"), msg);
+                            QMessageBox::warning(
+                                self, tr("Server Failed to Start"),
+                                tr("Check the command, arguments and environment variables.\n\n%1").arg(msg));
                         }
                         self->refresh_installed();
                         self->update_status_bar();
@@ -645,7 +649,7 @@ QWidget* McpServersScreen::build_server_card(const McpServerConfig& s) {
         log_view->setVisible(showing);
         if (!showing)
             return;
-        const QString empty_msg = self->tr("No output yet. Start the server to see logs here.");
+        const QString empty_msg = McpServersScreen::tr("No output yet. Start the server to see logs here.");
         // Fetch logs off-thread so mutex never stalls UI
         QPointer<QTextEdit> lv = log_view;
         (void)QtConcurrent::run([sid, lv, empty_msg]() {
@@ -679,10 +683,11 @@ QWidget* McpServersScreen::build_server_card(const McpServerConfig& s) {
             return;
         if (!auto_on) {
             // Turning it ON means the process starts unattended next launch.
-            if (QMessageBox::question(self, self->tr("Auto-start Server"),
-                                      self->tr("Launch this server automatically every time the terminal starts?\n\n"
-                                               "It will run without asking for confirmation."),
-                                      QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel) != QMessageBox::Yes)
+            if (QMessageBox::question(
+                    self, McpServersScreen::tr("Auto-start Server"),
+                    McpServersScreen::tr("Launch this server automatically every time the terminal starts?\n\n"
+                                         "It will run without asking for confirmation."),
+                    QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel) != QMessageBox::Yes)
                 return;
         }
         auto servers = McpManager::instance().get_servers();
@@ -729,7 +734,9 @@ QWidget* McpServersScreen::build_server_card(const McpServerConfig& s) {
                         if (r.is_err()) {
                             const QString msg = QString::fromStdString(r.error());
                             LOG_ERROR("McpServers", "Restart failed: " + msg);
-                            QMessageBox::warning(self, tr("Server Failed to Restart"), msg);
+                            QMessageBox::warning(
+                                self, tr("Server Failed to Restart"),
+                                tr("Check the command, arguments and environment variables.\n\n%1").arg(msg));
                         }
                         self->refresh_installed();
                         self->update_status_bar();
@@ -756,8 +763,8 @@ QWidget* McpServersScreen::build_server_card(const McpServerConfig& s) {
                 name = srv.name;
                 break;
             }
-        QMessageBox mb(QMessageBox::Question, self->tr("Remove Server"),
-                       self->tr("Remove \"%1\"?\nThis cannot be undone.").arg(name),
+        QMessageBox mb(QMessageBox::Question, McpServersScreen::tr("Remove Server"),
+                       McpServersScreen::tr("Remove \"%1\"?\nThis cannot be undone.").arg(name),
                        QMessageBox::Yes | QMessageBox::Cancel, self);
         if (mb.exec() != QMessageBox::Yes)
             return;
