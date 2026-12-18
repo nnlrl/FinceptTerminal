@@ -2,6 +2,7 @@
 // Construction, loading (per-instance service requests, streamed sections, retries),
 // history, state, deep links and symbol-group linking. The detail pane, context menu and
 // exports are in RelationshipMapScreen_Detail.cpp.
+#include "screens/relationship_map/RelationshipMapLabels.h"
 #include "screens/relationship_map/RelationshipMapScreen.h"
 
 #include "core/agent/AgentRiskMarkers.h"
@@ -1058,7 +1059,7 @@ void RelationshipMapScreen::on_failed(quint64 id, const QString& error) {
     if (id == retry_request_) {
         retry_request_ = 0;
         load_label_->clear();
-        status_->show_notice(tr("Retry failed — %1").arg(error.left(160)), QString(), {}, 9000,
+        status_->show_notice(tr("Retry failed — %1").arg(map_label(error).left(160)), QString(), {}, 9000,
                              ui::ScreenStatusBar::Tone::Warn);
         return;
     }
@@ -1067,7 +1068,11 @@ void RelationshipMapScreen::on_failed(quint64 id, const QString& error) {
     svc_request_ = 0;
     const quint64 pane_id = std::exchange(pane_request_, 0);
     const QString ticker = requested_ticker_;
-    const QString message = error.simplified();
+    QString message = map_label(error.simplified());
+    if (message == QStringLiteral("No market data found for %1 - check the symbol").arg(ticker))
+        message = tr("No market data found for %1 - check the symbol").arg(ticker);
+    else if (message == QStringLiteral("Failed to fetch data for %1").arg(ticker))
+        message = tr("Failed to fetch data for %1").arg(ticker);
     load_label_->setText(tr("Could not map %1").arg(ticker));
     load_label_->setToolTip(message);
     if (!graph_pane_->is_current(pane_id))
@@ -1177,7 +1182,7 @@ void RelationshipMapScreen::show_mode_page() {
             tr("%1 has no corporate relationships").arg(t),
             tr("Owners, insiders, management, peers and filings exist for companies and funds. %1 is a %2 — "
                "its price and history are in Markets.")
-                .arg(t, current_data_.company.quote_type.toLower()),
+                .arg(t, map_label(current_data_.company.quote_type.toLower())),
             tr("OPEN IN MARKETS"));
         spec.glyph = QStringLiteral("○");
         no_rel_page_->apply(spec);
@@ -1255,7 +1260,7 @@ void RelationshipMapScreen::update_ribbon() {
             top10 += d.fund.holdings[i].weight;
         set("inst", top10 > 0 ? fmt::fraction_pct(top10, 1, false) : QString(), tr("top 10 holdings"), Tone::Neutral,
             section::kFund, tr("TOP-10 WEIGHT"));
-        set("insider", d.fund.sector_weights.isEmpty() ? QString() : d.fund.sector_weights.first().first,
+        set("insider", d.fund.sector_weights.isEmpty() ? QString() : relmap::sector_label(d.fund.sector_weights.first().first),
             d.fund.sector_weights.isEmpty() ? QString() : fmt::fraction_pct(d.fund.sector_weights.first().second, 1, false),
             Tone::Neutral, section::kFund, tr("TOP SECTOR"));
         set("holders", d.fund.holdings.isEmpty() ? QString() : QString::number(d.fund.holdings.size()), tr("listed"),
@@ -1396,13 +1401,13 @@ void RelationshipMapScreen::update_status() {
         if (s.state == RelSectionState::Loading)
             ++loading;
         if (section_failed(s.state))
-            failed << id;
+            failed << map_label(id);
         if (!s.source.isEmpty() && s.state == RelSectionState::Ok)
             sources.insert(s.source);
         section_lines << QStringLiteral("%1: %2%3%4")
-                             .arg(id, section_state_text(s.state),
+                             .arg(map_label(id), map_label(section_state_text(s.state)),
                                   s.source.isEmpty() ? QString() : QStringLiteral(" · ") + s.source,
-                                  s.as_of.isEmpty() ? QString() : QStringLiteral(" · as of ") + s.as_of);
+                                  s.as_of.isEmpty() ? QString() : tr(" · as of ") + s.as_of);
     }
     const SB::Tone tone = !failed.isEmpty() ? SB::Tone::Warn : (loading > 0 ? SB::Tone::Info : SB::Tone::Ok);
     status_->set_item(QStringLiteral("sections"),
@@ -1430,8 +1435,8 @@ void RelationshipMapScreen::update_partial_notice() {
         graph_pane_->clear_notice();
         return;
     }
-    const QString what = failed.isEmpty() ? current_data_.missing_sections.join(QStringLiteral(", "))
-                                          : failed.join(QStringLiteral(", "));
+    const QString what = failed.isEmpty() ? section_list(current_data_.missing_sections)
+                                          : section_list(failed);
     graph_pane_->set_notice(tr("Partial map — not loaded: %1").arg(what), ui::EmptyState::Tone::Warning,
                             tr("RETRY THESE"));
 }

@@ -5376,6 +5376,225 @@ Yahoo 原始科目“%2” · %3</translation>
     </message>
 </context>
 <context>
+    <name>MAAnalytics</name>
+    <message>
+        <source>Valuation Toolkit</source>
+        <translation>估值工具</translation>
+    </message>
+    <message>
+        <source>CORE</source>
+        <translation>核心功能</translation>
+    </message>
+    <message>
+        <source>VAL</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>Merger Analysis</source>
+        <translation>合并分析</translation>
+    </message>
+    <message>
+        <source>MRG</source>
+        <translation>合并</translation>
+    </message>
+    <message>
+        <source>Deal Database</source>
+        <translation>交易数据库</translation>
+    </message>
+    <message>
+        <source>DDB</source>
+        <translation>交易库</translation>
+    </message>
+    <message>
+        <source>Startup Valuation</source>
+        <translation>初创企业估值</translation>
+    </message>
+    <message>
+        <source>SPECIALIZED</source>
+        <translation>专项分析</translation>
+    </message>
+    <message>
+        <source>STV</source>
+        <translation>初创</translation>
+    </message>
+    <message>
+        <source>Valuation Range Check</source>
+        <translation>估值区间核对</translation>
+    </message>
+    <message>
+        <source>VRC</source>
+        <translation>区间</translation>
+    </message>
+    <message>
+        <source>Industry Metrics</source>
+        <translation>行业指标</translation>
+    </message>
+    <message>
+        <source>IND</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>Advanced Analytics</source>
+        <translation>高级分析</translation>
+    </message>
+    <message>
+        <source>ADV</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>ANALYTICS</source>
+        <translation>分析工具</translation>
+    </message>
+    <message>
+        <source>Deal Comparison</source>
+        <translation>交易比较</translation>
+    </message>
+    <message>
+        <source>CMP</source>
+        <translation>比较</translation>
+    </message>
+    <message>
+        <source>Start from a ticker (market data + latest statements, sources shown)</source>
+        <translation>输入股票代码获取市场数据和最新财报（附来源）</translation>
+    </message>
+    <message>
+        <source>DCF with visible drivers + WACC x growth sensitivity grid</source>
+        <translation>DCF 估值、驱动因素及 WACC × 增长率敏感性分析</translation>
+    </message>
+    <message>
+        <source>LBO Modeling (Returns, Model, Debt Schedule, entry x exit IRR / MOIC grid)</source>
+        <translation>杠杆收购建模（回报、模型、债务计划、进入与退出倍数对 IRR 和 MOIC 的影响）</translation>
+    </message>
+    <message>
+        <source>Trading Comparables (peer suggestion)</source>
+        <translation>可比公司分析（推荐同业公司）</translation>
+    </message>
+    <message>
+        <source>Precedent Transactions (editable deal grid)</source>
+        <translation>先例交易分析（可编辑交易表）</translation>
+    </message>
+    <message>
+        <source>Football field from your own runs</source>
+        <translation>根据已有分析生成估值区间图</translation>
+    </message>
+    <message>
+        <source>Accretion / Dilution: EPS bridge, 3 years, breakeven synergies</source>
+        <translation>增厚与摊薄分析（EPS 变动分解、三年预测、盈亏平衡协同收益）</translation>
+    </message>
+    <message>
+        <source>Premium x synergies and premium x cash-mix sensitivity grids</source>
+        <translation>溢价与协同收益、现金比例的敏感性分析</translation>
+    </message>
+    <message>
+        <source>Revenue &amp; Cost Synergies</source>
+        <translation>收入与成本协同效应</translation>
+    </message>
+    <message>
+        <source>Deal Structure (Payment, Earnout, Exchange, Collar, CVR)</source>
+        <translation>交易结构（支付、或有对价、换股、价格区间保护、或有价值权）</translation>
+    </message>
+    <message>
+        <source>Pro Forma Financials</source>
+        <translation>备考财务报表</translation>
+    </message>
+    <message>
+        <source>Deal Database: add, edit, verify, CSV export</source>
+        <translation>交易数据库（添加、编辑、核实、导出 CSV）</translation>
+    </message>
+    <message>
+        <source>SEC Filing Scanner (EDGAR, progress + cancel)</source>
+        <translation>扫描 SEC 申报文件（EDGAR，可查看进度和取消）</translation>
+    </message>
+    <message>
+        <source>Deal extraction from filings (marked UNVERIFIED until checked)</source>
+        <translation>从文件提取交易（核对前标记为未核实）</translation>
+    </message>
+    <message>
+        <source>Confidence Scoring</source>
+        <translation>置信度评分</translation>
+    </message>
+    <message>
+        <source>Berkus Method</source>
+        <translation>伯库斯法</translation>
+    </message>
+    <message>
+        <source>Scorecard Method</source>
+        <translation>评分卡法</translation>
+    </message>
+    <message>
+        <source>VC Method</source>
+        <translation>风险投资法</translation>
+    </message>
+    <message>
+        <source>First Chicago Method</source>
+        <translation>第一芝加哥法</translation>
+    </message>
+    <message>
+        <source>Risk Factor Summation</source>
+        <translation>风险因素加总法</translation>
+    </message>
+    <message>
+        <source>Comprehensive (All Methods)</source>
+        <translation>综合估值（全部方法）</translation>
+    </message>
+    <message>
+        <source>Offer vs each method's valuation range (not a fairness opinion)</source>
+        <translation>对照各方法的估值区间核对报价，不构成公平性意见</translation>
+    </message>
+    <message>
+        <source>Premium Analysis (reference prices from market data)</source>
+        <translation>溢价分析（市场参考价格）</translation>
+    </message>
+    <message>
+        <source>Process Quality Assessment</source>
+        <translation>流程质量评估</translation>
+    </message>
+    <message>
+        <source>Technology (SaaS, Marketplace, Semi)</source>
+        <translation>科技（SaaS、交易平台、半导体）</translation>
+    </message>
+    <message>
+        <source>Healthcare (Pharma, Biotech, Devices)</source>
+        <translation>医疗保健（制药、生物科技、医疗器械）</translation>
+    </message>
+    <message>
+        <source>Financial Services (Banking, Insurance, AM)</source>
+        <translation>金融服务（银行、保险、资产管理）</translation>
+    </message>
+    <message>
+        <source>Monte Carlo Simulation (1K-100K runs)</source>
+        <translation>蒙特卡洛模拟（1,000 至 100,000 次）</translation>
+    </message>
+    <message>
+        <source>Regression Analysis (OLS, Multiple)</source>
+        <translation>回归分析（OLS、多元回归）</translation>
+    </message>
+    <message>
+        <source>One editable deal grid (paste, CSV import, verified deals)</source>
+        <translation>可编辑交易表（粘贴、导入 CSV、载入已核实交易）</translation>
+    </message>
+    <message>
+        <source>Side-by-Side Deal Comparison</source>
+        <translation>交易并排比较</translation>
+    </message>
+    <message>
+        <source>Deal Rankings</source>
+        <translation>交易排名</translation>
+    </message>
+    <message>
+        <source>Premium Benchmarking</source>
+        <translation>溢价基准比较</translation>
+    </message>
+    <message>
+        <source>Payment Structure Analysis</source>
+        <translation>支付结构分析</translation>
+    </message>
+    <message>
+        <source>Industry Analysis</source>
+        <translation>行业分析</translation>
+    </message>
+</context>
+<context>
     <name>MAModulePanel</name>
     <message>
         <source>YES</source>
@@ -5392,6 +5611,14 @@ Yahoo 原始科目“%2” · %3</translation>
     <message>
         <source>Value</source>
         <translation>数值</translation>
+    </message>
+    <message>
+        <source>ACQUIRER</source>
+        <translation>收购方</translation>
+    </message>
+    <message>
+        <source>TARGET</source>
+        <translation>目标公司</translation>
     </message>
 </context>
 <context>
@@ -6932,6 +7159,372 @@ Technical details are in the log file:
     <message>
         <source>Computation failed: </source>
         <translation>计算失败：</translation>
+    </message>
+</context>
+<context>
+    <name>RelationshipGraphModel</name>
+    <message>
+        <source>Real estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Consumer cyclical</source>
+        <translation>可选消费</translation>
+    </message>
+    <message>
+        <source>Consumer defensive</source>
+        <translation>必需消费</translation>
+    </message>
+    <message>
+        <source>Basic materials</source>
+        <translation>基础材料</translation>
+    </message>
+    <message>
+        <source>Communication services</source>
+        <translation>通信服务</translation>
+    </message>
+    <message>
+        <source>Financial services</source>
+        <translation>金融服务</translation>
+    </message>
+    <message>
+        <source>Healthcare</source>
+        <translation>医疗保健</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>科技</translation>
+    </message>
+    <message>
+        <source>Industrials</source>
+        <translation>工业</translation>
+    </message>
+    <message>
+        <source>Utilities</source>
+        <translation>公用事业</translation>
+    </message>
+    <message>
+        <source>Energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>benchmark index</source>
+        <translation>基准指数</translation>
+    </message>
+    <message>
+        <source>sector ETF</source>
+        <translation>行业 ETF</translation>
+    </message>
+    <message>
+        <source>No comparable companies found</source>
+        <translation>未找到可比公司</translation>
+    </message>
+    <message>
+        <source>The source lists none for this listing</source>
+        <translation>数据源未列出该证券的相关记录</translation>
+    </message>
+</context>
+<context>
+    <name>RelationshipMapLabels</name>
+    <message>
+        <source>profile</source>
+        <translation>公司概况</translation>
+    </message>
+    <message>
+        <source>holders</source>
+        <translation>持有人</translation>
+    </message>
+    <message>
+        <source>insiders</source>
+        <translation>内部人</translation>
+    </message>
+    <message>
+        <source>management</source>
+        <translation>管理层</translation>
+    </message>
+    <message>
+        <source>analysts</source>
+        <translation>分析师</translation>
+    </message>
+    <message>
+        <source>calendar</source>
+        <translation>财务日历</translation>
+    </message>
+    <message>
+        <source>peers</source>
+        <translation>同业公司</translation>
+    </message>
+    <message>
+        <source>correlation</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>fund</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>subsidiaries</source>
+        <translation>子公司</translation>
+    </message>
+    <message>
+        <source>supply_chain</source>
+        <translation>供应链</translation>
+    </message>
+    <message>
+        <source>institutional holders</source>
+        <translation>机构持有人</translation>
+    </message>
+    <message>
+        <source>fund holders</source>
+        <translation>基金持有人</translation>
+    </message>
+    <message>
+        <source>insider transactions</source>
+        <translation>内部人交易</translation>
+    </message>
+    <message>
+        <source>analyst targets</source>
+        <translation>分析师目标价</translation>
+    </message>
+    <message>
+        <source>recommendations</source>
+        <translation>评级建议</translation>
+    </message>
+    <message>
+        <source>upgrades</source>
+        <translation>评级变动</translation>
+    </message>
+    <message>
+        <source>ok</source>
+        <translation>已加载</translation>
+    </message>
+    <message>
+        <source>empty</source>
+        <translation>暂无数据</translation>
+    </message>
+    <message>
+        <source>timeout</source>
+        <translation>超时</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>已跳过</translation>
+    </message>
+    <message>
+        <source>error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>not_applicable</source>
+        <translation>不适用</translation>
+    </message>
+    <message>
+        <source>loading</source>
+        <translation>加载中</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>issuer</source>
+        <translation>发行方</translation>
+    </message>
+    <message>
+        <source>buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>option</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>gift</source>
+        <translation>赠与</translation>
+    </message>
+    <message>
+        <source>Stock Gift</source>
+        <translation>股票赠与</translation>
+    </message>
+    <message>
+        <source>grant</source>
+        <translation>授予</translation>
+    </message>
+    <message>
+        <source>hold</source>
+        <translation>持有</translation>
+    </message>
+    <message>
+        <source>strong_buy</source>
+        <translation>强烈买入</translation>
+    </message>
+    <message>
+        <source>strong_sell</source>
+        <translation>强烈卖出</translation>
+    </message>
+    <message>
+        <source>strongBuy</source>
+        <translation>强烈买入</translation>
+    </message>
+    <message>
+        <source>strongSell</source>
+        <translation>强烈卖出</translation>
+    </message>
+    <message>
+        <source>UNDERVALUED</source>
+        <translation>低估</translation>
+    </message>
+    <message>
+        <source>OVERVALUED</source>
+        <translation>高估</translation>
+    </message>
+    <message>
+        <source>POTENTIALLY UNDERVALUED</source>
+        <translation>可能低估</translation>
+    </message>
+    <message>
+        <source>POTENTIALLY OVERVALUED</source>
+        <translation>可能高估</translation>
+    </message>
+    <message>
+        <source>FAIRLY VALUED</source>
+        <translation>估值合理</translation>
+    </message>
+    <message>
+        <source>INSUFFICIENT DATA</source>
+        <translation>数据不足</translation>
+    </message>
+    <message>
+        <source>N/A — no comparable peer set</source>
+        <translation>无可比同业样本</translation>
+    </message>
+    <message>
+        <source>cryptocurrency</source>
+        <translation>加密货币</translation>
+    </message>
+    <message>
+        <source>currency</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>index</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>future</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>科技</translation>
+    </message>
+    <message>
+        <source>Energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>Real Estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Utilities</source>
+        <translation>公用事业</translation>
+    </message>
+    <message>
+        <source>Healthcare</source>
+        <translation>医疗保健</translation>
+    </message>
+    <message>
+        <source>Financial Services</source>
+        <translation>金融服务</translation>
+    </message>
+    <message>
+        <source>Communication Services</source>
+        <translation>通信服务</translation>
+    </message>
+    <message>
+        <source>Industrials</source>
+        <translation>工业</translation>
+    </message>
+    <message>
+        <source>Basic Materials</source>
+        <translation>基础材料</translation>
+    </message>
+    <message>
+        <source>Consumer Cyclical</source>
+        <translation>可选消费</translation>
+    </message>
+    <message>
+        <source>Consumer Defensive</source>
+        <translation>必需消费</translation>
+    </message>
+    <message>
+        <source>Yahoo lists no officers for this company</source>
+        <translation>Yahoo 未列出该公司的高管</translation>
+    </message>
+    <message>
+        <source>Yahoo lists no holders for this company</source>
+        <translation>Yahoo 未列出该公司的持有人</translation>
+    </message>
+    <message>
+        <source>Yahoo lists no insiders for this company</source>
+        <translation>Yahoo 未列出该公司的内部人</translation>
+    </message>
+    <message>
+        <source>No analyst coverage on Yahoo Finance</source>
+        <translation>Yahoo Finance 暂无分析师覆盖</translation>
+    </message>
+    <message>
+        <source>Yahoo lists no upcoming earnings or dividend dates</source>
+        <translation>Yahoo 未列出近期财报或股息日期</translation>
+    </message>
+    <message>
+        <source>Yahoo found no comparable companies</source>
+        <translation>Yahoo 未找到可比公司</translation>
+    </message>
+    <message>
+        <source>Nothing to compare this instrument with</source>
+        <translation>此标的暂无可比对象</translation>
+    </message>
+    <message>
+        <source>Yahoo returned no price history to compare</source>
+        <translation>Yahoo 未返回可比较的历史价格</translation>
+    </message>
+    <message>
+        <source>Yahoo lists no holdings for this fund</source>
+        <translation>Yahoo 未列出该基金的持仓</translation>
+    </message>
+    <message>
+        <source>Customers and suppliers are not available from free sources</source>
+        <translation>免费数据源不提供客户和供应商名单</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance has no earnings or dividend calendar for funds</source>
+        <translation>Yahoo Finance 不提供基金财报或股息日历</translation>
+    </message>
+    <message>
+        <source>The relationship data could not be read (invalid reply).</source>
+        <translation>无法读取关系数据，返回内容无效。</translation>
+    </message>
+    <message>
+        <source>The relationship data could not be loaded.</source>
+        <translation>无法加载关系数据。</translation>
+    </message>
+    <message>
+        <source>No symbol to analyse.</source>
+        <translation>没有可分析的证券代码。</translation>
     </message>
 </context>
 <context>
@@ -9145,6 +9738,88 @@ Direct download: %1
     </message>
 </context>
 <context>
+    <name>fincept::relmap::RelInsiderActivityChart</name>
+    <message>
+        <source>No open-market insider buys or sells in the last 12 months</source>
+        <translation>过去 12 个月内部人无公开市场买卖记录</translation>
+    </message>
+    <message>
+        <source>▲ Buys</source>
+        <translation>▲ 买入</translation>
+    </message>
+    <message>
+        <source>▼ Sells</source>
+        <translation>▼ 卖出</translation>
+    </message>
+    <message>
+        <source>Cumulative net</source>
+        <translation>累计净买入额</translation>
+    </message>
+    <message>
+        <source>Buys</source>
+        <translation>买入</translation>
+    </message>
+    <message numerus="yes">
+        <source>▲ %1 · %n trade(s)</source>
+        <translation>
+            <numerusform>▲ %1 · %n 笔交易</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sells</source>
+        <translation>卖出</translation>
+    </message>
+    <message numerus="yes">
+        <source>▼ %1 · %n trade(s)</source>
+        <translation>
+            <numerusform>▼ %1 · %n 笔交易</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Net</source>
+        <translation>净额</translation>
+    </message>
+    <message>
+        <source>Shares bought / sold</source>
+        <translation>买入 / 卖出股数</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::relmap::RelPeerBulletChart</name>
+    <message>
+        <source>Company</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>Not enough peer data to compare</source>
+        <translation>同业数据不足，无法比较</translation>
+    </message>
+    <message>
+        <source>med %1</source>
+        <translation>中位数 %1</translation>
+    </message>
+    <message>
+        <source>Peer median</source>
+        <translation>同业中位数</translation>
+    </message>
+    <message>
+        <source>Peer range</source>
+        <translation>同业区间</translation>
+    </message>
+    <message>
+        <source>Peers with data</source>
+        <translation>有数据的同业公司</translation>
+    </message>
+    <message>
+        <source>Rank, highest first</source>
+        <translation>排名（从高到低）</translation>
+    </message>
+</context>
+<context>
     <name>fincept::relmap::RelationshipGraphScene</name>
     <message>
         <source>Peers (%1/%2)</source>
@@ -9225,6 +9900,1052 @@ Direct download: %1
     <message>
         <source>Supply (%1)</source>
         <translation>供应商 (%1)</translation>
+    </message>
+    <message>
+        <source>INSTITUTIONAL HOLDERS</source>
+        <translation>机构持有人</translation>
+    </message>
+    <message>
+        <source>ISSUER</source>
+        <translation>发行方</translation>
+    </message>
+    <message>
+        <source>FUND HOLDERS</source>
+        <translation>基金持有人</translation>
+    </message>
+    <message>
+        <source>INSIDERS &amp; BOARD</source>
+        <translation>内部人与董事会</translation>
+    </message>
+    <message>
+        <source>MANAGEMENT</source>
+        <translation>管理层</translation>
+    </message>
+    <message>
+        <source>PEERS</source>
+        <translation>同业公司</translation>
+    </message>
+    <message>
+        <source>TOP HOLDINGS</source>
+        <translation>主要持仓</translation>
+    </message>
+    <message>
+        <source>SECTOR WEIGHTS</source>
+        <translation>行业权重</translation>
+    </message>
+    <message>
+        <source>CORRELATED</source>
+        <translation>相关标的</translation>
+    </message>
+    <message>
+        <source>SUBSIDIARIES</source>
+        <translation>子公司</translation>
+    </message>
+    <message>
+        <source>SUPPLY CHAIN</source>
+        <translation>供应链</translation>
+    </message>
+    <message>
+        <source>% HELD</source>
+        <translation>持股比例</translation>
+    </message>
+    <message>
+        <source>CHG</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最近交易</translation>
+    </message>
+    <message>
+        <source>SHARES</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>HELD</source>
+        <translation>持有</translation>
+    </message>
+    <message>
+        <source>TITLE</source>
+        <translation>职务</translation>
+    </message>
+    <message>
+        <source>52W</source>
+        <translation>52 周</translation>
+    </message>
+    <message>
+        <source>MKT CAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>ρ 1Y</source>
+        <translation>1 年 ρ</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>1Y RET</source>
+        <translation>1 年回报</translation>
+    </message>
+    <message>
+        <source>JURISDICTION</source>
+        <translation>注册地</translation>
+    </message>
+    <message>
+        <source>▲ BUY</source>
+        <translation>▲ 买入</translation>
+    </message>
+    <message>
+        <source>▼ SELL</source>
+        <translation>▼ 卖出</translation>
+    </message>
+    <message>
+        <source>GIFT</source>
+        <translation>赠与</translation>
+    </message>
+    <message>
+        <source>GRANT</source>
+        <translation>授予</translation>
+    </message>
+    <message>
+        <source>OPTION</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Reported %1</source>
+        <translation>披露于 %1</translation>
+    </message>
+    <message>
+        <source>issuer</source>
+        <translation>发行方</translation>
+    </message>
+    <message>
+        <source>%1 shares</source>
+        <translation>%1 股</translation>
+    </message>
+    <message>
+        <source>Last transaction: %1 %2</source>
+        <translation>最近交易为%1（%2）</translation>
+    </message>
+    <message>
+        <source>+ %1 more %2</source>
+        <translation>另有 %1 个%2</translation>
+    </message>
+    <message>
+        <source>+ %1 more not listed by the source</source>
+        <translation>另有 %1 个未由数据源列出</translation>
+    </message>
+    <message>
+        <source>Click to show all %1</source>
+        <translation>点击显示全部%1</translation>
+    </message>
+    <message>
+        <source>%1 further holders exist; Yahoo lists the largest only</source>
+        <translation>另有 %1 名持有人，Yahoo 仅列出主要持有人</translation>
+    </message>
+    <message>
+        <source>In your portfolio</source>
+        <translation>在你的投资组合中</translation>
+    </message>
+    <message>
+        <source>In your watchlist</source>
+        <translation>在你的自选股中</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>Not loaded — the source did not answer in time · RETRY</source>
+        <translation>数据源响应超时，未加载 · 重试</translation>
+    </message>
+    <message>
+        <source>Not loaded — time budget used up · RETRY</source>
+        <translation>已达时限，未加载 · 重试</translation>
+    </message>
+    <message>
+        <source>Not loaded — the source failed · RETRY</source>
+        <translation>数据源出错，未加载 · 重试</translation>
+    </message>
+    <message>
+        <source>Not available from free sources</source>
+        <translation>免费数据源不提供此项</translation>
+    </message>
+    <message>
+        <source>None reported by the source</source>
+        <translation>数据源未披露</translation>
+    </message>
+    <message>
+        <source>AUM</source>
+        <translation>管理规模</translation>
+    </message>
+    <message>
+        <source>HOLDINGS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>YIELD</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>FAMILY</source>
+        <translation>基金家族</translation>
+    </message>
+    <message>
+        <source>CATEGORY</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>BETA</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>DIV YLD</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>FLOAT</source>
+        <translation>流通股</translation>
+    </message>
+    <message>
+        <source>INST</source>
+        <translation>机构</translation>
+    </message>
+    <message>
+        <source>INSIDERS</source>
+        <translation>内部人</translation>
+    </message>
+    <message>
+        <source>OTHER</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>IN PORTFOLIO</source>
+        <translation>已持仓</translation>
+    </message>
+    <message>
+        <source>WATCHLIST</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>WL</source>
+        <translation>自选</translation>
+    </message>
+    <message>
+        <source>100 % of shares</source>
+        <translation>全部股份（100%）</translation>
+    </message>
+    <message>
+        <source>loading…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>manager</source>
+        <translation>管理人</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>%1 listed</source>
+        <translation>已列出 %1</translation>
+    </message>
+    <message>
+        <source>%1 held</source>
+        <translation>持股 %1</translation>
+    </message>
+    <message>
+        <source>insiders hold %1</source>
+        <translation>内部人持股 %1</translation>
+    </message>
+    <message>
+        <source>%1 officers</source>
+        <translation>%1 名高管</translation>
+    </message>
+    <message>
+        <source>industry screen</source>
+        <translation>行业筛选</translation>
+    </message>
+    <message>
+        <source>generic — not comparable</source>
+        <translation>通用样本，不具可比性</translation>
+    </message>
+    <message>
+        <source>%1 sectors</source>
+        <translation>%1 个行业</translation>
+    </message>
+    <message>
+        <source>daily returns %1</source>
+        <translation>日收益率 %1</translation>
+    </message>
+    <message>
+        <source>ISSUER &amp; SECTORS</source>
+        <translation>发行方与行业</translation>
+    </message>
+    <message>
+        <source>OWNERSHIP &amp; MANAGEMENT</source>
+        <translation>股权与管理层</translation>
+    </message>
+    <message>
+        <source>HOLDINGS &amp; MARKET</source>
+        <translation>持仓与市场</translation>
+    </message>
+    <message>
+        <source>MARKET &amp; STRUCTURE</source>
+        <translation>市场与结构</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::relmap::RelationshipGraphView</name>
+    <message>
+        <source>Relationship graph</source>
+        <translation>关系图</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::relmap::RelationshipLinkedViews</name>
+    <message>
+        <source>Loading %1…</source>
+        <translation>正在载入 %1…</translation>
+    </message>
+    <message>
+        <source>EV/EBITDA</source>
+        <translation>EV/EBITDA</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>Last</source>
+        <translation>最近</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Ticker</source>
+        <translation>股票代码</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>ROE</source>
+        <translation>净资产收益率（ROE）</translation>
+    </message>
+    <message>
+        <source>MANAGEMENT</source>
+        <translation>管理层</translation>
+    </message>
+    <message>
+        <source>PEERS</source>
+        <translation>同业公司</translation>
+    </message>
+    <message>
+        <source>SUBSIDIARIES</source>
+        <translation>子公司</translation>
+    </message>
+    <message>
+        <source>SUPPLY CHAIN</source>
+        <translation>供应链</translation>
+    </message>
+    <message>
+        <source>HOLDINGS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>INSIDERS</source>
+        <translation>内部人</translation>
+    </message>
+    <message>
+        <source>Relationship views</source>
+        <translation>关联视图</translation>
+    </message>
+    <message>
+        <source>OWNERSHIP</source>
+        <translation>股权结构</translation>
+    </message>
+    <message>
+        <source>ownership data</source>
+        <translation>股权数据</translation>
+    </message>
+    <message>
+        <source>Breakdown</source>
+        <translation>构成</translation>
+    </message>
+    <message>
+        <source>Ownership breakdown</source>
+        <translation>股权构成</translation>
+    </message>
+    <message>
+        <source>Top holders</source>
+        <translation>主要持有人</translation>
+    </message>
+    <message>
+        <source>Rank by % held</source>
+        <translation>按持股比例排名</translation>
+    </message>
+    <message>
+        <source>Holder</source>
+        <translation>持有人</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>% held</source>
+        <translation>持股比例</translation>
+    </message>
+    <message>
+        <source>Percent of shares outstanding</source>
+        <translation>占流通在外股份的比例</translation>
+    </message>
+    <message>
+        <source>Position value</source>
+        <translation>持仓市值</translation>
+    </message>
+    <message>
+        <source>FUNDS</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>fund holders</source>
+        <translation>基金持有人</translation>
+    </message>
+    <message>
+        <source>HOLDERS</source>
+        <translation>持有人</translation>
+    </message>
+    <message>
+        <source>institutional holders</source>
+        <translation>机构持有人</translation>
+    </message>
+    <message>
+        <source>Fund holders</source>
+        <translation>基金持有人</translation>
+    </message>
+    <message>
+        <source>Institutional holders</source>
+        <translation>机构持有人</translation>
+    </message>
+    <message>
+        <source>Fund</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>Shares</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>Change of the position since the previous report</source>
+        <translation>较上次披露的持仓变化</translation>
+    </message>
+    <message>
+        <source>Date of the filing</source>
+        <translation>申报日期</translation>
+    </message>
+    <message>
+        <source>Reported</source>
+        <translation>披露日</translation>
+    </message>
+    <message>
+        <source>insiders</source>
+        <translation>内部人</translation>
+    </message>
+    <message>
+        <source>Roster</source>
+        <translation>名册</translation>
+    </message>
+    <message>
+        <source>Insider roster</source>
+        <translation>内部人名册</translation>
+    </message>
+    <message>
+        <source>Insider</source>
+        <translation>内部人</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>职务</translation>
+    </message>
+    <message>
+        <source>Last transaction</source>
+        <translation>最近交易</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Date of the last transaction</source>
+        <translation>最近交易日期</translation>
+    </message>
+    <message>
+        <source>Activity, last 12 months</source>
+        <translation>过去 12 个月交易活动</translation>
+    </message>
+    <message>
+        <source>Insider activity timeline</source>
+        <translation>内部人交易时间线</translation>
+    </message>
+    <message>
+        <source>Transactions</source>
+        <translation>交易记录</translation>
+    </message>
+    <message>
+        <source>Insider transactions</source>
+        <translation>内部人交易</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>职位</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Value in the trade's currency</source>
+        <translation>以交易币种计价的金额</translation>
+    </message>
+    <message>
+        <source>Price per share in the trade's currency</source>
+        <translation>以交易币种计价的每股价格</translation>
+    </message>
+    <message>
+        <source>officers</source>
+        <translation>高管</translation>
+    </message>
+    <message>
+        <source>Officers</source>
+        <translation>高管</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>姓名</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>年龄</translation>
+    </message>
+    <message>
+        <source>Pay</source>
+        <translation>薪酬</translation>
+    </message>
+    <message>
+        <source>Total pay, last fiscal year</source>
+        <translation>上一财年总薪酬</translation>
+    </message>
+    <message>
+        <source>Shares held (insider roster)</source>
+        <translation>持股数（内部人名册）</translation>
+    </message>
+    <message>
+        <source>Last transaction (insider roster)</source>
+        <translation>最近交易（内部人名册）</translation>
+    </message>
+    <message>
+        <source>peers</source>
+        <translation>同业公司</translation>
+    </message>
+    <message>
+        <source>Peer comparison</source>
+        <translation>同业比较</translation>
+    </message>
+    <message>
+        <source>Market capitalisation in the company's own currency</source>
+        <translation>按公司本币计价的市值</translation>
+    </message>
+    <message>
+        <source>Mkt cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Last price in the company's quote currency</source>
+        <translation>按公司报价币种计价的最新价</translation>
+    </message>
+    <message>
+        <source>P/E</source>
+        <translation>市盈率（P/E）</translation>
+    </message>
+    <message>
+        <source>Trailing price / earnings</source>
+        <translation>滚动市盈率</translation>
+    </message>
+    <message>
+        <source>Enterprise value / EBITDA</source>
+        <translation>企业价值 / EBITDA</translation>
+    </message>
+    <message>
+        <source>Rev. growth</source>
+        <translation>营收增速</translation>
+    </message>
+    <message>
+        <source>Revenue growth, year over year</source>
+        <translation>营收同比增长率</translation>
+    </message>
+    <message>
+        <source>Gross m.</source>
+        <translation>毛利率</translation>
+    </message>
+    <message>
+        <source>Gross margin</source>
+        <translation>毛利率</translation>
+    </message>
+    <message>
+        <source>Op. m.</source>
+        <translation>营业利润率</translation>
+    </message>
+    <message>
+        <source>Operating margin</source>
+        <translation>营业利润率</translation>
+    </message>
+    <message>
+        <source>Net m.</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>Net margin</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>Return on equity</source>
+        <translation>净资产收益率</translation>
+    </message>
+    <message>
+        <source>52-week price change</source>
+        <translation>52 周价格涨跌幅</translation>
+    </message>
+    <message>
+        <source>52w</source>
+        <translation>52 周</translation>
+    </message>
+    <message>
+        <source>Correlation of daily returns with the company over one year</source>
+        <translation>近一年与该公司日收益率的相关系数</translation>
+    </message>
+    <message>
+        <source>1y</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>Weekly closes over one year, rebased to 100</source>
+        <translation>近一年周收盘价（以 100 为基准）</translation>
+    </message>
+    <message>
+        <source>Against the peers</source>
+        <translation>与同业比较</translation>
+    </message>
+    <message>
+        <source>Company against its peers</source>
+        <translation>公司与同业比较</translation>
+    </message>
+    <message>
+        <source>CORRELATION</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>correlations</source>
+        <translation>相关性数据</translation>
+    </message>
+    <message>
+        <source>Correlation matrix</source>
+        <translation>相关矩阵</translation>
+    </message>
+    <message>
+        <source>Against the company</source>
+        <translation>与该公司比较</translation>
+    </message>
+    <message>
+        <source>Correlation list</source>
+        <translation>相关性列表</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>角色</translation>
+    </message>
+    <message>
+        <source>Correlation of daily returns with the company</source>
+        <translation>与该公司日收益率的相关系数</translation>
+    </message>
+    <message>
+        <source>The company's beta against this symbol</source>
+        <translation>该公司相对于此标的的贝塔系数</translation>
+    </message>
+    <message>
+        <source>1y return</source>
+        <translation>1 年回报</translation>
+    </message>
+    <message>
+        <source>Total return over the window</source>
+        <translation>区间总回报</translation>
+    </message>
+    <message>
+        <source>subsidiaries</source>
+        <translation>子公司</translation>
+    </message>
+    <message>
+        <source>Subsidiaries</source>
+        <translation>子公司</translation>
+    </message>
+    <message>
+        <source>Jurisdiction</source>
+        <translation>注册地</translation>
+    </message>
+    <message>
+        <source>Subsidiary</source>
+        <translation>子公司</translation>
+    </message>
+    <message>
+        <source>By jurisdiction</source>
+        <translation>按注册地</translation>
+    </message>
+    <message>
+        <source>Subsidiaries by jurisdiction</source>
+        <translation>按注册地划分的子公司</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>fund holdings</source>
+        <translation>基金持仓</translation>
+    </message>
+    <message>
+        <source>Fund holdings</source>
+        <translation>基金持仓</translation>
+    </message>
+    <message>
+        <source>Percent of the fund</source>
+        <translation>占基金资产的比例</translation>
+    </message>
+    <message>
+        <source>Weight</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Weight x total assets</source>
+        <translation>权重 × 总资产</translation>
+    </message>
+    <message>
+        <source>Sectors</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>Sector weights</source>
+        <translation>行业权重</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>customers and suppliers</source>
+        <translation>客户和供应商</translation>
+    </message>
+    <message>
+        <source>Customers and suppliers</source>
+        <translation>客户和供应商</translation>
+    </message>
+    <message>
+        <source>Relationship</source>
+        <translation>关系</translation>
+    </message>
+    <message>
+        <source>% of revenue</source>
+        <translation>营收占比</translation>
+    </message>
+    <message>
+        <source>Institution</source>
+        <translation>机构</translation>
+    </message>
+    <message>
+        <source>Family: %1</source>
+        <translation>基金家族为 %1</translation>
+    </message>
+    <message>
+        <source>Direct ownership</source>
+        <translation>直接持股</translation>
+    </message>
+    <message>
+        <source>Indirect ownership</source>
+        <translation>间接持股</translation>
+    </message>
+    <message>
+        <source>%1 (this company)</source>
+        <translation>%1（本公司）</translation>
+    </message>
+    <message>
+        <source>Peer</source>
+        <translation>同业公司</translation>
+    </message>
+    <message>
+        <source>Index</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>Sector ETF</source>
+        <translation>行业 ETF</translation>
+    </message>
+    <message>
+        <source>Not stated</source>
+        <translation>未说明</translation>
+    </message>
+    <message>
+        <source>Customer</source>
+        <translation>客户</translation>
+    </message>
+    <message>
+        <source>Supplier</source>
+        <translation>供应商</translation>
+    </message>
+    <message>
+        <source>Institutions</source>
+        <translation>机构</translation>
+    </message>
+    <message>
+        <source>Insiders</source>
+        <translation>内部人</translation>
+    </message>
+    <message>
+        <source>Retail &amp; other</source>
+        <translation>散户及其他</translation>
+    </message>
+    <message>
+        <source>INSTITUTIONS</source>
+        <translation>机构</translation>
+    </message>
+    <message>
+        <source>No ownership breakdown reported</source>
+        <translation>未披露股权构成</translation>
+    </message>
+    <message>
+        <source>%1 institutions hold %2 of the shares</source>
+        <translation>%1 家机构合计持股 %2</translation>
+    </message>
+    <message>
+        <source>Institutions hold %1 of the shares</source>
+        <translation>机构持股 %1</translation>
+    </message>
+    <message>
+        <source>%1 of the float</source>
+        <translation>占流通股的 %1</translation>
+    </message>
+    <message>
+        <source>insiders %1</source>
+        <translation>内部人持股 %1</translation>
+    </message>
+    <message>
+        <source>Mutual funds are a subset of the institutions slice, not a slice of their own; retail &amp; other is the rest of the shares outstanding. The list ranks institutions and funds by the share of the company each holds.</source>
+        <translation>共同基金已计入机构持股，散户及其他为剩余流通在外股份。列表按机构和基金各自的持股比例排名。</translation>
+    </message>
+    <message>
+        <source>These %1 funds hold %2 of the shares outstanding, worth %3. Funds are part of the institutions, not in addition to them.</source>
+        <translation>这 %1 只基金持有流通在外股份的 %2，市值 %3。基金持股已计入机构持股，不能重复相加。</translation>
+    </message>
+    <message>
+        <source>These %1 institutions hold %2 of the shares outstanding, worth %3.</source>
+        <translation>这 %1 家机构持有流通在外股份的 %2，市值 %3。</translation>
+    </message>
+    <message>
+        <source>%1 institutions report holdings in all.</source>
+        <translation>共 %1 家机构披露持股。</translation>
+    </message>
+    <message>
+        <source>Last 6 months</source>
+        <translation>过去 6 个月</translation>
+    </message>
+    <message>
+        <source>%1: %2 buys (%3 shares) · %4 sells (%5 shares) · net %6 shares (%7 of insider holdings)</source>
+        <translation>%1 买入 %2 笔（%3 股）· 卖出 %4 笔（%5 股）· 净买入 %6 股（占内部人持股的 %7）</translation>
+    </message>
+    <message>
+        <source>bought %1, sold %2 on the open market</source>
+        <translation>公开市场买入 %1，卖出 %2</translation>
+    </message>
+    <message>
+        <source>Open-market buys (up) and sells (down) by value per month; the line is the cumulative net. Grants, gifts and option exercises are not counted.</source>
+        <translation>公开市场每月买入金额向上、卖出金额向下，折线为累计净买入额。不含授予、赠与及期权行权。</translation>
+    </message>
+    <message>
+        <source>Open-market buys (up) and sells (down) by value per month, in %1; the line is the cumulative net. Grants, gifts and option exercises are not counted.</source>
+        <translation>公开市场每月买入金额向上、卖出金额向下，单位为 %1。折线为累计净买入额，不含授予、赠与及期权行权。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n trade(s) in another currency left out.</source>
+        <translation>
+            <numerusform>已排除其他币种的 %n 笔交易。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Pay: total compensation for the last fiscal year. Shares and the last transaction come from the insider roster when the officer is on it.</source>
+        <translation>薪酬为上一财年总薪酬。若高管列于内部人名册，持股及最近交易取自该名册。</translation>
+    </message>
+    <message>
+        <source>Pay: total compensation for the last fiscal year, in %1. Shares and the last transaction come from the insider roster when the officer is on it.</source>
+        <translation>薪酬为上一财年总薪酬，单位为 %1。若高管列于内部人名册，持股及最近交易取自该名册。</translation>
+    </message>
+    <message>
+        <source>Peers: companies in the same industry (Yahoo industry screen).</source>
+        <translation>同业公司来自 Yahoo 同行业筛选。</translation>
+    </message>
+    <message>
+        <source>Peers: curated list for %1.</source>
+        <translation>同业公司取自 %1 精选名单。</translation>
+    </message>
+    <message>
+        <source>Peers: no industry peers were found; these are large caps, not comparable companies.</source>
+        <translation>未找到同业公司，当前展示的大盘股不具可比性。</translation>
+    </message>
+    <message>
+        <source>Market cap and price in each company's own currency; ρ is the correlation of daily returns with the company.</source>
+        <translation>市值和股价以各公司本币计价。ρ 为与该公司日收益率的相关系数。</translation>
+    </message>
+    <message>
+        <source>Revenue growth</source>
+        <translation>营收增长率</translation>
+    </message>
+    <message>
+        <source>52-week change</source>
+        <translation>52 周涨跌幅</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>%1 returns, %2, %3 observations, as of %4. Click a cell to select its column's symbol.</source>
+        <translation>%1收益率，%2，共 %3 个观测值，截至 %4。点击单元格可选择所在列的证券。</translation>
+    </message>
+    <message>
+        <source>No correlations computed</source>
+        <translation>未计算出相关系数</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subsidiaries listed</source>
+        <translation>
+            <numerusform>列出 %n 家子公司</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Form %1 filed %2</source>
+        <translation>表单 %1 于 %2 申报</translation>
+    </message>
+    <message>
+        <source>Form %1</source>
+        <translation>表单 %1</translation>
+    </message>
+    <message>
+        <source>SEC EDGAR Exhibit 21</source>
+        <translation>SEC EDGAR 附件 21</translation>
+    </message>
+    <message>
+        <source>SEC EDGAR Exhibit 8</source>
+        <translation>SEC EDGAR 附件 8</translation>
+    </message>
+    <message>
+        <source>Top %1 holdings = %2 of the fund</source>
+        <translation>前 %1 大持仓占基金资产的 %2</translation>
+    </message>
+    <message>
+        <source>total assets %1</source>
+        <translation>总资产 %1</translation>
+    </message>
+    <message>
+        <source>Customers and suppliers as reported; share of revenue where disclosed.</source>
+        <translation>客户及供应商以披露为准，营收占比仅在已披露时显示。</translation>
+    </message>
+    <message>
+        <source>The source</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Timed out</source>
+        <translation>请求超时</translation>
+    </message>
+    <message>
+        <source>%1 did not answer in time.</source>
+        <translation>%1 未及时响应。</translation>
+    </message>
+    <message>
+        <source>Not loaded</source>
+        <translation>未加载</translation>
+    </message>
+    <message>
+        <source>The time budget ran out before this section was fetched.</source>
+        <translation>获取本部分数据前已达到时限。</translation>
+    </message>
+    <message>
+        <source>Could not load %1</source>
+        <translation>无法加载%1</translation>
+    </message>
+    <message>
+        <source>%1 returned an error.</source>
+        <translation>%1 返回错误。</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Customers and suppliers are not available from free sources</source>
+        <translation>免费数据源不提供客户和供应商名单</translation>
+    </message>
+    <message>
+        <source>Supplier and customer lists come from paid datasets; filings name major customers only in prose, so nothing is estimated here.</source>
+        <translation>供应商和客户名单来自付费数据集。申报文件只在正文中提及主要客户，此处不作估算。</translation>
+    </message>
+    <message>
+        <source>No %1 reported</source>
+        <translation>未披露%1</translation>
+    </message>
+    <message>
+        <source>The source returned nothing for this instrument.</source>
+        <translation>数据源未返回此标的的相关信息。</translation>
+    </message>
+    <message>
+        <source>No relationships for this instrument</source>
+        <translation>此标的无关联信息</translation>
+    </message>
+    <message>
+        <source>Holders, insiders, officers, peers and filings exist for companies and funds only.</source>
+        <translation>仅公司和基金具有持有人、内部人、高管、同业及申报文件等数据。</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>%1 currency</source>
+        <translation>币种为 %1</translation>
+    </message>
+    <message>
+        <source>symbol</source>
+        <translation>证券代码</translation>
     </message>
 </context>
 <context>
@@ -32630,6 +34351,22 @@ to reset your PIN and regain access.</source>
         <source>%1 module</source>
         <translation>%1 模块</translation>
     </message>
+    <message>
+        <source>Categories</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Capabilities</source>
+        <translation>功能</translation>
+    </message>
+    <message>
+        <source>Engine</source>
+        <translation>引擎</translation>
+    </message>
+    <message>
+        <source>Click sidebar modules to switch views. Every result has COPY, CSV, PNG and ADD TO REPORT above it.</source>
+        <translation>点击侧边栏模块切换视图。每项结果上方均可复制、导出 CSV 或 PNG、添加到报告。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::MAModulePanel</name>
@@ -32667,7 +34404,7 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>Beta</source>
-        <translation>Beta</translation>
+        <translation>贝塔系数</translation>
     </message>
     <message>
         <source>Terminal Growth</source>
@@ -32675,7 +34412,7 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>Shares Outstanding</source>
-        <translation>流通股数</translation>
+        <translation>流通在外股数</translation>
     </message>
     <message>
         <source>Market Cap</source>
@@ -33195,15 +34932,15 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>CALCULATE BERKUS</source>
-        <translation>计算 Berkus</translation>
+        <translation>计算伯库斯估值</translation>
     </message>
     <message>
         <source>Calculating Berkus...</source>
-        <translation>正在计算 Berkus…</translation>
+        <translation>正在计算伯库斯估值…</translation>
     </message>
     <message>
         <source>Berkus</source>
-        <translation>Berkus</translation>
+        <translation>伯库斯法</translation>
     </message>
     <message>
         <source>Stage</source>
@@ -33295,15 +35032,15 @@ to reset your PIN and regain access.</source>
     </message>
     <message>
         <source>CALCULATE FIRST CHICAGO</source>
-        <translation>计算 First Chicago 法</translation>
+        <translation>计算第一芝加哥估值</translation>
     </message>
     <message>
         <source>Calculating First Chicago...</source>
-        <translation>正在计算 First Chicago 法…</translation>
+        <translation>正在计算第一芝加哥估值…</translation>
     </message>
     <message>
         <source>First Chicago</source>
-        <translation>First Chicago</translation>
+        <translation>第一芝加哥法</translation>
     </message>
     <message>
         <source>Base Valuation</source>
@@ -33724,6 +35461,1991 @@ to reset your PIN and regain access.</source>
     <message>
         <source>Industry</source>
         <translation>行业</translation>
+    </message>
+    <message>
+        <source>Central valuation: the simulated values are spread around it by the uncertainty below</source>
+        <translation>估值中枢。模拟值围绕该值分布，离散程度由下方的不确定性决定。</translation>
+    </message>
+    <message>
+        <source>Comparable companies (at least 5) - leave the grid empty to use the deals you verified in the Deal Database.</source>
+        <translation>可比公司（至少 5 家）。表格留空时使用交易数据库中已核实的交易。</translation>
+    </message>
+    <message>
+        <source>The deals every analysis below compares. Values in millions, premiums and payment mix in percent. Opens with labelled sample deals - replace them, or load the deals you verified in the Deal Database.</source>
+        <translation>下方各项分析使用同一组交易。金额以百万为单位，溢价和支付比例以百分比表示。初始交易为示例，可替换或载入交易数据库中已核实的交易。</translation>
+    </message>
+    <message>
+        <source>Deals</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>Filings</source>
+        <translation>申报文件</translation>
+    </message>
+    <message>
+        <source>Range Check</source>
+        <translation>区间核对</translation>
+    </message>
+    <message>
+        <source>Checks the offer against the valuation range of each method you enter (for example from the Valuation module's football field). A valuation range check, not a fairness opinion.</source>
+        <translation>将报价与各方法的估值区间逐一比较，可使用估值模块的估值区间图。此项核对不构成公平性意见。</translation>
+    </message>
+    <message>
+        <source>LBO</source>
+        <translation>杠杆收购（LBO）</translation>
+    </message>
+    <message>
+        <source>not used</source>
+        <translation>未使用</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>下限</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>上限</translation>
+    </message>
+    <message>
+        <source>RUN RANGE CHECK</source>
+        <translation>核对估值区间</translation>
+    </message>
+    <message>
+        <source>Checking the offer against the ranges...</source>
+        <translation>正在将报价与各区间进行比较…</translation>
+    </message>
+    <message>
+        <source>Enter the low and high value of at least one method.</source>
+        <translation>请至少输入一种方法的估值上下限。</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>未设置</translation>
+    </message>
+    <message>
+        <source>Target shares outstanding - needed for the total offer value</source>
+        <translation>计算报价总额需提供目标公司流通在外股数</translation>
+    </message>
+    <message>
+        <source>Target Shares Outstanding</source>
+        <translation>目标公司流通在外股数</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Share Price</source>
+        <translation>股价</translation>
+    </message>
+    <message>
+        <source>FINANCING</source>
+        <translation>融资</translation>
+    </message>
+    <message>
+        <source>Part of the cash consideration paid from the acquirer's own cash; the rest is borrowed at the cost of new debt</source>
+        <translation>收购方以自有资金支付的现金对价，其余现金按新增债务成本借入</translation>
+    </message>
+    <message>
+        <source>Acquirer Cash Used</source>
+        <translation>收购方动用的现金</translation>
+    </message>
+    <message>
+        <source>Cost of New Debt</source>
+        <translation>新增债务成本</translation>
+    </message>
+    <message>
+        <source>Pre-tax interest the acquirer's cash was earning (given up when it is spent)</source>
+        <translation>动用现金后收购方放弃的税前利息收入</translation>
+    </message>
+    <message>
+        <source>Interest Earned on Cash</source>
+        <translation>现金利息收入</translation>
+    </message>
+    <message>
+        <source>SYNERGIES AND DEAL COSTS</source>
+        <translation>协同效应与交易成本</translation>
+    </message>
+    <message>
+        <source>Pre-tax synergies a year once fully realised</source>
+        <translation>协同效应完全实现后的年度税前收益</translation>
+    </message>
+    <message>
+        <source>Run-rate Synergies</source>
+        <translation>稳态协同收益</translation>
+    </message>
+    <message>
+        <source>Synergies Realised Year 1</source>
+        <translation>第 1 年实现的协同收益</translation>
+    </message>
+    <message>
+        <source>Synergies Realised Year 2</source>
+        <translation>第 2 年实现的协同收益</translation>
+    </message>
+    <message>
+        <source>Synergies Realised Year 3</source>
+        <translation>第 3 年实现的协同收益</translation>
+    </message>
+    <message>
+        <source>Integration Costs Year 1</source>
+        <translation>第 1 年整合成本</translation>
+    </message>
+    <message>
+        <source>Integration Costs Year 2</source>
+        <translation>第 2 年整合成本</translation>
+    </message>
+    <message>
+        <source>Yearly amortisation of the intangible assets written up in the deal (pre-tax)</source>
+        <translation>交易中无形资产评估增值部分的年度税前摊销额</translation>
+    </message>
+    <message>
+        <source>New Intangibles Amortisation</source>
+        <translation>新增无形资产摊销</translation>
+    </message>
+    <message>
+        <source>Yearly net income growth of both companies for years 2 and 3 (0 = flat)</source>
+        <translation>两家公司第 2、3 年净利润年增长率（0 表示持平）</translation>
+    </message>
+    <message>
+        <source>Earnings Growth (years 2-3)</source>
+        <translation>利润增长率（第 2 至 3 年）</translation>
+    </message>
+    <message>
+        <source>Transaction Fees</source>
+        <translation>交易费用</translation>
+    </message>
+    <message>
+        <source>Financing Fees</source>
+        <translation>融资费用</translation>
+    </message>
+    <message>
+        <source>Acquirer Shares Outstanding</source>
+        <translation>收购方流通在外股数</translation>
+    </message>
+    <message>
+        <source>Acquirer Price at Announcement</source>
+        <translation>公告时收购方股价</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>Ownership</source>
+        <translation>持股比例</translation>
+    </message>
+    <message>
+        <source>Net income</source>
+        <translation>净利润</translation>
+    </message>
+    <message>
+        <source>Assets</source>
+        <translation>资产</translation>
+    </message>
+    <message>
+        <source>Acquirer</source>
+        <translation>收购方</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>目标公司</translation>
+    </message>
+    <message>
+        <source>Contribution vs ownership</source>
+        <translation>贡献占比与持股比例</translation>
+    </message>
+    <message>
+        <source>% of the combined company</source>
+        <translation>占合并后公司的比例（%）</translation>
+    </message>
+    <message>
+        <source>Offer</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>Methods vs the offer</source>
+        <translation>各估值方法与报价对比</translation>
+    </message>
+    <message>
+        <source>valuation range per method; not a fairness opinion</source>
+        <translation>各方法的估值区间，不构成公平性意见</translation>
+    </message>
+    <message>
+        <source>Weak</source>
+        <translation>弱</translation>
+    </message>
+    <message>
+        <source>Adequate</source>
+        <translation>合格</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>强</translation>
+    </message>
+    <message>
+        <source>Score</source>
+        <translation>评分</translation>
+    </message>
+    <message>
+        <source>Process quality</source>
+        <translation>流程质量</translation>
+    </message>
+    <message>
+        <source>overall score 1 – 5 and each factor</source>
+        <translation>总分（1 至 5 分）及各因素得分</translation>
+    </message>
+    <message>
+        <source>P25 – P75</source>
+        <translation>P25 至 P75</translation>
+    </message>
+    <message>
+        <source>P5 – P95</source>
+        <translation>P5 至 P95</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Valuation distribution</source>
+        <translation>估值分布</translation>
+    </message>
+    <message>
+        <source>simulated percentiles</source>
+        <translation>模拟结果分位数</translation>
+    </message>
+    <message>
+        <source>Share of simulations</source>
+        <translation>模拟次数占比</translation>
+    </message>
+    <message>
+        <source>Simulated values</source>
+        <translation>模拟值</translation>
+    </message>
+    <message>
+        <source>%1 of %2 runs, P1 - P99</source>
+        <translation>共 %2 次模拟，显示 %1 次，P1 至 P99</translation>
+    </message>
+    <message>
+        <source>The analysis failed</source>
+        <translation>分析失败</translation>
+    </message>
+    <message>
+        <source>Nothing to compare with yet</source>
+        <translation>暂无可比较的数据</translation>
+    </message>
+    <message>
+        <source>HOW TO ADD THEM</source>
+        <translation>添加方法</translation>
+    </message>
+    <message>
+        <source>The samples are illustrative figures, not your data</source>
+        <translation>示例数字仅供演示，不代表你的数据</translation>
+    </message>
+    <message>
+        <source>USE SAMPLE COMPARABLES</source>
+        <translation>使用可比公司示例</translation>
+    </message>
+    <message>
+        <source>OPEN DEAL DATABASE</source>
+        <translation>打开交易数据库</translation>
+    </message>
+    <message>
+        <source>Input needed</source>
+        <translation>需要输入数据</translation>
+    </message>
+    <message>
+        <source>Computing %1…</source>
+        <translation>正在计算 %1…</translation>
+    </message>
+    <message numerus="yes">
+        <source>None of the %n row(s) is complete: %1</source>
+        <translation>
+            <numerusform>%n 行均不完整，请%1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>fix the rows marked in red (hover a row for the reason).</source>
+        <translation>修正标红的行（悬停查看原因）。</translation>
+    </message>
+    <message>
+        <source>fill the required columns.</source>
+        <translation>填写必填列。</translation>
+    </message>
+    <message>
+        <source>Add at least one deal, or load them from the Deal Database.</source>
+        <translation>请至少添加一笔交易，或从交易数据库载入。</translation>
+    </message>
+    <message>
+        <source>This analysis has no RUN action here.</source>
+        <translation>此分析在这里没有运行选项。</translation>
+    </message>
+    <message>
+        <source>Peers</source>
+        <translation>同业公司</translation>
+    </message>
+    <message>
+        <source>Trading comparables</source>
+        <translation>可比公司估值</translation>
+    </message>
+    <message>
+        <source>Values the target on its peers' trading multiples (EV/Revenue, EV/EBITDA, P/E) from the market data of every ticker. Not run automatically: each run fetches live data from a rate-limited source. Set the tickers above and press RUN.</source>
+        <translation>用各股票的市场数据计算同业估值倍数（EV/营收、EV/EBITDA、P/E），据此为目标公司估值。每次运行都要从限流数据源获取实时数据，请在上方设置股票代码后点击“运行”。</translation>
+    </message>
+    <message>
+        <source>Live market data (Yahoo Finance) · no credits</source>
+        <translation>实时市场数据（Yahoo Finance）· 不消耗点数</translation>
+    </message>
+    <message>
+        <source>This analysis fetches outside data, so it is not run automatically. Set the inputs above and press RUN.</source>
+        <translation>此分析需要外部数据，需手动运行。请设置上方参数后点击“运行”。</translation>
+    </message>
+    <message>
+        <source>INPUTS</source>
+        <translation>输入参数</translation>
+    </message>
+    <message>
+        <source>RUN %1</source>
+        <translation>运行 %1</translation>
+    </message>
+    <message>
+        <source>FORECAST DRIVERS</source>
+        <translation>预测驱动因素</translation>
+    </message>
+    <message>
+        <source>Free-cash-flow growth in year 1, fading in a straight line to the terminal growth by the last projected year</source>
+        <translation>第 1 年的自由现金流增长率，此后线性过渡至预测末年的永续增长率</translation>
+    </message>
+    <message>
+        <source>Near-term FCF Growth</source>
+        <translation>近期自由现金流增长率</translation>
+    </message>
+    <message>
+        <source>Projection Years</source>
+        <translation>预测年数</translation>
+    </message>
+    <message>
+        <source>Equity Risk Premium</source>
+        <translation>股权风险溢价</translation>
+    </message>
+    <message>
+        <source>Depreciation &amp; Amortisation</source>
+        <translation>折旧与摊销</translation>
+    </message>
+    <message>
+        <source>Capital Expenditure</source>
+        <translation>资本支出</translation>
+    </message>
+    <message>
+        <source>Increase in Working Capital</source>
+        <translation>营运资本增加额</translation>
+    </message>
+    <message>
+        <source>SENSITIVITY GRID</source>
+        <translation>敏感性分析表</translation>
+    </message>
+    <message>
+        <source>WACC Step</source>
+        <translation>WACC 步长</translation>
+    </message>
+    <message>
+        <source>Growth Step</source>
+        <translation>增长率步长</translation>
+    </message>
+    <message>
+        <source>Grid Size (rows = columns)</source>
+        <translation>表格大小（行列数相同）</translation>
+    </message>
+    <message>
+        <source>Pick the target company and enter comparable tickers (comma-separated):</source>
+        <translation>选择目标公司并输入可比公司股票代码（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Target: ticker, company name or ISIN</source>
+        <translation>目标公司的股票代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>SUGGEST PEERS</source>
+        <translation>推荐同业公司</translation>
+    </message>
+    <message>
+        <source>Fill the comparable tickers with companies of the target's industry (same market first); check them before running</source>
+        <translation>填入目标公司同行业的股票代码，优先同一市场。运行前请核对。</translation>
+    </message>
+    <message>
+        <source>Pick the target company.</source>
+        <translation>请选择目标公司。</translation>
+    </message>
+    <message>
+        <source>Enter at least one comparable ticker.</source>
+        <translation>请至少输入一个可比公司股票代码。</translation>
+    </message>
+    <message>
+        <source>Checking the tickers...</source>
+        <translation>正在核对股票代码…</translation>
+    </message>
+    <message>
+        <source>Not found, or more than one listing: %1. Use the exchange form (e.g. TCS.NS, 7203.T) or pick the target from the list.</source>
+        <translation>未找到唯一上市证券（%1）。请使用含交易所后缀的代码（如 TCS.NS、7203.T），或从列表中选择目标公司。</translation>
+    </message>
+    <message>
+        <source>Check the tickers</source>
+        <translation>请核对股票代码</translation>
+    </message>
+    <message>
+        <source>Running Trading Comps: %1 vs %2...</source>
+        <translation>正在进行可比公司分析，%1 对比 %2…</translation>
+    </message>
+    <message>
+        <source>Comparable deals - leave the grid empty to use the deals you verified in the Deal Database.</source>
+        <translation>可比交易。表格留空时使用交易数据库中已核实的交易。</translation>
+    </message>
+    <message>
+        <source>Football Field</source>
+        <translation>估值区间图</translation>
+    </message>
+    <message>
+        <source>SAVE CASE</source>
+        <translation>保存案例</translation>
+    </message>
+    <message>
+        <source>Save the inputs and result of the analysis on screen under a name</source>
+        <translation>为当前分析命名并保存输入和结果</translation>
+    </message>
+    <message>
+        <source>CASES</source>
+        <translation>案例</translation>
+    </message>
+    <message>
+        <source>Open, compare or delete saved cases of this module</source>
+        <translation>打开、比较或删除本模块已保存的案例</translation>
+    </message>
+    <message>
+        <source>Name of this case:</source>
+        <translation>案例名称</translation>
+    </message>
+    <message>
+        <source>Save case</source>
+        <translation>保存案例</translation>
+    </message>
+    <message>
+        <source>Saving case…</source>
+        <translation>正在保存案例…</translation>
+    </message>
+    <message>
+        <source>Case "%1" saved</source>
+        <translation>已保存案例“%1”</translation>
+    </message>
+    <message>
+        <source>Reading saved cases…</source>
+        <translation>正在读取已保存的案例…</translation>
+    </message>
+    <message>
+        <source>No saved cases yet - use SAVE CASE</source>
+        <translation>暂无案例，请点击“保存案例”</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Compare with the result on screen</source>
+        <translation>与当前结果比较</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Case "%1" deleted</source>
+        <translation>已删除案例“%1”</translation>
+    </message>
+    <message>
+        <source>This case belongs to an analysis that no longer exists.</source>
+        <translation>此案例对应的分析已不存在。</translation>
+    </message>
+    <message>
+        <source>Case "%1" opened</source>
+        <translation>已打开案例“%1”</translation>
+    </message>
+    <message>
+        <source>Difference</source>
+        <translation>差额</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>On screen</source>
+        <translation>当前结果</translation>
+    </message>
+    <message>
+        <source>Compare with "%1"</source>
+        <translation>与“%1”比较</translation>
+    </message>
+    <message>
+        <source>Headline figures of the result on screen against the saved case (saved %1). Difference = on screen minus saved.</source>
+        <translation>对比当前结果与案例（保存于 %1）的主要指标。差额为当前值减去已保存值。</translation>
+    </message>
+    <message>
+        <source>Acquirer: ticker or company name</source>
+        <translation>收购方股票代码或公司名称</translation>
+    </message>
+    <message>
+        <source>Company: ticker or company name</source>
+        <translation>公司股票代码或名称</translation>
+    </message>
+    <message>
+        <source>LOAD</source>
+        <translation>载入</translation>
+    </message>
+    <message>
+        <source>Fill this module's inputs from the company's market data and latest statements</source>
+        <translation>根据公司市场数据和最新财报填入本模块参数</translation>
+    </message>
+    <message>
+        <source>Load a company to fill the inputs from its market data and statements; every filled field says where it came from.</source>
+        <translation>载入公司后将根据市场数据和财报填入参数，每个自动填写的字段均会注明来源。</translation>
+    </message>
+    <message>
+        <source>Enter a ticker or company name first.</source>
+        <translation>请先输入股票代码或公司名称。</translation>
+    </message>
+    <message>
+        <source>Loading %1…</source>
+        <translation>正在载入 %1…</translation>
+    </message>
+    <message>
+        <source>No financial data found for %1. Enter the figures by hand.%2</source>
+        <translation>未找到 %1 的财务数据，请手动输入。%2</translation>
+    </message>
+    <message>
+        <source>Filled from market data / filings; edit the field to use your own figure</source>
+        <translation>来自市场数据或申报文件，编辑字段可使用自己的数值</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n field(s) filled</source>
+        <translation>
+            <numerusform>已填入 %n 个字段</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>not available: %1</source>
+        <translation>不可用的字段为 %1</translation>
+    </message>
+    <message>
+        <source>Pick the target company first.</source>
+        <translation>请先选择目标公司。</translation>
+    </message>
+    <message>
+        <source>Finding peers of %1…</source>
+        <translation>正在查找 %1 的同业公司…</translation>
+    </message>
+    <message>
+        <source>No peers suggested for %1 - enter them by hand.</source>
+        <translation>未找到 %1 的同业公司，请手动输入。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n peer(s) suggested - check them, then RUN.</source>
+        <translation>
+            <numerusform>已推荐 %n 家同业公司，请核对后点击“运行”。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No peer suggestion arrived - enter the tickers by hand.</source>
+        <translation>未收到同业公司建议，请手动输入股票代码。</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Built from your latest DCF, Trading Comps, Precedent Txns and LBO Sensitivity runs and the loaded company's 52-week range. Per-share values use the shares, debt and cash of the DCF tab.</source>
+        <translation>根据最近的 DCF、可比公司、先例交易、杠杆收购敏感性分析及已载入公司的 52 周价格区间生成。每股估值采用 DCF 选项卡中的股数、债务和现金。</translation>
+    </message>
+    <message>
+        <source>Value per share</source>
+        <translation>每股价值</translation>
+    </message>
+    <message>
+        <source>Enterprise value</source>
+        <translation>企业价值</translation>
+    </message>
+    <message>
+        <source>Show values as</source>
+        <translation>估值口径</translation>
+    </message>
+    <message>
+        <source>Current share price (filled when a company is loaded)</source>
+        <translation>当前股价（载入公司后填入）</translation>
+    </message>
+    <message>
+        <source>Current Share Price</source>
+        <translation>当前股价</translation>
+    </message>
+    <message>
+        <source>Offer per Share</source>
+        <translation>每股报价</translation>
+    </message>
+    <message>
+        <source>LBO target IRR from</source>
+        <translation>杠杆收购目标 IRR 下限</translation>
+    </message>
+    <message>
+        <source>LBO target IRR to</source>
+        <translation>杠杆收购目标 IRR 上限</translation>
+    </message>
+    <message>
+        <source>An extra range of your own (analyst targets, a bid), in the basis chosen above</source>
+        <translation>按上述口径自定义额外区间（如分析师目标价、竞标报价）</translation>
+    </message>
+    <message>
+        <source>Other Range Low</source>
+        <translation>其他区间下限</translation>
+    </message>
+    <message>
+        <source>Other Range High</source>
+        <translation>其他区间上限</translation>
+    </message>
+    <message>
+        <source>BUILD FOOTBALL FIELD</source>
+        <translation>生成估值区间图</translation>
+    </message>
+    <message>
+        <source>Nothing to draw yet</source>
+        <translation>暂无可绘制的数据</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>就绪</translation>
+    </message>
+    <message>
+        <source>Trading comps</source>
+        <translation>可比公司</translation>
+    </message>
+    <message>
+        <source>Precedents</source>
+        <translation>先例交易</translation>
+    </message>
+    <message>
+        <source>LBO Sensitivity</source>
+        <translation>杠杆收购敏感性分析</translation>
+    </message>
+    <message>
+        <source>52-week trading range</source>
+        <translation>52 周交易区间</translation>
+    </message>
+    <message>
+        <source>Other (entered)</source>
+        <translation>其他（手动输入）</translation>
+    </message>
+    <message>
+        <source>typed on this tab</source>
+        <translation>本页输入</translation>
+    </message>
+    <message>
+        <source>Run DCF, Trading Comps, Precedent Txns or LBO Sensitivity on this module (each opens with your last inputs), then come back here.</source>
+        <translation>请先在本模块运行 DCF、可比公司、先例交易或杠杆收购敏感性分析，然后返回此处。各项分析会保留上次输入。</translation>
+    </message>
+    <message>
+        <source>Or load a company above for its 52-week range, or type a range of your own here.</source>
+        <translation>也可在上方载入公司以获取 52 周交易区间，或在此手动输入自定义区间。</translation>
+    </message>
+    <message>
+        <source>The football field is built from your own valuation runs. Not run yet: %1.</source>
+        <translation>此图使用你运行的估值结果。尚未运行的项目有 %1。</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Football field</source>
+        <translation>估值区间图</translation>
+    </message>
+    <message>
+        <source>enterprise value by method</source>
+        <translation>各方法的企业价值</translation>
+    </message>
+    <message>
+        <source>value per share by method</source>
+        <translation>各方法的每股价值</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the key figures and tables as tab-separated text</source>
+        <translation>将关键指标和表格复制为制表符分隔的文本</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Save the key figures and every table as one CSV file</source>
+        <translation>将关键指标和所有表格保存到同一个 CSV 文件</translation>
+    </message>
+    <message>
+        <source>PNG</source>
+        <translation>PNG</translation>
+    </message>
+    <message>
+        <source>Save the result page as a PNG image</source>
+        <translation>将结果页保存为 PNG 图片</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n valid row(s)</source>
+        <translation>
+            <numerusform>%n 个有效行</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparables</source>
+        <translation>可比对象</translation>
+    </message>
+    <message>
+        <source>Copied to the clipboard</source>
+        <translation>已复制到剪贴板</translation>
+    </message>
+    <message>
+        <source>Base case = the inputs of this result</source>
+        <translation>基准情景采用本次结果的输入参数</translation>
+    </message>
+    <message>
+        <source>DCF sensitivity</source>
+        <translation>DCF 敏感性分析</translation>
+    </message>
+    <message>
+        <source>WACC x terminal growth</source>
+        <translation>WACC × 永续增长率</translation>
+    </message>
+    <message>
+        <source>Terminal growth</source>
+        <translation>永续增长率</translation>
+    </message>
+    <message>
+        <source>WACC</source>
+        <translation>WACC</translation>
+    </message>
+    <message>
+        <source>Equity value</source>
+        <translation>股权价值</translation>
+    </message>
+    <message>
+        <source>Each cell re-runs this DCF with that WACC and terminal growth. An empty cell: WACC at or below the growth rate, or growth outside the model's 0-5%.</source>
+        <translation>每个单元格均按对应的 WACC 和永续增长率重算 DCF。若 WACC 不高于增长率，或增长率超出模型的 0–5% 范围，则留空。</translation>
+    </message>
+    <message>
+        <source>LBO returns sensitivity</source>
+        <translation>杠杆收购回报敏感性分析</translation>
+    </message>
+    <message>
+        <source>entry x exit multiple</source>
+        <translation>进入倍数 × 退出倍数</translation>
+    </message>
+    <message>
+        <source>Entry multiple</source>
+        <translation>进入倍数</translation>
+    </message>
+    <message>
+        <source>Exit multiple</source>
+        <translation>退出倍数</translation>
+    </message>
+    <message>
+        <source>IRR</source>
+        <translation>IRR</translation>
+    </message>
+    <message>
+        <source>MOIC</source>
+        <translation>MOIC</translation>
+    </message>
+    <message>
+        <source>Rows: the multiple paid at entry; columns: the multiple at exit. Base case = the LBO Model tab's operating case and debt.</source>
+        <translation>行表示收购时支付的估值倍数，列表示退出时的估值倍数。基准情景采用“杠杆收购模型”中的经营假设和债务。</translation>
+    </message>
+    <message>
+        <source>Purchase price</source>
+        <translation>收购价格</translation>
+    </message>
+    <message>
+        <source> x run-rate synergies</source>
+        <translation> × 稳态协同收益</translation>
+    </message>
+    <message>
+        <source>Year-1 accretion / dilution</source>
+        <translation>首年增厚 / 摊薄</translation>
+    </message>
+    <message>
+        <source>Run-rate synergies (pre-tax)</source>
+        <translation>稳态协同收益（税前）</translation>
+    </message>
+    <message>
+        <source>Accretion %</source>
+        <translation>增厚 %</translation>
+    </message>
+    <message>
+        <source>Pro forma EPS</source>
+        <translation>备考 EPS</translation>
+    </message>
+    <message>
+        <source> x cash share of the price</source>
+        <translation> × 现金对价占比</translation>
+    </message>
+    <message>
+        <source>Cash share</source>
+        <translation>现金占比</translation>
+    </message>
+    <message>
+        <source>The cash part is paid from the acquirer cash entered, the rest with new debt at the cost of debt; the stock part is issued at the acquirer share price.</source>
+        <translation>现金对价先使用填入的收购方自有现金，不足部分按债务成本举债。股票对价按收购方股价增发。</translation>
+    </message>
+    <message>
+        <source>EPS</source>
+        <translation>EPS</translation>
+    </message>
+    <message>
+        <source>EPS bridge (year 1)</source>
+        <translation>EPS 变动分解（第 1 年）</translation>
+    </message>
+    <message>
+        <source>per acquirer share; the last step is the effect of the new shares</source>
+        <translation>每股收购方股票口径，最后一项为增发股份的影响</translation>
+    </message>
+    <message>
+        <source>Year %1</source>
+        <translation>第 %1 年</translation>
+    </message>
+    <message>
+        <source>Accretion / dilution</source>
+        <translation>增厚 / 摊薄</translation>
+    </message>
+    <message>
+        <source>Accretion / dilution by year</source>
+        <translation>逐年增厚 / 摊薄</translation>
+    </message>
+    <message>
+        <source>EPS change vs standalone</source>
+        <translation>相对独立经营的 EPS 变化</translation>
+    </message>
+    <message>
+        <source>OLS</source>
+        <translation>普通最小二乘法（OLS）</translation>
+    </message>
+    <message>
+        <source>Multiple</source>
+        <translation>多元回归</translation>
+    </message>
+    <message>
+        <source>premium</source>
+        <translation>溢价</translation>
+    </message>
+    <message>
+        <source>deal_value</source>
+        <translation>交易金额</translation>
+    </message>
+    <message>
+        <source>ev_revenue</source>
+        <translation>EV/营收</translation>
+    </message>
+    <message>
+        <source>ev_ebitda</source>
+        <translation>EV/EBITDA</translation>
+    </message>
+    <message>
+        <source>synergies</source>
+        <translation>协同收益</translation>
+    </message>
+    <message>
+        <source>saas</source>
+        <translation>SaaS</translation>
+    </message>
+    <message>
+        <source>ARR</source>
+        <translation>年度经常性收入（ARR）</translation>
+    </message>
+    <message>
+        <source> mo</source>
+        <translation> 个月</translation>
+    </message>
+    <message>
+        <source>marketplace</source>
+        <translation>交易平台</translation>
+    </message>
+    <message>
+        <source>Gross Merchandise Value</source>
+        <translation>商品交易总额</translation>
+    </message>
+    <message>
+        <source>Take Rate</source>
+        <translation>抽佣率</translation>
+    </message>
+    <message>
+        <source>Net Revenue</source>
+        <translation>净营收</translation>
+    </message>
+    <message>
+        <source>Liquidity Score (0-100)</source>
+        <translation>流动性评分（0–100）</translation>
+    </message>
+    <message>
+        <source>Supply-side Retention</source>
+        <translation>供给方留存率</translation>
+    </message>
+    <message>
+        <source>Demand-side Retention (repeat rate)</source>
+        <translation>需求方留存率（复购率）</translation>
+    </message>
+    <message>
+        <source>semiconductor</source>
+        <translation>半导体</translation>
+    </message>
+    <message>
+        <source>R&amp;D Intensity</source>
+        <translation>研发强度</translation>
+    </message>
+    <message>
+        <source>Design-win Backlog</source>
+        <translation>设计导入在手订单</translation>
+    </message>
+    <message>
+        <source>Process Node (nm)</source>
+        <translation>制程节点（纳米）</translation>
+    </message>
+    <message>
+        <source>Fabless</source>
+        <translation>无晶圆厂模式</translation>
+    </message>
+    <message>
+        <source>pharma</source>
+        <translation>制药</translation>
+    </message>
+    <message>
+        <source>biotech</source>
+        <translation>生物科技</translation>
+    </message>
+    <message>
+        <source>Cash Position</source>
+        <translation>现金余额</translation>
+    </message>
+    <message>
+        <source>Monthly Burn</source>
+        <translation>每月现金消耗</translation>
+    </message>
+    <message>
+        <source>Pipeline Value</source>
+        <translation>研发管线价值</translation>
+    </message>
+    <message>
+        <source>Lead Program Phase (1-3)</source>
+        <translation>核心项目临床阶段（1–3 期）</translation>
+    </message>
+    <message>
+        <source>Platform Value</source>
+        <translation>平台价值</translation>
+    </message>
+    <message>
+        <source>Partnership Revenue</source>
+        <translation>合作收入</translation>
+    </message>
+    <message>
+        <source>devices</source>
+        <translation>医疗器械</translation>
+    </message>
+    <message>
+        <source>Clinical Evidence (0-100)</source>
+        <translation>临床证据强度（0–100）</translation>
+    </message>
+    <message>
+        <source>Regulatory Clearances (FDA, CE)</source>
+        <translation>监管许可（FDA、CE）</translation>
+    </message>
+    <message>
+        <source>Reimbursement Coverage</source>
+        <translation>报销覆盖率</translation>
+    </message>
+    <message>
+        <source>Installed Base (units)</source>
+        <translation>装机量（台）</translation>
+    </message>
+    <message>
+        <source>Recurring Revenue</source>
+        <translation>经常性收入</translation>
+    </message>
+    <message>
+        <source>services</source>
+        <translation>医疗服务</translation>
+    </message>
+    <message>
+        <source>Same-store Growth</source>
+        <translation>同店增长率</translation>
+    </message>
+    <message>
+        <source>Commercial Payor Mix</source>
+        <translation>商业保险支付占比</translation>
+    </message>
+    <message>
+        <source>banking</source>
+        <translation>银行</translation>
+    </message>
+    <message>
+        <source>Loans</source>
+        <translation>贷款</translation>
+    </message>
+    <message>
+        <source>insurance</source>
+        <translation>保险</translation>
+    </message>
+    <message>
+        <source>Gross Written Premium</source>
+        <translation>总签单保费</translation>
+    </message>
+    <message>
+        <source>Combined Ratio</source>
+        <translation>综合成本率</translation>
+    </message>
+    <message>
+        <source>Loss Ratio</source>
+        <translation>赔付率</translation>
+    </message>
+    <message>
+        <source>Expense Ratio</source>
+        <translation>费用率</translation>
+    </message>
+    <message>
+        <source>Investment Yield</source>
+        <translation>投资收益率</translation>
+    </message>
+    <message>
+        <source>Book Value</source>
+        <translation>账面价值</translation>
+    </message>
+    <message>
+        <source>asset_management</source>
+        <translation>资产管理</translation>
+    </message>
+    <message>
+        <source>Assets Under Management</source>
+        <translation>管理资产规模</translation>
+    </message>
+    <message>
+        <source>Net Flows</source>
+        <translation>净流入</translation>
+    </message>
+    <message>
+        <source>Fee Rate (bps)</source>
+        <translation>费率（基点）</translation>
+    </message>
+    <message>
+        <source>Client Retention</source>
+        <translation>客户留存率</translation>
+    </message>
+    <message>
+        <source>Revenue per Advisor</source>
+        <translation>每位顾问营收</translation>
+    </message>
+    <message>
+        <source>Operating Margin</source>
+        <translation>营业利润率</translation>
+    </message>
+    <message>
+        <source>milestone</source>
+        <translation>里程碑</translation>
+    </message>
+    <message>
+        <source>revenue</source>
+        <translation>营收</translation>
+    </message>
+    <message>
+        <source>regulatory</source>
+        <translation>监管审批</translation>
+    </message>
+    <message>
+        <source>seed</source>
+        <translation>种子期</translation>
+    </message>
+    <message>
+        <source>early</source>
+        <translation>早期</translation>
+    </message>
+    <message>
+        <source>growth</source>
+        <translation>成长期</translation>
+    </message>
+    <message>
+        <source>Analysis failed [%1]: %2</source>
+        <translation>分析失败 [%1]，原始错误为 %2</translation>
+    </message>
+    <message>
+        <source>Not enough comparable companies for a regression</source>
+        <translation>可比公司数量不足，无法进行回归分析</translation>
+    </message>
+    <message>
+        <source>Regression needs at least %1 companies with enterprise value, revenue and EBITDA. Only %2 are available, leaving insufficient degrees of freedom.</source>
+        <translation>回归分析至少需要 %1 家具备企业价值、营收和 EBITDA 数据的可比公司。当前仅有 %2 家，统计自由度不足。</translation>
+    </message>
+    <message>
+        <source>Enter comparable companies above (name, EV, revenue, EBITDA and growth), paste rows or import CSV.</source>
+        <translation>在上方输入可比公司的名称、企业价值、营收、EBITDA 和增长率，也可粘贴表格行或导入 CSV。</translation>
+    </message>
+    <message>
+        <source>Or verify deals with a deal value and target revenue / EBITDA or both valuation multiples.</source>
+        <translation>也可核实含交易金额和目标公司营收、EBITDA 的交易，或核实同时具备两项估值倍数的交易。</translation>
+    </message>
+    <message>
+        <source>No precedent transactions to compare with yet</source>
+        <translation>暂无可供比较的先例交易</translation>
+    </message>
+    <message>
+        <source>Precedent analysis needs a verified EV/Revenue or EV/EBITDA multiple. Of %1 deals, %2 are verified and %3 verified deals have a multiple.</source>
+        <translation>先例交易分析需要已核实的 EV/营收或 EV/EBITDA 倍数。共 %1 笔交易，已核实 %2 笔，其中 %3 笔有估值倍数。</translation>
+    </message>
+    <message>
+        <source>Under Deal Database &gt; Deals, enter a multiple or deal value and target revenue / EBITDA. Save to mark the deal verified.</source>
+        <translation>在“交易数据库 &gt; 交易”中输入估值倍数，或输入交易金额和目标公司营收或 EBITDA。保存后将标记为已核实。</translation>
+    </message>
+    <message>
+        <source>Or enter comparable deals above, paste rows or import CSV.</source>
+        <translation>也可在上方输入可比交易、粘贴表格行或导入 CSV。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MaDealGrid</name>
+    <message>
+        <source>LOAD VERIFIED DEALS</source>
+        <translation>载入已核实交易</translation>
+    </message>
+    <message>
+        <source>Replace the rows with the deals you verified in the Deal Database</source>
+        <translation>用交易数据库中已核实的交易替换当前行</translation>
+    </message>
+    <message>
+        <source>LOAD ALL DEALS</source>
+        <translation>载入全部交易</translation>
+    </message>
+    <message>
+        <source>Replace the rows with every deal in the Deal Database, auto-extracted (unverified) ones included</source>
+        <translation>用交易数据库中的所有交易替换当前行，包括自动提取的未核实交易</translation>
+    </message>
+    <message>
+        <source>Replace the rows with the illustrative sample set</source>
+        <translation>用演示数据替换当前行</translation>
+    </message>
+    <message>
+        <source>SAMPLE</source>
+        <translation>示例</translation>
+    </message>
+    <message>
+        <source>PASTE JSON</source>
+        <translation>粘贴 JSON</translation>
+    </message>
+    <message>
+        <source>Replace the rows with a JSON array on the clipboard ([{"acquirer": ..., "target": ..., ...}])</source>
+        <translation>用剪贴板中的 JSON 数组替换当前行（[{"acquirer": ..., "target": ..., ...}]）</translation>
+    </message>
+    <message>
+        <source>Type or paste rows from a spreadsheet (company, EV, revenue, EBITDA, growth %)</source>
+        <translation>手动输入或从表格粘贴行（公司、EV、营收、EBITDA、增长率 %）</translation>
+    </message>
+    <message>
+        <source>Type or paste rows from a spreadsheet, or load the deals you verified</source>
+        <translation>手动输入、从表格粘贴或载入已核实的交易</translation>
+    </message>
+    <message>
+        <source>Could not read the Deal Database: %1</source>
+        <translation>无法读取交易数据库，原因是 %1</translation>
+    </message>
+    <message>
+        <source>Sample deals loaded: illustrative, rounded figures - replace them with your own.</source>
+        <translation>已载入示例交易。数字经过取整，仅供演示，请替换为自己的数据。</translation>
+    </message>
+    <message>
+        <source>Reading the Deal Database...</source>
+        <translation>正在读取交易数据库…</translation>
+    </message>
+    <message>
+        <source>Deal Database (unverified)</source>
+        <translation>交易数据库（未核实）</translation>
+    </message>
+    <message>
+        <source>Deal Database (verified)</source>
+        <translation>交易数据库（已核实）</translation>
+    </message>
+    <message>
+        <source>No verified deals yet (%1 unverified in the database). Verify deals in Deal Database &gt; Deals, or type them here.</source>
+        <translation>暂无已核实的交易（数据库中有 %1 笔未核实）。请前往“交易数据库 &gt; 交易”核实，或在此手动输入。</translation>
+    </message>
+    <message>
+        <source>The Deal Database is empty. Scan SEC filings or add deals in Deal Database &gt; Deals.</source>
+        <translation>交易数据库为空。请扫描 SEC 申报文件，或在“交易数据库 &gt; 交易”中添加交易。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n verified deal(s) loaded from the Deal Database.</source>
+        <translation>
+            <numerusform>已从交易数据库载入 %n 笔已核实的交易。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n deal(s) loaded, unverified ones included - check them before relying on the result.</source>
+        <translation>
+            <numerusform>已载入 %n 笔交易，含未核实交易。使用结果前请核对。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The clipboard does not hold a JSON array of deals (%1). Copy cells from a spreadsheet and use PASTE instead.</source>
+        <translation>剪贴板内容不是交易 JSON 数组（%1）。请复制表格单元格后点击“粘贴”。</translation>
+    </message>
+    <message>
+        <source>not an array</source>
+        <translation>非数组</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s) pasted from JSON.</source>
+        <translation>
+            <numerusform>已从 JSON 粘贴 %n 行。</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MaDealsModel</name>
+    <message>
+        <source>UNVERIFIED</source>
+        <translation>未核实</translation>
+    </message>
+    <message>
+        <source>VERIFIED</source>
+        <translation>已核实</translation>
+    </message>
+    <message>
+        <source>Deal extracted</source>
+        <translation>已提取交易</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>已读取</translation>
+    </message>
+    <message>
+        <source>Checked by you on %1</source>
+        <translation>你已于 %1 核实</translation>
+    </message>
+    <message>
+        <source>Auto-extracted from an SEC filing and not checked yet. Open the filing, then Edit and Save (or Mark verified) once the figures are right.</source>
+        <translation>从 SEC 申报文件自动提取，尚未核实。请打开文件核对数字，确认后编辑并保存，或点击“标记为已核实”。</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>科技</translation>
+    </message>
+    <message>
+        <source>Healthcare</source>
+        <translation>医疗保健</translation>
+    </message>
+    <message>
+        <source>Financial Services</source>
+        <translation>金融服务</translation>
+    </message>
+    <message>
+        <source>Industrials</source>
+        <translation>工业</translation>
+    </message>
+    <message>
+        <source>Consumer Discretionary</source>
+        <translation>可选消费</translation>
+    </message>
+    <message>
+        <source>Consumer Staples</source>
+        <translation>必需消费</translation>
+    </message>
+    <message>
+        <source>Energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>Materials</source>
+        <translation>材料</translation>
+    </message>
+    <message>
+        <source>Real Estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Utilities</source>
+        <translation>公用事业</translation>
+    </message>
+    <message>
+        <source>Telecommunications</source>
+        <translation>电信</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>传媒</translation>
+    </message>
+    <message>
+        <source>Acquisition</source>
+        <translation>收购</translation>
+    </message>
+    <message>
+        <source>Merger</source>
+        <translation>合并</translation>
+    </message>
+    <message>
+        <source>Takeover</source>
+        <translation>接管</translation>
+    </message>
+    <message>
+        <source>Asset Purchase</source>
+        <translation>资产收购</translation>
+    </message>
+    <message>
+        <source>Joint Venture</source>
+        <translation>合资</translation>
+    </message>
+    <message>
+        <source>Reverse Merger</source>
+        <translation>反向合并</translation>
+    </message>
+    <message>
+        <source>Announced</source>
+        <translation>已公告</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>待完成</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>Terminated</source>
+        <translation>已终止</translation>
+    </message>
+    <message>
+        <source>Withdrawn</source>
+        <translation>已撤回</translation>
+    </message>
+    <message>
+        <source>SEC filing (completed by you)</source>
+        <translation>SEC 申报文件（你已补全）</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>手动录入</translation>
+    </message>
+    <message>
+        <source>SEC filing</source>
+        <translation>SEC 申报文件</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MaDealsWorkspace</name>
+    <message>
+        <source>Acquirer</source>
+        <translation>收购方</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>目标公司</translation>
+    </message>
+    <message>
+        <source>EV/EBITDA</source>
+        <translation>EV/EBITDA</translation>
+    </message>
+    <message>
+        <source>8-K (items 1.01 / 2.01)</source>
+        <translation>8-K（第 1.01 / 2.01 项）</translation>
+    </message>
+    <message>
+        <source>S-4 (stock deals)</source>
+        <translation>S-4（换股交易）</translation>
+    </message>
+    <message>
+        <source>DEFM14A (merger proxy)</source>
+        <translation>DEFM14A（合并委托投票说明书）</translation>
+    </message>
+    <message>
+        <source>PREM14A (preliminary proxy)</source>
+        <translation>PREM14A（初步委托投票说明书）</translation>
+    </message>
+    <message>
+        <source>425 (deal communications)</source>
+        <translation>425（交易沟通材料）</translation>
+    </message>
+    <message>
+        <source>SC TO-T (tender offer)</source>
+        <translation>SC TO-T（要约收购）</translation>
+    </message>
+    <message>
+        <source>SC 14D9 (target response)</source>
+        <translation>SC 14D9（目标公司回应）</translation>
+    </message>
+    <message>
+        <source>SC 13E-3 (going private)</source>
+        <translation>SC 13E-3（私有化）</translation>
+    </message>
+    <message>
+        <source>Loading deals...</source>
+        <translation>正在载入交易…</translation>
+    </message>
+    <message>
+        <source>Filter - acquirer, target, industry, status...</source>
+        <translation>筛选收购方、目标公司、行业、状态…</translation>
+    </message>
+    <message>
+        <source>All deals</source>
+        <translation>全部交易</translation>
+    </message>
+    <message>
+        <source>Unverified only</source>
+        <translation>仅未核实</translation>
+    </message>
+    <message>
+        <source>Verified only</source>
+        <translation>仅已核实</translation>
+    </message>
+    <message>
+        <source>ADD DEAL</source>
+        <translation>添加交易</translation>
+    </message>
+    <message>
+        <source>EDIT</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>MARK VERIFIED</source>
+        <translation>标记为已核实</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>EXPORT CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>RELOAD</source>
+        <translation>重新载入</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Announced</source>
+        <translation>公告日</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>EV/Rev</source>
+        <translation>EV/营收</translation>
+    </message>
+    <message>
+        <source>Prem. 1D</source>
+        <translation>1 日溢价</translation>
+    </message>
+    <message>
+        <source>Cash %</source>
+        <translation>现金占比 %</translation>
+    </message>
+    <message>
+        <source>Industry</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>Deal status</source>
+        <translation>交易状态</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Loading the deal database…</source>
+        <translation>正在载入交易数据库…</translation>
+    </message>
+    <message>
+        <source>Enter a deal you know. Saved deals count as verified and are used by Precedent Txns and Regression.</source>
+        <translation>输入一笔已知交易。保存后视为已核实，可用于先例交易分析和回归分析。</translation>
+    </message>
+    <message>
+        <source>Could not load the deal database</source>
+        <translation>无法载入交易数据库</translation>
+    </message>
+    <message>
+        <source>No deals in your database yet</source>
+        <translation>数据库中暂无交易</translation>
+    </message>
+    <message>
+        <source>Deals you enter, or extract from SEC filings, are kept here on this computer. Verified deals feed Precedent Txns and Regression.</source>
+        <translation>手动输入或从 SEC 申报文件提取的交易保存在本机。已核实的交易用于先例交易分析和回归分析。</translation>
+    </message>
+    <message>
+        <source>Extracted deals start UNVERIFIED until you check them</source>
+        <translation>提取的交易在核对前均为未核实状态</translation>
+    </message>
+    <message>
+        <source>SCAN SEC FILINGS</source>
+        <translation>扫描 SEC 申报文件</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n deal(s)</source>
+        <translation>
+            <numerusform>%n 笔交易</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 deal(s), %2 verified by you, %3 unverified.</source>
+        <translation>共 %1 笔交易，你已核实 %2 笔，另有 %3 笔未核实。</translation>
+    </message>
+    <message>
+        <source>Showing %1.</source>
+        <translation>当前显示 %1 笔。</translation>
+    </message>
+    <message>
+        <source>UNVERIFIED deals were extracted automatically from SEC filings and can be wrong: open the filing, then EDIT and save (or MARK VERIFIED) once the figures are right. Only verified deals feed Precedent Txns and Regression.</source>
+        <translation>未核实交易由系统从 SEC 申报文件自动提取，可能有误。请打开文件核对数字，确认后编辑并保存或标记为已核实。只有已核实的交易会用于先例交易分析和回归分析。</translation>
+    </message>
+    <message>
+        <source>MARK UNVERIFIED</source>
+        <translation>标记为未核实</translation>
+    </message>
+    <message>
+        <source>Marking unverified...</source>
+        <translation>正在标记为未核实…</translation>
+    </message>
+    <message>
+        <source>Marking verified...</source>
+        <translation>正在标记为已核实…</translation>
+    </message>
+    <message>
+        <source>Delete deal</source>
+        <translation>删除交易</translation>
+    </message>
+    <message>
+        <source>Delete %1 / %2 from your deal database? The SEC filing stays in the filing list.</source>
+        <translation>从交易数据库删除 %1 / %2 吗？SEC 申报文件仍会保留在文件列表中。</translation>
+    </message>
+    <message>
+        <source>Deleting deal...</source>
+        <translation>正在删除交易…</translation>
+    </message>
+    <message>
+        <source>CSV file (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Export deals</source>
+        <translation>导出交易</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>已核实</translation>
+    </message>
+    <message>
+        <source>Acquirer ticker</source>
+        <translation>收购方股票代码</translation>
+    </message>
+    <message>
+        <source>Target ticker</source>
+        <translation>目标公司股票代码</translation>
+    </message>
+    <message>
+        <source>Deal value (USD)</source>
+        <translation>交易金额（USD）</translation>
+    </message>
+    <message>
+        <source>EV/Revenue</source>
+        <translation>EV/营收</translation>
+    </message>
+    <message>
+        <source>Target revenue (USD)</source>
+        <translation>目标公司营收（USD）</translation>
+    </message>
+    <message>
+        <source>Target EBITDA (USD)</source>
+        <translation>目标公司 EBITDA（USD）</translation>
+    </message>
+    <message>
+        <source>Premium 1-day %</source>
+        <translation>1 日溢价 %</translation>
+    </message>
+    <message>
+        <source>Stock %</source>
+        <translation>股票占比 %</translation>
+    </message>
+    <message>
+        <source>Payment</source>
+        <translation>支付方式</translation>
+    </message>
+    <message>
+        <source>Deal type</source>
+        <translation>交易类型</translation>
+    </message>
+    <message>
+        <source>Verified at</source>
+        <translation>核实时间</translation>
+    </message>
+    <message>
+        <source>Filing</source>
+        <translation>申报文件</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Deal ID</source>
+        <translation>交易 ID</translation>
+    </message>
+    <message numerus="yes">
+        <source>Exported %n deal(s) to %1.</source>
+        <translation>
+            <numerusform>已导出 %n 笔交易至 %1。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not write %1.</source>
+        <translation>无法写入 %1。</translation>
+    </message>
+    <message>
+        <source>Add deal</source>
+        <translation>添加交易</translation>
+    </message>
+    <message>
+        <source>Edit deal</source>
+        <translation>编辑交易</translation>
+    </message>
+    <message>
+        <source>This deal was extracted automatically and is UNVERIFIED. Check each field against the filing; saving marks it verified by you.</source>
+        <translation>此交易由系统自动提取，尚未核实。请对照申报文件逐项检查，保存后将标记为你已核实。</translation>
+    </message>
+    <message>
+        <source>Open the SEC filing</source>
+        <translation>打开 SEC 申报文件</translation>
+    </message>
+    <message>
+        <source>Acquirer *</source>
+        <translation>收购方 *</translation>
+    </message>
+    <message>
+        <source>Target *</source>
+        <translation>目标公司 *</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Deal value</source>
+        <translation>交易金额</translation>
+    </message>
+    <message>
+        <source>e.g. 68.7B or 350M</source>
+        <translation>例如 68.7B 或 350M</translation>
+    </message>
+    <message>
+        <source>EV / Revenue (x)</source>
+        <translation>EV / 营收（倍）</translation>
+    </message>
+    <message>
+        <source>e.g. 8.7</source>
+        <translation>例如 8.7</translation>
+    </message>
+    <message>
+        <source>EV / EBITDA (x)</source>
+        <translation>EV / EBITDA（倍）</translation>
+    </message>
+    <message>
+        <source>e.g. 23.1</source>
+        <translation>例如 23.1</translation>
+    </message>
+    <message>
+        <source>Target revenue</source>
+        <translation>目标公司营收</translation>
+    </message>
+    <message>
+        <source>LTM, optional</source>
+        <translation>近 12 个月，可选</translation>
+    </message>
+    <message>
+        <source>Target EBITDA</source>
+        <translation>目标公司 EBITDA</translation>
+    </message>
+    <message>
+        <source>Premium, 1 day (%)</source>
+        <translation>1 日溢价（%）</translation>
+    </message>
+    <message>
+        <source>e.g. 45.3</source>
+        <translation>例如 45.3</translation>
+    </message>
+    <message>
+        <source>Cash (%)</source>
+        <translation>现金占比（%）</translation>
+    </message>
+    <message>
+        <source>Stock (%)</source>
+        <translation>股票占比（%）</translation>
+    </message>
+    <message>
+        <source>Saving marks this deal as verified by you.</source>
+        <translation>保存后将标记为你已核实。</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Enter the acquirer's name.</source>
+        <translation>请输入收购方名称。</translation>
+    </message>
+    <message>
+        <source>Enter the target's name.</source>
+        <translation>请输入目标公司名称。</translation>
+    </message>
+    <message>
+        <source>Enter the announcement date as YYYY-MM-DD.</source>
+        <translation>请按 YYYY-MM-DD 格式输入公告日期。</translation>
+    </message>
+    <message>
+        <source>Saving deal...</source>
+        <translation>正在保存交易…</translation>
+    </message>
+    <message>
+        <source>Marked unverified.</source>
+        <translation>已标记为未核实。</translation>
+    </message>
+    <message>
+        <source>Saved - marked verified by you.</source>
+        <translation>已保存并标记为你已核实。</translation>
+    </message>
+    <message>
+        <source>Saved</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>Deal deleted.</source>
+        <translation>交易已删除。</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>已删除</translation>
+    </message>
+    <message>
+        <source>Could not load the deal database: %1</source>
+        <translation>无法载入交易数据库，原因是 %1</translation>
+    </message>
+    <message>
+        <source>Could not load the stored filings: %1</source>
+        <translation>无法载入已存申报文件，原因是 %1</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Finds M&amp;A filings on SEC EDGAR (free full-text search; at most 8 requests a second, as SEC's fair-access rules ask). Deals extracted from them are stored as UNVERIFIED.</source>
+        <translation>在 SEC EDGAR 免费全文检索并购申报文件，遵循 SEC 公平访问规则，每秒最多请求 8 次。提取的交易将以未核实状态保存。</translation>
+    </message>
+    <message>
+        <source>Forms:</source>
+        <translation>表单类型</translation>
+    </message>
+    <message>
+        <source>Last</source>
+        <translation>最近</translation>
+    </message>
+    <message>
+        <source> days</source>
+        <translation> 天</translation>
+    </message>
+    <message>
+        <source>Read up to</source>
+        <translation>最多读取</translation>
+    </message>
+    <message>
+        <source> filings</source>
+        <translation> 份文件</translation>
+    </message>
+    <message>
+        <source>How many high-confidence filings to read for deal terms (each one is a download from SEC). 0 = only list the filings.</source>
+        <translation>读取高置信度文件以提取交易条款的数量上限（每份均需从 SEC 下载）。0 表示仅列出文件。</translation>
+    </message>
+    <message>
+        <source>SCAN</source>
+        <translation>扫描</translation>
+    </message>
+    <message>
+        <source>OPEN FILING</source>
+        <translation>打开申报文件</translation>
+    </message>
+    <message>
+        <source>Open the filing's index page on sec.gov in your browser</source>
+        <translation>在浏览器中打开 sec.gov 上的文件索引页</translation>
+    </message>
+    <message>
+        <source>EXTRACT DEAL</source>
+        <translation>提取交易</translation>
+    </message>
+    <message>
+        <source>Read this filing and store its deal as UNVERIFIED (or complete it yourself when the filing does not name both parties clearly)</source>
+        <translation>读取文件并将交易标记为未核实。若文件未明确列出双方，请手动补全。</translation>
+    </message>
+    <message>
+        <source>Filed</source>
+        <translation>申报日</translation>
+    </message>
+    <message>
+        <source>Form</source>
+        <translation>表单</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Ticker</source>
+        <translation>股票代码</translation>
+    </message>
+    <message>
+        <source>8-K items</source>
+        <translation>8-K 项目</translation>
+    </message>
+    <message>
+        <source>Confidence</source>
+        <translation>置信度</translation>
+    </message>
+    <message>
+        <source>Deal</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>Why it matched</source>
+        <translation>匹配原因</translation>
+    </message>
+    <message>
+        <source>Loading the stored filings…</source>
+        <translation>正在载入已存申报文件…</translation>
+    </message>
+    <message>
+        <source>No SEC filings stored yet</source>
+        <translation>暂无已存 SEC 申报文件</translation>
+    </message>
+    <message>
+        <source>SCAN reads SEC EDGAR for recent M&amp;A filings of the form types above, stores them on this computer and extracts their deals (UNVERIFIED until you check them).</source>
+        <translation>扫描会从 SEC EDGAR 获取上述表单类型的近期并购申报文件，保存在本机并提取交易。核实前一律标记为未核实。</translation>
+    </message>
+    <message>
+        <source>SEC EDGAR · free, rate-limited · never started automatically</source>
+        <translation>SEC EDGAR · 免费，有限流 · 仅手动启动</translation>
+    </message>
+    <message>
+        <source>Stopping the scan...</source>
+        <translation>正在停止扫描…</translation>
+    </message>
+    <message>
+        <source>A scan is running...</source>
+        <translation>正在扫描…</translation>
+    </message>
+    <message>
+        <source>Choose at least one form type.</source>
+        <translation>请至少选择一种表单类型。</translation>
+    </message>
+    <message>
+        <source>Wait for the filing being read to finish, then scan.</source>
+        <translation>请等待当前文件读取完毕后再扫描。</translation>
+    </message>
+    <message>
+        <source>Searching SEC full-text index...</source>
+        <translation>正在搜索 SEC 全文索引…</translation>
+    </message>
+    <message>
+        <source>Scanning SEC EDGAR...</source>
+        <translation>正在扫描 SEC EDGAR…</translation>
+    </message>
+    <message>
+        <source>%1 filings, %2 new deals</source>
+        <translation>%1 份文件，%2 笔新交易</translation>
+    </message>
+    <message>
+        <source>Scan finished in %1 s: %2 filings found, %3 new deals (UNVERIFIED).</source>
+        <translation>扫描耗时 %1 秒。找到 %2 份文件、%3 笔新交易（未核实）。</translation>
+    </message>
+    <message>
+        <source>%1 unverified deals refreshed.</source>
+        <translation>已刷新 %1 笔未核实交易。</translation>
+    </message>
+    <message>
+        <source>%1 filings did not name both parties clearly and were not stored as deals - use EXTRACT DEAL to complete one yourself.</source>
+        <translation>有 %1 份文件未明确列出交易双方，未保存为交易。请点击“提取交易”手动补全。</translation>
+    </message>
+    <message>
+        <source>%1 filings could not be read.</source>
+        <translation>有 %1 份文件无法读取。</translation>
+    </message>
+    <message>
+        <source>%1 more high-confidence filings were not read (limit) - raise "Read up to" or scan again.</source>
+        <translation>受数量限制，另有 %1 份高置信度文件未读取。请调高“最多读取”或再次扫描。</translation>
+    </message>
+    <message>
+        <source>Scan finished</source>
+        <translation>扫描完成</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scan stopped. %n filing(s) kept.</source>
+        <translation>
+            <numerusform>扫描已停止，保留了 %n 份文件。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scan failed</source>
+        <translation>扫描失败</translation>
+    </message>
+    <message>
+        <source>Scan stopped</source>
+        <translation>扫描已停止</translation>
+    </message>
+    <message>
+        <source>Reading %1 (%2)...</source>
+        <translation>正在读取 %1（%2）…</translation>
+    </message>
+    <message>
+        <source>This filing does not name both parties clearly - complete the deal yourself.</source>
+        <translation>此文件未明确列出交易双方，请手动补全。</translation>
+    </message>
+    <message>
+        <source>The filing could not be read reliably (%1). Fill in what is missing and check every pre-filled figure against the filing before you save - the deal is stored as verified by you.</source>
+        <translation>无法可靠读取文件（%1）。请补全缺失内容并对照文件核实所有预填数字，保存后交易将标记为你已核实。</translation>
+    </message>
+    <message>
+        <source>You already verified this filing's deal - it was kept as you saved it.</source>
+        <translation>你已核实此文件中的交易，系统保留了你保存的内容。</translation>
+    </message>
+    <message>
+        <source>Deal stored as UNVERIFIED: %1 / %2. Check it on the Deals tab.</source>
+        <translation>已将交易 %1 / %2 存为未核实，请在“交易”选项卡核对。</translation>
     </message>
 </context>
 <context>
@@ -49894,6 +53616,1090 @@ Account: %2</source>
     <message>
         <source>QUALITY: %1%</source>
         <translation>质量：%1%</translation>
+    </message>
+    <message>
+        <source> · as of </source>
+        <translation> · 截至 </translation>
+    </message>
+    <message>
+        <source>annual report</source>
+        <translation>年度报告</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Loading %1…</source>
+        <translation>正在载入 %1…</translation>
+    </message>
+    <message>
+        <source>COMPANY</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Ticker</source>
+        <translation>股票代码</translation>
+    </message>
+    <message>
+        <source>Revenue</source>
+        <translation>营收</translation>
+    </message>
+    <message>
+        <source>ISSUER</source>
+        <translation>发行方</translation>
+    </message>
+    <message>
+        <source>MANAGEMENT</source>
+        <translation>管理层</translation>
+    </message>
+    <message>
+        <source>PEERS</source>
+        <translation>同业公司</translation>
+    </message>
+    <message>
+        <source>CORRELATED</source>
+        <translation>相关标的</translation>
+    </message>
+    <message>
+        <source>SUBSIDIARIES</source>
+        <translation>子公司</translation>
+    </message>
+    <message>
+        <source>SUPPLY CHAIN</source>
+        <translation>供应链</translation>
+    </message>
+    <message>
+        <source>% HELD</source>
+        <translation>持股比例</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>SHARES</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>52W</source>
+        <translation>52 周</translation>
+    </message>
+    <message>
+        <source>MKT CAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>ρ 1Y</source>
+        <translation>1 年 ρ</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>JURISDICTION</source>
+        <translation>注册地</translation>
+    </message>
+    <message>
+        <source>AUM</source>
+        <translation>管理规模</translation>
+    </message>
+    <message>
+        <source>HOLDINGS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>YIELD</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>CATEGORY</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>FLOAT</source>
+        <translation>流通股</translation>
+    </message>
+    <message>
+        <source>INSIDERS</source>
+        <translation>内部人</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%2 的%1</translation>
+    </message>
+    <message>
+        <source>industry screen</source>
+        <translation>行业筛选</translation>
+    </message>
+    <message>
+        <source>generic — not comparable</source>
+        <translation>通用样本，不具可比性</translation>
+    </message>
+    <message>
+        <source>Holder</source>
+        <translation>持有人</translation>
+    </message>
+    <message>
+        <source>% held</source>
+        <translation>持股比例</translation>
+    </message>
+    <message>
+        <source>FUNDS</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>Reported</source>
+        <translation>披露日</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>姓名</translation>
+    </message>
+    <message>
+        <source>Gross margin</source>
+        <translation>毛利率</translation>
+    </message>
+    <message>
+        <source>Operating margin</source>
+        <translation>营业利润率</translation>
+    </message>
+    <message>
+        <source>Net margin</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>Customers and suppliers are not available from free sources</source>
+        <translation>免费数据源不提供客户和供应商名单</translation>
+    </message>
+    <message>
+        <source>company</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>institution</source>
+        <translation>机构</translation>
+    </message>
+    <message>
+        <source>fund</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>person</source>
+        <translation>个人</translation>
+    </message>
+    <message>
+        <source>index</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>width = %1</source>
+        <translation>线宽 = %1</translation>
+    </message>
+    <message>
+        <source>owns / holds</source>
+        <translation>拥有 / 持有</translation>
+    </message>
+    <message>
+        <source>position value</source>
+        <translation>持仓市值</translation>
+    </message>
+    <message>
+        <source>change</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>correlation</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>OWNERS</source>
+        <translation>股东</translation>
+    </message>
+    <message>
+        <source>HOLDINGS / FUNDS</source>
+        <translation>持仓 / 基金</translation>
+    </message>
+    <message>
+        <source>Mapping owners, insiders, management, peers and filings…</source>
+        <translation>正在绘制股东、内部人、管理层、同业及申报文件的关系图…</translation>
+    </message>
+    <message>
+        <source>layout %1 ms · scene %2 ms</source>
+        <translation>布局 %1 毫秒 · 场景 %2 毫秒</translation>
+    </message>
+    <message>
+        <source>Fit the map to the view (Home) · zoom %1 %</source>
+        <translation>适应窗口（Home）· 缩放 %1 %</translation>
+    </message>
+    <message>
+        <source>RELATIONSHIP MAP</source>
+        <translation>关系图谱</translation>
+    </message>
+    <message>
+        <source>Company or fund: ticker, name or ISIN</source>
+        <translation>公司或基金的代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>Company to map</source>
+        <translation>绘制关系图的公司</translation>
+    </message>
+    <message>
+        <source>Back to the previous company (Alt+Left)</source>
+        <translation>返回上一家公司（Alt+左方向键）</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>后退</translation>
+    </message>
+    <message>
+        <source>Forward (Alt+Right)</source>
+        <translation>前进（Alt+右方向键）</translation>
+    </message>
+    <message>
+        <source>Forward</source>
+        <translation>前进</translation>
+    </message>
+    <message>
+        <source>Relationship map — %1</source>
+        <translation>关系图谱 — %1</translation>
+    </message>
+    <message>
+        <source>Ownership and market</source>
+        <translation>股权与市场</translation>
+    </message>
+    <message>
+        <source>Top institutional holders</source>
+        <translation>主要机构持有人</translation>
+    </message>
+    <message>
+        <source>Market cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>ρ 1y</source>
+        <translation>1 年 ρ</translation>
+    </message>
+    <message>
+        <source>Relationship map</source>
+        <translation>关系图谱</translation>
+    </message>
+    <message>
+        <source>Edge width = %1</source>
+        <translation>连线宽度 = %1</translation>
+    </message>
+    <message>
+        <source>Edge metric</source>
+        <translation>连线指标</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>深度</translation>
+    </message>
+    <message>
+        <source>Sources: Yahoo Finance (holders, insiders, peers, prices), SEC EDGAR Exhibit 21 (subsidiaries), correlations computed from daily returns.</source>
+        <translation>数据来自 Yahoo Finance（持有人、内部人、同业、价格）和 SEC EDGAR 附件 21（子公司）。相关系数根据日收益率计算。</translation>
+    </message>
+    <message>
+        <source>TIERED</source>
+        <translation>分列</translation>
+    </message>
+    <message>
+        <source>Ranked columns around the company card (1)</source>
+        <translation>围绕公司卡片按排名分列（1）</translation>
+    </message>
+    <message>
+        <source>HIERARCHY</source>
+        <translation>层级</translation>
+    </message>
+    <message>
+        <source>Owners above, the market below (2)</source>
+        <translation>上方为股东，下方为市场（2）</translation>
+    </message>
+    <message>
+        <source>Groups in sectors, bubbles sized by value (3)</source>
+        <translation>按扇区分组，气泡大小表示价值（3）</translation>
+    </message>
+    <message>
+        <source>Force-directed (4)</source>
+        <translation>力导向布局（4）</translation>
+    </message>
+    <message>
+        <source>SANKEY</source>
+        <translation>桑基图</translation>
+    </message>
+    <message>
+        <source>Ownership flows into the company (5)</source>
+        <translation>持股关系流向公司（5）</translation>
+    </message>
+    <message>
+        <source>MATRIX</source>
+        <translation>矩阵</translation>
+    </message>
+    <message>
+        <source>Correlation matrix of the peer set (6)</source>
+        <translation>同业公司相关矩阵（6）</translation>
+    </message>
+    <message>
+        <source>Edge width = percent held</source>
+        <translation>连线宽度 = 持股比例</translation>
+    </message>
+    <message>
+        <source>Edge width = position value</source>
+        <translation>连线宽度 = 持仓市值</translation>
+    </message>
+    <message>
+        <source>CHANGE</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>Edge width = change of the position / return</source>
+        <translation>连线宽度 = 持仓变动 / 回报率</translation>
+    </message>
+    <message>
+        <source>ρ CORR</source>
+        <translation>ρ 相关性</translation>
+    </message>
+    <message>
+        <source>Edge width = correlation of daily returns</source>
+        <translation>连线宽度 = 日收益率相关系数</translation>
+    </message>
+    <message>
+        <source>1 HOP</source>
+        <translation>一阶</translation>
+    </message>
+    <message>
+        <source>Relationships of the company</source>
+        <translation>公司的直接关系</translation>
+    </message>
+    <message>
+        <source>2 HOPS</source>
+        <translation>二阶</translation>
+    </message>
+    <message>
+        <source>Also the links among them: peer correlations, fund families</source>
+        <translation>同时显示关联实体之间的关系，如同业相关性和基金家族</translation>
+    </message>
+    <message>
+        <source>Fit the map to the view (Home)</source>
+        <translation>适应窗口（Home）</translation>
+    </message>
+    <message>
+        <source>Shapes and edge widths</source>
+        <translation>图形与连线宽度</translation>
+    </message>
+    <message>
+        <source>TABLES</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>The tables and charts under the map</source>
+        <translation>关系图下方的表格和图表</translation>
+    </message>
+    <message>
+        <source>Graph as PNG…</source>
+        <translation>导出关系图为 PNG…</translation>
+    </message>
+    <message>
+        <source>Nodes as CSV…</source>
+        <translation>导出节点为 CSV…</translation>
+    </message>
+    <message>
+        <source>Edges as CSV…</source>
+        <translation>导出连线为 CSV…</translation>
+    </message>
+    <message>
+        <source>Current table as CSV…</source>
+        <translation>导出当前表格为 CSV…</translation>
+    </message>
+    <message>
+        <source>EXPORT</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>PNG of the graph, CSV of nodes, edges or the table</source>
+        <translation>导出 PNG 关系图或 CSV 节点、连线、表格</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Fetch the map again (bypasses the remembered copy)</source>
+        <translation>重新获取关系图（跳过缓存）</translation>
+    </message>
+    <message>
+        <source>SHOW</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Show or hide this relationship type</source>
+        <translation>显示或隐藏此关系类型</translation>
+    </message>
+    <message>
+        <source>TOP</source>
+        <translation>前几名</translation>
+    </message>
+    <message>
+        <source>Entities shown per group; the rest fold into "+ n more"</source>
+        <translation>每组显示的实体数量，其余折叠至“另有 n 个”</translation>
+    </message>
+    <message>
+        <source>Top N per group</source>
+        <translation>每组前 N 名</translation>
+    </message>
+    <message>
+        <source>Find in graph  /</source>
+        <translation>图内查找  /</translation>
+    </message>
+    <message>
+        <source>Find in graph</source>
+        <translation>图内查找</translation>
+    </message>
+    <message>
+        <source>Nothing on the map matches "%1"</source>
+        <translation>图中没有匹配“%1”的内容</translation>
+    </message>
+    <message>
+        <source>INSIDER % HELD</source>
+        <translation>内部人持股比例</translation>
+    </message>
+    <message>
+        <source>INST % HELD</source>
+        <translation>机构持股比例</translation>
+    </message>
+    <message>
+        <source>INST HOLDERS</source>
+        <translation>机构持有人</translation>
+    </message>
+    <message>
+        <source>NET INSIDER 6M</source>
+        <translation>内部人半年净交易</translation>
+    </message>
+    <message>
+        <source>TOP HOLDER</source>
+        <translation>最大持有人</translation>
+    </message>
+    <message>
+        <source>SHORT % FLOAT</source>
+        <translation>卖空占流通股比例</translation>
+    </message>
+    <message>
+        <source>β · ρ SECTOR</source>
+        <translation>β · 行业 ρ</translation>
+    </message>
+    <message>
+        <source>Mapping %1: owners, insiders, management, peers and filings…</source>
+        <translation>正在绘制 %1 的股东、内部人、管理层、同业及申报文件关系图…</translation>
+    </message>
+    <message>
+        <source>Looking up %1…</source>
+        <translation>正在查找 %1…</translation>
+    </message>
+    <message>
+        <source>No company matches "%1" — try a ticker, the name or an ISIN.</source>
+        <translation>未找到与“%1”匹配的公司。请尝试股票代码、名称或 ISIN。</translation>
+    </message>
+    <message>
+        <source>"%1" matches more than one listing — pick one from the list.</source>
+        <translation>“%1”匹配多个上市证券，请从列表中选择。</translation>
+    </message>
+    <message>
+        <source>Opening on a company from your watchlists…</source>
+        <translation>正在从你的自选股中打开一家公司…</translation>
+    </message>
+    <message>
+        <source>Loading %1 · 0 of %2 sections</source>
+        <translation>正在加载 %1 · 已加载 0 / %2 个部分</translation>
+    </message>
+    <message>
+        <source>Retrying · %1 loaded</source>
+        <translation>正在重试 · 已加载 %1</translation>
+    </message>
+    <message>
+        <source>Loading %1 · %2 of %3 sections</source>
+        <translation>正在加载 %1 · 已加载 %2 / %3 个部分</translation>
+    </message>
+    <message>
+        <source>All sections loaded</source>
+        <translation>已加载全部内容</translation>
+    </message>
+    <message>
+        <source>Some sections still did not load</source>
+        <translation>仍有部分内容未能加载</translation>
+    </message>
+    <message>
+        <source>Loaded in %1 s</source>
+        <translation>加载耗时 %1 秒</translation>
+    </message>
+    <message>
+        <source>Remembered map</source>
+        <translation>缓存的关系图</translation>
+    </message>
+    <message>
+        <source>Retry failed — %1</source>
+        <translation>重试失败 — %1</translation>
+    </message>
+    <message>
+        <source>Could not map %1</source>
+        <translation>无法为 %1 绘制关系图</translation>
+    </message>
+    <message>
+        <source>The relationship data could not be loaded.</source>
+        <translation>无法加载关系数据。</translation>
+    </message>
+    <message>
+        <source>Retrying %1…</source>
+        <translation>正在重试 %1…</translation>
+    </message>
+    <message>
+        <source>%1 has no corporate relationships</source>
+        <translation>%1 无企业关联关系</translation>
+    </message>
+    <message>
+        <source>Owners, insiders, management, peers and filings exist for companies and funds. %1 is a %2 — its price and history are in Markets.</source>
+        <translation>关系图仅展示公司和基金的股东、内部人、管理层、同业及申报文件。%1 属于%2，请前往“市场”查看价格和历史数据。</translation>
+    </message>
+    <message>
+        <source>OPEN IN MARKETS</source>
+        <translation>在市场中打开</translation>
+    </message>
+    <message>
+        <source>No correlation matrix for %1</source>
+        <translation>暂无 %1 的相关矩阵</translation>
+    </message>
+    <message>
+        <source>The price history of the peer set is still loading.</source>
+        <translation>正在加载同业公司的历史价格。</translation>
+    </message>
+    <message>
+        <source>The peer set's price history did not load — use RETRY on the notice, or another layout.</source>
+        <translation>同业公司历史价格加载失败，请点击通知中的“重试”或切换布局。</translation>
+    </message>
+    <message>
+        <source>top 10 holdings</source>
+        <translation>前十大持仓</translation>
+    </message>
+    <message>
+        <source>TOP-10 WEIGHT</source>
+        <translation>前十大持仓权重</translation>
+    </message>
+    <message>
+        <source>TOP SECTOR</source>
+        <translation>第一大行业</translation>
+    </message>
+    <message>
+        <source>listed</source>
+        <translation>已列出</translation>
+    </message>
+    <message>
+        <source>TOP HOLDING</source>
+        <translation>第一大持仓</translation>
+    </message>
+    <message>
+        <source>52W CHANGE</source>
+        <translation>52 周涨跌幅</translation>
+    </message>
+    <message>
+        <source>%1 of float</source>
+        <translation>占流通股的 %1</translation>
+    </message>
+    <message>
+        <source>institutions</source>
+        <translation>机构</translation>
+    </message>
+    <message>
+        <source>open market · %1 buys · %2 sells</source>
+        <translation>公开市场 · 买入 %1 笔 · 卖出 %2 笔</translation>
+    </message>
+    <message>
+        <source>shares incl. awards · %1 buys · %2 sells</source>
+        <translation>含奖励股份 · 买入 %1 笔 · 卖出 %2 笔</translation>
+    </message>
+    <message>
+        <source>shares</source>
+        <translation>股</translation>
+    </message>
+    <message>
+        <source>%1 days to cover</source>
+        <translation>回补需 %1 天</translation>
+    </message>
+    <message>
+        <source>ρ vs %1, 1y daily</source>
+        <translation>与 %1 的 ρ，近一年日收益率</translation>
+    </message>
+    <message>
+        <source>%1 NODES · %2 EDGES</source>
+        <translation>%1 个节点 · %2 条连线</translation>
+    </message>
+    <message>
+        <source>%1 of %2 sections · loading</source>
+        <translation>已加载 %1 / %2 个部分 · 加载中</translation>
+    </message>
+    <message>
+        <source>%1 of %2 sections</source>
+        <translation>已加载 %1 / %2 个部分</translation>
+    </message>
+    <message>
+        <source>%1 of %2 sections · missing %3</source>
+        <translation>已加载 %1 / %2 个部分 · 缺少%3</translation>
+    </message>
+    <message>
+        <source>quoted in %1</source>
+        <translation>报价币种 %1</translation>
+    </message>
+    <message>
+        <source>quoted in %1 · reports in %2</source>
+        <translation>报价币种 %1 · 财报币种 %2</translation>
+    </message>
+    <message>
+        <source>Partial map — not loaded: %1</source>
+        <translation>关系图不完整，未加载%1</translation>
+    </message>
+    <message>
+        <source>RETRY THESE</source>
+        <translation>重试未加载项</translation>
+    </message>
+    <message>
+        <source>%1 is not a company or fund — the map follows those only</source>
+        <translation>%1 不属于公司或基金，关系图仅支持这两类标的</translation>
+    </message>
+    <message>
+        <source>FUND ISSUER</source>
+        <translation>基金发行方</translation>
+    </message>
+    <message>
+        <source>INSTITUTIONAL HOLDER</source>
+        <translation>机构持有人</translation>
+    </message>
+    <message>
+        <source>FUND HOLDER</source>
+        <translation>基金持有人</translation>
+    </message>
+    <message>
+        <source>INSIDER</source>
+        <translation>内部人</translation>
+    </message>
+    <message>
+        <source>OFFICER</source>
+        <translation>高管</translation>
+    </message>
+    <message>
+        <source>PEER</source>
+        <translation>同业公司</translation>
+    </message>
+    <message>
+        <source>HOLDING</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>SECTOR WEIGHT</source>
+        <translation>行业权重</translation>
+    </message>
+    <message>
+        <source>BENCHMARK INDEX</source>
+        <translation>基准指数</translation>
+    </message>
+    <message>
+        <source>SECTOR ETF</source>
+        <translation>行业 ETF</translation>
+    </message>
+    <message>
+        <source>SUBSIDIARY</source>
+        <translation>子公司</translation>
+    </message>
+    <message>
+        <source>FUND</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>Issuer and manager of %1%2.</source>
+        <translation>%1 的发行方和管理人%2。</translation>
+    </message>
+    <message>
+        <source> (%1 under management)</source>
+        <translation>（管理规模 %1）</translation>
+    </message>
+    <message>
+        <source>Holds %1 of %2</source>
+        <translation>持有 %2 的 %1</translation>
+    </message>
+    <message>
+        <source>(%1 shares)</source>
+        <translation>（%1 股）</translation>
+    </message>
+    <message>
+        <source> as of %1</source>
+        <translation>，截至 %1</translation>
+    </message>
+    <message>
+        <source>; position %1 %2 since the previous report</source>
+        <translation>，持仓较上次披露%1 %2</translation>
+    </message>
+    <message>
+        <source>▲ up</source>
+        <translation>▲ 增加</translation>
+    </message>
+    <message>
+        <source>▼ down</source>
+        <translation>▼ 减少</translation>
+    </message>
+    <message>
+        <source>holds %1 shares%2%3</source>
+        <translation>持有 %1 股%2%3</translation>
+    </message>
+    <message>
+        <source>last transaction: %1%2</source>
+        <translation>最近交易为 %1%2</translation>
+    </message>
+    <message>
+        <source> on %1</source>
+        <translation>（%1）</translation>
+    </message>
+    <message>
+        <source>Competitor%1</source>
+        <translation>竞争对手%1</translation>
+    </message>
+    <message>
+        <source> in %1</source>
+        <translation>（%1 行业）</translation>
+    </message>
+    <message>
+        <source>ρ %1 with %2 (1y daily returns)</source>
+        <translation>与 %2 的相关系数 ρ 为 %1（近一年日收益率）</translation>
+    </message>
+    <message>
+        <source>market cap %1</source>
+        <translation>市值 %1</translation>
+    </message>
+    <message>
+        <source>52-week %1%2</source>
+        <translation>52 周涨跌幅 %1%2</translation>
+    </message>
+    <message>
+        <source>%1 of %2%3.</source>
+        <translation>占 %2 的 %1%3。</translation>
+    </message>
+    <message>
+        <source>%1 of %2 is invested in %3.</source>
+        <translation>%2 有 %1 的资产投向%3。</translation>
+    </message>
+    <message>
+        <source>β of %1 against it %2</source>
+        <translation>%1 相对该标的的 β 为 %2</translation>
+    </message>
+    <message>
+        <source>1y return %1%2</source>
+        <translation>1 年回报 %1%2</translation>
+    </message>
+    <message>
+        <source>Subsidiary of %1%2, listed in its %3 filed %4 (SEC Exhibit 21).</source>
+        <translation>%1 的子公司%2，列于 %4 申报的 %3（SEC 附件 21）。</translation>
+    </message>
+    <message>
+        <source> incorporated in %1</source>
+        <translation>，注册于 %1</translation>
+    </message>
+    <message>
+        <source>Pick a company or fund above. Click a node or a table row to see how it relates to the company; double-click a listed company to re-centre the map on it.</source>
+        <translation>在上方选择公司或基金。点击节点或表格行可查看与公司的关系，双击上市公司可将其设为关系图中心。</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <source>Not loaded this time: %1. Use RETRY THESE on the notice above the map.</source>
+        <translation>本次未能加载%1。请点击图上方通知中的“重试未加载项”。</translation>
+    </message>
+    <message>
+        <source>REPORTED</source>
+        <translation>披露日</translation>
+    </message>
+    <message>
+        <source>RANK</source>
+        <translation>排名</translation>
+    </message>
+    <message>
+        <source>LAST TRANSACTION</source>
+        <translation>最近交易</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>PAY</source>
+        <translation>薪酬</translation>
+    </message>
+    <message>
+        <source>AGE</source>
+        <translation>年龄</translation>
+    </message>
+    <message>
+        <source>RECENT TRANSACTIONS</source>
+        <translation>近期交易</translation>
+    </message>
+    <message>
+        <source>PRICE</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>REV GROWTH</source>
+        <translation>营收增长率</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>国家或地区</translation>
+    </message>
+    <message>
+        <source>EV / EBITDA</source>
+        <translation>EV / EBITDA</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>Rating</source>
+        <translation>评级</translation>
+    </message>
+    <message>
+        <source>1Y RETURN</source>
+        <translation>1 年回报</translation>
+    </message>
+    <message>
+        <source>OBSERVATIONS</source>
+        <translation>观测数</translation>
+    </message>
+    <message>
+        <source>FILING</source>
+        <translation>申报文件</translation>
+    </message>
+    <message>
+        <source>You hold %1 in a portfolio.</source>
+        <translation>你的投资组合持有 %1。</translation>
+    </message>
+    <message>
+        <source>%1 is in one of your watchlists.</source>
+        <translation>%1 已在你的自选股中。</translation>
+    </message>
+    <message>
+        <source>OPEN IN EQUITY RESEARCH</source>
+        <translation>在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>RE-CENTRE MAP ON %1</source>
+        <translation>以 %1 为中心重新绘图</translation>
+    </message>
+    <message>
+        <source>SHOW IN TABLE</source>
+        <translation>在表格中显示</translation>
+    </message>
+    <message>
+        <source>%1 peer median</source>
+        <translation>%1 同业中位数</translation>
+    </message>
+    <message>
+        <source>NET MARGIN</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>52-WEEK RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>当前</translation>
+    </message>
+    <message>
+        <source>ANALYST PRICE TARGETS · %1 ANALYSTS · %2</source>
+        <translation>分析师目标价 · %1 名分析师 · %2</translation>
+    </message>
+    <message>
+        <source>mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <translation>持有</translation>
+    </message>
+    <message>
+        <source>Sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>Strong buy</source>
+        <translation>强烈买入</translation>
+    </message>
+    <message>
+        <source>Strong sell</source>
+        <translation>强烈卖出</translation>
+    </message>
+    <message>
+        <source>ANALYST RATINGS</source>
+        <translation>分析师评级</translation>
+    </message>
+    <message>
+        <source>analysts</source>
+        <translation>分析师</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>当前</translation>
+    </message>
+    <message>
+        <source>GOVERNANCE RISK (1 = LOW, 10 = HIGH)</source>
+        <translation>治理风险（1 为低，10 为高）</translation>
+    </message>
+    <message>
+        <source>Moderate</source>
+        <translation>中等</translation>
+    </message>
+    <message>
+        <source>Overall</source>
+        <translation>整体</translation>
+    </message>
+    <message>
+        <source>PROFILE</source>
+        <translation>公司概况</translation>
+    </message>
+    <message>
+        <source>Relative value</source>
+        <translation>相对估值</translation>
+    </message>
+    <message>
+        <source>%1 (%2 peers)</source>
+        <translation>%1（%2 家同业公司）</translation>
+    </message>
+    <message>
+        <source>Forward P/E</source>
+        <translation>预期市盈率</translation>
+    </message>
+    <message>
+        <source>Debt / equity</source>
+        <translation>负债权益比</translation>
+    </message>
+    <message>
+        <source>Next earnings</source>
+        <translation>下次财报</translation>
+    </message>
+    <message>
+        <source>Ex-dividend</source>
+        <translation>除息日</translation>
+    </message>
+    <message>
+        <source>Reports in</source>
+        <translation>财报币种</translation>
+    </message>
+    <message>
+        <source>BUSINESS</source>
+        <translation>业务简介</translation>
+    </message>
+    <message>
+        <source>Open in Equity Research</source>
+        <translation>在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>Open in Markets</source>
+        <translation>在市场中打开</translation>
+    </message>
+    <message>
+        <source>Re-centre the map on %1</source>
+        <translation>以 %1 为中心重新绘图</translation>
+    </message>
+    <message>
+        <source>Add to watchlist</source>
+        <translation>加入自选股</translation>
+    </message>
+    <message>
+        <source>Added %1 to %2</source>
+        <translation>已将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>Could not add %1 to %2</source>
+        <translation>无法将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>Copy ticker</source>
+        <translation>复制股票代码</translation>
+    </message>
+    <message>
+        <source>Copy name</source>
+        <translation>复制名称</translation>
+    </message>
+    <message>
+        <source>Copy relationship</source>
+        <translation>复制关系</translation>
+    </message>
+    <message>
+        <source>Show in table</source>
+        <translation>在表格中显示</translation>
+    </message>
+    <message>
+        <source>Nothing to export yet</source>
+        <translation>暂无可导出的数据</translation>
+    </message>
+    <message>
+        <source>Export graph</source>
+        <translation>导出关系图</translation>
+    </message>
+    <message>
+        <source>PNG image (*.png)</source>
+        <translation>PNG 图片 (*.png)</translation>
+    </message>
+    <message>
+        <source>Saved %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>Could not save %1</source>
+        <translation>无法保存 %1</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Export CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>The table is empty</source>
+        <translation>表格为空</translation>
+    </message>
+    <message>
+        <source>Export table</source>
+        <translation>导出表格</translation>
+    </message>
+    <message>
+        <source>No market data found for %1 - check the symbol</source>
+        <translation>未找到 %1 的市场数据，请核对证券代码。</translation>
+    </message>
+    <message>
+        <source>Failed to fetch data for %1</source>
+        <translation>无法获取 %1 的数据。</translation>
     </message>
 </context>
 <context>
@@ -80678,6 +85484,40 @@ Next 7 days: %2</source>
     </message>
 </context>
 <context>
+    <name>fincept::services::ma::MAAnalyticsService</name>
+    <message>
+        <source>Invalid JSON response</source>
+        <translation>返回的 JSON 无效</translation>
+    </message>
+    <message>
+        <source>The deal database answered with something unreadable.</source>
+        <translation>无法解析交易数据库返回的内容。</translation>
+    </message>
+    <message>
+        <source>SEC did not answer - try again in a minute.</source>
+        <translation>SEC 未响应，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>The scan answered with something unreadable.</source>
+        <translation>无法解析扫描返回的内容。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::ma::MaCaseStore</name>
+    <message>
+        <source>Saved cases need the latest database update; restart the terminal once to apply it.</source>
+        <translation>保存案例需要更新数据库。请重启终端以应用更新。</translation>
+    </message>
+    <message>
+        <source>The database is busy; try again in a moment.</source>
+        <translation>数据库正忙，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Could not read or write saved cases: %1</source>
+        <translation>无法读写已保存的案例，原因是 %1</translation>
+    </message>
+</context>
+<context>
     <name>fincept::services::maritime::MaritimeService</name>
     <message>
         <source>Out of Fincept credits (1 per vessel update). Top up or upgrade in Plans &amp; Pricing, then refresh — paused until then.</source>
@@ -85348,6 +90188,882 @@ Install Qt WebEngine to enable KLineChart.</source>
     <message>
         <source>period</source>
         <translation>期间</translation>
+    </message>
+</context>
+<context>
+    <name>MaDealGrid</name>
+    <message>
+        <source>ACQUIRER</source>
+        <translation>收购方</translation>
+    </message>
+    <message>
+        <source>TARGET</source>
+        <translation>目标公司</translation>
+    </message>
+    <message>
+        <source>Percent: 45.3 means 45.3%</source>
+        <translation>百分比，45.3 表示 45.3%</translation>
+    </message>
+    <message>
+        <source>SOURCE</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>VALUE (MILLIONS)</source>
+        <translation>金额（百万）</translation>
+    </message>
+    <message>
+        <source>Deal value in millions (68700 = 68.7 billion)</source>
+        <translation>交易金额以百万为单位（68700 表示 687 亿）</translation>
+    </message>
+    <message>
+        <source>PREMIUM %</source>
+        <translation>溢价 %</translation>
+    </message>
+    <message>
+        <source>EV/REV</source>
+        <translation>EV/营收</translation>
+    </message>
+    <message>
+        <source>EV/EBITDA</source>
+        <translation>EV/EBITDA</translation>
+    </message>
+    <message>
+        <source>CASH %</source>
+        <translation>现金占比 %</translation>
+    </message>
+    <message>
+        <source>STOCK %</source>
+        <translation>股票占比 %</translation>
+    </message>
+    <message>
+        <source>INDUSTRY</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>DEAL VALUE</source>
+        <translation>交易金额</translation>
+    </message>
+    <message>
+        <source>Enterprise / deal value in full units (68.7B or 68,700,000,000)</source>
+        <translation>企业价值或交易金额（原币单位，如 68.7B 或 68,700,000,000）</translation>
+    </message>
+    <message>
+        <source>TARGET REVENUE</source>
+        <translation>目标公司营收</translation>
+    </message>
+    <message>
+        <source>TARGET EBITDA</source>
+        <translation>目标公司 EBITDA</translation>
+    </message>
+    <message>
+        <source>Used to derive the multiple when EV/Revenue or EV/EBITDA is left empty</source>
+        <translation>未填写 EV/营收或 EV/EBITDA 时用于推算估值倍数</translation>
+    </message>
+    <message>
+        <source>ANNOUNCED</source>
+        <translation>公告日</translation>
+    </message>
+    <message>
+        <source>GROWTH %</source>
+        <translation>增长率 %</translation>
+    </message>
+    <message>
+        <source>COMPANY</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>EV</source>
+        <translation>企业价值（EV）</translation>
+    </message>
+    <message>
+        <source>REVENUE</source>
+        <translation>营收</translation>
+    </message>
+    <message>
+        <source>EBITDA</source>
+        <translation>EBITDA</translation>
+    </message>
+    <message>
+        <source>Sample (illustrative)</source>
+        <translation>示例（仅供演示）</translation>
+    </message>
+</context>
+<context>
+    <name>MaField</name>
+    <message>
+        <source>summary</source>
+        <translation>汇总</translation>
+    </message>
+    <message>
+        <source>comparison</source>
+        <translation>交易比较</translation>
+    </message>
+    <message>
+        <source>deal_id</source>
+        <translation>交易 ID</translation>
+    </message>
+    <message>
+        <source>rank</source>
+        <translation>排名</translation>
+    </message>
+    <message>
+        <source>ranking_criteria</source>
+        <translation>排名依据</translation>
+    </message>
+    <message>
+        <source>rankings</source>
+        <translation>交易排名</translation>
+    </message>
+    <message>
+        <source>deal_value</source>
+        <translation>交易金额</translation>
+    </message>
+    <message>
+        <source>target_name</source>
+        <translation>目标公司</translation>
+    </message>
+    <message>
+        <source>acquirer_name</source>
+        <translation>收购方</translation>
+    </message>
+    <message>
+        <source>premium_1day</source>
+        <translation>1 日溢价</translation>
+    </message>
+    <message>
+        <source>synergies</source>
+        <translation>协同收益</translation>
+    </message>
+    <message>
+        <source>synergy_value</source>
+        <translation>协同价值</translation>
+    </message>
+    <message>
+        <source>payment_cash_pct</source>
+        <translation>现金对价占比</translation>
+    </message>
+    <message>
+        <source>payment_stock_pct</source>
+        <translation>股票对价占比</translation>
+    </message>
+    <message>
+        <source>ev_revenue</source>
+        <translation>EV/营收</translation>
+    </message>
+    <message>
+        <source>ev_ebitda</source>
+        <translation>EV/EBITDA</translation>
+    </message>
+    <message>
+        <source>num_deals</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>avg_deal_value</source>
+        <translation>平均交易金额</translation>
+    </message>
+    <message>
+        <source>avg_premium</source>
+        <translation>平均溢价</translation>
+    </message>
+    <message>
+        <source>median_premium</source>
+        <translation>溢价中位数</translation>
+    </message>
+    <message>
+        <source>avg_ev_revenue</source>
+        <translation>平均 EV/营收</translation>
+    </message>
+    <message>
+        <source>avg_ev_ebitda</source>
+        <translation>平均 EV/EBITDA</translation>
+    </message>
+    <message>
+        <source>total_synergies</source>
+        <translation>协同收益总额</translation>
+    </message>
+    <message>
+        <source>industry_statistics</source>
+        <translation>行业统计</translation>
+    </message>
+    <message>
+        <source>industries</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>industry</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>distribution</source>
+        <translation>分布</translation>
+    </message>
+    <message>
+        <source>all_cash_deals</source>
+        <translation>全现金交易</translation>
+    </message>
+    <message>
+        <source>all_stock_deals</source>
+        <translation>全股票交易</translation>
+    </message>
+    <message>
+        <source>mixed_deals</source>
+        <translation>混合支付交易</translation>
+    </message>
+    <message>
+        <source>all_cash_pct</source>
+        <translation>全现金交易占比</translation>
+    </message>
+    <message>
+        <source>all_stock_pct</source>
+        <translation>全股票交易占比</translation>
+    </message>
+    <message>
+        <source>mixed_pct</source>
+        <translation>混合支付交易占比</translation>
+    </message>
+    <message>
+        <source>count</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>total_value</source>
+        <translation>总金额</translation>
+    </message>
+    <message>
+        <source>avg_value</source>
+        <translation>平均金额</translation>
+    </message>
+    <message>
+        <source>target_deal</source>
+        <translation>目标交易</translation>
+    </message>
+    <message>
+        <source>comparable_premiums</source>
+        <translation>可比交易溢价</translation>
+    </message>
+    <message>
+        <source>above_median</source>
+        <translation>高于中位数</translation>
+    </message>
+    <message>
+        <source>25th_percentile</source>
+        <translation>第 25 百分位数</translation>
+    </message>
+    <message>
+        <source>75th_percentile</source>
+        <translation>第 75 百分位数</translation>
+    </message>
+    <message>
+        <source>by_industry</source>
+        <translation>按行业</translation>
+    </message>
+    <message>
+        <source>stats_by_type</source>
+        <translation>按类型统计</translation>
+    </message>
+    <message>
+        <source>premium_comparison</source>
+        <translation>溢价比较</translation>
+    </message>
+    <message>
+        <source>target</source>
+        <translation>目标值</translation>
+    </message>
+    <message>
+        <source>target_position</source>
+        <translation>目标交易所处位置</translation>
+    </message>
+    <message>
+        <source>num_comparables</source>
+        <translation>可比样本数</translation>
+    </message>
+    <message>
+        <source>total_deals</source>
+        <translation>交易总数</translation>
+    </message>
+    <message>
+        <source>average_cash_pct</source>
+        <translation>平均现金占比</translation>
+    </message>
+    <message>
+        <source>average_stock_pct</source>
+        <translation>平均股票占比</translation>
+    </message>
+    <message>
+        <source>enterprise_value</source>
+        <translation>企业价值</translation>
+    </message>
+    <message>
+        <source>equity_value</source>
+        <translation>股权价值</translation>
+    </message>
+    <message>
+        <source>price_per_share</source>
+        <translation>每股价值</translation>
+    </message>
+    <message>
+        <source>terminal_value_contribution</source>
+        <translation>终值贡献</translation>
+    </message>
+    <message>
+        <source>terminal_value</source>
+        <translation>终值</translation>
+    </message>
+    <message>
+        <source>base_year_fcf</source>
+        <translation>基准年自由现金流</translation>
+    </message>
+    <message>
+        <source>projections</source>
+        <translation>预测</translation>
+    </message>
+    <message>
+        <source>free_cash_flow</source>
+        <translation>自由现金流</translation>
+    </message>
+    <message>
+        <source>discount_factor</source>
+        <translation>折现因子</translation>
+    </message>
+    <message>
+        <source>present_value</source>
+        <translation>现值</translation>
+    </message>
+    <message>
+        <source>cost_of_equity</source>
+        <translation>股权成本</translation>
+    </message>
+    <message>
+        <source>cost_of_debt</source>
+        <translation>债务成本</translation>
+    </message>
+    <message>
+        <source>cash</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>debt</source>
+        <translation>债务</translation>
+    </message>
+    <message>
+        <source>net_debt</source>
+        <translation>净债务</translation>
+    </message>
+    <message>
+        <source>shares_outstanding</source>
+        <translation>流通在外股数</translation>
+    </message>
+    <message>
+        <source>tax_rate</source>
+        <translation>税率</translation>
+    </message>
+    <message>
+        <source>risk_free_rate</source>
+        <translation>无风险利率</translation>
+    </message>
+    <message>
+        <source>equity_risk_premium</source>
+        <translation>股权风险溢价</translation>
+    </message>
+    <message>
+        <source>growth_rate</source>
+        <translation>增长率</translation>
+    </message>
+    <message>
+        <source>terminal_growth_rate</source>
+        <translation>永续增长率</translation>
+    </message>
+    <message>
+        <source>base_case</source>
+        <translation>基准情景</translation>
+    </message>
+    <message>
+        <source>returns</source>
+        <translation>回报</translation>
+    </message>
+    <message>
+        <source>irr_pct</source>
+        <translation>IRR（%）</translation>
+    </message>
+    <message>
+        <source>absolute_gain</source>
+        <translation>绝对收益</translation>
+    </message>
+    <message>
+        <source>exit_equity_value</source>
+        <translation>退出股权价值</translation>
+    </message>
+    <message>
+        <source>total_debt</source>
+        <translation>债务总额</translation>
+    </message>
+    <message>
+        <source>entry_equity</source>
+        <translation>初始股权投入</translation>
+    </message>
+    <message>
+        <source>exit_equity</source>
+        <translation>退出股权价值</translation>
+    </message>
+    <message>
+        <source>debt_summary</source>
+        <translation>债务汇总</translation>
+    </message>
+    <message>
+        <source>paydown_percentage</source>
+        <translation>偿还比例</translation>
+    </message>
+    <message>
+        <source>exit_debt</source>
+        <translation>退出时债务</translation>
+    </message>
+    <message>
+        <source>total_paydown</source>
+        <translation>偿还总额</translation>
+    </message>
+    <message>
+        <source>total_interest</source>
+        <translation>利息总额</translation>
+    </message>
+    <message>
+        <source>target_valuation</source>
+        <translation>目标公司估值</translation>
+    </message>
+    <message>
+        <source>valuations</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>blended_median</source>
+        <translation>综合中位数</translation>
+    </message>
+    <message>
+        <source>ev_revenue_median</source>
+        <translation>EV/营收中位数</translation>
+    </message>
+    <message>
+        <source>ev_ebitda_median</source>
+        <translation>EV/EBITDA 中位数</translation>
+    </message>
+    <message>
+        <source>comp_count</source>
+        <translation>可比样本数</translation>
+    </message>
+    <message>
+        <source>comparables</source>
+        <translation>可比样本</translation>
+    </message>
+    <message>
+        <source>comparables_source</source>
+        <translation>可比样本来源</translation>
+    </message>
+    <message>
+        <source>valuation_metrics</source>
+        <translation>估值指标</translation>
+    </message>
+    <message>
+        <source>accretion_dilution</source>
+        <translation>增厚与摊薄</translation>
+    </message>
+    <message>
+        <source>accretion_dilution_pct</source>
+        <translation>增厚或摊薄比例</translation>
+    </message>
+    <message>
+        <source>pro_forma_eps</source>
+        <translation>备考 EPS</translation>
+    </message>
+    <message>
+        <source>standalone_eps</source>
+        <translation>独立经营 EPS</translation>
+    </message>
+    <message>
+        <source>breakeven_synergies</source>
+        <translation>盈亏平衡协同收益</translation>
+    </message>
+    <message>
+        <source>max_premium_eps_neutral_pct</source>
+        <translation>EPS 不变时的最高溢价率</translation>
+    </message>
+    <message>
+        <source>deal_overview</source>
+        <translation>交易概况</translation>
+    </message>
+    <message>
+        <source>acquirer_ownership_pct</source>
+        <translation>收购方持股比例</translation>
+    </message>
+    <message>
+        <source>pro_forma</source>
+        <translation>备考财务数据</translation>
+    </message>
+    <message>
+        <source>revenue</source>
+        <translation>营收</translation>
+    </message>
+    <message>
+        <source>net_income</source>
+        <translation>净利润</translation>
+    </message>
+    <message>
+        <source>year</source>
+        <translation>年度</translation>
+    </message>
+    <message>
+        <source>total_sources</source>
+        <translation>资金来源合计</translation>
+    </message>
+    <message>
+        <source>total_uses</source>
+        <translation>资金用途合计</translation>
+    </message>
+    <message>
+        <source>imbalance</source>
+        <translation>差额</translation>
+    </message>
+    <message>
+        <source>balanced</source>
+        <translation>收支平衡</translation>
+    </message>
+    <message>
+        <source>funding_shortfall</source>
+        <translation>资金缺口</translation>
+    </message>
+    <message>
+        <source>total_synergy_value</source>
+        <translation>协同效应总价值</translation>
+    </message>
+    <message>
+        <source>explicit_forecast_pv</source>
+        <translation>明确预测期现值</translation>
+    </message>
+    <message>
+        <source>terminal_value_pv</source>
+        <translation>终值现值</translation>
+    </message>
+    <message>
+        <source>terminal_value_pct</source>
+        <translation>终值占比</translation>
+    </message>
+    <message>
+        <source>cash_required</source>
+        <translation>所需现金</translation>
+    </message>
+    <message>
+        <source>debt_required</source>
+        <translation>所需债务融资</translation>
+    </message>
+    <message>
+        <source>new_shares_issued</source>
+        <translation>新发行股数</translation>
+    </message>
+    <message>
+        <source>shareholder_dilution</source>
+        <translation>股权稀释比例</translation>
+    </message>
+    <message>
+        <source>cash_percentage</source>
+        <translation>现金占比</translation>
+    </message>
+    <message>
+        <source>total_earnout_face_value</source>
+        <translation>或有对价面值合计</translation>
+    </message>
+    <message>
+        <source>total_earnout_expected_value</source>
+        <translation>或有对价期望值合计</translation>
+    </message>
+    <message>
+        <source>total_earnout_pv</source>
+        <translation>或有对价现值合计</translation>
+    </message>
+    <message>
+        <source>base_price</source>
+        <translation>基础价格</translation>
+    </message>
+    <message>
+        <source>earnout_as_pct_of_deal</source>
+        <translation>或有对价占交易金额比例</translation>
+    </message>
+    <message>
+        <source>exchange_ratio</source>
+        <translation>换股比例</translation>
+    </message>
+    <message>
+        <source>offer_price_per_target_share</source>
+        <translation>目标公司每股报价</translation>
+    </message>
+    <message>
+        <source>premium_to_target</source>
+        <translation>相对目标公司股价的溢价</translation>
+    </message>
+    <message>
+        <source>value_range</source>
+        <translation>价值区间</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>base</source>
+        <translation>基准值</translation>
+    </message>
+    <message>
+        <source>max</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>floor_price</source>
+        <translation>价格下限</translation>
+    </message>
+    <message>
+        <source>cap_price</source>
+        <translation>价格上限</translation>
+    </message>
+    <message>
+        <source>total_expected_value</source>
+        <translation>期望值合计</translation>
+    </message>
+    <message>
+        <source>total_face_value</source>
+        <translation>面值合计</translation>
+    </message>
+    <message>
+        <source>blended_probability</source>
+        <translation>综合概率</translation>
+    </message>
+    <message>
+        <source>discount_rate</source>
+        <translation>折现率</translation>
+    </message>
+    <message>
+        <source>total_valuation</source>
+        <translation>总估值</translation>
+    </message>
+    <message>
+        <source>max_possible_valuation</source>
+        <translation>最高可能估值</translation>
+    </message>
+    <message>
+        <source>valuation_percentage</source>
+        <translation>估值比例</translation>
+    </message>
+    <message>
+        <source>final_valuation</source>
+        <translation>最终估值</translation>
+    </message>
+    <message>
+        <source>baseline_valuation</source>
+        <translation>基准估值</translation>
+    </message>
+    <message>
+        <source>cumulative_multiplier</source>
+        <translation>累计乘数</translation>
+    </message>
+    <message>
+        <source>adjustment_pct</source>
+        <translation>调整比例</translation>
+    </message>
+    <message>
+        <source>post_money_valuation</source>
+        <translation>投后估值</translation>
+    </message>
+    <message>
+        <source>pre_money_valuation</source>
+        <translation>投前估值</translation>
+    </message>
+    <message>
+        <source>investor_ownership_pct</source>
+        <translation>投资者持股比例</translation>
+    </message>
+    <message>
+        <source>investor_irr</source>
+        <translation>投资者 IRR</translation>
+    </message>
+    <message>
+        <source>investor_return_multiple</source>
+        <translation>投资回报倍数</translation>
+    </message>
+    <message>
+        <source>valuation</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>expected_present_value</source>
+        <translation>预期现值</translation>
+    </message>
+    <message>
+        <source>base_valuation</source>
+        <translation>基础估值</translation>
+    </message>
+    <message>
+        <source>total_adjustment</source>
+        <translation>调整总额</translation>
+    </message>
+    <message>
+        <source>recommendation</source>
+        <translation>估值建议</translation>
+    </message>
+    <message>
+        <source>suggested_valuation</source>
+        <translation>建议估值</translation>
+    </message>
+    <message>
+        <source>valuation_summary</source>
+        <translation>估值汇总</translation>
+    </message>
+    <message>
+        <source>confidence</source>
+        <translation>置信度</translation>
+    </message>
+    <message>
+        <source>offer_price</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>weighted_valuation_range</source>
+        <translation>加权估值区间</translation>
+    </message>
+    <message>
+        <source>low</source>
+        <translation>下限</translation>
+    </message>
+    <message>
+        <source>high</source>
+        <translation>上限</translation>
+    </message>
+    <message>
+        <source>position_in_range</source>
+        <translation>区间位置</translation>
+    </message>
+    <message>
+        <source>range_check_result</source>
+        <translation>区间核对结果</translation>
+    </message>
+    <message>
+        <source>offer_price_per_share</source>
+        <translation>每股报价</translation>
+    </message>
+    <message>
+        <source>offer_value</source>
+        <translation>报价总额</translation>
+    </message>
+    <message>
+        <source>quality_rating</source>
+        <translation>质量评级</translation>
+    </message>
+    <message>
+        <source>process_adequate</source>
+        <translation>流程是否充分</translation>
+    </message>
+    <message>
+        <source>mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>std</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>probability_positive</source>
+        <translation>为正的概率</translation>
+    </message>
+    <message>
+        <source>board_independence</source>
+        <translation>董事会独立性</translation>
+    </message>
+    <message>
+        <source>special_committee</source>
+        <translation>特别委员会</translation>
+    </message>
+    <message>
+        <source>independent_advisor</source>
+        <translation>独立顾问</translation>
+    </message>
+    <message>
+        <source>market_check</source>
+        <translation>市场检验</translation>
+    </message>
+    <message>
+        <source>negotiation_process</source>
+        <translation>谈判流程</translation>
+    </message>
+    <message>
+        <source>due_diligence</source>
+        <translation>尽职调查</translation>
+    </message>
+    <message>
+        <source>disclosure</source>
+        <translation>信息披露</translation>
+    </message>
+    <message>
+        <source>timing</source>
+        <translation>时机</translation>
+    </message>
+    <message>
+        <source>excellent</source>
+        <translation>优秀</translation>
+    </message>
+    <message>
+        <source>good</source>
+        <translation>良好</translation>
+    </message>
+    <message>
+        <source>adequate</source>
+        <translation>合格</translation>
+    </message>
+    <message>
+        <source>deficient</source>
+        <translation>不足</translation>
+    </message>
+    <message>
+        <source>Trading Comps</source>
+        <translation>可比公司</translation>
+    </message>
+    <message>
+        <source>Precedent Txns</source>
+        <translation>先例交易</translation>
+    </message>
+    <message>
+        <source>LBO Analysis</source>
+        <translation>杠杆收购分析</translation>
+    </message>
+</context>
+<context>
+    <name>MaFootballField</name>
+    <message>
+        <source>Mid</source>
+        <translation>中值</translation>
+    </message>
+</context>
+<context>
+    <name>MaResultExport</name>
+    <message>
+        <source>Details</source>
+        <translation>明细</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Section</source>
+        <translation>部分</translation>
+    </message>
+    <message>
+        <source>Key figures</source>
+        <translation>主要指标</translation>
     </message>
 </context>
 <context>

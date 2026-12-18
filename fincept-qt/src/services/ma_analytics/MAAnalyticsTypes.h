@@ -1,6 +1,7 @@
 // src/services/ma_analytics/MAAnalyticsTypes.h
 #pragma once
 #include <QColor>
+#include <QCoreApplication>
 #include <QJsonObject>
 #include <QString>
 #include <QVector>
@@ -24,47 +25,88 @@ struct ModuleInfo {
 
 inline QVector<ModuleInfo> all_modules() {
     return {
-        {ModuleId::Valuation, "valuation", "Valuation Toolkit", "VAL", "CORE", QColor("#FF6B35")},
-        {ModuleId::Merger, "merger", "Merger Analysis", "MRG", "CORE", QColor("#00E5FF")},
-        {ModuleId::Deals, "deals", "Deal Database", "DDB", "CORE", QColor("#0088FF")},
-        {ModuleId::Startup, "startup", "Startup Valuation", "STV", "SPECIALIZED", QColor("#9D4EDD")},
+        {ModuleId::Valuation, "valuation", QCoreApplication::translate("MAAnalytics", "Valuation Toolkit"),
+         QCoreApplication::translate("MAAnalytics", "VAL"), QCoreApplication::translate("MAAnalytics", "CORE"),
+         QColor("#FF6B35")},
+        {ModuleId::Merger, "merger", QCoreApplication::translate("MAAnalytics", "Merger Analysis"),
+         QCoreApplication::translate("MAAnalytics", "MRG"), QCoreApplication::translate("MAAnalytics", "CORE"),
+         QColor("#00E5FF")},
+        {ModuleId::Deals, "deals", QCoreApplication::translate("MAAnalytics", "Deal Database"),
+         QCoreApplication::translate("MAAnalytics", "DDB"), QCoreApplication::translate("MAAnalytics", "CORE"),
+         QColor("#0088FF")},
+        {ModuleId::Startup, "startup", QCoreApplication::translate("MAAnalytics", "Startup Valuation"),
+         QCoreApplication::translate("MAAnalytics", "STV"), QCoreApplication::translate("MAAnalytics", "SPECIALIZED"),
+         QColor("#9D4EDD")},
         // Key "fairness" kept (saved state, cache keys); shown as a valuation range check, not a fairness opinion.
-        {ModuleId::Fairness, "fairness", "Valuation Range Check", "VRC", "SPECIALIZED", QColor("#00D66F")},
-        {ModuleId::Industry, "industry", "Industry Metrics", "IND", "SPECIALIZED", QColor("#FFC400")},
-        {ModuleId::Advanced, "advanced", "Advanced Analytics", "ADV", "ANALYTICS", QColor("#FF3B8E")},
-        {ModuleId::Comparison, "comparison", "Deal Comparison", "CMP", "ANALYTICS", QColor("#00BCD4")},
+        {ModuleId::Fairness, "fairness", QCoreApplication::translate("MAAnalytics", "Valuation Range Check"),
+         QCoreApplication::translate("MAAnalytics", "VRC"), QCoreApplication::translate("MAAnalytics", "SPECIALIZED"),
+         QColor("#00D66F")},
+        {ModuleId::Industry, "industry", QCoreApplication::translate("MAAnalytics", "Industry Metrics"),
+         QCoreApplication::translate("MAAnalytics", "IND"), QCoreApplication::translate("MAAnalytics", "SPECIALIZED"),
+         QColor("#FFC400")},
+        {ModuleId::Advanced, "advanced", QCoreApplication::translate("MAAnalytics", "Advanced Analytics"),
+         QCoreApplication::translate("MAAnalytics", "ADV"), QCoreApplication::translate("MAAnalytics", "ANALYTICS"),
+         QColor("#FF3B8E")},
+        {ModuleId::Comparison, "comparison", QCoreApplication::translate("MAAnalytics", "Deal Comparison"),
+         QCoreApplication::translate("MAAnalytics", "CMP"), QCoreApplication::translate("MAAnalytics", "ANALYTICS"),
+         QColor("#00BCD4")},
     };
 }
 
 inline QStringList module_capabilities(ModuleId id) {
     switch (id) {
         case ModuleId::Valuation:
-            return {"Start from a ticker (market data + latest statements, sources shown)",
-                    "DCF with visible drivers + WACC x growth sensitivity grid",
-                    "LBO Modeling (Returns, Model, Debt Schedule, entry x exit IRR / MOIC grid)",
-                    "Trading Comparables (peer suggestion)", "Precedent Transactions (editable deal grid)",
-                    "Football field from your own runs"};
+            return {
+                QCoreApplication::translate("MAAnalytics",
+                                            "Start from a ticker (market data + latest statements, sources shown)"),
+                QCoreApplication::translate("MAAnalytics", "DCF with visible drivers + WACC x growth sensitivity grid"),
+                QCoreApplication::translate(
+                    "MAAnalytics", "LBO Modeling (Returns, Model, Debt Schedule, entry x exit IRR / MOIC grid)"),
+                QCoreApplication::translate("MAAnalytics", "Trading Comparables (peer suggestion)"),
+                QCoreApplication::translate("MAAnalytics", "Precedent Transactions (editable deal grid)"),
+                QCoreApplication::translate("MAAnalytics", "Football field from your own runs")};
         case ModuleId::Merger:
-            return {"Accretion / Dilution: EPS bridge, 3 years, breakeven synergies",
-                    "Premium x synergies and premium x cash-mix sensitivity grids", "Revenue & Cost Synergies",
-                    "Deal Structure (Payment, Earnout, Exchange, Collar, CVR)", "Pro Forma Financials"};
+            return {
+                QCoreApplication::translate("MAAnalytics",
+                                            "Accretion / Dilution: EPS bridge, 3 years, breakeven synergies"),
+                QCoreApplication::translate("MAAnalytics",
+                                            "Premium x synergies and premium x cash-mix sensitivity grids"),
+                QCoreApplication::translate("MAAnalytics", "Revenue & Cost Synergies"),
+                QCoreApplication::translate("MAAnalytics", "Deal Structure (Payment, Earnout, Exchange, Collar, CVR)"),
+                QCoreApplication::translate("MAAnalytics", "Pro Forma Financials")};
         case ModuleId::Deals:
-            return {"Deal Database: add, edit, verify, CSV export", "SEC Filing Scanner (EDGAR, progress + cancel)",
-                    "Deal extraction from filings (marked UNVERIFIED until checked)", "Confidence Scoring"};
+            return {QCoreApplication::translate("MAAnalytics", "Deal Database: add, edit, verify, CSV export"),
+                    QCoreApplication::translate("MAAnalytics", "SEC Filing Scanner (EDGAR, progress + cancel)"),
+                    QCoreApplication::translate("MAAnalytics",
+                                                "Deal extraction from filings (marked UNVERIFIED until checked)"),
+                    QCoreApplication::translate("MAAnalytics", "Confidence Scoring")};
         case ModuleId::Startup:
-            return {"Berkus Method",        "Scorecard Method",      "VC Method",
-                    "First Chicago Method", "Risk Factor Summation", "Comprehensive (All Methods)"};
+            return {QCoreApplication::translate("MAAnalytics", "Berkus Method"),
+                    QCoreApplication::translate("MAAnalytics", "Scorecard Method"),
+                    QCoreApplication::translate("MAAnalytics", "VC Method"),
+                    QCoreApplication::translate("MAAnalytics", "First Chicago Method"),
+                    QCoreApplication::translate("MAAnalytics", "Risk Factor Summation"),
+                    QCoreApplication::translate("MAAnalytics", "Comprehensive (All Methods)")};
         case ModuleId::Fairness:
-            return {"Offer vs each method's valuation range (not a fairness opinion)",
-                    "Premium Analysis (reference prices from market data)", "Process Quality Assessment"};
+            return {QCoreApplication::translate("MAAnalytics",
+                                                "Offer vs each method's valuation range (not a fairness opinion)"),
+                    QCoreApplication::translate("MAAnalytics", "Premium Analysis (reference prices from market data)"),
+                    QCoreApplication::translate("MAAnalytics", "Process Quality Assessment")};
         case ModuleId::Industry:
-            return {"Technology (SaaS, Marketplace, Semi)", "Healthcare (Pharma, Biotech, Devices)",
-                    "Financial Services (Banking, Insurance, AM)"};
+            return {QCoreApplication::translate("MAAnalytics", "Technology (SaaS, Marketplace, Semi)"),
+                    QCoreApplication::translate("MAAnalytics", "Healthcare (Pharma, Biotech, Devices)"),
+                    QCoreApplication::translate("MAAnalytics", "Financial Services (Banking, Insurance, AM)")};
         case ModuleId::Advanced:
-            return {"Monte Carlo Simulation (1K-100K runs)", "Regression Analysis (OLS, Multiple)"};
+            return {QCoreApplication::translate("MAAnalytics", "Monte Carlo Simulation (1K-100K runs)"),
+                    QCoreApplication::translate("MAAnalytics", "Regression Analysis (OLS, Multiple)")};
         case ModuleId::Comparison:
-            return {"One editable deal grid (paste, CSV import, verified deals)", "Side-by-Side Deal Comparison",
-                    "Deal Rankings", "Premium Benchmarking", "Payment Structure Analysis", "Industry Analysis"};
+            return {QCoreApplication::translate("MAAnalytics",
+                                                "One editable deal grid (paste, CSV import, verified deals)"),
+                    QCoreApplication::translate("MAAnalytics", "Side-by-Side Deal Comparison"),
+                    QCoreApplication::translate("MAAnalytics", "Deal Rankings"),
+                    QCoreApplication::translate("MAAnalytics", "Premium Benchmarking"),
+                    QCoreApplication::translate("MAAnalytics", "Payment Structure Analysis"),
+                    QCoreApplication::translate("MAAnalytics", "Industry Analysis")};
     }
     return {};
 }

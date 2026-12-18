@@ -157,6 +157,7 @@ struct RelGraphModel {
 };
 
 QString node_id(RelGroup g, const QString& key);
+QString sector_label(const QString& key);
 QString center_node_id(const QString& ticker);
 
 RelGraphModel build_graph_model(const RelationshipData& d, const RelGraphOptions& opts);

@@ -33,6 +33,7 @@ class MaDealsModel : public QAbstractTableModel {
 
     MaDealsModel(QVector<MaColumn> columns, QString id_key, QObject* parent = nullptr);
 
+    static QString choice_label(const QString& value);
     void set_rows(const QJsonArray& rows);
     /// Replace the row with the same id (or append it).
     void upsert_row(const QJsonObject& row);

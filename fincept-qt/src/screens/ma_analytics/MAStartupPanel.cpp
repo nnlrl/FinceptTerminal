@@ -67,7 +67,9 @@ QWidget* MAModulePanel::build_startup_panel() {
         scvl->setSpacing(8);
 
         auto* sc_stage = new QComboBox(sc);
-        sc_stage->addItems({"seed", "early", "growth"});
+        sc_stage->addItem(tr("seed"), QStringLiteral("seed"));
+        sc_stage->addItem(tr("early"), QStringLiteral("early"));
+        sc_stage->addItem(tr("growth"), QStringLiteral("growth"));
         sc_stage->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
                                         "font-family:%4; font-size:%5px; padding:4px 6px; }")
                                     .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
@@ -89,7 +91,7 @@ QWidget* MAModulePanel::build_startup_panel() {
         connect(sc_run, &QPushButton::clicked, this, [this]() {
             status_label_->setText(tr("Calculating Scorecard..."));
             QJsonObject params;
-            params["stage"] = combo_inputs_["sc_stage"]->currentText();
+            params["stage"] = combo_inputs_["sc_stage"]->currentData().toString();
             QJsonArray assessments;
             for (int i = 0; i < 7; ++i)
                 assessments.append(double_inputs_[QString("sc_%1").arg(i)]->value());
@@ -246,7 +248,7 @@ QWidget* MAModulePanel::build_startup_panel() {
             // The hint promises ALL methods: also send the Scorecard, First Chicago and Risk Factor tab inputs
             // (only Berkus and the VC method were being valued, so the "consensus" covered 2 of 5).
             QJsonObject scorecard;
-            scorecard["stage"] = combo_inputs_["sc_stage"]->currentText();
+            scorecard["stage"] = combo_inputs_["sc_stage"]->currentData().toString();
             QJsonArray sc_assessments;
             for (int i = 0; i < 7; ++i)
                 sc_assessments.append(double_inputs_[QString("sc_%1").arg(i)]->value());

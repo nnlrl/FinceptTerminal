@@ -1,6 +1,7 @@
 // src/screens/relationship_map/RelationshipMapScreen_Detail.cpp
 // The detail pane (the selected entity and its relationship to the company), the context
 // menu of graph nodes and table rows, and the exports.
+#include "screens/relationship_map/RelationshipMapLabels.h"
 #include "core/agent/AgentRiskMarkers.h"
 #include "core/events/EventBus.h"
 #include "core/instrument/VenueSymbols.h"
@@ -165,7 +166,7 @@ QString rmsd_sentence(const RelGraphNode& n, const RelationshipData& d) {
                                                  : QString());
             if (!n.note.isEmpty())
                 parts << RelationshipMapScreen::tr("last transaction: %1%2")
-                             .arg(n.note, n.date.isEmpty() ? QString() : RelationshipMapScreen::tr(" on %1").arg(n.date));
+                             .arg(map_label(n.note), n.date.isEmpty() ? QString() : RelationshipMapScreen::tr(" on %1").arg(n.date));
             return parts.isEmpty() ? QString() : parts.join(QStringLiteral("; ")) + QLatin1Char('.');
         }
         case RelGroup::Peers: {
@@ -205,7 +206,7 @@ QString rmsd_sentence(const RelGraphNode& n, const RelationshipData& d) {
         case RelGroup::Subsidiaries:
             return RelationshipMapScreen::tr("Subsidiary of %1%2, listed in its %3 filed %4 (SEC Exhibit 21).")
                 .arg(t, n.subtitle.isEmpty() ? QString() : RelationshipMapScreen::tr(" incorporated in %1").arg(n.subtitle),
-                     d.subsidiaries_filing.form.isEmpty() ? QStringLiteral("annual report") : d.subsidiaries_filing.form,
+                     d.subsidiaries_filing.form.isEmpty() ? RelationshipMapScreen::tr("annual report") : d.subsidiaries_filing.form,
                      d.subsidiaries_filing.filed);
         case RelGroup::SupplyChain:
         case RelGroup::Count:
@@ -380,12 +381,13 @@ void RelationshipMapScreen::show_detail(const QString& wanted_id) {
         if (!co.exchange.isEmpty())
             where << co.exchange;
         if (!co.sector.isEmpty())
-            where << co.sector;
+            where << map_label(co.sector);
         if (!co.industry.isEmpty())
             where << co.industry;
         label(where.join(QStringLiteral(" · ")), "relmapDetailSub");
     } else if (!n->subtitle.isEmpty() && n->group != RelGroup::Subsidiaries) {
-        label(n->symbol.isEmpty() ? n->subtitle : n->symbol + QStringLiteral(" · ") + n->subtitle, "relmapDetailSub");
+        const QString subtitle = n->kind == RelNodeKind::Institution ? map_label(n->subtitle) : n->subtitle;
+        label(n->symbol.isEmpty() ? subtitle : n->symbol + QStringLiteral(" · ") + subtitle, "relmapDetailSub");
     }
     // Sections a slow source left out that this entity's view depends on.
     {
@@ -397,7 +399,7 @@ void RelationshipMapScreen::show_detail(const QString& wanted_id) {
                     missing << s;
         if (!missing.isEmpty()) {
             label(tr("Not loaded this time: %1. Use RETRY THESE on the notice above the map.")
-                      .arg(missing.join(QStringLiteral(", "))),
+                      .arg(section_list(missing)),
                   "relmapDetailWarn");
         }
     }
@@ -426,7 +428,7 @@ void RelationshipMapScreen::show_detail(const QString& wanted_id) {
                 tile(s, tr("SHARES"), rmsd_ok(n->shares) ? fmt::compact(n->shares) : QString());
                 tile(s, tr("VALUE"), rmsd_ok(n->value) ? amount_text(n->value, n->value_currency) : QString());
                 const QString k = n->note.toLower();
-                tile(s, tr("LAST TRANSACTION"), n->note.isEmpty() ? QString() : n->note.toUpper(),
+                tile(s, tr("LAST TRANSACTION"), n->note.isEmpty() ? QString() : map_label(n->note).toUpper(),
                      k == QLatin1String("buy") ? Tone::Positive : (k == QLatin1String("sell") ? Tone::Negative : Tone::Neutral));
                 tile(s, tr("DATE"), n->date);
                 if (n->group == RelGroup::Management) {
@@ -447,7 +449,7 @@ void RelationshipMapScreen::show_detail(const QString& wanted_id) {
                     if (!same)
                         continue;
                     rows << qMakePair(tr_row.date, QStringLiteral("%1 %2 %3")
-                                                       .arg(tr_row.kind.toUpper(), fmt::compact(tr_row.shares),
+                                                       .arg(map_label(tr_row.kind).toUpper(), fmt::compact(tr_row.shares),
                                                             tr_row.value > 0 ? amount_text(tr_row.value, tr_row.currency)
                                                                              : QString()));
                     if (rows.size() >= 8)
@@ -481,7 +483,7 @@ void RelationshipMapScreen::show_detail(const QString& wanted_id) {
                         {tr("ROE"), p->roe != 0 ? fmt::fraction_pct(p->roe, 1, false) : QString()},
                         {tr("EV / EBITDA"), p->ev_to_ebitda > 0 ? fmt::ratio(p->ev_to_ebitda, 1) : QString()},
                         {tr("Beta"), p->beta > 0 ? fmt::number(p->beta, 2) : QString()},
-                        {tr("Rating"), p->recommendation.toUpper()}});
+                        {tr("Rating"), map_label(p->recommendation).toUpper()}});
                 }
                 break;
             }
@@ -587,7 +589,7 @@ void RelationshipMapScreen::show_detail(const QString& wanted_id) {
     if (t_high > t_low && t_low > 0) {
         label(tr("ANALYST PRICE TARGETS · %1 ANALYSTS · %2")
                   .arg(co.analyst_count)
-                  .arg(co.recommendation.toUpper().replace(QLatin1Char('_'), QLatin1Char(' '))),
+                  .arg(map_label(co.recommendation).toUpper().replace(QLatin1Char('_'), QLatin1Char(' '))),
               "relmapDetailSection");
         QVector<RangeMarker> m;
         if (t_mean > 0)
@@ -651,13 +653,13 @@ void RelationshipMapScreen::show_detail(const QString& wanted_id) {
         detail_layout_->addWidget(g);
     }
     label(tr("PROFILE"), "relmapDetailSection");
-    kv({{tr("Sector"), co.sector},
+    kv({{tr("Sector"), map_label(co.sector)},
         {tr("Industry"), co.industry},
         {tr("Country"), co.country},
         {tr("Employees"), co.employees > 0 ? fmt::number(co.employees, 0) : QString()},
         {tr("Relative value"), d.valuation.pe_vs_peers > 0
-                                   ? tr("%1 (%2 peers)").arg(d.valuation.status).arg(d.valuation.peer_count)
-                                   : d.valuation.status},
+                                   ? tr("%1 (%2 peers)").arg(map_label(d.valuation.status)).arg(d.valuation.peer_count)
+                                   : map_label(d.valuation.status)},
         {tr("Forward P/E"), co.forward_pe > 0 ? fmt::ratio(co.forward_pe, 1) : QString()},
         {tr("Revenue"), co.revenue > 0 ? amount_text(co.revenue, fin_ccy) : QString()},
         {tr("Gross margin"), d.margins.gross != 0 ? fmt::fraction_pct(d.margins.gross, 1, false) : QString()},
