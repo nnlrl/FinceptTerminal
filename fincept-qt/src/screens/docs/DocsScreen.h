@@ -16,10 +16,6 @@ class QSplitter;
 class QLineEdit;
 class QPushButton;
 
-namespace fincept::ui {
-class EmptyState;
-}
-
 namespace fincept::screens {
 
 /// Comprehensive in-app documentation browser for all terminal features.
@@ -145,7 +141,7 @@ class DocsScreen : public QWidget, public ISectionLinked {
     QTreeWidget* sidebar_ = nullptr;
     /// Over the sidebar's viewport while a search hides every topic; dies with the
     /// sidebar when a language change rebuilds it (hence QPointer).
-    QPointer<ui::EmptyState> search_empty_;
+    QPointer<QScrollArea> empty_scroll_;
     QStackedWidget* pages_ = nullptr;
     QLabel* breadcrumb_ = nullptr;
     // Command-bar widgets (cached for retranslateUi)

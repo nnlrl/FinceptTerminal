@@ -155,7 +155,7 @@ void NotificationService::send_to(const QString& provider_id, const Notification
     }
     auto* p = provider(provider_id);
     if (!p) {
-        cb(false, QString("Provider '%1' not found").arg(provider_id));
+        cb(false, tr("Provider '%1' not found").arg(provider_id));
         return;
     }
     p->send(req, std::move(cb));

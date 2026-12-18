@@ -63,7 +63,7 @@ QString EmailProvider::build_endpoint() const {
 
 void EmailProvider::send(const NotificationRequest& req, std::function<void(bool, QString)> cb) {
     if (!is_configured()) {
-        cb(false, "Not configured");
+        cb(false, not_configured_message());
         return;
     }
 
@@ -106,7 +106,7 @@ void EmailProvider::send_smtp(const QString& subject, const QString& text, std::
                 return;
             }
             const QString err = r.error.trimmed();
-            cb(false, err.isEmpty() ? QStringLiteral("The email could not be sent") : err);
+            cb(false, err.isEmpty() ? QCoreApplication::translate("NotificationDelivery", "The email could not be sent") : err);
         });
 }
 
@@ -121,8 +121,9 @@ void EmailProvider::send_relay(const QString& subject, const QString& text, std:
     // (a relay running on the user's own machine, where there is no network to sniff).
     const QString url = build_endpoint();
     if (url.isEmpty()) {
-        cb(false, "Refusing to send the SMTP password over an unencrypted connection. "
-                  "Use an https:// relay endpoint (or a relay on 127.0.0.1).");
+        cb(false, QCoreApplication::translate("NotificationDelivery",
+                                               "Refusing to send the SMTP password over an unencrypted connection. "
+                                               "Use an https:// relay endpoint (or a relay on 127.0.0.1)."));
         return;
     }
 
