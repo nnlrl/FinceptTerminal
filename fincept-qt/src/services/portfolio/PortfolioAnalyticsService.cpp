@@ -136,7 +136,7 @@ AnalyticsRequest PortfolioAnalyticsService::run_script(const QString& script, co
             }
             if (!result.success || result.output.trimmed().isEmpty()) {
                 out.error =
-                    result.error.isEmpty() ? QStringLiteral("%1 returned empty output").arg(script) : result.error;
+                    result.error.isEmpty() ? tr("%1 returned empty output").arg(script) : result.error;
                 LOG_ERROR("PortfolioAnalyticsService",
                           logf("Portfolio analytics script failed",
                                {{"script", script}, {"request", id}, {"exit_code", result.exit_code},
@@ -146,7 +146,7 @@ AnalyticsRequest PortfolioAnalyticsService::run_script(const QString& script, co
                 return;
             }
             if (!doc.isObject()) {
-                out.error = QStringLiteral("%1 returned malformed JSON").arg(script);
+                out.error = tr("%1 returned malformed JSON").arg(script);
                 LOG_ERROR("PortfolioAnalyticsService",
                           logf("Portfolio analytics script returned unreadable output",
                                {{"script", script}, {"request", id}, {"bytes", result.output.size()},

@@ -163,7 +163,7 @@ void AnalyticsSectorsView::build_ui() {
             return;
         const auto* it = table_->item(row, 0);
         if (it)
-            emit sector_selected(it->data(kAsvKeyRole).toString().isEmpty() ? tr("Unclassified")
+            emit sector_selected(it->data(kAsvKeyRole).toString().isEmpty() ? QStringLiteral("Unclassified")
                                                                              : it->data(kAsvKeyRole).toString());
     });
     top->addWidget(table_);

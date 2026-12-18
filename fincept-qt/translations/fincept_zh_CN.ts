@@ -7125,6 +7125,10 @@ Technical details are in the log file:
         <source>The spot price used for the estimate is %1 s old. The amounts above are indicative only — the exchange rate is decided at execution.</source>
         <translation>此估算使用的是 %1 秒前的现货价。以上金额仅供参考，兑换率以执行时为准。</translation>
     </message>
+    <message>
+        <source>Weighted by each holding's portfolio weight when the index was created</source>
+        <translation>按创建指数时各持仓在投资组合中的权重加权</translation>
+    </message>
 </context>
 <context>
     <name>QuantModulePanel</name>
@@ -12182,7 +12186,7 @@ to load available endpoints</source>
     </message>
     <message>
         <source>P&amp;L</source>
-        <translation>P&amp;L</translation>
+        <translation>盈亏</translation>
     </message>
     <message>
         <source>SECTOR ALLOCATION</source>
@@ -12285,6 +12289,172 @@ sectors</source>
     <message>
         <source>Computing correlations from price history…</source>
         <translation>正在根据价格历史计算相关性…</translation>
+    </message>
+    <message>
+        <source>Unclassified</source>
+        <translation>未分类</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>ALLOCATION</source>
+        <translation>资产配置</translation>
+    </message>
+    <message>
+        <source>Price history could not be downloaded: %1</source>
+        <translation>无法下载历史价格：%1</translation>
+    </message>
+    <message>
+        <source>Downloading price history…</source>
+        <translation>正在下载历史价格…</translation>
+    </message>
+    <message>
+        <source>Needs two or more holdings with price history.</source>
+        <translation>至少需要两项有历史价格的持仓。</translation>
+    </message>
+    <message>
+        <source>the download failed</source>
+        <translation>下载失败</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>分组依据：</translation>
+    </message>
+    <message>
+        <source>EXPORT CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>Every dimension's slices with weights and values</source>
+        <translation>各维度的分组、权重及市值</translation>
+    </message>
+    <message>
+        <source>EFFECTIVE N</source>
+        <translation>有效持仓数</translation>
+    </message>
+    <message>
+        <source>HHI</source>
+        <translation>集中度指数（HHI）</translation>
+    </message>
+    <message>
+        <source>TOP 3</source>
+        <translation>前三大持仓</translation>
+    </message>
+    <message>
+        <source>TOP 5</source>
+        <translation>前五大持仓</translation>
+    </message>
+    <message>
+        <source>TOP 10</source>
+        <translation>前十大持仓</translation>
+    </message>
+    <message>
+        <source>UNCLASSIFIED</source>
+        <translation>未分类</translation>
+    </message>
+    <message>
+        <source>GROUP</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>UNREALISED</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>HOLDINGS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>TODAY</source>
+        <translation>今日</translation>
+    </message>
+    <message>
+        <source>Loading sector / country data for %1 — they show as Unknown until it arrives.</source>
+        <translation>正在加载 %1 的行业和国家数据，加载完成前显示为未知。</translation>
+    </message>
+    <message>
+        <source>Asset class guessed from the ticker for: %1.</source>
+        <translation>以下资产类别根据证券代码推断：%1。</translation>
+    </message>
+    <message>
+        <source>Correlation unavailable — price history could not be downloaded: %1</source>
+        <translation>相关性不可用，无法下载历史价格：%1</translation>
+    </message>
+    <message>
+        <source>Double-click a sector to filter the positions table</source>
+        <translation>双击行业可筛选持仓表</translation>
+    </message>
+    <message>
+        <source>No valued positions.</source>
+        <translation>暂无已估值持仓。</translation>
+    </message>
+    <message>
+        <source>of %1 held</source>
+        <translation>共持有 %1 项</translation>
+    </message>
+    <message>
+        <source>valued</source>
+        <translation>已估值</translation>
+    </message>
+    <message>
+        <source>Positions included in the weights (valued in %1).</source>
+        <translation>计入权重的持仓（以 %1 估值）。</translation>
+    </message>
+    <message>
+        <source>equal-weight equivalent</source>
+        <translation>等权持仓当量</translation>
+    </message>
+    <message>
+        <source>1 / HHI: the number of equally weighted positions with the same concentration.</source>
+        <translation>1 / HHI，即达到相同集中度所需的等权持仓数量。</translation>
+    </message>
+    <message>
+        <source>concentrated</source>
+        <translation>集中</translation>
+    </message>
+    <message>
+        <source>diversified</source>
+        <translation>分散</translation>
+    </message>
+    <message>
+        <source>moderate</source>
+        <translation>适中</translation>
+    </message>
+    <message>
+        <source>Herfindahl index Σw² of the weights (1/N for equal weights, 1 for a single position).</source>
+        <translation>权重的赫芬达尔指数 Σw²（等权时为 1/N，单项持仓时为 1）。</translation>
+    </message>
+    <message>
+        <source>Weight of the largest position.</source>
+        <translation>最大持仓的权重。</translation>
+    </message>
+    <message>
+        <source>Combined weight of the three largest positions.</source>
+        <translation>前三大持仓的合计权重。</translation>
+    </message>
+    <message>
+        <source>Combined weight of the five largest positions.</source>
+        <translation>前五大持仓的合计权重。</translation>
+    </message>
+    <message>
+        <source>Combined weight of the ten largest positions.</source>
+        <translation>前十大持仓的合计权重。</translation>
+    </message>
+    <message>
+        <source>Pearson correlation of daily returns in %1 over the last %2 trading days, %3 holdings, ordered by clustering so co-moving groups sit together. Red = move together (concentrated risk), green = move opposite (diversifying).
+Average pair %4 · most correlated %5 (%6) · least %7 (%8).</source>
+        <translation>过去 %2 个交易日内 %3 项持仓以 %1 计价的日收益率皮尔逊相关系数。按聚类结果排列，使走势相近的持仓相邻。红色表示同向变动（风险集中），绿色表示反向变动（风险分散）。
+两两相关性均值 %4 · 最高 %5（%6）· 最低 %7（%8）。</translation>
+    </message>
+    <message>
+        <source>No price history: %1</source>
+        <translation>缺少历史价格：%1</translation>
     </message>
 </context>
 <context>
@@ -17066,6 +17236,120 @@ Go to CREATE INDEX tab to build one from your portfolio.</source>
     <message>
         <source>PERFORMANCE — %1</source>
         <translation>业绩表现 — %1</translation>
+    </message>
+    <message>
+        <source>No custom index yet</source>
+        <translation>暂无自定义指数</translation>
+    </message>
+    <message>
+        <source>Build one from your holdings on CREATE INDEX: its level is recorded on every portfolio refresh.</source>
+        <translation>在“创建指数”中使用持仓构建指数。每次刷新投资组合时都会记录指数点位。</translation>
+    </message>
+    <message>
+        <source>INDEX:</source>
+        <translation>指数：</translation>
+    </message>
+    <message>
+        <source>CURRENT</source>
+        <translation>当前</translation>
+    </message>
+    <message>
+        <source>HIGH</source>
+        <translation>最高</translation>
+    </message>
+    <message>
+        <source>LOW</source>
+        <translation>最低</translation>
+    </message>
+    <message>
+        <source>SINCE</source>
+        <translation>起始日期</translation>
+    </message>
+    <message>
+        <source>Build an index from your holdings on CREATE INDEX: its level is recorded on every portfolio refresh and charted here.</source>
+        <translation>在“创建指数”中使用持仓构建指数。每次刷新投资组合时都会记录点位并在此绘图。</translation>
+    </message>
+    <message>
+        <source>Enter a name for the index.</source>
+        <translation>请输入指数名称。</translation>
+    </message>
+    <message>
+        <source>Portfolio Weighted (%1)</source>
+        <translation>投资组合加权（%1）</translation>
+    </message>
+    <message>
+        <source>Delete Custom Index</source>
+        <translation>删除自定义指数</translation>
+    </message>
+    <message>
+        <source>Delete the index "%1"?
+
+Its entire recorded value history will be removed. This cannot be undone.</source>
+        <translation>要删除指数“%1”吗？
+
+此操作会删除该指数的全部历史点位，且无法撤销。</translation>
+    </message>
+    <message>
+        <source>The recorded levels of “%1” could not be read.</source>
+        <translation>无法读取“%1”的历史点位。</translation>
+    </message>
+    <message>
+        <source>Could not read the index history</source>
+        <translation>无法读取指数历史</translation>
+    </message>
+    <message>
+        <source>No recorded level yet</source>
+        <translation>暂无点位记录</translation>
+    </message>
+    <message>
+        <source>One recorded level so far</source>
+        <translation>目前仅记录一个点位</translation>
+    </message>
+    <message>
+        <source>This index has one recorded level so far; the history grows with every portfolio refresh.</source>
+        <translation>该指数目前仅有一个点位，每次刷新投资组合都会增加历史记录。</translation>
+    </message>
+    <message>
+        <source>Base</source>
+        <translation>基点</translation>
+    </message>
+    <message>
+        <source>Level on %1</source>
+        <translation>%1 的点位</translation>
+    </message>
+    <message>
+        <source>created %1</source>
+        <translation>创建于 %1</translation>
+    </message>
+    <message>
+        <source>vs base</source>
+        <translation>相对基点</translation>
+    </message>
+    <message>
+        <source>vs first level</source>
+        <translation>相对首个点位</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n level(s) recorded</source>
+        <translation>
+            <numerusform>已记录 %n 个点位</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Price Weighted</source>
+        <translation>价格加权</translation>
+    </message>
+    <message>
+        <source>Portfolio Weighted</source>
+        <translation>投资组合加权</translation>
+    </message>
+    <message>
+        <source>Equal Weighted</source>
+        <translation>等权</translation>
+    </message>
+    <message>
+        <source>Geometric Mean</source>
+        <translation>几何平均</translation>
     </message>
 </context>
 <context>
@@ -24577,11 +24861,11 @@ Source: Forex Factory — global economic calendar (no API key required)</source
     </message>
     <message>
         <source>P&amp;L</source>
-        <translation>P&amp;L</translation>
+        <translation>盈亏</translation>
     </message>
     <message>
         <source>P&amp;L %</source>
-        <translation>P&amp;L %</translation>
+        <translation>盈亏率</translation>
     </message>
     <message>
         <source>PORTFOLIO FACTOR SENSITIVITY</source>
@@ -24692,6 +24976,218 @@ It is stored encrypted and shared with all FRED-backed features.</source>
     <message>
         <source>Live levels from the U.S. Federal Reserve (FRED). Your factor exposures below show how the portfolio reacts to moves in each.</source>
         <translation>来自美国联邦储备系统（FRED）的实时数值。下方的因子敞口显示了投资组合对各项变动的反应。</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Unclassified</source>
+        <translation>未分类</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>10Y TREASURY</source>
+        <translation>10 年期美债</translation>
+    </message>
+    <message>
+        <source>10Y Treasury Yield</source>
+        <translation>10 年期美债收益率</translation>
+    </message>
+    <message>
+        <source>INFLATION (10Y BE)</source>
+        <translation>10 年期盈亏平衡通胀率</translation>
+    </message>
+    <message>
+        <source>Inflation (10Y breakeven)</source>
+        <translation>通胀率（10 年期盈亏平衡）</translation>
+    </message>
+    <message>
+        <source>REAL GDP GROWTH</source>
+        <translation>实际 GDP 增速</translation>
+    </message>
+    <message>
+        <source>Real GDP Growth (annualised, quarterly)</source>
+        <translation>实际 GDP 增速（季度年化）</translation>
+    </message>
+    <message>
+        <source>USD INDEX</source>
+        <translation>美元指数</translation>
+    </message>
+    <message>
+        <source>USD Index (broad, trade-weighted)</source>
+        <translation>美元指数（广义贸易加权）</translation>
+    </message>
+    <message>
+        <source>WTI CRUDE</source>
+        <translation>WTI 原油</translation>
+    </message>
+    <message>
+        <source>WTI Crude Oil, per barrel</source>
+        <translation>WTI 原油（每桶）</translation>
+    </message>
+    <message>
+        <source>Rates</source>
+        <translation>利率</translation>
+    </message>
+    <message>
+        <source>Rates · FX</source>
+        <translation>利率 · 汇率</translation>
+    </message>
+    <message>
+        <source>Inflation</source>
+        <translation>通胀</translation>
+    </message>
+    <message>
+        <source>Inflation · Rates</source>
+        <translation>通胀 · 利率</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>Commodities</source>
+        <translation>大宗商品</translation>
+    </message>
+    <message>
+        <source>Equity market</source>
+        <translation>股票市场</translation>
+    </message>
+    <message>
+        <source>FRED did not answer. Check the connection and try again.</source>
+        <translation>FRED 未响应。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>No observation in the last 120 days.</source>
+        <translation>过去 120 天无观测数据。</translation>
+    </message>
+    <message>
+        <source>FRED returned no observations for these series.</source>
+        <translation>FRED 未返回这些序列的观测数据。</translation>
+    </message>
+    <message>
+        <source>US MACRO CONDITIONS  (LIVE · FRED)</source>
+        <translation>美国宏观经济状况（实时 · FRED）</translation>
+    </message>
+    <message>
+        <source>United States series from FRED (Federal Reserve Bank of St. Louis). They describe the US economy whatever this portfolio's base currency.</source>
+        <translation>数据来自圣路易斯联储的 FRED 数据库。无论投资组合采用何种基准货币，此处均反映美国经济状况。</translation>
+    </message>
+    <message>
+        <source>PASTE FRED KEY HERE</source>
+        <translation>在此粘贴 FRED 密钥</translation>
+    </message>
+    <message>
+        <source>Store a free FRED API key (FRED_API_KEY) without leaving this view.</source>
+        <translation>在当前页面保存免费的 FRED API 密钥（FRED_API_KEY）。</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Fetch the latest observations from FRED</source>
+        <translation>从 FRED 获取最新观测值</translation>
+    </message>
+    <message>
+        <source>Loading 5 US macro series from FRED…</source>
+        <translation>正在从 FRED 加载 5 个美国宏观经济序列…</translation>
+    </message>
+    <message>
+        <source>Not returned by FRED</source>
+        <translation>FRED 未返回数据</translation>
+    </message>
+    <message>
+        <source>Δ1M %1 pp</source>
+        <translation>近 1 个月变动 %1 个百分点</translation>
+    </message>
+    <message>
+        <source>Δ1M %1</source>
+        <translation>近 1 个月变动 %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2 series loaded — FRED returned nothing for the others (hover a tile for the reason).</source>
+        <translation>已加载 %1/%2 个序列，其余序列未收到 FRED 数据（悬停查看原因）。</translation>
+    </message>
+    <message>
+        <source>Paste your free FRED API key (get one at https://fredaccount.stlouisfed.org/apikeys).
+It is stored encrypted and shared with all FRED-backed features (Settings &gt; Credentials).</source>
+        <translation>请粘贴免费的 FRED API 密钥（可在 https://fredaccount.stlouisfed.org/apikeys 获取）。
+密钥将加密保存，供所有使用 FRED 的功能共用（设置 &gt; 凭据）。</translation>
+    </message>
+    <message>
+        <source>MACRO SHOCKS</source>
+        <translation>宏观冲击</translation>
+    </message>
+    <message>
+        <source>OPEN RISK › STRESS</source>
+        <translation>打开风险 › 压力测试</translation>
+    </message>
+    <message>
+        <source>All scenarios, per-holding detail and replays on real prices</source>
+        <translation>查看全部情景、各持仓明细及真实价格回放</translation>
+    </message>
+    <message>
+        <source>DRIVER</source>
+        <translation>驱动因素</translation>
+    </message>
+    <message>
+        <source>EST. P&amp;L</source>
+        <translation>预估盈亏</translation>
+    </message>
+    <message>
+        <source>IMPACT</source>
+        <translation>影响</translation>
+    </message>
+    <message>
+        <source>SCENARIO</source>
+        <translation>情景</translation>
+    </message>
+    <message>
+        <source>No positions yet</source>
+        <translation>暂无持仓</translation>
+    </message>
+    <message>
+        <source>Add a position to see how rate, inflation, currency, commodity and equity shocks would move this book.</source>
+        <translation>添加持仓后可查看利率、通胀、汇率、大宗商品和股市冲击对组合的影响。</translation>
+    </message>
+    <message>
+        <source>No position can be valued yet</source>
+        <translation>暂无可估值持仓</translation>
+    </message>
+    <message>
+        <source>The shocks are applied to the valued book. Prices or exchange rates for these holdings have not arrived — they appear here as soon as they do.</source>
+        <translation>仅对可估值持仓施加冲击。当前持仓的价格或汇率尚未返回，收到数据后将自动显示。</translation>
+    </message>
+    <message>
+        <source>Your scenario</source>
+        <translation>自定义情景</translation>
+    </message>
+    <message>
+        <source>Impact on the book</source>
+        <translation>对投资组合的影响</translation>
+    </message>
+    <message>
+        <source>The rate, inflation, currency, commodity and equity presets of RISK › STRESS (and your own scenarios) applied to today's book — approximate peak-to-trough moves, no price download.</source>
+        <translation>将“风险 › 压力测试”中的利率、通胀、汇率、大宗商品和股市预设情景及自定义情景应用到当前组合，估算峰谷变动，无需下载价格。</translation>
+    </message>
+    <message>
+        <source>%1 of %2 equity line(s) moved by their own beta.</source>
+        <translation>%2 项股票持仓中有 %1 项按各自的贝塔系数调整。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n holding(s) without a price left out.</source>
+        <translation>
+            <numerusform>已排除 %n 项缺少价格的持仓。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No holdings in this portfolio yet.</source>
+        <translation>此投资组合暂无持仓。</translation>
     </message>
 </context>
 <context>
@@ -44435,7 +44931,7 @@ Country examples: United States, China, Germany, India, Japan, World</source>
     </message>
     <message>
         <source>BETA</source>
-        <translation>贝塔</translation>
+        <translation>贝塔系数</translation>
     </message>
     <message>
         <source>Sensitivity vs SPY (snapshot regression)</source>
@@ -44488,6 +44984,434 @@ Country examples: United States, China, Germany, India, Japan, World</source>
     <message>
         <source>N/A</source>
         <translation>无</translation>
+    </message>
+    <message>
+        <source>SHARPE</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>NAV</source>
+        <translation>净资产</translation>
+    </message>
+    <message>
+        <source>RETURN</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>NAV (%1)</source>
+        <translation>净资产（%1）</translation>
+    </message>
+    <message>
+        <source>Portfolio (TWR)</source>
+        <translation>投资组合（TWR）</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>Month to date</source>
+        <translation>月初至今</translation>
+    </message>
+    <message>
+        <source>Quarter to date</source>
+        <translation>季初至今</translation>
+    </message>
+    <message>
+        <source>Year to date</source>
+        <translation>年初至今</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>Since inception</source>
+        <translation>成立以来</translation>
+    </message>
+    <message>
+        <source>PERIOD</source>
+        <translation>区间</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>ex-ante</source>
+        <translation>事前估算</translation>
+    </message>
+    <message>
+        <source>realised</source>
+        <translation>已实现</translation>
+    </message>
+    <message>
+        <source>rf %1</source>
+        <translation>无风险利率 %1</translation>
+    </message>
+    <message>
+        <source>rf unknown · 0 %</source>
+        <translation>无风险利率未知 · 按 0%</translation>
+    </message>
+    <message>
+        <source>vs %1</source>
+        <translation>相对 %1</translation>
+    </message>
+    <message>
+        <source>EXPORT CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>Time-weighted return vs the benchmark, rebased to the start of the window</source>
+        <translation>时间加权收益率与基准对比，以区间起点为基准</translation>
+    </message>
+    <message>
+        <source>Net asset value in the base currency (deposits / withdrawals included)</source>
+        <translation>以基准货币计价的净资产（含出入金）</translation>
+    </message>
+    <message>
+        <source>Rolling:</source>
+        <translation>滚动指标：</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>%1 obs</source>
+        <translation>%1 期</translation>
+    </message>
+    <message>
+        <source>Every window's figures and the selected window's metrics</source>
+        <translation>各区间数据及所选区间指标</translation>
+    </message>
+    <message>
+        <source>ANNUALISED</source>
+        <translation>年化收益率</translation>
+    </message>
+    <message>
+        <source>MWR</source>
+        <translation>资金加权收益率</translation>
+    </message>
+    <message>
+        <source>TWR</source>
+        <translation>时间加权收益率</translation>
+    </message>
+    <message>
+        <source>BENCHMARK</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>EXCESS</source>
+        <translation>超额收益率</translation>
+    </message>
+    <message>
+        <source>SORTINO</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>DRAWDOWN NOW</source>
+        <translation>当前回撤</translation>
+    </message>
+    <message>
+        <source>INFO RATIO</source>
+        <translation>信息比率</translation>
+    </message>
+    <message>
+        <source>TRACKING ERROR</source>
+        <translation>跟踪误差</translation>
+    </message>
+    <message>
+        <source>UP CAPTURE</source>
+        <translation>上行捕获率</translation>
+    </message>
+    <message>
+        <source>CALMAR</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>DOWN CAPTURE</source>
+        <translation>下行捕获率</translation>
+    </message>
+    <message>
+        <source>WIN RATE</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>CVaR 95% 1D</source>
+        <translation>1 日 CVaR 95%</translation>
+    </message>
+    <message>
+        <source>VaR 95% 1D</source>
+        <translation>1 日 VaR 95%</translation>
+    </message>
+    <message>
+        <source>CHART</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>FROM</source>
+        <translation>起始日期</translation>
+    </message>
+    <message>
+        <source>TO</source>
+        <translation>结束日期</translation>
+    </message>
+    <message>
+        <source>MAX DD</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>PERIODS</source>
+        <translation>分期表现</translation>
+    </message>
+    <message>
+        <source>CALENDAR</source>
+        <translation>日历</translation>
+    </message>
+    <message>
+        <source>DISTRIBUTION</source>
+        <translation>分布</translation>
+    </message>
+    <message>
+        <source>Computing %1 figures from the NAV history and the ledger…</source>
+        <translation>正在根据净值历史和账本计算 %1 的指标…</translation>
+    </message>
+    <message>
+        <source>No risk-free rate is known for %1: 0 % is used for Sharpe, Sortino and alpha. Set an override in Portfolio Settings.</source>
+        <translation>%1 无已知无风险利率，计算夏普比率、索提诺比率和阿尔法时按 0% 处理。可在投资组合设置中指定利率。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n period(s) moved more than 25 % — often an unrecorded deposit / withdrawal or a bad price; they are kept in the figures.</source>
+        <translation>
+            <numerusform>有 %n 期变动超过 25%，常见原因是遗漏出入金记录或价格有误，这些数据仍计入指标。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1: %2 → %3 · %4 observations on the %5 calendar (%6 / year) · benchmark %7 · risk-free %8 (%9)</source>
+        <translation>%1：%2 → %3 · %5 日历下共 %4 期（每年 %6 期）· 基准 %7 · 无风险利率 %8（%9）</translation>
+    </message>
+    <message>
+        <source>trading</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>time-weighted</source>
+        <translation>时间加权</translation>
+    </message>
+    <message>
+        <source>Time-weighted return over the window: the manager's performance, independent of when money was added or withdrawn.</source>
+        <translation>区间时间加权收益率反映管理人的业绩，不受资金进出时点影响。</translation>
+    </message>
+    <message>
+        <source>money-weighted</source>
+        <translation>资金加权</translation>
+    </message>
+    <message>
+        <source>p.a., money-weighted</source>
+        <translation>年化，资金加权</translation>
+    </message>
+    <message>
+        <source>Money-weighted return (IRR of your own deposits / withdrawals and trades): the return YOU earned, timing of flows included. Annualised only for windows of a year or more.</source>
+        <translation>资金加权收益率是出入金和交易现金流的内部收益率，反映考虑资金进出时点后的实际回报。仅对至少一年的区间进行年化。</translation>
+    </message>
+    <message>
+        <source>p.a.</source>
+        <translation>年化</translation>
+    </message>
+    <message>
+        <source>window &lt; 1 year</source>
+        <translation>区间不足 1 年</translation>
+    </message>
+    <message>
+        <source>Annualised TWR. Not shown for windows shorter than a year (annualising a short period misleads).</source>
+        <translation>年化时间加权收益率。区间不足一年时不显示，以免短期收益年化造成误导。</translation>
+    </message>
+    <message>
+        <source>Benchmark total return over the same dates, in the base currency.</source>
+        <translation>同期以基准货币计价的基准总收益率。</translation>
+    </message>
+    <message>
+        <source>Portfolio TWR minus the benchmark's, same periods.</source>
+        <translation>投资组合与基准同期时间加权收益率之差。</translation>
+    </message>
+    <message>
+        <source>Annualised volatility. Realised: %1. Ex-ante (current weights): %2.</source>
+        <translation>年化波动率。已实现：%1。事前估算（当前权重）：%2。</translation>
+    </message>
+    <message>
+        <source>Annualised excess return over the risk-free rate per unit of volatility.</source>
+        <translation>每单位波动率对应的、超出无风险利率的年化收益率。</translation>
+    </message>
+    <message>
+        <source>downside risk</source>
+        <translation>下行风险</translation>
+    </message>
+    <message>
+        <source>Like Sharpe, but only returns below the risk-free rate count as risk.</source>
+        <translation>类似夏普比率，仅将低于无风险利率的收益视为风险。</translation>
+    </message>
+    <message>
+        <source>Worst peak-to-trough fall of the TWR index in the window.</source>
+        <translation>区间内时间加权收益指数从峰值到谷底的最大跌幅。</translation>
+    </message>
+    <message>
+        <source>below the peak</source>
+        <translation>低于峰值</translation>
+    </message>
+    <message>
+        <source>Latest TWR index vs its running peak.</source>
+        <translation>时间加权收益指数最新值相对前期最高点的变动。</translation>
+    </message>
+    <message>
+        <source>ex-ante vs %1</source>
+        <translation>事前估算，相对 %1</translation>
+    </message>
+    <message>
+        <source>Realised beta: %1 · ex-ante beta: %2.</source>
+        <translation>已实现贝塔系数：%1 · 事前贝塔系数：%2。</translation>
+    </message>
+    <message>
+        <source>Jensen, p.a.</source>
+        <translation>詹森阿尔法，年化</translation>
+    </message>
+    <message>
+        <source>Annualised return not explained by beta to the benchmark (CAPM).</source>
+        <translation>基准贝塔系数无法解释的年化收益率（CAPM）。</translation>
+    </message>
+    <message>
+        <source>Annualised standard deviation of the return relative to the benchmark.</source>
+        <translation>相对基准的超额收益率的年化标准差。</translation>
+    </message>
+    <message>
+        <source>Annualised active return per unit of tracking error.</source>
+        <translation>每单位跟踪误差对应的年化主动收益率。</translation>
+    </message>
+    <message>
+        <source>benchmark-up periods</source>
+        <translation>基准上涨期</translation>
+    </message>
+    <message>
+        <source>Share of the benchmark's gains captured in periods when it rose (&gt;100 % = more than the market).</source>
+        <translation>基准上涨时捕获的涨幅比例（超过 100% 表示涨幅大于市场）。</translation>
+    </message>
+    <message>
+        <source>benchmark-down periods</source>
+        <translation>基准下跌期</translation>
+    </message>
+    <message>
+        <source>Share of the benchmark's losses taken in periods when it fell (&lt;100 % = lost less than the market).</source>
+        <translation>基准下跌时承担的跌幅比例（低于 100% 表示跌幅小于市场）。</translation>
+    </message>
+    <message>
+        <source>Annualised return divided by the maximum drawdown (windows of a year or more).</source>
+        <translation>年化收益率除以最大回撤的绝对值（区间至少一年）。</translation>
+    </message>
+    <message>
+        <source>positive periods</source>
+        <translation>盈利期</translation>
+    </message>
+    <message>
+        <source>Share of periods with a positive return.</source>
+        <translation>收益率为正的期数占比。</translation>
+    </message>
+    <message>
+        <source>ex-ante, current weights</source>
+        <translation>事前估算，当前权重</translation>
+    </message>
+    <message>
+        <source>historical</source>
+        <translation>历史</translation>
+    </message>
+    <message>
+        <source>1-day loss not exceeded on 95 % of days, in %1.</source>
+        <translation>以 %1 计价的单日损失阈值，95% 的交易日损失不超过该值。</translation>
+    </message>
+    <message>
+        <source>expected shortfall</source>
+        <translation>预期尾部损失</translation>
+    </message>
+    <message>
+        <source>Average loss on the worst 5 % of days, in %1.</source>
+        <translation>表现最差的 5% 交易日的平均损失，以 %1 计价。</translation>
+    </message>
+    <message>
+        <source>Underwater (drawdown from peak)</source>
+        <translation>水下曲线（相对峰值的回撤）</translation>
+    </message>
+    <message>
+        <source>Waiting for the NAV history…</source>
+        <translation>正在等待净值历史…</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Rolling volatility (%1 obs)</source>
+        <translation>滚动波动率（%1 期）</translation>
+    </message>
+    <message>
+        <source>Rolling Sharpe (%1 obs)</source>
+        <translation>滚动夏普比率（%1 期）</translation>
+    </message>
+    <message>
+        <source>Rolling beta vs %1 (%2 obs)</source>
+        <translation>相对 %1 的滚动贝塔系数（%2 期）</translation>
+    </message>
+    <message>
+        <source>%1 — needs more than %2 observations</source>
+        <translation>%1，需超过 %2 期数据</translation>
+    </message>
+    <message>
+        <source>No return history yet.</source>
+        <translation>暂无收益率历史。</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>5th pct</source>
+        <translation>第 5 百分位</translation>
+    </message>
+    <message>
+        <source>Not enough periods in this window.</source>
+        <translation>本区间期数不足。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n period return(s) of the time-weighted series in the window (%1). Best %2, worst %3. The curve is a normal distribution with the same mean and standard deviation — fat tails show where the bars exceed it.</source>
+        <translation>
+            <numerusform>区间内时间加权序列共 %n 期收益率（%1）。最高 %2，最低 %3。曲线为相同均值和标准差的正态分布，尾部柱形高于曲线表示厚尾。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Undefined</source>
+        <translation>无法计算</translation>
+    </message>
+    <message>
+        <source>needs %1+ periods</source>
+        <translation>至少需要 %1 期</translation>
     </message>
 </context>
 <context>
@@ -44886,6 +45810,82 @@ Country examples: United States, China, Germany, India, Japan, World</source>
     <message>
         <source>Stress: a %1%% drawdown (your historical max) near retirement would cut the projection to %2 %3 — %4%% of target.</source>
         <translation>压力测试：在临近退休时发生 %1%% 的回撤（您的历史最大回撤）将使预测降至 %2 %3 —— 即目标的 %4%%。</translation>
+    </message>
+    <message>
+        <source>Year %1</source>
+        <translation>第 %1 年</translation>
+    </message>
+    <message>
+        <source>Set the inputs to simulate the plan.</source>
+        <translation>设置输入参数以模拟计划。</translation>
+    </message>
+    <message>
+        <source>✓ On track for %1. Saving %2/month reaches %3 in %4 years — %5% of the %6 target.</source>
+        <translation>✓ 有望实现%1。每月储蓄 %2，%4 年后可达 %3，为目标 %6 的 %5%。</translation>
+    </message>
+    <message>
+        <source>⚠ Short of %1. At %2/month you reach %3 (%4%). Save %5/month to hit the %6 target in %7 years.</source>
+        <translation>⚠ 距离%1仍有差距。每月储蓄 %2，可达 %3（%4%）。每月需储蓄 %5，才能在 %7 年内达到 %6 的目标。</translation>
+    </message>
+    <message>
+        <source>Monte Carlo: &lt;b&gt;&lt;span style='color:%1'&gt;%2% chance&lt;/span&gt;&lt;/b&gt; of reaching %3 — likely %4 – %5.</source>
+        <translation>蒙特卡洛模拟：达到 %3 的概率为 &lt;b&gt;&lt;span style='color:%1'&gt;%2%&lt;/span&gt;&lt;/b&gt;，可能范围为 %4 至 %5。</translation>
+    </message>
+    <message>
+        <source>At a %1% savings rate you set aside %2/year and project %3 after %4 years (%5% annual return, starting from %6).</source>
+        <translation>按 %1% 的储蓄率，每年储蓄 %2，预计 %4 年后达到 %3（年收益率 %5%，初始金额 %6）。</translation>
+    </message>
+    <message>
+        <source>◉ Calibrated to your portfolio: %1% annualised time-weighted return, %2% volatility (from %3 periods of history). Edit any field to override.</source>
+        <translation>◉ 已根据投资组合的 %3 期历史数据校准：年化时间加权收益率 %1%，波动率 %2%。可编辑任意字段进行调整。</translation>
+    </message>
+    <message>
+        <source>Goals Not Saved</source>
+        <translation>目标未保存</translation>
+    </message>
+    <message>
+        <source>Your saved goals could not be read from the database, so this change was not saved — nothing stored was overwritten. Reopen this view to retry.</source>
+        <translation>无法从数据库读取已保存的目标，本次更改未保存，原有数据未被覆盖。请重新打开本页重试。</translation>
+    </message>
+    <message>
+        <source>Remove Goal</source>
+        <translation>删除目标</translation>
+    </message>
+    <message>
+        <source>Remove the goal "%1"? This cannot be undone.</source>
+        <translation>要删除目标“%1”吗？此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>✓ On track! Your projected retirement fund of %1 exceeds your target of %2 by %3.</source>
+        <translation>✓ 有望达标！预计退休金为 %1，比目标 %2 高 %3。</translation>
+    </message>
+    <message>
+        <source>⚠ Shortfall of %1. Consider increasing monthly savings by %2 to close the gap.</source>
+        <translation>⚠ 尚有 %1 的缺口。可考虑将每月储蓄额提高 %2 以弥补差额。</translation>
+    </message>
+    <message>
+        <source>Monte Carlo (%1 paths, %2 volatility%3): &lt;b&gt;&lt;span style='color:%4'&gt;%5 chance&lt;/span&gt;&lt;/b&gt; of reaching your target. 90 % of outcomes between %6 and %7 (median %8).</source>
+        <translation>蒙特卡洛模拟（%1 条路径，波动率 %2%3）：达标概率为 &lt;b&gt;&lt;span style='color:%4'&gt;%5&lt;/span&gt;&lt;/b&gt;。90% 的结果介于 %6 与 %7 之间（中位数 %8）。</translation>
+    </message>
+    <message>
+        <source>, assumed — no history yet</source>
+        <translation>，暂无历史数据，使用假设值</translation>
+    </message>
+    <message>
+        <source>, from the portfolio's history</source>
+        <translation>，基于组合历史</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>目标</translation>
+    </message>
+    <message>
+        <source>Stress: a %1% drawdown (your historical max) near retirement would cut the projection to %2 — %3% of target.</source>
+        <translation>压力测试：临近退休时若回撤 %1%（历史最大值），预计金额将降至 %2，为目标的 %3%。</translation>
+    </message>
+    <message>
+        <source>Stress: an assumed %1% drawdown (no measured history yet) near retirement would cut the projection to %2 — %3% of target.</source>
+        <translation>压力测试：临近退休时若回撤 %1%（暂无历史数据，使用假设值），预计金额将降至 %2，为目标的 %3%。</translation>
     </message>
 </context>
 <context>
@@ -45896,15 +46896,15 @@ Run FFN Analysis to compute optimal weights
     </message>
     <message>
         <source>ERC</source>
-        <translation>ERC</translation>
+        <translation>等风险贡献</translation>
     </message>
     <message>
         <source>INV-VOL</source>
-        <translation>INV-VOL</translation>
+        <translation>波动率倒数</translation>
     </message>
     <message>
         <source>EQUAL</source>
-        <translation>EQUAL</translation>
+        <translation>等权</translation>
     </message>
     <message>
         <source>STRATEGY PERFORMANCE STATS</source>
@@ -45916,7 +46916,7 @@ Run FFN Analysis to compute optimal weights
     </message>
     <message>
         <source>TOTAL RETURN</source>
-        <translation>总收益</translation>
+        <translation>总收益率</translation>
     </message>
     <message>
         <source>VOLATILITY</source>
@@ -45924,7 +46924,7 @@ Run FFN Analysis to compute optimal weights
     </message>
     <message>
         <source>SHARPE</source>
-        <translation>SHARPE</translation>
+        <translation>夏普比率</translation>
     </message>
     <message>
         <source>MAX DRAWDOWN</source>
@@ -45950,7 +46950,7 @@ on a common base of 100.</source>
     </message>
     <message>
         <source>REBASED</source>
-        <translation>重基</translation>
+        <translation>归一化</translation>
     </message>
     <message>
         <source>DRAWDOWN ANALYSIS
@@ -46038,7 +47038,7 @@ to track 60-day rolling correlations.</source>
     </message>
     <message>
         <source>Positions</source>
-        <translation>持仓</translation>
+        <translation>持仓数</translation>
     </message>
     <message>
         <source>Total Value</source>
@@ -46070,7 +47070,7 @@ to track 60-day rolling correlations.</source>
     </message>
     <message>
         <source>Total Return</source>
-        <translation>总收益</translation>
+        <translation>总收益率</translation>
     </message>
     <message>
         <source>CAGR</source>
@@ -46094,6 +47094,160 @@ to track 60-day rolling correlations.</source>
             <numerusform>FFN 完成 — %n 个标的</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Back to the portfolio workspace  (Esc)</source>
+        <translation>返回投资组合工作区（Esc）</translation>
+    </message>
+    <message>
+        <source>Back to the portfolio workspace</source>
+        <translation>返回投资组合工作区</translation>
+    </message>
+    <message>
+        <source>Annualised return, volatility, Sharpe ratio and drawdown of the current weights appear once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看当前权重下的年化收益率、波动率、夏普比率和回撤。</translation>
+    </message>
+    <message>
+        <source>ANN. RETURN</source>
+        <translation>年化收益率</translation>
+    </message>
+    <message>
+        <source>The current weights' return, volatility and Sharpe ratio next to the benchmark appear once the portfolio holds a position.</source>
+        <translation>添加持仓后可对比当前权重下的收益率、波动率、夏普比率与基准表现。</translation>
+    </message>
+    <message>
+        <source>Equal-risk, inverse-volatility and equal weights compared with the current mix appear once the portfolio holds a position.</source>
+        <translation>添加持仓后可将当前配置与等风险贡献、波动率倒数加权和等权配置对比。</translation>
+    </message>
+    <message>
+        <source>Every holding on a common base of 100 appears once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看各持仓以 100 为共同基数的表现。</translation>
+    </message>
+    <message>
+        <source>Rebased performance (base = 100)</source>
+        <translation>归一化表现（基数 = 100）</translation>
+    </message>
+    <message>
+        <source>The historical drawdowns of each holding appear once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看各持仓的历史回撤。</translation>
+    </message>
+    <message>
+        <source>Drawdown from the running peak</source>
+        <translation>相对前期最高点的回撤</translation>
+    </message>
+    <message>
+        <source>60-day rolling correlations between the holdings appear once the portfolio holds two or more positions.</source>
+        <translation>至少有两项持仓后可查看持仓间的 60 日滚动相关性。</translation>
+    </message>
+    <message>
+        <source>Rolling 60-day correlations</source>
+        <translation>60 日滚动相关性</translation>
+    </message>
+    <message>
+        <source>Downloading 1 year of prices…</source>
+        <translation>正在下载近 1 年的价格数据…</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>No positions to analyse</source>
+        <translation>无可分析的持仓</translation>
+    </message>
+    <message>
+        <source>Portfolio column: the CURRENT weights applied to 1-year daily price history (a back-test of today's mix, not your realised performance).
+Benchmark: %1, 1-year daily closes. Sharpe = (CAGR − risk-free %2%) / volatility.</source>
+        <translation>投资组合列按当前权重回测近 1 年的日线价格，结果不代表实际投资业绩。
+基准为 %1，采用近 1 年每日收盘价。夏普比率 =（CAGR − 无风险利率 %2%）/ 波动率。</translation>
+    </message>
+    <message>
+        <source>Add a position first</source>
+        <translation>请先添加持仓</translation>
+    </message>
+    <message>
+        <source>%1 · 1 year</source>
+        <translation>%1 · 1 年</translation>
+    </message>
+    <message>
+        <source>%1 · history arrives with the risk data</source>
+        <translation>%1 · 历史数据将随风险数据一起载入</translation>
+    </message>
+    <message>
+        <source>1Y, current weights</source>
+        <translation>近 1 年，当前权重</translation>
+    </message>
+    <message>
+        <source>%1 vs %2</source>
+        <translation>%1（对比 %2）</translation>
+    </message>
+    <message>
+        <source>Best Day (any holding)</source>
+        <translation>单项持仓最佳单日收益率</translation>
+    </message>
+    <message>
+        <source>Worst Day (any holding)</source>
+        <translation>单项持仓最差单日收益率</translation>
+    </message>
+    <message>
+        <source>Best Holding (1Y)</source>
+        <translation>最佳持仓（近 1 年）</translation>
+    </message>
+    <message>
+        <source>Worst Holding (1Y)</source>
+        <translation>最差持仓（近 1 年）</translation>
+    </message>
+    <message>
+        <source>Unrealized P&amp;L (vs cost)</source>
+        <translation>未实现盈亏率（相对成本）</translation>
+    </message>
+    <message>
+        <source>Holdings in Profit</source>
+        <translation>盈利持仓占比</translation>
+    </message>
+    <message>
+        <source>BENCHMARK (%1)</source>
+        <translation>基准（%1）</translation>
+    </message>
+    <message>
+        <source>Current</source>
+        <translation>当前权重</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>等权</translation>
+    </message>
+    <message>
+        <source>Inverse vol</source>
+        <translation>波动率倒数</translation>
+    </message>
+    <message>
+        <source>The run returned no weights.</source>
+        <translation>本次运行未返回权重。</translation>
+    </message>
+    <message>
+        <source>No price history came back for these holdings.</source>
+        <translation>未能获取这些持仓的历史价格。</translation>
+    </message>
+    <message>
+        <source>Rolling correlation needs two or more holdings</source>
+        <translation>计算滚动相关性至少需要两项持仓</translation>
+    </message>
+    <message>
+        <source>Correlations are measured between pairs of holdings over a 60-day window. Add another position to see how they move together.</source>
+        <translation>以 60 日为窗口计算两两持仓间的相关性。再添加一项持仓即可查看联动情况。</translation>
+    </message>
+    <message>
+        <source>No position can be valued yet — there is nothing to analyse.</source>
+        <translation>目前没有可估值的持仓，暂时无法分析。</translation>
+    </message>
+    <message>
+        <source>The FFN analysis failed.</source>
+        <translation>FFN 分析失败。</translation>
+    </message>
+    <message>
+        <source>No price history was found for these holdings.</source>
+        <translation>未找到这些持仓的历史价格。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PortfolioHeatmap</name>
@@ -46103,19 +47257,79 @@ to track 60-day rolling correlations.</source>
     </message>
     <message>
         <source>PNL</source>
-        <translation>PNL</translation>
+        <translation>盈亏</translation>
     </message>
     <message>
         <source>WT</source>
-        <translation>WT</translation>
+        <translation>权重</translation>
     </message>
     <message>
         <source>DAY</source>
-        <translation>日</translation>
+        <translation>今日</translation>
     </message>
     <message>
         <source>TOP MOVERS</source>
-        <translation>TOP MOVERS</translation>
+        <translation>涨跌幅居前</translation>
+    </message>
+    <message>
+        <source>HOLDINGS MAP</source>
+        <translation>持仓热力图</translation>
+    </message>
+    <message>
+        <source>Colour by today's price change</source>
+        <translation>按今日涨跌幅着色</translation>
+    </message>
+    <message>
+        <source>Colour by unrealised P&amp;L %</source>
+        <translation>按未实现盈亏率着色</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>SIZE</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Size only (weight), no colour scale</source>
+        <translation>仅按权重显示面积，不使用色阶</translation>
+    </message>
+    <message>
+        <source>Unclassified</source>
+        <translation>未分类</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Weight</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>今日</translation>
+    </message>
+    <message>
+        <source>Unrealised</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>No position could be valued yet.</source>
+        <translation>暂无可估值的持仓。</translation>
+    </message>
+    <message>
+        <source>No positions yet.</source>
+        <translation>暂无持仓。</translation>
+    </message>
+    <message>
+        <source>Not shown (not valued): %1</source>
+        <translation>未显示（尚未估值）：%1</translation>
     </message>
 </context>
 <context>
@@ -46190,11 +47404,11 @@ Check the agent's LLM profile in Agent Config → Agents, and make sure an API k
     </message>
     <message>
         <source>FULL</source>
-        <translation>FULL</translation>
+        <translation>综合</translation>
     </message>
     <message>
         <source>RISK</source>
-        <translation>RISK</translation>
+        <translation>风险</translation>
     </message>
     <message>
         <source>REBALANCE</source>
@@ -46202,7 +47416,7 @@ Check the agent's LLM profile in Agent Config → Agents, and make sure an API k
     </message>
     <message>
         <source>OPPS</source>
-        <translation>OPPS</translation>
+        <translation>机会</translation>
     </message>
     <message>
         <source>RUN FULL ANALYSIS</source>
@@ -46298,6 +47512,182 @@ Open Settings → LLM Configuration, add a provider with an API key, then try ag
         <source>ERROR</source>
         <translation>错误</translation>
     </message>
+    <message>
+        <source>Add a position first</source>
+        <translation>请先添加持仓</translation>
+    </message>
+    <message>
+        <source>The model returned no answer.</source>
+        <translation>模型未返回回答。</translation>
+    </message>
+    <message>
+        <source>Analysis failed</source>
+        <translation>分析失败</translation>
+    </message>
+    <message>
+        <source>The agent finished but returned no text. Check the agent's LLM profile in Agent Config, and that a provider is set in Settings &gt; LLM Config.</source>
+        <translation>智能体运行结束，未返回文本。请在智能体配置中检查其大模型配置，并在设置的大模型配置中确认已选择服务商。</translation>
+    </message>
+    <message>
+        <source>No answer</source>
+        <translation>暂无回答</translation>
+    </message>
+    <message>
+        <source>The agent returned no answer.</source>
+        <translation>智能体未返回回答。</translation>
+    </message>
+    <message>
+        <source>Agent run failed</source>
+        <translation>智能体运行失败</translation>
+    </message>
+    <message>
+        <source>NAV</source>
+        <translation>净资产</translation>
+    </message>
+    <message>
+        <source>UNREALISED P&amp;L</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>POSITIONS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Risk analysis</source>
+        <translation>风险分析</translation>
+    </message>
+    <message>
+        <source>Concentration, correlation and downside scenarios for this book, in plain language.</source>
+        <translation>用通俗易懂的语言解释组合的集中度、相关性和下行情景。</translation>
+    </message>
+    <message>
+        <source>Rebalancing plan</source>
+        <translation>再平衡方案</translation>
+    </message>
+    <message>
+        <source>Target weights for each holding, with the reasoning behind every change.</source>
+        <translation>给出各持仓的目标权重，并解释每项调整的原因。</translation>
+    </message>
+    <message>
+        <source>Opportunities</source>
+        <translation>投资机会</translation>
+    </message>
+    <message>
+        <source>Undervalued positions and gaps in the allocation worth a closer look.</source>
+        <translation>找出值得关注的低估持仓和配置缺口。</translation>
+    </message>
+    <message>
+        <source>Full portfolio review</source>
+        <translation>投资组合综合评估</translation>
+    </message>
+    <message>
+        <source>A broad review of holdings, allocation and performance with concrete next steps.</source>
+        <translation>评估持仓、资产配置和业绩，并提出具体的后续建议。</translation>
+    </message>
+    <message>
+        <source>Sends your holdings to the configured LLM.</source>
+        <translation>将你的持仓发送给已配置的大模型。</translation>
+    </message>
+    <message>
+        <source>Add a position first — there is nothing to analyse yet.</source>
+        <translation>请先添加持仓，当前无可分析的内容。</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>WHAT IT SENDS</source>
+        <translation>发送内容</translation>
+    </message>
+    <message>
+        <source>Agent</source>
+        <translation>智能体</translation>
+    </message>
+    <message>
+        <source>Runs this agent on the portfolio and returns its analysis.</source>
+        <translation>使用该智能体分析投资组合并返回结果。</translation>
+    </message>
+    <message>
+        <source>Uses your LLM provider — may use credits</source>
+        <translation>使用你的大模型服务，可能消耗额度</translation>
+    </message>
+    <message>
+        <source>No positions</source>
+        <translation>暂无持仓</translation>
+    </message>
+    <message>
+        <source>No AI model is configured. Choose a provider and a model in Settings &gt; LLM Config.</source>
+        <translation>尚未配置 AI 模型。请在设置的大模型配置中选择服务商和模型。</translation>
+    </message>
+    <message>
+        <source>No AI model configured</source>
+        <translation>尚未配置 AI 模型</translation>
+    </message>
+    <message>
+        <source>Running the %1 analysis through your LLM…</source>
+        <translation>正在通过你的大模型进行%1分析…</translation>
+    </message>
+    <message>
+        <source>No agent is selected. Create one in Agent Config, then return here.</source>
+        <translation>未选择智能体。请在智能体配置中创建一个，然后返回此处。</translation>
+    </message>
+    <message>
+        <source>No agent</source>
+        <translation>暂无智能体</translation>
+    </message>
+    <message>
+        <source>at run time</source>
+        <translation>运行时</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>现在</translation>
+    </message>
+    <message>
+        <source>The model took %1 s</source>
+        <translation>模型用时 %1 秒</translation>
+    </message>
+    <message>
+        <source>The agents could not be listed. Python may still be setting up.</source>
+        <translation>无法列出智能体，Python 可能仍在初始化。</translation>
+    </message>
+    <message>
+        <source>Agents could not be loaded</source>
+        <translation>无法加载智能体</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>OPEN AGENT CONFIG</source>
+        <translation>打开智能体配置</translation>
+    </message>
+    <message>
+        <source>Create an agent in Agent Config, then come back to run it on this portfolio.</source>
+        <translation>请在智能体配置中创建智能体，再返回此处分析该投资组合。</translation>
+    </message>
+    <message>
+        <source>No agents yet</source>
+        <translation>暂无智能体</translation>
+    </message>
+    <message>
+        <source>CHECK AGAIN</source>
+        <translation>重新检查</translation>
+    </message>
+    <message>
+        <source>Fincept AI — included with your plan, no credits used</source>
+        <translation>Fincept AI · 已包含在套餐内，不消耗额度</translation>
+    </message>
+    <message>
+        <source>Fincept AI — %1 on your plan</source>
+        <translation>Fincept AI · 当前套餐价格 %1</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PortfolioOptimizationView</name>
@@ -46331,7 +47721,7 @@ Open Settings → LLM Configuration, add a provider with an API key, then try ag
     </message>
     <message>
         <source>STRESS</source>
-        <translation>压力</translation>
+        <translation>压力测试</translation>
     </message>
     <message>
         <source>B-L MODEL</source>
@@ -46367,7 +47757,7 @@ Open Settings → LLM Configuration, add a provider with an API key, then try ag
     </message>
     <message>
         <source>CHANGE</source>
-        <translation>涨跌</translation>
+        <translation>权重变动</translation>
     </message>
     <message>
         <source>ACTION</source>
@@ -46409,7 +47799,7 @@ All 5 strategies will be compared automatically.</source>
     </message>
     <message>
         <source>EXP. RETURN</source>
-        <translation>预期收益</translation>
+        <translation>预期收益率</translation>
     </message>
     <message>
         <source>VOLATILITY</source>
@@ -46417,7 +47807,7 @@ All 5 strategies will be compared automatically.</source>
     </message>
     <message>
         <source>SHARPE</source>
-        <translation>夏普</translation>
+        <translation>夏普比率</translation>
     </message>
     <message>
         <source>DESCRIPTION</source>
@@ -46551,6 +47941,504 @@ Select a portfolio to see estimated impact per scenario.</source>
         <source>B-L WT</source>
         <translation>B-L 权重</translation>
     </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Add a position first</source>
+        <translation>请先添加持仓</translation>
+    </message>
+    <message>
+        <source>Current</source>
+        <translation>当前权重</translation>
+    </message>
+    <message>
+        <source>MAX DRAWDOWN</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>No positions yet</source>
+        <translation>暂无持仓</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>ANNUALISED</source>
+        <translation>年化收益率</translation>
+    </message>
+    <message>
+        <source>SORTINO</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>CALMAR</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Max Sharpe</source>
+        <translation>最大夏普比率</translation>
+    </message>
+    <message>
+        <source>Maximise risk-adjusted return</source>
+        <translation>最大化风险调整后收益</translation>
+    </message>
+    <message>
+        <source>Min Volatility</source>
+        <translation>最小波动率</translation>
+    </message>
+    <message>
+        <source>Minimise portfolio standard deviation</source>
+        <translation>最小化投资组合标准差</translation>
+    </message>
+    <message>
+        <source>Risk Parity</source>
+        <translation>风险平价</translation>
+    </message>
+    <message>
+        <source>Equal risk contribution per asset</source>
+        <translation>各项资产的风险贡献相等</translation>
+    </message>
+    <message>
+        <source>HRP</source>
+        <translation>层次风险平价</translation>
+    </message>
+    <message>
+        <source>Hierarchical risk parity (correlation clusters, recursive bisection)</source>
+        <translation>层次风险平价（相关性聚类、递归二分）</translation>
+    </message>
+    <message>
+        <source>Equal Weight</source>
+        <translation>等权</translation>
+    </message>
+    <message>
+        <source>Uniform 1/N allocation</source>
+        <translation>按 1/N 平均分配</translation>
+    </message>
+    <message>
+        <source>TARGET RETURN:</source>
+        <translation>目标收益率：</translation>
+    </message>
+    <message>
+        <source>MAX WT:</source>
+        <translation>权重上限：</translation>
+    </message>
+    <message>
+        <source>Largest weight any one position may get (100 % = no cap)</source>
+        <translation>单项持仓的最大权重（100% 表示不限）</translation>
+    </message>
+    <message>
+        <source>MIN WT:</source>
+        <translation>权重下限：</translation>
+    </message>
+    <message>
+        <source>Smallest weight every position must keep (0 % = may be dropped)</source>
+        <translation>每项持仓必须保留的最小权重（0% 表示允许清仓）</translation>
+    </message>
+    <message>
+        <source>TURNOVER</source>
+        <translation>换手率</translation>
+    </message>
+    <message>
+        <source>TRADE QTY</source>
+        <translation>交易数量</translation>
+    </message>
+    <message>
+        <source>TRADE VALUE</source>
+        <translation>交易金额</translation>
+    </message>
+    <message>
+        <source>TRADE QTY / VALUE: what moves the book from current to optimal weights at today's prices and NAV (before costs and taxes).</source>
+        <translation>交易数量和金额按今日价格和净资产计算，用于将当前权重调整至最优权重，未计费用和税款。</translation>
+    </message>
+    <message>
+        <source>CURRENT ALLOCATION</source>
+        <translation>当前配置</translation>
+    </message>
+    <message>
+        <source>STRATEGY COMPARISON</source>
+        <translation>策略比较</translation>
+    </message>
+    <message>
+        <source>HISTORY:</source>
+        <translation>历史区间：</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n year(s)</source>
+        <translation>
+            <numerusform>%n 年</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Available once an optimisation result is on screen</source>
+        <translation>显示优化结果后可用</translation>
+    </message>
+    <message>
+        <source>TOTAL RETURN</source>
+        <translation>总收益率</translation>
+    </message>
+    <message>
+        <source>WINNERS</source>
+        <translation>盈利持仓</translation>
+    </message>
+    <message>
+        <source>The backtest failed.</source>
+        <translation>回测失败。</translation>
+    </message>
+    <message>
+        <source>IMPLIED = equilibrium returns at which your current mix would be optimal (π = δ·Σ·w). POSTERIOR = π blended with the historical-return views (Ω = diag(τΣ), τ = 0.05). Select 'B-L Model' as the METHOD to optimise on the posterior.</source>
+        <translation>隐含收益率指使当前配置达到最优的均衡收益率（π = δ·Σ·w）。后验收益率融合了 π 与历史收益观点（Ω = diag(τΣ)，τ = 0.05）。选择“B-L 模型”可基于后验收益率进行优化。</translation>
+    </message>
+    <message>
+        <source>POSTERIOR RETURN</source>
+        <translation>后验收益率</translation>
+    </message>
+    <message>
+        <source>Downloading 1 year of prices and optimising…</source>
+        <translation>正在下载近 1 年价格并进行优化…</translation>
+    </message>
+    <message>
+        <source>the optimal weights and the trades that get there</source>
+        <translation>最优权重及所需交易</translation>
+    </message>
+    <message>
+        <source>the efficient frontier of your holdings</source>
+        <translation>持仓的有效前沿</translation>
+    </message>
+    <message>
+        <source>five allocation strategies side by side</source>
+        <translation>五种资产配置策略的对比</translation>
+    </message>
+    <message>
+        <source>the weights every method gives each holding</source>
+        <translation>各种方法为各持仓分配的权重</translation>
+    </message>
+    <message>
+        <source>each holding's share of the portfolio's risk</source>
+        <translation>各持仓占组合风险的比例</translation>
+    </message>
+    <message>
+        <source>market-implied and Black-Litterman returns</source>
+        <translation>市场隐含收益率和 Black-Litterman 收益率</translation>
+    </message>
+    <message>
+        <source>Optimisation not run</source>
+        <translation>尚未运行优化</translation>
+    </message>
+    <message>
+        <source>Shows %1, computed from 1 year of daily prices of your holdings. Free; takes a few seconds.</source>
+        <translation>显示%1，基于持仓近 1 年的每日价格计算。免费，耗时数秒。</translation>
+    </message>
+    <message>
+        <source>RUN OPTIMIZATION</source>
+        <translation>运行优化</translation>
+    </message>
+    <message>
+        <source>No positions to optimise</source>
+        <translation>无可优化的持仓</translation>
+    </message>
+    <message>
+        <source>This tab shows %1 once the portfolio holds a position.</source>
+        <translation>添加持仓后，本页将显示%1。</translation>
+    </message>
+    <message>
+        <source>No frontier for these holdings</source>
+        <translation>无法生成有效前沿</translation>
+    </message>
+    <message>
+        <source>The optimiser could not trace an efficient frontier for this book (too few holdings with price history, or the bounds leave no room). The other tabs still show the run.</source>
+        <translation>优化器无法绘制该组合的有效前沿，可能是有历史价格的持仓过少，或权重约束过严。其他页面仍可查看本次结果。</translation>
+    </message>
+    <message>
+        <source>The allocation donut appears once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看资产配置环形图。</translation>
+    </message>
+    <message>
+        <source>No positions to stress</source>
+        <translation>无可进行压力测试的持仓</translation>
+    </message>
+    <message>
+        <source>Historical crisis shocks are applied to your asset-class mix once the portfolio holds a position.</source>
+        <translation>添加持仓后可评估历史危机对当前资产类别配置的冲击。</translation>
+    </message>
+    <message>
+        <source>A buy-and-hold backtest of your weights appears once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看按当前权重买入并持有的回测结果。</translation>
+    </message>
+    <message>
+        <source>No positions to backtest</source>
+        <translation>无可回测的持仓</translation>
+    </message>
+    <message numerus="yes">
+        <source>Backtesting your weights on %n year(s) of prices…</source>
+        <translation>
+            <numerusform>正在使用 %n 年的价格数据回测你的权重配置…</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Backtest not run</source>
+        <translation>尚未运行回测</translation>
+    </message>
+    <message>
+        <source>Buy-and-hold of your current weights over the chosen history: equity curve, drawdown, return, Sharpe. Free; takes a few seconds.</source>
+        <translation>在所选历史区间回测以当前权重买入并持有的表现，查看权益曲线、回撤、收益率和夏普比率。免费，耗时数秒。</translation>
+    </message>
+    <message>
+        <source>The portfolio holds no position to optimise.</source>
+        <translation>此投资组合暂无可优化的持仓。</translation>
+    </message>
+    <message>
+        <source>No position can be valued yet — prices are still loading. Try again in a moment.</source>
+        <translation>价格仍在加载，暂无可估值持仓。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>The optimiser failed.</source>
+        <translation>优化失败。</translation>
+    </message>
+    <message>
+        <source>n/a</source>
+        <translation>暂无数据</translation>
+    </message>
+    <message>
+        <source>NO DATA</source>
+        <translation>无数据</translation>
+    </message>
+    <message>
+        <source>DECREASE</source>
+        <translation>减仓</translation>
+    </message>
+    <message>
+        <source>HOLD</source>
+        <translation>持有</translation>
+    </message>
+    <message>
+        <source>INCREASE</source>
+        <translation>加仓</translation>
+    </message>
+    <message>
+        <source>%1 vs current</source>
+        <translation>较当前 %1</translation>
+    </message>
+    <message>
+        <source>current %1</source>
+        <translation>当前 %1</translation>
+    </message>
+    <message>
+        <source>of the book trades to get there</source>
+        <translation>达到目标所需的交易占组合的比例</translation>
+    </message>
+    <message>
+        <source>%1 returns</source>
+        <translation>%1 收益率</translation>
+    </message>
+    <message>
+        <source>%1 risk</source>
+        <translation>%1 风险</translation>
+    </message>
+    <message>
+        <source>risk-free %1</source>
+        <translation>无风险利率 %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n trading day(s)</source>
+        <translation>
+            <numerusform>%n 个交易日</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n trading day(s) since %1</source>
+        <translation>
+            <numerusform>自 %1 起共 %n 个交易日</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Target %1 is not reachable with these holdings — the closest result is shown.</source>
+        <translation>当前持仓无法达到目标 %1，已显示最接近的结果。</translation>
+    </message>
+    <message>
+        <source>No price history, left out: %1</source>
+        <translation>缺少历史价格，已排除：%1</translation>
+    </message>
+    <message>
+        <source>The solver did not converge%1 — treat these weights with caution.</source>
+        <translation>求解器未收敛%1，请谨慎使用这些权重。</translation>
+    </message>
+    <message>
+        <source>Efficient frontier</source>
+        <translation>有效前沿</translation>
+    </message>
+    <message>
+        <source>%1
+Volatility %2 · Expected return %3</source>
+        <translation>%1
+波动率 %2 · 预期收益率 %3</translation>
+    </message>
+    <message>
+        <source>Frontier portfolio</source>
+        <translation>前沿投资组合</translation>
+    </message>
+    <message>
+        <source>Max-Sharpe portfolio</source>
+        <translation>最大夏普比率组合</translation>
+    </message>
+    <message>
+        <source>Your current mix</source>
+        <translation>当前配置</translation>
+    </message>
+    <message>
+        <source>Holdings</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Volatility (annualised, %)</source>
+        <translation>波动率（年化，%）</translation>
+    </message>
+    <message>
+        <source>Expected return (annualised, %)</source>
+        <translation>预期收益率（年化，%）</translation>
+    </message>
+    <message>
+        <source>Expected return</source>
+        <translation>预期收益率</translation>
+    </message>
+    <message>
+        <source>This run compared no strategies.</source>
+        <translation>本次运行未比较策略。</translation>
+    </message>
+    <message>
+        <source>MAX SHARPE</source>
+        <translation>最大夏普比率</translation>
+    </message>
+    <message>
+        <source>MIN VOL</source>
+        <translation>最小波动率</translation>
+    </message>
+    <message>
+        <source>RISK PARITY</source>
+        <translation>风险平价</translation>
+    </message>
+    <message>
+        <source>EQUAL WT</source>
+        <translation>等权</translation>
+    </message>
+    <message>
+        <source>▲ = the holding carries more of the risk than of the capital.</source>
+        <translation>▲ 表示该持仓承担的风险占比高于资金占比。</translation>
+    </message>
+    <message>
+        <source>Optimal weight</source>
+        <translation>最优权重</translation>
+    </message>
+    <message>
+        <source>Risk share</source>
+        <translation>风险占比</translation>
+    </message>
+    <message>
+        <source>This run returned no risk decomposition.</source>
+        <translation>本次运行未返回风险分解结果。</translation>
+    </message>
+    <message>
+        <source>No optimisation result is on screen yet — run the optimisation first.</source>
+        <translation>暂无优化结果，请先运行优化。</translation>
+    </message>
+    <message>
+        <source>Buy-and-hold of the optimal weights</source>
+        <translation>按最优权重买入并持有</translation>
+    </message>
+    <message>
+        <source>Buy-and-hold of your current weights</source>
+        <translation>按当前权重买入并持有</translation>
+    </message>
+    <message>
+        <source>%1 to %2</source>
+        <translation>%1 至 %2</translation>
+    </message>
+    <message>
+        <source>prices: %1</source>
+        <translation>价格：%1</translation>
+    </message>
+    <message>
+        <source>Prices could not be downloaded — this run used synthetic data and does not describe your portfolio.</source>
+        <translation>无法下载价格，本次运行使用模拟数据，结果无法反映你的投资组合。</translation>
+    </message>
+    <message>
+        <source>of positions in profit</source>
+        <translation>盈利持仓占比</translation>
+    </message>
+    <message>
+        <source>Equity</source>
+        <translation>账户权益</translation>
+    </message>
+    <message>
+        <source>The run returned no equity curve.</source>
+        <translation>本次运行未返回权益曲线。</translation>
+    </message>
+    <message>
+        <source>Mean historical</source>
+        <translation>历史均值</translation>
+    </message>
+    <message>
+        <source>CAPM (equal-weight market proxy)</source>
+        <translation>CAPM（等权市场代理）</translation>
+    </message>
+    <message>
+        <source>James-Stein shrinkage</source>
+        <translation>James-Stein 收缩估计</translation>
+    </message>
+    <message>
+        <source>Sample covariance</source>
+        <translation>样本协方差</translation>
+    </message>
+    <message>
+        <source>Ledoit-Wolf shrinkage</source>
+        <translation>Ledoit-Wolf 收缩估计</translation>
+    </message>
+    <message>
+        <source>Downside semicovariance</source>
+        <translation>下行半协方差</translation>
+    </message>
+    <message>
+        <source>Exponentially weighted (span %1)</source>
+        <translation>指数加权（跨度 %1）</translation>
+    </message>
+    <message>
+        <source>Exponentially weighted covariance (span %1)</source>
+        <translation>指数加权协方差（跨度 %1）</translation>
+    </message>
+    <message>
+        <source>Max Return</source>
+        <translation>最大收益率</translation>
+    </message>
+    <message>
+        <source>Target Return</source>
+        <translation>目标收益率</translation>
+    </message>
+    <message>
+        <source>B-L Model</source>
+        <translation>B-L 模型</translation>
+    </message>
+    <message>
+        <source>Mean Historical</source>
+        <translation>历史均值</translation>
+    </message>
+    <message>
+        <source>Exponential</source>
+        <translation>指数加权</translation>
+    </message>
+    <message>
+        <source>Sample Covariance</source>
+        <translation>样本协方差</translation>
+    </message>
+    <message>
+        <source>Semicovariance</source>
+        <translation>半协方差</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PortfolioOrderPanel</name>
@@ -46644,6 +48532,74 @@ the selected period. Use when comparing different currencies.</source>
     <message>
         <source>COST %1 %2</source>
         <translation>成本 %1 %2</translation>
+    </message>
+    <message>
+        <source>Net asset value in the base currency (flows included)</source>
+        <translation>以基准货币计价的净资产（含资金流入流出）</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>净值</translation>
+    </message>
+    <message>
+        <source>RETURN</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>Time-weighted return vs the benchmark, rebased to the visible period</source>
+        <translation>时间加权收益率与基准对比，以可见区间起点为基准</translation>
+    </message>
+    <message>
+        <source>BENCH</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>Show the benchmark in RETURN mode</source>
+        <translation>在收益率模式下显示基准</translation>
+    </message>
+    <message>
+        <source>NAV (%1)</source>
+        <translation>净资产（%1）</translation>
+    </message>
+    <message>
+        <source>Cost %1</source>
+        <translation>成本 %1</translation>
+    </message>
+    <message>
+        <source>No NAV history yet — it is rebuilt from the ledger; check back after the first refresh.</source>
+        <translation>暂无净值历史。系统会根据账本重建历史，请在首次刷新后查看。</translation>
+    </message>
+    <message>
+        <source>Portfolio (TWR)</source>
+        <translation>投资组合（TWR）</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>Not enough history for a time-weighted return yet.</source>
+        <translation>历史数据不足，暂时无法计算时间加权收益率。</translation>
+    </message>
+    <message>
+        <source>Period TWR &lt;b style='color:%1'&gt;%2&lt;/b&gt;</source>
+        <translation>区间 TWR &lt;b style='color:%1'&gt;%2&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <source>%1 &lt;b&gt;%2&lt;/b&gt;</source>
+        <translation>%1 &lt;b&gt;%2&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <source>Excess &lt;b style='color:%1'&gt;%2&lt;/b&gt;</source>
+        <translation>超额收益率 &lt;b style='color:%1'&gt;%2&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <source>NAV &lt;b&gt;%1&lt;/b&gt;</source>
+        <translation>净资产 &lt;b&gt;%1&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <source>Time-weighted return: deposits, withdrawals and trades are not counted as performance.</source>
+        <translation>时间加权收益率不将入金、出金和交易资金流计入投资业绩。</translation>
     </message>
 </context>
 <context>
@@ -47049,6 +49005,58 @@ The position and its tax lots are re-derived from the ledger; the cost basis is 
         <source>Unclassified</source>
         <translation>未分类</translation>
     </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>ALLOCATION</source>
+        <translation>资产配置</translation>
+    </message>
+    <message>
+        <source>Group the donut by</source>
+        <translation>环形图分组依据</translation>
+    </message>
+    <message>
+        <source>Download the price history again</source>
+        <translation>重新下载历史价格</translation>
+    </message>
+    <message>
+        <source>No valued positions yet.</source>
+        <translation>暂无已估值持仓。</translation>
+    </message>
+    <message>
+        <source>Click a sector to filter the positions table</source>
+        <translation>点击行业可筛选持仓表</translation>
+    </message>
+    <message>
+        <source>Price history could not be downloaded: %1</source>
+        <translation>无法下载历史价格：%1</translation>
+    </message>
+    <message>
+        <source>Correlation needs the daily price history of the holdings.</source>
+        <translation>计算相关性需要持仓的每日历史价格。</translation>
+    </message>
+    <message>
+        <source>Downloading price history…</source>
+        <translation>正在下载历史价格…</translation>
+    </message>
+    <message>
+        <source>Needs two or more holdings with price history.</source>
+        <translation>至少需要两项有历史价格的持仓。</translation>
+    </message>
+    <message>
+        <source>Avg pair %1 · highest %2 (%3) · lowest %4 (%5)</source>
+        <translation>两两相关性均值 %1 · 最高 %2（%3）· 最低 %4（%5）</translation>
+    </message>
+    <message>
+        <source>Red: move together (less diversification) · green: move opposite. Pearson correlation of daily returns in the base currency.</source>
+        <translation>红色表示同向变动（分散效果较弱），绿色表示反向变动。采用基准货币日收益率的皮尔逊相关系数。</translation>
+    </message>
+    <message>
+        <source>CORRELATION — %1 TRADING DAYS</source>
+        <translation>相关性 · %1 个交易日</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PortfolioSettingsDialog</name>
@@ -47229,7 +49237,7 @@ The position and its tax lots are re-derived from the ledger; the cost basis is 
     </message>
     <message>
         <source>UNREALIZED P&amp;L</source>
-        <translation>未实现 P&amp;L</translation>
+        <translation>未实现盈亏</translation>
     </message>
     <message>
         <source>TODAY</source>
@@ -47241,31 +49249,303 @@ The position and its tax lots are re-derived from the ledger; the cost basis is 
     </message>
     <message>
         <source>SHARPE</source>
-        <translation>SHARPE</translation>
+        <translation>夏普比率</translation>
     </message>
     <message>
         <source>CONC</source>
-        <translation>CONC</translation>
+        <translation>集中度</translation>
     </message>
     <message>
         <source>BETA</source>
-        <translation>BETA</translation>
+        <translation>贝塔系数</translation>
     </message>
     <message>
         <source>VOL 30D</source>
-        <translation>VOL 30D</translation>
+        <translation>30 日波动率</translation>
     </message>
     <message>
         <source>MDD</source>
-        <translation>MDD</translation>
+        <translation>最大回撤</translation>
     </message>
     <message>
         <source>RISK</source>
-        <translation>RISK</translation>
+        <translation>风险</translation>
     </message>
     <message>
         <source>▲ %1 positions</source>
         <translation>▲ %1 个持仓</translation>
+    </message>
+    <message>
+        <source>%1 vs %2</source>
+        <translation>%1（对比 %2）</translation>
+    </message>
+    <message>
+        <source>NAV</source>
+        <translation>净资产</translation>
+    </message>
+    <message>
+        <source>UNREALISED P&amp;L</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>RETURN</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>Month to date</source>
+        <translation>月初至今</translation>
+    </message>
+    <message>
+        <source>Quarter to date</source>
+        <translation>季初至今</translation>
+    </message>
+    <message>
+        <source>Year to date</source>
+        <translation>年初至今</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>Since inception</source>
+        <translation>成立以来</translation>
+    </message>
+    <message>
+        <source>PERIOD</source>
+        <translation>区间</translation>
+    </message>
+    <message>
+        <source>Performance period of the return and risk figures</source>
+        <translation>收益和风险指标的统计区间</translation>
+    </message>
+    <message>
+        <source>REALISED + INCOME</source>
+        <translation>已实现盈亏与收入</translation>
+    </message>
+    <message>
+        <source>CASH</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>VOLATILITY</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>MAX DRAWDOWN</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Computing %1 figures…</source>
+        <translation>正在计算 %1 的指标…</translation>
+    </message>
+    <message>
+        <source>RETURN %1</source>
+        <translation>收益率 %1</translation>
+    </message>
+    <message>
+        <source>INCOMPLETE · %1/%2 valued</source>
+        <translation>数据不完整 · 已估值 %1/%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n position(s)</source>
+        <translation>
+            <numerusform>%n 项持仓</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n position(s) · %1</source>
+        <translation>
+            <numerusform>%n 项持仓 · %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Net asset value in %1%2. Prices as of %3.</source>
+        <translation>净资产以 %1 计价%2。价格截至 %3。</translation>
+    </message>
+    <message>
+        <source>, cash included</source>
+        <translation>，含现金</translation>
+    </message>
+    <message>
+        <source>Change since the previous close of each valued holding, in %1.</source>
+        <translation>已估值持仓相对各自前收盘价的变动，以 %1 计价。</translation>
+    </message>
+    <message>
+        <source>no open positions</source>
+        <translation>暂无未平仓头寸</translation>
+    </message>
+    <message>
+        <source>no position priced yet</source>
+        <translation>暂无持仓报价</translation>
+    </message>
+    <message>
+        <source>Unrealised P&amp;L of open positions in %1.</source>
+        <translation>未平仓头寸的未实现盈亏，以 %1 计价。</translation>
+    </message>
+    <message>
+        <source>%1 · Price %2 · FX %3</source>
+        <translation>%1 · 价格 %2 · 汇率 %3</translation>
+    </message>
+    <message>
+        <source>Unrealised P&amp;L of open positions in %1, split into the move of the price in its own currency and the move of that currency against %1 since purchase.</source>
+        <translation>未平仓头寸的未实现盈亏以 %1 计价，分为买入以来原币价格变动和原币兑 %1 汇率变动两部分。</translation>
+    </message>
+    <message>
+        <source>%1 · FX split unavailable</source>
+        <translation>%1 · 暂无法拆分汇率影响</translation>
+    </message>
+    <message>
+        <source>Some positions have no trade-date FX rate (cost converted at today's rate), so the P&amp;L cannot be split into price and currency effects. Record the FX rate on the BUY rows to enable it.</source>
+        <translation>部分持仓缺少交易日汇率，成本按今日汇率折算，无法将盈亏拆分为价格和汇率影响。请在买入记录中补录汇率。</translation>
+    </message>
+    <message>
+        <source>Realised %1 · Income %2</source>
+        <translation>已实现盈亏 %1 · 收入 %2</translation>
+    </message>
+    <message>
+        <source>Realised P&amp;L (%1 lot relief): short-term %2, long-term %3.
+Dividends (net of withholding): %4. Interest: %5.
+Fees paid: %6. Taxes paid: %7.</source>
+        <translation>已实现盈亏（按 %1 结转成本）：短期 %2，长期 %3。
+股息（扣除预扣税）：%4。利息：%5。
+已付费用：%6。已缴税款：%7。</translation>
+    </message>
+    <message>
+        <source>not tracked</source>
+        <translation>未跟踪</translation>
+    </message>
+    <message>
+        <source>Cash is not tracked for this portfolio. Turn on cash tracking in Portfolio Settings to record deposits, withdrawals and trade settlement.</source>
+        <translation>此投资组合未跟踪现金。请在投资组合设置中开启现金跟踪，以记录出入金和交易结算。</translation>
+    </message>
+    <message>
+        <source>in NAV</source>
+        <translation>计入净资产</translation>
+    </message>
+    <message>
+        <source>not in NAV</source>
+        <translation>未计入净资产</translation>
+    </message>
+    <message>
+        <source>No cash balances.</source>
+        <translation>无现金余额。</translation>
+    </message>
+    <message>
+        <source>Cash balances:
+%1</source>
+        <translation>现金余额：
+%1</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>no history yet</source>
+        <translation>暂无历史数据</translation>
+    </message>
+    <message>
+        <source>MWR %1 p.a.</source>
+        <translation>年化 MWR %1</translation>
+    </message>
+    <message>
+        <source>MWR %1</source>
+        <translation>资金加权收益率 %1</translation>
+    </message>
+    <message>
+        <source>Time-weighted return over %1 (%2): deposits, withdrawals and trades are treated as flows, not as performance.</source>
+        <translation>%1 期间的时间加权收益率（%2）。出入金和交易均按资金流处理，不计入业绩。</translation>
+    </message>
+    <message>
+        <source>Annualised: %1.</source>
+        <translation>年化收益率：%1。</translation>
+    </message>
+    <message>
+        <source>%1 over the same period: %2.</source>
+        <translation>%1 同期收益率：%2。</translation>
+    </message>
+    <message>
+        <source>Money-weighted return (IRR of your own flows): %1.</source>
+        <translation>资金加权收益率（个人现金流的内部收益率）：%1。</translation>
+    </message>
+    <message>
+        <source>%1 p.a.</source>
+        <translation>年化 %1</translation>
+    </message>
+    <message>
+        <source>not enough history</source>
+        <translation>历史数据不足</translation>
+    </message>
+    <message>
+        <source>No NAV history covers %1 yet.</source>
+        <translation>暂无覆盖 %1 的净值历史。</translation>
+    </message>
+    <message>
+        <source>needs %1+ periods</source>
+        <translation>至少需要 %1 期</translation>
+    </message>
+    <message>
+        <source>ex-ante</source>
+        <translation>事前估算</translation>
+    </message>
+    <message>
+        <source>realised</source>
+        <translation>已实现</translation>
+    </message>
+    <message>
+        <source>Annualised volatility of the CURRENT weights over %1 trailing daily returns (ex-ante) — the realised history is too short.</source>
+        <translation>实际历史数据过短，按当前权重和最近 %1 个日收益率估算年化波动率（事前）。</translation>
+    </message>
+    <message>
+        <source>Annualised volatility of the realised time-weighted returns, %1.</source>
+        <translation>实际时间加权收益率的年化波动率，%1。</translation>
+    </message>
+    <message>
+        <source>rf %1</source>
+        <translation>无风险利率 %1</translation>
+    </message>
+    <message>
+        <source>rf unknown · 0 %</source>
+        <translation>无风险利率未知 · 按 0%</translation>
+    </message>
+    <message>
+        <source>Sharpe ratio over %1: annualised excess return per unit of volatility.
+Risk-free rate: %2 (%3).</source>
+        <translation>%1 的夏普比率，即每单位波动率对应的年化超额收益。
+无风险利率：%2（%3）。</translation>
+    </message>
+    <message>
+        <source>no rate known for this currency — 0 % used; set an override in Settings</source>
+        <translation>该币种无已知利率，按 0% 计算，可在设置中指定利率</translation>
+    </message>
+    <message>
+        <source>vs %1</source>
+        <translation>相对 %1</translation>
+    </message>
+    <message>
+        <source>Beta of the current weights vs %1 (ex-ante, trailing daily returns).</source>
+        <translation>当前权重相对 %1 的贝塔系数（事前估算，使用近期日收益率）。</translation>
+    </message>
+    <message>
+        <source>Beta of the realised returns vs %1, %2.</source>
+        <translation>实际收益率相对 %1 的贝塔系数，%2。</translation>
+    </message>
+    <message>
+        <source>now %1</source>
+        <translation>当前 %1</translation>
+    </message>
+    <message>
+        <source>Worst peak-to-trough fall of the time-weighted return index, %1. Deposits and withdrawals are not drawdowns.</source>
+        <translation>时间加权收益指数从峰值到谷底的最大跌幅，%1。出入金不计入回撤。</translation>
     </message>
 </context>
 <context>
@@ -56258,7 +58538,7 @@ distributions of future returns, drawdowns, and terminal wealth.</source>
     </message>
     <message>
         <source>Total Return</source>
-        <translation>总收益</translation>
+        <translation>总收益率</translation>
     </message>
     <message>
         <source>Annualized Return</source>
@@ -56499,6 +58779,356 @@ distributions of future returns, drawdowns, and terminal wealth.</source>
     <message>
         <source>Complete — %1 paths simulated</source>
         <translation>完成 — 已模拟 %1 条路径</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>No positions to analyse</source>
+        <translation>无可分析的持仓</translation>
+    </message>
+    <message>
+        <source>Add a position first</source>
+        <translation>请先添加持仓</translation>
+    </message>
+    <message>
+        <source>No position can be valued yet — there is nothing to analyse.</source>
+        <translation>目前没有可估值的持仓，暂时无法分析。</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>Year to date</source>
+        <translation>年初至今</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>5th pct</source>
+        <translation>第 5 百分位</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>2 years</source>
+        <translation>2 年</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 年</translation>
+    </message>
+    <message>
+        <source>Max</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Price history the analysis uses (current weights, back-tested)</source>
+        <translation>分析使用的价格历史（按当前权重回测）</translation>
+    </message>
+    <message>
+        <source>Back-test of today's weights · the ffn-based equivalent is under ⋯ › FFN Analysis; realised (time-weighted) performance is in PERF/RISK</source>
+        <translation>按当前权重回测 · 基于 ffn 的相应分析见“⋯ › FFN 分析”，实际时间加权业绩见“绩效与风险”</translation>
+    </message>
+    <message>
+        <source>Performance, risk and ratio metrics of the current weights appear once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看当前权重下的绩效、风险和比率指标。</translation>
+    </message>
+    <message>
+        <source>The cumulative return, the distribution of daily returns and the monthly returns appear once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看累计收益率、日收益率分布和月度收益率。</translation>
+    </message>
+    <message>
+        <source>The drawdown curve, the worst drawdown periods and the risk metrics appear once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看回撤曲线、最严重回撤区间和风险指标。</translation>
+    </message>
+    <message>
+        <source>Rolling Sharpe ratio, volatility and beta appear once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看滚动夏普比率、波动率和贝塔系数。</translation>
+    </message>
+    <message>
+        <source>Simulate portfolio return paths — bootstrap of whole historical days (keeps fat tails and co-movement) or geometric Brownian motion — to estimate the distribution of future returns, drawdowns and terminal wealth.</source>
+        <translation>通过按历史交易日整体重采样（保留厚尾和联动性）或几何布朗运动模拟组合收益路径，估计未来收益率、回撤和期末财富的分布。</translation>
+    </message>
+    <message>
+        <source>Paths:</source>
+        <translation>路径数：</translation>
+    </message>
+    <message>
+        <source>More paths = steadier percentiles, slower run (100 – 100,000)</source>
+        <translation>路径越多，分位数越稳定，耗时越长（100 至 100,000）</translation>
+    </message>
+    <message>
+        <source>Bootstrap</source>
+        <translation>自助重采样</translation>
+    </message>
+    <message>
+        <source>GBM (normal)</source>
+        <translation>几何布朗运动（正态）</translation>
+    </message>
+    <message>
+        <source>▶ RUN MONTE CARLO</source>
+        <translation>▶ 运行蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>A Monte Carlo simulation of the current weights appears once the portfolio holds a position.</source>
+        <translation>添加持仓后可查看当前权重的蒙特卡洛模拟。</translation>
+    </message>
+    <message>
+        <source>WORST 5% AVG</source>
+        <translation>最差 5% 均值</translation>
+    </message>
+    <message>
+        <source>≈ LOSS AT RISK</source>
+        <translation>≈ 潜在损失</translation>
+    </message>
+    <message>
+        <source>Day %1</source>
+        <translation>第 %1 天</translation>
+    </message>
+    <message>
+        <source>Break-even</source>
+        <translation>盈亏平衡</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO TODAY</source>
+        <translation>今日组合</translation>
+    </message>
+    <message>
+        <source>Excess Kurtosis</source>
+        <translation>超额峰度</translation>
+    </message>
+    <message>
+        <source>RELATIVE TO %1</source>
+        <translation>相对 %1</translation>
+    </message>
+    <message>
+        <source>RELATIVE TO BENCHMARK</source>
+        <translation>相对基准</translation>
+    </message>
+    <message>
+        <source>Alpha (annualized)</source>
+        <translation>阿尔法（年化）</translation>
+    </message>
+    <message>
+        <source>Correlation</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>R-Squared</source>
+        <translation>决定系数 R²</translation>
+    </message>
+    <message>
+        <source>Tracking Error</source>
+        <translation>跟踪误差</translation>
+    </message>
+    <message>
+        <source>Information Ratio</source>
+        <translation>信息比率</translation>
+    </message>
+    <message>
+        <source>Up Capture</source>
+        <translation>上行捕获率</translation>
+    </message>
+    <message>
+        <source>Down Capture</source>
+        <translation>下行捕获率</translation>
+    </message>
+    <message>
+        <source>CUMULATIVE RETURN — CURRENT WEIGHTS, BACK-TESTED</source>
+        <translation>累计收益率 · 按当前权重回测</translation>
+    </message>
+    <message>
+        <source>EXCESS KURTOSIS</source>
+        <translation>超额峰度</translation>
+    </message>
+    <message>
+        <source>5th pct (VaR 95%)</source>
+        <translation>第 5 百分位（VaR 95%）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n daily return(s) of the current weights over the analysed period.</source>
+        <translation>
+            <numerusform>分析区间内当前权重下共 %n 个日收益率。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>MONTHLY RETURNS</source>
+        <translation>月度收益率</translation>
+    </message>
+    <message>
+        <source>Worst peak-to-trough fall of the current weights over the analysed period.</source>
+        <translation>分析区间内当前权重下从峰值到谷底的最大跌幅。</translation>
+    </message>
+    <message>
+        <source>ANN. VOLATILITY</source>
+        <translation>年化波动率</translation>
+    </message>
+    <message>
+        <source>VAR 95% (DAILY)</source>
+        <translation>日 VaR 95%</translation>
+    </message>
+    <message>
+        <source>CVAR 95% (DAILY)</source>
+        <translation>日 CVaR 95%</translation>
+    </message>
+    <message>
+        <source>DOWNSIDE DEVIATION</source>
+        <translation>下行标准差</translation>
+    </message>
+    <message>
+        <source>WORST DRAWDOWN PERIODS</source>
+        <translation>最严重回撤区间</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>DEPTH</source>
+        <translation>深度</translation>
+    </message>
+    <message>
+        <source>PEAK</source>
+        <translation>峰值</translation>
+    </message>
+    <message>
+        <source>RECOVERED</source>
+        <translation>恢复日期</translation>
+    </message>
+    <message>
+        <source>TROUGH</source>
+        <translation>谷底</translation>
+    </message>
+    <message>
+        <source>not yet</source>
+        <translation>尚未恢复</translation>
+    </message>
+    <message>
+        <source>ROLLING %1-DAY METRICS — CURRENT WEIGHTS, BACK-TESTED</source>
+        <translation>%1 日滚动指标 · 按当前权重回测</translation>
+    </message>
+    <message>
+        <source>Not enough history yet</source>
+        <translation>历史数据不足</translation>
+    </message>
+    <message>
+        <source>A %1-day rolling window needs more daily history than the analysed period has. Pick a longer period in the header.</source>
+        <translation>分析区间内的日线数据不足以计算 %1 日滚动指标。请在顶部选择更长的区间。</translation>
+    </message>
+    <message>
+        <source>ROLLING SHARPE RATIO (annualised)</source>
+        <translation>滚动夏普比率（年化）</translation>
+    </message>
+    <message>
+        <source>ROLLING VOLATILITY (annualised)</source>
+        <translation>滚动波动率（年化）</translation>
+    </message>
+    <message>
+        <source>ROLLING BETA vs %1</source>
+        <translation>相对 %1 的滚动贝塔系数</translation>
+    </message>
+    <message>
+        <source>The simulation returned no paths.</source>
+        <translation>模拟未返回路径。</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>geometric Brownian motion</source>
+        <translation>几何布朗运动</translation>
+    </message>
+    <message>
+        <source>bootstrap</source>
+        <translation>自助重采样</translation>
+    </message>
+    <message>
+        <source>bootstrap of historical days</source>
+        <translation>按历史交易日重采样</translation>
+    </message>
+    <message>
+        <source>%1 simulated paths over %2 trading days (%3). Shaded bands: 5th–95th and 25th–75th percentile over all paths; line = median.</source>
+        <translation>%2 个交易日内模拟 %1 条路径（%3）。阴影表示所有路径的第 5 至 95 和第 25 至 75 百分位区间，线条表示中位数。</translation>
+    </message>
+    <message>
+        <source>Calibrated to the mix's history: drift %1%/yr, volatility %2%/yr — a projection of the past, not a forecast.</source>
+        <translation>根据历史配置校准：年漂移率 %1%，年波动率 %2%。仅为历史外推，不代表预测。</translation>
+    </message>
+    <message>
+        <source>Seed %1.</source>
+        <translation>随机种子 %1。</translation>
+    </message>
+    <message>
+        <source>Downloading this year's prices…</source>
+        <translation>正在下载今年的价格…</translation>
+    </message>
+    <message>
+        <source>Downloading the full price history…</source>
+        <translation>正在下载全部历史价格…</translation>
+    </message>
+    <message>
+        <source>Downloading %1 of prices…</source>
+        <translation>正在下载 %1 的价格…</translation>
+    </message>
+    <message>
+        <source>Simulating %1 paths…</source>
+        <translation>正在模拟 %1 条路径…</translation>
+    </message>
+    <message>
+        <source>The QuantStats analysis failed.</source>
+        <translation>QuantStats 分析失败。</translation>
+    </message>
+    <message>
+        <source>No position can be valued yet — there is nothing to simulate.</source>
+        <translation>暂无可估值持仓，无法模拟。</translation>
+    </message>
+    <message>
+        <source>The Monte Carlo simulation failed.</source>
+        <translation>蒙特卡洛模拟失败。</translation>
     </message>
 </context>
 <context>
@@ -58585,7 +61215,7 @@ Account: %2</source>
     </message>
     <message>
         <source>RETURN</source>
-        <translation>收益</translation>
+        <translation>收益率</translation>
     </message>
     <message>
         <source>CONTRIBUTION</source>
@@ -58593,7 +61223,7 @@ Account: %2</source>
     </message>
     <message>
         <source>P&amp;L</source>
-        <translation>P&amp;L</translation>
+        <translation>盈亏</translation>
     </message>
     <message>
         <source>STATUS</source>
@@ -58621,7 +61251,7 @@ Account: %2</source>
     </message>
     <message>
         <source>UNREALIZED P&amp;L</source>
-        <translation>未实现 P&amp;L</translation>
+        <translation>未实现盈亏</translation>
     </message>
     <message>
         <source>POSITIONS</source>
@@ -58658,6 +61288,248 @@ Account: %2</source>
     <message>
         <source>NEUTRAL</source>
         <translation>中性</translation>
+    </message>
+    <message>
+        <source>the download failed</source>
+        <translation>下载失败</translation>
+    </message>
+    <message>
+        <source>CCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>MWR</source>
+        <translation>资金加权收益率</translation>
+    </message>
+    <message>
+        <source>TWR</source>
+        <translation>时间加权收益率</translation>
+    </message>
+    <message>
+        <source>p.a.</source>
+        <translation>年化</translation>
+    </message>
+    <message>
+        <source>REFRESH PRICE MOVES</source>
+        <translation>刷新价格变动</translation>
+    </message>
+    <message>
+        <source>Download each holding's price move over the period again (base currency) — they load by themselves while this view is open</source>
+        <translation>重新下载各持仓区间内的价格变动（基准货币）。打开本页时会自动加载。</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>The tab on display as CSV</source>
+        <translation>将当前标签页导出为 CSV</translation>
+    </message>
+    <message>
+        <source>HTML</source>
+        <translation>HTML</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>The whole report as a web page</source>
+        <translation>将完整报告导出为网页</translation>
+    </message>
+    <message>
+        <source>The whole report as a PDF</source>
+        <translation>将完整报告导出为 PDF</translation>
+    </message>
+    <message>
+        <source>END NAV</source>
+        <translation>期末净资产</translation>
+    </message>
+    <message>
+        <source>NET FLOWS</source>
+        <translation>净资金流</translation>
+    </message>
+    <message>
+        <source>START NAV</source>
+        <translation>期初净资产</translation>
+    </message>
+    <message>
+        <source>INVESTMENT GAIN</source>
+        <translation>投资收益</translation>
+    </message>
+    <message>
+        <source>FEES &amp; TAXES</source>
+        <translation>费用与税款</translation>
+    </message>
+    <message>
+        <source>INCOME</source>
+        <translation>收入</translation>
+    </message>
+    <message>
+        <source>REALISED</source>
+        <translation>已实现盈亏</translation>
+    </message>
+    <message>
+        <source>BOOKED</source>
+        <translation>已入账</translation>
+    </message>
+    <message>
+        <source>COSTS</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>PERIOD MOVE</source>
+        <translation>区间变动</translation>
+    </message>
+    <message>
+        <source>UNREALISED (PERIOD, EST.)</source>
+        <translation>未实现盈亏（区间估算）</translation>
+    </message>
+    <message>
+        <source>UNREALISED (SINCE COST)</source>
+        <translation>未实现盈亏（相对成本）</translation>
+    </message>
+    <message>
+        <source>TODAY'S CONTRIB.</source>
+        <translation>今日贡献</translation>
+    </message>
+    <message>
+        <source>AMOUNT</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>AMOUNT (BASE)</source>
+        <translation>金额（基准货币）</translation>
+    </message>
+    <message>
+        <source>FEES</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>TAXES</source>
+        <translation>税款</translation>
+    </message>
+    <message>
+        <source>(cash / account)</source>
+        <translation>（现金 / 账户）</translation>
+    </message>
+    <message>
+        <source>buys − sells − income</source>
+        <translation>买入 − 卖出 − 收入</translation>
+    </message>
+    <message>
+        <source>deposits − withdrawals</source>
+        <translation>入金 − 出金</translation>
+    </message>
+    <message>
+        <source>end − start − flows</source>
+        <translation>期末 − 期初 − 资金流</translation>
+    </message>
+    <message>
+        <source>period</source>
+        <translation>区间</translation>
+    </message>
+    <message>
+        <source>booked vs cost</source>
+        <translation>相对成本已入账</translation>
+    </message>
+    <message>
+        <source>dividends + interest, net</source>
+        <translation>股息 + 利息净额</translation>
+    </message>
+    <message>
+        <source>fees %1 · taxes %2</source>
+        <translation>费用 %1 · 税款 %2</translation>
+    </message>
+    <message>
+        <source>Realised = gains on lots sold in the period, measured against their cost (%1 relief). Income is net of withholding. Unrealised (period) is an estimate from each holding's price move over the period (downloaded while this view is open).</source>
+        <translation>已实现盈亏按区间内卖出批次的成本计算（按 %1 结转）。收入已扣预扣税。区间未实现盈亏按各持仓的价格变动估算（本页打开时下载）。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ledger row(s) in a foreign currency have no FX rate recorded and are left out of the base-currency totals.</source>
+        <translation>
+            <numerusform>%n 条外币账本记录未填汇率，已从基准货币合计中排除。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Computing the period's NAV history…</source>
+        <translation>正在计算区间净值历史…</translation>
+    </message>
+    <message>
+        <source>Period price moves could not be loaded: %1</source>
+        <translation>无法加载区间价格变动：%1</translation>
+    </message>
+    <message>
+        <source>Downloading the period's price moves…</source>
+        <translation>正在下载区间价格变动…</translation>
+    </message>
+    <message>
+        <source>Some sales of %1 have no FX rate: left out.</source>
+        <translation>%1 的部分卖出记录缺少汇率，已排除。</translation>
+    </message>
+    <message>
+        <source>Realised</source>
+        <translation>已实现盈亏</translation>
+    </message>
+    <message>
+        <source>Income</source>
+        <translation>收入</translation>
+    </message>
+    <message>
+        <source>Costs</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>Unrealised (period, est.)</source>
+        <translation>未实现盈亏（区间估算）</translation>
+    </message>
+    <message>
+        <source>LOADING…</source>
+        <translation>加载中…</translation>
+    </message>
+    <message>
+        <source>Portfolio report — %1</source>
+        <translation>投资组合报告 · %1</translation>
+    </message>
+    <message>
+        <source>Period: %1 (%2). Base currency: %3. Generated %4.</source>
+        <translation>区间：%1（%2）。基准货币：%3。生成时间：%4。</translation>
+    </message>
+    <message>
+        <source>Contribution by holding</source>
+        <translation>各持仓贡献</translation>
+    </message>
+    <message>
+        <source>Transactions in the period</source>
+        <translation>区间交易记录</translation>
+    </message>
+    <message>
+        <source>Save HTML</source>
+        <translation>保存 HTML</translation>
+    </message>
+    <message>
+        <source>Save PDF</source>
+        <translation>保存 PDF</translation>
+    </message>
+    <message>
+        <source>PDF (*.pdf)</source>
+        <translation>PDF 文件 (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Web page (*.html)</source>
+        <translation>网页 (*.html)</translation>
+    </message>
+    <message>
+        <source>Could not write %1.</source>
+        <translation>无法写入 %1。</translation>
+    </message>
+    <message>
+        <source>Could not write %1: %2</source>
+        <translation>无法写入 %1：%2</translation>
     </message>
 </context>
 <context>
@@ -58890,6 +61762,366 @@ Account: %2</source>
     <message>
         <source>LOW</source>
         <translation>低</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Add a position first</source>
+        <translation>请先添加持仓</translation>
+    </message>
+    <message>
+        <source>Weight</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>POSITIONS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>VOLATILITY</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>vs %1</source>
+        <translation>相对 %1</translation>
+    </message>
+    <message>
+        <source>Euro Debt Crisis 2011</source>
+        <translation>2011 年欧债危机</translation>
+    </message>
+    <message>
+        <source>Sovereign stress in the euro area</source>
+        <translation>欧元区主权债务压力</translation>
+    </message>
+    <message>
+        <source>China Crash 2015-16</source>
+        <translation>2015–2016 年中国股市大跌</translation>
+    </message>
+    <message>
+        <source>Shanghai bubble burst, yuan devaluation</source>
+        <translation>沪市泡沫破裂，人民币贬值</translation>
+    </message>
+    <message>
+        <source>Asian Financial Crisis 1997</source>
+        <translation>1997 年亚洲金融危机</translation>
+    </message>
+    <message>
+        <source>Baht devaluation and contagion</source>
+        <translation>泰铢贬值及危机蔓延</translation>
+    </message>
+    <message>
+        <source>Japan Bubble Burst 1990</source>
+        <translation>1990 年日本泡沫破裂</translation>
+    </message>
+    <message>
+        <source>Nikkei collapse after the asset bubble</source>
+        <translation>资产泡沫破裂后日经指数暴跌</translation>
+    </message>
+    <message>
+        <source>Brexit Vote 2016</source>
+        <translation>2016 年英国脱欧公投</translation>
+    </message>
+    <message>
+        <source>Referendum shock to sterling and Europe</source>
+        <translation>公投冲击英镑及欧洲市场</translation>
+    </message>
+    <message>
+        <source>2022 Inflation &amp; Rate Shock</source>
+        <translation>2022 年通胀与利率冲击</translation>
+    </message>
+    <message>
+        <source>Fastest tightening in decades</source>
+        <translation>数十年来最快的货币紧缩</translation>
+    </message>
+    <message>
+        <source>Mini-budget, LDI forced selling</source>
+        <translation>迷你预算案引发负债驱动投资（LDI）被迫抛售</translation>
+    </message>
+    <message>
+        <source>UK Gilt Crisis 2022</source>
+        <translation>2022 年英国国债危机</translation>
+    </message>
+    <message>
+        <source>Fed taper talk, EM outflows</source>
+        <translation>美联储释放缩减购债信号，新兴市场资金流出</translation>
+    </message>
+    <message>
+        <source>Taper Tantrum 2013</source>
+        <translation>2013 年缩减购债恐慌</translation>
+    </message>
+    <message>
+        <source>2018-style crypto collapse</source>
+        <translation>类似 2018 年的加密资产暴跌</translation>
+    </message>
+    <message>
+        <source>Crypto Winter</source>
+        <translation>加密寒冬</translation>
+    </message>
+    <message>
+        <source>TRACKING ERROR</source>
+        <translation>跟踪误差</translation>
+    </message>
+    <message>
+        <source>Annualised standard deviation of the return relative to the benchmark.</source>
+        <translation>相对基准的超额收益率的年化标准差。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n trading day(s)</source>
+        <translation>
+            <numerusform>%n 个交易日</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Risk share</source>
+        <translation>风险占比</translation>
+    </message>
+    <message>
+        <source>VaR confidence:</source>
+        <translation>VaR 置信度：</translation>
+    </message>
+    <message>
+        <source>Horizon:</source>
+        <translation>持有期：</translation>
+    </message>
+    <message>
+        <source>Monte Carlo:</source>
+        <translation>蒙特卡洛模拟：</translation>
+    </message>
+    <message>
+        <source>10,000 paths</source>
+        <translation>10,000 条路径</translation>
+    </message>
+    <message>
+        <source>50,000 paths</source>
+        <translation>50,000 条路径</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>RECALCULATE</source>
+        <translation>重新计算</translation>
+    </message>
+    <message>
+        <source>Download fresh prices and recompute with these settings</source>
+        <translation>下载最新价格并按当前设置重新计算</translation>
+    </message>
+    <message>
+        <source>BETA</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>BENCHMARK CORR.</source>
+        <translation>与基准的相关性</translation>
+    </message>
+    <message>
+        <source>COVERAGE</source>
+        <translation>覆盖率</translation>
+    </message>
+    <message>
+        <source>FX SHARE OF RISK</source>
+        <translation>汇率风险占比</translation>
+    </message>
+    <message>
+        <source>OBSERVATIONS</source>
+        <translation>观测数</translation>
+    </message>
+    <message>
+        <source>CONFIDENCE</source>
+        <translation>置信度</translation>
+    </message>
+    <message>
+        <source>CVaR (HIST.)</source>
+        <translation>CVaR（历史法）</translation>
+    </message>
+    <message>
+        <source>HISTORICAL</source>
+        <translation>历史法</translation>
+    </message>
+    <message>
+        <source>HORIZON</source>
+        <translation>持有期</translation>
+    </message>
+    <message>
+        <source>PARAMETRIC</source>
+        <translation>参数法</translation>
+    </message>
+    <message>
+        <source>CVaR (MC)</source>
+        <translation>CVaR（蒙特卡洛）</translation>
+    </message>
+    <message>
+        <source>MONTE CARLO</source>
+        <translation>蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>OVERVIEW</source>
+        <translation>概览</translation>
+    </message>
+    <message>
+        <source>CURRENCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>FX VOL</source>
+        <translation>汇率波动率</translation>
+    </message>
+    <message>
+        <source>RISK SHARE</source>
+        <translation>风险占比</translation>
+    </message>
+    <message>
+        <source>VOL</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>COMPONENT VaR</source>
+        <translation>成分 VaR</translation>
+    </message>
+    <message>
+        <source>COMPONENT VaR (%1)</source>
+        <translation>成分 VaR（%1）</translation>
+    </message>
+    <message>
+        <source>MARGINAL VaR</source>
+        <translation>边际 VaR</translation>
+    </message>
+    <message>
+        <source>OBS</source>
+        <translation>观测数</translation>
+    </message>
+    <message>
+        <source>CONTRIBUTION</source>
+        <translation>风险贡献</translation>
+    </message>
+    <message>
+        <source>STRESS</source>
+        <translation>压力测试</translation>
+    </message>
+    <message>
+        <source>WHAT-IF</source>
+        <translation>假设分析</translation>
+    </message>
+    <message>
+        <source>Volatility, VaR, risk contributions, stress tests and what-if trades are measured on the holdings of the book. Buy a holding to start.</source>
+        <translation>波动率、VaR、风险贡献、压力测试及假设交易均基于组合持仓计算。请先添加持仓。</translation>
+    </message>
+    <message>
+        <source>The latest risk run failed — showing the previous result. %1</source>
+        <translation>最新风险计算失败，显示上次结果。%1</translation>
+    </message>
+    <message>
+        <source>Price history for the risk figures could not be downloaded: %1</source>
+        <translation>无法下载风险计算所需的历史价格：%1</translation>
+    </message>
+    <message>
+        <source>Downloading daily prices and computing risk (VaR, contributions, Monte Carlo)…</source>
+        <translation>正在下载每日价格并计算风险（VaR、风险贡献、蒙特卡洛模拟）…</translation>
+    </message>
+    <message>
+        <source>Showing the result for %1 / %2 day(s) — press RECALCULATE for the selected settings.</source>
+        <translation>当前结果对应 %1 / %2 天。按“重新计算”应用所选设置。</translation>
+    </message>
+    <message>
+        <source>No price history (left out, coverage %1): %2</source>
+        <translation>缺少历史价格（已排除，覆盖率 %1）：%2</translation>
+    </message>
+    <message>
+        <source>annualised, ex-ante</source>
+        <translation>年化，事前估算</translation>
+    </message>
+    <message>
+        <source>Volatility of the CURRENT weights over the trailing daily returns, in %1 (currency moves included).</source>
+        <translation>当前权重按近期日收益率计算的波动率，以 %1 计价（含汇率变动）。</translation>
+    </message>
+    <message>
+        <source>Ex-ante beta of the current weights.</source>
+        <translation>当前权重的事前贝塔系数。</translation>
+    </message>
+    <message>
+        <source>daily returns</source>
+        <translation>日收益率</translation>
+    </message>
+    <message>
+        <source>Correlation of the book's daily returns with the benchmark's.</source>
+        <translation>组合与基准日收益率的相关性。</translation>
+    </message>
+    <message>
+        <source>Σ wσ / σp</source>
+        <translation>Σ wσ / σp</translation>
+    </message>
+    <message>
+        <source>Diversification ratio: above 1 means correlation between holdings cancels part of their risk.</source>
+        <translation>分散化比率大于 1 表示持仓间的相关性抵消了部分风险。</translation>
+    </message>
+    <message>
+        <source>of variance from FX</source>
+        <translation>汇率引起的方差占比</translation>
+    </message>
+    <message>
+        <source>Share of the book's variance that disappears without currency moves against %1.</source>
+        <translation>剔除相对 %1 的汇率变动后，组合方差减少的比例。</translation>
+    </message>
+    <message>
+        <source>of weight with history</source>
+        <translation>有历史数据的权重占比</translation>
+    </message>
+    <message>
+        <source>Share of the book's weight that had price history for the run.</source>
+        <translation>本次计算中有历史价格的持仓所占权重。</translation>
+    </message>
+    <message>
+        <source>to %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>Daily observations behind the ex-ante figures (%1 per year).</source>
+        <translation>事前估算使用的日度观测数（每年 %1 期）。</translation>
+    </message>
+    <message>
+        <source>CVaR (hist.)</source>
+        <translation>CVaR（历史法）</translation>
+    </message>
+    <message>
+        <source>Historical</source>
+        <translation>历史法</translation>
+    </message>
+    <message>
+        <source>Monte Carlo</source>
+        <translation>蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>Parametric</source>
+        <translation>参数法</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s)</source>
+        <translation>
+            <numerusform>%n 天</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 · %2d</source>
+        <translation>%1 · %2 天</translation>
+    </message>
+    <message>
+        <source>Losses as a share of the valued book (%1) and in %2. Historical = empirical quantile of overlapping %3-day returns (√h = scaled from 1-day: too few windows); parametric = normal; Monte Carlo = %4 simulated paths of the holdings. CVaR = average loss beyond the VaR.</source>
+        <translation>损失以已估值组合（%1）的占比和 %2 金额表示。历史法使用重叠的 %3 日收益率经验分位数（√h 表示窗口不足，按单日数据缩放），参数法采用正态分布，蒙特卡洛法模拟持仓的 %4 条路径。CVaR 为超过 VaR 的平均损失。</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Risk share = part of the portfolio variance each holding carries (sums to 100 %); a share well above the weight (amber) is a concentration of risk. Marginal VaR = change in VaR per unit of weight; component VaR = weight × marginal (sums to the parametric VaR, %1 confidence, %2-day). FX vol = annualised volatility of the holding's currency against %3; currencies account for %4 of the variance.</source>
+        <translation>风险占比为各持仓承担的组合方差比例（合计 100%）。明显超过权重（琥珀色）表示风险集中。边际 VaR 是每单位权重变化引起的 VaR 变化。成分 VaR = 权重 × 边际 VaR，合计为参数法 VaR（置信度 %1，%2 天）。汇率波动率是持仓币种相对 %3 的年化波动率，汇率变动占方差的 %4。</translation>
     </message>
 </context>
 <context>
@@ -93836,6 +97068,26 @@ Next 7 days: %2</source>
         <source>SPLIT %1: position not found</source>
         <translation>拆并股 %1：未找到持仓</translation>
     </message>
+    <message>
+        <source>user setting</source>
+        <translation>用户设置</translation>
+    </message>
+    <message>
+        <source>no %1 risk-free rate available — 0% used; set one in the portfolio settings</source>
+        <translation>无可用的 %1 无风险利率，已按 0% 计算。可在投资组合设置中指定利率</translation>
+    </message>
+    <message>
+        <source>VaR covers %1% of the book (the rest has no price history)</source>
+        <translation>VaR 覆盖组合的 %1%（其余持仓无历史价格）</translation>
+    </message>
+    <message>
+        <source>This portfolio could not be read.</source>
+        <translation>无法读取此投资组合。</translation>
+    </message>
+    <message>
+        <source>The holdings of this portfolio could not be read.</source>
+        <translation>无法读取该投资组合的持仓。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::services::RiskCompositeService</name>
@@ -111743,6 +114995,1190 @@ This is paper trading — no real money.</source>
     <message>
         <source>No key stored.</source>
         <translation>未保存密钥。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::IncomeView</name>
+    <message>
+        <source>EXPORT CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>Monthly income:</source>
+        <translation>月度收入：</translation>
+    </message>
+    <message>
+        <source>Last 12 months</source>
+        <translation>过去 12 个月</translation>
+    </message>
+    <message>
+        <source>Last 24 months</source>
+        <translation>过去 24 个月</translation>
+    </message>
+    <message>
+        <source>Last 36 months</source>
+        <translation>过去 36 个月</translation>
+    </message>
+    <message>
+        <source>All history</source>
+        <translation>全部历史</translation>
+    </message>
+    <message>
+        <source>Every dividend / interest payment, local and base currency</source>
+        <translation>每笔股息和利息收入，含原币及基准货币金额</translation>
+    </message>
+    <message>
+        <source>ALL TIME</source>
+        <translation>累计</translation>
+    </message>
+    <message>
+        <source>TRAILING 12M</source>
+        <translation>过去 12 个月</translation>
+    </message>
+    <message>
+        <source>YEAR TO DATE</source>
+        <translation>年初至今</translation>
+    </message>
+    <message>
+        <source>FORWARD 12M</source>
+        <translation>未来 12 个月</translation>
+    </message>
+    <message>
+        <source>FORWARD YIELD</source>
+        <translation>预期股息率</translation>
+    </message>
+    <message>
+        <source>TAX WITHHELD</source>
+        <translation>预扣税</translation>
+    </message>
+    <message>
+        <source>YIELD ON COST</source>
+        <translation>按成本计算的股息率</translation>
+    </message>
+    <message>
+        <source>ANNUAL RATE</source>
+        <translation>年度股息</translation>
+    </message>
+    <message>
+        <source>CCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>RECEIVED 12M</source>
+        <translation>近 12 个月实收</translation>
+    </message>
+    <message>
+        <source>RECEIVED ALL</source>
+        <translation>累计实收</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>EX-DIVIDEND</source>
+        <translation>除息日</translation>
+    </message>
+    <message>
+        <source>YIELD</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>EARNINGS</source>
+        <translation>财报日</translation>
+    </message>
+    <message>
+        <source>BY HOLDING</source>
+        <translation>按持仓</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>DETAIL</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>EVENT</source>
+        <translation>事件</translation>
+    </message>
+    <message>
+        <source>UPCOMING</source>
+        <translation>即将发生</translation>
+    </message>
+    <message>
+        <source>NET (BASE)</source>
+        <translation>净额（基准货币）</translation>
+    </message>
+    <message>
+        <source>NET (LOCAL)</source>
+        <translation>净额（原币）</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>WITHHELD</source>
+        <translation>预扣税</translation>
+    </message>
+    <message>
+        <source>PAYMENTS</source>
+        <translation>收款记录</translation>
+    </message>
+    <message>
+        <source>net of withholding</source>
+        <translation>已扣预扣税</translation>
+    </message>
+    <message>
+        <source>dividends %1 · interest %2</source>
+        <translation>股息 %1 · 利息 %2</translation>
+    </message>
+    <message>
+        <source>%1 of %2 holdings known</source>
+        <translation>%2 项持仓中有 %1 项数据已知</translation>
+    </message>
+    <message>
+        <source>Annual dividend rate reported for each holding × units held × today's FX. An estimate: rates change and special dividends are not included.</source>
+        <translation>各持仓公布的年度每股股息 × 持有数量 × 今日汇率。仅为估算，股息会变动，且不包括特别股息。</translation>
+    </message>
+    <message>
+        <source>on recorded payments</source>
+        <translation>按已记录的收款计算</translation>
+    </message>
+    <message>
+        <source>Dividends</source>
+        <translation>股息</translation>
+    </message>
+    <message>
+        <source>Interest</source>
+        <translation>利息</translation>
+    </message>
+    <message>
+        <source>No dividends or interest recorded yet — use DIV or CASH › Interest.</source>
+        <translation>暂无股息或利息记录，请使用“股息”或“现金 › 利息”。</translation>
+    </message>
+    <message>
+        <source>Ex-dividend</source>
+        <translation>除息</translation>
+    </message>
+    <message>
+        <source>annual rate %1 per share; this payment's amount is not published here</source>
+        <translation>年度股息为每股 %1，此处未公布本次派息金额</translation>
+    </message>
+    <message>
+        <source>Earnings</source>
+        <translation>财报</translation>
+    </message>
+    <message>
+        <source>DIVIDEND</source>
+        <translation>股息</translation>
+    </message>
+    <message>
+        <source>INTEREST</source>
+        <translation>利息</translation>
+    </message>
+    <message>
+        <source>No FX rate recorded on the row — edit it to add the rate of the payment date.</source>
+        <translation>该笔记录缺少汇率，请编辑并补录收款日汇率。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n payment(s) in a foreign currency have no FX rate recorded and are left out of the base-currency totals (edit the row to add the rate).</source>
+        <translation>
+            <numerusform>%n 笔外币收入未记录汇率，已从基准货币合计中排除（可编辑相应记录补录汇率）。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Ex-dividend and earnings dates come from market data; payment dates are not available.</source>
+        <translation>除息日和财报日来自市场数据，暂无派息日数据。</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>No dividends or interest recorded yet.</source>
+        <translation>暂无股息或利息记录。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::PortfolioMonitorScreen</name>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>POSITIONS</source>
+        <translation>头寸</translation>
+    </message>
+    <message>
+        <source>HOLDINGS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>CURRENT</source>
+        <translation>当前市值</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>holdings</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>positions</source>
+        <translation>头寸</translation>
+    </message>
+    <message numerus="yes">
+        <source>Loading live %1 from %n broker account(s)…</source>
+        <translation>
+            <numerusform>正在从 %n 个券商账户加载实盘%1…</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No trading account</source>
+        <translation>暂无交易账户</translation>
+    </message>
+    <message>
+        <source>Positions and holdings of every connected %1 broker account — paper trading included — appear here.</source>
+        <translation>此处显示所有已连接的 %1 券商账户的头寸和持仓，含模拟交易。</translation>
+    </message>
+    <message>
+        <source>OPEN ACCOUNTS</source>
+        <translation>打开账户</translation>
+    </message>
+    <message>
+        <source>Broker not connected</source>
+        <translation>券商未连接</translation>
+    </message>
+    <message numerus="yes">
+        <source>None of your %n account(s) is connected, so live %1 cannot be loaded. Reconnect it in Equity Trading &gt; Accounts, or show the paper book.</source>
+        <translation>
+            <numerusform>你的 %n 个账户均未连接，无法加载实盘%1。请在“股票交易 &gt; 账户”中重新连接，或查看模拟盘。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>SHOW PAPER</source>
+        <translation>查看模拟盘</translation>
+    </message>
+    <message>
+        <source>No holdings</source>
+        <translation>暂无持仓</translation>
+    </message>
+    <message>
+        <source>No open positions</source>
+        <translation>暂无未平仓头寸</translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing is open in your %n live account(s).</source>
+        <translation>
+            <numerusform>你的 %n 个实盘账户均无未平仓头寸或持仓。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing is open in the paper books of your %n account(s).</source>
+        <translation>
+            <numerusform>你的 %n 个账户的模拟盘均无未平仓头寸或持仓。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>NEW ORDER</source>
+        <translation>新建订单</translation>
+    </message>
+    <message>
+        <source>Detach into its own window</source>
+        <translation>在独立窗口中打开</translation>
+    </message>
+    <message>
+        <source>PAPER</source>
+        <translation>模拟盘</translation>
+    </message>
+    <message>
+        <source>POSITIONS P&amp;L</source>
+        <translation>头寸盈亏</translation>
+    </message>
+    <message>
+        <source>DAY P&amp;L</source>
+        <translation>当日盈亏</translation>
+    </message>
+    <message>
+        <source>HOLDINGS P&amp;L</source>
+        <translation>持仓盈亏</translation>
+    </message>
+    <message>
+        <source>INVESTED</source>
+        <translation>投入金额</translation>
+    </message>
+    <message>
+        <source>RETURN %</source>
+        <translation>收益率 %</translation>
+    </message>
+    <message>
+        <source>ACCOUNTS</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>+ NEW ORDER</source>
+        <translation>+ 新建订单</translation>
+    </message>
+    <message>
+        <source>SQUARE OFF ALL</source>
+        <translation>全部平仓</translation>
+    </message>
+    <message>
+        <source>Square Off All</source>
+        <translation>全部平仓</translation>
+    </message>
+    <message>
+        <source>Square off ALL intraday positions across EVERY connected account?</source>
+        <translation>要将所有已连接账户的全部日内头寸平仓吗？</translation>
+    </message>
+    <message>
+        <source>Dock back into the equity tab</source>
+        <translation>停靠回股票交易标签页</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实盘</translation>
+    </message>
+    <message>
+        <source>Showing REAL broker positions — click for paper</source>
+        <translation>正在显示券商实盘头寸，点击切换至模拟盘</translation>
+    </message>
+    <message>
+        <source>Showing paper portfolios — click for live</source>
+        <translation>正在显示模拟投资组合，点击切换至实盘</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>Qty</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Symbol / Account</source>
+        <translation>证券代码 / 账户</translation>
+    </message>
+    <message>
+        <source>Today's P&amp;L</source>
+        <translation>今日盈亏</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Avg Price</source>
+        <translation>均价</translation>
+    </message>
+    <message>
+        <source>LTP</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>P&amp;L %</source>
+        <translation>盈亏率</translation>
+    </message>
+    <message>
+        <source>Invested %1   Current %2</source>
+        <translation>投入 %1   现值 %2</translation>
+    </message>
+    <message>
+        <source> acct</source>
+        <translation> 个账户</translation>
+    </message>
+    <message>
+        <source>EXIT ALL</source>
+        <translation>全部平仓</translation>
+    </message>
+    <message>
+        <source>EXIT</source>
+        <translation>平仓</translation>
+    </message>
+    <message>
+        <source>%1/%2 LIVE</source>
+        <translation>已连接 %1/%2</translation>
+    </message>
+    <message>
+        <source>Open %1 in</source>
+        <translation>在以下页面打开 %1</translation>
+    </message>
+    <message>
+        <source>Equity Trading</source>
+        <translation>股票交易</translation>
+    </message>
+    <message>
+        <source>Equity Research</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Copy Symbol</source>
+        <translation>复制证券代码</translation>
+    </message>
+    <message>
+        <source>Export Holdings (CSV)…</source>
+        <translation>导出持仓（CSV）…</translation>
+    </message>
+    <message>
+        <source>Export Positions (CSV)…</source>
+        <translation>导出头寸（CSV）…</translation>
+    </message>
+    <message>
+        <source>Nothing to export.</source>
+        <translation>暂无可导出的数据。</translation>
+    </message>
+    <message>
+        <source>Export CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>CSV Files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Could not write %1:
+%2</source>
+        <translation>无法写入 %1：
+%2</translation>
+    </message>
+    <message>
+        <source>Export Failed</source>
+        <translation>导出失败</translation>
+    </message>
+    <message>
+        <source>Exported to %1</source>
+        <translation>已导出至 %1</translation>
+    </message>
+    <message>
+        <source>Write error: %1</source>
+        <translation>写入错误：%1</translation>
+    </message>
+    <message>
+        <source>Exit Position</source>
+        <translation>平仓</translation>
+    </message>
+    <message>
+        <source>Square off %1 × %2 on %3 (%4)?</source>
+        <translation>要在 %3（%4）平仓 %1 × %2 吗？</translation>
+    </message>
+    <message>
+        <source>Sell Holding</source>
+        <translation>卖出持仓</translation>
+    </message>
+    <message>
+        <source>Place a REAL delivery SELL of %1 × %2 (%3) at MARKET on %4?</source>
+        <translation>要在 %4 提交实盘市价交割卖单，卖出 %1 × %2（%3）吗？</translation>
+    </message>
+    <message>
+        <source>Place REAL delivery SELL orders at MARKET for the whole %1 holding across %2 account(s)?</source>
+        <translation>要在 %2 个账户中提交实盘市价交割卖单，卖出全部 %1 持仓吗？</translation>
+    </message>
+    <message>
+        <source>Exit All</source>
+        <translation>全部平仓</translation>
+    </message>
+    <message>
+        <source>Square off %1 across %2 account(s)?</source>
+        <translation>要在 %2 个账户中平仓全部 %1 头寸吗？</translation>
+    </message>
+    <message>
+        <source>New Order</source>
+        <translation>新建订单</translation>
+    </message>
+    <message>
+        <source>No active broker account in %1. The monitor aggregates connected broker accounts that trade in %1.</source>
+        <translation>%1 暂无活跃券商账户。监控页汇总以 %1 交易的已连接券商账户。</translation>
+    </message>
+    <message>
+        <source>New Order - %1</source>
+        <translation>新建订单 - %1</translation>
+    </message>
+    <message>
+        <source>LIVE - places a REAL order with the selected broker account.</source>
+        <translation>实盘 - 将使用选定的券商账户提交真实订单。</translation>
+    </message>
+    <message>
+        <source>PAPER - simulated order on the account's paper portfolio; nothing is sent to the broker.</source>
+        <translation>模拟盘 - 仅在账户的模拟投资组合中模拟下单，不会发送给券商。</translation>
+    </message>
+    <message>
+        <source> (offline)</source>
+        <translation>（离线）</translation>
+    </message>
+    <message>
+        <source>e.g. RELIANCE</source>
+        <translation>例如 RELIANCE</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>LIMIT</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>DELIVERY</source>
+        <translation>交割</translation>
+    </message>
+    <message>
+        <source>INTRADAY</source>
+        <translation>日内</translation>
+    </message>
+    <message>
+        <source>MARGIN</source>
+        <translation>保证金</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Limit Price</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>PLACE ORDER</source>
+        <translation>下单</translation>
+    </message>
+    <message>
+        <source>Enter a symbol.</source>
+        <translation>请输入证券代码。</translation>
+    </message>
+    <message>
+        <source>Enter a limit price greater than 0.</source>
+        <translation>请输入大于 0 的限价。</translation>
+    </message>
+    <message>
+        <source>The PAPER/LIVE mode changed while the order was being entered. Nothing was sent.</source>
+        <translation>输入订单时模拟盘/实盘模式已改变，未发送任何订单。</translation>
+    </message>
+    <message>
+        <source>LIMIT @ %1</source>
+        <translation>限价 %1</translation>
+    </message>
+    <message>
+        <source>Confirm LIVE Order</source>
+        <translation>确认实盘订单</translation>
+    </message>
+    <message>
+        <source>Place a REAL %1 order for %2 × %3 (%4, %5, %6) on %7?</source>
+        <translation>要在 %7 提交实盘%1订单，交易 %2 × %3（%4、%5、%6）吗？</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::RiskWhatIfPanel</name>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Add a position first</source>
+        <translation>请先添加持仓</translation>
+    </message>
+    <message>
+        <source>CURRENT</source>
+        <translation>当前</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>Change target weights (or add a symbol), then RUN: the risk of the current book and of the target book on the same trailing daily returns. Nothing is traded or recorded.</source>
+        <translation>调整目标权重或添加证券代码后运行，按相同的近期日收益率对比当前组合与目标组合的风险。不会交易或记账。</translation>
+    </message>
+    <message>
+        <source>CHANGE</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>TARGET %</source>
+        <translation>目标权重 %</translation>
+    </message>
+    <message>
+        <source>Add symbol (Yahoo), e.g. AGG</source>
+        <translation>添加 Yahoo 证券代码，如 AGG</translation>
+    </message>
+    <message>
+        <source>ADD</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>RESET</source>
+        <translation>重置</translation>
+    </message>
+    <message>
+        <source>NORMALISE TO 100 %</source>
+        <translation>归一化至 100%</translation>
+    </message>
+    <message>
+        <source>RUN WHAT-IF</source>
+        <translation>运行假设分析</translation>
+    </message>
+    <message>
+        <source>MEASURE</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>NOW</source>
+        <translation>当前</translation>
+    </message>
+    <message>
+        <source>TARGET</source>
+        <translation>目标</translation>
+    </message>
+    <message>
+        <source>What-if compares the risk of your book today with the risk of a target mix. Buy a holding to start.</source>
+        <translation>假设分析对比当前组合与目标配置的风险。请先添加持仓。</translation>
+    </message>
+    <message>
+        <source>Target weights sum to 100 %.</source>
+        <translation>目标权重合计为 100%。</translation>
+    </message>
+    <message>
+        <source>Target weights sum to %1 — they are normalised to 100 % for the run.</source>
+        <translation>目标权重合计为 %1，运行时将归一化至 100%。</translation>
+    </message>
+    <message>
+        <source>Target weights changed since this result — RUN to update it.</source>
+        <translation>目标权重已更改，请重新运行以更新结果。</translation>
+    </message>
+    <message>
+        <source>Give at least one symbol a target weight above 0.</source>
+        <translation>请至少为一个证券代码设置大于 0 的目标权重。</translation>
+    </message>
+    <message>
+        <source>Downloading a year of daily prices and computing the risk of both books…</source>
+        <translation>正在下载一年的每日价格并计算两个组合的风险…</translation>
+    </message>
+    <message>
+        <source>The what-if run failed.</source>
+        <translation>假设分析失败。</translation>
+    </message>
+    <message>
+        <source>The target book has too little shared price history to measure.</source>
+        <translation>目标组合重叠的历史价格数据不足，无法计算。</translation>
+    </message>
+    <message>
+        <source>What-if failed: %1</source>
+        <translation>假设分析失败：%1</translation>
+    </message>
+    <message>
+        <source>The last RUN was stopped before it finished.</source>
+        <translation>上次运行在完成前已停止。</translation>
+    </message>
+    <message>
+        <source>Volatility (annualised)</source>
+        <translation>波动率（年化）</translation>
+    </message>
+    <message>
+        <source>Tracking error</source>
+        <translation>跟踪误差</translation>
+    </message>
+    <message>
+        <source>VaR %1 %2-day (historical)</source>
+        <translation>%2 日 VaR %1（历史法）</translation>
+    </message>
+    <message>
+        <source>CVaR %1 %2-day</source>
+        <translation>%2 日 CVaR %1</translation>
+    </message>
+    <message>
+        <source>Diversification ratio</source>
+        <translation>分散化比率</translation>
+    </message>
+    <message>
+        <source>Edit a target weight, then RUN</source>
+        <translation>编辑目标权重后运行</translation>
+    </message>
+    <message>
+        <source>Downloading daily prices for the risk figures…</source>
+        <translation>正在下载风险计算所需的每日价格…</translation>
+    </message>
+    <message>
+        <source>Not enough shared history for this measure.</source>
+        <translation>该指标的共同历史数据不足。</translation>
+    </message>
+    <message>
+        <source>The risk figures are not available yet — see the notice above (RETRY / RECALCULATE).</source>
+        <translation>风险指标尚不可用，请查看上方提示（重试 / 重新计算）。</translation>
+    </message>
+    <message>
+        <source>Risk share now</source>
+        <translation>当前风险占比</translation>
+    </message>
+    <message>
+        <source>Downloading daily prices…</source>
+        <translation>正在下载每日价格…</translation>
+    </message>
+    <message>
+        <source>Risk shares appear when the price history has loaded.</source>
+        <translation>历史价格加载完成后将显示风险占比。</translation>
+    </message>
+    <message>
+        <source>NOW = the book today (%1 observations to %2). Edit a target weight, then RUN to see the target book next to it.</source>
+        <translation>当前组合截至 %2 共 %1 期观测。编辑目标权重并运行后，可并排查看目标组合。</translation>
+    </message>
+    <message>
+        <source>Edit a target weight, then RUN to see the target book's risk next to today's.</source>
+        <translation>编辑目标权重并运行，即可对比目标组合与当前组合的风险。</translation>
+    </message>
+    <message>
+        <source>Less diversified</source>
+        <translation>分散程度降低</translation>
+    </message>
+    <message>
+        <source>More diversified</source>
+        <translation>分散程度提高</translation>
+    </message>
+    <message>
+        <source>Higher risk</source>
+        <translation>风险升高</translation>
+    </message>
+    <message>
+        <source>Lower risk</source>
+        <translation>风险降低</translation>
+    </message>
+    <message>
+        <source>Risk share target</source>
+        <translation>目标风险占比</translation>
+    </message>
+    <message>
+        <source>%1 observations · coverage %2 of the target weight.%3</source>
+        <translation>%1 期观测 · 覆盖目标权重的 %2。%3</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::StressTestPanel</name>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>MAX DRAWDOWN</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>IMPACT</source>
+        <translation>影响</translation>
+    </message>
+    <message>
+        <source>SCENARIO</source>
+        <translation>情景</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>BENCHMARK</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>COVERAGE</source>
+        <translation>覆盖率</translation>
+    </message>
+    <message>
+        <source>+ NEW SCENARIO</source>
+        <translation>+ 新建情景</translation>
+    </message>
+    <message>
+        <source>DUPLICATE</source>
+        <translation>创建副本</translation>
+    </message>
+    <message>
+        <source>EDIT</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>REPLAY ON REAL PRICES</source>
+        <translation>按真实价格回放</translation>
+    </message>
+    <message>
+        <source>Run the current book through the scenario's historical window on actual prices</source>
+        <translation>使用情景历史区间的实际价格回放当前组合</translation>
+    </message>
+    <message>
+        <source>Any window:</source>
+        <translation>自选区间：</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>OF WHICH FX</source>
+        <translation>其中汇率影响</translation>
+    </message>
+    <message>
+        <source>WINDOW</source>
+        <translation>区间</translation>
+    </message>
+    <message>
+        <source>BETA-SCALED</source>
+        <translation>按贝塔系数调整</translation>
+    </message>
+    <message>
+        <source>NOT VALUED</source>
+        <translation>未估值</translation>
+    </message>
+    <message>
+        <source>CLASS</source>
+        <translation>资产类别</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>LOCAL</source>
+        <translation>原币</translation>
+    </message>
+    <message>
+        <source>REGION</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>MODEL</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>TOTAL</source>
+        <translation>合计</translation>
+    </message>
+    <message>
+        <source>BOOK RETURN</source>
+        <translation>组合收益率</translation>
+    </message>
+    <message>
+        <source>Historical replay</source>
+        <translation>历史回放</translation>
+    </message>
+    <message>
+        <source>Select a scenario with a historical window to replay it on real prices.</source>
+        <translation>选择带历史区间的情景，即可按真实价格回放。</translation>
+    </message>
+    <message>
+        <source>Historical Window</source>
+        <translation>历史区间</translation>
+    </message>
+    <message>
+        <source>The start must be before the end.</source>
+        <translation>开始日期必须早于结束日期。</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>hypothetical</source>
+        <translation>假设情景</translation>
+    </message>
+    <message>
+        <source>Impact</source>
+        <translation>影响</translation>
+    </message>
+    <message>
+        <source>equities %1</source>
+        <translation>股票 %1</translation>
+    </message>
+    <message>
+        <source>rates %1</source>
+        <translation>利率 %1</translation>
+    </message>
+    <message>
+        <source>bonds %1</source>
+        <translation>债券 %1</translation>
+    </message>
+    <message>
+        <source>commodities %1</source>
+        <translation>大宗商品 %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n currency move(s) vs USD</source>
+        <translation>
+            <numerusform>%n 个币种兑美元变动</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; — %2: portfolio %3 (%4, of which FX %5). Shocks: %6. Approximate moves of the episode, for orientation; REPLAY uses real prices.</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; · %2：组合变动 %3（%4，其中汇率影响 %5）。冲击：%6。此处为该事件的估算变动，仅供参考，回放时使用真实价格。</translation>
+    </message>
+    <message>
+        <source>own beta</source>
+        <translation>自身贝塔系数</translation>
+    </message>
+    <message>
+        <source>scenario move</source>
+        <translation>情景变动</translation>
+    </message>
+    <message>
+        <source>Nothing to replay yet</source>
+        <translation>暂无可回放的内容</translation>
+    </message>
+    <message>
+        <source>Add a position: its moves through past crises appear here.</source>
+        <translation>添加持仓后可在此查看其在历次危机中的表现。</translation>
+    </message>
+    <message>
+        <source>HISTORICAL REPLAY</source>
+        <translation>历史回放</translation>
+    </message>
+    <message>
+        <source>HISTORICAL REPLAY — %1</source>
+        <translation>历史回放 · %1</translation>
+    </message>
+    <message>
+        <source>Hypothetical scenario — no historical window to replay</source>
+        <translation>假设情景无可回放的历史区间</translation>
+    </message>
+    <message>
+        <source>The table above applies its shocks to the book. Pick a crisis preset (or set any window above) to see the book on real prices.</source>
+        <translation>上表显示冲击对组合的影响。选择预设危机或在上方设置任意区间，即可查看组合在真实价格下的表现。</translation>
+    </message>
+    <message>
+        <source>HISTORICAL REPLAY — %1 · %2 → %3</source>
+        <translation>历史回放 · %1 · %2 → %3</translation>
+    </message>
+    <message>
+        <source>Replaying %1 on real prices…</source>
+        <translation>正在按真实价格回放 %1…</translation>
+    </message>
+    <message>
+        <source>Nothing to replay for this selection.</source>
+        <translation>当前选择无可回放的内容。</translation>
+    </message>
+    <message>
+        <source>The replay failed.</source>
+        <translation>回放失败。</translation>
+    </message>
+    <message>
+        <source>No prices for that window</source>
+        <translation>所选区间无价格数据</translation>
+    </message>
+    <message>
+        <source>current weights, buy and hold</source>
+        <translation>按当前权重买入并持有</translation>
+    </message>
+    <message>
+        <source>on today's book, %1</source>
+        <translation>按当前组合，%1</translation>
+    </message>
+    <message>
+        <source>worst peak-to-trough</source>
+        <translation>最大峰谷跌幅</translation>
+    </message>
+    <message>
+        <source>of the book priced then</source>
+        <translation>当时有报价的组合占比</translation>
+    </message>
+    <message>
+        <source>Not priced then: %1.</source>
+        <translation>当时无报价：%1。</translation>
+    </message>
+    <message>
+        <source>Book, current weights</source>
+        <translation>投资组合，当前权重</translation>
+    </message>
+    <message>
+        <source>No holding has prices for that window.</source>
+        <translation>该区间内所有持仓均无价格数据。</translation>
+    </message>
+    <message>
+        <source>Delete Scenario</source>
+        <translation>删除情景</translation>
+    </message>
+    <message>
+        <source>Delete the scenario "%1"?</source>
+        <translation>要删除情景“%1”吗？</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>编辑情景</translation>
+    </message>
+    <message>
+        <source>New Scenario</source>
+        <translation>新建情景</translation>
+    </message>
+    <message>
+        <source>blank = use the bond move</source>
+        <translation>留空则使用债券变动幅度</translation>
+    </message>
+    <message>
+        <source>blank = commodity move</source>
+        <translation>留空则使用大宗商品变动幅度</translation>
+    </message>
+    <message>
+        <source>blank = 1.5 × equity move</source>
+        <translation>留空则使用股票变动幅度的 1.5 倍</translation>
+    </message>
+    <message>
+        <source>blank = the region's equity move</source>
+        <translation>留空则使用该地区股票变动幅度</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Description:</source>
+        <translation>说明：</translation>
+    </message>
+    <message>
+        <source>Equities (default) %:</source>
+        <translation>股票（默认）%：</translation>
+    </message>
+    <message>
+        <source>Bonds %:</source>
+        <translation>债券 %：</translation>
+    </message>
+    <message>
+        <source>Rates shift (bp):</source>
+        <translation>利率变动（基点）：</translation>
+    </message>
+    <message>
+        <source>Commodities %:</source>
+        <translation>大宗商品 %：</translation>
+    </message>
+    <message>
+        <source>Gold %:</source>
+        <translation>黄金 %：</translation>
+    </message>
+    <message>
+        <source>Crypto %:</source>
+        <translation>加密资产 %：</translation>
+    </message>
+    <message>
+        <source>Real estate %:</source>
+        <translation>房地产 %：</translation>
+    </message>
+    <message>
+        <source>Equity move by region % (blank = default):</source>
+        <translation>各地区股票变动 %（留空则使用默认值）：</translation>
+    </message>
+    <message>
+        <source>Currency moves vs USD % (e.g. EUR -10 = the euro loses 10 % against the dollar):</source>
+        <translation>兑美元汇率变动 %（如 EUR -10 表示欧元兑美元贬值 10%）：</translation>
+    </message>
+    <message>
+        <source>Move %</source>
+        <translation>变动 %</translation>
+    </message>
+    <message>
+        <source>+ CURRENCY</source>
+        <translation>+ 添加币种</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::PortfolioAnalyticsService</name>
+    <message>
+        <source>%1 returned empty output</source>
+        <translation>%1 未返回任何内容</translation>
+    </message>
+    <message>
+        <source>%1 returned malformed JSON</source>
+        <translation>%1 返回的 JSON 格式有误</translation>
+    </message>
+</context>
+<context>
+    <name>PortfolioPerformance</name>
+    <message>
+        <source>History starts %1 — shorter than the %2 window</source>
+        <translation>历史数据始于 %1，不足 %2 的完整区间</translation>
+    </message>
+    <message>
+        <source>%1 period(s) moved more than 25 % — kept; check for unrecorded deposits, withdrawals or bad prices</source>
+        <translation>有 %1 期变动超过 25%，已保留。请检查是否遗漏出入金或价格有误</translation>
+    </message>
+    <message>
+        <source>%1 period(s) had no capital at risk or a flow of unknown FX — return undefined</source>
+        <translation>有 %1 期无在险资金或资金流汇率未知，无法计算收益率</translation>
+    </message>
+    <message>
+        <source>Money-weighted return not computed: a flow in the window has no FX rate</source>
+        <translation>区间内有一笔资金流缺少汇率，未计算资金加权收益率</translation>
     </message>
 </context>
 </TS>

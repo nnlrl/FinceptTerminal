@@ -65,27 +65,32 @@ int insights_close_button_side() {
 /// (the server's plan table, price key "ai": included with the plan, or its price);
 /// another provider bills the user's own key — and without a table: the old wording.
 QString insights_ai_cost_note() {
-    const char* ctx = "fincept::screens::PortfolioInsightsPanel";
-    const QString fallback = QCoreApplication::translate(ctx, "Uses your LLM provider — may use credits");
+    const QString fallback = PortfolioInsightsPanel::tr("Uses your LLM provider — may use credits");
     if (ai_chat::LlmService::instance().active_provider().compare(QLatin1String("fincept"), Qt::CaseInsensitive) != 0)
         return fallback;
     const auto& access = billing::PlanAccess::instance();
     if (!access.has_table())
         return fallback;
     if (access.included(QStringLiteral("ai")))
-        return QCoreApplication::translate(ctx, "Fincept AI — included with your plan, no credits used");
+        return PortfolioInsightsPanel::tr("Fincept AI — included with your plan, no credits used");
     if (const billing::PlanPrice* row = access.price(QStringLiteral("ai"))) {
         const QString price = access.is_paid() ? row->pro_price : row->free_price;
         if (!price.isEmpty())
-            return QCoreApplication::translate(ctx, "Fincept AI — %1 on your plan").arg(price);
+            return PortfolioInsightsPanel::tr("Fincept AI — %1 on your plan").arg(price);
     }
     return fallback;
 }
 
 QString insights_type_label(const QString& type) {
     if (type == QLatin1String("opportunities"))
-        return QStringLiteral("OPPS");
-    return type.toUpper();
+        return PortfolioInsightsPanel::tr("OPPS");
+    if (type == QLatin1String("risk"))
+        return PortfolioInsightsPanel::tr("RISK");
+    if (type == QLatin1String("rebalance"))
+        return PortfolioInsightsPanel::tr("REBALANCE");
+    if (type == QLatin1String("full"))
+        return PortfolioInsightsPanel::tr("FULL");
+    return type;
 }
 
 /// Plain one-paragraph message (no traceback) for an error page.
