@@ -1,4 +1,5 @@
 #include "services/news/NewsNlpService.h"
+#include "services/news/NewsHeadlineService.h"
 
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
@@ -232,6 +233,13 @@ void NewsNlpService::nearby_infrastructure(double lat, double lon, int radius_km
         this);
 }
 
+NewsHeadlineService& NewsHeadlineService::instance() {
+    static NewsHeadlineService service([](const QString& title, const QString& target, Reply reply) {
+        NewsNlpService::instance().translate_text(title, target, std::move(reply));
+    });
+    return service;
+}
+
 void NewsNlpService::translate_text(const QString& text, const QString& target_lang, TranslateCallback cb) {
     const QString source = QStringLiteral("auto");
     if (const auto done = news_nlp::translate_without_request(text, source, target_lang)) {
@@ -259,7 +267,7 @@ void NewsNlpService::translate_text(const QString& text, const QString& target_l
             cb(true, parsed->first.isEmpty() ? text : parsed->first,
                parsed->second.isEmpty() ? detected : parsed->second);
         },
-        this, headers);
+        this, headers, HttpClient::FormMode::Anonymous);
 }
 
 } // namespace fincept::services

@@ -123,6 +123,8 @@ QVector<NewsArticle> NewsService::parse_rss_xml(const QByteArray& xml, const RSS
         NewsArticle a;
         a.category = feed.category;
         a.source = feed.source;
+        a.feed_id = feed.id;
+        a.public_feed = feed.public_feed;
         a.region = feed.region;
         a.tier = feed.tier;
         a.lang = feed.lang; // prior for language detection in enrich_article

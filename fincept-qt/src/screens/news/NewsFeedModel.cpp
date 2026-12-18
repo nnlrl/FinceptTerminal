@@ -1,6 +1,7 @@
 #include "screens/news/NewsFeedModel.h"
 
 #include "core/logging/Logger.h"
+#include "services/news/NewsHeadlineService.h"
 #include "services/news/NewsService.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/theme/ThemeManager.h"
@@ -31,6 +32,17 @@ QString nfm_event_label(const QString& event_type) {
 NewsFeedModel::NewsFeedModel(QObject* parent) : QAbstractListModel(parent) {
     qRegisterMetaType<services::NewsArticle>("NewsArticle");
     qRegisterMetaType<services::NewsCluster>("NewsCluster");
+
+    connect(&services::NewsHeadlineService::instance(), &services::NewsHeadlineService::updated, this,
+            [this](const QString& feed_id, const QString& headline) {
+                if (view_mode_ != QLatin1String("WIRE"))
+                    return;
+                for (int row = 0; row < articles_.size(); ++row) {
+                    const auto& article = articles_.at(row);
+                    if (article.feed_id == feed_id && article.headline == headline)
+                        emit dataChanged(index(row), index(row), {Qt::DisplayRole, Qt::ToolTipRole});
+                }
+            });
 
     // The pre-formatted rows hold colour strings taken from the theme; refresh
     // them (colours only — the rows themselves are unchanged) when it changes.
@@ -73,7 +85,8 @@ QString NewsFeedModel::earnings_badge_for(const services::NewsArticle& a) const 
 QString NewsFeedModel::tooltip_for(const services::NewsArticle& a, int duplicates) const {
     namespace fmt = ui::formatting;
     QStringList lines;
-    lines << a.headline.toHtmlEscaped();
+    for (const auto& line : services::NewsHeadlineService::instance().lookup(a).lines(true))
+        lines << line.toHtmlEscaped();
     QString meta = a.source.toHtmlEscaped();
     if (a.undated) {
         meta += QStringLiteral(" · ") + tr("undated — the feed gives no publication time");
@@ -125,7 +138,7 @@ QVariant NewsFeedModel::data(const QModelIndex& index, int role) const {
 
         switch (role) {
             case Qt::DisplayRole:
-                return article.headline;
+                return services::NewsHeadlineService::instance().lookup(article).lines().join(QLatin1Char('\n'));
             case Qt::ToolTipRole:
                 return tooltip_for(article, duplicate_counts_.value(article.id));
             case ArticleRole:

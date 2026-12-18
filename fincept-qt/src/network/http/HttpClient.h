@@ -150,11 +150,16 @@ class HttpClient : public QObject {
     void del_raw(const QString& url, const QJsonObject& body, BytesCallback callback,
                  const QObject* context = nullptr, const Headers& extra_headers = {});
 
+    /// Anonymous sends only the form and caller's User-Agent, with no cookie,
+    /// account, cached authentication or automatic redirect.
+    enum class FormMode { Default, Anonymous };
+
     /// POST `fields` as an application/x-www-form-urlencoded body, for APIs that
     /// do not accept JSON (Twilio's Messages API). The response is still parsed
     /// as JSON like every other call.
     void post_form(const QString& url, const QMap<QString, QString>& fields, JsonCallback callback,
-                   const QObject* context = nullptr, const Headers& extra_headers = {});
+                   const QObject* context = nullptr, const Headers& extra_headers = {},
+                   FormMode mode = FormMode::Default);
 
     /// Error strings produced by this client are `"HTTP_<status>"` or
     /// `"HTTP_<status>: <server message>"`. These two recover the halves —
