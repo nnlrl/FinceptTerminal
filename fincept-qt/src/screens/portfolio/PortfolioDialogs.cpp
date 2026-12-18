@@ -1,5 +1,6 @@
 // src/screens/portfolio/PortfolioDialogs.cpp
 #include "screens/portfolio/PortfolioDialogs.h"
+#include "services/portfolio/PortfolioTxnLabels.h"
 
 #include "core/logging/Logger.h"
 #include "core/market/InstrumentCurrency.h"
@@ -1244,7 +1245,7 @@ EditTransactionDialog::EditTransactionDialog(const portfolio::Transaction& txn, 
     layout->setSpacing(10);
     layout->setContentsMargins(20, 16, 20, 16);
 
-    title_label_ = new QLabel(tr("EDIT %1 — %2").arg(txn_type_, txn_symbol_));
+    title_label_ = new QLabel(tr("EDIT %1 — %2").arg(portfolio::txn::label(txn_type_), txn_symbol_));
     title_label_->setStyleSheet(
         QString("color:%1; font-size:" + fincept::ui::fonts::px(-1) + "px; font-weight:700; letter-spacing:1px;").arg(ui::colors::AMBER()));
     layout->addWidget(title_label_);
@@ -1389,7 +1390,7 @@ void EditTransactionDialog::changeEvent(QEvent* event) {
 void EditTransactionDialog::retranslateUi() {
     setWindowTitle(tr("Edit Transaction"));
     if (title_label_)
-        title_label_->setText(tr("EDIT %1 — %2").arg(txn_type_, txn_symbol_));
+        title_label_->setText(tr("EDIT %1 — %2").arg(portfolio::txn::label(txn_type_), txn_symbol_));
     if (quantity_row_label_)
         quantity_row_label_->setText(txn_type_ == portfolio::txn::kSplit ? tr("Factor (new per old):")
                                      : portfolio::txn::is_cash_only(txn_type_) ? tr("Amount:")

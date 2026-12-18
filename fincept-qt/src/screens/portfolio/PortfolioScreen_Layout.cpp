@@ -7,6 +7,7 @@
 // Part of the partial-class split of PortfolioScreen.cpp.
 
 #include "core/events/EventBus.h"
+#include "services/portfolio/PortfolioTxnLabels.h"
 #include "core/logging/Logger.h"
 #include "core/market/InstrumentCurrency.h"
 #include "core/session/ScreenStateManager.h"
@@ -1024,10 +1025,10 @@ void PortfolioScreen::delete_transaction_by_id(const QString& transaction_id) {
         return;
     const bool cash_only = portfolio::txn::is_cash_only(it->transaction_type);
     const QString what =
-        cash_only ? tr("%1 of %2").arg(it->transaction_type, pfmt::money(it->quantity, it->currency.isEmpty()
+        cash_only ? tr("%1 of %2").arg(portfolio::txn::label(it->transaction_type), pfmt::money(it->quantity, it->currency.isEmpty()
                                                                                       ? pfmt::base_ccy(current_summary_)
                                                                                       : it->currency))
-                  : tr("%1 %2 %3 @ %4").arg(it->transaction_type, pfmt::qty(it->quantity), it->symbol,
+                  : tr("%1 %2 %3 @ %4").arg(portfolio::txn::label(it->transaction_type), pfmt::qty(it->quantity), it->symbol,
                                             pfmt::price_sym(it->price,
                                                             it->currency.isEmpty()
                                                                 ? core::market::currency_for_symbol(it->symbol)
@@ -1085,7 +1086,7 @@ void PortfolioScreen::apply_sector_filter(const QString& sector) {
         } else {
             QStringList matching;
             for (const auto& h : current_summary_.holdings) {
-                const QString h_sector = h.sector.isEmpty() ? tr("Unclassified") : h.sector;
+                const QString h_sector = h.sector.isEmpty() ? QStringLiteral("Unclassified") : h.sector;
                 if (h_sector == sector)
                     matching.append(h.symbol);
             }
@@ -1098,7 +1099,8 @@ void PortfolioScreen::apply_sector_filter(const QString& sector) {
         positions_count_label_->setText(sector.isEmpty() ? QString::number(total)
                                                          : QStringLiteral("%1 / %2").arg(shown).arg(total));
     if (sector_filter_btn_) {
-        sector_filter_btn_->setText(sector + QStringLiteral("  ✕"));
+        const auto label = pfmt::slice_label(portfolio::AllocationDimension::Sector, sector);
+        sector_filter_btn_->setText(label + QStringLiteral("  ✕"));
         sector_filter_btn_->setVisible(!sector.isEmpty());
     }
 }
