@@ -962,6 +962,7 @@ void DBnomicsScreen::on_search_results_loaded(const QString& query,
 void DBnomicsScreen::on_observations_failed(const QString& series_id, const QString& message) {
     // Only the series the user is waiting for (or a remembered one being restored) ends the loading
     // state; a failed background refresh of a series already on screen keeps its last good data.
+    const QString display_error = fincept::i18n::diagnostic_text(message);
     const bool restoring = restore_single_.contains(series_id);
     if (series_id == pending_series_id_ || restoring) {
         if (series_id == pending_series_id_)
@@ -970,14 +971,14 @@ void DBnomicsScreen::on_observations_failed(const QString& series_id, const QStr
             restore_single_.removeAll(series_id);
         if (single_view_series().isEmpty()) {
             single_failed_ = true;
-            single_error_ = message;
+            single_error_ = display_error;
             failed_series_id_ = series_id;
             failed_was_restore_ = restoring;
         }
-        set_status(tr("ERROR loading %1: %2").arg(series_id, message));
+        set_status(tr("ERROR loading %1: %2").arg(series_id, display_error));
         update_single_page();
     } else {
-        set_status(tr("Refresh of %1 failed (%2) — showing the last loaded data").arg(series_id, message));
+        set_status(tr("Refresh of %1 failed (%2) — showing the last loaded data").arg(series_id, display_error));
     }
     LOG_WARN("DBnomicsScreen", QString("Observations failed for %1: %2").arg(series_id, message));
 }

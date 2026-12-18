@@ -715,7 +715,8 @@ void AccountDataStream::on_candles_answer(quint64 ticket_id, const MarketDataKey
                            .arg(key.symbol, key.timeframe));
             LOG_WARN(ADS_TAG, QString("fetch_candles failed for %1/%2 [%3 %4]: %5")
                                   .arg(broker_id_, account_id_, key.symbol, key.timeframe, error));
-            emit candles_failed(account_id_, key.symbol, key.timeframe, reason);
+            emit candles_failed(account_id_, key.symbol, key.timeframe, reason,
+                                error.trimmed().isEmpty() || error.trimmed().compare("No data", Qt::CaseInsensitive) == 0);
         }
     } else {
         LOG_DEBUG(ADS_TAG, QString("fetch_candles: dropping the stale answer for %1/%2 (now wanted: %3/%4)")

@@ -1,6 +1,7 @@
 #pragma once
 
-#include <QTimer>
+#include "services/news/NewsDetailTranslation.h"
+
 #include <QWidget>
 
 #include <functional>
@@ -19,8 +20,8 @@ namespace fincept::screens {
 class NewsDetailText final : public QWidget {
     Q_OBJECT
   public:
-    using Reply = std::function<void(bool, QString, QString)>;
-    using Translate = std::function<void(const QString&, const QString&, Reply)>;
+    using Reply = services::NewsDetailTranslation::Reply;
+    using Translate = services::NewsDetailTranslation::Translate;
 
     NewsDetailText(Translate translate, std::function<QString()> language, QWidget* parent = nullptr,
                    int timeout_ms = 25000);
@@ -33,15 +34,12 @@ class NewsDetailText final : public QWidget {
   private:
     void show_original();
     void translate();
-    void translate_part(qsizetype start, const QString& target, QString result);
     void fail();
 
-    Translate translate_;
+    services::NewsDetailTranslation translation_;
     std::function<QString()> language_;
     QLabel* text_;
     QPushButton* action_;
-    QTimer timeout_;
-    quint64 generation_ = 0;
     QString original_;
     bool translated_ = false;
 };

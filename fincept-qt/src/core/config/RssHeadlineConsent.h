@@ -37,15 +37,17 @@ inline bool allowed(const QString& article_feed_id) {
 
 // Also applies to updates and deletions arriving via cloud sync. Never
 // import a grant from another device or restore it when an ID is reused.
-inline void discard_stale(const QString& id, const QString& current_url = {}) {
+inline bool discard_stale(const QString& id, const QString& current_url = {}) {
     auto settings = app_settings::open();
     settings.setFallbacksEnabled(false);
     const auto key = setting_key(digest(id));
     const auto grant = settings.value(key).toString();
-    if (!grant.isEmpty() && grant != scope(id, current_url)) {
+    if (!grant.isEmpty() && grant != scope(id, current_url))
         settings.remove(key);
-        settings.sync();
-    }
+    // A preceding failed removal can still be in QSettings' in-memory
+    // buffer. Always flush before accepting a change to the subscription.
+    settings.sync();
+    return settings.status() == QSettings::NoError;
 }
 
 inline bool set_allowed(const QString& id, const QString& url, bool enabled) {

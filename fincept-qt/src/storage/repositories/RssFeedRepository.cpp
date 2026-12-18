@@ -31,6 +31,8 @@ Result<QVector<RssFeedRow>> RssFeedRepository::list_all() const {
 }
 
 Result<void> RssFeedRepository::upsert(const RssFeedRow& r) const {
+    if (!rss_consent::discard_stale(r.id, r.url))
+        return Result<void>::err("Could not clear the previous RSS translation permission");
     auto res = exec_write(
         "INSERT INTO rss_feeds "
         "(id, name, url, category, region, source, tier, is_builtin, enabled, updated_at) "
@@ -42,16 +44,16 @@ Result<void> RssFeedRepository::upsert(const RssFeedRow& r) const {
         "  updated_at=datetime('now')",
         {r.id, r.name, r.url, r.category, r.region, r.source, r.tier, r.is_builtin ? 1 : 0, r.enabled ? 1 : 0});
     if (res.is_ok()) {
-        rss_consent::discard_stale(r.id, r.url);
         SyncOutbox::record_unique("news_feed", r.id, "upsert");
     }
     return res;
 }
 
 Result<void> RssFeedRepository::remove(const QString& id) const {
+    if (!rss_consent::discard_stale(id))
+        return Result<void>::err("Could not clear the previous RSS translation permission");
     auto r = exec_write("DELETE FROM rss_feeds WHERE id = ?", {id});
     if (r.is_ok()) {
-        rss_consent::discard_stale(id);
         SyncOutbox::record("news_feed", id, "delete");
     }
     return r;

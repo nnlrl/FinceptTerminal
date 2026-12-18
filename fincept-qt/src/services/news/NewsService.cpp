@@ -21,6 +21,7 @@
 #include "storage/repositories/NewsArticleRepository.h"
 
 #include <QAtomicInt>
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QJsonDocument>
 #include <QLocale>
@@ -173,11 +174,9 @@ void NewsService::persist_articles_async(const QVector<NewsArticle>& articles) {
     if (articles.isEmpty())
         return;
     // Single-transaction upsert with FTS triggers — keep it off the UI thread.
-    // Database hands each worker its own SQLite connection, and ids are stable,
-    // so repeat refreshes only insert genuinely new articles. The hourly volume
-    // history is written right after, from the stored articles, in the same task
-    // (so it sees this batch).
-    (void)QtConcurrent::run([articles]() {
+    // Serialize completed fetches: an older batch must never acquire the
+    // write lock after a newer one and roll back its article revisions.
+    history_writes_.start([articles]() {
         auto r = fincept::NewsArticleRepository::instance().upsert_batch(articles);
         if (r.is_err())
             LOG_WARN("NewsService", "Persisting articles failed: " + QString::fromStdString(r.error()));
@@ -288,6 +287,13 @@ NewsService& NewsService::instance() {
 }
 
 NewsService::NewsService() {
+    history_writes_.setMaxThreadCount(1);
+    if (auto* app = QCoreApplication::instance()) {
+        connect(app, &QCoreApplication::aboutToQuit, this, [this] {
+            if (!history_writes_.waitForDone(2000))
+                LOG_WARN("NewsService", "Pending article writes at shutdown");
+        });
+    }
     nam_ = new QNetworkAccessManager(this);
     refresh_timer_ = new QTimer(this);
     refresh_timer_->setInterval(kArticleCacheTtlSec * 1000);

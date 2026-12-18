@@ -8,6 +8,43 @@
 
 namespace fincept::screens::alt {
 
+QString cash_flow_kind(const QString& raw, bool allow_fee) {
+    const QString v = raw.trimmed().toLower();
+    static const QHash<QString, QString> kTypes = {
+        {"call", "call"},
+        {"capital call", "call"},
+        {"contribution", "call"},
+        {"drawdown", "call"},
+        {"paid-in", "call"},
+        {"paid in", "call"},
+        {"investment", "call"},
+        {"distribution", "distribution"},
+        {"dist", "distribution"},
+        {"dist.", "distribution"},
+        {"return of capital", "distribution"},
+        {"proceeds", "distribution"},
+        {"nav", "nav"},
+        {"net asset value", "nav"},
+        {"valuation", "nav"},
+        {"value", "nav"},
+        {"residual value", "nav"},
+        {"fair value", "nav"},
+    };
+    const auto label = [allow_fee](const char* source) {
+        return QCoreApplication::translate(allow_fee ? "AltPrivateMarketsPanel" : "AltInvestmentsScreen", source)
+            .toLower();
+    };
+    if (allow_fee && (v == "fee" || v == "fees" || v == "management fee" || v == label("Fee")))
+        return QStringLiteral("fee");
+    if (v == label("Call"))
+        return QStringLiteral("call");
+    if (v == label("Distribution"))
+        return QStringLiteral("distribution");
+    if (v == label("NAV"))
+        return QStringLiteral("nav");
+    return kTypes.value(v);
+}
+
 // Exact keys emitted by Analytics/alternateInvestment/cli.py. Keep the machine
 // keys in the payload: ResultLayout uses them for units, charts and drill-down.
 QString metric_label(const QString& key) {

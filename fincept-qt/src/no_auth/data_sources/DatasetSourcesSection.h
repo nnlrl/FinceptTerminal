@@ -21,6 +21,7 @@ class DatasetSourcesSection final : public QWidget {
     void credentials_requested(const QString& key);
 
   protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
     void showEvent(QShowEvent* event) override;
 
   private:

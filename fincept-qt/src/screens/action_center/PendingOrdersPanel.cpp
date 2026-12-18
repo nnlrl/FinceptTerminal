@@ -1,4 +1,5 @@
 // PendingOrdersPanel.cpp — queued-order approval popover.
+#include "ui/theme/Spacing.h"
 #include "screens/action_center/PendingOrdersPanel.h"
 
 #include "trading/AccountManager.h"
@@ -251,7 +252,7 @@ void PendingOrdersPanel::build_ui() {
     stats->setObjectName("acStatsBar");
     auto* slay = new QHBoxLayout(stats);
     slay->setContentsMargins(14, 6, 14, 6);
-    slay->setSpacing(12);
+    slay->setSpacing(ui::spacing::MD + ui::spacing::SM);
 
     auto make_stat = [&](const QString& caption, QLabel*& cap_out, QLabel*& out) {
         auto* cell = new QWidget;

@@ -2177,6 +2177,7 @@ set(SCREEN_SOURCES
     src/screens/notes/NotesBoardView.cpp
     src/screens/notes/NotesWallView.cpp
     src/screens/notes/NotesDetailPane.cpp
+    src/screens/watchlist/WatchlistHeadline.h
     src/screens/watchlist/WatchlistScreen.cpp
     src/screens/watchlist/WatchlistColumns.cpp
     src/screens/watchlist/WatchlistModel.cpp

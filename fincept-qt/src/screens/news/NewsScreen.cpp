@@ -718,9 +718,10 @@ void NewsScreen::connect_signals() {
                 [self, ok, err, saved = std::move(saved)]() {
                     if (!self)
                         return;
-                    if (ok)
+                    if (ok) {
                         self->side_panel_->update_saved(saved);
-                    else
+                        self->side_panel_->refresh_saved_articles(self->all_articles_);
+                    } else
                         LOG_WARN("NewsScreen", "Bookmark toggle failed: " + err);
                     self->detail_panel_->refresh_bookmark_state();
                 },
@@ -996,6 +997,7 @@ void NewsScreen::showEvent(QShowEvent* e) {
                     for (const auto& id : seen_ids)
                         self->feed_panel_->model()->mark_seen(id);
                     self->side_panel_->update_saved(saved);
+                    self->side_panel_->refresh_saved_articles(self->all_articles_);
                     self->command_bar_->set_unseen_count(self->feed_panel_->model()->unseen_count());
                     LOG_DEBUG("NewsScreen", QString("Restored %1 seen IDs and %2 bookmarks from DB")
                                                .arg(seen_ids.size())
@@ -1739,6 +1741,18 @@ void NewsScreen::apply_filters_async() {
     QPointer<NewsScreen> self = this;
     // Implicitly shared — the merge of the two runs on the worker.
     side_panel_->refresh_saved_articles(all_articles_);
+    if (detail_panel_->isVisible()) {
+        const auto current = detail_panel_->current_article();
+        for (const auto& fresh : std::as_const(all_articles_)) {
+            if (current.id.isEmpty() || fresh.id != current.id || fresh.source != current.source)
+                continue;
+            if (fresh.headline != current.headline || fresh.summary != current.summary ||
+                fresh.detail_text != current.detail_text || fresh.feed_id != current.feed_id ||
+                fresh.public_feed != current.public_feed)
+                detail_panel_->show_article(fresh);
+            break;
+        }
+    }
     auto live_copy = all_articles_;
     auto stored_copy = stored_articles_;
     const QString category = active_category_;
@@ -1791,7 +1805,8 @@ void NewsScreen::apply_filters_async() {
         my_symbols.removeDuplicates();
     }
 
-    (void)QtConcurrent::run([self, gen, live_copy = std::move(live_copy), stored_copy = std::move(stored_copy),
+    const auto pending = services::NewsHeadlineService::instance().pending_writes();
+    (void)QtConcurrent::run([self, gen, pending, live_copy = std::move(live_copy), stored_copy = std::move(stored_copy),
                              category, time_range, search_lower, sort, variant, lang_filter, region_filter,
                              priority_filter, unread_only, seen, window_from, window_to, symbol_mode, symbol_soft,
                              symbol_full, symbol_base, chart_symbol, holdings, my_active, my_symbols]() mutable {
@@ -1813,7 +1828,7 @@ void NewsScreen::apply_filters_async() {
                                                    .arg(QRegularExpression::escape(symbol_base)))
                           : QRegularExpression();
         const QString fts_query = symbol_mode ? symbol_base.toLower() : search_lower;
-        const auto matches = services::news_search_matcher(fts_query, !symbol_mode);
+        const auto matches = services::news_search_matcher(fts_query, !symbol_mode, pending);
         // 7D/30D history merge — off the UI thread (Database hands out per-thread
         // connections). Rows from the DB carry their persisted tone (or "unknown").
         if (time_range == "7D" || time_range == "30D") {

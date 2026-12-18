@@ -8,6 +8,7 @@
 #include "services/equity/EquitySentimentService.h"
 #include "services/news/NewsHeadlineService.h"
 #include "services/portfolio/PortfolioService.h"
+#include "storage/sqlite/CacheDatabase.h"
 #include "ui/theme/ThemeManager.h"
 
 #include <QDesktopServices>
@@ -364,6 +365,35 @@ class TestNewsSurfaces : public QObject {
             return false;
         };
         QTRY_VERIFY_WITH_TIMEOUT(has_status(), 500);
+    }
+    void visible_widget_restores_both_lines_from_disk_without_another_request() {
+        QTranslator translator;
+        QVERIFY(translator.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(qApp->installTranslator(&translator));
+        QTemporaryDir folder;
+        QVERIFY(folder.isValid());
+        auto& db = CacheDatabase::instance();
+        QVERIFY(db.open(folder.filePath("headlines.db")).is_ok());
+        const auto close = qScopeGuard([&] { db.close(); });
+        NewsArticle a;
+        a.feed_id = "public-restore";
+        a.public_feed = true;
+        a.headline = en;
+        a.lang = "en";
+        {
+            NewsHeadlineService seed([this](QString, QString, auto reply) { reply(true, zh, "en"); });
+            seed.request(a);
+            QTRY_COMPARE(seed.lookup(a).simplified, zh);
+        }
+        QLabel label;
+        label.resize(800, 100);
+        NewsCompactHeadline title(&label);
+        title.set_article(a);
+        label.show();
+        QTRY_COMPARE(label.text(), en + "\n" + zh);
+        QVERIFY(label.toolTip().contains(zh));
+        QVERIFY(!pending.contains(en + "zh-CN"));
+        QVERIFY(qApp->removeTranslator(&translator));
     }
 };
 QTEST_MAIN(TestNewsSurfaces)

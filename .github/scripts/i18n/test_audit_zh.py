@@ -230,6 +230,8 @@ class AuditTest(unittest.TestCase):
     def test_tables_tabs_and_dialogs_scan_display_arguments(self):
         self.screen.write_text("""rows->setHorizontalHeaderLabels({"Quantity", tr("Price"), "Status"});
             panel->addTab(view, "Transactions");
+            QMessageBox::warning(this, QCoreApplication::translate("Orders", "Translated title"),
+                                 QCoreApplication::translate("Orders", "Translated message"));
             QMessageBox::warning(this, "Order", "Missing limit price");
             combo->addItem(tr("Symbol"), "machine_key");""")
         self.assertCountEqual(

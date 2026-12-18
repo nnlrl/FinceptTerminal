@@ -82,6 +82,7 @@ void PortfolioSectorPanel::build_ui() {
     corr_ = new ui::MatrixHeatmap(scroll);
     corr_->set_min_cell_size(14);
     scroll->setWidget(corr_);
+    scroll->setMinimumHeight(3 * corr_->fontMetrics().height());
     cv->addWidget(scroll, 1);
     auto* note_row = new QHBoxLayout;
     note_row->setContentsMargins(0, 0, 8, 0);
@@ -222,6 +223,7 @@ void PortfolioSectorPanel::update_correlation() {
         return;
     corr_signature_ = sig;
 
+    corr_->setToolTip({});
     const auto m = pfcorr::build(corr_matrix_, syms);
     if (m.labels.size() < 2) {
         // Loading only while a run is really in flight; a failed run says why (with
@@ -231,9 +233,11 @@ void PortfolioSectorPanel::update_correlation() {
             if (h.valued())
                 ++valued;
         corr_->clear();
+        corr_->setMinimumHeight(3 * corr_->fontMetrics().height());
         const bool can_load = valued >= 2;
         if (can_load && !corr_error_.isEmpty()) {
-            corr_->set_state(ui::PaintedChart::Error, tr("Price history could not be downloaded: %1").arg(corr_error_));
+            corr_->set_state(ui::PaintedChart::Error, tr("Price history could not be downloaded."));
+            corr_->setToolTip(tr("Price history could not be downloaded: %1").arg(corr_error_).toHtmlEscaped());
             corr_note_->setText(tr("Correlation needs the daily price history of the holdings."));
         } else if (can_load && corr_pending_) {
             corr_->set_state(ui::PaintedChart::Loading, tr("Downloading price history…"));

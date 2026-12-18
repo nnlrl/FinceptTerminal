@@ -99,7 +99,7 @@ class EquityPublicFeed : public QObject {
         std::function<void(const QString& symbol, const QString& timeframe,
                            const QVector<trading::BrokerCandle>& candles)>
             chart_candles;
-        std::function<void(const QString& symbol, const QString& timeframe, const QString& reason)> chart_error;
+        std::function<void(const QString& symbol, const QString& timeframe, const QString& reason, bool no_data)> chart_error;
     };
 
     explicit EquityPublicFeed(QObject* parent = nullptr);
@@ -142,7 +142,7 @@ class EquityPublicFeed : public QObject {
 
     void bind_chart(const QString& previous_topic);
     void on_history(const QVariant& value);
-    void on_chart_error(const QString& error);
+    void on_chart_error(const QString& error, bool no_data = false);
 
     void on_topic_timeout(const QString& topic);
 
@@ -160,6 +160,7 @@ class EquityPublicFeed : public QObject {
     QString chart_tf_;
     QString chart_yahoo_;
     QString chart_unsupported_;
+    bool chart_missing_history_ = false;
     QString chart_topic_; // empty when the charted symbol has no public equivalent
     HistorySpec chart_spec_;
     bool chart_bound_ = false;

@@ -93,39 +93,7 @@ QString alt_pm_strategy_label(const QString& value) {
 /// The ledger grid: date, kind, amount, note. Paste accepts "date, amount" (calls negative) or
 /// "date, kind, amount[, note]" in either column order.
 QString alt_pm_kind(const QString& text) {
-    static const QHash<QString, QString> kKinds = {
-        {QStringLiteral("call"), QStringLiteral("call")},
-        {QStringLiteral("capital call"), QStringLiteral("call")},
-        {QStringLiteral("contribution"), QStringLiteral("call")},
-        {QStringLiteral("drawdown"), QStringLiteral("call")},
-        {QStringLiteral("paid-in"), QStringLiteral("call")},
-        {QStringLiteral("paid in"), QStringLiteral("call")},
-        {QStringLiteral("investment"), QStringLiteral("call")},
-        {QStringLiteral("distribution"), QStringLiteral("distribution")},
-        {QStringLiteral("dist"), QStringLiteral("distribution")},
-        {QStringLiteral("dist."), QStringLiteral("distribution")},
-        {QStringLiteral("return of capital"), QStringLiteral("distribution")},
-        {QStringLiteral("proceeds"), QStringLiteral("distribution")},
-        {QStringLiteral("nav"), QStringLiteral("nav")},
-        {QStringLiteral("net asset value"), QStringLiteral("nav")},
-        {QStringLiteral("valuation"), QStringLiteral("nav")},
-        {QStringLiteral("value"), QStringLiteral("nav")},
-        {QStringLiteral("residual value"), QStringLiteral("nav")},
-        {QStringLiteral("fair value"), QStringLiteral("nav")},
-        {QStringLiteral("fee"), QStringLiteral("fee")},
-        {QStringLiteral("fees"), QStringLiteral("fee")},
-        {QStringLiteral("management fee"), QStringLiteral("fee")},
-    };
-    const auto v = text.trimmed().toLower();
-    if (v == alt_pm_tr("Call").toLower())
-        return QStringLiteral("call");
-    if (v == alt_pm_tr("Distribution").toLower())
-        return QStringLiteral("distribution");
-    if (v == alt_pm_tr("NAV").toLower())
-        return QStringLiteral("nav");
-    if (v == alt_pm_tr("Fee").toLower())
-        return QStringLiteral("fee");
-    return kKinds.value(v);
+    return cash_flow_kind(text, true);
 }
 
 ui::DataGridEditor* alt_pm_make_ledger(QWidget* parent) {

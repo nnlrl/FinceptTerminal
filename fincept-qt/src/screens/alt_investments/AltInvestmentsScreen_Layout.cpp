@@ -310,9 +310,10 @@ QWidget* AltInvestmentsScreen::create_right_panel(QWidget* parent) {
     result_title_ = new QLabel(bar);
     result_title_->setObjectName("altResultTitle");
     result_title_->setMinimumWidth(40);
+    result_title_->setWordWrap(true);
     result_title_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     bl->addWidget(right_title_);
-    bl->addWidget(result_title_, 1);
+    bl->addStretch();
     result_status_ = new QLabel(bar);
     result_status_->setObjectName("altStatusText");
     bl->addWidget(result_status_);
@@ -337,6 +338,8 @@ QWidget* AltInvestmentsScreen::create_right_panel(QWidget* parent) {
     connect(csv_btn_, &QPushButton::clicked, this, &AltInvestmentsScreen::export_csv);
     connect(image_btn_, &QPushButton::clicked, this, &AltInvestmentsScreen::export_image);
     vl->addWidget(bar);
+    result_title_->setContentsMargins(8, 0, 8, 0);
+    vl->addWidget(result_title_);
     auto* actions = new QHBoxLayout;
     for (auto* action : {copy_btn_, csv_btn_, image_btn_})
         actions->addWidget(action);

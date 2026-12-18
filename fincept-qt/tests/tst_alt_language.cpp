@@ -18,6 +18,18 @@ class TestAltLanguage : public QObject {
         QVERIFY(qApp->installTranslator(&zh_));
     }
 
+    void cash_flow_paste_preserves_codes_and_respects_fee_support() {
+        for (bool allow_fee : {false, true}) {
+            QCOMPARE(alt::cash_flow_kind("出资缴款", allow_fee), "call");
+            QCOMPARE(alt::cash_flow_kind("分配", allow_fee), "distribution");
+            QCOMPARE(alt::cash_flow_kind("净值（NAV）", allow_fee), "nav");
+            QCOMPARE(alt::cash_flow_kind("Paid-in ", allow_fee), "call");
+        }
+        QVERIFY(alt::cash_flow_kind("费用", false).isEmpty());
+        QCOMPARE(alt::cash_flow_kind("费用", true), "fee");
+        QCOMPARE(alt::cash_flow_kind("Management fee", true), "fee");
+    }
+
     void analyzer_directory_and_workbenches() {
         QCOMPARE(QCoreApplication::translate("AltInvestmentsScreen", "Bonds & Fixed Income"),
                  QStringLiteral("债券与固定收益"));

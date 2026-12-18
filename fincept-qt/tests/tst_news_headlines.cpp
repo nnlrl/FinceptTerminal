@@ -112,7 +112,8 @@ class TestNewsHeadlines : public QObject {
                 reply(true, "美联储维持利率不变", "en");
             });
             QVERIFY(service.set_auto_translate(feed, true));
-            QCOMPARE(service.request(article).simplified, "美联储维持利率不变");
+            service.request(article);
+            QTRY_COMPARE(NewsHeadlineService::cached(article).simplified, "美联储维持利率不变");
             db.close();
             QProcess child;
             auto env = QProcessEnvironment::systemEnvironment();
@@ -134,7 +135,7 @@ class TestNewsHeadlines : public QObject {
             return std::async(std::launch::async, [&] { return NewsHeadlineService::cached(article); }).get();
         };
         QCOMPARE(worker_read().simplified, "美联储维持利率不变");
-        QCOMPARE(offline.request(article).simplified, "美联储维持利率不变");
+        QTRY_COMPARE(offline.request(article).simplified, "美联储维持利率不变");
         QVERIFY(offline.set_auto_translate(feed, false));
         QCOMPARE(worker_read().lines(), QStringList{article.headline});
         QCOMPARE(offline.request(article).lines(), QStringList{article.headline});
@@ -156,6 +157,8 @@ class TestNewsHeadlines : public QObject {
                 reply(true, target == "en" ? "Central bank cuts rates" : "央行下调利率", "fr");
             });
             online.request(article);
+            QTRY_COMPARE(NewsHeadlineService::cached(article).simplified, "央行下调利率");
+            QTRY_COMPARE(NewsHeadlineService::cached(article).english, "Central bank cuts rates");
             NewsArticle partial = article;
             partial.headline = "聯準會維持利率不變";
             NewsHeadlineService interrupted([](QString, QString target, auto reply) {
@@ -163,6 +166,7 @@ class TestNewsHeadlines : public QObject {
                     reply(true, "Fed holds rates steady", "zh-TW");
             });
             interrupted.request(partial);
+            QTRY_COMPARE(NewsHeadlineService::cached(partial).english, "Fed holds rates steady");
         }
         db.close();
         QVERIFY(db.open(path).is_ok());
@@ -170,16 +174,16 @@ class TestNewsHeadlines : public QObject {
         NewsHeadlineService offline([](QString, QString, auto) { QFAIL("unexpected automatic request"); });
         const QStringList expected{"Central bank cuts rates", "央行下调利率"};
         QCOMPARE(NewsHeadlineService::cached(article).lines(), expected);
-        QCOMPARE(offline.lookup(article).lines(), expected);
+        QTRY_COMPARE(offline.request(article).lines(), expected);
         QCOMPARE(offline.request(article).lines(), expected);
         auto partial = article;
         partial.headline = "聯準會維持利率不變";
-        QCOMPARE(offline.lookup(partial).lines(), (QStringList{"Fed holds rates steady", partial.headline}));
+        QCOMPARE(NewsHeadlineService::cached(partial).lines(), (QStringList{"Fed holds rates steady", partial.headline}));
         NewsHeadlineService restored([](QString, QString target, auto reply) {
             QCOMPARE(target, "zh-CN");
             reply(true, "美联储维持利率不变", "zh-TW");
         });
-        QCOMPARE(restored.request(partial).lines(), (QStringList{"Fed holds rates steady", "美联储维持利率不变"}));
+        QTRY_COMPARE(restored.request(partial).lines(), (QStringList{"Fed holds rates steady", "美联储维持利率不变"}));
         article.feed_id = "second";
         QCOMPARE(offline.lookup(article).lines(), QStringList{article.headline});
         article.feed_id = "wire";
@@ -188,6 +192,31 @@ class TestNewsHeadlines : public QObject {
         article.public_feed = true;
         article.headline += " !";
         QCOMPARE(offline.lookup(article).lines(), QStringList{article.headline});
+    }
+
+    void locked_cache_does_not_block_readers_or_hide_the_new_translation() {
+        QTemporaryDir dir;
+        auto& db = fincept::CacheDatabase::instance();
+        QVERIFY(db.open(dir.filePath("locked.db")).is_ok());
+        const auto close = qScopeGuard([&] { db.close(); });
+        auto lock = QSqlDatabase::addDatabase("QSQLITE", "other-writer");
+        lock.setDatabaseName(db.path());
+        QVERIFY(lock.open());
+        QSqlQuery tx(lock);
+        QVERIFY(tx.exec("BEGIN IMMEDIATE"));
+        NewsArticle article;
+        article.public_feed = true;
+        article.feed_id = "public";
+        article.headline = "Markets rally";
+        NewsHeadlineService service([](QString, QString, auto reply) { reply(true, "市场上涨", "en"); });
+        QElapsedTimer elapsed;
+        elapsed.start();
+        service.request(article);
+        QTRY_COMPARE_WITH_TIMEOUT(service.lookup(article).simplified, "市场上涨", 1500);
+        QVERIFY(elapsed.elapsed() < 1500);
+        QVERIFY(NewsHeadlineService::cached_matcher("上涨", service.pending_writes())(article));
+        QVERIFY(tx.exec("COMMIT"));
+        QTRY_COMPARE(NewsHeadlineService::cached(article).simplified, "市场上涨");
     }
 
     void latest_visible_title_jumps_the_backlog_and_shares_inflight_work() {

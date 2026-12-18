@@ -3,7 +3,7 @@
 #include "services/equity/EquityResearchService.h"
 #include "services/news/NewsService.h"
 
-namespace fincept::screens {
+namespace fincept::services {
 
 // Only the built-in company news providers produce these results. The
 // sentiment panel consumes the same Auto results. Never infer publication
@@ -24,4 +24,4 @@ inline services::NewsArticle equity_headline(const QString& title, const QString
     return article;
 }
 
-} // namespace fincept::screens
+} // namespace fincept::services

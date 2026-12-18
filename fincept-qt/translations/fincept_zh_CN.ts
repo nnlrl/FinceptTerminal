@@ -60876,6 +60876,10 @@ The position and its tax lots are re-derived from the ledger; the cost basis is 
 <context>
     <name>fincept::screens::PortfolioSectorPanel</name>
     <message>
+        <source>Price history could not be downloaded.</source>
+        <translation>无法下载历史价格。</translation>
+    </message>
+    <message>
         <source>SECTORS</source>
         <translation>行业</translation>
     </message>

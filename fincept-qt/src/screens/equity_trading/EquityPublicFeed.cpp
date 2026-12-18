@@ -354,6 +354,7 @@ void EquityPublicFeed::set_chart(const Target& target, const QString& timeframe)
     chart_tf_ = timeframe;
     chart_spec_ = spec;
     chart_yahoo_ = target.yahoo;
+    chart_missing_history_ = target.yahoo.isEmpty() && target.unsupported_reason.isEmpty();
     chart_unsupported_ = target.yahoo.isEmpty()
                              ? (target.unsupported_reason.isEmpty()
                                     ? QCoreApplication::translate("EquityPublicFeed", "%1 has no public price history.")
@@ -378,7 +379,7 @@ void EquityPublicFeed::bind_chart(const QString& previous_topic) {
         return;
     if (chart_topic_.isEmpty()) {
         if (sinks_.chart_error)
-            sinks_.chart_error(chart_symbol_, chart_tf_, chart_unsupported_);
+            sinks_.chart_error(chart_symbol_, chart_tf_, chart_unsupported_, chart_missing_history_);
         return;
     }
     // A fresh cached series is handed over by subscribe() on the next event-loop
@@ -431,14 +432,14 @@ void EquityPublicFeed::on_history(const QVariant& value) {
     if (candles.isEmpty()) {
         on_chart_error(QCoreApplication::translate("EquityPublicFeed",
                                                    "Yahoo Finance returned no usable price history for %1 (%2, %3).")
-                           .arg(chart_yahoo_, chart_spec_.period, chart_spec_.interval));
+                           .arg(chart_yahoo_, chart_spec_.period, chart_spec_.interval), true);
         return;
     }
     if (sinks_.chart_candles)
         sinks_.chart_candles(chart_symbol_, chart_tf_, candles);
 }
 
-void EquityPublicFeed::on_chart_error(const QString& error) {
+void EquityPublicFeed::on_chart_error(const QString& error, bool no_data) {
     if (!sinks_.chart_error)
         return;
     const QString reason =
@@ -446,7 +447,7 @@ void EquityPublicFeed::on_chart_error(const QString& error) {
             ? QCoreApplication::translate("EquityPublicFeed", "Yahoo Finance returned no price history for %1.")
                   .arg(chart_yahoo_)
             : error.trimmed();
-    sinks_.chart_error(chart_symbol_, chart_tf_, reason);
+    sinks_.chart_error(chart_symbol_, chart_tf_, reason, no_data || error.trimmed().isEmpty());
 }
 
 void EquityPublicFeed::on_topic_timeout(const QString& topic) {
