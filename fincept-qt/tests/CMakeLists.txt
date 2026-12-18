@@ -994,6 +994,10 @@ fincept_add_test(tst_backtest_protocol
 fincept_add_test(tst_backtest_request
     tst_backtest_request.cpp
     "${PROJECT_SOURCE_DIR}/src/services/backtesting/BacktestRequest.cpp")
+add_dependencies(tst_backtest_protocol FinceptTerminal_lrelease)
+target_compile_definitions(tst_backtest_protocol PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+add_dependencies(tst_backtest_request FinceptTerminal_lrelease)
+target_compile_definitions(tst_backtest_request PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 fincept_add_test(tst_backtest_result_model
     tst_backtest_result_model.cpp
     "${PROJECT_SOURCE_DIR}/src/services/backtesting/BacktestResultModel.cpp"
