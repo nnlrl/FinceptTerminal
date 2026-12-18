@@ -65,6 +65,7 @@ class NewsTickerStrip : public QWidget {
     void refresh_colors();
     /// Re-reads the user's font, re-fits the strip height and re-shapes the entries.
     void refresh_font();
+    void update_accessibility();
     void layout_entry(TickerEntry& entry);
     void refresh_matching(const QString& feed, const QString& headline, bool consent_changed);
     void request_visible();

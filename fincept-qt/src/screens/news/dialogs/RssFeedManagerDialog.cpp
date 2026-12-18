@@ -1,6 +1,7 @@
 #include "screens/news/dialogs/RssFeedManagerDialog.h"
 
 #include "core/logging/Logger.h"
+#include "screens/news/NewsLabels.h"
 #include "screens/news/dialogs/RssFeedEditDialog.h"
 #include "services/news/NewsHeadlineService.h"
 #include "services/news/RssFeedProbeService.h"
@@ -63,8 +64,10 @@ void RssFeedManagerDialog::retranslateUi() {
         test_btn_->setText(tr("Test URL"));
     if (close_btn_)
         close_btn_->setText(tr("Close"));
-    // toggle_btn_ / delete_btn_ labels + the status label are selection- and
-    // count-dependent; re-derive them so the new language is reflected.
+    for (int i = 0; i < rows_.size(); ++i) {
+        table_->item(i, kColCategory)->setText(news_labels::category(rows_[i].feed.category));
+        table_->item(i, kColRegion)->setText(news_labels::region(rows_[i].feed.region));
+    }
     on_selection_changed();
 }
 
@@ -96,8 +99,8 @@ void RssFeedManagerDialog::build_ui() {
     table_->setColumnWidth(kColType, 50);
     table_->setColumnWidth(kColSource, 120);
     table_->setColumnWidth(kColName, 180);
-    table_->setColumnWidth(kColCategory, 110);
-    table_->setColumnWidth(kColRegion, 70);
+    table_->horizontalHeader()->setSectionResizeMode(kColCategory, QHeaderView::ResizeToContents);
+    table_->horizontalHeader()->setSectionResizeMode(kColRegion, QHeaderView::ResizeToContents);
     table_->setColumnWidth(kColTier, 50);
     root->addWidget(table_, 1);
 
@@ -174,8 +177,8 @@ void RssFeedManagerDialog::reload_table() {
         table_->setItem(i, kColSource, make_item(r.feed.source));
         table_->setItem(i, kColName, make_item(r.feed.name));
         table_->setItem(i, kColUrl, make_item(r.feed.url));
-        table_->setItem(i, kColCategory, make_item(r.feed.category));
-        table_->setItem(i, kColRegion, make_item(r.feed.region));
+        table_->setItem(i, kColCategory, make_item(news_labels::category(r.feed.category)));
+        table_->setItem(i, kColRegion, make_item(news_labels::region(r.feed.region)));
         auto* tier_item = make_item(QString::number(r.feed.tier));
         tier_item->setTextAlignment(Qt::AlignCenter);
         table_->setItem(i, kColTier, tier_item);

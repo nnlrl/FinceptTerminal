@@ -238,6 +238,7 @@ class NewsScreen : public QWidget, public IStatefulScreen, public IGroupLinked, 
     /// "holdings in the news" list.
     QStringList holding_symbols_;
     QString active_region_ = "ALL";
+    QString active_priority_ = "ALL";
     QString my_filter_ = "ALL";
     bool unread_only_ = false;
     bool charts_open_ = false;

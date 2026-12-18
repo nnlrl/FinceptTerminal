@@ -8,6 +8,7 @@
 #include "screens/news/NewsCompactHeadline.h"
 #include "screens/news/NewsDetailText.h"
 #include "screens/news/NewsFeedPanel.h"
+#include "screens/news/NewsLabels.h"
 #include "services/file_manager/FileManagerService.h"
 #include "services/news/NewsHeadlineService.h"
 #include "storage/repositories/NewsArticleRepository.h"
@@ -290,8 +291,11 @@ QWidget* NewsDetailPanel::build_content_view() {
     source_layout->setSpacing(8);
     source_label_ = new QLabel(content);
     source_label_->setObjectName("newsDetailSource");
+    source_label_->setTextFormat(Qt::PlainText);
+    source_label_->setWordWrap(true);
     time_label_ = new QLabel(content);
     time_label_->setObjectName("newsDetailTime");
+    time_label_->setWordWrap(true);
     source_layout->addWidget(source_label_);
     source_layout->addWidget(time_label_);
     source_layout->addStretch();
@@ -307,6 +311,7 @@ QWidget* NewsDetailPanel::build_content_view() {
     // Impact
     impact_label_ = new QLabel(content);
     impact_label_->setObjectName("newsDetailImpact");
+    impact_label_->setWordWrap(true);
     layout->addWidget(impact_label_);
 
     // Tickers — each one is a link that opens the shared ticker menu (Equity
@@ -701,18 +706,9 @@ void NewsDetailPanel::close_panel() {
 
 // ── Public methods ──────────────────────────────────────────────────────────
 
-void NewsDetailPanel::show_article(const services::NewsArticle& article) {
-    ensure_content();
-    current_article_ = article;
-    has_article_ = true;
-    stack_->setCurrentIndex(1);
-    open_panel();
-
-    const auto title = services::NewsHeadlineService::instance().request(article);
-    headline_label_->setText(title.lines(true).join(QLatin1Char('\n')));
-
+void NewsDetailPanel::update_article_metadata(const services::NewsArticle& article) {
     // Priority badge
-    QString pstr = services::priority_string(article.priority);
+    QString pstr = news_labels::priority(services::priority_string(article.priority));
     // A chip tinted with the priority colour, its text in that colour.
     const QColor pcolor(services::priority_color(article.priority));
     priority_badge_->setText(pstr);
@@ -731,7 +727,7 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
         sentiment_badge_->setStyleSheet(
             QString("color: %1; padding: 1px 4px;").arg(ui::colors::TEXT_TERTIARY()));
     } else {
-        QString sstr = services::sentiment_string(article.sentiment);
+        QString sstr = news_labels::sentiment(services::sentiment_string(article.sentiment));
         const QString scolor = article.sentiment == services::Sentiment::BULLISH   ? ui::colors::POSITIVE()
                                : article.sentiment == services::Sentiment::BEARISH ? ui::colors::NEGATIVE()
                                                                                    : ui::colors::TEXT_SECONDARY();
@@ -744,11 +740,11 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
     }
 
     // Tier badge
-    QStringList tier_names = {"", "WIRE", "MAJOR", "SPECIALTY", "BLOG"};
-    QString tier_text = (article.tier >= 1 && article.tier <= 4) ? tier_names[article.tier] : "OTHER";
+    const QStringList tier_names = {"", tr("WIRE"), tr("MAJOR"), tr("SPECIALTY"), tr("BLOG")};
+    QString tier_text = (article.tier >= 1 && article.tier <= 4) ? tier_names[article.tier] : tr("OTHER");
     tier_badge_->setText(tier_text);
 
-    category_label_->setText(article.category);
+    category_label_->setText(news_labels::category(article.category));
     // Absolute time in the display zone, with the zone and how long ago.
     {
         namespace fmt = ui::formatting;
@@ -763,7 +759,7 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
         if (!article.lang.isEmpty())
             parts << article.lang.toUpper();
         if (!article.region.isEmpty())
-            parts << article.region;
+            parts << news_labels::region(article.region);
         time_label_->setText(parts.join(QStringLiteral(" · ")));
         time_label_->setToolTip(article.undated
                                     ? tr("The feed gives no publication time for this item; first seen %1.")
@@ -775,31 +771,31 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
 
     // Source with credibility flag
     if (article.source_flag != services::SourceFlag::NONE) {
-        QString flag_text = services::NewsService::source_flag_label(article.source_flag);
+        const QString flag_text =
+            article.source_flag == services::SourceFlag::STATE_MEDIA ? tr("STATE MEDIA") : tr("CAUTION");
         QString flag_color = article.source_flag == services::SourceFlag::STATE_MEDIA
                                  ? "" + QString(ui::colors::WARNING()) + ""
                                  : ui::colors::WARNING();
-        source_label_->setText(article.source.toUpper() + "  [" + flag_text + "]");
+        source_label_->setText(article.source + "  [" + flag_text + "]");
         source_label_->setStyleSheet(QString("color: %1; font-weight: 700; background: transparent;").arg(flag_color));
     } else {
-        source_label_->setText(article.source.toUpper());
+        source_label_->setText(article.source);
         source_label_->setStyleSheet(
             QString("color: %1; font-weight: 700; background: transparent;").arg(ui::colors::CYAN()));
     }
 
-    detail_text_->set_article(article);
-
     // Market impact (what the event can do to prices) and threat (security /
     // physical / systemic risk) are separate judgements, shown separately.
     {
-        QString text = tr("Market impact: %1").arg(services::impact_string(article.impact));
+        QString text = tr("Market impact: %1").arg(news_labels::level(services::impact_string(article.impact)));
         if (!article.event_type.isEmpty())
-            text += QStringLiteral(" · ") + article.event_type;
+            text += QStringLiteral(" · ") + news_labels::event(article.event_type);
         if (article.threat.level != services::ThreatLevel::INFO) {
-            text += QStringLiteral("\n") + tr("Threat: %1 (%2, %3% conf)")
-                                               .arg(services::threat_level_string(article.threat.level),
-                                                    article.threat.category)
-                                               .arg(static_cast<int>(article.threat.confidence * 100));
+            text +=
+                QStringLiteral("\n") + tr("Threat: %1 (%2, %3% conf)")
+                                           .arg(news_labels::level(services::threat_level_string(article.threat.level)),
+                                                news_labels::threat(article.threat.category))
+                                           .arg(static_cast<int>(article.threat.confidence * 100));
             const QString threat_color =
                 ui::colors::legible(QColor(services::threat_level_color(article.threat.level)));
             impact_label_->setStyleSheet(QString("color: %1; background: transparent;").arg(threat_color));
@@ -816,6 +812,20 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
 
     tickers_label_->setText(ticker_links_html(article, earnings_days_));
     tickers_label_->setVisible(!article.tickers.isEmpty() || !article.unverified_tickers.isEmpty());
+}
+
+void NewsDetailPanel::show_article(const services::NewsArticle& article) {
+    ensure_content();
+    current_article_ = article;
+    has_article_ = true;
+    stack_->setCurrentIndex(1);
+    open_panel();
+
+    const auto title = services::NewsHeadlineService::instance().request(article);
+    headline_label_->setText(title.lines(true).join(QLatin1Char('\n')));
+
+    update_article_metadata(article);
+    detail_text_->set_article(article);
 
     // Reset analysis
     analysis_section_->hide();
@@ -868,7 +878,7 @@ void NewsDetailPanel::refresh_bookmark_state() {
                 if (!self || self->current_article_.id != article_id)
                     return;
                 self->bookmark_btn_->setChecked(is_saved);
-                self->bookmark_btn_->setText(is_saved ? self->tr("BOOKMARKED") : self->tr("BOOKMARK"));
+                self->bookmark_btn_->setText(is_saved ? tr("BOOKMARKED") : tr("BOOKMARK"));
             },
             Qt::QueuedConnection);
     });
@@ -1058,7 +1068,7 @@ void NewsDetailPanel::show_analysis(const services::NewsAnalysis& analysis) {
                 const QString level = sig.level.isEmpty() ? tr("none") : sig.level;
                 auto* name = new QTableWidgetItem(risk_rows[r].first);
                 name->setForeground(QColor(ui::colors::TEXT_SECONDARY()));
-                auto* lvl = new QTableWidgetItem(level.toUpper());
+                auto* lvl = new QTableWidgetItem(news_labels::level(level.toUpper()));
                 lvl->setForeground(QColor(risk_color(level)));
                 QFont f = lvl->font();
                 f.setBold(true);
@@ -1420,9 +1430,10 @@ void NewsDetailPanel::retranslateUi() {
         bookmark_btn_->setToolTip(tr("Bookmark article"));
     if (tickers_label_)
         tickers_label_->setToolTip(tr("Click a ticker for research, chart, backtest and watchlist actions"));
-    // analyze_btn_ / bookmark_btn_ labels are state-dependent and refresh when
-    // the next article is shown — intentionally not forced here. Per-row dynamic
-    // content (badges, metrics, entities) re-renders from live data.
+    if (has_article_) {
+        update_article_metadata(current_article_);
+        bookmark_btn_->setText(bookmark_btn_->isChecked() ? tr("BOOKMARKED") : tr("BOOKMARK"));
+    }
 }
 
 void NewsDetailPanel::clear() {

@@ -13,6 +13,7 @@
 #include "screens/news/NewsCommandBar.h"
 #include "screens/news/NewsDetailPanel.h"
 #include "screens/news/NewsFeedPanel.h"
+#include "screens/news/NewsLabels.h"
 #include "screens/news/NewsSidePanel.h"
 #include "screens/news/NewsTickerStrip.h"
 #include "screens/news/dialogs/RssFeedManagerDialog.h"
@@ -106,16 +107,6 @@ static constexpr int kNewsSourceBurstPerHour = 4;
 // Tickers shown in the intel drawer's mention lists.
 static constexpr int kNewsTrendingMax = 10;
 static constexpr int kNewsTrendingMinMentions = 2; // a single mention is noise, not a trend
-
-/// Category pill code (NewsCommandBar) -> article category. The INTEL drawer
-/// emits full category names, so the filter accepts either form.
-static const QHash<QString, QString>& news_category_codes() {
-    static const QHash<QString, QString> codes = {
-        {"MKT", "MARKETS"}, {"EARN", "EARNINGS"}, {"ECO", "ECONOMIC"},    {"REG", "REGULATORY"}, {"TECH", "TECH"},
-        {"NRG", "ENERGY"},  {"CRPT", "CRYPTO"},   {"GEO", "GEOPOLITICS"}, {"DEF", "DEFENSE"},
-    };
-    return codes;
-}
 
 /// Region filter value -> the feed regions it covers.
 static bool news_region_matches(const QString& filter, const QString& region) {
@@ -329,6 +320,7 @@ NewsScreen::NewsScreen(QWidget* parent) : QWidget(parent) {
     active_variant_ = settings.value("variant", "FULL").toString();
     active_lang_ = settings.value("language", "ALL").toString();
     active_region_ = settings.value("region", "ALL").toString();
+    active_priority_ = settings.value("priority", "ALL").toString();
     my_filter_ = settings.value("my_filter", "ALL").toString();
     unread_only_ = settings.value("unread_only", false).toBool();
     charts_open_ = settings.value("charts_open", false).toBool();
@@ -348,6 +340,7 @@ NewsScreen::NewsScreen(QWidget* parent) : QWidget(parent) {
     command_bar_->set_active_variant(active_variant_);
     command_bar_->set_active_language(active_lang_);
     command_bar_->set_active_region(active_region_);
+    command_bar_->set_active_priority(active_priority_);
     command_bar_->set_active_my(my_filter_);
     command_bar_->set_unread_only(unread_only_);
     command_bar_->set_charts_checked(charts_open_);
@@ -581,6 +574,13 @@ void NewsScreen::connect_signals() {
         active_region_ = region.isEmpty() ? QStringLiteral("ALL") : region;
         visible_article_count_ = PAGE_SIZE;
         persist("region", active_region_);
+        ScreenStateManager::instance().notify_changed(this);
+        apply_filters_async();
+    });
+    connect(command_bar_, &NewsCommandBar::priority_filter_changed, this, [this, persist](const QString& priority) {
+        active_priority_ = priority;
+        visible_article_count_ = PAGE_SIZE;
+        persist("priority", active_priority_);
         ScreenStateManager::instance().notify_changed(this);
         apply_filters_async();
     });
@@ -1413,7 +1413,7 @@ void NewsScreen::on_sidebar_category_clicked(const QString& category) {
     // The drawer sends the article category ("MARKETS"); the pills and the
     // persisted filter use the pill code ("MKT"). A category without a pill
     // stays a full name — the filter accepts it and no pill is highlighted.
-    const QString code = news_category_codes().key(category, category);
+    const QString code = news_labels::news_category_codes().key(category, category);
     command_bar_->set_active_category(code);
     on_category_changed(code); // persists + re-filters like a pill click
 }
@@ -1488,6 +1488,7 @@ void NewsScreen::clear_all_filters() {
     active_category_ = QStringLiteral("ALL");
     active_lang_ = QStringLiteral("ALL");
     active_region_ = QStringLiteral("ALL");
+    active_priority_ = QStringLiteral("ALL");
     my_filter_ = QStringLiteral("ALL");
     active_variant_ = QStringLiteral("FULL");
     unread_only_ = false;
@@ -1502,6 +1503,7 @@ void NewsScreen::clear_all_filters() {
     command_bar_->set_active_category(active_category_);
     command_bar_->set_active_language(active_lang_);
     command_bar_->set_active_region(active_region_);
+    command_bar_->set_active_priority(active_priority_);
     command_bar_->set_active_my(my_filter_);
     command_bar_->set_active_variant(active_variant_);
     command_bar_->set_unread_only(false);
@@ -1513,6 +1515,7 @@ void NewsScreen::clear_all_filters() {
     s.setValue("category", active_category_);
     s.setValue("language", active_lang_);
     s.setValue("region", active_region_);
+    s.setValue("priority", active_priority_);
     s.setValue("my_filter", my_filter_);
     s.setValue("variant", active_variant_);
     s.setValue("unread_only", false);
@@ -1573,7 +1576,7 @@ void NewsScreen::update_feed_health_badge() {
         if (h.consecutive_failures == 0)
             ++ok;
         else
-            failing << tr("%1 — %2").arg(names.value(h.feed_id, h.feed_id), h.last_error);
+            failing << tr("%1 — %2").arg(names.value(h.feed_id, h.feed_id), news_labels::feed_error(h.last_error));
     }
     if (known == 0) {
         command_bar_->update_feed_health(0, 0, 0, {});
@@ -1621,9 +1624,10 @@ void NewsScreen::show_feed_health() {
             status = tr("failed %n time(s)", "", h.consecutive_failures);
         else
             status = tr("OK");
-        table->add_row({f.name, f.region, f.lang.toUpper(), status,
+        table->add_row({f.name, news_labels::region(f.region), f.lang.toUpper(), status,
                         h.last_ok_at > 0 ? QString::number(h.last_count) : QStringLiteral("—"),
-                        h.last_ok_at > 0 ? fmt::relative(h.last_ok_at) : QStringLiteral("—"), h.last_error});
+                        h.last_ok_at > 0 ? fmt::relative(h.last_ok_at) : QStringLiteral("—"),
+                        news_labels::feed_error(h.last_error)});
         const int row = table->rowCount() - 1;
         if (health.contains(f.id))
             table->set_cell_color(row, 3, h.consecutive_failures == 0 ? ui::colors::SUCCESS() : ui::colors::DANGER());
@@ -1632,6 +1636,7 @@ void NewsScreen::show_feed_health() {
     table->horizontalHeader()->setStretchLastSection(true);
     layout->addWidget(table, 1);
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close, &dlg);
+    buttons->button(QDialogButtonBox::Close)->setText(tr("Close"));
     auto* retry = buttons->addButton(tr("Retry paused sources"), QDialogButtonBox::ActionRole);
     connect(retry, &QPushButton::clicked, &dlg, [this, &dlg, health]() {
         for (auto it = health.cbegin(); it != health.cend(); ++it)
@@ -1741,6 +1746,7 @@ void NewsScreen::apply_filters_async() {
     const QString variant = active_variant_;
     const QString lang_filter = active_lang_.toLower();
     const QString region_filter = active_region_.toUpper();
+    const QString priority_filter = active_priority_;
     const bool unread_only = unread_only_;
     const QSet<QString> seen = unread_only ? feed_panel_->model()->seen_ids() : QSet<QString>();
     const qint64 window_from = window_from_;
@@ -1785,8 +1791,8 @@ void NewsScreen::apply_filters_async() {
 
     (void)QtConcurrent::run([self, gen, live_copy = std::move(live_copy), stored_copy = std::move(stored_copy),
                              category, time_range, search_lower, sort, variant, lang_filter, region_filter,
-                             unread_only, seen, window_from, window_to, symbol_mode, symbol_soft, symbol_full,
-                             symbol_base, chart_symbol, holdings, my_active, my_symbols]() mutable {
+                             priority_filter, unread_only, seen, window_from, window_to, symbol_mode, symbol_soft,
+                             symbol_full, symbol_base, chart_symbol, holdings, my_active, my_symbols]() mutable {
         namespace nf = services::news_feed;
         // The network list plus what was known before (database, earlier
         // fetches); the network copy of a story wins. Both arrive newest first.
@@ -1859,6 +1865,7 @@ void NewsScreen::apply_filters_async() {
         in_range.reserve(articles_copy.size());
         QVector<services::NewsArticle> symbol_rejected; // passed every filter but a followed symbol
         int rejected_time = 0, rejected_variant = 0, rejected_category = 0, rejected_search = 0;
+        int rejected_priority = 0;
         int rejected_lang = 0, rejected_region = 0, rejected_my = 0, rejected_unread = 0;
 
         for (const auto& a : articles_copy) {
@@ -1878,6 +1885,10 @@ void NewsScreen::apply_filters_async() {
                 ++rejected_region;
                 continue;
             }
+            if (priority_filter != "ALL" && services::priority_string(a.priority) != priority_filter) {
+                ++rejected_priority;
+                continue;
+            }
             // Variant filter
             if (variant == "FINANCE" && a.category != "MARKETS" && a.category != "EARNINGS" &&
                 a.category != "ECONOMIC" && a.category != "REGULATORY") {
@@ -1895,7 +1906,7 @@ void NewsScreen::apply_filters_async() {
             }
             // Category filter
             if (category != "ALL") {
-                const auto& cat_map = news_category_codes();
+                const auto& cat_map = news_labels::news_category_codes();
                 auto it = cat_map.find(category);
                 // A pill code maps to its category; anything else (the INTEL
                 // drawer's full names, e.g. "REGULATORY") is the category itself.
@@ -2159,16 +2170,17 @@ void NewsScreen::apply_filters_async() {
 
         if (!articles_copy.isEmpty() && filtered.isEmpty()) {
             LOG_DEBUG("NewsScreen", QString("Filter rejected ALL %1 articles (time=%2 lang=%3 region=%4 variant=%5 "
-                                           "category=%6 search=%7 my=%8 unread=%9)")
-                                       .arg(articles_copy.size())
-                                       .arg(rejected_time)
-                                       .arg(rejected_lang)
-                                       .arg(rejected_region)
-                                       .arg(rejected_variant)
-                                       .arg(rejected_category)
-                                       .arg(rejected_search)
-                                       .arg(rejected_my)
-                                       .arg(rejected_unread));
+                                            "category=%6 search=%7 my=%8 unread=%9 priority=%10)")
+                                        .arg(articles_copy.size())
+                                        .arg(rejected_time)
+                                        .arg(rejected_lang)
+                                        .arg(rejected_region)
+                                        .arg(rejected_variant)
+                                        .arg(rejected_category)
+                                        .arg(rejected_search)
+                                        .arg(rejected_my)
+                                        .arg(rejected_unread)
+                                        .arg(rejected_priority));
         }
 
         QMetaObject::invokeMethod(
@@ -2226,7 +2238,8 @@ void NewsScreen::update_ui_from_filtered(const std::shared_ptr<const NewsFilterR
             QStringList failing;
             for (const auto& h : services::NewsService::instance().feed_health())
                 if (h.consecutive_failures > 0)
-                    failing << QStringLiteral("%1: %2").arg(h.name.isEmpty() ? h.feed_id : h.name, h.last_error);
+                    failing << QStringLiteral("%1: %2").arg(h.name.isEmpty() ? h.feed_id : h.name,
+                                                            news_labels::feed_error(h.last_error));
             failing.sort();
             QString detail = failing.mid(0, 8).join(QStringLiteral(" · "));
             if (failing.size() > 8)
@@ -2582,10 +2595,10 @@ void NewsScreen::compute_deviations() {
             notified_deviations_.insert(category);
 
             NotificationRequest req;
-            req.title = tr("DEVIATION: %1 news spike").arg(category);
+            req.title = tr("DEVIATION: %1 news spike").arg(news_labels::category(category));
             req.message = tr("Unusual volume detected (z-score: %1). More %2 articles than normal.")
                               .arg(z_score, 0, 'f', 1)
-                              .arg(category);
+                              .arg(news_labels::category(category));
             req.level = z_score >= 5.0 ? NotifLevel::Critical : NotifLevel::Warning;
             req.trigger = NotifTrigger::NewsAlert;
             NotificationService::instance().send(req);
@@ -2666,7 +2679,7 @@ void NewsScreen::subscribe_ticker_info(const QStringList& symbols) {
                 if (it.value() == 0)
                     today << it.key();
                 else if (it.value() <= 7)
-                    week << QStringLiteral("%1 (%2d)").arg(it.key()).arg(it.value());
+                    week << tr("%1 (%2d)").arg(it.key()).arg(it.value());
             }
             today.sort();
             week.sort();
@@ -2689,9 +2702,16 @@ void NewsScreen::subscribe_ticker_info(const QStringList& symbols) {
 
 QVariantMap NewsScreen::current_filter_state() const {
     return {
-        {"category", active_category_},  {"time_range", time_range_}, {"sort_mode", sort_mode_},
-        {"view_mode", view_mode_},       {"variant", active_variant_}, {"language", active_lang_},
-        {"region", active_region_},      {"my_filter", my_filter_},   {"unread_only", unread_only_},
+        {"category", active_category_},
+        {"time_range", time_range_},
+        {"sort_mode", sort_mode_},
+        {"view_mode", view_mode_},
+        {"variant", active_variant_},
+        {"language", active_lang_},
+        {"priority", active_priority_},
+        {"region", active_region_},
+        {"my_filter", my_filter_},
+        {"unread_only", unread_only_},
         // One narrowing at a time: the symbol filter, else the typed search
         // (the saved format predates the context chip: search + symbol_mode).
         {"search", symbol_context_.isEmpty() ? search_query_ : symbol_context_},
@@ -2707,6 +2727,7 @@ void NewsScreen::apply_filter_state(const QVariantMap& state) {
     active_variant_ = state.value("variant", "FULL").toString();
     active_lang_ = state.value("language", "ALL").toString();
     active_region_ = state.value("region", "ALL").toString();
+    active_priority_ = state.value("priority", "ALL").toString();
     my_filter_ = state.value("my_filter", "ALL").toString();
     unread_only_ = state.value("unread_only", false).toBool();
     // A saved search is an explicit choice: its symbol is the context chip
@@ -2726,6 +2747,7 @@ void NewsScreen::apply_filter_state(const QVariantMap& state) {
     command_bar_->set_active_variant(active_variant_);
     command_bar_->set_active_language(active_lang_);
     command_bar_->set_active_region(active_region_);
+    command_bar_->set_active_priority(active_priority_);
     command_bar_->set_active_my(my_filter_);
     command_bar_->set_unread_only(unread_only_);
     command_bar_->set_search_text(search_query_);
@@ -2789,7 +2811,9 @@ void NewsScreen::save_current_search() {
     auto* form = new QFormLayout(&dlg);
     auto* name = new QLineEdit(&dlg);
     const QString narrowing = symbol_context_.isEmpty() ? search_query_ : symbol_context_;
-    name->setText(narrowing.isEmpty() ? tr("%1 · %2").arg(active_category_, time_range_) : narrowing);
+    name->setText(narrowing.isEmpty()
+                      ? tr("%1 · %2").arg(news_labels::pill(active_category_), news_labels::time_range(time_range_))
+                      : narrowing);
     form->addRow(tr("Name"), name);
 
     auto* alert_on = new QCheckBox(tr("Notify me about new matching articles"), &dlg);
@@ -2855,6 +2879,8 @@ void NewsScreen::save_current_search() {
     form->addRow(tr("Quiet"), q_row);
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dlg);
     QPushButton* save_btn = buttons->button(QDialogButtonBox::Save);
+    save_btn->setText(tr("Save"));
+    buttons->button(QDialogButtonBox::Cancel)->setText(tr("Cancel"));
     // Save: a picked instrument (or the untouched current narrowing) saves at
     // once; typed text is first resolved asynchronously — an unambiguous hit is
     // saved in its canonical form, anything else asks for a pick from the list.
@@ -2896,9 +2922,10 @@ void NewsScreen::save_current_search() {
     alert["symbol"] = picked.is_valid() && !picked.symbol.isEmpty() ? picked.symbol
                                                                      : symbol->text().trimmed().toUpper();
     alert["keyword"] = keyword->text().trimmed();
+    alert["priority"] = active_priority_;
     alert["category"] = active_category_ == QLatin1String("ALL")
                             ? QString()
-                            : news_category_codes().value(active_category_, active_category_);
+                            : news_labels::news_category_codes().value(active_category_, active_category_);
     if (!tone_rule->currentData().toString().isEmpty()) {
         alert["tone_rule"] = tone_rule->currentData().toString();
         alert["tone"] = tone_value->value();
@@ -2983,6 +3010,7 @@ void NewsScreen::check_saved_alerts(const QVector<QPair<QString, double>>& devia
         const QString symbol = alert.value("symbol").toString();
         const QString keyword = alert.value("keyword").toString();
         const QString category = alert.value("category").toString();
+        const QString priority = alert.value("priority").toString("ALL");
         const QString tone_rule = alert.value("tone_rule").toString();
         const double tone = alert.value("tone").toDouble();
 
@@ -2998,7 +3026,7 @@ void NewsScreen::check_saved_alerts(const QVector<QPair<QString, double>>& devia
                     continue;
                 notified_alerts_.insert(key);
                 NotificationRequest req;
-                req.title = tr("ALERT \"%1\": %2 news spike").arg(row.name, cat);
+                req.title = tr("ALERT \"%1\": %2 news spike").arg(row.name, news_labels::category(cat));
                 req.message = tr("Last-hour volume is %1 standard deviations above the baseline.")
                                   .arg(z, 0, 'f', 1);
                 req.level = NotifLevel::Warning;
@@ -3012,6 +3040,8 @@ void NewsScreen::check_saved_alerts(const QVector<QPair<QString, double>>& devia
         const QString symbol_base = news_symbol_base(symbol);
         for (const auto& a : std::as_const(all_articles_)) {
             if (a.undated || now - a.sort_ts > kNewsNotifyMaxAgeSec)
+                continue;
+            if (priority != "ALL" && services::priority_string(a.priority) != priority)
                 continue;
             if (!category.isEmpty() && a.category != category)
                 continue;
@@ -3058,7 +3088,8 @@ QVariantMap NewsScreen::save_state() const {
     return {
         {"category", active_category_}, {"time_range", time_range_},  {"sort_mode", sort_mode_},
         {"view_mode", view_mode_},      {"variant", active_variant_}, {"language", active_lang_},
-        {"region", active_region_},     {"my_filter", my_filter_},    {"unread_only", unread_only_},
+        {"priority", active_priority_}, {"region", active_region_},   {"my_filter", my_filter_},
+        {"unread_only", unread_only_},
     };
 }
 
@@ -3077,6 +3108,7 @@ void NewsScreen::restore_state(const QVariantMap& state) {
     active_variant_ = state.value("variant", active_variant_).toString();
     active_lang_ = state.value("language", active_lang_).toString();
     active_region_ = state.value("region", active_region_).toString();
+    active_priority_ = state.value("priority", active_priority_).toString();
     my_filter_ = state.value("my_filter", my_filter_).toString();
     unread_only_ = state.value("unread_only", unread_only_).toBool();
 
@@ -3090,6 +3122,7 @@ void NewsScreen::restore_state(const QVariantMap& state) {
         command_bar_->set_active_variant(active_variant_);
         command_bar_->set_active_language(active_lang_);
         command_bar_->set_active_region(active_region_);
+        command_bar_->set_active_priority(active_priority_);
         command_bar_->set_active_my(my_filter_);
         command_bar_->set_unread_only(unread_only_);
     }

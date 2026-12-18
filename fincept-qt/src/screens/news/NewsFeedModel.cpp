@@ -1,6 +1,7 @@
 #include "screens/news/NewsFeedModel.h"
 
 #include "core/logging/Logger.h"
+#include "screens/news/NewsLabels.h"
 #include "services/news/NewsHeadlineService.h"
 #include "services/news/NewsService.h"
 #include "ui/formatting/DateFormat.h"
@@ -18,6 +19,9 @@ namespace {
 
 /// Short label of a market-impact event for the narrow feed column.
 QString nfm_event_label(const QString& event_type) {
+    const QString localized = news_labels::event(event_type);
+    if (localized != event_type)
+        return localized;
     if (event_type == QLatin1String("EARNINGS"))
         return QStringLiteral("EARN");
     if (event_type == QLatin1String("CORPORATE"))
@@ -102,16 +106,20 @@ QString NewsFeedModel::tooltip_for(const services::NewsArticle& a, int duplicate
     if (!a.lang.isEmpty())
         meta += QStringLiteral(" · ") + a.lang.toUpper();
     if (!a.region.isEmpty())
-        meta += QStringLiteral(" · ") + a.region;
+        meta += QStringLiteral(" · ") + news_labels::region(a.region).toHtmlEscaped();
+    meta += QStringLiteral(" · ") + news_labels::priority(services::priority_string(a.priority));
+    if (!a.category.isEmpty())
+        meta += QStringLiteral(" · ") + news_labels::category(a.category).toHtmlEscaped();
     lines << meta;
     if (a.sentiment_scored)
         lines << tr("Tone %1 (%2)")
-                     .arg(QString::number(a.sentiment_score, 'f', 2), services::sentiment_string(a.sentiment));
+                     .arg(QString::number(a.sentiment_score, 'f', 2),
+                          news_labels::sentiment(services::sentiment_string(a.sentiment)));
     else
         lines << tr("Tone not scored (%1)").arg(a.lang.isEmpty() ? tr("unknown language") : a.lang.toUpper());
-    QString impact = tr("Market impact %1").arg(services::impact_string(a.impact));
+    QString impact = tr("Market impact %1").arg(news_labels::level(services::impact_string(a.impact)));
     if (!a.event_type.isEmpty())
-        impact += QStringLiteral(" · ") + a.event_type;
+        impact += QStringLiteral(" · ") + news_labels::event(a.event_type).toHtmlEscaped();
     lines << impact;
     if (!a.tickers.isEmpty()) {
         QStringList tags;
@@ -237,6 +245,18 @@ QVariant NewsFeedModel::data(const QModelIndex& index, int role) const {
     }
 }
 
+void NewsFeedModel::refresh_labels() {
+    for (int i = 0; i < formatted_rows_.size(); ++i) {
+        auto& row = formatted_rows_[i];
+        const auto& article = articles_[i];
+        if (!row.threat.isEmpty())
+            row.threat = news_labels::level(services::threat_level_string(article.threat.level)).left(4);
+        row.event = nfm_event_label(article.event_type);
+    }
+    if (rowCount() > 0)
+        emit dataChanged(index(0), index(rowCount() - 1));
+}
+
 void NewsFeedModel::set_wire_articles(const QVector<services::NewsArticle>& articles) {
     beginResetModel();
     articles_ = articles;
@@ -253,11 +273,11 @@ void NewsFeedModel::set_wire_articles(const QVector<services::NewsArticle>& arti
 
         // Pre-format once — avoids allocation in paint() on every frame
         FormattedRow fr;
-        fr.source = a.source.toUpper();
+        fr.source = a.source;
         fr.lang = (a.lang.isEmpty() || a.lang == "en") ? QString() : a.lang.toUpper();
         const bool show_threat =
             a.threat.level != services::ThreatLevel::INFO && a.threat.level != services::ThreatLevel::LOW;
-        fr.threat = show_threat ? services::threat_level_string(a.threat.level).left(4) : QString();
+        fr.threat = show_threat ? news_labels::level(services::threat_level_string(a.threat.level)).left(4) : QString();
         fr.threat_color = show_threat ? services::threat_level_color(a.threat.level) : QString();
         fr.priority_color = services::priority_color(a.priority);
         fr.event = nfm_event_label(a.event_type);
