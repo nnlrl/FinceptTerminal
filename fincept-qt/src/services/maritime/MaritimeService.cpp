@@ -49,13 +49,18 @@ inline fincept::auth::RefusalLatch::Kind maritime_svc_publish_error(const QStrin
     const int status = HttpClient::status_from_error(message.toStdString());
     auto& hub = fincept::datahub::DataHub::instance();
     if (status == 401) {
-        hub.publish_error(topic, QStringLiteral("Sign in to Fincept to load vessel data."), kMaritimeSvcRefusedRetry);
+        hub.publish_error(topic,
+                          QCoreApplication::translate("fincept::services::maritime::MaritimeService",
+                                                      "Sign in to Fincept to load vessel data."),
+                          kMaritimeSvcRefusedRetry);
         return Kind::Access;
     }
     if (status == 402) {
         hub.publish_error(topic,
-                          QStringLiteral("Out of Fincept credits (1 per vessel update). Top up or upgrade in Plans & "
-                                         "Pricing, then refresh — paused until then."),
+                          QCoreApplication::translate(
+                              "fincept::services::maritime::MaritimeService",
+                              "Out of Fincept credits (1 per vessel update). Top up or upgrade in Plans & "
+                              "Pricing, then refresh — paused until then."),
                           kMaritimeSvcRefusedRetry);
         return Kind::Credits;
     }
@@ -498,10 +503,10 @@ void MaritimeService::get_vessel_position(const QString& imo, bool force) {
         // is served the failure from cache without touching the network.
         if (!data.value(QStringLiteral("vessel")).isObject()) {
             LOG_ERROR("Maritime", "Vessel position: no vessel in response for IMO " + imo_trimmed);
-            emit self->error_occurred("vessel_position", QStringLiteral("No vessel data returned"));
+            emit self->error_occurred("vessel_position", tr("No vessel data returned"));
             if (self->hub_registered_)
                 fincept::datahub::DataHub::instance().publish_error(QStringLiteral("maritime:vessel:") + imo_trimmed,
-                                                                    QStringLiteral("No vessel data returned"));
+                                                                    tr("No vessel data returned"));
             return;
         }
         auto vessel_obj = data["vessel"].toObject();
@@ -830,7 +835,10 @@ void MaritimeService::refresh(const QStringList& topics) {
         const bool billed = parts.size() >= 3 && (parts[1] == QStringLiteral("vessel") || parts[1] == QStringLiteral("history"));
         if (billed && signed_out) {
             // Account-only, billed data: never ask while signed out (a sign-in lifts this).
-            hub.publish_error(topic, QStringLiteral("Sign in to Fincept to load vessel data."), kMaritimeSvcRefusedRetry);
+            hub.publish_error(topic,
+                              QCoreApplication::translate("fincept::services::maritime::MaritimeService",
+                                                          "Sign in to Fincept to load vessel data."),
+                              kMaritimeSvcRefusedRetry);
             note_hub_refusal(topic, auth::RefusalLatch::Kind::Access);
             continue;
         }

@@ -49,7 +49,11 @@ struct WmwBasemap {
     const char* label;
     int imagery; // index into map::imagery_sources(), -1 = offline base map only
 };
-constexpr WmwBasemap kWmwBasemaps[] = {{"MAP", -1}, {"SATELLITE", 0}, {"NIGHT LIGHTS", 1}};
+constexpr WmwBasemap kWmwBasemaps[] = {
+    {QT_TRANSLATE_NOOP("fincept::ui::WorldMapWidget", "MAP"), -1},
+    {QT_TRANSLATE_NOOP("fincept::ui::WorldMapWidget", "SATELLITE"), 0},
+    {QT_TRANSLATE_NOOP("fincept::ui::WorldMapWidget", "NIGHT LIGHTS"), 1},
+};
 constexpr int kWmwBasemapCount = static_cast<int>(sizeof(kWmwBasemaps) / sizeof(kWmwBasemaps[0]));
 
 enum WmwLabelStyle {
@@ -445,7 +449,7 @@ void WorldMapWidget::restore_view_state(const QVariantMap& s) {
 QStringList WorldMapWidget::basemap_labels() {
     QStringList out;
     for (const auto& b : kWmwBasemaps)
-        out << QString::fromLatin1(b.label);
+        out << tr(b.label);
     return out;
 }
 
@@ -1135,9 +1139,9 @@ QString WorldMapWidget::status_text() const {
     if (source >= 0 && map::ImageryTiles::instance().state(source) == map::ImageryTiles::State::Offline) {
         const QString why = map::ImageryTiles::instance().last_error(source);
         return why.isEmpty() ? tr("%1 imagery unreachable — showing the offline map, retrying").arg(
-                                   QString::fromLatin1(kWmwBasemaps[basemap_index_].label))
+                                   tr(kWmwBasemaps[basemap_index_].label))
                              : tr("%1 imagery unreachable (%2) — showing the offline map, retrying")
-                                   .arg(QString::fromLatin1(kWmwBasemaps[basemap_index_].label), why);
+                                   .arg(tr(kWmwBasemaps[basemap_index_].label), why);
     }
     return {};
 }
@@ -1188,7 +1192,7 @@ void WorldMapWidget::draw_chrome(QPainter& p) {
         QString text = tr("Made with Natural Earth");
         const int source = imagery_source();
         if (source >= 0)
-            text += QStringLiteral(" · ") + map::imagery_sources()[source].attribution;
+            text += QStringLiteral(" · ") + tr("Imagery: %1").arg(map::imagery_sources()[source].attribution);
         const double w = fm.horizontalAdvance(text) + 12;
         const QRectF box(width() - w - 4, height() - fm.height() - 8, w, fm.height() + 4);
         p.setPen(Qt::NoPen);

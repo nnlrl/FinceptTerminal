@@ -79,11 +79,11 @@ const QVector<ImagerySource>& imagery_sources() {
             {QStringLiteral("gibs_bluemarble"),
              QStringLiteral("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/"
                             "default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg"),
-             8, QStringLiteral("Imagery: NASA GIBS / Blue Marble")},
+             8, QStringLiteral("NASA GIBS / Blue Marble")},
             {QStringLiteral("gibs_blackmarble"),
              QStringLiteral("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/"
                             "GoogleMapsCompatible_Level8/{z}/{y}/{x}.png"),
-             8, QStringLiteral("Imagery: NASA GIBS / VIIRS Black Marble 2016")},
+             8, QStringLiteral("NASA GIBS / VIIRS Black Marble 2016")},
         };
         // FINCEPT_MAP_IMAGERY_HOST=<host[:port]> sends imagery requests elsewhere —
         // a mirror, or an unreachable address to exercise the offline fallback.

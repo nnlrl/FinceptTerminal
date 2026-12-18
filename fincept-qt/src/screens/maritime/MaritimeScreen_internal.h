@@ -17,12 +17,56 @@
 #include "ui/theme/Theme.h"
 
 #include <QColor>
+#include <QCoreApplication>
 #include <QFontMetrics>
 #include <QString>
 #include <QStyle>
 #include <QWidget>
 
 namespace fincept::screens::maritime_internal {
+
+// Only translate known geographic feature types, never place names or query values.
+inline QString place_type_label(const QString& type) {
+    if (type == QLatin1String("strait"))
+        return QCoreApplication::translate("MaritimePlaceType", "strait");
+    if (type == QLatin1String("canal"))
+        return QCoreApplication::translate("MaritimePlaceType", "canal");
+    if (type == QLatin1String("cape"))
+        return QCoreApplication::translate("MaritimePlaceType", "cape");
+    if (type == QLatin1String("port area"))
+        return QCoreApplication::translate("MaritimePlaceType", "port area");
+    if (type == QLatin1String("port"))
+        return QCoreApplication::translate("MaritimePlaceType", "port");
+    if (type == QLatin1String("harbour"))
+        return QCoreApplication::translate("MaritimePlaceType", "harbour");
+    if (type == QLatin1String("bay"))
+        return QCoreApplication::translate("MaritimePlaceType", "bay");
+    if (type == QLatin1String("sea"))
+        return QCoreApplication::translate("MaritimePlaceType", "sea");
+    if (type == QLatin1String("ocean"))
+        return QCoreApplication::translate("MaritimePlaceType", "ocean");
+    if (type == QLatin1String("river"))
+        return QCoreApplication::translate("MaritimePlaceType", "river");
+    if (type == QLatin1String("island"))
+        return QCoreApplication::translate("MaritimePlaceType", "island");
+    if (type == QLatin1String("city"))
+        return QCoreApplication::translate("MaritimePlaceType", "city");
+    if (type == QLatin1String("town"))
+        return QCoreApplication::translate("MaritimePlaceType", "town");
+    if (type == QLatin1String("village"))
+        return QCoreApplication::translate("MaritimePlaceType", "village");
+    if (type == QLatin1String("country"))
+        return QCoreApplication::translate("MaritimePlaceType", "country");
+    if (type == QLatin1String("state"))
+        return QCoreApplication::translate("MaritimePlaceType", "state");
+    if (type == QLatin1String("county"))
+        return QCoreApplication::translate("MaritimePlaceType", "county");
+    if (type == QLatin1String("municipality"))
+        return QCoreApplication::translate("MaritimePlaceType", "municipality");
+    if (type == QLatin1String("administrative"))
+        return QCoreApplication::translate("MaritimePlaceType", "administrative");
+    return type;
+}
 
 // Token → QString — works for both ColorToken and FontFamilyToken.
 inline QString C(const fincept::ui::ColorToken& t) {

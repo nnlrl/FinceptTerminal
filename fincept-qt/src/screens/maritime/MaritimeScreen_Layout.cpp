@@ -659,6 +659,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     vl->addWidget(search_result_card_);
 
     search_result_label_ = new QLabel(content);
+    search_result_label_->setWordWrap(true);
     search_result_label_->setObjectName(QStringLiteral("mtSearchError"));
     search_result_label_->setVisible(false);
     vl->addWidget(search_result_label_);
@@ -724,6 +725,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     vl->addWidget(place_btn_);
 
     place_status_ = new QLabel(content);
+    place_status_->setWordWrap(true);
     mt_set_role(place_status_, "hint");
     vl->addWidget(place_status_);
 
@@ -743,9 +745,13 @@ QWidget* MaritimeScreen::build_right_panel() {
     // move — walking the list with the keyboard issued a metered vessel
     // area-search per row.
     auto pick_place = [this](int row, int) {
-        if (row < 0 || row >= place_results_.size())
+        // Use the original result index even after sorting by a translated column.
+        const auto* item = place_table_->item(row, 0);
+        bool ok = false;
+        const int index = item ? item->data(Qt::UserRole).toInt(&ok) : -1;
+        if (!ok || index < 0 || index >= place_results_.size())
             return;
-        const auto& p = place_results_[row];
+        const auto& p = place_results_[index];
         run_area_search(p.min_lat, p.max_lat, p.min_lng, p.max_lng);
     };
     connect(place_table_, &QTableWidget::cellClicked, this, pick_place);
@@ -906,6 +912,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     vl->addWidget(ports_in_view_btn_);
 
     ports_status_ = new QLabel(content);
+    ports_status_->setWordWrap(true);
     mt_set_role(ports_status_, "hint");
     vl->addWidget(ports_status_);
 
@@ -924,9 +931,13 @@ QWidget* MaritimeScreen::build_right_panel() {
     // distinguish from the green vessel pins, then re-fit the camera. Was on
     // currentCellChanged, so arrow-keying the list flew the map on every row.
     auto pick_port = [this](int row, int) {
-        if (row < 0 || row >= port_results_.size() || !map_widget_)
+        // Use the original result index even after sorting by a translated column.
+        const auto* item = ports_table_->item(row, 0);
+        bool ok = false;
+        const int index = item ? item->data(Qt::UserRole).toInt(&ok) : -1;
+        if (!ok || index < 0 || index >= port_results_.size() || !map_widget_)
             return;
-        const auto& p = port_results_[row];
+        const auto& p = port_results_[index];
         // Add port pin on top of existing vessel pins; id=-1 keeps the port
         // pin out of the pin_clicked dispatch (which expects vessel indices).
         fincept::ui::MapPin pin;
@@ -958,12 +969,15 @@ QWidget* MaritimeScreen::build_right_panel() {
     rdvl->addWidget(rd_title_);
 
     rd_name_ = new QLabel(route_detail_);
+    rd_name_->setWordWrap(true);
     mt_set_role(rd_name_, "cardTitle");
     rdvl->addWidget(rd_name_);
     rd_value_ = new QLabel(route_detail_);
+    rd_value_->setWordWrap(true);
     mt_set_role(rd_value_, "detail");
     rdvl->addWidget(rd_value_);
     rd_status_ = new QLabel(route_detail_);
+    rd_status_->setWordWrap(true);
     mt_set_role(rd_status_, "detail");
     rdvl->addWidget(rd_status_);
     rd_vessels_ = new QLabel(route_detail_);
@@ -1128,9 +1142,10 @@ void MaritimeScreen::fill_default_places() {
     for (int i = 0; i < place_results_.size(); ++i) {
         const auto& p = place_results_[i];
         auto* name = new QTableWidgetItem(p.display_name);
+        name->setData(Qt::UserRole, i);
         name->setToolTip(tr("Load the vessels in %1 (8 credits)").arg(p.display_name));
         place_table_->setItem(i, 0, name);
-        place_table_->setItem(i, 1, new QTableWidgetItem(p.type));
+        place_table_->setItem(i, 1, new QTableWidgetItem(place_type_label(p.type)));
     }
     if (place_status_)
         place_status_->setText(tr("Key shipping lanes — click one to load its vessels (8 credits)."));
@@ -1154,7 +1169,8 @@ void MaritimeScreen::fill_default_ports() {
     for (int i = 0; i < port_results_.size(); ++i) {
         const auto& p = port_results_[i];
         auto* name = new QTableWidgetItem(p.name);
-        name->setToolTip(QString("%1\nUN/LOCODE: %2").arg(p.name, p.locode));
+        name->setData(Qt::UserRole, i);
+        name->setToolTip(tr("%1\nUN/LOCODE: %2").arg(p.name, p.locode));
         ports_table_->setItem(i, 0, name);
         ports_table_->setItem(i, 1, new QTableWidgetItem(p.country));
         ports_table_->setItem(i, 2, new QTableWidgetItem(tr("Top 20")));
