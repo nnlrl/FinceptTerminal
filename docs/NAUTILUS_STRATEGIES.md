@@ -68,9 +68,11 @@ to the strategy itself.
 In the terminal, choose the default historical source in Settings → API
 Credentials. Managed ingestion and catalog selectors use that setting when
 `source` is omitted. The standalone CLI uses `FINCEPT_NAUTILUS_DEFAULT_SOURCE`
-for the same purpose. Choose `alpaca` or `schwab`. An explicit source takes
-precedence, and a replay uses the source saved in its manifest. Standalone CLI
-requests with `data.path` default to the local file adapter.
+for the same purpose. Use `alpaca` for SIP trades and native bars, `yfinance`
+for credential-free daily bars, or `schwab` when the optional OAuth session is
+configured. An explicit source takes precedence. Replay uses the source saved
+in the manifest. Standalone CLI requests with `data.path` default to the local
+file adapter.
 
 MCP also accepts an explicitly synthetic fixture with `data.source = "synthetic_bars"`,
 `data.symbol = "SPY"` and a list of prices such as

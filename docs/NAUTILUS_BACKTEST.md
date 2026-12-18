@@ -43,10 +43,12 @@ the expected net PnL is USD 120.
 
 Chat Mode supplies a run-scoped bearer credential to the local Fincept MCP
 server. Codex receives per-run approval for `validate_strategy`, `run_backtest`
-and `get_run_report` on that endpoint. Ingest historical data separately before
-asking the chat to backtest it. Claude Code and Google Antigravity are optional
-external MCP clients and are outside the Codex acceptance gate. They use the
-authenticated Fincept MCP endpoint through their own MCP configuration.
+and `get_run_report` on that endpoint. For a real-data run, ingest an Alpaca
+snapshot separately and provide its `snapshot_id` to the chat. Ask Codex to
+validate the strategy on that snapshot, run it with the same data selector
+and read the report by run ID. The external Codex client uses the same tools
+over the authenticated terminal HTTP MCP endpoint. Claude Code and Google
+Antigravity are optional clients that use their own MCP configuration.
 [Claude Code MCP](https://docs.anthropic.com/en/docs/claude-code/mcp)
 [Google Antigravity MCP](https://antigravity.google/docs/mcp/)
 
@@ -123,9 +125,12 @@ Files live under
 
 Alpaca's [historical trades](https://docs.alpaca.markets/us/reference/stocktradesingle-1)
 and [native bars](https://docs.alpaca.markets/us/reference/stockbarsingle-1)
-are separate datasets. Provider-schema fixtures exercise the adapter offline.
-Actual account entitlement, an end-to-end SPY download, and its timing and disk
-footprint still require a live account check.
+are separate datasets. Live acceptance with existing Alpaca Market Data
+credentials imported 758,732 SPY SIP trades across 77 responses for the
+December 16, 2026 regular session in 163.73 seconds. The catalog held
+10,224,370 bytes of trade Parquet, plus 390 native one-minute bars and one
+native daily bar. A repeat used the local catalog with zero market-data
+requests. See the [account and catalog results](adr/0010-nautilus-backtest-for-agents.md#existing-alpaca-credentials-and-catalog-import-nnl-181-nnl-186).
 
 ## Compare trade and one-minute bar execution
 
@@ -168,12 +173,15 @@ A separate opening-price projection reprices each simulated bar fill at its
 same-minute open, holding order quantities and fees fixed. This intentionally
 optimistic timing assumption serves as a sensitivity check against Nautilus's
 simulated fills. In the synthetic example, both simulated arms produce $27.50
-net PnL, while the opening-price projection produces $47.50. The synthetic
-example supplies no evidence about real SPY execution.
+net PnL, while the opening-price projection produces $47.50. In the recorded
+SPY SIP sample, the trade arm returned −$10.65, the bar arm −$0.40 and the
+opening-price projection −$11.20. See the
+[SPY comparison results](adr/0010-nautilus-backtest-for-agents.md#spy-execution-granularity-comparison-nnl-189).
 
 ## Ingest historical Schwab bars
 
-Schwab remains an optional provider while the developer account is under review.
+Schwab is an optional provider. Developer approval and live account
+acceptance are tracked separately in NNL-185.
 
 Register a Schwab Trader API application with Market Data access and an HTTPS
 loopback callback such as `https://127.0.0.1`. In **Settings › Credentials**,

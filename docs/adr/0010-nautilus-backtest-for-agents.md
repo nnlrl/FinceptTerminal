@@ -23,9 +23,10 @@ reach backtests by driving the UI or the `python` tool.
 - **One agent interface for everyone.** The package exposes a JSON-in /
   JSON-out CLI; the terminal's existing MCP server registers it as tools
   (list datasets, ingest data, validate strategy, run backtest, get record)
-  and calls it through `PythonRunner`. Chat Mode and external agents (Claude
-  Code over the existing HTTP MCP) use the same tools; the CLI also works
-  without the terminal running.
+  and calls it through `PythonRunner`. Codex is the primary client for
+  Chat Mode and external acceptance over the existing authenticated HTTP MCP
+  server. Claude Code and Antigravity are optional clients. The standalone
+  CLI also works without the terminal running.
 - **A backtest is fully determined by data snapshot, strategy version and
   config.** Every backtest writes a record with their hashes, the Nautilus
   version and the seed; replaying a record gives byte-identical results.
@@ -45,13 +46,15 @@ reach backtests by driving the UI or the `python` tool.
 - **All data goes into a Nautilus Parquet catalog**, downloaded per requested
   time range, never full history up front. The old `.npz` price cache is
   untouched.
-- **First-phase markets and sources:** US equities use Yahoo Finance for
-  credential-free native daily bars and Alpaca SIP for historical trades and
-  native minute and daily bars. The existing Alpaca Market Data credential pair
-  is reused if both Nautilus overrides are absent. Schwab remains selectable
-  with its OAuth flow and its developer account is under review. Yahoo prices
-  use the split-adjusted basis without dividend adjustment, with availability
-  recorded at the next New York midnight. Source and variant are frozen in
+- **First release:** US equities through Alpaca SIP historical trades and
+  native minute and daily bars with existing Alpaca Market Data credentials.
+  The terminal reuses the existing pair when both Nautilus overrides are
+  absent. Yahoo Finance remains the credential-free native daily option and
+  the default for an unconfigured terminal. Yahoo prices use the
+  split-adjusted basis without dividend adjustment, with availability
+  recorded at the next New York midnight. The Schwab adapter and OAuth flow
+  remain available as an optional extension. Developer approval and live
+  account acceptance are tracked in NNL-185. Source and variant are frozen in
   snapshots and backtest records. Future phases cover Binance spot and USDT
   perpetuals (BTC and ETH) and akshare daily bars for China A-shares.
 - **Overfitting guard:** a backtest may belong to a *research*; reports apply
@@ -178,22 +181,46 @@ produced byte-identical fills, equity, metrics and manifest files. Offline
 tests cover timestamp conversion, local snapshot reuse, rate limiting and
 malformed provider responses.
 
-### Account-dependent results
+### Existing Alpaca credentials and catalog import (NNL-181, NNL-186)
 
-- **Alpaca paper account and SIP access — pending.** Alpaca describes global
-  paper-only signup and historical SIP queries with an end time at least
-  15 minutes in the past. Taiwan signup, key issuance and an authenticated
-  historical `feed=sip` trades response still require account-level evidence.
-  If Taiwan registration or historical SIP access proves unavailable, use
-  Databento and record the result here. [Account plans](https://docs.alpaca.markets/us/docs/trading-api)
-  [Market data FAQ](https://docs.alpaca.markets/us/docs/market-data-faq)
-- **Schwab Trader API — pending.** Authenticated access for the owner's
-  account is deferred. Community client documentation reports a roughly
-  30-minute access token, roughly 7-day refresh lifetime, and around 48 days
-  of 1-minute history. Test token behavior and record the earliest returned
-  daily and 1-minute bars after authorization. [Schwab Trader API](https://developer.schwab.com/products/trader-api--individual)
-  [schwab-py authentication](https://schwab-py.readthedocs.io/en/stable/auth.html)
-  [schwab-py history](https://schwab-py.readthedocs.io/en/stable/client.html)
+An authenticated run using the existing terminal Alpaca Market Data
+credentials imported the full SPY regular session on December 16, 2026
+(14:30–21:00 UTC, exclusive end). The provider returned HTTP 200 for all
+77 paginated `feed=sip` responses. The catalog held 758,732 trade rows.
+Ingestion took 163.73 seconds wall clock. The trade Parquet files occupied
+10,224,370 bytes. With the native bar samples the catalog contained
+10,234,610 Parquet bytes. The native SIP bar endpoint supplied 390 raw
+one-minute bars for the session and one raw daily bar for the New York
+calendar day.
+
+A repeated full-session request returned the same snapshot without any
+market-data HTTP requests in 3.18 seconds. Extending a shorter cached
+selection by one minute fetched only that minute. `list_datasets` reported
+Alpaca as available with `trades`, `1m` and `1d`. Two recorded SIP pages
+replayed through an injected fetcher without network requests, importing
+16,792 trades and exercising the missing-credential path. The entitlement
+result applies to the existing account and historical SIP endpoint.
+New-account registration and key issuance were outside this run.
+
+Schwab Developer approval, OAuth access and refresh token lifetimes,
+earliest native daily and minute bars, and a live-account SPY backtest
+are tracked in NNL-185.
+
+### SPY execution granularity comparison (NNL-189)
+
+The comparison used 22,840 SIP trades from 14:30 to 14:35 UTC on December
+16, 2026, and five one-minute bars aggregated from those same trades.
+Both Nautilus arms alternated 10-share buys and sells, paying USD 1.25
+per order. The trade arm submitted on the first trade at or after second
+30 and the bar arm at minute close. The four order prices differed by
+−0.985000, +0.1195009, −0.110000 and −0.190000 USD per share, measured as
+bar fill minus trade fill. Net PnL was −USD 10.65 on trades and −USD 0.40
+on bars, a +USD 10.25 bar-minus-trade difference. Repricing the same bar
+orders at their minute opens yielded −USD 11.20, or −USD 0.55 versus
+the trade arm. One 10-share trade-side order filled in two executions
+at its trigger timestamp. The report uses their quantity-weighted price.
+These measurements describe this simulated strategy and sample. They
+include different order submission times across granularities.
 
 ## NNL-191 offline strategy interface study
 
@@ -209,8 +236,8 @@ NNL-183 uses Codex as the primary live MCP client. An authenticated Codex CLI
 0.172.0 session submitted a synthetic SPY strategy against the local native HTTP
 server and retrieved the two fills by run ID. The run bought ten shares at
 USD 100, sold at USD 112 and returned USD 120 net PnL with zero fees.
-Claude Code and Antigravity are optional MCP clients. Authenticated Schwab
-history is a separate provider acceptance check.
+The synthetic workflow used the same validate, run and report tools as the
+real-data acceptance workflow.
 
 **Recommendation:** use native Python Strategy subclasses for the first
 release and keep the JSON prototype as an experiment. Both arms covered the
@@ -226,5 +253,6 @@ trivial strategies, a diff against the C++ engine on the same data with every
 gap explained, a truncation test for look-ahead, byte-identical replay, the
 bar-versus-tick fill gap on the same Alpaca data, and the one-shot success
 rate of fresh subagents writing strategies from the interface docs alone.
-Release packaging must satisfy the license terms recorded above. Alpaca SIP
-access and Schwab OAuth and history acceptance depend on authenticated checks.
+Release packaging must satisfy the license terms recorded above. First-release
+client acceptance uses Codex through the terminal's authenticated HTTP MCP
+with an Alpaca snapshot. Schwab account acceptance is tracked in NNL-185.
