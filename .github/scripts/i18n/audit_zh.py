@@ -200,7 +200,9 @@ def messages(path):
 
 def audit(src, paths, known):
     with tempfile.TemporaryDirectory() as tmp:
-        extracted = Path(tmp) / "source.ts"
+        # lupdate computes relative filenames from the spelling of the TS path.
+        # Resolve symlinks first so ".." traverses the same parents on readback.
+        extracted = Path(tmp).resolve() / "source.ts"
         subprocess.run(
             [
                 os.environ.get("LUPDATE", "lupdate"),
