@@ -28,8 +28,7 @@ namespace fincept::screens {
 ///   - Opening a new WindowFrame from a button hides the Launchpad
 ///     (it stays alive in memory; cheaper to hide+show than recreate).
 ///
-/// Sizing: ~480×320, centred on primary screen. Not resizable to keep
-/// the visual identity of "this is a portal, not a workspace."
+/// Centred on the primary screen at first use. Scrolls when space is limited.
 class LaunchpadScreen : public QMainWindow {
     Q_OBJECT
   public:

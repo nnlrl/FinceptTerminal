@@ -225,8 +225,28 @@ struct Fixture {
         a.sort_ts = QDateTime::currentSecsSinceEpoch() - articles.size() * 60;
         a.time = QDateTime::fromSecsSinceEpoch(a.sort_ts).toString("HH:mm");
         articles.append(a);
-        service.request(a);
+        const auto cold = service.request(a);
+        if (cold.original != a.headline || !cold.english.isEmpty() || !cold.simplified.isEmpty())
+            return false;
     }
+    // Disk loads and writes are asynchronous. Drive the event loop until the
+    // isolated cache contains all four complete pairs, or fail on timeout.
+    auto committed = [&] {
+        if (outbound.size() != 5 || !service.pending_writes().isEmpty())
+            return false;
+        for (int i = 0; i < articles.size(); ++i) {
+            const auto pair = NewsHeadlineService::cached(articles[i]);
+            const auto& f = fixtures[i];
+            if (pair.english != f.english || pair.simplified != f.chinese || pair.original != f.original)
+                return false;
+        }
+        return true;
+    };
+    for (int i = 0; i < 200 && !committed(); ++i)
+        settle(30);
+    std::fprintf(stderr, "NEWS cold=%lld committed=%d\n", static_cast<long long>(articles.size()), int(committed()));
+    if (!committed())
+        return false;
     outbound.sort();
     std::fprintf(stderr, "NEWS targets %s\n", qPrintable(outbound.join(",")));
     bool ok = outbound == QStringList{"Alpha/zh-CN", "Beta/en", "Delta/en", "Gamma/en", "Gamma/zh-CN"};

@@ -3,6 +3,8 @@
 #include "services/options/DerivativesPricing.h"
 #include "services/options/OptionModels.h"
 
+#include <QHeaderView>
+#include <QStyleOptionViewItem>
 #include <QTableView>
 #include <QTranslator>
 #include <QtTest>
@@ -115,6 +117,20 @@ class DerivLanguage : public QObject {
         }
         model.set_mode(M::Mode::Flat);
         model.sort(M::kFDelta);
+        view.setWordWrap(false);
+        view.setStyleSheet(QStringLiteral("QTableView::item { padding: 2px 10px; }"));
+        const auto date = model.index(0, M::kFExpiry);
+        for (int width : {740, 1440}) {
+            view.resize(width, 210);
+            fincept::screens::deriv::fit_chain_columns(&view);
+            qApp->processEvents();
+            QStyleOptionViewItem option;
+            option.initFrom(&view);
+            option.font = view.font();
+            option.widget = &view;
+            QVERIFY(view.visualRect(date).width() >= view.itemDelegateForIndex(date)->sizeHint(option, date).width());
+            QCOMPARE(date.data(Qt::ToolTipRole).toString(), QStringLiteral("2027-01-15"));
+        }
         QCOMPARE(model.index(0, M::kFExpiry).data().toString(), QStringLiteral("2027-01-15"));
         QCOMPARE(model.index(0, M::kFType).data().toString(), QStringLiteral("看跌"));
         QCOMPARE(model.index(1, M::kFType).data().toString(), QStringLiteral("看涨"));
@@ -123,6 +139,10 @@ class DerivLanguage : public QObject {
         QCOMPARE(model.index(0, M::kFType).data().toString(), QStringLiteral("Put"));
         QCOMPARE(model.index(0, M::kFDelta).data(M::kNumberRole).toDouble(), -0.47);
         QVERIFY(qApp->installTranslator(&zh_));
+
+        model.set_mode(M::Mode::ByExpiry);
+        fincept::screens::deriv::fit_chain_columns(&view);
+        QCOMPARE(view.horizontalHeader()->sectionResizeMode(M::kCOi), QHeaderView::Stretch);
     }
 };
 

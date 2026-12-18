@@ -43,6 +43,12 @@ void fit_chain_columns(QTableView* table) {
     }
     header->setMinimumSectionSize(width);
     header->setSectionResizeMode(QHeaderView::Stretch);
+    const auto* chain = qobject_cast<const DerivChainModel*>(model);
+    if (chain && chain->mode() == DerivChainModel::Mode::Flat) {
+        // All expiry dates use ISO format. Measure one styled cell, even on large chains.
+        header->setResizeContentsPrecision(1);
+        header->setSectionResizeMode(DerivChainModel::kFExpiry, QHeaderView::ResizeToContents);
+    }
 }
 
 DerivChainModel::DerivChainModel(QObject* parent) : QAbstractTableModel(parent) {}
@@ -240,7 +246,7 @@ QVariant DerivChainModel::data(const QModelIndex& index, int role) const {
     }
     if (role == Qt::ForegroundRole && col == kFType)
         return QColor(number(row, col) > 0.5 ? fincept::ui::colors::CYAN() : fincept::ui::colors::TEXT_SECONDARY());
-    if (role != Qt::DisplayRole)
+    if (role != Qt::DisplayRole && role != Qt::ToolTipRole)
         return {};
     const mk::FreeOptionQuote& q = chain_->quotes[flat_[row]];
     const double v = number(row, col);
