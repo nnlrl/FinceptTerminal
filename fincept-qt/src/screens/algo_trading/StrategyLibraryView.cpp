@@ -80,7 +80,11 @@ QString slv_tr(const char* text, const char* disambiguation = nullptr, int n = -
 QString slv_category(const AlgoStrategy& s) {
     if (s.id.startsWith(QLatin1String("LIB-")))
         return s.description;
-    return slv_tr("Custom");
+    return QStringLiteral("Custom");
+}
+
+QString slv_category_label(const QString& category) {
+    return slv_tr(category.toUtf8().constData());
 }
 
 double slv_num(const QJsonObject& o, const char* key) {
@@ -220,7 +224,7 @@ void StrategyLibraryView::build_ui() {
                 case kSlvName:
                     return r.s.name;
                 case kSlvCategory:
-                    return r.category;
+                    return slv_category_label(r.category);
                 case kSlvInstrument:
                     return r.instrument;
                 case kSlvTf:
@@ -313,7 +317,7 @@ void StrategyLibraryView::build_ui() {
         if (source_row < 0 || source_row >= model_->rows().size())
             return true;
         const Row& r = model_->rows().at(source_row);
-        if (category_->currentIndex() > 0 && r.category != category_->currentText())
+        if (category_->currentIndex() > 0 && r.category != category_->currentData().toString())
             return false;
         switch (show_->currentData().toInt()) {
             case 1:
@@ -575,6 +579,7 @@ void StrategyLibraryView::retranslate() {
 void StrategyLibraryView::changeEvent(QEvent* event) {
     if (event->type() == QEvent::LanguageChange) {
         retranslate();
+        fill_categories();
         refresh_text();
     }
     QWidget::changeEvent(event);
@@ -648,7 +653,7 @@ void StrategyLibraryView::refresh_text() {
 }
 
 void StrategyLibraryView::fill_categories() {
-    const QString keep = category_->currentIndex() > 0 ? category_->currentText() : QString();
+    const QString keep = category_->currentIndex() > 0 ? category_->currentData().toString() : QString();
     QStringList cats;
     for (const auto& s : std::as_const(strategies_)) {
         const QString c = slv_category(s);
@@ -659,8 +664,9 @@ void StrategyLibraryView::fill_categories() {
     QSignalBlocker block(category_);
     category_->clear();
     category_->addItem(slv_tr("All"));
-    category_->addItems(cats);
-    const int idx = keep.isEmpty() ? 0 : category_->findText(keep);
+    for (const auto& category : cats)
+        category_->addItem(slv_category_label(category), category);
+    const int idx = keep.isEmpty() ? 0 : category_->findData(keep);
     category_->setCurrentIndex(idx >= 0 ? idx : 0);
 }
 
@@ -850,7 +856,7 @@ void StrategyLibraryView::update_detail() {
     if (!have)
         return;
     d_name_->setText(s.name);
-    QStringList meta = {slv_category(s), s.timeframe.toUpper(),
+    QStringList meta = {slv_category_label(slv_category(s)), s.timeframe.toUpper(),
                         s.entry_side == QLatin1String("SELL") ? slv_tr("short") : slv_tr("long"),
                         s.instrument_type.isEmpty() ? slv_tr("equity") : s.instrument_type};
     if (!s.id.startsWith(QLatin1String("LIB-")) && !s.description.isEmpty())

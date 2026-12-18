@@ -252,7 +252,8 @@ QString erp_heading(const QString& key) {
     out = out.toUpper();
     out.replace(QLatin1String(" PERCENT"), QLatin1String(" %"));
     out.replace(QLatin1String(" PCT"), QLatin1String(" %"));
-    return out;
+    // Translate recognized headings only, leaving source columns and raw JSON unchanged.
+    return out.isEmpty() ? out : QCoreApplication::translate("WorkflowHeading", out.toUtf8().constData());
 }
 
 QString erp_scalar_text(const QString& key, const QJsonValue& v) {

@@ -542,7 +542,8 @@ QWidget* TradeVizScreen::build_filter_bar() {
     country_combo_ = new QComboBox;
     country_combo_->setStyleSheet(combo_ss());
     for (const TvReporter& reporter : kTvReporters)
-        country_combo_->addItem(QString::fromLatin1(reporter.name));
+        country_combo_->addItem(QCoreApplication::translate("TradeReporter", reporter.name),
+                                QString::fromLatin1(reporter.name));
     country_combo_->setCurrentIndex(0);
     hl->addWidget(country_combo_);
 
@@ -750,10 +751,11 @@ void TradeVizScreen::rebuild_views() {
         rank->setFont(ui::fonts::font(1));
         partner_table_->setItem(i, 0, rank);
 
-        auto* name = new QTableWidgetItem(partner.name);
+        auto* name = new QTableWidgetItem(
+            QCoreApplication::translate("TradeReporter", partner.name.toUtf8().constData()));
         name->setForeground(QColor(ui::colors::CYAN()));
         name->setFont(ui::fonts::font(2, QFont::Bold));
-        name->setToolTip(partner.code);
+        name->setToolTip(name->text() + QStringLiteral(" · ") + partner.code);
         partner_table_->setItem(i, 1, name);
 
         auto num_item = [&](int col, double usd_millions, const QColor& colour, bool signed_value) {
@@ -976,7 +978,7 @@ void TradeVizScreen::on_econ_result(const QString& request_id, const services::E
 void TradeVizScreen::export_csv() {
     if (shown_.isEmpty() || illustrative_)
         return;
-    const QString country = country_combo_ ? country_combo_->currentText() : QString();
+    const QString country = country_combo_ ? country_combo_->currentData().toString() : QString();
     const QString year = year_combo_ ? year_combo_->currentText() : QString();
     QString suggested = QStringLiteral("trade_partners_%1_%2.csv").arg(country, year);
     suggested.replace(QLatin1Char(' '), QLatin1Char('_'));
@@ -1162,6 +1164,10 @@ void TradeVizScreen::retranslateUi() {
         period_caption_->setText(tr("Periodicity"));
 
     // Combo option labels — re-set by index (selection index drives logic, not text).
+    if (country_combo_) {
+        for (int i = 0; i < kTvReporterCount; ++i)
+            country_combo_->setItemText(i, QCoreApplication::translate("TradeReporter", kTvReporters[i].name));
+    }
     if (order_combo_ && order_combo_->count() >= 5) {
         order_combo_->setItemText(0, tr("Total Trade"));
         order_combo_->setItemText(1, tr("Imports"));
@@ -1181,6 +1187,9 @@ void TradeVizScreen::retranslateUi() {
     if (partner_table_)
         partner_table_->setHorizontalHeaderLabels({QString(), tr("Trading Partner"), tr("Total ($M)"),
                                                    tr("Imports ($M)"), tr("Exports ($M)"), tr("Balance ($M)")});
+
+    if (partner_table_ && !shown_.isEmpty())
+        rebuild_views();
 
     // Chord diagram draws translatable axis labels in paintEvent — force a repaint.
     if (chord_widget_)
@@ -1253,7 +1262,7 @@ bool TradeVizScreen::open_section(const QString& section, const QString& focus) 
         for (int i = 0; i < kTvReporterCount && idx < 0; ++i) {
             const TvReporter& r = kTvReporters[i];
             if (wanted.compare(QLatin1String(r.label), cs) == 0 || wanted.compare(QLatin1String(r.name), cs) == 0 ||
-                wanted == QString::number(r.code))
+                wanted == QCoreApplication::translate("TradeReporter", r.name) || wanted == QString::number(r.code))
                 idx = i;
         }
     }
@@ -1274,7 +1283,8 @@ QList<command::CommandItem> tv_command_rows() {
     for (const TvReporter& r : kTvReporters) {
         const QString name = QString::fromLatin1(r.name);
         out.append(rows::section(QStringLiteral("trade_viz"), QStringLiteral("country:") + QString::fromLatin1(r.label),
-                                 TradeVizScreen::tr("Trade flows: %1").arg(name),
+                                 TradeVizScreen::tr("Trade flows: %1")
+                                     .arg(QCoreApplication::translate("TradeReporter", r.name)),
                                  {name, QString::fromLatin1(r.label), QStringLiteral("trade partners"),
                                   QStringLiteral("imports"), QStringLiteral("exports"), QStringLiteral("comtrade")},
                                  where));

@@ -50,7 +50,7 @@ QString arl_field_text(const IndicatorDef* def, const QString& field) {
     f.replace(QLatin1Char('_'), QLatin1Char(' '));
     if (f == QLatin1String("pct b"))
         f = QStringLiteral("%B");
-    return f;
+    return QCoreApplication::translate("AlgoIndicator", f.toUtf8().constData());
 }
 
 QString arl_op_text(const QString& op) {
@@ -311,7 +311,7 @@ QString operand_text(const QString& indicator, const QJsonObject& params, const 
         QString label = def->label;
         if (def->category == QLatin1String("stock") && label.endsWith(QLatin1String(" Price")))
             label.chop(6); // "Close Price" -> "Close"
-        s = label;
+        s = QCoreApplication::translate("AlgoIndicator", label.toUtf8().constData());
         if (!def->params.isEmpty()) {
             QStringList vals;
             for (const ParamSpec& spec : def->params)

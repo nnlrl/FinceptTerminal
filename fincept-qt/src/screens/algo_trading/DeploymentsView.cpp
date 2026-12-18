@@ -1,5 +1,6 @@
 // src/screens/algo_trading/DeploymentsView.cpp
 #include "screens/algo_trading/DeploymentsView.h"
+#include "screens/algo_trading/DeploymentLabels.h"
 
 #include "algo_engine/RiskLimits.h"
 #include "ui/charts/TimeSeriesChart.h"
@@ -125,8 +126,8 @@ DvState dv_state(const DeploymentsViewRow& r, qint64 now_ms) {
         return {dv_tr("● RUNNING"), kit::Tone::Ok, QString()};
     }
     if (r.status == QLatin1String("error") || r.status == QLatin1String("crashed"))
-        return {r.status.toUpper(), kit::Tone::Danger, r.alert};
-    return {r.status.isEmpty() ? kit::dash() : r.status.toUpper(), kit::Tone::Dim, QString()};
+        return {deployment_label(r.status).toUpper(), kit::Tone::Danger, r.alert};
+    return {r.status.isEmpty() ? kit::dash() : deployment_label(r.status).toUpper(), kit::Tone::Dim, QString()};
 }
 
 QString dv_updated_text(const DeploymentsViewRow& r, qint64 now_ms) {
@@ -146,7 +147,8 @@ QString dv_position(const DeploymentsViewRow& r) {
     if (r.pos_qty == 0)
         return dv_tr("FLAT");
     return QStringLiteral("%1 %2 @ %3")
-        .arg(fmt::quantity(r.pos_qty), r.pos_side.toUpper(), dv_price(r.pos_entry, r.symbol, r.currency));
+        .arg(fmt::quantity(r.pos_qty), deployment_label(r.pos_side).toUpper(),
+             dv_price(r.pos_entry, r.symbol, r.currency));
 }
 
 QWidget* dv_kv_cell(QWidget* parent, QLabel** key, QLabel** value) {
@@ -247,7 +249,7 @@ void DeploymentsView::build_ui() {
                 case kDvColSymbol:
                     return r.symbol;
                 case kDvColMode:
-                    return r.mode.toUpper();
+                    return deployment_label(r.mode).toUpper();
                 case kDvColPnl:
                     return fmt::money_in_column(r.net_pnl, r.currency, mixed_, fmt::Compact::None, -1, true);
                 case kDvColToday:
@@ -519,7 +521,8 @@ QWidget* DeploymentsView::build_detail(QWidget* parent) {
                 case kDvFillTime:
                     return fmt::date_time(t.t_ms / 1000, fmt::DateStyle::Short, true);
                 case kDvFillSide:
-                    return t.leg_symbol.isEmpty() ? t.side : t.side + QLatin1Char(' ') + t.leg_symbol;
+                    return t.leg_symbol.isEmpty() ? deployment_label(t.side)
+                                                  : deployment_label(t.side) + QLatin1Char(' ') + t.leg_symbol;
                 case kDvFillQty:
                     return fmt::quantity(t.quantity);
                 case kDvFillPrice:
@@ -600,7 +603,7 @@ QWidget* DeploymentsView::build_detail(QWidget* parent) {
                 case kDvLogTime:
                     return fmt::date_time(e.t_ms / 1000, fmt::DateStyle::Short, true);
                 case kDvLogKind:
-                    return e.kind.toUpper();
+                    return deployment_label(e.kind).toUpper();
                 case kDvLogMessage:
                     return e.message;
                 default:
@@ -655,7 +658,7 @@ QWidget* DeploymentsView::build_detail(QWidget* parent) {
                 case kDvCondStatus:
                     return green ? (c.executed && !c.met ? dv_tr("✓ EXECUTED") : dv_tr("✓ MET")) : dv_tr("✗ NOT MET");
                 case kDvCondSide:
-                    return c.section.toUpper();
+                    return deployment_label(c.section).toUpper();
                 case kDvCondRule:
                     return c.label;
                 case kDvCondNow:
@@ -982,7 +985,7 @@ void DeploymentsView::render_detail() {
     detail_symbol_ = r->symbol;
     const qint64 now = QDateTime::currentMSecsSinceEpoch();
     detail_header_->set_title(QStringLiteral("%1 · %2").arg(r->strategy, r->symbol));
-    detail_header_->set_badge(r->mode.toUpper());
+    detail_header_->set_badge(deployment_label(r->mode).toUpper());
 
     // Actions: a running deployment pauses / resumes and stops; a stopped one is removed.
     const bool active = r->active();
@@ -1088,7 +1091,7 @@ void DeploymentsView::render_equity() {
                 continue;
             TS::SeriesSpec s;
             s.name = QStringLiteral("%1 · %2%3")
-                         .arg(r.strategy, r.symbol, r.mode == QLatin1String("live") ? QStringLiteral(" · LIVE") : QString());
+                         .arg(r.strategy, r.symbol, r.mode == QLatin1String("live") ? tr(" · LIVE") : QString());
             for (const auto& p : pts) {
                 s.xs.append(static_cast<double>(p.t_ms));
                 s.ys.append(p.equity);
