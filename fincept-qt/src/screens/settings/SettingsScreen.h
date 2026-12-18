@@ -51,6 +51,7 @@ class SettingsScreen : public QWidget, public IStatefulScreen {
   private:
     QStackedWidget* sections_ = nullptr;
     QWidget* nav_ = nullptr;
+    QWidget* nav_scroll_ = nullptr;
     QLabel* nav_title_ = nullptr;
 
     void refresh_theme();

@@ -435,12 +435,14 @@ void VoiceConfigSection::on_save() {
         LOG_WARN(TAG, "Deepgram key could not be read; left as stored");
     } else if (api_key.isEmpty()) {
         auto r = SecureStorage::instance().remove(kSecureKey);
-        if (r.is_err())
-            LOG_WARN(TAG, QString("Failed to clear Deepgram key: %1").arg(QString::fromStdString(r.error())));
+        if (r.is_err()) {
+            set_status(tr("Could not clear the Deepgram API key."), true);
+            return;
+        }
     } else {
         auto r = SecureStorage::instance().store(kSecureKey, api_key);
         if (r.is_err()) {
-            set_status(tr("Failed to save API key: ") + QString::fromStdString(r.error()), true);
+            set_status(tr("Could not save the Deepgram API key."), true);
             return;
         }
     }

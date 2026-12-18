@@ -604,6 +604,21 @@
     </message>
 </context>
 <context>
+    <name>NotificationsSection</name>
+    <message>
+        <source>must be a number between 1 and 65535</source>
+        <translation>必须是 1 到 65535 之间的数字</translation>
+    </message>
+    <message>
+        <source>must be POST or PUT</source>
+        <translation>必须为 POST 或 PUT</translation>
+    </message>
+    <message>
+        <source>must be a full http:// or https:// URL</source>
+        <translation>必须是以 http:// 或 https:// 开头的完整网址</translation>
+    </message>
+</context>
+<context>
     <name>OISubTab</name>
     <message>
         <source>(ATM)</source>
@@ -1413,6 +1428,37 @@ Technical details are in the log file:
     </message>
 </context>
 <context>
+    <name>SettingsSecretRead</name>
+    <message>
+        <source>the terminal database is not open yet</source>
+        <translation>终端数据库尚未打开</translation>
+    </message>
+    <message>
+        <source>the terminal database is busy (another program may be using it)</source>
+        <translation>终端数据库正忙，可能被其他程序占用</translation>
+    </message>
+    <message>
+        <source>the terminal database reported a read error</source>
+        <translation>终端数据库读取出错</translation>
+    </message>
+    <message>
+        <source>the key that protects your saved credentials cannot be unlocked on this user account or computer</source>
+        <translation>当前账户或计算机无法解锁用于保护凭据的密钥</translation>
+    </message>
+    <message>
+        <source>a saved credential is damaged</source>
+        <translation>已保存的凭据损坏</translation>
+    </message>
+    <message>
+        <source>the encryption library failed</source>
+        <translation>加密库出错</translation>
+    </message>
+    <message>
+        <source>unknown error</source>
+        <translation>未知错误</translation>
+    </message>
+</context>
+<context>
     <name>TemplatePickerPanel</name>
     <message>
         <source>BULLISH</source>
@@ -1860,6 +1906,177 @@ For long-form chats use the AI Chat tab.</source>
     <message>
         <source>This panel doesn't support symbol groups</source>
         <translation>此面板不支持证券代码联动组</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::KeyConfigManager</name>
+    <message>
+        <source>Refresh Screen</source>
+        <translation>刷新页面</translation>
+    </message>
+    <message>
+        <source>Toggle Chat</source>
+        <translation>切换聊天面板</translation>
+    </message>
+    <message>
+        <source>Focus Mode</source>
+        <translation>专注模式</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>全屏</translation>
+    </message>
+    <message>
+        <source>Screenshot</source>
+        <translation>截图</translation>
+    </message>
+    <message>
+        <source>Next Suggestion</source>
+        <translation>下一条建议</translation>
+    </message>
+    <message>
+        <source>Previous Suggestion</source>
+        <translation>上一条建议</translation>
+    </message>
+    <message>
+        <source>Autocomplete</source>
+        <translation>自动补全</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>关闭建议列表</translation>
+    </message>
+    <message>
+        <source>Next Article</source>
+        <translation>下一篇文章</translation>
+    </message>
+    <message>
+        <source>Previous Article</source>
+        <translation>上一篇文章</translation>
+    </message>
+    <message>
+        <source>Open Article</source>
+        <translation>打开文章</translation>
+    </message>
+    <message>
+        <source>Close Panel</source>
+        <translation>关闭面板</translation>
+    </message>
+    <message>
+        <source>Run Cell</source>
+        <translation>运行单元格</translation>
+    </message>
+    <message>
+        <source>Run &amp; Move Next</source>
+        <translation>运行并跳至下一格</translation>
+    </message>
+    <message>
+        <source>Rename Cell</source>
+        <translation>重命名单元格</translation>
+    </message>
+    <message>
+        <source>Focus Window 1</source>
+        <translation>切换到窗口 1</translation>
+    </message>
+    <message>
+        <source>Focus Window 2</source>
+        <translation>切换到窗口 2</translation>
+    </message>
+    <message>
+        <source>Focus Window 3</source>
+        <translation>切换到窗口 3</translation>
+    </message>
+    <message>
+        <source>Focus Window 4</source>
+        <translation>切换到窗口 4</translation>
+    </message>
+    <message>
+        <source>Focus Window 5</source>
+        <translation>切换到窗口 5</translation>
+    </message>
+    <message>
+        <source>Focus Window 6</source>
+        <translation>切换到窗口 6</translation>
+    </message>
+    <message>
+        <source>Focus Window 7</source>
+        <translation>切换到窗口 7</translation>
+    </message>
+    <message>
+        <source>Focus Window 8</source>
+        <translation>切换到窗口 8</translation>
+    </message>
+    <message>
+        <source>Focus Window 9</source>
+        <translation>切换到窗口 9</translation>
+    </message>
+    <message>
+        <source>Next Panel</source>
+        <translation>下一个面板</translation>
+    </message>
+    <message>
+        <source>Previous Panel</source>
+        <translation>上一个面板</translation>
+    </message>
+    <message>
+        <source>Next Window</source>
+        <translation>下一个窗口</translation>
+    </message>
+    <message>
+        <source>Previous Window</source>
+        <translation>上一个窗口</translation>
+    </message>
+    <message>
+        <source>New Window (Next Monitor)</source>
+        <translation>在下一台显示器新建窗口</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor 1</source>
+        <translation>将窗口移到显示器 1</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor 2</source>
+        <translation>将窗口移到显示器 2</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor 3</source>
+        <translation>将窗口移到显示器 3</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor 4</source>
+        <translation>将窗口移到显示器 4</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor 5</source>
+        <translation>将窗口移到显示器 5</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor 6</source>
+        <translation>将窗口移到显示器 6</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor 7</source>
+        <translation>将窗口移到显示器 7</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor 8</source>
+        <translation>将窗口移到显示器 8</translation>
+    </message>
+    <message>
+        <source>Move Window to Monitor 9</source>
+        <translation>将窗口移到显示器 9</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Toggle Always-on-Top</source>
+        <translation>切换窗口置顶</translation>
+    </message>
+    <message>
+        <source>Lock Terminal Now</source>
+        <translation>立即锁定终端</translation>
     </message>
 </context>
 <context>
@@ -5254,6 +5471,14 @@ sectors</source>
 <context>
     <name>fincept::screens::AppearanceSection</name>
     <message>
+        <source>Saved ✓</source>
+        <translation>已保存 ✓</translation>
+    </message>
+    <message>
+        <source>Save failed — retry</source>
+        <translation>保存失败，请重试</translation>
+    </message>
+    <message>
         <source>TYPOGRAPHY</source>
         <translation>排版</translation>
     </message>
@@ -5320,6 +5545,90 @@ sectors</source>
     <message>
         <source>Save Settings</source>
         <translation>保存设置</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>深色</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>浅色</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>跟随系统</translation>
+    </message>
+    <message>
+        <source>Colour Theme</source>
+        <translation>配色主题</translation>
+    </message>
+    <message>
+        <source>Dark, Light, or System to follow your computer's light / dark setting.</source>
+        <translation>可选深色、浅色，或随系统切换深浅色。</translation>
+    </message>
+    <message>
+        <source>Fixed-width fonts are listed first — they keep columns of figures aligned.</source>
+        <translation>等宽字体排在前面，方便按列对齐数字。</translation>
+    </message>
+    <message>
+        <source>Scrolling price ticker on the Dashboard. Applies the next time the Dashboard is shown.</source>
+        <translation>在仪表盘显示滚动行情条。下次打开仪表盘时生效。</translation>
+    </message>
+    <message>
+        <source>Scrolls the Dashboard ticker and animates loading placeholders; when off the ticker shows its symbols without moving and placeholders stay still.</source>
+        <translation>滚动显示仪表盘行情，并为加载占位符添加动画。关闭后，行情和占位符保持静止。</translation>
+    </message>
+    <message>
+        <source>Colour theme</source>
+        <translation>配色主题</translation>
+    </message>
+    <message>
+        <source>Font size</source>
+        <translation>字号</translation>
+    </message>
+    <message>
+        <source>Font family</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <source>Content density</source>
+        <translation>内容密度</translation>
+    </message>
+    <message>
+        <source>Show AI chat bubble</source>
+        <translation>显示 AI 聊天气泡</translation>
+    </message>
+    <message>
+        <source>Show ticker bar</source>
+        <translation>显示行情条</translation>
+    </message>
+    <message>
+        <source>Enable animations</source>
+        <translation>启用动画</translation>
+    </message>
+    <message>
+        <source>Save appearance settings</source>
+        <translation>保存外观设置</translation>
+    </message>
+    <message>
+        <source>Your saved appearance settings could not be read — saving is disabled so the defaults shown cannot overwrite them. Reopen Settings to retry.</source>
+        <translation>无法读取已保存的外观设置。为防止默认值覆盖原设置，已禁用保存。请重新打开设置后重试。</translation>
+    </message>
+    <message>
+        <source>Theme, font and density changes preview immediately; Save keeps them — and the toggles — across restarts.</source>
+        <translation>主题、字体和密度可即时预览。点击保存后，这些设置和开关状态将在重启后保留。</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>紧凑</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Comfortable</source>
+        <translation>宽松</translation>
     </message>
 </context>
 <context>
@@ -6332,11 +6641,11 @@ CFTC 数据免费 — 无需 API key</translation>
     </message>
     <message>
         <source>ADVANCED — DOMAINS</source>
-        <translation>高级 — 域</translation>
+        <translation>高级 — 同步类别</translation>
     </message>
     <message>
         <source>Sync this domain</source>
-        <translation>同步此域</translation>
+        <translation>同步此类别</translation>
     </message>
     <message>
         <source>Refresh now</source>
@@ -6357,6 +6666,98 @@ CFTC 数据免费 — 无需 API key</translation>
     <message>
         <source>Use cloud</source>
         <translation>使用云端</translation>
+    </message>
+    <message>
+        <source>Checking the Fincept Cloud service…</source>
+        <translation>正在检查 Fincept Cloud 服务…</translation>
+    </message>
+    <message>
+        <source>Watchlists</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Sync watchlists and their symbols.</source>
+        <translation>同步自选股列表及其中的证券代码。</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>Sync financial notes (title, content, tags, favourites).</source>
+        <translation>同步金融笔记的标题、内容、标签和收藏状态。</translation>
+    </message>
+    <message>
+        <source>Portfolios</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Sync portfolios, holdings, transactions and snapshots.</source>
+        <translation>同步投资组合、持仓、交易记录和快照。</translation>
+    </message>
+    <message>
+        <source>Agent configs</source>
+        <translation>智能体配置</translation>
+    </message>
+    <message>
+        <source>Sync AI agent configurations.</source>
+        <translation>同步 AI 智能体配置。</translation>
+    </message>
+    <message>
+        <source>Reports</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>Sync report-builder documents.</source>
+        <translation>同步报告编辑器中的文档。</translation>
+    </message>
+    <message>
+        <source>Workflows</source>
+        <translation>工作流</translation>
+    </message>
+    <message>
+        <source>Sync node-editor workflows (nodes + edges).</source>
+        <translation>同步节点编辑器中的工作流，包括节点和连线。</translation>
+    </message>
+    <message>
+        <source>Dashboard</source>
+        <translation>仪表盘</translation>
+    </message>
+    <message>
+        <source>Sync dashboard layouts (grid + widgets).</source>
+        <translation>同步仪表盘网格和组件布局。</translation>
+    </message>
+    <message>
+        <source>Preferences</source>
+        <translation>偏好设置</translation>
+    </message>
+    <message>
+        <source>Sync UI preferences (appearance, general, notifications, keybindings).</source>
+        <translation>同步外观、常规、通知和快捷键等界面偏好。</translation>
+    </message>
+    <message>
+        <source>News monitors</source>
+        <translation>新闻监控</translation>
+    </message>
+    <message>
+        <source>Sync news keyword monitors.</source>
+        <translation>同步新闻关键词监控。</translation>
+    </message>
+    <message>
+        <source>News feeds</source>
+        <translation>新闻订阅源</translation>
+    </message>
+    <message>
+        <source>Sync your custom RSS feeds.</source>
+        <translation>同步自定义 RSS 订阅源。</translation>
+    </message>
+    <message>
+        <source>Notebooks</source>
+        <translation>笔记本</translation>
+    </message>
+    <message>
+        <source>Sync notebooks (cells + metadata).</source>
+        <translation>同步笔记本的单元格和元数据。</translation>
     </message>
 </context>
 <context>
@@ -7372,6 +7773,258 @@ This snapshot has been disabled. Pick another one, or Skip to start with a fresh
     <message>
         <source>Save failed</source>
         <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>API keys are encrypted (AES-256-GCM) before they are stored on this machine and are never written to disk in plain text.</source>
+        <translation>API 密钥经 AES-256-GCM 加密后保存在本机，不会以明文写入磁盘。</translation>
+    </message>
+    <message>
+        <source>Default Nautilus historical data source</source>
+        <translation>Nautilus 默认历史数据源</translation>
+    </message>
+    <message>
+        <source>Require a source</source>
+        <translation>每次指定数据源</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance (daily)</source>
+        <translation>Yahoo Finance（日线）</translation>
+    </message>
+    <message>
+        <source>Could not save the default Nautilus data source.</source>
+        <translation>无法保存 Nautilus 默认数据源。</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>Filter providers...</source>
+        <translation>筛选服务商…</translation>
+    </message>
+    <message>
+        <source>Filter credential providers</source>
+        <translation>筛选凭据服务商</translation>
+    </message>
+    <message>
+        <source>No provider matches the filter.</source>
+        <translation>没有匹配的服务商。</translation>
+    </message>
+    <message>
+        <source>%1 API key</source>
+        <translation>%1 API 密钥</translation>
+    </message>
+    <message>
+        <source>Save %1 API key</source>
+        <translation>保存 %1 API 密钥</translation>
+    </message>
+    <message>
+        <source>Remove Credential</source>
+        <translation>移除凭据</translation>
+    </message>
+    <message>
+        <source>Remove the stored %1 key from encrypted storage?
+
+You will need to paste it again to restore access.</source>
+        <translation>要从加密存储中移除已保存的 %1 密钥吗？
+
+要恢复访问，需要重新粘贴密钥。</translation>
+    </message>
+    <message>
+        <source>Clear failed</source>
+        <translation>清除失败</translation>
+    </message>
+    <message>
+        <source>Sign in to Schwab</source>
+        <translation>登录 Schwab</translation>
+    </message>
+    <message>
+        <source>Enter the HTTPS loopback callback URL registered in the Schwab developer portal.</source>
+        <translation>输入在 Schwab 开发者门户登记的本机 HTTPS 回调网址。</translation>
+    </message>
+    <message>
+        <source>Schwab Authorization</source>
+        <translation>Schwab 授权</translation>
+    </message>
+    <message>
+        <source>Save the Schwab app key and secret and enter a valid HTTPS loopback callback URL.</source>
+        <translation>请保存 Schwab 的应用标识（App Key）和密钥（App Secret），并输入有效的本机 HTTPS 回调网址。</translation>
+    </message>
+    <message>
+        <source>Could not open the Schwab sign-in page.</source>
+        <translation>无法打开 Schwab 登录页。</translation>
+    </message>
+    <message>
+        <source>Complete Schwab Sign-In</source>
+        <translation>完成 Schwab 登录</translation>
+    </message>
+    <message>
+        <source>After sign-in and consent, copy the full callback URL from your browser address bar. The loopback page can show a connection error. Paste the URL here.</source>
+        <translation>登录并同意授权后，复制浏览器地址栏中的完整回调网址，粘贴到这里。本机回调页面可能显示连接错误。</translation>
+    </message>
+    <message>
+        <source>Schwab Market Data authorization saved.</source>
+        <translation>已保存 Schwab 行情数据授权。</translation>
+    </message>
+    <message>
+        <source>Stored key could not be read</source>
+        <translation>无法读取已保存的密钥</translation>
+    </message>
+    <message>
+        <source>Could not read: %1</source>
+        <translation>读取失败：%1</translation>
+    </message>
+    <message>
+        <source>Nautilus Alpaca Paper Data Key</source>
+        <translation>Nautilus Alpaca 模拟账户数据密钥（Key）</translation>
+    </message>
+    <message>
+        <source>Nautilus Alpaca Paper Data Secret</source>
+        <translation>Nautilus Alpaca 模拟账户数据密钥（Secret）</translation>
+    </message>
+    <message>
+        <source>Nautilus Schwab App Key</source>
+        <translation>Nautilus Schwab 应用标识（App Key）</translation>
+    </message>
+    <message>
+        <source>Nautilus Schwab App Secret</source>
+        <translation>Nautilus Schwab 应用密钥（App Secret）</translation>
+    </message>
+    <message>
+        <source>Alpaca Market Data Key ID</source>
+        <translation>Alpaca 行情密钥 ID</translation>
+    </message>
+    <message>
+        <source>Alpaca Market Data Secret</source>
+        <translation>Alpaca 行情密钥（Secret）</translation>
+    </message>
+    <message>
+        <source>FRED (Federal Reserve)</source>
+        <translation>FRED（美联储）</translation>
+    </message>
+    <message>
+        <source>Binance API Key</source>
+        <translation>Binance API 密钥</translation>
+    </message>
+    <message>
+        <source>Binance Secret Key</source>
+        <translation>Binance 密钥（Secret Key）</translation>
+    </message>
+    <message>
+        <source>Kraken API Key</source>
+        <translation>Kraken API 密钥</translation>
+    </message>
+    <message>
+        <source>Kraken Secret Key</source>
+        <translation>Kraken 密钥（Secret Key）</translation>
+    </message>
+    <message>
+        <source>Finnhub API Key</source>
+        <translation>Finnhub API 密钥</translation>
+    </message>
+    <message>
+        <source>Tiingo API Key</source>
+        <translation>Tiingo API 密钥</translation>
+    </message>
+    <message>
+        <source>Polymarket API Key</source>
+        <translation>Polymarket API 密钥</translation>
+    </message>
+    <message>
+        <source>Polymarket Secret</source>
+        <translation>Polymarket 密钥（Secret）</translation>
+    </message>
+    <message>
+        <source>Polymarket Passphrase</source>
+        <translation>Polymarket 口令</translation>
+    </message>
+    <message>
+        <source>Polymarket Wallet Address</source>
+        <translation>Polymarket 钱包地址</translation>
+    </message>
+    <message>
+        <source>ACLED account email</source>
+        <translation>ACLED 账户邮箱</translation>
+    </message>
+    <message>
+        <source>ACLED account password (myACLED)</source>
+        <translation>ACLED 账户密码（myACLED）</translation>
+    </message>
+    <message>
+        <source>CFTC (Socrata app token)</source>
+        <translation>CFTC（Socrata 应用令牌）</translation>
+    </message>
+    <message>
+        <source>Crossref contact email (polite pool)</source>
+        <translation>Crossref 联系邮箱（polite pool）</translation>
+    </message>
+    <message>
+        <source>e-Stat (Japan) application ID</source>
+        <translation>e-Stat（日本）应用 ID</translation>
+    </message>
+    <message>
+        <source>Kaggle username</source>
+        <translation>Kaggle 用户名</translation>
+    </message>
+    <message>
+        <source>ReliefWeb approved appname</source>
+        <translation>ReliefWeb 已批准的应用名称</translation>
+    </message>
+    <message>
+        <source>Sentinel Hub client ID</source>
+        <translation>Sentinel Hub 客户端 ID</translation>
+    </message>
+    <message>
+        <source>Sentinel Hub client secret</source>
+        <translation>Sentinel Hub 客户端密钥</translation>
+    </message>
+    <message>
+        <source>USDA ERS (api.data.gov key)</source>
+        <translation>USDA ERS（api.data.gov 密钥）</translation>
+    </message>
+    <message>
+        <source>USDA FAS (api.data.gov key)</source>
+        <translation>USDA FAS（api.data.gov 密钥）</translation>
+    </message>
+    <message>
+        <source>Sign in to Schwab in Settings &gt; Credentials.</source>
+        <translation>请在“设置 → 凭据”中登录 Schwab。</translation>
+    </message>
+    <message>
+        <source>The Schwab callback URL or authorization state did not match.</source>
+        <translation>Schwab 回调网址或授权状态不匹配。</translation>
+    </message>
+    <message>
+        <source>Schwab credentials could not be read from secure storage.</source>
+        <translation>无法从加密存储中读取 Schwab 凭据。</translation>
+    </message>
+    <message>
+        <source>A Schwab authorization request is already running.</source>
+        <translation>已有 Schwab 授权请求正在进行。</translation>
+    </message>
+    <message>
+        <source>The expired Schwab session could not be cleared.</source>
+        <translation>无法清除已过期的 Schwab 会话。</translation>
+    </message>
+    <message>
+        <source>Schwab rejected the app credentials. Check Settings &gt; Credentials.</source>
+        <translation>Schwab 拒绝了应用凭据。请检查“设置 → 凭据”。</translation>
+    </message>
+    <message>
+        <source>Schwab authorization rate limit exceeded. Retry later.</source>
+        <translation>Schwab 授权请求过于频繁，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Schwab authorization is temporarily unavailable. Retry later.</source>
+        <translation>Schwab 授权暂不可用，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Schwab returned an invalid authorization response.</source>
+        <translation>Schwab 返回的授权响应无效。</translation>
+    </message>
+    <message>
+        <source>Schwab authorization could not be saved to secure storage.</source>
+        <translation>无法将 Schwab 授权保存到加密存储。</translation>
     </message>
 </context>
 <context>
@@ -9106,6 +9759,14 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
     <message>
         <source>Live view over the in-process pub/sub layer. Shows every active topic, its subscriber count, total publishes, and time since last publish. Refreshes once per second while this tab is visible.</source>
         <translation>进程内发布/订阅层的实时视图。显示每个活动主题、其订阅者数量、累计发布次数以及距上次发布的时间。此选项卡可见时每秒刷新一次。</translation>
+    </message>
+    <message>
+        <source>Agentic Mode</source>
+        <translation>智能体模式</translation>
+    </message>
+    <message>
+        <source>Durable, long-running autonomous tasks (on by default). AGENT STUDIO shows an AGENTIC tab listing tasks (plan, step log, pause/resume/cancel, recurring schedules) and the agent chat offers a "RUN AS TASK" toggle. Task state is checkpointed per profile, so tasks survive restarts and schedules keep firing. Turn off to hide the tab and stop scheduled tasks.</source>
+        <translation>允许智能体自主执行长期任务，默认开启。智能体工作室的“自主任务”页显示计划、步骤日志、暂停、恢复、取消和定期调度选项，智能体聊天中可选择“作为任务运行”。任务进度按配置文件保存，重启后任务和定期调度继续运行。关闭后将隐藏该页并停止定期任务。</translation>
     </message>
 </context>
 <context>
@@ -14396,6 +15057,18 @@ fred.stlouisfed.org/docs/api/api_key.html</translation>
         <source>Changes the currency symbol on calculators and analytics. Live market data keeps its own currency — values are not converted.</source>
         <translation>更改计算器和分析中的货币符号。实时市场数据保留其自身货币 — 数值不会被转换。</translation>
     </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Currency, symbols, number locale, decimals and lakh / crore are set in Settings &gt; Currency &amp; Number Format.</source>
+        <translation>请在“设置 → 货币与数字格式”中设置货币、符号、数字的地区格式、小数位数以及印度计数单位 lakh 和 crore。</translation>
+    </message>
+    <message>
+        <source>Open Currency &amp; Number Format settings</source>
+        <translation>打开货币与数字格式设置</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::GeopoliticsScreen</name>
@@ -16254,6 +16927,18 @@ You can now import it using the BROWSE button.</source>
         <source>Warning: already used by "%1"</source>
         <translation>警告：已被“%1”使用</translation>
     </message>
+    <message>
+        <source>That is already the current binding.</source>
+        <translation>已绑定此快捷键。</translation>
+    </message>
+    <message>
+        <source>A global shortcut needs Ctrl or Alt with this key — on its own it would stop working in every text field and dialog.</source>
+        <translation>全局快捷键需同时按住 Ctrl 或 Alt，否则此键在所有文本框和对话框中都会失效。</translation>
+    </message>
+    <message>
+        <source>Already used by "%1". Choose another combination, or rebind "%1" first.</source>
+        <translation>“%1”已使用此快捷键。请选择其他组合，或先修改“%1”的快捷键。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::KeybindingsSection</name>
@@ -16268,6 +16953,102 @@ You can now import it using the BROWSE button.</source>
     <message>
         <source>Reset</source>
         <translation>重置</translation>
+    </message>
+    <message>
+        <source>Active in every terminal window.</source>
+        <translation>在所有终端窗口中生效。</translation>
+    </message>
+    <message>
+        <source>Active while the command bar's suggestion list is open.</source>
+        <translation>命令栏建议列表打开时生效。</translation>
+    </message>
+    <message>
+        <source>Active while the News screen has focus.</source>
+        <translation>新闻页获得焦点时生效。</translation>
+    </message>
+    <message>
+        <source>Active while a notebook cell or the cell list has focus.</source>
+        <translation>笔记本单元格或单元格列表获得焦点时生效。</translation>
+    </message>
+    <message>
+        <source>GLOBAL</source>
+        <translation>全局</translation>
+    </message>
+    <message>
+        <source>COMMAND BAR</source>
+        <translation>命令栏</translation>
+    </message>
+    <message>
+        <source>NEWS</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>CODE EDITOR</source>
+        <translation>代码编辑器</translation>
+    </message>
+    <message>
+        <source>WINDOWS</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>Click a row to rebind it. Changes apply immediately in every window and are saved — no restart needed. Amber keys are your custom bindings.</source>
+        <translation>点击行即可修改快捷键。更改会自动保存并立即在所有窗口生效，无需重启。琥珀色表示自定义快捷键。</translation>
+    </message>
+    <message>
+        <source>Search actions or keys (e.g. refresh, Ctrl+K)...</source>
+        <translation>搜索操作或按键（如刷新、Ctrl+K）…</translation>
+    </message>
+    <message>
+        <source>Search keyboard actions</source>
+        <translation>搜索快捷键操作</translation>
+    </message>
+    <message>
+        <source>Reset all keybindings to defaults</source>
+        <translation>将所有快捷键恢复为默认值</translation>
+    </message>
+    <message>
+        <source>Reset Keybindings</source>
+        <translation>重置快捷键</translation>
+    </message>
+    <message>
+        <source>Reset every keyboard shortcut to its default?
+
+All of your custom bindings will be lost.</source>
+        <translation>将所有快捷键恢复为默认值吗？
+
+所有自定义快捷键都将丢失。</translation>
+    </message>
+    <message>
+        <source>No action or key matches "%1".</source>
+        <translation>没有与“%1”匹配的操作或按键。</translation>
+    </message>
+    <message>
+        <source>Click to rebind</source>
+        <translation>点击修改快捷键</translation>
+    </message>
+    <message>
+        <source>(unbound)</source>
+        <translation>（未绑定）</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>默认：%1</translation>
+    </message>
+    <message>
+        <source>CONFLICT</source>
+        <translation>冲突</translation>
+    </message>
+    <message>
+        <source>Also bound to "%1" — neither fires until one is changed.</source>
+        <translation>“%1”也绑定了此键。修改其中一项前，两项操作均无法触发。</translation>
+    </message>
+    <message>
+        <source>Restore %1</source>
+        <translation>恢复 %1</translation>
+    </message>
+    <message>
+        <source>Already the default</source>
+        <translation>已是默认值</translation>
     </message>
 </context>
 <context>
@@ -16916,6 +17697,54 @@ to reset your PIN and regain access.</source>
     <message>
         <source>Override the log level for a specific tag (e.g. ExchangeService, AgentService).</source>
         <translation>为特定标签覆盖日志级别（例如 ExchangeService、AgentService）。</translation>
+    </message>
+    <message>
+        <source>Saved ✓</source>
+        <translation>已保存 ✓</translation>
+    </message>
+    <message>
+        <source>Diagnostics</source>
+        <translation>诊断</translation>
+    </message>
+    <message>
+        <source>Copies a summary of this installation and the last 200 warnings and errors, with file paths, addresses, keys and tokens removed, for a support request.</source>
+        <translation>复制安装信息摘要和最近 200 条警告与错误，供申请技术支持时使用。文件路径、地址、密钥和令牌均已移除。</translation>
+    </message>
+    <message>
+        <source>Copy Diagnostics (Redacted)</source>
+        <translation>复制脱敏诊断信息</translation>
+    </message>
+    <message>
+        <source>Copied ✓</source>
+        <translation>已复制 ✓</translation>
+    </message>
+    <message>
+        <source>An environment override is in force and wins over the levels saved here until it is removed: %1</source>
+        <translation>环境变量优先于此处保存的日志级别，移除后设置才会生效：%1</translation>
+    </message>
+    <message>
+        <source>Trace</source>
+        <translation>跟踪</translation>
+    </message>
+    <message>
+        <source>Debug</source>
+        <translation>调试</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>Warn</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>致命错误</translation>
     </message>
 </context>
 <context>
@@ -21455,7 +22284,7 @@ Matched to the feed topic "%1"</source>
     </message>
     <message>
         <source>Order Fill Alerts</source>
-        <translation>订单成交提醒</translation>
+        <translation>委托成交或拒单提醒</translation>
     </message>
     <message>
         <source>Save All Providers</source>
@@ -21483,19 +22312,19 @@ Matched to the feed topic "%1"</source>
     </message>
     <message>
         <source>Notify on FLASH/BREAKING/URGENT priority clusters.</source>
-        <translation>在 FLASH/BREAKING/URGENT 优先级聚类时通知。</translation>
+        <translation>当多条快讯、突发或紧急新闻集中出现时通知。</translation>
     </message>
     <message>
         <source>Monitor Keyword Matches</source>
-        <translation>监控关键词匹配</translation>
+        <translation>新闻关键词匹配</translation>
     </message>
     <message>
         <source>Notify when a news monitor watch list gets new matches.</source>
-        <translation>当新闻监控关注列表出现新匹配时通知。</translation>
+        <translation>新闻命中监控关键词时通知。</translation>
     </message>
     <message>
         <source>Category Volume Spikes</source>
-        <translation>类别成交量激增</translation>
+        <translation>分类新闻量激增</translation>
     </message>
     <message>
         <source>Notify when a category has abnormally high article volume (z-score ≥ 3).</source>
@@ -21512,6 +22341,222 @@ Matched to the feed topic "%1"</source>
     <message>
         <source>Notify when orders are filled or rejected.</source>
         <translation>当订单成交或被拒绝时通知。</translation>
+    </message>
+    <message>
+        <source>Saved ✓</source>
+        <translation>已保存 ✓</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Notification Settings</source>
+        <translation>通知设置</translation>
+    </message>
+    <message>
+        <source>These providers were not saved:
+
+%1</source>
+        <translation>以下服务商的设置未保存：
+
+%1</translation>
+    </message>
+    <message>
+        <source>Could not read this provider's saved settings — saving is disabled so the blank fields cannot overwrite them.</source>
+        <translation>无法读取此服务商的设置。为防止空白字段覆盖原设置，已禁用保存。</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. Saving this provider is disabled until it can be read.</source>
+        <translation>无法读取加密存储：%1。恢复读取前无法保存此服务商的设置。</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1 (%2). Enter it again to replace it; until then the stored value is kept.</source>
+        <translation>无法读取加密存储：%1（%2）。重新输入后可替换，之前保存的值将保留到替换时。</translation>
+    </message>
+    <message>
+        <source>Send failed: %1</source>
+        <translation>发送失败：%1</translation>
+    </message>
+    <message>
+        <source>Email</source>
+        <translation>电子邮件</translation>
+    </message>
+    <message>
+        <source>Bot Token</source>
+        <translation>机器人令牌</translation>
+    </message>
+    <message>
+        <source>Enter bot token from @BotFather</source>
+        <translation>输入从 @BotFather 获取的机器人令牌</translation>
+    </message>
+    <message>
+        <source>Chat ID</source>
+        <translation>聊天 ID</translation>
+    </message>
+    <message>
+        <source>e.g. 123456789</source>
+        <translation>例如 123456789</translation>
+    </message>
+    <message>
+        <source>Webhook URL</source>
+        <translation>Webhook 网址</translation>
+    </message>
+    <message>
+        <source>Channel</source>
+        <translation>频道</translation>
+    </message>
+    <message>
+        <source>#alerts (optional)</source>
+        <translation>#alerts（可选）</translation>
+    </message>
+    <message>
+        <source>SMTP Host</source>
+        <translation>SMTP 主机</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>端口</translation>
+    </message>
+    <message>
+        <source>587 (STARTTLS) or 465 (SSL)</source>
+        <translation>587（STARTTLS）或 465（SSL）</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>App password</source>
+        <translation>应用专用密码</translation>
+    </message>
+    <message>
+        <source>To Address</source>
+        <translation>收件地址</translation>
+    </message>
+    <message>
+        <source>From Address</source>
+        <translation>发件地址</translation>
+    </message>
+    <message>
+        <source>you@gmail.com (optional)</source>
+        <translation>you@gmail.com（可选）</translation>
+    </message>
+    <message>
+        <source>Account SID</source>
+        <translation>账户 SID</translation>
+    </message>
+    <message>
+        <source>Twilio Account SID</source>
+        <translation>Twilio 账户 SID</translation>
+    </message>
+    <message>
+        <source>Auth Token</source>
+        <translation>授权令牌</translation>
+    </message>
+    <message>
+        <source>Twilio Auth Token</source>
+        <translation>Twilio 授权令牌</translation>
+    </message>
+    <message>
+        <source>From Number</source>
+        <translation>发送号码</translation>
+    </message>
+    <message>
+        <source>To Number</source>
+        <translation>接收号码</translation>
+    </message>
+    <message>
+        <source>API Token</source>
+        <translation>API 令牌</translation>
+    </message>
+    <message>
+        <source>Your Pushover app token</source>
+        <translation>Pushover 应用令牌</translation>
+    </message>
+    <message>
+        <source>User Key</source>
+        <translation>用户密钥</translation>
+    </message>
+    <message>
+        <source>Your Pushover user key</source>
+        <translation>Pushover 用户密钥</translation>
+    </message>
+    <message>
+        <source>Server URL</source>
+        <translation>服务器网址</translation>
+    </message>
+    <message>
+        <source>https://ntfy.sh (leave empty for default)</source>
+        <translation>https://ntfy.sh（留空使用默认值）</translation>
+    </message>
+    <message>
+        <source>Topic</source>
+        <translation>主题</translation>
+    </message>
+    <message>
+        <source>Optional auth token</source>
+        <translation>授权令牌（可选）</translation>
+    </message>
+    <message>
+        <source>API Key</source>
+        <translation>API 密钥</translation>
+    </message>
+    <message>
+        <source>Your Pushbullet API key</source>
+        <translation>Pushbullet API 密钥</translation>
+    </message>
+    <message>
+        <source>Channel Tag</source>
+        <translation>频道标签</translation>
+    </message>
+    <message>
+        <source>Optional channel tag</source>
+        <translation>频道标签（可选）</translation>
+    </message>
+    <message>
+        <source>App Token</source>
+        <translation>应用令牌</translation>
+    </message>
+    <message>
+        <source>Application token</source>
+        <translation>应用令牌</translation>
+    </message>
+    <message>
+        <source>#town-square (optional)</source>
+        <translation>#town-square（可选）</translation>
+    </message>
+    <message>
+        <source>Fincept (optional)</source>
+        <translation>Fincept（可选）</translation>
+    </message>
+    <message>
+        <source>Method</source>
+        <translation>请求方法</translation>
+    </message>
+    <message>
+        <source>POST or PUT (default POST)</source>
+        <translation>POST 或 PUT（默认 POST）</translation>
+    </message>
+    <message>
+        <source>Routing Key</source>
+        <translation>路由密钥</translation>
+    </message>
+    <message>
+        <source>32-character integration key</source>
+        <translation>32 位集成密钥</translation>
+    </message>
+    <message>
+        <source>Your Opsgenie API key</source>
+        <translation>Opsgenie API 密钥</translation>
+    </message>
+    <message>
+        <source>SMS (Twilio)</source>
+        <translation>短信（Twilio）</translation>
     </message>
 </context>
 <context>
@@ -24809,6 +25854,62 @@ Different profiles can run simultaneously — useful for separate trading accoun
         <source>Creating a profile sets up a fresh data directory. The app will restart with the new profile active.</source>
         <translation>创建配置文件会建立一个全新的数据目录。应用将以新配置文件重新启动。</translation>
     </message>
+    <message>
+        <source>Switch Profile</source>
+        <translation>切换配置文件</translation>
+    </message>
+    <message>
+        <source>Could not launch Fincept Terminal for profile "%1". The current session stays open.</source>
+        <translation>无法使用配置文件“%1”启动 Fincept Terminal。当前会话将保持打开。</translation>
+    </message>
+    <message>
+        <source>Switch to profile %1</source>
+        <translation>切换到配置文件 %1</translation>
+    </message>
+    <message>
+        <source>Switch to profile "%1"?
+
+Fincept Terminal will restart. Unsaved work in the current session may be lost.</source>
+        <translation>要切换到配置文件“%1”吗？
+
+Fincept Terminal 将重启，当前会话中未保存的内容可能丢失。</translation>
+    </message>
+    <message>
+        <source>New profile name</source>
+        <translation>新配置文件名</translation>
+    </message>
+    <message>
+        <source>Create profile and switch to it</source>
+        <translation>创建并切换到新配置文件</translation>
+    </message>
+    <message>
+        <source>Invalid Profile Name</source>
+        <translation>配置文件名无效</translation>
+    </message>
+    <message>
+        <source>Use 1-32 characters: lowercase letters, digits, hyphen or underscore.</source>
+        <translation>请输入 1 至 32 个字符，仅限小写字母、数字、连字符和下划线。</translation>
+    </message>
+    <message>
+        <source>A profile named "%1" already exists.</source>
+        <translation>配置文件“%1”已存在。</translation>
+    </message>
+    <message>
+        <source>Profile Exists</source>
+        <translation>配置文件已存在</translation>
+    </message>
+    <message>
+        <source>Create Profile</source>
+        <translation>创建配置文件</translation>
+    </message>
+    <message>
+        <source>Create profile "%1" and switch to it?
+
+Fincept Terminal will restart. Unsaved work in the current session may be lost.</source>
+        <translation>要创建并切换到配置文件“%1”吗？
+
+Fincept Terminal 将重启，当前会话中未保存的内容可能丢失。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PropertiesPanel</name>
@@ -25059,7 +26160,7 @@ Heading components.</source>
     </message>
     <message>
         <source>Venv</source>
-        <translation>Venv</translation>
+        <translation>环境</translation>
     </message>
     <message>
         <source>Required</source>
@@ -25095,7 +26196,7 @@ Heading components.</source>
     </message>
     <message>
         <source>OK</source>
-        <translation>确定</translation>
+        <translation>正常</translation>
     </message>
     <message>
         <source>Install</source>
@@ -25124,6 +26225,138 @@ Heading components.</source>
     <message>
         <source>Install finished with errors (exit %1)</source>
         <translation>安装结束但出现错误（退出码 %1）</translation>
+    </message>
+    <message>
+        <source>LISTING THE INSTALLED PACKAGES…</source>
+        <translation>正在列出已安装的软件包…</translation>
+    </message>
+    <message>
+        <source>Upgrade Packages</source>
+        <translation>升级软件包</translation>
+    </message>
+    <message>
+        <source>Upgrade %1 package(s) to the newest versions their requirement specs allow?
+
+Incompatible versions can make analytics scripts crash or return wrong results, and this panel cannot roll them back.</source>
+        <translation>要将 %1 个软件包升级到依赖约束允许的最新版本吗？
+
+版本不兼容可能导致分析脚本崩溃或结果错误，且无法在此面板回退版本。</translation>
+    </message>
+    <message>
+        <source>PYTHON LIBRARIES</source>
+        <translation>Python 库</translation>
+    </message>
+    <message>
+        <source>ESSENTIALS</source>
+        <translation>基础库</translation>
+    </message>
+    <message>
+        <source>FULL SET</source>
+        <translation>完整库</translation>
+    </message>
+    <message>
+        <source>SET UP PYTHON</source>
+        <translation>配置 Python</translation>
+    </message>
+    <message>
+        <source>Adds AI agents, machine learning, quant and backtesting libraries.</source>
+        <translation>增加 AI 智能体、机器学习、量化和回测库。</translation>
+    </message>
+    <message>
+        <source>Ready — market data, quotes, charts and technicals</source>
+        <translation>已就绪，可使用市场数据、行情、图表和技术分析功能</translation>
+    </message>
+    <message>
+        <source>Installing… %1%</source>
+        <translation>安装中… %1%</translation>
+    </message>
+    <message>
+        <source>Not installed — market data needs it (about a minute to set up)</source>
+        <translation>尚未安装，市场数据功能需要此环境（配置约需一分钟）</translation>
+    </message>
+    <message>
+        <source>Installed — AI agents, machine learning, quant and backtesting libraries</source>
+        <translation>已安装 AI 智能体、机器学习、量化和回测库</translation>
+    </message>
+    <message>
+        <source>Installing in the background… %1% — keep using the terminal</source>
+        <translation>正在后台安装… %1%，可继续使用终端</translation>
+    </message>
+    <message>
+        <source>Install did not finish — retry; packages already downloaded are reused</source>
+        <translation>安装未完成，请重试。已下载的软件包可重复使用</translation>
+    </message>
+    <message>
+        <source>Not installed (optional) — AI agents, machine learning, quant and backtesting libraries</source>
+        <translation>尚未安装（可选），包含 AI 智能体、机器学习、量化和回测库</translation>
+    </message>
+    <message>
+        <source>INSTALLING…</source>
+        <translation>安装中…</translation>
+    </message>
+    <message>
+        <source>RETRY INSTALL</source>
+        <translation>重试安装</translation>
+    </message>
+    <message>
+        <source>INSTALL ALL LIBRARIES</source>
+        <translation>安装全部库</translation>
+    </message>
+    <message>
+        <source>Every Python feature is available.</source>
+        <translation>所有 Python 功能均可使用。</translation>
+    </message>
+    <message>
+        <source>Installs in the background (several GB) — keep working; progress shows in the status bar.</source>
+        <translation>将在后台安装数 GB 的库。你可以继续工作，并在状态栏查看进度。</translation>
+    </message>
+    <message>
+        <source>Install all Python libraries</source>
+        <translation>安装全部 Python 库</translation>
+    </message>
+    <message>
+        <source>%1
+
+The full library set downloads several GB and installs in the background — you can keep using the terminal. Progress shows in the status bar (PYTHON ENV). Install it now?</source>
+        <translation>%1
+
+完整库需下载数 GB 的文件并在后台安装。你可以继续使用终端，在状态栏的“Python 环境”中查看进度。现在安装吗？</translation>
+    </message>
+    <message>
+        <source>Python is not set up yet — use SET UP PYTHON above</source>
+        <translation>尚未配置 Python，请点击上方的“配置 Python”</translation>
+    </message>
+    <message>
+        <source>Python is not set up yet</source>
+        <translation>尚未配置 Python</translation>
+    </message>
+    <message>
+        <source>The analytics, data and agent features run on two bundled Python environments. Set them up once; their packages are listed here afterwards.</source>
+        <translation>分析、数据和智能体功能依赖两个内置的 Python 环境。完成一次配置后，即可在此查看已安装的软件包。</translation>
+    </message>
+    <message>
+        <source>Select %1</source>
+        <translation>选择 %1</translation>
+    </message>
+    <message>
+        <source>No package list found</source>
+        <translation>未找到软件包列表</translation>
+    </message>
+    <message>
+        <source>The requirements files that list the bundled packages were not found in this installation, so there is nothing to compare against.</source>
+        <translation>未在安装目录找到列出内置软件包的 requirements 文件，无法比对。</translation>
+    </message>
+    <message>
+        <source>LIST AGAIN</source>
+        <translation>重新获取列表</translation>
+    </message>
+    <message>
+        <source>The Trading environment (venv-numpy1) is not installed yet.</source>
+        <translation>交易环境（venv-numpy1）尚未安装。</translation>
+    </message>
+    <message>
+        <source>The Analytics environment (venv-numpy2) is not installed yet.</source>
+        <translation>分析环境（venv-numpy2）尚未安装。</translation>
     </message>
 </context>
 <context>
@@ -34068,6 +35301,42 @@ Save the feed anyway?</source>
         <source>(no events recorded yet)</source>
         <translation>（尚未记录任何事件）</translation>
     </message>
+    <message>
+        <source>Off by default. With this off, AI chat and agents can read your terminal but cannot change anything — no file writes, no spreadsheet, note, watchlist or portfolio edits, no dashboard or workspace changes, no script execution. Turning it on lets them act for you; you can turn it back off at any time. Live trading orders and access to your saved credentials stay blocked either way. Applies immediately — no need to press Save.</source>
+        <translation>默认关闭。关闭时，AI 聊天和智能体只能读取终端内容，无法写入文件、编辑电子表格、笔记、自选股或投资组合、更改仪表盘或工作区，也无法执行脚本。开启后允许代为操作，可随时关闭。无论是否开启，均禁止实盘下单和访问已保存的凭据。更改立即生效，无需点击保存。</translation>
+    </message>
+    <message>
+        <source>Saved — but auto-lock stays off until you set a PIN.</source>
+        <translation>已保存。设置 PIN 后才能启用自动锁定。</translation>
+    </message>
+    <message>
+        <source>Security settings saved.</source>
+        <translation>安全设置已保存。</translation>
+    </message>
+    <message>
+        <source>AI TOOL PERMISSIONS</source>
+        <translation>AI 工具权限</translation>
+    </message>
+    <message>
+        <source>Allow AI agents to modify files, workspaces and data</source>
+        <translation>允许 AI 智能体修改文件、工作区和数据</translation>
+    </message>
+    <message>
+        <source>Destructive AI Tools</source>
+        <translation>可修改或删除数据的 AI 工具</translation>
+    </message>
+    <message>
+        <source>Recent security events.</source>
+        <translation>近期安全事件。</translation>
+    </message>
+    <message>
+        <source>Verifying…</source>
+        <translation>验证中…</translation>
+    </message>
+    <message>
+        <source>Could not read your saved security settings — saving is disabled so the values shown cannot overwrite them. Reopen Settings to retry.</source>
+        <translation>无法读取已保存的安全设置。为避免覆盖原设置，已禁用保存。请重新打开设置后重试。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::SellAssetDialog</name>
@@ -34113,6 +35382,118 @@ Save the feed anyway?</source>
     <message>
         <source>SETTINGS</source>
         <translation>设置</translation>
+    </message>
+    <message>
+        <source>Search settings</source>
+        <translation>搜索设置</translation>
+    </message>
+    <message>
+        <source>No settings match "%1".</source>
+        <translation>没有与“%1”匹配的设置。</translation>
+    </message>
+    <message>
+        <source>Search settings…</source>
+        <translation>搜索设置…</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise ↗</source>
+        <translation>Fincept Terminal 企业版 ↗</translation>
+    </message>
+    <message>
+        <source>SHELL</source>
+        <translation>终端</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>常规</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>Currency &amp; Number Format</source>
+        <translation>货币与数字格式</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Keybindings</source>
+        <translation>快捷键</translation>
+    </message>
+    <message>
+        <source>Voice</source>
+        <translation>语音</translation>
+    </message>
+    <message>
+        <source>Logging</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation>开发者</translation>
+    </message>
+    <message>
+        <source>PROFILE</source>
+        <translation>当前配置</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>配置文件</translation>
+    </message>
+    <message>
+        <source>Credentials</source>
+        <translation>凭据</translation>
+    </message>
+    <message>
+        <source>Security</source>
+        <translation>安全</translation>
+    </message>
+    <message>
+        <source>Data Sources</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Data Connections</source>
+        <translation>数据连接</translation>
+    </message>
+    <message>
+        <source>LLM Config</source>
+        <translation>LLM 配置</translation>
+    </message>
+    <message>
+        <source>AI Agents (MCP)</source>
+        <translation>AI 智能体（MCP）</translation>
+    </message>
+    <message>
+        <source>MCP Servers</source>
+        <translation>MCP 服务器</translation>
+    </message>
+    <message>
+        <source>Python Env</source>
+        <translation>Python 环境</translation>
+    </message>
+    <message>
+        <source>Storage &amp; Cache</source>
+        <translation>存储与缓存</translation>
+    </message>
+    <message>
+        <source>Cloud Sync</source>
+        <translation>云同步</translation>
+    </message>
+    <message>
+        <source>theme font size density</source>
+        <translation>主题 字体 字号 密度</translation>
+    </message>
+    <message>
+        <source>language</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <source>API key secret token</source>
+        <translation>API 密钥 令牌</translation>
     </message>
 </context>
 <context>
@@ -34940,6 +36321,390 @@ This action CANNOT be undone.</source>
 Are you absolutely sure?</source>
         <translation>所有数据将被永久删除。
 您确定要继续吗？</translation>
+    </message>
+    <message>
+        <source>Manage all persistent data, databases, and files. Inspect terminal databases with the read-only SQL console.</source>
+        <translation>管理持久化数据、数据库和文件。使用只读 SQL 控制台查看终端数据库。</translation>
+    </message>
+    <message>
+        <source>%1 failed:
+%2</source>
+        <translation>%1 失败：
+%2</translation>
+    </message>
+    <message>
+        <source>Delete the log files of earlier sessions?
+The current session's log and the audit log are kept.</source>
+        <translation>删除以往会话的日志文件吗？
+将保留当前会话日志和审计日志。</translation>
+    </message>
+    <message>
+        <source>Clear the "%1" cache category</source>
+        <translation>清除“%1”类缓存</translation>
+    </message>
+    <message>
+        <source>SQL CONSOLE (READ-ONLY)</source>
+        <translation>SQL 控制台（只读）</translation>
+    </message>
+    <message>
+        <source>Read-only inspection: SELECT, WITH, VALUES, EXPLAIN and schema PRAGMAs. Credential tables are blocked and secret-looking values are masked. Shows the first %1 rows.</source>
+        <translation>支持只读查询 SELECT、WITH、VALUES、EXPLAIN 和查看表结构的 PRAGMA。禁止访问凭据表，疑似敏感值将被遮蔽。仅显示前 %1 行。</translation>
+    </message>
+    <message>
+        <source>Database to query</source>
+        <translation>要查询的数据库</translation>
+    </message>
+    <message>
+        <source>SQL statement</source>
+        <translation>SQL 语句</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Run the statement (Enter)</source>
+        <translation>运行语句（Enter）</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the result (masked values stay masked) as tab-separated text</source>
+        <translation>以制表符分隔的文本复制结果，遮蔽的值仍会保持遮蔽</translation>
+    </message>
+    <message>
+        <source>Query results</source>
+        <translation>查询结果</translation>
+    </message>
+    <message>
+        <source>Permanently delete all databases, files, cache, and UI state. Encrypted API keys (Settings → Credentials) are kept.</source>
+        <translation>永久删除所有数据库、文件、缓存和界面状态。保留加密的 API 密钥（设置 → 凭据）。</translation>
+    </message>
+    <message>
+        <source>WARNING: This will permanently delete ALL data:
+
+  Chat history, notes, reports, watchlists
+  Portfolios, transactions, paper trades
+  Workflows, dashboard layouts
+  News articles, RSS feeds, monitors
+  Data sources, MCP servers
+  Agent configs, LLM configs &amp; profiles
+  App settings, credentials, key-value storage
+  All cache, log files, workspaces, UI state
+
+Encrypted API keys (Settings → Credentials) are NOT deleted.
+This action CANNOT be undone.</source>
+        <translation>警告：以下数据将被永久删除：
+
+  聊天记录、笔记、报告、自选股
+  投资组合、交易记录、模拟交易
+  工作流、仪表盘布局
+  新闻文章、RSS 订阅源、监控项
+  数据源、MCP 服务器
+  智能体配置、LLM 配置和配置文件
+  应用设置、凭据、键值存储
+  所有缓存、日志文件、工作区和界面状态
+
+加密的 API 密钥（设置 → 凭据）将保留。
+此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>Log files</source>
+        <translation>日志文件</translation>
+    </message>
+    <message>
+        <source>Workspace files</source>
+        <translation>工作区文件</translation>
+    </message>
+    <message>
+        <source>Window &amp; UI state</source>
+        <translation>窗口与界面状态</translation>
+    </message>
+    <message>
+        <source>All user data was deleted. Restart Fincept Terminal so every screen starts from a clean state.</source>
+        <translation>已删除所有用户数据。请重启 Fincept Terminal 以重置所有页面。</translation>
+    </message>
+    <message>
+        <source>Some items could not be deleted:
+
+%1
+
+Restart Fincept Terminal and try again.</source>
+        <translation>部分项目无法删除：
+
+%1
+
+请重启 Fincept Terminal 后重试。</translation>
+    </message>
+    <message>
+        <source>Not run — the statement has an unterminated quote.</source>
+        <translation>未执行，语句中有未闭合的引号。</translation>
+    </message>
+    <message>
+        <source>Not run — one statement at a time.</source>
+        <translation>未执行，每次只能运行一条语句。</translation>
+    </message>
+    <message>
+        <source>Not run — the console is read-only (%1). Use SELECT, WITH, VALUES, EXPLAIN or a schema PRAGMA.</source>
+        <translation>未执行，控制台为只读模式（%1）。请使用 SELECT、WITH、VALUES、EXPLAIN 或查看表结构的 PRAGMA。</translation>
+    </message>
+    <message>
+        <source>Not run — only read-only schema PRAGMAs are allowed (e.g. PRAGMA table_info(t)).</source>
+        <translation>未执行，仅支持查看表结构的只读 PRAGMA（如 PRAGMA table_info(t)）。</translation>
+    </message>
+    <message>
+        <source>Not run — %1 is not available in the console.</source>
+        <translation>未执行，控制台不支持 %1。</translation>
+    </message>
+    <message>
+        <source>Not run — %1 stores credentials and cannot be queried here. Manage keys in Settings → Credentials.</source>
+        <translation>未执行，%1 存储凭据，无法在此查询。请在“设置 → 凭据”中管理密钥。</translation>
+    </message>
+    <message>
+        <source>Not run — %1 can hold a secret. List the columns you need instead of * and leave that one out.</source>
+        <translation>未执行，%1 可能存有敏感信息。请明确列出所需列并排除此列，避免使用 *。</translation>
+    </message>
+    <message>
+        <source>Not run — the database is not open.</source>
+        <translation>未执行，数据库未打开。</translation>
+    </message>
+    <message>
+        <source>Running…</source>
+        <translation>运行中…</translation>
+    </message>
+    <message>
+        <source>OK — first %1 rows shown (more exist; add WHERE / LIMIT to narrow)</source>
+        <translation>成功，显示前 %1 行（还有更多结果，请用 WHERE 或 LIMIT 缩小范围）</translation>
+    </message>
+    <message>
+        <source>OK — %1 row(s)</source>
+        <translation>成功，共 %1 行</translation>
+    </message>
+    <message>
+        <source> · %1 value(s) masked</source>
+        <translation> · 已遮蔽 %1 个值</translation>
+    </message>
+    <message>
+        <source> · %1 ms</source>
+        <translation> · %1 毫秒</translation>
+    </message>
+    <message>
+        <source>Copied %1 row(s) to the clipboard</source>
+        <translation>已复制 %1 行到剪贴板</translation>
+    </message>
+    <message>
+        <source>Temporary Cache</source>
+        <translation>临时缓存</translation>
+    </message>
+    <message>
+        <source>Cache</source>
+        <translation>缓存</translation>
+    </message>
+    <message>
+        <source>Tab Session State</source>
+        <translation>标签页会话状态</translation>
+    </message>
+    <message>
+        <source>Chat Sessions</source>
+        <translation>聊天会话</translation>
+    </message>
+    <message>
+        <source>AI &amp; LLM</source>
+        <translation>AI 与 LLM</translation>
+    </message>
+    <message>
+        <source>Chat Messages</source>
+        <translation>聊天消息</translation>
+    </message>
+    <message>
+        <source>Context Recordings</source>
+        <translation>上下文记录</translation>
+    </message>
+    <message>
+        <source>Agent Configurations</source>
+        <translation>智能体配置</translation>
+    </message>
+    <message>
+        <source>LLM Provider Configs</source>
+        <translation>LLM 服务商配置</translation>
+    </message>
+    <message>
+        <source>LLM Model Configs</source>
+        <translation>LLM 模型配置</translation>
+    </message>
+    <message>
+        <source>LLM Profiles</source>
+        <translation>LLM 配置文件</translation>
+    </message>
+    <message>
+        <source>News Articles</source>
+        <translation>新闻文章</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>News Monitors</source>
+        <translation>新闻监控</translation>
+    </message>
+    <message>
+        <source>RSS Feeds</source>
+        <translation>RSS 订阅源</translation>
+    </message>
+    <message>
+        <source>Financial Notes</source>
+        <translation>金融笔记</translation>
+    </message>
+    <message>
+        <source>Notes &amp; Reports</source>
+        <translation>笔记与报告</translation>
+    </message>
+    <message>
+        <source>Reports</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>Portfolios</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Portfolio &amp; Trading</source>
+        <translation>投资组合与交易</translation>
+    </message>
+    <message>
+        <source>Transactions</source>
+        <translation>交易记录</translation>
+    </message>
+    <message>
+        <source>Watchlists</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Custom Indices</source>
+        <translation>自定义指数</translation>
+    </message>
+    <message>
+        <source>Paper Portfolios</source>
+        <translation>模拟投资组合</translation>
+    </message>
+    <message>
+        <source>Paper Trading</source>
+        <translation>模拟交易</translation>
+    </message>
+    <message>
+        <source>Paper Orders</source>
+        <translation>模拟委托</translation>
+    </message>
+    <message>
+        <source>Paper Trades</source>
+        <translation>模拟成交</translation>
+    </message>
+    <message>
+        <source>Workflows</source>
+        <translation>工作流</translation>
+    </message>
+    <message>
+        <source>Data Sources</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Data &amp; Integration</source>
+        <translation>数据与集成</translation>
+    </message>
+    <message>
+        <source>Data Mappings</source>
+        <translation>数据映射</translation>
+    </message>
+    <message>
+        <source>MCP Servers</source>
+        <translation>MCP 服务器</translation>
+    </message>
+    <message>
+        <source>Dashboard Layouts</source>
+        <translation>仪表盘布局</translation>
+    </message>
+    <message>
+        <source>Dashboard</source>
+        <translation>仪表盘</translation>
+    </message>
+    <message>
+        <source>Broker Instruments</source>
+        <translation>券商交易品种</translation>
+    </message>
+    <message>
+        <source>Broker</source>
+        <translation>券商</translation>
+    </message>
+    <message>
+        <source>App Settings</source>
+        <translation>应用设置</translation>
+    </message>
+    <message>
+        <source>Settings &amp; Credentials</source>
+        <translation>设置与凭据</translation>
+    </message>
+    <message>
+        <source>Stored Credentials</source>
+        <translation>已保存的凭据</translation>
+    </message>
+    <message>
+        <source>Key-Value Storage</source>
+        <translation>键值存储</translation>
+    </message>
+    <message>
+        <source>market_data</source>
+        <translation>市场数据</translation>
+    </message>
+    <message>
+        <source>news</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>quotes</source>
+        <translation>行情</translation>
+    </message>
+    <message>
+        <source>charts</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>general</source>
+        <translation>常规</translation>
+    </message>
+    <message>
+        <source>tables</source>
+        <translation>表结构</translation>
+    </message>
+    <message>
+        <source>chat_sessions</source>
+        <translation>聊天会话</translation>
+    </message>
+    <message>
+        <source>news_articles</source>
+        <translation>新闻文章</translation>
+    </message>
+    <message>
+        <source>financial_notes</source>
+        <translation>金融笔记</translation>
+    </message>
+    <message>
+        <source>portfolios</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>watchlists</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>pt_portfolios</source>
+        <translation>模拟组合</translation>
+    </message>
+    <message>
+        <source>workflows</source>
+        <translation>工作流</translation>
     </message>
 </context>
 <context>
@@ -37038,6 +38803,34 @@ Try a different country code or check the indicator is available</source>
     <message>
         <source>Test failed: HTTP %1 — %2</source>
         <translation>测试失败：HTTP %1 — %2</translation>
+    </message>
+    <message>
+        <source>Deepgram API key</source>
+        <translation>Deepgram API 密钥</translation>
+    </message>
+    <message>
+        <source>Show or hide the Deepgram API key</source>
+        <translation>显示或隐藏 Deepgram API 密钥</translation>
+    </message>
+    <message>
+        <source>Stored key could not be read; leave empty to keep it</source>
+        <translation>无法读取已保存的密钥，留空以保留原值</translation>
+    </message>
+    <message>
+        <source>Saved — but Deepgram is selected and no API key is set, so voice will fail until you add one.</source>
+        <translation>已保存。当前已选择 Deepgram，但尚未设置 API 密钥。添加密钥后方可使用语音功能。</translation>
+    </message>
+    <message>
+        <source>Deepgram Python SDK is missing from venv-numpy2. Open Settings → Python Env → Install Missing, then test again.</source>
+        <translation>venv-numpy2 中缺少 Deepgram Python SDK。请打开“设置 → Python 环境 → 安装缺失项”，然后重新测试。</translation>
+    </message>
+    <message>
+        <source>Could not clear the Deepgram API key.</source>
+        <translation>无法清除 Deepgram API 密钥。</translation>
+    </message>
+    <message>
+        <source>Could not save the Deepgram API key.</source>
+        <translation>无法保存 Deepgram API 密钥。</translation>
     </message>
 </context>
 <context>
@@ -44093,6 +45886,45 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>CloudSyncSection</name>
+    <message>
+        <source>Out of credits — cloud sync is paused.</source>
+        <translation>额度已用尽，云同步已暂停。</translation>
+    </message>
+    <message>
+        <source>Get more credits with Pro</source>
+        <translation>升级到 Pro 获取更多额度</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>已关闭</translation>
+    </message>
+    <message>
+        <source>%1 pending</source>
+        <translation>%1 项待同步</translation>
+    </message>
+    <message>
+        <source>synced</source>
+        <translation>已同步</translation>
+    </message>
+    <message>
+        <source>syncing…</source>
+        <translation>同步中…</translation>
+    </message>
+    <message>
+        <source>paused — out of credits</source>
+        <translation>已暂停，额度已用尽</translation>
+    </message>
+    <message>
+        <source>paused — cloud service unavailable</source>
+        <translation>已暂停，云服务不可用</translation>
+    </message>
+    <message>
+        <source>error: %1</source>
+        <translation>错误：%1</translation>
+    </message>
+</context>
+<context>
     <name>CommandBar</name>
     <message>
         <source>Could not read your watchlists</source>
@@ -50216,6 +52048,1614 @@ to edit properties</source>
     <message>
         <source>Missing Alpaca key. Add the ID and secret in Settings › Credentials.</source>
         <translation>缺 key。请在设置 › 凭证中添加 Alpaca 密钥 ID 和密钥。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::formatting::AmountInput</name>
+    <message>
+        <source>Enter a plain number here, without a currency.</source>
+        <translation>请仅输入数字，不含货币符号或代码。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::formatting::Currency</name>
+    <message>
+        <source>US Dollar</source>
+        <translation>美元</translation>
+    </message>
+    <message>
+        <source>Euro</source>
+        <translation>欧元</translation>
+    </message>
+    <message>
+        <source>Japanese Yen</source>
+        <translation>日元</translation>
+    </message>
+    <message>
+        <source>British Pound</source>
+        <translation>英镑</translation>
+    </message>
+    <message>
+        <source>Chinese Yuan</source>
+        <translation>人民币</translation>
+    </message>
+    <message>
+        <source>Chinese Yuan (Offshore)</source>
+        <translation>离岸人民币</translation>
+    </message>
+    <message>
+        <source>Australian Dollar</source>
+        <translation>澳大利亚元</translation>
+    </message>
+    <message>
+        <source>Canadian Dollar</source>
+        <translation>加拿大元</translation>
+    </message>
+    <message>
+        <source>Swiss Franc</source>
+        <translation>瑞士法郎</translation>
+    </message>
+    <message>
+        <source>Hong Kong Dollar</source>
+        <translation>港元</translation>
+    </message>
+    <message>
+        <source>Singapore Dollar</source>
+        <translation>新加坡元</translation>
+    </message>
+    <message>
+        <source>Swedish Krona</source>
+        <translation>瑞典克朗</translation>
+    </message>
+    <message>
+        <source>South Korean Won</source>
+        <translation>韩元</translation>
+    </message>
+    <message>
+        <source>Norwegian Krone</source>
+        <translation>挪威克朗</translation>
+    </message>
+    <message>
+        <source>New Zealand Dollar</source>
+        <translation>新西兰元</translation>
+    </message>
+    <message>
+        <source>Indian Rupee</source>
+        <translation>印度卢比</translation>
+    </message>
+    <message>
+        <source>Mexican Peso</source>
+        <translation>墨西哥比索</translation>
+    </message>
+    <message>
+        <source>New Taiwan Dollar</source>
+        <translation>新台币</translation>
+    </message>
+    <message>
+        <source>South African Rand</source>
+        <translation>南非兰特</translation>
+    </message>
+    <message>
+        <source>Brazilian Real</source>
+        <translation>巴西雷亚尔</translation>
+    </message>
+    <message>
+        <source>Danish Krone</source>
+        <translation>丹麦克朗</translation>
+    </message>
+    <message>
+        <source>Polish Zloty</source>
+        <translation>波兰兹罗提</translation>
+    </message>
+    <message>
+        <source>Thai Baht</source>
+        <translation>泰铢</translation>
+    </message>
+    <message>
+        <source>Israeli New Shekel</source>
+        <translation>以色列新谢克尔</translation>
+    </message>
+    <message>
+        <source>Indonesian Rupiah</source>
+        <translation>印尼盾</translation>
+    </message>
+    <message>
+        <source>Czech Koruna</source>
+        <translation>捷克克朗</translation>
+    </message>
+    <message>
+        <source>UAE Dirham</source>
+        <translation>阿联酋迪拉姆</translation>
+    </message>
+    <message>
+        <source>Turkish Lira</source>
+        <translation>土耳其里拉</translation>
+    </message>
+    <message>
+        <source>Hungarian Forint</source>
+        <translation>匈牙利福林</translation>
+    </message>
+    <message>
+        <source>Chilean Peso</source>
+        <translation>智利比索</translation>
+    </message>
+    <message>
+        <source>Saudi Riyal</source>
+        <translation>沙特里亚尔</translation>
+    </message>
+    <message>
+        <source>Philippine Peso</source>
+        <translation>菲律宾比索</translation>
+    </message>
+    <message>
+        <source>Malaysian Ringgit</source>
+        <translation>马来西亚林吉特</translation>
+    </message>
+    <message>
+        <source>Colombian Peso</source>
+        <translation>哥伦比亚比索</translation>
+    </message>
+    <message>
+        <source>Russian Ruble</source>
+        <translation>俄罗斯卢布</translation>
+    </message>
+    <message>
+        <source>Romanian Leu</source>
+        <translation>罗马尼亚列伊</translation>
+    </message>
+    <message>
+        <source>Peruvian Sol</source>
+        <translation>秘鲁索尔</translation>
+    </message>
+    <message>
+        <source>Bahraini Dinar</source>
+        <translation>巴林第纳尔</translation>
+    </message>
+    <message>
+        <source>Bulgarian Lev (until 2025)</source>
+        <translation>保加利亚列弗（截至 2025 年）</translation>
+    </message>
+    <message>
+        <source>Argentine Peso</source>
+        <translation>阿根廷比索</translation>
+    </message>
+    <message>
+        <source>Icelandic Krona</source>
+        <translation>冰岛克朗</translation>
+    </message>
+    <message>
+        <source>Kuwaiti Dinar</source>
+        <translation>科威特第纳尔</translation>
+    </message>
+    <message>
+        <source>Qatari Riyal</source>
+        <translation>卡塔尔里亚尔</translation>
+    </message>
+    <message>
+        <source>Omani Rial</source>
+        <translation>阿曼里亚尔</translation>
+    </message>
+    <message>
+        <source>Jordanian Dinar</source>
+        <translation>约旦第纳尔</translation>
+    </message>
+    <message>
+        <source>Egyptian Pound</source>
+        <translation>埃及镑</translation>
+    </message>
+    <message>
+        <source>Nigerian Naira</source>
+        <translation>尼日利亚奈拉</translation>
+    </message>
+    <message>
+        <source>Pakistani Rupee</source>
+        <translation>巴基斯坦卢比</translation>
+    </message>
+    <message>
+        <source>Bangladeshi Taka</source>
+        <translation>孟加拉塔卡</translation>
+    </message>
+    <message>
+        <source>Nepalese Rupee</source>
+        <translation>尼泊尔卢比</translation>
+    </message>
+    <message>
+        <source>Sri Lankan Rupee</source>
+        <translation>斯里兰卡卢比</translation>
+    </message>
+    <message>
+        <source>Vietnamese Dong</source>
+        <translation>越南盾</translation>
+    </message>
+    <message>
+        <source>Kazakhstani Tenge</source>
+        <translation>哈萨克斯坦坚戈</translation>
+    </message>
+    <message>
+        <source>Ukrainian Hryvnia</source>
+        <translation>乌克兰格里夫纳</translation>
+    </message>
+    <message>
+        <source>Moroccan Dirham</source>
+        <translation>摩洛哥迪拉姆</translation>
+    </message>
+    <message>
+        <source>Kenyan Shilling</source>
+        <translation>肯尼亚先令</translation>
+    </message>
+    <message>
+        <source>Tunisian Dinar</source>
+        <translation>突尼斯第纳尔</translation>
+    </message>
+    <message>
+        <source>Chilean Unit of Account (UF)</source>
+        <translation>智利记账单位（UF）</translation>
+    </message>
+    <message>
+        <source>Uruguayan Peso</source>
+        <translation>乌拉圭比索</translation>
+    </message>
+    <message>
+        <source>Venezuelan Bolívar</source>
+        <translation>委内瑞拉玻利瓦尔</translation>
+    </message>
+    <message>
+        <source>Iraqi Dinar</source>
+        <translation>伊拉克第纳尔</translation>
+    </message>
+    <message>
+        <source>Libyan Dinar</source>
+        <translation>利比亚第纳尔</translation>
+    </message>
+    <message>
+        <source>West African CFA Franc</source>
+        <translation>西非法郎</translation>
+    </message>
+    <message>
+        <source>Central African CFA Franc</source>
+        <translation>中非法郎</translation>
+    </message>
+    <message>
+        <source>Ugandan Shilling</source>
+        <translation>乌干达先令</translation>
+    </message>
+    <message>
+        <source>Paraguayan Guaraní</source>
+        <translation>巴拉圭瓜拉尼</translation>
+    </message>
+    <message>
+        <source>Rwandan Franc</source>
+        <translation>卢旺达法郎</translation>
+    </message>
+    <message>
+        <source>Ghanaian Cedi</source>
+        <translation>加纳塞地</translation>
+    </message>
+    <message>
+        <source>Tanzanian Shilling</source>
+        <translation>坦桑尼亚先令</translation>
+    </message>
+    <message>
+        <source>Zambian Kwacha</source>
+        <translation>赞比亚克瓦查</translation>
+    </message>
+    <message>
+        <source>Mauritian Rupee</source>
+        <translation>毛里求斯卢比</translation>
+    </message>
+    <message>
+        <source>Botswana Pula</source>
+        <translation>博茨瓦纳普拉</translation>
+    </message>
+    <message>
+        <source>Namibian Dollar</source>
+        <translation>纳米比亚元</translation>
+    </message>
+    <message>
+        <source>Algerian Dinar</source>
+        <translation>阿尔及利亚第纳尔</translation>
+    </message>
+    <message>
+        <source>Serbian Dinar</source>
+        <translation>塞尔维亚第纳尔</translation>
+    </message>
+    <message>
+        <source>Georgian Lari</source>
+        <translation>格鲁吉亚拉里</translation>
+    </message>
+    <message>
+        <source>Macanese Pataca</source>
+        <translation>澳门币</translation>
+    </message>
+    <message>
+        <source>Brunei Dollar</source>
+        <translation>文莱元</translation>
+    </message>
+    <message>
+        <source>Jamaican Dollar</source>
+        <translation>牙买加元</translation>
+    </message>
+    <message>
+        <source>Trinidad and Tobago Dollar</source>
+        <translation>特立尼达和多巴哥元</translation>
+    </message>
+    <message>
+        <source>Dominican Peso</source>
+        <translation>多米尼加比索</translation>
+    </message>
+    <message>
+        <source>Costa Rican Colón</source>
+        <translation>哥斯达黎加科朗</translation>
+    </message>
+    <message>
+        <source>Guatemalan Quetzal</source>
+        <translation>危地马拉格查尔</translation>
+    </message>
+    <message>
+        <source>Bolivian Boliviano</source>
+        <translation>玻利维亚诺</translation>
+    </message>
+    <message>
+        <source>Lebanese Pound</source>
+        <translation>黎巴嫩镑</translation>
+    </message>
+    <message>
+        <source>Mongolian Tögrög</source>
+        <translation>蒙古图格里克</translation>
+    </message>
+    <message>
+        <source>Cambodian Riel</source>
+        <translation>柬埔寨瑞尔</translation>
+    </message>
+    <message>
+        <source>Myanmar Kyat</source>
+        <translation>缅甸元</translation>
+    </message>
+    <message>
+        <source>Afghan Afghani</source>
+        <translation>阿富汗尼</translation>
+    </message>
+    <message>
+        <source>Albanian Lek</source>
+        <translation>阿尔巴尼亚列克</translation>
+    </message>
+    <message>
+        <source>Armenian Dram</source>
+        <translation>亚美尼亚德拉姆</translation>
+    </message>
+    <message>
+        <source>Netherlands Antillean Guilder</source>
+        <translation>荷属安的列斯盾</translation>
+    </message>
+    <message>
+        <source>Angolan Kwanza</source>
+        <translation>安哥拉宽扎</translation>
+    </message>
+    <message>
+        <source>Aruban Florin</source>
+        <translation>阿鲁巴弗罗林</translation>
+    </message>
+    <message>
+        <source>Azerbaijani Manat</source>
+        <translation>阿塞拜疆马纳特</translation>
+    </message>
+    <message>
+        <source>Bosnia-Herzegovina Convertible Mark</source>
+        <translation>波斯尼亚-黑塞哥维那可兑换马克</translation>
+    </message>
+    <message>
+        <source>Barbadian Dollar</source>
+        <translation>巴巴多斯元</translation>
+    </message>
+    <message>
+        <source>Burundian Franc</source>
+        <translation>布隆迪法郎</translation>
+    </message>
+    <message>
+        <source>Bermudan Dollar</source>
+        <translation>百慕大元</translation>
+    </message>
+    <message>
+        <source>Bahamian Dollar</source>
+        <translation>巴哈马元</translation>
+    </message>
+    <message>
+        <source>Bhutanese Ngultrum</source>
+        <translation>不丹努尔特鲁姆</translation>
+    </message>
+    <message>
+        <source>Belarusian Ruble</source>
+        <translation>白俄罗斯卢布</translation>
+    </message>
+    <message>
+        <source>Belize Dollar</source>
+        <translation>伯利兹元</translation>
+    </message>
+    <message>
+        <source>Congolese Franc</source>
+        <translation>刚果法郎</translation>
+    </message>
+    <message>
+        <source>Cuban Peso</source>
+        <translation>古巴比索</translation>
+    </message>
+    <message>
+        <source>Cape Verdean Escudo</source>
+        <translation>佛得角埃斯库多</translation>
+    </message>
+    <message>
+        <source>Djiboutian Franc</source>
+        <translation>吉布提法郎</translation>
+    </message>
+    <message>
+        <source>Eritrean Nakfa</source>
+        <translation>厄立特里亚纳克法</translation>
+    </message>
+    <message>
+        <source>Ethiopian Birr</source>
+        <translation>埃塞俄比亚比尔</translation>
+    </message>
+    <message>
+        <source>Fijian Dollar</source>
+        <translation>斐济元</translation>
+    </message>
+    <message>
+        <source>Falkland Islands Pound</source>
+        <translation>福克兰群岛镑</translation>
+    </message>
+    <message>
+        <source>Gibraltar Pound</source>
+        <translation>直布罗陀镑</translation>
+    </message>
+    <message>
+        <source>Gambian Dalasi</source>
+        <translation>冈比亚达拉西</translation>
+    </message>
+    <message>
+        <source>Guinean Franc</source>
+        <translation>几内亚法郎</translation>
+    </message>
+    <message>
+        <source>Guyanaese Dollar</source>
+        <translation>圭亚那元</translation>
+    </message>
+    <message>
+        <source>Honduran Lempira</source>
+        <translation>洪都拉斯伦皮拉</translation>
+    </message>
+    <message>
+        <source>Haitian Gourde</source>
+        <translation>海地古德</translation>
+    </message>
+    <message>
+        <source>Iranian Rial</source>
+        <translation>伊朗里亚尔</translation>
+    </message>
+    <message>
+        <source>Kyrgystani Som</source>
+        <translation>吉尔吉斯斯坦索姆</translation>
+    </message>
+    <message>
+        <source>Comorian Franc</source>
+        <translation>科摩罗法郎</translation>
+    </message>
+    <message>
+        <source>North Korean Won</source>
+        <translation>朝鲜元</translation>
+    </message>
+    <message>
+        <source>Cayman Islands Dollar</source>
+        <translation>开曼元</translation>
+    </message>
+    <message>
+        <source>Laotian Kip</source>
+        <translation>老挝基普</translation>
+    </message>
+    <message>
+        <source>Liberian Dollar</source>
+        <translation>利比里亚元</translation>
+    </message>
+    <message>
+        <source>Lesotho Loti</source>
+        <translation>莱索托洛蒂</translation>
+    </message>
+    <message>
+        <source>Moldovan Leu</source>
+        <translation>摩尔多瓦列伊</translation>
+    </message>
+    <message>
+        <source>Malagasy Ariary</source>
+        <translation>马达加斯加阿里亚里</translation>
+    </message>
+    <message>
+        <source>Macedonian Denar</source>
+        <translation>马其顿第纳尔</translation>
+    </message>
+    <message>
+        <source>Mauritanian Ouguiya</source>
+        <translation>毛里塔尼亚乌吉亚</translation>
+    </message>
+    <message>
+        <source>Maldivian Rufiyaa</source>
+        <translation>马尔代夫卢菲亚</translation>
+    </message>
+    <message>
+        <source>Malawian Kwacha</source>
+        <translation>马拉维克瓦查</translation>
+    </message>
+    <message>
+        <source>Mozambican Metical</source>
+        <translation>莫桑比克美提卡</translation>
+    </message>
+    <message>
+        <source>Nicaraguan Córdoba</source>
+        <translation>尼加拉瓜科多巴</translation>
+    </message>
+    <message>
+        <source>Panamanian Balboa</source>
+        <translation>巴拿马巴波亚</translation>
+    </message>
+    <message>
+        <source>Papua New Guinean Kina</source>
+        <translation>巴布亚新几内亚基那</translation>
+    </message>
+    <message>
+        <source>Solomon Islands Dollar</source>
+        <translation>所罗门群岛元</translation>
+    </message>
+    <message>
+        <source>Seychellois Rupee</source>
+        <translation>塞舌尔卢比</translation>
+    </message>
+    <message>
+        <source>Sudanese Pound</source>
+        <translation>苏丹镑</translation>
+    </message>
+    <message>
+        <source>St. Helena Pound</source>
+        <translation>圣赫勒拿镑</translation>
+    </message>
+    <message>
+        <source>Sierra Leonean Leone</source>
+        <translation>塞拉利昂新利昂</translation>
+    </message>
+    <message>
+        <source>Somali Shilling</source>
+        <translation>索马里先令</translation>
+    </message>
+    <message>
+        <source>Surinamese Dollar</source>
+        <translation>苏里南元</translation>
+    </message>
+    <message>
+        <source>South Sudanese Pound</source>
+        <translation>南苏丹镑</translation>
+    </message>
+    <message>
+        <source>São Tomé and Príncipe Dobra</source>
+        <translation>圣多美和普林西比多布拉</translation>
+    </message>
+    <message>
+        <source>Syrian Pound</source>
+        <translation>叙利亚镑</translation>
+    </message>
+    <message>
+        <source>Swazi Lilangeni</source>
+        <translation>斯威士兰里兰吉尼</translation>
+    </message>
+    <message>
+        <source>Tajikistani Somoni</source>
+        <translation>塔吉克斯坦索莫尼</translation>
+    </message>
+    <message>
+        <source>Turkmenistani Manat</source>
+        <translation>土库曼斯坦马纳特</translation>
+    </message>
+    <message>
+        <source>Tongan Paʻanga</source>
+        <translation>汤加潘加</translation>
+    </message>
+    <message>
+        <source>Uzbekistani Som</source>
+        <translation>乌兹别克斯坦苏姆</translation>
+    </message>
+    <message>
+        <source>Vanuatu Vatu</source>
+        <translation>瓦努阿图瓦图</translation>
+    </message>
+    <message>
+        <source>Samoan Tala</source>
+        <translation>萨摩亚塔拉</translation>
+    </message>
+    <message>
+        <source>East Caribbean Dollar</source>
+        <translation>东加勒比元</translation>
+    </message>
+    <message>
+        <source>Caribbean Guilder</source>
+        <translation>加勒比盾</translation>
+    </message>
+    <message>
+        <source>CFP Franc</source>
+        <translation>太平洋法郎</translation>
+    </message>
+    <message>
+        <source>Yemeni Rial</source>
+        <translation>也门里亚尔</translation>
+    </message>
+    <message>
+        <source>Zimbabwe Gold</source>
+        <translation>津巴布韦金元</translation>
+    </message>
+    <message>
+        <source>British Pence</source>
+        <translation>英便士</translation>
+    </message>
+    <message>
+        <source>South African Cents</source>
+        <translation>南非分</translation>
+    </message>
+    <message>
+        <source>Israeli Agorot</source>
+        <translation>以色列阿戈拉</translation>
+    </message>
+    <message>
+        <source>Kuwaiti Fils</source>
+        <translation>科威特费尔</translation>
+    </message>
+    <message>
+        <source>US Cents</source>
+        <translation>美分</translation>
+    </message>
+    <message>
+        <source>Gold (troy ounce)</source>
+        <translation>黄金（金衡盎司）</translation>
+    </message>
+    <message>
+        <source>Silver (troy ounce)</source>
+        <translation>白银（金衡盎司）</translation>
+    </message>
+    <message>
+        <source>Platinum (troy ounce)</source>
+        <translation>铂金（金衡盎司）</translation>
+    </message>
+    <message>
+        <source>Palladium (troy ounce)</source>
+        <translation>钯金（金衡盎司）</translation>
+    </message>
+    <message>
+        <source>Bitcoin</source>
+        <translation>比特币</translation>
+    </message>
+    <message>
+        <source>Ether</source>
+        <translation>以太币</translation>
+    </message>
+    <message>
+        <source>Dogecoin</source>
+        <translation>狗狗币</translation>
+    </message>
+    <message>
+        <source>Litecoin</source>
+        <translation>莱特币</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::formatting::CurrencyOverrideModel</name>
+    <message>
+        <source>Custom code</source>
+        <translation>自定义代码</translation>
+    </message>
+    <message>
+        <source>Your symbol. The table's is "%1".</source>
+        <translation>自定义符号。表中默认符号为“%1”。</translation>
+    </message>
+    <message>
+        <source>Table symbol. Double-click to change it.</source>
+        <translation>表中默认符号。双击可更改。</translation>
+    </message>
+    <message>
+        <source>default (%1)</source>
+        <translation>默认（%1）</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>重置</translation>
+    </message>
+    <message>
+        <source>Back to the table's symbol and decimals</source>
+        <translation>恢复表中默认的符号和小数位数</translation>
+    </message>
+    <message>
+        <source>Remove this custom code</source>
+        <translation>移除此自定义代码</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>符号</translation>
+    </message>
+    <message>
+        <source>Decimals</source>
+        <translation>小数位数</translation>
+    </message>
+    <message>
+        <source>Example</source>
+        <translation>示例</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::formatting::DateFormat</name>
+    <message>
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message numerus="yes">
+        <source>in %nm</source>
+        <comment>relative time, minutes ahead</comment>
+        <translation>
+            <numerusform>%n 分钟后</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%nm ago</source>
+        <comment>relative time, minutes ago</comment>
+        <translation>
+            <numerusform>%n 分钟前</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>in %nh</source>
+        <comment>relative time, hours ahead</comment>
+        <translation>
+            <numerusform>%n 小时后</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%nh ago</source>
+        <comment>relative time, hours ago</comment>
+        <translation>
+            <numerusform>%n 小时前</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>in %nd</source>
+        <comment>relative time, days ahead</comment>
+        <translation>
+            <numerusform>%n 天后</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%nd ago</source>
+        <comment>relative time, days ago</comment>
+        <translation>
+            <numerusform>%n 天前</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::formatting::FormatSettingsPanel</name>
+    <message>
+        <source>default (%1)</source>
+        <translation>默认（%1）</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>重置</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>符号</translation>
+    </message>
+    <message>
+        <source>Decimals</source>
+        <translation>小数位数</translation>
+    </message>
+    <message>
+        <source>Example</source>
+        <translation>示例</translation>
+    </message>
+    <message>
+        <source>PREVIEW</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <source>Sample values — not live data</source>
+        <translation>示例数值，非实时数据</translation>
+    </message>
+    <message>
+        <source>Currency &amp; Number Format</source>
+        <translation>货币与数字格式</translation>
+    </message>
+    <message>
+        <source>currency</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>decimal</source>
+        <translation>小数</translation>
+    </message>
+    <message>
+        <source>locale</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>number format</source>
+        <translation>数字格式</translation>
+    </message>
+    <message>
+        <source>symbol</source>
+        <translation>符号</translation>
+    </message>
+    <message>
+        <source>crore</source>
+        <translation>千万</translation>
+    </message>
+    <message>
+        <source>grouping</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>lakh</source>
+        <translation>十万</translation>
+    </message>
+    <message>
+        <source>negative</source>
+        <translation>负数</translation>
+    </message>
+    <message>
+        <source>parentheses</source>
+        <translation>括号</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>display currency</source>
+        <translation>显示货币</translation>
+    </message>
+    <message>
+        <source>exchange rate</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>minor unit</source>
+        <translation>辅币单位</translation>
+    </message>
+    <message>
+        <source>pence</source>
+        <translation>便士</translation>
+    </message>
+    <message>
+        <source>ISO code</source>
+        <translation>ISO 代码</translation>
+    </message>
+    <message>
+        <source>stale</source>
+        <translation>过期</translation>
+    </message>
+    <message>
+        <source>thousands separator</source>
+        <translation>千位分隔符</translation>
+    </message>
+    <message>
+        <source>CURRENCY</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>Display currency</source>
+        <translation>显示货币</translation>
+    </message>
+    <message>
+        <source>Totals and calculators use this currency. Prices stay in the instrument's own currency, and a portfolio keeps its own base currency.</source>
+        <translation>汇总和计算器使用此货币。价格沿用标的的计价货币，投资组合保留自身的基准货币。</translation>
+    </message>
+    <message>
+        <source>Number locale</source>
+        <translation>数字的地区格式</translation>
+    </message>
+    <message>
+        <source>Local symbols; a symbol that two shown currencies share becomes unambiguous (US$, C$)</source>
+        <translation>使用本地符号。若显示的货币共用同一符号，则加以区分（如 US$、C$）</translation>
+    </message>
+    <message>
+        <source>ISO codes everywhere: USD 1,234.50</source>
+        <translation>始终使用 ISO 代码，如 USD 1,234.50</translation>
+    </message>
+    <message>
+        <source>Always the unambiguous form: US$, C$, JP¥, CN¥</source>
+        <translation>始终使用可区分币种的符号，如 US$、C$、JP¥、CN¥</translation>
+    </message>
+    <message>
+        <source>Symbol style</source>
+        <translation>符号样式</translation>
+    </message>
+    <message>
+        <source>Locale default</source>
+        <translation>随地区设置</translation>
+    </message>
+    <message>
+        <source>Before the amount</source>
+        <translation>金额前</translation>
+    </message>
+    <message>
+        <source>After the amount</source>
+        <translation>金额后</translation>
+    </message>
+    <message>
+        <source>Symbol position</source>
+        <translation>符号位置</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>No space</source>
+        <translation>无空格</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>空格</translation>
+    </message>
+    <message>
+        <source>Symbol spacing</source>
+        <translation>符号间距</translation>
+    </message>
+    <message>
+        <source>A leading minus sign</source>
+        <translation>前置负号</translation>
+    </message>
+    <message>
+        <source>Accounting style. Prices, percentages and chart axes keep the minus sign.</source>
+        <translation>会计格式。价格、百分比和图表坐标轴仍使用负号。</translation>
+    </message>
+    <message>
+        <source>Negative amounts</source>
+        <translation>负数金额</translation>
+    </message>
+    <message>
+        <source>As the exchange quotes it (London in pence, Johannesburg in cents)</source>
+        <translation>沿用交易所报价单位（伦敦用便士，约翰内斯堡用分）</translation>
+    </message>
+    <message>
+        <source>Converted to the main unit. Bare price columns stay as quoted.</source>
+        <translation>换算为主币单位。仅含价格的列仍沿用报价单位。</translation>
+    </message>
+    <message>
+        <source>Prices quoted in pence or cents</source>
+        <translation>以便士或分报价的价格</translation>
+    </message>
+    <message>
+        <source>Show ISO codes</source>
+        <translation>显示 ISO 代码</translation>
+    </message>
+    <message>
+        <source>Mixed columns</source>
+        <translation>多币种列</translation>
+    </message>
+    <message>
+        <source>When a table column holds several currencies, print the code (USD, EUR) on every cell.</source>
+        <translation>同一列包含多种货币时，在每个单元格显示货币代码（如 USD、EUR）。</translation>
+    </message>
+    <message>
+        <source>NUMBERS</source>
+        <translation>数字</translation>
+    </message>
+    <message>
+        <source>Always (from 1,000)</source>
+        <translation>始终分组（从 1,000 起）</translation>
+    </message>
+    <message>
+        <source>Locale rule</source>
+        <translation>按地区规则</translation>
+    </message>
+    <message>
+        <source>Indian (12,34,567)</source>
+        <translation>印度式（12,34,567）</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>不分组</translation>
+    </message>
+    <message>
+        <source>Digit grouping</source>
+        <translation>数字分组</translation>
+    </message>
+    <message>
+        <source>Currency default</source>
+        <translation>按币种默认</translation>
+    </message>
+    <message>
+        <source>Adaptive for small amounts</source>
+        <translation>小额自适应</translation>
+    </message>
+    <message>
+        <source>Fixed</source>
+        <translation>固定</translation>
+    </message>
+    <message>
+        <source>Decimals for amounts</source>
+        <translation>金额小数位数</translation>
+    </message>
+    <message>
+        <source>Fixed number of decimals</source>
+        <translation>固定小数位数</translation>
+    </message>
+    <message>
+        <source>Prices always keep the precision their market quotes.</source>
+        <translation>价格始终保留所在市场的报价精度。</translation>
+    </message>
+    <message>
+        <source>Automatic (by currency)</source>
+        <translation>自动（按币种）</translation>
+    </message>
+    <message>
+        <source>K, M, B, T</source>
+        <translation>K、M、B、T</translation>
+    </message>
+    <message>
+        <source>Lakh, Crore</source>
+        <translation>Lakh、Crore</translation>
+    </message>
+    <message>
+        <source>Large numbers</source>
+        <translation>大数缩写</translation>
+    </message>
+    <message>
+        <source>EXCHANGE RATES</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> 分钟</translation>
+    </message>
+    <message>
+        <source>Mark a rate as stale after</source>
+        <translation>汇率过期时限</translation>
+    </message>
+    <message>
+        <source>Source: Yahoo Finance; crosses are computed through USD. A figure converted at a stale rate is marked ≈ and keeps its last rate; after 7 days without a rate it is left out.</source>
+        <translation>汇率来自 Yahoo Finance，交叉汇率通过 USD 套算。按过期汇率折算的数值标有 ≈，沿用上次汇率。连续 7 天没有汇率时不再计入。</translation>
+    </message>
+    <message>
+        <source>Split price and FX P&amp;&amp;L</source>
+        <translation>分列价格损益与汇兑损益</translation>
+    </message>
+    <message>
+        <source>Foreign-currency holdings</source>
+        <translation>外币持仓</translation>
+    </message>
+    <message>
+        <source>When a holding's currency differs from its portfolio's base currency, split its gain or loss into the part from the price and the part from the exchange rate.</source>
+        <translation>持仓计价货币与投资组合基准货币不同时，将损益拆分为价格变动和汇率变动两部分。</translation>
+    </message>
+    <message>
+        <source>PER-CURRENCY SYMBOLS AND DECIMALS</source>
+        <translation>各币种的符号和小数位数</translation>
+    </message>
+    <message>
+        <source>Per-currency symbols and decimals</source>
+        <translation>各币种的符号和小数位数</translation>
+    </message>
+    <message>
+        <source>Filter by code or name</source>
+        <translation>按代码或名称筛选</translation>
+    </message>
+    <message>
+        <source>Filter currencies</source>
+        <translation>筛选货币</translation>
+    </message>
+    <message>
+        <source>Add custom code…</source>
+        <translation>添加自定义代码…</translation>
+    </message>
+    <message>
+        <source>Reset all</source>
+        <translation>全部重置</translation>
+    </message>
+    <message>
+        <source>Remove every per-currency symbol, decimals and custom code</source>
+        <translation>移除所有自定义货币符号、小数位数和代码</translation>
+    </message>
+    <message>
+        <source>Add custom currency code</source>
+        <translation>添加自定义货币代码</translation>
+    </message>
+    <message>
+        <source>3 to 8 letters or digits, e.g. XNO</source>
+        <translation>3 至 8 个字母或数字，如 XNO</translation>
+    </message>
+    <message>
+        <source>%1 is already in the table: change its row instead.</source>
+        <translation>表中已有 %1，请直接修改对应行。</translation>
+    </message>
+    <message>
+        <source>Use 3 to 8 letters or digits starting with a letter, and a symbol of up to 8 characters without digits or %.</source>
+        <translation>代码须以字母开头，由 3 至 8 个字母或数字组成。符号最多 8 个字符，不能含数字或 %。</translation>
+    </message>
+    <message>
+        <source>Reset to defaults</source>
+        <translation>恢复默认值</translation>
+    </message>
+    <message>
+        <source>Reset currency and number format settings to defaults</source>
+        <translation>将货币与数字格式恢复为默认值</translation>
+    </message>
+    <message>
+        <source>Reset every currency and number format setting, including your per-currency symbols, to the defaults?</source>
+        <translation>要将所有货币与数字格式设置（含各币种的自定义符号）恢复为默认值吗？</translation>
+    </message>
+    <message>
+        <source>Automatic — %1 (%2)</source>
+        <translation>自动 — %1（%2）</translation>
+    </message>
+    <message>
+        <source>Same as language — %1</source>
+        <translation>跟随界面语言 — %1</translation>
+    </message>
+    <message>
+        <source>%1  Symbol</source>
+        <translation>%1  符号</translation>
+    </message>
+    <message>
+        <source>%1  Code</source>
+        <translation>%1  代码</translation>
+    </message>
+    <message>
+        <source>%1  Disambiguated</source>
+        <translation>%1  区分币种</translation>
+    </message>
+    <message>
+        <source>As quoted  %1</source>
+        <translation>原报价  %1</translation>
+    </message>
+    <message>
+        <source>Main unit  %1</source>
+        <translation>主币单位  %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n override(s)</source>
+        <translation>
+            <numerusform>%n 项自定义设置</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Total, converted</source>
+        <translation>折算后合计</translation>
+    </message>
+    <message>
+        <source>(sample)</source>
+        <translation>（示例）</translation>
+    </message>
+    <message>
+        <source>total in %1 (sample)</source>
+        <translation>折合 %1 合计（示例）</translation>
+    </message>
+    <message>
+        <source>Loss</source>
+        <translation>亏损</translation>
+    </message>
+    <message>
+        <source>negative amounts</source>
+        <translation>负数金额</translation>
+    </message>
+    <message>
+        <source>London quote</source>
+        <translation>伦敦报价</translation>
+    </message>
+    <message>
+        <source>Large amount</source>
+        <translation>大额金额</translation>
+    </message>
+    <message>
+        <source>Crypto price</source>
+        <translation>加密资产价格</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <source>default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>English</source>
+        <translation>英语</translation>
+    </message>
+    <message>
+        <source>German</source>
+        <translation>德语</translation>
+    </message>
+    <message>
+        <source>French</source>
+        <translation>法语</translation>
+    </message>
+    <message>
+        <source>Spanish</source>
+        <translation>西班牙语</translation>
+    </message>
+    <message>
+        <source>Italian</source>
+        <translation>意大利语</translation>
+    </message>
+    <message>
+        <source>Portuguese</source>
+        <translation>葡萄牙语</translation>
+    </message>
+    <message>
+        <source>Dutch</source>
+        <translation>荷兰语</translation>
+    </message>
+    <message>
+        <source>Swedish</source>
+        <translation>瑞典语</translation>
+    </message>
+    <message>
+        <source>Norwegian Bokmal</source>
+        <translation>书面挪威语</translation>
+    </message>
+    <message>
+        <source>Norwegian Bokmål</source>
+        <translation>书面挪威语</translation>
+    </message>
+    <message>
+        <source>Danish</source>
+        <translation>丹麦语</translation>
+    </message>
+    <message>
+        <source>Finnish</source>
+        <translation>芬兰语</translation>
+    </message>
+    <message>
+        <source>Polish</source>
+        <translation>波兰语</translation>
+    </message>
+    <message>
+        <source>Turkish</source>
+        <translation>土耳其语</translation>
+    </message>
+    <message>
+        <source>Russian</source>
+        <translation>俄语</translation>
+    </message>
+    <message>
+        <source>Japanese</source>
+        <translation>日语</translation>
+    </message>
+    <message>
+        <source>Korean</source>
+        <translation>韩语</translation>
+    </message>
+    <message>
+        <source>Chinese</source>
+        <translation>中文</translation>
+    </message>
+    <message>
+        <source>Hindi</source>
+        <translation>印地语</translation>
+    </message>
+    <message>
+        <source>Indonesian</source>
+        <translation>印度尼西亚语</translation>
+    </message>
+    <message>
+        <source>Vietnamese</source>
+        <translation>越南语</translation>
+    </message>
+    <message>
+        <source>Thai</source>
+        <translation>泰语</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>印度</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>澳大利亚</translation>
+    </message>
+    <message>
+        <source>Singapore</source>
+        <translation>新加坡</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>德国</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>瑞士</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>法国</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>西班牙</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>墨西哥</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>意大利</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>巴西</translation>
+    </message>
+    <message>
+        <source>Portugal</source>
+        <translation>葡萄牙</translation>
+    </message>
+    <message>
+        <source>Netherlands</source>
+        <translation>荷兰</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>瑞典</translation>
+    </message>
+    <message>
+        <source>Norway</source>
+        <translation>挪威</translation>
+    </message>
+    <message>
+        <source>Denmark</source>
+        <translation>丹麦</translation>
+    </message>
+    <message>
+        <source>Finland</source>
+        <translation>芬兰</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>波兰</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>土耳其</translation>
+    </message>
+    <message>
+        <source>Türkiye</source>
+        <translation>土耳其</translation>
+    </message>
+    <message>
+        <source>Russia</source>
+        <translation>俄罗斯</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>South Korea</source>
+        <translation>韩国</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>中国</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>中国香港</translation>
+    </message>
+    <message>
+        <source>Taiwan</source>
+        <translation>中国台湾</translation>
+    </message>
+    <message>
+        <source>Indonesia</source>
+        <translation>印度尼西亚</translation>
+    </message>
+    <message>
+        <source>Vietnam</source>
+        <translation>越南</translation>
+    </message>
+    <message>
+        <source>Thailand</source>
+        <translation>泰国</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::formatting::NumberFormat</name>
+    <message>
+        <source>%1K</source>
+        <comment>number abbreviation: thousand</comment>
+        <translation>%1K</translation>
+    </message>
+    <message>
+        <source>%1M</source>
+        <comment>number abbreviation: million</comment>
+        <translation>%1M</translation>
+    </message>
+    <message>
+        <source>%1B</source>
+        <comment>number abbreviation: billion</comment>
+        <translation>%1B</translation>
+    </message>
+    <message>
+        <source>%1T</source>
+        <comment>number abbreviation: trillion</comment>
+        <translation>%1T</translation>
+    </message>
+    <message>
+        <source>%1 L</source>
+        <comment>number abbreviation: lakh (100,000)</comment>
+        <translation>%1 L</translation>
+    </message>
+    <message>
+        <source>%1 Cr</source>
+        <comment>number abbreviation: crore (10,000,000)</comment>
+        <translation>%1 Cr</translation>
+    </message>
+    <message>
+        <source>%1 L Cr</source>
+        <comment>number abbreviation: lakh crore (10^12)</comment>
+        <translation>%1 L Cr</translation>
+    </message>
+    <message>
+        <source>via USD</source>
+        <comment>FX rate note: cross rate computed through USD</comment>
+        <translation>经 USD 套算</translation>
+    </message>
+    <message>
+        <source>stale</source>
+        <comment>FX rate note: older than the user's threshold</comment>
+        <translation>已过期</translation>
+    </message>
+    <message>
+        <source>approximate</source>
+        <comment>FX rate note: rate assumed, not observed</comment>
+        <translation>估算</translation>
+    </message>
+    <message>
+        <source>Two size suffixes (%1 and %2) in one amount.</source>
+        <comment>parse_amount error</comment>
+        <translation>同一金额中出现两个数量级后缀（%1 和 %2）。</translation>
+    </message>
+    <message>
+        <source>Two currencies (%1 and %2) in one amount.</source>
+        <comment>parse_amount error</comment>
+        <translation>同一金额中出现两种货币（%1 和 %2）。</translation>
+    </message>
+    <message>
+        <source>“%1” is neither a currency nor a size such as K, M, L or Cr.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”不是有效的货币或数量级后缀（如 K、M、L、Cr）。</translation>
+    </message>
+    <message>
+        <source>“%1” cannot be part of a number.</source>
+        <comment>parse_amount error</comment>
+        <translation>数字中不能包含“%1”。</translation>
+    </message>
+    <message>
+        <source>Two separators in a row in “%1”.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”中有两个相邻的分隔符。</translation>
+    </message>
+    <message>
+        <source>“%1” ends with a separator.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”以分隔符结尾。</translation>
+    </message>
+    <message>
+        <source>“%1” has more than one decimal point.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”中有多个小数点。</translation>
+    </message>
+    <message>
+        <source>Check the separators in “%1”.</source>
+        <comment>parse_amount error</comment>
+        <translation>请检查“%1”中的分隔符。</translation>
+    </message>
+    <message>
+        <source>“%1” is ambiguous: write the decimal point as “%2”, or leave the separator out.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”有歧义。请使用“%2”作为小数点，或去掉分隔符。</translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point cannot be grouped in “%1”.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”的小数部分不能分组。</translation>
+    </message>
+    <message>
+        <source>Mixed digit grouping in “%1”.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”中混用了多种数字分组方式。</translation>
+    </message>
+    <message>
+        <source>Check the digit grouping in “%1”.</source>
+        <comment>parse_amount error</comment>
+        <translation>请检查“%1”中的数字分组。</translation>
+    </message>
+    <message>
+        <source>“%1” is not a number.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”不是有效数字。</translation>
+    </message>
+    <message>
+        <source>“%1” can mean %2 — type the currency code instead.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”可能表示 %2，请改为输入货币代码。</translation>
+    </message>
+    <message>
+        <source>Enter an amount.</source>
+        <comment>parse_amount error</comment>
+        <translation>请输入金额。</translation>
+    </message>
+    <message>
+        <source>“%1” stands for a missing value, not an amount.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”表示缺失值，不能作为金额。</translation>
+    </message>
+    <message>
+        <source>A percentage is not an amount — enter the amount itself.</source>
+        <comment>parse_amount error</comment>
+        <translation>请输入金额，不能使用百分比。</translation>
+    </message>
+    <message>
+        <source>Unbalanced parentheses in “%1”.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”中的括号不成对。</translation>
+    </message>
+    <message>
+        <source>More than one sign in “%1”.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”中有多个正负号。</translation>
+    </message>
+    <message>
+        <source>“%1” is too large.</source>
+        <comment>parse_amount error</comment>
+        <translation>“%1”超出允许范围。</translation>
     </message>
 </context>
 <context>
