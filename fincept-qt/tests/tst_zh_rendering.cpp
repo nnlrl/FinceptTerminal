@@ -22,6 +22,32 @@ class TestZhRendering : public QObject {
         QVERIFY(qApp->installTranslator(&zh_));
     }
 
+    void paper_confirmation_and_feed_controls_preserve_values() {
+        const auto prompt = QCoreApplication::translate("fincept::screens::common::PaperBlotterPanel",
+                                                        "Close all %1 open paper position(s) at market?");
+        QCOMPARE(prompt.arg(3), QStringLiteral("确认按市价平掉模拟账户中的全部 3 笔持仓吗？"));
+        QCOMPARE(QCoreApplication::translate("fincept::feeds::FeedConfigDialog", "Auto"), QStringLiteral("自动"));
+        QCOMPARE(QCoreApplication::translate("fincept::feeds::FloatingFeedWindow", "Feed — %1").arg("Market Wire"),
+                 QStringLiteral("订阅源 — Market Wire"));
+        QCOMPARE(QCoreApplication::translate("fincept::ui::SymbolChip", "Broadcast to %1  (%2)").arg("Desk", "A"),
+                 QStringLiteral("广播至 Desk（A）"));
+    }
+
+    void data_freshness_and_update_messages_preserve_units_and_paths() {
+        const auto context = "fincept::services::fincept_data::FinceptDataService";
+        const auto age = QCoreApplication::translate(context, "%n min", nullptr, 12);
+        QCOMPARE(age, QStringLiteral("12 分钟"));
+        QCOMPARE(QCoreApplication::translate(context, "%1 old").arg(age), QStringLiteral("距今 12 分钟"));
+        for (auto installer : {"fincept::services::updater::PackageInstaller",
+                               "fincept::services::updater::MacBundleInstaller"}) {
+            const auto missing = QCoreApplication::translate(installer, "The downloaded update could not be found:\n%1");
+            QCOMPARE(missing.arg("/tmp/Release"), QStringLiteral("找不到已下载的更新包：\n/tmp/Release"));
+        }
+        QCOMPARE(QCoreApplication::translate("fincept::services::updater::WindowsIfwInstaller",
+                                             "Checking the installer's signature…"),
+                 QStringLiteral("正在验证安装程序的签名…"));
+    }
+
     void catalog_counts_are_not_hard_coded() {
         const auto subtitle = QCoreApplication::translate(
             "fincept::screens::AltInvestmentsScreen", "%1 ANALYZERS  ·  %2 ASSET CLASSES  ·  MULTI-ASSET ANALYTICS");

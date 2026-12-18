@@ -3,6 +3,7 @@
 
 #include "core/logging/Logger.h"
 #include "trading/AccountManager.h"
+#include "trading/OrderLabels.h"
 #include "trading/PaperMarkService.h"
 #include "trading/PaperTrading.h"
 #include "trading/TradingTypes.h"
@@ -288,7 +289,7 @@ void PaperBlotterPanel::refresh() {
                 set_cell(positions_, r, 0, acct.name);
                 set_cell(positions_, r, 1, p.symbol);
                 set_cell(positions_, r, 2, p.product.isEmpty() ? QStringLiteral("MIS") : p.product.toUpper());
-                set_cell(positions_, r, 3, p.side.toUpper(),
+                set_cell(positions_, r, 3, order_labels::side(p.side),
                          p.side.compare(QLatin1String("long"), Qt::CaseInsensitive) == 0 ? pos_color : neg_color);
                 set_cell(positions_, r, 4, fmt::quantity(p.quantity), QColor(), true);
                 set_cell(positions_, r, 5, fmt::number(p.entry_price, 2), QColor(), true);
@@ -349,12 +350,12 @@ void PaperBlotterPanel::refresh() {
                 set_cell(orders_, r, 0, acct.name);
                 set_cell(orders_, r, 1, o.symbol);
                 set_cell(orders_, r, 2, o.product.isEmpty() ? QStringLiteral("MIS") : o.product.toUpper());
-                set_cell(orders_, r, 3, o.side.toUpper(),
+                set_cell(orders_, r, 3, order_labels::side(o.side),
                          o.side.compare(QLatin1String("buy"), Qt::CaseInsensitive) == 0 ? pos_color : neg_color);
-                set_cell(orders_, r, 4, o.order_type.toUpper());
+                set_cell(orders_, r, 4, order_labels::type(o.order_type));
                 set_cell(orders_, r, 5, fmt::quantity(o.quantity), QColor(), true);
                 set_cell(orders_, r, 6, o.price ? fmt::number(*o.price, 2) : tr("MKT"), QColor(), true);
-                set_cell(orders_, r, 7, o.status.toUpper());
+                set_cell(orders_, r, 7, order_labels::status(o.status));
                 set_cell(orders_, r, 8, paper_time(o.created_at, false));
                 ++r;
             }
@@ -376,7 +377,7 @@ void PaperBlotterPanel::refresh() {
                 if (trades_->rowCount() <= r)
                     trades_->setRowCount(r + 1);
                 set_cell(trades_, r, 0, t.symbol);
-                set_cell(trades_, r, 1, t.side.toUpper(),
+                set_cell(trades_, r, 1, order_labels::side(t.side),
                          t.side.compare(QLatin1String("buy"), Qt::CaseInsensitive) == 0 ? pos_color : neg_color);
                 set_cell(trades_, r, 2, fmt::quantity(t.quantity), QColor(), true);
                 set_cell(trades_, r, 3, fmt::number(t.price, 2), QColor(), true);

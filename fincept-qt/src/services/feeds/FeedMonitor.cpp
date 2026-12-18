@@ -117,7 +117,7 @@ void FeedMonitor::disarm_timer(const QString& id) {
 
 void FeedMonitor::fetch(const FeedSubscription& sub) {
     feeds_[sub.id].status = FeedStatus::Fetching;
-    emit feed_status(sub.id, FeedStatus::Fetching, QStringLiteral("Fetching…"));
+    emit feed_status(sub.id, FeedStatus::Fetching, tr("Fetching…"));
 
     auto* reply = nam_->get(build_request(sub));
     const QString id = sub.id;
@@ -135,13 +135,13 @@ void FeedMonitor::fetch(const FeedSubscription& sub) {
         const QByteArray data = reply->readAll();
         if (looks_like_html(data)) {
             it->status = FeedStatus::Error;
-            emit feed_status(id, FeedStatus::Error, QStringLiteral("Access denied / not a feed"));
+            emit feed_status(id, FeedStatus::Error, tr("Access denied / not a feed"));
             return;
         }
         QVector<FeedItem> parsed = FeedScraper::parse(data, fsub);
         if (parsed.isEmpty()) {
             it->status = FeedStatus::Error;
-            emit feed_status(id, FeedStatus::Error, QStringLiteral("No items parsed"));
+            emit feed_status(id, FeedStatus::Error, tr("No items parsed"));
             return;
         }
         // Merge newest-first, dedup by id, cap.
@@ -162,7 +162,7 @@ void FeedMonitor::fetch(const FeedSubscription& sub) {
             FeedItemRepository::instance().prune(id, kMaxHistory);
         }
         emit feed_updated(id, merged);
-        emit feed_status(id, FeedStatus::Ok, QStringLiteral("Updated"));
+        emit feed_status(id, FeedStatus::Ok, tr("Updated"));
     });
 }
 
@@ -235,12 +235,12 @@ void FeedMonitor::fetch_once(const FeedSubscription& sub, PreviewCb cb) {
         }
         const QByteArray data = reply->readAll();
         if (looks_like_html(data)) {
-            cb(false, QStringLiteral("Access denied / not a feed"), {});
+            cb(false, tr("Access denied / not a feed"), {});
             return;
         }
         const QVector<FeedItem> items = FeedScraper::parse(data, sub);
         cb(!items.isEmpty(),
-           items.isEmpty() ? QStringLiteral("No items parsed") : QString("%1 items").arg(items.size()), items);
+           items.isEmpty() ? tr("No items parsed") : tr("%1 items").arg(items.size()), items);
     });
 }
 
@@ -254,13 +254,13 @@ void FeedMonitor::discover(const FeedSubscription& sub, DiscoverCb cb) {
         }
         const QByteArray data = reply->readAll();
         if (looks_like_html(data)) {
-            cb(false, QStringLiteral("Access denied / not a feed"), {});
+            cb(false, tr("Access denied / not a feed"), {});
             return;
         }
         const DiscoveredSchema schema = FeedScraper::discover(data, sub);
         cb(schema.ok,
-           schema.ok ? QString("%1 tags found").arg(schema.fields.size())
-                     : QStringLiteral("Couldn't read the feed structure"),
+           schema.ok ? tr("%1 tags found").arg(schema.fields.size())
+                     : tr("Couldn't read the feed structure"),
            schema);
     });
 }

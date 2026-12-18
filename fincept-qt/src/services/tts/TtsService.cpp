@@ -16,6 +16,7 @@
 #include "python/PythonSetupManager.h"
 #include "storage/secure/SecureStorage.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -354,6 +355,8 @@ class Pyttsx3TtsProvider final : public PythonTtsProvider {
 // from AppConfig key "voice/deepgram/tts_model".
 
 class DeepgramTtsProvider final : public PythonTtsProvider {
+    Q_DECLARE_TR_FUNCTIONS(fincept::services::DeepgramTtsProvider)
+
   public:
     using PythonTtsProvider::PythonTtsProvider;
     QString name() const override { return QStringLiteral("deepgram"); }

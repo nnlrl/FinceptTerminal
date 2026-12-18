@@ -88,6 +88,8 @@ fi
 )SH";
 
 class MacBundleInstaller final : public UpdateInstaller {
+    Q_DECLARE_TR_FUNCTIONS(fincept::services::updater::MacBundleInstaller)
+
   public:
     MacBundleInstaller(const InstallContext& context, QObject* parent) : UpdateInstaller(context, parent) {}
 

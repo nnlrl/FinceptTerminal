@@ -10,7 +10,7 @@ namespace fincept::feeds {
 
 FloatingFeedWindow::FloatingFeedWindow(const FeedSubscription& sub, QWidget* parent)
     : QWidget(parent, Qt::Window), feed_id_(sub.id) {
-    setWindowTitle(QString("Feed — %1").arg(sub.name));
+    setWindowTitle(tr("Feed — %1").arg(sub.name));
     setObjectName("floatingFeedWindow");
     setStyleSheet(QString("#floatingFeedWindow{background:%1;}").arg(fincept::ui::colors::BG_BASE()));
     resize(380, 520);

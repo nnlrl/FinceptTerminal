@@ -131412,6 +131412,14 @@ You can withdraw this any time in Settings › LLM Configuration › Terminal AI
         <source>Yahoo Finance returned an invalid response.</source>
         <translation>Yahoo Finance 返回的响应无效。</translation>
     </message>
+    <message>
+        <source>Unavailable — %1</source>
+        <translation>不可用 — %1</translation>
+    </message>
+    <message>
+        <source>No public source for %1.</source>
+        <translation>%1 暂无公开数据源。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::services::backtest::BtProgress</name>
@@ -178262,6 +178270,1179 @@ Map each relevant event (conflicts, sanctions, elections, trade measures, shippi
     <message>
         <source>%1 %2.</source>
         <translation>%1 %2。</translation>
+    </message>
+</context>
+<context>
+    <name>Placeholder</name>
+    <message>
+        <source>PLACEHOLDER DATA — sample, not real</source>
+        <translation>占位数据 — 仅为示例，非真实数据</translation>
+    </message>
+</context>
+<context>
+    <name>PublicYieldCurves</name>
+    <message>
+        <source>The yield curve date range is invalid.</source>
+        <translation>收益率曲线的日期范围无效。</translation>
+    </message>
+    <message>
+        <source>The yield curve source returned an unreadable response.</source>
+        <translation>无法解析收益率曲线数据源返回的内容。</translation>
+    </message>
+    <message>
+        <source>The yield curve data script could not complete. Try again.</source>
+        <translation>收益率曲线数据脚本未能执行完毕。请重试。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::DatabentoService</name>
+    <message>
+        <source>Could not read the stored Databento API key: %1. Nothing was sent; try again in a moment.</source>
+        <translation>无法读取已保存的 Databento API 密钥：%1。未发送任何数据，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Choose a dataset, schema, symbol and a valid date range first.</source>
+        <translation>请先选择数据集、数据模式、标的代码和有效的日期范围。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::HttpClient</name>
+    <message>
+        <source>The Fincept server has temporarily blocked your IP address.</source>
+        <translation>Fincept 服务器已暂时封锁你的 IP 地址。</translation>
+    </message>
+    <message numerus="yes">
+        <source>This is a temporary network block, not a problem with your account: it lifts in about %n minute(s).</source>
+        <translation>
+            <numerusform>此临时网络限制与账户无关，约 %n 分钟后解除。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>This is a temporary network block, not a problem with your account: it usually lifts within 30 minutes (up to 24 hours if it repeats).</source>
+        <translation>此临时网络限制与账户无关，通常会在 30 分钟内解除（反复触发时最长 24 小时）。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::placeholder::PlaceholderBadge</name>
+    <message>
+        <source>PLACEHOLDER</source>
+        <translation>占位数据</translation>
+    </message>
+    <message>
+        <source>Example data for display only.</source>
+        <translation>示例数据，仅供展示。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::python::PythonRunner</name>
+    <message>
+        <source>Analytics libraries are still installing (%1%). This feature will work when setup finishes.</source>
+        <translation>分析库仍在安装中（%1%），安装完成后即可使用此功能。</translation>
+    </message>
+    <message>
+        <source>Python is not set up yet — click PYTHON ENV · SET UP in the status bar, or open Settings → Python Env.</source>
+        <translation>尚未配置 Python。请点击状态栏中的“Python 环境 · 设置”，或打开“设置 → Python 环境”。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::common::PaperBlotterPanel</name>
+    <message>
+        <source>No open paper positions</source>
+        <translation>模拟账户暂无持仓</translation>
+    </message>
+    <message>
+        <source>Paper trading summary</source>
+        <translation>模拟交易概览</translation>
+    </message>
+    <message>
+        <source>SQUARE OFF ALL</source>
+        <translation>全部平仓</translation>
+    </message>
+    <message>
+        <source>Square off all open paper positions</source>
+        <translation>平掉模拟账户中的全部持仓</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>Avg</source>
+        <translation>均价</translation>
+    </message>
+    <message>
+        <source>LTP</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>Qty</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>标的代码</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>P&amp;L %</source>
+        <translation>盈亏率（%）</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Open paper positions</source>
+        <translation>模拟持仓</translation>
+    </message>
+    <message>
+        <source>Working paper orders</source>
+        <translation>模拟盘未成交委托</translation>
+    </message>
+    <message>
+        <source>Executed paper trades</source>
+        <translation>模拟盘成交明细</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Orders</source>
+        <translation>委托</translation>
+    </message>
+    <message>
+        <source>Trades</source>
+        <translation>成交明细</translation>
+    </message>
+    <message>
+        <source>Exit</source>
+        <translation>平仓</translation>
+    </message>
+    <message>
+        <source>Exit %1 position</source>
+        <translation>平掉 %1 的持仓</translation>
+    </message>
+    <message>
+        <source>Close %1 at market</source>
+        <translation>按市价平掉 %1 的持仓</translation>
+    </message>
+    <message>
+        <source>MKT</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>%1 open · unrealized %2</source>
+        <translation>持仓 %1 笔 · 未实现盈亏 %2</translation>
+    </message>
+    <message>
+        <source>Exit %1 failed: %2</source>
+        <translation>%1 平仓失败：%2</translation>
+    </message>
+    <message>
+        <source>no reason given</source>
+        <translation>未提供原因</translation>
+    </message>
+    <message>
+        <source>Square off all</source>
+        <translation>全部平仓</translation>
+    </message>
+    <message>
+        <source>Close all %1 open paper position(s) at market?</source>
+        <translation>确认按市价平掉模拟账户中的全部 %1 笔持仓吗？</translation>
+    </message>
+    <message>
+        <source>Closed %1 of %2 — %3</source>
+        <translation>共 %2 笔，已平仓 %1 笔 — %3</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::updater::FlatpakInstaller</name>
+    <message>
+        <source>Opening your system's software installer…</source>
+        <translation>正在打开系统的软件安装程序…</translation>
+    </message>
+    <message>
+        <source>Your system's software installer has been opened to finish the update to version %1. When it is done, close Fincept Terminal and open it again.</source>
+        <translation>已打开系统的软件安装程序，请在其中完成到 %1 版的更新。完成后请关闭并重新打开 Fincept Terminal。</translation>
+    </message>
+    <message>
+        <source>Your system's software installer could not be opened. Install the update from a terminal with:
+flatpak install --user %1</source>
+        <translation>无法打开系统的软件安装程序。请在终端中运行以下命令安装更新：
+flatpak install --user %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::updater::MacBundleInstaller</name>
+    <message>
+        <source>The downloaded update could not be found:
+%1</source>
+        <translation>找不到已下载的更新包：
+%1</translation>
+    </message>
+    <message>
+        <source>The update was not installed because the password prompt was closed. Nothing has been changed.</source>
+        <translation>密码提示窗口已关闭，未安装更新。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Restarting Fincept Terminal…</source>
+        <translation>正在重启 Fincept Terminal…</translation>
+    </message>
+    <message>
+        <source>The installed Fincept Terminal could not be found, so it cannot be replaced. Nothing has been changed.</source>
+        <translation>找不到已安装的 Fincept Terminal，无法替换。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>No temporary folder could be created for the update. Nothing has been changed.</source>
+        <translation>无法为更新创建临时文件夹。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Opening the downloaded update…</source>
+        <translation>正在打开已下载的更新包…</translation>
+    </message>
+    <message>
+        <source>The downloaded update could not be opened. Nothing has been changed.</source>
+        <translation>无法打开已下载的更新包。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The downloaded update does not contain the Fincept Terminal app. Nothing has been changed.</source>
+        <translation>下载的更新包中没有 Fincept Terminal 应用。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The downloaded update is not this edition of Fincept Terminal, so it was not installed. Nothing has been changed.</source>
+        <translation>下载的更新包与当前 Fincept Terminal 版本类型不符，未安装。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Checking the update's signature…</source>
+        <translation>正在验证更新包的签名…</translation>
+    </message>
+    <message>
+        <source>The downloaded update does not carry a valid signature, so it was not installed. Nothing has been changed.</source>
+        <translation>下载的更新包没有有效签名，未安装。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The downloaded update was not signed by the publisher of this Fincept Terminal, so it was not installed. Nothing has been changed.</source>
+        <translation>下载的更新包与当前 Fincept Terminal 的签名发布者不一致，未安装。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Copying the new version…</source>
+        <translation>正在拷贝新版本…</translation>
+    </message>
+    <message>
+        <source>The new version could not be copied (%1). Nothing has been changed.</source>
+        <translation>无法拷贝新版本（%1）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Copying the new version. macOS will ask for an administrator password…</source>
+        <translation>正在拷贝新版本。macOS 将提示你输入管理员密码…</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal %1 will be installed when you close Fincept Terminal. Open it again afterwards.</source>
+        <translation>关闭 Fincept Terminal 时将安装 Fincept Terminal %1。安装完成后请重新打开。</translation>
+    </message>
+    <message>
+        <source>The update could not be handed over (%1). Nothing has been changed.</source>
+        <translation>无法将更新交给安装程序（%1）。未做任何更改。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::updater::PackageInstaller</name>
+    <message>
+        <source>The downloaded update could not be found:
+%1</source>
+        <translation>找不到已下载的更新包：
+%1</translation>
+    </message>
+    <message>
+        <source>This system has no way to ask for the administrator password that installing the update needs. Install %1 with your system's package manager instead.</source>
+        <translation>安装更新需要管理员密码，但系统无法显示密码提示。请使用系统的软件包管理器安装 %1。</translation>
+    </message>
+    <message>
+        <source>No package manager was found to install %1.</source>
+        <translation>未找到可安装 %1 的软件包管理器。</translation>
+    </message>
+    <message>
+        <source>Installing the update. Your system will ask for your password.</source>
+        <translation>正在安装更新。系统将提示你输入密码。</translation>
+    </message>
+    <message>
+        <source>The package manager could not be started (%1). Nothing has been changed.</source>
+        <translation>无法启动软件包管理器（%1）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The package manager stopped unexpectedly. Your system may report details:
+%1</source>
+        <translation>软件包管理器意外停止。系统可能提供了详细信息：
+%1</translation>
+    </message>
+    <message>
+        <source>The update was not installed because the password prompt was closed. Nothing has been changed.</source>
+        <translation>密码提示窗口已关闭，未安装更新。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The update was not installed because the system did not allow it (wrong password or no administrator rights). Nothing has been changed.</source>
+        <translation>系统拒绝安装更新（密码错误或没有管理员权限）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The package manager could not install the update (exit code %1):
+%2</source>
+        <translation>软件包管理器无法安装更新（退出代码 %1）：
+%2</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal %1 is installed. Close Fincept Terminal and open it again to use the new version.</source>
+        <translation>已安装 Fincept Terminal %1。请关闭并重新打开 Fincept Terminal 以使用新版本。</translation>
+    </message>
+    <message>
+        <source>Restarting Fincept Terminal…</source>
+        <translation>正在重启 Fincept Terminal…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::updater::UpdateDownloader</name>
+    <message>
+        <source>This update cannot be checked for integrity, so it was not downloaded.</source>
+        <translation>无法验证此更新包的完整性，已取消下载。</translation>
+    </message>
+    <message>
+        <source>The update could not be saved in %1.
+%2</source>
+        <translation>无法将更新包保存到 %1。
+%2</translation>
+    </message>
+    <message>
+        <source>The downloaded file is larger than expected, so it was discarded. Please try again.</source>
+        <translation>下载的文件大于预期，已丢弃。请重试。</translation>
+    </message>
+    <message>
+        <source>The disk is full, so the update could not be saved. Free up some disk space and try again.</source>
+        <translation>磁盘已满，无法保存更新包。请释放磁盘空间后重试。</translation>
+    </message>
+    <message>
+        <source>The update could not be saved to disk.
+%1</source>
+        <translation>无法将更新包写入磁盘。
+%1</translation>
+    </message>
+    <message>
+        <source>The download stopped because no data arrived for a minute. Check your internet connection and try again.</source>
+        <translation>已连续一分钟未收到数据，下载已停止。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>The update file could not be fetched from the server (error %1). Please try again later.</source>
+        <translation>无法从服务器获取更新文件（错误 %1）。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>The update could not be downloaded. Check your internet connection and try again.
+%1</source>
+        <translation>无法下载更新包。请检查网络连接后重试。
+%1</translation>
+    </message>
+    <message>
+        <source>The download was incomplete, so it was discarded. Please try again.</source>
+        <translation>下载不完整，已丢弃该文件。请重试。</translation>
+    </message>
+    <message>
+        <source>Received %1 of %2 bytes.</source>
+        <translation>已接收 %1 字节，共 %2 字节。</translation>
+    </message>
+    <message>
+        <source>The downloaded file failed its integrity check, so it was deleted. It may have been damaged on the way. Please try again.</source>
+        <translation>下载的文件未通过完整性校验，已删除。文件可能在传输过程中损坏。请重试。</translation>
+    </message>
+    <message>
+        <source>The update could not be saved, because an older download in the same place could not be replaced:
+%1</source>
+        <translation>无法替换同一位置的旧文件，未能保存更新包：
+%1</translation>
+    </message>
+    <message>
+        <source>The update could not be saved:
+%1</source>
+        <translation>无法保存更新包：
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::updater::WindowsIfwInstaller</name>
+    <message>
+        <source>The downloaded installer could not be found:
+%1</source>
+        <translation>找不到已下载的安装程序：
+%1</translation>
+    </message>
+    <message>
+        <source>The installation folder of Fincept Terminal could not be found, so the update cannot be applied. Nothing has been changed.</source>
+        <translation>找不到 Fincept Terminal 安装文件夹，无法更新。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Checking the installer's signature…</source>
+        <translation>正在验证安装程序的签名…</translation>
+    </message>
+    <message>
+        <source>The downloaded installer does not carry a valid Fincept signature, so it was not started. Nothing has been changed.</source>
+        <translation>下载的安装程序没有有效的 Fincept 签名，未启动。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The downloaded installer is signed by "%1", not by the publisher of this Fincept Terminal, so it was not started. Nothing has been changed.</source>
+        <translation>下载的安装程序由“%1”签名，与当前 Fincept Terminal 的发布者不符，未启动。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Starting the installer…</source>
+        <translation>正在启动安装程序…</translation>
+    </message>
+    <message>
+        <source>The installer could not be started (Windows error %1). Nothing has been changed.</source>
+        <translation>无法启动安装程序（Windows 错误 %1）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The installer closed right after it started (exit code %1). Nothing has been changed.</source>
+        <translation>安装程序启动后立即退出（退出代码 %1）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The installer is updating Fincept Terminal to version %1. Fincept Terminal closes now and opens again when the update is done.</source>
+        <translation>安装程序正在将 Fincept Terminal 更新至 %1 版。Fincept Terminal 即将关闭，更新完成后将重新打开。</translation>
+    </message>
+</context>
+<context>
+    <name>CloudSyncEngine</name>
+    <message>
+        <source>Fincept Cloud Sync is not available on the server yet (the cloud API answered HTTP %1). Nothing was changed; your data stays on this device.</source>
+        <translation>服务器暂不支持 Fincept 云同步（云端 API 返回 HTTP %1）。未做任何更改，数据仍保存在此设备上。</translation>
+    </message>
+    <message>
+        <source>Cloud sync is paused: the server does not offer Fincept Cloud Sync (HTTP %1). Local saves are unaffected. It is checked again at the next start or with Refresh now.</source>
+        <translation>服务器不支持 Fincept 云同步（HTTP %1），已暂停同步。本地保存不受影响。下次启动时会再次检查，也可点击“立即刷新”。</translation>
+    </message>
+    <message>
+        <source>The Fincept Cloud service did not accept your sign-in (HTTP %1). Nothing was changed. Sign in again, then retry.</source>
+        <translation>Fincept 云服务未接受登录请求（HTTP %1）。未做任何更改。请重新登录后再试。</translation>
+    </message>
+    <message>
+        <source>Cloud sync is paused: the cloud service did not accept your sign-in (HTTP %1). Local saves are unaffected. Sign in again, or press Refresh now.</source>
+        <translation>云服务未接受登录请求（HTTP %1），已暂停同步。本地保存不受影响。请重新登录或点击“立即刷新”。</translation>
+    </message>
+    <message>
+        <source>Could not reach the Fincept Cloud service. Nothing was changed. Check your connection and try again.</source>
+        <translation>无法连接 Fincept 云服务。未做任何更改。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>The Fincept Cloud service is not answering normally (HTTP %1). Nothing was changed. Try again later.</source>
+        <translation>Fincept 云服务响应异常（HTTP %1）。未做任何更改。请稍后重试。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::DebugOverlay</name>
+    <message>
+        <source>frame %1  panels:%2  active:%3</source>
+        <translation>窗口 %1  面板：%2  活动中：%3</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>frame ?</source>
+        <translation>窗口未知</translation>
+    </message>
+    <message>
+        <source>hub topics:%1  rate:%2/s</source>
+        <translation>数据中心主题：%1  速率：%2 条/秒</translation>
+    </message>
+    <message>
+        <source>%1
+all panels:%2  %3</source>
+        <translation>%1
+面板总数：%2  %3</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::PaintedChart</name>
+    <message>
+        <source>Loading...</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>Could not load data</source>
+        <translation>无法加载数据</translation>
+    </message>
+    <message>
+        <source>No data</source>
+        <translation>暂无数据</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::DataNormalizationService</name>
+    <message>
+        <source>Base URL must start with http:// or https:// (got "%1")</source>
+        <translation>基础网址必须以 http:// 或 https:// 开头（当前为“%1”）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::DeepgramSttProvider</name>
+    <message>
+        <source>Could not read the stored Deepgram API key: %1. Voice input was not started — try again in a moment.</source>
+        <translation>无法读取已保存的 Deepgram API 密钥：%1。未启动语音输入，请稍后重试。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::DeepgramTtsProvider</name>
+    <message>
+        <source>Could not read the stored Deepgram API key: %1. The reply was not spoken — try again in a moment.</source>
+        <translation>无法读取已保存的 Deepgram API 密钥：%1。未朗读回复，请稍后重试。</translation>
+    </message>
+</context>
+<context>
+    <name>InstallContext</name>
+    <message>
+        <source>This copy of Fincept Terminal was not installed from a release package, so it cannot update itself.</source>
+        <translation>当前的 Fincept Terminal 并非通过正式发布的安装包安装，无法自动更新。</translation>
+    </message>
+    <message>
+        <source>Updates are not published for this kind of computer, so Fincept Terminal cannot update itself.</source>
+        <translation>Fincept Terminal 未提供适用于此类计算机的更新，无法自动更新。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal is running from a temporary or read-only location, so it cannot update itself. Move Fincept Terminal to your Applications folder, then open it again.</source>
+        <translation>Fincept Terminal 正从临时位置或只读位置运行，无法自动更新。请将 Fincept Terminal 移至“应用程序”文件夹，再重新打开。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal is no longer published as an AppImage, so this copy cannot update itself. Install the Flatpak (recommended) or, on Ubuntu and Debian, the .deb package from %1, then delete this AppImage.</source>
+        <translation>Fincept Terminal 已停止发布 AppImage 版本，当前版本无法自动更新。请从 %1 安装 Flatpak 版（推荐），或在 Ubuntu 和 Debian 上安装 .deb 包，然后删除此 AppImage。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal is no longer published as an .rpm package, so this copy cannot update itself. Install the Flatpak from %1, then remove the %2 package with your package manager.</source>
+        <translation>Fincept Terminal 已停止发布 .rpm 包，当前版本无法自动更新。请从 %1 安装 Flatpak 版，然后用系统的软件包管理器移除 %2 软件包。</translation>
+    </message>
+    <message>
+        <source>This system has no way to ask for the administrator password that installing the update needs. Install the new version with your system's package manager instead.</source>
+        <translation>安装更新需要管理员密码，但系统无法显示密码提示。请使用系统的软件包管理器安装新版本。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::fincept_data::FinceptDataService</name>
+    <message>
+        <source>This data needs a newer Fincept server — it will appear here once the server is upgraded.</source>
+        <translation>此数据需要更高版本的 Fincept 服务器，服务器升级后即可显示。</translation>
+    </message>
+    <message>
+        <source>&lt;1 min</source>
+        <translation>不足 1 分钟</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n min</source>
+        <translation>
+            <numerusform>%n 分钟</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n h</source>
+        <translation>
+            <numerusform>%n 小时</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n d</source>
+        <translation>
+            <numerusform>%n 天</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>This dataset is not available on this Fincept server: its data source is not configured there.</source>
+        <translation>此 Fincept 服务器尚未配置相应数据源，无法提供此数据集。</translation>
+    </message>
+    <message>
+        <source>This Fincept server does not offer this dataset yet — it will appear here once the server is upgraded.</source>
+        <translation>此 Fincept 服务器暂不提供该数据集，服务器升级后即可显示。</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept to load this data.</source>
+        <translation>请登录 Fincept 加载此数据。</translation>
+    </message>
+    <message>
+        <source>Not enough Fincept credits for this request. Nothing was charged.</source>
+        <translation>Fincept 点数不足，无法完成此次请求。未扣费。</translation>
+    </message>
+    <message>
+        <source>%1 Nothing was charged.</source>
+        <translation>%1 未扣费。</translation>
+    </message>
+    <message>
+        <source>The Fincept server refused this request (HTTP 403).</source>
+        <translation>Fincept 服务器拒绝了此请求（HTTP 403）。</translation>
+    </message>
+    <message>
+        <source>No data found for this request.</source>
+        <translation>未找到符合请求条件的数据。</translation>
+    </message>
+    <message>
+        <source>The server did not accept this request.</source>
+        <translation>服务器未接受此请求。</translation>
+    </message>
+    <message>
+        <source>The server did not accept this request: %1</source>
+        <translation>服务器未接受此请求：%1</translation>
+    </message>
+    <message>
+        <source>Your plan's request limit was reached.</source>
+        <translation>已达到当前套餐的请求次数上限。</translation>
+    </message>
+    <message>
+        <source>Try again after %1.</source>
+        <translation>请在 %1 后重试。</translation>
+    </message>
+    <message>
+        <source>The data source is at its request limit on this server. Try again after %1.</source>
+        <translation>此服务器上的数据源已达到请求次数上限。请在 %1 后重试。</translation>
+    </message>
+    <message>
+        <source>The data source is rate-limiting requests. Try again after %1.</source>
+        <translation>数据源正在限制请求频率。请在 %1 后重试。</translation>
+    </message>
+    <message>
+        <source>This data source is not configured on this Fincept server.</source>
+        <translation>此 Fincept 服务器尚未配置该数据源。</translation>
+    </message>
+    <message>
+        <source>%1 — try again later.</source>
+        <translation>%1 — 请稍后重试。</translation>
+    </message>
+    <message>
+        <source>The data source is not answering</source>
+        <translation>数据源无响应</translation>
+    </message>
+    <message>
+        <source>The data source did not answer in time — try again in a moment.</source>
+        <translation>数据源响应超时，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Could not reach the Fincept server.</source>
+        <translation>无法连接 Fincept 服务器。</translation>
+    </message>
+    <message>
+        <source>Could not reach the Fincept server: %1</source>
+        <translation>无法连接 Fincept 服务器：%1</translation>
+    </message>
+    <message>
+        <source>The Fincept server sent an unexpected answer.</source>
+        <translation>Fincept 服务器响应异常。</translation>
+    </message>
+    <message>
+        <source>The Fincept server answered HTTP %1.</source>
+        <translation>Fincept 服务器返回 HTTP %1。</translation>
+    </message>
+    <message>
+        <source>The Fincept server answered HTTP %1: %2</source>
+        <translation>Fincept 服务器返回 HTTP %1：%2</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>%1 old</source>
+        <translation>距今 %1</translation>
+    </message>
+    <message>
+        <source>%1-min delayed</source>
+        <translation>延迟 %1 分钟</translation>
+    </message>
+    <message>
+        <source>the source is rate-limiting</source>
+        <translation>数据源限流</translation>
+    </message>
+    <message>
+        <source>the source timed out</source>
+        <translation>数据源响应超时</translation>
+    </message>
+    <message>
+        <source>the source is not answering</source>
+        <translation>数据源无响应</translation>
+    </message>
+    <message>
+        <source>STALE (%1) — %2</source>
+        <translation>数据已过期（%1）— %2</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::SymbolChip</name>
+    <message>
+        <source>%1
+Left-click: broadcast to Group A
+Drag: send to any panel
+Right-click: menu</source>
+        <translation>%1
+左键单击：广播至 A 组
+拖动：发送至任意面板
+右键单击：打开菜单</translation>
+    </message>
+    <message>
+        <source>Copy Ticker</source>
+        <translation>复制标的代码</translation>
+    </message>
+    <message>
+        <source>Remove Pin</source>
+        <translation>取消固定</translation>
+    </message>
+    <message>
+        <source>Broadcast to %1  (%2)</source>
+        <translation>广播至 %1（%2）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::UpdateService</name>
+    <message>
+        <source>Restarting Fincept Terminal…</source>
+        <translation>正在重启 Fincept Terminal…</translation>
+    </message>
+    <message>
+        <source>The update server sent an unexpected answer. Please try again later.</source>
+        <translation>更新服务器响应异常。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Could not reach the update server. Check your internet connection and try again.</source>
+        <translation>无法连接更新服务器。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>No update information is available right now. New versions are also listed on the download page.</source>
+        <translation>暂时没有可用的更新信息。也可以在下载页面查看最新版本。</translation>
+    </message>
+    <message>
+        <source>The update server is not answering correctly right now. Please try again later.</source>
+        <translation>更新服务器当前响应异常。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Server response: %1</source>
+        <translation>服务器响应：%1</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal %1 is available (you have %2).</source>
+        <translation>Fincept Terminal %1 已发布（当前版本为 %2）。</translation>
+    </message>
+    <message>
+        <source>This is a development build of Fincept Terminal (%1), so it cannot check for updates. Released versions are published on the releases page.</source>
+        <translation>当前为 Fincept Terminal 开发版（%1），无法检查更新。可在发布页面查看正式版本。</translation>
+    </message>
+    <message>
+        <source>Checking for updates…</source>
+        <translation>正在检查更新…</translation>
+    </message>
+    <message>
+        <source>The update server sent an empty answer. Please try again later.</source>
+        <translation>更新服务器返回了空响应。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>The update information did not pass the authenticity check, so it was ignored. Nothing was downloaded.</source>
+        <translation>更新信息未通过真实性验证，已忽略。未下载任何文件。</translation>
+    </message>
+    <message>
+        <source>The update information could not be read. Please try again later.</source>
+        <translation>无法读取更新信息。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal is up to date (version %1).</source>
+        <translation>Fincept Terminal 已是最新版本（%1）。</translation>
+    </message>
+    <message>
+        <source>This release has no package for this kind of installation, so it cannot be installed automatically. Download it from the releases page instead.</source>
+        <translation>此次发布没有适用于当前安装方式的更新包，无法自动安装。请前往发布页面下载。</translation>
+    </message>
+    <message>
+        <source>This installation of Fincept Terminal cannot be updated automatically. Download the new version from the releases page instead.</source>
+        <translation>当前安装的 Fincept Terminal 无法自动更新。请前往发布页面下载新版本。</translation>
+    </message>
+    <message>
+        <source>The update could not be saved, because the folder %1 could not be created.</source>
+        <translation>无法创建文件夹 %1，未能保存更新包。</translation>
+    </message>
+    <message>
+        <source>There is not enough free disk space for the update: it needs %1, but only %2 is free. Free up some disk space and try again.</source>
+        <translation>更新需要 %1 磁盘空间，目前仅剩 %2。请释放磁盘空间后重试。</translation>
+    </message>
+    <message>
+        <source>Verifying the download…</source>
+        <translation>正在验证下载的文件…</translation>
+    </message>
+    <message>
+        <source>Downloading Fincept Terminal %1…</source>
+        <translation>正在下载 Fincept Terminal %1…</translation>
+    </message>
+    <message>
+        <source>Installing Fincept Terminal %1…</source>
+        <translation>正在安装 Fincept Terminal %1…</translation>
+    </message>
+    <message>
+        <source>Could not check for updates.</source>
+        <translation>无法检查更新。</translation>
+    </message>
+    <message>
+        <source>The update did not complete.</source>
+        <translation>更新未完成。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::cloud::CloudSyncEngine</name>
+    <message>
+        <source>Sign in to enable cloud sync.</source>
+        <translation>登录以启用云同步。</translation>
+    </message>
+    <message>
+        <source>Cloud sync is on, but the safety copy of your local data could not be made. %1</source>
+        <translation>已开启云同步，但无法备份本地数据。%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::WebScrapeService</name>
+    <message>
+        <source>Invalid URL</source>
+        <translation>网址无效</translation>
+    </message>
+    <message>
+        <source>Only http:// and https:// URLs are supported</source>
+        <translation>仅支持以 http:// 或 https:// 开头的网址</translation>
+    </message>
+    <message>
+        <source>URL has no host</source>
+        <translation>网址缺少主机名</translation>
+    </message>
+    <message>
+        <source>Put credentials in the request headers, not in the URL</source>
+        <translation>请将凭据放在请求头中，避免写入网址</translation>
+    </message>
+    <message>
+        <source>Response is larger than the %1 MB limit</source>
+        <translation>响应大小超过 %1 MB 的限制</translation>
+    </message>
+    <message>
+        <source>Timed out after %1 s</source>
+        <translation>等待 %1 秒后超时</translation>
+    </message>
+    <message>
+        <source>No data for %1 s — timed out</source>
+        <translation>已连续 %1 秒未收到数据，请求超时</translation>
+    </message>
+    <message>
+        <source>HTTP %1 %2</source>
+        <translation>HTTP %1 %2</translation>
+    </message>
+    <message>
+        <source>Empty response</source>
+        <translation>响应为空</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::feeds::FeedCardView</name>
+    <message>
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1m ago</source>
+        <translation>%1 分钟前</translation>
+    </message>
+    <message>
+        <source>%1h ago</source>
+        <translation>%1 小时前</translation>
+    </message>
+    <message>
+        <source>%1d ago</source>
+        <translation>%1 天前</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::feeds::FeedConfigDialog</name>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Add Feed</source>
+        <translation>添加订阅源</translation>
+    </message>
+    <message>
+        <source>Edit Feed</source>
+        <translation>编辑订阅源</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>卡片</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>手动</translation>
+    </message>
+    <message>
+        <source>Store history (offline cache + past items)</source>
+        <translation>保存历史记录（离线缓存和过往条目）</translation>
+    </message>
+    <message>
+        <source>Keep fetched items in the local database so they show when the feed is unreachable, and can be queried later.</source>
+        <translation>将已获取的条目保存到本地数据库，以便在无法连接订阅源时查看，也方便日后查询。</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>URL</source>
+        <translation>网址</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新间隔</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>显示方式</translation>
+    </message>
+    <message>
+        <source>Parse</source>
+        <translation>解析方式</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>格式</translation>
+    </message>
+    <message>
+        <source>Records</source>
+        <translation>记录</translation>
+    </message>
+    <message>
+        <source>The repeating tag/element that marks one entry (auto-filled by Discover).</source>
+        <translation>标识单条记录的重复标签或元素。探测字段时会自动填入。</translation>
+    </message>
+    <message>
+        <source>🔍 Discover fields from feed</source>
+        <translation>🔍 探测订阅源字段</translation>
+    </message>
+    <message>
+        <source>Pick what each tag is, rename it, or remove it. Add your own with “+ Add field”.</source>
+        <translation>为各标签选择用途、重命名或移除标签。点击“+ 添加字段”可自行添加。</translation>
+    </message>
+    <message>
+        <source>+ Add field</source>
+        <translation>+ 添加字段</translation>
+    </message>
+    <message>
+        <source>Test / Preview</source>
+        <translation>测试 / 预览</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Delete feed</source>
+        <translation>删除订阅源</translation>
+    </message>
+    <message>
+        <source>Delete this feed and its stored history? This cannot be undone.</source>
+        <translation>确认删除此订阅源及其已保存的历史记录吗？此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>Enter the address of the feed you want to add.</source>
+        <translation>请输入要添加的订阅源地址。</translation>
+    </message>
+    <message>
+        <source>URL required</source>
+        <translation>请填写网址</translation>
+    </message>
+    <message>
+        <source>Feed name</source>
+        <translation>订阅源名称</translation>
+    </message>
+    <message>
+        <source>Feed URL</source>
+        <translation>订阅源网址</translation>
+    </message>
+    <message>
+        <source>Refresh interval in seconds</source>
+        <translation>刷新间隔（秒）</translation>
+    </message>
+    <message>
+        <source>Display mode</source>
+        <translation>显示模式</translation>
+    </message>
+    <message>
+        <source>Parse mode</source>
+        <translation>解析模式</translation>
+    </message>
+    <message>
+        <source>Feed format</source>
+        <translation>订阅源格式</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>表格列</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Summary</source>
+        <translation>摘要</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>链接</translation>
+    </message>
+    <message>
+        <source>Title/Summary/Link/Time feed the card view; Column shows only in the table.</source>
+        <translation>卡片显示标题、摘要、链接和时间。选择“表格列”后，该字段仅在表格中显示。</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>显示名称</translation>
+    </message>
+    <message>
+        <source>Which feed tag to read this from.</source>
+        <translation>选择要读取此字段的订阅源标签。</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Discovering…</source>
+        <translation>正在探测…</translation>
+    </message>
+    <message>
+        <source>e.g. %1</source>
+        <translation>例如：%1</translation>
+    </message>
+    <message>
+        <source>✗ Enter a feed URL first.</source>
+        <translation>✗ 请先输入订阅源网址。</translation>
+    </message>
+    <message>
+        <source>Testing…</source>
+        <translation>正在测试…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::feeds::FeedMonitor</name>
+    <message>
+        <source>Fetching…</source>
+        <translation>正在获取…</translation>
+    </message>
+    <message>
+        <source>Access denied / not a feed</source>
+        <translation>访问被拒绝或该地址不是订阅源</translation>
+    </message>
+    <message>
+        <source>No items parsed</source>
+        <translation>未解析出任何条目</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>已更新</translation>
+    </message>
+    <message>
+        <source>%1 items</source>
+        <translation>%1 条记录</translation>
+    </message>
+    <message>
+        <source>%1 tags found</source>
+        <translation>发现 %1 个标签</translation>
+    </message>
+    <message>
+        <source>Couldn't read the feed structure</source>
+        <translation>无法读取订阅源结构</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::feeds::FeedPanel</name>
+    <message>
+        <source>FEEDS</source>
+        <translation>订阅源</translation>
+    </message>
+    <message>
+        <source>+ Add Feed</source>
+        <translation>+ 添加订阅源</translation>
+    </message>
+    <message>
+        <source>No feeds configured.
+Click “+ Add Feed”.</source>
+        <translation>尚未配置订阅源。
+点击“+ 添加订阅源”。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::feeds::FeedTableView</name>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>标题</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::feeds::FeedView</name>
+    <message>
+        <source>Refresh now</source>
+        <translation>立即刷新</translation>
+    </message>
+    <message>
+        <source>Pop out</source>
+        <translation>在独立窗口中打开</translation>
+    </message>
+    <message>
+        <source>Configure</source>
+        <translation>配置</translation>
+    </message>
+    <message>
+        <source>Dock back into panel</source>
+        <translation>移回面板</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::feeds::FloatingFeedWindow</name>
+    <message>
+        <source>Feed — %1</source>
+        <translation>订阅源 — %1</translation>
     </message>
 </context>
 </TS>
