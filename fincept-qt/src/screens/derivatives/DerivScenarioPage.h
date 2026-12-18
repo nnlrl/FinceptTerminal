@@ -65,6 +65,7 @@ class DerivScenarioPage : public QWidget {
     void update_source_rows();
     void render(const QJsonObject& payload);
     void set_view(int index);
+    void set_stress_columns();
     void save_stress();
     void restore_stress();
     bool position(services::options::strategy::Spec* spec, services::options::strategy::Market* m, double* atm_iv,

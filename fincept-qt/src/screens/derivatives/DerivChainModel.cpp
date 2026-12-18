@@ -5,6 +5,8 @@
 
 #include <QColor>
 #include <QFont>
+#include <QHeaderView>
+#include <QTableView>
 
 #include <algorithm>
 #include <cmath>
@@ -30,6 +32,18 @@ QString dcm_int(qint64 v) {
 }
 
 } // namespace
+
+void fit_chain_columns(QTableView* table) {
+    auto* header = table->horizontalHeader();
+    const auto* model = table->model();
+    int width = table->fontMetrics().horizontalAdvance(QStringLiteral("0000-00-00")) + 12;
+    for (int i = 0; i < model->columnCount(); ++i) {
+        const QString label = model->headerData(i, Qt::Horizontal).toString();
+        width = std::max(width, header->fontMetrics().horizontalAdvance(label) + 16);
+    }
+    header->setMinimumSectionSize(width);
+    header->setSectionResizeMode(QHeaderView::Stretch);
+}
 
 DerivChainModel::DerivChainModel(QObject* parent) : QAbstractTableModel(parent) {}
 

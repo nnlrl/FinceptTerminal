@@ -6,8 +6,11 @@
 
 #include "screens/quantlib/QuantLibParamForm.h"
 
+#include "screens/quantlib/QuantLibGuide.h"
+
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QJsonArray>
@@ -484,10 +487,17 @@ void QuantLibParamForm::rebuild(const QJsonObject& values) {
         if ((f.kind == Kind::Number || f.kind == Kind::Integer) && ql_form_is_optional(endpoint_, key))
             f.nullable = true;
 
-        auto* label = new QLabel(key, fields_page_);
+        // Custom JSON keys are user data, including any that match catalog entries.
+        const auto caption = defaults_.contains(key) ? ql_field_label(endpoint_, key) : key;
+        auto* label = new QLabel(caption, fields_page_);
+        label->setTextFormat(Qt::PlainText);
+        label->setWordWrap(true);
+        label->setToolTip(key);
         label->setObjectName("qlFieldLabel");
         QWidget* editor = make_editor(f, val);
         label->setBuddy(editor);
+        editor->setAccessibleName(caption);
+        editor->setToolTip(key);
 
         QString hint;
         if (f.kind == Kind::Number || f.kind == Kind::Integer)
@@ -498,6 +508,7 @@ void QuantLibParamForm::rebuild(const QJsonObject& values) {
             hint = hint.isEmpty() ? tr("optional") : hint;
         auto* hint_label = new QLabel(hint, fields_page_);
         hint_label->setObjectName("qlFieldHint");
+        hint_label->setWordWrap(true);
 
         grid_->addWidget(label, row, 0);
         grid_->addWidget(editor, row, 1);
@@ -519,11 +530,13 @@ QWidget* QuantLibParamForm::make_editor(Field& field, const QJsonValue& value) {
         }
         case Kind::Choice: {
             auto* combo = new QComboBox(fields_page_);
-            combo->addItems(ql_form_choices(endpoint_, field.key));
+            // Localize only the declared choices. Custom values and request keys stay verbatim.
+            for (const auto& choice : ql_form_choices(endpoint_, field.key))
+                combo->addItem(QCoreApplication::translate("QuantLibChoice", choice.toUtf8().constData()), choice);
             const QString current = value.isString() ? value.toString() : value.toVariant().toString();
-            int idx = combo->findText(current, Qt::MatchFixedString);
+            int idx = combo->findData(current, Qt::UserRole, Qt::MatchFixedString);
             if (idx < 0 && !current.isEmpty()) {
-                combo->addItem(current); // keep a custom value rather than silently replacing it
+                combo->addItem(current, current); // keep a custom value rather than silently replacing it
                 idx = combo->count() - 1;
             }
             combo->setCurrentIndex(idx < 0 ? 0 : idx);
@@ -552,7 +565,6 @@ QWidget* QuantLibParamForm::make_editor(Field& field, const QJsonValue& value) {
             break;
         }
     }
-    editor->setAccessibleName(field.key);
     field.editor = editor;
     return editor;
 }
@@ -575,7 +587,7 @@ bool QuantLibParamForm::collect(QJsonObject* out, QString* error, QWidget** bad_
                 body.insert(f.key, static_cast<QCheckBox*>(f.editor)->isChecked());
                 break;
             case Kind::Choice:
-                body.insert(f.key, static_cast<QComboBox*>(f.editor)->currentText());
+                body.insert(f.key, static_cast<QComboBox*>(f.editor)->currentData().toString());
                 break;
             case Kind::Text:
                 body.insert(f.key, static_cast<QLineEdit*>(f.editor)->text());

@@ -92,7 +92,7 @@ void OISnapshotter::refresh(const QStringList& topics) {
         QString window;
         if (!parse_history_topic(topic, broker, token, window)) {
             LOG_WARN("OISnapshotter", QString("malformed history topic: %1").arg(topic));
-            hub.publish_error(topic, "malformed topic");
+            hub.publish_error(topic, tr("malformed topic"));
             continue;
         }
         const int days = days_for_window(window);

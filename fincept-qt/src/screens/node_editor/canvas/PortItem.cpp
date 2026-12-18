@@ -1,4 +1,5 @@
 #include "screens/node_editor/canvas/PortItem.h"
+#include "services/workflow/WorkflowLabels.h"
 
 #include "screens/node_editor/canvas/NodeItem.h"
 #include "ui/theme/ThemeManager.h"
@@ -14,7 +15,7 @@ PortItem::PortItem(const PortDef& def, NodeItem* parent_node)
     setAcceptHoverEvents(true);
     setCursor(Qt::CrossCursor);
     setZValue(2);
-    setToolTip(def_.label);
+    setToolTip(node_label(def_.label));
 }
 
 QPointF PortItem::scene_center() const {

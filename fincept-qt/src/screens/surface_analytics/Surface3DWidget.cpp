@@ -19,8 +19,8 @@ Surface3DWidget::Surface3DWidget(QWidget* parent) : QWidget(parent) {
     setAttribute(Qt::WA_OpaquePaintEvent);
 }
 
-void Surface3DWidget::set_surface(const std::vector<std::vector<float>>& grid, const std::string& x_label,
-                                  const std::string& y_label, const std::string& z_label, float min_val, float max_val,
+void Surface3DWidget::set_surface(const std::vector<std::vector<float>>& grid, const QString& x_label,
+                                  const QString& y_label, const QString& z_label, float min_val, float max_val,
                                   bool diverging, const std::vector<std::string>* col_labels,
                                   const std::vector<std::string>* row_labels) {
     grid_ = grid;
@@ -270,13 +270,15 @@ void Surface3DWidget::paintEvent(QPaintEvent*) {
         QPointF tp = proj(pos);
         QFontMetrics fm(painter.font());
         QRectF br = fm.boundingRect(text);
+        tp.setX(qBound(3.0, tp.x(), qMax(3.0, width() - br.width() - 3.0)));
+        tp.setY(qBound(2.0, tp.y(), qMax(2.0, height() - br.height() - 2.0)));
         painter.fillRect(QRectF(tp.x() - 3, tp.y() - 2, br.width() + 6, br.height() + 4), plate);
         painter.drawText(tp + QPointF(0, br.height()), text);
     };
 
-    draw_label(v3(0.0f, -1.45f, -1.0f), QString::fromStdString(x_label_));
-    draw_label(v3(-1.55f, 0.0f, -1.0f), QString::fromStdString(y_label_));
-    draw_label(v3(-1.0f, -1.45f, 0.0f), QString::fromStdString(z_label_));
+    draw_label(v3(0.0f, -1.45f, -1.0f), x_label_);
+    draw_label(v3(-1.55f, 0.0f, -1.0f), y_label_);
+    draw_label(v3(-1.0f, -1.45f, 0.0f), z_label_);
 
     // ---- Tick labels — primary text for visibility ----
     QFont tick_font = ui::fonts::font(-4);

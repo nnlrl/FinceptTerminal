@@ -7,6 +7,7 @@
 #include "core/logging/Logger.h"
 #include "services/company_snapshot/CompanySnapshotService.h"
 #include "services/markets/MarketDataService.h"
+#include "services/options/DerivText.h"
 #include "services/options/CurveDataService.h"
 #include "services/options/FreeOptionChainService.h"
 #include "services/options/VolSurface.h"
@@ -49,6 +50,8 @@
 #include <utility>
 
 namespace fincept::screens::deriv {
+
+namespace dt = services::options::deriv_text;
 
 namespace md = services::options::models;
 using services::options::CurveDataService;
@@ -279,7 +282,8 @@ QWidget* DerivPricerPage::build_bonds(QWidget* parent) {
     // Two compact cards of three short fields per row; the calculator's button under its form.
     // Widgets are created in reading order, which is the Tab order.
     auto* page = new QWidget(parent);
-    Card price = make_card(page, QStringLiteral("BOND"), tr("BOND PRICE CALCULATOR"));
+    Card price = make_card(page, tr("BOND"), tr("BOND PRICE CALCULATOR"));
+    book_.label(price.tag, QT_TR_NOOP("BOND"));
     book_.label(price.title, QT_TR_NOOP("BOND PRICE CALCULATOR"));
     QWidget* gh = nullptr;
     QGridLayout* g = grid_in(price.body, &gh);
@@ -342,7 +346,8 @@ QWidget* DerivPricerPage::build_equity(QWidget* parent) {
     auto* page = new QWidget(parent);
 
     // ── Pricing card ── (three short fields per row; the two long choices span the form)
-    Card card = make_card(page, QStringLiteral("OPT"), tr("OPTION PRICING"));
+    Card card = make_card(page, tr("OPT"), tr("OPTION PRICING"));
+    book_.label(card.tag, QT_TR_NOOP("OPT"));
     book_.label(card.title, QT_TR_NOOP("OPTION PRICING"));
     QWidget* gh = nullptr;
     QGridLayout* m = grid_in(card.body, &gh);
@@ -1060,7 +1065,7 @@ void DerivPricerPage::on_symbol_picked(const core::instrument::Instrument& inst)
                 self->market_ccy_ = q->currency;
             QString when;
             if (q->market_time > 0)
-                when = QDateTime::fromSecsSinceEpoch(q->market_time).toString(QStringLiteral("d MMM HH:mm"));
+                when = QDateTime::fromSecsSinceEpoch(q->market_time).toString(dt::timestamp_format());
             self->set_market_status([sym, price = q->price, ccy = self->market_ccy_, when] {
                 return tr("%1 spot %2 %3%4 (delayed quote)")
                     .arg(sym, num(price, 2), ccy, when.isEmpty() ? QString() : tr(" as of %1").arg(when));
@@ -1153,7 +1158,7 @@ void DerivPricerPage::apply_chain_iv(const DerivContext::ChainPtr& chain) {
         return;
     opt_vol_->setValue(iv * 100.0);
     iv_text_ = [iv, date = x.date, source = chain->source_label] {
-        return tr("IV %1 from the %2 smile (%3)").arg(vol_pct(iv), date.toString(Qt::ISODate), source);
+        return tr("IV %1 from the %2 smile (%3)").arg(vol_pct(iv), date.toString(Qt::ISODate), dt::label(source));
     };
     refresh_market_status();
 }

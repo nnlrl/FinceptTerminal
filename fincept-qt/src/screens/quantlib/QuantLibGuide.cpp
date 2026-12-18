@@ -202,6 +202,11 @@ const QHash<QString, QString>& ql_guide_words() {
 }
 
 QString ql_guide_words_of(const QString& segment) {
+    // Known endpoint segments have whole-phrase translations. Keep the English
+    // acronym expansion below for locales without a translation.
+    const auto label = QCoreApplication::translate("QuantLibSegment", segment.toUtf8().constData());
+    if (label != segment)
+        return label;
     QStringList out;
     const QStringList parts = segment.split(QLatin1Char('-'), Qt::SkipEmptyParts);
     for (int i = 0; i < parts.size(); ++i) {
@@ -219,6 +224,10 @@ QString ql_guide_words_of(const QString& segment) {
 } // namespace
 
 QString ql_endpoint_title(const QString& endpoint) {
+    if (endpoint == "numerical/fft/forward")
+        return ql_guide_tr("FFT · Forward");
+    if (endpoint == "numerical/linalg/inverse")
+        return ql_guide_tr("Linear algebra · Inverse");
     const QString leaf = ql_guide_words_of(endpoint.section(QLatin1Char('/'), -1));
     const QlGuideEntry* e = ql_guide_entry(endpoint);
     if (!e)
@@ -241,6 +250,21 @@ QString ql_endpoint_summary(const QString& endpoint) {
     const QlGuideEntry* e = ql_guide_entry(endpoint);
     return e ? ql_guide_tr(e->summary)
              : QCoreApplication::translate("QuantLibGuide", "Runs this QuantLib calculation with the inputs on the left.");
+}
+
+QString ql_field_label(const QString& endpoint, const QString& key) {
+    if (key == "rate") {
+        if (endpoint == "core/types/money/convert")
+            return QCoreApplication::translate("QuantLibFx", "rate");
+        if (endpoint.contains("/exponential/") || endpoint.contains("/poisson/"))
+            return QCoreApplication::translate("QuantLibIntensity", "rate");
+    }
+    if (endpoint.endsWith("/forward-rate") && (key == "df1" || key == "df2")) {
+        const auto label = QCoreApplication::translate("QuantLibField", "Discount factor %1");
+        if (label != "Discount factor %1")
+            return label.arg(key.right(1));
+    }
+    return QCoreApplication::translate("QuantLibField", key.toUtf8().constData());
 }
 
 QString ql_module_glyph(const QString& module_id) {

@@ -2,6 +2,7 @@
 
 #include "algo_engine/RiskLimits.h"
 #include "services/algo_trading/AlgoTradingTypes.h"
+#include "screens/algo_trading/DeploymentLabels.h"
 #include "trading/AccountManager.h"
 #include "trading/BrokerRegistry.h"
 #include "ui/formatting/NumberFormat.h"
@@ -102,7 +103,8 @@ void AlgoDeployDialog::refresh_backtest_note() {
     if (side_note_ && side_combo_) {
         const bool differs = side_combo_->currentData().toString() != backtested_side_;
         side_note_->setVisible(differs);
-        side_note_->setText(tr("Differs from the side the strategy was backtested on (%1).").arg(backtested_side_));
+        side_note_->setText(tr("Differs from the side the strategy was backtested on (%1).")
+                                .arg(deployment_label(backtested_side_)));
     }
 }
 
@@ -593,7 +595,7 @@ void AlgoDeployDialog::on_ok() {
                     strike += QStringLiteral(" ") + QString::number(l.strike_value);
                 trade_lines += tr("    %1. %2 %3 %4 × %5 lot(s)\n")
                                    .arg(i + 1)
-                                   .arg(l.side, l.kind, strike)
+                                   .arg(deployment_label(l.side), l.kind, strike)
                                    .arg(l.lots);
             }
             if (fno_legs_.isEmpty())
@@ -601,7 +603,7 @@ void AlgoDeployDialog::on_ok() {
         } else {
             trade_lines = tr("  Entry side:      %1\n"
                              "  Quantity:        %2\n")
-                              .arg(side_combo_->currentData().toString(), fmt::quantity(quantity_spin_->value(), 2));
+                              .arg(side_combo_->currentText(), fmt::quantity(quantity_spin_->value(), 2));
         }
 
         const QString terms = tr("You are about to deploy \"%1\" to LIVE trading.\n\n"

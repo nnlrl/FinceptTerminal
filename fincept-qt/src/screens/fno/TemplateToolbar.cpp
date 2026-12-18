@@ -3,6 +3,7 @@
 #include "services/options/StrategyTemplates.h"
 #include "ui/theme/Theme.h"
 
+#include <QCoreApplication>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
@@ -40,8 +41,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
                 template_combo_->insertSeparator(template_combo_->count());
             prev_cat = tpl.category;
         }
-        const QString text = QString("%1: %2").arg(strategy_category_str(tpl.category), tpl.name);
-        template_combo_->addItem(text, tpl.id);
+        template_combo_->addItem(QString(), tpl.id);
     }
     lay->addWidget(template_combo_);
 
@@ -91,6 +91,7 @@ TemplateToolbar::TemplateToolbar(QWidget* parent) : QWidget(parent) {
     use_btn_->setCursor(Qt::PointingHandCursor);
     connect(use_btn_, &QPushButton::clicked, this, &TemplateToolbar::on_use_clicked);
     lay->addWidget(use_btn_);
+    retranslateUi();
 
     setStyleSheet(QString("#fnoTemplateToolbar { background:%1; border-bottom:1px solid %2; }"
                           "#fnoToolbarLabel { color:%3; font-size:" + fincept::ui::fonts::px(-5) + "px; font-weight:700; "
@@ -131,6 +132,14 @@ void TemplateToolbar::changeEvent(QEvent* event) {
 }
 
 void TemplateToolbar::retranslateUi() {
+    for (const auto& tpl : catalog()) {
+        const int index = template_combo_->findData(tpl.id);
+        if (index < 0)
+            continue;
+        const auto category = QCoreApplication::translate("TemplatePickerPanel", strategy_category_str(tpl.category));
+        const auto name = QCoreApplication::translate("OptionTemplate", tpl.name.toUtf8().constData());
+        template_combo_->setItemText(index, QStringLiteral("%1: %2").arg(category, name));
+    }
     if (template_label_)
         template_label_->setText(tr("TEMPLATE"));
     if (width_label_)

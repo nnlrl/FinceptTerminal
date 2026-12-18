@@ -2,6 +2,8 @@
 // Surface Analytics — data types for 35 financial surface visualizations
 // Equity derivatives, fixed income, FX, credit, commodities, risk, macro
 
+#include <QtCore/qttranslation.h>
+
 #include <algorithm>
 #include <cmath>
 #include <string>
@@ -60,77 +62,77 @@ enum class ChartType {
 inline const char* chart_type_name(ChartType t) {
     switch (t) {
         case ChartType::Volatility:
-            return "VOL SURFACE";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "VOL SURFACE");
         case ChartType::DeltaSurface:
-            return "DELTA";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "DELTA");
         case ChartType::GammaSurface:
-            return "GAMMA";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "GAMMA");
         case ChartType::VegaSurface:
-            return "VEGA";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "VEGA");
         case ChartType::ThetaSurface:
-            return "THETA";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "THETA");
         case ChartType::SkewSurface:
-            return "SKEW";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "SKEW");
         case ChartType::LocalVolSurface:
-            return "LOCAL VOL";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "LOCAL VOL");
         case ChartType::YieldCurve:
-            return "YIELD CURVE";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "YIELD CURVE");
         case ChartType::SwaptionVol:
-            return "SWAPTION VOL";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "SWAPTION VOL");
         case ChartType::CapFloorVol:
-            return "CAP/FLOOR";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "CAP/FLOOR");
         case ChartType::BondSpread:
-            return "BOND SPREAD";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "BOND SPREAD");
         case ChartType::OISBasis:
-            return "OIS BASIS";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "OIS BASIS");
         case ChartType::RealYield:
-            return "REAL YIELD";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "REAL YIELD");
         case ChartType::ForwardRate:
-            return "FWD RATE";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "FWD RATE");
         case ChartType::FXVol:
-            return "FX VOL";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "FX VOL");
         case ChartType::FXForwardPoints:
-            return "FX FORWARD";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "FX FORWARD");
         case ChartType::CrossCurrencyBasis:
-            return "XCCY BASIS";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "XCCY BASIS");
         case ChartType::CDSSpread:
-            return "CDS SPREAD";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "CDS SPREAD");
         case ChartType::CreditTransition:
-            return "TRANSITION";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "TRANSITION");
         case ChartType::RecoveryRate:
-            return "RECOVERY";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "RECOVERY");
         case ChartType::CommodityForward:
-            return "CMDTY FWD";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "CMDTY FWD");
         case ChartType::CommodityVol:
-            return "CMDTY VOL";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "CMDTY VOL");
         case ChartType::CrackSpread:
-            return "CRACK/CRUSH";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "CRACK/CRUSH");
         case ChartType::ContangoBackwardation:
-            return "CONTANGO";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "CONTANGO");
         case ChartType::Correlation:
-            return "CORRELATION";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "CORRELATION");
         case ChartType::PCA:
-            return "PCA";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "PCA");
         case ChartType::VaR:
-            return "VAR";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "VAR");
         case ChartType::StressTestPnL:
-            return "STRESS TEST";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "STRESS TEST");
         case ChartType::FactorExposure:
-            return "FACTOR EXP";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "FACTOR EXP");
         case ChartType::LiquidityHeatmap:
-            return "LIQUIDITY";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "LIQUIDITY");
         case ChartType::Drawdown:
-            return "DRAWDOWN";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "DRAWDOWN");
         case ChartType::BetaSurface:
-            return "BETA";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "BETA");
         case ChartType::ImpliedDividend:
-            return "IMPL DIV";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "IMPL DIV");
         case ChartType::InflationExpectations:
-            return "INFLATION";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "INFLATION");
         case ChartType::MonetaryPolicyPath:
-            return "RATE PATH";
+            return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "RATE PATH");
     }
-    return "UNKNOWN";
+    return QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "UNKNOWN");
 }
 
 struct SurfaceCategory {
@@ -140,21 +142,21 @@ struct SurfaceCategory {
 
 inline std::vector<SurfaceCategory> get_surface_categories() {
     return {
-        {"EQUITY DERIV",
+        {QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "EQUITY DERIV"),
          {ChartType::Volatility, ChartType::DeltaSurface, ChartType::GammaSurface, ChartType::VegaSurface,
           ChartType::ThetaSurface, ChartType::SkewSurface, ChartType::LocalVolSurface}},
-        {"FIXED INCOME",
+        {QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "FIXED INCOME"),
          {ChartType::YieldCurve, ChartType::SwaptionVol, ChartType::CapFloorVol, ChartType::BondSpread,
           ChartType::OISBasis, ChartType::RealYield, ChartType::ForwardRate}},
-        {"FX", {ChartType::FXVol, ChartType::FXForwardPoints, ChartType::CrossCurrencyBasis}},
-        {"CREDIT", {ChartType::CDSSpread, ChartType::CreditTransition, ChartType::RecoveryRate}},
-        {"COMMODITIES",
+        {QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "FX"), {ChartType::FXVol, ChartType::FXForwardPoints, ChartType::CrossCurrencyBasis}},
+        {QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "CREDIT"), {ChartType::CDSSpread, ChartType::CreditTransition, ChartType::RecoveryRate}},
+        {QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "COMMODITIES"),
          {ChartType::CommodityForward, ChartType::CommodityVol, ChartType::CrackSpread,
           ChartType::ContangoBackwardation}},
-        {"RISK",
+        {QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "RISK"),
          {ChartType::Correlation, ChartType::PCA, ChartType::VaR, ChartType::StressTestPnL, ChartType::FactorExposure,
           ChartType::LiquidityHeatmap, ChartType::Drawdown, ChartType::BetaSurface, ChartType::ImpliedDividend}},
-        {"MACRO", {ChartType::InflationExpectations, ChartType::MonetaryPolicyPath}},
+        {QT_TRANSLATE_NOOP("fincept::surface::SurfaceAnalyticsScreen", "MACRO"), {ChartType::InflationExpectations, ChartType::MonetaryPolicyPath}},
     };
 }
 

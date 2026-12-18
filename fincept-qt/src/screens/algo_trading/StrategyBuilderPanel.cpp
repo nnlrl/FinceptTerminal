@@ -453,13 +453,13 @@ QWidget* StrategyBuilderPanel::build_templates_strip() {
     flow->addWidget(templates_caption_);
     const auto tpls = services::algo::algo_strategy_templates();
     for (int i = 0; i < tpls.size(); ++i) {
-        auto* b = new QPushButton(tpls[i].name, strip);
+        auto* b = new QPushButton(tr(tpls[i].name.toUtf8().constData()), strip);
         b->setObjectName(QStringLiteral("algoTemplate"));
         b->setCursor(Qt::PointingHandCursor);
         b->setFocusPolicy(Qt::StrongFocus);
-        b->setAccessibleName(tr("Template %1").arg(tpls[i].name));
+        b->setAccessibleName(tr("Template %1").arg(tr(tpls[i].name.toUtf8().constData())));
         b->setToolTip(QStringLiteral("%1\n%2\n%3\n%4")
-                          .arg(tpls[i].description,
+                          .arg(tr(tpls[i].description.toUtf8().constData()),
                                rules::rules_sentence(tpls[i].entry, tpls[i].entry_logic, rules::Side::Entry),
                                rules::rules_sentence(tpls[i].exit, tpls[i].exit_logic, rules::Side::Exit),
                                tr("Timeframe %1 · stop %2 % · target %3 %")
@@ -1285,7 +1285,7 @@ void StrategyBuilderPanel::run_default_backtest() {
             bt_start_date_->setDate(today.addDays(-services::algo::algo_default_lookback_days(tpls.first().timeframe)));
             bt_end_date_->setDate(today);
             notify(tr("Opened on the %1 template — edit the rules or pick another template, then RUN BACKTEST.")
-                       .arg(tpls.first().name),
+                       .arg(tr(tpls.first().name.toUtf8().constData())),
                    static_cast<int>(SbpSB::Tone::Info));
         }
     }
@@ -1626,7 +1626,7 @@ void StrategyBuilderPanel::load_template(int index) {
     state_chip_->setText(tr("NEW DRAFT"));
     kit::set_tone(state_chip_, kit::Tone::Accent);
     on_symbol_changed();
-    notify(tr("Template %1 loaded — RUN BACKTEST (Ctrl+Enter) to test it.").arg(t.name),
+    notify(tr("Template %1 loaded — RUN BACKTEST (Ctrl+Enter) to test it.").arg(tr(t.name.toUtf8().constData())),
            static_cast<int>(SbpSB::Tone::Normal));
 }
 

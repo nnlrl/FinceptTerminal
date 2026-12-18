@@ -4,6 +4,7 @@
 #include "services/workflow/NodeRegistry.h"
 #include "storage/repositories/NewsArticleRepository.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QHash>
 #include <QJsonArray>
@@ -600,8 +601,9 @@ void register_trigger_nodes(NodeRegistry& registry) {
                 cb(true, out, {});
             },
         // Kept registered so saved workflows still load; the palette shows it disabled.
-        .unavailable_reason = QStringLiteral("no inbound webhook listener exists in this build, so this trigger can "
-                                             "never fire. Use Manual, Schedule, Price Alert or Market Hours Cron."),
+        .unavailable_reason = QCoreApplication::translate(
+            "WorkflowNode", "no inbound webhook listener exists in this build, so this trigger can "
+                            "never fire. Use Manual, Schedule, Price Alert or Market Hours Cron."),
     });
 
     // ── Tier 1 additions ───────────────────────────────────────────

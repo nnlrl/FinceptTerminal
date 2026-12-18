@@ -6,6 +6,7 @@
 
 #include "core/logging/Logger.h"
 #include "no_auth/Config.h"
+#include "services/options/DerivText.h"
 #include "services/options/DerivativesPricing.h"
 #include "services/options/ExoticPricing.h"
 #include "services/options/OptionModels.h"
@@ -30,6 +31,8 @@
 #include <cmath>
 
 namespace fincept::screens::deriv {
+
+namespace dt = services::options::deriv_text;
 
 namespace md = services::options::models;
 namespace ex = services::options::exotic;
@@ -109,7 +112,7 @@ struct PcOutcome {
 template <typename T, typename ToJson>
 PcOutcome pc_outcome(const Result<T>& r, ToJson&& to_json) {
     if (r.is_err())
-        return {QJsonObject{}, QString::fromStdString(r.error())};
+        return {QJsonObject{}, dt::message(QString::fromStdString(r.error()))};
     return {to_json(r.value()), QString()};
 }
 
@@ -655,7 +658,9 @@ QWidget* DerivPricerPage::make_equity_chart(QWidget* parent, int which) const {
     if (y.isEmpty())
         return make_xy_chart(parent, tr("OPTION VALUE VS SPOT"), tr("Spot"),
                              {{tr("Option value"), pts(pc_vec(c.value(QStringLiteral("value")).toArray()))}});
-    QVector<LineSpec> lines = {{tr(kNames[which]), pts(y)}};
+    const bool normal = last_result_.value(QStringLiteral("normal_model")).toBool();
+    const QString metric = normal && which == 3 ? tr("Vega per 0.01 normal vol") : tr(kNames[which]);
+    QVector<LineSpec> lines = {{metric, pts(y)}};
     QVector<std::tuple<double, double, QString>> marks;
     if (which == 0) {
         const QVector<double> intr = pc_vec(c.value(QStringLiteral("intrinsic")).toArray());
@@ -663,7 +668,7 @@ QWidget* DerivPricerPage::make_equity_chart(QWidget* parent, int which) const {
             lines.append({tr("Intrinsic value"), pts(intr), true, -1, true});
         marks.append({spot, c.value(QStringLiteral("price")).toDouble(), tr("Current spot")});
     }
-    const QString title = which == 0 ? tr("OPTION VALUE VS SPOT") : tr("%1 VS SPOT").arg(tr(kNames[which]).toUpper());
+    const QString title = which == 0 ? tr("OPTION VALUE VS SPOT") : tr("%1 VS SPOT").arg(metric.toUpper());
     return make_xy_chart(parent, title, tr("Spot"), lines, marks);
 }
 
@@ -725,7 +730,10 @@ void DerivPricerPage::display_results(const QJsonObject& result, const QJsonObje
         tile(tr("OPTION PRICE"), rv("price", 4), tr("per share · %1").arg(result.value(QStringLiteral("model")).toString()));
         tile(tr("DELTA"), gv(g, "delta", 4), normal ? tr("per 1.0 forward") : tr("per 1.0 spot"));
         tile(tr("GAMMA"), gv(g, "gamma", 6), tr("per 1.0 spot"));
-        tile(tr("VEGA"), gv(g, "vega_pt", 4), normal ? tr("per 1.0 normal vol") : tr("per vol point"));
+        // The stored sensitivity is raw vega / 100 for both models. In Bachelier
+        // the input is absolute, so this is a 0.01 change in price units / sqrt(year).
+        const QString vega_unit = normal ? tr("per 0.01 normal vol") : tr("per vol point");
+        tile(tr("VEGA"), gv(g, "vega_pt", 4), vega_unit);
         begin_strip(true);
         tile(tr("THETA"), gv(g, "theta_day", 4), tr("per calendar day"));
         tile(tr("RHO"), gv(g, "rho_pct", 4), tr("per 1% rate"));
@@ -754,7 +762,7 @@ void DerivPricerPage::display_results(const QJsonObject& result, const QJsonObje
                     d.value(QStringLiteral("value")).toDouble(), tr("%1 units").arg(num(units, 0)));
         tile(tr("DOLLAR DELTA"), money(d.value(QStringLiteral("delta")).toDouble(), ccy), tr("delta × spot × units"));
         tile(tr("GAMMA P&L, 1% MOVE"), money(d.value(QStringLiteral("gamma_1pct")).toDouble(), ccy));
-        tile(tr("VEGA"), money(d.value(QStringLiteral("vega_pt")).toDouble(), ccy), tr("per vol point"));
+        tile(tr("VEGA"), money(d.value(QStringLiteral("vega_pt")).toDouble(), ccy), vega_unit);
         tile(tr("THETA"), money(d.value(QStringLiteral("theta_day")).toDouble(), ccy), tr("per day"));
 
         // Chart picker: value / any Greek against spot, or value against time.
@@ -813,6 +821,9 @@ void DerivPricerPage::display_results(const QJsonObject& result, const QJsonObje
                    : tr("European exercise. Theta per calendar day, vega per volatility point, rho per 1% rate. "
                         "Higher-order Greeks are closed form where the model has them. Dollar Greeks are for the "
                         "position (contracts × multiplier).");
+        if (normal)
+            note = tr("Bachelier: theta per calendar day, vega per 0.01 of absolute normal volatility, rho per 1% rate. "
+                      "Dollar Greeks are for the position (contracts × multiplier).");
         if (result.value(QStringLiteral("baw_tree")).toBool())
             note += QLatin1Char(' ') +
                     tr("Barone-Adesi-Whaley has no form for discrete cash dividends: this price comes from the binomial "
@@ -1117,10 +1128,12 @@ report::ReportPayload DerivPricerPage::report_payload() const {
     }
     // Inputs echo: the visible card's numeric inputs.
     if (active_ == 1) {
+        const bool normal = opt_payoff_->currentIndex() == 0 && opt_model_->currentIndex() == 4;
         p.inputs = {{tr("Spot / forward"), num(opt_spot_->value(), 4)},
                     {tr("Strike"), num(opt_strike_->value(), 4)},
                     {tr("Years to expiry"), num(opt_time_->value(), 4)},
-                    {tr("Volatility"), pct_points(opt_vol_->value())},
+                    {normal ? tr("Normal volatility (price units per year^0.5)") : tr("Volatility"),
+                     normal ? num(opt_normal_vol_->value(), opt_normal_vol_->decimals()) : pct_points(opt_vol_->value())},
                     {tr("Rate (cont.)"), pct_points(opt_rate_->value())},
                     {tr("Dividend yield"), pct_points(opt_div_->value())},
                     {tr("Model"), opt_model_->currentText()},

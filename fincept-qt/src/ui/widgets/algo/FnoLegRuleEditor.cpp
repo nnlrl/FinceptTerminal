@@ -25,6 +25,24 @@ constexpr int kColLots = 4;
 constexpr int kColDelete = 5;
 constexpr int kNumCols = 6;
 
+void fit_leg_combos(QTableWidget* table, int row) {
+    int height = table->verticalHeader()->defaultSectionSize();
+    for (int col : {kColSide, kColType, kColStrike}) {
+        auto* combo = qobject_cast<QComboBox*>(table->cellWidget(row, col));
+        if (!combo)
+            continue;
+        combo->ensurePolished();
+        const auto metrics = combo->fontMetrics();
+        int width = combo->sizeHint().width();
+        for (int i = 0; i < combo->count(); ++i)
+            width = qMax(width, metrics.horizontalAdvance(combo->itemText(i)) + 32);
+        if (width > table->columnWidth(col))
+            table->setColumnWidth(col, width);
+        height = qMax(height, combo->sizeHint().height() + 2);
+    }
+    table->setRowHeight(row, height);
+}
+
 QString build_style() {
     using namespace fincept::ui;
     return QString(R"(
@@ -126,16 +144,18 @@ FnoLegRuleEditor::FnoLegRuleEditor(QWidget* parent) : QWidget(parent) {
     const auto apply_column_widths = [this]() {
         table_->horizontalHeader()->setDefaultSectionSize(ui::metrics::width(90));
         table_->setColumnWidth(kColSide, ui::metrics::width(70));
-        table_->setColumnWidth(kColType, ui::metrics::width(60));
-        table_->setColumnWidth(kColStrike, ui::metrics::width(100));
+        table_->setColumnWidth(kColType, ui::metrics::width(104));
+        table_->setColumnWidth(kColStrike, ui::metrics::width(124));
         table_->setColumnWidth(kColValue, ui::metrics::width(90));
         table_->setColumnWidth(kColLots, ui::metrics::width(70));
         table_->setColumnWidth(kColDelete, ui::metrics::width(32));
+        for (int row = 0; row < table_->rowCount(); ++row)
+            fit_leg_combos(table_, row);
     };
+    ui::metrics::follow_row_height(table_, 28);
     apply_column_widths();
     connect(&ui::ThemeManager::instance(), &ui::ThemeManager::theme_changed, this,
             [apply_column_widths](const ui::ThemeTokens&) { apply_column_widths(); });
-    ui::metrics::follow_row_height(table_, 28);
     table_->verticalHeader()->setVisible(false);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -169,10 +189,23 @@ void FnoLegRuleEditor::add_row(const fincept::algo::fno::AlgoFnoLeg& leg) {
     const int row = table_->rowCount();
     table_->insertRow(row); // height from metrics::follow_row_height (constructor)
 
+    // Persist protocol values, never a translated caption. Keep unknown imported codes intact.
+    const auto select_code = [](QComboBox* combo, const QString& code) {
+        if (code.isEmpty())
+            return;
+        int index = combo->findData(code);
+        if (index < 0) {
+            index = combo->count();
+            combo->addItem(code, code);
+        }
+        combo->setCurrentIndex(index);
+    };
+
     // B/S combo
     auto* side_cb = new QComboBox(this);
-    side_cb->addItems({QStringLiteral("BUY"), QStringLiteral("SELL")});
-    side_cb->setCurrentText(leg.side.isEmpty() ? QStringLiteral("BUY") : leg.side);
+    side_cb->addItem(tr("BUY"), QStringLiteral("BUY"));
+    side_cb->addItem(tr("SELL"), QStringLiteral("SELL"));
+    select_code(side_cb, leg.side);
     table_->setCellWidget(row, kColSide, side_cb);
 
     // Type combo
@@ -180,21 +213,25 @@ void FnoLegRuleEditor::add_row(const fincept::algo::fno::AlgoFnoLeg& leg) {
     // Only option legs can be resolved from the chain and traded. FUT is listed
     // solely when a saved rule already uses it, so the rule is shown truthfully
     // (deploy refuses it) instead of being silently rewritten to CE.
-    type_cb->addItems({QStringLiteral("CE"), QStringLiteral("PE")});
+    type_cb->addItem(tr("CE"), QStringLiteral("CE"));
+    type_cb->addItem(tr("PE"), QStringLiteral("PE"));
     if (leg.kind == QLatin1String("FUT")) {
-        type_cb->addItem(QStringLiteral("FUT"));
+        type_cb->addItem(tr("FUT"), QStringLiteral("FUT"));
         type_cb->setItemData(type_cb->count() - 1, tr("Futures legs are not supported yet — change this leg to CE or PE"),
                              Qt::ToolTipRole);
     }
-    type_cb->setCurrentText(leg.kind.isEmpty() ? QStringLiteral("CE") : leg.kind);
+    select_code(type_cb, leg.kind);
     table_->setCellWidget(row, kColType, type_cb);
 
     // Strike mode combo
     auto* strike_cb = new QComboBox(this);
-    strike_cb->addItems(
-        {QStringLiteral("ATM"), QStringLiteral("ATM_OFFSET"), QStringLiteral("DELTA"), QStringLiteral("ABSOLUTE")});
-    strike_cb->setCurrentText(leg.strike_mode.isEmpty() ? QStringLiteral("ATM") : leg.strike_mode);
+    strike_cb->addItem(tr("ATM"), QStringLiteral("ATM"));
+    strike_cb->addItem(tr("ATM_OFFSET"), QStringLiteral("ATM_OFFSET"));
+    strike_cb->addItem(tr("DELTA"), QStringLiteral("DELTA"));
+    strike_cb->addItem(tr("ABSOLUTE"), QStringLiteral("ABSOLUTE"));
+    select_code(strike_cb, leg.strike_mode);
     table_->setCellWidget(row, kColStrike, strike_cb);
+    fit_leg_combos(table_, row);
 
     // Strike value double-spin
     auto* val_spin = new QDoubleSpinBox(this);
@@ -241,11 +278,11 @@ fincept::algo::fno::AlgoFnoLeg FnoLegRuleEditor::row_to_leg(int row) const {
     fincept::algo::fno::AlgoFnoLeg leg;
 
     if (auto* w = qobject_cast<QComboBox*>(table_->cellWidget(row, kColSide)))
-        leg.side = w->currentText();
+        leg.side = w->currentData().toString();
     if (auto* w = qobject_cast<QComboBox*>(table_->cellWidget(row, kColType)))
-        leg.kind = w->currentText();
+        leg.kind = w->currentData().toString();
     if (auto* w = qobject_cast<QComboBox*>(table_->cellWidget(row, kColStrike)))
-        leg.strike_mode = w->currentText();
+        leg.strike_mode = w->currentData().toString();
     if (auto* w = qobject_cast<QDoubleSpinBox*>(table_->cellWidget(row, kColValue)))
         leg.strike_value = w->value();
     if (auto* w = qobject_cast<QSpinBox*>(table_->cellWidget(row, kColLots)))

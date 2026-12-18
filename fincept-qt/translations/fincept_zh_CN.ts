@@ -5059,6 +5059,114 @@ Yahoo 原始科目“%2” · %3</translation>
         <source>Agent ran in %1ms</source>
         <translation>智能体运行耗时 %1 毫秒</translation>
     </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>FIELD</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>No rows</source>
+        <translation>无数据行</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 rows (newest first) — COPY has them all</source>
+        <translation>显示 %2 行中的 %1 行（最新在前），点击“复制”可获取全部内容</translation>
+    </message>
+    <message>
+        <source>No output (empty list)</source>
+        <translation>无输出（空列表）</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>… %1 more</source>
+        <translation>…另有 %1 项</translation>
+    </message>
+    <message>
+        <source>No output</source>
+        <translation>无输出</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>FAIL</source>
+        <translation>未通过</translation>
+    </message>
+    <message>
+        <source>PASS</source>
+        <translation>通过</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>RAW ▸</source>
+        <translation>原文 ▸</translation>
+    </message>
+    <message>
+        <source>Show the node's raw JSON output</source>
+        <translation>查看节点的原始 JSON 输出</translation>
+    </message>
+    <message>
+        <source>(truncated — COPY has the full output)</source>
+        <translation>（内容截断，点击“复制”可获取完整输出）</translation>
+    </message>
+    <message>
+        <source>RAW ▾</source>
+        <translation>原文 ▾</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>运行失败</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>已跳过</translation>
+    </message>
+    <message>
+        <source>Not triggered — %1</source>
+        <translation>未触发 — %1</translation>
+    </message>
+    <message>
+        <source>LIVE — real broker order</source>
+        <translation>实盘 — 真实券商委托</translation>
+    </message>
+    <message>
+        <source>PAPER — simulated</source>
+        <translation>模拟盘 — 模拟成交</translation>
+    </message>
+    <message>
+        <source>Agent ran in %1</source>
+        <translation>智能体运行耗时 %1</translation>
+    </message>
+    <message>
+        <source>Did not run — an upstream branch or gate did not let data through</source>
+        <translation>未运行，上游分支或检查未放行数据</translation>
+    </message>
 </context>
 <context>
     <name>FileManagerScreen</name>
@@ -5077,6 +5185,29 @@ Yahoo 原始科目“%2” · %3</translation>
     <message>
         <source>OPEN</source>
         <translation>打开</translation>
+    </message>
+</context>
+<context>
+    <name>FnoChainState</name>
+    <message>
+        <source>Loading the option chain…</source>
+        <translation>正在加载期权链…</translation>
+    </message>
+    <message>
+        <source>Needs an option chain — the Chain tab loads the free delayed US chain without a broker, or your broker's live chain.</source>
+        <translation>需要先加载期权链。可在“期权链”中免券商加载免费的美股延迟期权链，或使用券商实时期权链。</translation>
+    </message>
+    <message>
+        <source>OPEN CHAIN</source>
+        <translation>打开期权链</translation>
+    </message>
+    <message>
+        <source>Switch to the Chain tab to pick a source</source>
+        <translation>切换到“期权链”选择数据源</translation>
+    </message>
+    <message>
+        <source>A broker is connected — switch the Chain tab's source to it.</source>
+        <translation>已连接券商，请在“期权链”中切换到该券商数据源。</translation>
     </message>
 </context>
 <context>
@@ -5886,6 +6017,14 @@ Yahoo 原始科目“%2” · %3</translation>
     <message>
         <source>Refresh connection list</source>
         <translation>刷新连接列表</translation>
+    </message>
+    <message>
+        <source>— choose a saved workflow —</source>
+        <translation>— 选择已保存的工作流 —</translation>
+    </message>
+    <message>
+        <source>(missing) %1</source>
+        <translation>（缺失）%1</translation>
     </message>
 </context>
 <context>
@@ -7129,6 +7268,107 @@ Technical details are in the log file:
         <source>Weighted by each holding's portfolio weight when the index was created</source>
         <translation>按创建指数时各持仓在投资组合中的权重加权</translation>
     </message>
+    <message>
+        <source>The position book is not available yet: this version's database update has not run. Restart the terminal to apply it.</source>
+        <translation>持仓簿尚不可用，本版本的数据库更新尚未执行。请重启终端以应用更新。</translation>
+    </message>
+    <message>
+        <source>The database is busy. Try again in a moment.</source>
+        <translation>数据库繁忙，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Give the strategy a name.</source>
+        <translation>请为策略命名。</translation>
+    </message>
+    <message>
+        <source>The position book could not be read or written.</source>
+        <translation>无法读写持仓簿。</translation>
+    </message>
+</context>
+<context>
+    <name>QuantLibChoice</name>
+    <message><source>call</source><translation>看涨</translation></message>
+    <message><source>put</source><translation>看跌</translation></message>
+    <message><source>lognormal_to_normal</source><translation>对数正态转正态</translation></message>
+    <message><source>normal_to_lognormal</source><translation>正态转对数正态</translation></message>
+    <message><source>actual</source><translation>实际天数</translation></message>
+    <message><source>business</source><translation>工作日</translation></message>
+    <message><source>decimal</source><translation>小数</translation></message>
+    <message><source>percentage</source><translation>百分比</translation></message>
+    <message><source>bps</source><translation>基点</translation></message>
+    <message><source>percent</source><translation>百分比</translation></message>
+    <message><source>lognormal</source><translation>对数正态</translation></message>
+    <message><source>normal</source><translation>正态</translation></message>
+    <message><source>constant</source><translation>固定</translation></message>
+    <message><source>exponential</source><translation>指数分布</translation></message>
+    <message><source>gamma</source><translation>伽马分布</translation></message>
+    <message><source>poisson</source><translation>泊松分布</translation></message>
+    <message><source>double_exp</source><translation>双指数分布</translation></message>
+    <message><source>uniform</source><translation>均匀分布</translation></message>
+    <message><source>prisoners_dilemma</source><translation>囚徒困境</translation></message>
+    <message><source>battle_of_sexes</source><translation>性别之战</translation></message>
+    <message><source>chicken</source><translation>胆小鬼博弈</translation></message>
+    <message><source>stag_hunt</source><translation>猎鹿博弈</translation></message>
+    <message><source>matching_pennies</source><translation>猜硬币</translation></message>
+    <message><source>exponential_decay</source><translation>指数衰减</translation></message>
+    <message><source>harmonic</source><translation>简谐振动</translation></message>
+    <message><source>lotka_volterra</source><translation>Lotka–Volterra 模型</translation></message>
+    <message><source>van_der_pol</source><translation>范德波尔振子</translation></message>
+    <message><source>linear_2x2</source><translation>2×2 线性方程组</translation></message>
+    <message><source>nonlinear_2x2</source><translation>2×2 非线性方程组</translation></message>
+    <message><source>exponential_fit</source><translation>指数拟合</translation></message>
+    <message><source>polynomial_fit</source><translation>多项式拟合</translation></message>
+    <message><source>rosenbrock</source><translation>Rosenbrock 函数</translation></message>
+    <message><source>sphere</source><translation>球函数</translation></message>
+    <message><source>rastrigin</source><translation>Rastrigin 函数</translation></message>
+    <message><source>quadratic</source><translation>二次函数</translation></message>
+    <message><source>linear</source><translation>线性</translation></message>
+    <message><source>logistic</source><translation>逻辑回归</translation></message>
+    <message><source>standardized</source><translation>标准法</translation></message>
+    <message><source>irb</source><translation>内部评级法</translation></message>
+    <message><source>log_linear</source><translation>对数线性</translation></message>
+    <message><source>cubic_spline</source><translation>三次样条</translation></message>
+    <message><source>simpson</source><translation>辛普森法</translation></message>
+    <message><source>trapezoid</source><translation>梯形法</translation></message>
+    <message><source>gauss_legendre</source><translation>高斯–勒让德法</translation></message>
+    <message><source>romberg</source><translation>龙贝格法</translation></message>
+    <message><source>adaptive</source><translation>自适应</translation></message>
+    <message><source>value</source><translation>价值</translation></message>
+    <message><source>growth</source><translation>成长</translation></message>
+    <message><source>quality</source><translation>质量</translation></message>
+    <message><source>conservative</source><translation>保守</translation></message>
+    <message><source>moderate</source><translation>适中</translation></message>
+    <message><source>aggressive</source><translation>激进</translation></message>
+</context>
+<context>
+    <name>QuantLibClient</name>
+    <message>
+        <source>Cancelled.</source>
+        <translation>已取消。</translation>
+    </message>
+    <message>
+        <source>No answer from the QuantLib service within %1 seconds.</source>
+        <translation>QuantLib 服务在 %1 秒内未响应。</translation>
+    </message>
+    <message>
+        <source>The server does not offer this endpoint (HTTP 404).</source>
+        <translation>服务器不提供此接口（HTTP 404）。</translation>
+    </message>
+</context>
+<context>
+    <name>QuantLibScreen</name>
+    <message numerus="yes">
+        <source>%n value(s)</source>
+        <translation>
+            <numerusform>%n 个值</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n field(s)</source>
+        <translation>
+            <numerusform>%n 个字段</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>QuantModulePanel</name>
@@ -7277,6 +7517,101 @@ Technical details are in the log file:
     </message>
 </context>
 <context>
+    <name>fincept::screens::fno::ScreenerSubTab</name>
+    <message>
+        <source>IV Min</source>
+        <translation>IV 最小值</translation>
+    </message>
+    <message>
+        <source>IV Max</source>
+        <translation>IV 最大值</translation>
+    </message>
+    <message>
+        <source>± Strikes</source>
+        <translation>± 行权价</translation>
+    </message>
+    <message>
+        <source>CE OI ≥</source>
+        <translation>看涨 OI ≥</translation>
+    </message>
+    <message>
+        <source>PE OI ≥</source>
+        <translation>看跌 OI ≥</translation>
+    </message>
+    <message>
+        <source>0 of 0 strikes match</source>
+        <translation>匹配 0 / 0 个行权价</translation>
+    </message>
+    <message>
+        <source>%1 of %2 strikes match</source>
+        <translation>匹配 %1 / %2 个行权价</translation>
+    </message>
+    <message>
+        <source>Chain screener</source>
+        <translation>期权链筛选器</translation>
+    </message>
+    <message>
+        <source>No chain loaded yet.</source>
+        <translation>尚未加载期权链。</translation>
+    </message>
+    <message>
+        <source>Minimum implied volatility</source>
+        <translation>最低隐含波动率</translation>
+    </message>
+    <message>
+        <source>Maximum implied volatility</source>
+        <translation>最高隐含波动率</translation>
+    </message>
+    <message>
+        <source>Maximum strikes away from at-the-money</source>
+        <translation>距平值的最大行权价档数</translation>
+    </message>
+    <message>
+        <source>Screened strikes</source>
+        <translation>筛选后的行权价</translation>
+    </message>
+    <message>
+        <source>contracts</source>
+        <translation>张</translation>
+    </message>
+    <message>
+        <source>Open-interest floor in contracts (US listed options).</source>
+        <translation>持仓量下限，单位为张（美国上市期权）。</translation>
+    </message>
+    <message>
+        <source>Open-interest floor in lakhs of contracts (1 L = 100,000).</source>
+        <translation>持仓量下限，单位为十万张（1 L = 100,000 张）。</translation>
+    </message>
+    <message>
+        <source>Minimum call open interest in contracts</source>
+        <translation>看涨期权最低持仓量（张）</translation>
+    </message>
+    <message>
+        <source>Minimum call open interest in lakhs</source>
+        <translation>看涨期权最低持仓量（十万张）</translation>
+    </message>
+    <message>
+        <source>Minimum put open interest in contracts</source>
+        <translation>看跌期权最低持仓量（张）</translation>
+    </message>
+    <message>
+        <source>Minimum put open interest in lakhs</source>
+        <translation>看跌期权最低持仓量（十万张）</translation>
+    </message>
+    <message>
+        <source>Filters the chain on the Chain tab by implied volatility, distance from the money and open interest.</source>
+        <translation>按隐含波动率、距平值的档数和持仓量筛选“期权链”中的合约。</translation>
+    </message>
+    <message>
+        <source>No strikes match — widen the IV band, the ± strike range, or lower the OI floors. (%1 strikes in the chain.)</source>
+        <translation>没有符合条件的行权价。请扩大 IV 区间、增加行权价上下档数或降低持仓量下限。（期权链共 %1 个行权价。）</translation>
+    </message>
+    <message>
+        <source> L</source>
+        <translation> 十万张</translation>
+    </message>
+</context>
+<context>
     <name>ScreenerSubTab</name>
     <message>
         <source>IV Min</source>
@@ -7292,11 +7627,11 @@ Technical details are in the log file:
     </message>
     <message>
         <source>CE OI ≥</source>
-        <translation>CE OI ≥</translation>
+        <translation>看涨 OI ≥</translation>
     </message>
     <message>
         <source>PE OI ≥</source>
-        <translation>PE OI ≥</translation>
+        <translation>看跌 OI ≥</translation>
     </message>
     <message>
         <source>0 of 0 strikes match</source>
@@ -7305,6 +7640,70 @@ Technical details are in the log file:
     <message>
         <source>%1 of %2 strikes match</source>
         <translation>匹配 %1 / %2 个行权价</translation>
+    </message>
+    <message>
+        <source>Chain screener</source>
+        <translation>期权链筛选器</translation>
+    </message>
+    <message>
+        <source>No chain loaded yet.</source>
+        <translation>尚未加载期权链。</translation>
+    </message>
+    <message>
+        <source>Minimum implied volatility</source>
+        <translation>最低隐含波动率</translation>
+    </message>
+    <message>
+        <source>Maximum implied volatility</source>
+        <translation>最高隐含波动率</translation>
+    </message>
+    <message>
+        <source>Maximum strikes away from at-the-money</source>
+        <translation>距平值的最大行权价档数</translation>
+    </message>
+    <message>
+        <source>Screened strikes</source>
+        <translation>筛选后的行权价</translation>
+    </message>
+    <message>
+        <source>contracts</source>
+        <translation>张</translation>
+    </message>
+    <message>
+        <source>Open-interest floor in contracts (US listed options).</source>
+        <translation>持仓量下限，单位为张（美国上市期权）。</translation>
+    </message>
+    <message>
+        <source>Open-interest floor in lakhs of contracts (1 L = 100,000).</source>
+        <translation>持仓量下限，单位为十万张（1 L = 100,000 张）。</translation>
+    </message>
+    <message>
+        <source>Minimum call open interest in contracts</source>
+        <translation>看涨期权最低持仓量（张）</translation>
+    </message>
+    <message>
+        <source>Minimum call open interest in lakhs</source>
+        <translation>看涨期权最低持仓量（十万张）</translation>
+    </message>
+    <message>
+        <source>Minimum put open interest in contracts</source>
+        <translation>看跌期权最低持仓量（张）</translation>
+    </message>
+    <message>
+        <source>Minimum put open interest in lakhs</source>
+        <translation>看跌期权最低持仓量（十万张）</translation>
+    </message>
+    <message>
+        <source>Filters the chain on the Chain tab by implied volatility, distance from the money and open interest.</source>
+        <translation>按隐含波动率、距平值的档数和持仓量筛选“期权链”中的合约。</translation>
+    </message>
+    <message>
+        <source>No strikes match — widen the IV band, the ± strike range, or lower the OI floors. (%1 strikes in the chain.)</source>
+        <translation>没有符合条件的行权价。请扩大 IV 区间、增加行权价上下档数或降低持仓量下限。（期权链共 %1 个行权价。）</translation>
+    </message>
+    <message>
+        <source> L</source>
+        <translation> 十万张</translation>
     </message>
 </context>
 <context>
@@ -7370,6 +7769,14 @@ Technical details are in the log file:
     <message>
         <source>Exports ($M)</source>
         <translation>出口额（百万美元）</translation>
+    </message>
+    <message>
+        <source>Imports ($B)</source>
+        <translation>进口额（十亿美元）</translation>
+    </message>
+    <message>
+        <source>Exports ($B)</source>
+        <translation>出口额（十亿美元）</translation>
     </message>
 </context>
 <context>
@@ -11993,11 +12400,11 @@ to load available endpoints</source>
     </message>
     <message>
         <source>BUY</source>
-        <translation>BUY</translation>
+        <translation>买入</translation>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>Entry Side:</source>
@@ -12063,6 +12470,262 @@ to load available endpoints</source>
         <source>Account credentials expired. Re-authenticate in Equity Trading.</source>
         <translation>账户凭据已过期。请在“股票交易”中重新认证。</translation>
     </message>
+    <message>
+        <source>Bar timeframe</source>
+        <translation>K 线周期</translation>
+    </message>
+    <message>
+        <source>Broker account</source>
+        <translation>券商账户</translation>
+    </message>
+    <message>
+        <source>No backtest has been run for this strategy.</source>
+        <translation>此策略尚未回测。</translation>
+    </message>
+    <message>
+        <source>Last backtest — %1 %2 %3 (%4): return %5 %6, Sharpe %7, max drawdown %8, %9 trades.</source>
+        <translation>上次回测 — %1 %2 %3（%4）：收益率 %5 %6，夏普比率 %7，最大回撤 %8，交易 %9 笔。</translation>
+    </message>
+    <message>
+        <source>GROSS, no costs</source>
+        <translation>毛收益，未计成本</translation>
+    </message>
+    <message>
+        <source>net of costs</source>
+        <translation>已扣除成本</translation>
+    </message>
+    <message>
+        <source>Differs from the side the strategy was backtested on (%1).</source>
+        <translation>与策略回测时的方向（%1）不同。</translation>
+    </message>
+    <message>
+        <source>max drawdown %1</source>
+        <translation>最大回撤 %1</translation>
+    </message>
+    <message>
+        <source>max %1 trade(s)/day</source>
+        <translation>每日最多交易 %1 笔</translation>
+    </message>
+    <message>
+        <source>entries %1-%2 exchange time</source>
+        <translation>交易所时间 %1-%2 入场</translation>
+    </message>
+    <message>
+        <source>regular session only</source>
+        <translation>仅常规交易时段</translation>
+    </message>
+    <message>
+        <source>close position on stop</source>
+        <translation>停止时平仓</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Underlying:</source>
+        <translation>标的：</translation>
+    </message>
+    <message>
+        <source>⚠  LIVE MODE — this strategy will place REAL orders with REAL money.</source>
+        <translation>⚠  实盘模式 — 此策略将使用真实资金提交真实委托。</translation>
+    </message>
+    <message>
+        <source>Realized loss today PLUS the open position's unrealized loss. Counted on the exchange's trading day; survives a restart.</source>
+        <translation>当日已实现亏损与持仓浮亏之和。按交易所交易日计算，重启后保留。</translation>
+    </message>
+    <message>
+        <source>Close the position and halt new entries once realized + unrealized P&amp;L falls this far below its peak. Stays halted until you resume the deployment.</source>
+        <translation>已实现与未实现盈亏之和从峰值回落达到该限额时，平仓并暂停入场。恢复部署后方可再次入场。</translation>
+    </message>
+    <message>
+        <source>Max Drawdown:</source>
+        <translation>最大回撤：</translation>
+    </message>
+    <message>
+        <source>Unlimited</source>
+        <translation>无限制</translation>
+    </message>
+    <message>
+        <source>Maximum entries per exchange trading day</source>
+        <translation>每个交易所交易日的最多入场次数</translation>
+    </message>
+    <message>
+        <source>Max Trades / Day:</source>
+        <translation>每日交易上限：</translation>
+    </message>
+    <message>
+        <source>Only</source>
+        <translation>仅限</translation>
+    </message>
+    <message>
+        <source>New entries only inside this window, in the exchange's local time. Exits are never blocked.</source>
+        <translation>仅在此时段内允许新开仓，按交易所当地时间计算。离场始终不受限。</translation>
+    </message>
+    <message>
+        <source>Entry Window:</source>
+        <translation>入场时段：</translation>
+    </message>
+    <message>
+        <source>No new entries outside the regular session</source>
+        <translation>常规交易时段以外禁止开仓</translation>
+    </message>
+    <message>
+        <source>STOP closes the open position first</source>
+        <translation>停止时先平仓</translation>
+    </message>
+    <message>
+        <source>The close goes through the normal order path: the paper simulator, or the broker with the Semi-Auto approval queue and fill confirmation.</source>
+        <translation>平仓通过正常委托流程执行，由模拟器处理，或经半自动审批队列和成交确认后由券商处理。</translation>
+    </message>
+    <message>
+        <source>Trading symbol</source>
+        <translation>交易代码</translation>
+    </message>
+    <message>
+        <source>Deployment mode, paper or live</source>
+        <translation>部署模式，模拟或实盘</translation>
+    </message>
+    <message>
+        <source>Entry side, buy or sell</source>
+        <translation>入场方向，买入或卖出</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Product type</source>
+        <translation>产品类型</translation>
+    </message>
+    <message>
+        <source>Order quantity</source>
+        <translation>委托数量</translation>
+    </message>
+    <message>
+        <source>Maximum order value</source>
+        <translation>单笔委托金额上限</translation>
+    </message>
+    <message>
+        <source>Maximum daily loss</source>
+        <translation>每日亏损上限</translation>
+    </message>
+    <message>
+        <source>Deploy strategy</source>
+        <translation>部署策略</translation>
+    </message>
+    <message>
+        <source>Broker (data source):</source>
+        <translation>券商（数据源）：</translation>
+    </message>
+    <message>
+        <source>Broker (orders + data):</source>
+        <translation>券商（委托和数据）：</translation>
+    </message>
+    <message>
+        <source>DEPLOY (PAPER)</source>
+        <translation>部署（模拟）</translation>
+    </message>
+    <message>
+        <source>DEPLOY LIVE</source>
+        <translation>部署至实盘</translation>
+    </message>
+    <message>
+        <source>Deploy Strategy — LIVE</source>
+        <translation>部署策略 — 实盘</translation>
+    </message>
+    <message>
+        <source>Deploy Strategy — Paper</source>
+        <translation>部署策略 — 模拟</translation>
+    </message>
+    <message>
+        <source>Deploy</source>
+        <translation>部署</translation>
+    </message>
+    <message>
+        <source>Select an underlying for the F&amp;O deployment.</source>
+        <translation>请为期货期权部署选择标的。</translation>
+    </message>
+    <message>
+        <source>No connected broker account is selected. Deployments — paper ones too — read their live prices from a connected broker.
+
+Connect a broker in Equity Trading, then deploy again.</source>
+        <translation>未选择已连接的券商账户。所有部署（包括模拟部署）都从已连接的券商读取实时价格。
+
+请先在股票交易中连接券商，再重新部署。</translation>
+    </message>
+    <message>
+        <source>no limit</source>
+        <translation>不限</translation>
+    </message>
+    <message>
+        <source>  Legs (each lots × the contract's lot size):
+</source>
+        <translation>  合约腿（手数 × 每手合约数量）：
+</translation>
+    </message>
+    <message>
+        <source>    %1. %2 %3 %4 × %5 lot(s)
+</source>
+        <translation>    %1. %2 %3 %4 × %5 手
+</translation>
+    </message>
+    <message>
+        <source>    (no legs)
+</source>
+        <translation>    （无合约腿）
+</translation>
+    </message>
+    <message>
+        <source>  Entry side:      %1
+  Quantity:        %2
+</source>
+        <translation>  入场方向：%1
+  数量：%2
+</translation>
+    </message>
+    <message>
+        <source>You are about to deploy "%1" to LIVE trading.
+
+It will place REAL orders on a REAL account, unattended,
+until you stop it from the Dashboard.
+
+  Instrument:      %2
+%3  Timeframe:       %4
+  Broker account:  %5 (%6)
+  Exchange:        %7
+  Max order value: %8
+  Max daily loss:  %9
+</source>
+        <translation>即将把“%1”部署到实盘。
+
+该策略将自动使用真实账户下达真实委托，
+直到你从仪表盘停止部署。
+
+  标的：%2
+%3  周期：%4
+  券商账户：%5（%6）
+  交易所：%7
+  单笔委托金额上限：%8
+  每日亏损上限：%9
+</translation>
+    </message>
+    <message>
+        <source>  Risk limits:     %1
+
+%2
+
+Deploy live?</source>
+        <translation>  风险限制：%1
+
+%2
+
+确认部署至实盘？</translation>
+    </message>
+    <message>
+        <source>Confirm LIVE deployment</source>
+        <translation>确认实盘部署</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::AlgoTradingScreen</name>
@@ -12097,6 +12760,64 @@ to load available endpoints</source>
     <message>
         <source>IDLE</source>
         <translation>空闲</translation>
+    </message>
+    <message>
+        <source>▶ %1 LIVE · %2 PAPER</source>
+        <translation>▶ 实盘 %1 · 模拟 %2</translation>
+    </message>
+    <message>
+        <source>▶ %1 LIVE</source>
+        <translation>▶ 实盘 %1</translation>
+    </message>
+    <message>
+        <source>▶ %1 PAPER</source>
+        <translation>▶ 模拟 %1</translation>
+    </message>
+    <message>
+        <source>%1 deployment(s) running — %2 live (real money), %3 paper. Open DASHBOARD (Alt+5).</source>
+        <translation>%1 项部署运行中，其中实盘（真实资金）%2 项，模拟 %3 项。打开仪表盘（Alt+5）。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n RUNNING</source>
+        <translation>
+            <numerusform>%n 项运行中</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Algo Trading</source>
+        <translation>算法交易</translation>
+    </message>
+    <message>
+        <source>Algo strategy builder</source>
+        <translation>算法策略构建器</translation>
+    </message>
+    <message>
+        <source>My algo strategies</source>
+        <translation>我的算法策略</translation>
+    </message>
+    <message>
+        <source>Algo scanner</source>
+        <translation>算法扫描器</translation>
+    </message>
+    <message>
+        <source>Algo alerts</source>
+        <translation>算法提醒</translation>
+    </message>
+    <message>
+        <source>Algo deployments dashboard</source>
+        <translation>算法部署仪表盘</translation>
+    </message>
+    <message>
+        <source>Universe scanner</source>
+        <translation>标的池扫描器</translation>
+    </message>
+    <message>
+        <source>Algo Trading › My Strategies › %1 (selects it; nothing runs)</source>
+        <translation>算法交易 › 我的策略 › %1（仅选中，不运行）</translation>
+    </message>
+    <message>
+        <source>Algo Trading › Dashboard (%1 deployment, %2)</source>
+        <translation>算法交易 › 仪表盘（%1 部署，%2）</translation>
     </message>
 </context>
 <context>
@@ -20859,6 +21580,148 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
         <source>Error [%1]: %2</source>
         <translation>错误 [%1]：%2</translation>
     </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>OPEN LIVE POSITION NO LONGER MANAGED: %1 %2 @ %3 - stop-loss/take-profit are not monitored. Close or protect it at the broker.</source>
+        <translation>实盘持仓已脱离管理：%1 %2 @ %3。止损和止盈已停止监控，请在券商端平仓或设置保护。</translation>
+    </message>
+    <message>
+        <source>Paper position left open when the deployment stopped: %1 %2 @ %3.</source>
+        <translation>停止部署时仍有模拟持仓：%1 %2 @ %3。</translation>
+    </message>
+    <message>
+        <source>The currency of these deployments is not known: shown without a unit.</source>
+        <translation>以下部署的币种未知，显示时不加单位。</translation>
+    </message>
+    <message>
+        <source>unknown currency</source>
+        <translation>币种未知</translation>
+    </message>
+    <message>
+        <source>%1 (currency unknown) — not in the total</source>
+        <translation>%1（币种未知）— 不计入合计</translation>
+    </message>
+    <message>
+        <source>%1 — no FX rate yet, not in the total</source>
+        <translation>%1 — 暂无汇率，不计入合计</translation>
+    </message>
+    <message>
+        <source>excl. %1</source>
+        <translation>不含 %1</translation>
+    </message>
+    <message>
+        <source>%1  ·  %2 LIVE</source>
+        <translation>%1  ·  实盘 %2</translation>
+    </message>
+    <message>
+        <source>Realized + unrealized, net of estimated fees — real money</source>
+        <translation>实盘已实现和未实现盈亏之和，已扣除估算费用</translation>
+    </message>
+    <message>
+        <source>Realized + unrealized, net of simulated fees</source>
+        <translation>已实现和未实现盈亏之和，已扣除模拟费用</translation>
+    </message>
+    <message>
+        <source>Realized P&amp;L of paper deployments on the current exchange trading day</source>
+        <translation>模拟部署在交易所当前交易日的已实现盈亏</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n trade(s)</source>
+        <translation>
+            <numerusform>%n 笔交易</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Paper: simulated fees. Live: ESTIMATED from the cost model.</source>
+        <translation>模拟盘按模拟费用计算。实盘费用由成本模型估算。</translation>
+    </message>
+    <message>
+        <source>ERROR</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Pause deployment</source>
+        <translation>暂停部署</translation>
+    </message>
+    <message>
+        <source>"%1" holds an open position. While paused, its stop-loss and take-profit are NOT monitored.
+
+Pause anyway?</source>
+        <translation>“%1”仍有持仓。暂停期间不监控止损和止盈。
+
+仍要暂停？</translation>
+    </message>
+    <message>
+        <source>Stop deployment</source>
+        <translation>停止部署</translation>
+    </message>
+    <message>
+        <source>Stop LIVE deployment "%1" on %2?
+
+The runner will stop placing orders. Unless you close it below, any position it holds at the broker is NOT closed — you would have to flatten it yourself.</source>
+        <translation>停止 %2 上的实盘部署“%1”？
+
+策略将停止下单。除非在下方选择平仓，券商端的持仓不会自动平仓，你需要自行平仓。</translation>
+    </message>
+    <message>
+        <source>Stop paper deployment "%1" on %2?</source>
+        <translation>停止 %2 上的模拟部署“%1”？</translation>
+    </message>
+    <message>
+        <source>Close the open position first (a market order through the broker — approval rules apply)</source>
+        <translation>先平仓（向券商提交市价委托，适用审批规则）</translation>
+    </message>
+    <message>
+        <source>Close the open position first</source>
+        <translation>先平仓</translation>
+    </message>
+    <message>
+        <source>Remove the LIVE deployment "%1" on %2?</source>
+        <translation>移除 %2 上的实盘部署“%1”？</translation>
+    </message>
+    <message>
+        <source>Remove the paper deployment "%1" on %2?</source>
+        <translation>移除 %2 上的模拟部署“%1”？</translation>
+    </message>
+    <message>
+        <source>This permanently deletes its trade history, P&amp;L metrics, order signals, equity curve and event log. The strategy itself stays in My Strategies.</source>
+        <translation>将永久删除其交易历史、盈亏指标、委托信号、权益曲线及事件日志。策略本身仍保留在“我的策略”中。</translation>
+    </message>
+    <message>
+        <source>It still records an open position of %1. Removing it does not close that position at the broker.</source>
+        <translation>仍有 %1 的持仓记录。移除部署不会在券商端平仓。</translation>
+    </message>
+    <message>
+        <source>It still records an open position of %1. Removing it does not close that position.</source>
+        <translation>仍有 %1 的持仓记录。移除部署不会平仓。</translation>
+    </message>
+    <message>
+        <source>Remove deployment</source>
+        <translation>移除部署</translation>
+    </message>
+    <message>
+        <source>No deployments are running.</source>
+        <translation>没有正在运行的部署。</translation>
+    </message>
+    <message>
+        <source>Stop all</source>
+        <translation>全部停止</translation>
+    </message>
+    <message>
+        <source>Stop ALL %1 deployment(s), including %2 LIVE one(s)?
+
+Open positions are NOT closed — flatten them yourself in Equity Trading.</source>
+        <translation>停止全部 %1 项部署，包括 %2 项实盘部署？
+
+持仓不会自动平仓，请在股票交易中自行平仓。</translation>
+    </message>
+    <message>
+        <source>Stop ALL %1 deployment(s)?</source>
+        <translation>停止全部 %1 项部署？</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::deriv::DerivPricerPage</name>
@@ -20897,6 +21760,1334 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
     <message>
         <source>put</source>
         <translation>看跌</translation>
+    </message>
+    <message>
+        <source>CURRENCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>MULTIPLIER</source>
+        <translation>乘数</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>FREQUENCY</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>NOTIONAL</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>Theta per day</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>per vol point</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>THETA</source>
+        <translation>Theta</translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>RHO</source>
+        <translation>Rho</translation>
+    </message>
+    <message>
+        <source>Strike</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>PREMIUM PAYMENTS</source>
+        <translation>保费支付频率</translation>
+    </message>
+    <message>
+        <source>PAR SPREAD</source>
+        <translation>平价利差</translation>
+    </message>
+    <message>
+        <source>UPFRONT</source>
+        <translation>前端支付额</translation>
+    </message>
+    <message>
+        <source>POSITION VALUE</source>
+        <translation>持仓价值</translation>
+    </message>
+    <message>
+        <source>TENOR</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>MODEL</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Clean price</source>
+        <translation>净价</translation>
+    </message>
+    <message>
+        <source>SPOT PRICE</source>
+        <translation>现货价格</translation>
+    </message>
+    <message>
+        <source>Bachelier</source>
+        <translation>Bachelier</translation>
+    </message>
+    <message>
+        <source>Black-76</source>
+        <translation>Black-76</translation>
+    </message>
+    <message>
+        <source>PREMIUM</source>
+        <translation>期权费</translation>
+    </message>
+    <message>
+        <source>INTRINSIC</source>
+        <translation>内在价值</translation>
+    </message>
+    <message>
+        <source>ACCRUED</source>
+        <translation>应计利息</translation>
+    </message>
+    <message>
+        <source>per 100 face</source>
+        <translation>每 100 面值</translation>
+    </message>
+    <message>
+        <source>CONVEXITY</source>
+        <translation>凸性</translation>
+    </message>
+    <message>
+        <source>years²</source>
+        <translation>年²</translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>CLEAN PRICE VS YIELD</source>
+        <translation>净价与收益率</translation>
+    </message>
+    <message>
+        <source>Duration estimate</source>
+        <translation>久期估算</translation>
+    </message>
+    <message>
+        <source>Yield %</source>
+        <translation>收益率 %</translation>
+    </message>
+    <message>
+        <source>Input yield</source>
+        <translation>输入收益率</translation>
+    </message>
+    <message>
+        <source>Intrinsic value</source>
+        <translation>内在价值</translation>
+    </message>
+    <message>
+        <source>PREMIUM PER UNIT VS SPOT</source>
+        <translation>单位期权费与现价</translation>
+    </message>
+    <message>
+        <source>Premium</source>
+        <translation>期权费</translation>
+    </message>
+    <message>
+        <source>Current spot</source>
+        <translation>当前现价</translation>
+    </message>
+    <message>
+        <source>Flat rate %</source>
+        <translation>单一利率 %</translation>
+    </message>
+    <message>
+        <source>SWAP VALUE VS DISCOUNT RATE</source>
+        <translation>互换价值与贴现率</translation>
+    </message>
+    <message>
+        <source>Swap value</source>
+        <translation>互换价值</translation>
+    </message>
+    <message>
+        <source>Zero value</source>
+        <translation>零价值</translation>
+    </message>
+    <message>
+        <source>Input rate</source>
+        <translation>输入利率</translation>
+    </message>
+    <message>
+        <source>CDS value</source>
+        <translation>CDS 价值</translation>
+    </message>
+    <message>
+        <source>Spread bp</source>
+        <translation>利差 bp</translation>
+    </message>
+    <message>
+        <source>VALUE VS MARKET SPREAD</source>
+        <translation>价值与市场利差</translation>
+    </message>
+    <message>
+        <source>Input spread</source>
+        <translation>输入利差</translation>
+    </message>
+    <message>
+        <source>Unknown calculator</source>
+        <translation>未知计算器</translation>
+    </message>
+    <message>
+        <source>Time to expiry must be positive.</source>
+        <translation>剩余到期时间必须大于零。</translation>
+    </message>
+    <message>
+        <source>The spot (or forward) price must be positive for this model; Bachelier accepts zero and negative forwards.</source>
+        <translation>本模型要求现价（或远期价格）为正。Bachelier 允许远期价格为零或负数。</translation>
+    </message>
+    <message>
+        <source>The strike must be positive for this model.</source>
+        <translation>本模型要求行权价为正。</translation>
+    </message>
+    <message>
+        <source>Kirk's approximation needs the second forward plus the strike to be positive.</source>
+        <translation>Kirk 近似法要求第二个远期价格与行权价之和为正。</translation>
+    </message>
+    <message>
+        <source>For an average that has already started, give both the average so far and the years already averaged (set both to 0 when the averaging starts today).</source>
+        <translation>若平均期已开始，请同时输入迄今的平均价格和已过去的年数（今天开始则两者均填 0）。</translation>
+    </message>
+    <message>
+        <source>The dividends are worth more than the spot price - check the amounts.</source>
+        <translation>股息现值大于现价，请检查金额。</translation>
+    </message>
+    <message>
+        <source>The model could not price these inputs - check the volatility and the dates.</source>
+        <translation>模型无法按这些输入定价，请检查波动率和日期。</translation>
+    </message>
+    <message>
+        <source>Binomial (CRR)</source>
+        <translation>二叉树（CRR）</translation>
+    </message>
+    <message>
+        <source>Black-Scholes-Merton</source>
+        <translation>Black-Scholes-Merton</translation>
+    </message>
+    <message>
+        <source>Barone-Adesi-Whaley</source>
+        <translation>Barone-Adesi-Whaley</translation>
+    </message>
+    <message>
+        <source>Binomial (CRR) in place of Barone-Adesi-Whaley (discrete dividends)</source>
+        <translation>采用二叉树（CRR）代替 Barone-Adesi-Whaley（离散股息）</translation>
+    </message>
+    <message>
+        <source>American</source>
+        <translation>美式</translation>
+    </message>
+    <message>
+        <source>European</source>
+        <translation>欧式</translation>
+    </message>
+    <message>
+        <source>Enter the option's market price — implied volatility is solved from it.</source>
+        <translation>请输入期权市价，以便反推隐含波动率。</translation>
+    </message>
+    <message>
+        <source>the price is below the option's intrinsic value, so no volatility reproduces it</source>
+        <translation>价格低于期权内在价值，无法由任何波动率得到</translation>
+    </message>
+    <message>
+        <source>the price is above the most the option can be worth, so no volatility reproduces it</source>
+        <translation>价格高于期权价值上限，无法由任何波动率得到</translation>
+    </message>
+    <message>
+        <source>spot, strike and time to expiry must be positive</source>
+        <translation>现价、行权价和剩余到期时间必须为正</translation>
+    </message>
+    <message>
+        <source>no volatility in the search range reproduces the price</source>
+        <translation>搜索范围内没有能得到该价格的波动率</translation>
+    </message>
+    <message>
+        <source>No implied volatility: %1.</source>
+        <translation>无法求得隐含波动率，%1。</translation>
+    </message>
+    <message>
+        <source>Delta</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Option value</source>
+        <translation>期权价值</translation>
+    </message>
+    <message>
+        <source>Vega per vol point</source>
+        <translation>Vega（每个波动率百分点）</translation>
+    </message>
+    <message>
+        <source>Charm per day</source>
+        <translation>每日 Charm</translation>
+    </message>
+    <message>
+        <source>Vanna</source>
+        <translation>Vanna</translation>
+    </message>
+    <message>
+        <source>Volga</source>
+        <translation>Volga</translation>
+    </message>
+    <message>
+        <source>OPTION VALUE VS TIME TO EXPIRY</source>
+        <translation>期权价值与剩余到期时间</translation>
+    </message>
+    <message>
+        <source>Years</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>当前</translation>
+    </message>
+    <message>
+        <source>OPTION VALUE VS SPOT</source>
+        <translation>期权价值与现价</translation>
+    </message>
+    <message>
+        <source>%1 VS SPOT</source>
+        <translation>%1 与现价</translation>
+    </message>
+    <message>
+        <source>OPTION PRICE</source>
+        <translation>期权价格</translation>
+    </message>
+    <message>
+        <source>per share · %1</source>
+        <translation>每股 · %1</translation>
+    </message>
+    <message>
+        <source>per 1.0 forward</source>
+        <translation>远期价格每变动 1.0</translation>
+    </message>
+    <message>
+        <source>per 1.0 spot</source>
+        <translation>现价每变动 1.0</translation>
+    </message>
+    <message>
+        <source>per 0.01 normal vol</source>
+        <translation>正态波动率每变动 0.01</translation>
+    </message>
+    <message>
+        <source>per calendar day</source>
+        <translation>每自然日</translation>
+    </message>
+    <message>
+        <source>per 1% rate</source>
+        <translation>利率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>TIME VALUE</source>
+        <translation>时间价值</translation>
+    </message>
+    <message>
+        <source>American − European</source>
+        <translation>美式 − 欧式</translation>
+    </message>
+    <message>
+        <source>EARLY-EXERCISE PREMIUM</source>
+        <translation>提前行权溢价</translation>
+    </message>
+    <message>
+        <source>% per 1% spot</source>
+        <translation>现价每变动 1% 的变化率（%）</translation>
+    </message>
+    <message>
+        <source>ELASTICITY</source>
+        <translation>弹性</translation>
+    </message>
+    <message>
+        <source>VANNA</source>
+        <translation>Vanna</translation>
+    </message>
+    <message>
+        <source>delta per vol pt</source>
+        <translation>波动率每变动 1 个百分点的 Delta 变化</translation>
+    </message>
+    <message>
+        <source>VOLGA</source>
+        <translation>Volga</translation>
+    </message>
+    <message>
+        <source>vega per vol pt</source>
+        <translation>波动率每变动 1 个百分点的 Vega 变化</translation>
+    </message>
+    <message>
+        <source>CHARM</source>
+        <translation>Charm</translation>
+    </message>
+    <message>
+        <source>delta per day</source>
+        <translation>每日 Delta 变化</translation>
+    </message>
+    <message>
+        <source>SPEED</source>
+        <translation>Speed</translation>
+    </message>
+    <message>
+        <source>gamma per 1.0 spot</source>
+        <translation>现价每变动 1.0 的 Gamma 变化</translation>
+    </message>
+    <message>
+        <source>COLOUR</source>
+        <translation>Colour</translation>
+    </message>
+    <message>
+        <source>gamma per day</source>
+        <translation>每日 Gamma 变化</translation>
+    </message>
+    <message>
+        <source>ZOMMA</source>
+        <translation>Zomma</translation>
+    </message>
+    <message>
+        <source>gamma per vol pt</source>
+        <translation>波动率每变动 1 个百分点的 Gamma 变化</translation>
+    </message>
+    <message>
+        <source>ULTIMA</source>
+        <translation>Ultima</translation>
+    </message>
+    <message>
+        <source>volga per vol pt</source>
+        <translation>波动率每变动 1 个百分点的 Volga 变化</translation>
+    </message>
+    <message>
+        <source>VETA</source>
+        <translation>Veta</translation>
+    </message>
+    <message>
+        <source>vega per day</source>
+        <translation>每日 Vega 变化</translation>
+    </message>
+    <message>
+        <source>DUAL DELTA</source>
+        <translation>对偶 Delta</translation>
+    </message>
+    <message>
+        <source>per 1.0 strike</source>
+        <translation>行权价每变动 1.0</translation>
+    </message>
+    <message>
+        <source>%1 units</source>
+        <translation>%1 单位</translation>
+    </message>
+    <message>
+        <source>DOLLAR DELTA</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>delta × spot × units</source>
+        <translation>Delta × 现价 × 单位数</translation>
+    </message>
+    <message>
+        <source>GAMMA P&amp;L, 1% MOVE</source>
+        <translation>现价变动 1% 的 Gamma 盈亏</translation>
+    </message>
+    <message>
+        <source>CHART</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Delta vs spot</source>
+        <translation>Delta 与现价</translation>
+    </message>
+    <message>
+        <source>Gamma vs spot</source>
+        <translation>Gamma 与现价</translation>
+    </message>
+    <message>
+        <source>Value vs spot</source>
+        <translation>价值与现价</translation>
+    </message>
+    <message>
+        <source>Vega vs spot</source>
+        <translation>Vega 与现价</translation>
+    </message>
+    <message>
+        <source>Charm vs spot</source>
+        <translation>Charm 与现价</translation>
+    </message>
+    <message>
+        <source>Theta vs spot</source>
+        <translation>Theta 与现价</translation>
+    </message>
+    <message>
+        <source>Vanna vs spot</source>
+        <translation>Vanna 与现价</translation>
+    </message>
+    <message>
+        <source>Volga vs spot</source>
+        <translation>Volga 与现价</translation>
+    </message>
+    <message>
+        <source>Value vs time to expiry</source>
+        <translation>价值与剩余到期时间</translation>
+    </message>
+    <message>
+        <source>American exercise. Theta per calendar day, vega per volatility point, rho per 1% rate. Dollar Greeks are for the position (contracts × multiplier).</source>
+        <translation>美式行权。Theta 按自然日计，Vega 按波动率每变动 1 个百分点计，Rho 按利率每变动 1 个百分点计。金额希腊值按持仓总量（合约数 × 乘数）计算。</translation>
+    </message>
+    <message>
+        <source>European exercise. Theta per calendar day, vega per volatility point, rho per 1% rate. Higher-order Greeks are closed form where the model has them. Dollar Greeks are for the position (contracts × multiplier).</source>
+        <translation>欧式行权。Theta 按自然日计，Vega 按波动率每变动 1 个百分点计，Rho 按利率每变动 1 个百分点计。模型有解析解时用解析解计算高阶希腊值。金额希腊值按持仓总量（合约数 × 乘数）计算。</translation>
+    </message>
+    <message>
+        <source>Barone-Adesi-Whaley has no form for discrete cash dividends: this price comes from the binomial tree (escrowed dividends) instead.</source>
+        <translation>Barone-Adesi-Whaley 不支持离散现金股息，本次采用二叉树（股息托管模型）定价。</translation>
+    </message>
+    <message>
+        <source>Averaging already started: the remaining average is priced on the adjusted strike (Haug §4.20.2).</source>
+        <translation>平均期已经开始，剩余期间按调整后的行权价定价（Haug §4.20.2）。</translation>
+    </message>
+    <message>
+        <source>needs a Pro plan</source>
+        <translation>需要 Pro 套餐</translation>
+    </message>
+    <message>
+        <source>1 credit</source>
+        <translation>1 积分</translation>
+    </message>
+    <message>
+        <source>included in your plan</source>
+        <translation>已包含在您的套餐中</translation>
+    </message>
+    <message>
+        <source>CROSS-CHECK IN QUANTLIB · %1</source>
+        <translation>用 QuantLib 复核 · %1</translation>
+    </message>
+    <message>
+        <source>Optional: price the same option with the QuantLib cloud (%1) and show the difference. Your local result does not depend on it.%2</source>
+        <translation>可选用 QuantLib 云端（%1）对同一期权定价并显示差额。本地结果独立计算。%2</translation>
+    </message>
+    <message>
+        <source>CLEAN PRICE</source>
+        <translation>净价</translation>
+    </message>
+    <message>
+        <source>DIRTY PRICE</source>
+        <translation>全价</translation>
+    </message>
+    <message>
+        <source>YIELD TO MATURITY</source>
+        <translation>到期收益率</translation>
+    </message>
+    <message>
+        <source>coupon-frequency compounding</source>
+        <translation>按付息频率复利</translation>
+    </message>
+    <message>
+        <source>MODIFIED DURATION</source>
+        <translation>修正久期</translation>
+    </message>
+    <message>
+        <source>years</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>MACAULAY DURATION</source>
+        <translation>麦考利久期</translation>
+    </message>
+    <message>
+        <source>NEXT COUPON</source>
+        <translation>下次付息</translation>
+    </message>
+    <message>
+        <source>COUPONS REMAINING</source>
+        <translation>剩余付息次数</translation>
+    </message>
+    <message>
+        <source>Price from a yield compounded at the coupon frequency; accrued interest actual/actual within the coupon period. A 1bp yield rise changes the dirty price by about −modified duration × dirty price × 0.0001.</source>
+        <translation>按付息频率复利的收益率定价，付息期内按实际天数 / 实际天数计息。收益率上升 1 bp，全价变动约为 −修正久期 × 全价 × 0.0001。</translation>
+    </message>
+    <message>
+        <source>solved from the clean price</source>
+        <translation>由净价反推</translation>
+    </message>
+    <message>
+        <source>Compounded at the coupon frequency, solved from the clean price.</source>
+        <translation>按付息频率复利，由净价反推。</translation>
+    </message>
+    <message>
+        <source>whole notional</source>
+        <translation>全部名义本金</translation>
+    </message>
+    <message>
+        <source>PER 1 FOREIGN UNIT</source>
+        <translation>每 1 单位外币</translation>
+    </message>
+    <message>
+        <source>domestic ccy</source>
+        <translation>本币</translation>
+    </message>
+    <message>
+        <source>% OF FOREIGN NOTIONAL</source>
+        <translation>占外币名义本金的 %</translation>
+    </message>
+    <message>
+        <source>foreign ccy</source>
+        <translation>外币</translation>
+    </message>
+    <message>
+        <source>foreign ccy / 1% spot</source>
+        <translation>外币 / 即期汇率变动 1%</translation>
+    </message>
+    <message>
+        <source>per 1 vol pt</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>RHO (DOMESTIC)</source>
+        <translation>Rho（本币）</translation>
+    </message>
+    <message>
+        <source>Garman-Kohlhagen, continuous rates. Per 1 unit of foreign notional: delta %1, gamma %2 (per 1.0 spot move), vega %3, theta %4, rho %5.</source>
+        <translation>采用 Garman-Kohlhagen 模型和连续复利利率。每 1 单位外币名义本金对应 Delta %1、Gamma %2（即期汇率每变动 1.0）、Vega %3、Theta %4、Rho %5。</translation>
+    </message>
+    <message>
+        <source>per share, European</source>
+        <translation>每股，欧式</translation>
+    </message>
+    <message>
+        <source>Black-Scholes-Merton, European exercise.</source>
+        <translation>Black-Scholes-Merton 模型，欧式行权。</translation>
+    </message>
+    <message>
+        <source>IMPLIED NORMAL VOL</source>
+        <translation>隐含正态波动率</translation>
+    </message>
+    <message>
+        <source>price units per year^0.5</source>
+        <translation>价格单位/√年</translation>
+    </message>
+    <message>
+        <source>IMPLIED VOLATILITY</source>
+        <translation>隐含波动率（IV）</translation>
+    </message>
+    <message>
+        <source>annualised</source>
+        <translation>年化</translation>
+    </message>
+    <message>
+        <source>The volatility that reprices the market option price under %1 (bracketed Brent / rational solver; no solution is reported as such).</source>
+        <translation>在 %1 模型下使期权理论价等于市价的波动率（带区间的 Brent 法 / 有理函数求解器，无解时明确提示）。</translation>
+    </message>
+    <message>
+        <source>SWAP VALUE</source>
+        <translation>互换价值</translation>
+    </message>
+    <message>
+        <source>to the payer of fixed</source>
+        <translation>固定利率支付方视角</translation>
+    </message>
+    <message>
+        <source>PAR SWAP RATE</source>
+        <translation>互换平价利率</translation>
+    </message>
+    <message>
+        <source>FIXED LEG PV</source>
+        <translation>固定腿现值</translation>
+    </message>
+    <message>
+        <source>FLOATING LEG PV</source>
+        <translation>浮动腿现值</translation>
+    </message>
+    <message>
+        <source>PAYMENTS</source>
+        <translation>支付次数</translation>
+    </message>
+    <message>
+        <source>Valued at the effective date to the PAYER of fixed / receiver of floating, on a flat continuously-compounded curve. Positive = the fixed rate is below the par rate.</source>
+        <translation>按平坦连续复利曲线，以生效日为估值日，从支付固定利率、收取浮动利率一方的视角定价。正值表示固定利率低于平价利率。</translation>
+    </message>
+    <message>
+        <source>VALUE TO PROTECTION BUYER</source>
+        <translation>保护买方价值</translation>
+    </message>
+    <message>
+        <source>protection − premium leg</source>
+        <translation>保护腿 − 保费腿</translation>
+    </message>
+    <message>
+        <source>points per 100</source>
+        <translation>每 100 面值的点数</translation>
+    </message>
+    <message>
+        <source>PREMIUM LEG PV</source>
+        <translation>保费腿现值</translation>
+    </message>
+    <message>
+        <source>PROTECTION LEG PV</source>
+        <translation>保护腿现值</translation>
+    </message>
+    <message>
+        <source>RISKY PV01</source>
+        <translation>风险 PV01</translation>
+    </message>
+    <message>
+        <source>per 1bp</source>
+        <translation>每 1 bp</translation>
+    </message>
+    <message>
+        <source>HAZARD RATE</source>
+        <translation>违约强度</translation>
+    </message>
+    <message>
+        <source>per year</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>SURVIVAL TO MATURITY</source>
+        <translation>存续至到期的概率</translation>
+    </message>
+    <message>
+        <source>Flat hazard rate calibrated to the market spread; quarterly premiums with accrual on default; flat continuously-compounded discounting. Positive value = the protection buyer pays upfront.</source>
+        <translation>用市场利差校准恒定违约强度。按季支付保费，违约时计提保费，按固定连续复利利率贴现。正值表示保护买方支付前端费用。</translation>
+    </message>
+    <message>
+        <source>Unrecognised result: press CALCULATE to price it again.</source>
+        <translation>无法识别结果，请点击“计算”重新定价。</translation>
+    </message>
+    <message>
+        <source>QuantLib prices it on a binomial tree, not with Barone-Adesi-Whaley: expect a small gap.</source>
+        <translation>QuantLib 采用二叉树定价，与 Barone-Adesi-Whaley 模型的结果可能略有差异。</translation>
+    </message>
+    <message>
+        <source>The route's digital pays 1; its price is multiplied by your cash payout.</source>
+        <translation>该接口按支付额 1 计算数字期权价格，再将价格乘以设定的现金支付额。</translation>
+    </message>
+    <message>
+        <source>QuantLib checks the barrier on a binomial tree (at each step), the local price monitors it continuously: a gap of some cents is expected.</source>
+        <translation>QuantLib 在二叉树每一步检查障碍，本地模型连续监测，两者可能相差几美分。</translation>
+    </message>
+    <message>
+        <source>QuantLib has no route for these inputs.</source>
+        <translation>QuantLib 没有适用于此组输入的接口。</translation>
+    </message>
+    <message>
+        <source>Asking QuantLib…</source>
+        <translation>正在请求 QuantLib…</translation>
+    </message>
+    <message>
+        <source>This cross-check needs a Pro plan - your local result is unaffected.</source>
+        <translation>此复核功能需要 Pro 套餐，本地结果不受影响。</translation>
+    </message>
+    <message>
+        <source>QuantLib did not answer (%1) - your local result is unaffected.</source>
+        <translation>QuantLib 未响应（%1），本地结果不受影响。</translation>
+    </message>
+    <message>
+        <source>QuantLib answered without a price field - your local result is unaffected.</source>
+        <translation>QuantLib 响应中缺少价格字段，本地结果不受影响。</translation>
+    </message>
+    <message>
+        <source>QuantLib price %1 · local %2 · difference %3</source>
+        <translation>QuantLib 价格 %1 · 本地 %2 · 差额 %3</translation>
+    </message>
+    <message>
+        <source>Derivatives pricer: %1</source>
+        <translation>衍生品定价 %1</translation>
+    </message>
+    <message>
+        <source>All figures</source>
+        <translation>全部指标</translation>
+    </message>
+    <message>
+        <source>Spot / forward</source>
+        <translation>现价 / 远期价格</translation>
+    </message>
+    <message>
+        <source>Years to expiry</source>
+        <translation>距到期年数</translation>
+    </message>
+    <message>
+        <source>Rate (cont.)</source>
+        <translation>利率（连续复利）</translation>
+    </message>
+    <message>
+        <source>Dividend yield</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>Payoff</source>
+        <translation>收益结构</translation>
+    </message>
+    <message>
+        <source>BONDS</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>EQUITY OPTIONS</source>
+        <translation>股票期权</translation>
+    </message>
+    <message>
+        <source>FX OPTIONS</source>
+        <translation>外汇期权</translation>
+    </message>
+    <message>
+        <source>CREDIT</source>
+        <translation>信用</translation>
+    </message>
+    <message>
+        <source>IR SWAPS</source>
+        <translation>利率互换</translation>
+    </message>
+    <message>
+        <source>Calculate (Enter)</source>
+        <translation>计算（Enter）</translation>
+    </message>
+    <message>
+        <source>BOND PRICE CALCULATOR</source>
+        <translation>债券价格计算器</translation>
+    </message>
+    <message>
+        <source>Semi-Annual</source>
+        <translation>每半年</translation>
+    </message>
+    <message>
+        <source>Yield to maturity, compounded at the coupon frequency (street convention).</source>
+        <translation>到期收益率，按付息频率复利（市场惯例）。</translation>
+    </message>
+    <message>
+        <source>ISSUE DATE</source>
+        <translation>发行日</translation>
+    </message>
+    <message>
+        <source>SETTLEMENT DATE</source>
+        <translation>结算日</translation>
+    </message>
+    <message>
+        <source>MATURITY DATE</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>COUPON RATE (% P.A.)</source>
+        <translation>年票面利率（%）</translation>
+    </message>
+    <message>
+        <source>YTM (%, COUPON-FREQ COMPOUNDING)</source>
+        <translation>到期收益率（%，按付息频率复利）</translation>
+    </message>
+    <message>
+        <source>PAYMENT FREQUENCY</source>
+        <translation>支付频率</translation>
+    </message>
+    <message>
+        <source>CALCULATE BOND PRICE</source>
+        <translation>计算债券价格</translation>
+    </message>
+    <message>
+        <source>CLEAN PRICE (PER 100 FACE)</source>
+        <translation>净价（每 100 面值）</translation>
+    </message>
+    <message>
+        <source>CALCULATE YTM</source>
+        <translation>计算到期收益率</translation>
+    </message>
+    <message>
+        <source>OPTION PRICING</source>
+        <translation>期权定价</translation>
+    </message>
+    <message>
+        <source>Load from market: ticker or name (optional)</source>
+        <translation>加载行情，输入代码或名称（可选）</translation>
+    </message>
+    <message>
+        <source>LOAD FROM MARKET (SPOT, DIVIDEND, RATE, IV)</source>
+        <translation>加载行情（现价、股息、利率、IV）</translation>
+    </message>
+    <message>
+        <source>Continuous yield</source>
+        <translation>连续股息率</translation>
+    </message>
+    <message>
+        <source>Discrete cash dividends</source>
+        <translation>离散现金股息</translation>
+    </message>
+    <message>
+        <source>Binomial (Cox-Ross-Rubinstein)</source>
+        <translation>二叉树（Cox-Ross-Rubinstein）</translation>
+    </message>
+    <message>
+        <source>Black-76 (option on a forward)</source>
+        <translation>Black-76（远期期权）</translation>
+    </message>
+    <message>
+        <source>Bachelier (normal model)</source>
+        <translation>Bachelier（正态模型）</translation>
+    </message>
+    <message>
+        <source>Digital: asset-or-nothing</source>
+        <translation>数字期权（资产或无）</translation>
+    </message>
+    <message>
+        <source>Digital: cash-or-nothing</source>
+        <translation>数字期权（现金或无）</translation>
+    </message>
+    <message>
+        <source>Vanilla</source>
+        <translation>普通期权</translation>
+    </message>
+    <message>
+        <source>Asian: arithmetic average</source>
+        <translation>亚式期权（算术平均）</translation>
+    </message>
+    <message>
+        <source>Barrier (continuous monitoring)</source>
+        <translation>障碍期权（连续监测）</translation>
+    </message>
+    <message>
+        <source>Asian: geometric average</source>
+        <translation>亚式期权（几何平均）</translation>
+    </message>
+    <message>
+        <source>Spread on two forwards (Kirk)</source>
+        <translation>双远期价差期权（Kirk）</translation>
+    </message>
+    <message>
+        <source>OPTION TYPE</source>
+        <translation>期权类型</translation>
+    </message>
+    <message>
+        <source>EXERCISE</source>
+        <translation>行权方式</translation>
+    </message>
+    <message>
+        <source>DIVIDENDS</source>
+        <translation>股息</translation>
+    </message>
+    <message>
+        <source>PAYOFF</source>
+        <translation>收益结构</translation>
+    </message>
+    <message>
+        <source>STRIKE PRICE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>TIME TO EXPIRY (YEARS)</source>
+        <translation>距到期时间（年）</translation>
+    </message>
+    <message>
+        <source>VOLATILITY (% ANNUAL)</source>
+        <translation>年化波动率（%）</translation>
+    </message>
+    <message>
+        <source>RISK-FREE RATE (% CONT.)</source>
+        <translation>无风险利率（%，连续复利）</translation>
+    </message>
+    <message>
+        <source>DIVIDEND YIELD (% CONT.)</source>
+        <translation>股息率（%，连续复利）</translation>
+    </message>
+    <message>
+        <source>Cash amount</source>
+        <translation>现金金额</translation>
+    </message>
+    <message>
+        <source>Days from today</source>
+        <translation>距今天数</translation>
+    </message>
+    <message>
+        <source>Escrowed-dividend model: the tree (or Black-Scholes) runs on spot minus the present value of these dividends. Leave rows empty to ignore them.</source>
+        <translation>股息托管模型用现价减去这些股息的现值后代入二叉树（或 Black-Scholes）模型。空行将被忽略。</translation>
+    </message>
+    <message>
+        <source>DISCRETE DIVIDENDS (UP TO 4)</source>
+        <translation>离散股息（最多 4 笔）</translation>
+    </message>
+    <message>
+        <source>TREE STEPS</source>
+        <translation>二叉树步数</translation>
+    </message>
+    <message>
+        <source>Absolute volatility of the forward in price units per square-root year (e.g. 25 for a 100 forward is about 25 % lognormal at the money).</source>
+        <translation>远期价格的绝对波动率，单位为价格单位/√年（例如远期价格为 100 时，25 约相当于 25% 的平值对数正态波动率）。</translation>
+    </message>
+    <message>
+        <source>NORMAL VOL (PRICE UNITS PER YEAR^0.5)</source>
+        <translation>正态波动率（价格单位/√年）</translation>
+    </message>
+    <message>
+        <source>CASH PAYOUT</source>
+        <translation>现金支付额</translation>
+    </message>
+    <message>
+        <source>Down-and-in</source>
+        <translation>向下敲入</translation>
+    </message>
+    <message>
+        <source>Down-and-out</source>
+        <translation>向下敲出</translation>
+    </message>
+    <message>
+        <source>Up-and-in</source>
+        <translation>向上敲入</translation>
+    </message>
+    <message>
+        <source>Up-and-out</source>
+        <translation>向上敲出</translation>
+    </message>
+    <message>
+        <source>BARRIER TYPE</source>
+        <translation>障碍类型</translation>
+    </message>
+    <message>
+        <source>BARRIER LEVEL</source>
+        <translation>障碍价格</translation>
+    </message>
+    <message>
+        <source>REBATE</source>
+        <translation>返还金额</translation>
+    </message>
+    <message>
+        <source>The average of the underlying observed so far, when the averaging period has already started. 0 = averaging starts today.</source>
+        <translation>若平均期已开始，请输入迄今观测的标的平均价格。0 表示今天开始计算平均值。</translation>
+    </message>
+    <message>
+        <source>Years of the averaging period already run (the time to expiry is what is left).</source>
+        <translation>平均期已经过去的年数（剩余期间即距到期时间）。</translation>
+    </message>
+    <message>
+        <source>AVERAGE SO FAR (0 = NOT STARTED)</source>
+        <translation>迄今平均价格（0 表示尚未开始）</translation>
+    </message>
+    <message>
+        <source>YEARS ALREADY AVERAGED</source>
+        <translation>已平均年数</translation>
+    </message>
+    <message>
+        <source>SECOND FORWARD (F2)</source>
+        <translation>第二个远期价格（F2）</translation>
+    </message>
+    <message>
+        <source>VOLATILITY OF F2</source>
+        <translation>F2 波动率</translation>
+    </message>
+    <message>
+        <source>CORRELATION</source>
+        <translation>相关系数</translation>
+    </message>
+    <message>
+        <source>Signed number of contracts (negative = short) for the position's dollar Greeks.</source>
+        <translation>带符号的合约数（负值为空头），用于计算持仓的金额希腊值。</translation>
+    </message>
+    <message>
+        <source>CONTRACTS (POSITION)</source>
+        <translation>合约数（持仓）</translation>
+    </message>
+    <message>
+        <source>CALCULATE PRICE &amp; GREEKS</source>
+        <translation>计算价格与希腊值</translation>
+    </message>
+    <message>
+        <source>American: binomial</source>
+        <translation>美式（二叉树）</translation>
+    </message>
+    <message>
+        <source>Black-Scholes-Merton (European)</source>
+        <translation>Black-Scholes-Merton（欧式）</translation>
+    </message>
+    <message>
+        <source>American: Barone-Adesi-Whaley</source>
+        <translation>美式（Barone-Adesi-Whaley）</translation>
+    </message>
+    <message>
+        <source>Black-76 (on a forward)</source>
+        <translation>Black-76（远期期权）</translation>
+    </message>
+    <message>
+        <source>Bachelier: normal vol</source>
+        <translation>Bachelier（正态波动率）</translation>
+    </message>
+    <message>
+        <source>SPOT / FORWARD</source>
+        <translation>现价 / 远期价格</translation>
+    </message>
+    <message>
+        <source>MARKET OPTION PRICE</source>
+        <translation>期权市价</translation>
+    </message>
+    <message>
+        <source>CALCULATE IMPLIED VOL</source>
+        <translation>计算隐含波动率</translation>
+    </message>
+    <message>
+        <source>FX VANILLA OPTION PRICING</source>
+        <translation>普通外汇期权定价</translation>
+    </message>
+    <message>
+        <source>Domestic currency per 1 unit of foreign currency (e.g. EURUSD: USD per EUR).</source>
+        <translation>每 1 单位外币对应的本币金额（例如 EURUSD 即每欧元对应的美元数）。</translation>
+    </message>
+    <message>
+        <source>Foreign-currency notional (units of the base currency).</source>
+        <translation>外币名义本金（以基础货币为单位）。</translation>
+    </message>
+    <message>
+        <source>Domestic currency: the premium and the desk Greeks are amounts in it.</source>
+        <translation>本币为期权费和交易台希腊值的计价币种。</translation>
+    </message>
+    <message>
+        <source>SPOT (DOM PER 1 FOR)</source>
+        <translation>即期汇率（本币/外币）</translation>
+    </message>
+    <message>
+        <source>STRIKE (DOM PER 1 FOR)</source>
+        <translation>行权汇率（本币/外币）</translation>
+    </message>
+    <message>
+        <source>DOMESTIC RATE (% CONT.)</source>
+        <translation>本币利率（%，连续复利）</translation>
+    </message>
+    <message>
+        <source>FOREIGN RATE (% CONT.)</source>
+        <translation>外币利率（%，连续复利）</translation>
+    </message>
+    <message>
+        <source>NOTIONAL (FOREIGN CCY)</source>
+        <translation>名义本金（外币）</translation>
+    </message>
+    <message>
+        <source>OPTION TYPE (CALL = BUY FOREIGN)</source>
+        <translation>期权类型（看涨即买入外币）</translation>
+    </message>
+    <message>
+        <source>DOMESTIC CURRENCY</source>
+        <translation>本币</translation>
+    </message>
+    <message>
+        <source>CALCULATE FX OPTION PRICE</source>
+        <translation>计算外汇期权价格</translation>
+    </message>
+    <message>
+        <source>INTEREST RATE SWAP PRICING</source>
+        <translation>利率互换定价</translation>
+    </message>
+    <message>
+        <source>Start of the swap. The swap is valued AS OF this date (spot-starting): the floating leg is worth par minus the discounted notional.</source>
+        <translation>互换起始日，也是估值日（即期起息）。浮动腿价值等于名义本金减去其贴现值。</translation>
+    </message>
+    <message>
+        <source>Flat, continuously-compounded discount rate used for every cash flow.</source>
+        <translation>所有现金流均按同一连续复利贴现率贴现。</translation>
+    </message>
+    <message>
+        <source>EFFECTIVE (VALUATION) DATE</source>
+        <translation>生效日（估值日）</translation>
+    </message>
+    <message>
+        <source>FIXED RATE (% P.A.)</source>
+        <translation>年固定利率（%）</translation>
+    </message>
+    <message>
+        <source>DISCOUNT RATE (% CONT., FLAT)</source>
+        <translation>贴现率（%，连续复利，固定）</translation>
+    </message>
+    <message>
+        <source>NOTIONAL AMOUNT</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>CALCULATE SWAP VALUE</source>
+        <translation>计算互换价值</translation>
+    </message>
+    <message>
+        <source>CREDIT DEFAULT SWAP PRICING</source>
+        <translation>信用违约互换定价</translation>
+    </message>
+    <message>
+        <source>Market (par) CDS spread. The flat hazard rate is calibrated so a CDS paying this spread is worth zero.</source>
+        <translation>市场（平价）CDS 利差。校准恒定违约强度，使按该利差支付保费的 CDS 价值为零。</translation>
+    </message>
+    <message>
+        <source>Premium actually paid under the contract. The value is the protection leg minus the premium leg at THIS coupon; set it equal to the spread and the value is zero.</source>
+        <translation>实际支付的合约票息。合约价值等于保护腿现值减去按此票息计算的保费腿现值。当票息等于市场利差时，价值为零。</translation>
+    </message>
+    <message>
+        <source>Flat continuously-compounded risk-free rate used to discount both legs.</source>
+        <translation>两腿均按同一连续复利无风险利率贴现。</translation>
+    </message>
+    <message>
+        <source>VALUATION DATE</source>
+        <translation>估值日</translation>
+    </message>
+    <message>
+        <source>RECOVERY RATE (%)</source>
+        <translation>回收率（%）</translation>
+    </message>
+    <message>
+        <source>MARKET SPREAD (BPS)</source>
+        <translation>市场利差（bp）</translation>
+    </message>
+    <message>
+        <source>CONTRACT COUPON (BPS)</source>
+        <translation>合约票息（bp）</translation>
+    </message>
+    <message>
+        <source>CALCULATE CDS VALUE</source>
+        <translation>计算 CDS 价值</translation>
+    </message>
+    <message>
+        <source>RESULTS</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Pricing…</source>
+        <translation>正在定价…</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>FIRST FORWARD (F1)</source>
+        <translation>第一个远期价格（F1）</translation>
+    </message>
+    <message>
+        <source>FORWARD / FUTURES PRICE</source>
+        <translation>远期 / 期货价格</translation>
+    </message>
+    <message>
+        <source>SPREAD STRIKE (F1 - F2)</source>
+        <translation>价差行权价（F1 − F2）</translation>
+    </message>
+    <message>
+        <source>Arithmetic average, Turnbull-Wakeman approximation (European, Black-Scholes-Merton world). When the averaging has already started, give the average so far and the years already averaged: the rest is priced on an adjusted strike (Haug §4.20.2); if that strike is below zero a call is certain to be exercised and is worth its discounted forward. Greeks by finite differences.</source>
+        <translation>算术平均采用 Turnbull-Wakeman 近似法（欧式，Black-Scholes-Merton 模型假设）。若平均期已开始，请提供迄今平均价格和已过去的年数，剩余期间按调整后的行权价定价（Haug §4.20.2）。若调整后行权价为负，看涨期权必然行权，价值取贴现后的远期价值。希腊值用有限差分法计算。</translation>
+    </message>
+    <message>
+        <source>Exotic payoffs are priced in closed form (European, Black-Scholes-Merton world); Greeks by finite differences.</source>
+        <translation>奇异期权收益采用解析解定价（欧式，Black-Scholes-Merton 模型假设），希腊值用有限差分法计算。</translation>
+    </message>
+    <message>
+        <source>Barone-Adesi-Whaley has no form for discrete cash dividends, so this option is priced on the Cox-Ross-Rubinstein tree instead (escrowed dividends, the tree steps below, early exercise at every step). Switch the dividends to a continuous yield to use Barone-Adesi-Whaley itself.</source>
+        <translation>Barone-Adesi-Whaley 不支持离散现金股息，此处采用 Cox-Ross-Rubinstein 二叉树定价（股息托管模型，按下方步数，每一步均可提前行权）。如需使用 Barone-Adesi-Whaley，请将股息改为连续股息率。</translation>
+    </message>
+    <message>
+        <source>Cox-Ross-Rubinstein tree with early exercise at every step; Greeks from the tree (vega and rho by re-pricing).</source>
+        <translation>Cox-Ross-Rubinstein 二叉树每一步均可提前行权。从树中计算希腊值，Vega 和 Rho 通过重新定价计算。</translation>
+    </message>
+    <message>
+        <source>Cox-Ross-Rubinstein tree, European exercise (converges to Black-Scholes-Merton).</source>
+        <translation>Cox-Ross-Rubinstein 二叉树，欧式行权（收敛至 Black-Scholes-Merton）。</translation>
+    </message>
+    <message>
+        <source>Barone-Adesi &amp; Whaley (1987) quadratic approximation of American exercise with a continuous dividend yield; Greeks by finite differences.</source>
+        <translation>Barone-Adesi 与 Whaley（1987）在连续股息率下对美式行权的二次近似，希腊值用有限差分法计算。</translation>
+    </message>
+    <message>
+        <source>Black (1976): the input is the forward or futures price, discounted at the risk-free rate.</source>
+        <translation>Black（1976）采用远期或期货价格，按无风险利率贴现。</translation>
+    </message>
+    <message>
+        <source>Bachelier: the forward moves in price units (negative prices allowed); the volatility is absolute.</source>
+        <translation>Bachelier 模型下，远期价格按价格单位变动（允许负价），采用绝对波动率。</translation>
+    </message>
+    <message>
+        <source>Black-Scholes-Merton, European exercise, continuous rate and dividend yield.</source>
+        <translation>Black-Scholes-Merton 模型，欧式行权，连续复利利率及连续股息率。</translation>
+    </message>
+    <message>
+        <source>Dividend row %1: enter the days from today as a positive number.</source>
+        <translation>股息第 %1 行，请输入距今天数，必须为正数。</translation>
+    </message>
+    <message>
+        <source>Dividend row %1: %2</source>
+        <translation>股息第 %1 行，%2</translation>
+    </message>
+    <message>
+        <source>Dividend row %1: the cash amount must be positive.</source>
+        <translation>股息第 %1 行的现金金额必须为正。</translation>
+    </message>
+    <message>
+        <source>dividend yield %1</source>
+        <translation>股息率 %1</translation>
+    </message>
+    <message>
+        <source>52-week range %1–%2</source>
+        <translation>52 周区间 %1–%2</translation>
+    </message>
+    <message>
+        <source>BOND</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>OPT</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Vega per 0.01 normal vol</source>
+        <translation>Vega（正态波动率每变动 0.01）</translation>
+    </message>
+    <message>
+        <source>Bachelier: theta per calendar day, vega per 0.01 of absolute normal volatility, rho per 1% rate. Dollar Greeks are for the position (contracts × multiplier).</source>
+        <translation>Bachelier 模型下，Theta 按自然日计，Vega 按绝对正态波动率每变动 0.01 计，Rho 按利率每变动 1 个百分点计。金额希腊值按持仓总量（合约数 × 乘数）计算。</translation>
+    </message>
+    <message>
+        <source>Normal volatility (price units per year^0.5)</source>
+        <translation>正态波动率（价格单位/√年）</translation>
     </message>
 </context>
 <context>
@@ -21220,6 +23411,66 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
     <message>
         <source>SURVIVAL PROB</source>
         <translation>存活概率</translation>
+    </message>
+    <message>
+        <source>BOOK</source>
+        <translation>持仓簿</translation>
+    </message>
+    <message>
+        <source>PRICER</source>
+        <translation>定价</translation>
+    </message>
+    <message>
+        <source>CHAIN &amp; VOL</source>
+        <translation>期权链与波动率</translation>
+    </message>
+    <message>
+        <source>STRATEGY</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>SCENARIOS</source>
+        <translation>情景分析</translation>
+    </message>
+    <message>
+        <source>CURVES</source>
+        <translation>曲线</translation>
+    </message>
+    <message>
+        <source>PRICER · %1</source>
+        <translation>定价 · %1</translation>
+    </message>
+    <message>
+        <source>PRICING · FREE DELAYED OPTION CHAINS · STRATEGIES · SCENARIOS · CURVES · CREDIT · BOOK</source>
+        <translation>定价 · 免费延迟期权链 · 策略 · 情景分析 · 曲线 · 信用 · 持仓簿</translation>
+    </message>
+    <message>
+        <source>LOCAL ENGINE</source>
+        <translation>本地引擎</translation>
+    </message>
+    <message>
+        <source>Recalculate or reload the page in view (F5)</source>
+        <translation>重新计算或加载当前页（F5）</translation>
+    </message>
+    <message>
+        <source>TRADE IN F&amp;&amp;O</source>
+        <translation>前往期货期权交易</translation>
+    </message>
+    <message>
+        <source>Ctrl+%1</source>
+        <translation>Ctrl+%1</translation>
+    </message>
+    <message>
+        <source>C++ ENGINE · FREE DELAYED DATA</source>
+        <translation>C++ 引擎 · 免费延迟行情</translation>
+    </message>
+    <message>
+        <source>Live trading with your connected broker happens in the F&amp;O tab</source>
+        <translation>请在期货期权页通过已连接的券商进行实盘交易</translation>
+    </message>
+    <message>
+        <source>Connect a broker in Settings to trade F&amp;O</source>
+        <translation>在设置中连接券商后可交易期货期权</translation>
     </message>
 </context>
 <context>
@@ -52209,6 +54460,1402 @@ The full library set downloads several GB and installs in the background — you
     </message>
 </context>
 <context>
+    <name>QuantLibField</name>
+    <message><source>total_assets</source><translation>总资产</translation></message>
+    <message><source>revenue</source><translation>营业收入</translation></message>
+    <message><source>total_equity</source><translation>股东权益合计</translation></message>
+    <message><source>operating_cash_flow</source><translation>经营现金流</translation></message>
+    <message><source>net_income</source><translation>净利润</translation></message>
+    <message><source>ebitda</source><translation>EBITDA</translation></message>
+    <message><source>cost_of_goods_sold</source><translation>销售成本</translation></message>
+    <message><source>accounts_receivable</source><translation>应收账款</translation></message>
+    <message><source>inventory</source><translation>存货</translation></message>
+    <message><source>strike</source><translation>行权价</translation></message>
+    <message><source>total_liabilities</source><translation>负债合计</translation></message>
+    <message><source>depreciation</source><translation>折旧</translation></message>
+    <message><source>long_term_debt</source><translation>长期债务</translation></message>
+    <message><source>accounts_payable</source><translation>应付账款</translation></message>
+    <message><source>interest_expense</source><translation>利息支出</translation></message>
+    <message><source>reference_date</source><translation>基准日期</translation></message>
+    <message><source>cash</source><translation>现金</translation></message>
+    <message><source>gross_profit</source><translation>毛利润</translation></message>
+    <message><source>operating_income</source><translation>营业利润</translation></message>
+    <message><source>dividends_paid</source><translation>已付股利</translation></message>
+    <message><source>ebit</source><translation>EBIT</translation></message>
+    <message><source>volatility</source><translation>波动率</translation></message>
+    <message><source>risk_free_rate</source><translation>无风险利率</translation></message>
+    <message><source>rate</source><translation>利率</translation></message>
+    <message><source>time_to_maturity</source><translation>剩余期限</translation></message>
+    <message><source>operating_expenses</source><translation>营业费用</translation></message>
+    <message><source>retained_earnings</source><translation>留存收益</translation></message>
+    <message><source>total_debt</source><translation>债务总额</translation></message>
+    <message><source>other_assets</source><translation>其他资产</translation></message>
+    <message><source>goodwill</source><translation>商誉</translation></message>
+    <message><source>intangible_assets</source><translation>无形资产</translation></message>
+    <message><source>short_term_investments</source><translation>短期投资</translation></message>
+    <message><source>other_current_assets</source><translation>其他流动资产</translation></message>
+    <message><source>total_current_assets</source><translation>流动资产合计</translation></message>
+    <message><source>net_ppe</source><translation>固定资产净额</translation></message>
+    <message><source>short_term_debt</source><translation>短期债务</translation></message>
+    <message><source>current_portion_lt_debt</source><translation>一年内到期的长期债务</translation></message>
+    <message><source>other_current_liabilities</source><translation>其他流动负债</translation></message>
+    <message><source>total_current_liabilities</source><translation>流动负债合计</translation></message>
+    <message><source>other_liabilities</source><translation>其他负债</translation></message>
+    <message><source>spot</source><translation>现货价</translation></message>
+    <message><source>n_steps</source><translation>步数</translation></message>
+    <message><source>shares_outstanding</source><translation>流通在外股数</translation></message>
+    <message><source>notional</source><translation>名义本金</translation></message>
+    <message><source>tenors</source><translation>期限序列</translation></message>
+    <message><source>capital_expenditures</source><translation>资本支出</translation></message>
+    <message><source>option_type</source><translation>期权类型</translation></message>
+    <message><source>forward</source><translation>远期价</translation></message>
+    <message><source>rd_expenses</source><translation>研发费用</translation></message>
+    <message><source>pretax_income</source><translation>税前利润</translation></message>
+    <message><source>returns</source><translation>收益率</translation></message>
+    <message><source>n_paths</source><translation>路径数</translation></message>
+    <message><source>sga_expenses</source><translation>销售及管理费用</translation></message>
+    <message><source>amortization</source><translation>摊销</translation></message>
+    <message><source>interest_income</source><translation>利息收入</translation></message>
+    <message><source>income_tax</source><translation>所得税</translation></message>
+    <message><source>eps</source><translation>每股收益</translation></message>
+    <message><source>diluted_eps</source><translation>稀释每股收益</translation></message>
+    <message><source>investing_cash_flow</source><translation>投资现金流</translation></message>
+    <message><source>financing_cash_flow</source><translation>筹资现金流</translation></message>
+    <message><source>data</source><translation>数据</translation></message>
+    <message><source>current_liabilities</source><translation>流动负债</translation></message>
+    <message><source>times</source><translation>时间序列</translation></message>
+    <message><source>values</source><translation>数值</translation></message>
+    <message><source>market_price</source><translation>市场价格</translation></message>
+    <message><source>maturity_date</source><translation>到期日</translation></message>
+    <message><source>total_capital</source><translation>资本总额</translation></message>
+    <message><source>enterprise_value</source><translation>企业价值</translation></message>
+    <message><source>func_name</source><translation>函数名</translation></message>
+    <message><source>income</source><translation>收入</translation></message>
+    <message><source>balance</source><translation>余额</translation></message>
+    <message><source>covariance_matrix</source><translation>协方差矩阵</translation></message>
+    <message><source>invested_capital</source><translation>投入资本</translation></message>
+    <message><source>dividends_per_share</source><translation>每股股利</translation></message>
+    <message><source>start_date</source><translation>起始日期</translation></message>
+    <message><source>earnings_per_share</source><translation>每股收益</translation></message>
+    <message><source>book_value_per_share</source><translation>每股账面价值</translation></message>
+    <message><source>sales_per_share</source><translation>每股销售额</translation></message>
+    <message><source>cash_flow_per_share</source><translation>每股现金流</translation></message>
+    <message><source>earnings_growth_rate</source><translation>盈利增长率</translation></message>
+    <message><source>free_cash_flow</source><translation>自由现金流</translation></message>
+    <message><source>fixed_assets</source><translation>固定资产</translation></message>
+    <message><source>name</source><translation>名称</translation></message>
+    <message><source>prior_balance</source><translation>上期余额</translation></message>
+    <message><source>method</source><translation>方法</translation></message>
+    <message><source>end_date</source><translation>结束日期</translation></message>
+    <message><source>strikes</source><translation>行权价序列</translation></message>
+    <message><source>curve_rates</source><translation>曲线利率</translation></message>
+    <message><source>change_in_working_capital</source><translation>营运资本变动</translation></message>
+    <message><source>debt_issued</source><translation>新增债务</translation></message>
+    <message><source>debt_repaid</source><translation>已偿还债务</translation></message>
+    <message><source>shares_issued</source><translation>发行股份</translation></message>
+    <message><source>shares_repurchased</source><translation>回购股份</translation></message>
+    <message><source>net_cash_flow</source><translation>净现金流</translation></message>
+    <message><source>tenor</source><translation>期限</translation></message>
+    <message><source>query_tenors</source><translation>查询期限序列</translation></message>
+    <message><source>cash_flow</source><translation>现金流</translation></message>
+    <message><source>weights</source><translation>权重</translation></message>
+    <message><source>rates</source><translation>利率序列</translation></message>
+    <message><source>price</source><translation>价格</translation></message>
+    <message><source>dividends</source><translation>股利</translation></message>
+    <message><source>cashflows</source><translation>现金流序列</translation></message>
+    <message><source>expiry</source><translation>到期期限</translation></message>
+    <message><source>curve_tenors</source><translation>曲线期限</translation></message>
+    <message><source>coupon</source><translation>票息</translation></message>
+    <message><source>probabilities</source><translation>概率序列</translation></message>
+    <message><source>y_true</source><translation>实际标签</translation></message>
+    <message><source>current_assets</source><translation>流动资产</translation></message>
+    <message><source>marketable_securities</source><translation>有价证券</translation></message>
+    <message><source>prepaid_expenses</source><translation>预付费用</translation></message>
+    <message><source>market_cap</source><translation>市值</translation></message>
+    <message><source>value</source><translation>值</translation></message>
+    <message><source>time</source><translation>时间</translation></message>
+    <message><source>confidence</source><translation>置信度</translation></message>
+    <message><source>lam</source><translation>λ</translation></message>
+    <message><source>expiries</source><translation>到期期限序列</translation></message>
+    <message><source>equity</source><translation>权益</translation></message>
+    <message><source>issue_date</source><translation>发行日期</translation></message>
+    <message><source>effective_date</source><translation>生效日期</translation></message>
+    <message><source>fixed_rate</source><translation>固定利率</translation></message>
+    <message><source>payoff_matrix_1</source><translation>收益矩阵 1</translation></message>
+    <message><source>payoff_matrix_2</source><translation>收益矩阵 2</translation></message>
+    <message><source>roe</source><translation>ROE</translation></message>
+    <message><source>x_data</source><translation>x 数据</translation></message>
+    <message><source>y_data</source><translation>y 数据</translation></message>
+    <message><source>distribution</source><translation>分布</translation></message>
+    <message><source>query_expiry</source><translation>查询到期期限</translation></message>
+    <message><source>coupon_rate</source><translation>票面利率</translation></message>
+    <message><source>maturity</source><translation>到期期限</translation></message>
+    <message><source>lgd</source><translation>违约损失率</translation></message>
+    <message><source>date</source><translation>日期</translation></message>
+    <message><source>temperature</source><translation>温度</translation></message>
+    <message><source>y_score</source><translation>预测得分</translation></message>
+    <message><source>prior_income</source><translation>上期收入</translation></message>
+    <message><source>book_value</source><translation>账面价值</translation></message>
+    <message><source>debt_to_equity</source><translation>产权比率</translation></message>
+    <message><source>current_ratio</source><translation>流动比率</translation></message>
+    <message><source>revenue_growth</source><translation>收入增长率</translation></message>
+    <message><source>gross_margin</source><translation>毛利率</translation></message>
+    <message><source>instrument_type</source><translation>金融工具类型</translation></message>
+    <message><source>amount</source><translation>金额</translation></message>
+    <message><source>discount_factor</source><translation>折现因子</translation></message>
+    <message><source>df1</source><translation>自由度 1</translation></message>
+    <message><source>df2</source><translation>自由度 2</translation></message>
+    <message><source>frequency</source><translation>频率</translation></message>
+    <message><source>dividend_yield</source><translation>股息率</translation></message>
+    <message><source>sigma_v</source><translation>σᵥ</translation></message>
+    <message><source>query_tenor</source><translation>查询期限</translation></message>
+    <message><source>query_x</source><translation>查询点 x</translation></message>
+    <message><source>base_cpi</source><translation>基期 CPI</translation></message>
+    <message><source>expected_returns</source><translation>预期收益率</translation></message>
+    <message><source>discount_rate</source><translation>折现率</translation></message>
+    <message><source>alphas</source><translation>α 序列</translation></message>
+    <message><source>auction_type</source><translation>拍卖类型</translation></message>
+    <message><source>n_bidders</source><translation>竞标人数</translation></message>
+    <message><source>wealth</source><translation>财富</translation></message>
+    <message><source>cost_of_equity</source><translation>股权成本</translation></message>
+    <message><source>tax_rate</source><translation>税率</translation></message>
+    <message><source>wacc</source><translation>WACC</translation></message>
+    <message><source>growth_rate</source><translation>增长率</translation></message>
+    <message><source>convention</source><translation>惯例</translation></message>
+    <message><source>discount_factors</source><translation>折现因子序列</translation></message>
+    <message><source>forward_rate</source><translation>远期利率</translation></message>
+    <message><source>normal_volatility</source><translation>正态波动率</translation></message>
+    <message><source>paths</source><translation>路径</translation></message>
+    <message><source>spread_bps</source><translation>利差（bp）</translation></message>
+    <message><source>ois_rates</source><translation>OIS 利率</translation></message>
+    <message><source>query_strike</source><translation>查询行权价</translation></message>
+    <message><source>vols</source><translation>波动率序列</translation></message>
+    <message><source>vol_matrix</source><translation>波动率矩阵</translation></message>
+    <message><source>query_strikes</source><translation>查询行权价序列</translation></message>
+    <message><source>model</source><translation>模型</translation></message>
+    <message><source>lambda_jump</source><translation>跳跃强度</translation></message>
+    <message><source>trade_date</source><translation>交易日期</translation></message>
+    <message><source>time_to_expiry</source><translation>距到期时间</translation></message>
+    <message><source>ytm</source><translation>到期收益率</translation></message>
+    <message><source>base_rates</source><translation>基准利率序列</translation></message>
+    <message><source>futures</source><translation>期货</translation></message>
+    <message><source>dates</source><translation>日期序列</translation></message>
+    <message><source>prices</source><translation>价格序列</translation></message>
+    <message><source>utility_type</source><translation>效用类型</translation></message>
+    <message><source>outcomes</source><translation>结果序列</translation></message>
+    <message><source>param</source><translation>参数</translation></message>
+    <message><source>joint_prob</source><translation>联合概率</translation></message>
+    <message><source>share_price</source><translation>股价</translation></message>
+    <message><source>debt</source><translation>债务</translation></message>
+    <message><source>working_capital</source><translation>营运资本</translation></message>
+    <message><source>probability</source><translation>概率</translation></message>
+    <message><source>margin</source><translation>利润率</translation></message>
+    <message><source>multiple</source><translation>倍数</translation></message>
+    <message><source>total_revenue</source><translation>总收入</translation></message>
+    <message><source>cashflow</source><translation>现金流</translation></message>
+    <message><source>unit</source><translation>单位</translation></message>
+    <message><source>order</source><translation>阶数</translation></message>
+    <message><source>direction</source><translation>方向</translation></message>
+    <message><source>spread</source><translation>利差</translation></message>
+    <message><source>t_start</source><translation>开始时间</translation></message>
+    <message><source>t_end</source><translation>结束时间</translation></message>
+    <message><source>jump_mean</source><translation>跳跃均值</translation></message>
+    <message><source>jump_std</source><translation>跳跃标准差</translation></message>
+    <message><source>theta_vg</source><translation>方差伽马 θ</translation></message>
+    <message><source>seed</source><translation>随机种子</translation></message>
+    <message><source>correlation_matrix</source><translation>相关系数矩阵</translation></message>
+    <message><source>mean</source><translation>均值</translation></message>
+    <message><source>params</source><translation>参数</translation></message>
+    <message><source>path</source><translation>路径</translation></message>
+    <message><source>path_X</source><translation>X 路径</translation></message>
+    <message><source>path_Y</source><translation>Y 路径</translation></message>
+    <message><source>shift_bps</source><translation>平移量（bp）</translation></message>
+    <message><source>beta0</source><translation>β₀</translation></message>
+    <message><source>beta1</source><translation>β₁</translation></message>
+    <message><source>beta2</source><translation>β₂</translation></message>
+    <message><source>days</source><translation>天数</translation></message>
+    <message><source>base_tenors</source><translation>基准期限</translation></message>
+    <message><source>base_values</source><translation>基准值</translation></message>
+    <message><source>nominal_tenors</source><translation>名义期限</translation></message>
+    <message><source>nominal_rates</source><translation>名义利率</translation></message>
+    <message><source>inflation_rates</source><translation>通胀率</translation></message>
+    <message><source>ois_tenors</source><translation>OIS 期限</translation></message>
+    <message><source>ibor_tenors</source><translation>IBOR 期限</translation></message>
+    <message><source>ibor_rates</source><translation>IBOR 利率</translation></message>
+    <message><source>market_vols</source><translation>市场波动率</translation></message>
+    <message><source>maturities</source><translation>到期期限序列</translation></message>
+    <message><source>mu_jump</source><translation>跳跃均值</translation></message>
+    <message><source>sigma_jump</source><translation>跳跃标准差</translation></message>
+    <message><source>portfolio_value</source><translation>投资组合价值</translation></message>
+    <message><source>portfolio_returns</source><translation>投资组合收益率</translation></message>
+    <message><source>new_position_returns</source><translation>新增仓位收益率</translation></message>
+    <message><source>position_weight</source><translation>持仓权重</translation></message>
+    <message><source>exposure_paths</source><translation>敞口路径</translation></message>
+    <message><source>counterparty_spread</source><translation>交易对手利差</translation></message>
+    <message><source>bump_size</source><translation>扰动幅度</translation></message>
+    <message><source>target_return</source><translation>目标收益率</translation></message>
+    <message><source>market_caps</source><translation>市值序列</translation></message>
+    <message><source>yield_rate</source><translation>收益率</translation></message>
+    <message><source>settlement_date</source><translation>结算日</translation></message>
+    <message><source>start_months</source><translation>开始月数</translation></message>
+    <message><source>end_months</source><translation>结束月数</translation></message>
+    <message><source>delivery_date</source><translation>交割日</translation></message>
+    <message><source>futures_price</source><translation>期货价格</translation></message>
+    <message><source>realized_returns</source><translation>已实现收益率</translation></message>
+    <message><source>bond_yield</source><translation>债券收益率</translation></message>
+    <message><source>base_times</source><translation>基准时间</translation></message>
+    <message><source>endowments</source><translation>初始禀赋</translation></message>
+    <message><source>strategy_1</source><translation>策略 1</translation></message>
+    <message><source>strategy_2</source><translation>策略 2</translation></message>
+    <message><source>valuations</source><translation>估值</translation></message>
+    <message><source>risk_aversion</source><translation>风险厌恶系数</translation></message>
+    <message><source>tier1_capital</source><translation>一级资本</translation></message>
+    <message><source>risk_weighted_assets</source><translation>风险加权资产</translation></message>
+    <message><source>ead</source><translation>违约风险敞口</translation></message>
+    <message><source>volume</source><translation>体积</translation></message>
+    <message><source>target</source><translation>目标值</translation></message>
+    <message><source>query_expiries</source><translation>查询到期期限序列</translation></message>
+    <message><source>y_pred</source><translation>预测值</translation></message>
+    <message><source>market</source><translation>市场</translation></message>
+    <message><source>cost_of_debt</source><translation>债务成本</translation></message>
+    <message><source>current_value</source><translation>当前值</translation></message>
+    <message><source>previous_value</source><translation>前值</translation></message>
+    <message><source>retention_ratio</source><translation>利润留存率</translation></message>
+    <message><source>earnings_history</source><translation>历史盈利</translation></message>
+    <message><source>fcff</source><translation>企业自由现金流</translation></message>
+    <message><source>dividend</source><translation>股利</translation></message>
+    <message><source>required_return</source><translation>必要收益率</translation></message>
+    <message><source>rating</source><translation>评级</translation></message>
+    <message><source>investment</source><translation>投资额</translation></message>
+    <message><source>years</source><translation>年数</translation></message>
+    <message><source>comparable_ev_ebitda</source><translation>可比企业 EV/EBITDA</translation></message>
+    <message><source>conversion_factor</source><translation>转换因子</translation></message>
+    <message><source>system</source><translation>方程组</translation></message>
+    <message><source>asset_class</source><translation>资产类别</translation></message>
+    <message><source>currency</source><translation>货币</translation></message>
+    <message><source>from_currency</source><translation>源货币</translation></message>
+    <message><source>to_currency</source><translation>目标货币</translation></message>
+    <message><source>bps</source><translation>基点</translation></message>
+    <message><source>periods</source><translation>期数</translation></message>
+    <message><source>schedule_type</source><translation>计划类型</translation></message>
+    <message><source>date_string</source><translation>日期字符串</translation></message>
+    <message><source>date_str</source><translation>日期字符串</translation></message>
+    <message><source>format</source><translation>格式</translation></message>
+    <message><source>vol_type</source><translation>波动率类型</translation></message>
+    <message><source>is_percent</source><translation>是否为百分比</translation></message>
+    <message><source>matrix</source><translation>矩阵</translation></message>
+    <message><source>drift</source><translation>漂移率</translation></message>
+    <message><source>fixings</source><translation>定盘值</translation></message>
+    <message><source>forward_swap_rate</source><translation>远期互换利率</translation></message>
+    <message><source>annuity</source><translation>年金</translation></message>
+    <message><source>t_expiry</source><translation>到期时间</translation></message>
+    <message><source>is_payer</source><translation>是否支付固定利率</translation></message>
+    <message><source>shift</source><translation>平移量</translation></message>
+    <message><source>exercise_dates</source><translation>行权日期</translation></message>
+    <message><source>barrier</source><translation>障碍水平</translation></message>
+    <message><source>is_knock_in</source><translation>是否敲入</translation></message>
+    <message><source>is_down</source><translation>是否向下触碰</translation></message>
+    <message><source>rebate</source><translation>返还金额</translation></message>
+    <message><source>forwards</source><translation>远期价序列</translation></message>
+    <message><source>sigmas</source><translation>σ 序列</translation></message>
+    <message><source>correlations</source><translation>相关系数</translation></message>
+    <message><source>n_assets</source><translation>资产数量</translation></message>
+    <message><source>n_levels</source><translation>层数</translation></message>
+    <message><source>n_samples_per_level</source><translation>每层样本数</translation></message>
+    <message><source>dim</source><translation>维数</translation></message>
+    <message><source>cov</source><translation>协方差</translation></message>
+    <message><source>shape</source><translation>形状参数</translation></message>
+    <message><source>scale</source><translation>尺度参数</translation></message>
+    <message><source>start_tenor</source><translation>起始期限</translation></message>
+    <message><source>end_tenor</source><translation>结束期限</translation></message>
+    <message><source>pivot_years</source><translation>支点年数</translation></message>
+    <message><source>short_shift_bps</source><translation>短端平移（bp）</translation></message>
+    <message><source>long_shift_bps</source><translation>长端平移（bp）</translation></message>
+    <message><source>belly_years</source><translation>中段年数</translation></message>
+    <message><source>wing_shift_bps</source><translation>两翼平移（bp）</translation></message>
+    <message><source>belly_shift_bps</source><translation>中段平移（bp）</translation></message>
+    <message><source>tenor_years</source><translation>期限（年）</translation></message>
+    <message><source>beta3</source><translation>β₃</translation></message>
+    <message><source>tau1</source><translation>τ₁</translation></message>
+    <message><source>tau2</source><translation>τ₂</translation></message>
+    <message><source>scale_factor</source><translation>缩放系数</translation></message>
+    <message><source>shift_days</source><translation>平移天数</translation></message>
+    <message><source>forecast_tenors</source><translation>预测期限</translation></message>
+    <message><source>forecast_values</source><translation>预测值</translation></message>
+    <message><source>inflation_tenors</source><translation>通胀期限</translation></message>
+    <message><source>domestic_currency</source><translation>本币</translation></message>
+    <message><source>foreign_currency</source><translation>外币</translation></message>
+    <message><source>basis_spreads_bps</source><translation>基差（bp）</translation></message>
+    <message><source>swap_tenors</source><translation>互换期限</translation></message>
+    <message><source>swap_rates</source><translation>互换利率</translation></message>
+    <message><source>monthly_factors</source><translation>月度因子</translation></message>
+    <message><source>cpi_values</source><translation>CPI 序列</translation></message>
+    <message><source>months</source><translation>月数</translation></message>
+    <message><source>volatilities</source><translation>波动率序列</translation></message>
+    <message><source>implied_vol</source><translation>隐含波动率</translation></message>
+    <message><source>market_tenors</source><translation>市场期限</translation></message>
+    <message><source>market_rates</source><translation>市场利率</translation></message>
+    <message><source>eta1</source><translation>η₁</translation></message>
+    <message><source>eta2</source><translation>η₂</translation></message>
+    <message><source>returns_by_factor</source><translation>各因子收益率</translation></message>
+    <message><source>actual_returns</source><translation>实际收益率</translation></message>
+    <message><source>var_estimates</source><translation>VaR 估计值</translation></message>
+    <message><source>factor_shocks</source><translation>因子冲击</translation></message>
+    <message><source>quantile</source><translation>分位数</translation></message>
+    <message><source>own_spread</source><translation>自身利差</translation></message>
+    <message><source>funding_spread</source><translation>融资利差</translation></message>
+    <message><source>copula_type</source><translation>Copula 类型</translation></message>
+    <message><source>portfolio_delta</source><translation>投资组合 Delta</translation></message>
+    <message><source>hedge_delta</source><translation>对冲 Delta</translation></message>
+    <message><source>bump</source><translation>扰动幅度</translation></message>
+    <message><source>asset_index</source><translation>资产索引</translation></message>
+    <message><source>weight_change</source><translation>权重变化</translation></message>
+    <message><source>clean_price</source><translation>净价</translation></message>
+    <message><source>current_cpi</source><translation>当前 CPI</translation></message>
+    <message><source>hazard_rate</source><translation>违约强度</translation></message>
+    <message><source>time_horizon</source><translation>时间跨度</translation></message>
+    <message><source>spot_rate</source><translation>即期汇率</translation></message>
+    <message><source>base_rate</source><translation>基准货币利率</translation></message>
+    <message><source>quote_rate</source><translation>报价货币利率</translation></message>
+    <message><source>domestic_rate</source><translation>本币利率</translation></message>
+    <message><source>foreign_rate</source><translation>外币利率</translation></message>
+    <message><source>collateral_value</source><translation>抵押品价值</translation></message>
+    <message><source>repo_rate</source><translation>回购利率</translation></message>
+    <message><source>commodity_type</source><translation>商品类型</translation></message>
+    <message><source>spot_price</source><translation>现货价</translation></message>
+    <message><source>contract_date</source><translation>合约日期</translation></message>
+    <message><source>strike_variance</source><translation>执行方差</translation></message>
+    <message><source>strike_vol</source><translation>执行波动率</translation></message>
+    <message><source>swap_rate</source><translation>互换利率</translation></message>
+    <message><source>govt_yield</source><translation>国债收益率</translation></message>
+    <message><source>scenario_cashflows</source><translation>情景现金流</translation></message>
+    <message><source>bond_price</source><translation>债券价格</translation></message>
+    <message><source>zero_rates</source><translation>零息利率</translation></message>
+    <message><source>variance</source><translation>方差</translation></message>
+    <message><source>lambda_param</source><translation>λ 参数</translation></message>
+    <message><source>outcome</source><translation>结果</translation></message>
+    <message><source>cet1_capital</source><translation>核心一级资本</translation></message>
+    <message><source>gross_income_3y</source><translation>三年毛收入</translation></message>
+    <message><source>mtm_value</source><translation>盯市价值</translation></message>
+    <message><source>addon</source><translation>附加项</translation></message>
+    <message><source>days_past_due</source><translation>逾期天数</translation></message>
+    <message><source>rating_downgrade</source><translation>评级下调</translation></message>
+    <message><source>pd_increase_ratio</source><translation>违约概率增幅</translation></message>
+    <message><source>origination_pd</source><translation>初始违约概率</translation></message>
+    <message><source>current_pd</source><translation>当前违约概率</translation></message>
+    <message><source>pd_12m</source><translation>12 个月违约概率</translation></message>
+    <message><source>pd_curve</source><translation>违约概率曲线</translation></message>
+    <message><source>ead_curve</source><translation>违约敞口曲线</translation></message>
+    <message><source>discount_rates</source><translation>折现率序列</translation></message>
+    <message><source>hqla_level1</source><translation>一级优质流动性资产</translation></message>
+    <message><source>hqla_level2a</source><translation>二级 A 类优质流动性资产</translation></message>
+    <message><source>retail_deposits_stable</source><translation>稳定零售存款</translation></message>
+    <message><source>retail_deposits_less_stable</source><translation>欠稳定零售存款</translation></message>
+    <message><source>unsecured_wholesale</source><translation>无担保批发融资</translation></message>
+    <message><source>inflows</source><translation>流入</translation></message>
+    <message><source>capital</source><translation>资本</translation></message>
+    <message><source>stable_deposits_retail</source><translation>稳定零售存款</translation></message>
+    <message><source>less_stable_deposits_retail</source><translation>欠稳定零售存款</translation></message>
+    <message><source>wholesale_funding</source><translation>批发融资</translation></message>
+    <message><source>cash_and_reserves</source><translation>现金与准备金</translation></message>
+    <message><source>securities_level1</source><translation>一级证券</translation></message>
+    <message><source>loans_retail</source><translation>零售贷款</translation></message>
+    <message><source>loans_corporate</source><translation>企业贷款</translation></message>
+    <message><source>initial_capital</source><translation>初始资本</translation></message>
+    <message><source>initial_rwa</source><translation>初始风险加权资产</translation></message>
+    <message><source>earnings</source><translation>盈利</translation></message>
+    <message><source>losses</source><translation>损失</translation></message>
+    <message><source>rwa_changes</source><translation>风险加权资产变动</translation></message>
+    <message><source>date_pairs</source><translation>日期对</translation></message>
+    <message><source>termination_date</source><translation>终止日期</translation></message>
+    <message><source>bounds</source><translation>边界</translation></message>
+    <message><source>x_history</source><translation>x 历史值</translation></message>
+    <message><source>y_history</source><translation>y 历史值</translation></message>
+    <message><source>lag</source><translation>滞后期</translation></message>
+    <message><source>n_bins</source><translation>分箱数</translation></message>
+    <message><source>n_samples</source><translation>样本数</translation></message>
+    <message><source>transition_matrix</source><translation>转移矩阵</translation></message>
+    <message><source>energies</source><translation>能量</translation></message>
+    <message><source>size</source><translation>规模</translation></message>
+    <message><source>T_hot</source><translation>高温热源温度</translation></message>
+    <message><source>T_cold</source><translation>低温热源温度</translation></message>
+    <message><source>internal_energy</source><translation>内能</translation></message>
+    <message><source>entropy</source><translation>熵</translation></message>
+    <message><source>delta_H</source><translation>焓变</translation></message>
+    <message><source>dV_dT_P</source><translation>等压体积温度导数</translation></message>
+    <message><source>feature</source><translation>特征</translation></message>
+    <message><source>transitions</source><translation>迁移数据</translation></message>
+    <message><source>cure_indicator</source><translation>恢复正常标志</translation></message>
+    <message><source>window</source><translation>窗口</translation></message>
+    <message><source>indicator</source><translation>指标</translation></message>
+    <message><source>expected</source><translation>预期值</translation></message>
+    <message><source>actual</source><translation>实际值</translation></message>
+    <message><source>model_predict</source><translation>预测模型</translation></message>
+    <message><source>n_splits</source><translation>分割次数</translation></message>
+    <message><source>characteristics</source><translation>特征</translation></message>
+    <message><source>current_income</source><translation>本期收入</translation></message>
+    <message><source>current_balance</source><translation>本期余额</translation></message>
+    <message><source>current_cash_flow</source><translation>本期现金流</translation></message>
+    <message><source>prior_cash_flow</source><translation>上期现金流</translation></message>
+    <message><source>market_value</source><translation>市场价值</translation></message>
+    <message><source>replacement_cost</source><translation>重置成本</translation></message>
+    <message><source>roa</source><translation>ROA</translation></message>
+    <message><source>equity_weight</source><translation>权益权重</translation></message>
+    <message><source>debt_weight</source><translation>债务权重</translation></message>
+    <message><source>fcf</source><translation>自由现金流</translation></message>
+    <message><source>market_premium</source><translation>市场风险溢价</translation></message>
+    <message><source>peers</source><translation>可比公司</translation></message>
+    <message><source>metrics</source><translation>指标</translation></message>
+    <message><source>companies</source><translation>公司</translation></message>
+    <message><source>screen_type</source><translation>筛选类型</translation></message>
+    <message><source>equity_value</source><translation>权益价值</translation></message>
+    <message><source>debt_face</source><translation>债务面值</translation></message>
+    <message><source>equity_volatility</source><translation>权益波动率</translation></message>
+    <message><source>asset_value</source><translation>资产价值</translation></message>
+    <message><source>asset_volatility</source><translation>资产波动率</translation></message>
+    <message><source>nopat</source><translation>税后净营业利润</translation></message>
+    <message><source>residual_incomes</source><translation>剩余收益序列</translation></message>
+    <message><source>exit_value</source><translation>退出价值</translation></message>
+    <message><source>scenarios</source><translation>情景</translation></message>
+    <message><source>pre_money</source><translation>投前估值</translation></message>
+    <message><source>option_pool</source><translation>期权池</translation></message>
+    <message><source>rd_expenses_history</source><translation>历史研发费用</translation></message>
+    <message><source>useful_life_rd</source><translation>研发支出摊销年限</translation></message>
+    <message><source>lease_payments</source><translation>租赁付款额</translation></message>
+    <message><source>goodwill_approach</source><translation>商誉处理方法</translation></message>
+    <message><source>pension_obligation</source><translation>养老金义务</translation></message>
+    <message><source>pension_plan_assets</source><translation>养老金计划资产</translation></message>
+    <message><source>pension_service_cost</source><translation>养老金服务成本</translation></message>
+    <message><source>pension_interest_cost</source><translation>养老金利息成本</translation></message>
+    <message><source>pension_expected_return</source><translation>养老金预期收益</translation></message>
+    <message><source>pension_reported_expense</source><translation>列报的养老金费用</translation></message>
+    <message><source>stock_compensation</source><translation>股份支付</translation></message>
+    <message><source>diluted_shares</source><translation>稀释后股数</translation></message>
+    <message><source>stock_price</source><translation>股价</translation></message>
+    <message><source>net_interest_income</source><translation>净利息收入</translation></message>
+    <message><source>total_interest_income</source><translation>利息收入合计</translation></message>
+    <message><source>total_interest_expense</source><translation>利息支出合计</translation></message>
+    <message><source>earning_assets</source><translation>生息资产</translation></message>
+    <message><source>total_deposits</source><translation>存款总额</translation></message>
+    <message><source>total_loans</source><translation>贷款总额</translation></message>
+    <message><source>non_performing_loans</source><translation>不良贷款</translation></message>
+    <message><source>loan_loss_provisions</source><translation>贷款损失准备</translation></message>
+    <message><source>net_charge_offs</source><translation>净核销额</translation></message>
+    <message><source>fee_income</source><translation>手续费收入</translation></message>
+    <message><source>trading_income</source><translation>交易收入</translation></message>
+    <message><source>net_premiums_earned</source><translation>已赚净保费</translation></message>
+    <message><source>losses_incurred</source><translation>已发生赔款</translation></message>
+    <message><source>loss_adjustment_expenses</source><translation>理赔费用</translation></message>
+    <message><source>underwriting_expenses</source><translation>承保费用</translation></message>
+    <message><source>net_investment_income</source><translation>净投资收入</translation></message>
+    <message><source>policyholders_surplus</source><translation>保单持有人盈余</translation></message>
+    <message><source>reserves</source><translation>准备金</translation></message>
+    <message><source>reinsurance_recoverables</source><translation>应收分保款</translation></message>
+    <message><source>ceded_premiums</source><translation>分出保费</translation></message>
+    <message><source>gross_premiums</source><translation>毛保费</translation></message>
+    <message><source>leasing_costs</source><translation>租赁成本</translation></message>
+    <message><source>net_operating_income</source><translation>净营业收入</translation></message>
+    <message><source>property_value</source><translation>物业价值</translation></message>
+    <message><source>fuel_costs</source><translation>燃料成本</translation></message>
+    <message><source>fuel_costs_recovered</source><translation>已收回燃料成本</translation></message>
+    <message><source>rate_base</source><translation>计费资产基数</translation></message>
+    <message><source>kwh_generated</source><translation>发电量（kWh）</translation></message>
+    <message><source>capacity_mw</source><translation>装机容量（MW）</translation></message>
+    <message><source>peak_demand_mw</source><translation>峰值需求（MW）</translation></message>
+    <message><source>heat_rate_btu</source><translation>燃料总量（BTU）</translation></message>
+    <message><source>segments</source><translation>业务分部</translation></message>
+    <message><source>terminal_growth</source><translation>永续增长率</translation></message>
+    <message><source>forecast_years</source><translation>预测年数</translation></message>
+    <message><source>sound_idea</source><translation>可行构想</translation></message>
+    <message><source>prototype</source><translation>原型</translation></message>
+    <message><source>management</source><translation>管理团队</translation></message>
+    <message><source>strategic_relationships</source><translation>战略合作关系</translation></message>
+    <message><source>product_rollout</source><translation>产品上市</translation></message>
+    <message><source>game_name</source><translation>博弈名称</translation></message>
+    <message><source>cdf_a</source><translation>累积分布函数 A</translation></message>
+    <message><source>cdf_b</source><translation>累积分布函数 B</translation></message>
+    <message><source>deliverables</source><translation>可交割券</translation></message>
+    <message><source>t_span</source><translation>时间区间</translation></message>
+    <message><source>tol</source><translation>容差</translation></message>
+    <message><source>n_states</source><translation>状态数</translation></message>
+    <message><source>constraint_values</source><translation>约束值</translation></message>
+    <message><source>exposures</source><translation>风险敞口</translation></message>
+    <message><source>positions</source><translation>持仓</translation></message>
+    <message><source>returns1</source><translation>收益率 1</translation></message>
+    <message><source>returns2</source><translation>收益率 2</translation></message>
+    <message><source>threshold_quantile</source><translation>阈值分位数</translation></message>
+    <message><source>instruments</source><translation>金融工具</translation></message>
+    <message><source>interpolation</source><translation>插值方法</translation></message>
+    <message><source>call_price</source><translation>看涨期权价格</translation></message>
+    <message><source>put_price</source><translation>看跌期权价格</translation></message>
+    <message><source>implied_volatility</source><translation>隐含波动率</translation></message>
+    <message><source>option_price</source><translation>期权价格</translation></message>
+    <message><source>present_value</source><translation>现值</translation></message>
+    <message><source>fair_value</source><translation>公允价值</translation></message>
+    <message><source>greeks</source><translation>希腊字母</translation></message>
+    <message><source>future_value</source><translation>终值</translation></message>
+    <message><source>standard_error</source><translation>标准误</translation></message>
+    <message><source>confidence_interval</source><translation>置信区间</translation></message>
+    <message><source>std_dev</source><translation>标准差</translation></message>
+    <message><source>median</source><translation>中位数</translation></message>
+    <message><source>sharpe_ratio</source><translation>夏普比率</translation></message>
+    <message><source>portfolio_volatility</source><translation>投资组合波动率</translation></message>
+    <message><source>expected_return</source><translation>预期收益率</translation></message>
+    <message><source>net_present_value</source><translation>净现值</translation></message>
+    <message><source>duration</source><translation>久期</translation></message>
+    <message><source>modified_duration</source><translation>修正久期</translation></message>
+    <message><source>convexity</source><translation>凸性</translation></message>
+    <message><source>zero_rate</source><translation>零息利率</translation></message>
+    <message><source>npv</source><translation>净现值</translation></message>
+    <message><source>vol</source><translation>波动率</translation></message>
+    <message><source>Discount factor %1</source><translation>折现因子 %1</translation></message>
+</context>
+<context>
+    <name>QuantLibFx</name>
+    <message><source>rate</source><translation>汇率</translation></message>
+</context>
+<context>
+    <name>QuantLibIntensity</name>
+    <message><source>rate</source><translation>事件强度</translation></message>
+</context>
+<context>
+    <name>fincept::screens::QuantLibParamForm</name>
+    <message>
+        <source>basis points</source>
+        <translation>基点</translation>
+    </message>
+    <message>
+        <source>decimal · 0.0001 = 1 bp</source>
+        <translation>小数 · 0.0001 = 1 bp</translation>
+    </message>
+    <message>
+        <source>increment to the asset's weight</source>
+        <translation>资产权重增量</translation>
+    </message>
+    <message>
+        <source>kWh</source>
+        <translation>kWh</translation>
+    </message>
+    <message>
+        <source>MW</source>
+        <translation>MW</translation>
+    </message>
+    <message>
+        <source>total fuel, BTU</source>
+        <translation>燃料总量，BTU</translation>
+    </message>
+    <message>
+        <source>absolute, price units</source>
+        <translation>绝对值，价格单位</translation>
+    </message>
+    <message>
+        <source>variance · 0.04 = 20% vol</source>
+        <translation>方差 · 0.04 对应 20% 波动率</translation>
+    </message>
+    <message>
+        <source>decimal · 0.20 = 20% (20% accepted)</source>
+        <translation>小数 · 0.20 = 20%（可输入 20%）</translation>
+    </message>
+    <message>
+        <source>probability 0–1</source>
+        <translation>概率 0–1</translation>
+    </message>
+    <message>
+        <source>FX rate · units of to-currency per from-currency</source>
+        <translation>汇率 · 每单位源货币可兑换的目标货币数量</translation>
+    </message>
+    <message>
+        <source>events per unit time (λ)</source>
+        <translation>单位时间事件数（λ）</translation>
+    </message>
+    <message>
+        <source>decimal · 0.05 = 5% (5% accepted)</source>
+        <translation>小数 · 0.05 = 5%（可输入 5%）</translation>
+    </message>
+    <message>
+        <source>years</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>correlation −1 to 1</source>
+        <translation>相关系数 −1 至 1</translation>
+    </message>
+    <message>
+        <source>time steps</source>
+        <translation>时间步数</translation>
+    </message>
+    <message>
+        <source>simulated paths</source>
+        <translation>模拟路径数</translation>
+    </message>
+    <message>
+        <source>RNG seed, optional</source>
+        <translation>随机数种子，可选</translation>
+    </message>
+    <message>
+        <source>mean reversion, per year</source>
+        <translation>年均值回归速度</translation>
+    </message>
+    <message>
+        <source>events per year</source>
+        <translation>每年事件数</translation>
+    </message>
+    <message>
+        <source>same units as spot / forward</source>
+        <translation>与现货价 / 远期价同单位</translation>
+    </message>
+    <message>
+        <source>price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>currency amount</source>
+        <translation>货币金额</translation>
+    </message>
+    <message numerus="yes">
+        <source>y0 needs %n initial value(s) for the %1 system (it has %2), e.g. %3.</source>
+        <translation>
+            <numerusform>%1 系统的 y0 需要 %n 个初值（当前 %2 个），例如 %3。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>A logistic model needs y as 0/1 labels — y has %1. Use the linear model for a continuous y.</source>
+        <translation>逻辑回归模型要求 y 为 0/1 标签，当前 y 含 %1。连续型 y 请使用线性模型。</translation>
+    </message>
+    <message>
+        <source>schedule_type "%1" cannot be computed by the QuantLib service today — only "constant" schedules work.</source>
+        <translation>QuantLib 服务目前不支持 schedule_type “%1”，仅支持 “constant”。</translation>
+    </message>
+    <message>
+        <source>PARAMETERS</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>RESET</source>
+        <translation>重置</translation>
+    </message>
+    <message>
+        <source>Restore this endpoint's example values</source>
+        <translation>恢复该接口的示例值</translation>
+    </message>
+    <message>
+        <source>JSON</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>Edit the raw JSON request body (add optional fields the form does not show)</source>
+        <translation>编辑原始 JSON 请求体，添加表单中未显示的可选字段</translation>
+    </message>
+    <message>
+        <source>Request body (JSON)</source>
+        <translation>请求体（JSON）</translation>
+    </message>
+    <message>
+        <source>This endpoint takes no parameters.</source>
+        <translation>此接口无需参数。</translation>
+    </message>
+    <message>
+        <source>JSON array</source>
+        <translation>JSON 数组</translation>
+    </message>
+    <message>
+        <source>JSON object</source>
+        <translation>JSON 对象</translation>
+    </message>
+    <message>
+        <source>optional</source>
+        <translation>可选</translation>
+    </message>
+    <message>
+        <source>%1 is required.</source>
+        <translation>%1 为必填项。</translation>
+    </message>
+    <message>
+        <source>%1: "%2" is not a number.</source>
+        <translation>%1：“%2”不是数字。</translation>
+    </message>
+    <message>
+        <source>%1 must be a whole number.</source>
+        <translation>%1 必须为整数。</translation>
+    </message>
+    <message>
+        <source>%1: invalid JSON — %2</source>
+        <translation>%1：JSON 无效，%2</translation>
+    </message>
+    <message>
+        <source>Invalid JSON in the request body — %1 (offset %2).</source>
+        <translation>请求体中的 JSON 无效，%1（偏移量 %2）。</translation>
+    </message>
+    <message>
+        <source>The request body must be a JSON object: {"key": value, ...}.</source>
+        <translation>请求体必须为 JSON 对象，格式为 {"key": value, ...}。</translation>
+    </message>
+    <message>
+        <source>Fix the JSON before switching back to the form: %1</source>
+        <translation>请修正 JSON 后再切回表单：%1</translation>
+    </message>
+    <message>
+        <source>the body must be a JSON object</source>
+        <translation>请求体必须为 JSON 对象</translation>
+    </message>
+    <message>
+        <source>%1 = %2 reads as %3% — this API takes decimals (0.20 = 20%). Type "%2%" if you meant percent.</source>
+        <translation>%1 = %2 将按 %3% 计算。此接口使用小数（0.20 = 20%）。若要输入百分比，请填写“%2%”。</translation>
+    </message>
+    <message>
+        <source>%1 = %2 reads as %3% — this API takes decimals (0.05 = 5%). Type "%2%" if you meant percent.</source>
+        <translation>%1 = %2 将按 %3% 计算。此接口使用小数（0.05 = 5%）。若要输入百分比，请填写“%2%”。</translation>
+    </message>
+    <message>
+        <source>%1 must be between 0 and 1.</source>
+        <translation>%1 必须在 0 到 1 之间。</translation>
+    </message>
+    <message>
+        <source>%1 is a time in years and should be positive.</source>
+        <translation>%1 表示以年为单位的时间，应为正数。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::QuantLibResultView</name>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>JSON</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>The server returned null: the value is not a finite number (±∞ or NaN) for these inputs.</source>
+        <translation>服务器返回 null，当前输入得到的结果不是有限数值（±∞ 或 NaN）。</translation>
+    </message>
+    <message>
+        <source>RESULTS</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>SUMMARY</source>
+        <translation>概览</translation>
+    </message>
+    <message>
+        <source>Headline values, charts and tables built from the response</source>
+        <translation>根据响应生成的主要数值、图表和表格</translation>
+    </message>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>Any part of the response as a plain grid</source>
+        <translation>将响应中的任意部分显示为表格</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the current view (summary as an image, table as tab-separated text)</source>
+        <translation>复制当前视图（概览为图片，表格为制表符分隔的文本）</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Export the selected section — every row — to a CSV file</source>
+        <translation>将所选部分的全部行导出为 CSV 文件</translation>
+    </message>
+    <message>
+        <source>VIEW</source>
+        <translation>查看</translation>
+    </message>
+    <message>
+        <source>Result section</source>
+        <translation>结果分区</translation>
+    </message>
+    <message>
+        <source>QuantLib endpoint preview</source>
+        <translation>QuantLib 接口预览</translation>
+    </message>
+    <message>
+        <source>QuantLib result summary</source>
+        <translation>QuantLib 结果概览</translation>
+    </message>
+    <message>
+        <source>QuantLib result table</source>
+        <translation>QuantLib 结果表</translation>
+    </message>
+    <message>
+        <source>QuantLib suite</source>
+        <translation>QuantLib 套件</translation>
+    </message>
+    <message>
+        <source>Pick a module and an endpoint on the left. Calculations that are free on your plan run on their own with sample inputs; the others show what they return and what a run costs first.</source>
+        <translation>在左侧选择模块和接口。当前套餐内免费的计算会自动使用示例参数运行，其他接口会先展示返回内容和每次运行的费用。</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>UPGRADE TO PRO</source>
+        <translation>升级至 Pro</translation>
+    </message>
+    <message>
+        <source>VIEW PLANS</source>
+        <translation>查看套餐</translation>
+    </message>
+    <message>
+        <source>Computing… (Esc cancels)</source>
+        <translation>计算中…（Esc 取消）</translation>
+    </message>
+    <message>
+        <source>Computing… (%1 · Esc cancels)</source>
+        <translation>计算中…（%1 · Esc 取消）</translation>
+    </message>
+    <message>
+        <source>COMPUTING %1</source>
+        <translation>正在计算 %1</translation>
+    </message>
+    <message>
+        <source>Cancelled %1 — showing the previous result</source>
+        <translation>已取消 %1，显示上次结果</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>未发送</translation>
+    </message>
+    <message>
+        <source>INVALID INPUT</source>
+        <translation>输入无效</translation>
+    </message>
+    <message>
+        <source>Nothing was sent — fix the highlighted field and run again.</source>
+        <translation>未发送请求。请修正高亮字段后重新运行。</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <source>THIS MODULE NEEDS PRO</source>
+        <translation>此模块需要 Pro</translation>
+    </message>
+    <message>
+        <source>Pro (%1/month) includes every QuantLib module — all endpoints at 0 credits per call.</source>
+        <translation>Pro（每月 %1）包含所有 QuantLib 模块，调用任意接口均消耗 0 积分。</translation>
+    </message>
+    <message>
+        <source>OUT OF CREDITS</source>
+        <translation>积分不足</translation>
+    </message>
+    <message>
+        <source>On the Free plan this endpoint costs 1 credit per call. Pro includes every QuantLib endpoint at 0 credits.</source>
+        <translation>免费套餐调用此接口每次消耗 1 积分。Pro 包含所有 QuantLib 接口，每次消耗 0 积分。</translation>
+    </message>
+    <message>
+        <source>SIGN-IN REQUIRED</source>
+        <translation>需要登录</translation>
+    </message>
+    <message>
+        <source>Your session is missing or has expired. Sign in again, then retry.</source>
+        <translation>会话缺失或已过期，请重新登录后重试。</translation>
+    </message>
+    <message>
+        <source>RATE LIMITED</source>
+        <translation>请求受限</translation>
+    </message>
+    <message>
+        <source>Too many requests right now — wait a moment, then retry.</source>
+        <translation>当前请求过多，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>ACCESS PAUSED</source>
+        <translation>访问已暂停</translation>
+    </message>
+    <message>
+        <source>Requests from this network are paused after repeated invalid requests. Wait a few minutes, then retry.</source>
+        <translation>因多次请求无效，当前网络的访问已暂停。请等待几分钟后重试。</translation>
+    </message>
+    <message>
+        <source>The server rejected the request. Check the named fields and their units (decimals: 0.05 = 5%).</source>
+        <translation>服务器拒绝了请求。请检查所列字段及其单位（小数：0.05 = 5%）。</translation>
+    </message>
+    <message>
+        <source>NETWORK ERROR</source>
+        <translation>网络错误</translation>
+    </message>
+    <message>
+        <source>The request did not reach the QuantLib service. Check your connection and retry.</source>
+        <translation>请求未到达 QuantLib 服务，请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>TIMED OUT</source>
+        <translation>超时</translation>
+    </message>
+    <message>
+        <source>The calculation did not finish in time. Reduce the size of the inputs (paths, steps, points) and run again, or retry.</source>
+        <translation>计算未能及时完成。请减少输入规模（路径数、步数、点数）后重新运行，或直接重试。</translation>
+    </message>
+    <message>
+        <source>SERVICE ERROR</source>
+        <translation>服务错误</translation>
+    </message>
+    <message>
+        <source>The QuantLib service did not return a usable answer. Retry in a moment.</source>
+        <translation>QuantLib 服务未返回可用结果，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>This terminal and the QuantLib service disagree about this endpoint. Update the terminal or report it.</source>
+        <translation>终端与 QuantLib 服务的接口定义不一致，请更新终端或报告问题。</translation>
+    </message>
+    <message>
+        <source>COMPUTATION FAILED</source>
+        <translation>计算失败</translation>
+    </message>
+    <message>
+        <source>The model could not be evaluated with these inputs. Adjust the parameters and run again.</source>
+        <translation>模型无法使用这些输入完成计算。请调整参数后重新运行。</translation>
+    </message>
+    <message>
+        <source>Top-level fields</source>
+        <translation>顶层字段</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>%1  (%2 rows)</source>
+        <translation>%1（%2 行）</translation>
+    </message>
+    <message>
+        <source>%1 rows</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>no rows</source>
+        <translation>无数据行</translation>
+    </message>
+    <message>
+        <source>%1 fields</source>
+        <translation>%1 个字段</translation>
+    </message>
+    <message>
+        <source>1 value</source>
+        <translation>1 个值</translation>
+    </message>
+    <message>
+        <source>%1 · %2 ms</source>
+        <translation>%1 · %2 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 · as of %2 · refreshing…</source>
+        <translation>%1 · 截至 %2 · 正在刷新…</translation>
+    </message>
+    <message>
+        <source>%1 · as of %2</source>
+        <translation>%1 · 截至 %2</translation>
+    </message>
+    <message>
+        <source>Sorting is off above %L1 rows — export to CSV to sort.</source>
+        <translation>超过 %L1 行时不支持排序，请导出为 CSV 后排序。</translation>
+    </message>
+    <message>
+        <source>Formatting…</source>
+        <translation>正在格式化…</translation>
+    </message>
+    <message>
+        <source>truncated: %1 of %2 bytes shown — COPY copies all of it, CSV exports a section</source>
+        <translation>内容已截断：显示 %1 / %2 字节。“复制”可复制全部内容，CSV 仅导出一个分区</translation>
+    </message>
+    <message>
+        <source>Summary copied as an image</source>
+        <translation>已将概览复制为图片</translation>
+    </message>
+    <message>
+        <source>Still formatting the JSON — copy again in a moment</source>
+        <translation>JSON 仍在格式化，请稍后重新复制</translation>
+    </message>
+    <message>
+        <source>JSON copied</source>
+        <translation>已复制 JSON</translation>
+    </message>
+    <message>
+        <source>%1 lines copied</source>
+        <translation>已复制 %1 行</translation>
+    </message>
+    <message>
+        <source>CSV Files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Export CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>Exporting…</source>
+        <translation>正在导出…</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>无法写入 %1</translation>
+    </message>
+    <message>
+        <source>Exported %1 rows</source>
+        <translation>已导出 %1 行</translation>
+    </message>
+</context>
+<context>
+    <name>QuantLibGuide</name>
+    <message><source>Runs this QuantLib calculation with the inputs on the left.</source><translation>使用左侧输入参数执行此 QuantLib 计算。</translation></message>
+    <message><source>Core types</source><translation>基础类型</translation></message>
+    <message><source>Reference data and conversions for money, rates, spreads, tenors and notional schedules — the building blocks every other module takes as input.</source><translation>提供货币金额、利率、利差、期限和名义本金计划的参考数据与转换结果，供其他模块使用。</translation></message>
+    <message><source>Conventions</source><translation>市场惯例</translation></message>
+    <message><source>Parses and formats dates and converts between days and year fractions, rate units and volatility quotes.</source><translation>解析和格式化日期，转换天数与年数、利率单位和波动率报价。</translation></message>
+    <message><source>Automatic differentiation</source><translation>自动微分</translation></message>
+    <message><source>Evaluates a function with dual numbers and returns its value with exact derivatives (gradient or Taylor coefficients), not finite differences.</source><translation>用对偶数计算函数值及其精确导数（梯度或泰勒系数），不使用有限差分。</translation></message>
+    <message><source>Distributions</source><translation>概率分布</translation></message>
+    <message><source>Density, cumulative probability or quantile of the chosen distribution at the given point.</source><translation>计算所选分布在给定点的概率密度、累积概率或分位数。</translation></message>
+    <message><source>Math</source><translation>数学</translation></message>
+    <message><source>Evaluates an elementary function of one or two arguments at full precision.</source><translation>以完整精度计算一元或二元初等函数。</translation></message>
+    <message><source>Operations</source><translation>基础运算</translation></message>
+    <message><source>Vectorised pricing and statistics primitives — Black-Scholes / Black-76 values, forward rates, discounted cash flows, interpolation, VaR, covariance and simulated GBM paths.</source><translation>提供向量化的定价和统计运算，包括 Black-Scholes 和 Black-76 定价、远期利率、现金流折现、插值、VaR、协方差和 GBM 路径模拟。</translation></message>
+    <message><source>Legs</source><translation>现金流腿</translation></message>
+    <message><source>Builds a fixed, floating or zero-coupon leg and returns every cash flow with its dates, accrual and amount.</source><translation>构建固定利率、浮动利率或零息现金流腿，列出各笔现金流的日期、计息信息和金额。</translation></message>
+    <message><source>Periods</source><translation>计息期</translation></message>
+    <message><source>Day-count fraction of a period and the amount of a single fixed or floating coupon.</source><translation>计算计息期的年化时间比例和单期固定或浮动票息金额。</translation></message>
+    <message><source>Black-Scholes</source><translation>Black-Scholes</translation></message>
+    <message><source>Closed-form European option value under Black-Scholes, with the Greeks (delta, gamma, vega, theta, rho) or the implied volatility for a market price.</source><translation>按 Black-Scholes 闭式解计算欧式期权价值及希腊字母（Delta、Gamma、Vega、Theta、Rho），或由市价反推隐含波动率。</translation></message>
+    <message><source>Black-76</source><translation>Black-76</translation></message>
+    <message><source>Black-76 values for options on forwards and futures — caplets, floorlets and swaptions — with their Greeks and implied volatility.</source><translation>用 Black-76 计算远期和期货期权的价值、希腊字母与隐含波动率，涵盖单期利率上限、单期利率下限和互换期权。</translation></message>
+    <message><source>Bachelier</source><translation>Bachelier</translation></message>
+    <message><source>Normal-model option values and Greeks (rates near zero or negative), implied normal volatility and conversion to lognormal vol.</source><translation>用正态模型计算零利率附近或负利率下的期权价值与希腊字母，求正态隐含波动率并转换为对数正态波动率。</translation></message>
+    <message><source>Binomial tree</source><translation>二叉树</translation></message>
+    <message><source>Option value from a recombining binomial tree — European, American, Bermudan or barrier exercise — with the early-exercise premium.</source><translation>用可重合二叉树计算欧式、美式、百慕大式或障碍期权价值及提前行权溢价。</translation></message>
+    <message><source>Kirk spread option</source><translation>Kirk 价差期权</translation></message>
+    <message><source>Kirk's approximation for an option on the spread between two assets, with its sensitivities.</source><translation>用 Kirk 近似法计算两项资产的价差期权价值和敏感度。</translation></message>
+    <message><source>Margrabe exchange option</source><translation>Margrabe 交换期权</translation></message>
+    <message><source>Value of the option to exchange one asset for another (Margrabe's formula).</source><translation>用 Margrabe 公式计算将一项资产换为另一项资产的期权价值。</translation></message>
+    <message><source>Basket option (Levy)</source><translation>篮子期权（Levy）</translation></message>
+    <message><source>Levy moment-matching value of an option on a weighted basket of assets.</source><translation>用 Levy 矩匹配法计算加权资产篮子的期权价值。</translation></message>
+    <message><source>Nelson-Siegel</source><translation>Nelson-Siegel</translation></message>
+    <message><source>Fits the Nelson-Siegel level / slope / curvature factors to market yields, or evaluates the fitted curve at any maturity.</source><translation>根据市场收益率拟合水平、斜率和曲率因子，或计算拟合曲线在指定期限的值。</translation></message>
+    <message><source>Nelson-Siegel-Svensson</source><translation>Nelson-Siegel-Svensson</translation></message>
+    <message><source>Fits or evaluates the six-parameter Svensson curve — a smooth yield curve through observed zero rates.</source><translation>根据观测到的零息利率拟合或计算六参数 Svensson 平滑收益率曲线。</translation></message>
+    <message><source>Multi-curve</source><translation>多曲线</translation></message>
+    <message><source>Sets up separate discounting and projection curves and returns the basis spread between them.</source><translation>分别构建折现曲线和预测曲线，并计算二者的基差。</translation></message>
+    <message><source>Inflation curves</source><translation>通胀曲线</translation></message>
+    <message><source>Builds or bootstraps a zero-coupon inflation curve, with seasonality adjustment.</source><translation>构建或用自举法生成零息通胀曲线，支持季节性调整。</translation></message>
+    <message><source>Yield curves</source><translation>收益率曲线</translation></message>
+    <message><source>Builds a yield curve from market points and queries it — zero rates, forward rates, discount factors, interpolated points — or applies shifts, twists and butterflies.</source><translation>根据市场数据点构建收益率曲线，查询零息利率、远期利率、折现因子和插值点，或施加平移、扭转及蝶式变动。</translation></message>
+    <message><source>Volatility surface</source><translation>波动率曲面</translation></message>
+    <message><source>Builds a volatility surface (flat, from points or a grid) and returns smiles, term structures and total variance.</source><translation>根据固定波动率、数据点或网格构建波动率曲面，计算波动率微笑、期限结构和总方差。</translation></message>
+    <message><source>SABR</source><translation>SABR</translation></message>
+    <message><source>SABR implied volatility, smile, normal vol, risk-neutral density and calibration of alpha / rho / nu to market vols.</source><translation>计算 SABR 隐含波动率、微笑曲线、正态波动率和风险中性密度，并用市场波动率校准 α、ρ、ν。</translation></message>
+    <message><source>Local volatility</source><translation>局部波动率</translation></message>
+    <message><source>Dupire local volatility from an implied-volatility surface.</source><translation>根据隐含波动率曲面计算 Dupire 局部波动率。</translation></message>
+    <message><source>Short-rate models</source><translation>短期利率模型</translation></message>
+    <message><source>Vasicek / CIR bond prices, bond options, model yield curves and Monte Carlo rate paths.</source><translation>用 Vasicek 或 CIR 模型计算债券价格、债券期权和收益率曲线，并模拟蒙特卡洛利率路径。</translation></message>
+    <message><source>Hull-White</source><translation>Hull-White</translation></message>
+    <message><source>Calibrates Hull-White mean reversion and volatility to market instruments.</source><translation>根据市场工具校准 Hull-White 模型的均值回归速度和波动率。</translation></message>
+    <message><source>Heston</source><translation>Heston</translation></message>
+    <message><source>Heston stochastic-volatility option prices (semi-closed form or Monte Carlo) and the implied volatility they correspond to.</source><translation>用 Heston 随机波动率模型的半闭式解或蒙特卡洛模拟计算期权价格及对应隐含波动率。</translation></message>
+    <message><source>Merton jump-diffusion</source><translation>Merton 跳跃扩散</translation></message>
+    <message><source>Option value under Merton jump-diffusion, by series expansion or FFT.</source><translation>用级数展开或 FFT 计算 Merton 跳跃扩散模型下的期权价值。</translation></message>
+    <message><source>Kou double-exponential</source><translation>Kou 双指数跳跃</translation></message>
+    <message><source>Option value under Kou's double-exponential jump model.</source><translation>计算 Kou 双指数跳跃模型下的期权价值。</translation></message>
+    <message><source>Dupire</source><translation>Dupire</translation></message>
+    <message><source>Option value under a Dupire local-volatility model.</source><translation>计算 Dupire 局部波动率模型下的期权价值。</translation></message>
+    <message><source>SVI</source><translation>SVI</translation></message>
+    <message><source>Calibrates the SVI parameterisation of the volatility smile to market quotes.</source><translation>根据市场报价校准波动率微笑的 SVI 参数。</translation></message>
+    <message><source>Variance Gamma</source><translation>方差伽马模型</translation></message>
+    <message><source>Option value under the Variance Gamma model.</source><translation>计算方差伽马模型下的期权价值。</translation></message>
+    <message><source>Exact simulation</source><translation>精确模拟</translation></message>
+    <message><source>Draws from the exact transition law of GBM / OU / CIR / Heston — sample paths with their distribution statistics.</source><translation>从 GBM、OU、CIR 或 Heston 的精确转移分布中抽样，生成样本路径和分布统计量。</translation></message>
+    <message><source>SDE simulation</source><translation>随机微分方程模拟</translation></message>
+    <message><source>Euler-Maruyama / Milstein discretisation of a stochastic differential equation (one or many dimensions), or a multilevel Monte Carlo estimate.</source><translation>用 Euler-Maruyama 或 Milstein 方法离散化一维或多维随机微分方程，或执行多层蒙特卡洛估计。</translation></message>
+    <message><source>Sampling</source><translation>抽样</translation></message>
+    <message><source>Quasi-random (Sobol), antithetic, correlated-normal, multivariate-normal and jump samples, with their moments.</source><translation>生成 Sobol 拟随机样本、对偶样本、相关正态样本、多元正态样本和跳跃样本，并计算各阶矩。</translation></message>
+    <message><source>Stochastic calculus</source><translation>随机微积分</translation></message>
+    <message><source>Itô's lemma and product rule, quadratic variation and covariation, martingale tests and Girsanov measure changes, worked symbolically or numerically.</source><translation>通过符号或数值计算处理伊藤引理及乘积法则、二次变差、协变差、鞅检验和 Girsanov 测度变换。</translation></message>
+    <message><source>Stochastic processes</source><translation>随机过程</translation></message>
+    <message><source>Simulated sample paths of the process (GBM, OU, CIR, Heston, Merton, Vasicek, Wiener, Poisson …) with summary statistics, or its closed-form bond price.</source><translation>模拟 GBM、OU、CIR、Heston、Merton、Vasicek、维纳或泊松等过程的路径并汇总统计量，或用闭式解计算债券价格。</translation></message>
+    <message><source>Value at Risk</source><translation>风险价值</translation></message>
+    <message><source>Parametric or historical VaR and expected shortfall of a portfolio, with component, marginal and incremental contributions.</source><translation>用参数法或历史法计算投资组合的 VaR 和预期损失（ES），并给出成分、边际和增量贡献。</translation></message>
+    <message><source>Stress testing</source><translation>压力测试</translation></message>
+    <message><source>Portfolio P&amp;L under user-defined market scenarios.</source><translation>计算投资组合在自定义市场情景下的盈亏。</translation></message>
+    <message><source>Tail risk</source><translation>尾部风险</translation></message>
+    <message><source>Tail-risk measures (VaR, ES, tail index, drawdowns) and tail dependence between assets.</source><translation>计算 VaR、ES、尾部指数、回撤等尾部风险指标，以及资产间的尾部依赖。</translation></message>
+    <message><source>Extreme value theory</source><translation>极值理论</translation></message>
+    <message><source>Fits a generalised Pareto / GEV distribution to the tail of the returns (or the Hill estimator) and returns tail VaR and ES.</source><translation>对收益率尾部拟合广义帕累托或广义极值分布，或使用 Hill 估计量，计算尾部 VaR 和 ES。</translation></message>
+    <message><source>XVA</source><translation>XVA</translation></message>
+    <message><source>Credit valuation adjustment and potential future exposure profile of a netting set.</source><translation>计算净额结算组合的信用估值调整和潜在未来敞口曲线。</translation></message>
+    <message><source>Copulas</source><translation>Copula 函数</translation></message>
+    <message><source>Samples dependent uniforms from a Gaussian or Student-t copula.</source><translation>用高斯或 Student-t Copula 抽取具有相关性的均匀分布样本。</translation></message>
+    <message><source>Exposure</source><translation>风险敞口</translation></message>
+    <message><source>Exposure profile over time and the minimum-variance hedge ratio.</source><translation>计算敞口随时间的变化和最小方差套期保值比率。</translation></message>
+    <message><source>Sensitivities</source><translation>敏感度</translation></message>
+    <message><source>Greeks and rate sensitivities — key-rate durations, parallel shift, twist, cross-gamma and bucketed delta.</source><translation>计算希腊字母和利率敏感度，包括关键利率久期、平移、扭转、交叉 Gamma 和分组 Delta。</translation></message>
+    <message><source>VaR backtest</source><translation>VaR 回测</translation></message>
+    <message><source>Kupiec / Christoffersen backtest of a VaR model against realised returns: exceptions, coverage and the traffic-light zone.</source><translation>使用实际收益率对 VaR 模型进行 Kupiec 和 Christoffersen 回测，列出超损次数、覆盖率和红黄绿风险分区。</translation></message>
+    <message><source>Correlation stress</source><translation>相关性压力测试</translation></message>
+    <message><source>Portfolio risk when correlations are stressed toward one.</source><translation>计算相关系数受压趋近于 1 时的投资组合风险。</translation></message>
+    <message><source>Portfolio optimisation</source><translation>投资组合优化</translation></message>
+    <message><source>Mean-variance optimal weights — minimum variance, maximum Sharpe, a target return or the whole efficient frontier — with expected return, volatility and Sharpe ratio.</source><translation>计算均值方差框架下的最优权重，包括最小方差、最大夏普比率、目标收益或完整有效前沿，给出预期收益、波动率和夏普比率。</translation></message>
+    <message><source>Black-Litterman</source><translation>Black-Litterman</translation></message>
+    <message><source>Equilibrium implied returns, and the posterior returns and weights after blending in your views.</source><translation>计算均衡隐含收益率，以及融入投资者观点后的后验收益率和权重。</translation></message>
+    <message><source>Risk parity</source><translation>风险平价</translation></message>
+    <message><source>Weights that equalise each asset's contribution to portfolio risk.</source><translation>计算使各资产对组合风险贡献相等的权重。</translation></message>
+    <message><source>Portfolio risk</source><translation>投资组合风险</translation></message>
+    <message><source>Volatility, VaR / CVaR, risk contributions and risk-adjusted ratios of a weighted portfolio.</source><translation>计算加权投资组合的波动率、VaR / CVaR、风险贡献和风险调整收益指标。</translation></message>
+    <message><source>Bonds</source><translation>债券</translation></message>
+    <message><source>Fixed-rate (or inflation-linked) bond price, yield, duration, convexity and the full cash-flow schedule.</source><translation>计算固定利率债券或通胀挂钩债券的价格、收益率、久期、凸性和完整现金流计划。</translation></message>
+    <message><source>Interest-rate swaps</source><translation>利率互换</translation></message>
+    <message><source>Swap value of each leg, the par swap rate and DV01.</source><translation>计算互换各腿价值、平价互换利率和 DV01。</translation></message>
+    <message><source>FRAs</source><translation>远期利率协议</translation></message>
+    <message><source>Forward-rate agreement value and break-even rate.</source><translation>计算远期利率协议的价值和盈亏平衡利率。</translation></message>
+    <message><source>OIS</source><translation>OIS</translation></message>
+    <message><source>Overnight-index swap value, and an OIS discount curve bootstrapped from quotes.</source><translation>计算隔夜指数互换价值，并用报价自举构建 OIS 折现曲线。</translation></message>
+    <message><source>Credit default swaps</source><translation>信用违约互换</translation></message>
+    <message><source>CDS value, implied hazard rate and survival probabilities.</source><translation>计算 CDS 价值、隐含违约强度和生存概率。</translation></message>
+    <message><source>FX</source><translation>外汇</translation></message>
+    <message><source>FX forward points and Garman-Kohlhagen FX option values with Greeks.</source><translation>计算外汇远期点数，以及 Garman-Kohlhagen 外汇期权价值和希腊字母。</translation></message>
+    <message><source>Money market</source><translation>货币市场</translation></message>
+    <message><source>Deposit, repo and T-bill pricing: interest, yields and discount rates.</source><translation>计算存款、回购和短期国库券的利息、收益率和贴现率。</translation></message>
+    <message><source>Commodities</source><translation>大宗商品</translation></message>
+    <message><source>Commodity futures fair value from spot, carry and convenience yield.</source><translation>根据现货价、持有成本和便利收益率计算商品期货公允价值。</translation></message>
+    <message><source>Futures</source><translation>期货</translation></message>
+    <message><source>Short-term interest-rate futures and the cheapest-to-deliver bond of a bond future.</source><translation>计算短期利率期货价格并确定债券期货的最便宜可交割券。</translation></message>
+    <message><source>Equity derivatives</source><translation>权益衍生品</translation></message>
+    <message><source>Fair strike and value of variance and volatility swaps.</source><translation>计算方差互换和波动率互换的公平执行价与价值。</translation></message>
+    <message><source>Curve bootstrap</source><translation>曲线自举</translation></message>
+    <message><source>Bootstraps a zero curve from deposit and swap quotes.</source><translation>根据存款和互换报价用自举法构建零息曲线。</translation></message>
+    <message><source>Calibration</source><translation>校准</translation></message>
+    <message><source>Calibrates Vasicek parameters to an observed curve.</source><translation>根据观测曲线校准 Vasicek 参数。</translation></message>
+    <message><source>Fixed-income solver</source><translation>固定收益求解器</translation></message>
+    <message><source>Solves for yields, durations, convexity, PV01 / DV01, implied vols, forward / zero / par rates, spreads, IRR / XIRR and carry from the inputs.</source><translation>根据输入求解收益率、久期、凸性、PV01 / DV01、隐含波动率、远期 / 零息 / 平价利率、利差、IRR / XIRR 和持有收益。</translation></message>
+    <message><source>General equilibrium</source><translation>一般均衡</translation></message>
+    <message><source>Cobb-Douglas / CES production and utility, Walrasian prices and exchange-economy allocations.</source><translation>计算 Cobb-Douglas 或 CES 生产与效用、瓦尔拉斯均衡价格和交换经济中的资源配置。</translation></message>
+    <message><source>Game theory</source><translation>博弈论</translation></message>
+    <message><source>Nash equilibria (pure and mixed), best responses, dominated-strategy elimination and fictitious play for a payoff matrix.</source><translation>根据收益矩阵求纯策略和混合策略纳什均衡、最优反应、劣势策略消除及虚拟博弈结果。</translation></message>
+    <message><source>Auctions</source><translation>拍卖</translation></message>
+    <message><source>Runs or simulates first-price, second-price and other auctions — winners, payments, equilibrium bids and expected revenue.</source><translation>运行或模拟第一价格、第二价格等拍卖，给出获胜者、支付额、均衡出价和预期收入。</translation></message>
+    <message><source>Utility theory</source><translation>效用理论</translation></message>
+    <message><source>CARA / CRRA / log / quadratic utility, expected utility, certainty equivalents, risk premia, prospect theory and stochastic dominance.</source><translation>计算 CARA、CRRA、对数和二次效用、期望效用、确定性等价、风险溢价、前景理论和随机占优。</translation></message>
+    <message><source>Basel III</source><translation>巴塞尔协议 III</translation></message>
+    <message><source>Capital ratios and risk-weighted assets for credit and operational risk.</source><translation>计算资本充足率及信用风险与操作风险的风险加权资产。</translation></message>
+    <message><source>SA-CCR</source><translation>SA-CCR</translation></message>
+    <message><source>Exposure at default of a derivatives netting set under the standardised approach.</source><translation>按标准法计算衍生品净额结算组合的违约风险敞口。</translation></message>
+    <message><source>IFRS 9</source><translation>IFRS 9</translation></message>
+    <message><source>Stage assessment, significant increase in credit risk, and 12-month or lifetime expected credit loss.</source><translation>评估信用风险阶段及信用风险是否显著增加，计算未来 12 个月或整个存续期的预期信用损失。</translation></message>
+    <message><source>Liquidity ratios</source><translation>流动性比率</translation></message>
+    <message><source>Liquidity coverage ratio and net stable funding ratio.</source><translation>计算流动性覆盖率和净稳定资金比例。</translation></message>
+    <message><source>Capital stress</source><translation>资本压力测试</translation></message>
+    <message><source>Capital ratio projected through a stress scenario.</source><translation>预测压力情景下的资本充足率。</translation></message>
+    <message><source>Business calendars</source><translation>营业日历</translation></message>
+    <message><source>Holiday calendars: whether a date is a business day, the next / previous business day and business days between or after dates.</source><translation>根据假日日历判断营业日、查询前后营业日，并计算日期间或指定日期后的营业日。</translation></message>
+    <message><source>Day count</source><translation>计息天数</translation></message>
+    <message><source>Year fraction and day count between dates under ACT/360, ACT/365, 30/360 and other conventions.</source><translation>按 ACT/360、ACT/365、30/360 等惯例计算两日期之间的年数和天数。</translation></message>
+    <message><source>Date adjustment</source><translation>日期调整</translation></message>
+    <message><source>Rolls dates onto business days (following, modified following, preceding …).</source><translation>按顺延、修正顺延、提前等规则将日期调整至营业日。</translation></message>
+    <message><source>Schedules</source><translation>付款计划</translation></message>
+    <message><source>Generates a payment schedule between two dates at the chosen frequency and roll convention.</source><translation>按指定频率和日期调整惯例生成两个日期间的付款计划。</translation></message>
+    <message><source>Numerical differentiation</source><translation>数值微分</translation></message>
+    <message><source>Derivative, gradient or Hessian of a function at a point.</source><translation>计算函数在指定点的导数、梯度或海森矩阵。</translation></message>
+    <message><source>FFT</source><translation>FFT</translation></message>
+    <message><source>Forward / inverse discrete Fourier transform or the convolution of two signals.</source><translation>执行离散傅里叶正变换、逆变换或两个信号的卷积。</translation></message>
+    <message><source>Integration</source><translation>积分</translation></message>
+    <message><source>Definite integral by quadrature, plain or stratified Monte Carlo, with the error estimate.</source><translation>用数值求积、普通或分层蒙特卡洛方法计算定积分并估计误差。</translation></message>
+    <message><source>Interpolation</source><translation>插值</translation></message>
+    <message><source>Interpolated values and cubic-spline curves (and their derivatives) through the given points.</source><translation>根据给定点计算插值、三次样条曲线及其导数。</translation></message>
+    <message><source>Linear algebra</source><translation>线性代数</translation></message>
+    <message><source>Matrix products, solves, inverses, decompositions, norms and least squares.</source><translation>矩阵乘法、线性方程组求解、求逆、分解、范数和最小二乘计算。</translation></message>
+    <message><source>Least squares</source><translation>最小二乘法</translation></message>
+    <message><source>Non-linear least-squares fit of a model to data, with the fitted parameters and residuals.</source><translation>对数据进行非线性最小二乘拟合，并给出拟合参数及残差。</translation></message>
+    <message><source>ODE solver</source><translation>常微分方程求解器</translation></message>
+    <message><source>Numerical solution of an ordinary differential equation over the time grid.</source><translation>在时间网格上求常微分方程的数值解。</translation></message>
+    <message><source>Root finding</source><translation>求根</translation></message>
+    <message><source>Root of a function in one or many dimensions (bracketing or Newton).</source><translation>用区间夹逼法或牛顿法求一维或多维函数的根。</translation></message>
+    <message><source>Optimisation</source><translation>优化</translation></message>
+    <message><source>Minimum of a function and where it is reached.</source><translation>求函数最小值及相应的自变量取值。</translation></message>
+    <message><source>Information theory</source><translation>信息论</translation></message>
+    <message><source>Shannon, Rényi and Tsallis entropies, mutual information, transfer entropy and Fisher information of the data.</source><translation>计算香农熵、Rényi 熵、Tsallis 熵、互信息、传递熵和费舍尔信息。</translation></message>
+    <message><source>Divergences</source><translation>散度</translation></message>
+    <message><source>Kullback-Leibler or Jensen-Shannon divergence between two distributions.</source><translation>计算两个分布间的 KL 散度或 JS 散度。</translation></message>
+    <message><source>Thermodynamics</source><translation>热力学</translation></message>
+    <message><source>Ideal-gas and van der Waals states, Carnot efficiency, free energy and related thermodynamic relations.</source><translation>计算理想气体与范德瓦耳斯气体状态、卡诺效率、自由能及相关热力学关系。</translation></message>
+    <message><source>Statistical physics</source><translation>统计物理</translation></message>
+    <message><source>Boltzmann distributions, maximum-entropy fits and the Ising model.</source><translation>计算玻尔兹曼分布、最大熵拟合和伊辛模型。</translation></message>
+    <message><source>Probability distributions</source><translation>概率分布</translation></message>
+    <message><source>Density / mass, cumulative probability, quantile or the moments of the distribution for the given parameters.</source><translation>根据给定参数计算概率密度或概率质量、累积概率、分位数或各阶矩。</translation></message>
+    <message><source>Time-series models</source><translation>时间序列模型</translation></message>
+    <message><source>Fits an AR / MA / ARIMA / GARCH-family model to the series and returns its coefficients, fit statistics and forecasts.</source><translation>拟合 AR、MA、ARIMA 或 GARCH 族模型，给出系数、拟合统计量和预测。</translation></message>
+    <message><source>Statistics</source><translation>统计</translation></message>
+    <message><source>Statistical calculation on the given data.</source><translation>对给定数据进行统计计算。</translation></message>
+    <message><source>Credit models</source><translation>信用模型</translation></message>
+    <message><source>Credit scorecards, logistic PD models, WOE binning, calibration / discrimination tests, rating migration and LGD models.</source><translation>信用评分卡、逻辑回归违约概率模型、WOE 分箱、校准和区分能力检验、评级迁移和 LGD 模型。</translation></message>
+    <message><source>Regression</source><translation>回归</translation></message>
+    <message><source>Fits a regression (linear, tree or ensemble, LGD / EAD models) and returns coefficients, fit quality and predictions.</source><translation>拟合线性回归、树模型、集成模型或 LGD / EAD 模型，给出系数、拟合质量和预测。</translation></message>
+    <message><source>Clustering</source><translation>聚类</translation></message>
+    <message><source>k-means, hierarchical and DBSCAN clusters, principal components or isolation-forest outliers.</source><translation>执行 k-means、层次聚类、DBSCAN、主成分分析或孤立森林异常检测。</translation></message>
+    <message><source>Preprocessing</source><translation>预处理</translation></message>
+    <message><source>Scaling, transforms, outlier and winsorisation steps and stationarity tests for model inputs.</source><translation>对模型输入进行缩放、变换、异常值处理、缩尾和平稳性检验。</translation></message>
+    <message><source>Feature engineering</source><translation>特征工程</translation></message>
+    <message><source>Lagged, rolling, calendar, technical and financial-ratio features built from the data.</source><translation>从数据生成滞后、滚动、日历、技术指标和财务比率特征。</translation></message>
+    <message><source>Model validation</source><translation>模型验证</translation></message>
+    <message><source>Stability, discrimination and calibration reports and interpretability of a model.</source><translation>评估模型稳定性、区分能力、校准情况及可解释性。</translation></message>
+    <message><source>Gaussian processes</source><translation>高斯过程</translation></message>
+    <message><source>Gaussian-process fit of a yield curve or volatility surface with uncertainty bands.</source><translation>用高斯过程拟合收益率曲线或波动率曲面，给出不确定性区间。</translation></message>
+    <message><source>Neural networks</source><translation>神经网络</translation></message>
+    <message><source>Neural-network fit of a curve, volatility surface or portfolio allocation.</source><translation>用神经网络拟合曲线、波动率曲面或投资组合配置。</translation></message>
+    <message><source>Factor models</source><translation>因子模型</translation></message>
+    <message><source>Statistical and cross-sectional factor models: loadings, factor returns and explained variance.</source><translation>计算统计和横截面因子模型的载荷、因子收益率及解释方差。</translation></message>
+    <message><source>Covariance estimation</source><translation>协方差估计</translation></message>
+    <message><source>Shrinkage and robust covariance matrix estimates.</source><translation>对协方差矩阵进行收缩估计和稳健估计。</translation></message>
+    <message><source>Machine learning</source><translation>机器学习</translation></message>
+    <message><source>Fits the model to the data and returns its parameters, diagnostics and predictions.</source><translation>根据数据拟合模型，给出参数、诊断结果和预测。</translation></message>
+    <message><source>Fundamental analysis</source><translation>基本面分析</translation></message>
+    <message><source>Ratio analysis of the statements you enter — profitability, liquidity, efficiency, growth, solvency, cash flow, DuPont and earnings quality, with scores.</source><translation>根据输入的报表分析盈利能力、流动性、营运效率、成长性、偿债能力、现金流、杜邦分解和盈余质量，并给出评分。</translation></message>
+    <message><source>Financial ratios</source><translation>财务比率</translation></message>
+    <message><source>The named financial ratio computed from the statement values you enter, with its interpretation.</source><translation>根据报表数据计算所选财务比率并解释其含义。</translation></message>
+    <message><source>DCF valuation</source><translation>DCF 估值</translation></message>
+    <message><source>Discounted-cash-flow value (FCFF, dividend discount, Gordon or two-stage growth), terminal value, WACC and cost of equity.</source><translation>使用 FCFF、股利折现、戈登增长或两阶段增长模型计算现金流折现价值、终值、WACC 和股权成本。</translation></message>
+    <message><source>Credit valuation</source><translation>信用估值</translation></message>
+    <message><source>Merton structural model, distance to default, spread implied by a PD, expected loss and rating-implied PD.</source><translation>计算 Merton 结构模型、违约距离、违约概率隐含利差、预期损失和评级隐含违约概率。</translation></message>
+    <message><source>Distress scores</source><translation>财务困境评分</translation></message>
+    <message><source>Altman Z, Piotroski F, Beneish M, Ohlson O, Springate and Zmijewski scores with the zone they put the company in.</source><translation>计算 Altman Z、Piotroski F、Beneish M、Ohlson O、Springate 和 Zmijewski 评分及公司所属风险区间。</translation></message>
+    <message><source>Residual income</source><translation>剩余收益</translation></message>
+    <message><source>Economic value added and residual-income valuation of the company.</source><translation>计算企业经济增加值与剩余收益估值。</translation></message>
+    <message><source>Startup valuation</source><translation>初创企业估值</translation></message>
+    <message><source>VC method, Berkus, First Chicago and dilution through funding rounds.</source><translation>使用风险投资法、Berkus 法和第一芝加哥法估值，并计算多轮融资中的股权稀释。</translation></message>
+    <message><source>Valuation</source><translation>估值</translation></message>
+    <message><source>Valuation from comparables, screens, factor models, pro-forma adjustments or a sum of the parts.</source><translation>通过可比公司、筛选、因子模型、备考调整或分部加总估值。</translation></message>
+    <message><source>Industry analysis</source><translation>行业分析</translation></message>
+    <message><source>Industry-specific metrics for banks, insurers, REITs and utilities.</source><translation>计算银行、保险、REITs 和公用事业的行业特有指标。</translation></message>
+    <message><source>Analysis</source><translation>分析</translation></message>
+    <message><source>Corporate-finance analysis of the figures you enter.</source><translation>根据输入的数据开展公司金融分析。</translation></message>
+    <message><source>FFT · Forward</source><translation>FFT · 正变换</translation></message>
+    <message><source>Linear algebra · Inverse</source><translation>线性代数 · 求逆</translation></message>
+</context>
+<context>
+    <name>QuantLibModule</name>
+    <message><source>Core</source><translation>基础</translation></message>
+    <message><source>Types</source><translation>数据类型</translation></message>
+    <message><source>Conventions</source><translation>惯例</translation></message>
+    <message><source>AutoDiff</source><translation>自动微分</translation></message>
+    <message><source>Distributions</source><translation>分布</translation></message>
+    <message><source>Math</source><translation>数学</translation></message>
+    <message><source>Operations</source><translation>运算</translation></message>
+    <message><source>Legs</source><translation>现金流腿</translation></message>
+    <message><source>Periods</source><translation>计息期</translation></message>
+    <message><source>Analysis</source><translation>分析</translation></message>
+    <message><source>Fundamentals</source><translation>基本面</translation></message>
+    <message><source>Profitability</source><translation>盈利能力</translation></message>
+    <message><source>Liquidity</source><translation>流动性</translation></message>
+    <message><source>Efficiency</source><translation>营运效率</translation></message>
+    <message><source>Growth</source><translation>成长性</translation></message>
+    <message><source>Leverage</source><translation>杠杆</translation></message>
+    <message><source>Valuation Ratios</source><translation>估值比率</translation></message>
+    <message><source>Cash Flow</source><translation>现金流</translation></message>
+    <message><source>Earnings Quality</source><translation>盈余质量</translation></message>
+    <message><source>DCF Valuation</source><translation>DCF 估值</translation></message>
+    <message><source>Residual/SOTP</source><translation>剩余收益 / SOTP</translation></message>
+    <message><source>Credit &amp; Distress</source><translation>信用与财务困境</translation></message>
+    <message><source>Startup/VC</source><translation>初创企业 / VC</translation></message>
+    <message><source>Industry</source><translation>行业</translation></message>
+    <message><source>Curves</source><translation>曲线</translation></message>
+    <message><source>Build &amp; Query</source><translation>构建与查询</translation></message>
+    <message><source>Transforms</source><translation>变换</translation></message>
+    <message><source>NS/NSS Fitting</source><translation>NS/NSS 拟合</translation></message>
+    <message><source>Specialized</source><translation>专项分析</translation></message>
+    <message><source>Economics</source><translation>经济学</translation></message>
+    <message><source>Equilibrium</source><translation>均衡</translation></message>
+    <message><source>Game Theory</source><translation>博弈论</translation></message>
+    <message><source>Auctions</source><translation>拍卖</translation></message>
+    <message><source>Utility Theory</source><translation>效用理论</translation></message>
+    <message><source>Instruments</source><translation>金融工具</translation></message>
+    <message><source>Bonds</source><translation>债券</translation></message>
+    <message><source>Swaps/FRA</source><translation>互换 / FRA</translation></message>
+    <message><source>Markets</source><translation>市场</translation></message>
+    <message><source>Credit/Futures</source><translation>信用 / 期货</translation></message>
+    <message><source>Machine Learning</source><translation>机器学习</translation></message>
+    <message><source>Credit</source><translation>信用</translation></message>
+    <message><source>Regression</source><translation>回归</translation></message>
+    <message><source>Clustering</source><translation>聚类</translation></message>
+    <message><source>Preprocessing</source><translation>预处理</translation></message>
+    <message><source>Features</source><translation>特征</translation></message>
+    <message><source>Validation</source><translation>验证</translation></message>
+    <message><source>Time Series</source><translation>时间序列</translation></message>
+    <message><source>GP/Neural Net</source><translation>高斯过程 / 神经网络</translation></message>
+    <message><source>Factor/Covariance</source><translation>因子 / 协方差</translation></message>
+    <message><source>Models</source><translation>模型</translation></message>
+    <message><source>Short Rate</source><translation>短期利率</translation></message>
+    <message><source>Hull-White</source><translation>Hull-White</translation></message>
+    <message><source>Heston</source><translation>Heston</translation></message>
+    <message><source>Jump Diffusion</source><translation>跳跃扩散</translation></message>
+    <message><source>Dupire/SVI</source><translation>Dupire/SVI</translation></message>
+    <message><source>Numerical</source><translation>数值方法</translation></message>
+    <message><source>Diff/FFT/Int</source><translation>微分 / FFT / 积分</translation></message>
+    <message><source>Interp/LinAlg</source><translation>插值 / 线性代数</translation></message>
+    <message><source>ODE/Roots/Opt</source><translation>常微分方程 / 求根 / 优化</translation></message>
+    <message><source>Physics</source><translation>物理学</translation></message>
+    <message><source>Entropy</source><translation>熵</translation></message>
+    <message><source>Thermodynamics</source><translation>热力学</translation></message>
+    <message><source>Portfolio</source><translation>投资组合</translation></message>
+    <message><source>Optimization</source><translation>优化</translation></message>
+    <message><source>Risk Metrics</source><translation>风险指标</translation></message>
+    <message><source>Pricing</source><translation>定价</translation></message>
+    <message><source>Black-Scholes</source><translation>Black-Scholes</translation></message>
+    <message><source>Black76</source><translation>Black-76</translation></message>
+    <message><source>Bachelier</source><translation>Bachelier</translation></message>
+    <message><source>Regulatory</source><translation>监管</translation></message>
+    <message><source>Basel III</source><translation>巴塞尔协议 III</translation></message>
+    <message><source>SA-CCR</source><translation>SA-CCR</translation></message>
+    <message><source>IFRS 9</source><translation>IFRS 9</translation></message>
+    <message><source>Stress Test</source><translation>压力测试</translation></message>
+    <message><source>Risk</source><translation>风险</translation></message>
+    <message><source>VaR/Stress</source><translation>VaR / 压力测试</translation></message>
+    <message><source>EVT/XVA</source><translation>EVT/XVA</translation></message>
+    <message><source>Sensitivities</source><translation>敏感度</translation></message>
+    <message><source>Scheduling</source><translation>日程安排</translation></message>
+    <message><source>Calendars</source><translation>交易日历</translation></message>
+    <message><source>Day Count</source><translation>计息天数</translation></message>
+    <message><source>Solver</source><translation>求解器</translation></message>
+    <message><source>Bond Analytics</source><translation>债券分析</translation></message>
+    <message><source>Rates/IV</source><translation>利率 / IV</translation></message>
+    <message><source>Cashflows</source><translation>现金流</translation></message>
+    <message><source>Statistics</source><translation>统计</translation></message>
+    <message><source>Continuous Dist</source><translation>连续分布</translation></message>
+    <message><source>Discrete Dist</source><translation>离散分布</translation></message>
+    <message><source>Stochastic</source><translation>随机过程</translation></message>
+    <message><source>Processes</source><translation>过程</translation></message>
+    <message><source>Exact</source><translation>精确模拟</translation></message>
+    <message><source>Simulation</source><translation>模拟</translation></message>
+    <message><source>Sampling</source><translation>抽样</translation></message>
+    <message><source>Theory</source><translation>理论</translation></message>
+    <message><source>Volatility</source><translation>波动率</translation></message>
+    <message><source>Surface</source><translation>曲面</translation></message>
+    <message><source>SABR</source><translation>SABR</translation></message>
+    <message><source>Local Vol</source><translation>局部波动率</translation></message>
+</context>
+<context>
     <name>fincept::screens::QuantLibScreen</name>
     <message>
         <source>QUANTLIB SUITE</source>
@@ -52327,6 +55974,226 @@ Example: {"spot": 100, "strike": 105, "risk_free_rate": 0.05}</source>
     <message>
         <source>COMPUTING...</source>
         <translation>正在计算...</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>FREE</source>
+        <translation>免费</translation>
+    </message>
+    <message>
+        <source>1 CR</source>
+        <translation>1 积分</translation>
+    </message>
+    <message>
+        <source>PRO</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <source>QuantLib modules</source>
+        <translation>QuantLib 模块</translation>
+    </message>
+    <message>
+        <source>UPGRADE</source>
+        <translation>升级</translation>
+    </message>
+    <message>
+        <source>Open Plans &amp; Pricing</source>
+        <translation>打开套餐与定价</translation>
+    </message>
+    <message>
+        <source>Search endpoints</source>
+        <translation>搜索接口</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>接口</translation>
+    </message>
+    <message>
+        <source>REQUEST</source>
+        <translation>请求</translation>
+    </message>
+    <message>
+        <source>EXECUTE</source>
+        <translation>执行</translation>
+    </message>
+    <message>
+        <source>Execute computation</source>
+        <translation>执行计算</translation>
+    </message>
+    <message>
+        <source>%1 MODULES | %2 QUANTITATIVE ENDPOINTS</source>
+        <translation>%1 个模块 ｜ %2 个量化接口</translation>
+    </message>
+    <message>
+        <source>Search all endpoints (Ctrl+F) — e.g. garch, implied-vol, swap</source>
+        <translation>搜索全部接口（Ctrl+F），如 garch、implied-vol、swap</translation>
+    </message>
+    <message>
+        <source>FREE PLAN</source>
+        <translation>免费套餐</translation>
+    </message>
+    <message>
+        <source>PRO PLAN</source>
+        <translation>Pro 套餐</translation>
+    </message>
+    <message>
+        <source>SIGNED OUT</source>
+        <translation>未登录</translation>
+    </message>
+    <message>
+        <source>All %1 endpoints included · 0 credits per call</source>
+        <translation>包含全部 %1 个接口 · 每次调用 0 积分</translation>
+    </message>
+    <message>
+        <source>Unlock every module with Pro — %1/month</source>
+        <translation>升级至 Pro 解锁所有模块 · 每月 %1</translation>
+    </message>
+    <message>
+        <source>Sign in to run QuantLib computations</source>
+        <translation>请登录后运行 QuantLib 计算</translation>
+    </message>
+    <message>
+        <source>MIXED</source>
+        <translation>混合</translation>
+    </message>
+    <message>
+        <source>Free plan: %1 free · %2 at 1 credit per call · %3 need Pro</source>
+        <translation>免费套餐：%1 个免费 · %2 个每次 1 积分 · %3 个需要 Pro</translation>
+    </message>
+    <message>
+        <source>Free on your plan</source>
+        <translation>当前套餐内免费</translation>
+    </message>
+    <message>
+        <source>1 credit per call on the Free plan</source>
+        <translation>免费套餐每次调用 1 积分</translation>
+    </message>
+    <message>
+        <source>Needs Pro (%1/month)</source>
+        <translation>需要 Pro（每月 %1）</translation>
+    </message>
+    <message>
+        <source>INCLUDED IN YOUR PRO PLAN · 0 credits per call</source>
+        <translation>Pro 套餐已包含 · 每次调用 0 积分</translation>
+    </message>
+    <message>
+        <source>FREE · 0 credits on the Free plan</source>
+        <translation>免费 · 免费套餐每次调用 0 积分</translation>
+    </message>
+    <message>
+        <source>1 CREDIT PER CALL on the Free plan · included in Pro at 0 credits</source>
+        <translation>免费套餐每次调用 1 积分 · Pro 套餐每次 0 积分</translation>
+    </message>
+    <message>
+        <source>PRO · this endpoint needs Pro (%1/month) — on the Free plan the server answers with an upgrade notice</source>
+        <translation>Pro · 此接口需要 Pro（每月 %1），免费套餐只会收到升级提示</translation>
+    </message>
+    <message>
+        <source>Select an endpoint first.</source>
+        <translation>请先选择接口。</translation>
+    </message>
+    <message>
+        <source>Sign in to run QuantLib computations.</source>
+        <translation>请登录后运行 QuantLib 计算。</translation>
+    </message>
+    <message>
+        <source>Cancelled — nothing was computed</source>
+        <translation>已取消，未执行计算</translation>
+    </message>
+    <message>
+        <source>ENDPOINT — SEARCH (%1 of %2)</source>
+        <translation>接口 — 搜索（%1 / %2）</translation>
+    </message>
+    <message>
+        <source>ENDPOINT — %1 (%2 of %3)</source>
+        <translation>接口 — %1（%2 / %3）</translation>
+    </message>
+    <message>
+        <source>ENDPOINT (%1)</source>
+        <translation>接口（%1）</translation>
+    </message>
+    <message>
+        <source>1 credit</source>
+        <translation>1 积分</translation>
+    </message>
+    <message>
+        <source>%1 failed — open it to see why</source>
+        <translation>%1 失败，打开查看原因</translation>
+    </message>
+    <message>
+        <source>%1 finished in %2 ms — open it to see the result</source>
+        <translation>%1 已完成，耗时 %2 毫秒，打开查看结果</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Cancel the running computation (Esc). Enter or Ctrl+Enter re-runs it with the current inputs.</source>
+        <translation>取消当前计算（Esc）。按回车键或 Ctrl+Enter 使用当前参数重新运行。</translation>
+    </message>
+    <message>
+        <source>Run the selected endpoint (Enter in a field, or Ctrl+Enter)</source>
+        <translation>运行所选接口（在输入框按回车键，或按 Ctrl+Enter）</translation>
+    </message>
+    <message>
+        <source>Cancel computation</source>
+        <translation>取消计算</translation>
+    </message>
+    <message>
+        <source>YOUR LAST INPUTS — EDIT THEM ON THE LEFT</source>
+        <translation>上次输入的参数，可在左侧编辑</translation>
+    </message>
+    <message>
+        <source>SAMPLE INPUTS — EDIT THEM ON THE LEFT</source>
+        <translation>示例参数，可在左侧编辑</translation>
+    </message>
+    <message>
+        <source>Sign in to run QuantLib computations — every route needs your account's API key.</source>
+        <translation>请登录后运行 QuantLib 计算。所有接口都需要账户的 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Signed out</source>
+        <translation>未登录</translation>
+    </message>
+    <message>
+        <source>Included in your Pro plan · 0 credits per run</source>
+        <translation>Pro 套餐已包含 · 每次运行 0 积分</translation>
+    </message>
+    <message>
+        <source>Free on your plan · 0 credits per run</source>
+        <translation>当前套餐内免费 · 每次运行 0 积分</translation>
+    </message>
+    <message>
+        <source>Not run · automatic runs pause for a minute after a service error</source>
+        <translation>未运行 · 服务出错后暂停自动运行 1 分钟</translation>
+    </message>
+    <message>
+        <source>Not run yet</source>
+        <translation>尚未运行</translation>
+    </message>
+    <message>
+        <source>1 credit per run on the Free plan · Pro includes every endpoint at 0 credits</source>
+        <translation>免费套餐每次运行 1 积分 · Pro 包含所有接口，每次 0 积分</translation>
+    </message>
+    <message>
+        <source>RUN · 1 CREDIT</source>
+        <translation>运行 · 1 积分</translation>
+    </message>
+    <message>
+        <source>Not run · 1 credit per run</source>
+        <translation>未运行 · 每次运行 1 积分</translation>
+    </message>
+    <message>
+        <source>Needs Pro (%1/month) — on the Free plan the server answers with an upgrade notice instead of a result</source>
+        <translation>需要 Pro（每月 %1），免费套餐只会收到升级提示，无法获得计算结果</translation>
+    </message>
+    <message>
+        <source>Not run · needs Pro</source>
+        <translation>未运行 · 需要 Pro</translation>
     </message>
 </context>
 <context>
@@ -63200,6 +67067,166 @@ Save the feed anyway?</source>
         <source>Error [%1]: %2</source>
         <translation>错误 [%1]：%2</translation>
     </message>
+    <message>
+        <source>Rule %1: %2</source>
+        <translation>规则 %1：%2</translation>
+    </message>
+    <message>
+        <source>None (Yahoo fallback)</source>
+        <translation>无（回退到 Yahoo）</translation>
+    </message>
+    <message>
+        <source>Broker only</source>
+        <translation>仅券商</translation>
+    </message>
+    <message>
+        <source>Auto (broker → Yahoo)</source>
+        <translation>自动（券商 → Yahoo）</translation>
+    </message>
+    <message>
+        <source>Scanning the market…</source>
+        <translation>正在扫描市场…</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance only</source>
+        <translation>仅 Yahoo Finance</translation>
+    </message>
+    <message>
+        <source>%1 symbols. %2</source>
+        <translation>%1 个代码。%2</translation>
+    </message>
+    <message>
+        <source>Loaded %1 (%2 symbols).</source>
+        <translation>已加载 %1（%2 个代码）。</translation>
+    </message>
+    <message>
+        <source>Add symbols first, then save them as a list.</source>
+        <translation>请先添加代码，再保存为列表。</translation>
+    </message>
+    <message>
+        <source>List name:</source>
+        <translation>列表名称：</translation>
+    </message>
+    <message>
+        <source>Save symbol list</source>
+        <translation>保存代码列表</translation>
+    </message>
+    <message>
+        <source>Could not save the list: %1</source>
+        <translation>无法保存列表：%1</translation>
+    </message>
+    <message>
+        <source>Saved list "%1" (%2 symbols) to %3.</source>
+        <translation>已将列表“%1”（%2 个代码）保存到 %3。</translation>
+    </message>
+    <message>
+        <source>Add a rule first.</source>
+        <translation>请先添加规则。</translation>
+    </message>
+    <message>
+        <source>Add at least one rule, or pick a preset.</source>
+        <translation>请至少添加一条规则或选择预设。</translation>
+    </message>
+    <message>
+        <source>Nothing to scan for</source>
+        <translation>没有扫描条件</translation>
+    </message>
+    <message>
+        <source>Fix the rules first</source>
+        <translation>请先修正规则</translation>
+    </message>
+    <message>
+        <source>Add symbols, or pick a list under UNIVERSE and press LOAD.</source>
+        <translation>请添加代码，或在“标的池”下选择列表并点击“加载”。</translation>
+    </message>
+    <message>
+        <source>No symbols to scan</source>
+        <translation>没有可扫描的代码</translation>
+    </message>
+    <message>
+        <source>Scanning %1 symbols on %2 bars…</source>
+        <translation>正在用 %2 K 线扫描 %1 个代码…</translation>
+    </message>
+    <message>
+        <source>BARS · %1</source>
+        <translation>K 线 · %1</translation>
+    </message>
+    <message>
+        <source>BARS · Yahoo Finance</source>
+        <translation>K 线 · Yahoo Finance</translation>
+    </message>
+    <message>
+        <source>Scan failed</source>
+        <translation>扫描失败</translation>
+    </message>
+    <message>
+        <source>Scan failed: %1</source>
+        <translation>扫描失败：%1</translation>
+    </message>
+    <message>
+        <source>No symbol matches</source>
+        <translation>无匹配代码</translation>
+    </message>
+    <message>
+        <source>%1 symbols were evaluated and none met the rules. Try another preset, loosen a threshold or scan a wider list.</source>
+        <translation>已评估 %1 个代码，均不满足规则。请尝试其他预设、放宽阈值或扩大扫描范围。</translation>
+    </message>
+    <message>
+        <source>CHANGE PRESET</source>
+        <translation>更换预设</translation>
+    </message>
+    <message>
+        <source>No symbol could be evaluated</source>
+        <translation>所有代码均无法评估</translation>
+    </message>
+    <message>
+        <source>The data source returned no bars for these symbols.</source>
+        <translation>数据源未返回这些代码的 K 线。</translation>
+    </message>
+    <message>
+        <source>No result to chart</source>
+        <translation>无结果可绘图</translation>
+    </message>
+    <message>
+        <source>Select a result to see its chart</source>
+        <translation>选择结果以查看图表</translation>
+    </message>
+    <message>
+        <source>Loading %1…</source>
+        <translation>正在加载 %1…</translation>
+    </message>
+    <message>
+        <source>No bars for %1</source>
+        <translation>%1 无可用 K 线</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>今日</translation>
+    </message>
+    <message>
+        <source>Max</source>
+        <translation>最长</translation>
+    </message>
+    <message>
+        <source>RSI Oversold</source>
+        <translation>RSI 超卖</translation>
+    </message>
+    <message>
+        <source>RSI Overbought</source>
+        <translation>RSI 超买</translation>
+    </message>
+    <message>
+        <source>MACD Bullish</source>
+        <translation>MACD 看涨</translation>
+    </message>
+    <message>
+        <source>Bollinger Squeeze</source>
+        <translation>布林带收窄</translation>
+    </message>
+    <message>
+        <source>High Volume</source>
+        <translation>高成交量</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::SectorMappingDialog</name>
@@ -65017,6 +69044,606 @@ Restart Fincept Terminal and try again.</source>
         <source>Backtest complete.</source>
         <translation>回测完成。</translation>
     </message>
+    <message>
+        <source>Bar timeframe</source>
+        <translation>K 线周期</translation>
+    </message>
+    <message>
+        <source>Editing %1</source>
+        <translation>正在编辑 %1</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Entry side</source>
+        <translation>入场方向</translation>
+    </message>
+    <message>
+        <source>Bar timeframe the rules evaluate on</source>
+        <translation>规则使用的 K 线周期</translation>
+    </message>
+    <message>
+        <source>Strategy name</source>
+        <translation>策略名称</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>Instrument</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>Instrument type</source>
+        <translation>标的类型</translation>
+    </message>
+    <message>
+        <source>Initial capital</source>
+        <translation>初始资金</translation>
+    </message>
+    <message>
+        <source>Backtest from</source>
+        <translation>回测起始日</translation>
+    </message>
+    <message>
+        <source>Backtest to</source>
+        <translation>回测结束日</translation>
+    </message>
+    <message>
+        <source>1Y</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>3Y</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5Y</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>MAX</source>
+        <translation>最长</translation>
+    </message>
+    <message>
+        <source>DESC</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>INSTRUMENT</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>Instrument type this strategy trades</source>
+        <translation>此策略交易的标的类型</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>TF</source>
+        <translation>周期</translation>
+    </message>
+    <message>
+        <source>Direction of the entry signal (long or short)</source>
+        <translation>入场信号方向（做多或做空）</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>CAPITAL</source>
+        <translation>资金</translation>
+    </message>
+    <message>
+        <source>PERIOD</source>
+        <translation>区间</translation>
+    </message>
+    <message>
+        <source>Backtest period (exchange calendar dates)</source>
+        <translation>回测区间（交易所日历日期）</translation>
+    </message>
+    <message>
+        <source>Template %1</source>
+        <translation>模板 %1</translation>
+    </message>
+    <message>
+        <source>Timeframe %1 · stop %2 % · target %3 %</source>
+        <translation>周期 %1 · 止损 %2 % · 止盈 %3 %</translation>
+    </message>
+    <message>
+        <source>DATA · %1 (connected broker)</source>
+        <translation>数据 · %1（已连接券商）</translation>
+    </message>
+    <message>
+        <source>DATA · Yahoo Finance (daily bars adjusted)</source>
+        <translation>数据 · Yahoo Finance（已复权日线）</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>RUN BACKTEST</source>
+        <translation>运行回测</translation>
+    </message>
+    <message>
+        <source>Cancel the running backtest (Esc)</source>
+        <translation>取消正在运行的回测（Esc）</translation>
+    </message>
+    <message>
+        <source>Backtest these rules on the instrument (Ctrl+Enter)</source>
+        <translation>在该标的上回测这些规则（Ctrl+Enter）</translation>
+    </message>
+    <message>
+        <source>%1 · %2 entry / %3 exit rule(s) · %4</source>
+        <translation>%1 · %2 条入场 / %3 条离场规则 · %4</translation>
+    </message>
+    <message>
+        <source>unnamed draft</source>
+        <translation>未命名草稿</translation>
+    </message>
+    <message>
+        <source>Cannot run yet: %1</source>
+        <translation>暂时无法运行：%1</translation>
+    </message>
+    <message>
+        <source>Starting capital</source>
+        <translation>初始资金</translation>
+    </message>
+    <message>
+        <source>Starting capital, in %1 (the currency %2 trades in)</source>
+        <translation>初始资金，单位 %1（%2 的交易币种）</translation>
+    </message>
+    <message>
+        <source>OPTION LEGS</source>
+        <translation>期权腿</translation>
+    </message>
+    <message>
+        <source>Underlying</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>Underlying instrument</source>
+        <translation>标的资产</translation>
+    </message>
+    <message>
+        <source>Expiry rule</source>
+        <translation>到期规则</translation>
+    </message>
+    <message>
+        <source>Expiry selection rule — applied to every leg</source>
+        <translation>到期日选择规则，适用于所有合约腿</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>周到期</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>月到期</translation>
+    </message>
+    <message>
+        <source>Nearest DTE</source>
+        <translation>最近 DTE</translation>
+    </message>
+    <message>
+        <source>Absolute</source>
+        <translation>指定日期</translation>
+    </message>
+    <message>
+        <source>Minimum days to expiry</source>
+        <translation>距到期最少天数</translation>
+    </message>
+    <message>
+        <source>Trade the first expiry at least this many days away</source>
+        <translation>选择距今至少达到该天数的首个到期日</translation>
+    </message>
+    <message>
+        <source> DTE</source>
+        <translation> 天（DTE）</translation>
+    </message>
+    <message>
+        <source>Expiry</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>Trade this exact expiry</source>
+        <translation>交易此指定到期日的合约</translation>
+    </message>
+    <message>
+        <source>UNDERLYING</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>PAYOFF PREVIEW</source>
+        <translation>损益预览</translation>
+    </message>
+    <message>
+        <source>monthly expiry</source>
+        <translation>月度到期日</translation>
+    </message>
+    <message>
+        <source>first expiry ≥ %1 DTE</source>
+        <translation>剩余天数 ≥ %1 的首个到期日</translation>
+    </message>
+    <message>
+        <source>expiry %1</source>
+        <translation>到期日 %1</translation>
+    </message>
+    <message>
+        <source>nearest expiry</source>
+        <translation>最近到期日</translation>
+    </message>
+    <message>
+        <source> (today: %1)</source>
+        <translation>（今日：%1）</translation>
+    </message>
+    <message>
+        <source>(connect broker)</source>
+        <translation>（连接券商）</translation>
+    </message>
+    <message>
+        <source>Connect a broker to load option chains.</source>
+        <translation>请连接券商以加载期权链。</translation>
+    </message>
+    <message>
+        <source>No %1 expiry matches the selected rule (expiry list not loaded yet?).</source>
+        <translation>%1 没有符合所选规则的到期日（可能尚未加载到期日列表）。</translation>
+    </message>
+    <message>
+        <source>Loading %1 %2 option chain…</source>
+        <translation>正在加载 %1 %2 的期权链…</translation>
+    </message>
+    <message>
+        <source>Add a leg to see the payoff (%1 %2).</source>
+        <translation>添加合约腿以查看损益（%1 %2）。</translation>
+    </message>
+    <message>
+        <source>SAVED</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>Strategy saved — it is in STRATEGIES (Alt+2).</source>
+        <translation>策略已保存，可在“策略”（Alt+2）中查看。</translation>
+    </message>
+    <message>
+        <source>Backtesting %1…</source>
+        <translation>正在回测 %1…</translation>
+    </message>
+    <message>
+        <source>Backtesting %1 (data: %2)…</source>
+        <translation>正在回测 %1（数据：%2）…</translation>
+    </message>
+    <message>
+        <source>Enter a strategy name (NAME) before saving.</source>
+        <translation>保存前请填写策略名称。</translation>
+    </message>
+    <message>
+        <source>Saving %1…</source>
+        <translation>正在保存 %1…</translation>
+    </message>
+    <message>
+        <source>Name of the new strategy:</source>
+        <translation>新策略名称：</translation>
+    </message>
+    <message>
+        <source>Save as</source>
+        <translation>另存为</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>New strategy</source>
+        <translation>新策略</translation>
+    </message>
+    <message>
+        <source>PERIOD: the start date must be before the end date.</source>
+        <translation>区间：开始日期必须早于结束日期。</translation>
+    </message>
+    <message>
+        <source>Cannot run: the start date must be before the end date.</source>
+        <translation>无法运行：开始日期必须早于结束日期。</translation>
+    </message>
+    <message>
+        <source>Cannot run: %1</source>
+        <translation>无法运行：%1</translation>
+    </message>
+    <message>
+        <source>INSTRUMENT: pick a symbol to backtest (e.g. AAPL, RELIANCE.NS, VOD.L, BTC-USD).</source>
+        <translation>标的：请选择回测代码（如 AAPL、RELIANCE.NS、VOD.L、BTC-USD）。</translation>
+    </message>
+    <message>
+        <source>Cannot run: pick an instrument.</source>
+        <translation>无法运行：请选择标的。</translation>
+    </message>
+    <message>
+        <source>Backtesting on %1 bars — the bars a 'live' deployment aggregates; it evaluates per tick when deployed, so fills there can differ.</source>
+        <translation>使用 %1 K 线回测。实时部署汇总生成该周期的 K 线，但按每次行情更新评估，因此成交可能不同。</translation>
+    </message>
+    <message>
+        <source>Opened on the %1 template — edit the rules or pick another template, then RUN BACKTEST.</source>
+        <translation>已打开 %1 模板。请编辑规则或选择其他模板，然后点击“运行回测”。</translation>
+    </message>
+    <message>
+        <source>Another default load is running; the backtest of %1 starts next.</source>
+        <translation>正在加载另一组默认设置，随后将开始回测 %1。</translation>
+    </message>
+    <message>
+        <source>Enter a strategy name before deploying.</source>
+        <translation>部署前请输入策略名称。</translation>
+    </message>
+    <message>
+        <source>The rules cannot run yet:
+
+%1</source>
+        <translation>规则暂时无法运行：
+
+%1</translation>
+    </message>
+    <message>
+        <source>Select an underlying (connect a broker that lists F&amp;O instruments).</source>
+        <translation>请选择标的（连接提供期货期权合约的券商）。</translation>
+    </message>
+    <message>
+        <source>Add at least one leg.</source>
+        <translation>请至少添加一条合约腿。</translation>
+    </message>
+    <message>
+        <source>Pick the expiry to trade (Expiry: Absolute).</source>
+        <translation>请选择交易到期日（到期规则：指定日期）。</translation>
+    </message>
+    <message>
+        <source>Leg %1 is a %2 leg — only CE / PE legs can be traded by the algo engine.</source>
+        <translation>第 %1 条腿为 %2，算法引擎只支持交易 CE / PE 腿。</translation>
+    </message>
+    <message>
+        <source>Entry</source>
+        <translation>入场</translation>
+    </message>
+    <message>
+        <source>Exit</source>
+        <translation>离场</translation>
+    </message>
+    <message>
+        <source>Deploy — check conditions</source>
+        <translation>部署 — 检查条件</translation>
+    </message>
+    <message>
+        <source>%1 is at %2, but some rules may never trigger:
+
+%3
+
+Deploy anyway?</source>
+        <translation>%1 当前价格为 %2，部分规则可能永远不会触发：
+
+%3
+
+仍要部署？</translation>
+    </message>
+    <message>
+        <source>Already deployed</source>
+        <translation>已部署</translation>
+    </message>
+    <message>
+        <source>An identical deployment is already running:
+
+%1 · %2 · %3 · %4
+
+Deploy another copy anyway?</source>
+        <translation>已有相同部署正在运行：
+
+%1 · %2 · %3 · %4
+
+仍要再部署一份？</translation>
+    </message>
+    <message>
+        <source>NEW DRAFT</source>
+        <translation>新草稿</translation>
+    </message>
+    <message>
+        <source>Template %1 loaded — RUN BACKTEST (Ctrl+Enter) to test it.</source>
+        <translation>已加载模板 %1，点击“运行回测”（Ctrl+Enter）进行测试。</translation>
+    </message>
+    <message>
+        <source>EDITING</source>
+        <translation>编辑中</translation>
+    </message>
+    <message>
+        <source>Cannot optimise: the start date must be before the end date.</source>
+        <translation>无法优化：开始日期必须早于结束日期。</translation>
+    </message>
+    <message>
+        <source>Cannot optimise: %1</source>
+        <translation>无法优化：%1</translation>
+    </message>
+    <message>
+        <source>INSTRUMENT: pick a symbol to optimise on.</source>
+        <translation>标的：请选择用于优化的代码。</translation>
+    </message>
+    <message>
+        <source>Stop-loss %1 % / take-profit %2 % applied from the sweep — RUN BACKTEST for the full report.</source>
+        <translation>已应用参数扫描得到的止损 %1 % / 止盈 %2 %，点击“运行回测”查看完整报告。</translation>
+    </message>
+    <message>
+        <source>Instrument set to %1.</source>
+        <translation>标的已设为 %1。</translation>
+    </message>
+    <message>
+        <source>ENTRY rule %1: %2</source>
+        <translation>入场规则 %1：%2</translation>
+    </message>
+    <message>
+        <source>EXIT rule %1: %2</source>
+        <translation>离场规则 %1：%2</translation>
+    </message>
+    <message>
+        <source>Backtest complete — GROSS: no costs were applied.</source>
+        <translation>回测完成，显示毛收益，未计成本。</translation>
+    </message>
+    <message>
+        <source>OPTIMISE SL / TP…</source>
+        <translation>优化止损 / 止盈…</translation>
+    </message>
+    <message>
+        <source>Sweep stop-loss × take-profit in-sample and test the best pair out-of-sample</source>
+        <translation>在样本内扫描止损与止盈组合，在样本外检验最佳组合</translation>
+    </message>
+    <message>
+        <source>SAVE AS…</source>
+        <translation>另存为…</translation>
+    </message>
+    <message>
+        <source>Save a copy under a new name (Ctrl+Shift+S)</source>
+        <translation>换名保存副本（Ctrl+Shift+S）</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Save this strategy to STRATEGIES (Ctrl+S)</source>
+        <translation>将此策略保存至“策略”（Ctrl+S）</translation>
+    </message>
+    <message>
+        <source>DEPLOY (PAPER)…</source>
+        <translation>部署（模拟）…</translation>
+    </message>
+    <message>
+        <source>Open the deploy dialog — paper trading by default; live trading only after its own confirmation. Nothing starts until you confirm there.</source>
+        <translation>打开部署对话框，默认为模拟交易，实盘交易需单独确认。确认后才会启动。</translation>
+    </message>
+    <message>
+        <source>Symbol or name</source>
+        <translation>代码或名称</translation>
+    </message>
+    <message>
+        <source>Equity</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Future</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>Futures strategies are not supported by the algo engine yet</source>
+        <translation>算法引擎暂不支持期货策略</translation>
+    </message>
+    <message>
+        <source>TEMPLATES</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>One click fills the rules, timeframe and risk of a ready-made strategy</source>
+        <translation>一键填入现成策略的规则、周期和风险设置</translation>
+    </message>
+    <message>
+        <source>ENTRY RULES</source>
+        <translation>入场规则</translation>
+    </message>
+    <message>
+        <source>EXIT RULES</source>
+        <translation>离场规则</translation>
+    </message>
+    <message>
+        <source>RISK &amp; SIZING</source>
+        <translation>风险与仓位</translation>
+    </message>
+    <message>
+        <source>EXECUTION &amp; COSTS</source>
+        <translation>执行与成本</translation>
+    </message>
+    <message>
+        <source>EDIT ▾</source>
+        <translation>编辑 ▾</translation>
+    </message>
+    <message>
+        <source>HIDE ▴</source>
+        <translation>收起 ▴</translation>
+    </message>
+    <message>
+        <source>Edit costs</source>
+        <translation>编辑成本</translation>
+    </message>
+    <message>
+        <source>Hide the cost editor</source>
+        <translation>收起成本编辑器</translation>
+    </message>
+    <message>
+        <source>Cost preset, commission, taxes, slippage, lot size, borrow fee, risk-free rate</source>
+        <translation>成本预设、佣金、税费、滑点、每手数量、借券费、无风险利率</translation>
+    </message>
+    <message>
+        <source>Golden Cross</source>
+        <translation>金叉</translation>
+    </message>
+    <message>
+        <source>SMA(50) crosses above SMA(200)</source>
+        <translation>SMA(50) 上穿 SMA(200)</translation>
+    </message>
+    <message>
+        <source>RSI Reversal</source>
+        <translation>RSI 反转</translation>
+    </message>
+    <message>
+        <source>Buy oversold RSI &lt; 30, exit RSI &gt; 60</source>
+        <translation>RSI &lt; 30 超卖时买入，RSI &gt; 60 时离场</translation>
+    </message>
+    <message>
+        <source>MACD Cross</source>
+        <translation>MACD 交叉</translation>
+    </message>
+    <message>
+        <source>MACD line crosses above signal</source>
+        <translation>MACD 线上穿信号线</translation>
+    </message>
+    <message>
+        <source>Bollinger Breakout</source>
+        <translation>布林带突破</translation>
+    </message>
+    <message>
+        <source>Close breaks upper band, exit at middle band</source>
+        <translation>收盘价突破上轨，在中轨离场</translation>
+    </message>
+    <message>
+        <source>SuperTrend Follow</source>
+        <translation>超级趋势跟踪</translation>
+    </message>
+    <message>
+        <source>Close crosses SuperTrend(10, 3)</source>
+        <translation>收盘价穿越 SuperTrend(10, 3)</translation>
+    </message>
+    <message>
+        <source>Donchian Breakout</source>
+        <translation>唐奇安通道突破</translation>
+    </message>
+    <message>
+        <source>Close above the 20-bar high, exit below the 10-bar low</source>
+        <translation>收盘价突破 20 根 K 线高点，跌破 10 根 K 线低点时离场</translation>
+    </message>
+    <message>
+        <source>Bollinger Reversion</source>
+        <translation>布林带回归</translation>
+    </message>
+    <message>
+        <source>Close crosses below the lower band, exit back at the middle band</source>
+        <translation>收盘价下穿下轨，回到中轨时离场</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::StrategyListPanel</name>
@@ -65135,6 +69762,112 @@ Restart Fincept Terminal and try again.</source>
     <message>
         <source>Delete "%1"?</source>
         <translation>删除“%1”？</translation>
+    </message>
+    <message>
+        <source>Deploy</source>
+        <translation>部署</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>Already deployed</source>
+        <translation>已部署</translation>
+    </message>
+    <message>
+        <source>An identical deployment is already running:
+
+%1 · %2 · %3 · %4
+
+Deploy another copy anyway?</source>
+        <translation>已有相同部署正在运行：
+
+%1 · %2 · %3 · %4
+
+仍要再部署一份？</translation>
+    </message>
+    <message>
+        <source>The strategy could not be deleted:
+%1</source>
+        <translation>无法删除策略：
+%1</translation>
+    </message>
+    <message>
+        <source>Duplicate Strategy</source>
+        <translation>复制策略</translation>
+    </message>
+    <message>
+        <source>The copy could not be saved:
+%1</source>
+        <translation>无法保存副本：
+%1</translation>
+    </message>
+    <message>
+        <source>e.g. AAPL, RELIANCE.NS, VOD.L, BTC-USD</source>
+        <translation>例如 AAPL、RELIANCE.NS、VOD.L、BTC-USD</translation>
+    </message>
+    <message>
+        <source>Start date</source>
+        <translation>开始日期</translation>
+    </message>
+    <message>
+        <source>End date</source>
+        <translation>结束日期</translation>
+    </message>
+    <message>
+        <source>Backtest</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>Enter a symbol to backtest on.</source>
+        <translation>请输入回测代码。</translation>
+    </message>
+    <message>
+        <source>The start date must be before the end date.</source>
+        <translation>开始日期必须早于结束日期。</translation>
+    </message>
+    <message>
+        <source>"%1" is an F&amp;O strategy. Open it in the Builder to pick the underlying and expiry, then deploy from there.</source>
+        <translation>“%1”为期货期权策略。请在构建器中打开，选择标的和到期日后部署。</translation>
+    </message>
+    <message>
+        <source>%1 (copy %2)</source>
+        <translation>%1（副本 %2）</translation>
+    </message>
+    <message>
+        <source>Copy of %1 (%2)</source>
+        <translation>%1 的副本（%2）</translation>
+    </message>
+    <message>
+        <source>Saved a copy: %1</source>
+        <translation>已保存副本：%1</translation>
+    </message>
+    <message>
+        <source>Export strategy</source>
+        <translation>导出策略</translation>
+    </message>
+    <message>
+        <source>Strategy JSON (*.json)</source>
+        <translation>策略 JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Could not write %1:
+%2</source>
+        <translation>无法写入 %1：
+%2</translation>
+    </message>
+    <message>
+        <source>Exported %1 to %2</source>
+        <translation>已将 %1 导出至 %2</translation>
+    </message>
+    <message>
+        <source>Delete "%1"?
+
+Its deployments and their history are kept.</source>
+        <translation>删除“%1”？
+
+相关部署及其历史记录将保留。</translation>
     </message>
 </context>
 <context>
@@ -67078,6 +71811,138 @@ Realised gains and lots are recomputed from the ledger; no transaction is change
     <message>
         <source>Notes</source>
         <translation>备注</translation>
+    </message>
+    <message>
+        <source>Could not write %1:
+%2</source>
+        <translation>无法写入 %1：
+%2</translation>
+    </message>
+    <message>
+        <source>Save the partner table as a CSV file</source>
+        <translation>将贸易伙伴表保存为 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Not available — no GDP series is connected to this view</source>
+        <translation>不可用 — 此视图未连接 GDP 序列</translation>
+    </message>
+    <message>
+        <source>Not available — annual data only</source>
+        <translation>不可用 — 仅有年度数据</translation>
+    </message>
+    <message>
+        <source>Previous year</source>
+        <translation>上一年</translation>
+    </message>
+    <message>
+        <source>Next year</source>
+        <translation>下一年</translation>
+    </message>
+    <message>
+        <source>Imports ($M)</source>
+        <translation>进口额（百万美元）</translation>
+    </message>
+    <message>
+        <source>Total ($M)</source>
+        <translation>总额（百万美元）</translation>
+    </message>
+    <message>
+        <source>Balance ($M)</source>
+        <translation>差额（百万美元）</translation>
+    </message>
+    <message>
+        <source>Exports ($M)</source>
+        <translation>出口额（百万美元）</translation>
+    </message>
+    <message>
+        <source>Export is disabled for the illustrative static snapshot — load live UN Comtrade data first</source>
+        <translation>示例静态快照不支持导出，请先加载 UN Comtrade 实时数据</translation>
+    </message>
+    <message>
+        <source>ILLUSTRATIVE — not live data. %1</source>
+        <translation>示例 — 非实时数据。%1</translation>
+    </message>
+    <message>
+        <source>Illustrative — US bilateral trade, 2024 estimates (static). %1</source>
+        <translation>示例 — 美国双边贸易，2024 年估算值（静态）。%1</translation>
+    </message>
+    <message>
+        <source>Loading UN Comtrade trade flows — %1, %2…</source>
+        <translation>正在加载 UN Comtrade 贸易流向 — %1，%2…</translation>
+    </message>
+    <message>
+        <source>Queued — UN Comtrade trade flows load after the other loads running now…</source>
+        <translation>已排队 — 当前其他加载任务完成后将加载 UN Comtrade 贸易流向…</translation>
+    </message>
+    <message>
+        <source>No UN Comtrade records yet</source>
+        <translation>UN Comtrade 暂无记录</translation>
+    </message>
+    <message>
+        <source>%1: the reporter has not published this year's partner data yet (UN Comtrade publishes with a delay).</source>
+        <translation>%1：报告方尚未公布该年度的伙伴数据（UN Comtrade 发布存在延迟）。</translation>
+    </message>
+    <message>
+        <source>TRY %1</source>
+        <translation>尝试 %1</translation>
+    </message>
+    <message>
+        <source>UN Comtrade — %1 — %2</source>
+        <translation>UN Comtrade — %1 — %2</translation>
+    </message>
+    <message>
+        <source>(live data unavailable: %1)</source>
+        <translation>（实时数据不可用：%1）</translation>
+    </message>
+    <message>
+        <source>UN Comtrade's free service is rate-limited right now. Wait a minute, then RETRY.</source>
+        <translation>UN Comtrade 免费服务当前限流，请等待一分钟后重试。</translation>
+    </message>
+    <message>
+        <source>UN Comtrade did not answer. RETRY in a moment.</source>
+        <translation>UN Comtrade 未响应，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>The UN Comtrade request failed.</source>
+        <translation>UN Comtrade 请求失败。</translation>
+    </message>
+    <message>
+        <source>Could not load trade flows</source>
+        <translation>无法加载贸易流向</translation>
+    </message>
+    <message>
+        <source>%1 · goods, USD millions · %2%3</source>
+        <translation>%1 · 货物，百万美元 · %2%3</translation>
+    </message>
+    <message>
+        <source> (cached)</source>
+        <translation>（缓存）</translation>
+    </message>
+    <message>
+        <source>Export trade partners</source>
+        <translation>导出贸易伙伴</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Writing %1 failed:
+%2</source>
+        <translation>写入 %1 失败：
+%2</translation>
+    </message>
+    <message>
+        <source>Loading UN Comtrade trade flows…</source>
+        <translation>正在加载 UN Comtrade 贸易流向…</translation>
+    </message>
+    <message>
+        <source>Trade Visualization</source>
+        <translation>贸易可视化</translation>
+    </message>
+    <message>
+        <source>Trade flows: %1</source>
+        <translation>贸易流向：%1</translation>
     </message>
 </context>
 <context>
@@ -69582,7 +74447,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>ALPHA ARENA</source>
-        <translation>ALPHA ARENA</translation>
+        <translation>Alpha 竞技场</translation>
     </message>
     <message>
         <source>PAPER</source>
@@ -69703,6 +74568,176 @@ This cannot be undone.</source>
     <message>
         <source>HYPERLIQUID • LIVE</source>
         <translation>HYPERLIQUID • 实盘</translation>
+    </message>
+    <message>
+        <source>next %1:%2</source>
+        <translation>下一轮 %1:%2</translation>
+    </message>
+    <message>
+        <source>ROUND %1</source>
+        <translation>第 %1 轮</translation>
+    </message>
+    <message>
+        <source>ROUND 0</source>
+        <translation>第 0 轮</translation>
+    </message>
+    <message>
+        <source>⏸ PAUSE</source>
+        <translation>⏸ 暂停</translation>
+    </message>
+    <message>
+        <source>⚡ FORCE ROUND</source>
+        <translation>⚡ 立即执行一轮</translation>
+    </message>
+    <message>
+        <source>Alpha Arena — LIVE</source>
+        <translation>Alpha Arena — 实盘</translation>
+    </message>
+    <message>
+        <source>Force an immediate trading round?
+
+This competition is LIVE — every active agent will place real orders now.</source>
+        <translation>立即强制执行一轮交易？
+
+当前竞赛为实盘，每个活跃智能体都会立即发出真实委托。</translation>
+    </message>
+    <message>
+        <source>✖ KILL ALL</source>
+        <translation>✖ 全部平仓并终止</translation>
+    </message>
+    <message>
+        <source>Close every position at fresh marks and end the competition</source>
+        <translation>按最新标记价格全部平仓并结束竞赛</translation>
+    </message>
+    <message>
+        <source>+ NEW</source>
+        <translation>+ 新建</translation>
+    </message>
+    <message>
+        <source>Round cadence (60–3600 seconds)</source>
+        <translation>每轮间隔（60–3600 秒）</translation>
+    </message>
+    <message>
+        <source>Apply cadence to the running competition</source>
+        <translation>将间隔应用到当前竞赛</translation>
+    </message>
+    <message>
+        <source>Cadence can only be changed on the competition that is running.</source>
+        <translation>只能修改运行中竞赛的间隔。</translation>
+    </message>
+    <message>
+        <source>Pit LLMs against each other in a live crypto trading competition: every round each model reads the market, decides and trades its own account; the leaderboard ranks them by equity.</source>
+        <translation>让大语言模型进行实时加密货币交易竞赛。每轮各模型读取行情、独立决策并操作自己的账户，按账户权益排名。</translation>
+    </message>
+    <message>
+        <source>Market data</source>
+        <translation>市场数据</translation>
+    </message>
+    <message>
+        <source>Real Hyperliquid prices</source>
+        <translation>Hyperliquid 真实行情</translation>
+    </message>
+    <message>
+        <source>Money</source>
+        <translation>资金</translation>
+    </message>
+    <message>
+        <source>Paper — simulated fills, no real funds</source>
+        <translation>模拟盘 — 模拟成交，不使用真实资金</translation>
+    </message>
+    <message>
+        <source>Any provider with an API key, an agent harness, or free with local Ollama</source>
+        <translation>可使用配置了 API 密钥的服务商、智能体运行环境或免费的本地 Ollama</translation>
+    </message>
+    <message>
+        <source>Cost</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>One model call per competitor per round (default every 3 minutes)</source>
+        <translation>每个参赛者每轮调用一次模型（默认每 3 分钟一轮）</translation>
+    </message>
+    <message>
+        <source>HOW IT RUNS</source>
+        <translation>运行方式</translation>
+    </message>
+    <message>
+        <source>+  NEW COMPETITION</source>
+        <translation>+  新建竞赛</translation>
+    </message>
+    <message>
+        <source>MODEL SETTINGS</source>
+        <translation>模型设置</translation>
+    </message>
+    <message>
+        <source>No provider key yet — Fincept LLM (uses credits) and local Ollama work without one; add keys in Settings &gt; LLM Configuration</source>
+        <translation>尚未配置服务商密钥。Fincept LLM（消耗点数）和本地 Ollama 无需密钥。可在“设置 &gt; 大语言模型配置”中添加密钥</translation>
+    </message>
+    <message>
+        <source>Ready: %1</source>
+        <translation>就绪：%1</translation>
+    </message>
+    <message>
+        <source>Close all positions of %1 and halt it?</source>
+        <translation>平掉 %1 的全部持仓并暂停该智能体？</translation>
+    </message>
+    <message>
+        <source>Alpha Arena — Resume LIVE Competition</source>
+        <translation>Alpha Arena — 恢复实盘竞赛</translation>
+    </message>
+    <message>
+        <source>"%1" was running in LIVE mode on Hyperliquid with real funds.
+
+Resuming restarts automated order placement immediately — agents may open, close and reverse real positions without further prompts.
+
+Resume live trading now?</source>
+        <translation>“%1”曾在 Hyperliquid 上使用真实资金进行实盘交易。
+
+恢复后将立即重启自动下单，智能体可在不再提示的情况下对真实持仓开仓、平仓或反手。
+
+立即恢复实盘交易？</translation>
+    </message>
+    <message>
+        <source>The previous session left %1 competition(s) running.
+Resume "%2" (paper mode)?</source>
+        <translation>上次会话结束时仍有 %1 场竞赛运行。
+恢复“%2”（模拟模式）？</translation>
+    </message>
+    <message>
+        <source>Another competition is running. Stop it (KILL ALL) before resuming this one.</source>
+        <translation>另一场竞赛正在运行。请先点击“全部平仓并终止”，再恢复此竞赛。</translation>
+    </message>
+    <message>
+        <source>"%1" is a LIVE competition. Resuming restarts automated order placement with real funds.
+
+Resume now?</source>
+        <translation>“%1”为实盘竞赛。恢复后将使用真实资金重新自动下单。
+
+立即恢复？</translation>
+    </message>
+    <message>
+        <source>Close every position and end the competition?</source>
+        <translation>全部平仓并结束竞赛？</translation>
+    </message>
+    <message>
+        <source>KILLING…</source>
+        <translation>正在平仓并终止…</translation>
+    </message>
+    <message>
+        <source>A competition is already running. Stop it (KILL ALL) before starting a new one.</source>
+        <translation>已有竞赛运行。请先点击“全部平仓并终止”，再开始新竞赛。</translation>
+    </message>
+    <message>
+        <source>A competition is paused. End it with KILL ALL (which closes its positions) before starting a new one.</source>
+        <translation>有一场已暂停的竞赛。请先点击“全部平仓并终止”平掉持仓并结束竞赛，再开始新竞赛。</translation>
+    </message>
+    <message>
+        <source>▶ RESUME</source>
+        <translation>▶ 恢复</translation>
+    </message>
+    <message>
+        <source>s</source>
+        <translation> 秒</translation>
     </message>
 </context>
 <context>
@@ -75567,7 +80602,7 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>POP</source>
-        <translation>POP</translation>
+        <translation>盈利概率</translation>
     </message>
     <message>
         <source>Delta</source>
@@ -75588,6 +80623,32 @@ Showing the last price received.</source>
     <message>
         <source>Margin</source>
         <translation>保证金</translation>
+    </message>
+    <message>
+        <source>Position vega: change in strategy value (%1) for a 1-point (1%) move in implied volatility.</source>
+        <translation>持仓 Vega：隐含波动率每变动 1 个百分点（1%），策略价值的变化量（%1）。</translation>
+    </message>
+    <message>
+        <source>Position theta: change in strategy value (%1) per calendar day.</source>
+        <translation>持仓 Theta：每过一个自然日，策略价值的变化量（%1）。</translation>
+    </message>
+    <message>
+        <source>Position delta: change in strategy value (%1) per 1-point move in the underlying.</source>
+        <translation>持仓 Delta：标的价格每变动 1 点，策略价值的变化量（%1）。</translation>
+    </message>
+    <message>
+        <source>Net premium in %1: Dr = net debit (paid), Cr = net credit (received).</source>
+        <translation>净权利金（%1）：Dr 表示净支出，Cr 表示净收入。</translation>
+    </message>
+    <message>
+        <source>%1  Dr</source>
+        <comment>net debit: premium paid</comment>
+        <translation>%1  净支出</translation>
+    </message>
+    <message>
+        <source>%1  Cr</source>
+        <comment>net credit: premium received</comment>
+        <translation>%1  净收入</translation>
     </message>
 </context>
 <context>
@@ -75614,11 +80675,11 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>CE OI</source>
-        <translation>CE OI</translation>
+        <translation>看涨 OI</translation>
     </message>
     <message>
         <source>PE OI</source>
-        <translation>PE OI</translation>
+        <translation>看跌 OI</translation>
     </message>
     <message>
         <source>TRADE ALL (PAPER)</source>
@@ -75626,7 +80687,7 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>Build a strategy first — Trade All needs at least one active leg.</source>
-        <translation>请先构建策略 —— 全部交易至少需要一个活跃腿。</translation>
+        <translation>请先构建策略 —— 全部交易至少需要一个已启用的策略腿。</translation>
     </message>
     <message>
         <source>No chain yet</source>
@@ -75646,7 +80707,7 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>Place all active legs as paper orders.</source>
-        <translation>将所有活跃腿作为模拟订单下单。</translation>
+        <translation>将所有已启用的策略腿作为模拟订单下单。</translation>
     </message>
     <message>
         <source>Placed %1 paper orders for %2 (%3).</source>
@@ -75706,6 +80767,130 @@ Showing the last price received.</source>
         <source>Delete '%1'? This can't be undone.</source>
         <translation>删除“%1”？此操作无法撤销。</translation>
     </message>
+    <message>
+        <source>Load or delete a saved strategy</source>
+        <translation>加载或删除已保存的策略</translation>
+    </message>
+    <message>
+        <source>Days to target date</source>
+        <translation>距目标日的天数</translation>
+    </message>
+    <message>
+        <source>Trade all active legs as paper orders</source>
+        <translation>对所有已启用的策略腿提交模拟订单</translation>
+    </message>
+    <message>
+        <source>Strategy builder</source>
+        <translation>策略构建器</translation>
+    </message>
+    <message>
+        <source>Build option strategies from the chain on the Chain tab: legs, payoff at expiry and on a target day, Greeks, breakevens and probability of profit.</source>
+        <translation>从“期权链”构建期权策略，查看各策略腿、到期日和目标日的盈亏、希腊字母、盈亏平衡点和盈利概率。</translation>
+    </message>
+    <message>
+        <source>Delayed US quotes (Cboe) are for analysis — paper or live orders need a broker's chain (Equity Trading &gt; Accounts).</source>
+        <translation>美股延迟行情（Cboe）仅供分析。模拟或实盘下单需要券商期权链，请前往“股票交易 &gt; 账户”连接券商。</translation>
+    </message>
+    <message>
+        <source>row %1 (%2)</source>
+        <translation>第 %1 行（%2）</translation>
+    </message>
+    <message>
+        <source>%1 — no contract symbol</source>
+        <translation>%1 — 缺少合约代码</translation>
+    </message>
+    <message>
+        <source>%1 — lot size not resolved</source>
+        <translation>%1 — 无法确定每手数量</translation>
+    </message>
+    <message>
+        <source>%1 — instrument type not set</source>
+        <translation>%1 — 未设置合约类型</translation>
+    </message>
+    <message>
+        <source>Nothing to trade</source>
+        <translation>没有可交易的合约</translation>
+    </message>
+    <message>
+        <source>Switch on at least one leg with a non-zero lot count.</source>
+        <translation>请至少启用一个手数非零的策略腿。</translation>
+    </message>
+    <message>
+        <source>Cannot trade this strategy</source>
+        <translation>无法交易此策略</translation>
+    </message>
+    <message>
+        <source>These legs are not fully resolved, so the order quantity would be wrong:
+
+%1
+
+Add legs by clicking a premium in the Chain tab (or use a template) so the contract symbol and lot size come from the live chain.</source>
+        <translation>以下策略腿的合约信息不完整，下单数量可能有误。
+
+%1
+
+请在“期权链”中点击权利金或使用模板添加策略腿，以便从实时期权链获取合约代码和每手数量。</translation>
+    </message>
+    <message>
+        <source>Trade Strategy</source>
+        <translation>交易策略</translation>
+    </message>
+    <message>
+        <source>No connected %1 account. Connect one in Equity Trading to paper-trade this strategy.</source>
+        <translation>未连接 %1 账户。请在“股票交易”中连接账户，以模拟交易此策略。</translation>
+    </message>
+    <message>
+        <source>trading</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>Paper trade only</source>
+        <translation>仅限模拟交易</translation>
+    </message>
+    <message>
+        <source>The %1 account is in LIVE mode.
+
+“Trade All (Paper)” only places simulated paper orders — it will not place live orders. To trade this strategy live, place each leg from the option chain (right-click a strike → Buy / Sell), which confirms each live order individually.</source>
+        <translation>%1 账户处于实盘模式。
+
+“全部交易（模拟）”仅提交模拟订单。要实盘交易此策略，请在期权链中逐腿下单（右键点击行权价 → 买入 / 卖出），逐一确认每笔实盘订单。</translation>
+    </message>
+    <message>
+        <source>Update '%1' with the current legs, or save them as a new strategy?</source>
+        <translation>要用当前策略腿更新“%1”，还是另存为新策略？</translation>
+    </message>
+    <message>
+        <source>Update '%1'</source>
+        <translation>更新“%1”</translation>
+    </message>
+    <message>
+        <source>Save as…</source>
+        <translation>另存为…</translation>
+    </message>
+    <message>
+        <source>Saved '%1'</source>
+        <translation>已保存“%1”</translation>
+    </message>
+    <message>
+        <source>Strategy is for a different chain</source>
+        <translation>策略与当前期权链不匹配</translation>
+    </message>
+    <message>
+        <source>'%1' was saved for %2 %3, but the Chain tab is showing %4 %5.
+
+Live premiums, Greeks, spot and the payoff range come from the chain on screen, so they will not match these legs. Open the matching underlying and expiry in the Chain tab to see correct figures.</source>
+        <translation>“%1”保存时对应 %2 %3，当前期权链显示 %4 %5。
+
+实时权利金、希腊字母、现货价和盈亏图范围均来自当前期权链，与这些策略腿不匹配。请在“期权链”中选择对应标的和到期日以查看正确数值。</translation>
+    </message>
+    <message>
+        <source>Delete failed</source>
+        <translation>删除失败</translation>
+    </message>
+    <message>
+        <source> d</source>
+        <translation> 天</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::fno::ChainSubTab</name>
@@ -75715,7 +80900,7 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>Failed to load %1 instruments: %2</source>
-        <translation>加载 %1 个工具失败：%2</translation>
+        <translation>加载 %1 合约失败：%2</translation>
     </message>
     <message>
         <source>No broker accounts or data sources configured.</source>
@@ -75727,7 +80912,7 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>Databento selected — enter your API key in Settings &gt; Credentials to load US options data.</source>
-        <translation>已选择 Databento —— 请在“设置 &gt; 凭据”中输入您的 API 密钥以加载美国期权数据。</translation>
+        <translation>已选择 Databento，请在“设置 &gt; 凭据”中输入您的 API 密钥以加载美国期权数据。</translation>
     </message>
     <message>
         <source>Databento configuration error.</source>
@@ -75735,7 +80920,7 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>Loading %1 instruments...</source>
-        <translation>正在加载 %1 个工具…</translation>
+        <translation>正在加载 %1 合约…</translation>
     </message>
     <message>
         <source>No account configured for %1. Connect one in Equity Trading.</source>
@@ -75743,11 +80928,11 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>Downloading %1 instruments from broker...</source>
-        <translation>正在从券商下载 %1 个工具…</translation>
+        <translation>正在从券商下载 %1 合约…</translation>
     </message>
     <message>
         <source>No NFO instruments cached for %1.</source>
-        <translation>未为 %1 缓存 NFO 工具。</translation>
+        <translation>未为 %1 缓存 NFO 合约。</translation>
     </message>
     <message>
         <source>Loading expiries for %1 from Databento...</source>
@@ -75769,12 +80954,376 @@ Showing the last price received.</source>
         <source>Chain unavailable: %1</source>
         <translation>期权链不可用：%1</translation>
     </message>
+    <message>
+        <source>Finding an options source…</source>
+        <translation>正在查找期权数据源…</translation>
+    </message>
+    <message>
+        <source>Could not load the %1 instrument list</source>
+        <translation>无法加载 %1 合约列表</translation>
+    </message>
+    <message>
+        <source>The broker's contract list did not download, so its option chains cannot be assembled.</source>
+        <translation>券商合约列表下载失败，无法构建期权链。</translation>
+    </message>
+    <message>
+        <source>UNDERLYING</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>QUICK PICKS</source>
+        <translation>快速选择</translation>
+    </message>
+    <message>
+        <source>Any US stock, ETF or index</source>
+        <translation>美股、ETF 或指数</translation>
+    </message>
+    <message>
+        <source>Search any US-listed stock, ETF or index with listed options (delayed Cboe quotes). Enter also tries a ticker the search does not know, e.g. XSP or DJX.</source>
+        <translation>搜索有上市期权的美国上市股票、ETF 或指数（Cboe 延迟行情）。对未收录的代码（如 XSP、DJX），也可按回车键尝试查询。</translation>
+    </message>
+    <message>
+        <source>Open the delayed %1 option chain</source>
+        <translation>打开 %1 延迟期权链</translation>
+    </message>
+    <message>
+        <source>Loading the delayed %1 option chain (Cboe)…</source>
+        <translation>正在加载 %1 延迟期权链（Cboe）…</translation>
+    </message>
+    <message>
+        <source>Pick an options source</source>
+        <translation>选择期权数据源</translation>
+    </message>
+    <message>
+        <source>Choose a broker for its live NSE / BSE chain, or open the free delayed US chain — no broker or key needed.</source>
+        <translation>选择券商以查看 NSE / BSE 实时期权链，也可以免券商、免密钥查看免费的美股延迟期权链。</translation>
+    </message>
+    <message>
+        <source>USE FREE US CHAIN</source>
+        <translation>使用免费美股期权链</translation>
+    </message>
+    <message>
+        <source>Databento key not readable</source>
+        <translation>无法读取 Databento 密钥</translation>
+    </message>
+    <message>
+        <source>A Databento key is listed but could not be used to load US options.</source>
+        <translation>已列出 Databento 密钥，但无法用它加载美国期权。</translation>
+    </message>
+    <message>
+        <source>Databento is not configured</source>
+        <translation>尚未配置 Databento</translation>
+    </message>
+    <message>
+        <source>No US underlyings are set up for the Databento source.</source>
+        <translation>Databento 数据源尚未设置美股标的。</translation>
+    </message>
+    <message>
+        <source>Loading %1 instruments…</source>
+        <translation>正在加载 %1 合约…</translation>
+    </message>
+    <message>
+        <source>No %1 account configured</source>
+        <translation>尚未配置 %1 账户</translation>
+    </message>
+    <message>
+        <source>Add a %1 account in Equity Trading &gt; Accounts to load its chain.</source>
+        <translation>请在“股票交易 &gt; 账户”中添加 %1 账户，加载其期权链。</translation>
+    </message>
+    <message>
+        <source>OPEN ACCOUNTS</source>
+        <translation>打开账户页</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage</source>
+        <translation>无法读取安全存储</translation>
+    </message>
+    <message>
+        <source>%1 Your %2 credentials may already be saved — nothing needs to be entered again.</source>
+        <translation>%1 你的 %2 凭据可能已保存，无需重新输入。</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Downloading %1 instruments from the broker…</source>
+        <translation>正在从券商下载 %1 合约…</translation>
+    </message>
+    <message>
+        <source>No F&amp;O contracts for %1</source>
+        <translation>%1 没有期货期权合约</translation>
+    </message>
+    <message>
+        <source>The %1 instrument list has no NFO option contracts cached yet.</source>
+        <translation>%1 合约列表尚未缓存 NFO 期权合约。</translation>
+    </message>
+    <message>
+        <source>Loading expiries for %1 from Databento…</source>
+        <translation>正在从 Databento 加载 %1 的到期日…</translation>
+    </message>
+    <message>
+        <source>No expiries for %1</source>
+        <translation>%1 没有可选到期日</translation>
+    </message>
+    <message>
+        <source>Databento returned no expiries. Check the Databento API key and that it includes OPRA access.</source>
+        <translation>Databento 未返回到期日。请检查 API 密钥及其 OPRA 访问权限。</translation>
+    </message>
+    <message>
+        <source>Loading %1 %2 chain…</source>
+        <translation>正在加载 %1 %2 期权链…</translation>
+    </message>
+    <message>
+        <source>The %1 instrument list has no open expiries for %2.</source>
+        <translation>%1 合约列表中没有 %2 尚未到期的合约。</translation>
+    </message>
+    <message>
+        <source>Pick an underlying and an expiry</source>
+        <translation>选择标的和到期日</translation>
+    </message>
+    <message>
+        <source>The chain loads as soon as the broker's underlyings and expiries are listed.</source>
+        <translation>列出券商提供的标的和到期日后，将自动加载期权链。</translation>
+    </message>
+    <message>
+        <source>Chain unavailable</source>
+        <translation>期权链不可用</translation>
+    </message>
+    <message>
+        <source>The %1 chain for %2 %3 could not be loaded.</source>
+        <translation>无法加载 %1 的 %2 %3 期权链。</translation>
+    </message>
+    <message>
+        <source>No listed options for %1</source>
+        <translation>%1 没有上市期权</translation>
+    </message>
+    <message>
+        <source>The free delayed feed (Cboe, Yahoo Finance as the fallback) lists no options for %1. Options trade on US-listed stocks, ETFs and indices.</source>
+        <translation>免费延迟行情（Cboe，备用源为 Yahoo Finance）未列出 %1 的期权。可查询有期权交易的美国上市股票、ETF 和指数。</translation>
+    </message>
+    <message>
+        <source>No option chain for %1</source>
+        <translation>没有 %1 的期权链</translation>
+    </message>
+    <message>
+        <source>The free delayed source (Cboe, with Yahoo Finance as the fallback) returned no chain for %1 — it may have no listed options, or the feed did not answer. RETRY asks again.</source>
+        <translation>免费延迟行情（Cboe，备用源为 Yahoo Finance）未返回 %1 的期权链。可能没有上市期权，也可能数据源未响应。点击“重试”再次查询。</translation>
+    </message>
+    <message>
+        <source>Search any US stock, ETF or index in the strip above, or pick a quick pick.</source>
+        <translation>在上方搜索美股、ETF 或指数，或使用快速选择。</translation>
+    </message>
+    <message>
+        <source>BACK TO %1</source>
+        <translation>返回 %1</translation>
+    </message>
+    <message>
+        <source>Show the %1 chain again</source>
+        <translation>重新显示 %1 期权链</translation>
+    </message>
+    <message>
+        <source>OPEN SPY</source>
+        <translation>打开 SPY</translation>
+    </message>
+    <message>
+        <source>Show the SPY chain</source>
+        <translation>显示 SPY 期权链</translation>
+    </message>
+    <message>
+        <source>no US-listed options</source>
+        <translation>没有在美国上市的期权</translation>
+    </message>
+    <message>
+        <source>Underlying symbol</source>
+        <translation>标的代码</translation>
+    </message>
+    <message>
+        <source>Quick picks</source>
+        <translation>快速选择</translation>
+    </message>
+    <message>
+        <source>Underlying %1</source>
+        <translation>标的 %1</translation>
+    </message>
+    <message>
+        <source>Pick an expiry</source>
+        <translation>选择到期日</translation>
+    </message>
+    <message>
+        <source>The delayed chain lists its expiries in the Expiry picker.</source>
+        <translation>延迟期权链的到期日列在“到期日”选项中。</translation>
+    </message>
+    <message>
+        <source>No quotes for %1 %2</source>
+        <translation>%1 %2 暂无报价</translation>
+    </message>
+    <message>
+        <source>The delayed feed listed this expiry without any quoted contracts. Pick another expiry.</source>
+        <translation>延迟行情列出了该到期日，但没有合约报价。请选择其他到期日。</translation>
+    </message>
+    <message>
+        <source>Delayed quotes (Cboe) are for analysis — orders need a broker's live chain (Equity Trading &gt; Accounts).</source>
+        <translation>延迟行情（Cboe）仅供分析，下单需要券商实时期权链（股票交易 &gt; 账户）。</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes</source>
+        <translation>Cboe 延迟行情</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes for US options — no broker or key needed</source>
+        <translation>Cboe 美国期权延迟行情，无需券商或密钥</translation>
+    </message>
+    <message>
+        <source>Place Order</source>
+        <translation>下单</translation>
+    </message>
+    <message>
+        <source>These are delayed US option quotes (Cboe) for analysis. Orders need a broker's live chain — connect one in Equity Trading &gt; Accounts and pick it as the source.</source>
+        <translation>当前显示的美国期权延迟行情（Cboe）仅供分析。下单需要券商实时期权链，请在“股票交易 &gt; 账户”中连接券商并选为数据源。</translation>
+    </message>
+    <message>
+        <source>Connect a trading broker to place F&amp;O orders.</source>
+        <translation>请先连接券商再提交期货期权订单。</translation>
+    </message>
+    <message>
+        <source>No connected %1 account. Connect one in Equity Trading.</source>
+        <translation>未连接 %1 账户。请在“股票交易”中连接账户。</translation>
+    </message>
+    <message>
+        <source>Could not resolve the contract for this strike.</source>
+        <translation>无法确定此行权价对应的合约。</translation>
+    </message>
+    <message>
+        <source>The chain changed while the order was being prepared (you picked %1, the contract now resolves to %2). Nothing was sent — please pick the strike again.</source>
+        <translation>准备订单时，期权链发生了变化（所选合约为 %1，当前对应 %2）。订单未发送，请重新选择行权价。</translation>
+    </message>
+    <message>
+        <source>Could not resolve the lot size for %1.</source>
+        <translation>无法确定 %1 的每手数量。</translation>
+    </message>
+    <message>
+        <source>Buy %1</source>
+        <translation>买入 %1</translation>
+    </message>
+    <message>
+        <source>Sell %1</source>
+        <translation>卖出 %1</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>Limit</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>Market</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>Order type</source>
+        <translation>订单类型</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Quantity in lots</source>
+        <translation>下单手数</translation>
+    </message>
+    <message>
+        <source>Qty (lots)</source>
+        <translation>数量（手）</translation>
+    </message>
+    <message>
+        <source>= %1 qty  (lot size %2)</source>
+        <translation>= %1 份（每手 %2 份）</translation>
+    </message>
+    <message>
+        <source>Limit price per share</source>
+        <translation>每股限价</translation>
+    </message>
+    <message>
+        <source>Limit price</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>MIS (intraday)</source>
+        <translation>MIS（日内）</translation>
+    </message>
+    <message>
+        <source>NRML (positional)</source>
+        <translation>NRML（可隔夜）</translation>
+    </message>
+    <message>
+        <source>Product type</source>
+        <translation>产品类型</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>LTP %1 at ticket open</source>
+        <translation>打开下单窗口时的最新价 %1</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实盘</translation>
+    </message>
+    <message>
+        <source>PAPER</source>
+        <translation>模拟</translation>
+    </message>
+    <message>
+        <source>Place Buy</source>
+        <translation>提交买单</translation>
+    </message>
+    <message>
+        <source>Place Sell</source>
+        <translation>提交卖单</translation>
+    </message>
+    <message>
+        <source>Place buy order</source>
+        <translation>提交买入订单</translation>
+    </message>
+    <message>
+        <source>Place sell order</source>
+        <translation>提交卖出订单</translation>
+    </message>
+    <message>
+        <source>Order placed: %1</source>
+        <translation>订单已提交：%1</translation>
+    </message>
+    <message>
+        <source>Order failed: %1</source>
+        <translation>下单失败：%1</translation>
+    </message>
+    <message>
+        <source>Could not queue the order for approval — nothing was sent.</source>
+        <translation>订单未能加入审批队列，未发送。</translation>
+    </message>
+    <message>
+        <source>Order queued for approval in the Action Center (not sent yet).</source>
+        <translation>订单已在操作中心排队等待审批，尚未发送。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::fno::FiiDiiChart</name>
     <message>
         <source>Daily Net Flows (₹ Cr)</source>
         <translation>每日净流量（₹ 千万）</translation>
+    </message>
+    <message>
+        <source>Daily Net Flows</source>
+        <translation>每日资金净流入</translation>
     </message>
 </context>
 <context>
@@ -75831,6 +81380,58 @@ Showing the last price received.</source>
         <source>FII / DII flows — last update: %1   ·   %2 days cached</source>
         <translation>FII / DII 流量 —— 上次更新：%1   ·   已缓存 %2 天</translation>
     </message>
+    <message>
+        <source>DII 5-DAY</source>
+        <translation>DII 近 5 日</translation>
+    </message>
+    <message>
+        <source>DII MTD</source>
+        <translation>DII 本月</translation>
+    </message>
+    <message>
+        <source>DII NET</source>
+        <translation>DII 净额</translation>
+    </message>
+    <message>
+        <source>FII 5-DAY</source>
+        <translation>FII 近 5 日</translation>
+    </message>
+    <message>
+        <source>FII MTD</source>
+        <translation>FII 本月</translation>
+    </message>
+    <message>
+        <source>FII NET</source>
+        <translation>FII 净额</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n session(s)</source>
+        <translation>
+            <numerusform>%n 个交易日</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n session(s) this month</source>
+        <translation>
+            <numerusform>本月 %n 个交易日</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>FII / DII flows — SOURCE UNAVAILABLE (%1). No cached data to show.</source>
+        <translation>FII / DII 资金流向 — 数据源不可用（%1），无缓存数据。</translation>
+    </message>
+    <message>
+        <source>FII / DII flows — SOURCE UNAVAILABLE (%1)   ·   showing cached data as of %2 (%3 days old)</source>
+        <translation>FII / DII 资金流向 — 数据源不可用（%1） · 显示截至 %2 的缓存数据（%3 天前）</translation>
+    </message>
+    <message>
+        <source>FII / DII flows — data as of %1 is %2 days old (source may be unavailable)   ·   %3 days cached</source>
+        <translation>FII / DII 资金流向 — 数据截至 %1，距今 %2 天（数据源可能不可用） · 已缓存 %3 天</translation>
+    </message>
+    <message>
+        <source>FII / DII flows — data as of %1   ·   %2 days cached</source>
+        <translation>FII / DII 资金流向 — 数据截至 %1 · 已缓存 %2 天</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::fno::FnoHeaderBar</name>
@@ -75872,11 +81473,11 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>CE OI</source>
-        <translation>CE OI</translation>
+        <translation>看涨 OI</translation>
     </message>
     <message>
         <source>PE OI</source>
-        <translation>PE OI</translation>
+        <translation>看跌 OI</translation>
     </message>
     <message>
         <source>IV Pctile</source>
@@ -75894,6 +81495,106 @@ Showing the last price received.</source>
         <source>Updated %1</source>
         <translation>已更新 %1</translation>
     </message>
+    <message>
+        <source>Source:</source>
+        <translation>数据源：</translation>
+    </message>
+    <message>
+        <source>OPEN ▾</source>
+        <translation>打开 ▾</translation>
+    </message>
+    <message>
+        <source>Open the underlying in Equity Research, Equity Trading or News</source>
+        <translation>在个股研究、股票交易或新闻中打开标的</translation>
+    </message>
+    <message>
+        <source>Open underlying in another screen</source>
+        <translation>在其他页面打开标的</translation>
+    </message>
+    <message>
+        <source>Chain source</source>
+        <translation>期权链数据源</translation>
+    </message>
+    <message>
+        <source>Underlying</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>Expiry</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>Refresh option chain</source>
+        <translation>刷新期权链</translation>
+    </message>
+    <message>
+        <source>Chain freshness</source>
+        <translation>期权链更新时间</translation>
+    </message>
+    <message>
+        <source>US options · delayed (free)</source>
+        <translation>美国期权 · 延迟（免费）</translation>
+    </message>
+    <message>
+        <source>Databento · US (key)</source>
+        <translation>Databento · 美国（需密钥）</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes (Yahoo Finance fallback) — no broker or key needed. Read-only: orders need a broker chain.</source>
+        <translation>Cboe 延迟行情（备用源为 Yahoo Finance），无需券商或密钥。仅供查看，下单需要券商期权链。</translation>
+    </message>
+    <message>
+        <source>IV percentile ranks today's at-the-money IV against this terminal's own daily IV history, which is recorded from a live broker chain. The free delayed feed has no IV history, so there is no percentile for %1.</source>
+        <translation>IV 百分位用于比较今天的平值隐含波动率（IV）与本终端从券商实时期权链记录的每日历史 IV。免费延迟行情不含历史 IV，无法计算 %1 的百分位。</translation>
+    </message>
+    <message>
+        <source>this chain</source>
+        <translation>此期权链</translation>
+    </message>
+    <message>
+        <source>Building IV history — %1 of 30 days needed for a percentile.</source>
+        <translation>正在积累 IV 历史数据，已记录 %1 天，计算百分位需 30 天。</translation>
+    </message>
+    <message>
+        <source>DELAYED · as of %1</source>
+        <translation>延迟 · 截至 %1</translation>
+    </message>
+    <message>
+        <source>Delayed quotes from %1 (about 15 minutes behind the market), as of %2. Free source — no broker or key needed. REFRESH fetches a newer copy.</source>
+        <translation>%1 延迟行情（约滞后市场 15 分钟），截至 %2。免费数据源，无需券商或密钥。点击“刷新”获取最新数据。</translation>
+    </message>
+    <message>
+        <source>Last chain snapshot at %1 (%2 s ago).</source>
+        <translation>最近的期权链快照时间为 %1（%2 秒前）。</translation>
+    </message>
+    <message>
+        <source>STALE · %1 (%2m old)</source>
+        <translation>已过期 · %1（%2 分钟前）</translation>
+    </message>
+    <message>
+        <source>No chain update for %1 seconds. The market may be closed, or the feed may be down — press REFRESH to re-request.</source>
+        <translation>期权链已 %1 秒未更新，可能已休市或数据源中断。点击“刷新”重新请求。</translation>
+    </message>
+    <message>
+        <source>Updated %1 (%2s)</source>
+        <translation>已更新 %1（%2 秒）</translation>
+    </message>
+    <message>
+        <source>Select an underlying first</source>
+        <translation>请先选择标的</translation>
+    </message>
+    <message>
+        <source>Open %1 in Equity Research</source>
+        <translation>在个股研究中打开 %1</translation>
+    </message>
+    <message>
+        <source>Open %1 chart in Equity Trading</source>
+        <translation>在股票交易中打开 %1 图表</translation>
+    </message>
+    <message>
+        <source>Open %1 in News</source>
+        <translation>在新闻中打开 %1</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::fno::FnoScreen</name>
@@ -75907,7 +81608,7 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>OI</source>
-        <translation>OI</translation>
+        <translation>持仓量</translation>
     </message>
     <message>
         <source>Multi-Stra</source>
@@ -75949,6 +81650,90 @@ Showing the last price received.</source>
         <source>%1 — coming in a later phase</source>
         <translation>%1 —— 将在后续阶段推出</translation>
     </message>
+    <message>
+        <source>OPEN ACCOUNTS</source>
+        <translation>打开账户页</translation>
+    </message>
+    <message>
+        <source>Multi-Straddle</source>
+        <translation>多组跨式</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Live option chain</source>
+        <translation>实时期权链</translation>
+    </message>
+    <message>
+        <source>Strategy builder + payoff</source>
+        <translation>策略构建器与盈亏图</translation>
+    </message>
+    <message>
+        <source>Open Interest analytics</source>
+        <translation>持仓量分析</translation>
+    </message>
+    <message>
+        <source>Multi straddle / strangle charts</source>
+        <translation>多组跨式与宽跨式图表</translation>
+    </message>
+    <message>
+        <source>Institutional flows</source>
+        <translation>机构资金流向</translation>
+    </message>
+    <message>
+        <source>Chain screener</source>
+        <translation>期权链筛选器</translation>
+    </message>
+    <message>
+        <source>Paper positions, orders &amp; square-off</source>
+        <translation>模拟持仓、订单与平仓</translation>
+    </message>
+    <message>
+        <source>Connect a broker for its live NSE / BSE chain and orders</source>
+        <translation>连接券商以查看 NSE / BSE 实时期权链并下单</translation>
+    </message>
+    <message>
+        <source>Added %1 to Builder (%2 legs)</source>
+        <translation>已将 %1 添加到构建器（共 %2 条腿）</translation>
+    </message>
+    <message>
+        <source>DELAYED US OPTIONS · %1 %2 · Cboe quotes as of %3 (about 15 min behind) — free source, no broker needed; analysis only, no orders.</source>
+        <translation>美国期权延迟行情 · %1 %2 · Cboe 报价截至 %3（约延迟 15 分钟），免费且无需券商。仅供分析，不可下单。</translation>
+    </message>
+    <message>
+        <source>F&amp;O</source>
+        <translation>期货期权</translation>
+    </message>
+    <message>
+        <source>Option chain</source>
+        <translation>期权链</translation>
+    </message>
+    <message>
+        <source>Options strategy builder</source>
+        <translation>期权策略构建器</translation>
+    </message>
+    <message>
+        <source>Open interest</source>
+        <translation>持仓量</translation>
+    </message>
+    <message>
+        <source>Multi-straddle charts</source>
+        <translation>多组跨式图表</translation>
+    </message>
+    <message>
+        <source>FII / DII flows</source>
+        <translation>FII / DII 资金流向</translation>
+    </message>
+    <message>
+        <source>Option chain screener</source>
+        <translation>期权链筛选器</translation>
+    </message>
+    <message>
+        <source>F&amp;O paper positions</source>
+        <translation>期货期权模拟持仓</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::fno::IntradayOIChart</name>
@@ -75958,22 +81743,38 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>CE OI</source>
-        <translation>CE OI</translation>
+        <translation>看涨 OI</translation>
     </message>
     <message>
         <source>PE OI</source>
-        <translation>PE OI</translation>
+        <translation>看跌 OI</translation>
+    </message>
+    <message>
+        <source>Loading intraday open interest…</source>
+        <translation>正在加载日内持仓量…</translation>
+    </message>
+    <message>
+        <source>No intraday OI recorded yet</source>
+        <translation>尚未记录日内持仓量</translation>
+    </message>
+    <message>
+        <source>Open interest for this strike is sampled once a minute while the chain is open; the lines fill in as the session trades. Outside market hours there may be nothing to draw.</source>
+        <translation>打开期权链时，每分钟采集一次此行权价的持仓量，曲线随交易逐步更新。非交易时段可能没有数据。</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
     </message>
 </context>
 <context>
     <name>fincept::screens::fno::LegEditorModel</name>
     <message>
         <source>BUY</source>
-        <translation>BUY</translation>
+        <translation>买入</translation>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>On</source>
@@ -76005,7 +81806,7 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>LTP</source>
-        <translation>LTP</translation>
+        <translation>最新价</translation>
     </message>
     <message>
         <source>Delta</source>
@@ -76013,7 +81814,47 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>P&amp;L</source>
-        <translation>P&amp;L</translation>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>Include this leg in analytics and in the order basket.</source>
+        <translation>将此策略腿纳入分析和组合订单。</translation>
+    </message>
+    <message>
+        <source>Buy when Lots is positive, Sell when negative.</source>
+        <translation>手数为正表示买入，为负表示卖出。</translation>
+    </message>
+    <message>
+        <source>CE = call, PE = put. Double-click to switch side.</source>
+        <translation>CE 表示看涨，PE 表示看跌。双击切换。</translation>
+    </message>
+    <message>
+        <source>Strike price. Double-click to change - the contract, lot size, premium and IV are re-read from the live chain (a strike the chain doesn't carry stays a what-if row that can't be traded).</source>
+        <translation>双击可更改行权价，并从实时期权链重新读取合约、每手数量、权利金和 IV。链中不存在的行权价仅供情景分析，不可交易。</translation>
+    </message>
+    <message>
+        <source>Signed lots: positive = buy, negative = sell. Quantity = lots × lot size.</source>
+        <translation>手数带方向：正数买入，负数卖出。数量 = 手数 × 每手数量。</translation>
+    </message>
+    <message>
+        <source>Entry premium per share (not per lot).</source>
+        <translation>每股开仓权利金（非每手）。</translation>
+    </message>
+    <message>
+        <source>Implied volatility captured when the leg was added.</source>
+        <translation>添加该策略腿时的隐含波动率。</translation>
+    </message>
+    <message>
+        <source>Live premium per share from the option chain.</source>
+        <translation>期权链中的实时每股权利金。</translation>
+    </message>
+    <message>
+        <source>Position delta = per-share delta × lots × lot size (signed).</source>
+        <translation>持仓 Delta = 每股 Delta × 带符号手数 × 每手数量。</translation>
+    </message>
+    <message>
+        <source>Mark-to-market P&amp;L = (LTP − entry) × lots × lot size, in %1.</source>
+        <translation>盯市盈亏 =（最新价 − 开仓价）× 手数 × 每手数量，单位为 %1。</translation>
     </message>
 </context>
 <context>
@@ -76068,6 +81909,82 @@ Showing the last price received.</source>
         <source>Double-click to remove.</source>
         <translation>双击即可移除。</translation>
     </message>
+    <message>
+        <source>Multi-Straddle</source>
+        <translation>多组跨式</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Straddle or strangle type</source>
+        <translation>跨式或宽跨式类型</translation>
+    </message>
+    <message>
+        <source>Anchor strike</source>
+        <translation>基准行权价</translation>
+    </message>
+    <message>
+        <source>Add this straddle to the chart</source>
+        <translation>将此跨式组合添加到图表</translation>
+    </message>
+    <message>
+        <source>Loading intraday premium…</source>
+        <translation>正在加载日内权利金…</translation>
+    </message>
+    <message>
+        <source>Multi-Straddle needs a broker feed</source>
+        <translation>多组跨式图表需要券商行情</translation>
+    </message>
+    <message>
+        <source>Straddle and strangle premiums are charted from minute-by-minute prices, which only a broker's live chain records — the delayed US chain is a snapshot.</source>
+        <translation>跨式与宽跨式的权利金图表需要逐分钟价格，只有券商实时期权链会记录这些价格。美股延迟期权链仅提供快照。</translation>
+    </message>
+    <message>
+        <source>Intraday premium of straddles and strangles on the chain's underlying, side by side.</source>
+        <translation>并排比较同一标的的跨式和宽跨式日内权利金。</translation>
+    </message>
+    <message>
+        <source>No straddles on the chart</source>
+        <translation>图表中暂无跨式组合</translation>
+    </message>
+    <message>
+        <source>Pick a type and an anchor strike above and press ADD — or start from the at-the-money straddle.</source>
+        <translation>在上方选择类型和基准行权价后点击“添加”，也可从平值跨式开始。</translation>
+    </message>
+    <message>
+        <source>ADD ATM STRADDLE</source>
+        <translation>添加平值跨式</translation>
+    </message>
+    <message>
+        <source>No intraday premium recorded yet</source>
+        <translation>尚未记录日内权利金</translation>
+    </message>
+    <message>
+        <source>Prices are sampled once a minute while the chain is open; the lines fill in as the session trades. Outside market hours there may be nothing to draw.</source>
+        <translation>打开期权链时，每分钟采集一次价格，曲线随交易逐步更新。非交易时段可能没有数据。</translation>
+    </message>
+    <message>
+        <source>No chain loaded yet.</source>
+        <translation>尚未加载期权链。</translation>
+    </message>
+    <message>
+        <source>That anchor strike is no longer in the chain. Pick another.</source>
+        <translation>期权链已不含该基准行权价，请重新选择。</translation>
+    </message>
+    <message>
+        <source>The ±%1 wings fall outside the loaded strike range. Pick a strike nearer the middle of the chain, or a narrower strangle.</source>
+        <translation>两翼（±%1）超出已加载的行权价范围。请选择靠近中间的行权价或缩小宽跨式间距。</translation>
+    </message>
+    <message>
+        <source>This provider published no instrument token for one side of that strike, so its intraday history can't be fetched. Pick another strike.</source>
+        <translation>数据源未提供该行权价一侧的合约标识，无法获取日内历史。请选择其他行权价。</translation>
+    </message>
+    <message>
+        <source>%1 is already on the chart.</source>
+        <translation>图表中已有 %1。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::fno::MultiStrikeOIChart</name>
@@ -76077,11 +81994,11 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>CE OI</source>
-        <translation>CE OI</translation>
+        <translation>看涨 OI</translation>
     </message>
     <message>
         <source>PE OI</source>
-        <translation>PE OI</translation>
+        <translation>看跌 OI</translation>
     </message>
 </context>
 <context>
@@ -76108,27 +82025,27 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>CE Action</source>
-        <translation>CE 动作</translation>
+        <translation>看涨动向</translation>
     </message>
     <message>
         <source>CE Δ%</source>
-        <translation>CE Δ%</translation>
+        <translation>看涨 Δ%</translation>
     </message>
     <message>
         <source>CE ΔOI%</source>
-        <translation>CE ΔOI%</translation>
+        <translation>看涨 ΔOI%</translation>
     </message>
     <message>
         <source>PE Action</source>
-        <translation>PE 动作</translation>
+        <translation>看跌动向</translation>
     </message>
     <message>
         <source>PE Δ%</source>
-        <translation>PE Δ%</translation>
+        <translation>看跌 Δ%</translation>
     </message>
     <message>
         <source>PE ΔOI%</source>
-        <translation>PE ΔOI%</translation>
+        <translation>看跌 ΔOI%</translation>
     </message>
 </context>
 <context>
@@ -76137,12 +82054,32 @@ Showing the last price received.</source>
         <source>STRIKE</source>
         <translation>行权价</translation>
     </message>
+    <message>
+        <source>Strike for intraday open-interest chart</source>
+        <translation>日内持仓量图表的行权价</translation>
+    </message>
+    <message>
+        <source>Open-interest analytics</source>
+        <translation>持仓量分析</translation>
+    </message>
+    <message>
+        <source>OI by strike, the max-pain profile, the OI build-up table and intraday OI of the chain on the Chain tab.</source>
+        <translation>查看“期权链”中各行权价的持仓量、最大痛点分布、增减仓明细和日内持仓量。</translation>
+    </message>
+    <message>
+        <source>Intraday OI needs a broker feed</source>
+        <translation>日内持仓量需要券商行情</translation>
+    </message>
+    <message>
+        <source>The delayed US chain is a snapshot, so no minute-by-minute open interest is recorded for it.</source>
+        <translation>美股延迟期权链仅提供快照，不记录逐分钟持仓量。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::fno::OptionChainModel</name>
     <message>
         <source>OI</source>
-        <translation>OI</translation>
+        <translation>持仓量</translation>
     </message>
     <message>
         <source>Chg OI</source>
@@ -76158,11 +82095,38 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>LTP</source>
-        <translation>LTP</translation>
+        <translation>最新价</translation>
     </message>
     <message>
         <source>Strike</source>
         <translation>行权价</translation>
+    </message>
+    <message>
+        <source>Day change %1</source>
+        <translation>当日涨跌 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::fno::OptionChainTable</name>
+    <message>
+        <source>Buy %1</source>
+        <translation>买入 %1</translation>
+    </message>
+    <message>
+        <source>Sell %1</source>
+        <translation>卖出 %1</translation>
+    </message>
+    <message>
+        <source>Option chain</source>
+        <translation>期权链</translation>
+    </message>
+    <message>
+        <source>Strikes with call data on the left and put data on the right. Arrow keys move between strikes, Return adds the focused leg to the strategy builder, and the context-menu key offers Buy and Sell.</source>
+        <translation>行权价左侧为看涨期权，右侧为看跌期权。用方向键切换行权价，按回车键将所选策略腿添加到构建器，按菜单键可选择买入或卖出。</translation>
+    </message>
+    <message>
+        <source>Add to Builder</source>
+        <translation>添加到构建器</translation>
     </message>
 </context>
 <context>
@@ -76225,11 +82189,11 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>BUY</source>
-        <translation>BUY</translation>
+        <translation>买入</translation>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>Broker %1 not registered</source>
@@ -76237,7 +82201,7 @@ Showing the last price received.</source>
     </message>
     <message>
         <source>no active legs</source>
-        <translation>无活跃腿</translation>
+        <translation>无已启用的策略腿</translation>
     </message>
     <message>
         <source>— (timeout)</source>
@@ -76250,6 +82214,52 @@ Showing the last price received.</source>
     <message>
         <source>Margin unavailable</source>
         <translation>保证金不可用</translation>
+    </message>
+    <message>
+        <source>%1  Dr</source>
+        <comment>net debit: premium paid</comment>
+        <translation>%1  净支出</translation>
+    </message>
+    <message>
+        <source>%1  Cr</source>
+        <comment>net credit: premium received</comment>
+        <translation>%1  净收入</translation>
+    </message>
+    <message>
+        <source>Lots</source>
+        <translation>手数</translation>
+    </message>
+    <message>
+        <source>Initial: %1   ·   Final (after netting): %2</source>
+        <translation>初始：%1 · 抵销后：%2</translation>
+    </message>
+    <message>
+        <source>Order legs</source>
+        <translation>订单各腿</translation>
+    </message>
+    <message>
+        <source>Cancel without placing orders</source>
+        <translation>取消且不下单</translation>
+    </message>
+    <message>
+        <source>Place the listed legs as paper orders</source>
+        <translation>以模拟订单提交所列策略腿</translation>
+    </message>
+    <message>
+        <source>Not submitted — leg is switched off or has zero lots.</source>
+        <translation>未提交，此策略腿已停用或手数为零。</translation>
+    </message>
+    <message>
+        <source>%1  (skipped)</source>
+        <translation>%1（跳过）</translation>
+    </message>
+    <message>
+        <source>— lot size unknown</source>
+        <translation>— 每手数量未知</translation>
+    </message>
+    <message>
+        <source>%1 of %2 legs will be placed as market orders at the shown entry premium.</source>
+        <translation>共 %2 条策略腿，其中 %1 条将按所示开仓权利金提交市价单。</translation>
     </message>
 </context>
 <context>
@@ -76264,6 +82274,21 @@ Target P/L: %3</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::fno::PayoffStripWidget</name>
+    <message>
+        <source>Payoff at expiry</source>
+        <translation>到期盈亏</translation>
+    </message>
+    <message>
+        <source>Profit and loss across underlying prices. Solid line is P/L at expiry; the dashed line is P/L on the selected target date. Vertical markers show the current spot and each breakeven.</source>
+        <translation>不同标的价格下的盈亏。实线为到期盈亏，虚线为所选目标日盈亏，垂直线标出当前现货价和各盈亏平衡点。</translation>
+    </message>
+    <message>
+        <source>Solid: P/L at expiry.  Dashed: P/L at the TARGET date.  Amber vertical: spot.  Dotted verticals: breakevens.</source>
+        <translation>实线为到期盈亏，虚线为目标日盈亏，琥珀色竖线为现货价，竖向点线为盈亏平衡点。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::screens::fno::ScreenedChainModel</name>
     <message>
         <source>Strike</source>
@@ -76271,28 +82296,90 @@ Target P/L: %3</source>
     </message>
     <message>
         <source>CE IV</source>
-        <translation>CE IV</translation>
+        <translation>看涨 IV</translation>
     </message>
     <message>
         <source>CE OI</source>
-        <translation>CE OI</translation>
+        <translation>看涨 OI</translation>
     </message>
     <message>
         <source>CE Δ%</source>
-        <translation>CE Δ%</translation>
+        <translation>看涨 Δ%</translation>
     </message>
     <message>
         <source>PE Δ%</source>
-        <translation>PE Δ%</translation>
+        <translation>看跌 Δ%</translation>
     </message>
     <message>
         <source>PE OI</source>
-        <translation>PE OI</translation>
+        <translation>看跌 OI</translation>
     </message>
     <message>
         <source>PE IV</source>
-        <translation>PE IV</translation>
+        <translation>看跌 IV</translation>
     </message>
+</context>
+<context>
+    <name>OptionTemplate</name>
+    <message><source>Long Call</source><translation>买入看涨期权</translation></message>
+    <message><source>Buy 1 ATM call option.</source><translation>买入 1 份平值看涨期权。</translation></message>
+    <message><source>Strongly bullish — expect significant upside, willing to pay premium.</source><translation>强烈看涨，预期大幅上涨，愿意支付权利金。</translation></message>
+    <message><source>Short Put</source><translation>卖出看跌期权</translation></message>
+    <message><source>Sell 1 ATM put option.</source><translation>卖出 1 份平值看跌期权。</translation></message>
+    <message><source>Mildly bullish — expect price to stay above the strike. Earns premium.</source><translation>温和看涨，预期价格保持在行权价之上，收取权利金。</translation></message>
+    <message><source>Bull Call Spread</source><translation>牛市看涨价差</translation></message>
+    <message><source>Buy ATM call, sell OTM call (limited risk + reward).</source><translation>买入平值看涨期权，卖出虚值看涨期权，风险和收益均有限。</translation></message>
+    <message><source>Moderately bullish — capped upside but lower cost than long call.</source><translation>适度看涨，上行收益有限，成本低于单买看涨期权。</translation></message>
+    <message><source>Bull Put Spread</source><translation>牛市看跌价差</translation></message>
+    <message><source>Sell ATM put, buy OTM put for protection.</source><translation>卖出平值看跌期权，买入虚值看跌期权作为保护。</translation></message>
+    <message><source>Mildly bullish — credit spread; max profit when price stays above ATM.</source><translation>温和看涨，净收权利金。当价格保持在平值行权价以上时盈利最大。</translation></message>
+    <message><source>Call Ratio Back Spread</source><translation>看涨反向比率价差</translation></message>
+    <message><source>Sell 1 ITM call, buy 2 OTM calls.</source><translation>卖出 1 份实值看涨期权，买入 2 份虚值看涨期权。</translation></message>
+    <message><source>Strongly bullish with limited downside — profits from a sharp move up.</source><translation>强烈看涨，下行风险有限，价格急涨时获利。</translation></message>
+    <message><source>Synthetic Long</source><translation>合成多头</translation></message>
+    <message><source>Buy ATM call + sell ATM put — mimics a long futures position.</source><translation>买入平值看涨期权并卖出平值看跌期权，模拟期货多头。</translation></message>
+    <message><source>Strongly bullish — equivalent risk to long futures, often cheaper to margin.</source><translation>强烈看涨，风险相当于期货多头，保证金通常较低。</translation></message>
+    <message><source>Long Put</source><translation>买入看跌期权</translation></message>
+    <message><source>Buy 1 ATM put option.</source><translation>买入 1 份平值看跌期权。</translation></message>
+    <message><source>Strongly bearish — expect significant downside, willing to pay premium.</source><translation>强烈看跌，预期大幅下跌，愿意支付权利金。</translation></message>
+    <message><source>Short Call</source><translation>卖出看涨期权</translation></message>
+    <message><source>Sell 1 ATM call option.</source><translation>卖出 1 份平值看涨期权。</translation></message>
+    <message><source>Mildly bearish — expect price to stay below the strike. Earns premium.</source><translation>温和看跌，预期价格保持在行权价之下，收取权利金。</translation></message>
+    <message><source>Bear Put Spread</source><translation>熊市看跌价差</translation></message>
+    <message><source>Buy ATM put, sell OTM put (limited risk + reward).</source><translation>买入平值看跌期权，卖出虚值看跌期权，风险和收益均有限。</translation></message>
+    <message><source>Moderately bearish — capped downside profit but lower cost than long put.</source><translation>适度看跌，下跌收益有限，成本低于单买看跌期权。</translation></message>
+    <message><source>Bear Call Spread</source><translation>熊市看涨价差</translation></message>
+    <message><source>Sell ATM call, buy OTM call for protection.</source><translation>卖出平值看涨期权，买入虚值看涨期权作为保护。</translation></message>
+    <message><source>Mildly bearish — credit spread; max profit when price stays below ATM.</source><translation>温和看跌，净收权利金。当价格保持在平值行权价以下时盈利最大。</translation></message>
+    <message><source>Put Ratio Back Spread</source><translation>看跌反向比率价差</translation></message>
+    <message><source>Sell 1 ITM put, buy 2 OTM puts.</source><translation>卖出 1 份实值看跌期权，买入 2 份虚值看跌期权。</translation></message>
+    <message><source>Strongly bearish with limited upside — profits from a sharp move down.</source><translation>强烈看跌，上行风险有限，价格急跌时获利。</translation></message>
+    <message><source>Synthetic Short</source><translation>合成空头</translation></message>
+    <message><source>Sell ATM call + buy ATM put — mimics a short futures position.</source><translation>卖出平值看涨期权并买入平值看跌期权，模拟期货空头。</translation></message>
+    <message><source>Strongly bearish — equivalent risk to short futures.</source><translation>强烈看跌，风险相当于期货空头。</translation></message>
+    <message><source>Iron Condor</source><translation>铁鹰式</translation></message>
+    <message><source>Sell OTM put + sell OTM call, both wings hedged.</source><translation>卖出虚值看跌和看涨期权，两翼均设有保护。</translation></message>
+    <message><source>Range-bound view — earn premium when price stays inside the inner strikes.</source><translation>预期区间震荡，价格在两个内侧行权价之间时赚取权利金。</translation></message>
+    <message><source>Iron Butterfly</source><translation>铁蝶式</translation></message>
+    <message><source>Short ATM call + short ATM put, hedged with OTM wings.</source><translation>卖出平值看涨和看跌期权，用虚值期权保护两翼。</translation></message>
+    <message><source>Sharp range-bound view at ATM — max profit when price expires at ATM.</source><translation>预期价格在平值附近窄幅波动，到期价格等于平值行权价时盈利最大。</translation></message>
+    <message><source>Short Straddle</source><translation>卖出跨式</translation></message>
+    <message><source>Sell ATM call + sell ATM put.</source><translation>卖出平值看涨和看跌期权。</translation></message>
+    <message><source>Strong neutral view — earn maximum premium, unlimited risk on either side.</source><translation>预期价格稳定，收取较高权利金，双向均有较大风险，上涨时亏损无上限。</translation></message>
+    <message><source>Short Strangle</source><translation>卖出宽跨式</translation></message>
+    <message><source>Sell OTM call + sell OTM put.</source><translation>卖出虚值看涨和看跌期权。</translation></message>
+    <message><source>Range-bound view with cushion — wider profit zone than short straddle.</source><translation>预期区间震荡，比卖出跨式的盈利区间更宽。</translation></message>
+    <message><source>Long Straddle</source><translation>买入跨式</translation></message>
+    <message><source>Buy ATM call + buy ATM put.</source><translation>买入平值看涨和看跌期权。</translation></message>
+    <message><source>Expect a big move in either direction — profits from volatility expansion.</source><translation>预期双向大幅波动，波动率扩大时受益。</translation></message>
+    <message><source>Long Strangle</source><translation>买入宽跨式</translation></message>
+    <message><source>Buy OTM call + buy OTM put.</source><translation>买入虚值看涨和看跌期权。</translation></message>
+    <message><source>Expect a big move in either direction — cheaper than straddle, needs bigger move.</source><translation>预期双向大幅波动，成本低于跨式，但需要更大的价格变动。</translation></message>
+    <message><source>Call Butterfly</source><translation>看涨蝶式</translation></message>
+    <message><source>Buy 1 OTM call, sell 2 ATM calls, buy 1 OTM call further out.</source><translation>买入 1 份低行权价看涨期权，卖出 2 份平值看涨期权，再买入 1 份高行权价看涨期权。</translation></message>
+    <message><source>Pinpoint neutral — max profit if price expires at ATM, capped risk.</source><translation>预期价格精准落在平值附近，到期价格等于平值行权价时盈利最大，风险有限。</translation></message>
+    <message><source>Put Butterfly</source><translation>看跌蝶式</translation></message>
+    <message><source>Buy 1 ITM put, sell 2 ATM puts, buy 1 OTM put.</source><translation>买入 1 份实值看跌期权，卖出 2 份平值看跌期权，再买入 1 份虚值看跌期权。</translation></message>
 </context>
 <context>
     <name>fincept::screens::fno::TemplatePickerPanel</name>
@@ -76321,19 +82408,19 @@ Target P/L: %3</source>
     </message>
     <message>
         <source>W:</source>
-        <translation>W:</translation>
+        <translation>宽度</translation>
     </message>
     <message>
         <source>S:</source>
-        <translation>S:</translation>
+        <translation>偏移</translation>
     </message>
     <message>
         <source>L:</source>
-        <translation>L:</translation>
+        <translation>手数</translation>
     </message>
     <message>
         <source>+ ADD LEG</source>
-        <translation>+ 添加腿</translation>
+        <translation>+ 添加策略腿</translation>
     </message>
     <message>
         <source>USE</source>
@@ -81623,11 +87710,11 @@ X-API-Key: xyz</translation>
     </message>
     <message>
         <source>No Databento API key configured</source>
-        <translation>未配置 Databento API key</translation>
+        <translation>未配置 Databento API 密钥</translation>
     </message>
     <message>
         <source>Add a key in Settings → Credentials → Databento.</source>
-        <translation>在 设置 → 凭据 → Databento 中添加 key。</translation>
+        <translation>在“设置 → 凭据 → Databento”中添加密钥。</translation>
     </message>
     <message>
         <source>Fetching %1 …</source>
@@ -81668,6 +87755,782 @@ X-API-Key: xyz</translation>
     <message>
         <source>Fetch failed</source>
         <translation>获取失败</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>No listed options for %1</source>
+        <translation>%1 没有上市期权</translation>
+    </message>
+    <message>
+        <source>No option chain for %1</source>
+        <translation>没有 %1 的期权链</translation>
+    </message>
+    <message>
+        <source>BACK TO %1</source>
+        <translation>返回 %1</translation>
+    </message>
+    <message>
+        <source>Equity derivative surfaces</source>
+        <translation>权益衍生品曲面</translation>
+    </message>
+    <message>
+        <source>Fixed income surfaces</source>
+        <translation>固定收益曲面</translation>
+    </message>
+    <message>
+        <source>FX surfaces</source>
+        <translation>外汇曲面</translation>
+    </message>
+    <message>
+        <source>Credit surfaces</source>
+        <translation>信用曲面</translation>
+    </message>
+    <message>
+        <source>Commodity surfaces</source>
+        <translation>商品曲面</translation>
+    </message>
+    <message>
+        <source>Risk surfaces</source>
+        <translation>风险曲面</translation>
+    </message>
+    <message>
+        <source>Macro surfaces</source>
+        <translation>宏观曲面</translation>
+    </message>
+    <message>
+        <source>Volatility surface</source>
+        <translation>波动率曲面</translation>
+    </message>
+    <message>
+        <source>Volatility skew</source>
+        <translation>波动率偏斜</translation>
+    </message>
+    <message>
+        <source>Local volatility surface</source>
+        <translation>局部波动率曲面</translation>
+    </message>
+    <message>
+        <source>Yield curve surface</source>
+        <translation>收益率曲面</translation>
+    </message>
+    <message>
+        <source>Swaption volatility cube</source>
+        <translation>互换期权波动率立方体</translation>
+    </message>
+    <message>
+        <source>FX volatility surface</source>
+        <translation>外汇波动率曲面</translation>
+    </message>
+    <message>
+        <source>CDS spread surface</source>
+        <translation>CDS 利差曲面</translation>
+    </message>
+    <message>
+        <source>Commodity futures curve</source>
+        <translation>商品期货曲线</translation>
+    </message>
+    <message>
+        <source>Contango &amp; backwardation</source>
+        <translation>期货升水与贴水</translation>
+    </message>
+    <message>
+        <source>Correlation matrix</source>
+        <translation>相关系数矩阵</translation>
+    </message>
+    <message>
+        <source>PCA factor surface</source>
+        <translation>PCA 因子曲面</translation>
+    </message>
+    <message>
+        <source>Value at risk surface</source>
+        <translation>风险价值（VaR）曲面</translation>
+    </message>
+    <message>
+        <source>Stress test P&amp;L</source>
+        <translation>压力测试盈亏</translation>
+    </message>
+    <message>
+        <source>Inflation expectations</source>
+        <translation>通胀预期</translation>
+    </message>
+    <message>
+        <source>Surface Analytics</source>
+        <translation>曲面分析</translation>
+    </message>
+    <message>
+        <source>Regenerated synthetic sample data — this surface has no live source.</source>
+        <translation>已重新生成合成样本数据，此曲面没有实时数据源。</translation>
+    </message>
+    <message>
+        <source>Regenerated synthetic sample data — no Databento API key configured.</source>
+        <translation>已重新生成合成样本数据，未配置 Databento API 密钥。</translation>
+    </message>
+    <message>
+        <source>Waiting for a live %1 quote</source>
+        <translation>正在等待 %1 的实时报价</translation>
+    </message>
+    <message>
+        <source>No live spot price for %1 yet, and an option surface can't be built without one. A quote has been requested - press FETCH again in a moment.</source>
+        <translation>尚未收到 %1 的实时现货价，无法构建期权曲面。已请求报价，请稍后再次点击“获取”。</translation>
+    </message>
+    <message>
+        <source>no data rows found</source>
+        <translation>未找到数据行</translation>
+    </message>
+    <message>
+        <source>CSV import failed: %1</source>
+        <translation>CSV 导入失败：%1</translation>
+    </message>
+    <message>
+        <source>Imported %1 rows from %2</source>
+        <translation>已从 %2 导入 %1 行</translation>
+    </message>
+    <message>
+        <source>SAMPLE DATA — synthetic values, not a live market surface. Do not trade or quote from this.</source>
+        <translation>样本数据 — 当前显示的是合成数据，无实时市场报价。请勿用于交易或报价。</translation>
+    </message>
+    <message>
+        <source>Synthetic data warning</source>
+        <translation>合成数据警告</translation>
+    </message>
+    <message>
+        <source>Computed %1 from %2 symbol(s) x %3 trading days of daily closes.</source>
+        <translation>已使用 %2 个标的、%3 个交易日的收盘价计算 %1。</translation>
+    </message>
+    <message>
+        <source> Windows / horizons longer than the sample use all of it.</source>
+        <translation> 窗口或期限超过样本长度时使用全部样本。</translation>
+    </message>
+    <message>
+        <source> The sample is short - widen the date range for stable estimates.</source>
+        <translation> 样本较短，请扩大日期范围以获得更稳定的估计值。</translation>
+    </message>
+    <message>
+        <source>Factor exposure needs factor-return series (size, value, momentum ...) that daily closes do not carry - this surface is still sample data.</source>
+        <translation>计算因子敞口需要规模、价值、动量等因子的收益率序列，仅凭每日收盘价无法计算。此曲面仍显示样本数据。</translation>
+    </message>
+    <message>
+        <source>Beta is measured against SPY - add SPY to the basket and fetch again. This surface is still sample data.</source>
+        <translation>Beta 以 SPY 为基准。请将 SPY 加入篮子后重新获取，此曲面仍显示样本数据。</translation>
+    </message>
+    <message>
+        <source>Correlation needs at least two symbols in the basket.</source>
+        <translation>计算相关性需要在篮子中至少添加两个标的。</translation>
+    </message>
+    <message>
+        <source>PCA needs at least two symbols in the basket.</source>
+        <translation>PCA 需要在篮子中至少添加两个标的。</translation>
+    </message>
+    <message>
+        <source>Strike window / DTE range matched no listed contract on some surfaces — showing their full chain.</source>
+        <translation>部分曲面在所选行权价和到期天数（DTE）范围内没有上市合约，已显示完整期权链。</translation>
+    </message>
+    <message>
+        <source>The response carried no grid for the surface on screen — it is still showing sample data.</source>
+        <translation>响应未包含当前曲面的网格，仍显示样本数据。</translation>
+    </message>
+    <message>
+        <source>Strike window / DTE range matched no listed contract — showing the full chain.</source>
+        <translation>所选行权价和到期天数（DTE）范围内没有上市合约，已显示完整期权链。</translation>
+    </message>
+    <message>
+        <source>The response replaced no grid for the surface on screen — it is still showing sample data.</source>
+        <translation>响应未更新当前曲面的网格，仍显示样本数据。</translation>
+    </message>
+    <message>
+        <source>Loading the delayed %1 option chain…</source>
+        <translation>正在加载 %1 延迟期权链…</translation>
+    </message>
+    <message>
+        <source>the delayed quote feed answered nothing</source>
+        <translation>延迟行情源未响应</translation>
+    </message>
+    <message>
+        <source>Delayed option chain unavailable</source>
+        <translation>延迟期权链不可用</translation>
+    </message>
+    <message>
+        <source>Refresh failed — showing the saved chain</source>
+        <translation>刷新失败，显示已保存的期权链</translation>
+    </message>
+    <message>
+        <source>the chain has no expiry with enough quoted strikes to draw a surface</source>
+        <translation>各到期日有报价的行权价均不足以绘制曲面</translation>
+    </message>
+    <message>
+        <source>Delayed option chain too thin</source>
+        <translation>延迟期权链报价不足</translation>
+    </message>
+    <message>
+        <source>Delayed %1 chain: %2 expiries × %3 strikes from %4</source>
+        <translation>%1 延迟期权链：%2 个到期日 × %3 个行权价，来源 %4</translation>
+    </message>
+    <message>
+        <source>DELAYED — %1 option chain from %2, quotes as of %3. Free public data, about 15 minutes behind the market; FETCH loads Databento.</source>
+        <translation>延迟行情 — %1 期权链来自 %2，报价截至 %3。免费公开数据约滞后市场 15 分钟。点击“获取”加载 Databento 数据。</translation>
+    </message>
+    <message>
+        <source>public delayed quotes</source>
+        <translation>公开延迟行情</translation>
+    </message>
+    <message>
+        <source>Queued — the delayed %1 option chain loads after the other loads running now; the sample surface stays until it arrives.</source>
+        <translation>已排队，其他加载完成后将加载 %1 延迟期权链。在此之前显示样本曲面。</translation>
+    </message>
+    <message>
+        <source>Loading the delayed %1 option chain (free public quotes)… the sample surface stays until it arrives.</source>
+        <translation>正在加载 %1 延迟期权链（免费公开行情）… 加载完成前显示样本曲面。</translation>
+    </message>
+    <message>
+        <source>No free delayed chain for %1 (%2) — REFRESH retries.</source>
+        <translation>没有 %1 的免费延迟期权链（%2），点击“刷新”重试。</translation>
+    </message>
+    <message>
+        <source>Real data: add a Databento API key in Settings &gt; Credentials.</source>
+        <translation>要获取真实数据，请在“设置 &gt; 凭据”中添加 Databento API 密钥。</translation>
+    </message>
+    <message>
+        <source>The free delayed feed (Cboe, Yahoo Finance as the fallback) has no option chain for %1, so there is no surface to draw. Options trade on US-listed stocks, ETFs and indices.</source>
+        <translation>免费延迟行情（Cboe，备用源为 Yahoo Finance）未提供 %1 的期权链，无法绘制曲面。可查询有期权交易的美国上市股票、ETF 和指数。</translation>
+    </message>
+    <message>
+        <source>Too few quotes for a %1 surface</source>
+        <translation>%1 的报价不足以绘制曲面</translation>
+    </message>
+    <message>
+        <source>The delayed %1 chain has no expiry with enough quoted strikes to draw a surface.</source>
+        <translation>在 %1 延迟期权链中，各到期日有报价的行权价均不足以绘制曲面。</translation>
+    </message>
+    <message>
+        <source>The free delayed source (Cboe, with Yahoo Finance as the fallback) returned no chain for %1 — it may have no listed options, or the feed did not answer.</source>
+        <translation>免费延迟行情（Cboe，备用源为 Yahoo Finance）未返回 %1 的期权链。可能没有上市期权，也可能数据源未响应。</translation>
+    </message>
+    <message>
+        <source>Pick another underlying in the ASSET box on the left — any US stock, ETF or index.</source>
+        <translation>在左侧“资产”框中选择其他标的，可选美股、ETF 或指数。</translation>
+    </message>
+    <message>
+        <source>OPEN %1</source>
+        <translation>打开 %1</translation>
+    </message>
+    <message>
+        <source>Show the %1 surfaces</source>
+        <translation>显示 %1 的曲面</translation>
+    </message>
+    <message>
+        <source>Delayed public quotes</source>
+        <translation>公开延迟行情</translation>
+    </message>
+    <message>
+        <source>listed option chain</source>
+        <translation>上市期权链</translation>
+    </message>
+    <message>
+        <source>underlying</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>quotes as of %1</source>
+        <translation>报价截至 %1</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>VaR</source>
+        <translation>风险价值（VaR）</translation>
+    </message>
+    <message>
+        <source>Correlation</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>PCA</source>
+        <translation>主成分分析（PCA）</translation>
+    </message>
+    <message>
+        <source>DTE</source>
+        <translation>到期天数</translation>
+    </message>
+    <message>
+        <source>IV %</source>
+        <translation>隐含波动率 %</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>THETA</source>
+        <translation>Theta</translation>
+    </message>
+    <message>
+        <source>SKEW %</source>
+        <translation>偏斜 %</translation>
+    </message>
+    <message>
+        <source>LV %</source>
+        <translation>局部波动率 %</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>MATURITY</source>
+        <translation>到期期限</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>YIELD %</source>
+        <translation>收益率 %</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>TENOR</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>VOL bp</source>
+        <translation>波动率 bp</translation>
+    </message>
+    <message>
+        <source>RATING</source>
+        <translation>评级</translation>
+    </message>
+    <message>
+        <source>SPREAD bp</source>
+        <translation>利差 bp</translation>
+    </message>
+    <message>
+        <source>BASIS bp</source>
+        <translation>基差 bp</translation>
+    </message>
+    <message>
+        <source>REAL YLD %</source>
+        <translation>实际收益率 %</translation>
+    </message>
+    <message>
+        <source>FWD PERIOD</source>
+        <translation>远期区间</translation>
+    </message>
+    <message>
+        <source>FWD RATE %</source>
+        <translation>远期利率 %</translation>
+    </message>
+    <message>
+        <source>START TENOR</source>
+        <translation>起始期限</translation>
+    </message>
+    <message>
+        <source>VOL %</source>
+        <translation>波动率 %</translation>
+    </message>
+    <message>
+        <source>CONTRACT</source>
+        <translation>合约</translation>
+    </message>
+    <message>
+        <source>FWD PTS</source>
+        <translation>远期点数</translation>
+    </message>
+    <message>
+        <source>PAIR</source>
+        <translation>货币对</translation>
+    </message>
+    <message>
+        <source>ENTITY</source>
+        <translation>参考实体</translation>
+    </message>
+    <message>
+        <source>FROM RATING</source>
+        <translation>初始评级</translation>
+    </message>
+    <message>
+        <source>PROB %</source>
+        <translation>概率 %</translation>
+    </message>
+    <message>
+        <source>TO RATING</source>
+        <translation>目标评级</translation>
+    </message>
+    <message>
+        <source>RECOVERY %</source>
+        <translation>回收率 %</translation>
+    </message>
+    <message>
+        <source>SECTOR</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>SENIORITY</source>
+        <translation>偿付顺序</translation>
+    </message>
+    <message>
+        <source>COMMODITY</source>
+        <translation>商品</translation>
+    </message>
+    <message>
+        <source>PRICE</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>PRODUCT</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>SPREAD $/bbl</source>
+        <translation>价差 $/bbl</translation>
+    </message>
+    <message>
+        <source>ROLL %</source>
+        <translation>展期收益率 %</translation>
+    </message>
+    <message>
+        <source>ASSET</source>
+        <translation>资产</translation>
+    </message>
+    <message>
+        <source>CORR</source>
+        <translation>相关系数</translation>
+    </message>
+    <message>
+        <source>LOADING</source>
+        <translation>载荷</translation>
+    </message>
+    <message>
+        <source>PC</source>
+        <translation>主成分</translation>
+    </message>
+    <message>
+        <source>CONFIDENCE</source>
+        <translation>置信度</translation>
+    </message>
+    <message>
+        <source>HORIZON</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>VaR %</source>
+        <translation>风险价值 %</translation>
+    </message>
+    <message>
+        <source>P&amp;L %</source>
+        <translation>盈亏 %</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>SCENARIO</source>
+        <translation>情景</translation>
+    </message>
+    <message>
+        <source>EXPOSURE</source>
+        <translation>敞口</translation>
+    </message>
+    <message>
+        <source>FACTOR</source>
+        <translation>因子</translation>
+    </message>
+    <message>
+        <source>BID-ASK bp</source>
+        <translation>买卖价差 bp</translation>
+    </message>
+    <message>
+        <source>DRAWDOWN %</source>
+        <translation>回撤 %</translation>
+    </message>
+    <message>
+        <source>WINDOW</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>BETA</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>DIV $</source>
+        <translation>股息 $</translation>
+    </message>
+    <message>
+        <source>SERIES</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>BREAKEVEN %</source>
+        <translation>盈亏平衡通胀率 %</translation>
+    </message>
+    <message>
+        <source>MEETING</source>
+        <translation>会议</translation>
+    </message>
+    <message>
+        <source>MONTH</source>
+        <translation>月份</translation>
+    </message>
+    <message>
+        <source>RATE %</source>
+        <translation>利率 %</translation>
+    </message>
+    <message>
+        <source>CENTRAL BANK</source>
+        <translation>央行</translation>
+    </message>
+    <message>
+        <source>YIELD CURVE</source>
+        <translation>收益率曲线</translation>
+    </message>
+    <message>
+        <source>YIELD CURVE  %1</source>
+        <translation>收益率曲线  %1</translation>
+    </message>
+    <message>
+        <source>Maturity (months)</source>
+        <translation>到期期限（月）</translation>
+    </message>
+    <message>
+        <source>Yield %</source>
+        <translation>收益率 %</translation>
+    </message>
+    <message>
+        <source>CONTANGO / BACKWARDATION</source>
+        <translation>期货升水与贴水</translation>
+    </message>
+    <message>
+        <source>Contract month</source>
+        <translation>合约月份</translation>
+    </message>
+    <message>
+        <source>Roll %</source>
+        <translation>展期收益率 %</translation>
+    </message>
+    <message>
+        <source>FUTURES TERM STRUCTURE</source>
+        <translation>期货期限结构</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>CRACK / CRUSH SPREAD</source>
+        <translation>裂解 / 压榨价差</translation>
+    </message>
+    <message>
+        <source>Spread $/bbl</source>
+        <translation>价差 $/bbl</translation>
+    </message>
+    <message>
+        <source>FX FORWARD POINTS</source>
+        <translation>外汇远期点数</translation>
+    </message>
+    <message>
+        <source>Tenor (months)</source>
+        <translation>期限（月）</translation>
+    </message>
+    <message>
+        <source>Deferred contract (C+n, expiry order)</source>
+        <translation>远月合约（C+n，按到期顺序）</translation>
+    </message>
+    <message>
+        <source>Fwd points</source>
+        <translation>远期点数</translation>
+    </message>
+    <message>
+        <source>Breakeven %</source>
+        <translation>盈亏平衡通胀率 %</translation>
+    </message>
+    <message>
+        <source>Horizon (years)</source>
+        <translation>期限（年）</translation>
+    </message>
+    <message>
+        <source>INFLATION EXPECTATIONS</source>
+        <translation>通胀预期</translation>
+    </message>
+    <message>
+        <source>RATE PATH</source>
+        <translation>利率路径</translation>
+    </message>
+    <message>
+        <source>Meetings ahead</source>
+        <translation>未来会议次数</translation>
+    </message>
+    <message>
+        <source>Contract months ahead (0 = current month)</source>
+        <translation>距合约月的月数（0 为当月）</translation>
+    </message>
+    <message>
+        <source>Rate %</source>
+        <translation>利率 %</translation>
+    </message>
+    <message>
+        <source>UNKNOWN</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>VOL SURFACE</source>
+        <translation>波动率曲面</translation>
+    </message>
+    <message>
+        <source>SKEW</source>
+        <translation>偏斜</translation>
+    </message>
+    <message>
+        <source>LOCAL VOL</source>
+        <translation>局部波动率</translation>
+    </message>
+    <message>
+        <source>SWAPTION VOL</source>
+        <translation>互换期权波动率</translation>
+    </message>
+    <message>
+        <source>CAP/FLOOR</source>
+        <translation>利率上限 / 下限</translation>
+    </message>
+    <message>
+        <source>BOND SPREAD</source>
+        <translation>债券利差</translation>
+    </message>
+    <message>
+        <source>OIS BASIS</source>
+        <translation>OIS 基差</translation>
+    </message>
+    <message>
+        <source>REAL YIELD</source>
+        <translation>实际收益率</translation>
+    </message>
+    <message>
+        <source>FWD RATE</source>
+        <translation>远期利率</translation>
+    </message>
+    <message>
+        <source>FX VOL</source>
+        <translation>外汇波动率</translation>
+    </message>
+    <message>
+        <source>FX FORWARD</source>
+        <translation>外汇远期</translation>
+    </message>
+    <message>
+        <source>XCCY BASIS</source>
+        <translation>跨币种基差</translation>
+    </message>
+    <message>
+        <source>CDS SPREAD</source>
+        <translation>CDS 利差</translation>
+    </message>
+    <message>
+        <source>TRANSITION</source>
+        <translation>评级迁移</translation>
+    </message>
+    <message>
+        <source>RECOVERY</source>
+        <translation>回收率</translation>
+    </message>
+    <message>
+        <source>CMDTY FWD</source>
+        <translation>商品远期</translation>
+    </message>
+    <message>
+        <source>CMDTY VOL</source>
+        <translation>商品波动率</translation>
+    </message>
+    <message>
+        <source>CRACK/CRUSH</source>
+        <translation>裂解 / 压榨</translation>
+    </message>
+    <message>
+        <source>CONTANGO</source>
+        <translation>升贴水</translation>
+    </message>
+    <message>
+        <source>CORRELATION</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>VAR</source>
+        <translation>风险价值</translation>
+    </message>
+    <message>
+        <source>STRESS TEST</source>
+        <translation>压力测试</translation>
+    </message>
+    <message>
+        <source>FACTOR EXP</source>
+        <translation>因子敞口</translation>
+    </message>
+    <message>
+        <source>LIQUIDITY</source>
+        <translation>流动性</translation>
+    </message>
+    <message>
+        <source>DRAWDOWN</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>IMPL DIV</source>
+        <translation>隐含股息</translation>
+    </message>
+    <message>
+        <source>INFLATION</source>
+        <translation>通胀</translation>
+    </message>
+    <message>
+        <source>EQUITY DERIV</source>
+        <translation>权益衍生品</translation>
+    </message>
+    <message>
+        <source>FIXED INCOME</source>
+        <translation>固定收益</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>CREDIT</source>
+        <translation>信用</translation>
+    </message>
+    <message>
+        <source>COMMODITIES</source>
+        <translation>大宗商品</translation>
+    </message>
+    <message>
+        <source>RISK</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>MACRO</source>
+        <translation>宏观</translation>
     </message>
 </context>
 <context>
@@ -81784,6 +88647,214 @@ X-API-Key: xyz</translation>
         <source>No Databento source for this surface — viewing synthetic data</source>
         <translation>此曲面无 Databento 数据源 — 正在查看合成数据</translation>
     </message>
+    <message>
+        <source>Any US stock, ETF or index</source>
+        <translation>美股、ETF 或指数</translation>
+    </message>
+    <message>
+        <source>no US-listed options</source>
+        <translation>没有在美国上市的期权</translation>
+    </message>
+    <message>
+        <source>Underlying symbol</source>
+        <translation>标的代码</translation>
+    </message>
+    <message>
+        <source>Underlying %1</source>
+        <translation>标的 %1</translation>
+    </message>
+    <message>
+        <source>not configured</source>
+        <translation>未配置</translation>
+    </message>
+    <message>
+        <source>Fetch this surface from Databento</source>
+        <translation>从 Databento 获取此曲面</translation>
+    </message>
+    <message>
+        <source>Set by the selected surface — each surface reads one Databento dataset.</source>
+        <translation>由所选曲面决定，每个曲面读取一个 Databento 数据集。</translation>
+    </message>
+    <message>
+        <source>Databento dataset</source>
+        <translation>Databento 数据集</translation>
+    </message>
+    <message>
+        <source>Spot price</source>
+        <translation>现货价</translation>
+    </message>
+    <message>
+        <source>Data tier</source>
+        <translation>数据类型</translation>
+    </message>
+    <message>
+        <source>Underlying of the option surfaces: any US-listed stock, ETF or index with listed options. Enter also tries a ticker the search does not know, e.g. XSP or DJX.</source>
+        <translation>期权曲面标的可选有上市期权的美国上市股票、ETF 或指数。对未收录的代码（如 XSP、DJX），也可按回车键尝试查询。</translation>
+    </message>
+    <message>
+        <source>Option underlying</source>
+        <translation>期权标的</translation>
+    </message>
+    <message>
+        <source>Use %1 as the underlying</source>
+        <translation>使用 %1 作为标的</translation>
+    </message>
+    <message>
+        <source>Keeps the strikes within ± this % of spot from the fetched option chain.</source>
+        <translation>仅保留期权链中相对现货价上下浮动不超过此百分比的行权价。</translation>
+    </message>
+    <message>
+        <source>Keeps the expiries at least this many days out from the fetched option chain.</source>
+        <translation>仅保留期权链中距离到期至少有这些天数的合约。</translation>
+    </message>
+    <message>
+        <source>Keeps the expiries at most this many days out from the fetched option chain.</source>
+        <translation>仅保留期权链中距离到期至多有这些天数的合约。</translation>
+    </message>
+    <message>
+        <source>Implied vol is solved by the data provider; the solver cannot be chosen.</source>
+        <translation>隐含波动率由数据提供商计算，无法选择求解方法。</translation>
+    </message>
+    <message>
+        <source>Spot: %1</source>
+        <translation>现货价：%1</translation>
+    </message>
+    <message>
+        <source>configured</source>
+        <translation>已配置</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实时</translation>
+    </message>
+    <message>
+        <source>COMPUTED</source>
+        <translation>计算值</translation>
+    </message>
+    <message>
+        <source>EQUITIES</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>DEMO</source>
+        <translation>样本</translation>
+    </message>
+    <message>
+        <source>UNKNOWN</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>OPRA options definitions joined to CBBO snapshot, BS-implied vol</source>
+        <translation>将 OPRA 期权合约信息与 CBBO 快照匹配，通过 BS 模型计算隐含波动率</translation>
+    </message>
+    <message>
+        <source>Black-Scholes delta from CBBO mid</source>
+        <translation>用 CBBO 中间价计算 Black-Scholes Delta</translation>
+    </message>
+    <message>
+        <source>Black-Scholes gamma from CBBO mid</source>
+        <translation>用 CBBO 中间价计算 Black-Scholes Gamma</translation>
+    </message>
+    <message>
+        <source>Black-Scholes vega from CBBO mid</source>
+        <translation>用 CBBO 中间价计算 Black-Scholes Vega</translation>
+    </message>
+    <message>
+        <source>Black-Scholes theta from CBBO mid</source>
+        <translation>用 CBBO 中间价计算 Black-Scholes Theta</translation>
+    </message>
+    <message>
+        <source>IV skew across delta buckets and tenors</source>
+        <translation>不同 Delta 分组和期限的 IV 偏斜</translation>
+    </message>
+    <message>
+        <source>Dupire local vol from BS implied vol surface</source>
+        <translation>由 BS 隐含波动率曲面计算 Dupire 局部波动率</translation>
+    </message>
+    <message>
+        <source>Approx. yields of CBOT Treasury futures (ZT/ZF/ZN/TN/ZB/UB): 6% notional bond at each settlement, CTD-like maturity - not a cash curve (typically within ~5-20 bp)</source>
+        <translation>CBOT 美国国债期货（ZT/ZF/ZN/TN/ZB/UB）近似收益率。按结算价、6% 名义债券及接近最便宜可交割券的期限估算，通常与现券曲线相差约 5–20 bp</translation>
+    </message>
+    <message>
+        <source>No Databento source — synthetic data</source>
+        <translation>无 Databento 数据源，显示合成数据</translation>
+    </message>
+    <message>
+        <source>Average fed funds rate implied by CME 30-day fed funds futures (ZQ, 100 - price) over each forward window</source>
+        <translation>CME 30 天联邦基金期货（ZQ，100 − 价格）隐含的各远期窗口平均联邦基金利率</translation>
+    </message>
+    <message>
+        <source>CME FX futures (6E/6B/6J/6A/6C/6S): deferred minus front contract settlement, in quote points (contracts counted in expiry order, not months)</source>
+        <translation>CME 外汇期货（6E/6B/6J/6A/6C/6S）远月与近月合约结算价之差，单位为报价点，按到期先后而非月份排列合约</translation>
+    </message>
+    <message>
+        <source>CME futures definitions and daily settlements</source>
+        <translation>CME 期货合约信息和每日结算价</translation>
+    </message>
+    <message>
+        <source>Daily realised vol from futures settlements</source>
+        <translation>由期货结算价计算每日已实现波动率</translation>
+    </message>
+    <message>
+        <source>Crack/crush spreads computed from related futures</source>
+        <translation>由相关期货计算裂解 / 压榨价差</translation>
+    </message>
+    <message>
+        <source>Term-structure shape from daily settlement curve</source>
+        <translation>每日结算价曲线反映的期限结构形态</translation>
+    </message>
+    <message>
+        <source>Pairwise correlation from equities daily returns</source>
+        <translation>股票日收益率的两两相关系数</translation>
+    </message>
+    <message>
+        <source>Principal components of basket returns</source>
+        <translation>篮子收益率的主成分</translation>
+    </message>
+    <message>
+        <source>Value-at-Risk by confidence and horizon</source>
+        <translation>不同置信度与持有期限的风险价值</translation>
+    </message>
+    <message>
+        <source>Scenario PnL from user-defined shock vectors</source>
+        <translation>根据用户指定的冲击向量计算情景盈亏</translation>
+    </message>
+    <message>
+        <source>Factor loadings via OLS on basket returns</source>
+        <translation>对篮子收益率进行 OLS 回归得到的因子载荷</translation>
+    </message>
+    <message>
+        <source>Open interest / volume across strike×expiry</source>
+        <translation>按行权价和到期日划分的持仓量 / 成交量</translation>
+    </message>
+    <message>
+        <source>Rolling drawdown across windows</source>
+        <translation>不同窗口的滚动回撤</translation>
+    </message>
+    <message>
+        <source>Rolling beta vs SPY across horizons</source>
+        <translation>不同期限相对 SPY 的滚动 Beta</translation>
+    </message>
+    <message>
+        <source>Implied dividend yield from put-call parity</source>
+        <translation>由看涨看跌期权平价关系推导的隐含股息率</translation>
+    </message>
+    <message>
+        <source>US policy-rate path by contract month implied by CME fed funds (ZQ) and 1M SOFR (SR1) futures - US only (no GLBX source for other central banks)</source>
+        <translation>按合约月展示 CME 联邦基金（ZQ）和 1 个月 SOFR（SR1）期货隐含的美国政策利率路径。仅限美国，GLBX 不提供其他央行数据</translation>
+    </message>
+    <message>
+        <source>Brent</source>
+        <translation>Brent 法</translation>
+    </message>
+    <message>
+        <source>Bisection</source>
+        <translation>二分法</translation>
+    </message>
+    <message>
+        <source>Newton-Raphson</source>
+        <translation>牛顿–拉夫森法</translation>
+    </message>
 </context>
 <context>
     <name>fincept::surface::SurfaceDataInspector</name>
@@ -81858,6 +88929,54 @@ X-API-Key: xyz</translation>
     <message>
         <source>CSV files (*.csv)</source>
         <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Could not save %1: %2</source>
+        <translation>无法保存 %1：%2</translation>
+    </message>
+    <message>
+        <source>Volatility surface</source>
+        <translation>波动率曲面</translation>
+    </message>
+    <message>
+        <source>Strike</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>Days to expiry</source>
+        <translation>到期天数</translation>
+    </message>
+    <message>
+        <source>Implied volatility (IV)</source>
+        <translation>隐含波动率（IV）</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>最高价</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>最低价</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>收盘价</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
     </message>
 </context>
 <context>
@@ -88382,6 +95501,48 @@ It downloads several GB and runs in the background, so you can keep using the te
         <source>DEPLOY</source>
         <translation>部署</translation>
     </message>
+    <message>
+        <source>Save &amp; Run Workflow</source>
+        <translation>保存并运行工作流</translation>
+    </message>
+    <message>
+        <source>SAVE &amp; RUN (PAPER)</source>
+        <translation>保存并运行（模拟）</translation>
+    </message>
+    <message>
+        <source>SAVE &amp; RUN LIVE</source>
+        <translation>保存并实盘运行</translation>
+    </message>
+    <message>
+        <source>SAVE &amp; RUN WORKFLOW</source>
+        <translation>保存并运行工作流</translation>
+    </message>
+    <message>
+        <source>EXECUTION MODE</source>
+        <translation>执行模式</translation>
+    </message>
+    <message>
+        <source>PAPER — every order node is simulated (default)</source>
+        <translation>模拟盘 — 所有委托节点均模拟执行（默认）</translation>
+    </message>
+    <message>
+        <source>LIVE — order nodes set to "live" send REAL orders to your broker</source>
+        <translation>实盘 — 设为“live”的委托节点将向券商发送真实委托</translation>
+    </message>
+    <message>
+        <source>No order node in this workflow is set to live, so LIVE changes nothing yet. Set a node's Mode to "live" to let it trade.</source>
+        <translation>此工作流中没有委托节点设为实盘，切换到实盘暂时没有影响。将节点模式设为“live”才可进行实盘交易。</translation>
+    </message>
+    <message numerus="yes">
+        <source>In LIVE mode these %n node(s) act for real, with real money:</source>
+        <translation>
+            <numerusform>实盘模式下，以下 %n 个节点将使用真实资金执行实际操作：</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Type LIVE to confirm. Later runs started with EXECUTE will ask you to type it again.</source>
+        <translation>输入 LIVE 确认。之后点击“执行”时需再次输入。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::workflow::EdgeItem</name>
@@ -88448,6 +95609,46 @@ It downloads several GB and runs in the background, so you can keep using the te
         <source>FAILED  %1</source>
         <translation>失败  %1</translation>
     </message>
+    <message>
+        <source>RUNNING</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>Workflow</source>
+        <translation>工作流</translation>
+    </message>
+    <message>
+        <source>Result: %1 in %2</source>
+        <translation>结果：%1，耗时 %2</translation>
+    </message>
+    <message>
+        <source>completed</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>failed: %1</source>
+        <translation>运行失败：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n failed</source>
+        <translation>
+            <numerusform>%n 项失败</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n skipped</source>
+        <translation>
+            <numerusform>%n 项已跳过</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>RUN LOG</source>
+        <translation>运行日志</translation>
+    </message>
+    <message>
+        <source>Copy the run log to the clipboard</source>
+        <translation>将运行日志复制到剪贴板</translation>
+    </message>
 </context>
 <context>
     <name>fincept::workflow::NodeCanvas</name>
@@ -88458,6 +95659,10 @@ It downloads several GB and runs in the background, so you can keep using the te
     <message>
         <source>or right-click for quick add</source>
         <translation>或右键单击以快速添加</translation>
+    </message>
+    <message>
+        <source>Unavailable — %1</source>
+        <translation>不可用 — %1</translation>
     </message>
 </context>
 <context>
@@ -88566,6 +95771,338 @@ It downloads several GB and runs in the background, so you can keep using the te
         <source>Select a template:</source>
         <translation>选择一个模板：</translation>
     </message>
+    <message>
+        <source>SAVED</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>Delete %1 nodes</source>
+        <translation>删除 %1 个节点</translation>
+    </message>
+    <message>
+        <source>Delete node</source>
+        <translation>删除节点</translation>
+    </message>
+    <message>
+        <source>Duplicate %1 node(s)</source>
+        <translation>复制 %1 个节点</translation>
+    </message>
+    <message>
+        <source>Paste %1 node(s)</source>
+        <translation>粘贴 %1 个节点</translation>
+    </message>
+    <message>
+        <source>Build a workflow</source>
+        <translation>构建工作流</translation>
+    </message>
+    <message>
+        <source>Drag nodes from the palette, right-click the canvas for quick add, or start from a ready-made template.</source>
+        <translation>从面板拖入节点，右键点击画布快速添加，也可从现成模板开始。</translation>
+    </message>
+    <message>
+        <source>Nothing runs until you press EXECUTE</source>
+        <translation>点击“执行”后才会运行</translation>
+    </message>
+    <message>
+        <source>START FROM A TEMPLATE</source>
+        <translation>从模板开始</translation>
+    </message>
+    <message numerus="yes">
+        <source>Choose one of %n built-in templates</source>
+        <translation>
+            <numerusform>从 %n 个内置模板中选择</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>LOAD SAVED WORKFLOW</source>
+        <translation>加载已保存的工作流</translation>
+    </message>
+    <message>
+        <source>Open a workflow you saved earlier</source>
+        <translation>打开之前保存的工作流</translation>
+    </message>
+    <message>
+        <source>Load this template onto the canvas</source>
+        <translation>将此模板加载到画布</translation>
+    </message>
+    <message>
+        <source>OR START WITH</source>
+        <translation>也可从这里开始</translation>
+    </message>
+    <message>
+        <source>Duplicate %1</source>
+        <translation>复制 %1</translation>
+    </message>
+    <message>
+        <source>PARTIAL LOAD</source>
+        <translation>部分加载</translation>
+    </message>
+    <message>
+        <source>UNSAVED</source>
+        <translation>未保存</translation>
+    </message>
+    <message>
+        <source>Add %1</source>
+        <translation>添加 %1</translation>
+    </message>
+    <message>
+        <source>Delete %1</source>
+        <translation>删除 %1</translation>
+    </message>
+    <message>
+        <source>Clear all %1 node(s) and their connections?
+
+This can be undone with Ctrl+Z.</source>
+        <translation>清空全部 %1 个节点及其连接？
+
+可按 Ctrl+Z 撤销。</translation>
+    </message>
+    <message>
+        <source>Clear workflow</source>
+        <translation>清空工作流</translation>
+    </message>
+    <message>
+        <source>Importing replaces the %1 node(s) currently on the canvas.
+
+Continue?</source>
+        <translation>导入将替换画布上的 %1 个节点。
+
+继续？</translation>
+    </message>
+    <message>
+        <source>Could not import the workflow:
+
+%1</source>
+        <translation>无法导入工作流：
+
+%1</translation>
+    </message>
+    <message>
+        <source>DRAFT</source>
+        <translation>草稿</translation>
+    </message>
+    <message>
+        <source>%1 of %2 node(s) use a node type this version does not know and were skipped (together with their connections).</source>
+        <translation>共 %2 个节点，其中 %1 个节点的类型无法被当前版本识别，已连同相关连接一起跳过。</translation>
+    </message>
+    <message>
+        <source>There is nothing on the canvas to export.</source>
+        <translation>画布为空，没有可导出的内容。</translation>
+    </message>
+    <message>
+        <source>Could not export the workflow:
+
+%1</source>
+        <translation>无法导出工作流：
+
+%1</translation>
+    </message>
+    <message>
+        <source>EXPORTED %1</source>
+        <translation>已导出 %1</translation>
+    </message>
+    <message>
+        <source>Save Workflow</source>
+        <translation>保存工作流</translation>
+    </message>
+    <message>
+        <source>The workflow could not be saved:
+
+%1</source>
+        <translation>无法保存工作流：
+
+%1</translation>
+    </message>
+    <message>
+        <source>SAVE FAILED</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>SAVED %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>The workflow could not be loaded:
+
+%1</source>
+        <translation>无法加载工作流：
+
+%1</translation>
+    </message>
+    <message>
+        <source>Execute From Here</source>
+        <translation>从此处执行</translation>
+    </message>
+    <message>
+        <source>Execute Workflow</source>
+        <translation>执行工作流</translation>
+    </message>
+    <message numerus="yes">
+        <source>MODE: LIVE — %n node(s) can send real orders</source>
+        <translation>
+            <numerusform>模式：实盘 — %n 个节点可发送真实委托</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>MODE: LIVE — no order node is set to live; nothing reaches a broker</source>
+        <translation>模式：实盘 — 没有委托节点设为实盘，不会向券商发送委托</translation>
+    </message>
+    <message>
+        <source>MODE: PAPER — every order is simulated</source>
+        <translation>模式：模拟 — 所有委托均为模拟</translation>
+    </message>
+    <message numerus="yes">
+        <source>MODE: PAPER — %n order node(s) set to live will be simulated</source>
+        <translation>
+            <numerusform>模式：模拟 — 设置为实盘的 %n 个委托节点将模拟执行</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Workflow</source>
+        <translation>工作流</translation>
+    </message>
+    <message numerus="yes">
+        <source>…and %n more</source>
+        <translation>
+            <numerusform>…另有 %n 项</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Workflow not ready</source>
+        <translation>工作流验证未通过</translation>
+    </message>
+    <message>
+        <source>Fix these before running (offending nodes are outlined in red):
+
+%1</source>
+        <translation>运行前请修正以下问题（相关节点已用红框标出）：
+
+%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>  …and %n more</source>
+        <translation>
+            <numerusform>  …另有 %n 项</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>LIVE MODE — this run sends REAL orders with REAL money:
+
+%1
+
+Type LIVE to run, or Cancel.</source>
+        <translation>实盘模式 — 本次运行将使用真实资金发送真实委托：
+
+%1
+
+输入 LIVE 运行，或点击取消。</translation>
+    </message>
+    <message>
+        <source>Not confirmed — nothing was run.</source>
+        <translation>未确认，没有执行任何操作。</translation>
+    </message>
+    <message numerus="yes">
+        <source>This run can place %n paper order(s).</source>
+        <translation>
+            <numerusform>本次运行可提交 %n 笔模拟委托。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>This run can change or cancel paper orders.</source>
+        <translation>本次运行可修改或撤销模拟委托。</translation>
+    </message>
+    <message>
+        <source>PAPER mode: these order nodes trade the paper account only — nothing reaches a broker.
+
+%1</source>
+        <translation>模拟模式：以下委托节点只操作模拟账户，不向券商发送委托。
+
+%1</translation>
+    </message>
+    <message>
+        <source>Sub-workflows it calls can place more paper orders.</source>
+        <translation>调用的子工作流可能提交更多模拟委托。</translation>
+    </message>
+    <message>
+        <source>These nodes also call destructive tools:
+
+%1</source>
+        <translation>以下节点还会调用破坏性工具：
+
+%1</translation>
+    </message>
+    <message>
+        <source>Don't ask again for paper runs</source>
+        <translation>模拟运行时不再询问</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>执行</translation>
+    </message>
+    <message>
+        <source>This workflow changes data outside the editor.</source>
+        <translation>此工作流会更改编辑器外的数据。</translation>
+    </message>
+    <message>
+        <source>These nodes call destructive tools:
+
+%1</source>
+        <translation>以下节点会调用破坏性工具：
+
+%1</translation>
+    </message>
+    <message>
+        <source>8. Portfolio Rebalancer — Holdings → optimize → target weights</source>
+        <translation>8. 投资组合再平衡 — 持仓 → 优化 → 目标权重</translation>
+    </message>
+    <message>
+        <source>9. Daily Risk Monitor — 9:30 weekdays: VaR → threshold → alert</source>
+        <translation>9. 每日风险监控 — 工作日 9:30：VaR → 阈值 → 提醒</translation>
+    </message>
+    <message>
+        <source>13. Scheduled Report — 17:00 weekdays: positions, P&amp;L &amp; balance to email</source>
+        <translation>13. 定时报告 — 工作日 17:00 将持仓、盈亏及余额发送到邮箱</translation>
+    </message>
+    <message>
+        <source>14. Data Export Pipeline — Fetch history → filter → sort → CSV export</source>
+        <translation>14. 数据导出流程 — 获取历史数据 → 筛选 → 排序 → 导出 CSV</translation>
+    </message>
+    <message>
+        <source>15. Signal Automation — Signal → validate → risk check → order</source>
+        <translation>15. 信号自动化 — 信号 → 验证 → 风险检查 → 委托</translation>
+    </message>
+    <message>
+        <source>Loading a template replaces the %1 node(s) on the canvas.
+
+This can be undone with Ctrl+Z. Continue?</source>
+        <translation>加载模板将替换画布上的 %1 个节点。
+
+可按 Ctrl+Z 撤销。继续？</translation>
+    </message>
+    <message>
+        <source>Load template</source>
+        <translation>加载模板</translation>
+    </message>
+    <message>
+        <source>A run is in progress — stop it first.</source>
+        <translation>正在运行，请先停止。</translation>
+    </message>
+    <message>
+        <source>Save &amp; Run</source>
+        <translation>保存并运行</translation>
+    </message>
+    <message>
+        <source>Node Editor</source>
+        <translation>节点编辑器</translation>
+    </message>
+    <message>
+        <source>Workflow templates</source>
+        <translation>工作流模板</translation>
+    </message>
+    <message>
+        <source>Open saved workflow</source>
+        <translation>打开已保存的工作流</translation>
+    </message>
 </context>
 <context>
     <name>fincept::workflow::NodeEditorToolbar</name>
@@ -88637,6 +96174,54 @@ It downloads several GB and runs in the background, so you can keep using the te
         <source>DEPLOY</source>
         <translation>部署</translation>
     </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实盘</translation>
+    </message>
+    <message>
+        <source>PAPER</source>
+        <translation>模拟盘</translation>
+    </message>
+    <message>
+        <source>This workflow is armed for LIVE trading: order nodes whose Mode is "live" send real orders. Change it in SAVE &amp; RUN.</source>
+        <translation>此工作流已启用实盘交易：模式为“live”的委托节点会发送真实委托。可在“保存并运行”中更改。</translation>
+    </message>
+    <message>
+        <source>PAPER mode: every order node is simulated. Arm LIVE in SAVE &amp; RUN.</source>
+        <translation>模拟模式：所有委托节点均模拟执行。可在“保存并运行”中启用实盘。</translation>
+    </message>
+    <message>
+        <source>Stop the run (press again to abandon nodes that do not report back)</source>
+        <translation>停止运行（再次点击可放弃等待未响应节点）</translation>
+    </message>
+    <message>
+        <source>Run this workflow once now in its current mode (Ctrl+Enter).</source>
+        <translation>按当前模式立即运行此工作流一次（Ctrl+Enter）。</translation>
+    </message>
+    <message>
+        <source>SAVE &amp; RUN</source>
+        <translation>保存并运行</translation>
+    </message>
+    <message>
+        <source>Undo last graph change</source>
+        <translation>撤销上次图形更改</translation>
+    </message>
+    <message>
+        <source>Redo last undone graph change</source>
+        <translation>重做上次撤销的图形更改</translation>
+    </message>
+    <message>
+        <source>Remove every node and connection (undoable)</source>
+        <translation>移除全部节点和连接（可撤销）</translation>
+    </message>
+    <message>
+        <source>Clear the whole workflow</source>
+        <translation>清空整个工作流</translation>
+    </message>
+    <message>
+        <source>Run the workflow</source>
+        <translation>运行工作流</translation>
+    </message>
 </context>
 <context>
     <name>fincept::workflow::NodeItem</name>
@@ -88670,6 +96255,18 @@ It downloads several GB and runs in the background, so you can keep using the te
     <message>
         <source>Search nodes...</source>
         <translation>搜索节点…</translation>
+    </message>
+    <message>
+        <source>Unavailable — %1</source>
+        <translation>不可用 — %1</translation>
+    </message>
+    <message>
+        <source>Add %1 node — drag onto the canvas</source>
+        <translation>添加 %1 节点 — 拖到画布上</translation>
+    </message>
+    <message>
+        <source>%1 node (unavailable)</source>
+        <translation>%1 节点（不可用）</translation>
     </message>
 </context>
 <context>
@@ -88707,6 +96304,54 @@ to edit properties</source>
     <message>
         <source>Continue on Fail</source>
         <translation>失败时继续</translation>
+    </message>
+    <message>
+        <source>Skip this node during execution</source>
+        <translation>运行时跳过此节点</translation>
+    </message>
+    <message>
+        <source>Keep running the workflow if this node errors</source>
+        <translation>此节点出错后继续运行工作流</translation>
+    </message>
+    <message>
+        <source>Retry on Fail</source>
+        <translation>失败后重试</translation>
+    </message>
+    <message>
+        <source>Run this node again when it fails, up to Max Tries attempts in total</source>
+        <translation>此节点失败后再次运行，总尝试次数不超过上限</translation>
+    </message>
+    <message>
+        <source>Not available for trading, agent, MCP tool and sub-workflow nodes: a failed attempt may already have acted</source>
+        <translation>交易、智能体、MCP 工具及子工作流节点不可用，因为失败的尝试可能已经产生实际效果</translation>
+    </message>
+    <message>
+        <source>Max Tries</source>
+        <translation>尝试次数上限</translation>
+    </message>
+    <message>
+        <source>Attempts in total, the first run included</source>
+        <translation>总尝试次数，含首次运行</translation>
+    </message>
+    <message>
+        <source>No node selected</source>
+        <translation>未选择节点</translation>
+    </message>
+    <message>
+        <source>Click a node on the canvas to edit its name, parameters and run settings.</source>
+        <translation>点击画布上的节点可编辑其名称、参数和运行设置。</translation>
+    </message>
+    <message>
+        <source>Drag a node in from the palette, or right-click the canvas</source>
+        <translation>从面板拖入节点，或右键点击画布</translation>
+    </message>
+    <message>
+        <source>Delete removes the selection; Ctrl+Z undoes it</source>
+        <translation>按 Delete 删除所选项，按 Ctrl+Z 撤销</translation>
+    </message>
+    <message>
+        <source>TIPS</source>
+        <translation>提示</translation>
     </message>
 </context>
 <context>
@@ -96394,6 +104039,207 @@ Next 7 days: %2</source>
     </message>
 </context>
 <context>
+    <name>SurfaceAnalyticsScreen</name>
+    <message>
+        <source>The response carried no price bars.</source>
+        <translation>响应中没有价格 K 线。</translation>
+    </message>
+    <message>
+        <source>Only %1 trading day(s) are common to %2 - at least %3 are needed. A symbol with a short history (a recent listing) limits the whole basket.</source>
+        <translation>%2 仅有 %1 个共同交易日，至少需要 %3 个。历史较短的标的（如新股）会限制整个篮子的样本长度。</translation>
+    </message>
+</context>
+<context>
+    <name>SurfaceCsvImporter</name>
+    <message>
+        <source>Cannot open file: %1</source>
+        <translation>无法打开文件：%1</translation>
+    </message>
+    <message>
+        <source>Line %1 has %2 column(s). Each row needs at least 3 comma-separated values.</source>
+        <translation>第 %1 行有 %2 列。每行至少需要 3 个以逗号分隔的值。</translation>
+    </message>
+    <message>
+        <source>No data rows found</source>
+        <translation>未找到数据行</translation>
+    </message>
+    <message>
+        <source>Need columns: strike,dte,iv</source>
+        <translation>需要以下列：strike,dte,iv</translation>
+    </message>
+    <message>
+        <source>Need columns: delta,dte,skew</source>
+        <translation>需要以下列：delta,dte,skew</translation>
+    </message>
+    <message>
+        <source>Need 3 columns: row_key,col_key,value</source>
+        <translation>需要 3 列：row_key,col_key,value</translation>
+    </message>
+    <message>
+        <source>Need: maturity,strike,vol</source>
+        <translation>需要以下列：maturity,strike,vol</translation>
+    </message>
+    <message>
+        <source>Need: tenor,delta,vol</source>
+        <translation>需要以下列：tenor,delta,vol</translation>
+    </message>
+    <message>
+        <source>Need: asset_i,asset_j,corr</source>
+        <translation>需要以下列：asset_i,asset_j,corr</translation>
+    </message>
+    <message>
+        <source>Need: confidence,horizon,var</source>
+        <translation>需要以下列：confidence,horizon,var</translation>
+    </message>
+</context>
+<context>
+    <name>SurfaceSample</name>
+    <message>
+        <source>Brazil</source>
+        <translation>巴西</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>土耳其</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>意大利</translation>
+    </message>
+    <message>
+        <source>Greece</source>
+        <translation>希腊</translation>
+    </message>
+    <message>
+        <source>WTI Crude</source>
+        <translation>WTI 原油</translation>
+    </message>
+    <message>
+        <source>Brent</source>
+        <translation>布伦特原油</translation>
+    </message>
+    <message>
+        <source>Natural Gas</source>
+        <translation>天然气</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>黄金</translation>
+    </message>
+    <message>
+        <source>Silver</source>
+        <translation>白银</translation>
+    </message>
+    <message>
+        <source>Copper</source>
+        <translation>铜</translation>
+    </message>
+    <message>
+        <source>Corn</source>
+        <translation>玉米</translation>
+    </message>
+    <message>
+        <source>Wheat</source>
+        <translation>小麦</translation>
+    </message>
+    <message>
+        <source>3-2-1 Crack</source>
+        <translation>3-2-1 裂解价差</translation>
+    </message>
+    <message>
+        <source>5-3-2 Crack</source>
+        <translation>5-3-2 裂解价差</translation>
+    </message>
+    <message>
+        <source>Soy Crush</source>
+        <translation>大豆压榨价差</translation>
+    </message>
+    <message>
+        <source>Spark Spread</source>
+        <translation>气电价差</translation>
+    </message>
+    <message>
+        <source>Dark Spread</source>
+        <translation>煤电价差</translation>
+    </message>
+    <message>
+        <source>2008 Crisis</source>
+        <translation>2008 年金融危机</translation>
+    </message>
+    <message>
+        <source>COVID Crash</source>
+        <translation>新冠疫情暴跌</translation>
+    </message>
+    <message>
+        <source>Rate Shock +300bp</source>
+        <translation>利率冲击 +300bp</translation>
+    </message>
+    <message>
+        <source>Tech Crash 2000</source>
+        <translation>2000 年科技股崩盘</translation>
+    </message>
+    <message>
+        <source>EM Contagion</source>
+        <translation>新兴市场风险传染</translation>
+    </message>
+    <message>
+        <source>Oil Shock</source>
+        <translation>油价冲击</translation>
+    </message>
+    <message>
+        <source>Inflation Surge</source>
+        <translation>通胀飙升</translation>
+    </message>
+    <message>
+        <source>Geopolitical</source>
+        <translation>地缘政治冲击</translation>
+    </message>
+    <message>
+        <source>Portfolio A</source>
+        <translation>投资组合 A</translation>
+    </message>
+    <message>
+        <source>Portfolio B</source>
+        <translation>投资组合 B</translation>
+    </message>
+    <message>
+        <source>Portfolio C</source>
+        <translation>投资组合 C</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>Market</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>规模</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>Momentum</source>
+        <translation>动量</translation>
+    </message>
+    <message>
+        <source>Low Vol</source>
+        <translation>低波动</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>质量</translation>
+    </message>
+    <message>
+        <source>Yield</source>
+        <translation>收益率</translation>
+    </message>
+</context>
+<context>
     <name>SymbolSearchBox</name>
     <message>
         <source>STOCK</source>
@@ -99458,6 +107304,669 @@ Next 7 days: %2</source>
     <message>
         <source>The holdings of this portfolio could not be read.</source>
         <translation>无法读取该投资组合的持仓。</translation>
+    </message>
+</context>
+<context>
+    <name>QuantLibSegment</name>
+    <message><source>types</source><translation>类型</translation></message>
+    <message><source>currencies</source><translation>货币</translation></message>
+    <message><source>frequencies</source><translation>频率</translation></message>
+    <message><source>money</source><translation>金额</translation></message>
+    <message><source>create</source><translation>创建</translation></message>
+    <message><source>convert</source><translation>转换</translation></message>
+    <message><source>rate</source><translation>利率</translation></message>
+    <message><source>spread</source><translation>利差</translation></message>
+    <message><source>from-bps</source><translation>基点转换</translation></message>
+    <message><source>tenor</source><translation>期限</translation></message>
+    <message><source>add-to-date</source><translation>日期加算</translation></message>
+    <message><source>notional-schedule</source><translation>名义本金计划</translation></message>
+    <message><source>conventions</source><translation>惯例</translation></message>
+    <message><source>parse-date</source><translation>日期解析</translation></message>
+    <message><source>format-date</source><translation>日期格式化</translation></message>
+    <message><source>days-to-years</source><translation>天数转年数</translation></message>
+    <message><source>years-to-days</source><translation>年数转天数</translation></message>
+    <message><source>normalize-rate</source><translation>利率标准化</translation></message>
+    <message><source>normalize-volatility</source><translation>波动率标准化</translation></message>
+    <message><source>autodiff</source><translation>自动微分</translation></message>
+    <message><source>dual-eval</source><translation>对偶数求值</translation></message>
+    <message><source>gradient</source><translation>梯度</translation></message>
+    <message><source>taylor-expand</source><translation>泰勒展开</translation></message>
+    <message><source>distributions</source><translation>分布</translation></message>
+    <message><source>normal</source><translation>正态分布</translation></message>
+    <message><source>cdf</source><translation>CDF</translation></message>
+    <message><source>pdf</source><translation>PDF</translation></message>
+    <message><source>ppf</source><translation>分位数</translation></message>
+    <message><source>t</source><translation>t 分布</translation></message>
+    <message><source>chi2</source><translation>卡方分布</translation></message>
+    <message><source>gamma</source><translation>伽马分布</translation></message>
+    <message><source>exponential</source><translation>指数分布</translation></message>
+    <message><source>bivariate-normal</source><translation>双变量正态分布</translation></message>
+    <message><source>math</source><translation>数学</translation></message>
+    <message><source>eval</source><translation>求值</translation></message>
+    <message><source>two-arg</source><translation>二元函数</translation></message>
+    <message><source>ops</source><translation>运算</translation></message>
+    <message><source>black-scholes</source><translation>Black-Scholes</translation></message>
+    <message><source>black76</source><translation>Black-76</translation></message>
+    <message><source>forward-rate</source><translation>远期利率</translation></message>
+    <message><source>discount-cashflows</source><translation>现金流折现</translation></message>
+    <message><source>interpolate</source><translation>插值</translation></message>
+    <message><source>statistics</source><translation>统计</translation></message>
+    <message><source>var</source><translation>VaR</translation></message>
+    <message><source>percentile</source><translation>百分位数</translation></message>
+    <message><source>covariance-matrix</source><translation>协方差矩阵</translation></message>
+    <message><source>cholesky</source><translation>Cholesky 分解</translation></message>
+    <message><source>gbm-paths</source><translation>GBM 路径</translation></message>
+    <message><source>zero-rate-convert</source><translation>零息利率转换</translation></message>
+    <message><source>legs</source><translation>现金流腿</translation></message>
+    <message><source>fixed</source><translation>固定利率</translation></message>
+    <message><source>float</source><translation>浮动利率</translation></message>
+    <message><source>zero-coupon</source><translation>零息</translation></message>
+    <message><source>periods</source><translation>计息期</translation></message>
+    <message><source>day-count-fraction</source><translation>计息年数</translation></message>
+    <message><source>fixed-coupon</source><translation>固定票息</translation></message>
+    <message><source>float-coupon</source><translation>浮动票息</translation></message>
+    <message><source>bs</source><translation>Black-Scholes</translation></message>
+    <message><source>price</source><translation>定价</translation></message>
+    <message><source>greeks</source><translation>希腊字母</translation></message>
+    <message><source>greeks-full</source><translation>完整希腊字母</translation></message>
+    <message><source>implied-vol</source><translation>隐含波动率</translation></message>
+    <message><source>digital-call</source><translation>数字看涨期权</translation></message>
+    <message><source>digital-put</source><translation>数字看跌期权</translation></message>
+    <message><source>asset-or-nothing-call</source><translation>资产或无看涨期权</translation></message>
+    <message><source>asset-or-nothing-put</source><translation>资产或无看跌期权</translation></message>
+    <message><source>caplet</source><translation>单期利率上限</translation></message>
+    <message><source>floorlet</source><translation>单期利率下限</translation></message>
+    <message><source>swaption</source><translation>互换期权</translation></message>
+    <message><source>bachelier</source><translation>Bachelier</translation></message>
+    <message><source>shifted-lognormal</source><translation>平移对数正态</translation></message>
+    <message><source>vol-conversion</source><translation>波动率转换</translation></message>
+    <message><source>binomial</source><translation>二项式</translation></message>
+    <message><source>european</source><translation>欧式</translation></message>
+    <message><source>american</source><translation>美式</translation></message>
+    <message><source>bermudan</source><translation>百慕大式</translation></message>
+    <message><source>barrier</source><translation>障碍期权</translation></message>
+    <message><source>kirk</source><translation>Kirk</translation></message>
+    <message><source>spread-price</source><translation>价差期权定价</translation></message>
+    <message><source>spread-greeks</source><translation>价差期权希腊字母</translation></message>
+    <message><source>margrabe</source><translation>Margrabe</translation></message>
+    <message><source>basket-levy</source><translation>Levy 篮子期权</translation></message>
+    <message><source>build</source><translation>构建</translation></message>
+    <message><source>zero-rate</source><translation>零息利率</translation></message>
+    <message><source>discount-factor</source><translation>折现因子</translation></message>
+    <message><source>curve-points</source><translation>曲线节点</translation></message>
+    <message><source>interpolate-derivative</source><translation>插值导数</translation></message>
+    <message><source>instantaneous-forward</source><translation>瞬时远期利率</translation></message>
+    <message><source>parallel-shift</source><translation>平移</translation></message>
+    <message><source>twist</source><translation>扭转</translation></message>
+    <message><source>butterfly</source><translation>蝶式变动</translation></message>
+    <message><source>key-rate-shift</source><translation>关键利率变动</translation></message>
+    <message><source>nelson-siegel</source><translation>Nelson-Siegel</translation></message>
+    <message><source>fit</source><translation>拟合</translation></message>
+    <message><source>evaluate</source><translation>求值</translation></message>
+    <message><source>nss</source><translation>NSS</translation></message>
+    <message><source>roll</source><translation>滚动</translation></message>
+    <message><source>scale</source><translation>缩放</translation></message>
+    <message><source>time-shift</source><translation>时间平移</translation></message>
+    <message><source>composite</source><translation>复合</translation></message>
+    <message><source>proxy</source><translation>代理曲线</translation></message>
+    <message><source>real-rate</source><translation>实际利率</translation></message>
+    <message><source>monotonicity-check</source><translation>单调性检查</translation></message>
+    <message><source>smoothness-penalty</source><translation>平滑惩罚</translation></message>
+    <message><source>constrained-fit</source><translation>约束拟合</translation></message>
+    <message><source>multicurve</source><translation>多曲线</translation></message>
+    <message><source>setup</source><translation>设置</translation></message>
+    <message><source>basis-spread</source><translation>基差</translation></message>
+    <message><source>cross-currency-basis</source><translation>跨币种基差</translation></message>
+    <message><source>inflation</source><translation>通胀</translation></message>
+    <message><source>bootstrap</source><translation>自举法</translation></message>
+    <message><source>seasonality</source><translation>季节性</translation></message>
+    <message><source>surface</source><translation>曲面</translation></message>
+    <message><source>flat</source><translation>平坦曲面</translation></message>
+    <message><source>from-points</source><translation>从数据点构建</translation></message>
+    <message><source>grid</source><translation>网格</translation></message>
+    <message><source>smile</source><translation>波动率微笑</translation></message>
+    <message><source>term-structure</source><translation>期限结构</translation></message>
+    <message><source>total-variance</source><translation>总方差</translation></message>
+    <message><source>sabr</source><translation>SABR</translation></message>
+    <message><source>calibrate</source><translation>校准</translation></message>
+    <message><source>normal-vol</source><translation>正态波动率</translation></message>
+    <message><source>density</source><translation>密度</translation></message>
+    <message><source>dynamics</source><translation>动态特性</translation></message>
+    <message><source>local-vol</source><translation>局部波动率</translation></message>
+    <message><source>constant</source><translation>常数</translation></message>
+    <message><source>implied-to-local</source><translation>隐含波动率转局部波动率</translation></message>
+    <message><source>short-rate</source><translation>短期利率</translation></message>
+    <message><source>bond-price</source><translation>债券价格</translation></message>
+    <message><source>bond-option</source><translation>债券期权</translation></message>
+    <message><source>yield-curve</source><translation>收益率曲线</translation></message>
+    <message><source>monte-carlo</source><translation>蒙特卡洛模拟</translation></message>
+    <message><source>hull-white</source><translation>Hull-White</translation></message>
+    <message><source>heston</source><translation>Heston</translation></message>
+    <message><source>merton</source><translation>Merton</translation></message>
+    <message><source>fft</source><translation>FFT</translation></message>
+    <message><source>kou</source><translation>Kou</translation></message>
+    <message><source>dupire</source><translation>Dupire</translation></message>
+    <message><source>svi</source><translation>SVI</translation></message>
+    <message><source>variance-gamma</source><translation>方差伽马</translation></message>
+    <message><source>gbm</source><translation>GBM</translation></message>
+    <message><source>simulate</source><translation>模拟</translation></message>
+    <message><source>properties</source><translation>性质</translation></message>
+    <message><source>ou</source><translation>OU</translation></message>
+    <message><source>cir</source><translation>CIR</translation></message>
+    <message><source>vasicek</source><translation>Vasicek</translation></message>
+    <message><source>wiener</source><translation>维纳过程</translation></message>
+    <message><source>poisson</source><translation>泊松过程</translation></message>
+    <message><source>brownian-bridge</source><translation>布朗桥</translation></message>
+    <message><source>correlated-bm</source><translation>相关布朗运动</translation></message>
+    <message><source>exact</source><translation>精确模拟</translation></message>
+    <message><source>simulation</source><translation>模拟</translation></message>
+    <message><source>euler-maruyama</source><translation>Euler-Maruyama 法</translation></message>
+    <message><source>milstein</source><translation>Milstein 法</translation></message>
+    <message><source>euler-maruyama-nd</source><translation>多维 Euler-Maruyama 法</translation></message>
+    <message><source>milstein-nd</source><translation>多维 Milstein 法</translation></message>
+    <message><source>multilevel-mc</source><translation>多层蒙特卡洛</translation></message>
+    <message><source>sampling</source><translation>抽样</translation></message>
+    <message><source>sobol</source><translation>Sobol 序列</translation></message>
+    <message><source>antithetic</source><translation>对偶变量</translation></message>
+    <message><source>correlated-normals</source><translation>相关正态变量</translation></message>
+    <message><source>multivariate-normal</source><translation>多元正态</translation></message>
+    <message><source>distribution</source><translation>分布</translation></message>
+    <message><source>jump</source><translation>跳跃</translation></message>
+    <message><source>theory</source><translation>理论</translation></message>
+    <message><source>ito-lemma</source><translation>伊藤引理</translation></message>
+    <message><source>ito-product-rule</source><translation>伊藤乘积法则</translation></message>
+    <message><source>quadratic-variation</source><translation>二次变差</translation></message>
+    <message><source>covariation</source><translation>协变差</translation></message>
+    <message><source>martingale-test</source><translation>鞅检验</translation></message>
+    <message><source>girsanov</source><translation>Girsanov 定理</translation></message>
+    <message><source>measure-change</source><translation>测度变换</translation></message>
+    <message><source>risk-neutral-drift</source><translation>风险中性漂移</translation></message>
+    <message><source>parametric</source><translation>参数法</translation></message>
+    <message><source>historical</source><translation>历史法</translation></message>
+    <message><source>component</source><translation>成分贡献</translation></message>
+    <message><source>incremental</source><translation>增量</translation></message>
+    <message><source>marginal</source><translation>边际</translation></message>
+    <message><source>es-optimization</source><translation>ES 优化</translation></message>
+    <message><source>backtest</source><translation>回测</translation></message>
+    <message><source>stress</source><translation>压力测试</translation></message>
+    <message><source>scenario</source><translation>情景</translation></message>
+    <message><source>correlation-stress</source><translation>相关性压力测试</translation></message>
+    <message><source>tail-risk</source><translation>尾部风险</translation></message>
+    <message><source>comprehensive</source><translation>综合分析</translation></message>
+    <message><source>tail-dependence</source><translation>尾部依赖</translation></message>
+    <message><source>evt</source><translation>极值理论</translation></message>
+    <message><source>gpd</source><translation>GPD</translation></message>
+    <message><source>gev</source><translation>GEV</translation></message>
+    <message><source>hill</source><translation>Hill 估计</translation></message>
+    <message><source>xva</source><translation>XVA</translation></message>
+    <message><source>cva</source><translation>CVA</translation></message>
+    <message><source>pfe</source><translation>PFE</translation></message>
+    <message><source>copula</source><translation>Copula</translation></message>
+    <message><source>sample</source><translation>抽样</translation></message>
+    <message><source>portfolio-risk</source><translation>投资组合风险</translation></message>
+    <message><source>exposure-profile</source><translation>敞口曲线</translation></message>
+    <message><source>optimal-hedge</source><translation>最优套期保值</translation></message>
+    <message><source>sensitivities</source><translation>敏感度</translation></message>
+    <message><source>key-rate-duration</source><translation>关键利率久期</translation></message>
+    <message><source>cross-gamma</source><translation>交叉 Gamma</translation></message>
+    <message><source>bucket-delta</source><translation>分组 Delta</translation></message>
+    <message><source>optimize</source><translation>优化</translation></message>
+    <message><source>min-variance</source><translation>最小方差</translation></message>
+    <message><source>max-sharpe</source><translation>最大夏普比率</translation></message>
+    <message><source>efficient-frontier</source><translation>有效前沿</translation></message>
+    <message><source>target-return</source><translation>目标收益率</translation></message>
+    <message><source>black-litterman</source><translation>Black-Litterman</translation></message>
+    <message><source>equilibrium</source><translation>均衡</translation></message>
+    <message><source>posterior</source><translation>后验估计</translation></message>
+    <message><source>risk-parity</source><translation>风险平价</translation></message>
+    <message><source>risk</source><translation>风险</translation></message>
+    <message><source>inverse-volatility</source><translation>波动率倒数</translation></message>
+    <message><source>cvar</source><translation>CVaR</translation></message>
+    <message><source>incremental-var</source><translation>增量 VaR</translation></message>
+    <message><source>contribution</source><translation>贡献度</translation></message>
+    <message><source>ratios</source><translation>比率</translation></message>
+    <message><source>portfolio-comprehensive</source><translation>投资组合综合分析</translation></message>
+    <message><source>bond</source><translation>债券</translation></message>
+    <message><source>yield</source><translation>收益率</translation></message>
+    <message><source>analytics</source><translation>分析</translation></message>
+    <message><source>cashflows</source><translation>现金流</translation></message>
+    <message><source>inflation-linked</source><translation>通胀挂钩</translation></message>
+    <message><source>swap</source><translation>互换</translation></message>
+    <message><source>irs</source><translation>利率互换</translation></message>
+    <message><source>value</source><translation>价值</translation></message>
+    <message><source>par-rate</source><translation>平价利率</translation></message>
+    <message><source>dv01</source><translation>DV01</translation></message>
+    <message><source>fra</source><translation>远期利率协议</translation></message>
+    <message><source>break-even</source><translation>盈亏平衡</translation></message>
+    <message><source>ois</source><translation>OIS</translation></message>
+    <message><source>build-curve</source><translation>构建曲线</translation></message>
+    <message><source>cds</source><translation>CDS</translation></message>
+    <message><source>hazard-rate</source><translation>违约强度</translation></message>
+    <message><source>survival-probability</source><translation>生存概率</translation></message>
+    <message><source>fx</source><translation>外汇</translation></message>
+    <message><source>forward</source><translation>远期</translation></message>
+    <message><source>garman-kohlhagen</source><translation>Garman-Kohlhagen</translation></message>
+    <message><source>money-market</source><translation>货币市场</translation></message>
+    <message><source>deposit</source><translation>存款</translation></message>
+    <message><source>repo</source><translation>回购</translation></message>
+    <message><source>tbill</source><translation>短期国库券</translation></message>
+    <message><source>commodity</source><translation>大宗商品</translation></message>
+    <message><source>future</source><translation>期货</translation></message>
+    <message><source>futures</source><translation>期货</translation></message>
+    <message><source>stir</source><translation>短期利率期货</translation></message>
+    <message><source>ctd</source><translation>最便宜可交割券</translation></message>
+    <message><source>equity</source><translation>权益</translation></message>
+    <message><source>variance-swap</source><translation>方差互换</translation></message>
+    <message><source>volatility-swap</source><translation>波动率互换</translation></message>
+    <message><source>finance</source><translation>金融</translation></message>
+    <message><source>bond-yield</source><translation>债券收益率</translation></message>
+    <message><source>duration</source><translation>久期</translation></message>
+    <message><source>modified-duration</source><translation>修正久期</translation></message>
+    <message><source>convexity</source><translation>凸性</translation></message>
+    <message><source>convexity-adjustment</source><translation>凸性调整</translation></message>
+    <message><source>pv01</source><translation>PV01</translation></message>
+    <message><source>implied-vol-black76</source><translation>Black-76 隐含波动率</translation></message>
+    <message><source>z-spread</source><translation>Z 利差</translation></message>
+    <message><source>i-spread</source><translation>I 利差</translation></message>
+    <message><source>g-spread</source><translation>G 利差</translation></message>
+    <message><source>oas</source><translation>OAS</translation></message>
+    <message><source>asw-spread</source><translation>资产互换利差</translation></message>
+    <message><source>basis</source><translation>基差</translation></message>
+    <message><source>carry</source><translation>持有收益</translation></message>
+    <message><source>implied-repo-rate</source><translation>隐含回购利率</translation></message>
+    <message><source>forward-futures-conversion</source><translation>远期与期货转换</translation></message>
+    <message><source>irr</source><translation>IRR</translation></message>
+    <message><source>xirr</source><translation>XIRR</translation></message>
+    <message><source>curve</source><translation>曲线</translation></message>
+    <message><source>calibration</source><translation>校准</translation></message>
+    <message><source>cobb-douglas</source><translation>柯布–道格拉斯</translation></message>
+    <message><source>ces</source><translation>CES</translation></message>
+    <message><source>walrasian</source><translation>瓦尔拉斯均衡</translation></message>
+    <message><source>exchange-economy</source><translation>交换经济</translation></message>
+    <message><source>games</source><translation>博弈</translation></message>
+    <message><source>classic</source><translation>经典博弈</translation></message>
+    <message><source>mixed-nash</source><translation>混合策略纳什均衡</translation></message>
+    <message><source>nash-check</source><translation>纳什均衡检验</translation></message>
+    <message><source>best-response</source><translation>最优反应</translation></message>
+    <message><source>eliminate-dominated</source><translation>消除劣势策略</translation></message>
+    <message><source>fictitious-play</source><translation>虚拟博弈</translation></message>
+    <message><source>auctions</source><translation>拍卖</translation></message>
+    <message><source>run</source><translation>运行</translation></message>
+    <message><source>equilibrium-bid</source><translation>均衡出价</translation></message>
+    <message><source>expected-revenue</source><translation>预期收入</translation></message>
+    <message><source>utility</source><translation>效用</translation></message>
+    <message><source>cara</source><translation>CARA</translation></message>
+    <message><source>crra</source><translation>CRRA</translation></message>
+    <message><source>log</source><translation>对数</translation></message>
+    <message><source>quadratic</source><translation>二次</translation></message>
+    <message><source>expected-utility</source><translation>期望效用</translation></message>
+    <message><source>certainty-equivalent</source><translation>确定性等价</translation></message>
+    <message><source>certainty-equivalent-approximation</source><translation>确定性等价近似</translation></message>
+    <message><source>risk-premium</source><translation>风险溢价</translation></message>
+    <message><source>prospect-theory</source><translation>前景理论</translation></message>
+    <message><source>stochastic-dominance</source><translation>随机占优</translation></message>
+    <message><source>basel</source><translation>巴塞尔协议</translation></message>
+    <message><source>capital-ratios</source><translation>资本充足率</translation></message>
+    <message><source>credit-rwa</source><translation>信用风险加权资产</translation></message>
+    <message><source>operational-rwa</source><translation>操作风险加权资产</translation></message>
+    <message><source>saccr</source><translation>SA-CCR</translation></message>
+    <message><source>ead</source><translation>违约风险敞口</translation></message>
+    <message><source>ifrs9</source><translation>IFRS 9</translation></message>
+    <message><source>stage-assessment</source><translation>阶段评估</translation></message>
+    <message><source>sicr</source><translation>信用风险显著增加</translation></message>
+    <message><source>ecl-12m</source><translation>12 个月预期信用损失</translation></message>
+    <message><source>ecl-lifetime</source><translation>整个存续期预期信用损失</translation></message>
+    <message><source>liquidity</source><translation>流动性</translation></message>
+    <message><source>lcr</source><translation>流动性覆盖率</translation></message>
+    <message><source>nsfr</source><translation>净稳定资金比例</translation></message>
+    <message><source>capital-projection</source><translation>资本预测</translation></message>
+    <message><source>calendar</source><translation>日历</translation></message>
+    <message><source>list</source><translation>列表</translation></message>
+    <message><source>is-business-day</source><translation>营业日判断</translation></message>
+    <message><source>next-business-day</source><translation>下一营业日</translation></message>
+    <message><source>previous-business-day</source><translation>上一营业日</translation></message>
+    <message><source>business-days-between</source><translation>期间营业日数</translation></message>
+    <message><source>add-business-days</source><translation>增加营业日</translation></message>
+    <message><source>daycount</source><translation>计息天数</translation></message>
+    <message><source>year-fraction</source><translation>年数</translation></message>
+    <message><source>day-count</source><translation>天数</translation></message>
+    <message><source>batch-year-fraction</source><translation>批量计算年数</translation></message>
+    <message><source>adjustment</source><translation>调整</translation></message>
+    <message><source>adjust-date</source><translation>调整日期</translation></message>
+    <message><source>batch-adjust</source><translation>批量调整</translation></message>
+    <message><source>methods</source><translation>方法</translation></message>
+    <message><source>schedule</source><translation>日程安排</translation></message>
+    <message><source>generate</source><translation>生成</translation></message>
+    <message><source>differentiation</source><translation>微分</translation></message>
+    <message><source>derivative</source><translation>导数</translation></message>
+    <message><source>hessian</source><translation>海森矩阵</translation></message>
+    <message><source>inverse</source><translation>逆变换</translation></message>
+    <message><source>convolve</source><translation>卷积</translation></message>
+    <message><source>integration</source><translation>积分</translation></message>
+    <message><source>quadrature</source><translation>数值求积</translation></message>
+    <message><source>stratified</source><translation>分层抽样</translation></message>
+    <message><source>interpolation</source><translation>插值</translation></message>
+    <message><source>spline-curve</source><translation>样条曲线</translation></message>
+    <message><source>spline-derivative</source><translation>样条导数</translation></message>
+    <message><source>linalg</source><translation>线性代数</translation></message>
+    <message><source>matmul</source><translation>矩阵乘法</translation></message>
+    <message><source>matvec</source><translation>矩阵与向量乘积</translation></message>
+    <message><source>solve</source><translation>求解</translation></message>
+    <message><source>decompose</source><translation>分解</translation></message>
+    <message><source>dot</source><translation>内积</translation></message>
+    <message><source>outer</source><translation>外积</translation></message>
+    <message><source>norm</source><translation>范数</translation></message>
+    <message><source>transpose</source><translation>转置</translation></message>
+    <message><source>lstsq</source><translation>最小二乘法</translation></message>
+    <message><source>least-squares</source><translation>最小二乘法</translation></message>
+    <message><source>ode</source><translation>常微分方程</translation></message>
+    <message><source>roots</source><translation>求根</translation></message>
+    <message><source>find-1d</source><translation>一维求根</translation></message>
+    <message><source>find-nd</source><translation>多维求根</translation></message>
+    <message><source>newton</source><translation>牛顿法</translation></message>
+    <message><source>minimize</source><translation>最小化</translation></message>
+    <message><source>entropy</source><translation>熵</translation></message>
+    <message><source>shannon</source><translation>香农熵</translation></message>
+    <message><source>renyi</source><translation>Rényi 熵</translation></message>
+    <message><source>tsallis</source><translation>Tsallis 熵</translation></message>
+    <message><source>cross</source><translation>交叉熵</translation></message>
+    <message><source>conditional</source><translation>条件熵</translation></message>
+    <message><source>joint</source><translation>联合熵</translation></message>
+    <message><source>differential</source><translation>微分熵</translation></message>
+    <message><source>mutual-information</source><translation>互信息</translation></message>
+    <message><source>transfer</source><translation>传递熵</translation></message>
+    <message><source>fisher-information</source><translation>费舍尔信息</translation></message>
+    <message><source>markov-rate</source><translation>马尔可夫熵率</translation></message>
+    <message><source>divergence</source><translation>散度</translation></message>
+    <message><source>kl</source><translation>KL 散度</translation></message>
+    <message><source>js</source><translation>JS 散度</translation></message>
+    <message><source>boltzmann</source><translation>玻尔兹曼分布</translation></message>
+    <message><source>max-entropy</source><translation>最大熵</translation></message>
+    <message><source>ising</source><translation>伊辛模型</translation></message>
+    <message><source>critical-temperature</source><translation>临界温度</translation></message>
+    <message><source>thermodynamics</source><translation>热力学</translation></message>
+    <message><source>ideal-gas</source><translation>理想气体</translation></message>
+    <message><source>van-der-waals</source><translation>范德瓦耳斯</translation></message>
+    <message><source>carnot</source><translation>卡诺效率</translation></message>
+    <message><source>free-energy</source><translation>自由能</translation></message>
+    <message><source>clausius-clapeyron</source><translation>克劳修斯–克拉佩龙方程</translation></message>
+    <message><source>maxwell-relations</source><translation>麦克斯韦关系式</translation></message>
+    <message><source>joule-thomson</source><translation>焦耳–汤姆孙效应</translation></message>
+    <message><source>lognormal</source><translation>对数正态分布</translation></message>
+    <message><source>student-t</source><translation>Student t 分布</translation></message>
+    <message><source>chi-squared</source><translation>卡方分布</translation></message>
+    <message><source>f</source><translation>F 分布</translation></message>
+    <message><source>beta</source><translation>贝塔分布</translation></message>
+    <message><source>pmf</source><translation>PMF</translation></message>
+    <message><source>geometric</source><translation>几何分布</translation></message>
+    <message><source>hypergeometric</source><translation>超几何分布</translation></message>
+    <message><source>negative-binomial</source><translation>负二项分布</translation></message>
+    <message><source>pgf</source><translation>PGF</translation></message>
+    <message><source>timeseries</source><translation>时间序列</translation></message>
+    <message><source>ar</source><translation>AR</translation></message>
+    <message><source>forecast</source><translation>预测</translation></message>
+    <message><source>arima</source><translation>ARIMA</translation></message>
+    <message><source>ma</source><translation>MA</translation></message>
+    <message><source>garch</source><translation>GARCH</translation></message>
+    <message><source>egarch</source><translation>EGARCH</translation></message>
+    <message><source>gjr-garch</source><translation>GJR-GARCH</translation></message>
+    <message><source>credit</source><translation>信用</translation></message>
+    <message><source>scorecard</source><translation>评分卡</translation></message>
+    <message><source>logistic-regression</source><translation>逻辑回归</translation></message>
+    <message><source>woe-binning</source><translation>WOE 分箱</translation></message>
+    <message><source>discrimination</source><translation>区分能力</translation></message>
+    <message><source>performance</source><translation>表现</translation></message>
+    <message><source>migration</source><translation>评级迁移</translation></message>
+    <message><source>beta-lgd</source><translation>Beta 分布 LGD</translation></message>
+    <message><source>two-stage-lgd</source><translation>两阶段 LGD</translation></message>
+    <message><source>regression</source><translation>回归</translation></message>
+    <message><source>ensemble</source><translation>集成</translation></message>
+    <message><source>tree</source><translation>决策树</translation></message>
+    <message><source>lgd</source><translation>LGD</translation></message>
+    <message><source>clustering</source><translation>聚类</translation></message>
+    <message><source>kmeans</source><translation>k-means</translation></message>
+    <message><source>hierarchical</source><translation>层次聚类</translation></message>
+    <message><source>dbscan</source><translation>DBSCAN</translation></message>
+    <message><source>pca</source><translation>PCA</translation></message>
+    <message><source>isolation-forest</source><translation>孤立森林</translation></message>
+    <message><source>preprocessing</source><translation>预处理</translation></message>
+    <message><source>transform</source><translation>变换</translation></message>
+    <message><source>outliers</source><translation>异常值</translation></message>
+    <message><source>winsorize</source><translation>缩尾处理</translation></message>
+    <message><source>stationarity</source><translation>平稳性</translation></message>
+    <message><source>features</source><translation>特征</translation></message>
+    <message><source>lags</source><translation>滞后项</translation></message>
+    <message><source>rolling</source><translation>滚动</translation></message>
+    <message><source>technical</source><translation>技术指标</translation></message>
+    <message><source>financial-ratios</source><translation>财务比率</translation></message>
+    <message><source>cross-sectional</source><translation>横截面</translation></message>
+    <message><source>validation</source><translation>验证</translation></message>
+    <message><source>stability</source><translation>稳定性</translation></message>
+    <message><source>discrimination-report</source><translation>区分能力报告</translation></message>
+    <message><source>calibration-report</source><translation>校准报告</translation></message>
+    <message><source>interpretability</source><translation>可解释性</translation></message>
+    <message><source>feature-importance</source><translation>特征重要性</translation></message>
+    <message><source>changepoint</source><translation>变点</translation></message>
+    <message><source>detect</source><translation>检测</translation></message>
+    <message><source>gp</source><translation>高斯过程</translation></message>
+    <message><source>vol-surface</source><translation>波动率曲面</translation></message>
+    <message><source>nn</source><translation>神经网络</translation></message>
+    <message><source>portfolio</source><translation>投资组合</translation></message>
+    <message><source>hmm</source><translation>隐马尔可夫模型</translation></message>
+    <message><source>garch-hybrid</source><translation>混合 GARCH</translation></message>
+    <message><source>metrics</source><translation>指标</translation></message>
+    <message><source>classification</source><translation>分类</translation></message>
+    <message><source>factor</source><translation>因子</translation></message>
+    <message><source>statistical</source><translation>统计</translation></message>
+    <message><source>covariance</source><translation>协方差</translation></message>
+    <message><source>estimate</source><translation>估计</translation></message>
+    <message><source>fundamentals</source><translation>基本面</translation></message>
+    <message><source>profitability</source><translation>盈利能力</translation></message>
+    <message><source>efficiency</source><translation>营运效率</translation></message>
+    <message><source>growth</source><translation>成长性</translation></message>
+    <message><source>solvency</source><translation>偿债能力</translation></message>
+    <message><source>cashflow</source><translation>现金流</translation></message>
+    <message><source>dupont</source><translation>杜邦分析</translation></message>
+    <message><source>quality</source><translation>质量</translation></message>
+    <message><source>capital-structure</source><translation>资本结构</translation></message>
+    <message><source>wacc</source><translation>WACC</translation></message>
+    <message><source>optimal</source><translation>最优值</translation></message>
+    <message><source>roa</source><translation>ROA</translation></message>
+    <message><source>roe</source><translation>ROE</translation></message>
+    <message><source>roic</source><translation>ROIC</translation></message>
+    <message><source>gross-margin</source><translation>毛利率</translation></message>
+    <message><source>net-margin</source><translation>净利率</translation></message>
+    <message><source>ebitda-margin</source><translation>EBITDA 利润率</translation></message>
+    <message><source>operating-margin</source><translation>营业利润率</translation></message>
+    <message><source>roce</source><translation>ROCE</translation></message>
+    <message><source>basic-earning-power</source><translation>基本获利能力</translation></message>
+    <message><source>cash-roa</source><translation>现金 ROA</translation></message>
+    <message><source>cash-roe</source><translation>现金 ROE</translation></message>
+    <message><source>cash-roic</source><translation>现金 ROIC</translation></message>
+    <message><source>current-ratio</source><translation>流动比率</translation></message>
+    <message><source>quick-ratio</source><translation>速动比率</translation></message>
+    <message><source>cash-ratio</source><translation>现金比率</translation></message>
+    <message><source>absolute-liquidity</source><translation>绝对流动性</translation></message>
+    <message><source>defensive-interval</source><translation>防御间隔期</translation></message>
+    <message><source>working-capital</source><translation>营运资本</translation></message>
+    <message><source>working-capital-ratio</source><translation>营运资本比率</translation></message>
+    <message><source>leverage</source><translation>杠杆</translation></message>
+    <message><source>debt-to-equity</source><translation>产权比率</translation></message>
+    <message><source>interest-coverage</source><translation>利息保障倍数</translation></message>
+    <message><source>debt-to-assets</source><translation>资产负债率</translation></message>
+    <message><source>debt-to-capital</source><translation>债务资本比率</translation></message>
+    <message><source>equity-ratio</source><translation>权益比率</translation></message>
+    <message><source>equity-multiplier</source><translation>权益乘数</translation></message>
+    <message><source>ebitda-interest-coverage</source><translation>EBITDA 利息保障倍数</translation></message>
+    <message><source>cash-coverage</source><translation>现金保障倍数</translation></message>
+    <message><source>net-debt-to-ebitda</source><translation>净债务 / EBITDA</translation></message>
+    <message><source>long-term-debt-to-equity</source><translation>长期债务权益比</translation></message>
+    <message><source>financial-leverage</source><translation>财务杠杆</translation></message>
+    <message><source>capitalization-ratio</source><translation>资本化比率</translation></message>
+    <message><source>debt-service-coverage</source><translation>偿债覆盖率</translation></message>
+    <message><source>valuation</source><translation>估值</translation></message>
+    <message><source>pe</source><translation>市盈率</translation></message>
+    <message><source>pb</source><translation>市净率</translation></message>
+    <message><source>ps</source><translation>市销率</translation></message>
+    <message><source>ev-ebitda</source><translation>EV / EBITDA</translation></message>
+    <message><source>dividend-yield</source><translation>股息率</translation></message>
+    <message><source>pcf</source><translation>市现率</translation></message>
+    <message><source>pfcf</source><translation>市价自由现金流比率</translation></message>
+    <message><source>peg</source><translation>PEG</translation></message>
+    <message><source>ev-revenue</source><translation>企业价值 / 营收</translation></message>
+    <message><source>ev-fcf</source><translation>企业价值 / 自由现金流</translation></message>
+    <message><source>earnings-yield</source><translation>盈利收益率</translation></message>
+    <message><source>fcf-yield</source><translation>自由现金流收益率</translation></message>
+    <message><source>tobins-q</source><translation>托宾 Q</translation></message>
+    <message><source>asset-turnover</source><translation>总资产周转率</translation></message>
+    <message><source>fixed-asset-turnover</source><translation>固定资产周转率</translation></message>
+    <message><source>inventory-turnover</source><translation>存货周转率</translation></message>
+    <message><source>receivables-turnover</source><translation>应收账款周转率</translation></message>
+    <message><source>payables-turnover</source><translation>应付账款周转率</translation></message>
+    <message><source>days-sales-outstanding</source><translation>应收账款周转天数</translation></message>
+    <message><source>days-inventory-outstanding</source><translation>存货周转天数</translation></message>
+    <message><source>days-payables-outstanding</source><translation>应付账款周转天数</translation></message>
+    <message><source>cash-conversion-cycle</source><translation>现金转换周期</translation></message>
+    <message><source>operating-cycle</source><translation>营业周期</translation></message>
+    <message><source>working-capital-turnover</source><translation>营运资本周转率</translation></message>
+    <message><source>equity-turnover</source><translation>权益周转率</translation></message>
+    <message><source>yoy</source><translation>同比增长率</translation></message>
+    <message><source>cagr</source><translation>复合年增长率</translation></message>
+    <message><source>sustainable-growth</source><translation>可持续增长率</translation></message>
+    <message><source>internal-growth</source><translation>内部增长率</translation></message>
+    <message><source>ocf-to-debt</source><translation>经营现金流 / 债务</translation></message>
+    <message><source>ocf-ratio</source><translation>经营现金流比率</translation></message>
+    <message><source>ocf-margin</source><translation>经营现金流利润率</translation></message>
+    <message><source>fcf</source><translation>自由现金流</translation></message>
+    <message><source>fcf-margin</source><translation>自由现金流利润率</translation></message>
+    <message><source>cash-conversion-quality</source><translation>现金转换质量</translation></message>
+    <message><source>capex-to-ocf</source><translation>资本支出 / 经营现金流</translation></message>
+    <message><source>capex-to-depreciation</source><translation>资本支出 / 折旧</translation></message>
+    <message><source>cash-coverage-of-dividends</source><translation>股利现金保障倍数</translation></message>
+    <message><source>reinvestment-rate</source><translation>再投资率</translation></message>
+    <message><source>accruals-ratio</source><translation>应计比率</translation></message>
+    <message><source>sloan-accruals</source><translation>斯隆应计指标</translation></message>
+    <message><source>earnings-persistence</source><translation>盈余持续性</translation></message>
+    <message><source>earnings-variability</source><translation>盈余波动性</translation></message>
+    <message><source>cash-earnings</source><translation>现金盈余</translation></message>
+    <message><source>quality-of-earnings</source><translation>盈余质量</translation></message>
+    <message><source>dcf</source><translation>DCF</translation></message>
+    <message><source>fcff</source><translation>FCFF</translation></message>
+    <message><source>ddm</source><translation>股利折现模型</translation></message>
+    <message><source>gordon-growth</source><translation>戈登增长模型</translation></message>
+    <message><source>two-stage</source><translation>两阶段模型</translation></message>
+    <message><source>terminal-value</source><translation>终值</translation></message>
+    <message><source>cost-of-equity</source><translation>股权成本</translation></message>
+    <message><source>comparable</source><translation>可比公司</translation></message>
+    <message><source>screen</source><translation>筛选</translation></message>
+    <message><source>factor-models</source><translation>因子模型</translation></message>
+    <message><source>merton-model</source><translation>Merton 模型</translation></message>
+    <message><source>distance-to-default</source><translation>违约距离</translation></message>
+    <message><source>spread-from-pd</source><translation>违约概率隐含利差</translation></message>
+    <message><source>expected-loss</source><translation>预期损失</translation></message>
+    <message><source>rating-pd</source><translation>评级隐含违约概率</translation></message>
+    <message><source>predictive</source><translation>预测</translation></message>
+    <message><source>altman-z</source><translation>Altman Z 评分</translation></message>
+    <message><source>piotroski-f</source><translation>Piotroski F 评分</translation></message>
+    <message><source>beneish-m</source><translation>Beneish M 评分</translation></message>
+    <message><source>ohlson-o</source><translation>Ohlson O 评分</translation></message>
+    <message><source>springate</source><translation>Springate 评分</translation></message>
+    <message><source>zmijewski</source><translation>Zmijewski 评分</translation></message>
+    <message><source>residual-income</source><translation>剩余收益</translation></message>
+    <message><source>eva</source><translation>经济增加值</translation></message>
+    <message><source>ri</source><translation>剩余收益</translation></message>
+    <message><source>startup</source><translation>初创企业</translation></message>
+    <message><source>vc-method</source><translation>风险投资法</translation></message>
+    <message><source>berkus</source><translation>Berkus 法</translation></message>
+    <message><source>first-chicago</source><translation>第一芝加哥法</translation></message>
+    <message><source>dilution</source><translation>股权稀释</translation></message>
+    <message><source>proforma</source><translation>备考报表</translation></message>
+    <message><source>adjustments</source><translation>调整</translation></message>
+    <message><source>segment</source><translation>业务分部</translation></message>
+    <message><source>sotp</source><translation>分部加总估值</translation></message>
+    <message><source>industry</source><translation>行业</translation></message>
+    <message><source>banking</source><translation>银行业</translation></message>
+    <message><source>insurance</source><translation>保险业</translation></message>
+    <message><source>reits</source><translation>REITs</translation></message>
+    <message><source>utilities</source><translation>公用事业</translation></message>
+</context>
+<context>
+    <name>fincept::services::QuantLibClient</name>
+    <message>
+        <source>Cannot reach the Fincept API: %1 could not be resolved. Check the internet connection.</source>
+        <translation>无法访问 Fincept API，无法解析 %1。请检查网络连接。</translation>
+    </message>
+    <message>
+        <source>The Fincept API refused the connection — the service may be restarting.</source>
+        <translation>Fincept API 拒绝连接，服务可能正在重启。</translation>
+    </message>
+    <message>
+        <source>The connection to the Fincept API closed before an answer arrived.</source>
+        <translation>尚未收到响应，与 Fincept API 的连接就已关闭。</translation>
+    </message>
+    <message>
+        <source>The secure (TLS) connection to the Fincept API could not be established.</source>
+        <translation>无法与 Fincept API 建立安全连接（TLS）。</translation>
+    </message>
+    <message>
+        <source>The network connection is unavailable.</source>
+        <translation>网络连接不可用。</translation>
+    </message>
+    <message>
+        <source>The proxy server refused or dropped the connection to the Fincept API.</source>
+        <translation>代理服务器拒绝或中断了与 Fincept API 的连接。</translation>
+    </message>
+    <message>
+        <source>Sign-in required.</source>
+        <translation>请先登录。</translation>
+    </message>
+    <message>
+        <source>Not enough credits for this call.</source>
+        <translation>积分不足，无法调用此接口。</translation>
+    </message>
+    <message>
+        <source>Your plan does not include this endpoint.</source>
+        <translation>当前套餐不包含此接口。</translation>
+    </message>
+    <message>
+        <source>Too many requests.</source>
+        <translation>请求过多。</translation>
+    </message>
+    <message>
+        <source>The QuantLib service is busy.</source>
+        <translation>QuantLib 服务繁忙。</translation>
+    </message>
+    <message>
+        <source>The calculation took longer than the server allows.</source>
+        <translation>计算耗时超过服务器限制。</translation>
+    </message>
+    <message>
+        <source>The QuantLib service failed while computing this request (HTTP %1).</source>
+        <translation>QuantLib 服务计算失败（HTTP %1）。</translation>
+    </message>
+    <message>
+        <source>The server answered HTTP %1.</source>
+        <translation>服务器返回 HTTP %1。</translation>
+    </message>
+    <message>
+        <source>The QuantLib service sent an unreadable answer (HTTP %1).</source>
+        <translation>无法解析 QuantLib 服务的响应（HTTP %1）。</translation>
+    </message>
+    <message>
+        <source>The calculation failed without an explanation (HTTP %1).</source>
+        <translation>计算失败，未返回原因（HTTP %1）。</translation>
+    </message>
+    <message>
+        <source>Cancelled.</source>
+        <translation>已取消。</translation>
+    </message>
+    <message>
+        <source>No answer from the QuantLib service within %1 seconds.</source>
+        <translation>QuantLib 服务在 %1 秒内未响应。</translation>
+    </message>
+    <message>
+        <source>The server does not offer this endpoint (HTTP 404).</source>
+        <translation>服务器不提供此接口（HTTP 404）。</translation>
     </message>
 </context>
 <context>
@@ -114173,6 +122682,28 @@ This is paper trading — no real money.</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::fno::LegEditorTable</name>
+    <message>
+        <source>Strategy legs</source>
+        <translation>策略腿</translation>
+    </message>
+    <message>
+        <source>Editable list of option legs. Space toggles a leg on or off; edit Lots (signed) and Entry premium.</source>
+        <translation>可编辑的期权策略腿列表。按空格键启用或停用，手数（带符号）和开仓权利金均可编辑。</translation>
+    </message>
+</context>
+<context>
+    <name>LegEditorTable</name>
+    <message>
+        <source>Strategy legs</source>
+        <translation>策略腿</translation>
+    </message>
+    <message>
+        <source>Editable list of option legs. Space toggles a leg on or off; edit Lots (signed) and Entry premium.</source>
+        <translation>可编辑的期权策略腿列表。按空格键启用或停用，手数（带符号）和开仓权利金均可编辑。</translation>
+    </message>
+</context>
+<context>
     <name>MAAnalytics</name>
     <message>
         <source>Valuation Toolkit</source>
@@ -119091,6 +127622,12349 @@ This is paper trading — no real money.</source>
     <message>
         <source>Money-weighted return not computed: a flow in the window has no FX rate</source>
         <translation>区间内有一笔资金流缺少汇率，未计算资金加权收益率</translation>
+    </message>
+</context>
+<context>
+    <name>DerivText</name>
+    <message>
+        <source>d MMM yy</source>
+        <translation>yy-MM-dd</translation>
+    </message>
+    <message>
+        <source>d MMM HH:mm</source>
+        <translation>MM-dd HH:mm</translation>
+    </message>
+    <message>
+        <source>MMM yyyy</source>
+        <translation>yyyy-MM</translation>
+    </message>
+    <message>
+        <source>d MMM yyyy</source>
+        <translation>yyyy-MM-dd</translation>
+    </message>
+    <message>
+        <source>d MMM</source>
+        <translation>MM-dd</translation>
+    </message>
+    <message>
+        <source>Payment frequency must be one of 1, 2, 3, 4, 6 or 12 per year</source>
+        <translation>每年支付次数须为 1、2、3、4、6 或 12</translation>
+    </message>
+    <message>
+        <source>Yield is too low to discount cash flows (YTM &lt;= -100% per year)</source>
+        <translation>到期收益率过低，无法贴现现金流（年化 YTM ≤ −100%）</translation>
+    </message>
+    <message>
+        <source>Settlement must be before maturity</source>
+        <translation>结算日必须早于到期日</translation>
+    </message>
+    <message>
+        <source>Coupon schedule too long - check the dates</source>
+        <translation>付息期数过多，请检查日期</translation>
+    </message>
+    <message>
+        <source>Invalid coupon schedule</source>
+        <translation>付息安排无效</translation>
+    </message>
+    <message>
+        <source>Bond price underflows to zero at this yield - check the maturity date</source>
+        <translation>按此收益率计算的债券价格过小，下溢为零，请检查到期日</translation>
+    </message>
+    <message>
+        <source>Bond price underflows to zero within the -5% to 100% yield search - check the maturity date</source>
+        <translation>在 −5% 至 100% 的收益率范围内搜索时债券价格下溢为零，请检查到期日</translation>
+    </message>
+    <message>
+        <source>Could not converge on YTM - the clean price is outside what any yield between -5% and 100% can produce for this bond</source>
+        <translation>无法求得到期收益率，净价超出了该债券在 −5% 至 100% 收益率下的价格范围</translation>
+    </message>
+    <message>
+        <source>Spot and strike must be positive</source>
+        <translation>现价与行权价必须为正</translation>
+    </message>
+    <message>
+        <source>Time to expiry must be positive</source>
+        <translation>剩余到期时间必须为正</translation>
+    </message>
+    <message>
+        <source>Volatility must be positive</source>
+        <translation>波动率必须为正</translation>
+    </message>
+    <message>
+        <source>Notional must be positive</source>
+        <translation>名义本金必须为正</translation>
+    </message>
+    <message>
+        <source>Maturity must be after effective date</source>
+        <translation>到期日必须晚于生效日</translation>
+    </message>
+    <message>
+        <source>Payment schedule too long - check the dates</source>
+        <translation>支付期数过多，请检查日期</translation>
+    </message>
+    <message>
+        <source>Discount factors overflow at this rate and tenor - check the dates</source>
+        <translation>按此利率和期限计算的贴现因子溢出，请检查日期</translation>
+    </message>
+    <message>
+        <source>Maturity must be after valuation date</source>
+        <translation>到期日必须晚于估值日</translation>
+    </message>
+    <message>
+        <source>LGD must be positive (recovery &lt; 100%)</source>
+        <translation>违约损失率必须为正（回收率 &lt; 100%）</translation>
+    </message>
+    <message>
+        <source>Spread and coupon must not be negative</source>
+        <translation>利差和票息不能为负</translation>
+    </message>
+    <message>
+        <source>Premium schedule too long - check the dates</source>
+        <translation>保费支付期数过多，请检查日期</translation>
+    </message>
+    <message>
+        <source>Could not calibrate a hazard rate to this spread and recovery</source>
+        <translation>无法根据此利差和回收率校准违约强度</translation>
+    </message>
+    <message>
+        <source>The swap has no payments: check the expiry and the tenor.</source>
+        <translation>该互换没有现金流，请检查到期日和期限。</translation>
+    </message>
+    <message>
+        <source>Black-76 needs a positive forward swap rate and strike; use the Bachelier (normal) model.</source>
+        <translation>Black-76 要求远期互换利率和行权利率均为正，请使用 Bachelier（正态）模型。</translation>
+    </message>
+    <message>
+        <source>Enter a positive market price.</source>
+        <translation>请输入正的市场价格。</translation>
+    </message>
+    <message>
+        <source>The bond has no cash flows left or no curve is loaded.</source>
+        <translation>债券已无剩余现金流或尚未加载曲线。</translation>
+    </message>
+    <message>
+        <source>No spread over the curve reprices this price: check the price, the coupon and the maturity.</source>
+        <translation>无法按此价格反推相对曲线的利差，请检查价格、票息和到期日。</translation>
+    </message>
+    <message>
+        <source>Spot and the time to delivery must be positive.</source>
+        <translation>现价与距交割时间必须为正。</translation>
+    </message>
+    <message>
+        <source>The income is worth more than the spot price: check the amounts.</source>
+        <translation>收入现值超过现价，请检查金额。</translation>
+    </message>
+    <message>
+        <source>the expiry has no time left</source>
+        <translation>合约已到期</translation>
+    </message>
+    <message>
+        <source>fewer than 5 usable quotes</source>
+        <translation>可用报价不足 5 条</translation>
+    </message>
+    <message>
+        <source>the quotes cover too narrow a strike range</source>
+        <translation>报价覆盖的行权价范围过窄</translation>
+    </message>
+    <message>
+        <source>the fit did not converge</source>
+        <translation>拟合未收敛</translation>
+    </message>
+    <message>
+        <source>choose an expiry first</source>
+        <translation>请先选择到期日</translation>
+    </message>
+    <message>
+        <source>this strategy needs a later expiry than the one chosen</source>
+        <translation>此策略还需要一个晚于所选日期的到期日</translation>
+    </message>
+    <message>
+        <source>no strikes are listed for that expiry</source>
+        <translation>该到期日没有挂牌行权价</translation>
+    </message>
+    <message>
+        <source>not enough strikes listed for this width - use a smaller width</source>
+        <translation>挂牌行权价不足以覆盖当前宽度，请减小宽度</translation>
+    </message>
+    <message>
+        <source>no usable quote for one of the legs - pick another expiry or width</source>
+        <translation>部分策略腿缺少可用报价，请改选到期日或宽度</translation>
+    </message>
+    <message>
+        <source>defined risk: maximum loss at expiry</source>
+        <translation>风险有限，按到期最大亏损计</translation>
+    </message>
+    <message>
+        <source>covered by the stock; long options paid in full</source>
+        <translation>股票备兑，买入期权全额支付权利金</translation>
+    </message>
+    <message>
+        <source>uncovered short options: 15 % / 10 % rule</source>
+        <translation>无担保期权空头，按 15% / 10% 规则</translation>
+    </message>
+    <message>
+        <source>uncovered short options: 20 % / 10 % rule</source>
+        <translation>无担保期权空头，按 20% / 10% 规则</translation>
+    </message>
+    <message>
+        <source>stock at 50 % (Reg-T initial)</source>
+        <translation>股票按 50% 计（Reg-T 初始保证金）</translation>
+    </message>
+    <message>
+        <source>Bullish, limited risk</source>
+        <translation>看涨，风险有限</translation>
+    </message>
+    <message>
+        <source>Bearish, limited risk</source>
+        <translation>看跌，风险有限</translation>
+    </message>
+    <message>
+        <source>Moderately bullish</source>
+        <translation>温和看涨</translation>
+    </message>
+    <message>
+        <source>Moderately bearish</source>
+        <translation>温和看跌</translation>
+    </message>
+    <message>
+        <source>Neutral to bullish</source>
+        <translation>中性偏多</translation>
+    </message>
+    <message>
+        <source>Neutral to bearish</source>
+        <translation>中性偏空</translation>
+    </message>
+    <message>
+        <source>Big move either way</source>
+        <translation>预期双向大幅波动</translation>
+    </message>
+    <message>
+        <source>Range-bound, unlimited risk</source>
+        <translation>预期区间震荡，风险无限</translation>
+    </message>
+    <message>
+        <source>Big move either way, cheaper</source>
+        <translation>预期双向大幅波动，成本较低</translation>
+    </message>
+    <message>
+        <source>Pinned near the middle strike</source>
+        <translation>预期价格维持在中间行权价附近</translation>
+    </message>
+    <message>
+        <source>Pinned near the money, defined risk</source>
+        <translation>预期维持在平值附近，风险有限</translation>
+    </message>
+    <message>
+        <source>Range-bound, defined risk</source>
+        <translation>预期区间震荡，风险有限</translation>
+    </message>
+    <message>
+        <source>Neutral near term, vol up</source>
+        <translation>短期中性，预期波动率上升</translation>
+    </message>
+    <message>
+        <source>Mildly bullish over time</source>
+        <translation>预期逐步小幅上涨</translation>
+    </message>
+    <message>
+        <source>Mildly bullish, risk above</source>
+        <translation>温和看涨，风险在上方</translation>
+    </message>
+    <message>
+        <source>Mildly bearish, risk below</source>
+        <translation>温和看跌，风险在下方</translation>
+    </message>
+    <message>
+        <source>Own the stock, capped both ways</source>
+        <translation>持有股票，收益和亏损均有限</translation>
+    </message>
+    <message>
+        <source>Own the stock, earn premium</source>
+        <translation>持有股票，收取权利金</translation>
+    </message>
+    <message>
+        <source>Own the stock, insured</source>
+        <translation>持有股票并对冲下跌风险</translation>
+    </message>
+    <message>
+        <source>Willing to buy lower</source>
+        <translation>愿以较低价格买入</translation>
+    </message>
+    <message>
+        <source>Spot -20%</source>
+        <translation>现价 −20%</translation>
+    </message>
+    <message>
+        <source>Spot -10%</source>
+        <translation>现价 −10%</translation>
+    </message>
+    <message>
+        <source>Spot +10%</source>
+        <translation>现价 +10%</translation>
+    </message>
+    <message>
+        <source>Spot +20%</source>
+        <translation>现价 +20%</translation>
+    </message>
+    <message>
+        <source>Vol crush -10 pts</source>
+        <translation>波动率骤降 10 个百分点</translation>
+    </message>
+    <message>
+        <source>Vol spike +10 pts</source>
+        <translation>波动率骤升 10 个百分点</translation>
+    </message>
+    <message>
+        <source>Rates +100 bp</source>
+        <translation>利率 +100 bp</translation>
+    </message>
+    <message>
+        <source>Rates -100 bp</source>
+        <translation>利率 −100 bp</translation>
+    </message>
+    <message>
+        <source>One week of decay</source>
+        <translation>一周时间衰减</translation>
+    </message>
+    <message>
+        <source>Crash: -20% and +25 vol pts</source>
+        <translation>暴跌，现价 −20%，波动率 +25 个百分点</translation>
+    </message>
+    <message>
+        <source>Rally: +10% and -5 vol pts</source>
+        <translation>上涨，现价 +10%，波动率 −5 个百分点</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes</source>
+        <translation>Cboe 延迟行情</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance (delayed)</source>
+        <translation>Yahoo Finance（延迟）</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury daily par yield curve (CMT)</source>
+        <translation>美国国债每日平价收益率曲线（CMT）</translation>
+    </message>
+    <message>
+        <source>USD per barrel</source>
+        <translation>USD/桶</translation>
+    </message>
+    <message>
+        <source>USD per MMBtu</source>
+        <translation>USD/百万英热单位</translation>
+    </message>
+    <message>
+        <source>USD per gallon</source>
+        <translation>USD/加仑</translation>
+    </message>
+    <message>
+        <source>USD per troy ounce</source>
+        <translation>USD/金衡盎司</translation>
+    </message>
+    <message>
+        <source>USD per pound</source>
+        <translation>USD/磅</translation>
+    </message>
+    <message>
+        <source>US cents per bushel</source>
+        <translation>美分/蒲式耳</translation>
+    </message>
+    <message>
+        <source>index points</source>
+        <translation>指数点</translation>
+    </message>
+    <message>
+        <source>points of par</source>
+        <translation>面值点数</translation>
+    </message>
+    <message>
+        <source>USD per EUR</source>
+        <translation>USD/EUR</translation>
+    </message>
+    <message>
+        <source>USD per JPY</source>
+        <translation>USD/JPY</translation>
+    </message>
+    <message>
+        <source>USD per BTC</source>
+        <translation>USD/BTC</translation>
+    </message>
+    <message>
+        <source>The option chain reply could not be read.</source>
+        <translation>无法读取期权链响应。</translation>
+    </message>
+    <message>
+        <source>The option chain reply has no contract columns.</source>
+        <translation>期权链响应缺少合约列。</translation>
+    </message>
+    <message>
+        <source>The Treasury curve reply could not be read.</source>
+        <translation>无法读取美国国债曲线响应。</translation>
+    </message>
+    <message>
+        <source>The Treasury curve reply has too few points.</source>
+        <translation>美国国债曲线返回的数据点不足。</translation>
+    </message>
+    <message>
+        <source>The futures curve reply could not be read.</source>
+        <translation>无法读取期货曲线响应。</translation>
+    </message>
+    <message>
+        <source>Cboe returned an unreadable reply.</source>
+        <translation>无法读取 Cboe 返回的数据。</translation>
+    </message>
+    <message>
+        <source>The Yahoo Finance library is not installed.</source>
+        <translation>尚未安装 Yahoo Finance 库。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance quotes are delayed; bid and ask are often zero outside market hours.</source>
+        <translation>Yahoo Finance 行情有延迟，非交易时段买卖报价常为零。</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes were unavailable.</source>
+        <translation>Cboe 延迟行情不可用。</translation>
+    </message>
+    <message>
+        <source>year %1 is out of range</source>
+        <translation>年份 %1 超出范围</translation>
+    </message>
+    <message>
+        <source>No current option contracts were found for %1.</source>
+        <translation>未找到 %1 的有效期权合约。</translation>
+    </message>
+    <message>
+        <source>No contract months could be priced for %1.</source>
+        <translation>无法为 %1 的任何合约月份定价。</translation>
+    </message>
+    <message>
+        <source>No US-listed options for %1. Options are available for US-listed stocks, ETFs and indices.</source>
+        <translation>没有 %1 在美国挂牌的期权。仅支持美国上市股票、ETF 和指数的期权。</translation>
+    </message>
+    <message>
+        <source>No listed options found for %1. Options are available for US-listed stocks, ETFs and indices.</source>
+        <translation>未找到 %1 的挂牌期权。仅支持美国上市股票、ETF 和指数的期权。</translation>
+    </message>
+    <message>
+        <source>'%1' is not a symbol Cboe lists.</source>
+        <translation>Cboe 未列出代码“%1”。</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes could not be reached (%1).</source>
+        <translation>无法连接 Cboe 延迟行情源（%1）。</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes answered HTTP %1.</source>
+        <translation>Cboe 延迟行情返回 HTTP %1。</translation>
+    </message>
+    <message>
+        <source>Cboe lists no options for %1 (HTTP %2).</source>
+        <translation>Cboe 未列出 %1 的期权（HTTP %2）。</translation>
+    </message>
+    <message>
+        <source>Cboe lists no options for %1.</source>
+        <translation>Cboe 未列出 %1 的期权。</translation>
+    </message>
+    <message>
+        <source>Cboe lists no current options for %1.</source>
+        <translation>Cboe 未列出 %1 的有效期权。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance could not be reached (%1).</source>
+        <translation>无法连接 Yahoo Finance（%1）。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance lists no options for %1.</source>
+        <translation>Yahoo Finance 未列出 %1 的期权。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance returned no option quotes for %1.</source>
+        <translation>Yahoo Finance 未返回 %1 的期权报价。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance returned no prices for %1 contract months.</source>
+        <translation>Yahoo Finance 未返回 %1 各合约月份的价格。</translation>
+    </message>
+    <message>
+        <source>Left out %1 contracts with non-standard roots (%2).</source>
+        <translation>已排除 %1 个使用非标准品种代码（%2）的合约。</translation>
+    </message>
+    <message>
+        <source>Merged %1 contracts listed under two roots (AM / PM settlement); kept the one with more open interest.</source>
+        <translation>已合并 %1 个使用两个品种代码挂牌的合约（上午 / 下午结算），保留持仓量较大者。</translation>
+    </message>
+    <message>
+        <source>Dropped %1 contracts that had already expired at the quote time.</source>
+        <translation>已排除 %1 个报价时已到期的合约。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivBookModel</name>
+    <message>
+        <source>Future</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>KIND</source>
+        <translation>品种</translation>
+    </message>
+    <message>
+        <source>UNDERLYING</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>CONTRACT</source>
+        <translation>合约</translation>
+    </message>
+    <message>
+        <source>chain mid</source>
+        <translation>期权链中间价</translation>
+    </message>
+    <message>
+        <source>model at chain IV</source>
+        <translation>按期权链 IV 估值</translation>
+    </message>
+    <message>
+        <source>model at entry IV</source>
+        <translation>按建仓时 IV 估值</translation>
+    </message>
+    <message>
+        <source>expired: intrinsic</source>
+        <translation>已到期，按内在价值计</translation>
+    </message>
+    <message>
+        <source>spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>futures last</source>
+        <translation>期货最新价</translation>
+    </message>
+    <message>
+        <source>Treasury curve</source>
+        <translation>美国国债曲线</translation>
+    </message>
+    <message>
+        <source>entry price (no market data)</source>
+        <translation>建仓价（无行情）</translation>
+    </message>
+    <message>
+        <source>Stock</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Swap</source>
+        <translation>互换</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>%1 legs, first expiry %2</source>
+        <translation>%1 条腿，首次到期日 %2</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>%1 shares</source>
+        <translation>%1 股</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3 y, %4</source>
+        <translation>%1 %2 %3 年，%4</translation>
+    </message>
+    <message>
+        <source>Pay</source>
+        <translation>支付</translation>
+    </message>
+    <message>
+        <source>Receive</source>
+        <translation>收取</translation>
+    </message>
+    <message>
+        <source>Leg %1: %2</source>
+        <translation>第 %1 腿，%2</translation>
+    </message>
+    <message>
+        <source>expired</source>
+        <translation>已到期</translation>
+    </message>
+    <message>
+        <source>%1 (%2 d)</source>
+        <translation>%1（%2 天）</translation>
+    </message>
+    <message>
+        <source>not valued yet</source>
+        <translation>尚未估值</translation>
+    </message>
+    <message>
+        <source>market data</source>
+        <translation>市场行情</translation>
+    </message>
+    <message>
+        <source>partly at entry prices</source>
+        <translation>部分按建仓价计</translation>
+    </message>
+    <message>
+        <source>Entry price per share (single legs) or the net premium paid (+) / received (−)</source>
+        <translation>每股建仓价（单腿）或净权利金支出（+）/ 收入（−）</translation>
+    </message>
+    <message>
+        <source>Current mark per share / unit</source>
+        <translation>当前每股 / 每单位估值</translation>
+    </message>
+    <message>
+        <source>Market value; futures: open P&amp;L (marked to market daily); swaps: present value</source>
+        <translation>市值。期货按未平仓盈亏计（每日盯市），互换按现值计</translation>
+    </message>
+    <message>
+        <source>Delta in units of the underlying (shares)</source>
+        <translation>以标的单位（股）计的 Delta</translation>
+    </message>
+    <message>
+        <source>Delta × spot</source>
+        <translation>Delta × 现价</translation>
+    </message>
+    <message>
+        <source>Change of dollar delta for a 1% move of the underlying</source>
+        <translation>标的价格变动 1% 时金额 Delta 的变化量</translation>
+    </message>
+    <message>
+        <source>Value change for +1 volatility point</source>
+        <translation>波动率上升 1 个百分点时的价值变动</translation>
+    </message>
+    <message>
+        <source>Value change for one calendar day</source>
+        <translation>经过一个自然日的价值变动</translation>
+    </message>
+    <message>
+        <source>Value change for +1% of rates (swaps: DV01 × 100)</source>
+        <translation>利率上升 1 个百分点时的价值变动（互换为 DV01 × 100）</translation>
+    </message>
+    <message>
+        <source>Where the mark came from, and its time (delayed data)</source>
+        <translation>估值来源及时间（延迟行情）</translation>
+    </message>
+    <message>
+        <source>POSITION</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>ENTRY</source>
+        <translation>建仓价</translation>
+    </message>
+    <message>
+        <source>MARK</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>MKT VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>$ DELTA</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>$ GAMMA 1%</source>
+        <translation>金额 Gamma 1%</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>THETA/DAY</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>RHO 1%</source>
+        <translation>Rho 1%</translation>
+    </message>
+    <message>
+        <source>MARKED FROM</source>
+        <translation>估值依据</translation>
+    </message>
+    <message>
+        <source>NOTES</source>
+        <translation>备注</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivBookPage</name>
+    <message>
+        <source>Add a position</source>
+        <translation>添加持仓</translation>
+    </message>
+    <message>
+        <source>Edit position</source>
+        <translation>编辑持仓</translation>
+    </message>
+    <message>
+        <source>Future</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>Interest rate swap</source>
+        <translation>利率互换</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Stock / ETF</source>
+        <translation>股票 / ETF</translation>
+    </message>
+    <message>
+        <source>Strategy (legs)</source>
+        <translation>策略（多腿）</translation>
+    </message>
+    <message>
+        <source>Optional: a name for this position</source>
+        <translation>持仓名称（选填）</translation>
+    </message>
+    <message>
+        <source>SPY, ^SPX, AAPL … (futures: the root, e.g. CL)</source>
+        <translation>SPY、^SPX、AAPL 等（期货填品种代码，如 CL）</translation>
+    </message>
+    <message>
+        <source>BOOK</source>
+        <translation>持仓簿</translation>
+    </message>
+    <message>
+        <source>KIND</source>
+        <translation>品种</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>UNDERLYING</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>CURRENCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>ENTRY DATE</source>
+        <translation>建仓日</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>CONTRACTS (− = SHORT)</source>
+        <translation>合约数（− 为空头）</translation>
+    </message>
+    <message>
+        <source>MULTIPLIER</source>
+        <translation>乘数</translation>
+    </message>
+    <message>
+        <source>ENTRY PRICE (PER SHARE)</source>
+        <translation>建仓价（每股）</translation>
+    </message>
+    <message>
+        <source>IV AT ENTRY</source>
+        <translation>建仓时 IV</translation>
+    </message>
+    <message>
+        <source>USE CHAIN MID</source>
+        <translation>使用期权链中间价</translation>
+    </message>
+    <message>
+        <source>Fill the entry price and IV with the delayed chain's mid for this contract</source>
+        <translation>按延迟期权链中该合约的中间价及对应 IV 填入建仓价和隐含波动率</translation>
+    </message>
+    <message>
+        <source>SHARES (− = SHORT)</source>
+        <translation>股数（− 为空头）</translation>
+    </message>
+    <message>
+        <source>ENTRY PRICE</source>
+        <translation>建仓价</translation>
+    </message>
+    <message>
+        <source>Exchange symbol, e.g. CLZ26.NYM</source>
+        <translation>交易所代码，如 CLZ26.NYM</translation>
+    </message>
+    <message>
+        <source>CONTRACT</source>
+        <translation>合约</translation>
+    </message>
+    <message>
+        <source>LAST TRADING DAY</source>
+        <translation>最后交易日</translation>
+    </message>
+    <message>
+        <source>CONTRACT SIZE</source>
+        <translation>合约规模</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>Semi-annual</source>
+        <translation>每半年</translation>
+    </message>
+    <message>
+        <source>Pay fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>Receive fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>The swap's value when you booked it (0 for a swap at the market rate)</source>
+        <translation>入账时的互换价值（按市场利率成交的互换为 0）</translation>
+    </message>
+    <message>
+        <source>START (YEARS FROM ENTRY)</source>
+        <translation>起始时间（建仓后年数）</translation>
+    </message>
+    <message>
+        <source>TENOR (YEARS)</source>
+        <translation>期限（年）</translation>
+    </message>
+    <message>
+        <source>FIXED RATE</source>
+        <translation>固定利率</translation>
+    </message>
+    <message>
+        <source>FREQUENCY</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>NOTIONAL</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>VALUE AT ENTRY</source>
+        <translation>建仓价值</translation>
+    </message>
+    <message>
+        <source>Notes (optional)</source>
+        <translation>备注（选填）</translation>
+    </message>
+    <message>
+        <source>ADD TO BOOK</source>
+        <translation>加入持仓簿</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>shares</source>
+        <translation>股</translation>
+    </message>
+    <message>
+        <source>Legs (edit them on the STRATEGY page and add the strategy again):</source>
+        <translation>各腿（请到策略页编辑后重新添加策略）</translation>
+    </message>
+    <message>
+        <source>Type the underlying first.</source>
+        <translation>请先输入标的。</translation>
+    </message>
+    <message>
+        <source>Mid %1, IV %2 (%3, delayed)</source>
+        <translation>中间价 %1，IV %2（%3，延迟行情）</translation>
+    </message>
+    <message>
+        <source>The chain has no quote for this strike on that expiry.</source>
+        <translation>该到期日下没有此行权价的报价。</translation>
+    </message>
+    <message>
+        <source>The chain has no expiry on %1.</source>
+        <translation>期权链中没有到期日为 %1 的合约。</translation>
+    </message>
+    <message>
+        <source>Loading the delayed chain for %1…</source>
+        <translation>正在加载 %1 的延迟期权链…</translation>
+    </message>
+    <message>
+        <source>Type the underlying (for example SPY).</source>
+        <translation>请输入标的（如 SPY）。</translation>
+    </message>
+    <message>
+        <source>The number of contracts cannot be zero.</source>
+        <translation>合约数不能为零。</translation>
+    </message>
+    <message>
+        <source>The number of shares cannot be zero.</source>
+        <translation>股数不能为零。</translation>
+    </message>
+    <message>
+        <source>Type the futures contract symbol (for example CLZ26.NYM): its last price marks the position.</source>
+        <translation>请输入期货合约代码（如 CLZ26.NYM），持仓将按最新成交价估值。</translation>
+    </message>
+    <message>
+        <source>This strategy has no legs.</source>
+        <translation>此策略没有持仓腿。</translation>
+    </message>
+    <message>
+        <source>Stock</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Swap</source>
+        <translation>互换</translation>
+    </message>
+    <message>
+        <source>not valued yet</source>
+        <translation>尚未估值</translation>
+    </message>
+    <message>
+        <source>ENTRY</source>
+        <translation>建仓价</translation>
+    </message>
+    <message>
+        <source>MARK</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>MKT VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>$ DELTA</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>$ GAMMA 1%</source>
+        <translation>金额 Gamma 1%</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>THETA/DAY</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>RHO 1%</source>
+        <translation>Rho 1%</translation>
+    </message>
+    <message>
+        <source>MARKED FROM</source>
+        <translation>估值依据</translation>
+    </message>
+    <message>
+        <source>Opening the position book…</source>
+        <translation>正在打开持仓簿…</translation>
+    </message>
+    <message>
+        <source>All books</source>
+        <translation>全部持仓簿</translation>
+    </message>
+    <message>
+        <source>ADD POSITION</source>
+        <translation>添加持仓</translation>
+    </message>
+    <message>
+        <source>REFRESH MARKS</source>
+        <translation>刷新估值</translation>
+    </message>
+    <message>
+        <source>Re-mark every position from the free delayed data, one underlying at a time (F5)</source>
+        <translation>按免费延迟行情逐个标的更新全部持仓估值（F5）</translation>
+    </message>
+    <message>
+        <source>Option…</source>
+        <translation>期权…</translation>
+    </message>
+    <message>
+        <source>Stock or ETF…</source>
+        <translation>股票或 ETF…</translation>
+    </message>
+    <message>
+        <source>Future…</source>
+        <translation>期货…</translation>
+    </message>
+    <message>
+        <source>Interest rate swap…</source>
+        <translation>利率互换…</translation>
+    </message>
+    <message>
+        <source>EXPIRY LADDER</source>
+        <translation>到期分布</translation>
+    </message>
+    <message>
+        <source>EXPOSURE BY UNDERLYING</source>
+        <translation>各标的敞口</translation>
+    </message>
+    <message>
+        <source>LEGS OF THE SELECTED POSITION</source>
+        <translation>所选持仓的各腿</translation>
+    </message>
+    <message>
+        <source>Dollar delta</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>Market value</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Theta per day</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>Vega</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>Could not open the position book</source>
+        <translation>无法打开持仓簿</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>No positions in this book yet</source>
+        <translation>此持仓簿暂无持仓</translation>
+    </message>
+    <message>
+        <source>Save options, stock, futures, swaps or whole strategies here to follow their marks, P&amp;L since entry and Greeks on free delayed data. Add one by hand, from a chain row (right-click), or with ADD TO BOOK on the STRATEGY page.</source>
+        <translation>可保存期权、股票、期货、互换或整套策略，用免费延迟行情跟踪估值、建仓以来的盈亏和希腊值。可手动添加、右键点击期权链中的合约，或在策略页点击“加入持仓簿”。</translation>
+    </message>
+    <message>
+        <source>ADD A POSITION</source>
+        <translation>添加持仓</translation>
+    </message>
+    <message>
+        <source>ADD THE STRATEGY PAGE'S POSITION</source>
+        <translation>添加策略页的持仓</translation>
+    </message>
+    <message>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>Saved “%1” in %2.</source>
+        <translation>已将“%1”保存到 %2。</translation>
+    </message>
+    <message>
+        <source>delayed quote</source>
+        <translation>延迟行情</translation>
+    </message>
+    <message>
+        <source>no price found</source>
+        <translation>未找到价格</translation>
+    </message>
+    <message>
+        <source>futures months unavailable</source>
+        <translation>暂无期货合约月份</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable</source>
+        <translation>美国国债曲线不可用</translation>
+    </message>
+    <message>
+        <source>mixed currencies</source>
+        <translation>涉及多币种</translation>
+    </message>
+    <message>
+        <source>%1 underlyings</source>
+        <translation>%1 个标的</translation>
+    </message>
+    <message>
+        <source>POSITIONS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>MARKET VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>futures: open P&amp;L</source>
+        <translation>期货按未平仓盈亏计</translation>
+    </message>
+    <message>
+        <source>P&amp;L SINCE ENTRY</source>
+        <translation>建仓以来盈亏</translation>
+    </message>
+    <message>
+        <source>delta × spot</source>
+        <translation>Delta × 现价</translation>
+    </message>
+    <message>
+        <source>$ GAMMA</source>
+        <translation>金额 Gamma</translation>
+    </message>
+    <message>
+        <source>per 1% move</source>
+        <translation>标的每变动 1%</translation>
+    </message>
+    <message>
+        <source>per vol point</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>THETA</source>
+        <translation>Theta</translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>RHO</source>
+        <translation>Rho</translation>
+    </message>
+    <message>
+        <source>per 1% rates</source>
+        <translation>利率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>MARKS AS OF</source>
+        <translation>估值截至</translation>
+    </message>
+    <message>
+        <source>%1 at entry price</source>
+        <translation>%1 笔按建仓价计</translation>
+    </message>
+    <message>
+        <source>delayed data</source>
+        <translation>延迟行情</translation>
+    </message>
+    <message>
+        <source>The oldest market time behind the marks on screen. Quotes are delayed (about 15 minutes for Cboe; Yahoo Finance varies).</source>
+        <translation>当前显示的估值所用行情中最早的时间。行情有延迟（Cboe 约 15 分钟，Yahoo Finance 延迟不定）。</translation>
+    </message>
+    <message>
+        <source>Options are marked at the delayed chain's mid, else Black-Scholes-Merton at the chain's IV for that strike, else at the IV recorded at entry (European approximation of American contracts); stock at the spot; futures at the contract's last price (value = open P&amp;L); swaps off the U.S. Treasury curve (a proxy: no free OIS curve exists). Greeks are position totals. Totals %1. Marks refresh only while this page is in view: up to %2 underlyings a minute for the rows on screen.</source>
+        <translation>期权优先按延迟期权链中间价估值，其次用该行权价的 IV 代入 Black-Scholes-Merton 模型，最后使用建仓时记录的 IV（美式期权按欧式近似）。股票按现价计，期货按合约最新价计（价值为未平仓盈亏），互换采用美国国债曲线（无免费 OIS 曲线，用国债曲线替代）。希腊值为各持仓的合计值。汇总值%1。仅在查看本页时刷新估值，每分钟最多更新当前可见的 %2 个标的。</translation>
+    </message>
+    <message>
+        <source>are in %1</source>
+        <translation>以 %1 计</translation>
+    </message>
+    <message>
+        <source>mix currencies and are not meaningful</source>
+        <translation>涉及多种币种，合计无实际意义</translation>
+    </message>
+    <message>
+        <source>No positions to show</source>
+        <translation>暂无可显示的持仓</translation>
+    </message>
+    <message>
+        <source>8–30 days</source>
+        <translation>8–30 天</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>已到期</translation>
+    </message>
+    <message>
+        <source>≤ 7 days</source>
+        <translation>≤ 7 天</translation>
+    </message>
+    <message>
+        <source>181–365 days</source>
+        <translation>181–365 天</translation>
+    </message>
+    <message>
+        <source>31–90 days</source>
+        <translation>31–90 天</translation>
+    </message>
+    <message>
+        <source>91–180 days</source>
+        <translation>91–180 天</translation>
+    </message>
+    <message>
+        <source>&gt; 1 year</source>
+        <translation>&gt; 1 年</translation>
+    </message>
+    <message>
+        <source>BUCKET</source>
+        <translation>期限区间</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>LEGS</source>
+        <translation>各腿</translation>
+    </message>
+    <message>
+        <source>No options or futures with an expiry</source>
+        <translation>没有带到期日的期权或期货</translation>
+    </message>
+    <message>
+        <source>QTY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>Select a position above to see its legs.</source>
+        <translation>选中上方持仓可查看各腿。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · multiplier %3</source>
+        <translation>%1 · %2 · 乘数 %3</translation>
+    </message>
+    <message>
+        <source>%1 y + %2 y</source>
+        <translation>%1 年 + %2 年</translation>
+    </message>
+    <message>
+        <source>Refreshing marks for %1…</source>
+        <translation>正在刷新 %1 的估值…</translation>
+    </message>
+    <message>
+        <source>%1 more queued</source>
+        <translation>另有 %1 个待刷新</translation>
+    </message>
+    <message>
+        <source>Could not refresh marks for %1 - showing the last values from %2</source>
+        <translation>无法刷新 %1 的估值，显示 %2 的上次估值</translation>
+    </message>
+    <message>
+        <source>Could not refresh marks for %1 - carried at entry prices</source>
+        <translation>无法刷新 %1 的估值，按建仓价计</translation>
+    </message>
+    <message>
+        <source>Valued %1 · delayed data</source>
+        <translation>估值时间 %1 · 延迟行情</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>编辑…</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>创建副本</translation>
+    </message>
+    <message>
+        <source> (copy)</source>
+        <translation>（副本）</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>删除…</translation>
+    </message>
+    <message>
+        <source>Delete position</source>
+        <translation>删除持仓</translation>
+    </message>
+    <message>
+        <source>Delete “%1” from the book?</source>
+        <translation>要从持仓簿删除“%1”吗？</translation>
+    </message>
+    <message>
+        <source>Open in STRATEGY</source>
+        <translation>在策略页打开</translation>
+    </message>
+    <message>
+        <source>Run SCENARIOS on this position</source>
+        <translation>对此持仓做情景分析</translation>
+    </message>
+    <message>
+        <source>Run SCENARIOS on every %1 position (%2)</source>
+        <translation>对 %1 全部持仓做情景分析（%2）</translation>
+    </message>
+    <message>
+        <source>Book: every %1 position</source>
+        <translation>持仓簿中 %1 的全部持仓</translation>
+    </message>
+    <message>
+        <source>Price in PRICER</source>
+        <translation>在定价页估值</translation>
+    </message>
+    <message>
+        <source>No spot price for %1 yet - refresh the marks first.</source>
+        <translation>暂无 %1 的现价，请先刷新估值。</translation>
+    </message>
+    <message>
+        <source>Nothing left to stress: the option legs have expired.</source>
+        <translation>期权各腿均已到期，没有可做压力测试的持仓。</translation>
+    </message>
+    <message>
+        <source>%1 futures / swap leg(s) are not part of the option scenarios.</source>
+        <translation>期权情景分析不包含 %1 条期货 / 互换腿。</translation>
+    </message>
+    <message>
+        <source>Derivatives position book: %1</source>
+        <translation>衍生品持仓簿 %1</translation>
+    </message>
+    <message>
+        <source>Book at a glance</source>
+        <translation>持仓簿概览</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Exposure by underlying</source>
+        <translation>各标的敞口</translation>
+    </message>
+    <message>
+        <source>$ delta</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>Theta/day</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>Underlying</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>Book</source>
+        <translation>持仓簿</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Free delayed quotes (Cboe / Yahoo Finance), U.S. Treasury curve</source>
+        <translation>免费延迟行情（Cboe / Yahoo Finance）、美国国债曲线</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivChainModel</name>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>THETA</source>
+        <translation>Theta</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>%1 %2 · IV from the mid %3 · source IV %4 · last %5</source>
+        <translation>%1 %2 · 中间价反推 IV %3 · 行情源 IV %4 · 最新价 %5</translation>
+    </message>
+    <message>
+        <source>Strike. The highlighted row is the strike nearest the forward (at the money).</source>
+        <translation>行权价。高亮行的行权价最接近远期价格（平值）。</translation>
+    </message>
+    <message>
+        <source>IV and Greeks are computed locally from the bid/ask mid (Black-Scholes-Merton on the implied forward). Theta per day, vega per vol point.</source>
+        <translation>隐含波动率（IV）和希腊值由本地根据买卖中间价计算（将隐含远期价格代入 Black-Scholes-Merton 模型）。Theta 按日计，Vega 按波动率每变动 1 个百分点计。</translation>
+    </message>
+    <message>
+        <source>C OI</source>
+        <translation>看涨持仓量</translation>
+    </message>
+    <message>
+        <source>C VOL</source>
+        <translation>看涨成交量</translation>
+    </message>
+    <message>
+        <source>C IV</source>
+        <translation>看涨 IV</translation>
+    </message>
+    <message>
+        <source>C DELTA</source>
+        <translation>看涨 Δ</translation>
+    </message>
+    <message>
+        <source>C BID</source>
+        <translation>看涨买价</translation>
+    </message>
+    <message>
+        <source>C ASK</source>
+        <translation>看涨卖价</translation>
+    </message>
+    <message>
+        <source>C MID</source>
+        <translation>看涨中价</translation>
+    </message>
+    <message>
+        <source>P MID</source>
+        <translation>看跌中价</translation>
+    </message>
+    <message>
+        <source>P BID</source>
+        <translation>看跌买价</translation>
+    </message>
+    <message>
+        <source>P ASK</source>
+        <translation>看跌卖价</translation>
+    </message>
+    <message>
+        <source>P DELTA</source>
+        <translation>看跌 Δ</translation>
+    </message>
+    <message>
+        <source>P IV</source>
+        <translation>看跌 IV</translation>
+    </message>
+    <message>
+        <source>P VOL</source>
+        <translation>看跌成交量</translation>
+    </message>
+    <message>
+        <source>P OI</source>
+        <translation>看跌持仓量</translation>
+    </message>
+    <message>
+        <source>BID</source>
+        <translation>买价</translation>
+    </message>
+    <message>
+        <source>ASK</source>
+        <translation>卖价</translation>
+    </message>
+    <message>
+        <source>MID</source>
+        <translation>中间价</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>OPEN INT.</source>
+        <translation>持仓量</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivChainPage</name>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>Could not load the option chain</source>
+        <translation>无法加载期权链</translation>
+    </message>
+    <message>
+        <source>No listed options</source>
+        <translation>没有挂牌期权</translation>
+    </message>
+    <message>
+        <source>Not an optionable symbol</source>
+        <translation>此标的没有可交易的期权</translation>
+    </message>
+    <message>
+        <source>The delayed option feeds (Cboe, then Yahoo Finance) did not answer: %1</source>
+        <translation>延迟期权行情源（先 Cboe，后 Yahoo Finance）未响应，详情为 %1</translation>
+    </message>
+    <message>
+        <source>Cboe only</source>
+        <translation>仅 Cboe</translation>
+    </message>
+    <message>
+        <source>Cboe, Yahoo fallback</source>
+        <translation>优先 Cboe，备用 Yahoo</translation>
+    </message>
+    <message>
+        <source>Yahoo only</source>
+        <translation>仅 Yahoo</translation>
+    </message>
+    <message>
+        <source>Delayed quote source. Cboe's public delayed feed covers every expiry in one request; Yahoo Finance needs one request per expiry (the nearest 12 are loaded).</source>
+        <translation>延迟行情源。Cboe 公开延迟行情一次请求覆盖全部到期日，Yahoo Finance 每次仅提供一个到期日（加载最近 12 个）。</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Load the delayed chain again (F5)</source>
+        <translation>重新加载延迟期权链（F5）</translation>
+    </message>
+    <message>
+        <source>SURFACE ANALYTICS</source>
+        <translation>波动率曲面分析</translation>
+    </message>
+    <message>
+        <source>Open this underlying in the Surface Analytics tab (its surfaces are samples until you load data there)</source>
+        <translation>在曲面分析页打开此标的（加载数据前显示示例曲面）</translation>
+    </message>
+    <message>
+        <source>EXPIRIES</source>
+        <translation>到期日列表</translation>
+    </message>
+    <message>
+        <source>STRIKES EACH SIDE OF ATM</source>
+        <translation>平值两侧各取行权价数</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>0 = every strike</source>
+        <translation>0 表示全部行权价</translation>
+    </message>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>All contracts (sortable)</source>
+        <translation>全部合约（可排序）</translation>
+    </message>
+    <message>
+        <source>Calls | strike | puts</source>
+        <translation>看涨 | 行权价 | 看跌</translation>
+    </message>
+    <message>
+        <source>Double-click a contract to price it; right-click to add it to a strategy.</source>
+        <translation>双击合约进行定价，右键可将其加入策略。</translation>
+    </message>
+    <message>
+        <source>SMILE</source>
+        <translation>波动率微笑</translation>
+    </message>
+    <message>
+        <source>SURFACE</source>
+        <translation>波动率曲面</translation>
+    </message>
+    <message>
+        <source>TERM &amp; EXPECTED MOVE</source>
+        <translation>期限与预期波幅</translation>
+    </message>
+    <message>
+        <source>OPEN INTEREST</source>
+        <translation>持仓量</translation>
+    </message>
+    <message>
+        <source>X AXIS</source>
+        <translation>横轴</translation>
+    </message>
+    <message>
+        <source>Call delta</source>
+        <translation>看涨 Delta</translation>
+    </message>
+    <message>
+        <source>Log-moneyness ln(K/F)</source>
+        <translation>对数价内程度 ln(K/F)</translation>
+    </message>
+    <message>
+        <source>Strike</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>IMPLIED VOLATILITY SMILE</source>
+        <translation>隐含波动率微笑</translation>
+    </message>
+    <message>
+        <source>ATM IMPLIED VOLATILITY TERM STRUCTURE</source>
+        <translation>平值隐含波动率期限结构</translation>
+    </message>
+    <message>
+        <source>SHOW</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Open interest</source>
+        <translation>持仓量</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>%1   %2d</source>
+        <translation>%1   %2 天</translation>
+    </message>
+    <message>
+        <source>ATM IV %1 · forward %2</source>
+        <translation>平值 IV %1 · 远期价格 %2</translation>
+    </message>
+    <message>
+        <source>DELAYED · %1 · AS OF %2 NEW YORK</source>
+        <translation>延迟 · %1 · 截至纽约时间 %2</translation>
+    </message>
+    <message>
+        <source>Quotes are delayed (about 15 minutes for Cboe). Fetched %1.</source>
+        <translation>行情有延迟（Cboe 约 15 分钟）。获取时间 %1。</translation>
+    </message>
+    <message>
+        <source>Cboe was unavailable (%1): showing Yahoo Finance delayed quotes.</source>
+        <translation>Cboe 不可用（%1），现显示 Yahoo Finance 延迟行情。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance: %1 of %2 expiries loaded (one request per expiry).</source>
+        <translation>Yahoo Finance 已加载 %1 / %2 个到期日（每个到期日请求一次）。</translation>
+    </message>
+    <message>
+        <source>US market closed: quotes are from the last session.</source>
+        <translation>美股已收盘，显示上一交易时段行情。</translation>
+    </message>
+    <message>
+        <source>Showing the chain saved earlier while a fresh one loads.</source>
+        <translation>正在加载最新期权链，暂时显示之前保存的数据。</translation>
+    </message>
+    <message>
+        <source>Delayed quotes (about 15 minutes) · source: %1 · IV and Greeks computed locally from the bid/ask mid (Black-Scholes-Merton on the forward implied by put-call parity; a European approximation of American contracts). %2</source>
+        <translation>延迟行情（约 15 分钟）· 来源 %1 · 本地按买卖中间价计算 IV 和希腊值（通过看涨看跌平价推算远期价格，再代入 Black-Scholes-Merton 模型，美式期权按欧式近似）。%2</translation>
+    </message>
+    <message>
+        <source>IMPLIED VOLATILITY SMILE · %1 (%2 DAYS)</source>
+        <translation>隐含波动率微笑 · %1（%2 天）</translation>
+    </message>
+    <message>
+        <source>k</source>
+        <translation>k</translation>
+    </message>
+    <message>
+        <source>Market (out-of-the-money mids)</source>
+        <translation>市场报价（虚值期权中间价）</translation>
+    </message>
+    <message>
+        <source>SVI fit</source>
+        <translation>SVI 拟合</translation>
+    </message>
+    <message>
+        <source>Forward %1, ATM IV %2</source>
+        <translation>远期价格 %1，平值 IV %2</translation>
+    </message>
+    <message>
+        <source>Too few two-sided quotes for a smile on this expiry.</source>
+        <translation>该到期日双边报价过少，无法绘制波动率微笑。</translation>
+    </message>
+    <message>
+        <source>ATM IV</source>
+        <translation>平值 IV</translation>
+    </message>
+    <message>
+        <source>at the forward</source>
+        <translation>按远期价格确定平值</translation>
+    </message>
+    <message>
+        <source>25Δ RISK REVERSAL</source>
+        <translation>25Δ 风险逆转</translation>
+    </message>
+    <message>
+        <source>call − put vol</source>
+        <translation>看涨 IV − 看跌 IV</translation>
+    </message>
+    <message>
+        <source>25Δ BUTTERFLY</source>
+        <translation>25Δ 蝶式价差</translation>
+    </message>
+    <message>
+        <source>wings − ATM</source>
+        <translation>两翼平均 IV − 平值 IV</translation>
+    </message>
+    <message>
+        <source>EXPECTED MOVE</source>
+        <translation>预期波幅</translation>
+    </message>
+    <message>
+        <source>ATM straddle · %1 of spot</source>
+        <translation>平值跨式 · 占现价 %1</translation>
+    </message>
+    <message>
+        <source>1σ MOVE</source>
+        <translation>1σ 波幅</translation>
+    </message>
+    <message>
+        <source>spot × ATM IV × √T</source>
+        <translation>现价 × 平值 IV × √T</translation>
+    </message>
+    <message>
+        <source>SVI FIT</source>
+        <translation>SVI 拟合</translation>
+    </message>
+    <message>
+        <source>no fit</source>
+        <translation>未拟合</translation>
+    </message>
+    <message>
+        <source>RMSE, %1 quotes</source>
+        <translation>均方根误差（%1 条报价）</translation>
+    </message>
+    <message>
+        <source>ARBITRAGE</source>
+        <translation>套利</translation>
+    </message>
+    <message>
+        <source>BUTTERFLY</source>
+        <translation>蝶式套利</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>needs a fit</source>
+        <translation>需先拟合</translation>
+    </message>
+    <message>
+        <source>density ≥ 0 on the quoted range</source>
+        <translation>报价区间内概率密度 ≥ 0</translation>
+    </message>
+    <message>
+        <source>negative density near k = %1</source>
+        <translation>k = %1 附近概率密度为负</translation>
+    </message>
+    <message>
+        <source>CALENDAR</source>
+        <translation>日历套利</translation>
+    </message>
+    <message>
+        <source>vs the previous expiry</source>
+        <translation>与前一到期日相比</translation>
+    </message>
+    <message>
+        <source>total variance rises with time</source>
+        <translation>总方差随时间增大</translation>
+    </message>
+    <message>
+        <source>variance falls vs the previous expiry</source>
+        <translation>方差低于前一到期日</translation>
+    </message>
+    <message>
+        <source>Raw SVI w(k) = a + b(ρ(k − m) + √((k − m)² + σ²)): a %1, b %2, ρ %3, m %4, σ %5. Forward %6 (%7), rate %8, implied carry %9.</source>
+        <translation>原始 SVI 参数化 w(k) = a + b(ρ(k − m) + √((k − m)² + σ²))，a %1，b %2，ρ %3，m %4，σ %5。远期价格 %6（%7），利率 %8，隐含持有收益率 %9。</translation>
+    </message>
+    <message>
+        <source>put-call parity</source>
+        <translation>看涨看跌平价</translation>
+    </message>
+    <message>
+        <source>spot at the risk-free rate</source>
+        <translation>现价按无风险利率增长</translation>
+    </message>
+    <message>
+        <source>No SVI fit for this expiry: %1.</source>
+        <translation>此到期日未能拟合 SVI，原因是%1。</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>ATM implied vol</source>
+        <translation>平值隐含波动率</translation>
+    </message>
+    <message>
+        <source>Forward vol between expiries</source>
+        <translation>到期日之间的远期波动率</translation>
+    </message>
+    <message>
+        <source>Too few expiries with an ATM volatility.</source>
+        <translation>具有平值波动率的到期日过少。</translation>
+    </message>
+    <message>
+        <source>30-day implied vol of %1</source>
+        <translation>%1 的 30 天隐含波动率</translation>
+    </message>
+    <message>
+        <source>CBOE IV30</source>
+        <translation>CBOE IV30</translation>
+    </message>
+    <message>
+        <source>ATM IV 30D</source>
+        <translation>30 天平值 IV</translation>
+    </message>
+    <message>
+        <source>interpolated</source>
+        <translation>插值</translation>
+    </message>
+    <message>
+        <source>ATM IV 90D</source>
+        <translation>90 天平值 IV</translation>
+    </message>
+    <message>
+        <source>TERM SLOPE</source>
+        <translation>期限斜率</translation>
+    </message>
+    <message>
+        <source>90D − 30D</source>
+        <translation>90 天 − 30 天</translation>
+    </message>
+    <message>
+        <source>CALENDAR FLAGS</source>
+        <translation>日历套利提示</translation>
+    </message>
+    <message>
+        <source>expiries with falling variance</source>
+        <translation>方差下降的到期日</translation>
+    </message>
+    <message>
+        <source>MOVE %</source>
+        <translation>波幅 %</translation>
+    </message>
+    <message>
+        <source>STRADDLE</source>
+        <translation>跨式组合</translation>
+    </message>
+    <message>
+        <source>RANGE (STRADDLE)</source>
+        <translation>区间（跨式）</translation>
+    </message>
+    <message>
+        <source>Rows: strike as a share of each expiry's forward (K/F). Cells: SVI where it fits within 3 vol points, otherwise the market smile; blank where nothing is quoted.</source>
+        <translation>每行表示行权价与该到期日远期价格之比（K/F）。拟合误差在 3 个波动率百分点以内时显示 SVI 值，否则显示市场波动率微笑，无报价处留空。</translation>
+    </message>
+    <message>
+        <source>Calls</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Puts</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>PUT/CALL OI</source>
+        <translation>看跌 / 看涨持仓量比</translation>
+    </message>
+    <message>
+        <source>this expiry</source>
+        <translation>本到期日</translation>
+    </message>
+    <message>
+        <source>PUT/CALL VOLUME</source>
+        <translation>看跌 / 看涨成交量比</translation>
+    </message>
+    <message>
+        <source>MAX PAIN</source>
+        <translation>最大痛点</translation>
+    </message>
+    <message>
+        <source>least paid out to holders at expiry</source>
+        <translation>到期时持有人获偿总额最低</translation>
+    </message>
+    <message>
+        <source>contracts, this expiry</source>
+        <translation>本到期日合约数</translation>
+    </message>
+    <message>
+        <source>PUT/CALL OI (ALL)</source>
+        <translation>看跌 / 看涨持仓量比（全部）</translation>
+    </message>
+    <message>
+        <source>every expiry</source>
+        <translation>所有到期日</translation>
+    </message>
+    <message>
+        <source>Price the %1 %2 in the pricer</source>
+        <translation>在定价页计算 %1 %2</translation>
+    </message>
+    <message>
+        <source>Buy the %1 %2 → strategy</source>
+        <translation>买入 %1 %2 → 策略</translation>
+    </message>
+    <message>
+        <source>Sell the %1 %2 → strategy</source>
+        <translation>卖出 %1 %2 → 策略</translation>
+    </message>
+    <message>
+        <source>Scenarios on the %1 %2</source>
+        <translation>对 %1 %2 做情景分析</translation>
+    </message>
+    <message>
+        <source>Add the %1 %2 to the book…</source>
+        <translation>将 %1 %2 加入持仓簿…</translation>
+    </message>
+    <message>
+        <source>Option chain</source>
+        <translation>期权链</translation>
+    </message>
+    <message>
+        <source>No chain loaded.</source>
+        <translation>尚未加载期权链。</translation>
+    </message>
+    <message>
+        <source>Options on %1 · %2 expiry</source>
+        <translation>%1 期权 · 到期日 %2</translation>
+    </message>
+    <message>
+        <source>Volatility and positioning (%1, delayed)</source>
+        <translation>波动率与持仓（%1，延迟）</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>25Δ risk reversal</source>
+        <translation>25Δ 风险逆转</translation>
+    </message>
+    <message>
+        <source>25Δ butterfly</source>
+        <translation>25Δ 蝶式价差</translation>
+    </message>
+    <message>
+        <source>Expected move (straddle)</source>
+        <translation>预期波幅（跨式）</translation>
+    </message>
+    <message>
+        <source>Put/call OI</source>
+        <translation>看跌 / 看涨持仓量比</translation>
+    </message>
+    <message>
+        <source>Max pain</source>
+        <translation>最大痛点</translation>
+    </message>
+    <message>
+        <source>SVI fit RMSE</source>
+        <translation>SVI 拟合均方根误差</translation>
+    </message>
+    <message>
+        <source>Smile (out-of-the-money mids)</source>
+        <translation>波动率微笑（虚值期权中间价）</translation>
+    </message>
+    <message>
+        <source>Implied vol</source>
+        <translation>隐含波动率</translation>
+    </message>
+    <message>
+        <source>ln(K/F)</source>
+        <translation>ln(K/F)</translation>
+    </message>
+    <message>
+        <source>Term structure and expected move</source>
+        <translation>期限结构与预期波幅</translation>
+    </message>
+    <message>
+        <source>1σ move</source>
+        <translation>1σ 波幅</translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>Expiry</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>Straddle</source>
+        <translation>跨式组合</translation>
+    </message>
+    <message>
+        <source>Implied volatility</source>
+        <translation>隐含波动率（IV）</translation>
+    </message>
+    <message>
+        <source> (delayed)</source>
+        <translation>（延迟）</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Delayed quotes. IV and Greeks computed locally from bid/ask mids (Black-Scholes-Merton on the forward implied by put-call parity). SVI = Gatheral's raw parameterisation, fitted per expiry.</source>
+        <translation>延迟行情。IV 和希腊值由本地按买卖中间价计算（将看涨看跌平价推算的远期价格代入 Black-Scholes-Merton 模型）。SVI 采用 Gatheral 的原始参数化形式，按到期日分别拟合。</translation>
+    </message>
+    <message>
+        <source>Underlying: US stock, ETF or index</source>
+        <translation>标的为美国股票、ETF 或指数</translation>
+    </message>
+    <message>
+        <source>%1 (%2d)</source>
+        <translation>%1（%2 天）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivCreditPage</name>
+    <message>
+        <source>CURRENCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>Semi-annual</source>
+        <translation>每半年</translation>
+    </message>
+    <message>
+        <source>NOTIONAL</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>POSITION</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>No free single-name CDS quote feed exists - type the par spreads by tenor (from a dealer run, your broker or a data terminal). Sovereign and index levels are not prefilled either: the terminal has no free source for them.</source>
+        <translation>暂无免费的单一参考实体 CDS 行情。请按期限输入平价利差（可从交易商报价、券商或数据终端获取）。主权及指数利差同样缺少免费来源，终端不会预填。</translation>
+    </message>
+    <message>
+        <source>Quoted-spread convention: a flat hazard curve fitted to the quoted spread at the position's maturity, coupon and recovery; upfront = (spread − coupon) × risky annuity, paid by the protection buyer when positive.</source>
+        <translation>报价利差惯例为按持仓到期日、票息及回收率，以常数违约强度拟合报价利差。前端支付额 =（利差 − 票息）× 风险年金，正值表示保护买方支付。</translation>
+    </message>
+    <message>
+        <source>PAR SPREAD CURVE (TYPED)</source>
+        <translation>平价利差曲线（手动输入）</translation>
+    </message>
+    <message>
+        <source>Tenor (6M, 1Y, 5 …) and par spread in basis points. Edit a cell to refit.</source>
+        <translation>输入期限（6M、1Y、5 等）和平价利差（基点）。编辑单元格后重新拟合。</translation>
+    </message>
+    <message>
+        <source>+ ROW</source>
+        <translation>+ 添加行</translation>
+    </message>
+    <message>
+        <source>REMOVE ROW</source>
+        <translation>删除行</translation>
+    </message>
+    <message>
+        <source>SAMPLE CURVE</source>
+        <translation>示例曲线</translation>
+    </message>
+    <message>
+        <source>Replace the quotes with the sample curve (60 to 150 bp from 6 months to 10 years)</source>
+        <translation>用示例曲线替换报价（6 个月至 10 年，60 至 150 bp）</translation>
+    </message>
+    <message>
+        <source>Expected recovery on default (40% is the market standard for senior unsecured debt)</source>
+        <translation>违约时的预期回收率（高级无担保债务的市场惯例为 40%）</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>ACT/360</source>
+        <translation>ACT/360</translation>
+    </message>
+    <message>
+        <source>ACT/365F</source>
+        <translation>ACT/365F</translation>
+    </message>
+    <message>
+        <source>Flat rate</source>
+        <translation>单一利率</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury curve</source>
+        <translation>美国国债曲线</translation>
+    </message>
+    <message>
+        <source>Continuously compounded; used for "Flat rate" and while the Treasury curve is not loaded</source>
+        <translation>连续复利，选择“单一利率”或尚未加载美国国债曲线时使用</translation>
+    </message>
+    <message>
+        <source>PREMIUM PAYMENTS</source>
+        <translation>保费支付频率</translation>
+    </message>
+    <message>
+        <source>RECOVERY</source>
+        <translation>回收率</translation>
+    </message>
+    <message>
+        <source>ACCRUAL DAY COUNT</source>
+        <translation>计息天数规则</translation>
+    </message>
+    <message>
+        <source>DISCOUNTING</source>
+        <translation>贴现</translation>
+    </message>
+    <message>
+        <source>FLAT RATE (CONT.)</source>
+        <translation>单一利率（连续复利）</translation>
+    </message>
+    <message>
+        <source>Buy protection</source>
+        <translation>买入保护</translation>
+    </message>
+    <message>
+        <source>Sell protection</source>
+        <translation>卖出保护</translation>
+    </message>
+    <message>
+        <source>Running coupon in basis points (standard contracts pay 100 or 500 bp)</source>
+        <translation>定期支付的票息，以基点计（标准合约为 100 或 500 bp）</translation>
+    </message>
+    <message>
+        <source>MATURITY (YEARS)</source>
+        <translation>到期期限（年）</translation>
+    </message>
+    <message>
+        <source>RUNNING COUPON (BP)</source>
+        <translation>定期票息（bp）</translation>
+    </message>
+    <message>
+        <source>%1 BP</source>
+        <translation>%1 bp</translation>
+    </message>
+    <message>
+        <source>Standard coupon of %1 bp</source>
+        <translation>标准票息 %1 bp</translation>
+    </message>
+    <message>
+        <source>UPFRONT ↔ RUNNING SPREAD</source>
+        <translation>前端支付额 ↔ 定期利差</translation>
+    </message>
+    <message>
+        <source>QUOTED SPREAD (BP)</source>
+        <translation>报价利差（bp）</translation>
+    </message>
+    <message>
+        <source>UPFRONT (% OF NOTIONAL)</source>
+        <translation>前端支付额（名义本金的 %）</translation>
+    </message>
+    <message>
+        <source>HAZARD CURVE</source>
+        <translation>违约强度曲线</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>计算</translation>
+    </message>
+    <message>
+        <source>Refit the curve and recompute (F5)</source>
+        <translation>重新拟合曲线并计算（F5）</translation>
+    </message>
+    <message>
+        <source>SURVIVAL PROBABILITY AND HAZARD RATE</source>
+        <translation>生存概率与违约强度</translation>
+    </message>
+    <message>
+        <source>Fitting the hazard curve…</source>
+        <translation>正在拟合违约强度曲线…</translation>
+    </message>
+    <message>
+        <source>Row %1: "%2" is not a tenor. Use years (5, 2.5) or 6M / 1Y.</source>
+        <translation>第 %1 行的“%2”不是有效期限。请填写年数（5、2.5）或 6M / 1Y。</translation>
+    </message>
+    <message>
+        <source>Check the spreads</source>
+        <translation>请检查利差</translation>
+    </message>
+    <message>
+        <source>Row %1: the spread must be a number of basis points.</source>
+        <translation>第 %1 行的利差必须为数值，单位为基点。</translation>
+    </message>
+    <message>
+        <source>Type at least one tenor and par spread.</source>
+        <translation>请至少输入一组期限和平价利差。</translation>
+    </message>
+    <message>
+        <source>Every tenor must be a positive number of years (100 at most).</source>
+        <translation>期限必须为正数，最长 100 年。</translation>
+    </message>
+    <message>
+        <source>The %1 tenor is listed twice - keep one.</source>
+        <translation>期限 %1 重复，请只保留一条。</translation>
+    </message>
+    <message>
+        <source>The %1 spread must be a positive number of basis points.</source>
+        <translation>期限 %1 的利差必须为正数，单位为基点。</translation>
+    </message>
+    <message>
+        <source>Recovery must be between 0% and 98%.</source>
+        <translation>回收率须在 0% 到 98% 之间。</translation>
+    </message>
+    <message>
+        <source>The maturity must be a positive number of years.</source>
+        <translation>到期期限（年）必须为正数。</translation>
+    </message>
+    <message>
+        <source>The %1 spread (%2 bp) is too low after the shorter tenors: no positive default intensity reproduces it. Raise it or lower the shorter spreads.</source>
+        <translation>相较于较短期限，%1 的利差（%2 bp）过低，无法用正违约强度拟合。请调高该利差或调低较短期限的利差。</translation>
+    </message>
+    <message>
+        <source>No default intensity reproduces the %1 spread (%2 bp). Check it.</source>
+        <translation>无法拟合 %1 的利差（%2 bp），请检查报价。</translation>
+    </message>
+    <message>
+        <source>Discounting at a flat %1 (continuous).</source>
+        <translation>按单一利率 %1 贴现（连续复利）。</translation>
+    </message>
+    <message>
+        <source>Discounting: U.S. Treasury curve of %1, bootstrapped to zero rates (a proxy for the risk-free curve; %2).</source>
+        <translation>按 %1 的美国国债曲线贴现，采用自举法推导零息利率（作为无风险曲线的替代，%2）。</translation>
+    </message>
+    <message>
+        <source>The Treasury curve is not loaded yet - discounting at the flat %1 until it arrives.</source>
+        <translation>美国国债曲线尚未加载，暂按单一利率 %1 贴现。</translation>
+    </message>
+    <message>
+        <source>%1 bp</source>
+        <translation>%1 bp</translation>
+    </message>
+    <message>
+        <source>PAR SPREAD</source>
+        <translation>平价利差</translation>
+    </message>
+    <message>
+        <source>%1-year, off the fitted curve</source>
+        <translation>%1 年期，按拟合曲线计算</translation>
+    </message>
+    <message>
+        <source>UPFRONT</source>
+        <translation>前端支付额</translation>
+    </message>
+    <message>
+        <source>buyer pays %1 at %2 bp</source>
+        <translation>票息 %2 bp 时买方支付 %1</translation>
+    </message>
+    <message>
+        <source>buyer receives %1 at %2 bp</source>
+        <translation>票息 %2 bp 时买方收取 %1</translation>
+    </message>
+    <message>
+        <source>POSITION VALUE</source>
+        <translation>持仓价值</translation>
+    </message>
+    <message>
+        <source>to the protection buyer</source>
+        <translation>保护买方视角</translation>
+    </message>
+    <message>
+        <source>to the protection seller</source>
+        <translation>保护卖方视角</translation>
+    </message>
+    <message>
+        <source>RISKY ANNUITY</source>
+        <translation>风险年金</translation>
+    </message>
+    <message>
+        <source>RPV01 per 1 of notional</source>
+        <translation>每单位名义本金的 RPV01</translation>
+    </message>
+    <message>
+        <source>DEFAULT PROBABILITY</source>
+        <translation>违约概率</translation>
+    </message>
+    <message>
+        <source>to the maturity, risk-neutral</source>
+        <translation>截至到期日，风险中性</translation>
+    </message>
+    <message>
+        <source>5Y DEFAULT PROBABILITY</source>
+        <translation>5 年违约概率</translation>
+    </message>
+    <message>
+        <source>risk-neutral</source>
+        <translation>风险中性</translation>
+    </message>
+    <message>
+        <source>+1 bp on every quote, refitted</source>
+        <translation>所有报价上调 1 bp 后重新拟合</translation>
+    </message>
+    <message>
+        <source>CS01</source>
+        <translation>CS01</translation>
+    </message>
+    <message>
+        <source>+1% recovery, refitted</source>
+        <translation>回收率上调 1 个百分点后重新拟合</translation>
+    </message>
+    <message>
+        <source>RECOVERY 01</source>
+        <translation>回收率敏感度</translation>
+    </message>
+    <message>
+        <source>+1 bp on the discount curve</source>
+        <translation>贴现曲线上移 1 bp</translation>
+    </message>
+    <message>
+        <source>RATES DV01</source>
+        <translation>利率 DV01</translation>
+    </message>
+    <message>
+        <source>JUMP TO DEFAULT</source>
+        <translation>跳跃违约风险</translation>
+    </message>
+    <message>
+        <source>P&amp;L if the name defaulted today</source>
+        <translation>参考实体今日违约时的盈亏</translation>
+    </message>
+    <message>
+        <source>PROTECTION LEG</source>
+        <translation>保护腿</translation>
+    </message>
+    <message>
+        <source>present value</source>
+        <translation>现值</translation>
+    </message>
+    <message>
+        <source>PREMIUM LEG</source>
+        <translation>保费腿</translation>
+    </message>
+    <message>
+        <source>present value at the coupon</source>
+        <translation>按票息计算的现值</translation>
+    </message>
+    <message>
+        <source>%1 years</source>
+        <translation>%1 年</translation>
+    </message>
+    <message>
+        <source>Survival probability</source>
+        <translation>生存概率</translation>
+    </message>
+    <message>
+        <source>Hazard rate (right axis)</source>
+        <translation>违约强度（右轴）</translation>
+    </message>
+    <message>
+        <source>HAZARD / YEAR</source>
+        <translation>年化违约强度</translation>
+    </message>
+    <message>
+        <source>QUOTE</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>SURVIVAL</source>
+        <translation>生存概率</translation>
+    </message>
+    <message>
+        <source>TENOR</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>DEFAULT PROB.</source>
+        <translation>违约概率</translation>
+    </message>
+    <message>
+        <source>REPRICED</source>
+        <translation>重新定价</translation>
+    </message>
+    <message>
+        <source>CS01 BUCKET</source>
+        <translation>分期限 CS01</translation>
+    </message>
+    <message>
+        <source>%1 bp quoted → upfront %2 of notional (%3) at a %4 bp coupon; flat hazard %5.</source>
+        <translation>报价 %1 bp → 票息 %4 bp 时，前端支付额占名义本金 %2（%3），恒定违约强度 %5。</translation>
+    </message>
+    <message>
+        <source>No upfront for this spread: check the spread and the maturity.</source>
+        <translation>无法根据此利差计算前端支付额，请检查利差和期限。</translation>
+    </message>
+    <message>
+        <source>Upfront %1 → quoted spread %2 bp at a %3 bp coupon; flat hazard %4.</source>
+        <translation>前端支付额 %1 → 票息 %3 bp 时，报价利差 %2 bp，恒定违约强度 %4。</translation>
+    </message>
+    <message>
+        <source>No positive spread gives this upfront at this coupon: it must lie above −coupon × risky annuity and below 1 − recovery.</source>
+        <translation>此票息下没有正利差能得到该前端支付额。支付比例必须高于 −票息 × 风险年金，低于 1 − 回收率。</translation>
+    </message>
+    <message>
+        <source>Method: piecewise-constant hazard rates bootstrapped tenor by tenor so every quote prices to par (ISDA CDS Standard Model, simplified: premiums in arrears on a schedule rolled back from the maturity with a short first period starting today, accrual on default, no IMM-date roll, no accrued premium at entry). Protection pays 1 − recovery at default; both legs are integrated exactly under flat hazard and flat forward rates. Sensitivities refit the curve. Jump to default ignores accrued premium. References: O'Kane (2008) Modelling Single-name and Multi-name Credit Derivatives, ch. 5-6; Hull, Options, Futures and Other Derivatives, ch. 25.</source>
+        <translation>采用自举法按期限逐段推导分段常数违约强度，使各报价均按平价定价。采用简化的 ISDA CDS 标准模型，保费期末支付，付息日从到期日倒推，首期从今天开始且可能较短，违约时计提保费，不按 IMM 日滚动，建仓时不计应计保费。违约时保护赔付比例为 1 − 回收率。假设分段违约强度和远期利率恒定，对两腿精确积分。计算敏感度时重新拟合曲线，计算跳跃违约风险时忽略应计保费。参考 O'Kane（2008）《Modelling Single-name and Multi-name Credit Derivatives》第 5–6 章及 Hull《Options, Futures and Other Derivatives》第 25 章。</translation>
+    </message>
+    <message>
+        <source>Credit default swap: %1, %2 years, %3 bp coupon</source>
+        <translation>信用违约互换（%1，%2 年期，票息 %3 bp）</translation>
+    </message>
+    <message>
+        <source>protection bought</source>
+        <translation>已买入保护</translation>
+    </message>
+    <message>
+        <source>protection sold</source>
+        <translation>已卖出保护</translation>
+    </message>
+    <message>
+        <source>Position and risks</source>
+        <translation>持仓与风险</translation>
+    </message>
+    <message>
+        <source>Fitted hazard curve</source>
+        <translation>拟合的违约强度曲线</translation>
+    </message>
+    <message>
+        <source>Par spreads typed by the user; hazards bootstrapped so every quote reprices to par.</source>
+        <translation>用户输入平价利差，以自举法推导违约强度，使各报价均按平价重新定价。</translation>
+    </message>
+    <message>
+        <source>Survival probability and hazard rate</source>
+        <translation>生存概率与违约强度</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Notional</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>Maturity</source>
+        <translation>到期期限</translation>
+    </message>
+    <message>
+        <source>Running coupon</source>
+        <translation>定期票息</translation>
+    </message>
+    <message>
+        <source>Recovery</source>
+        <translation>回收率</translation>
+    </message>
+    <message>
+        <source>Premium payments</source>
+        <translation>保费支付频率</translation>
+    </message>
+    <message>
+        <source>Accrual day count</source>
+        <translation>计息天数规则</translation>
+    </message>
+    <message>
+        <source>Discounting</source>
+        <translation>贴现</translation>
+    </message>
+    <message>
+        <source>PAR SPREAD (BP)</source>
+        <translation>平价利差（bp）</translation>
+    </message>
+    <message>
+        <source>POS</source>
+        <translation>持仓</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivCurvesPage</name>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>CONTRACT</source>
+        <translation>合约</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>Semi-annual</source>
+        <translation>每半年</translation>
+    </message>
+    <message>
+        <source>Pay fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>Receive fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>TENOR (YEARS)</source>
+        <translation>期限（年）</translation>
+    </message>
+    <message>
+        <source>FREQUENCY</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>NOTIONAL</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>ADD TO BOOK</source>
+        <translation>加入持仓簿</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable</source>
+        <translation>美国国债曲线不可用</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Strike</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>Expiry</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury curve</source>
+        <translation>美国国债曲线</translation>
+    </message>
+    <message>
+        <source>MATURITY (YEARS)</source>
+        <translation>到期期限（年）</translation>
+    </message>
+    <message>
+        <source>%1 years</source>
+        <translation>%1 年</translation>
+    </message>
+    <message>
+        <source>TENOR</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>Notional</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>Maturity</source>
+        <translation>到期期限</translation>
+    </message>
+    <message>
+        <source>WTI crude oil</source>
+        <translation>WTI 原油</translation>
+    </message>
+    <message>
+        <source>Brent crude oil</source>
+        <translation>布伦特原油</translation>
+    </message>
+    <message>
+        <source>Natural gas</source>
+        <translation>天然气</translation>
+    </message>
+    <message>
+        <source>RBOB gasoline</source>
+        <translation>RBOB 汽油</translation>
+    </message>
+    <message>
+        <source>Heating oil</source>
+        <translation>取暖油</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>黄金</translation>
+    </message>
+    <message>
+        <source>Silver</source>
+        <translation>白银</translation>
+    </message>
+    <message>
+        <source>Copper</source>
+        <translation>铜</translation>
+    </message>
+    <message>
+        <source>Corn</source>
+        <translation>玉米</translation>
+    </message>
+    <message>
+        <source>Soybeans</source>
+        <translation>大豆</translation>
+    </message>
+    <message>
+        <source>Wheat</source>
+        <translation>小麦</translation>
+    </message>
+    <message>
+        <source>E-mini S&amp;P 500</source>
+        <translation>E-mini 标普 500</translation>
+    </message>
+    <message>
+        <source>E-mini Nasdaq-100</source>
+        <translation>E-mini 纳斯达克 100</translation>
+    </message>
+    <message>
+        <source>E-mini Dow</source>
+        <translation>E-mini 道琼斯</translation>
+    </message>
+    <message>
+        <source>E-mini Russell 2000</source>
+        <translation>E-mini 罗素 2000</translation>
+    </message>
+    <message>
+        <source>10-year T-note</source>
+        <translation>10 年期美国国债</translation>
+    </message>
+    <message>
+        <source>30-year T-bond</source>
+        <translation>30 年期美国国债</translation>
+    </message>
+    <message>
+        <source>Euro FX</source>
+        <translation>欧元外汇</translation>
+    </message>
+    <message>
+        <source>Japanese yen</source>
+        <translation>日元</translation>
+    </message>
+    <message>
+        <source>Bitcoin</source>
+        <translation>比特币</translation>
+    </message>
+    <message>
+        <source>RATES</source>
+        <translation>利率</translation>
+    </message>
+    <message>
+        <source>KEY-RATE DV01</source>
+        <translation>关键期限 DV01</translation>
+    </message>
+    <message>
+        <source>SWAPTION</source>
+        <translation>互换期权</translation>
+    </message>
+    <message>
+        <source>BOND</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>FUTURES</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>CARRY</source>
+        <translation>持有成本</translation>
+    </message>
+    <message>
+        <source>Reload the curve in view (F5)</source>
+        <translation>重新加载当前曲线（F5）</translation>
+    </message>
+    <message>
+        <source>U.S. TREASURY CURVE</source>
+        <translation>美国国债曲线</translation>
+    </message>
+    <message>
+        <source>Double-click a par yield to override it (percent). Your overrides re-price this page's calculators.</source>
+        <translation>双击可修改平价收益率（百分比）。本页计算器将按修改后的曲线重新定价。</translation>
+    </message>
+    <message>
+        <source>RESET TO TREASURY</source>
+        <translation>恢复国债曲线</translation>
+    </message>
+    <message>
+        <source>Remove every override and use the published Treasury par curve</source>
+        <translation>清除所有修改，使用已公布的美国国债平价收益率曲线</translation>
+    </message>
+    <message>
+        <source>SWAP · FRA · CAP / FLOOR OFF THIS CURVE</source>
+        <translation>基于此曲线的互换 · FRA · 利率上限 / 下限</translation>
+    </message>
+    <message>
+        <source>Cap</source>
+        <translation>利率上限</translation>
+    </message>
+    <message>
+        <source>Floor</source>
+        <translation>利率下限</translation>
+    </message>
+    <message>
+        <source>Bachelier (vol bp)</source>
+        <translation>Bachelier（波动率 bp）</translation>
+    </message>
+    <message>
+        <source>Black-76 (vol %)</source>
+        <translation>Black-76（波动率 %）</translation>
+    </message>
+    <message>
+        <source>START (YEARS)</source>
+        <translation>起始时间（年）</translation>
+    </message>
+    <message>
+        <source>SWAP FIXED RATE</source>
+        <translation>互换固定利率</translation>
+    </message>
+    <message>
+        <source>FRA END (YEARS)</source>
+        <translation>FRA 终止时间（年）</translation>
+    </message>
+    <message>
+        <source>FRA START (YEARS)</source>
+        <translation>FRA 起始时间（年）</translation>
+    </message>
+    <message>
+        <source>CAP / FLOOR STRIKE</source>
+        <translation>利率上限 / 下限的行权利率</translation>
+    </message>
+    <message>
+        <source>FRA RATE</source>
+        <translation>FRA 利率</translation>
+    </message>
+    <message>
+        <source>CAP OR FLOOR</source>
+        <translation>上限或下限</translation>
+    </message>
+    <message>
+        <source>FLAT VOLATILITY</source>
+        <translation>恒定波动率</translation>
+    </message>
+    <message>
+        <source>CAP MODEL</source>
+        <translation>利率上限模型</translation>
+    </message>
+    <message>
+        <source>ADD SWAP TO BOOK</source>
+        <translation>将互换加入持仓簿</translation>
+    </message>
+    <message>
+        <source>Save this swap (start, tenor, fixed rate, frequency, notional, side) in the position book</source>
+        <translation>将此互换的起始时间、期限、固定利率、频率、名义本金及方向保存到持仓簿</translation>
+    </message>
+    <message>
+        <source>Loading the U.S. Treasury par curve…</source>
+        <translation>正在加载美国国债平价收益率曲线…</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable (%1) - using the saved curve of %2.</source>
+        <translation>美国国债曲线不可用（%1），使用已保存的 %2 曲线。</translation>
+    </message>
+    <message>
+        <source>FUTURES ROOT</source>
+        <translation>期货品种代码</translation>
+    </message>
+    <message>
+        <source>FAIR VALUE IN CARRY</source>
+        <translation>查看持有成本与公允价值</translation>
+    </message>
+    <message>
+        <source>Open the selected contract month (or the front month) in CARRY: fair value, basis, implied repo</source>
+        <translation>在持有成本页打开所选合约月份（默认近月），查看公允价值、基差和隐含回购利率</translation>
+    </message>
+    <message>
+        <source>Save the selected contract month (or the front month) in the position book</source>
+        <translation>将所选合约月份（默认近月）保存到持仓簿</translation>
+    </message>
+    <message>
+        <source>FUTURES CURVE</source>
+        <translation>期货曲线</translation>
+    </message>
+    <message>
+        <source>Loading futures contract months (Yahoo Finance, delayed)…</source>
+        <translation>正在加载期货合约月份（Yahoo Finance，延迟行情）…</translation>
+    </message>
+    <message>
+        <source>KEY-RATE DV01 BY PAR TENOR</source>
+        <translation>各平价收益率期限的关键期限 DV01</translation>
+    </message>
+    <message>
+        <source>A fixed-coupon bond</source>
+        <translation>固定票息债券</translation>
+    </message>
+    <message>
+        <source>The swap of the RATES calculator</source>
+        <translation>利率计算器中的互换</translation>
+    </message>
+    <message>
+        <source>INSTRUMENT</source>
+        <translation>金融工具</translation>
+    </message>
+    <message>
+        <source>BOND COUPON</source>
+        <translation>债券票息</translation>
+    </message>
+    <message>
+        <source>COUPON FREQUENCY</source>
+        <translation>付息频率</translation>
+    </message>
+    <message>
+        <source>FACE AMOUNT HELD</source>
+        <translation>持有面值</translation>
+    </message>
+    <message>
+        <source>%1 %2-year swap starting in %3 years at %4, notional %5 (edit it on RATES).</source>
+        <translation>%1互换，期限 %2 年，%3 年后起息，利率 %4，名义本金 %5（可在利率页编辑）。</translation>
+    </message>
+    <message>
+        <source>Pay-fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>Receive-fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>EUROPEAN SWAPTION OFF THIS CURVE</source>
+        <translation>基于此曲线的欧式互换期权</translation>
+    </message>
+    <message>
+        <source>Payer (right to pay fixed)</source>
+        <translation>支付方（有权支付固定利率）</translation>
+    </message>
+    <message>
+        <source>Receiver (right to receive fixed)</source>
+        <translation>收取方（有权收取固定利率）</translation>
+    </message>
+    <message>
+        <source>Bachelier (normal vol bp)</source>
+        <translation>Bachelier（正态波动率 bp）</translation>
+    </message>
+    <message>
+        <source>Black-76 (lognormal vol %)</source>
+        <translation>Black-76（对数正态波动率 %）</translation>
+    </message>
+    <message>
+        <source>EXPIRY (YEARS)</source>
+        <translation>到期期限（年）</translation>
+    </message>
+    <message>
+        <source>SWAP TENOR (YEARS)</source>
+        <translation>互换期限（年）</translation>
+    </message>
+    <message>
+        <source>STRIKE (FIXED RATE)</source>
+        <translation>行权利率（固定利率）</translation>
+    </message>
+    <message>
+        <source>MODEL</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>VOLATILITY</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>FIXED-LEG FREQUENCY</source>
+        <translation>固定腿付息频率</translation>
+    </message>
+    <message>
+        <source>STRIKE AT THE FORWARD</source>
+        <translation>按远期利率行权</translation>
+    </message>
+    <message>
+        <source>Set the strike to the forward swap rate (at the money)</source>
+        <translation>将行权利率设为远期互换利率（平值）</translation>
+    </message>
+    <message>
+        <source>SWAPTION PREMIUM VS STRIKE</source>
+        <translation>互换期权费与行权利率</translation>
+    </message>
+    <message>
+        <source>Absolute (normal) volatility of the swap rate in basis points per year^0.5</source>
+        <translation>互换利率的绝对波动率（正态），单位为基点/√年</translation>
+    </message>
+    <message>
+        <source>Lognormal (Black) volatility of the swap rate, percent per year^0.5</source>
+        <translation>互换利率的对数正态波动率（Black），单位为 %/√年</translation>
+    </message>
+    <message>
+        <source>FIXED-COUPON BOND OFF THIS CURVE</source>
+        <translation>基于此曲线的固定票息债券</translation>
+    </message>
+    <message>
+        <source>Clean price</source>
+        <translation>净价</translation>
+    </message>
+    <message>
+        <source>Dirty (full) price</source>
+        <translation>全价（含息）</translation>
+    </message>
+    <message>
+        <source>COUPON (ANNUAL)</source>
+        <translation>年票面利率</translation>
+    </message>
+    <message>
+        <source>MARKET PRICE (PER 100)</source>
+        <translation>市价（每 100 面值）</translation>
+    </message>
+    <message>
+        <source>PRICE QUOTED AS</source>
+        <translation>报价方式</translation>
+    </message>
+    <message>
+        <source>PRICE VS Z-SPREAD</source>
+        <translation>价格与 Z 利差</translation>
+    </message>
+    <message>
+        <source>FUTURES FAIR VALUE · COST OF CARRY · IMPLIED REPO</source>
+        <translation>期货公允价值 · 持有成本 · 隐含回购利率</translation>
+    </message>
+    <message>
+        <source>Financing rate from the curve</source>
+        <translation>从曲线获取融资利率</translation>
+    </message>
+    <message>
+        <source>Use the zero rate of this page's curve at the delivery date</source>
+        <translation>使用本页曲线上交割日对应的零息利率</translation>
+    </message>
+    <message>
+        <source>Continuous storage / carry cost (e.g. warehousing, insurance) as a yield</source>
+        <translation>连续复利的仓储 / 持有成本率（如仓储费、保险费）</translation>
+    </message>
+    <message>
+        <source>Continuous income: dividend yield, foreign rate or convenience yield</source>
+        <translation>连续收益率，包括股息率、外币利率或便利收益率</translation>
+    </message>
+    <message>
+        <source>Cash income paid before delivery (dividend, coupon); a negative amount is a cost paid in cash (e.g. storage)</source>
+        <translation>交割前收到的现金收入（股息、票息），负值表示现金支出（如仓储费）</translation>
+    </message>
+    <message>
+        <source>Market futures price; 0 = none (fair value only)</source>
+        <translation>期货市价，0 表示无报价（仅计算公允价值）</translation>
+    </message>
+    <message>
+        <source>DAYS TO DELIVERY</source>
+        <translation>距交割天数</translation>
+    </message>
+    <message>
+        <source>SPOT PRICE</source>
+        <translation>现货价格</translation>
+    </message>
+    <message>
+        <source>CARRY COST (CONT.)</source>
+        <translation>持有成本率（连续）</translation>
+    </message>
+    <message>
+        <source>FINANCING RATE (CONT.)</source>
+        <translation>融资利率（连续）</translation>
+    </message>
+    <message>
+        <source>INCOME YIELD (CONT.)</source>
+        <translation>收益率（连续）</translation>
+    </message>
+    <message>
+        <source>MARKET FUTURES PRICE</source>
+        <translation>期货市价</translation>
+    </message>
+    <message>
+        <source>CASH INCOME 1: AMOUNT</source>
+        <translation>现金收入 1 金额</translation>
+    </message>
+    <message>
+        <source>CASH INCOME 1: DAY</source>
+        <translation>现金收入 1 天数</translation>
+    </message>
+    <message>
+        <source>CASH INCOME 2: AMOUNT</source>
+        <translation>现金收入 2 金额</translation>
+    </message>
+    <message>
+        <source>CASH INCOME 2: DAY</source>
+        <translation>现金收入 2 天数</translation>
+    </message>
+    <message>
+        <source>USE SELECTED FUTURE</source>
+        <translation>使用所选期货</translation>
+    </message>
+    <message>
+        <source>Fill the market price and the days to delivery from the contract month selected on FUTURES (the front month when none is selected)</source>
+        <translation>按期货页选中的合约月份（未选择时用近月）填入市价及距交割天数</translation>
+    </message>
+    <message>
+        <source>FAIR FUTURES PRICE VS DAYS TO DELIVERY</source>
+        <translation>期货公允价格与距交割天数</translation>
+    </message>
+    <message>
+        <source>%1 · curve of %2</source>
+        <translation>%1 · 曲线日期 %2</translation>
+    </message>
+    <message>
+        <source>Reloading the U.S. Treasury curve…</source>
+        <translation>正在重新加载美国国债曲线…</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable (%1) - the calculators keep the curve on screen.</source>
+        <translation>美国国债曲线不可用（%1），计算器继续使用当前曲线。</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable (%1). Open RATES and press REFRESH, or try again later.</source>
+        <translation>美国国债曲线不可用（%1）。请打开利率页点击“刷新”，或稍后重试。</translation>
+    </message>
+    <message>
+        <source>Type a par yield in percent between -5 and 30, for example 4.25.</source>
+        <translation>请按百分比输入 −5 至 30 之间的平价收益率，如 4.25。</translation>
+    </message>
+    <message>
+        <source>CHANGE</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>MONTH</source>
+        <translation>月份</translation>
+    </message>
+    <message>
+        <source>SPREAD TO NEXT</source>
+        <translation>与次月价差</translation>
+    </message>
+    <message>
+        <source>ROLL YIELD (ANN.)</source>
+        <translation>年化展期收益率</translation>
+    </message>
+    <message>
+        <source>%1 FUTURES CURVE</source>
+        <translation>%1 期货曲线</translation>
+    </message>
+    <message>
+        <source>%1 months</source>
+        <translation>%1 个月</translation>
+    </message>
+    <message>
+        <source>Last price</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>FRONT</source>
+        <translation>近月</translation>
+    </message>
+    <message>
+        <source>LAST LISTED</source>
+        <translation>最远挂牌月</translation>
+    </message>
+    <message>
+        <source>Backwardation</source>
+        <translation>近高远低（现货溢价）</translation>
+    </message>
+    <message>
+        <source>Contango</source>
+        <translation>近低远高（期货溢价）</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>平坦</translation>
+    </message>
+    <message>
+        <source>STRUCTURE</source>
+        <translation>期限结构</translation>
+    </message>
+    <message>
+        <source>back vs front %1</source>
+        <translation>远月相对近月 %1</translation>
+    </message>
+    <message>
+        <source>FRONT ROLL YIELD</source>
+        <translation>近月展期收益率</translation>
+    </message>
+    <message>
+        <source>annualised, front → next</source>
+        <translation>年化，近月 → 次月</translation>
+    </message>
+    <message>
+        <source>CONTINUOUS (=F)</source>
+        <translation>连续合约（=F）</translation>
+    </message>
+    <message>
+        <source>Yahoo front contract</source>
+        <translation>Yahoo 近月合约</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · delayed. Roll yield = ln(F near / F next) / years between nominal maturities (the middle of each contract month); positive in backwardation. Right-click a month to open it in CARRY or add it to the book. %3</source>
+        <translation>%1 · %2 · 延迟行情。展期收益率 = ln(近月价格 / 次月价格) / 名义到期日之间的年数（按各合约月份的月中计算）。近高远低时为正。右键点击月份可在持有成本页打开或加入持仓簿。%3</translation>
+    </message>
+    <message>
+        <source>Months without a price: %1.</source>
+        <translation>无报价月份为 %1。</translation>
+    </message>
+    <message>
+        <source>%1 · fetched %2</source>
+        <translation>%1 · 获取时间 %2</translation>
+    </message>
+    <message>
+        <source>Fair value, basis and implied repo in CARRY</source>
+        <translation>在持有成本页查看公允价值、基差及隐含回购利率</translation>
+    </message>
+    <message>
+        <source>Add %1 to the book</source>
+        <translation>将 %1 加入持仓簿</translation>
+    </message>
+    <message>
+        <source>Load a futures curve on FUTURES first.</source>
+        <translation>请先在期货页加载期货曲线。</translation>
+    </message>
+    <message>
+        <source>Market price %1 of %2 (%3, delayed); delivery taken as the middle of %4. Type the spot price of the underlying.</source>
+        <translation>%2 的市价为 %1（%3，延迟），交割日按 %4 月中估算。请输入标的现价。</translation>
+    </message>
+    <message>
+        <source>%1 sent to the book at %2.</source>
+        <translation>已将 %1 按 %2 加入持仓簿。</translation>
+    </message>
+    <message>
+        <source>PAR YIELD</source>
+        <translation>平价收益率</translation>
+    </message>
+    <message>
+        <source>ZERO (CONT.)</source>
+        <translation>零息利率（连续）</translation>
+    </message>
+    <message>
+        <source>6M FORWARD</source>
+        <translation>6 个月远期利率</translation>
+    </message>
+    <message>
+        <source>DISCOUNT FACTOR</source>
+        <translation>贴现因子</translation>
+    </message>
+    <message>
+        <source>SOURCE</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Double-click to override this par yield (percent)</source>
+        <translation>双击修改此平价收益率（百分比）</translation>
+    </message>
+    <message>
+        <source>Edited (Treasury %1)</source>
+        <translation>已修改（国债 %1）</translation>
+    </message>
+    <message>
+        <source>Treasury</source>
+        <translation>美国国债</translation>
+    </message>
+    <message>
+        <source>U.S. TREASURY CURVE · %1 · EDITED</source>
+        <translation>美国国债曲线 · %1 · 已修改</translation>
+    </message>
+    <message>
+        <source>U.S. TREASURY CURVE · %1</source>
+        <translation>美国国债曲线 · %1</translation>
+    </message>
+    <message>
+        <source>Par yield</source>
+        <translation>平价收益率</translation>
+    </message>
+    <message>
+        <source>Par yield (edited)</source>
+        <translation>平价收益率（已修改）</translation>
+    </message>
+    <message>
+        <source>Zero rate (cont.)</source>
+        <translation>零息利率（连续复利）</translation>
+    </message>
+    <message>
+        <source>6-month forward</source>
+        <translation>6 个月远期利率</translation>
+    </message>
+    <message>
+        <source>Published Treasury par</source>
+        <translation>已公布国债平价收益率</translation>
+    </message>
+    <message>
+        <source>3M BILL</source>
+        <translation>3 个月期国库券</translation>
+    </message>
+    <message>
+        <source>par</source>
+        <translation>平价</translation>
+    </message>
+    <message>
+        <source>2Y</source>
+        <translation>2 年期</translation>
+    </message>
+    <message>
+        <source>10Y</source>
+        <translation>10 年期</translation>
+    </message>
+    <message>
+        <source>10Y − 2Y</source>
+        <translation>10 年 − 2 年</translation>
+    </message>
+    <message>
+        <source>2S10S</source>
+        <translation>2S10S</translation>
+    </message>
+    <message>
+        <source>CURVE DATE</source>
+        <translation>曲线日期</translation>
+    </message>
+    <message>
+        <source>latest</source>
+        <translation>最新</translation>
+    </message>
+    <message>
+        <source>saved copy</source>
+        <translation>已保存副本</translation>
+    </message>
+    <message>
+        <source>YOUR OVERRIDES</source>
+        <translation>自定义修改</translation>
+    </message>
+    <message>
+        <source>tenors edited</source>
+        <translation>已修改期限数</translation>
+    </message>
+    <message>
+        <source>%1 (public domain). Par yields are bootstrapped to continuously compounded zero rates: bills as zero-coupon yields, longer tenors as semi-annual par bonds with linearly interpolated par yields. The Treasury curve stands in for a risk-free curve (no free OIS swap curve exists); swap, FRA, cap, swaption, bond and carry values on this page use it to project and discount (single curve).</source>
+        <translation>%1（公有领域）。用自举法从平价收益率推导连续复利零息利率。短期国库券按零息收益率处理，较长期限视为半年付息的平价债券，平价收益率用线性插值。因无免费的 OIS 互换曲线，以美国国债曲线替代无风险曲线。本页互换、FRA、利率上限、互换期权、债券和持有成本均用同一曲线预测和贴现。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Your overrides on %n tenor(s) are kept when a new Treasury curve arrives. They apply to this page's calculators only; the option pages keep the published curve.</source>
+        <translation>
+            <numerusform>更新美国国债曲线时保留您对 %n 个期限的修改。修改仅适用于本页计算器，期权页仍使用已公布的曲线。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Double-click a par yield to override it. Overrides apply to this page's calculators only.</source>
+        <translation>双击平价收益率即可修改，修改仅适用于本页计算器。</translation>
+    </message>
+    <message>
+        <source>%1 payments</source>
+        <translation>%1 次支付</translation>
+    </message>
+    <message>
+        <source>SWAP PAR RATE</source>
+        <translation>互换平价利率</translation>
+    </message>
+    <message>
+        <source>SWAP PV</source>
+        <translation>互换现值</translation>
+    </message>
+    <message>
+        <source>to the fixed payer</source>
+        <translation>固定利率支付方视角</translation>
+    </message>
+    <message>
+        <source>to the fixed receiver</source>
+        <translation>固定利率收取方视角</translation>
+    </message>
+    <message>
+        <source>PV change, +1 bp parallel</source>
+        <translation>平行上移 1 bp 的现值变动</translation>
+    </message>
+    <message>
+        <source>SWAP DV01</source>
+        <translation>互换 DV01</translation>
+    </message>
+    <message>
+        <source>FRA FORWARD</source>
+        <translation>FRA 远期利率</translation>
+    </message>
+    <message>
+        <source>simple, %1–%2 y</source>
+        <translation>单利，%1–%2 年</translation>
+    </message>
+    <message>
+        <source>FRA VALUE</source>
+        <translation>FRA 价值</translation>
+    </message>
+    <message>
+        <source>pay fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>receive fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>CAP VALUE</source>
+        <translation>利率上限价值</translation>
+    </message>
+    <message>
+        <source>FLOOR VALUE</source>
+        <translation>利率下限价值</translation>
+    </message>
+    <message>
+        <source>%1 caplets, %2</source>
+        <translation>%1 个单期利率期权，%2</translation>
+    </message>
+    <message>
+        <source>Bachelier</source>
+        <translation>Bachelier</translation>
+    </message>
+    <message>
+        <source>Black-76</source>
+        <translation>Black-76</translation>
+    </message>
+    <message>
+        <source>+1 bp, vol unchanged</source>
+        <translation>上移 1 bp，波动率不变</translation>
+    </message>
+    <message>
+        <source>CAP DV01</source>
+        <translation>利率上限 DV01</translation>
+    </message>
+    <message>
+        <source>Waiting for the U.S. Treasury curve…</source>
+        <translation>正在等待美国国债曲线…</translation>
+    </message>
+    <message>
+        <source>%1 %2-year bond, face %3</source>
+        <translation>%1，%2 年期债券，面值 %3</translation>
+    </message>
+    <message>
+        <source>%1 %2-year swap, notional %3</source>
+        <translation>%1，%2 年期互换，名义本金 %3</translation>
+    </message>
+    <message>
+        <source>pay-fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>receive-fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>Calculating key-rate DV01…</source>
+        <translation>正在计算关键期限 DV01…</translation>
+    </message>
+    <message>
+        <source>PAR TENOR</source>
+        <translation>平价曲线期限</translation>
+    </message>
+    <message>
+        <source>PAR YIELD USED</source>
+        <translation>采用的平价收益率</translation>
+    </message>
+    <message>
+        <source>SHARE OF TOTAL</source>
+        <translation>占总额比例</translation>
+    </message>
+    <message>
+        <source>Key-rate DV01</source>
+        <translation>关键期限 DV01</translation>
+    </message>
+    <message>
+        <source>PV</source>
+        <translation>现值</translation>
+    </message>
+    <message>
+        <source>SUM OF KEY RATES</source>
+        <translation>关键期限合计</translation>
+    </message>
+    <message>
+        <source>per +1 bp on every bucket</source>
+        <translation>各期限均上移 1 bp</translation>
+    </message>
+    <message>
+        <source>PARALLEL (PAR CURVE)</source>
+        <translation>平行移动（平价曲线）</translation>
+    </message>
+    <message>
+        <source>every par yield +1 bp</source>
+        <translation>各平价收益率上调 1 bp</translation>
+    </message>
+    <message>
+        <source>PARALLEL (ZERO CURVE)</source>
+        <translation>平行移动（零息曲线）</translation>
+    </message>
+    <message>
+        <source>every zero rate +1 bp</source>
+        <translation>各零息利率上调 1 bp</translation>
+    </message>
+    <message>
+        <source>LARGEST BUCKET</source>
+        <translation>最大期限敞口</translation>
+    </message>
+    <message>
+        <source>Each bucket bumps ONE par yield of the curve on RATES (your overrides included) by 1 bp, re-bootstraps the zero curve and re-prices (central difference). The bootstrap interpolates par yields linearly, so a bucket is a tent-shaped bump between its neighbouring tenors and the buckets add up to the parallel par-curve move. Positive = gains when that rate rises.</source>
+        <translation>每次只对利率页曲线（含自定义修改）上的一个平价收益率施加 1 bp 冲击，重新自举零息曲线并定价（中心差分）。平价收益率采用线性插值，因此每个冲击在相邻期限之间呈三角形，分期限结果相加对应平价曲线平移。正值表示该利率上升时获利。</translation>
+    </message>
+    <message>
+        <source>%1 into %2 y</source>
+        <translation>%1 年后起息，期限 %2 年</translation>
+    </message>
+    <message>
+        <source>FORWARD SWAP RATE</source>
+        <translation>远期互换利率</translation>
+    </message>
+    <message>
+        <source>ANNUITY (PV01)</source>
+        <translation>年金（PV01）</translation>
+    </message>
+    <message>
+        <source>per bp of the swap rate, %1 payments</source>
+        <translation>互换利率每变动 1 bp，共 %1 次支付</translation>
+    </message>
+    <message>
+        <source>%1 of notional</source>
+        <translation>占名义本金 %1</translation>
+    </message>
+    <message>
+        <source>PREMIUM</source>
+        <translation>期权费</translation>
+    </message>
+    <message>
+        <source>PREMIUM (RUNNING)</source>
+        <translation>期权费（分期）</translation>
+    </message>
+    <message>
+        <source>per year over the swap</source>
+        <translation>互换期内每年</translation>
+    </message>
+    <message>
+        <source>INTRINSIC</source>
+        <translation>内在价值</translation>
+    </message>
+    <message>
+        <source>time value %1</source>
+        <translation>时间价值 %1</translation>
+    </message>
+    <message>
+        <source>per +1 bp of the forward rate</source>
+        <translation>远期利率每上升 1 bp</translation>
+    </message>
+    <message>
+        <source>per 1 bp normal vol</source>
+        <translation>正态波动率每变动 1 bp</translation>
+    </message>
+    <message>
+        <source>per 1 vol point</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>+1 bp parallel curve, vol fixed</source>
+        <translation>曲线平行上移 1 bp，波动率不变</translation>
+    </message>
+    <message>
+        <source>DV01</source>
+        <translation>DV01</translation>
+    </message>
+    <message>
+        <source>%1 PREMIUM VS STRIKE</source>
+        <translation>%1期权费与行权利率</translation>
+    </message>
+    <message>
+        <source>PAYER</source>
+        <translation>支付方</translation>
+    </message>
+    <message>
+        <source>RECEIVER</source>
+        <translation>收取方</translation>
+    </message>
+    <message>
+        <source>Strike %1</source>
+        <translation>行权利率 %1</translation>
+    </message>
+    <message>
+        <source>Bachelier premium</source>
+        <translation>Bachelier 期权费</translation>
+    </message>
+    <message>
+        <source>Black-76 premium</source>
+        <translation>Black-76 期权费</translation>
+    </message>
+    <message>
+        <source>Intrinsic (forward)</source>
+        <translation>内在价值（远期）</translation>
+    </message>
+    <message>
+        <source>K</source>
+        <translation>K</translation>
+    </message>
+    <message>
+        <source>Strike %1 · premium %2</source>
+        <translation>行权利率 %1 · 期权费 %2</translation>
+    </message>
+    <message>
+        <source>European swaption exercised at %1 years into a %2-year swap; forward swap rate and annuity from this page's curve (single curve, ACT/365 accruals). %3 Delta and vega hold the annuity fixed; DV01 re-prices on the curve shifted ±1 bp with the volatility unchanged.</source>
+        <translation>欧式互换期权于 %1 年后行权，进入 %2 年期互换。远期互换利率和年金由本页曲线计算（单曲线，按 ACT/365 计息）。%3 计算 Delta 和 Vega 时保持年金不变，计算 DV01 时保持波动率不变并将曲线平移 ±1 bp 后重新定价。</translation>
+    </message>
+    <message>
+        <source>Bachelier: premium = N·A·[(F−K)·N(d) + σn·√T·n(d)], normal vol in bp.</source>
+        <translation>Bachelier 期权费 = N·A·[(F−K)·N(d) + σn·√T·n(d)]，正态波动率以 bp 计。</translation>
+    </message>
+    <message>
+        <source>Black-76: premium = N·A·[F·N(d1) − K·N(d2)] (payer), lognormal vol.</source>
+        <translation>Black-76 期权费 = N·A·[F·N(d1) − K·N(d2)]（支付方），采用对数正态波动率。</translation>
+    </message>
+    <message>
+        <source>Swaption off the curve of %1%2</source>
+        <translation>按 %1 曲线定价的互换期权%2</translation>
+    </message>
+    <message>
+        <source> (edited)</source>
+        <translation>（已修改）</translation>
+    </message>
+    <message>
+        <source>The bond has no cash flows left: check the maturity.</source>
+        <translation>债券已无剩余现金流，请检查到期日。</translation>
+    </message>
+    <message>
+        <source>CURVE PRICE</source>
+        <translation>曲线定价</translation>
+    </message>
+    <message>
+        <source>clean, dirty %1</source>
+        <translation>净价，全价 %1</translation>
+    </message>
+    <message>
+        <source>MARKET PRICE</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>ACCRUED</source>
+        <translation>应计利息</translation>
+    </message>
+    <message>
+        <source>per 100 face</source>
+        <translation>每 100 面值</translation>
+    </message>
+    <message>
+        <source>Z-SPREAD</source>
+        <translation>Z 利差</translation>
+    </message>
+    <message>
+        <source>continuous, over the zero curve</source>
+        <translation>相对零息曲线，连续复利</translation>
+    </message>
+    <message>
+        <source>ASSET-SWAP SPREAD</source>
+        <translation>资产互换利差</translation>
+    </message>
+    <message>
+        <source>par-par; + = cheap to the curve</source>
+        <translation>平价对平价，正值表示相对曲线低估</translation>
+    </message>
+    <message>
+        <source>EFFECTIVE DURATION</source>
+        <translation>有效久期</translation>
+    </message>
+    <message>
+        <source>years, at the market price</source>
+        <translation>年，按市价计算</translation>
+    </message>
+    <message>
+        <source>CONVEXITY</source>
+        <translation>凸性</translation>
+    </message>
+    <message>
+        <source>years²</source>
+        <translation>年²</translation>
+    </message>
+    <message>
+        <source>POSITION DV01</source>
+        <translation>持仓 DV01</translation>
+    </message>
+    <message>
+        <source>per +1 bp of yield or spread</source>
+        <translation>收益率或利差每上升 1 bp</translation>
+    </message>
+    <message>
+        <source>CLEAN PRICE VS Z-SPREAD</source>
+        <translation>净价与 Z 利差</translation>
+    </message>
+    <message>
+        <source>Z-spread %1</source>
+        <translation>Z 利差 %1</translation>
+    </message>
+    <message>
+        <source>Market %1</source>
+        <translation>市价 %1</translation>
+    </message>
+    <message>
+        <source>Z</source>
+        <translation>Z</translation>
+    </message>
+    <message>
+        <source>Cash flows on a schedule rolled back from maturity (the first coupon period may be short), discounted on this page's curve. Z-spread: the constant continuously compounded spread over the zero curve that reprices the market dirty price. Asset-swap spread (par-par): (curve price − market price) / (100 × annuity of the bond's coupon schedule). Accrued interest is linear since the previous coupon date. The Treasury curve is a proxy: spreads are over Treasuries, not over swaps.</source>
+        <translation>现金流日期从到期日倒推（首个付息期可能较短），按本页曲线贴现。Z 利差为使模型全价等于市场全价、加在零息曲线上的固定连续复利利差。资产互换利差（平价对平价）=（曲线价格 − 市价）/（100 × 债券付息安排对应的年金）。应计利息从上个付息日起线性累积。此处以美国国债曲线作为替代，利差均相对美国国债计算，基准为国债收益率。</translation>
+    </message>
+    <message>
+        <source>Bond off the curve of %1%2</source>
+        <translation>按 %1 曲线定价的债券%2</translation>
+    </message>
+    <message>
+        <source>%1 days, rate %2</source>
+        <translation>%1 天，利率 %2</translation>
+    </message>
+    <message>
+        <source>FAIR FUTURES PRICE</source>
+        <translation>期货公允价格</translation>
+    </message>
+    <message>
+        <source>PV OF CASH INCOME</source>
+        <translation>现金收入现值</translation>
+    </message>
+    <message>
+        <source>discounted at the financing rate</source>
+        <translation>按融资利率贴现</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>spot basis %1</source>
+        <translation>现货基差 %1</translation>
+    </message>
+    <message>
+        <source>%1 of fair</source>
+        <translation>占公允价值 %1</translation>
+    </message>
+    <message>
+        <source>BASIS TO FAIR</source>
+        <translation>相对公允价值的基差</translation>
+    </message>
+    <message>
+        <source>IMPLIED REPO</source>
+        <translation>隐含回购利率</translation>
+    </message>
+    <message>
+        <source>continuous; simple %1</source>
+        <translation>连续复利，单利 %1</translation>
+    </message>
+    <message>
+        <source>IMPLIED INCOME YIELD</source>
+        <translation>隐含收益率</translation>
+    </message>
+    <message>
+        <source>continuous, at the financing rate</source>
+        <translation>连续复利，按融资利率计算</translation>
+    </message>
+    <message>
+        <source>Fair value</source>
+        <translation>公允价值</translation>
+    </message>
+    <message>
+        <source>Spot %1</source>
+        <translation>现价 %1</translation>
+    </message>
+    <message>
+        <source>Market</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>Cost of carry: F = (S − PV(cash income)) · e^((r + c − y)·T), r the financing rate%1, c the carry cost, y the income / dividend / convenience yield, cash income discounted at r. Implied repo: the financing rate that makes the market price fair (continuous; simple-rate version beside it). Implied income yield: the y that makes it fair at r. Not an exchange's or broker's settlement or delivery-option-adjusted figure.</source>
+        <translation>持有成本模型 F = (S − PV(现金收入)) · e^((r + c − y)·T)，其中 r 为融资利率%1，c 为持有成本率，y 为收入、股息或便利收益率，现金收入按 r 贴现。隐含回购利率是使市价等于公允价值的融资利率（连续复利，旁列单利）。隐含收益率是在给定 r 时使二者相等的 y。结果未经交易所或券商的结算或交割选择权调整。</translation>
+    </message>
+    <message>
+        <source> (zero rate of this page's curve at delivery)</source>
+        <translation>（本页曲线上交割日的零息利率）</translation>
+    </message>
+    <message>
+        <source>Financing rate from the curve of %1</source>
+        <translation>融资利率来自 %1 的曲线</translation>
+    </message>
+    <message>
+        <source>Financing rate typed by you</source>
+        <translation>手动输入的融资利率</translation>
+    </message>
+    <message>
+        <source>Instrument</source>
+        <translation>金融工具</translation>
+    </message>
+    <message>
+        <source>Bond coupon</source>
+        <translation>债券票息</translation>
+    </message>
+    <message>
+        <source>Bond maturity</source>
+        <translation>债券到期期限</translation>
+    </message>
+    <message>
+        <source>Swap tenor</source>
+        <translation>互换期限</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Coupon</source>
+        <translation>票息</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>Face held</source>
+        <translation>持有面值</translation>
+    </message>
+    <message>
+        <source>Days to delivery</source>
+        <translation>距交割天数</translation>
+    </message>
+    <message>
+        <source>Financing rate</source>
+        <translation>融资利率</translation>
+    </message>
+    <message>
+        <source>Carry cost</source>
+        <translation>持有成本率</translation>
+    </message>
+    <message>
+        <source>Income yield</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>Market futures price</source>
+        <translation>期货市价</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>曲线</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury par curve of %1%2</source>
+        <translation>%1 的美国国债平价收益率曲线%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>, %n tenor(s) edited</source>
+        <translation>
+            <numerusform>，已修改 %n 个期限</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>input</source>
+        <translation>输入</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury curve (edited)</source>
+        <translation>美国国债曲线（已修改）</translation>
+    </message>
+    <message>
+        <source>Par, zero and forward rates</source>
+        <translation>平价、零息与远期利率</translation>
+    </message>
+    <message>
+        <source>Futures curve: %1</source>
+        <translation>期货曲线 %1</translation>
+    </message>
+    <message>
+        <source>Contract months</source>
+        <translation>合约月份</translation>
+    </message>
+    <message>
+        <source>Key-rate buckets</source>
+        <translation>关键期限分组</translation>
+    </message>
+    <message>
+        <source>Swaption off the Treasury curve</source>
+        <translation>基于美国国债曲线的互换期权</translation>
+    </message>
+    <message>
+        <source>Swaption figures</source>
+        <translation>互换期权指标</translation>
+    </message>
+    <message>
+        <source>Bond off the Treasury curve: Z-spread and asset-swap spread</source>
+        <translation>基于美国国债曲线的债券定价、Z 利差和资产互换利差</translation>
+    </message>
+    <message>
+        <source>Bond figures</source>
+        <translation>债券指标</translation>
+    </message>
+    <message>
+        <source>Futures fair value and implied repo</source>
+        <translation>期货公允价值与隐含回购利率</translation>
+    </message>
+    <message>
+        <source>Cost-of-carry figures</source>
+        <translation>持有成本指标</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivLegsModel</name>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>Stock</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>ENTRY</source>
+        <translation>建仓价</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>Buy %1</source>
+        <translation>买入 %1</translation>
+    </message>
+    <message>
+        <source>Sell %1</source>
+        <translation>卖出 %1</translation>
+    </message>
+    <message>
+        <source>Contracts (shares for stock). Edit it: a negative number sells.</source>
+        <translation>合约数（股票填股数），可编辑，负数表示卖出。</translation>
+    </message>
+    <message>
+        <source>Price paid or received per share. Edit it to test a fill.</source>
+        <translation>每股支付或收取的价格，可修改以模拟成交。</translation>
+    </message>
+    <message>
+        <source>Volatility that values the leg before its expiry (percent).</source>
+        <translation>用于该腿到期前估值的波动率（百分比）。</translation>
+    </message>
+    <message>
+        <source>Position delta of the leg in shares.</source>
+        <translation>该腿的持仓 Delta，以股计。</translation>
+    </message>
+    <message>
+        <source>ON</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>SIDE / QTY</source>
+        <translation>方向 / 数量</translation>
+    </message>
+    <message>
+        <source>MID NOW</source>
+        <translation>当前中间价</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivResultBar</name>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the result as tab-separated text (pastes into a spreadsheet)</source>
+        <translation>复制为制表符分隔的文本（可粘贴到电子表格）</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Save the result table as a CSV file</source>
+        <translation>将结果表保存为 CSV 文件</translation>
+    </message>
+    <message>
+        <source>PNG</source>
+        <translation>PNG</translation>
+    </message>
+    <message>
+        <source>Save the chart as an image</source>
+        <translation>将图表保存为图片</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivScenarioPage</name>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>CONTRACTS (− = SHORT)</source>
+        <translation>合约数（− 为空头）</translation>
+    </message>
+    <message>
+        <source>call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>计算</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Delta</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Vega per vol point</source>
+        <translation>Vega（每个波动率百分点）</translation>
+    </message>
+    <message>
+        <source>Position from the STRATEGY page</source>
+        <translation>策略页的持仓</translation>
+    </message>
+    <message>
+        <source>Single option (inputs below)</source>
+        <translation>单个期权（参数见下方）</translation>
+    </message>
+    <message>
+        <source>Position from the BOOK</source>
+        <translation>持仓簿中的持仓</translation>
+    </message>
+    <message>
+        <source>Recompute (F5)</source>
+        <translation>重新计算（F5）</translation>
+    </message>
+    <message>
+        <source>SPOT SHOCK ± (%)</source>
+        <translation>现价冲击 ±（%）</translation>
+    </message>
+    <message>
+        <source>SPOT STEPS EACH SIDE</source>
+        <translation>现价每侧步数</translation>
+    </message>
+    <message>
+        <source>VOL SHOCK ± (POINTS)</source>
+        <translation>波动率冲击 ±（百分点）</translation>
+    </message>
+    <message>
+        <source>VOL STEPS EACH SIDE</source>
+        <translation>波动率每侧步数</translation>
+    </message>
+    <message>
+        <source>RATE SHIFT (BP)</source>
+        <translation>利率变动（bp）</translation>
+    </message>
+    <message>
+        <source>DAYS FORWARD (TIME DECAY)</source>
+        <translation>向前推移天数（时间衰减）</translation>
+    </message>
+    <message>
+        <source>SPOT</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>DAYS TO EXPIRY</source>
+        <translation>距到期天数</translation>
+    </message>
+    <message>
+        <source>IMPLIED VOL</source>
+        <translation>隐含波动率（IV）</translation>
+    </message>
+    <message>
+        <source>RATE (CONT.)</source>
+        <translation>利率（连续复利）</translation>
+    </message>
+    <message>
+        <source>PROBABILITY CONE</source>
+        <translation>概率锥</translation>
+    </message>
+    <message>
+        <source>SPOT × VOL GRID</source>
+        <translation>现价 × 波动率网格</translation>
+    </message>
+    <message>
+        <source>STRESS PRESETS</source>
+        <translation>预设压力情景</translation>
+    </message>
+    <message>
+        <source>%1 d</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>Spot %</source>
+        <translation>现价 %</translation>
+    </message>
+    <message>
+        <source>Spot change in percent</source>
+        <translation>现价变动百分比</translation>
+    </message>
+    <message>
+        <source>Change of every leg's IV in vol points</source>
+        <translation>各腿 IV 的变动（百分点）</translation>
+    </message>
+    <message>
+        <source>Vol pts</source>
+        <translation>波动率（百分点）</translation>
+    </message>
+    <message>
+        <source>Change of the risk-free rate in basis points</source>
+        <translation>无风险利率变动（基点）</translation>
+    </message>
+    <message>
+        <source>Rate bp</source>
+        <translation>利率 bp</translation>
+    </message>
+    <message>
+        <source>Calendar days forward</source>
+        <translation>向前推移的自然日数</translation>
+    </message>
+    <message>
+        <source>Against the position's current model value</source>
+        <translation>相对持仓当前模型价值</translation>
+    </message>
+    <message>
+        <source>Shares</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>Vega / pt</source>
+        <translation>Vega / 百分点</translation>
+    </message>
+    <message>
+        <source>Theta / day</source>
+        <translation>Theta / 日</translation>
+    </message>
+    <message>
+        <source>Calculating scenarios…</source>
+        <translation>正在计算情景…</translation>
+    </message>
+    <message>
+        <source>Build a position on the STRATEGY page, or choose "Single option" above.</source>
+        <translation>请在策略页建立持仓，或在上方选择“单个期权”。</translation>
+    </message>
+    <message>
+        <source>No position to analyse</source>
+        <translation>没有可分析的持仓</translation>
+    </message>
+    <message>
+        <source>%1 on %2 · %3 legs</source>
+        <translation>%2 的 %1 · %3 条腿</translation>
+    </message>
+    <message>
+        <source>%1 · %2 legs</source>
+        <translation>%1 · %2 条腿</translation>
+    </message>
+    <message>
+        <source>%1 × %2 %3, %4 days</source>
+        <translation>%1 × %2 %3，%4 天</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3 %4 from the chain (carry not included in the single-option inputs).</source>
+        <translation>来自期权链的 %1 %2 %3 %4（单个期权参数不含持有收益率）。</translation>
+    </message>
+    <message>
+        <source>Base (no shock)</source>
+        <translation>基准（无冲击）</translation>
+    </message>
+    <message>
+        <source>%1 pts</source>
+        <translation>%1 个百分点</translation>
+    </message>
+    <message>
+        <source>P&amp;L against today's value</source>
+        <translation>相对今日价值的盈亏</translation>
+    </message>
+    <message>
+        <source>%1 days forward · rate %2</source>
+        <translation>向前推移 %1 天 · 利率 %2</translation>
+    </message>
+    <message>
+        <source>Spot shock</source>
+        <translation>现价冲击</translation>
+    </message>
+    <message>
+        <source>Vol shock</source>
+        <translation>波动率冲击</translation>
+    </message>
+    <message>
+        <source>Delta (shares)</source>
+        <translation>Delta（股）</translation>
+    </message>
+    <message>
+        <source>Each leg revalued with Black-Scholes-Merton at its IV plus the vol shock; spot and rate shocked as shown. The outlined cell is today's state.</source>
+        <translation>各腿按自身 IV 加上波动率冲击后，以 Black-Scholes-Merton 模型重新估值。现价和利率按图示冲击调整，边框标出的单元格表示今日状态。</translation>
+    </message>
+    <message>
+        <source>Breakeven %1</source>
+        <translation>盈亏平衡点 %1</translation>
+    </message>
+    <message>
+        <source>Lognormal cone of the underlying from %1 at %2 implied volatility: the inner band holds about 68 % of outcomes (±1σ), the outer about 95 % (±2σ). Lines: the position's breakevens at its first expiry.</source>
+        <translation>标的从 %1 出发、隐含波动率为 %2 时的对数正态概率锥。内带约覆盖 68% 的结果（±1σ），外带约覆盖 95%（±2σ）。线条表示持仓在首次到期日的盈亏平衡点。</translation>
+    </message>
+    <message>
+        <source>Current model value of the position: %1. P&amp;L is measured against it, so the unshocked cell is zero. European Black-Scholes-Merton revaluation; American early exercise is not modelled here.</source>
+        <translation>持仓当前模型价值为 %1。盈亏以此为基准，无冲击的单元格为零。采用欧式 Black-Scholes-Merton 模型重新估值，未考虑美式提前行权。</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>Scenario analysis: %1</source>
+        <translation>情景分析 %1</translation>
+    </message>
+    <message>
+        <source>Current model value</source>
+        <translation>当前模型价值</translation>
+    </message>
+    <message>
+        <source>Worst grid P&amp;L</source>
+        <translation>网格最低盈亏</translation>
+    </message>
+    <message>
+        <source>Best grid P&amp;L</source>
+        <translation>网格最高盈亏</translation>
+    </message>
+    <message>
+        <source>P&amp;L over spot × vol shocks</source>
+        <translation>现价与波动率冲击下的盈亏</translation>
+    </message>
+    <message>
+        <source>Stress scenarios</source>
+        <translation>压力情景</translation>
+    </message>
+    <message>
+        <source>Probability cone</source>
+        <translation>概率锥</translation>
+    </message>
+    <message>
+        <source>± %1 pts</source>
+        <translation>± %1 个百分点</translation>
+    </message>
+    <message>
+        <source>Days forward</source>
+        <translation>向前推移天数</translation>
+    </message>
+    <message>
+        <source>Rate shift</source>
+        <translation>利率变动</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivStrategyPage</name>
+    <message>
+        <source>UNDERLYING</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>ADD TO BOOK</source>
+        <translation>加入持仓簿</translation>
+    </message>
+    <message>
+        <source>shares</source>
+        <translation>股</translation>
+    </message>
+    <message>
+        <source>POSITION</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>per vol point</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>THETA</source>
+        <translation>Theta</translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>RHO</source>
+        <translation>Rho</translation>
+    </message>
+    <message>
+        <source>LEGS</source>
+        <translation>各腿</translation>
+    </message>
+    <message>
+        <source>Underlying</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>No listed options</source>
+        <translation>没有挂牌期权</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source> (delayed)</source>
+        <translation>（延迟）</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Underlying: US stock, ETF or index</source>
+        <translation>标的为美国股票、ETF 或指数</translation>
+    </message>
+    <message>
+        <source>Spot %1</source>
+        <translation>现价 %1</translation>
+    </message>
+    <message>
+        <source>per 1% rate</source>
+        <translation>利率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>DOLLAR DELTA</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>Breakeven %1</source>
+        <translation>盈亏平衡点 %1</translation>
+    </message>
+    <message>
+        <source>Long call</source>
+        <translation>买入看涨期权</translation>
+    </message>
+    <message>
+        <source>Long put</source>
+        <translation>买入看跌期权</translation>
+    </message>
+    <message>
+        <source>Bull call spread (debit vertical)</source>
+        <translation>牛市看涨价差（净支出垂直价差）</translation>
+    </message>
+    <message>
+        <source>Bear put spread (debit vertical)</source>
+        <translation>熊市看跌价差（净支出垂直价差）</translation>
+    </message>
+    <message>
+        <source>Bull put spread (credit vertical)</source>
+        <translation>牛市看跌价差（净收入垂直价差）</translation>
+    </message>
+    <message>
+        <source>Bear call spread (credit vertical)</source>
+        <translation>熊市看涨价差（净收入垂直价差）</translation>
+    </message>
+    <message>
+        <source>Long straddle</source>
+        <translation>买入跨式组合</translation>
+    </message>
+    <message>
+        <source>Short straddle</source>
+        <translation>卖出跨式组合</translation>
+    </message>
+    <message>
+        <source>Long strangle</source>
+        <translation>买入宽跨式组合</translation>
+    </message>
+    <message>
+        <source>Short strangle</source>
+        <translation>卖出宽跨式组合</translation>
+    </message>
+    <message>
+        <source>Long call butterfly</source>
+        <translation>买入看涨蝶式价差</translation>
+    </message>
+    <message>
+        <source>Iron butterfly</source>
+        <translation>铁蝶式组合</translation>
+    </message>
+    <message>
+        <source>Iron condor</source>
+        <translation>铁鹰式组合</translation>
+    </message>
+    <message>
+        <source>Call calendar</source>
+        <translation>看涨日历价差</translation>
+    </message>
+    <message>
+        <source>Put calendar</source>
+        <translation>看跌日历价差</translation>
+    </message>
+    <message>
+        <source>Call diagonal</source>
+        <translation>看涨对角价差</translation>
+    </message>
+    <message>
+        <source>Call ratio spread (1x2)</source>
+        <translation>看涨比率价差（1×2）</translation>
+    </message>
+    <message>
+        <source>Put ratio spread (1x2)</source>
+        <translation>看跌比率价差（1×2）</translation>
+    </message>
+    <message>
+        <source>Collar</source>
+        <translation>领口策略</translation>
+    </message>
+    <message>
+        <source>Covered call</source>
+        <translation>备兑看涨</translation>
+    </message>
+    <message>
+        <source>Protective put</source>
+        <translation>保护性看跌</translation>
+    </message>
+    <message>
+        <source>Cash-secured put</source>
+        <translation>现金担保卖出看跌</translation>
+    </message>
+    <message>
+        <source>Distance between the strikes of the template, in listed strike steps.</source>
+        <translation>模板各行权价的间距，按挂牌行权价档数计。</translation>
+    </message>
+    <message>
+        <source>TEMPLATE</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>WIDTH (STRIKE STEPS)</source>
+        <translation>宽度（行权价档数）</translation>
+    </message>
+    <message>
+        <source>QUANTITY (×)</source>
+        <translation>数量（倍）</translation>
+    </message>
+    <message>
+        <source>APPLY TEMPLATE</source>
+        <translation>应用模板</translation>
+    </message>
+    <message>
+        <source>+ CALL</source>
+        <translation>+ 看涨</translation>
+    </message>
+    <message>
+        <source>+ PUT</source>
+        <translation>+ 看跌</translation>
+    </message>
+    <message>
+        <source>+ STOCK</source>
+        <translation>+ 股票</translation>
+    </message>
+    <message>
+        <source>REMOVE</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>USE MIDS</source>
+        <translation>使用中间价</translation>
+    </message>
+    <message>
+        <source>Set every entry price and IV to the chain's current mid</source>
+        <translation>按期权链当前中间价及对应 IV 设置各腿建仓价和隐含波动率</translation>
+    </message>
+    <message>
+        <source>SAVE AS…</source>
+        <translation>另存为…</translation>
+    </message>
+    <message>
+        <source>Save these legs under a name (saving under an existing name replaces it)</source>
+        <translation>为各腿命名并保存（同名策略将被覆盖）</translation>
+    </message>
+    <message>
+        <source>SAVED STRATEGIES</source>
+        <translation>已保存策略</translation>
+    </message>
+    <message>
+        <source>Open or delete a saved strategy</source>
+        <translation>打开或删除已保存的策略</translation>
+    </message>
+    <message>
+        <source>Save this position in the BOOK to follow its marks, P&amp;L and Greeks</source>
+        <translation>将此持仓保存到持仓簿，跟踪估值、盈亏和希腊值</translation>
+    </message>
+    <message>
+        <source>PROFIT / LOSS</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>RUN SCENARIOS</source>
+        <translation>运行情景分析</translation>
+    </message>
+    <message>
+        <source>Stress this position: spot × volatility grid, time decay, presets</source>
+        <translation>对持仓做压力测试，包括现价与波动率网格、时间衰减及预设情景</translation>
+    </message>
+    <message>
+        <source>TARGET DATE</source>
+        <translation>目标日期</translation>
+    </message>
+    <message>
+        <source>Days from today for the dashed curve (valued with the model)</source>
+        <translation>虚线对应的距今天数（按模型估值）</translation>
+    </message>
+    <message>
+        <source>Loading the delayed option chain…</source>
+        <translation>正在加载延迟期权链…</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3 · delayed</source>
+        <translation>%1 %2 · %3 · 延迟行情</translation>
+    </message>
+    <message>
+        <source>%1 (%2d)</source>
+        <translation>%1（%2 天）</translation>
+    </message>
+    <message>
+        <source>Load a chain first.</source>
+        <translation>请先加载期权链。</translation>
+    </message>
+    <message>
+        <source>Cannot build this template here: %1.</source>
+        <translation>无法构建此模板，%1。</translation>
+    </message>
+    <message>
+        <source>%1 saved leg(s) have expired and were left out.</source>
+        <translation>已排除 %1 条已到期的策略腿。</translation>
+    </message>
+    <message>
+        <source>Loading the %1 chain to place “%2”…</source>
+        <translation>正在加载 %1 的期权链以构建“%2”…</translation>
+    </message>
+    <message>
+        <source>Nothing to save: add legs first.</source>
+        <translation>暂无可保存的内容，请先添加策略腿。</translation>
+    </message>
+    <message>
+        <source>Name (an existing name is replaced):</source>
+        <translation>名称（同名策略将被覆盖）</translation>
+    </message>
+    <message>
+        <source>Save strategy</source>
+        <translation>保存策略</translation>
+    </message>
+    <message>
+        <source>Saved “%1”.</source>
+        <translation>已保存“%1”。</translation>
+    </message>
+    <message>
+        <source>No saved strategies yet - use SAVE AS…</source>
+        <translation>暂无已保存策略，请使用“另存为”…</translation>
+    </message>
+    <message>
+        <source>%1 (%2, %3 legs)</source>
+        <translation>%1（%2，%3 条腿）</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Deleted “%1”.</source>
+        <translation>已删除“%1”。</translation>
+    </message>
+    <message>
+        <source>Nothing to add: add legs first.</source>
+        <translation>暂无可加入的持仓，请先添加策略腿。</translation>
+    </message>
+    <message>
+        <source>Apply a template or add legs to see the payoff.</source>
+        <translation>应用模板或添加策略腿即可查看盈亏。</translation>
+    </message>
+    <message>
+        <source>in %1 days (%2)</source>
+        <translation>%1 天后（%2）</translation>
+    </message>
+    <message>
+        <source>NET CREDIT</source>
+        <translation>净收入</translation>
+    </message>
+    <message>
+        <source>NET DEBIT</source>
+        <translation>净支出</translation>
+    </message>
+    <message>
+        <source>paid at entry</source>
+        <translation>建仓时支付</translation>
+    </message>
+    <message>
+        <source>received at entry</source>
+        <translation>建仓时收取</translation>
+    </message>
+    <message>
+        <source>MAX PROFIT</source>
+        <translation>最大利润</translation>
+    </message>
+    <message>
+        <source>Unlimited</source>
+        <translation>无限</translation>
+    </message>
+    <message>
+        <source>at the first expiry</source>
+        <translation>首次到期时</translation>
+    </message>
+    <message>
+        <source>MAX LOSS</source>
+        <translation>最大亏损</translation>
+    </message>
+    <message>
+        <source>BREAKEVENS</source>
+        <translation>盈亏平衡点</translation>
+    </message>
+    <message>
+        <source>PROBABILITY OF PROFIT</source>
+        <translation>盈利概率</translation>
+    </message>
+    <message>
+        <source>lognormal, IV %1</source>
+        <translation>对数正态，IV %1</translation>
+    </message>
+    <message>
+        <source>EXPECTED P&amp;L</source>
+        <translation>预期盈亏</translation>
+    </message>
+    <message>
+        <source>same measure</source>
+        <translation>同一概率测度</translation>
+    </message>
+    <message>
+        <source>MARGIN (ESTIMATE)</source>
+        <translation>保证金（估算）</translation>
+    </message>
+    <message>
+        <source>rule-based, not your broker's</source>
+        <translation>按规则估算，以券商为准</translation>
+    </message>
+    <message>
+        <source>Estimate from Reg-T / Cboe strategy-based rules (%1). Your broker's or the exchange's margin can differ.</source>
+        <translation>按 Reg-T / Cboe 策略保证金规则估算（%1）。券商或交易所的保证金要求可能不同。</translation>
+    </message>
+    <message>
+        <source>shares per 1.0 spot</source>
+        <translation>现价每变动 1.0 对应的股数</translation>
+    </message>
+    <message>
+        <source>At the first expiry</source>
+        <translation>首次到期时</translation>
+    </message>
+    <message>
+        <source>At the target date</source>
+        <translation>目标日期</translation>
+    </message>
+    <message>
+        <source>BE</source>
+        <translation>盈亏平衡</translation>
+    </message>
+    <message>
+        <source>Model: Black-Scholes-Merton per leg at its own IV (European approximation of American contracts), rate %1, carry %2, multiplier %3. "At the first expiry" values later legs with the model. Probability of profit: the underlying lognormal under the risk-neutral drift with the expiry's ATM IV. Margin: %4 — an estimate, not a broker's figure.</source>
+        <translation>各腿均按自身 IV 用 Black-Scholes-Merton 模型估值（美式合约按欧式近似），利率 %1，持有收益率 %2，乘数 %3。“首次到期时”按模型估算较晚到期的各腿。计算盈利概率时，假设标的服从对数正态分布，采用风险中性漂移率及对应到期日的平值 IV。保证金按%4估算，实际金额以券商为准。</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>Option strategy: %1 on %2</source>
+        <translation>%2 的期权策略 %1</translation>
+    </message>
+    <message>
+        <source>Position at a glance</source>
+        <translation>持仓概览</translation>
+    </message>
+    <message>
+        <source>Legs</source>
+        <translation>各腿</translation>
+    </message>
+    <message>
+        <source>Profit / loss</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>Multiplier</source>
+        <translation>乘数</translation>
+    </message>
+    <message>
+        <source>STRAT</source>
+        <translation>策略</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::CurveDataService</name>
+    <message>
+        <source>assumed %1 % (Treasury curve not loaded)</source>
+        <translation>假设为 %1%（未加载美国国债曲线）</translation>
+    </message>
+    <message>
+        <source>UST %1 zero %2 % (curve of %3)</source>
+        <translation>美国国债 %1 零息利率 %2%（%3 的曲线）</translation>
+    </message>
+    <message>
+        <source>The Treasury curve script did not run.</source>
+        <translation>美国国债曲线脚本未运行。</translation>
+    </message>
+    <message>
+        <source>The Treasury curve could not be loaded.</source>
+        <translation>无法加载美国国债曲线。</translation>
+    </message>
+    <message>
+        <source>The futures curve script did not run.</source>
+        <translation>期货曲线脚本未运行。</translation>
+    </message>
+    <message>
+        <source>The futures curve could not be loaded.</source>
+        <translation>无法加载期货曲线。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::FiiDiiService</name>
+    <message>
+        <source>HTTP fetch failed: %1</source>
+        <translation>HTTP 获取失败，%1</translation>
+    </message>
+    <message>
+        <source>get_recent failed: %1</source>
+        <translation>读取近期记录失败（get_recent），%1</translation>
+    </message>
+    <message>
+        <source>source unavailable — the FII/DII page returned no data rows</source>
+        <translation>数据源不可用，FII/DII 页面未返回数据</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::FreeOptionChainService</name>
+    <message>
+        <source>Choose a symbol first.</source>
+        <translation>请先选择标的代码。</translation>
+    </message>
+    <message>
+        <source>The option chain could not be loaded.</source>
+        <translation>无法加载期权链。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::OISnapshotter</name>
+    <message>
+        <source>malformed topic</source>
+        <translation>订阅主题格式无效</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::OptionChainService</name>
+    <message>
+        <source>malformed topic</source>
+        <translation>订阅主题格式无效</translation>
+    </message>
+    <message>
+        <source>Unknown error</source>
+        <translation>未知错误</translation>
+    </message>
+    <message>
+        <source>broker not registered: %1</source>
+        <translation>未注册的券商 %1</translation>
+    </message>
+    <message>
+        <source>no instruments cached for %1 / %2</source>
+        <translation>未缓存 %1 / %2 的合约</translation>
+    </message>
+    <message>
+        <source>No Databento API key configured</source>
+        <translation>尚未配置 Databento API 密钥</translation>
+    </message>
+    <message>
+        <source>JSON parse error: %1</source>
+        <translation>JSON 解析失败，%1</translation>
+    </message>
+</context>
+<context>
+    <name>AddEdgeCommand</name>
+    <message>
+        <source>Connect nodes</source>
+        <translation>连接节点</translation>
+    </message>
+</context>
+<context>
+    <name>ExecutionModel</name>
+    <message>
+        <source>No costs (gross)</source>
+        <translation>不计成本（毛收益）</translation>
+    </message>
+    <message>
+        <source>No commission, taxes or slippage. Results are GROSS and will overstate live performance.</source>
+        <translation>未计佣金、税费或滑点。毛收益会高估实盘表现。</translation>
+    </message>
+    <message>
+        <source>US shares - commission-free broker (approx.)</source>
+        <translation>美股免佣券商（估算）</translation>
+    </message>
+    <message>
+        <source>US shares - per-share commission (approx.)</source>
+        <translation>美股按股收佣（估算）</translation>
+    </message>
+    <message>
+        <source>India shares - delivery (approx.)</source>
+        <translation>印度股票交割交易（估算）</translation>
+    </message>
+    <message>
+        <source>India shares - intraday (approx.)</source>
+        <translation>印度股票日内交易（估算）</translation>
+    </message>
+    <message>
+        <source>UK shares (approx.)</source>
+        <translation>英股（估算）</translation>
+    </message>
+    <message>
+        <source>Euro-area shares (approx.)</source>
+        <translation>欧元区股票（估算）</translation>
+    </message>
+    <message>
+        <source>Hong Kong shares (approx.)</source>
+        <translation>港股（估算）</translation>
+    </message>
+    <message>
+        <source>Japan shares (approx.)</source>
+        <translation>日股（估算）</translation>
+    </message>
+    <message>
+        <source>Crypto spot - taker (approx.)</source>
+        <translation>加密货币现货吃单（估算）</translation>
+    </message>
+    <message>
+        <source>FX spot - spread only (approx.)</source>
+        <translation>外汇现货仅计点差（估算）</translation>
+    </message>
+    <message>
+        <source>Approximation: no commission, 1 bp slippage standing in for half the spread.</source>
+        <translation>估算方式为免佣，以 1 个基点的滑点代替半个点差。</translation>
+    </message>
+    <message>
+        <source>Approximation: no commission, SEC fee ~0.00278 % on sells, 2 bps slippage. Check your broker's schedule.</source>
+        <translation>估算：免佣，卖出时收取约 0.00278 % 的 SEC 费用，滑点 2 个基点。请核对券商费率表。</translation>
+    </message>
+    <message>
+        <source>Approximation: 0.005 per share, minimum 1.00 per order, SEC fee ~0.00278 % on sells, 2 bps slippage.</source>
+        <translation>估算：每股 0.005，每笔最低 1.00，卖出时收取约 0.00278 % 的 SEC 费用，滑点 2 个基点。</translation>
+    </message>
+    <message>
+        <source>Approximation for NSE/BSE delivery: zero brokerage, STT 0.1 % both sides, stamp duty 0.015 % on buys, exchange + SEBI fees and GST. Excludes depository charges. 3 bps slippage.</source>
+        <translation>NSE/BSE 交割交易估算：免佣，双边各收 0.1 % 证券交易税（STT），买入收 0.015 % 印花税，另计交易所及 SEBI 费用和 GST。不含存管费。滑点 3 个基点。</translation>
+    </message>
+    <message>
+        <source>Approximation for NSE/BSE intraday: brokerage 0.03 % capped at 20 per order plus GST, STT 0.025 % on sells, stamp duty 0.003 % on buys, exchange + SEBI fees. 3 bps slippage.</source>
+        <translation>NSE/BSE 日内交易估算：佣金 0.03 %，每笔上限 20，另计 GST。卖出收 0.025 % 证券交易税（STT），买入收 0.003 % 印花税，另计交易所及 SEBI 费用。滑点 3 个基点。</translation>
+    </message>
+    <message>
+        <source>Approximation: commission 0.1 % of value, 0.5 % stamp duty (SDRT) on buys, 5 bps slippage. AIM shares and ETFs are exempt from stamp duty.</source>
+        <translation>估算：佣金为成交额的 0.1 %，买入收 0.5 % 印花税（SDRT），滑点 5 个基点。AIM 股票和 ETF 免印花税。</translation>
+    </message>
+    <message>
+        <source>Approximation: commission 0.1 % of value, 5 bps slippage. Add the financial transaction tax where it applies (France 0.4 %, Italy 0.1 % on buys of large caps).</source>
+        <translation>估算：佣金为成交额的 0.1 %，滑点 5 个基点。请按适用情况另计金融交易税（买入大盘股时法国 0.4 %、意大利 0.1 %）。</translation>
+    </message>
+    <message>
+        <source>Approximation: commission 0.03 %, stamp duty 0.1 % plus trading fee and levies (~0.11 % each side), 5 bps slippage. Set the lot size to the stock's board lot.</source>
+        <translation>估算：佣金 0.03 %，印花税 0.1 % 加交易费和征费（每边约 0.11 %），滑点 5 个基点。每手股数请按该股的整手单位设置。</translation>
+    </message>
+    <message>
+        <source>Approximation: no commission (common at online brokers), trading unit 100 shares, 3 bps slippage.</source>
+        <translation>估算：免佣（线上券商常见），交易单位为 100 股，滑点 3 个基点。</translation>
+    </message>
+    <message>
+        <source>Approximation: 0.1 % taker fee per side, fractional quantities (0.0001), 5 bps slippage.</source>
+        <translation>估算：每边吃单费率 0.1 %，允许小数数量（0.0001），滑点 5 个基点。</translation>
+    </message>
+</context>
+<context>
+    <name>MoveNodesCommand</name>
+    <message>
+        <source>Move %1 nodes</source>
+        <translation>移动 %1 个节点</translation>
+    </message>
+    <message>
+        <source>Move node</source>
+        <translation>移动节点</translation>
+    </message>
+</context>
+<context>
+    <name>NodeEditorToolbar</name>
+    <message>
+        <source>Undo last graph change — add, delete, connect, move, clear (Ctrl+Z).
+Text typed in the properties panel is undone in that field.</source>
+        <translation>撤销上次图形更改，包括添加、删除、连接、移动及清空（Ctrl+Z）。
+属性面板内的文字编辑可在相应输入框中撤销。</translation>
+    </message>
+    <message>
+        <source>Redo last undone graph change (Ctrl+Y)</source>
+        <translation>重做上次撤销的图形更改（Ctrl+Y）</translation>
+    </message>
+</context>
+<context>
+    <name>ParameterWidgets</name>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>无效的 JSON：%1</translation>
+    </message>
+</context>
+<context>
+    <name>RemoveEdgeCommand</name>
+    <message>
+        <source>Delete connection</source>
+        <translation>删除连接</translation>
+    </message>
+</context>
+<context>
+    <name>SetNodeFieldCommand</name>
+    <message>
+        <source>Edit %1</source>
+        <translation>编辑 %1</translation>
+    </message>
+    <message>
+        <source>Rename node</source>
+        <translation>重命名节点</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::AlertsPanel</name>
+    <message>
+        <source>Symbols to watch</source>
+        <translation>监控代码</translation>
+    </message>
+    <message>
+        <source>Add at least one rule before saving a watch.</source>
+        <translation>保存监控前请至少添加一条规则。</translation>
+    </message>
+    <message>
+        <source>Rule %1: %2</source>
+        <translation>规则 %1：%2</translation>
+    </message>
+    <message>
+        <source>Watch %1</source>
+        <translation>监控 %1</translation>
+    </message>
+    <message>
+        <source>Enter at least one symbol.</source>
+        <translation>请至少输入一个代码。</translation>
+    </message>
+    <message>
+        <source>Data source is 'Broker only' but no broker account is selected — pick an account, or switch the data source to Auto / Yahoo.</source>
+        <translation>数据源设为“仅券商”，但未选择券商账户。请选择账户，或改用自动或 Yahoo。</translation>
+    </message>
+    <message>
+        <source>Updating '%1'…</source>
+        <translation>正在更新“%1”…</translation>
+    </message>
+    <message>
+        <source>Update failed: %1</source>
+        <translation>更新失败：%1</translation>
+    </message>
+    <message>
+        <source>Watch '%1' updated and re-watching.</source>
+        <translation>“%1”已更新并重新开始监控。</translation>
+    </message>
+    <message>
+        <source>Saving '%1'…</source>
+        <translation>正在保存“%1”…</translation>
+    </message>
+    <message>
+        <source>Save failed: %1</source>
+        <translation>保存失败：%1</translation>
+    </message>
+    <message>
+        <source>Watch '%1' saved and monitoring.</source>
+        <translation>“%1”已保存并开始监控。</translation>
+    </message>
+    <message>
+        <source>Could not change the watch: %1</source>
+        <translation>无法更改监控：%1</translation>
+    </message>
+    <message>
+        <source>Delete Watch</source>
+        <translation>删除监控</translation>
+    </message>
+    <message>
+        <source>Delete watch "%1"?
+
+It stops monitoring immediately. Its alert history is kept.</source>
+        <translation>删除监控“%1”？
+
+将立即停止监控，保留历史提醒。</translation>
+    </message>
+    <message>
+        <source>The watch being edited was deleted — this is now a new watch.</source>
+        <translation>正在编辑的监控已被删除，当前将作为新监控。</translation>
+    </message>
+    <message>
+        <source>Delete failed: %1</source>
+        <translation>删除失败：%1</translation>
+    </message>
+    <message>
+        <source>Editing '%1' — change rules / symbols and press UPDATE WATCH (NEW starts over).</source>
+        <translation>正在编辑“%1”，修改规则或代码后点击“更新监控”（点击“新建”可重新开始）。</translation>
+    </message>
+    <message>
+        <source>Pre-filled from Scanner — name it and SAVE WATCH.</source>
+        <translation>已从扫描器预填，请命名并点击“保存监控”。</translation>
+    </message>
+    <message>
+        <source>None (Yahoo fallback)</source>
+        <translation>无（回退到 Yahoo）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::AlertsView</name>
+    <message>
+        <source>SAVE WATCH</source>
+        <translation>保存监控</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>OPEN SCANNER</source>
+        <translation>打开扫描器</translation>
+    </message>
+    <message>
+        <source>OFF</source>
+        <translation>停用</translation>
+    </message>
+    <message>
+        <source>ON</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>Watching: checked on every poll</source>
+        <translation>监控中，每次轮询均检查</translation>
+    </message>
+    <message>
+        <source>Disabled: not checked until it is enabled again</source>
+        <translation>已停用，重新启用后才会检查</translation>
+    </message>
+    <message>
+        <source>Live watches</source>
+        <translation>实时监控</translation>
+    </message>
+    <message>
+        <source>Fired alerts</source>
+        <translation>已触发提醒</translation>
+    </message>
+    <message>
+        <source>Local database · background watches</source>
+        <translation>本地数据库 · 后台监控</translation>
+    </message>
+    <message>
+        <source>Watch name</source>
+        <translation>监控名称</translation>
+    </message>
+    <message>
+        <source>Bar timeframe</source>
+        <translation>K 线周期</translation>
+    </message>
+    <message>
+        <source>Data source</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Broker account</source>
+        <translation>券商账户</translation>
+    </message>
+    <message>
+        <source>Poll interval in seconds</source>
+        <translation>轮询间隔（秒）</translation>
+    </message>
+    <message>
+        <source>Broker account the watch reads bars from</source>
+        <translation>监控读取 K 线的券商账户</translation>
+    </message>
+    <message>
+        <source>Not used: the data source is YFinance only</source>
+        <translation>仅使用 YFinance 数据源，无需券商账户</translation>
+    </message>
+    <message>
+        <source>UPDATE WATCH</source>
+        <translation>更新监控</translation>
+    </message>
+    <message>
+        <source>Save the composer as a background watch: it alerts once when the rules are met (Ctrl+S)</source>
+        <translation>保存为后台监控，满足规则时提醒一次（Ctrl+S）</translation>
+    </message>
+    <message>
+        <source>Start a new watch (clears the composer)</source>
+        <translation>新建监控并清空编辑区</translation>
+    </message>
+    <message>
+        <source>Read the watches and fired alerts again (Ctrl+R)</source>
+        <translation>重新读取监控和已触发提醒（Ctrl+R）</translation>
+    </message>
+    <message>
+        <source>Find symbols that match a rule now; + CREATE ALERT sends a scan here</source>
+        <translation>查找当前符合规则的代码，点击“+ 创建提醒”可将扫描结果发送到这里</translation>
+    </message>
+    <message>
+        <source>Watches are one-shot: a watch is removed when it triggers</source>
+        <translation>监控只触发一次，触发后即移除</translation>
+    </message>
+    <message>
+        <source>EDIT</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Load the selected watch into the composer (double-click a row)</source>
+        <translation>将所选监控载入编辑区（双击行）</translation>
+    </message>
+    <message>
+        <source>Edit the selected watch</source>
+        <translation>编辑所选监控</translation>
+    </message>
+    <message>
+        <source>TEST</source>
+        <translation>测试</translation>
+    </message>
+    <message>
+        <source>Fire a sample alert for the selected watch</source>
+        <translation>为所选监控触发示例提醒</translation>
+    </message>
+    <message>
+        <source>Fire a test alert for the selected watch</source>
+        <translation>为所选监控触发测试提醒</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Delete the selected watch (Delete); its fired alerts are kept</source>
+        <translation>删除所选监控（Delete），保留已触发提醒</translation>
+    </message>
+    <message>
+        <source>Delete the selected watch</source>
+        <translation>删除所选监控</translation>
+    </message>
+    <message>
+        <source>Editing %1</source>
+        <translation>正在编辑 %1</translation>
+    </message>
+    <message>
+        <source>New watch</source>
+        <translation>新建监控</translation>
+    </message>
+    <message>
+        <source>BARS</source>
+        <translation>K 线</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>RULES</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>SYMBOLS</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>LAST CHECK</source>
+        <translation>上次检查</translation>
+    </message>
+    <message>
+        <source>LAST FIRED</source>
+        <translation>上次触发</translation>
+    </message>
+    <message>
+        <source>POLL</source>
+        <translation>轮询</translation>
+    </message>
+    <message>
+        <source>DETAIL</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>WATCH</source>
+        <translation>监控</translation>
+    </message>
+    <message>
+        <source>SOURCE</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>ACCOUNT</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>Poll interval: the watch checks its rules this often</source>
+        <translation>轮询间隔，即监控检查规则的频率</translation>
+    </message>
+    <message>
+        <source>My volume watch</source>
+        <translation>我的成交量监控</translation>
+    </message>
+    <message>
+        <source>Broker only</source>
+        <translation>仅券商</translation>
+    </message>
+    <message>
+        <source>Auto (broker → Yahoo)</source>
+        <translation>自动（券商 → Yahoo）</translation>
+    </message>
+    <message>
+        <source>Yahoo only</source>
+        <translation>仅 Yahoo</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>PROVIDERS</source>
+        <translation>通知服务</translation>
+    </message>
+    <message>
+        <source>Also send the alert to your external notification providers</source>
+        <translation>同时向外部通知服务发送提醒</translation>
+    </message>
+    <message>
+        <source>Send to external providers</source>
+        <translation>发送至外部通知服务</translation>
+    </message>
+    <message>
+        <source>NIFTY TOP 20</source>
+        <translation>NIFTY 前 20</translation>
+    </message>
+    <message>
+        <source>The 20 largest NIFTY 50 constituents</source>
+        <translation>NIFTY 50 中规模最大的 20 只成分股</translation>
+    </message>
+    <message>
+        <source>BANK NIFTY</source>
+        <translation>BANK NIFTY 指数</translation>
+    </message>
+    <message>
+        <source>The BANK NIFTY constituents</source>
+        <translation>BANK NIFTY 成分股</translation>
+    </message>
+    <message>
+        <source>UPDATE replaces it and restarts it</source>
+        <translation>更新将覆盖并重启该监控</translation>
+    </message>
+    <message>
+        <source>LOADING</source>
+        <translation>加载中</translation>
+    </message>
+    <message>
+        <source>Your live watches could not be read from the local database.</source>
+        <translation>无法从本地数据库读取实时监控。</translation>
+    </message>
+    <message>
+        <source>Could not load watches</source>
+        <translation>无法加载监控</translation>
+    </message>
+    <message>
+        <source>READ FAILED</source>
+        <translation>读取失败</translation>
+    </message>
+    <message>
+        <source>No live watches</source>
+        <translation>暂无实时监控</translation>
+    </message>
+    <message>
+        <source>A watch checks its rules on every poll and alerts once when they are met. Build the rules in the composer below and press SAVE WATCH, or send a scan here from SCANNER with + CREATE ALERT.</source>
+        <translation>每次轮询都会检查规则，满足时提醒一次。在下方编辑区设置规则并点击“保存监控”，或在扫描器点击“+ 创建提醒”将扫描条件发送到这里。</translation>
+    </message>
+    <message>
+        <source>BUILD A RULE</source>
+        <translation>创建规则</translation>
+    </message>
+    <message>
+        <source>The alert history could not be read from the local database.</source>
+        <translation>无法从本地数据库读取提醒历史。</translation>
+    </message>
+    <message>
+        <source>Could not load the history</source>
+        <translation>无法加载历史记录</translation>
+    </message>
+    <message>
+        <source>No alerts fired yet</source>
+        <translation>尚未触发提醒</translation>
+    </message>
+    <message>
+        <source>Each time a watch triggers, its time, symbol and the values that met the rules are listed here. TEST on a watch fires a sample alert.</source>
+        <translation>每次触发监控时，这里会列出时间、代码以及满足规则的数值。点击“测试”可触发示例提醒。</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>DISABLE</source>
+        <translation>停用</translation>
+    </message>
+    <message>
+        <source>ENABLE</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>Start checking the selected watch again</source>
+        <translation>重新检查所选监控</translation>
+    </message>
+    <message>
+        <source>Stop checking the selected watch (it stays saved)</source>
+        <translation>停止检查所选监控（保留设置）</translation>
+    </message>
+    <message>
+        <source>%1 watches · %2 on · %3 fired alerts</source>
+        <translation>%1 项监控 · %2 项已启用 · %3 条已触发提醒</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::DeploymentLogDialog</name>
+    <message>
+        <source>Loading history…</source>
+        <translation>正在加载历史记录…</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>Fees</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Qty</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Signal px</source>
+        <translation>信号价</translation>
+    </message>
+    <message>
+        <source>Slippage</source>
+        <translation>滑点</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation>延迟</translation>
+    </message>
+    <message>
+        <source>Net P&amp;L</source>
+        <translation>净盈亏</translation>
+    </message>
+    <message>
+        <source>Order id</source>
+        <translation>委托编号</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>原因</translation>
+    </message>
+    <message>
+        <source>Fills</source>
+        <translation>成交</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <source>Signal &amp; risk log</source>
+        <translation>信号与风险日志</translation>
+    </message>
+    <message>
+        <source>Export fills CSV…</source>
+        <translation>导出成交 CSV…</translation>
+    </message>
+    <message>
+        <source>NET P&amp;L</source>
+        <translation>净盈亏</translation>
+    </message>
+    <message>
+        <source>Realized + unrealized, after fees.</source>
+        <translation>已实现与未实现盈亏之和，已扣除费用。</translation>
+    </message>
+    <message>
+        <source>CLOSED TRADES</source>
+        <translation>已平仓交易</translation>
+    </message>
+    <message>
+        <source>%1 W / %2 L</source>
+        <translation>%1 胜 / %2 负</translation>
+    </message>
+    <message>
+        <source>WIN RATE</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>PROFIT FACTOR</source>
+        <translation>盈利因子</translation>
+    </message>
+    <message>
+        <source>EXPECTANCY</source>
+        <translation>期望值</translation>
+    </message>
+    <message>
+        <source>Average net P&amp;L per closed trade.</source>
+        <translation>每笔已平仓交易的平均净盈亏。</translation>
+    </message>
+    <message>
+        <source>MAX DRAWDOWN</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Largest fall of realized + unrealized P&amp;L from its peak, from the recorded P&amp;L history.</source>
+        <translation>根据盈亏历史记录计算，已实现与未实现盈亏之和从峰值回落的最大幅度。</translation>
+    </message>
+    <message>
+        <source>FEES</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>FEES (EST.)</source>
+        <translation>费用（估算）</translation>
+    </message>
+    <message>
+        <source>Estimated from the deployment's cost model — brokers do not report fees with fills.</source>
+        <translation>按部署的成本模型估算，券商不随成交回报提供费用。</translation>
+    </message>
+    <message>
+        <source>Charged by the paper simulator per the strategy's cost model.</source>
+        <translation>由模拟器按照策略成本模型收取。</translation>
+    </message>
+    <message>
+        <source>%1 bp</source>
+        <translation>%1 个基点</translation>
+    </message>
+    <message>
+        <source>SLIPPAGE</source>
+        <translation>滑点</translation>
+    </message>
+    <message>
+        <source>Average fill price against the signal's reference price (positive = worse).</source>
+        <translation>平均成交价相对信号参考价的偏差（正值表示成交价格更差）。</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>LATENCY</source>
+        <translation>延迟</translation>
+    </message>
+    <message>
+        <source>Average time from signal to confirmed fill.</source>
+        <translation>从发出信号到确认成交的平均时间。</translation>
+    </message>
+    <message>
+        <source>No P&amp;L history recorded yet (snapshots are taken while the deployment runs).</source>
+        <translation>尚无盈亏历史记录（部署运行期间会生成快照）。</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Nothing recorded for this deployment yet.</source>
+        <translation>此部署暂无记录。</translation>
+    </message>
+    <message>
+        <source>%1 fills · %2 log lines · %3 P&amp;L snapshots</source>
+        <translation>%1 笔成交 · %2 行日志 · %3 份盈亏快照</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::DeploymentsView</name>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>no limit</source>
+        <translation>不限</translation>
+    </message>
+    <message>
+        <source>Realized + unrealized, net of estimated fees — real money</source>
+        <translation>实盘已实现和未实现盈亏之和，已扣除估算费用</translation>
+    </message>
+    <message>
+        <source>Realized + unrealized, net of simulated fees</source>
+        <translation>已实现和未实现盈亏之和，已扣除模拟费用</translation>
+    </message>
+    <message>
+        <source>Paper: simulated fees. Live: ESTIMATED from the cost model.</source>
+        <translation>模拟盘按模拟费用计算。实盘费用由成本模型估算。</translation>
+    </message>
+    <message>
+        <source>Net P&amp;L</source>
+        <translation>净盈亏</translation>
+    </message>
+    <message>
+        <source>NET P&amp;L</source>
+        <translation>净盈亏</translation>
+    </message>
+    <message>
+        <source>WIN RATE</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>FEES</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>%1 bp</source>
+        <translation>%1 个基点</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Deployments</source>
+        <translation>部署</translation>
+    </message>
+    <message>
+        <source>Fills of the selected deployment</source>
+        <translation>所选部署的成交记录</translation>
+    </message>
+    <message>
+        <source>Signal, order and risk log of the selected deployment</source>
+        <translation>所选部署的信号、委托和风险日志</translation>
+    </message>
+    <message>
+        <source>Rule status of the selected deployment</source>
+        <translation>所选部署的规则状态</translation>
+    </message>
+    <message>
+        <source>Recent activity of the selected deployment</source>
+        <translation>所选部署的近期活动</translation>
+    </message>
+    <message>
+        <source>Read the deployments and their P&amp;L history again (Ctrl+R)</source>
+        <translation>重新读取部署和盈亏历史记录（Ctrl+R）</translation>
+    </message>
+    <message>
+        <source>LOG</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>Full history of the selected deployment: fills, signal &amp; risk log, P&amp;L, statistics</source>
+        <translation>所选部署的完整历史，包括成交、信号与风险日志、盈亏和统计数据</translation>
+    </message>
+    <message>
+        <source>STRATEGIES ›</source>
+        <translation>策略 ›</translation>
+    </message>
+    <message>
+        <source>Deploy a saved strategy from MY STRATEGIES</source>
+        <translation>从“我的策略”部署已保存的策略</translation>
+    </message>
+    <message>
+        <source>Deployments running now (LIVE = real money)</source>
+        <translation>当前运行的部署（实盘使用真实资金）</translation>
+    </message>
+    <message>
+        <source>RUNNING</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>LIVE P&amp;L</source>
+        <translation>实盘盈亏</translation>
+    </message>
+    <message>
+        <source>PAPER P&amp;L</source>
+        <translation>模拟盈亏</translation>
+    </message>
+    <message>
+        <source>PAPER TODAY</source>
+        <translation>模拟盘今日盈亏</translation>
+    </message>
+    <message>
+        <source>Realized P&amp;L of paper deployments on the current exchange day</source>
+        <translation>模拟部署在交易所当日的已实现盈亏</translation>
+    </message>
+    <message>
+        <source>Deployments holding a position now</source>
+        <translation>当前有持仓的部署</translation>
+    </message>
+    <message>
+        <source>OPEN POSITIONS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Fills today, from the running deployments' live snapshots</source>
+        <translation>运行中部署的实时快照所记录的今日成交</translation>
+    </message>
+    <message>
+        <source>ORDERS TODAY</source>
+        <translation>今日委托</translation>
+    </message>
+    <message>
+        <source>Winning trades over all closed trades, across deployments (trade-weighted)</source>
+        <translation>跨部署的盈利交易占全部已平仓交易的比例（按交易笔数加权）</translation>
+    </message>
+    <message>
+        <source>HALTED</source>
+        <translation>入场暂停</translation>
+    </message>
+    <message>
+        <source>Running deployments whose entries are halted by a risk limit</source>
+        <translation>因触及风险限制而暂停入场的运行中部署</translation>
+    </message>
+    <message>
+        <source>STOP ALL</source>
+        <translation>全部停止</translation>
+    </message>
+    <message>
+        <source>Stop every running deployment (asks first; open positions are not closed)</source>
+        <translation>停止所有运行中的部署（先确认，不平仓）</translation>
+    </message>
+    <message>
+        <source>Stop all running deployments</source>
+        <translation>停止所有运行中的部署</translation>
+    </message>
+    <message>
+        <source>MODE</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>STATE</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>STRATEGY</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>TODAY</source>
+        <translation>今日</translation>
+    </message>
+    <message>
+        <source>LAST SIGNAL</source>
+        <translation>最新信号</translation>
+    </message>
+    <message>
+        <source>LTP</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>POSITION</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>TRADES</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>UPDATED</source>
+        <translation>更新时间</translation>
+    </message>
+    <message>
+        <source>WIN %</source>
+        <translation>胜率 %</translation>
+    </message>
+    <message>
+        <source>TREND</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <source>UPTIME</source>
+        <translation>运行时长</translation>
+    </message>
+    <message>
+        <source>Double-click a row (or Enter) for its full log and P&amp;L history</source>
+        <translation>双击行或按回车查看完整日志和盈亏历史</translation>
+    </message>
+    <message>
+        <source>Pause stops evaluating rules AND protective exits until you resume. Resume also clears a daily-loss or drawdown halt.</source>
+        <translation>暂停后不再检查规则和保护性离场条件，直至恢复。恢复也会解除每日亏损或回撤触发的暂停。</translation>
+    </message>
+    <message>
+        <source>STOP</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Stop the selected deployment (asks first; can close its open position)</source>
+        <translation>停止所选部署（先确认，可选择平仓）</translation>
+    </message>
+    <message>
+        <source>Stop the selected deployment</source>
+        <translation>停止所选部署</translation>
+    </message>
+    <message>
+        <source>REMOVE</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Delete the stopped deployment's record (asks first)</source>
+        <translation>删除已停止部署的记录（先确认）</translation>
+    </message>
+    <message>
+        <source>Remove the selected deployment</source>
+        <translation>移除所选部署</translation>
+    </message>
+    <message>
+        <source>LOG…</source>
+        <translation>日志…</translation>
+    </message>
+    <message>
+        <source>Fills, signal &amp; risk log, P&amp;L history and statistics in a window</source>
+        <translation>在窗口中查看成交、信号与风险日志、盈亏历史和统计数据</translation>
+    </message>
+    <message>
+        <source>Open the full log of the selected deployment</source>
+        <translation>打开所选部署的完整日志</translation>
+    </message>
+    <message>
+        <source>Select a deployment to see its figures, fills, log and rule status.</source>
+        <translation>选择部署后可查看指标、成交、日志和规则状态。</translation>
+    </message>
+    <message>
+        <source>CONDITIONS</source>
+        <translation>条件</translation>
+    </message>
+    <message>
+        <source>EQUITY</source>
+        <translation>权益</translation>
+    </message>
+    <message>
+        <source>FILLS</source>
+        <translation>成交</translation>
+    </message>
+    <message>
+        <source>RISK</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>SELECTED</source>
+        <translation>已选</translation>
+    </message>
+    <message>
+        <source>P&amp;L history of the selected deployment with its drawdown</source>
+        <translation>所选部署的盈亏历史与回撤</translation>
+    </message>
+    <message>
+        <source>Show the selected deployment</source>
+        <translation>显示所选部署</translation>
+    </message>
+    <message>
+        <source>ALL</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>P&amp;L history of every deployment (each line in its own currency)</source>
+        <translation>所有部署的盈亏历史（每条曲线使用其原币种）</translation>
+    </message>
+    <message>
+        <source>Show all deployments</source>
+        <translation>显示所有部署</translation>
+    </message>
+    <message>
+        <source>UNREALIZED</source>
+        <translation>未实现</translation>
+    </message>
+    <message>
+        <source>MAX DD</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Quantity per entry</source>
+        <translation>每次入场数量</translation>
+    </message>
+    <message>
+        <source>Max order value</source>
+        <translation>单笔委托金额上限</translation>
+    </message>
+    <message>
+        <source>Max daily loss</source>
+        <translation>每日亏损上限</translation>
+    </message>
+    <message>
+        <source>Max drawdown (halt)</source>
+        <translation>最大回撤（暂停）</translation>
+    </message>
+    <message>
+        <source>Max trades per day</source>
+        <translation>每日交易上限</translation>
+    </message>
+    <message>
+        <source>Entry window</source>
+        <translation>入场时段</translation>
+    </message>
+    <message>
+        <source>Regular session only</source>
+        <translation>仅常规交易时段</translation>
+    </message>
+    <message>
+        <source>Close position on STOP</source>
+        <translation>停止时平仓</translation>
+    </message>
+    <message>
+        <source>No strategy is running</source>
+        <translation>没有运行中的策略</translation>
+    </message>
+    <message>
+        <source>Deployed strategies trade here with live P&amp;L, open position, fills and the signal log of each deployment — paper or live.</source>
+        <translation>在这里查看每项模拟或实盘策略部署的实时盈亏、持仓、成交和信号日志。</translation>
+    </message>
+    <message>
+        <source>Paper deployments simulate fills on live prices — no broker account needed.</source>
+        <translation>模拟部署按实时价格模拟成交，无需券商账户。</translation>
+    </message>
+    <message>
+        <source>Live deployments need a connected broker account and a confirmation.</source>
+        <translation>实盘部署需要连接券商账户并确认。</translation>
+    </message>
+    <message>
+        <source>Every deployment can be paused, stopped or flattened from its row.</source>
+        <translation>在每项部署所在行可暂停、停止或平仓。</translation>
+    </message>
+    <message>
+        <source>HOW IT WORKS</source>
+        <translation>使用说明</translation>
+    </message>
+    <message>
+        <source>DEPLOY A STRATEGY (PAPER)</source>
+        <translation>部署策略（模拟）</translation>
+    </message>
+    <message>
+        <source>Opens MY STRATEGIES — pick one and press DEPLOY</source>
+        <translation>打开“我的策略”，选择策略后点击“部署”</translation>
+    </message>
+    <message>
+        <source>OPEN BUILDER</source>
+        <translation>打开构建器</translation>
+    </message>
+    <message>
+        <source>Loading deployments…</source>
+        <translation>正在加载部署…</translation>
+    </message>
+    <message>
+        <source>Engine · deployments every 5 s · live ticks</source>
+        <translation>引擎 · 部署每 5 秒更新 · 实时行情</translation>
+    </message>
+    <message>
+        <source>%1 · %2 RUNNING</source>
+        <translation>%1 · %2 项运行中</translation>
+    </message>
+    <message>
+        <source>%1 deployments · %2 running · %3 live</source>
+        <translation>%1 项部署 · %2 项运行中 · %3 项实盘</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>PAUSE</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <source>RESUME</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>Pause the selected deployment</source>
+        <translation>暂停所选部署</translation>
+    </message>
+    <message>
+        <source>Resume the selected deployment</source>
+        <translation>恢复所选部署</translation>
+    </message>
+    <message>
+        <source>STOPPING…</source>
+        <translation>正在停止…</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实盘</translation>
+    </message>
+    <message>
+        <source>PAPER</source>
+        <translation>模拟盘</translation>
+    </message>
+    <message>
+        <source>Real money at the broker</source>
+        <translation>券商账户中的真实资金</translation>
+    </message>
+    <message>
+        <source>Simulated fills on live prices</source>
+        <translation>按实时价格模拟成交</translation>
+    </message>
+    <message>
+        <source>LONG</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>SHORT</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>Entry side</source>
+        <translation>入场方向</translation>
+    </message>
+    <message>
+        <source>Bar timeframe the rules evaluate on</source>
+        <translation>规则使用的 K 线周期</translation>
+    </message>
+    <message>
+        <source>  ○ OFFLINE</source>
+        <translation>  ○ 离线</translation>
+    </message>
+    <message>
+        <source>  ● CONNECTED</source>
+        <translation>  ● 已连接</translation>
+    </message>
+    <message>
+        <source>Broker connected — sourcing live quotes</source>
+        <translation>券商已连接，正在获取实时行情</translation>
+    </message>
+    <message>
+        <source>Broker not connected — connect it in Equity Trading to get live data</source>
+        <translation>未连接券商，请在股票交易中连接以获取实时行情</translation>
+    </message>
+    <message>
+        <source>PAUSED — rules, stop-loss and take-profit are NOT monitored</source>
+        <translation>已暂停 — 不监控规则、止损和止盈</translation>
+    </message>
+    <message>
+        <source>HALTED — max drawdown limit hit; RESUME to trade again</source>
+        <translation>已暂停入场 — 达到最大回撤上限，点击“恢复”方可继续交易</translation>
+    </message>
+    <message>
+        <source>HALTED — daily loss limit hit; resets on the next trading day</source>
+        <translation>已暂停入场 — 达到每日亏损上限，下一交易日重置</translation>
+    </message>
+    <message>
+        <source>Realized + unrealized, net of %1fees</source>
+        <translation>已实现与未实现盈亏之和，已扣除%1费用</translation>
+    </message>
+    <message>
+        <source>estimated </source>
+        <translation>估算</translation>
+    </message>
+    <message>
+        <source>Realized P&amp;L of the current exchange trading day</source>
+        <translation>交易所当前交易日的已实现盈亏</translation>
+    </message>
+    <message>
+        <source>%1 (%2 today)</source>
+        <translation>%1（今日 %2）</translation>
+    </message>
+    <message>
+        <source>Largest fall of realized + unrealized P&amp;L from its peak</source>
+        <translation>已实现与未实现盈亏之和从峰值回落的最大幅度</translation>
+    </message>
+    <message>
+        <source>Estimated from the cost model</source>
+        <translation>由成本模型估算</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>模拟</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>已关闭</translation>
+    </message>
+    <message>
+        <source>unlimited</source>
+        <translation>不限</translation>
+    </message>
+    <message>
+        <source>%1 – %2 (exchange time)</source>
+        <translation>%1 – %2（交易所时间）</translation>
+    </message>
+    <message>
+        <source>any time</source>
+        <translation>不限时段</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>yes (pre-ticked in the STOP confirmation)</source>
+        <translation>是（停止确认时默认勾选）</translation>
+    </message>
+    <message>
+        <source>No P&amp;L history recorded yet (snapshots are taken while a deployment runs, about once a minute).</source>
+        <translation>尚无盈亏历史记录（部署运行期间约每分钟生成一次快照）。</translation>
+    </message>
+    <message>
+        <source>Mixed currencies — each line in its own currency</source>
+        <translation>多币种 — 各曲线按原币种显示</translation>
+    </message>
+    <message>
+        <source>No P&amp;L history recorded yet for this deployment (snapshots are taken while it runs, about once a minute).</source>
+        <translation>该部署尚无盈亏历史记录（运行期间约每分钟生成一次快照）。</translation>
+    </message>
+    <message>
+        <source>Loading fills…</source>
+        <translation>正在加载成交记录…</translation>
+    </message>
+    <message>
+        <source>Loading the log…</source>
+        <translation>正在加载日志…</translation>
+    </message>
+    <message>
+        <source>No fills yet.</source>
+        <translation>尚无成交。</translation>
+    </message>
+    <message>
+        <source>%1 fills, newest first (Price in the instrument's currency).</source>
+        <translation>%1 笔成交，最新在前（价格使用标的交易币种）。</translation>
+    </message>
+    <message>
+        <source>%1 log lines, newest first.</source>
+        <translation>%1 行日志，最新在前。</translation>
+    </message>
+    <message>
+        <source>Nothing logged yet.</source>
+        <translation>暂无日志。</translation>
+    </message>
+    <message>
+        <source>No rule status yet — it arrives with the deployment's first live update.</source>
+        <translation>尚无规则状态，将在部署首次实时更新时显示。</translation>
+    </message>
+    <message>
+        <source>As evaluated %1 (bar strategies: the last closed bar).</source>
+        <translation>评估时间 %1（K 线策略使用最近已收盘的 K 线）。</translation>
+    </message>
+    <message>
+        <source>As evaluated on the latest tick.</source>
+        <translation>按最新行情评估。</translation>
+    </message>
+    <message>
+        <source>Recent activity appears here.</source>
+        <translation>近期活动将显示在这里。</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>%1 h %2 min</source>
+        <translation>%1 小时 %2 分钟</translation>
+    </message>
+    <message>
+        <source>%1 d %2 h</source>
+        <translation>%1 天 %2 小时</translation>
+    </message>
+    <message>
+        <source>Stop requested — waiting for the engine to confirm</source>
+        <translation>已请求停止，正在等待引擎确认</translation>
+    </message>
+    <message>
+        <source>PAUSED</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <source>Rules, stop-loss and take-profit are NOT monitored</source>
+        <translation>不监控规则、止损和止盈</translation>
+    </message>
+    <message>
+        <source>Max drawdown limit hit; RESUME to trade again</source>
+        <translation>达到最大回撤上限，点击“恢复”可继续交易</translation>
+    </message>
+    <message>
+        <source>Daily loss limit hit; resets on the next trading day</source>
+        <translation>达到每日亏损上限，下一交易日重置</translation>
+    </message>
+    <message>
+        <source>STARTING</source>
+        <translation>正在启动</translation>
+    </message>
+    <message>
+        <source>NO DATA</source>
+        <translation>暂无数据</translation>
+    </message>
+    <message>
+        <source>No update for %1 — this deployment may not be running. Verify at your broker.</source>
+        <translation>已 %1 未更新，部署可能已停止运行。请在券商端核实。</translation>
+    </message>
+    <message>
+        <source>STALE</source>
+        <translation>已过期</translation>
+    </message>
+    <message>
+        <source>Last update %1 ago</source>
+        <translation>上次更新于 %1 前</translation>
+    </message>
+    <message>
+        <source>● RUNNING</source>
+        <translation>● 运行中</translation>
+    </message>
+    <message>
+        <source>stop requested</source>
+        <translation>已请求停止</translation>
+    </message>
+    <message>
+        <source>paused</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <source>waiting…</source>
+        <translation>正在等待…</translation>
+    </message>
+    <message>
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1 ago</source>
+        <translation>%1 前</translation>
+    </message>
+    <message>
+        <source>FLAT</source>
+        <translation>空仓</translation>
+    </message>
+    <message>
+        <source>Net P&amp;L over the last 30 days</source>
+        <translation>最近 30 天净盈亏</translation>
+    </message>
+    <message>
+        <source>already above — can't cross up</source>
+        <translation>已在上方，无法上穿</translation>
+    </message>
+    <message>
+        <source>already below — can't cross down</source>
+        <translation>已在下方，无法下穿</translation>
+    </message>
+    <message>
+        <source>✓ EXECUTED</source>
+        <translation>✓ 已执行</translation>
+    </message>
+    <message>
+        <source>✓ MET</source>
+        <translation>✓ 满足</translation>
+    </message>
+    <message>
+        <source>✗ NOT MET</source>
+        <translation>✗ 不满足</translation>
+    </message>
+    <message>
+        <source> · LIVE</source>
+        <translation> · 实盘</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::StrategyLibraryView</name>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>LOADING</source>
+        <translation>加载中</translation>
+    </message>
+    <message>
+        <source>▶ %1 LIVE</source>
+        <translation>▶ 实盘 %1</translation>
+    </message>
+    <message>
+        <source>▶ %1 PAPER</source>
+        <translation>▶ 模拟 %1</translation>
+    </message>
+    <message>
+        <source>RUNNING</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>TRADES</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>UPDATED</source>
+        <translation>更新时间</translation>
+    </message>
+    <message>
+        <source>MAX DD</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>OPEN BUILDER</source>
+        <translation>打开构建器</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>已关闭</translation>
+    </message>
+    <message>
+        <source>INSTRUMENT</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>TF</source>
+        <translation>周期</translation>
+    </message>
+    <message>
+        <source>DEPLOY (PAPER)…</source>
+        <translation>部署（模拟）…</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>SHARPE</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>STRATEGIES</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>SEARCH</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>CATEGORY</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>SHOW</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source> gross</source>
+        <translation> 毛收益</translation>
+    </message>
+    <message>
+        <source>not run</source>
+        <translation>未运行</translation>
+    </message>
+    <message>
+        <source>Net of costs, last backtest</source>
+        <translation>上次回测，已扣除成本</translation>
+    </message>
+    <message>
+        <source>GROSS — that backtest applied no costs</source>
+        <translation>毛收益 — 该次回测未计成本</translation>
+    </message>
+    <message>
+        <source>Short entries</source>
+        <translation>做空入场</translation>
+    </message>
+    <message>
+        <source>Long entries</source>
+        <translation>做多入场</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Open the selected strategy in the Builder (Enter)</source>
+        <translation>在构建器中打开所选策略（回车）</translation>
+    </message>
+    <message>
+        <source>BACKTEST…</source>
+        <translation>回测…</translation>
+    </message>
+    <message>
+        <source>Pick a symbol and a period, then backtest in the Builder (B)</source>
+        <translation>选择代码和区间后在构建器中回测（B）</translation>
+    </message>
+    <message>
+        <source>Open the deploy dialog — paper by default; nothing starts until you confirm (D)</source>
+        <translation>打开部署对话框，默认为模拟盘，确认后才会启动（D）</translation>
+    </message>
+    <message>
+        <source>DUPLICATE</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Save a copy of the selected strategy (Ctrl+D)</source>
+        <translation>保存所选策略的副本（Ctrl+D）</translation>
+    </message>
+    <message>
+        <source>EXPORT…</source>
+        <translation>导出…</translation>
+    </message>
+    <message>
+        <source>Save the strategy as a JSON file (Ctrl+E)</source>
+        <translation>将策略保存为 JSON 文件（Ctrl+E）</translation>
+    </message>
+    <message>
+        <source>DELETE…</source>
+        <translation>删除…</translation>
+    </message>
+    <message>
+        <source>Delete the selected strategy, after a confirmation (Del)</source>
+        <translation>确认后删除所选策略（Del）</translation>
+    </message>
+    <message>
+        <source>Name, rule, symbol or category</source>
+        <translation>名称、规则、代码或类别</translation>
+    </message>
+    <message>
+        <source>Search strategies</source>
+        <translation>搜索策略</translation>
+    </message>
+    <message>
+        <source>Filters by name, rules, instrument and category</source>
+        <translation>按名称、规则、标的和类别筛选</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Only running, backtested or never backtested strategies</source>
+        <translation>仅显示运行中、已回测或从未回测的策略</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>Backtested</source>
+        <translation>已回测</translation>
+    </message>
+    <message>
+        <source>Not backtested</source>
+        <translation>未回测</translation>
+    </message>
+    <message>
+        <source>BACKTESTED</source>
+        <translation>已回测</translation>
+    </message>
+    <message>
+        <source>BEST LAST RETURN</source>
+        <translation>上次最高收益率</translation>
+    </message>
+    <message>
+        <source>Highest net return among the strategies' last backtests (different symbols and periods — a pointer, not a ranking)</source>
+        <translation>各策略上次回测中的最高净收益率（标的和区间不同，仅供参考，不作排名）</translation>
+    </message>
+    <message>
+        <source>Strategies</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Select a strategy to see its rules in plain language, its last backtest and its deployments.</source>
+        <translation>选择策略后可查看其规则说明、上次回测和部署。</translation>
+    </message>
+    <message>
+        <source>Open in the Builder (Enter)</source>
+        <translation>在构建器中打开（回车）</translation>
+    </message>
+    <message>
+        <source>Pick a symbol and a period, then backtest in the Builder</source>
+        <translation>选择代码和区间后在构建器中回测</translation>
+    </message>
+    <message>
+        <source>Open the deploy dialog — nothing starts until you confirm it</source>
+        <translation>打开部署对话框，确认后才会启动</translation>
+    </message>
+    <message>
+        <source>Save a copy named “… (copy)”</source>
+        <translation>保存名为“…（副本）”的副本</translation>
+    </message>
+    <message>
+        <source>Save as a JSON file</source>
+        <translation>另存为 JSON 文件</translation>
+    </message>
+    <message>
+        <source>Delete this strategy (asks first)</source>
+        <translation>删除此策略（先确认）</translation>
+    </message>
+    <message>
+        <source>ENTRY</source>
+        <translation>入场</translation>
+    </message>
+    <message>
+        <source>EXIT</source>
+        <translation>离场</translation>
+    </message>
+    <message>
+        <source>RISK &amp; COSTS</source>
+        <translation>风险与成本</translation>
+    </message>
+    <message>
+        <source>LAST BACKTEST</source>
+        <translation>上次回测</translation>
+    </message>
+    <message>
+        <source>DEPLOYMENTS</source>
+        <translation>部署</translation>
+    </message>
+    <message>
+        <source>NET RETURN</source>
+        <translation>净收益率</translation>
+    </message>
+    <message>
+        <source>ENTRY RULE</source>
+        <translation>入场规则</translation>
+    </message>
+    <message>
+        <source>RETURN</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>AS OF</source>
+        <translation>截至</translation>
+    </message>
+    <message>
+        <source>LIBRARY · this computer</source>
+        <translation>策略库 · 本机</translation>
+    </message>
+    <message>
+        <source>Saved strategies and the curated library, stored locally</source>
+        <translation>本地存储的已保存策略和精选策略库</translation>
+    </message>
+    <message>
+        <source>loaded %1</source>
+        <translation>已加载 %1</translation>
+    </message>
+    <message>
+        <source>Could not load your strategies</source>
+        <translation>无法加载策略</translation>
+    </message>
+    <message>
+        <source>OPTIONS</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Option legs on an underlying (deploy from the Builder)</source>
+        <translation>标的的期权腿（从构建器部署）</translation>
+    </message>
+    <message>
+        <source>FUTURES</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>Futures legs on an underlying (deploy from the Builder)</source>
+        <translation>标的的期货腿（从构建器部署）</translation>
+    </message>
+    <message>
+        <source>Not backtested yet — any symbol</source>
+        <translation>尚未回测 — 任意代码</translation>
+    </message>
+    <message>
+        <source>Last backtested on %1</source>
+        <translation>上次回测标的为 %1</translation>
+    </message>
+    <message>
+        <source>Never deployed</source>
+        <translation>从未部署</translation>
+    </message>
+    <message>
+        <source> · %1 PAPER</source>
+        <translation> · 模拟 %1</translation>
+    </message>
+    <message>
+        <source>■ STOPPED</source>
+        <translation>■ 已停止</translation>
+    </message>
+    <message>
+        <source>%1 deployment(s), %2 running, %3 trades — net P&amp;L (realised + unrealised): %4</source>
+        <translation>%1 项部署，%2 项运行中，%3 笔交易 — 净盈亏（已实现与未实现合计）：%4</translation>
+    </message>
+    <message>
+        <source>No strategies yet</source>
+        <translation>暂无策略</translation>
+    </message>
+    <message>
+        <source>Build one in the Builder and press SAVE — it is listed here with its last backtest and its deployments.</source>
+        <translation>在构建器中创建策略后点击“保存”，策略及其上次回测和部署将列在这里。</translation>
+    </message>
+    <message>
+        <source>No strategy matches</source>
+        <translation>无匹配策略</translation>
+    </message>
+    <message>
+        <source>Nothing matches these filters.</source>
+        <translation>没有符合筛选条件的结果。</translation>
+    </message>
+    <message>
+        <source>Nothing matches “%1” with these filters.</source>
+        <translation>当前筛选条件下没有与“%1”匹配的结果。</translation>
+    </message>
+    <message>
+        <source>CLEAR FILTERS</source>
+        <translation>清除筛选</translation>
+    </message>
+    <message>
+        <source>%1 strategies · %2 backtested · %3 deployed and running</source>
+        <translation>%1 个策略 · %2 个已回测 · %3 个已部署并运行</translation>
+    </message>
+    <message>
+        <source>%1 yours · %2 library</source>
+        <translation>我的 %1 个 · 策略库 %2 个</translation>
+    </message>
+    <message>
+        <source>%1 never run</source>
+        <translation>%1 个从未运行</translation>
+    </message>
+    <message>
+        <source>%1 live — real money</source>
+        <translation>实盘 %1 项 — 真实资金</translation>
+    </message>
+    <message>
+        <source>paper only</source>
+        <translation>仅模拟盘</translation>
+    </message>
+    <message>
+        <source>no backtest yet</source>
+        <translation>尚未回测</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>做空</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>做多</translation>
+    </message>
+    <message>
+        <source>equity</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>venue default</source>
+        <translation>交易场所默认值</translation>
+    </message>
+    <message>
+        <source>Stop-loss %1 · take-profit %2 · trailing %3 · size %4 of capital · costs: %5</source>
+        <translation>止损 %1 · 止盈 %2 · 移动止损 %3 · 仓位占资金 %4 · 成本：%5</translation>
+    </message>
+    <message>
+        <source>Not backtested yet — BACKTEST picks a symbol and a period and runs it in the Builder.</source>
+        <translation>尚未回测。点击“回测”选择代码和区间，在构建器中运行。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · as of %3 · %4 · buy &amp; hold %5</source>
+        <translation>%1 · %2 · 截至 %3 · %4 · 买入并持有 %5</translation>
+    </message>
+    <message>
+        <source>net of costs (%1)</source>
+        <translation>已扣除成本（%1）</translation>
+    </message>
+    <message>
+        <source>GROSS — no costs</source>
+        <translation>毛收益 — 未计成本</translation>
+    </message>
+    <message>
+        <source>final %1</source>
+        <translation>期末 %1</translation>
+    </message>
+    <message>
+        <source>win rate %1</source>
+        <translation>胜率 %1</translation>
+    </message>
+    <message>
+        <source>Never deployed. DEPLOY (PAPER) opens the deploy dialog; nothing starts until you confirm it there.</source>
+        <translation>从未部署。点击“部署（模拟）”打开部署对话框，确认后才会启动。</translation>
+    </message>
+    <message>
+        <source>%1 deployment(s): %2 running (%3 live), %4 trades · net P&amp;L %5 — see DASHBOARD (Alt+5)</source>
+        <translation>%1 项部署：%2 项运行中（实盘 %3 项），%4 笔交易 · 净盈亏 %5 — 查看仪表盘（Alt+5）</translation>
+    </message>
+    <message>
+        <source>Trend Following</source>
+        <translation>趋势跟踪</translation>
+    </message>
+    <message>
+        <source>Momentum</source>
+        <translation>动量</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Mean Reversion</source>
+        <translation>均值回归</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>Multi-Indicator</source>
+        <translation>多指标</translation>
+    </message>
+    <message>
+        <source>Simple</source>
+        <translation>基础</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::StrategyOptimizeDialog</name>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Optimise stop-loss × take-profit — %1 on %2</source>
+        <translation>优化止损 × 止盈 — %1，标的 %2</translation>
+    </message>
+    <message>
+        <source>Each cell is a full backtest of the IN-SAMPLE period with the same costs and fills as RUN BACKTEST. The best cell by in-sample Sharpe is then run once on the untouched OUT-OF-SAMPLE tail — judge it by that, not by the in-sample peak.</source>
+        <translation>每个单元格均在样本内区间完整回测一次，成本和成交模型与“运行回测”一致。按样本内夏普比率选出最佳组合后，在预留的样本外尾段仅回测一次。请依据样本外表现评估该组合，避免被样本内峰值误导。</translation>
+    </message>
+    <message>
+        <source>Stop-loss</source>
+        <translation>止损</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>至</translation>
+    </message>
+    <message>
+        <source>step</source>
+        <translation>步长</translation>
+    </message>
+    <message>
+        <source>Take-profit</source>
+        <translation>止盈</translation>
+    </message>
+    <message>
+        <source>Out-of-sample</source>
+        <translation>样本外</translation>
+    </message>
+    <message>
+        <source>Share of the period (its END) kept out of the sweep and used only to test the best cell</source>
+        <translation>区间末尾预留比例，不参与参数扫描，仅用于检验最佳组合</translation>
+    </message>
+    <message>
+        <source>Sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>Net return %</source>
+        <translation>净收益率 %</translation>
+    </message>
+    <message>
+        <source>Max drawdown %</source>
+        <translation>最大回撤 %</translation>
+    </message>
+    <message>
+        <source>Trades</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>RUN SWEEP</source>
+        <translation>运行参数扫描</translation>
+    </message>
+    <message>
+        <source>Use best stop / target</source>
+        <translation>使用最佳止损 / 止盈</translation>
+    </message>
+    <message>
+        <source>Sweep cancelled.</source>
+        <translation>参数扫描已取消。</translation>
+    </message>
+    <message>
+        <source>%1 × %2 = %3 cells — at most %4. Widen the steps.</source>
+        <translation>%1 × %2 = %3 个单元格，上限为 %4 个。请增大步长。</translation>
+    </message>
+    <message>
+        <source>%1 in-sample bars, %2 out-of-sample bars%3.</source>
+        <translation>样本内 %1 根 K 线，样本外 %2 根 K 线%3。</translation>
+    </message>
+    <message>
+        <source>, net of costs</source>
+        <translation>，已扣除成本</translation>
+    </message>
+    <message>
+        <source>, GROSS (no costs)</source>
+        <translation>，毛收益（未计成本）</translation>
+    </message>
+    <message>
+        <source>No cell produced a trade in the in-sample period.</source>
+        <translation>样本内期间所有组合均未产生交易。</translation>
+    </message>
+    <message>
+        <source>return %1, Sharpe %2, max DD %3, %4 trades</source>
+        <translation>收益率 %1，夏普比率 %2，最大回撤 %3，交易 %4 笔</translation>
+    </message>
+    <message>
+        <source>Out-of-sample is far weaker than in-sample — the in-sample peak is likely fitted noise.</source>
+        <translation>样本外表现明显弱于样本内，样本内峰值很可能源自对噪声的过拟合。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Best by in-sample Sharpe:&lt;/b&gt; stop-loss %1, take-profit %2&lt;br&gt;In-sample: %3&lt;br&gt;Out-of-sample: %4%5</source>
+        <translation>&lt;b&gt;样本内夏普比率最佳组合：&lt;/b&gt;止损 %1，止盈 %2&lt;br&gt;样本内：%3&lt;br&gt;样本外：%4%5</translation>
+    </message>
+    <message>
+        <source>too few bars to test</source>
+        <translation>K 线过少，无法检验</translation>
+    </message>
+    <message>
+        <source>SL %1</source>
+        <translation>止损 %1</translation>
+    </message>
+    <message>
+        <source>TP %1</source>
+        <translation>止盈 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::UniverseScannerPanel</name>
+    <message>
+        <source>Deploy</source>
+        <translation>部署</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>Could not start the scan: the selected universe is empty. Load this broker's instrument list (connect the broker in Equity Trading) or pick another universe.</source>
+        <translation>无法开始扫描：所选标的池为空。请加载此券商的标的列表（在股票交易中连接券商），或另选标的池。</translation>
+    </message>
+    <message>
+        <source>All %1 equity</source>
+        <translation>%1 全部股票</translation>
+    </message>
+    <message>
+        <source>List: %1 (%2)</source>
+        <translation>列表：%1（%2）</translation>
+    </message>
+    <message>
+        <source>NSE — largest NIFTY 50 names (20, partial)</source>
+        <translation>NSE — NIFTY 50 中规模最大的 20 只股票（部分成分股）</translation>
+    </message>
+    <message>
+        <source>Custom symbols</source>
+        <translation>自定义代码</translation>
+    </message>
+    <message>
+        <source>Pick a saved equity strategy: its entry rules are scanned on every symbol.</source>
+        <translation>请选择已保存的股票策略，将对每个代码扫描其入场规则。</translation>
+    </message>
+    <message>
+        <source>Evaluated on %1 bars · %2 · exits are not scanned (they apply once deployed)</source>
+        <translation>按 %1 K 线评估 · %2 · 不扫描离场条件（部署后生效）</translation>
+    </message>
+    <message>
+        <source>long entries</source>
+        <translation>做多入场</translation>
+    </message>
+    <message>
+        <source>short entries</source>
+        <translation>做空入场</translation>
+    </message>
+    <message>
+        <source>Stopped.</source>
+        <translation>已停止。</translation>
+    </message>
+    <message>
+        <source>Select a strategy first.</source>
+        <translation>请先选择策略。</translation>
+    </message>
+    <message>
+        <source>The selected strategy has no entry conditions.</source>
+        <translation>所选策略没有入场条件。</translation>
+    </message>
+    <message>
+        <source>The strategy's entry rule %1 cannot be scanned: %2 Fix it in the Builder.</source>
+        <translation>无法扫描该策略的入场规则 %1：%2 请在构建器中修正。</translation>
+    </message>
+    <message>
+        <source>Select a connected broker account (live feed required).</source>
+        <translation>请选择已连接的券商账户（需要实时行情）。</translation>
+    </message>
+    <message>
+        <source>Enter custom symbols or pick a universe.</source>
+        <translation>请输入自定义代码或选择标的池。</translation>
+    </message>
+    <message>
+        <source>Could not save scan: %1</source>
+        <translation>无法保存扫描：%1</translation>
+    </message>
+    <message>
+        <source>Scanning live — warming history; matches appear in LIVE MATCHES.</source>
+        <translation>正在实时扫描，使用历史数据预热；匹配结果将显示在“实时匹配”中。</translation>
+    </message>
+    <message>
+        <source>Scanning live — no match yet</source>
+        <translation>实时扫描中，暂无匹配</translation>
+    </message>
+    <message>
+        <source>Every sweep evaluates %1 on %2. Symbols that meet its entry rules appear here, each with a DEPLOY action.</source>
+        <translation>每轮都在 %2 上评估 %1。满足入场规则的代码会在这里列出，每项都有“部署”操作。</translation>
+    </message>
+    <message>
+        <source>the strategy</source>
+        <translation>该策略</translation>
+    </message>
+    <message>
+        <source>A universe scan runs a saved strategy's entry rules on every symbol of an exchange or list.</source>
+        <translation>标的池扫描对交易所或列表内的每个代码运行已保存策略的入场规则。</translation>
+    </message>
+    <message>
+        <source>It reads your broker's live feed, so it needs a connected account.</source>
+        <translation>扫描使用券商实时行情，需要连接账户。</translation>
+    </message>
+    <message>
+        <source>WHAT THIS TAB DOES</source>
+        <translation>功能说明</translation>
+    </message>
+    <message>
+        <source>No equity strategy to run</source>
+        <translation>没有可运行的股票策略</translation>
+    </message>
+    <message>
+        <source>A universe scan runs a saved strategy's entry rules across a whole market. Build one in the Builder and press Save, then pick it above.</source>
+        <translation>标的池扫描会在整个市场检查已保存策略的入场规则。请先在构建器中创建并保存策略，再在上方选择。</translation>
+    </message>
+    <message>
+        <source>BUILD A STRATEGY</source>
+        <translation>构建策略</translation>
+    </message>
+    <message>
+        <source>Live universe scan</source>
+        <translation>实时标的池扫描</translation>
+    </message>
+    <message>
+        <source>Runs the entry rules of %1 on every symbol of %2 on each sweep and lists the symbols that match, with a DEPLOY action per match.</source>
+        <translation>每轮对 %2 的每个代码运行 %1 的入场规则，并列出匹配代码。每项均提供“部署”操作。</translation>
+    </message>
+    <message>
+        <source>START SCAN</source>
+        <translation>开始扫描</translation>
+    </message>
+    <message>
+        <source>Starts a background watch on your broker's live feed — it runs until you stop it. It alerts; it places no order.</source>
+        <translation>使用券商的实时行情启动后台监控，直至手动停止。仅发送提醒，不下单。</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Universe</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>Sweep</source>
+        <translation>扫描间隔</translation>
+    </message>
+    <message>
+        <source>WHAT WILL RUN</source>
+        <translation>运行内容</translation>
+    </message>
+    <message>
+        <source>Strategy no longer selected — cannot deploy.</source>
+        <translation>未选中策略，无法部署。</translation>
+    </message>
+    <message>
+        <source>"%1" is an Option/Future strategy — deploy it from the Builder, not on a scanned stock.</source>
+        <translation>“%1”为期货期权策略，请从构建器部署，不能直接部署到扫描出的股票。</translation>
+    </message>
+    <message>
+        <source>Deployed %1.</source>
+        <translation>已部署 %1。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::UniverseView</name>
+    <message>
+        <source>Broker account</source>
+        <translation>券商账户</translation>
+    </message>
+    <message>
+        <source>SYMBOLS</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>ACCOUNT</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>STRATEGY</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>START SCAN</source>
+        <translation>开始扫描</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Universe</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>UNIVERSE</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>▲ BULLISH</source>
+        <translation>▲ 看涨</translation>
+    </message>
+    <message>
+        <source>▼ BEARISH</source>
+        <translation>▼ 看跌</translation>
+    </message>
+    <message>
+        <source>PRICE</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>SIGNAL</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>MATCH</source>
+        <translation>匹配</translation>
+    </message>
+    <message>
+        <source>SCANNING</source>
+        <translation>扫描中</translation>
+    </message>
+    <message>
+        <source>SWEEP</source>
+        <translation>扫描间隔</translation>
+    </message>
+    <message>
+        <source>COOLDOWN</source>
+        <translation>冷却时间</translation>
+    </message>
+    <message>
+        <source>DEPLOY…</source>
+        <translation>部署…</translation>
+    </message>
+    <message>
+        <source>Open the deploy dialog for %1 (paper by default; nothing starts until you confirm)</source>
+        <translation>打开 %1 的部署对话框（默认模拟盘，确认后才会启动）</translation>
+    </message>
+    <message>
+        <source>STOP SCAN</source>
+        <translation>停止扫描</translation>
+    </message>
+    <message>
+        <source>Stop the live scan (its alerts so far are kept)</source>
+        <translation>停止实时扫描（保留已有提醒）</translation>
+    </message>
+    <message>
+        <source>Start a background watch on the broker's live feed: matches are listed and alerted — no order is placed</source>
+        <translation>使用券商实时行情启动后台监控，列出匹配项并提醒，不会下单</translation>
+    </message>
+    <message>
+        <source>Open the deploy dialog for the selected match (Enter) — nothing starts until you confirm it</source>
+        <translation>打开所选匹配项的部署对话框（回车），确认后才会启动</translation>
+    </message>
+    <message>
+        <source>CLEAR</source>
+        <translation>清空</translation>
+    </message>
+    <message>
+        <source>Clear the match list (the scan keeps running)</source>
+        <translation>清空匹配列表（继续扫描）</translation>
+    </message>
+    <message>
+        <source>How often every symbol is evaluated</source>
+        <translation>评估所有代码的频率</translation>
+    </message>
+    <message>
+        <source>Quiet time per symbol after a match</source>
+        <translation>每个代码匹配后的静默时间</translation>
+    </message>
+    <message>
+        <source>A saved equity strategy: its entry rules are what is scanned</source>
+        <translation>已保存的股票策略，将扫描其入场规则</translation>
+    </message>
+    <message>
+        <source>Every equity of an exchange your broker lists, a saved list, or custom symbols</source>
+        <translation>券商提供的某交易所全部股票、已保存列表或自定义代码</translation>
+    </message>
+    <message>
+        <source>The live feed the scan reads (required)</source>
+        <translation>扫描读取的实时行情（必需）</translation>
+    </message>
+    <message>
+        <source>Evaluation sweep (milliseconds)</source>
+        <translation>扫描间隔（毫秒）</translation>
+    </message>
+    <message>
+        <source>Evaluation sweep, in milliseconds</source>
+        <translation>扫描评估间隔，单位为毫秒</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> 毫秒</translation>
+    </message>
+    <message>
+        <source>Cooldown (minutes)</source>
+        <translation>冷却时间（分钟）</translation>
+    </message>
+    <message>
+        <source>Cooldown per symbol after a match, in minutes</source>
+        <translation>各代码匹配后的冷却时间，单位为分钟</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> 分钟</translation>
+    </message>
+    <message>
+        <source>Live matches</source>
+        <translation>实时匹配</translation>
+    </message>
+    <message>
+        <source>What runs</source>
+        <translation>运行内容</translation>
+    </message>
+    <message>
+        <source>ENTRY RULES SCANNED</source>
+        <translation>扫描的入场规则</translation>
+    </message>
+    <message>
+        <source>MATCHED RULES</source>
+        <translation>匹配的规则</translation>
+    </message>
+    <message>
+        <source>FEED · broker live</source>
+        <translation>行情 · 券商实时</translation>
+    </message>
+    <message>
+        <source>STOPPED</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>No strategy selected</source>
+        <translation>未选择策略</translation>
+    </message>
+    <message>
+        <source>A match is alerted (toast) and listed here; DEPLOY… on a match opens the deploy dialog for that symbol.</source>
+        <translation>匹配时弹出提醒并在这里列出。点击匹配项的“部署…”可打开相应代码的部署对话框。</translation>
+    </message>
+    <message>
+        <source>last match %1</source>
+        <translation>最近匹配 %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n match(es)</source>
+        <translation>
+            <numerusform>%n 项匹配</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::algo_kit</name>
+    <message>
+        <source>RUNNING</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>运行失败</translation>
+    </message>
+    <message>
+        <source>BUILDER</source>
+        <translation>构建器</translation>
+    </message>
+    <message>
+        <source>Define entry / exit rules, risk and costs; backtest them (Alt+1)</source>
+        <translation>定义入场和离场规则、风险与成本并回测（Alt+1）</translation>
+    </message>
+    <message>
+        <source>STRATEGIES</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Your saved strategies with their last backtest (Alt+2)</source>
+        <translation>已保存的策略及其上次回测（Alt+2）</translation>
+    </message>
+    <message>
+        <source>SCANNER</source>
+        <translation>扫描器</translation>
+    </message>
+    <message>
+        <source>Find the symbols that match a rule set now (Alt+3)</source>
+        <translation>查找当前符合一组规则的代码（Alt+3）</translation>
+    </message>
+    <message>
+        <source>ALERTS</source>
+        <translation>提醒</translation>
+    </message>
+    <message>
+        <source>Background watches and the alerts they fired (Alt+4)</source>
+        <translation>后台监控及已触发的提醒（Alt+4）</translation>
+    </message>
+    <message>
+        <source>DASHBOARD</source>
+        <translation>仪表盘</translation>
+    </message>
+    <message>
+        <source>Paper and live deployments: state, P&amp;L, orders, log (Alt+5)</source>
+        <translation>模拟和实盘部署的状态、盈亏、委托及日志（Alt+5）</translation>
+    </message>
+    <message>
+        <source>UNIVERSE</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>Run a saved strategy live across an exchange or a list (Alt+6)</source>
+        <translation>在整个交易所或列表内实时扫描已保存的策略（Alt+6）</translation>
+    </message>
+    <message>
+        <source>ALGO</source>
+        <translation>算法交易</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>Running deployments</source>
+        <translation>运行中的部署</translation>
+    </message>
+    <message>
+        <source>ENGINE · NATIVE C++</source>
+        <translation>引擎 · 原生 C++</translation>
+    </message>
+    <message>
+        <source>Rules are evaluated by the terminal's own engine (no Python): the same code backtests, paper-trades and trades live.</source>
+        <translation>规则由终端自带引擎评估，无需 Python。回测、模拟和实盘交易使用相同代码。</translation>
+    </message>
+    <message>
+        <source>READY</source>
+        <translation>就绪</translation>
+    </message>
+    <message>
+        <source>QUEUED</source>
+        <translation>排队中</translation>
+    </message>
+    <message>
+        <source>CANCELLED</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>IDLE</source>
+        <translation>空闲</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::alpha_arena::ArenaPanelGrid</name>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Qty</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>原因</translation>
+    </message>
+    <message>
+        <source>TRADES</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>RISK</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>Entry</source>
+        <translation>入场</translation>
+    </message>
+    <message>
+        <source>⚠ APPROVALS</source>
+        <translation>⚠ 待审批</translation>
+    </message>
+    <message>
+        <source>Agent</source>
+        <translation>智能体</translation>
+    </message>
+    <message>
+        <source>Coin</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Lev</source>
+        <translation>杠杆</translation>
+    </message>
+    <message>
+        <source>uPnL $</source>
+        <translation>未实现盈亏 $</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Fee</source>
+        <translation>手续费</translation>
+    </message>
+    <message>
+        <source>Notional</source>
+        <translation>名义金额</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>rPnL</source>
+        <translation>已实现盈亏</translation>
+    </message>
+    <message>
+        <source>Fails</source>
+        <translation>失败次数</translation>
+    </message>
+    <message>
+        <source>Halt reason</source>
+        <translation>暂停原因</translation>
+    </message>
+    <message>
+        <source>MODEL CHAT</source>
+        <translation>模型对话</translation>
+    </message>
+    <message>
+        <source>POSITIONS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>AUDIT</source>
+        <translation>审计</translation>
+    </message>
+    <message>
+        <source>The model chat could not be read from the arena database: %1</source>
+        <translation>无法从竞赛数据库读取模型对话：%1</translation>
+    </message>
+    <message>
+        <source>Model chat unavailable</source>
+        <translation>模型对话不可用</translation>
+    </message>
+    <message>
+        <source>No decision from this model yet</source>
+        <translation>此模型尚未作出决策</translation>
+    </message>
+    <message>
+        <source>Waiting for the first round</source>
+        <translation>等待首轮开始</translation>
+    </message>
+    <message>
+        <source>Each model's reasoning and orders appear here after every round — the header counts down to the next one.</source>
+        <translation>每轮结束后在这里显示各模型的推理和委托，标题栏显示下一轮倒计时。</translation>
+    </message>
+    <message>
+        <source>No decisions recorded</source>
+        <translation>没有决策记录</translation>
+    </message>
+    <message>
+        <source>This competition ended before any model answered a round.</source>
+        <translation>竞赛结束前没有模型作出回应。</translation>
+    </message>
+    <message>
+        <source>This model did not answer a round in this competition.</source>
+        <translation>此模型在竞赛中没有回应任何一轮。</translation>
+    </message>
+    <message>
+        <source>POSITIONS · none open</source>
+        <translation>持仓 · 暂无</translation>
+    </message>
+    <message>
+        <source>POSITIONS · %1</source>
+        <translation>持仓 · %1</translation>
+    </message>
+    <message>
+        <source>TRADES · %1</source>
+        <translation>交易 · %1</translation>
+    </message>
+    <message>
+        <source>TRADES · none yet</source>
+        <translation>交易 · 暂无</translation>
+    </message>
+    <message>
+        <source>AUDIT · %1</source>
+        <translation>审计 · %1</translation>
+    </message>
+    <message>
+        <source>✓ APPROVE</source>
+        <translation>✓ 批准</translation>
+    </message>
+    <message>
+        <source>✖ REJECT</source>
+        <translation>✖ 拒绝</translation>
+    </message>
+    <message>
+        <source>&lt;div style='margin:6px 0'&gt;&lt;span style='color:%1'&gt;●&lt;/span&gt; &lt;b style='color:%2'&gt;%3&lt;/b&gt; &lt;span style='color:%4'&gt;round %5 · %6 · %7ms · %8 tok&lt;/span&gt;&lt;br&gt;%9&lt;/div&gt;</source>
+        <translation>&lt;div style='margin:6px 0'&gt;&lt;span style='color:%1'&gt;●&lt;/span&gt; &lt;b style='color:%2'&gt;%3&lt;/b&gt; &lt;span style='color:%4'&gt;第 %5 轮 · %6 · %7 毫秒 · %8 个词元&lt;/span&gt;&lt;br&gt;%9&lt;/div&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::alpha_arena::EquityCurveWidget</name>
+    <message>
+        <source>The equity curve starts after the second settled round.</source>
+        <translation>第二轮结算后开始绘制权益曲线。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::alpha_arena::LeaderboardCards</name>
+    <message>
+        <source>uPnL $</source>
+        <translation>未实现盈亏 $</translation>
+    </message>
+    <message>
+        <source>EQUITY $</source>
+        <translation>权益 $</translation>
+    </message>
+    <message>
+        <source>MODEL</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>MAX DD %</source>
+        <translation>最大回撤 %</translation>
+    </message>
+    <message>
+        <source>POS</source>
+        <translation>持仓数</translation>
+    </message>
+    <message>
+        <source>RET %</source>
+        <translation>收益率 %</translation>
+    </message>
+    <message>
+        <source>SHARPE</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>TOK</source>
+        <translation>词元数</translation>
+    </message>
+    <message>
+        <source>ACT</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>ST</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Rank by equity</source>
+        <translation>按账户权益排名</translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Account equity: free balance + margin + unrealised PnL (net of funding)</source>
+        <translation>账户权益为可用余额、保证金与未实现盈亏之和（已扣除资金费）</translation>
+    </message>
+    <message>
+        <source>Return on starting capital, fees and funding included</source>
+        <translation>相对初始资金的收益率，已计入手续费和资金费</translation>
+    </message>
+    <message>
+        <source>Largest peak-to-trough fall of equity, as % of the peak (starting capital counts as the first peak)</source>
+        <translation>权益从峰值到谷底的最大跌幅，占峰值的百分比（初始资金计作首个峰值）</translation>
+    </message>
+    <message>
+        <source>Annualised Sharpe ratio of per-round returns (risk-free rate 0, 365-day year). Shown once %1 rounds have settled.</source>
+        <translation>按每轮收益率计算的年化夏普比率（无风险利率为 0，每年 365 天）。结算 %1 轮后显示。</translation>
+    </message>
+    <message>
+        <source>Unrealised PnL of open positions, net of accrued funding</source>
+        <translation>持仓未实现盈亏，已扣除累计资金费</translation>
+    </message>
+    <message>
+        <source>Open positions</source>
+        <translation>当前持仓</translation>
+    </message>
+    <message>
+        <source>LLM tokens used (prompt + completion)</source>
+        <translation>已用模型词元数（输入和输出）</translation>
+    </message>
+    <message>
+        <source>Status: ▶ active · ⏸ halted by user · ⚡ halted by circuit breaker</source>
+        <translation>状态：▶ 运行中 · ⏸ 用户暂停 · ⚡ 熔断暂停</translation>
+    </message>
+    <message>
+        <source>Halt / resume · close positions &amp; halt</source>
+        <translation>暂停 / 恢复 · 平仓并暂停</translation>
+    </message>
+    <message numerus="yes">
+        <source>From %n per-round return(s)</source>
+        <translation>
+            <numerusform>根据 %n 轮收益率计算</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Needs at least %1 per-round returns (%2 so far)</source>
+        <translation>至少需要 %1 轮收益率（目前 %2 轮）</translation>
+    </message>
+    <message>
+        <source>Halt agent</source>
+        <translation>暂停智能体</translation>
+    </message>
+    <message>
+        <source>Resume agent</source>
+        <translation>恢复智能体</translation>
+    </message>
+    <message>
+        <source>Close positions &amp; halt (kill)</source>
+        <translation>平仓并暂停</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::alpha_arena::NewCompetitionWizard</name>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>New Competition</source>
+        <translation>新建竞赛</translation>
+    </message>
+    <message>
+        <source>BACK</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <source>NEXT</source>
+        <translation>下一步</translation>
+    </message>
+    <message>
+        <source>1 · Pick the competing models</source>
+        <translation>1 · 选择参赛模型</translation>
+    </message>
+    <message>
+        <source>Selected: none</source>
+        <translation>已选：无</translation>
+    </message>
+    <message>
+        <source>Pick a provider on the left, then check its models — selections from several providers combine. A greyed entry says what it needs (hover for details): an API key in Settings &gt; LLM Configuration, or for an agent harness an API-key sign-in or your OK (click the row). Ollama and Fincept work without a key.</source>
+        <translation>在左侧选择服务商，再勾选模型，可跨服务商多选。灰色项会注明缺少的条件（悬停查看详情）。请在“设置 &gt; 大语言模型配置”中添加 API 密钥。智能体运行环境可能需要使用 API 密钥登录或点击该行确认授权。Ollama 和 Fincept 无需密钥。</translation>
+    </message>
+    <message>
+        <source>needs API key</source>
+        <translation>需要 API 密钥</translation>
+    </message>
+    <message>
+        <source>Click to review and confirm.</source>
+        <translation>点击查看并确认。</translation>
+    </message>
+    <message>
+        <source>needs key</source>
+        <translation>需要密钥</translation>
+    </message>
+    <message>
+        <source>Selected: </source>
+        <translation>已选：</translation>
+    </message>
+    <message>
+        <source>2 · Arena settings</source>
+        <translation>2 · 竞赛设置</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Arena-%1</source>
+        <translation>竞赛-%1</translation>
+    </message>
+    <message>
+        <source>Instruments</source>
+        <translation>交易品种</translation>
+    </message>
+    <message>
+        <source>Capital / agent ($)</source>
+        <translation>每个智能体的资金（$）</translation>
+    </message>
+    <message>
+        <source>Round cadence (s)</source>
+        <translation>每轮间隔（秒）</translation>
+    </message>
+    <message>
+        <source>Max leverage</source>
+        <translation>最大杠杆</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>高级设置</translation>
+    </message>
+    <message>
+        <source>Custom system prompt (JSON output contract is always appended):</source>
+        <translation>自定义系统提示词（始终附加 JSON 输出约定）：</translation>
+    </message>
+    <message>
+        <source>Leave empty for the default arena prompt.</source>
+        <translation>留空以使用默认竞赛提示词。</translation>
+    </message>
+    <message>
+        <source>Paper (real market data, simulated fills)</source>
+        <translation>模拟盘（真实行情，模拟成交）</translation>
+    </message>
+    <message>
+        <source>Hyperliquid LIVE (real funds)</source>
+        <translation>Hyperliquid 实盘（真实资金）</translation>
+    </message>
+    <message>
+        <source>Hyperliquid LIVE — not available in this build</source>
+        <translation>Hyperliquid 实盘 — 此版本不可用</translation>
+    </message>
+    <message>
+        <source>The live order path is not production-ready yet. Paper mode uses the same live Hyperliquid market data with simulated fills.</source>
+        <translation>实盘下单功能尚未达到生产要求。模拟模式使用同样的 Hyperliquid 实时行情模拟成交。</translation>
+    </message>
+    <message>
+        <source>CREATE &amp;&amp; START</source>
+        <translation>创建并启动</translation>
+    </message>
+    <message>
+        <source>Pick at least one model.</source>
+        <translation>请至少选择一个模型。</translation>
+    </message>
+    <message>
+        <source>Pick at least one instrument.</source>
+        <translation>请至少选择一个交易品种。</translation>
+    </message>
+    <message>
+        <source>Live trading on Hyperliquid is not yet available in this build — paper mode is fully supported. (Live mode is disabled so no real wallet key is stored for a path that cannot execute a trade.)</source>
+        <translation>此版本暂不支持 Hyperliquid 实盘交易，完整支持模拟盘。实盘模式已停用，以免在无法执行交易时存储真实钱包密钥。</translation>
+    </message>
+    <message>
+        <source>Live mode is unavailable in your jurisdiction.</source>
+        <translation>所在司法辖区不支持实盘模式。</translation>
+    </message>
+</context>
+<context>
+    <name>TradeReporter</name>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>中国</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>德国</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>法国</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>印度</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>意大利</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>South Korea</source>
+        <translation>韩国</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>墨西哥</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>巴西</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>澳大利亚</translation>
+    </message>
+    <message>
+        <source>Netherlands</source>
+        <translation>荷兰</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>瑞士</translation>
+    </message>
+    <message>
+        <source>Vietnam</source>
+        <translation>越南</translation>
+    </message>
+    <message>
+        <source>Ireland</source>
+        <translation>爱尔兰</translation>
+    </message>
+    <message>
+        <source>Singapore</source>
+        <translation>新加坡</translation>
+    </message>
+    <message>
+        <source>Rep. of Korea</source>
+        <translation>韩国</translation>
+    </message>
+    <message>
+        <source>Viet Nam</source>
+        <translation>越南</translation>
+    </message>
+</context>
+<context>
+    <name>WorkflowExpression</name>
+    <message>
+        <source>supported: field comparisons (&gt; &lt; &gt;= &lt;= == !=), contains / startsWith / endsWith, &amp;&amp; and ||</source>
+        <translation>支持字段比较（&gt; &lt; &gt;= &lt;= == !=）、contains / startsWith / endsWith、&amp;&amp; 和 ||</translation>
+    </message>
+    <message>
+        <source>'!' (not) is not supported — write `field == false`</source>
+        <translation>不支持“!”（取反），请使用 `field == false`</translation>
+    </message>
+    <message>
+        <source>parentheses are not supported — use &amp;&amp; / || without grouping</source>
+        <translation>不支持括号，请使用 &amp;&amp; 或 ||，不要分组</translation>
+    </message>
+    <message>
+        <source>arithmetic (+ - * /) is not supported — compute the value in an upstream node and compare the field</source>
+        <translation>不支持算术运算（+ - * /），请在上游节点计算后比较字段</translation>
+    </message>
+    <message>
+        <source>function calls are not supported (helpers like prices.sum() are)</source>
+        <translation>不支持函数调用，但可使用 prices.sum() 等辅助方法</translation>
+    </message>
+    <message>
+        <source>Cannot evaluate '%1': %2; %3</source>
+        <translation>无法计算“%1”：%2。%3</translation>
+    </message>
+</context>
+<context>
+    <name>WorkflowHeading</name>
+    <message>
+        <source>TOTAL RETURN</source>
+        <translation>总收益率</translation>
+    </message>
+    <message>
+        <source>ANNUALIZED RETURN</source>
+        <translation>年化收益率</translation>
+    </message>
+    <message>
+        <source>VOLATILITY</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>MAX DRAWDOWN</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>SHARPE RATIO</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>SORTINO RATIO</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>CALMAR RATIO</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>PROFIT FACTOR</source>
+        <translation>盈利因子</translation>
+    </message>
+    <message>
+        <source>ANNUALIZED VOLATILITY</source>
+        <translation>年化波动率</translation>
+    </message>
+    <message>
+        <source>CONFIDENCE</source>
+        <translation>置信水平</translation>
+    </message>
+    <message>
+        <source>HORIZON DAYS</source>
+        <translation>期限（天）</translation>
+    </message>
+    <message>
+        <source>START PRICE</source>
+        <translation>起始价</translation>
+    </message>
+    <message>
+        <source>MEDIAN FINAL</source>
+        <translation>期末中位数</translation>
+    </message>
+    <message>
+        <source>PROB PROFIT</source>
+        <translation>盈利概率</translation>
+    </message>
+    <message>
+        <source>WIN RATE</source>
+        <translation>胜率</translation>
+    </message>
+    <message>
+        <source>TOTAL TRADES</source>
+        <translation>交易总数</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>QUANTITY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>FILL PRICE</source>
+        <translation>成交价</translation>
+    </message>
+    <message>
+        <source>MODE</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>PRICE</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>TIMESTAMP</source>
+        <translation>时间戳</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>DATETIME</source>
+        <translation>日期时间</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>CURRENCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>HIGH</source>
+        <translation>最高价</translation>
+    </message>
+    <message>
+        <source>LOW</source>
+        <translation>最低价</translation>
+    </message>
+    <message>
+        <source>CLOSE</source>
+        <translation>收盘价</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>LTP</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>BID</source>
+        <translation>买价</translation>
+    </message>
+    <message>
+        <source>ASK</source>
+        <translation>卖价</translation>
+    </message>
+    <message>
+        <source>MID</source>
+        <translation>中间价</translation>
+    </message>
+    <message>
+        <source>COUNT</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>DRAWDOWN</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>RISK FREE RATE</source>
+        <translation>无风险利率</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>WEIGHTS</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>OPTIMAL WEIGHTS</source>
+        <translation>最优权重</translation>
+    </message>
+    <message>
+        <source>MEAN DAILY RETURN</source>
+        <translation>日均收益率</translation>
+    </message>
+    <message>
+        <source>RETURNS</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>DATA POINTS</source>
+        <translation>数据点数</translation>
+    </message>
+    <message>
+        <source>OBSERVATIONS</source>
+        <translation>观测数</translation>
+    </message>
+    <message>
+        <source>SIMULATIONS</source>
+        <translation>模拟次数</translation>
+    </message>
+    <message>
+        <source>SHARES</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>TRADES</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>PNL</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>BALANCE</source>
+        <translation>余额</translation>
+    </message>
+    <message>
+        <source>CAPITAL</source>
+        <translation>资金</translation>
+    </message>
+    <message>
+        <source>MARGIN</source>
+        <translation>保证金</translation>
+    </message>
+    <message>
+        <source>CHANGE</source>
+        <translation>涨跌额</translation>
+    </message>
+    <message>
+        <source>CHANGE %</source>
+        <translation>涨跌幅 %</translation>
+    </message>
+    <message>
+        <source>SIGNAL</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>STRATEGY</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>PERIOD</source>
+        <translation>周期</translation>
+    </message>
+    <message>
+        <source>QTY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>RESULT</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>INDICATOR</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>DATA</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>METRICS</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>ORDER ID</source>
+        <translation>委托编号</translation>
+    </message>
+    <message>
+        <source>REASON</source>
+        <translation>原因</translation>
+    </message>
+    <message>
+        <source>MESSAGE</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <source>OUTPUT</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>TRIGGERED</source>
+        <translation>已触发</translation>
+    </message>
+    <message>
+        <source>FIELD</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <source>CONDITION</source>
+        <translation>条件</translation>
+    </message>
+    <message>
+        <source>EXCHANGE</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>PREV CLOSE</source>
+        <translation>前收盘价</translation>
+    </message>
+    <message>
+        <source>PREVIOUS CLOSE</source>
+        <translation>前收盘价</translation>
+    </message>
+    <message>
+        <source>MARKET CAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>INITIAL CAPITAL</source>
+        <translation>初始资金</translation>
+    </message>
+    <message>
+        <source>FINAL VALUE</source>
+        <translation>期末价值</translation>
+    </message>
+    <message>
+        <source>TOTAL VALUE</source>
+        <translation>总价值</translation>
+    </message>
+    <message>
+        <source>CASH</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>CASH BALANCE</source>
+        <translation>现金余额</translation>
+    </message>
+    <message>
+        <source>START DATE</source>
+        <translation>开始日期</translation>
+    </message>
+    <message>
+        <source>END DATE</source>
+        <translation>结束日期</translation>
+    </message>
+    <message>
+        <source>CORRELATION</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>CORRELATION MATRIX</source>
+        <translation>相关性矩阵</translation>
+    </message>
+    <message>
+        <source>SECTOR</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>POSITION</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>POSITIONS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>ORDERS</source>
+        <translation>委托</translation>
+    </message>
+    <message>
+        <source>FEES</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>ORDER TYPE</source>
+        <translation>委托类型</translation>
+    </message>
+    <message>
+        <source>BROKER</source>
+        <translation>券商</translation>
+    </message>
+    <message>
+        <source>SOURCE</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>DESCRIPTION</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>SHARPE</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>SORTINO</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>CALMAR</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>CORRELATIONS</source>
+        <translation>相关性</translation>
+    </message>
+</context>
+<context>
+    <name>WorkflowNode</name>
+    <message>
+        <source>Manual Trigger</source>
+        <translation>手动触发</translation>
+    </message>
+    <message>
+        <source>Triggers</source>
+        <translation>触发器</translation>
+    </message>
+    <message>
+        <source>Results Display</source>
+        <translation>结果展示</translation>
+    </message>
+    <message>
+        <source>Core</source>
+        <translation>核心</translation>
+    </message>
+    <message>
+        <source>Set Variable</source>
+        <translation>设置变量</translation>
+    </message>
+    <message>
+        <source>If / Else</source>
+        <translation>条件分支</translation>
+    </message>
+    <message>
+        <source>Control Flow</source>
+        <translation>流程控制</translation>
+    </message>
+    <message>
+        <source>HTTP Request</source>
+        <translation>HTTP 请求</translation>
+    </message>
+    <message>
+        <source>Utilities</source>
+        <translation>实用工具</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>AI Agent</source>
+        <translation>AI 智能体</translation>
+    </message>
+    <message>
+        <source>Agents</source>
+        <translation>智能体</translation>
+    </message>
+    <message>
+        <source>Tool Picker</source>
+        <translation>工具选择器</translation>
+    </message>
+    <message>
+        <source>Technical Indicators</source>
+        <translation>技术指标</translation>
+    </message>
+    <message>
+        <source>Analytics</source>
+        <translation>分析</translation>
+    </message>
+    <message>
+        <source>Backtest Engine</source>
+        <translation>回测引擎</translation>
+    </message>
+    <message>
+        <source>Portfolio Optimization</source>
+        <translation>投资组合优化</translation>
+    </message>
+    <message>
+        <source>Performance Metrics</source>
+        <translation>绩效指标</translation>
+    </message>
+    <message>
+        <source>Correlation Matrix</source>
+        <translation>相关性矩阵</translation>
+    </message>
+    <message>
+        <source>Risk Analysis</source>
+        <translation>风险分析</translation>
+    </message>
+    <message>
+        <source>Sharpe / Sortino</source>
+        <translation>夏普 / 索提诺比率</translation>
+    </message>
+    <message>
+        <source>MA Crossover</source>
+        <translation>均线交叉</translation>
+    </message>
+    <message>
+        <source>Max Drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Monte Carlo Sim</source>
+        <translation>蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>Pairs Trading</source>
+        <translation>配对交易</translation>
+    </message>
+    <message>
+        <source>Regime Detection</source>
+        <translation>市场状态识别</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>多路分支</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>循环</translation>
+    </message>
+    <message>
+        <source>Split</source>
+        <translation>拆分</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation>合并</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>等待</translation>
+    </message>
+    <message>
+        <source>Error Handler</source>
+        <translation>错误处理</translation>
+    </message>
+    <message>
+        <source>Data Format</source>
+        <translation>数据格式</translation>
+    </message>
+    <message>
+        <source>HTML Extract</source>
+        <translation>提取 HTML</translation>
+    </message>
+    <message>
+        <source>Compare Datasets</source>
+        <translation>比较数据集</translation>
+    </message>
+    <message>
+        <source>CSV Parse</source>
+        <translation>解析 CSV</translation>
+    </message>
+    <message>
+        <source>Regex Extract</source>
+        <translation>正则提取</translation>
+    </message>
+    <message>
+        <source>Saved Connection</source>
+        <translation>已保存的连接</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>命令</translation>
+    </message>
+    <message>
+        <source>Arguments (space-separated)</source>
+        <translation>参数（空格分隔）</translation>
+    </message>
+    <message>
+        <source>Data Source: </source>
+        <translation>数据源：</translation>
+    </message>
+    <message>
+        <source>File Operations</source>
+        <translation>文件操作</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Binary File</source>
+        <translation>二进制文件</translation>
+    </message>
+    <message>
+        <source>Convert to File</source>
+        <translation>转为文件</translation>
+    </message>
+    <message>
+        <source>Compress (.qz)</source>
+        <translation>压缩（.qz）</translation>
+    </message>
+    <message>
+        <source>MCP Tool</source>
+        <translation>MCP 工具</translation>
+    </message>
+    <message>
+        <source>PDF Report</source>
+        <translation>PDF 报告</translation>
+    </message>
+    <message>
+        <source>Chart Image</source>
+        <translation>图表图片</translation>
+    </message>
+    <message>
+        <source>Spreadsheet</source>
+        <translation>电子表格</translation>
+    </message>
+    <message>
+        <source>API Call</source>
+        <translation>API 调用</translation>
+    </message>
+    <message>
+        <source>Get Quote</source>
+        <translation>获取报价</translation>
+    </message>
+    <message>
+        <source>Market Data</source>
+        <translation>市场行情</translation>
+    </message>
+    <message>
+        <source>Historical Data</source>
+        <translation>历史数据</translation>
+    </message>
+    <message>
+        <source>Market Depth</source>
+        <translation>市场深度</translation>
+    </message>
+    <message>
+        <source>Ticker Stats</source>
+        <translation>行情统计</translation>
+    </message>
+    <message>
+        <source>Fundamentals</source>
+        <translation>基本面</translation>
+    </message>
+    <message>
+        <source>FRED Economic Data</source>
+        <translation>FRED 经济数据</translation>
+    </message>
+    <message>
+        <source>US Treasury Yield Curve</source>
+        <translation>美国国债收益率曲线</translation>
+    </message>
+    <message>
+        <source>Market News</source>
+        <translation>市场新闻</translation>
+    </message>
+    <message>
+        <source>Options Chain</source>
+        <translation>期权链</translation>
+    </message>
+    <message>
+        <source>Crypto Price</source>
+        <translation>加密货币价格</translation>
+    </message>
+    <message>
+        <source>Forex Rate</source>
+        <translation>外汇汇率</translation>
+    </message>
+    <message>
+        <source>Stock Screener</source>
+        <translation>股票筛选器</translation>
+    </message>
+    <message>
+        <source>Insider Trades</source>
+        <translation>内部人交易</translation>
+    </message>
+    <message>
+        <source>SEC Filings</source>
+        <translation>SEC 披露</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Risk Check</source>
+        <translation>风险检查</translation>
+    </message>
+    <message>
+        <source>Safety</source>
+        <translation>风控</translation>
+    </message>
+    <message>
+        <source>Loss Limit</source>
+        <translation>亏损限额</translation>
+    </message>
+    <message>
+        <source>Position Size Limit</source>
+        <translation>仓位上限</translation>
+    </message>
+    <message>
+        <source>Trading Hours Check</source>
+        <translation>交易时段检查</translation>
+    </message>
+    <message>
+        <source>Max Drawdown Check</source>
+        <translation>最大回撤检查</translation>
+    </message>
+    <message>
+        <source>Correlation Check</source>
+        <translation>相关性检查</translation>
+    </message>
+    <message>
+        <source>Volatility Filter</source>
+        <translation>波动率筛选</translation>
+    </message>
+    <message>
+        <source>Place Order</source>
+        <translation>提交委托</translation>
+    </message>
+    <message>
+        <source>Trading</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>Cancel Order</source>
+        <translation>撤单</translation>
+    </message>
+    <message>
+        <source>Modify Order</source>
+        <translation>改单</translation>
+    </message>
+    <message>
+        <source>Get Orders</source>
+        <translation>获取委托</translation>
+    </message>
+    <message>
+        <source>Get Positions</source>
+        <translation>获取持仓</translation>
+    </message>
+    <message>
+        <source>Get Holdings</source>
+        <translation>获取持有资产</translation>
+    </message>
+    <message>
+        <source>Get Balance</source>
+        <translation>获取余额</translation>
+    </message>
+    <message>
+        <source>Close Position</source>
+        <translation>平仓</translation>
+    </message>
+    <message>
+        <source>Bracket Order</source>
+        <translation>括号委托</translation>
+    </message>
+    <message>
+        <source>Trailing Stop</source>
+        <translation>移动止损</translation>
+    </message>
+    <message>
+        <source>Scale In</source>
+        <translation>分批建仓</translation>
+    </message>
+    <message>
+        <source>Get Position</source>
+        <translation>获取单个持仓</translation>
+    </message>
+    <message>
+        <source>Smart Order</source>
+        <translation>智能委托</translation>
+    </message>
+    <message>
+        <source>Cancel All Orders</source>
+        <translation>全部撤单</translation>
+    </message>
+    <message>
+        <source>Close All Positions</source>
+        <translation>全部平仓</translation>
+    </message>
+    <message>
+        <source>Trading Alert</source>
+        <translation>交易提醒</translation>
+    </message>
+    <message>
+        <source>Schedule Trigger</source>
+        <translation>定时触发</translation>
+    </message>
+    <message>
+        <source>Market Event</source>
+        <translation>市场事件</translation>
+    </message>
+    <message>
+        <source>Price Alert</source>
+        <translation>价格提醒</translation>
+    </message>
+    <message>
+        <source>News Event</source>
+        <translation>新闻事件</translation>
+    </message>
+    <message>
+        <source>Market Hours Cron</source>
+        <translation>交易时段定时任务</translation>
+    </message>
+    <message>
+        <source>Date/Time</source>
+        <translation>日期和时间</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <source>Data Transform</source>
+        <translation>数据转换</translation>
+    </message>
+    <message>
+        <source>Map</source>
+        <translation>映射</translation>
+    </message>
+    <message>
+        <source>Aggregate</source>
+        <translation>汇总</translation>
+    </message>
+    <message>
+        <source>Sort</source>
+        <translation>排序</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Group By</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>Deduplicate</source>
+        <translation>去重</translation>
+    </message>
+    <message>
+        <source>Limit</source>
+        <translation>限制条数</translation>
+    </message>
+    <message>
+        <source>Item Lists</source>
+        <translation>项目列表</translation>
+    </message>
+    <message>
+        <source>RSS Read</source>
+        <translation>读取 RSS</translation>
+    </message>
+    <message>
+        <source>Crypto/Hash</source>
+        <translation>加密与哈希</translation>
+    </message>
+    <message>
+        <source>Database</source>
+        <translation>数据库</translation>
+    </message>
+    <message>
+        <source>Execute Workflow</source>
+        <translation>执行工作流</translation>
+    </message>
+    <message>
+        <source>Reshape</source>
+        <translation>重塑数据</translation>
+    </message>
+    <message>
+        <source>Pivot Table</source>
+        <translation>数据透视表</translation>
+    </message>
+    <message>
+        <source>Normalize</source>
+        <translation>归一化</translation>
+    </message>
+    <message>
+        <source>Rolling Window</source>
+        <translation>滚动窗口</translation>
+    </message>
+    <message>
+        <source>Lag / Lead</source>
+        <translation>滞后 / 超前</translation>
+    </message>
+    <message>
+        <source>Resample</source>
+        <translation>重采样</translation>
+    </message>
+    <message>
+        <source>Cache</source>
+        <translation>缓存</translation>
+    </message>
+    <message>
+        <source>Delay</source>
+        <translation>延迟</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>Assert</source>
+        <translation>断言</translation>
+    </message>
+    <message>
+        <source>Template</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>Main</source>
+        <translation>主输出</translation>
+    </message>
+    <message>
+        <source>Data In</source>
+        <translation>数据输入</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>键</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>True</source>
+        <translation>真</translation>
+    </message>
+    <message>
+        <source>False</source>
+        <translation>假</translation>
+    </message>
+    <message>
+        <source>Condition</source>
+        <translation>条件</translation>
+    </message>
+    <message>
+        <source>Method</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <source>Headers</source>
+        <translation>请求头</translation>
+    </message>
+    <message>
+        <source>Body</source>
+        <translation>请求体</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>上下文</translation>
+    </message>
+    <message>
+        <source>Response</source>
+        <translation>响应</translation>
+    </message>
+    <message>
+        <source>Agent</source>
+        <translation>智能体</translation>
+    </message>
+    <message>
+        <source>LLM Profile</source>
+        <translation>大语言模型配置</translation>
+    </message>
+    <message>
+        <source>Extra Instructions</source>
+        <translation>补充指令</translation>
+    </message>
+    <message>
+        <source>Extended Thinking</source>
+        <translation>深度思考</translation>
+    </message>
+    <message>
+        <source>Memory</source>
+        <translation>记忆</translation>
+    </message>
+    <message>
+        <source>Knowledge Base</source>
+        <translation>知识库</translation>
+    </message>
+    <message>
+        <source>Guardrails</source>
+        <translation>防护规则</translation>
+    </message>
+    <message>
+        <source>Query / Context</source>
+        <translation>查询 / 上下文</translation>
+    </message>
+    <message>
+        <source>Tool Call</source>
+        <translation>工具调用</translation>
+    </message>
+    <message>
+        <source>Query</source>
+        <translation>查询</translation>
+    </message>
+    <message>
+        <source>Price Data</source>
+        <translation>价格数据</translation>
+    </message>
+    <message>
+        <source>Indicator</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>周期</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Results</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>代码列表</translation>
+    </message>
+    <message>
+        <source>Strategy Params</source>
+        <translation>策略参数</translation>
+    </message>
+    <message>
+        <source>Start Date</source>
+        <translation>开始日期</translation>
+    </message>
+    <message>
+        <source>End Date</source>
+        <translation>结束日期</translation>
+    </message>
+    <message>
+        <source>Initial Capital</source>
+        <translation>初始资金</translation>
+    </message>
+    <message>
+        <source>Commission % per trade</source>
+        <translation>每笔佣金 %</translation>
+    </message>
+    <message>
+        <source>Holdings</source>
+        <translation>持有资产</translation>
+    </message>
+    <message>
+        <source>Optimized</source>
+        <translation>优化结果</translation>
+    </message>
+    <message>
+        <source>Risk-Free Rate</source>
+        <translation>无风险利率</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Confidence Level</source>
+        <translation>置信水平</translation>
+    </message>
+    <message>
+        <source>Horizon (days)</source>
+        <translation>期限（天）</translation>
+    </message>
+    <message>
+        <source>Returns</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>比率</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>Signal</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Fast MA Period</source>
+        <translation>快速均线周期</translation>
+    </message>
+    <message>
+        <source>Slow MA Period</source>
+        <translation>慢速均线周期</translation>
+    </message>
+    <message>
+        <source>MA Type</source>
+        <translation>均线类型</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>Simulations</source>
+        <translation>模拟次数</translation>
+    </message>
+    <message>
+        <source>Confidence Levels</source>
+        <translation>置信水平</translation>
+    </message>
+    <message>
+        <source>Spread Data</source>
+        <translation>价差数据</translation>
+    </message>
+    <message>
+        <source>Symbol A</source>
+        <translation>代码 A</translation>
+    </message>
+    <message>
+        <source>Symbol B</source>
+        <translation>代码 B</translation>
+    </message>
+    <message>
+        <source>Lookback Days</source>
+        <translation>回溯天数</translation>
+    </message>
+    <message>
+        <source>Z-Score Threshold</source>
+        <translation>Z 分数阈值</translation>
+    </message>
+    <message>
+        <source>Number of Regimes</source>
+        <translation>市场状态数</translation>
+    </message>
+    <message>
+        <source>Case 1</source>
+        <translation>情形 1</translation>
+    </message>
+    <message>
+        <source>Case 2</source>
+        <translation>情形 2</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <source>Case 1 Value</source>
+        <translation>情形 1 的值</translation>
+    </message>
+    <message>
+        <source>Case 2 Value</source>
+        <translation>情形 2 的值</translation>
+    </message>
+    <message>
+        <source>Array In</source>
+        <translation>数组输入</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>元素</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <source>Max Iterations</source>
+        <translation>最大迭代次数</translation>
+    </message>
+    <message>
+        <source>Branch 1</source>
+        <translation>分支 1</translation>
+    </message>
+    <message>
+        <source>Branch 2</source>
+        <translation>分支 2</translation>
+    </message>
+    <message>
+        <source>Branch 3</source>
+        <translation>分支 3</translation>
+    </message>
+    <message>
+        <source>Branch 4</source>
+        <translation>分支 4</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>Seconds</source>
+        <translation>秒</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>JSON Path</source>
+        <translation>JSON 路径</translation>
+    </message>
+    <message>
+        <source>HTML In</source>
+        <translation>HTML 输入</translation>
+    </message>
+    <message>
+        <source>Selector</source>
+        <translation>选择器</translation>
+    </message>
+    <message>
+        <source>Extract</source>
+        <translation>提取</translation>
+    </message>
+    <message>
+        <source>Dataset A</source>
+        <translation>数据集 A</translation>
+    </message>
+    <message>
+        <source>Dataset B</source>
+        <translation>数据集 B</translation>
+    </message>
+    <message>
+        <source>Added</source>
+        <translation>新增</translation>
+    </message>
+    <message>
+        <source>Removed</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>变更</translation>
+    </message>
+    <message>
+        <source>Key Field</source>
+        <translation>键字段</translation>
+    </message>
+    <message>
+        <source>CSV In</source>
+        <translation>CSV 输入</translation>
+    </message>
+    <message>
+        <source>Delimiter</source>
+        <translation>分隔符</translation>
+    </message>
+    <message>
+        <source>Has Header Row</source>
+        <translation>含表头行</translation>
+    </message>
+    <message>
+        <source>Text In</source>
+        <translation>文本输入</translation>
+    </message>
+    <message>
+        <source>Regex Pattern</source>
+        <translation>正则表达式</translation>
+    </message>
+    <message>
+        <source>Source Field</source>
+        <translation>来源字段</translation>
+    </message>
+    <message>
+        <source>Capture Group</source>
+        <translation>捕获组</translation>
+    </message>
+    <message>
+        <source>All Matches</source>
+        <translation>全部匹配</translation>
+    </message>
+    <message>
+        <source>Trigger In</source>
+        <translation>触发输入</translation>
+    </message>
+    <message>
+        <source>Data Out</source>
+        <translation>数据输出</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>文件路径</translation>
+    </message>
+    <message>
+        <source>Encoding</source>
+        <translation>编码</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>格式</translation>
+    </message>
+    <message>
+        <source>Output Path</source>
+        <translation>输出路径</translation>
+    </message>
+    <message>
+        <source>Arguments</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Tool</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>Report Title</source>
+        <translation>报告标题</translation>
+    </message>
+    <message>
+        <source>Chart Type</source>
+        <translation>图表类型</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Width</source>
+        <translation>宽度</translation>
+    </message>
+    <message>
+        <source>Height</source>
+        <translation>高度</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Spreadsheet ID</source>
+        <translation>电子表格 ID</translation>
+    </message>
+    <message>
+        <source>Sheet Name</source>
+        <translation>工作表名称</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>范围</translation>
+    </message>
+    <message>
+        <source>Auth Type</source>
+        <translation>认证类型</translation>
+    </message>
+    <message>
+        <source>Auth Value</source>
+        <translation>认证值</translation>
+    </message>
+    <message>
+        <source>Timeout (sec)</source>
+        <translation>超时（秒）</translation>
+    </message>
+    <message>
+        <source>Retries</source>
+        <translation>重试次数</translation>
+    </message>
+    <message>
+        <source>Interval</source>
+        <translation>间隔</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>深度</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>Series ID (override)</source>
+        <translation>序列 ID（覆盖预设）</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>Transform</source>
+        <translation>变换</translation>
+    </message>
+    <message>
+        <source>Expiry</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>Quote Currency</source>
+        <translation>报价币种</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Base Currency</source>
+        <translation>基准币种</translation>
+    </message>
+    <message>
+        <source>Min Market Cap (millions)</source>
+        <translation>最低市值（百万）</translation>
+    </message>
+    <message>
+        <source>Max P/E Ratio</source>
+        <translation>最高市盈率</translation>
+    </message>
+    <message>
+        <source>Min Avg Volume</source>
+        <translation>最低平均成交量</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>国家或地区</translation>
+    </message>
+    <message>
+        <source>Max Results</source>
+        <translation>结果数量上限</translation>
+    </message>
+    <message>
+        <source>Days Back</source>
+        <translation>回溯天数</translation>
+    </message>
+    <message>
+        <source>Filing Type</source>
+        <translation>披露类型</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>收件人</translation>
+    </message>
+    <message>
+        <source>Channel</source>
+        <translation>频道</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>电话号码</translation>
+    </message>
+    <message>
+        <source>Trade In</source>
+        <translation>交易输入</translation>
+    </message>
+    <message>
+        <source>Pass</source>
+        <translation>通过</translation>
+    </message>
+    <message>
+        <source>Fail</source>
+        <translation>未通过</translation>
+    </message>
+    <message>
+        <source>Max Position %</source>
+        <translation>最大仓位 %</translation>
+    </message>
+    <message>
+        <source>Max Volatility</source>
+        <translation>最高波动率</translation>
+    </message>
+    <message>
+        <source>Under Limit</source>
+        <translation>限额内</translation>
+    </message>
+    <message>
+        <source>Over Limit</source>
+        <translation>超限</translation>
+    </message>
+    <message>
+        <source>Daily Loss Limit</source>
+        <translation>每日亏损上限</translation>
+    </message>
+    <message>
+        <source>Weekly Loss Limit</source>
+        <translation>每周亏损上限</translation>
+    </message>
+    <message>
+        <source>Limits Currency</source>
+        <translation>限额币种</translation>
+    </message>
+    <message>
+        <source>Max Shares</source>
+        <translation>最大股数</translation>
+    </message>
+    <message>
+        <source>Max Value</source>
+        <translation>最大金额</translation>
+    </message>
+    <message>
+        <source>Market Open</source>
+        <translation>交易中</translation>
+    </message>
+    <message>
+        <source>Market Closed</source>
+        <translation>休市</translation>
+    </message>
+    <message>
+        <source>Allow Pre-Market</source>
+        <translation>允许盘前</translation>
+    </message>
+    <message>
+        <source>Exceeded</source>
+        <translation>已超限</translation>
+    </message>
+    <message>
+        <source>Max Drawdown %</source>
+        <translation>最大回撤 %</translation>
+    </message>
+    <message>
+        <source>Low Correlation</source>
+        <translation>低相关</translation>
+    </message>
+    <message>
+        <source>High Correlation</source>
+        <translation>高相关</translation>
+    </message>
+    <message>
+        <source>Max Correlation</source>
+        <translation>相关性上限</translation>
+    </message>
+    <message>
+        <source>Normal Vol</source>
+        <translation>正常波动</translation>
+    </message>
+    <message>
+        <source>High Vol</source>
+        <translation>高波动</translation>
+    </message>
+    <message>
+        <source>Max Ann. Vol %</source>
+        <translation>最高年化波动率 %</translation>
+    </message>
+    <message>
+        <source>VIX Threshold</source>
+        <translation>VIX 阈值</translation>
+    </message>
+    <message>
+        <source>Broker</source>
+        <translation>券商</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Product Type</source>
+        <translation>产品类型</translation>
+    </message>
+    <message>
+        <source>Order Type</source>
+        <translation>委托类型</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Limit Price</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>Trigger Price</source>
+        <translation>触发价</translation>
+    </message>
+    <message>
+        <source>Validity</source>
+        <translation>有效期</translation>
+    </message>
+    <message>
+        <source>Order ID</source>
+        <translation>委托编号</translation>
+    </message>
+    <message>
+        <source>New Quantity</source>
+        <translation>新数量</translation>
+    </message>
+    <message>
+        <source>New Price</source>
+        <translation>新价格</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Entry Price</source>
+        <translation>入场价</translation>
+    </message>
+    <message>
+        <source>Stop Loss</source>
+        <translation>止损</translation>
+    </message>
+    <message>
+        <source>Take Profit</source>
+        <translation>止盈</translation>
+    </message>
+    <message>
+        <source>Trail Type</source>
+        <translation>跟踪类型</translation>
+    </message>
+    <message>
+        <source>Trail Value</source>
+        <translation>跟踪值</translation>
+    </message>
+    <message>
+        <source>Total Qty</source>
+        <translation>总数量</translation>
+    </message>
+    <message>
+        <source>Tranches</source>
+        <translation>分批次数</translation>
+    </message>
+    <message>
+        <source>Interval (sec)</source>
+        <translation>间隔（秒）</translation>
+    </message>
+    <message>
+        <source>Account ID</source>
+        <translation>账户 ID</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>Position Size</source>
+        <translation>仓位大小</translation>
+    </message>
+    <message>
+        <source>Cron Expression</source>
+        <translation>Cron 表达式</translation>
+    </message>
+    <message>
+        <source>Event</source>
+        <translation>事件</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation>关键词</translation>
+    </message>
+    <message>
+        <source>Lookback (hours)</source>
+        <translation>回溯时间（小时）</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation>路径</translation>
+    </message>
+    <message>
+        <source>Include Pre-Market</source>
+        <translation>包含盘前</translation>
+    </message>
+    <message>
+        <source>Timezone</source>
+        <translation>时区</translation>
+    </message>
+    <message>
+        <source>Operator</source>
+        <translation>运算符</translation>
+    </message>
+    <message>
+        <source>Expression</source>
+        <translation>表达式</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Join Key</source>
+        <translation>连接键</translation>
+    </message>
+    <message>
+        <source>Join Type</source>
+        <translation>连接类型</translation>
+    </message>
+    <message>
+        <source>Group Field</source>
+        <translation>分组字段</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Feed URL</source>
+        <translation>订阅源 URL</translation>
+    </message>
+    <message>
+        <source>Workflow</source>
+        <translation>工作流</translation>
+    </message>
+    <message>
+        <source>Index Field</source>
+        <translation>索引字段</translation>
+    </message>
+    <message>
+        <source>Column Field</source>
+        <translation>列字段</translation>
+    </message>
+    <message>
+        <source>Values Field</source>
+        <translation>值字段</translation>
+    </message>
+    <message>
+        <source>Aggregation</source>
+        <translation>聚合方式</translation>
+    </message>
+    <message>
+        <source>Window Size</source>
+        <translation>窗口大小</translation>
+    </message>
+    <message>
+        <source>Periods</source>
+        <translation>周期数</translation>
+    </message>
+    <message>
+        <source>Fill Value</source>
+        <translation>填充值</translation>
+    </message>
+    <message>
+        <source>Target Frequency</source>
+        <translation>目标频率</translation>
+    </message>
+    <message>
+        <source>OHLC Mode</source>
+        <translation>OHLC 模式</translation>
+    </message>
+    <message>
+        <source>TTL (sec)</source>
+        <translation>有效期（秒）</translation>
+    </message>
+    <message>
+        <source>Cache Key</source>
+        <translation>缓存键</translation>
+    </message>
+    <message>
+        <source>Delay (ms)</source>
+        <translation>延迟（毫秒）</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>级别</translation>
+    </message>
+    <message>
+        <source>Fail Message</source>
+        <translation>失败消息</translation>
+    </message>
+    <message>
+        <source>Output Key</source>
+        <translation>输出键</translation>
+    </message>
+    <message>
+        <source>Start workflow manually</source>
+        <translation>手动启动工作流</translation>
+    </message>
+    <message>
+        <source>Display execution results — attach at end of workflow</source>
+        <translation>显示执行结果，连接到工作流末尾</translation>
+    </message>
+    <message>
+        <source>Set a key-value pair in the data flow</source>
+        <translation>在数据流中设置键值对</translation>
+    </message>
+    <message>
+        <source>Branch based on a condition</source>
+        <translation>根据条件选择分支</translation>
+    </message>
+    <message>
+        <source>Make an HTTP request</source>
+        <translation>发送 HTTP 请求</translation>
+    </message>
+    <message>
+        <source>Execute custom code</source>
+        <translation>执行自定义代码</translation>
+    </message>
+    <message>
+        <source>Run a configured AI agent with optional context input</source>
+        <translation>运行已配置的 AI 智能体，可传入上下文</translation>
+    </message>
+    <message>
+        <source>Ask the LLM to pick the right MCP tool and arguments for a query</source>
+        <translation>让大语言模型根据查询选择合适的 MCP 工具和参数</translation>
+    </message>
+    <message>
+        <source>Calculate SMA, RSI, MACD, Bollinger Bands, etc.</source>
+        <translation>计算 SMA、RSI、MACD、布林带等指标</translation>
+    </message>
+    <message>
+        <source>Backtest a strategy on daily data (VectorBT via the Backtesting service)</source>
+        <translation>使用日线数据回测策略（通过回测服务调用 VectorBT）</translation>
+    </message>
+    <message>
+        <source>Optimize portfolio allocation (mean-variance, Black-Litterman)</source>
+        <translation>优化投资组合配置（均值方差、Black-Litterman）</translation>
+    </message>
+    <message>
+        <source>Calculate returns, Sharpe, Sortino, max drawdown</source>
+        <translation>计算收益率、夏普比率、索提诺比率及最大回撤</translation>
+    </message>
+    <message>
+        <source>Calculate asset correlation matrix</source>
+        <translation>计算资产相关性矩阵</translation>
+    </message>
+    <message>
+        <source>Historical or parametric VaR / CVaR and volatility of a price or return series</source>
+        <translation>计算价格或收益率序列的历史法或参数法 VaR、CVaR 及波动率</translation>
+    </message>
+    <message>
+        <source>Calculate Sharpe, Sortino, Calmar ratios</source>
+        <translation>计算夏普、索提诺和卡玛比率</translation>
+    </message>
+    <message>
+        <source>Detect moving average crossover signals (golden/death cross)</source>
+        <translation>检测均线交叉信号（金叉 / 死叉）</translation>
+    </message>
+    <message>
+        <source>Calculate maximum drawdown, drawdown duration, recovery time</source>
+        <translation>计算最大回撤、回撤持续时间和恢复时间</translation>
+    </message>
+    <message>
+        <source>Monte Carlo simulation for portfolio returns</source>
+        <translation>对投资组合收益率进行蒙特卡洛模拟</translation>
+    </message>
+    <message>
+        <source>Cointegration test + pairs trading signal generation</source>
+        <translation>协整检验及配对交易信号生成</translation>
+    </message>
+    <message>
+        <source>Detect market regime (bull/bear/sideways) using HMM</source>
+        <translation>使用隐马尔可夫模型识别牛市、熊市或震荡市</translation>
+    </message>
+    <message>
+        <source>Route data to one of multiple outputs based on a value</source>
+        <translation>根据数值将数据发送至多个输出端之一</translation>
+    </message>
+    <message>
+        <source>Emit array items on the Item port (capped by Max Iterations); Done signals completion</source>
+        <translation>从元素端口输出数组元素（不超过最大迭代次数），结束后发出完成信号</translation>
+    </message>
+    <message>
+        <source>Split data flow into parallel branches</source>
+        <translation>将数据流拆分为并行分支</translation>
+    </message>
+    <message>
+        <source>Merge multiple branches into one</source>
+        <translation>将多个分支合并为一个</translation>
+    </message>
+    <message>
+        <source>Wait for a specified duration</source>
+        <translation>等待指定时长</translation>
+    </message>
+    <message>
+        <source>Catch errors from upstream nodes</source>
+        <translation>捕获上游节点的错误</translation>
+    </message>
+    <message>
+        <source>Parse, stringify, or query JSON data</source>
+        <translation>解析、序列化或查询 JSON 数据</translation>
+    </message>
+    <message>
+        <source>Parse or generate XML data</source>
+        <translation>解析或生成 XML 数据</translation>
+    </message>
+    <message>
+        <source>Extract data from HTML using CSS selectors</source>
+        <translation>使用 CSS 选择器从 HTML 提取数据</translation>
+    </message>
+    <message>
+        <source>Compare two datasets and find differences</source>
+        <translation>比较两个数据集并找出差异</translation>
+    </message>
+    <message>
+        <source>Parse CSV string to structured data</source>
+        <translation>将 CSV 字符串解析为结构化数据</translation>
+    </message>
+    <message>
+        <source>Extract data using regular expression patterns</source>
+        <translation>使用正则表达式提取数据</translation>
+    </message>
+    <message>
+        <source>Read, write, or append to files</source>
+        <translation>读取、写入或追加文件</translation>
+    </message>
+    <message>
+        <source>Read/write binary files</source>
+        <translation>读写二进制文件</translation>
+    </message>
+    <message>
+        <source>Convert data to a downloadable file format</source>
+        <translation>将数据转换成可下载的文件格式</translation>
+    </message>
+    <message>
+        <source>Compress a file to &lt;path&gt;.qz (Qt format) or decompress a .qz file</source>
+        <translation>将文件压缩为 &lt;path&gt;.qz（Qt 格式）或解压 .qz 文件</translation>
+    </message>
+    <message>
+        <source>Call any Fincept internal MCP tool by name</source>
+        <translation>按名称调用 Fincept 内部 MCP 工具</translation>
+    </message>
+    <message>
+        <source>Generate PDF report from data</source>
+        <translation>根据数据生成 PDF 报告</translation>
+    </message>
+    <message>
+        <source>Generate chart as PNG image</source>
+        <translation>生成 PNG 格式的图表</translation>
+    </message>
+    <message>
+        <source>Read/write local .xlsx/.csv or Google Sheets (public/private)</source>
+        <translation>读写本地 .xlsx、.csv 文件或 Google 表格（公开或私有）</translation>
+    </message>
+    <message>
+        <source>REST API call with authentication</source>
+        <translation>调用需认证的 REST API</translation>
+    </message>
+    <message>
+        <source>Fetch real-time market quote for a symbol</source>
+        <translation>获取指定代码的实时市场报价</translation>
+    </message>
+    <message>
+        <source>Fetch OHLCV historical price data</source>
+        <translation>获取 OHLCV 历史行情</translation>
+    </message>
+    <message>
+        <source>Best bid / ask with sizes from a delayed quote (Level 2 depth is not available)</source>
+        <translation>延时报价中的最优买卖价和挂单量，不提供二档及以上深度</translation>
+    </message>
+    <message>
+        <source>Fetch ticker statistics (52w high/low, volume, etc.)</source>
+        <translation>获取行情统计（52 周高低点、成交量等）</translation>
+    </message>
+    <message>
+        <source>Fetch company fundamentals (P/E, EPS, revenue, etc.)</source>
+        <translation>获取公司基本面（市盈率、每股收益、营收等）</translation>
+    </message>
+    <message>
+        <source>Fetch a FRED macroeconomic series (GDP, CPI, Treasury yields, Fed Funds, etc.)</source>
+        <translation>获取 FRED 宏观经济序列（GDP、CPI、美债收益率、联邦基金利率等）</translation>
+    </message>
+    <message>
+        <source>Fetch the full US Treasury yield curve (1m–30y) plus 10y-2y / 10y-3m spreads from FRED</source>
+        <translation>从 FRED 获取完整美国国债收益率曲线（1 个月至 30 年）及 10 年与 2 年、3 个月的利差</translation>
+    </message>
+    <message>
+        <source>Fetch latest financial news</source>
+        <translation>获取最新财经新闻</translation>
+    </message>
+    <message>
+        <source>Fetch an options chain with greeks (Cboe delayed quotes: US-listed stocks, ETFs, indices)</source>
+        <translation>获取含希腊字母的期权链（Cboe 延时报价，涵盖美国上市股票、ETF 和指数）</translation>
+    </message>
+    <message>
+        <source>Real-time cryptocurrency prices</source>
+        <translation>加密货币实时价格</translation>
+    </message>
+    <message>
+        <source>Foreign exchange rates</source>
+        <translation>外汇汇率</translation>
+    </message>
+    <message>
+        <source>Screen stocks by financial criteria</source>
+        <translation>按财务条件筛选股票</translation>
+    </message>
+    <message>
+        <source>Fetch insider trading activity (Form 4 filings)</source>
+        <translation>获取内部人交易记录（Form 4 披露）</translation>
+    </message>
+    <message>
+        <source>Fetch SEC filings (10-K, 10-Q, 8-K, etc.)</source>
+        <translation>获取 SEC 披露文件（10-K、10-Q、8-K 等）</translation>
+    </message>
+    <message>
+        <source>Validate trade against position size and volatility limits</source>
+        <translation>根据仓位和波动率限制检查交易</translation>
+    </message>
+    <message>
+        <source>Enforce daily/weekly loss limits</source>
+        <translation>执行每日及每周亏损限制</translation>
+    </message>
+    <message>
+        <source>Enforce maximum position sizing</source>
+        <translation>执行最大仓位限制</translation>
+    </message>
+    <message>
+        <source>Validate trade is within regular exchange hours (local time, DST-aware; holidays not checked)</source>
+        <translation>检查是否处于交易所常规交易时段（当地时间，考虑夏令时，不检查节假日）</translation>
+    </message>
+    <message>
+        <source>Halt trading if drawdown exceeds threshold</source>
+        <translation>回撤超过阈值时暂停交易</translation>
+    </message>
+    <message>
+        <source>Block trade if too correlated with existing positions</source>
+        <translation>若与现有持仓相关性过高则阻止交易</translation>
+    </message>
+    <message>
+        <source>Skip trade if volatility is too high</source>
+        <translation>波动率过高时跳过交易</translation>
+    </message>
+    <message>
+        <source>Submit a buy or sell order</source>
+        <translation>提交买入或卖出委托</translation>
+    </message>
+    <message>
+        <source>Cancel an existing order</source>
+        <translation>撤销已有委托</translation>
+    </message>
+    <message>
+        <source>Modify an existing order</source>
+        <translation>修改已有委托</translation>
+    </message>
+    <message>
+        <source>Retrieve current orders</source>
+        <translation>获取当前委托</translation>
+    </message>
+    <message>
+        <source>Retrieve open positions</source>
+        <translation>获取未平仓持仓</translation>
+    </message>
+    <message>
+        <source>Retrieve portfolio holdings (live mode only)</source>
+        <translation>获取投资组合持有资产（仅实盘）</translation>
+    </message>
+    <message>
+        <source>Retrieve account balance and buying power</source>
+        <translation>获取账户余额和购买力</translation>
+    </message>
+    <message>
+        <source>Close an open position (opposite side of what is held, never flips it)</source>
+        <translation>平掉当前仓位（与持仓方向相反，不反手）</translation>
+    </message>
+    <message>
+        <source>OCO bracket: entry + stop loss + take profit</source>
+        <translation>OCO 括号委托：入场、止损和止盈</translation>
+    </message>
+    <message>
+        <source>Protective stop placed a trail away from the last price, on the position's side</source>
+        <translation>根据持仓方向，在距最新价指定距离处设置保护性止损</translation>
+    </message>
+    <message>
+        <source>Gradually build position in tranches</source>
+        <translation>分批逐步建立仓位</translation>
+    </message>
+    <message>
+        <source>Fetch a live broker quote (LTP, bid, ask, volume, OI) for a symbol</source>
+        <translation>从券商获取指定代码的实时行情（最新价、买价、卖价、成交量及未平仓量）</translation>
+    </message>
+    <message>
+        <source>Fetch the open position (qty, avg price, P&amp;L) for a single symbol</source>
+        <translation>获取单个代码的持仓数量、均价和盈亏</translation>
+    </message>
+    <message>
+        <source>Position-aware order — buys/sells the delta needed to reach a target position size</source>
+        <translation>智能委托，根据当前仓位与目标仓位的差额买卖</translation>
+    </message>
+    <message>
+        <source>Cancel all open orders on the account</source>
+        <translation>撤销账户中全部未完成委托</translation>
+    </message>
+    <message>
+        <source>Square off all open positions on the account</source>
+        <translation>平掉账户中所有持仓</translation>
+    </message>
+    <message>
+        <source>Send a trading alert via the notification system or log</source>
+        <translation>通过通知系统或日志发送交易提醒</translation>
+    </message>
+    <message>
+        <source>Waits until the cron expression is next due (this computer's local time), then starts the workflow. Fires once per EXECUTE; the app must stay open while it waits.</source>
+        <translation>等待 Cron 表达式的下次触发时间（本机当地时间）并启动工作流。每次执行只触发一次，等待期间应用必须保持打开。</translation>
+    </message>
+    <message>
+        <source>Fires when the event holds at run time: exchange in / out of its regular session, or the VIX at or above the threshold</source>
+        <translation>运行时若交易所处于指定开闭市状态或 VIX 达到阈值则触发</translation>
+    </message>
+    <message>
+        <source>Trigger when price crosses a threshold</source>
+        <translation>价格穿越阈值时触发</translation>
+    </message>
+    <message>
+        <source>Trigger on news keyword match</source>
+        <translation>新闻匹配关键词时触发</translation>
+    </message>
+    <message>
+        <source>Trigger from an external webhook call (needs the workflow scheduler; never fires yet)</source>
+        <translation>由外部 Webhook 调用触发（需要工作流调度器，暂无法触发）</translation>
+    </message>
+    <message>
+        <source>Fires when the cron expression is due now (exchange local time) and the market is open</source>
+        <translation>交易所当地时间满足 Cron 表达式且市场开市时触发</translation>
+    </message>
+    <message>
+        <source>Get current date/time or format a timestamp</source>
+        <translation>获取当前日期时间或格式化时间戳</translation>
+    </message>
+    <message>
+        <source>Filter items by a field value</source>
+        <translation>按字段值筛选项目</translation>
+    </message>
+    <message>
+        <source>Transform each item in a dataset</source>
+        <translation>转换数据集中的每个项目</translation>
+    </message>
+    <message>
+        <source>Summarize data (sum, avg, min, max, count)</source>
+        <translation>汇总数据（总和、平均值、最小值、最大值、数量）</translation>
+    </message>
+    <message>
+        <source>Sort data by a field</source>
+        <translation>按字段对数据排序</translation>
+    </message>
+    <message>
+        <source>Join two datasets on a common key</source>
+        <translation>按公共键连接两个数据集</translation>
+    </message>
+    <message>
+        <source>Group data by a field</source>
+        <translation>按字段分组</translation>
+    </message>
+    <message>
+        <source>Remove duplicate items</source>
+        <translation>移除重复项</translation>
+    </message>
+    <message>
+        <source>Limit output to first N items</source>
+        <translation>限制输出前 N 项</translation>
+    </message>
+    <message>
+        <source>Array operations: split, concatenate, flatten, unique</source>
+        <translation>数组操作，包括拆分、连接、展平和去重</translation>
+    </message>
+    <message>
+        <source>Parse an RSS/Atom feed</source>
+        <translation>解析 RSS 或 Atom 订阅源</translation>
+    </message>
+    <message>
+        <source>Encrypt, decrypt, hash, or encode data</source>
+        <translation>加密、解密、哈希或编码数据</translation>
+    </message>
+    <message>
+        <source>Execute SQL queries against a database</source>
+        <translation>对数据库执行 SQL 查询</translation>
+    </message>
+    <message>
+        <source>Execute another workflow as a sub-workflow</source>
+        <translation>将另一个工作流作为子工作流执行</translation>
+    </message>
+    <message>
+        <source>Restructure data (pivot, unpivot, flatten, nest)</source>
+        <translation>重塑数据（透视、逆透视、展平、嵌套）</translation>
+    </message>
+    <message>
+        <source>Pivot rows to columns</source>
+        <translation>将行转为列</translation>
+    </message>
+    <message>
+        <source>Min-max or z-score normalization</source>
+        <translation>最小最大归一化或 Z 分数标准化</translation>
+    </message>
+    <message>
+        <source>Rolling calculations (MA, sum, std, etc.)</source>
+        <translation>滚动计算（均线、总和、标准差等）</translation>
+    </message>
+    <message>
+        <source>Time-shift data by N periods</source>
+        <translation>将数据前移或后移 N 个周期</translation>
+    </message>
+    <message>
+        <source>Change time frequency (1min→1h, daily→weekly)</source>
+        <translation>转换时间频率（分钟线转小时线、日线转周线）</translation>
+    </message>
+    <message>
+        <source>Hold the first value seen under a Cache Key for TTL seconds (later runs get it back)</source>
+        <translation>按缓存键保存首个值，在有效期内后续运行返回此值</translation>
+    </message>
+    <message>
+        <source>Configurable delay between nodes</source>
+        <translation>在节点之间设置延迟</translation>
+    </message>
+    <message>
+        <source>Log data to console/file for debugging</source>
+        <translation>将数据记录到控制台或文件以供调试</translation>
+    </message>
+    <message>
+        <source>Assert a condition — fail workflow if false</source>
+        <translation>断言条件，若不成立则工作流失败</translation>
+    </message>
+    <message>
+        <source>Render string template with {{variable}} substitution</source>
+        <translation>替换 {{variable}} 变量并渲染字符串模板</translation>
+    </message>
+    <message>
+        <source>Email</source>
+        <translation>电子邮件</translation>
+    </message>
+    <message>
+        <source>Send an email notification</source>
+        <translation>发送邮件通知</translation>
+    </message>
+    <message>
+        <source>Send a Slack message</source>
+        <translation>发送 Slack 消息</translation>
+    </message>
+    <message>
+        <source>Send a Discord message</source>
+        <translation>发送 Discord 消息</translation>
+    </message>
+    <message>
+        <source>Send a Telegram message</source>
+        <translation>发送 Telegram 消息</translation>
+    </message>
+    <message>
+        <source>Send an SMS notification</source>
+        <translation>发送短信通知</translation>
+    </message>
+    <message>
+        <source>Send data to a webhook URL</source>
+        <translation>向 Webhook 地址发送数据</translation>
+    </message>
+    <message>
+        <source>'all' or number of days</source>
+        <translation>输入 all 或天数</translation>
+    </message>
+    <message>
+        <source>Alert message</source>
+        <translation>提醒消息</translation>
+    </message>
+    <message>
+        <source>Append additional instructions to the agent's system prompt</source>
+        <translation>向智能体的系统提示词追加指令</translation>
+    </message>
+    <message>
+        <source>Cell range e.g. A1:D100</source>
+        <translation>单元格范围，例如 A1:D100</translation>
+    </message>
+    <message>
+        <source>Chart title</source>
+        <translation>图表标题</translation>
+    </message>
+    <message>
+        <source>Comma-separated keywords</source>
+        <translation>关键词，以逗号分隔</translation>
+    </message>
+    <message>
+        <source>Company ticker</source>
+        <translation>公司证券代码</translation>
+    </message>
+    <message>
+        <source>Comparison value</source>
+        <translation>比较值</translation>
+    </message>
+    <message>
+        <source>Custom headers</source>
+        <translation>自定义请求头</translation>
+    </message>
+    <message>
+        <source>Display label</source>
+        <translation>显示标签</translation>
+    </message>
+    <message>
+        <source>Field containing text</source>
+        <translation>包含文本的字段</translation>
+    </message>
+    <message>
+        <source>Field for cell values</source>
+        <translation>单元格值字段</translation>
+    </message>
+    <message>
+        <source>Field name to filter on</source>
+        <translation>筛选字段名</translation>
+    </message>
+    <message>
+        <source>Field to aggregate</source>
+        <translation>汇总字段</translation>
+    </message>
+    <message>
+        <source>Field to check for duplicates</source>
+        <translation>去重字段</translation>
+    </message>
+    <message>
+        <source>Field to compute on</source>
+        <translation>计算字段</translation>
+    </message>
+    <message>
+        <source>Field to group by</source>
+        <translation>分组字段</translation>
+    </message>
+    <message>
+        <source>Field to join on</source>
+        <translation>连接字段</translation>
+    </message>
+    <message>
+        <source>Field to match records by</source>
+        <translation>记录匹配字段</translation>
+    </message>
+    <message>
+        <source>Field to normalize</source>
+        <translation>归一化字段</translation>
+    </message>
+    <message>
+        <source>Field to operate on</source>
+        <translation>操作字段</translation>
+    </message>
+    <message>
+        <source>Field to pivot into columns</source>
+        <translation>透视为列的字段</translation>
+    </message>
+    <message>
+        <source>Field to shift</source>
+        <translation>移位字段</translation>
+    </message>
+    <message>
+        <source>Field to sort by</source>
+        <translation>排序字段</translation>
+    </message>
+    <message>
+        <source>Field to switch on</source>
+        <translation>分支判断字段</translation>
+    </message>
+    <message>
+        <source>Full API endpoint URL</source>
+        <translation>完整 API 端点 URL</translation>
+    </message>
+    <message>
+        <source>JSONPath query (for query operation)</source>
+        <translation>JSONPath 查询（用于查询操作）</translation>
+    </message>
+    <message>
+        <source>Key for HMAC operations</source>
+        <translation>HMAC 操作密钥</translation>
+    </message>
+    <message>
+        <source>Key to store result</source>
+        <translation>保存结果的键</translation>
+    </message>
+    <message>
+        <source>Leave blank to use active account for broker</source>
+        <translation>留空以使用此券商的当前账户</translation>
+    </message>
+    <message>
+        <source>Log prefix label</source>
+        <translation>日志前缀标签</translation>
+    </message>
+    <message>
+        <source>Name the held value is stored under</source>
+        <translation>缓存值名称</translation>
+    </message>
+    <message>
+        <source>Notification title</source>
+        <translation>通知标题</translation>
+    </message>
+    <message>
+        <source>Optional FRED series id (e.g. GS10). Overrides Preset when set.</source>
+        <translation>可选 FRED 序列 ID（例如 GS10），填写后覆盖预设。</translation>
+    </message>
+    <message>
+        <source>Order ID to cancel</source>
+        <translation>待撤销的委托编号</translation>
+    </message>
+    <message>
+        <source>Order ID to modify</source>
+        <translation>待修改的委托编号</translation>
+    </message>
+    <message>
+        <source>Override To address (optional)</source>
+        <translation>替换收件人地址（可选）</translation>
+    </message>
+    <message>
+        <source>Override To number (optional)</source>
+        <translation>替换收件人号码（可选）</translation>
+    </message>
+    <message>
+        <source>Override channel (optional)</source>
+        <translation>替换频道（可选）</translation>
+    </message>
+    <message>
+        <source>Override webhook URL (optional)</source>
+        <translation>替换 Webhook 地址（可选）</translation>
+    </message>
+    <message>
+        <source>Path to file</source>
+        <translation>文件路径</translation>
+    </message>
+    <message>
+        <source>Qt date format</source>
+        <translation>Qt 日期格式</translation>
+    </message>
+    <message>
+        <source>RSS/Atom feed URL</source>
+        <translation>RSS/Atom 订阅源 URL</translation>
+    </message>
+    <message>
+        <source>Request body</source>
+        <translation>请求体</translation>
+    </message>
+    <message>
+        <source>Row identifier field</source>
+        <translation>行标识字段</translation>
+    </message>
+    <message>
+        <source>SPY or AAPL,MSFT (upstream 'symbol' overrides)</source>
+        <translation>例如 SPY 或 AAPL,MSFT（上游 symbol 覆盖此值）</translation>
+    </message>
+    <message>
+        <source>SQL query</source>
+        <translation>SQL 查询</translation>
+    </message>
+    <message>
+        <source>Ticker symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Ticker symbol (copied to the output)</source>
+        <translation>证券代码（复制到输出）</translation>
+    </message>
+    <message>
+        <source>Token / API key / username:password</source>
+        <translation>令牌 / API 密钥 / 用户名:密码</translation>
+    </message>
+    <message>
+        <source>US-listed stock, ETF or index (^SPX, ^VIX)</source>
+        <translation>美国上市股票、ETF 或指数（^SPX、^VIX）</translation>
+    </message>
+    <message>
+        <source>Variable name</source>
+        <translation>变量名</translation>
+    </message>
+    <message>
+        <source>Variable value</source>
+        <translation>变量值</translation>
+    </message>
+    <message>
+        <source>What do you want to do? (overrides input)</source>
+        <translation>想执行什么操作？（覆盖输入）</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD (optional)</source>
+        <translation>YYYY-MM-DD（可选）</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD, 'nearest' (default) or 'all'</source>
+        <translation>YYYY-MM-DD、nearest（默认）或 all</translation>
+    </message>
+    <message>
+        <source>minute hour day month weekday</source>
+        <translation>分 时 日 月 星期</translation>
+    </message>
+    <message>
+        <source>tag, .class, #id or tag.class (e.g. span.price)</source>
+        <translation>标签、.class、#id 或 tag.class（例如 span.price）</translation>
+    </message>
+    <message>
+        <source>text, html, or an attribute name (href, src, ...)</source>
+        <translation>text、html 或属性名（href、src 等）</translation>
+    </message>
+    <message>
+        <source> Fetches live data through the %1 connector; the API key comes from Settings › Credentials (saving a connection stores its key there).</source>
+        <translation> 通过 %1 连接器获取实时数据。API 密钥来自“设置 › 凭据”（保存连接时会将其密钥存入该处）。</translation>
+    </message>
+    <message>
+        <source> (No live data connector behind this node yet.)</source>
+        <translation>（此节点尚未接入实时数据连接器。）</translation>
+    </message>
+    <message>
+        <source>no live data connector for %1 yet. Use one of the Data Source nodes backed by the Data Sources › Catalog connectors, or a Code node.</source>
+        <translation>%1 暂无实时数据连接器。请使用已接入“数据源 › 目录”连接器的数据源节点，或使用代码节点。</translation>
+    </message>
+    <message>
+        <source>no inbound webhook listener exists in this build, so this trigger can never fire. Use Manual, Schedule, Price Alert or Market Hours Cron.</source>
+        <translation>此版本没有接收 Webhook 的监听器，无法触发该节点。请改用手动触发、定时触发、价格提醒或交易时段定时任务。</translation>
+    </message>
+</context>
+<context>
+    <name>WorkflowOption</name>
+    <message>
+        <source>DAY</source>
+        <translation>当日有效 (DAY)</translation>
+    </message>
+    <message>
+        <source>IOC</source>
+        <translation>立即成交或撤销 (IOC)</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>above</source>
+        <translation>高于</translation>
+    </message>
+    <message>
+        <source>adx_trend</source>
+        <translation>ADX 趋势</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>any</source>
+        <translation>任一</translation>
+    </message>
+    <message>
+        <source>api_key</source>
+        <translation>API 密钥</translation>
+    </message>
+    <message>
+        <source>append</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>asc</source>
+        <translation>升序</translation>
+    </message>
+    <message>
+        <source>avg</source>
+        <translation>平均值</translation>
+    </message>
+    <message>
+        <source>backward_fill</source>
+        <translation>向后填充</translation>
+    </message>
+    <message>
+        <source>balance</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>bar</source>
+        <translation>柱状图</translation>
+    </message>
+    <message>
+        <source>base64_decode</source>
+        <translation>Base64 解码</translation>
+    </message>
+    <message>
+        <source>base64_encode</source>
+        <translation>Base64 编码</translation>
+    </message>
+    <message>
+        <source>basic</source>
+        <translation>基本认证</translation>
+    </message>
+    <message>
+        <source>bearer</source>
+        <translation>Bearer 令牌</translation>
+    </message>
+    <message>
+        <source>below</source>
+        <translation>低于</translation>
+    </message>
+    <message>
+        <source>bollinger_bands</source>
+        <translation>布林带</translation>
+    </message>
+    <message>
+        <source>bollinger_rsi</source>
+        <translation>布林带与 RSI</translation>
+    </message>
+    <message>
+        <source>both</source>
+        <translation>两者</translation>
+    </message>
+    <message>
+        <source>breakout</source>
+        <translation>突破</translation>
+    </message>
+    <message>
+        <source>buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>buy_and_hold</source>
+        <translation>买入并持有</translation>
+    </message>
+    <message>
+        <source>calls</source>
+        <translation>看涨期权</translation>
+    </message>
+    <message>
+        <source>calmar</source>
+        <translation>卡玛比率</translation>
+    </message>
+    <message>
+        <source>cancelled</source>
+        <translation>已撤销</translation>
+    </message>
+    <message>
+        <source>candlestick</source>
+        <translation>K 线图</translation>
+    </message>
+    <message>
+        <source>cashflow</source>
+        <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>clear</source>
+        <translation>清空</translation>
+    </message>
+    <message>
+        <source>compress</source>
+        <translation>压缩</translation>
+    </message>
+    <message>
+        <source>concatenate</source>
+        <translation>拼接</translation>
+    </message>
+    <message>
+        <source>consumer</source>
+        <translation>消费</translation>
+    </message>
+    <message>
+        <source>contains</source>
+        <translation>包含</translation>
+    </message>
+    <message>
+        <source>count</source>
+        <translation>计数</translation>
+    </message>
+    <message>
+        <source>crosses</source>
+        <translation>穿越</translation>
+    </message>
+    <message>
+        <source>custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>debug</source>
+        <translation>调试</translation>
+    </message>
+    <message>
+        <source>decompress</source>
+        <translation>解压</translation>
+    </message>
+    <message>
+        <source>default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>delivery</source>
+        <translation>交割</translation>
+    </message>
+    <message>
+        <source>desc</source>
+        <translation>降序</translation>
+    </message>
+    <message>
+        <source>dual_momentum</source>
+        <translation>双动量</translation>
+    </message>
+    <message>
+        <source>earnings</source>
+        <translation>业绩</translation>
+    </message>
+    <message>
+        <source>ema_crossover</source>
+        <translation>EMA 交叉</translation>
+    </message>
+    <message>
+        <source>energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>equals</source>
+        <translation>等于</translation>
+    </message>
+    <message>
+        <source>error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>exists</source>
+        <translation>存在</translation>
+    </message>
+    <message>
+        <source>filled</source>
+        <translation>已成交</translation>
+    </message>
+    <message>
+        <source>finance</source>
+        <translation>金融</translation>
+    </message>
+    <message>
+        <source>financial</source>
+        <translation>金融</translation>
+    </message>
+    <message>
+        <source>first</source>
+        <translation>首项</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>固定值</translation>
+    </message>
+    <message>
+        <source>flatten</source>
+        <translation>展平</translation>
+    </message>
+    <message>
+        <source>forward_fill</source>
+        <translation>向前填充</translation>
+    </message>
+    <message>
+        <source>generate</source>
+        <translation>生成</translation>
+    </message>
+    <message>
+        <source>greater_than</source>
+        <translation>大于</translation>
+    </message>
+    <message>
+        <source>healthcare</source>
+        <translation>医疗保健</translation>
+    </message>
+    <message>
+        <source>heatmap</source>
+        <translation>热力图</translation>
+    </message>
+    <message>
+        <source>historical_var</source>
+        <translation>历史法 VaR</translation>
+    </message>
+    <message>
+        <source>implied</source>
+        <translation>隐含</translation>
+    </message>
+    <message>
+        <source>income</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>industrial</source>
+        <translation>工业</translation>
+    </message>
+    <message>
+        <source>info</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>information</source>
+        <translation>信息比率</translation>
+    </message>
+    <message>
+        <source>inner</source>
+        <translation>内连接</translation>
+    </message>
+    <message>
+        <source>insert</source>
+        <translation>插入</translation>
+    </message>
+    <message>
+        <source>intraday</source>
+        <translation>日内</translation>
+    </message>
+    <message>
+        <source>keep_first</source>
+        <translation>保留首项</translation>
+    </message>
+    <message>
+        <source>keltner_breakout</source>
+        <translation>肯特纳通道突破</translation>
+    </message>
+    <message>
+        <source>last</source>
+        <translation>末项</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <translation>左连接</translation>
+    </message>
+    <message>
+        <source>less_than</source>
+        <translation>小于</translation>
+    </message>
+    <message>
+        <source>limit</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>line</source>
+        <translation>折线图</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>实盘 (live)</translation>
+    </message>
+    <message>
+        <source>local</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>log</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>margin</source>
+        <translation>保证金</translation>
+    </message>
+    <message>
+        <source>market</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>market_close</source>
+        <translation>收盘</translation>
+    </message>
+    <message>
+        <source>market_open</source>
+        <translation>开盘</translation>
+    </message>
+    <message>
+        <source>materials</source>
+        <translation>原材料</translation>
+    </message>
+    <message>
+        <source>max</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>max_sharpe</source>
+        <translation>最大夏普比率</translation>
+    </message>
+    <message>
+        <source>mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>mean_reversion</source>
+        <translation>均值回归</translation>
+    </message>
+    <message>
+        <source>mean_variance</source>
+        <translation>均值方差</translation>
+    </message>
+    <message>
+        <source>median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>merge_by_key</source>
+        <translation>按键合并</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>min_max</source>
+        <translation>最小值与最大值</translation>
+    </message>
+    <message>
+        <source>min_variance</source>
+        <translation>最小方差</translation>
+    </message>
+    <message>
+        <source>momentum</source>
+        <translation>动量</translation>
+    </message>
+    <message>
+        <source>nest</source>
+        <translation>嵌套</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>not_equals</source>
+        <translation>不等于</translation>
+    </message>
+    <message>
+        <source>notification</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>obv_trend</source>
+        <translation>OBV 趋势</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>未完成</translation>
+    </message>
+    <message>
+        <source>outer</source>
+        <translation>外连接</translation>
+    </message>
+    <message>
+        <source>overview</source>
+        <translation>概览</translation>
+    </message>
+    <message>
+        <source>paper</source>
+        <translation>模拟盘 (paper)</translation>
+    </message>
+    <message>
+        <source>parametric_var</source>
+        <translation>参数法 VaR</translation>
+    </message>
+    <message>
+        <source>parse</source>
+        <translation>解析</translation>
+    </message>
+    <message>
+        <source>percent</source>
+        <translation>百分比</translation>
+    </message>
+    <message>
+        <source>pie</source>
+        <translation>饼图</translation>
+    </message>
+    <message>
+        <source>pivot</source>
+        <translation>透视</translation>
+    </message>
+    <message>
+        <source>puts</source>
+        <translation>看跌期权</translation>
+    </message>
+    <message>
+        <source>query</source>
+        <translation>查询</translation>
+    </message>
+    <message>
+        <source>raw</source>
+        <translation>原始值</translation>
+    </message>
+    <message>
+        <source>read</source>
+        <translation>读取</translation>
+    </message>
+    <message>
+        <source>real_estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>realized</source>
+        <translation>已实现</translation>
+    </message>
+    <message>
+        <source>research</source>
+        <translation>研究</translation>
+    </message>
+    <message>
+        <source>reverse</source>
+        <translation>反转</translation>
+    </message>
+    <message>
+        <source>right</source>
+        <translation>右连接</translation>
+    </message>
+    <message>
+        <source>risk_parity</source>
+        <translation>风险平价</translation>
+    </message>
+    <message>
+        <source>robust</source>
+        <translation>稳健</translation>
+    </message>
+    <message>
+        <source>rolling_vol</source>
+        <translation>滚动波动率</translation>
+    </message>
+    <message>
+        <source>scatter</source>
+        <translation>散点图</translation>
+    </message>
+    <message>
+        <source>select</source>
+        <translation>查询</translation>
+    </message>
+    <message>
+        <source>sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>sharpe</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>shuffle</source>
+        <translation>随机打乱</translation>
+    </message>
+    <message>
+        <source>sma_crossover</source>
+        <translation>SMA 交叉</translation>
+    </message>
+    <message>
+        <source>sortino</source>
+        <translation>索提诺比率</translation>
+    </message>
+    <message>
+        <source>split</source>
+        <translation>拆分</translation>
+    </message>
+    <message>
+        <source>std</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>stochastic</source>
+        <translation>随机指标</translation>
+    </message>
+    <message>
+        <source>stop</source>
+        <translation>止损市价</translation>
+    </message>
+    <message>
+        <source>stop_limit</source>
+        <translation>止损限价</translation>
+    </message>
+    <message>
+        <source>stringify</source>
+        <translation>转为字符串</translation>
+    </message>
+    <message>
+        <source>sum</source>
+        <translation>总和</translation>
+    </message>
+    <message>
+        <source>technology</source>
+        <translation>科技</translation>
+    </message>
+    <message>
+        <source>trend_following</source>
+        <translation>趋势跟踪</translation>
+    </message>
+    <message>
+        <source>triple_ma</source>
+        <translation>三均线</translation>
+    </message>
+    <message>
+        <source>unique</source>
+        <translation>去重</translation>
+    </message>
+    <message>
+        <source>unpivot</source>
+        <translation>逆透视</translation>
+    </message>
+    <message>
+        <source>update</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>utilities</source>
+        <translation>公用事业</translation>
+    </message>
+    <message>
+        <source>vix_level</source>
+        <translation>VIX 水平</translation>
+    </message>
+    <message>
+        <source>volatility_breakout</source>
+        <translation>波动率突破</translation>
+    </message>
+    <message>
+        <source>volatility_spike</source>
+        <translation>波动率飙升</translation>
+    </message>
+    <message>
+        <source>warn</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>williams_r</source>
+        <translation>威廉 %R</translation>
+    </message>
+    <message>
+        <source>write</source>
+        <translation>写入</translation>
+    </message>
+    <message>
+        <source>z_score</source>
+        <translation>Z 分数</translation>
+    </message>
+    <message>
+        <source>zero</source>
+        <translation>零</translation>
+    </message>
+</context>
+<context>
+    <name>BacktestEngine</name>
+    <message>
+        <source>Insufficient data: %1 bars (need at least %2 — %3 for indicator warm-up plus 10 to trade).</source>
+        <translation>数据不足：现有 %1 根 K 线，至少需要 %2 根（指标预热 %3 根，另需 10 根用于交易）。</translation>
+    </message>
+    <message>
+        <source>Initial capital must be positive.</source>
+        <translation>初始资金必须大于 0。</translation>
+    </message>
+    <message>
+        <source>Backtest cancelled.</source>
+        <translation>回测已取消。</translation>
+    </message>
+    <message>
+        <source>The entry rule never fired; it reported errors such as: %1</source>
+        <translation>入场规则从未触发，报错示例：%1</translation>
+    </message>
+    <message>
+        <source>The entry rule never fired over this period.</source>
+        <translation>入场规则在此期间从未触发。</translation>
+    </message>
+    <message>
+        <source>A position still open on the last bar was closed at its close (costs included).</source>
+        <translation>最后一根 K 线仍有持仓，已按收盘价平仓（计入成本）。</translation>
+    </message>
+    <message>
+        <source>The tested period is %1 days: CAGR and Calmar extrapolate it to a year.</source>
+        <translation>回测区间为 %1 天，复合年增长率和卡玛比率按此区间年化推算。</translation>
+    </message>
+    <message>
+        <source>No costs applied: results are GROSS (no commission, taxes or slippage) and overstate what a live account would earn.</source>
+        <translation>未计成本：结果为毛收益（不含佣金、税费或滑点），会高估实盘收益。</translation>
+    </message>
+    <message>
+        <source>%1 entry signal(s) could not be filled: one lot (%2 units) at %3 costs more than the %4 allocated (capital × position size). Raise the capital or the position size, or lower the lot size.</source>
+        <translation>%1 个入场信号未能成交：以 %3 买入一手（%2 个单位）的金额高于分配资金 %4（资金 × 仓位比例）。请增加资金或仓位比例，或减少每手数量。</translation>
+    </message>
+    <message>
+        <source>Daily bars cannot tell whether the stop or the target was touched first; a bar that touches both is counted as a stop.</source>
+        <translation>日线无法区分先触及止损还是止盈。如果同一根 K 线触及两者，则按止损处理。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::algo::FnoLegRuleEditor</name>
+    <message>
+        <source>B/S</source>
+        <translation>买卖</translation>
+    </message>
+    <message>
+        <source>Lots</source>
+        <translation>手数</translation>
+    </message>
+    <message>
+        <source>Strike</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Add Leg</source>
+        <translation>添加合约腿</translation>
+    </message>
+    <message>
+        <source>Futures legs are not supported yet — change this leg to CE or PE</source>
+        <translation>暂不支持期货腿，请将此腿改为 CE 或 PE</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>CE</source>
+        <translation>看涨 (CE)</translation>
+    </message>
+    <message>
+        <source>PE</source>
+        <translation>看跌 (PE)</translation>
+    </message>
+    <message>
+        <source>FUT</source>
+        <translation>期货 (FUT)</translation>
+    </message>
+    <message>
+        <source>ATM</source>
+        <translation>平值 (ATM)</translation>
+    </message>
+    <message>
+        <source>ATM_OFFSET</source>
+        <translation>平值偏移</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>按 Delta</translation>
+    </message>
+    <message>
+        <source>ABSOLUTE</source>
+        <translation>指定行权价</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::algo::RuleTableEditor</name>
+    <message>
+        <source>“%1” is not a number (%2).</source>
+        <translation>“%1”不是数字（%2）。</translation>
+    </message>
+    <message>
+        <source>%1 must be between %2 and %3.</source>
+        <translation>%1 必须介于 %2 和 %3 之间。</translation>
+    </message>
+    <message>
+        <source>PRICE &amp; VOLUME</source>
+        <translation>价格与成交量</translation>
+    </message>
+    <message>
+        <source>MOVING AVERAGES</source>
+        <translation>移动平均线</translation>
+    </message>
+    <message>
+        <source>MOMENTUM</source>
+        <translation>动量</translation>
+    </message>
+    <message>
+        <source>VOLATILITY</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>ANY</source>
+        <translation>任一</translation>
+    </message>
+    <message>
+        <source>Match all rules (AND)</source>
+        <translation>满足全部规则（且）</translation>
+    </message>
+    <message>
+        <source>Match any rule (OR)</source>
+        <translation>满足任一规则（或）</translation>
+    </message>
+    <message>
+        <source>Every rule must hold (AND)</source>
+        <translation>每条规则都须成立（且）</translation>
+    </message>
+    <message>
+        <source>One rule is enough (OR)</source>
+        <translation>任一规则成立即可（或）</translation>
+    </message>
+    <message>
+        <source>+ RULE</source>
+        <translation>+ 规则</translation>
+    </message>
+    <message>
+        <source>Add a rule (Enter in a rule adds one below it)</source>
+        <translation>添加规则（在规则中按回车可在下方新增一条）</translation>
+    </message>
+    <message>
+        <source>Add rule</source>
+        <translation>添加规则</translation>
+    </message>
+    <message>
+        <source>+ GROUP</source>
+        <translation>+ 分组</translation>
+    </message>
+    <message>
+        <source>Add a group of rules that combine with their own ALL / ANY</source>
+        <translation>添加规则组，可独立设置满足全部或任一规则</translation>
+    </message>
+    <message>
+        <source>Add group</source>
+        <translation>添加分组</translation>
+    </message>
+    <message>
+        <source>IF</source>
+        <translation>左侧指标</translation>
+    </message>
+    <message>
+        <source>IS</source>
+        <translation>运算符</translation>
+    </message>
+    <message>
+        <source>PARAMS</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>THAN</source>
+        <translation>比较对象</translation>
+    </message>
+    <message>
+        <source>VALUE / PARAMS</source>
+        <translation>数值 / 参数</translation>
+    </message>
+    <message>
+        <source>BARS AGO</source>
+        <translation>回溯根数</translation>
+    </message>
+    <message>
+        <source>Compare with an earlier bar: left · right operand (0 = the current bar)</source>
+        <translation>与之前的 K 线比较，左侧 · 右侧（0 表示当前 K 线）</translation>
+    </message>
+    <message>
+        <source>Indicator parameters, comma separated (hover a field for their names)</source>
+        <translation>指标参数，用逗号分隔（悬停可查看参数名）</translation>
+    </message>
+    <message>
+        <source>No entry rule yet — click a TEMPLATE above, or + RULE.</source>
+        <translation>尚无入场规则，请选择上方模板或点击“+ 规则”。</translation>
+    </message>
+    <message>
+        <source>No exit rule — the position closes only by stop-loss, take-profit or trailing stop. + RULE adds one.</source>
+        <translation>未设置离场规则，仅通过止损、止盈或移动止损平仓。点击“+ 规则”可添加。</translation>
+    </message>
+    <message>
+        <source>No rule yet — pick a preset, or + RULE.</source>
+        <translation>尚无规则，请选择预设或点击“+ 规则”。</translation>
+    </message>
+    <message>
+        <source>Compare with a number</source>
+        <translation>与数值比较</translation>
+    </message>
+    <message>
+        <source>Left indicator parameters</source>
+        <translation>左侧指标参数</translation>
+    </message>
+    <message>
+        <source>crosses above</source>
+        <translation>上穿</translation>
+    </message>
+    <message>
+        <source>crosses below</source>
+        <translation>下穿</translation>
+    </message>
+    <message>
+        <source>rising</source>
+        <translation>上升</translation>
+    </message>
+    <message>
+        <source>touches</source>
+        <translation>触及</translation>
+    </message>
+    <message>
+        <source>between</source>
+        <translation>介于</translation>
+    </message>
+    <message>
+        <source>falling</source>
+        <translation>下降</translation>
+    </message>
+    <message>
+        <source>greater than</source>
+        <translation>大于</translation>
+    </message>
+    <message>
+        <source>greater than or equal</source>
+        <translation>大于等于</translation>
+    </message>
+    <message>
+        <source>less than</source>
+        <translation>小于</translation>
+    </message>
+    <message>
+        <source>less than or equal</source>
+        <translation>小于等于</translation>
+    </message>
+    <message>
+        <source>meets or passes through the level between two bars</source>
+        <translation>在两根 K 线之间触及或穿过该水平</translation>
+    </message>
+    <message>
+        <source>was at or below on the previous bar, above now</source>
+        <translation>上一根 K 线时不高于该值，当前高于该值</translation>
+    </message>
+    <message>
+        <source>higher than on the previous bar</source>
+        <translation>高于上一根 K 线的值</translation>
+    </message>
+    <message>
+        <source>was at or above on the previous bar, below now</source>
+        <translation>上一根 K 线时不低于该值，当前低于该值</translation>
+    </message>
+    <message>
+        <source>inside a range (both ends included)</source>
+        <translation>位于区间内（含两端）</translation>
+    </message>
+    <message>
+        <source>lower than on the previous bar</source>
+        <translation>低于上一根 K 线的值</translation>
+    </message>
+    <message>
+        <source>A number (price, level, threshold)</source>
+        <translation>数值（价格、水平或阈值）</translation>
+    </message>
+    <message>
+        <source>and</source>
+        <translation>且</translation>
+    </message>
+    <message>
+        <source>Upper bound</source>
+        <translation>上限</translation>
+    </message>
+    <message>
+        <source>Upper end of the range</source>
+        <translation>区间上限</translation>
+    </message>
+    <message>
+        <source>Right indicator parameters</source>
+        <translation>右侧指标参数</translation>
+    </message>
+    <message>
+        <source>Left operand bars ago</source>
+        <translation>左侧回溯根数</translation>
+    </message>
+    <message>
+        <source>Left operand: bars ago (0 = the current bar)</source>
+        <translation>左侧回溯的 K 线根数（0 为当前 K 线）</translation>
+    </message>
+    <message>
+        <source>Right operand bars ago</source>
+        <translation>右侧回溯根数</translation>
+    </message>
+    <message>
+        <source>Right operand: bars ago (0 = the current bar)</source>
+        <translation>右侧回溯的 K 线根数（0 为当前 K 线）</translation>
+    </message>
+    <message>
+        <source>Remove this rule (Delete on its combo, Ctrl+Delete anywhere in the row)</source>
+        <translation>删除此规则（在下拉框按 Delete，或在行内按 Ctrl+Delete）</translation>
+    </message>
+    <message>
+        <source>%1 parameters: %2</source>
+        <translation>%1 的参数：%2</translation>
+    </message>
+    <message>
+        <source>Lower end of the range</source>
+        <translation>区间下限</translation>
+    </message>
+    <message>
+        <source>Enter a number.</source>
+        <translation>请输入数字。</translation>
+    </message>
+    <message>
+        <source>Enter the upper bound.</source>
+        <translation>请输入上限。</translation>
+    </message>
+    <message>
+        <source>ALL of</source>
+        <translation>全部满足</translation>
+    </message>
+    <message>
+        <source>ANY of</source>
+        <translation>任一满足</translation>
+    </message>
+    <message>
+        <source>Group logic</source>
+        <translation>组内逻辑</translation>
+    </message>
+    <message>
+        <source>How the rules inside this group combine</source>
+        <translation>组内规则的组合方式</translation>
+    </message>
+    <message>
+        <source>NOT</source>
+        <translation>取反</translation>
+    </message>
+    <message>
+        <source>The group holds when its rules do NOT</source>
+        <translation>组内条件不成立时，该组成立</translation>
+    </message>
+    <message>
+        <source>Add rule to group</source>
+        <translation>向组内添加规则</translation>
+    </message>
+    <message>
+        <source>Remove this group and its rules</source>
+        <translation>删除此组及组内规则</translation>
+    </message>
+    <message>
+        <source>Rule %1</source>
+        <translation>规则 %1</translation>
+    </message>
+    <message>
+        <source>%1: left operand</source>
+        <translation>%1：左侧指标</translation>
+    </message>
+    <message>
+        <source>%1: operator</source>
+        <translation>%1：运算符</translation>
+    </message>
+    <message>
+        <source>%1: right operand</source>
+        <translation>%1：比较对象</translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation>移除 %1</translation>
+    </message>
+    <message>
+        <source>GROUP %1</source>
+        <translation>第 %1 组</translation>
+    </message>
+    <message>
+        <source>! Rule %1: %2</source>
+        <translation>！规则 %1：%2</translation>
+    </message>
+    <message>
+        <source>TREND</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <source>ALL</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::algo::SymbolChipInput</name>
+    <message>
+        <source>Remove %1</source>
+        <translation>移除 %1</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>type a ticker…</source>
+        <translation>输入代码…</translation>
+    </message>
+    <message>
+        <source>Add symbol</source>
+        <translation>添加代码</translation>
+    </message>
+    <message>
+        <source>Type a ticker or name; Enter / Tab / comma adds it, Backspace in an empty field removes the last symbol</source>
+        <translation>输入代码或名称，按回车、Tab 或逗号添加，输入框为空时按退格键删除最后一个代码</translation>
+    </message>
+</context>
+<context>
+    <name>StrategyBuilderPanel</name>
+    <message>
+        <source>• %1 '%2 crosses above %3' — price %4 is already above; it can never cross up.</source>
+        <translation>• %1“%2 上穿 %3” — 价格 %4 已在上方，无法上穿。</translation>
+    </message>
+    <message>
+        <source>• %1 '%2 crosses below %3' — price %4 is already below; it can never cross down.</source>
+        <translation>• %1“%2 下穿 %3” — 价格 %4 已在下方，无法下穿。</translation>
+    </message>
+    <message>
+        <source>• %1 '%2 %3 %4' — threshold is %5 away from price %6.</source>
+        <translation>• %1“%2 %3 %4” — 阈值与价格 %6 相差 %5。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::ScannerView</name>
+    <message>
+        <source>Symbols</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Data source</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Broker account</source>
+        <translation>券商账户</translation>
+    </message>
+    <message>
+        <source>BARS</source>
+        <translation>K 线</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>SOURCE</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>ACCOUNT</source>
+        <translation>账户</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Select a result to see its chart</source>
+        <translation>选择结果以查看图表</translation>
+    </message>
+    <message>
+        <source>No bars for %1</source>
+        <translation>%1 无可用 K 线</translation>
+    </message>
+    <message>
+        <source>Universe</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>UNIVERSE</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>✓ MET</source>
+        <translation>✓ 满足</translation>
+    </message>
+    <message>
+        <source>PRESET</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>RANGE</source>
+        <translation>范围</translation>
+    </message>
+    <message>
+        <source>▲ BULLISH</source>
+        <translation>▲ 看涨</translation>
+    </message>
+    <message>
+        <source>▼ BEARISH</source>
+        <translation>▼ 看跌</translation>
+    </message>
+    <message>
+        <source>NEUTRAL</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>Change against the previous session's close</source>
+        <translation>相对上一交易日收盘价的变化</translation>
+    </message>
+    <message>
+        <source>%1 of %2 rules hold on the last bar</source>
+        <translation>最新一根 K 线满足 %1 / %2 条规则</translation>
+    </message>
+    <message>
+        <source>Double-click a row (or Enter) to backtest the symbol in the Builder</source>
+        <translation>双击行或按回车在构建器中回测该代码</translation>
+    </message>
+    <message>
+        <source>PRICE</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>CHG %</source>
+        <translation>涨跌幅 %</translation>
+    </message>
+    <message>
+        <source>SIGNAL</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>MATCH</source>
+        <translation>匹配</translation>
+    </message>
+    <message>
+        <source>SCANNING…</source>
+        <translation>正在扫描…</translation>
+    </message>
+    <message>
+        <source>RUN SCAN</source>
+        <translation>开始扫描</translation>
+    </message>
+    <message>
+        <source>Scan the symbols with these rules now (Ctrl+Enter)</source>
+        <translation>立即使用这些规则扫描代码（Ctrl+Enter）</translation>
+    </message>
+    <message>
+        <source>CREATE ALERT</source>
+        <translation>创建提醒</translation>
+    </message>
+    <message>
+        <source>Watch these rules in the background: opens ALERTS pre-filled (nothing starts until you save the watch there)</source>
+        <translation>后台监控这些规则，打开已预填的提醒页面，保存监控后才会启动</translation>
+    </message>
+    <message>
+        <source>OPEN IN BUILDER</source>
+        <translation>在构建器中打开</translation>
+    </message>
+    <message>
+        <source>Backtest the selected result's symbol in the Builder (Ctrl+B)</source>
+        <translation>在构建器中回测所选结果的代码（Ctrl+B）</translation>
+    </message>
+    <message>
+        <source>EXPORT CSV…</source>
+        <translation>导出 CSV…</translation>
+    </message>
+    <message>
+        <source>The results as CSV: plain numbers and a currency column (Ctrl+E)</source>
+        <translation>以 CSV 格式导出结果，使用纯数字和独立币种列（Ctrl+E）</translation>
+    </message>
+    <message>
+        <source>Preset rule set</source>
+        <translation>预设规则集</translation>
+    </message>
+    <message>
+        <source>A ready-made condition set; edit it in RULES</source>
+        <translation>现成条件集，可在“规则”中编辑</translation>
+    </message>
+    <message>
+        <source>Symbol lists: region large caps, your saved lists, NSE lists — LOAD puts them in SYMBOLS</source>
+        <translation>代码列表包括地区大盘股、已保存列表及 NSE 列表。点击“加载”可填入代码栏</translation>
+    </message>
+    <message>
+        <source>Bar size</source>
+        <translation>K 线周期</translation>
+    </message>
+    <message>
+        <source>The rules are evaluated on the last bar of this size</source>
+        <translation>按该周期最新一根 K 线评估规则</translation>
+    </message>
+    <message>
+        <source>History range</source>
+        <translation>历史区间</translation>
+    </message>
+    <message>
+        <source>How much history is fetched for the indicators</source>
+        <translation>为计算指标获取的历史数据范围</translation>
+    </message>
+    <message>
+        <source>The broker the bars come from (Auto / Broker only)</source>
+        <translation>提供 K 线的券商（自动 / 仅券商）</translation>
+    </message>
+    <message>
+        <source>LOAD</source>
+        <translation>加载</translation>
+    </message>
+    <message>
+        <source>Replace SYMBOLS with the chosen list</source>
+        <translation>用所选列表替换代码栏内容</translation>
+    </message>
+    <message>
+        <source>Load list</source>
+        <translation>加载列表</translation>
+    </message>
+    <message>
+        <source>SAVE LIST…</source>
+        <translation>保存列表…</translation>
+    </message>
+    <message>
+        <source>Save SYMBOLS as a named list (Universe tab and here)</source>
+        <translation>将代码保存为命名列表，可在标的池和此页使用</translation>
+    </message>
+    <message>
+        <source>Save list</source>
+        <translation>保存列表</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>Results</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Symbols the scan could not evaluate, and why</source>
+        <translation>无法评估的代码及原因</translation>
+    </message>
+    <message>
+        <source>Select a result: its candles and the value each rule was evaluated on appear here.</source>
+        <translation>选择一项结果，在这里查看其 K 线及各条规则评估时使用的数值。</translation>
+    </message>
+    <message>
+        <source>BARS · broker or Yahoo Finance</source>
+        <translation>K 线 · 券商或 Yahoo Finance</translation>
+    </message>
+    <message numerus="yes">
+        <source>! %n NOT EVALUATED</source>
+        <translation>
+            <numerusform>！%n 项未评估</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>SCANNING</source>
+        <translation>扫描中</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>%1 match(es) · %2 symbols evaluated</source>
+        <translation>%1 项匹配 · 已评估 %2 个代码</translation>
+    </message>
+    <message>
+        <source>%1 of %2 rules hold on the last bar · %3</source>
+        <translation>最新一根 K 线满足 %1 / %2 条规则 · %3</translation>
+    </message>
+    <message>
+        <source>▲ bullish</source>
+        <translation>▲ 看涨</translation>
+    </message>
+    <message>
+        <source>▼ bearish</source>
+        <translation>▼ 看跌</translation>
+    </message>
+    <message>
+        <source>neutral</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>✗ NOT</source>
+        <translation>✗ 不满足</translation>
+    </message>
+    <message>
+        <source>The value the rule was evaluated on</source>
+        <translation>评估规则时使用的数值</translation>
+    </message>
+</context>
+<context>
+    <name>AlgoDeployment</name>
+    <message>
+        <source>BUY</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>LONG</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>SHORT</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>实盘</translation>
+    </message>
+    <message>
+        <source>paper</source>
+        <translation>模拟盘</translation>
+    </message>
+    <message>
+        <source>order</source>
+        <translation>委托</translation>
+    </message>
+    <message>
+        <source>entry</source>
+        <translation>入场</translation>
+    </message>
+    <message>
+        <source>exit</source>
+        <translation>离场</translation>
+    </message>
+    <message>
+        <source>ENTRY</source>
+        <translation>入场</translation>
+    </message>
+    <message>
+        <source>EXIT</source>
+        <translation>离场</translation>
+    </message>
+    <message>
+        <source>stopped</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>crashed</source>
+        <translation>异常退出</translation>
+    </message>
+    <message>
+        <source>reject</source>
+        <translation>拒单</translation>
+    </message>
+    <message>
+        <source>risk</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>signal</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>fill</source>
+        <translation>成交</translation>
+    </message>
+    <message>
+        <source>info</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>start</source>
+        <translation>启动</translation>
+    </message>
+    <message>
+        <source>stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>pause</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <source>resume</source>
+        <translation>恢复</translation>
+    </message>
+</context>
+<context>
+    <name>AlgoIndicator</name>
+    <message>
+        <source>Close</source>
+        <translation>收盘价</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>最高价</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>最低价</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>Stochastic</source>
+        <translation>随机指标</translation>
+    </message>
+    <message>
+        <source>Williams %R</source>
+        <translation>威廉 %R</translation>
+    </message>
+    <message>
+        <source>Rate of Change</source>
+        <translation>变动率</translation>
+    </message>
+    <message>
+        <source>Ichimoku</source>
+        <translation>一目均衡表</translation>
+    </message>
+    <message>
+        <source>Bollinger Bands</source>
+        <translation>布林带</translation>
+    </message>
+    <message>
+        <source>Keltner Channel</source>
+        <translation>肯特纳通道</translation>
+    </message>
+    <message>
+        <source>Donchian Channel</source>
+        <translation>唐奇安通道</translation>
+    </message>
+    <message>
+        <source>On Balance Volume</source>
+        <translation>能量潮</translation>
+    </message>
+    <message>
+        <source>Chaikin Money Flow</source>
+        <translation>蔡金资金流量</translation>
+    </message>
+    <message>
+        <source>Volume Window Δ%</source>
+        <translation>区间成交量变化率 %</translation>
+    </message>
+    <message>
+        <source>signal line</source>
+        <translation>信号线</translation>
+    </message>
+    <message>
+        <source>histogram</source>
+        <translation>柱状图</translation>
+    </message>
+    <message>
+        <source>plus di</source>
+        <translation>+DI</translation>
+    </message>
+    <message>
+        <source>minus di</source>
+        <translation>-DI</translation>
+    </message>
+    <message>
+        <source>direction</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>up</source>
+        <translation>上行</translation>
+    </message>
+    <message>
+        <source>down</source>
+        <translation>下行</translation>
+    </message>
+    <message>
+        <source>tenkan sen</source>
+        <translation>转换线</translation>
+    </message>
+    <message>
+        <source>kijun sen</source>
+        <translation>基准线</translation>
+    </message>
+    <message>
+        <source>senkou a</source>
+        <translation>先行带 A</translation>
+    </message>
+    <message>
+        <source>senkou b</source>
+        <translation>先行带 B</translation>
+    </message>
+    <message>
+        <source>upper</source>
+        <translation>上轨</translation>
+    </message>
+    <message>
+        <source>middle</source>
+        <translation>中轨</translation>
+    </message>
+    <message>
+        <source>lower</source>
+        <translation>下轨</translation>
+    </message>
+    <message>
+        <source>width</source>
+        <translation>带宽</translation>
+    </message>
+</context>
+<context>
+    <name>AlgoUniverses</name>
+    <message>
+        <source>NSE — largest NIFTY 50 names (20, partial)</source>
+        <translation>NSE — NIFTY 50 中规模最大的 20 只股票（部分成分股）</translation>
+    </message>
+    <message>
+        <source>Your list (%1)</source>
+        <translation>我的列表（%1）</translation>
+    </message>
+    <message>
+        <source>%1 — large caps (%2)</source>
+        <translation>%1 — 大盘股（%2）</translation>
+    </message>
+    <message>
+        <source>Region large-cap list from the market profile (a short list, not an index).</source>
+        <translation>市场配置中的地区大盘股简表，不代表指数。</translation>
+    </message>
+    <message>
+        <source>Built-in partial list: 20 of the 50 NIFTY constituents. Import the full index through %1.</source>
+        <translation>内置部分列表：50 只 NIFTY 成分股中的 20 只。可通过 %1 导入完整指数。</translation>
+    </message>
+    <message>
+        <source>NSE — Bank NIFTY (12)</source>
+        <translation>NSE — Bank NIFTY（12）</translation>
+    </message>
+    <message>
+        <source>Built-in list; index constituents change — check against the exchange's current list.</source>
+        <translation>内置列表，指数成分股可能变动，请与交易所最新列表核对。</translation>
+    </message>
+    <message>
+        <source>A list needs a name and at least one symbol.</source>
+        <translation>列表需有名称且至少包含一个代码。</translation>
+    </message>
+</context>
+<context>
+    <name>ArenaModelReadiness</name>
+    <message>
+        <source>needs API key</source>
+        <translation>需要 API 密钥</translation>
+    </message>
+    <message>
+        <source>Add an API key for %1 in Settings &gt; LLM Configuration, then reopen this wizard.</source>
+        <translation>请在“设置 &gt; 大语言模型配置”中添加 %1 的 API 密钥，然后重新打开向导。</translation>
+    </message>
+    <message>
+        <source>explicit only: ≈480 calls per agent per day at the 3-minute cadence, billed to your %1 API key and its rate limits</source>
+        <translation>仅限明确选择：每 3 分钟一轮时，每个智能体每日约调用 480 次，按你的 %1 API 密钥计费并受其速率限制</translation>
+    </message>
+    <message>
+        <source>Needs your OK</source>
+        <translation>需要确认</translation>
+    </message>
+    <message>
+        <source>Workbench only — sign in with an API key</source>
+        <translation>仅限工作台，请使用 API 密钥登录</translation>
+    </message>
+    <message>
+        <source>Workbench only — your “subscription only” setting removes the API key</source>
+        <translation>仅限工作台，“仅订阅”设置会移除 API 密钥</translation>
+    </message>
+    <message>
+        <source>Signed out</source>
+        <translation>已退出登录</translation>
+    </message>
+    <message>
+        <source>Rate limited</source>
+        <translation>已限流</translation>
+    </message>
+    <message>
+        <source>Workbench only</source>
+        <translation>仅限工作台</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>未安装</translation>
+    </message>
+    <message>
+        <source>Detecting…</source>
+        <translation>检测中…</translation>
+    </message>
+</context>
+<context>
+    <name>ArenaStatus</name>
+    <message>
+        <source>running</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>paused</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <source>ended</source>
+        <translation>已结束</translation>
+    </message>
+    <message>
+        <source>idle</source>
+        <translation>空闲</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>halted_user</source>
+        <translation>用户暂停</translation>
+    </message>
+    <message>
+        <source>halted_circuit</source>
+        <translation>熔断暂停</translation>
+    </message>
+    <message>
+        <source>skipped_no_key</source>
+        <translation>缺少密钥，已跳过</translation>
+    </message>
+    <message>
+        <source>timeout</source>
+        <translation>超时</translation>
+    </message>
+    <message>
+        <source>llm_error</source>
+        <translation>模型调用失败</translation>
+    </message>
+    <message>
+        <source>parse_error</source>
+        <translation>解析失败</translation>
+    </message>
+    <message>
+        <source>ok</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>开仓</translation>
+    </message>
+    <message>
+        <source>close</source>
+        <translation>平仓</translation>
+    </message>
+    <message>
+        <source>hold</source>
+        <translation>持有</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>多头</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>空头</translation>
+    </message>
+    <message>
+        <source>filled</source>
+        <translation>已成交</translation>
+    </message>
+    <message>
+        <source>liquidated</source>
+        <translation>已强平</translation>
+    </message>
+    <message>
+        <source>rejected_risk</source>
+        <translation>风控拒单</translation>
+    </message>
+    <message>
+        <source>pending</source>
+        <translation>待处理</translation>
+    </message>
+    <message>
+        <source>rejected</source>
+        <translation>已拒绝</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::algo::AlgoTradingService</name>
+    <message>
+        <source>No %1 bars between %2 and %3 — the data source only returned history from %4. Intraday history is capped by the provider; pick a more recent range.</source>
+        <translation>%2 至 %3 之间没有 %1 K 线，数据源仅返回 %4 起的历史数据。服务商对日内历史数据有限制，请选择更近的区间。</translation>
+    </message>
+    <message>
+        <source>Loading %1 bars…</source>
+        <translation>正在加载 %1 K 线…</translation>
+    </message>
+    <message>
+        <source>No price data for %1</source>
+        <translation>%1 无价格数据</translation>
+    </message>
+    <message>
+        <source>Running %1 bars…</source>
+        <translation>正在处理 %1 根 K 线…</translation>
+    </message>
+    <message>
+        <source>Simulating…</source>
+        <translation>正在模拟…</translation>
+    </message>
+    <message>
+        <source>Backtest failed</source>
+        <translation>回测失败</translation>
+    </message>
+    <message>
+        <source>Give at least one stop-loss and one take-profit value.</source>
+        <translation>请至少提供一个止损值和一个止盈值。</translation>
+    </message>
+    <message>
+        <source>Not enough bars for a sweep: %1 evaluated bars (need at least 30 in-sample).</source>
+        <translation>K 线不足以进行参数扫描：可评估 %1 根（样本内至少需要 30 根）。</translation>
+    </message>
+    <message>
+        <source>Cell %1 of %2…</source>
+        <translation>第 %1 / %2 个组合…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::algo::rules</name>
+    <message>
+        <source>crosses above</source>
+        <translation>上穿</translation>
+    </message>
+    <message>
+        <source>crosses below</source>
+        <translation>下穿</translation>
+    </message>
+    <message>
+        <source>touches</source>
+        <translation>触及</translation>
+    </message>
+    <message>
+        <source>%1 to %2</source>
+        <translation>%1 至 %2</translation>
+    </message>
+    <message>
+        <source>Pick an indicator.</source>
+        <translation>请选择指标。</translation>
+    </message>
+    <message>
+        <source>Unknown indicator “%1”.</source>
+        <translation>未知指标“%1”。</translation>
+    </message>
+    <message>
+        <source>Pick an operator.</source>
+        <translation>请选择运算符。</translation>
+    </message>
+    <message>
+        <source>The lower bound (%1) is above the upper bound (%2).</source>
+        <translation>下限（%1）高于上限（%2）。</translation>
+    </message>
+    <message>
+        <source>%1 can never be between %2 and %3.</source>
+        <translation>%1 不可能介于 %2 和 %3 之间。</translation>
+    </message>
+    <message>
+        <source>Pick the indicator to compare with.</source>
+        <translation>请选择要比较的指标。</translation>
+    </message>
+    <message>
+        <source>%1 is compared with itself — the rule can never change.</source>
+        <translation>%1 与自身比较，规则结果不会变化。</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3 is always true — it would fire on every bar. Enter a level the indicator really crosses, or compare with another indicator.</source>
+        <translation>%1 %2 %3 始终成立，每根 K 线都会触发。请输入指标实际可能穿越的水平，或与其他指标比较。</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3 can never be true: prices stay above 0. Enter a price level or compare with another indicator.</source>
+        <translation>%1 %2 %3 不可能成立，因为价格始终大于 0。请输入价格水平或与其他指标比较。</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3 can never be true (%4 ranges from %5).</source>
+        <translation>%1 %2 %3 不可能成立（%4 的范围为 %5）。</translation>
+    </message>
+    <message>
+        <source> or </source>
+        <translation> 或 </translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> 且 </translation>
+    </message>
+    <message>
+        <source>(empty group)</source>
+        <translation>（空组）</translation>
+    </message>
+    <message>
+        <source>not %1</source>
+        <translation>非 %1</translation>
+    </message>
+    <message>
+        <source>Empty group — add a rule to it or remove it.</source>
+        <translation>分组为空，请添加规则或删除该组。</translation>
+    </message>
+    <message>
+        <source>(indicator)</source>
+        <translation>（指标）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n bar(s) ago</source>
+        <translation>
+            <numerusform>%n 根 K 线前</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 is rising</source>
+        <translation>%1 上升</translation>
+    </message>
+    <message>
+        <source>%1 is falling</source>
+        <translation>%1 下降</translation>
+    </message>
+    <message>
+        <source>%1 is between %2 and %3</source>
+        <translation>%1 介于 %2 和 %3 之间</translation>
+    </message>
+    <message>
+        <source>No entry rule yet.</source>
+        <translation>尚无入场规则。</translation>
+    </message>
+    <message>
+        <source>No exit rule — the position closes only by stop-loss, take-profit or trailing stop.</source>
+        <translation>未设置离场规则，仅通过止损、止盈或移动止损平仓。</translation>
+    </message>
+    <message>
+        <source>No rule yet.</source>
+        <translation>尚无规则。</translation>
+    </message>
+    <message>
+        <source>Enter when %1</source>
+        <translation>入场条件：%1</translation>
+    </message>
+    <message>
+        <source>Exit when %1</source>
+        <translation>离场条件：%1</translation>
+    </message>
+    <message>
+        <source>Match when %1</source>
+        <translation>匹配条件：%1</translation>
+    </message>
+    <message>
+        <source>Alert when %1</source>
+        <translation>提醒条件：%1</translation>
+    </message>
+    <message>
+        <source>Add at least one entry rule.</source>
+        <translation>请至少添加一条入场规则。</translation>
+    </message>
+    <message>
+        <source>The strategy never exits: add an exit rule, a stop-loss, a take-profit or a trailing stop.</source>
+        <translation>该策略不会离场，请添加离场规则、止损、止盈或移动止损。</translation>
+    </message>
+    <message>
+        <source>ENTRY rule %1: %2</source>
+        <translation>入场规则 %1：%2</translation>
+    </message>
+    <message>
+        <source>EXIT rule %1: %2</source>
+        <translation>离场规则 %1：%2</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::workflow::WorkflowService</name>
+    <message>
+        <source>NO %1 ACCOUNT CONFIGURED — this node will fail</source>
+        <translation>未配置 %1 账户，该节点将执行失败</translation>
+    </message>
+    <message>
+        <source>account "%1" (account is in PAPER mode — the broker adapter simulates it)</source>
+        <translation>账户“%1”（模拟模式，由券商适配器模拟）</translation>
+    </message>
+    <message>
+        <source>account "%1" (LIVE account)</source>
+        <translation>账户“%1”（实盘账户）</translation>
+    </message>
+    <message>
+        <source>live-trading MCP tool: %1</source>
+        <translation>实盘交易 MCP 工具：%1</translation>
+    </message>
+    <message>
+        <source>destructive MCP tool: %1</source>
+        <translation>破坏性 MCP 工具：%1</translation>
+    </message>
+    <message>
+        <source>(in sub-workflow: %1)</source>
+        <translation>（子工作流：%1）</translation>
+    </message>
+    <message>
+        <source>Unknown node type '%1' — this build cannot run it.</source>
+        <translation>未知节点类型“%1”，此版本无法运行。</translation>
+    </message>
+    <message>
+        <source>This node cannot run in this build — %1 Disable or remove it to run the rest.</source>
+        <translation>此版本无法运行该节点 — %1 请禁用或移除此节点后运行其余部分。</translation>
+    </message>
+    <message>
+        <source>'%1' needs a number.</source>
+        <translation>“%1”需要数字。</translation>
+    </message>
+    <message>
+        <source>'%1' is required.</source>
+        <translation>“%1”为必填项。</translation>
+    </message>
+    <message>
+        <source>Mode is '%1' — it must be paper or live.</source>
+        <translation>模式为“%1”，必须为 paper 或 live。</translation>
+    </message>
+    <message>
+        <source>Quantity must be greater than 0.</source>
+        <translation>数量必须大于 0。</translation>
+    </message>
+    <message>
+        <source>Order type '%1' is not market, limit, stop or stop_limit.</source>
+        <translation>委托类型“%1”应为 market、limit、stop 或 stop_limit。</translation>
+    </message>
+    <message>
+        <source>A %1 order needs a Limit Price greater than 0.</source>
+        <translation>%1 委托的限价必须大于 0。</translation>
+    </message>
+    <message>
+        <source>A %1 order needs a Trigger Price greater than 0.</source>
+        <translation>%1 委托的触发价必须大于 0。</translation>
+    </message>
+    <message>
+        <source>Stop loss and take profit must both be greater than 0.</source>
+        <translation>止损价和止盈价都必须大于 0。</translation>
+    </message>
+    <message>
+        <source>For a BUY bracket the stop loss must be below the take profit.</source>
+        <translation>买入括号委托的止损价必须低于止盈价。</translation>
+    </message>
+    <message>
+        <source>For a SELL bracket the stop loss must be above the take profit.</source>
+        <translation>卖出括号委托的止损价必须高于止盈价。</translation>
+    </message>
+    <message>
+        <source>The entry price must lie between the stop loss and the take profit.</source>
+        <translation>入场价必须介于止损价与止盈价之间。</translation>
+    </message>
+    <message>
+        <source>Total quantity must be greater than 0.</source>
+        <translation>总数量必须大于 0。</translation>
+    </message>
+    <message>
+        <source>Tranches must be at least 1.</source>
+        <translation>分批次数至少为 1。</translation>
+    </message>
+    <message>
+        <source>Trail value must be greater than 0.</source>
+        <translation>跟踪值必须大于 0。</translation>
+    </message>
+    <message>
+        <source>Part of a cycle: %1. Workflows must be acyclic.</source>
+        <translation>存在环路：%1。工作流不允许出现环路。</translation>
+    </message>
+    <message>
+        <source>Failed to open file: %1</source>
+        <translation>无法打开文件：%1</translation>
+    </message>
+    <message>
+        <source>Invalid JSON workflow file</source>
+        <translation>工作流 JSON 文件无效</translation>
+    </message>
+    <message>
+        <source>Failed to write file: %1</source>
+        <translation>无法写入文件：%1</translation>
+    </message>
+    <message>
+        <source>Failed to write file (disk full?): %1</source>
+        <translation>无法写入文件（磁盘可能已满）：%1</translation>
     </message>
 </context>
 </TS>
