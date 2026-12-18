@@ -70,10 +70,12 @@ struct SetupStatus {
 };
 
 /// What a run installs (see the file header).
-enum class SetupScope : int { Essentials = 0, Full = 1 };
+// Scoped enums default to int. Explicit ": int" here makes Qt 6.8 lupdate
+// drop the namespace from PythonSetupManager and breaks the runtime catalog.
+enum class SetupScope { Essentials = 0, Full = 1 };
 
 /// The four rows the setup UI shows.
-enum class SetupStage : int { Runtime = 0, Trading = 1, AnalyticsCore = 2, AnalyticsFull = 3 };
+enum class SetupStage { Runtime = 0, Trading = 1, AnalyticsCore = 2, AnalyticsFull = 3 };
 inline constexpr int kSetupStageCount = 4;
 
 /// Overall-progress weight per stage (Runtime, Trading, AnalyticsCore, AnalyticsFull)
@@ -82,7 +84,7 @@ inline constexpr std::array<int, kSetupStageCount> kSetupWeightsEssentials{40, 0
 inline constexpr std::array<int, kSetupStageCount> kSetupWeightsFull{10, 25, 15, 50};
 
 /// Deferred: outside this run's scope — optional, installed only on request.
-enum class SetupStageState : int { Waiting, Running, Done, Failed, Skipped, Deferred };
+enum class SetupStageState { Waiting, Running, Done, Failed, Skipped, Deferred };
 
 struct SetupStageInfo {
     SetupStageState state = SetupStageState::Waiting;

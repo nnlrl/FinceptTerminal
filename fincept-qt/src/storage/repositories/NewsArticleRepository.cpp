@@ -1,6 +1,7 @@
 #include "storage/repositories/NewsArticleRepository.h"
 
 #include "core/logging/Logger.h"
+#include "services/news/NewsHeadlineService.h"
 #include "storage/sqlite/Database.h"
 
 #include <QHash>
@@ -138,6 +139,11 @@ NewsArticle NewsArticleRepository::map_row(QSqlQuery& q) {
     a.threat.confidence = q.value(16).toDouble();
     a.source_flag = static_cast<SourceFlag>(q.value(17).toInt());
 
+    a.feed_id = q.value(18).toString();
+    a.public_feed = q.value(19).toBool();
+    if (!q.isNull(20))
+        a.detail_text = q.value(20).toString();
+
     // tickers: stored as JSON array string
     const QString tickers_json = q.value(11).toString();
     if (!tickers_json.isEmpty()) {
@@ -152,13 +158,13 @@ NewsArticle NewsArticleRepository::map_row(QSqlQuery& q) {
 
 NewsArticle NewsArticleRepository::map_row_ext(QSqlQuery& q) {
     NewsArticle a = map_row(q);
-    const QVariant score = q.value(18);
+    const QVariant score = q.value(21);
     if (!score.isNull()) {
         a.sentiment_score = score.toDouble();
         a.sentiment_scored = true;
     }
-    a.event_type = q.value(19).toString();
-    const QString conf_json = q.value(20).toString();
+    a.event_type = q.value(22).toString();
+    const QString conf_json = q.value(23).toString();
     if (!conf_json.isEmpty()) {
         const QJsonArray arr = QJsonDocument::fromJson(conf_json.toUtf8()).array();
         for (const auto& v : arr)
@@ -166,7 +172,7 @@ NewsArticle NewsArticleRepository::map_row_ext(QSqlQuery& q) {
         if (a.ticker_confidence.size() != a.tickers.size())
             a.ticker_confidence.clear(); // inconsistent: treat as unknown
     }
-    const QString unv_json = q.value(21).toString();
+    const QString unv_json = q.value(24).toString();
     if (!unv_json.isEmpty()) {
         for (const auto& v : QJsonDocument::fromJson(unv_json.toUtf8()).array())
             a.unverified_tickers << v.toString();
@@ -198,7 +204,8 @@ QString NewsArticleRepository::select_columns(const QString& alias) const {
     static const char* const base_cols[] = {"id",          "headline",     "summary",     "source",    "region",
                                             "category",    "link",         "sort_ts",     "priority",  "sentiment",
                                             "impact",      "tickers",      "tier",        "lang",      "threat_level",
-                                            "threat_cat",  "threat_conf",  "source_flag"};
+                                            "threat_cat",  "threat_conf",  "source_flag", "feed_id", "public_feed",
+                                            "detail_text"};
     static const char* const ext_cols[] = {"sentiment_score", "event_type", "ticker_conf", "unverified_tickers"};
     const QString prefix = alias.isEmpty() ? QString() : alias + QLatin1Char('.');
     QStringList cols;
@@ -237,32 +244,32 @@ Result<void> NewsArticleRepository::upsert_batch(const QVector<NewsArticle>& art
     if (bt.is_err())
         return bt;
 
-    // The first-seen copy of an article is kept (seen / saved state lives on that
-    // row). Rows stored before validated tagging (ticker_conf '') are re-derived
-    // once from the fresh copy: tone, tags, language, impact and threat — the
-    // old guesser's tickers and the all-"en" language stamp are replaced. The
-    // WHERE keeps every other conflict a no-op, so the FTS update trigger does
-    // not fire on each refresh.
-    const QString sql =
-        ext ? QStringLiteral(
-                  "INSERT INTO news_articles "
-                  "(id, headline, summary, source, region, category, link, sort_ts, "
-                  " priority, sentiment, impact, tickers, tier, lang, "
-                  " threat_level, threat_cat, threat_conf, source_flag, "
-                  " sentiment_score, event_type, ticker_conf, unverified_tickers) "
-                  "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
-                  "ON CONFLICT(id) DO UPDATE SET "
-                  " sentiment = excluded.sentiment, sentiment_score = excluded.sentiment_score, "
-                  " impact = excluded.impact, tickers = excluded.tickers, lang = excluded.lang, "
-                  " threat_level = excluded.threat_level, threat_cat = excluded.threat_cat, "
-                  " threat_conf = excluded.threat_conf, event_type = excluded.event_type, "
-                  " ticker_conf = excluded.ticker_conf, unverified_tickers = excluded.unverified_tickers "
-                  "WHERE COALESCE(news_articles.ticker_conf, '') = ''")
-            : QStringLiteral("INSERT OR IGNORE INTO news_articles "
-                             "(id, headline, summary, source, region, category, link, sort_ts, "
-                             " priority, sentiment, impact, tickers, tier, lang, "
-                             " threat_level, threat_cat, threat_conf, source_flag) "
-                             "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+    // Keep first-seen time, seen/saved state and attribution. Only a fresh
+    // copy from the same source may replace the text and its consent scope.
+    // Avoid firing the FTS update trigger on unchanged refreshes.
+    QString sql = QStringLiteral("INSERT INTO news_articles "
+                                 "(id, headline, summary, source, region, category, link, sort_ts, "
+                                 "priority, sentiment, impact, tickers, tier, lang, "
+                                 "threat_level, threat_cat, threat_conf, source_flag, feed_id, public_feed, detail_text");
+    sql += ext ? QStringLiteral(", sentiment_score, event_type, ticker_conf, unverified_tickers) "
+                                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ")
+               : QStringLiteral(") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ");
+    sql += QStringLiteral("ON CONFLICT(id) DO UPDATE SET "
+                          "headline = excluded.headline, summary = excluded.summary, detail_text = excluded.detail_text, "
+                          "feed_id = excluded.feed_id, public_feed = excluded.public_feed, "
+                          "priority = excluded.priority, sentiment = excluded.sentiment, impact = excluded.impact, "
+                          "tickers = excluded.tickers, lang = excluded.lang, threat_level = excluded.threat_level, "
+                          "threat_cat = excluded.threat_cat, threat_conf = excluded.threat_conf ");
+    if (ext)
+        sql += QStringLiteral(", sentiment_score = excluded.sentiment_score, event_type = excluded.event_type, "
+                              "ticker_conf = excluded.ticker_conf, unverified_tickers = excluded.unverified_tickers ");
+    sql += QStringLiteral("WHERE source IS excluded.source AND ("
+                          "headline IS NOT excluded.headline OR summary IS NOT excluded.summary OR "
+                          "detail_text IS NOT excluded.detail_text OR feed_id IS NOT excluded.feed_id OR "
+                          "public_feed IS NOT excluded.public_feed");
+    if (ext)
+        sql += QStringLiteral(" OR COALESCE(ticker_conf, '') = ''"); // re-tag pre-v058 rows once
+    sql += QLatin1Char(')');
 
     int written = 0;
     for (const auto& a : articles) {
@@ -283,7 +290,10 @@ Result<void> NewsArticleRepository::upsert_batch(const QVector<NewsArticle>& art
                             threat_level_str(a.threat.level),
                             a.threat.category,
                             a.threat.confidence,
-                            static_cast<int>(a.source_flag)};
+                            static_cast<int>(a.source_flag),
+                            a.feed_id,
+                            a.public_feed,
+                            a.detail_text};
         if (ext) {
             params << (a.sentiment_scored ? QVariant(a.sentiment_score) : QVariant(QMetaType(QMetaType::Double)))
                    << a.event_type
@@ -510,59 +520,93 @@ Result<QString> NewsArticleRepository::load_analysis(const QString& url) const {
     return Result<QString>::ok(q.value(0).toString());
 }
 
-// ── search_fts ────────────────────────────────────────────────────────────────
+NewsArticleRepository::Matcher NewsArticleRepository::search_matcher(const QString& text, bool include_translations) {
+    Matcher translated;
+    if (include_translations && !text.isEmpty())
+        translated = services::NewsHeadlineService::cached_matcher(text);
+    return [text, translated = std::move(translated)](const NewsArticle& article) {
+        if (text.isEmpty() || article.headline.contains(text, Qt::CaseInsensitive) ||
+            article.summary.contains(text, Qt::CaseInsensitive) || article.source.contains(text, Qt::CaseInsensitive))
+            return true;
+        for (const auto& ticker : article.tickers)
+            if (ticker.contains(text, Qt::CaseInsensitive))
+                return true;
+        return translated && translated(article);
+    };
+}
 
-Result<QVector<fincept::services::NewsArticle>> NewsArticleRepository::search_fts(const QString& query,
-                                                                                  int64_t since_ts, int limit) const {
+Result<QVector<NewsArticle>> NewsArticleRepository::search_fts(const QString& query, int64_t since_ts, int limit,
+                                                               Matcher matches) const {
+    if (!matches)
+        matches = search_matcher(query);
 
-    // Escape FTS special characters to prevent query parse errors
-    QString safe = query;
-    safe.replace('"', ' ');
-
-    const bool ext = has_analytics_columns();
-    const auto mapper = ext ? map_row_ext : map_row;
-    // Try FTS5 path first
-    const QString fts_sql =
-        since_ts > 0 ? QStringLiteral("SELECT %1 FROM news_fts f JOIN news_articles a ON a.id = f.id"
-                                      " WHERE news_fts MATCH ? AND a.sort_ts >= ? ORDER BY rank LIMIT ?")
-                           .arg(select_columns(QStringLiteral("a")))
-                     : QStringLiteral("SELECT %1 FROM news_fts f JOIN news_articles a ON a.id = f.id"
-                                      " WHERE news_fts MATCH ? ORDER BY rank LIMIT ?")
-                           .arg(select_columns(QStringLiteral("a")));
-
-    QVariantList params;
-    params << safe;
-    if (since_ts > 0)
-        params << static_cast<qint64>(since_ts);
-    params << limit;
-
-    auto r = db().execute(fts_sql, params);
-    if (r.is_ok()) {
-        QVector<fincept::services::NewsArticle> result;
-        auto& q = r.value();
-        while (q.next())
-            result.append(mapper(q));
-        return Result<QVector<fincept::services::NewsArticle>>::ok(std::move(result));
+    const auto mapper = has_analytics_columns() ? map_row_ext : map_row;
+    QVector<NewsArticle> result;
+    QSet<QString> seen;
+    // Keep ranked FTS5 hits first. Quote the literal search text, which can
+    // include operators or punctuation. A build without FTS5 goes straight to
+    // the same time-index pass used to supplement the ranked results.
+    if (!query.isEmpty() && limit > 0) {
+        const auto sql = QStringLiteral("SELECT %1 FROM news_fts f JOIN news_articles a ON a.rowid = f.rowid "
+                                        "WHERE news_fts MATCH ? AND a.sort_ts >= ? ORDER BY rank LIMIT ?")
+                             .arg(select_columns(QStringLiteral("a")));
+        QSqlQuery ranked(db().connection());
+        ranked.setForwardOnly(true);
+        if (ranked.prepare(sql)) {
+            QString phrase = query;
+            phrase.replace('"', QStringLiteral("\"\""));
+            ranked.addBindValue(QLatin1Char('"') + phrase + QLatin1Char('"'));
+            ranked.addBindValue(static_cast<qint64>(since_ts));
+            ranked.addBindValue(limit);
+            if (ranked.exec()) {
+                while (ranked.next()) {
+                    auto article = mapper(ranked);
+                    if (matches(article)) {
+                        seen.insert(article.id);
+                        result.append(std::move(article));
+                    }
+                }
+            }
+        }
     }
+    if (result.size() >= limit)
+        return Result<QVector<NewsArticle>>::ok(std::move(result));
 
-    // Fallback: LIKE scan (FTS table may not exist on old DB)
-    LOG_WARN("NewsArticleRepo", "FTS5 unavailable, falling back to LIKE scan");
-    const QString like = "%" + query + "%";
-    const QString like_sql =
-        since_ts > 0 ? QStringLiteral("SELECT %1 FROM news_articles WHERE (headline LIKE ? OR summary LIKE ?) "
-                                      "AND sort_ts >= ? ORDER BY sort_ts DESC LIMIT ?")
-                           .arg(select_columns())
-                     : QStringLiteral("SELECT %1 FROM news_articles WHERE headline LIKE ? OR summary LIKE ? "
-                                      "ORDER BY sort_ts DESC LIMIT ?")
-                           .arg(select_columns());
+    // FTS5 cannot see cached translations, ticker tags or substrings inside a
+    // Chinese token. Stream the time index, applying the cap to *matches*, not
+    // to recent candidates. Only matching articles need full text and analytics.
+    QSqlQuery rows(db().connection());
+    rows.setForwardOnly(true);
+    rows.prepare(QStringLiteral("SELECT id, headline, summary, source, tickers, feed_id, public_feed "
+                                "FROM news_articles WHERE sort_ts >= ? ORDER BY sort_ts DESC"));
+    rows.addBindValue(static_cast<qint64>(since_ts));
+    if (!rows.exec())
+        return Result<QVector<NewsArticle>>::err(rows.lastError().text().toStdString());
 
-    QVariantList like_params;
-    like_params << like << like;
-    if (since_ts > 0)
-        like_params << static_cast<qint64>(since_ts);
-    like_params << limit;
-
-    return query_list(like_sql, like_params, mapper);
+    QSqlQuery fetch(db().connection());
+    if (!fetch.prepare(QStringLiteral("SELECT %1 FROM news_articles WHERE id = ?").arg(select_columns())))
+        return Result<QVector<NewsArticle>>::err(fetch.lastError().text().toStdString());
+    while (result.size() < limit && rows.next()) {
+        if (seen.contains(rows.value(0).toString()))
+            continue;
+        NewsArticle article;
+        article.headline = rows.value(1).toString();
+        article.summary = rows.value(2).toString();
+        article.source = rows.value(3).toString();
+        for (const auto& value : QJsonDocument::fromJson(rows.value(4).toByteArray()).array())
+            article.tickers.append(value.toString());
+        article.feed_id = rows.value(5).toString();
+        article.public_feed = rows.value(6).toBool();
+        if (!matches(article))
+            continue;
+        fetch.bindValue(0, rows.value(0));
+        if (!fetch.exec() || !fetch.next())
+            return Result<QVector<NewsArticle>>::err(fetch.lastError().text().toStdString());
+        result.append(mapper(fetch));
+    }
+    if (rows.lastError().isValid())
+        return Result<QVector<NewsArticle>>::err(rows.lastError().text().toStdString());
+    return Result<QVector<NewsArticle>>::ok(std::move(result));
 }
 
 // ── load_seen_ids ─────────────────────────────────────────────────────────────
