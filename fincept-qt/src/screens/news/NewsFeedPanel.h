@@ -18,6 +18,8 @@
 
 namespace fincept::screens {
 
+class NewsCompactHeadline;
+
 class NewsFeedPanel : public QWidget {
     Q_OBJECT
   public:
@@ -143,7 +145,7 @@ class NewsFeedPanel : public QWidget {
     // Breaking banner
     QWidget* banner_widget_ = nullptr;
     QLabel* banner_tag_ = nullptr;
-    QLabel* banner_headline_ = nullptr;
+    NewsCompactHeadline* banner_headline_ = nullptr;
     QLabel* banner_source_ = nullptr;
     QTimer* banner_dismiss_timer_ = nullptr;
     QLabel* banner_pos_ = nullptr;        // "1/3"

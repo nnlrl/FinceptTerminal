@@ -12,7 +12,7 @@
 
 namespace fincept::screens {
 
-/// 22px scrolling ticker at the bottom showing FLASH/URGENT/BREAKING headlines.
+/// Two-line scrolling ticker at the bottom showing FLASH/URGENT/BREAKING headlines.
 class NewsTickerStrip : public QWidget {
     Q_OBJECT
   public:
@@ -26,6 +26,8 @@ class NewsTickerStrip : public QWidget {
     void article_clicked(const services::NewsArticle& article);
 
   protected:
+    bool event(QEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
     void paintEvent(QPaintEvent* event) override;
     void mousePressEvent(QMouseEvent* event) override;
     void enterEvent(QEnterEvent* event) override;
@@ -44,7 +46,8 @@ class NewsTickerStrip : public QWidget {
         services::NewsArticle article;
         QString tag_text;
         QString source_text;
-        QString headline_text;
+        QString tooltip;
+        bool requested = false;
         int tag_width = 0;
         int source_width = 0;
         int headline_width = 0;
@@ -54,6 +57,7 @@ class NewsTickerStrip : public QWidget {
         QList<QGlyphRun> tag_runs;
         QList<QGlyphRun> source_runs;
         QList<QGlyphRun> headline_runs;
+        QList<QGlyphRun> second_runs;
         QColor tag_color;
     };
 
@@ -61,6 +65,10 @@ class NewsTickerStrip : public QWidget {
     void refresh_colors();
     /// Re-reads the user's font, re-fits the strip height and re-shapes the entries.
     void refresh_font();
+    void layout_entry(TickerEntry& entry);
+    void refresh_matching(const QString& feed, const QString& headline, bool consent_changed);
+    void request_visible();
+    const TickerEntry* entry_at(double x) const;
 
     QVector<TickerEntry> entries_;
     QTimer scroll_timer_;
