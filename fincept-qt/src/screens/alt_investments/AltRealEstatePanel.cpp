@@ -1,5 +1,6 @@
 // AltRealEstatePanel.cpp — see AltRealEstatePanel.h.
 #include "screens/alt_investments/AltRealEstatePanel.h"
+#include "screens/alt_investments/AltResultLabels.h"
 
 #include "core/instrument/Instrument.h"
 #include "screens/alt_investments/AltPanels.h"
@@ -388,7 +389,7 @@ void AltRealEstatePanel::start_proforma(quint64 id) {
         service_ids_.remove(id);
         if (!pane || r.cancelled)
             return;
-        r.ok ? pane->deliver(id, r.data) : pane->fail(id, r.error, tr("Check the property inputs"));
+        r.ok ? pane->deliver(id, r.data) : pane->fail(id, analyzer_text(r.error), tr("Check the property inputs"));
     });
     service_ids_.insert(id, sid);
 }
@@ -410,8 +411,8 @@ void AltRealEstatePanel::render_proforma(const QJsonValue& payload) {
     alt_re_set(pf_kpis_, "dy", alt_wb_pct(num("debt_yield")));
     QStringList notes;
     for (const QJsonValue& n : d.value(QStringLiteral("notes")).toArray())
-        notes << n.toString();
-    notes << d.value(QStringLiteral("method")).toString();
+        notes << analyzer_text(n.toString());
+    notes << analyzer_text(d.value(QStringLiteral("method")).toString());
     notes << tr("Exit: sale %1, net of costs %2, loan repaid %3, equity back %4.")
                  .arg(money(num("sale_price")), money(num("net_sale")), money(num("loan_payoff")),
                       money(num("exit_equity")));
@@ -719,7 +720,7 @@ void AltRealEstatePanel::start_reits(quint64 id) {
         service_ids_.remove(id);
         if (!pane || r.cancelled)
             return;
-        r.ok ? pane->deliver(id, r.data) : pane->fail(id, r.error, tr("REIT data not available"));
+        r.ok ? pane->deliver(id, r.data) : pane->fail(id, analyzer_text(r.error), tr("REIT data not available"));
     });
     service_ids_.insert(id, sid);
 }
@@ -776,7 +777,7 @@ void AltRealEstatePanel::render_reits(const QJsonValue& payload) {
     alt_wb_fit_table(reit_table_, kAltReMaxReits + 1);
     QStringList notes;
     for (const QJsonValue& n : d.value(QStringLiteral("notes")).toArray())
-        notes << n.toString();
+        notes << analyzer_text(n.toString());
     notes << tr("\"-\" = not derivable from the free data for that REIT.");
     reit_notes_->setText(notes.join(QLatin1Char('\n')));
 

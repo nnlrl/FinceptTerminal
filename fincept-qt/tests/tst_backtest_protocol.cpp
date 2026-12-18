@@ -9,6 +9,7 @@
 
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QTranslator>
 #include <QtTest/QtTest>
 
 #include <cmath>
@@ -19,6 +20,31 @@ class TestBacktestProtocol : public QObject {
     Q_OBJECT
 
   private slots:
+    void chinese_progress_and_cancel_preserve_provider_diagnostics() {
+        QTranslator zh;
+        QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(QCoreApplication::installTranslator(&zh));
+        BtProgress p;
+        p.phase = QStringLiteral("optimize");
+        p.done = 240;
+        p.total = 500;
+        p.message = QStringLiteral("Optimising 240 / 500");
+        QCOMPARE(progress_text(p), QStringLiteral("正在优化 240 / 500"));
+        QCOMPARE(p.message, QStringLiteral("Optimising 240 / 500"));
+        p.phase = QStringLiteral("run");
+        p.message = QStringLiteral("Running 300 bars");
+        QVERIFY(progress_text(p).startsWith(QStringLiteral("正在回测 300 根 K 线")));
+        p.message = QStringLiteral("custom phase v2");
+        QVERIFY(progress_text(p).startsWith(p.message));
+        const auto cancelled = classify_run_output(false, 3, {}, {});
+        QVERIFY(cancelled.cancelled());
+        QCOMPARE(cancelled.message, QStringLiteral("已取消"));
+        const auto missing = classify_run_output(false, 1, {}, R"({"success":false,"errorCode":"DATA","error":"NO_X"})");
+        QCOMPARE(missing.error_code, QStringLiteral("DATA"));
+        QCOMPARE(missing.message, QStringLiteral("NO_X"));
+        QCOMPARE(classify_run_output(false, 0, {}, {}).message, QStringLiteral("引擎未输出结果。"));
+    }
+
     // ── progress lines ──────────────────────────────────────────────────────
     void parses_a_full_progress_line() {
         const auto p = parse_progress_line(QStringLiteral(

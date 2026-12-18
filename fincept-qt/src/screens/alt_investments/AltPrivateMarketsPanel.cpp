@@ -1,5 +1,6 @@
 // AltPrivateMarketsPanel.cpp — see AltPrivateMarketsPanel.h.
 #include "screens/alt_investments/AltPrivateMarketsPanel.h"
+#include "screens/alt_investments/AltResultLabels.h"
 
 #include "core/instrument/Instrument.h"
 #include "core/logging/Logger.h"
@@ -115,7 +116,16 @@ QString alt_pm_kind(const QString& text) {
         {QStringLiteral("fees"), QStringLiteral("fee")},
         {QStringLiteral("management fee"), QStringLiteral("fee")},
     };
-    return kKinds.value(text.trimmed().toLower());
+    const auto v = text.trimmed().toLower();
+    if (v == alt_pm_tr("Call").toLower())
+        return QStringLiteral("call");
+    if (v == alt_pm_tr("Distribution").toLower())
+        return QStringLiteral("distribution");
+    if (v == alt_pm_tr("NAV").toLower())
+        return QStringLiteral("nav");
+    if (v == alt_pm_tr("Fee").toLower())
+        return QStringLiteral("fee");
+    return kKinds.value(v);
 }
 
 ui::DataGridEditor* alt_pm_make_ledger(QWidget* parent) {
@@ -134,8 +144,9 @@ ui::DataGridEditor* alt_pm_make_ledger(QWidget* parent) {
                      {QStringLiteral("fair value"), QStringLiteral("nav")},
                      {QStringLiteral("fees"), QStringLiteral("fee")},
                      {QStringLiteral("management fee"), QStringLiteral("fee")}};
-    kind.tooltip = alt_pm_tr("Call = capital paid in, Distribution = cash paid back, NAV = the fund's reported value "
-                             "on that date, Fee = fees paid in (count as paid-in and against the commitment)");
+    kind.tooltip = QCoreApplication::translate("AltPrivateMarketsPanel",
+            "Call = capital paid in, Distribution = cash paid back, NAV = the fund's reported value "
+            "on that date, Fee = fees paid in (count as paid-in and against the commitment)");
     // Read like every money field ("2.5M", "1,250,000", "$1.2M"); the currency is the fund's (set on load).
     auto amount = DataGridColumn::amount(QStringLiteral("amount"), alt_pm_tr("AMOUNT"), QString(), 0);
     amount.tooltip = alt_pm_tr("A positive amount in the fund's currency; the kind gives the direction");
@@ -174,8 +185,9 @@ ui::DataGridEditor* alt_pm_make_ledger(QWidget* parent) {
         }
         return out;
     });
-    grid->set_hint(alt_pm_tr("Paste from a spreadsheet: date, amount (calls negative) or date, kind, amount. "
-                             "Saved as you edit; rows that do not validate are not saved."));
+    grid->set_hint(QCoreApplication::translate("AltPrivateMarketsPanel",
+            "Paste from a spreadsheet: date, amount (calls negative) or date, kind, amount. "
+            "Saved as you edit; rows that do not validate are not saved."));
     grid->set_visible_rows(9);
     return grid;
 }
@@ -224,7 +236,7 @@ QStringList alt_pm_notes(const QJsonValue& v) {
     QStringList out;
     for (const QJsonValue& n : v.toArray())
         if (n.isString() && !n.toString().isEmpty())
-            out << n.toString();
+            out << analyzer_text(n.toString());
     return out;
 }
 
@@ -1134,7 +1146,7 @@ void AltPrivateMarketsPanel::start_performance(quint64 id) {
         if (!pane || r.cancelled)
             return;
         if (!r.ok) {
-            pane->fail(id, r.error, tr("Could not compute the fund's performance"));
+            pane->fail(id, analyzer_text(r.error), tr("Could not compute the fund's performance"));
             return;
         }
         QJsonObject d = r.data;
@@ -1297,7 +1309,7 @@ void AltPrivateMarketsPanel::start_pme(quint64 id) {
         if (!pane || r.cancelled)
             return;
         if (!r.ok) {
-            QString msg = r.error;
+            QString msg = analyzer_text(r.error);
             if (!msg.contains(sym))
                 msg = tr("Could not load prices for %1 - PME not shown; fund metrics above are unaffected. (%2)")
                           .arg(sym, r.error);
@@ -1342,7 +1354,7 @@ void AltPrivateMarketsPanel::render_pme(const QJsonValue& payload) {
                tr("%1 to %2").arg(d.value(QStringLiteral("index_first_price_date")).toString(),
                                   d.value(QStringLiteral("valuation_date")).toString()));
     QStringList notes = alt_pm_notes(d.value(QStringLiteral("notes")));
-    notes.prepend(tr("Index: %1, %2.").arg(index, d.value(QStringLiteral("index_source")).toString()));
+    notes.prepend(tr("Index: %1, %2.").arg(index, analyzer_text(d.value(QStringLiteral("index_source")).toString())));
     pme_notes_->setText(notes.join(QLatin1Char('\n')));
 
     pme_chart_->clear();
@@ -1442,7 +1454,7 @@ void AltPrivateMarketsPanel::start_pacing(quint64 id) {
         service_ids_.remove(id);
         if (!pane || r.cancelled)
             return;
-        r.ok ? pane->deliver(id, r.data) : pane->fail(id, r.error, tr("Could not project the commitments"));
+        r.ok ? pane->deliver(id, r.data) : pane->fail(id, analyzer_text(r.error), tr("Could not project the commitments"));
     });
     service_ids_.insert(id, sid);
 }
@@ -1462,7 +1474,7 @@ void AltPrivateMarketsPanel::render_pacing(const QJsonValue& payload) {
     alt_pm_set(pace_kpis_, "dist", money(alt_wb_num(d.value(QStringLiteral("total_distributed")))));
     alt_pm_set(pace_kpis_, "multiple", alt_wb_multiple(alt_wb_num(d.value(QStringLiteral("multiple")))),
                tr("(distributions + final NAV) / calls"));
-    pace_notes_->setText(d.value(QStringLiteral("method")).toString());
+    pace_notes_->setText(analyzer_text(d.value(QStringLiteral("method")).toString()));
 
     QStringList cats;
     QVector<double> calls, dists;
@@ -1511,7 +1523,7 @@ void AltPrivateMarketsPanel::render_pacing(const QJsonValue& payload) {
                            {tr("Vintages"), QString::number(pace_vintages_->value())}};
     pace_export_.headers = headers;
     pace_export_.rows = rows;
-    pace_export_.notes = d.value(QStringLiteral("method")).toString();
+    pace_export_.notes = analyzer_text(d.value(QStringLiteral("method")).toString());
     alt_wb_set_actions_enabled(pace_actions_, true);
 }
 
@@ -1548,7 +1560,7 @@ void AltPrivateMarketsPanel::start_book(quint64 id) {
             service_ids_.remove(id);
             if (!pane || r.cancelled)
                 return;
-            r.ok ? pane->deliver(id, r.data) : pane->fail(id, r.error, tr("Could not pool the book"));
+            r.ok ? pane->deliver(id, r.data) : pane->fail(id, analyzer_text(r.error), tr("Could not pool the book"));
         });
         service_ids_.insert(id, sid);
     });
@@ -1589,7 +1601,7 @@ void AltPrivateMarketsPanel::render_book(const QJsonValue& payload) {
                tr("%n fund(s)", nullptr, p.value(QStringLiteral("funds")).toInt()));
     QStringList notes = alt_pm_notes(d.value(QStringLiteral("notes")));
     if (!p.value(QStringLiteral("irr_note")).toString().isEmpty())
-        notes << p.value(QStringLiteral("irr_note")).toString();
+        notes << analyzer_text(p.value(QStringLiteral("irr_note")).toString());
     // Funds in several currencies are never added together: the tiles show the first currency's funds and
     // every other currency is listed here in its own money.
     for (int i = 1; i < pooled.size(); ++i) {

@@ -9,6 +9,7 @@
 
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QTranslator>
 #include <QtTest/QtTest>
 
 using namespace fincept::services::backtest;
@@ -40,6 +41,29 @@ class TestBacktestRequest : public QObject {
     Q_OBJECT
 
   private slots:
+    void chinese_setup_preserves_strategy_interval_and_costs() {
+        BtSetup s = sample_setup();
+        s.interval = QStringLiteral("15m");
+        const QJsonObject original = build_backtest_request(s);
+        QTranslator zh;
+        QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(QCoreApplication::installTranslator(&zh));
+        const auto preset = cost_presets().first();
+        QCOMPARE(preset.label, QStringLiteral("美股零售账户"));
+        QCOMPARE(preset.id, QStringLiteral("us_equity_retail"));
+        QCOMPARE(fill_timings().first().label, QStringLiteral("下一根 K 线开盘价"));
+        s.cost_preset = preset.id;
+        s.fill_timing = fill_timings().first().id;
+        const auto request = build_backtest_request(s);
+        QCOMPARE(request, original);
+        QCOMPARE(request.value("interval").toString(), QStringLiteral("15m"));
+        QCOMPARE(request.value("slippage").toDouble(), 0.0003);
+        s.end = s.start;
+        QCOMPARE(validate_setup(s), QStringLiteral("开始日期必须早于结束日期。"));
+        s.symbols.clear();
+        QCOMPARE(validate_setup(s), QStringLiteral("请至少添加一个标的。"));
+    }
+
     void backtest_request_has_the_provider_keys() {
         const QJsonObject r = build_backtest_request(sample_setup());
         QCOMPARE(r.value(QStringLiteral("symbols")).toArray(), QJsonArray{QStringLiteral("SPY")});
