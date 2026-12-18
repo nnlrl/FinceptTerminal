@@ -86,6 +86,27 @@ static QString profile_local_stamp(const QString& iso, bool with_time) {
     return auth::format_local_stamp(iso, with_time);
 }
 
+static QString profile_status_label(const QString& value) {
+    const auto key = value.toLower();
+    if (key == "success" || key == "successful")
+        return ProfileScreen::tr("SUCCESS");
+    if (key == "failed" || key == "failure")
+        return ProfileScreen::tr("FAILED");
+    if (key == "completed")
+        return ProfileScreen::tr("Completed");
+    if (key == "pending")
+        return ProfileScreen::tr("Pending");
+    if (key == "cancelled" || key == "canceled")
+        return ProfileScreen::tr("Cancelled");
+    if (key == "paid")
+        return ProfileScreen::tr("Paid");
+    if (key == "refunded")
+        return ProfileScreen::tr("Refunded");
+    if (key == "expired")
+        return ProfileScreen::tr("Expired");
+    return value;
+}
+
 // Plan label from an API payload: account_type in caps (FREE when absent), with
 // the plan actually in force when a paid pass has lapsed ("PRO (NOW FREE)").
 static QString profile_plan_text(const QJsonObject& o) {
@@ -587,8 +608,8 @@ void ProfileScreen::build_tab_nav(QVBoxLayout* root) {
     // Keep English source keys aligned with nav_buttons_ so retranslateUi
     // can reapply tr() without rebuilding the nav bar (preserves the
     // currently-active highlight).
-    nav_source_keys_ = {QStringLiteral("OVERVIEW"), QStringLiteral("USAGE"), QStringLiteral("SECURITY"),
-                        QStringLiteral("BILLING"), QStringLiteral("SUPPORT")};
+    nav_source_keys_ = {QT_TR_NOOP("OVERVIEW"), QT_TR_NOOP("USAGE"), QT_TR_NOOP("SECURITY"),
+                        QT_TR_NOOP("BILLING"), QT_TR_NOOP("SUPPORT")};
     for (int i = 0; i < nav_source_keys_.size(); i++) {
         auto* btn = new QPushButton(tr(nav_source_keys_[i].toUtf8().constData()));
         btn->setObjectName(QStringLiteral("profNavBtn"));
@@ -988,7 +1009,7 @@ void ProfileScreen::refresh_all() {
     bill_credits_->setText(auth::format_credits(s.user_info.credit_balance));
     // Support type: the subscription record AuthManager holds (GET /cashfree/subscription).
     const QString support = s.subscription.support_type.trimmed();
-    bill_support_->setText(support.isEmpty() ? QString::fromUtf8("\xe2\x80\x94") : support.toUpper());
+    bill_support_->setText(support.isEmpty() ? QString::fromUtf8("\xe2\x80\x94") : auth::support_type_label(support));
 
     // Billing → Plans & Pricing. findChildren: rebuild_sections() can leave a
     // superseded Billing page alive until deleteLater runs — update both.
@@ -1212,7 +1233,8 @@ void ProfileScreen::fetch_billing_data() {
                     row, 3,
                     profile_num_item(no_credits ? dash : auth::format_credits(credits.toDouble()),
                                      no_credits ? -1.0 : credits.toDouble()));
-                self->bill_history_->setItem(row, 4, new QTableWidgetItem(e["status"].toString().toUpper()));
+                self->bill_history_->setItem(row, 4,
+                                             new QTableWidgetItem(profile_status_label(e["status"].toString())));
             }
             if (self->bill_history_->rowCount() == 0) {
                 profile_table_state(self->bill_history_,
@@ -1292,7 +1314,7 @@ void ProfileScreen::fetch_login_history() {
                     if (failed && !reason.isEmpty())
                         status += QStringLiteral(" — ") + reason;
                 } else {
-                    status = e["status"].toString().toUpper();
+                    status = profile_status_label(e["status"].toString());
                 }
                 auto* st_item = new QTableWidgetItem(status);
                 if (failed) {

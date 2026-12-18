@@ -682,7 +682,7 @@ QWidget* PricingScreen::build_plan_card(const auth::SubscriptionPlan& plan) {
         if (plan.credits > 0)
             features << tr("%1 credits").arg(auth::format_credits(plan.credits));
         if (!plan.support_type.isEmpty())
-            features << tr("%1 support").arg(plan.support_type);
+            features << tr("%1 support").arg(auth::support_type_label(plan.support_type));
     }
     for (const QString& f : features) {
         auto* feat = new QLabel(pricing_bullet() + f, card);

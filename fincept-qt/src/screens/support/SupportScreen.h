@@ -5,12 +5,11 @@
 #include <QJsonArray>
 #include <QLabel>
 #include <QLineEdit>
-#include <QList>
-#include <QPair>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSplitter>
 #include <QStackedWidget>
+#include <QStringList>
 #include <QTextEdit>
 #include <QWidget>
 
@@ -109,10 +108,10 @@ class SupportScreen : public QWidget, public ISectionLinked {
     /// Wall-clock ms of the last load_tickets() call; showEvent() only refetches
     /// when the data is older than a minute.
     qint64 last_load_ms_ = 0;
-    /// Categories the support API returned as (display text, API key) pairs.
+    /// Keep API keys, not labels rendered in a previous language.
     /// Kept so a language switch — which rebuilds the create page with its
     /// default category list — can restore the server-provided set.
-    QList<QPair<QString, QString>> server_categories_;
+    QStringList server_categories_;
     /// Fill category_combo_ from server_categories_ (no-op until the API answered).
     void populate_category_combo();
 
@@ -177,6 +176,8 @@ class SupportScreen : public QWidget, public ISectionLinked {
     void retranslateUi();
     static QString status_color(const QString& s);
     static QString priority_color(const QString& p);
+    static QString category_label(const QString& key);
+    static QString priority_label(const QString& key);
     static QString status_label(const QString& s);
 
     /// Re-render the sidebar rows from all_tickets_, honouring the search box

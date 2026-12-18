@@ -35,6 +35,25 @@ inline QString format_local_stamp(const QString& iso, bool with_time) {
     return dt.toLocalTime().toString(with_time ? QStringLiteral("yyyy-MM-dd HH:mm") : QStringLiteral("yyyy-MM-dd"));
 }
 
+/// Translate known subscription levels for display only. A server extension
+/// remains legible verbatim and the subscription keeps its original value.
+inline QString support_type_label(const QString& value) {
+    const auto key = value.toLower();
+    if (key == "community")
+        return QCoreApplication::translate("AuthTypes", "Community");
+    if (key == "basic")
+        return QCoreApplication::translate("AuthTypes", "Basic");
+    if (key == "standard")
+        return QCoreApplication::translate("AuthTypes", "Standard");
+    if (key == "priority")
+        return QCoreApplication::translate("AuthTypes", "Priority");
+    if (key == "email")
+        return QCoreApplication::translate("AuthTypes", "Email");
+    if (key == "dedicated")
+        return QCoreApplication::translate("AuthTypes", "Dedicated");
+    return value;
+}
+
 /// Credit balances are fractional — one AI call can cost 0.35 credits — so
 /// never truncate them to int (a 349.65 balance used to render as "0" because
 /// QJsonValue::toInt() rejects non-integers). Up to two decimals with trailing

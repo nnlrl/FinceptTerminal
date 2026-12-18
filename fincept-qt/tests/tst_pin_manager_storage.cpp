@@ -11,6 +11,7 @@
 #include <QHash>
 #include <QSet>
 #include <QSignalSpy>
+#include <QTranslator>
 #include <QtTest>
 
 #include <deque>
@@ -111,6 +112,21 @@ class TestPinManagerStorage : public QObject {
         PinManager::instance().reload();
         QCOMPARE(PinManager::instance().pin_state(), PinManager::PinState::NotSet);
         QVERIFY(!PinManager::instance().has_pin());
+    }
+
+    void weak_pin_feedback_in_chinese() {
+        QTranslator zh;
+        QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(qApp->installTranslator(&zh));
+        bool done = false;
+        QString error;
+        PinManager::instance().set_pin_async(QStringLiteral("123456"), this, [&](Result<void> result) {
+            if (result.is_err())
+                error = QString::fromStdString(result.error());
+            done = true;
+        });
+        QTRY_VERIFY(done);
+        QCOMPARE(error, QStringLiteral("PIN 码过于简单，请避免使用连续数字"));
     }
 
     void set_pin_when_not_set() {

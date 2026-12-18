@@ -58,10 +58,10 @@ bool pin_parse_staged(const QString& v, int hash_len, int salt_len, QByteArray* 
 // future QR/companion setup, tests, scripted flows — gets the same guardrails.
 QString weak_pin_reason(const QString& pin) {
     if (pin.length() != 6)
-        return QStringLiteral("PIN must be exactly 6 digits");
+        return PinManager::tr("PIN must be exactly 6 digits");
     for (const QChar& c : pin) {
         if (!c.isDigit())
-            return QStringLiteral("PIN must contain only digits");
+            return PinManager::tr("PIN must contain only digits");
     }
     bool all_same = true;
     for (int i = 1; i < pin.length(); ++i) {
@@ -71,7 +71,7 @@ QString weak_pin_reason(const QString& pin) {
         }
     }
     if (all_same)
-        return QStringLiteral("PIN is too simple — use unique digits");
+        return PinManager::tr("PIN is too simple — use unique digits");
 
     bool seq_up = true, seq_down = true;
     for (int i = 1; i < pin.length(); ++i) {
@@ -81,7 +81,7 @@ QString weak_pin_reason(const QString& pin) {
             seq_down = false;
     }
     if (seq_up || seq_down)
-        return QStringLiteral("PIN is too simple — avoid sequential digits");
+        return PinManager::tr("PIN is too simple — avoid sequential digits");
 
     return QString();
 }
@@ -556,8 +556,7 @@ void PinManager::pump() {
                     reload();
                 if (pin_state_ == PinState::Unreadable) {
                     finish(op, false,
-                           Result<void>::err(QStringLiteral("Could not read secure storage: %1. Your existing PIN was "
-                                                            "not changed.")
+                           Result<void>::err(tr("Could not read secure storage: %1. Your existing PIN was not changed.")
                                                  .arg(read_failure_.reason())
                                                  .toStdString()));
                     continue;
@@ -576,7 +575,7 @@ void PinManager::pump() {
             case Op::Kind::Change:
                 // Must already have a (readable) PIN — otherwise the caller should go through set_pin.
                 if (pin_state_ != PinState::Set) {
-                    finish(op, false, Result<void>::err("No PIN is configured — use set_pin()"));
+                    finish(op, false, Result<void>::err(tr("No PIN is configured — use set_pin()").toStdString()));
                     continue;
                 }
                 // Verify the old PIN through the same gate as an unlock attempt. This
@@ -584,7 +583,7 @@ void PinManager::pump() {
                 // normal lockout ladder, so an attacker who momentarily has an unlocked
                 // terminal cannot silently swap the PIN by guessing the old one.
                 if (!verify_allowed()) {
-                    finish(op, false, Result<void>::err("Current PIN is incorrect"));
+                    finish(op, false, Result<void>::err(tr("Current PIN is incorrect").toStdString()));
                     continue;
                 }
                 op->salt = stored_salt_;
@@ -593,7 +592,7 @@ void PinManager::pump() {
                 // its key is derived alongside the current one so the user waits for
                 // one derivation, not two in a row.
                 if (op->pin == op->new_pin)
-                    op->new_pin_error = QStringLiteral("New PIN must differ from the current PIN");
+                    op->new_pin_error = tr("New PIN must differ from the current PIN");
                 else
                     op->new_pin_error = weak_pin_reason(op->new_pin);
                 if (op->new_pin_error.isEmpty())
@@ -668,7 +667,7 @@ void PinManager::on_derived(const std::shared_ptr<Op>& op, const Derived& d) {
             if (!pin_unchanged) {
                 // Only clear_pin() can intervene (sign-out / re-auth): it wins.
                 LOG_WARN("Auth", "PIN was cleared while a new PIN was being saved — not stored");
-                result = Result<void>::err("PIN setup was interrupted — please try again");
+                result = Result<void>::err(tr("PIN setup was interrupted — please try again").toStdString());
                 break;
             }
             result = store_pin(d.key, op->salt);
@@ -678,7 +677,7 @@ void PinManager::on_derived(const std::shared_ptr<Op>& op, const Derived& d) {
         case Op::Kind::Change:
             if (!pin_unchanged) {
                 LOG_WARN("Auth", "PIN was cleared while a PIN change was being checked — change discarded");
-                result = Result<void>::err("No PIN is configured — use set_pin()");
+                result = Result<void>::err(tr("No PIN is configured — use set_pin()").toStdString());
                 break;
             }
             // The audit log distinguishes these failures from lock-screen failures
@@ -686,7 +685,7 @@ void PinManager::on_derived(const std::shared_ptr<Op>& op, const Derived& d) {
             // different forensic meaning (someone fiddling with Settings on an
             // unattended unlocked terminal) than source=lock_screen failures.
             if (!account_verify(constant_time_equals(d.key, stored_hash_), QStringLiteral("change_pin"))) {
-                result = Result<void>::err("Current PIN is incorrect");
+                result = Result<void>::err(tr("Current PIN is incorrect").toStdString());
                 break;
             }
             // Disallow reusing the same PIN so users don't think the flow did nothing.
@@ -748,7 +747,8 @@ Result<void> PinManager::store_pin(const QByteArray& hash, const QByteArray& sal
         if (rm.is_err())
             LOG_ERROR("Auth", logf("Unconfirmed staged PIN record could not be removed",
                                    {{"error", QString::fromStdString(rm.error())}}));
-        return Result<void>::err("Failed to store PIN: " + staged.error());
+        return Result<void>::err(
+            tr("Failed to store PIN: %1").arg(QString::fromStdString(staged.error())).toStdString());
     }
     commit_staged_pin(hash, salt);
 
