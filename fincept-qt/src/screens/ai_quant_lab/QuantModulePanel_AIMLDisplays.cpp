@@ -304,7 +304,7 @@ void QuantModulePanel::display_online_learning_result(const QString& command, co
         QList<QWidget*> top = {
             gs_make_card(tr("MODEL ID"), payload.value("model_id").toString(), this, ui::colors::POSITIVE()),
             gs_make_card(tr("TYPE"), payload.value("model_type").toString(), this),
-            gs_make_card(tr("STATUS"), tr("CREATED"), this, ui::colors::POSITIVE()),
+            gs_make_card(tr("STATUS"), tr("CREATED", "creation status"), this, ui::colors::POSITIVE()),
             gs_make_card(tr("MESSAGE"), payload.value("message").toString(tr("OK")), this, ui::colors::INFO()),
         };
         results_layout_->addWidget(gs_card_row(top, this));

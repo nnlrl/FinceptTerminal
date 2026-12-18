@@ -105,7 +105,7 @@ void QuantModulePanel::display_data_processors_result(const QString& command, co
         QList<QWidget*> top = {
             gs_make_card(tr("PIPELINE ID"), payload.value("pipeline_id").toString(), this),
             gs_make_card(tr("PROCESSORS"), QString::number(payload.value("num_processors").toInt()), this),
-            gs_make_card(tr("STATUS"), tr("CREATED"), this, ui::colors::SUCCESS()),
+            gs_make_card(tr("STATUS"), tr("CREATED", "creation status"), this, ui::colors::SUCCESS()),
             gs_make_card(tr("STAGES"), QString::number(plist.size()), this),
         };
         results_layout_->addWidget(gs_card_row(top, this));

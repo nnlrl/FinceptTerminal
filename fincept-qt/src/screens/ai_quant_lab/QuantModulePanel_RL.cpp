@@ -61,7 +61,7 @@ QWidget* QuantModulePanel::build_rl_trading_panel() {
             if (rl_progress_bar_)
                 rl_progress_bar_->setValue(0);
             if (rl_progress_stats_)
-                rl_progress_stats_->setText(tr("Training failed — see the log above."));
+                rl_progress_stats_->setText(tr("Training failed — see the training log."));
             return;
         }
         if (rl_progress_bar_)

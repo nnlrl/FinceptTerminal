@@ -439,7 +439,7 @@ void QuantModulePanel::display_strategy_builder_result(const QString& command, c
     QList<QWidget*> top = {
         gs_make_card(tr("STRATEGY ID"), payload.value("strategy_id").toString(), this),
         gs_make_card(tr("TYPE"), quant_series::label(stype), this),
-        gs_make_card(tr("STATUS"), tr("CREATED"), this, ui::colors::SUCCESS()),
+        gs_make_card(tr("STATUS"), tr("CREATED", "creation status"), this, ui::colors::SUCCESS()),
         gs_make_card(tr("DESCRIPTION"), tr("↓ see below"), this, ui::colors::INFO()),
     };
     results_layout_->addWidget(gs_card_row(top, this));
