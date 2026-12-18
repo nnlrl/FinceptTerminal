@@ -271,7 +271,7 @@ void AIQuantLabService::train_rl_agent(const QJsonObject& params) {
             return;
         if (tag.cancel && tag.cancel->load()) {
             LOG_DEBUG("AIQuantLab", "[rl_trading/train] Cancelled");
-            self->emit_failed(tag, "rl_trading", QStringLiteral("Cancelled"));
+            self->emit_failed(tag, "rl_trading", tr("Cancelled"));
             return;
         }
         QJsonObject final_result;
@@ -306,13 +306,13 @@ void AIQuantLabService::train_rl_agent(const QJsonObject& params) {
                 msg = script_error;
             } else if (found_result && !result.success) {
                 msg =
-                    QString("Training process exited abnormally (exit=%1) after emitting result").arg(result.exit_code);
+                    tr("Training process exited abnormally (exit=%1) after emitting result").arg(result.exit_code);
                 if (!result.error.isEmpty())
                     msg += QStringLiteral(": ") + result.error;
             } else if (!result.error.isEmpty()) {
                 msg = result.error;
             } else {
-                msg = QStringLiteral("Training ended without result");
+                msg = tr("Training ended without result");
             }
             LOG_ERROR("AIQuantLab", QString("[rl_trading/train] Failed: %1").arg(msg));
             self->emit_failed(tag, "rl_trading", msg);
@@ -669,7 +669,7 @@ void AIQuantLabService::rolling_execute_retrain(const QJsonObject& params) {
                 emit self->request_finished(tag.id, "rolling_retraining", "retrain", obj);
             else
                 emit self->request_failed(tag.id, "rolling_retraining",
-                                          obj.value("error").toString(QStringLiteral("Retrain failed")));
+                                          obj.value("error").toString(tr("Retrain failed")));
         }
     };
 
@@ -691,7 +691,7 @@ void AIQuantLabService::rolling_execute_retrain(const QJsonObject& params) {
             }
             if (!state->terminal) {
                 const QString msg = result.error.trimmed().isEmpty()
-                                        ? QStringLiteral("Retrain ended without a result")
+                                        ? tr("Retrain ended without a result")
                                         : result.error.trimmed();
                 LOG_ERROR("AIQuantLab", QString("[rolling_retraining/retrain] Failed: %1").arg(msg));
                 // The progress bar / log listen on error_occurred; the request (if any) fails too.
@@ -780,7 +780,7 @@ void AIQuantLabService::deep_agent_query(const QString& command, QObject* contex
             }
             LOG_WARN("AIQuantLab", QString("[deep_agent/%1] probe failed: %2").arg(command, result.error.left(200)));
             on_done(QJsonObject{{"success", false},
-                                {"error", result.error.trimmed().isEmpty() ? QStringLiteral("no diagnostic output")
+                                {"error", result.error.trimmed().isEmpty() ? tr("no diagnostic output")
                                                                            : result.error.trimmed()}});
         });
 }
@@ -809,11 +809,11 @@ QString aiq_rd_elapsed(qint64 started_ms, qint64 finished_ms) {
         return QStringLiteral("-");
     const qint64 end = finished_ms > 0 ? finished_ms : QDateTime::currentMSecsSinceEpoch();
     const qint64 mins = std::max<qint64>(0, (end - started_ms) / 60000);
-    return QStringLiteral("%1 min").arg(mins);
+    return AIQuantLabService::tr("%1 min").arg(mins);
 }
 
 QJsonObject aiq_rd_not_found(const QString& task_id) {
-    return {{"success", false}, {"error", QStringLiteral("Task '%1' not found in this session").arg(task_id)}};
+    return {{"success", false}, {"error", AIQuantLabService::tr("Task '%1' not found in this session").arg(task_id)}};
 }
 } // namespace
 
@@ -857,16 +857,16 @@ QJsonObject AIQuantLabService::rd_status_json(const RdTask& t) const {
 void AIQuantLabService::rd_start(const QString& command, const QString& kind, const QJsonObject& params) {
     if (rd_running_count() >= kMaxConcurrentRdTasks) {
         rd_emit(command, {{"success", false},
-                          {"error", QStringLiteral("%1 RD-Agent tasks are already running — stop one or wait for it "
-                                                   "to finish.")
+                          {"error", tr("%1 RD-Agent tasks are already running — stop one or wait for it "
+                                       "to finish.")
                                         .arg(kMaxConcurrentRdTasks)}});
         return;
     }
     const QJsonObject llm = agent_llm_config(params);
     if (llm.isEmpty()) {
         rd_emit(command, {{"success", false},
-                          {"error", QStringLiteral("No LLM configured for AI Quant Lab — pick an LLM profile "
-                                                   "(Settings → LLM Config).")}});
+                          {"error", tr("No LLM configured for AI Quant Lab — pick an LLM profile "
+                                       "(Settings → LLM Config).")}});
         return;
     }
 
@@ -899,9 +899,9 @@ void AIQuantLabService::rd_start(const QString& command, const QString& kind, co
     rd_emit(command, {{"success", true},
                       {"task_id", task_id},
                       {"status", "started"},
-                      {"message", QStringLiteral("RD-Agent task started")},
+                      {"message", tr("RD-Agent task started")},
                       {"max_iterations", n},
-                      {"estimated_time", QStringLiteral("%1-%2 minutes").arg(n * 3).arg(n * 10)}});
+                      {"estimated_time", tr("%1-%2 minutes").arg(n * 3).arg(n * 10)}});
 }
 
 bool AIQuantLabService::rd_spawn(const QString& task_id, const QJsonObject& llm_config, const QString& resume_from,
@@ -912,7 +912,7 @@ bool AIQuantLabService::rd_spawn(const QString& task_id, const QJsonObject& llm_
     auto& py = python::PythonRunner::instance();
     if (!py.is_available()) {
         if (error_out)
-            *error_out = QStringLiteral("Python not available");
+            *error_out = tr("Python not available");
         return false;
     }
     QDir().mkpath(it->workspace);
@@ -991,7 +991,7 @@ bool AIQuantLabService::rd_spawn(const QString& task_id, const QJsonObject& llm_
                     t->status = QStringLiteral("failed");
                     const QString tail = QString::fromUtf8(stderr_tail->right(400)).trimmed();
                     t->error = tail.isEmpty()
-                                   ? QStringLiteral("RD-Agent process exited (code %1) without a result").arg(exit_code)
+                                   ? tr("RD-Agent process exited (code %1) without a result").arg(exit_code)
                                    : tail;
                     LOG_ERROR("AIQuantLab", QString("[deep_agent/%1] failed: %2").arg(task_id, t->error.left(200)));
                 }
@@ -1008,7 +1008,7 @@ bool AIQuantLabService::rd_spawn(const QString& task_id, const QJsonObject& llm_
         if (t == self->rd_tasks_.end())
             return;
         t->status = QStringLiteral("failed");
-        t->error = QStringLiteral("Process error: ") + err;
+        t->error = tr("Process error: ") + err;
         t->finished_ms = QDateTime::currentMSecsSinceEpoch();
     });
 
@@ -1057,12 +1057,12 @@ void AIQuantLabService::rd_handle_line(const QString& task_id, const QByteArray&
             LOG_INFO("AIQuantLab", QString("[deep_agent] RD-Agent task %1 completed").arg(task_id));
         } else {
             t->status = QStringLiteral("failed");
-            t->error = ev.value(QStringLiteral("error")).toString(QStringLiteral("RD-Agent task failed"));
+            t->error = ev.value(QStringLiteral("error")).toString(tr("RD-Agent task failed"));
         }
     } else if (event == QLatin1String("error")) {
         t->finished_ms = QDateTime::currentMSecsSinceEpoch();
         t->status = QStringLiteral("failed");
-        t->error = ev.value(QStringLiteral("error")).toString(QStringLiteral("RD-Agent task failed"));
+        t->error = ev.value(QStringLiteral("error")).toString(tr("RD-Agent task failed"));
     }
 }
 
@@ -1143,7 +1143,7 @@ void AIQuantLabService::rd_agent_stop_task(const QString& task_id) {
     if (it->status != QLatin1String("running") || !it->proc) {
         rd_emit(
             QStringLiteral("stop_task"),
-            {{"success", false}, {"error", QStringLiteral("Task '%1' is not running (%2)").arg(task_id, it->status)}});
+            {{"success", false}, {"error", tr("Task '%1' is not running (%2)").arg(task_id, it->status)}});
         return;
     }
     // A real stop: the loop runs in that process, so killing it frees the CPU,
@@ -1152,7 +1152,7 @@ void AIQuantLabService::rd_agent_stop_task(const QString& task_id) {
     it->stop_requested = true;
     process::kill_tree(it->proc);
     rd_emit(QStringLiteral("stop_task"),
-            {{"success", true}, {"task_id", task_id}, {"message", QStringLiteral("Task %1 stopped").arg(task_id)}});
+            {{"success", true}, {"task_id", task_id}, {"message", tr("Task %1 stopped").arg(task_id)}});
 }
 
 void AIQuantLabService::rd_agent_resume_task(const QString& task_id, const QJsonObject& config) {
@@ -1163,29 +1163,28 @@ void AIQuantLabService::rd_agent_resume_task(const QString& task_id, const QJson
     }
     if (it->status == QLatin1String("running")) {
         rd_emit(QStringLiteral("resume_task"),
-                {{"success", false}, {"error", QStringLiteral("Task '%1' is already running").arg(task_id)}});
+                {{"success", false}, {"error", tr("Task '%1' is already running").arg(task_id)}});
         return;
     }
     if (it->kind == QLatin1String("quant_research")) {
         rd_emit(QStringLiteral("resume_task"),
                 {{"success", false},
-                 {"error", QStringLiteral("Resume is supported for factor mining and model optimization tasks "
-                                          "only")}});
+                 {"error", tr("Resume is supported for factor mining and model optimization tasks only")}});
         return;
     }
     const QString checkpoint = it->workspace + QStringLiteral("/checkpoint.pkl");
     if (!QFileInfo::exists(checkpoint)) {
         rd_emit(QStringLiteral("resume_task"),
                 {{"success", false},
-                 {"error", QStringLiteral("No checkpoint for task '%1' yet — it stopped before its first iteration "
-                                          "finished")
+                 {"error", tr("No checkpoint for task '%1' yet — it stopped before its first iteration "
+                              "finished")
                                .arg(task_id)}});
         return;
     }
     if (rd_running_count() >= kMaxConcurrentRdTasks) {
         rd_emit(QStringLiteral("resume_task"),
                 {{"success", false},
-                 {"error", QStringLiteral("%1 RD-Agent tasks are already running").arg(kMaxConcurrentRdTasks)}});
+                 {"error", tr("%1 RD-Agent tasks are already running").arg(kMaxConcurrentRdTasks)}});
         return;
     }
     QJsonObject call_params;
@@ -1194,7 +1193,7 @@ void AIQuantLabService::rd_agent_resume_task(const QString& task_id, const QJson
     const QJsonObject llm = agent_llm_config(call_params);
     if (llm.isEmpty()) {
         rd_emit(QStringLiteral("resume_task"),
-                {{"success", false}, {"error", QStringLiteral("No LLM configured for AI Quant Lab")}});
+                {{"success", false}, {"error", tr("No LLM configured for AI Quant Lab")}});
         return;
     }
     QString err;
@@ -1205,7 +1204,7 @@ void AIQuantLabService::rd_agent_resume_task(const QString& task_id, const QJson
     rd_emit(QStringLiteral("resume_task"),
             {{"success", true},
              {"task_id", task_id},
-             {"message", QStringLiteral("Task %1 resumed from its last checkpoint").arg(task_id)}});
+             {"message", tr("Task %1 resumed from its last checkpoint").arg(task_id)}});
 }
 
 void AIQuantLabService::rd_agent_start_ui() {

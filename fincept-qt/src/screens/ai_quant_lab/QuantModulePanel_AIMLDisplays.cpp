@@ -15,6 +15,7 @@
 //    wired yet"; it has since been removed from all_quant_modules() entirely —
 //    its target script is a library with no real command surface. See the
 //    comment at its former registration site in AIQuantLabTypes.h.)
+#include "screens/ai_quant_lab/QuantModelLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
@@ -77,8 +78,7 @@ void QuantModulePanel::display_rl_trading_result(const QString& command, const Q
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_models::heading(command);
     if (payload.contains("algorithm"))
         header_text += "  |  " + payload.value("algorithm").toString().toUpper();
     results_layout_->addWidget(gs_section_header(header_text, accent));
@@ -225,8 +225,7 @@ void QuantModulePanel::display_online_learning_result(const QString& command, co
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_models::heading(command);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     if (command == "list_models") {
@@ -286,7 +285,7 @@ void QuantModulePanel::display_online_learning_result(const QString& command, co
             for (int i = 0; i < models.size(); ++i) {
                 const auto m = models[i].toObject();
                 table->setItem(i, 0, new QTableWidgetItem(m.value("model_id").toString()));
-                table->setItem(i, 1, new QTableWidgetItem(m.value("type").toString().toUpper()));
+                table->setItem(i, 1, new QTableWidgetItem(m.value("type").toString()));
                 const int samples = m.value("samples_trained").toInt();
                 table->setItem(i, 2, num_item(QLocale().toString(samples), samples));
                 table->setItem(i, 3, new QTableWidgetItem(m.value("created_at").toString()));
@@ -304,12 +303,12 @@ void QuantModulePanel::display_online_learning_result(const QString& command, co
     if (command == "create_model") {
         QList<QWidget*> top = {
             gs_make_card(tr("MODEL ID"), payload.value("model_id").toString(), this, ui::colors::POSITIVE()),
-            gs_make_card(tr("TYPE"), payload.value("model_type").toString().toUpper(), this),
+            gs_make_card(tr("TYPE"), payload.value("model_type").toString(), this),
             gs_make_card(tr("STATUS"), tr("CREATED"), this, ui::colors::POSITIVE()),
             gs_make_card(tr("MESSAGE"), payload.value("message").toString(tr("OK")), this, ui::colors::INFO()),
         };
         results_layout_->addWidget(gs_card_row(top, this));
-        status_label_->setText(payload.value("message").toString(tr("Online model created")));
+        status_label_->setText(tr("Online model created"));
         return;
     }
 
@@ -442,7 +441,7 @@ void QuantModulePanel::display_online_learning_result(const QString& command, co
 
         QList<QWidget*> top = {
             gs_make_card(tr("MODEL"), payload.value("model_id").toString(), this),
-            gs_make_card(tr("TYPE"), payload.value("model_type").toString().toUpper(), this),
+            gs_make_card(tr("TYPE"), payload.value("model_type").toString(), this),
             gs_make_card(tr("SAMPLES"), QString::number(samples), this, ui::colors::POSITIVE()),
             gs_make_card(tr("CURRENT MAE"), QString::number(mae, 'f', 6), this,
                          mae < 0.01 ? ui::colors::POSITIVE() : ui::colors::WARNING()),
@@ -474,8 +473,7 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_models::heading(command);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     if (command == "list_models") {
@@ -521,7 +519,7 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
                 const auto m = models[i].toObject();
                 table->setItem(i, 0, new QTableWidgetItem(m.value("id").toString()));
                 table->setItem(i, 1, new QTableWidgetItem(m.value("name").toString()));
-                table->setItem(i, 2, new QTableWidgetItem(m.value("type").toString().toUpper()));
+                table->setItem(i, 2, new QTableWidgetItem(quant_models::heading(m.value("type").toString())));
                 table->setItem(i, 3, new QTableWidgetItem(m.value("library").toString()));
                 table->setRowHeight(i, row_px(26));
             }
@@ -567,11 +565,17 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
     const auto add_data_block = [this, &accent, &period_text](const QJsonObject& data) {
         if (data.isEmpty())
             return;
+        QString target_label = data.value("target").toString();
+        const int days = data.value("horizon").toInt();
+        if (target_label == QStringLiteral("%1-day forward return").arg(days))
+            target_label = tr("%1-day forward return").arg(days);
+        else if (target_label == QStringLiteral("%1-day forward return > 0").arg(days))
+            target_label = tr("%1-day forward return > 0").arg(days);
         results_layout_->addWidget(gs_section_header(tr("DATA  |  %1  |  train %2  |  hold-out %3  |  target: %4")
                                                          .arg(data.value("ticker").toString(),
                                                               period_text(data.value("train_period")),
                                                               period_text(data.value("test_period")),
-                                                              data.value("target").toString()),
+                                                              target_label),
                                                      accent));
         results_layout_->addWidget(
             qc_caption(tr("%1 daily bars (%2 → %3)  ·  %4 train / %5 hold-out rows  ·  %6 rows purged at the split so "
@@ -613,7 +617,7 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
         if (!baseline.isEmpty()) {
             const int i = static_cast<int>(rows.size());
             table->setItem(i, 0, new QTableWidgetItem(tr("baseline")));
-            table->setItem(i, 1, new QTableWidgetItem(baseline.value("name").toString()));
+            table->setItem(i, 1, new QTableWidgetItem(quant_models::label(baseline.value("name").toString())));
             for (int c = 0; c < cols.size(); ++c)
                 table->setItem(i, 2 + c, metric_cell(baseline.value(cols[c].first)));
             table->setRowHeight(i, row_px(26));
@@ -647,7 +651,7 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
         if (!ranking.isEmpty()) {
             results_layout_->addWidget(gs_section_header(
                 tr("RANKING  |  %1  |  by %2 on the hold-out window")
-                    .arg(task.toUpper(), is_classification ? tr("accuracy") : tr("R²")),
+                    .arg(quant_models::heading(task), is_classification ? tr("accuracy") : tr("R²")),
                 accent));
             add_score_table(ranking, is_classification, base, tr("Model Key"), QStringLiteral("model_key"));
         }
@@ -674,13 +678,14 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
         const QJsonValue score = payload.value("score");
         const QJsonValue best_member = payload.value("best_member_score");
         const QJsonValue base_score = base.value(is_classification ? "accuracy" : "r2_score");
+        const QString ensemble_method = quant_models::label(payload.value("method").toString());
         const bool beats_members = payload.value("beats_best_member").toBool();
 
         QList<QWidget*> top = {
             gs_make_card(tr("ENSEMBLE ID"), payload.value("ensemble_id").toString(), this),
-            gs_make_card(tr("METHOD"), payload.value("method").toString().toUpper(), this),
+            gs_make_card(tr("METHOD"), quant_models::heading(payload.value("method").toString()), this),
             gs_make_card(tr("MEMBERS"), fmt_int_safe(payload.value("n_models")), this),
-            gs_make_card(tr("TASK"), task.toUpper(), this),
+            gs_make_card(tr("TASK"), quant_models::heading(task), this),
         };
         results_layout_->addWidget(gs_card_row(top, this));
         QList<QWidget*> scores = {
@@ -697,12 +702,12 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
         // Members (their own hold-out scores) and the fitted ensemble, on the same hold-out window.
         QJsonArray rows = payload.value("members").toArray();
         rows.append(QJsonObject{{"model_key", payload.value("ensemble_id")},
-                                {"model_id", tr("%1 ensemble").arg(payload.value("method").toString())},
+                                {"model_id", tr("%1 ensemble").arg(ensemble_method)},
                                 {"metrics", payload.value("metrics")}});
         results_layout_->addWidget(gs_section_header(tr("HOLD-OUT SCORES  |  members, ensemble, baseline"), accent));
         add_score_table(rows, is_classification, base, tr("Model Key"), QStringLiteral("model_key"));
         status_label_->setText(tr("%1 ensemble: %2 vs best member %3")
-                                   .arg(payload.value("method").toString(), score_text(score, is_classification),
+                                   .arg(ensemble_method, score_text(score, is_classification),
                                         score_text(best_member, is_classification)));
         return;
     }
@@ -720,10 +725,10 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
 
         QList<QWidget*> top = {
             gs_make_card(tr("MODEL"), payload.value("model_id").toString(), this),
-            gs_make_card(tr("CV SCORE (%1)").arg(payload.value("scoring").toString().toUpper()),
+            gs_make_card(tr("CV SCORE (%1)").arg(quant_models::heading(payload.value("scoring").toString())),
                          fmt_num_safe(payload.value("best_score"), 4), this),
             gs_make_card(tr("SEARCH"), tr("%1 · %2 candidate(s)")
-                                           .arg(method.toUpper())
+                                           .arg(quant_models::heading(method))
                                            .arg(payload.value("n_candidates").toInt()),
                          this),
             gs_make_card(tr("FOLDS"), payload.value("cv_method").toString(fmt_int_safe(payload.value("cv_folds"))),
@@ -751,7 +756,8 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
         const QJsonArray folds = payload.value("cv_scores").toArray();
         if (!folds.isEmpty()) {
             results_layout_->addWidget(gs_section_header(
-                tr("WALK-FORWARD CV  |  best parameters, %1 per fold").arg(payload.value("scoring").toString()),
+                tr("WALK-FORWARD CV  |  best parameters, %1 per fold")
+                    .arg(quant_models::label(payload.value("scoring").toString())),
                 accent));
             auto* ft = new QTableWidget(1, folds.size(), this);
             QStringList fh;
@@ -780,7 +786,7 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
             table->setMaximumHeight(qMin(best_params.size() * row_px(24) + row_px(32), 280));
             int r = 0;
             for (auto it = best_params.begin(); it != best_params.end(); ++it, ++r) {
-                table->setItem(r, 0, new QTableWidgetItem(it.key().toUpper()));
+                table->setItem(r, 0, new QTableWidgetItem(it.key()));
                 auto* vi = new QTableWidgetItem(format_val(it.value()));
                 vi->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
                 table->setItem(r, 1, vi);
@@ -789,7 +795,7 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
             results_layout_->addWidget(table);
         }
         status_label_->setText(tr("%1 search: CV %2, hold-out %3 vs baseline %4")
-                                   .arg(method, fmt_num_safe(payload.value("best_score"), 4),
+                                   .arg(quant_models::label(method), fmt_num_safe(payload.value("best_score"), 4),
                                         score_text(hold_score, is_classification),
                                         score_text(base_score, is_classification)));
         return;
@@ -844,7 +850,7 @@ void QuantModulePanel::display_meta_learning_result(const QString& command, cons
                 const QString key = it.key();
                 table->setItem(r, 0, new QTableWidgetItem(key == best ? tr("%1  (best)").arg(key) : key));
                 table->setItem(r, 1, new QTableWidgetItem(obj.value("model_id").toString()));
-                table->setItem(r, 2, new QTableWidgetItem(obj.value("task_type").toString()));
+                table->setItem(r, 2, new QTableWidgetItem(quant_models::label(obj.value("task_type").toString())));
                 table->setItem(r, 3, new QTableWidgetItem(data.value("ticker").toString(QStringLiteral("—"))));
                 table->setItem(r, 4, new QTableWidgetItem(data.contains("horizon")
                                                               ? tr("%1 d").arg(data.value("horizon").toInt())
