@@ -3,6 +3,7 @@
 #include "screens/settings/AgentConnectSection.h"
 
 #include "core/process/HostExec.h"
+#include "mcp/McpDisplayText.h"
 #include "mcp/McpProvider.h"
 #include "mcp/core/CoreTools.h"
 #include "mcp/server/McpClientProfile.h"
@@ -88,10 +89,10 @@ QPlainTextEdit* make_snippet(QWidget* parent) {
 
 QString duration_text(qint64 secs) {
     if (secs < 60)
-        return QStringLiteral("%1 s").arg(secs);
+        return AgentConnectSection::tr("%1 s").arg(secs);
     if (secs < 3600)
-        return QStringLiteral("%1 min").arg(secs / 60);
-    return QStringLiteral("%1 h %2 min").arg(secs / 3600).arg((secs % 3600) / 60);
+        return AgentConnectSection::tr("%1 min").arg(secs / 60);
+    return AgentConnectSection::tr("%1 h %2 min").arg(secs / 3600).arg((secs % 3600) / 60);
 }
 
 /// One argument as a user would type it in a shell (display / copy only — the
@@ -562,11 +563,27 @@ void AgentConnectSection::on_check_connections() {
             it->ms += s.ms;
             if (!s.ok && it->ok) {
                 it->ok = false;
-                it->failure = s.step + QStringLiteral(": ") + s.detail;
+                // Present a localized diagnosis while retaining the original probe details.
+                const QString raw = s.step + QStringLiteral(": ") + s.detail;
+                if (s.profile == "server")
+                    it->failure = tr("Cannot verify the server edition. No token was sent. %1").arg(raw);
+                else if (s.profile == "stdio-bridge")
+                    it->failure = tr("The stdio bridge check failed. %1").arg(raw);
+                else if (s.step == "tools/list")
+                    it->failure = tr("Cannot validate the tool list. %1").arg(raw);
+                else if (s.step == "initialize" || s.step == "initialized")
+                    it->failure = tr("The MCP handshake failed. %1").arg(raw);
+                else
+                    it->failure = tr("Connection check failed. %1").arg(raw);
             }
             if (s.ok && (s.step == QLatin1String("tools/list") || s.step == QLatin1String("edition") ||
-                         s.profile == QLatin1String("stdio-bridge")))
-                it->list_detail = s.detail;
+                         s.profile == QLatin1String("stdio-bridge"))) {
+                it->list_detail = s.profile == "stdio-bridge" ? tr("stdio bridge verified")
+                                  : s.step == "edition"       ? tr("Server edition verified")
+                                                              : tr("Tool list verified");
+                if (!s.detail.isEmpty())
+                    it->list_detail += QStringLiteral(" · ") + s.detail;
+            }
         }
         QStringList clients, results, details;
         for (const Row& r : rows) {
@@ -833,10 +850,12 @@ void AgentConnectSection::retranslate() {
         mcp_title_->setText(tr("TERMINAL MCP SERVER"));
     }
     {
-        QString intro = tr("Let your own agents — the harnesses above, VS Code, Claude Desktop or any MCP client — work in "
-                           "this terminal. They operate it the way you do — open screens, read tables, charts and news, "
-                           "work the controls — and run the bundled Python analytics, through ten tools. Orders, money "
-                           "moves, spends and deletes ask you first unless you turn on auto mode.");
+        QString intro =
+            tr("Let your own agents — the harnesses above, VS Code, Claude Desktop or any MCP client — work in "
+               "this terminal. They operate it the way you do — open screens, read tables, charts and news, "
+               "work the controls — and run the bundled Python analytics, through %1 tools. Orders, money "
+               "moves, spends and deletes ask you first unless you turn on auto mode.")
+                .arg(mcp::core::core_tool_names().size());
         if (process::host::in_flatpak())
             intro += QLatin1Char(' ') + tr("Coding agents run on your system, outside the Flatpak sandbox.");
         intro_->setText(intro);
@@ -948,10 +967,10 @@ void AgentConnectSection::retranslate() {
         QStringList lines;
         for (const QString& name : mcp::core::core_tool_names()) {
             const auto info = mcp::McpProvider::instance().find_tool(name);
-            QString desc = info ? info->description : QString();
-            const int stop = desc.indexOf(QLatin1Char('.'));
-            if (stop > 0)
-                desc = desc.left(stop);
+            QString desc = info ? info->description.section(QLatin1Char('.'), 0, 0) : QString();
+            const auto translated = mcp::tool_summary(name);
+            if (!translated.isEmpty())
+                desc = translated;
             lines << QStringLiteral("%1 — %2").arg(name.leftJustified(14, QLatin1Char(' ')), desc);
         }
         tools_list_->setText(lines.join(QLatin1Char('\n')));
@@ -1268,7 +1287,8 @@ void AgentConnectSection::on_registration_finished(const QString& harness_id, bo
         return;
     }
     awaiting_harness_.clear();
-    add_result_->setText(ok ? tr("Added. Restart %1 sessions to pick it up.").arg(product) : message.left(400));
+    add_result_->setText(ok ? tr("Added. Restart %1 sessions to pick it up.").arg(product)
+                            : tr("Could not add the server: %1").arg(message.left(400)));
     add_result_->setToolTip(message);
     add_result_->setProperty("state", ok ? QStringLiteral("ok") : QStringLiteral("error"));
     add_result_->style()->unpolish(add_result_);

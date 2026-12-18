@@ -10,6 +10,7 @@
 #include <QProcess>
 #include <QPushButton>
 #include <QTemporaryDir>
+#include <QTranslator>
 #include <QtTest>
 
 using fincept::harness::AuthState;
@@ -82,6 +83,9 @@ esac
     registry.set_path_override(claude, claude_cli);
     registry.set_path_override(codex, codex_cli);
 
+    QTranslator zh;
+    QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+    QVERIFY(qApp->installTranslator(&zh));
     HarnessPicker picker;
     picker.show();
     auto* choice = picker.findChild<QComboBox*>();
@@ -92,11 +96,16 @@ esac
     QVERIFY(choice->currentData().toString().isEmpty());
     QVERIFY(registry.default_harness().isEmpty());
     QVERIFY(!picker.findChild<QMessageBox*>());
+    QCOMPARE(choice->currentText(), QStringLiteral("不使用"));
+    QVERIFY(choice->itemData(1, Qt::ToolTipRole).toString().contains(QStringLiteral("发送")));
 
     QTest::keyClick(choice, Qt::Key_Down);
     QPointer<QMessageBox> consent = picker.findChild<QMessageBox*>();
     QVERIFY(consent);
     QVERIFY(!choice->isEnabled());
+    QVERIFY(consent->text().contains(QStringLiteral("Claude Code")));
+    QVERIFY(consent->informativeText().contains(QStringLiteral("自选股、投资组合和订单详情")));
+    QVERIFY(consent_allow_button(consent)->text().contains(QStringLiteral("允许")));
     QVERIFY(!registry.terminal_consent(claude));
     QVERIFY(!registry.enabled_for_terminal(claude));
     QVERIFY(registry.default_harness().isEmpty());

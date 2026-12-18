@@ -804,6 +804,14 @@ fincept_add_test(tst_harness_auth_models
 #                              result / timeout mapping (header-only logic).
 #   tst_harness_run_executor — Chat Mode harness engine: event / plan mapping
 #                              (header-only logic).
+fincept_add_test(tst_agent_language
+    tst_agent_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/agent_tasks/TaskRunTypes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/llm/ModelRouter.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/harness/HarnessEligibility.cpp")
+add_dependencies(tst_agent_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_agent_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 fincept_add_test(tst_model_router
     tst_model_router.cpp
     "${PROJECT_SOURCE_DIR}/src/services/llm/ModelRouter.cpp"
@@ -844,7 +852,9 @@ fincept_add_test(tst_no_auth_harness_picker
     "${PROJECT_SOURCE_DIR}/src/core/config/ProfileManager.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
     ${_fincept_harness_core_sources})
-target_compile_definitions(tst_no_auth_harness_picker PRIVATE FINCEPT_NO_AUTH=1)
+add_dependencies(tst_no_auth_harness_picker FinceptTerminal_lrelease)
+target_compile_definitions(tst_no_auth_harness_picker PRIVATE FINCEPT_NO_AUTH=1
+    FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 target_link_libraries(tst_no_auth_harness_picker PRIVATE Qt6::Widgets)
 set_tests_properties(tst_no_auth_harness_picker PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 

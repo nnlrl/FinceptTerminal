@@ -345,15 +345,17 @@ void write_cache_file(const QString& path, const QByteArray& bytes) {
 
 QString version_probe_error(const ProbeOutcome& o, int timeout_ms) {
     if (!o.started)
-        return o.error_text.isEmpty() ? QStringLiteral("The CLI could not be started.") : o.error_text;
+        return o.error_text.isEmpty() ? QCoreApplication::translate("HarnessRegistry", "The CLI could not be started.")
+                                      : o.error_text;
     if (o.timed_out)
-        return QStringLiteral("`--version` did not answer within %1 s.").arg(timeout_ms / 1000);
+        return QCoreApplication::translate("HarnessRegistry", "`--version` did not answer within %1 s.")
+            .arg(timeout_ms / 1000);
     if (o.overflow)
-        return QStringLiteral("`--version` printed an unexpected amount of output.");
+        return QCoreApplication::translate("HarnessRegistry", "`--version` printed an unexpected amount of output.");
     const QString err = QString::fromUtf8(o.err).trimmed();
     if (!err.isEmpty())
         return err.left(300);
-    return QStringLiteral("`--version` exited with code %1").arg(o.exit_code);
+    return QCoreApplication::translate("HarnessRegistry", "`--version` exited with code %1").arg(o.exit_code);
 }
 
 } // namespace harness_registry_detail
@@ -582,12 +584,15 @@ void HarnessRegistry::Impl::on_search_done(const QString& id, quint64 generation
         if (!result.host_error.isEmpty())
             why = result.host_error; // blocked sandbox, or the host did not answer: never "not installed"
         else if (!configured.isEmpty())
-            why = QStringLiteral("The configured path %1 does not exist%2.")
+            why = QCoreApplication::translate("HarnessRegistry", "The configured path %1 does not exist%2.")
                       .arg(QDir::toNativeSeparators(configured),
-                           result.on_host ? QStringLiteral(" on your system") : QString());
+                           result.on_host ? QCoreApplication::translate("HarnessRegistry", " on your system")
+                                          : QString());
         else if (result.on_host)
-            why = QStringLiteral("%1 was not found on your system (searched outside the Flatpak sandbox, with your "
-                                 "login shell's PATH). Install it in a terminal on your computer, then press RE-DETECT.")
+            why = QCoreApplication::translate(
+                      "HarnessRegistry",
+                      "%1 was not found on your system (searched outside the Flatpak sandbox, with your "
+                      "login shell's PATH). Install it in a terminal on your computer, then press RE-DETECT.")
                       .arg(display_name(id));
         finish_detection(id, std::nullopt, why);
         return;
@@ -630,7 +635,7 @@ void HarnessRegistry::Impl::try_next_candidate(const QString& id) {
     }
     finish_detection(id, std::nullopt,
                      e.rejected.isEmpty() ? QString()
-                                          : QStringLiteral("Found, but not %1: %2")
+                                          : QCoreApplication::translate("HarnessRegistry", "Found, but not %1: %2")
                                                 .arg(display_name(id), e.rejected.join(QStringLiteral("; "))));
 }
 
@@ -649,11 +654,13 @@ void HarnessRegistry::Impl::on_version_result(const ProbeJob& job, const ProbeOu
         return;
     }
     if (verdict == VersionVerdict::Rejected) {
-        const QString why = QStringLiteral("%1 reports “%2”").arg(QDir::toNativeSeparators(cand.path), cand.version_line);
+        const QString why = QCoreApplication::translate("HarnessRegistry", "%1 reports “%2”")
+                                .arg(QDir::toNativeSeparators(cand.path), cand.version_line);
         if (cand.path_overridden) { // the user's explicit choice is kept, with a warning
             cand.version.clear();
             finish_detection(job.id, cand,
-                             QStringLiteral("This does not look like %1: %2.").arg(display_name(job.id), why));
+                             QCoreApplication::translate("HarnessRegistry", "This does not look like %1: %2.")
+                                 .arg(display_name(job.id), why));
             return;
         }
         e.rejected << why;
@@ -924,9 +931,11 @@ void HarnessRegistry::Impl::on_auth_result(const ProbeJob& job, const ProbeOutco
     AuthStatus a;
     if (!o.started || o.timed_out || o.overflow) {
         a.state = AuthState::Error;
-        a.note = !o.started  ? QStringLiteral("The sign-in check could not be started.")
-                 : o.timed_out ? QStringLiteral("The sign-in check did not answer in time.")
-                               : QStringLiteral("The sign-in check printed an unexpected amount of output.");
+        a.note = !o.started ? QCoreApplication::translate("HarnessRegistry", "The sign-in check could not be started.")
+                 : o.timed_out
+                     ? QCoreApplication::translate("HarnessRegistry", "The sign-in check did not answer in time.")
+                     : QCoreApplication::translate("HarnessRegistry",
+                                                   "The sign-in check printed an unexpected amount of output.");
     } else {
         // The adapter reads its named fields; the bytes are not kept or logged.
         a = e.adapter->parse_auth(o.crashed ? -1 : o.exit_code, o.out, o.err);
@@ -978,7 +987,8 @@ void HarnessRegistry::Impl::on_models_result(const ProbeJob& job, const ProbeOut
                 e.st.models = e.adapter->builtin_models(job.inst.version);
                 e.st.models_from_cli = false;
             }
-            e.st.models_error = QStringLiteral("The model list could not be read from the CLI; showing the built-in list.");
+            e.st.models_error = QCoreApplication::translate(
+                "HarnessRegistry", "The model list could not be read from the CLI; showing the built-in list.");
         }
     }
     sync_flags(e);
