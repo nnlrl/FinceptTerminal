@@ -323,6 +323,31 @@ fincept_add_test(tst_algo_rule_logic
     "${PROJECT_SOURCE_DIR}/src/services/algo_trading/AlgoRuleLogic.cpp")
 target_link_libraries(tst_algo_rule_logic PRIVATE Qt6::Gui)
 
+fincept_add_test(tst_algo_language
+    tst_algo_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/algo_engine/fno/FnoLegResolver.cpp"
+    "${PROJECT_SOURCE_DIR}/src/algo_engine/fno/FnoStrategyPreview.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/algo/FnoLegRuleEditor.cpp"
+    "${PROJECT_SOURCE_DIR}/src/algo_engine/fno/FnoAlgoTypes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/workflow/ExpressionEngine.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/workflow/Extensions.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/algo/RuleTableEditor.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/algo_trading/AlgoRuleLogic.cpp")
+target_link_libraries(tst_algo_language PRIVATE Qt6::Widgets Qt6::Concurrent Qt6::Network)
+target_include_directories(tst_algo_language BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+add_dependencies(tst_algo_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_algo_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_algo_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # src/algo_engine/BacktestEngine against an independent reference implementation of its fill
 # model on deterministic synthetic bars (trades, equity, costs, Sharpe: daily bars x sqrt(252),
 # intraday on trading-day closes). Engine leaf TUs + the logger; Qt Gui headers as above.
@@ -1054,6 +1079,27 @@ set_tests_properties(tst_alt_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=of
 fincept_add_test(tst_ma_football_field
     tst_ma_football_field.cpp)
 
+fincept_add_test(tst_deriv_language
+    tst_deriv_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/options/OptionModels.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/OptionPricing.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/DerivativesPricing.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/derivatives/DerivChainModel.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_link_libraries(tst_deriv_language PRIVATE Qt6::Widgets Qt6::Network)
+target_include_directories(tst_deriv_language BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+add_dependencies(tst_deriv_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_deriv_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_deriv_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # Derivatives tab maths (pure C++, std only): BSM Greeks to third order, Black-76, Bachelier,
 # CRR binomial with discrete dividends, Barone-Adesi-Whaley, IV solvers, digitals, barriers,
 # Asians, Kirk / Margrabe. Published reference values (Haug 2007, Hull) are cited in the test.
@@ -1394,6 +1440,15 @@ target_link_libraries(tst_dashboard_language PRIVATE Qt6::Widgets)
 add_dependencies(tst_dashboard_language FinceptTerminal_lrelease)
 target_compile_definitions(tst_dashboard_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 set_tests_properties(tst_dashboard_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+fincept_add_test(tst_option_language tst_option_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/screens/quantlib/QuantLibParamForm.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/quantlib/QuantLibGuide.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/surface_analytics/SurfaceCsvImporter.cpp")
+target_link_libraries(tst_option_language PRIVATE Qt6::Widgets)
+add_dependencies(tst_option_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_option_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_option_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 fincept_add_test(tst_zh_rendering tst_zh_rendering.cpp)
 target_link_libraries(tst_zh_rendering PRIVATE Qt6::Widgets)

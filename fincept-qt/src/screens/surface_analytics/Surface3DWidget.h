@@ -15,8 +15,8 @@ class Surface3DWidget : public QWidget {
   public:
     explicit Surface3DWidget(QWidget* parent = nullptr);
 
-    void set_surface(const std::vector<std::vector<float>>& grid, const std::string& x_label,
-                     const std::string& y_label, const std::string& z_label, float min_val, float max_val,
+    void set_surface(const std::vector<std::vector<float>>& grid, const QString& x_label,
+                     const QString& y_label, const QString& z_label, float min_val, float max_val,
                      bool diverging = false, const std::vector<std::string>* col_labels = nullptr,
                      const std::vector<std::string>* row_labels = nullptr);
 
@@ -52,7 +52,7 @@ class Surface3DWidget : public QWidget {
     static QColor lerp_color(const QColor& a, const QColor& b, float t);
 
     std::vector<std::vector<float>> grid_;
-    std::string x_label_, y_label_, z_label_;
+    QString x_label_, y_label_, z_label_;
     float min_val_ = 0, max_val_ = 1;
     bool diverging_ = false;
     std::vector<std::string> col_labels_, row_labels_;

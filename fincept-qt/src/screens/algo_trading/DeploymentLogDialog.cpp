@@ -1,5 +1,6 @@
 // src/screens/algo_trading/DeploymentLogDialog.cpp
 #include "screens/algo_trading/DeploymentLogDialog.h"
+#include "screens/algo_trading/DeploymentLabels.h"
 
 #include "algo_engine/PerformanceMetrics.h"
 #include "ui/charts/ChartExport.h"
@@ -42,7 +43,7 @@ DeploymentLogDialog::DeploymentLogDialog(const services::algo::AlgoDeployment& d
     : QDialog(parent), dep_(deployment), currency_(currency) {
     setWindowTitle(tr("%1 · %2 · %3")
                        .arg(dep_.strategy_name, dep_.symbol.isEmpty() ? dep_.underlying : dep_.symbol,
-                            dep_.mode.toUpper()));
+                            deployment_label(dep_.mode).toUpper()));
     resize(ui::metrics::width(960), ui::metrics::height(640));
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(12, 12, 12, 12);
@@ -319,7 +320,8 @@ void DeploymentLogDialog::populate(const QVector<AlgoTradeRow>& trades, const QV
         };
         auto txt = [&](int col, const QString& text) { fills_->setItem(i, col, new QTableWidgetItem(text)); };
         num(0, fmt::date_time(t.t_ms / 1000, fmt::DateStyle::Short, true), static_cast<double>(t.t_ms));
-        auto* side = new QTableWidgetItem(t.leg_symbol.isEmpty() ? t.side : t.side + QStringLiteral(" ") + t.leg_symbol);
+        const QString side_label = deployment_label(t.side);
+        auto* side = new QTableWidgetItem(t.leg_symbol.isEmpty() ? side_label : side_label + " " + t.leg_symbol);
         side->setForeground(t.side == QLatin1String("BUY") ? up : down);
         fills_->setItem(i, 1, side);
         num(2, fmt::quantity(t.quantity), t.quantity);
@@ -346,7 +348,7 @@ void DeploymentLogDialog::populate(const QVector<AlgoTradeRow>& trades, const QV
         auto* when = new ui::NumericTableWidgetItem(fmt::date_time(e.t_ms / 1000, fmt::DateStyle::Short, true),
                                                     static_cast<double>(e.t_ms));
         events_->setItem(i, 0, when);
-        auto* kind = new QTableWidgetItem(e.kind.toUpper());
+        auto* kind = new QTableWidgetItem(deployment_label(e.kind).toUpper());
         if (e.kind == QLatin1String("reject") || e.kind == QLatin1String("error"))
             kind->setForeground(QColor(ui::colors::DANGER()));
         else if (e.kind == QLatin1String("risk"))

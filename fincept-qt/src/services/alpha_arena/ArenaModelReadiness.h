@@ -22,7 +22,6 @@ namespace fincept::arena::readiness {
 /// need "Use for terminal AI").
 inline QString harness_not_ready_text(const harness::TerminalEligibility& e) {
     using harness::TerminalState;
-    const auto t = [](const char* s) { return QCoreApplication::translate("ArenaModelReadiness", s); };
     if (e.usable)
         return {};
     switch (e.state) {
@@ -30,23 +29,24 @@ inline QString harness_not_ready_text(const harness::TerminalEligibility& e) {
         case TerminalState::EligibleNotEnabled:
             return {}; // usable states (usable is set for both)
         case TerminalState::ConsentNeeded:
-            return t("Needs your OK");
+            return QCoreApplication::translate("ArenaModelReadiness", "Needs your OK");
         case TerminalState::SubscriptionOnly:
-            return t("Workbench only — sign in with an API key");
+            return QCoreApplication::translate("ArenaModelReadiness", "Workbench only — sign in with an API key");
         case TerminalState::KeyStripped:
-            return t("Workbench only — your “subscription only” setting removes the API key");
+            return QCoreApplication::translate("ArenaModelReadiness",
+                                               "Workbench only — your “subscription only” setting removes the API key");
         case TerminalState::SignedOut:
-            return t("Signed out");
+            return QCoreApplication::translate("ArenaModelReadiness", "Signed out");
         case TerminalState::CoolingDown:
             // The rule's own label carries the time: "Rate limited until 14:05" / "Paused until 14:05".
-            return e.label.isEmpty() ? t("Rate limited") : e.label;
+            return e.label.isEmpty() ? QCoreApplication::translate("ArenaModelReadiness", "Rate limited") : e.label;
         case TerminalState::ChatUnsupported:
         case TerminalState::ReadOnlyUnverified:
-            return t("Workbench only");
+            return QCoreApplication::translate("ArenaModelReadiness", "Workbench only");
         case TerminalState::NotInstalled:
-            return t("Not installed");
+            return QCoreApplication::translate("ArenaModelReadiness", "Not installed");
         case TerminalState::Detecting:
-            return t("Detecting…");
+            return QCoreApplication::translate("ArenaModelReadiness", "Detecting…");
     }
     return e.label;
 }

@@ -1,4 +1,5 @@
 #include "screens/alpha_arena/ArenaTabs.h"
+#include "screens/alpha_arena/ArenaLabels.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/formatting/NumberFormat.h"
 #include "ui/tables/NumericTableWidgetItem.h"
@@ -15,6 +16,7 @@
 #include <QHeaderView>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QLabel>
 #include <QListWidget>
 #include <QPushButton>
@@ -312,12 +314,12 @@ void ArenaPanelGrid::refresh_chat() {
             }
         } else {
             body = QStringLiteral("<span style='color:%1'>[%2] %3</span><br>")
-                       .arg(QString(DANGER()), d.status, d.parse_error.toHtmlEscaped());
+                       .arg(QString(DANGER()), arena_label(d.status).toHtmlEscaped(), d.parse_error.toHtmlEscaped());
         }
         // Agent dot in its provider's brand colour, made legible on the theme.
-        html += QStringLiteral("<div style='margin:6px 0'>"
-                               "<span style='color:%1'>●</span> <b style='color:%2'>%3</b>"
-                               " <span style='color:%4'>round %5 · %6 · %7ms · %8 tok</span><br>%9</div>")
+        html += tr("<div style='margin:6px 0'>"
+                   "<span style='color:%1'>●</span> <b style='color:%2'>%3</b>"
+                   " <span style='color:%4'>round %5 · %6 · %7ms · %8 tok</span><br>%9</div>")
                     .arg(m.second.isEmpty() ? QString(TEXT_SECONDARY()) : legible(QColor(m.second)),
                          QString(TEXT_PRIMARY()), m.first.toHtmlEscaped(), QString(TEXT_TERTIARY()))
                     .arg(d.round_seq)
@@ -353,7 +355,7 @@ void ArenaPanelGrid::refresh_positions() {
         positions_->insertRow(row);
         text_cell(positions_, row, 0, names.value(p.agent_id));
         text_cell(positions_, row, 1, p.coin);
-        text_cell(positions_, row, 2, p.side.toUpper(), side_color(p.side));
+        text_cell(positions_, row, 2, arena_label(p.side).toUpper(), side_color(p.side));
         num_cell(positions_, row, 3, fmtx::quantity(p.qty, 6), p.qty);
         num_cell(positions_, row, 4, fmtx::price(p.entry_price), p.entry_price);
         num_cell(positions_, row, 5, QStringLiteral("%1x").arg(p.leverage, 0, 'f', 1), p.leverage);
@@ -397,8 +399,8 @@ void ArenaPanelGrid::refresh_trades() {
         time_item->setToolTip(fmtx::date_time(when, fmtx::DateStyle::Medium, true));
         text_cell(trades_, row, 1, names.value(o.agent_id));
         text_cell(trades_, row, 2, o.coin);
-        text_cell(trades_, row, 3, o.action);
-        text_cell(trades_, row, 4, o.side, side_color(o.side));
+        text_cell(trades_, row, 3, arena_label(o.action));
+        text_cell(trades_, row, 4, arena_label(o.side), side_color(o.side));
         num_cell(trades_, row, 5, fmtx::quantity(o.qty, 6), o.qty);
         num_cell(trades_, row, 6, fmtx::price(o.price), o.price);
         num_cell(trades_, row, 7, fmtx::money(o.notional_usd, usd, fmtx::Compact::None, 0), o.notional_usd);
@@ -406,7 +408,7 @@ void ArenaPanelGrid::refresh_trades() {
         // An opening fill realises nothing: "—", not a 0.00.
         num_cell(trades_, row, 9, o.realized_pnl == 0.0 ? QStringLiteral("—") : fmtx::signed_money(o.realized_pnl, usd),
                  o.realized_pnl, pnl_color(o.realized_pnl));
-        text_cell(trades_, row, 10, o.status, status_fg);
+        text_cell(trades_, row, 10, arena_label(o.status), status_fg);
         text_cell(trades_, row, 11, o.reject_reason, QColor(TEXT_SECONDARY()));
     }
     trades_->setSortingEnabled(true);
@@ -421,7 +423,8 @@ void ArenaPanelGrid::refresh_risk() {
     for (const auto& a : r.value()) {
         const int row = risk_->rowCount();
         risk_->insertRow(row);
-        fill_row(risk_, row, {a.display_name, a.status, QString::number(a.consecutive_failures), a.halt_reason},
+        fill_row(risk_, row,
+                 {a.display_name, arena_label(a.status), QString::number(a.consecutive_failures), a.halt_reason},
                  a.status == QLatin1String("active") ? QColor(SUCCESS()) : QColor(DANGER()));
     }
 }

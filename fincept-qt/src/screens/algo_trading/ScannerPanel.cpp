@@ -59,7 +59,7 @@ QVector<QPair<QString, int>> scan_range_options_for(const QString& tf) {
     if (tf == QStringLiteral("live"))
         return {};
     const int cap = fincept::services::algo::algo_default_lookback_days(tf);
-    const QVector<QPair<QString, int>> ladder = {{QStringLiteral("Today"), 1},
+    const QVector<QPair<QString, int>> ladder = {{ScannerPanel::tr("Today"), 1},
                                                  {QStringLiteral("5D"), 5},
                                                  {QStringLiteral("1M"), 30},
                                                  {QStringLiteral("6M"), 180},
@@ -68,7 +68,7 @@ QVector<QPair<QString, int>> scan_range_options_for(const QString& tf) {
     for (const auto& o : ladder)
         if (o.second < cap)
             out.append(o);
-    out.append({QStringLiteral("Max"), cap});
+    out.append({ScannerPanel::tr("Max"), cap});
     return out;
 }
 
@@ -106,7 +106,7 @@ void ScannerPanel::build_ui() {
     QComboBox* preset = view_->preset_combo();
     preset->addItem(tr("Custom"));
     for (const auto& p : scanner_presets())
-        preset->addItem(p.name);
+        preset->addItem(tr(p.name.toUtf8().constData()));
     connect(preset, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &ScannerPanel::apply_preset);
 
     // "live" is a per-tick deployment mode, not a bar size: a scan fetches history,
@@ -182,6 +182,10 @@ void ScannerPanel::retranslate_inputs() {
     // Index 0 of the preset combo is the fixed "Custom" entry; the rest are preset names.
     if (view_->preset_combo()->count() > 0)
         view_->preset_combo()->setItemText(0, tr("Custom"));
+    const auto presets = scanner_presets();
+    for (int i = 0; i < presets.size(); ++i)
+        view_->preset_combo()->setItemText(i + 1, tr(presets[i].name.toUtf8().constData()));
+    rebuild_range_options();
     QComboBox* src = view_->source_combo();
     if (src->count() >= 3) {
         src->setItemText(0, tr("Auto (broker → Yahoo)"));
@@ -212,12 +216,13 @@ void ScannerPanel::rebuild_range_options() {
     if (live)
         return;
     QComboBox* range = view_->range_combo();
-    const QString prev = range->currentText();
+    const bool was_max = range->count() > 0 && range->currentIndex() == range->count() - 1;
+    const QVariant prev = range->currentData();
     QSignalBlocker block(range);
     range->clear();
     for (const auto& o : opts)
         range->addItem(o.first, o.second);
-    const int idx = range->findText(prev);
+    const int idx = was_max ? range->count() - 1 : range->findData(prev);
     range->setCurrentIndex(idx >= 0 ? idx : 0);
 }
 

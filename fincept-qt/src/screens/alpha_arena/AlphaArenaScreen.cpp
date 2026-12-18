@@ -1,4 +1,5 @@
 #include "screens/alpha_arena/AlphaArenaScreen.h"
+#include "screens/alpha_arena/ArenaLabels.h"
 #include "ui/theme/Theme.h"
 
 #include "screens/alpha_arena/ArenaTabs.h"
@@ -194,7 +195,7 @@ QWidget* AlphaArenaScreen::build_ticker_strip() {
     cadence_spin_ = new QSpinBox;
     cadence_spin_->setRange(60, 3600);
     cadence_spin_->setValue(180);
-    cadence_spin_->setSuffix(QStringLiteral("s"));
+    cadence_spin_->setSuffix(tr("s"));
     cadence_spin_->setMinimumHeight(18);
     cadence_spin_->setToolTip(tr("Round cadence (60–3600 seconds)"));
     cadence_spin_->setStyleSheet(QString("QSpinBox{background:%1;color:%2;border:1px solid %3;font-size:" +
@@ -503,7 +504,7 @@ void AlphaArenaScreen::reload_competitions() {
     switcher_->clear();
     if (auto r = ArenaStore::instance().list_competitions(); r.is_ok())
         for (const auto& c : r.value())
-            switcher_->addItem(QStringLiteral("%1 (%2)").arg(c.name, c.status), c.id);
+            switcher_->addItem(QStringLiteral("%1 (%2)").arg(c.name, arena_label(c.status)), c.id);
     for (int i = 0; i < switcher_->count(); ++i)
         if (switcher_->itemData(i).toString() == competition_id_)
             switcher_->setCurrentIndex(i);
@@ -805,7 +806,7 @@ void AlphaArenaScreen::on_new_competition() {
 
 void AlphaArenaScreen::update_badges(const QString& status) {
     competition_status_ = status;
-    status_badge_->setText(status.isEmpty() ? tr("IDLE") : status.toUpper());
+    status_badge_->setText(status.isEmpty() ? tr("IDLE") : arena_label(status).toUpper());
     const bool running = status == QLatin1String("running");
     aa_set_tone(status_badge_, running ? "running" : "");
     pause_btn_->setText(running ? tr("⏸ PAUSE") : tr("▶ RESUME"));

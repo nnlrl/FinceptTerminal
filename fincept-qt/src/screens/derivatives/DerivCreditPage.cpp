@@ -1,6 +1,7 @@
 #include "screens/derivatives/DerivCreditPage.h"
 
 #include "core/logging/Logger.h"
+#include "services/options/DerivText.h"
 #include "services/options/CreditMath.h"
 #include "services/options/CurveDataService.h"
 #include "services/options/RatesMath.h"
@@ -46,6 +47,8 @@
 #include <vector>
 
 namespace fincept::screens::deriv {
+
+namespace dt = services::options::deriv_text;
 
 namespace cr = services::options::credit;
 namespace rt = services::options::rates;
@@ -157,7 +160,7 @@ QJsonObject dcr_compute(const DcrIn& in, const std::shared_ptr<std::atomic<bool>
         out["error"] = static_cast<int>(r.error);
         out["error_tenor"] = dcr_num(t);
         out["error_spread"] = dcr_num(s);
-        out["message"] = QString::fromStdString(r.message);
+        out["message"] = dt::label(QString::fromStdString(r.message));
         return out;
     }
     const cr::HazardCurve& hc = r.fit.curve;
@@ -403,7 +406,8 @@ QWidget* DerivCreditPage::build_inputs(QWidget* parent) {
     vl->addWidget(curve.frame);
 
     // ── The position ──
-    Card pos = make_card(content, QStringLiteral("POS"), tr("POSITION"));
+    Card pos = make_card(content, tr("POS"), tr("POSITION"));
+    book_.label(pos.tag, QT_TR_NOOP("POS"));
     book_.label(pos.title, QT_TR_NOOP("POSITION"));
     auto* pw = new QWidget(pos.frame);
     auto* pg = new QGridLayout(pw);
@@ -698,7 +702,7 @@ void DerivCreditPage::update_discount_label() {
     if (auto c = svc.treasury_now(); c && c->ok()) {
         discount_label_->setText(tr("Discounting: U.S. Treasury curve of %1, bootstrapped to zero rates (a proxy for the "
                                     "risk-free curve; %2).")
-                                     .arg(c->date.toString(Qt::ISODate), c->source_label));
+                                     .arg(c->date.toString(Qt::ISODate), dt::label(c->source_label)));
         return;
     }
     discount_label_->setText(tr("The Treasury curve is not loaded yet - discounting at the flat %1 until it arrives.")

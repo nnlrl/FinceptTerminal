@@ -1,5 +1,6 @@
 #include "SurfaceCsvImporter.h"
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QStringList>
 #include <QTextStream>
@@ -14,7 +15,7 @@ namespace fincept::surface {
 std::vector<std::vector<std::string>> parse_csv_file(const QString& path, std::string& out_error) {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        out_error = "Cannot open file: " + path.toStdString();
+        out_error = QCoreApplication::translate("SurfaceCsvImporter", "Cannot open file: %1").arg(path).toStdString();
         return {};
     }
     std::vector<std::vector<std::string>> rows;
@@ -36,8 +37,9 @@ std::vector<std::vector<std::string>> parse_csv_file(const QString& path, std::s
         // end of its vector (a crash on a malformed or truncated file). Reject it here
         // with the offending line number instead.
         if (parts.size() < 3) {
-            out_error = "line " + std::to_string(line_no) + " has " + std::to_string(parts.size()) +
-                        " column(s); every row needs at least 3 comma-separated values";
+            out_error = QCoreApplication::translate("SurfaceCsvImporter",
+                                                    "Line %1 has %2 column(s). Each row needs at least 3 comma-separated values.")
+                            .arg(line_no).arg(parts.size()).toStdString();
             return {};
         }
         std::vector<std::string> row;
@@ -46,7 +48,7 @@ std::vector<std::vector<std::string>> parse_csv_file(const QString& path, std::s
         rows.push_back(row);
     }
     if (rows.empty())
-        out_error = "No data rows found";
+        out_error = QCoreApplication::translate("SurfaceCsvImporter", "No data rows found").toStdString();
     return rows;
 }
 
@@ -68,7 +70,7 @@ static int to_i(const std::string& s) {
 // ---- Vol Surface: strike, dte, iv ----
 bool load_vol_surface(const std::vector<std::vector<std::string>>& rows, VolatilitySurfaceData& out, std::string& err) {
     if (rows.empty() || rows[0].size() < 3) {
-        err = "Need columns: strike,dte,iv";
+        err = QCoreApplication::translate("SurfaceCsvImporter", "Need columns: strike,dte,iv").toStdString();
         return false;
     }
     out = {};
@@ -114,7 +116,7 @@ bool load_greeks_surface(const std::vector<std::vector<std::string>>& rows, Gree
 // ---- Skew: delta, dte, skew ----
 bool load_skew_surface(const std::vector<std::vector<std::string>>& rows, SkewSurfaceData& out, std::string& err) {
     if (rows.empty() || rows[0].size() < 3) {
-        err = "Need columns: delta,dte,skew";
+        err = QCoreApplication::translate("SurfaceCsvImporter", "Need columns: delta,dte,skew").toStdString();
         return false;
     }
     out = {};
@@ -159,7 +161,7 @@ template <typename RowT, typename ColT>
 static bool load_generic_matrix(const std::vector<std::vector<std::string>>& rows, std::vector<RowT>& out_rows,
                                 std::vector<ColT>& out_cols, std::vector<std::vector<float>>& out_z, std::string& err) {
     if (rows.empty() || rows[0].size() < 3) {
-        err = "Need 3 columns: row_key,col_key,value";
+        err = QCoreApplication::translate("SurfaceCsvImporter", "Need 3 columns: row_key,col_key,value").toStdString();
         return false;
     }
     std::vector<RowT> row_keys;
@@ -204,7 +206,7 @@ bool load_swaption_vol(const std::vector<std::vector<std::string>>& rows, Swapti
 }
 bool load_capfloor_vol(const std::vector<std::vector<std::string>>& rows, CapFloorVolData& out, std::string& err) {
     if (rows.empty() || rows[0].size() < 3) {
-        err = "Need: maturity,strike,vol";
+        err = QCoreApplication::translate("SurfaceCsvImporter", "Need: maturity,strike,vol").toStdString();
         return false;
     }
     out = {};
@@ -251,7 +253,7 @@ bool load_forward_rate(const std::vector<std::vector<std::string>>& rows, Forwar
 }
 bool load_fx_vol(const std::vector<std::vector<std::string>>& rows, FXVolData& out, std::string& err) {
     if (rows.empty() || rows[0].size() < 3) {
-        err = "Need: tenor,delta,vol";
+        err = QCoreApplication::translate("SurfaceCsvImporter", "Need: tenor,delta,vol").toStdString();
         return false;
     }
     out = {};
@@ -324,7 +326,7 @@ bool load_contango(const std::vector<std::vector<std::string>>& rows, ContangoDa
 }
 bool load_correlation(const std::vector<std::vector<std::string>>& rows, CorrelationMatrixData& out, std::string& err) {
     if (rows.empty() || rows[0].size() < 3) {
-        err = "Need: asset_i,asset_j,corr";
+        err = QCoreApplication::translate("SurfaceCsvImporter", "Need: asset_i,asset_j,corr").toStdString();
         return false;
     }
     out = {};
@@ -353,7 +355,7 @@ bool load_pca(const std::vector<std::vector<std::string>>& rows, PCAData& out, s
 }
 bool load_var(const std::vector<std::vector<std::string>>& rows, VaRData& out, std::string& err) {
     if (rows.empty() || rows[0].size() < 3) {
-        err = "Need: confidence,horizon,var";
+        err = QCoreApplication::translate("SurfaceCsvImporter", "Need: confidence,horizon,var").toStdString();
         return false;
     }
     out = {};

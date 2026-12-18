@@ -16,6 +16,7 @@
 #include "screens/quantlib/QuantLibResultView.h"
 
 #include "core/logging/Logger.h"
+#include "screens/quantlib/QuantLibGuide.h"
 #include "ui/formatting/NumberFormat.h"
 #include "ui/theme/Theme.h"
 #include "ui/widgets/LoadingOverlay.h"
@@ -929,6 +930,10 @@ void QuantLibResultView::render_summary() {
     o.request = request_;
     const QString ep = endpoint_;
     o.unit_for = [ep](const QString&, const QString& key, double) { return ql_rv_unit(ep, key); };
+    o.label_for = [ep](const QString& key) {
+        const QString label = ql_field_label(ep, key);
+        return label == key ? QString() : label;
+    };
     o.series_labels = ql_rv_labels(request_);
     // Sampling / exact-simulation endpoints return draws: show them as distributions.
     o.samples_default = ep.contains(QLatin1String("sampling/")) || ep.contains(QLatin1String("/exact/")) ||

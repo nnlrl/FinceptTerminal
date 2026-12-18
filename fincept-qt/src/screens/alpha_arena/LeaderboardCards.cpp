@@ -1,4 +1,5 @@
 #include "screens/alpha_arena/LeaderboardCards.h"
+#include "screens/alpha_arena/ArenaLabels.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 
@@ -218,7 +219,7 @@ void LeaderboardCards::rebuild() {
                         : circuit ? QColor(WARNING())
                                   : QColor(DANGER()),
                         Qt::AlignCenter);
-        st->setToolTip(d.status);
+        st->setToolTip(arena_label(d.status));
         table_->setItem(i, ColSt, st);
 
         // Per-row selection tint (set after all items exist); other rows show

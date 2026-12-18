@@ -144,6 +144,7 @@ QString rte_output_text(const svc::IndicatorDef& d, const QString& field) {
     QString label = d.label;
     if (d.category == QLatin1String("stock") && label.endsWith(QLatin1String(" Price")))
         label.chop(6);
+    label = QCoreApplication::translate("AlgoIndicator", label.toUtf8().constData());
     if (d.fields.size() <= 1 || field == QLatin1String("value") ||
         (d.id == QLatin1String("MACD") && field == QLatin1String("line")))
         return label;
@@ -151,7 +152,7 @@ QString rte_output_text(const svc::IndicatorDef& d, const QString& field) {
     f.replace(QLatin1Char('_'), QLatin1Char(' '));
     if (f == QLatin1String("pct b"))
         f = QStringLiteral("%B");
-    return label + QLatin1Char(' ') + f;
+    return label + QLatin1Char(' ') + QCoreApplication::translate("AlgoIndicator", f.toUtf8().constData());
 }
 
 void rte_set_prop(QWidget* w, const char* name, bool on) {

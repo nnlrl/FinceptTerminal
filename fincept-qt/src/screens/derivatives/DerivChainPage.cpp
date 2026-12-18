@@ -4,6 +4,7 @@
 #include "core/logging/Logger.h"
 #include "core/market/MarketSessions.h"
 #include "screens/derivatives/DerivChainModel.h"
+#include "services/options/DerivText.h"
 #include "services/options/VolSurface.h"
 #include "ui/charts/BarChart.h"
 #include "ui/charts/MatrixHeatmap.h"
@@ -45,6 +46,8 @@
 #include <cmath>
 
 namespace fincept::screens::deriv {
+
+namespace dt = services::options::deriv_text;
 
 namespace mk = services::options::market;
 namespace vol = services::options::vol;
@@ -319,9 +322,10 @@ QWidget* DerivChainPage::build_content(QWidget* parent) {
     model_ = new DerivChainModel(table_);
     table_->setModel(model_);
     dense_table(table_); // zebra, row height from the table font (re-fitted on a font change)
-    table_->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-    table_->horizontalHeader()->setMinimumSectionSize(
-        QFontMetrics(ui::fonts::font(-4)).horizontalAdvance(QStringLiteral("00000.00")) + 12);
+    fit_chain_columns(table_);
+    connect(&ui::ThemeManager::instance(), &ui::ThemeManager::appearance_settled, table_,
+            [this] { fit_chain_columns(table_); });
+    connect(model_, &QAbstractItemModel::modelReset, table_, [this] { fit_chain_columns(table_); });
     table_->setSelectionBehavior(QAbstractItemView::SelectItems);
     table_->setSelectionMode(QAbstractItemView::SingleSelection);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -558,11 +562,11 @@ void DerivChainPage::update_header() {
     spot_label_->setText(spot);
     static const QTimeZone ny("America/New_York");
     const QDateTime qt = chain_->quote_time.isValid() ? chain_->quote_time : chain_->fetched_at;
-    const QString when = qt.isValid() ? (ny.isValid() ? qt.toTimeZone(ny) : qt).toString(QStringLiteral("d MMM HH:mm"))
+    const QString when = qt.isValid() ? (ny.isValid() ? qt.toTimeZone(ny) : qt).toString(dt::timestamp_format())
                                       : QString();
-    source_chip_->setText(tr("DELAYED · %1 · AS OF %2 NEW YORK").arg(chain_->source_label.toUpper(), when));
+    source_chip_->setText(tr("DELAYED · %1 · AS OF %2 NEW YORK").arg(dt::label(chain_->source_label).toUpper(), when));
     source_chip_->setToolTip(tr("Quotes are delayed (about 15 minutes for Cboe). Fetched %1.")
-                                 .arg(chain_->fetched_at.toLocalTime().toString(QStringLiteral("d MMM HH:mm"))));
+                                 .arg(chain_->fetched_at.toLocalTime().toString(dt::timestamp_format())));
 }
 
 void DerivChainPage::update_notice() {
@@ -571,7 +575,8 @@ void DerivChainPage::update_notice() {
     QStringList parts;
     ui::EmptyState::Tone tone = ui::EmptyState::Tone::Info;
     if (chain_->source == QLatin1String("yahoo") && !chain_->fallback_reason.isEmpty()) {
-        parts << tr("Cboe was unavailable (%1): showing Yahoo Finance delayed quotes.").arg(chain_->fallback_reason);
+        parts << tr("Cboe was unavailable (%1): showing Yahoo Finance delayed quotes.")
+                     .arg(dt::message(chain_->fallback_reason));
         tone = ui::EmptyState::Tone::Warning;
     }
     if (chain_->partial_total > chain_->partial_loaded && chain_->partial_loaded > 0)
@@ -592,7 +597,7 @@ void DerivChainPage::update_notice() {
     footer_->setText(tr("Delayed quotes (about 15 minutes) · source: %1 · IV and Greeks computed locally from the "
                         "bid/ask mid (Black-Scholes-Merton on the forward implied by put-call parity; a European "
                         "approximation of American contracts). %2")
-                         .arg(chain_->source_label, chain_->notes.join(QLatin1Char(' '))));
+                         .arg(dt::label(chain_->source_label), dt::notes(chain_->notes)));
 }
 
 void DerivChainPage::update_smile() {
@@ -673,7 +678,7 @@ void DerivChainPage::update_smile() {
     ui::StatTile* fit_tile = tile(tr("SVI FIT"), x.svi.ok ? ui::formatting::pp(x.svi.rmse_vol * 100.0, 2, false)
                                                          : tr("no fit"),
                                   x.svi.ok ? tr("RMSE, %1 quotes").arg(x.svi.points)
-                                           : QString::fromStdString(x.svi.message));
+                                           : dt::label(QString::fromStdString(x.svi.message)));
     if (!x.svi.ok || x.svi.rmse_vol > 0.02)
         fit_tile->set_tone(ui::StatTile::Tone::Warning);
     ui::StatTile* bfly = tile(tr("BUTTERFLY"), !x.svi.ok ? QStringLiteral("—") : x.butterfly.ok ? tr("none") : tr("ARBITRAGE"),
@@ -694,7 +699,8 @@ void DerivChainPage::update_smile() {
                                              num(x.svi.params.m, 3), num(x.svi.params.sigma, 3), num(x.forward, 2),
                                              x.forward_from_parity ? tr("put-call parity") : tr("spot at the risk-free rate"),
                                              vol_pct(x.rate), vol_pct(x.carry_q))
-                                  : tr("No SVI fit for this expiry: %1.").arg(QString::fromStdString(x.svi.message)));
+                                  : tr("No SVI fit for this expiry: %1.")
+                                        .arg(dt::label(QString::fromStdString(x.svi.message))));
 }
 
 void DerivChainPage::update_term() {
@@ -789,7 +795,7 @@ void DerivChainPage::update_surface() {
     for (double m : chain_->surface_moneyness)
         rows << QStringLiteral("%1%").arg(num(m * 100.0, 1));
     for (const mk::FreeExpiry& x : chain_->expiries)
-        cols << QStringLiteral("%1 (%2d)").arg(x.date.toString(QStringLiteral("d MMM yy"))).arg(x.days);
+        cols << tr("%1 (%2d)").arg(x.date.toString(dt::short_date_format())).arg(x.days);
     QVector<QVector<double>> vals;
     for (const QVector<double>& r : chain_->surface_iv) {
         QVector<double> v;
@@ -996,7 +1002,7 @@ report::ReportPayload DerivChainPage::report_payload() const {
     const mk::FreeExpiry& x = chain_->expiries[expiry_];
     p.title = tr("Options on %1 · %2 expiry").arg(chain_->symbol, x.date.toString(Qt::ISODate));
     p.as_of = chain_->quote_time.isValid() ? chain_->quote_time.toLocalTime() : chain_->fetched_at.toLocalTime();
-    p.kpi_title = tr("Volatility and positioning (%1, delayed)").arg(chain_->source_label);
+    p.kpi_title = tr("Volatility and positioning (%1, delayed)").arg(dt::label(chain_->source_label));
     auto kpi = [&p](const QString& l, const QString& v) {
         report::PayloadKpi k;
         k.label = l;
@@ -1034,7 +1040,7 @@ report::ReportPayload DerivChainPage::report_payload() const {
     c.image = png_bytes(export_image());
     if (!c.image.isEmpty())
         p.charts.append(c);
-    p.inputs = {{tr("Symbol"), chain_->symbol}, {tr("Source"), chain_->source_label + tr(" (delayed)")},
+    p.inputs = {{tr("Symbol"), chain_->symbol}, {tr("Source"), dt::label(chain_->source_label) + tr(" (delayed)")},
                 {tr("Expiry"), x.date.toString(Qt::ISODate)}};
     p.notes = tr("Delayed quotes. IV and Greeks computed locally from bid/ask mids (Black-Scholes-Merton on the "
                  "forward implied by put-call parity). SVI = Gatheral's raw parameterisation, fitted per expiry.");
@@ -1051,6 +1057,7 @@ void DerivChainPage::changeEvent(QEvent* e) {
 
 void DerivChainPage::retranslate() {
     book_.apply();
+    fit_chain_columns(table_);
     sym_box_->set_placeholder(tr("Underlying: US stock, ETF or index"));
     if (chain_) {
         update_header();

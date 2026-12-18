@@ -101,7 +101,7 @@ bool opt_chain_json_error(const QJsonObject& j, QString& msg) {
     if (msg.isEmpty() && e.isString())
         msg = e.toString();
     if (msg.isEmpty())
-        msg = QStringLiteral("Unknown error");
+        msg = OptionChainService::tr("Unknown error");
     return true;
 }
 
@@ -219,7 +219,7 @@ void OptionChainService::refresh(const QStringList& topics) {
         if (topic.startsWith(kChainPrefix)) {
             if (!parse_chain_topic(topic, broker, underlying, expiry)) {
                 LOG_WARN("OptionChain", QString("malformed chain topic: %1").arg(topic));
-                fincept::datahub::DataHub::instance().publish_error(topic, "malformed topic");
+                fincept::datahub::DataHub::instance().publish_error(topic, tr("malformed topic"));
                 continue;
             }
             // WS-first: while a fresh native WebSocket feed drives this chain,
@@ -376,7 +376,7 @@ void OptionChainService::refresh_chain(const QString& broker_id, const QString& 
         LOG_ERROR("OptionChain", logf("Option chain refresh failed, broker not registered",
                                       {{"broker", broker_id}, {"topic", topic}}));
         in_flight_.remove(topic);
-        fincept::datahub::DataHub::instance().publish_error(topic, "broker not registered: " + broker_id);
+        fincept::datahub::DataHub::instance().publish_error(topic, tr("broker not registered: %1").arg(broker_id));
         return;
     }
 
@@ -386,8 +386,8 @@ void OptionChainService::refresh_chain(const QString& broker_id, const QString& 
               QString("refresh_chain: find_options_for_underlying → %1 instruments").arg(instruments.size()));
     if (instruments.isEmpty()) {
         in_flight_.remove(topic);
-        fincept::datahub::DataHub::instance().publish_error(topic,
-                                                            "no instruments cached for " + underlying + " / " + expiry);
+        fincept::datahub::DataHub::instance().publish_error(
+            topic, tr("no instruments cached for %1 / %2").arg(underlying, expiry));
         return;
     }
 
@@ -581,7 +581,7 @@ void OptionChainService::refresh_chain_databento(const QString& underlying, cons
     auto& db_svc = fincept::DatabentoService::instance();
     if (!db_svc.has_api_key()) {
         in_flight_.remove(topic);
-        fincept::datahub::DataHub::instance().publish_error(topic, "No Databento API key configured");
+        fincept::datahub::DataHub::instance().publish_error(topic, tr("No Databento API key configured"));
         return;
     }
 
@@ -612,7 +612,8 @@ void OptionChainService::refresh_chain_databento(const QString& underlying, cons
             QJsonParseError err;
             auto doc = QJsonDocument::fromJson(result.output.toUtf8(), &err);
             if (err.error != QJsonParseError::NoError || !doc.isObject()) {
-                fincept::datahub::DataHub::instance().publish_error(topic, "JSON parse error: " + err.errorString());
+                fincept::datahub::DataHub::instance().publish_error(
+                    topic, tr("JSON parse error: %1").arg(err.errorString()));
                 return;
             }
             auto j = doc.object();
