@@ -676,6 +676,30 @@ void NewsSidePanel::update_predictions(const QVector<services::PredictionMarket>
     }
 }
 
+void NewsSidePanel::refresh_saved_articles(const QVector<services::NewsArticle>& articles) {
+    if (saved_all_.isEmpty() || articles.isEmpty())
+        return;
+    QHash<QString, const services::NewsArticle*> fresh;
+    for (const auto& item : articles)
+        fresh.insert(item.id, &item);
+    bool changed = false;
+    for (auto& saved : saved_all_) {
+        const auto* item = fresh.value(saved.id);
+        if (!item || item->source != saved.source)
+            continue;
+        if (item->headline != saved.headline || item->summary != saved.summary ||
+            item->detail_text != saved.detail_text || item->feed_id != saved.feed_id ||
+            item->public_feed != saved.public_feed) {
+            const auto original_time = saved.sort_ts;
+            saved = *item;
+            saved.sort_ts = original_time;
+            changed = true;
+        }
+    }
+    if (changed)
+        render_saved();
+}
+
 void NewsSidePanel::update_saved(const QVector<services::NewsArticle>& saved) {
     saved_all_ = saved;
     render_saved();

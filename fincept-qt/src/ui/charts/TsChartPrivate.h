@@ -70,6 +70,7 @@ struct Annotation {
     ChartColorRole role = ChartColorRole::Auto;
     QString label;
     QString tooltip;
+    std::function<QString()> tooltip_provider;
 };
 
 struct AxisScale {

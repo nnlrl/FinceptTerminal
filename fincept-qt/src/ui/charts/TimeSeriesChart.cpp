@@ -686,6 +686,7 @@ int TimeSeriesChart::add_marker(const MarkerSpec& spec) {
     a.kind = spec.kind;
     a.label = spec.label;
     a.tooltip = spec.tooltip;
+    a.tooltip_provider = spec.tooltip_provider;
     a.role = spec.color;
     a.pane = ts_panes::resolve_pane(ts_detail::pane_states(d->panes), spec.pane);
     d->annotations.append(a);

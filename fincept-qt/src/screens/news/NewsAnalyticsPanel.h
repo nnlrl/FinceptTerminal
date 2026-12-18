@@ -53,6 +53,9 @@ struct NewsAnalyticsSnapshot {
         qint64 ts = 0;
         QString headline;
         double tone = std::numeric_limits<double>::quiet_NaN();
+        QString feed_id;
+        bool public_feed = false;
+        QString lang;
     };
     QVector<Mark> symbol_news;
 };

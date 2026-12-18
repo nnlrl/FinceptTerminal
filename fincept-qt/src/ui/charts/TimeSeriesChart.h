@@ -115,6 +115,7 @@ class TimeSeriesChart : public QWidget {
         QString tooltip{};           ///< shown on hover (multi-line allowed)
         ColorRole color = ColorRole::Auto; ///< Auto = the kind's colour
         int pane = 0;                ///< for markers not attached to a series
+        std::function<QString()> tooltip_provider{}; ///< optional live text, evaluated only when hovered
     };
 
     explicit TimeSeriesChart(QWidget* parent = nullptr);
