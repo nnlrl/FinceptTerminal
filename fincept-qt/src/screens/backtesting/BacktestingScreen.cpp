@@ -255,6 +255,7 @@ BacktestingScreen::BacktestingScreen(QWidget* parent) : QWidget(parent) {
             return;
         run_token_ = 0;
         run_pane_->cancel();
+        notify(tr("Backtest cancelled."));
         update_run_state();
     });
 
@@ -545,8 +546,8 @@ void BacktestingScreen::build_run_pane() {
         pending_start_ = 0;
         const quint64 tok = run_token_;
         run_token_ = 0;
-        if (tok)
-            controller_->cancel(tok);
+        if (tok && controller_->cancel(tok))
+            notify(tr("Backtest cancelled."));
         update_run_state();
     });
     run_pane_->set_render([this](const QJsonValue& p, const QDateTime&, bool) { render_run_ticket(p); });

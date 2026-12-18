@@ -47,6 +47,13 @@ using namespace fincept::services::backtest;
 
 namespace {
 
+// Display-only fields from the built-in Python strategy catalogues. The dedicated context only
+// contains their known labels, constraints and descriptions. Names, IDs and parameters stay raw.
+QString bt_catalog_text(const QString& text) {
+    return text.isEmpty() ? text
+                          : QCoreApplication::translate("fincept::screens::bt::StrategyCatalog", text.toUtf8());
+}
+
 constexpr int kPickerIdRole = Qt::UserRole + 1;
 constexpr int kPickerSearchRole = Qt::UserRole + 2;
 
@@ -149,6 +156,7 @@ BtStrategyPicker::BtStrategyPicker(QWidget* parent) : QFrame(parent, Qt::Popup) 
     list_->installEventFilter(this);
     v->addWidget(list_, 1);
     auto* hint = new QLabel(tr("ENTER pick · ESC close · names in grey cannot run here (hover for the reason)"), this);
+    hint->setWordWrap(true);
     hint->setObjectName(QStringLiteral("btNote"));
     v->addWidget(hint);
     connect(search_, &QLineEdit::textChanged, this, &BtStrategyPicker::apply_filter);
@@ -163,15 +171,18 @@ void BtStrategyPicker::set_catalog(const QString& engine_label, const StrategyCa
     int unsupported = 0;
     QModelIndex current;
     for (const Strategy& s : catalog.strategies) {
-        QString text = s.name + QStringLiteral("   ·   ") + s.category;
+        const QString category = bt_catalog_text(s.category);
+        const QString description = bt_catalog_text(s.description);
+        QString text = s.name + QStringLiteral("   ·   ") + category;
         if (!s.params.isEmpty())
             text += QStringLiteral("   ·   ") + tr("%n parameter(s)", nullptr, static_cast<int>(s.params.size()));
         auto* item = new QStandardItem(text);
         item->setData(s.id, kPickerIdRole);
         item->setData(s.name + QLatin1Char(' ') + s.id + QLatin1Char(' ') + s.category + QLatin1Char(' ') +
-                          s.description + QLatin1Char(' ') + s.reason,
+                          s.description + QLatin1Char(' ') + s.reason + QLatin1Char(' ') + category + QLatin1Char(' ') +
+                          description,
                       kPickerSearchRole);
-        QString tip = s.description;
+        QString tip = description;
         if (!s.supported) {
             ++unsupported;
             item->setForeground(dim);
@@ -288,6 +299,7 @@ BtInputStrip::BtInputStrip(ui::InputMemory* memory, QWidget* parent) : QWidget(p
     symbol_box_->set_compact(true);
     symbol_box_->set_recent_key(QStringLiteral("backtesting"));
     symbol_box_->set_placeholder(tr("Add symbol: ticker, name or ISIN"));
+    symbol_box_->setToolTip(tr("Add symbol: ticker, name or ISIN"));
     services::ResolveOptions opts;
     using core::instrument::AssetClass;
     opts.ctx.allowed_classes = {AssetClass::Equity, AssetClass::Etf, AssetClass::Index,
@@ -323,8 +335,13 @@ BtInputStrip::BtInputStrip(ui::InputMemory* memory, QWidget* parent) : QWidget(p
 
     interval_combo_ = new QComboBox(this);
     interval_combo_->setObjectName(QStringLiteral("btCombo"));
-    for (const char* iv : {"1d", "1wk", "1mo", "1h", "30m", "15m", "5m"})
-        interval_combo_->addItem(QLatin1String(iv), QLatin1String(iv));
+    interval_combo_->addItem(tr("1d"), QStringLiteral("1d"));
+    interval_combo_->addItem(tr("1wk"), QStringLiteral("1wk"));
+    interval_combo_->addItem(tr("1mo"), QStringLiteral("1mo"));
+    interval_combo_->addItem(tr("1h"), QStringLiteral("1h"));
+    interval_combo_->addItem(tr("30m"), QStringLiteral("30m"));
+    interval_combo_->addItem(tr("15m"), QStringLiteral("15m"));
+    interval_combo_->addItem(tr("5m"), QStringLiteral("5m"));
     interval_combo_->setAccessibleName(tr("Interval"));
     bt_sp_guard(interval_combo_, guard);
     flow->addWidget(bt_sp_group(this, tr("BARS"), {interval_combo_}));
@@ -346,6 +363,7 @@ BtInputStrip::BtInputStrip(ui::InputMemory* memory, QWidget* parent) : QWidget(p
     benchmark_box_->set_compact(true);
     benchmark_box_->set_recent_key(QStringLiteral("backtesting_benchmark"));
     benchmark_box_->set_placeholder(tr("Benchmark (none)"));
+    benchmark_box_->setToolTip(tr("BENCHMARK"));
     services::ResolveOptions bopts;
     bopts.ctx.allowed_classes = {AssetClass::Index, AssetClass::Etf, AssetClass::Equity, AssetClass::Crypto};
     benchmark_box_->set_options(bopts);
@@ -629,7 +647,7 @@ void BtInputStrip::mark_period() {
 BtSetupPanel::BtSetupPanel(ui::InputMemory* memory, QWidget* parent) : QScrollArea(parent), memory_(memory) {
     setObjectName(QStringLiteral("btSetup"));
     setWidgetResizable(true);
-    setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     setFrameShape(QFrame::NoFrame);
     auto* guard = new BtWheelGuard(this);
     wheel_guard_ = guard;
@@ -639,6 +657,7 @@ BtSetupPanel::BtSetupPanel(ui::InputMemory* memory, QWidget* parent) : QScrollAr
     body_layout_ = new QVBoxLayout(body_);
     body_layout_->setContentsMargins(0, 0, 0, 0);
     body_layout_->setSpacing(0);
+    body_layout_->setSizeConstraint(QLayout::SetMinimumSize);
 
     // ── STRATEGY ──
     QVBoxLayout* sv = nullptr;
@@ -646,6 +665,7 @@ BtSetupPanel::BtSetupPanel(ui::InputMemory* memory, QWidget* parent) : QScrollAr
     strategy_btn_ = new QPushButton(tr("Loading strategies…"), body_);
     strategy_btn_->setObjectName(QStringLiteral("btStrategyButton"));
     strategy_btn_->setCursor(Qt::PointingHandCursor);
+    strategy_btn_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
     strategy_btn_->setToolTip(tr("Pick a strategy (F4)"));
     strategy_btn_->setAccessibleName(tr("Strategy"));
     connect(strategy_btn_, &QPushButton::clicked, this, [this]() { open_picker(strategy_btn_); });
@@ -659,6 +679,8 @@ BtSetupPanel::BtSetupPanel(ui::InputMemory* memory, QWidget* parent) : QScrollAr
     params_layout_ = new QVBoxLayout(params_box_);
     params_layout_->setContentsMargins(0, 0, 0, 0);
     params_layout_->setSpacing(4);
+    // Recompute the scrollable height when a strategy adds rows or a condition is toggled.
+    params_layout_->setSizeConstraint(QLayout::SetMinimumSize);
     sv->addWidget(params_box_);
     params_error_ = make_note(QString(), body_, Tone::Danger);
     params_error_->hide();
@@ -691,7 +713,7 @@ BtSetupPanel::BtSetupPanel(ui::InputMemory* memory, QWidget* parent) : QScrollAr
     leverage_spin_->setSingleStep(0.5);
     leverage_spin_->setDecimals(1);
     leverage_spin_->setValue(1.0);
-    leverage_spin_->setSuffix(QStringLiteral("x"));
+    leverage_spin_->setSuffix(QStringLiteral("×"));
     zv->addWidget(field_row(body_, tr("Leverage"), leverage_spin_));
     short_check_ = new QCheckBox(tr("Allow short selling"), body_);
     zv->addWidget(short_check_);
@@ -788,6 +810,7 @@ BtSetupPanel::BtSetupPanel(ui::InputMemory* memory, QWidget* parent) : QScrollAr
     fh->setContentsMargins(8, 6, 8, 8);
     reset_all_ = make_tool_button(tr("RESET"), tr("Sizing, costs and execution back to the defaults"), foot);
     changed_label_ = new QLabel(foot);
+    changed_label_->setWordWrap(true);
     changed_label_->setObjectName(QStringLiteral("btNote"));
     fh->addWidget(reset_all_);
     fh->addWidget(changed_label_, 1);
@@ -1022,9 +1045,10 @@ void BtSetupPanel::update_strategy_header() {
         strategy_note_->hide();
         return;
     }
-    strategy_btn_->setText(s->name + QStringLiteral("  ·  ") + s->category + QStringLiteral("  ▾"));
-    strategy_btn_->setToolTip(tr("%1 (%2) — pick another strategy (F4)").arg(s->name, s->id));
-    strategy_desc_->setText(s->description);
+    const QString caption = s->name + QStringLiteral("  ·  ") + bt_catalog_text(s->category);
+    strategy_btn_->setText(caption + QStringLiteral("  ▾"));
+    strategy_btn_->setToolTip(tr("%1 (%2) — pick another strategy (F4)").arg(caption, s->id));
+    strategy_desc_->setText(bt_catalog_text(s->description));
     strategy_desc_->setVisible(!s->description.isEmpty());
     if (!s->supported) {
         strategy_note_->setText(tr("Cannot run here: %1").arg(s->reason.isEmpty() ? tr("not supported") : s->reason));
@@ -1073,9 +1097,9 @@ void BtSetupPanel::rebuild_params() {
             auto* h = new QHBoxLayout(e.row);
             h->setContentsMargins(0, 0, 0, 0);
             h->setSpacing(4);
-            e.label = new QLabel(p.label.isEmpty() ? p.name : p.label, e.row);
+            e.label = new QLabel(p.label.isEmpty() ? p.name : bt_catalog_text(p.label), e.row);
             e.label->setObjectName(QStringLiteral("btFieldLabel"));
-            QString tip = p.description;
+            QString tip = bt_catalog_text(p.description);
             if (p.type == QLatin1String("choice")) {
                 auto* c = new QComboBox(e.row);
                 c->setObjectName(QStringLiteral("btCombo"));
@@ -1150,11 +1174,14 @@ void BtSetupPanel::rebuild_params() {
 }
 
 void BtSetupPanel::build_combo_builder(QVBoxLayout* into) {
-    static const QStringList kTypes = {QStringLiteral("rsi"),        QStringLiteral("sma"),        QStringLiteral("ema"),
-                                       QStringLiteral("macd_hist"),  QStringLiteral("bbands_pctb"), QStringLiteral("stochastic"),
-                                       QStringLiteral("atr")};
-    static const QStringList kConds = {QStringLiteral("below"), QStringLiteral("above"), QStringLiteral("cross_up"),
-                                       QStringLiteral("cross_down")};
+    const QList<QPair<QString, QString>> types = {
+        {QStringLiteral("rsi"), QStringLiteral("rsi")}, {QStringLiteral("sma"), QStringLiteral("sma")},
+        {QStringLiteral("ema"), QStringLiteral("ema")}, {QStringLiteral("macd_hist"), tr("macd_hist")},
+        {QStringLiteral("bbands_pctb"), tr("bbands_pctb")}, {QStringLiteral("stochastic"), tr("stochastic")},
+        {QStringLiteral("atr"), QStringLiteral("atr")}};
+    const QList<QPair<QString, QString>> conditions = {
+        {QStringLiteral("below"), tr("below")}, {QStringLiteral("above"), tr("above")},
+        {QStringLiteral("cross_up"), tr("cross_up")}, {QStringLiteral("cross_down"), tr("cross_down")}};
     QObject* guard = wheel_guard_;
     struct Def {
         const char* type;
@@ -1169,15 +1196,17 @@ void BtSetupPanel::build_combo_builder(QVBoxLayout* into) {
         title->setObjectName(QStringLiteral("btSectionTitle"));
         r.type = new QComboBox(params_box_);
         r.type->setObjectName(QStringLiteral("btCombo"));
-        r.type->addItems(kTypes);
-        r.type->setCurrentText(QLatin1String(defs[i].type));
+        for (const auto& option : types)
+            r.type->addItem(option.first, option.first);
+        r.type->setCurrentIndex(r.type->findData(QString::fromLatin1(defs[i].type)));
         r.period = new QSpinBox(params_box_);
         r.period->setRange(2, 400);
         r.period->setValue(defs[i].period);
         r.cond = new QComboBox(params_box_);
         r.cond->setObjectName(QStringLiteral("btCombo"));
-        r.cond->addItems(kConds);
-        r.cond->setCurrentText(QLatin1String(defs[i].cond));
+        for (const auto& option : conditions)
+            r.cond->addItem(option.first, option.first);
+        r.cond->setCurrentIndex(r.cond->findData(QString::fromLatin1(defs[i].cond)));
         r.value = new QDoubleSpinBox(params_box_);
         r.value->setRange(-1000, 1000);
         r.value->setDecimals(2);
@@ -1207,6 +1236,11 @@ void BtSetupPanel::build_combo_builder(QVBoxLayout* into) {
         params_memory_->track(QStringLiteral("c") + n + QStringLiteral("_period"), r.period);
         params_memory_->track(QStringLiteral("c") + n + QStringLiteral("_cond"), r.cond);
         params_memory_->track(QStringLiteral("c") + n + QStringLiteral("_value"), r.value);
+        // Older InputMemory entries only stored the raw text. Restore them before applying labels.
+        for (int j = 0; j < types.size(); ++j)
+            r.type->setItemText(j, types.at(j).second);
+        for (int j = 0; j < conditions.size(); ++j)
+            r.cond->setItemText(j, conditions.at(j).second);
         connect(r.type, &QComboBox::currentIndexChanged, this, [this]() { emit_changed(); });
         connect(r.cond, &QComboBox::currentIndexChanged, this, [this]() { emit_changed(); });
         connect(r.period, &QSpinBox::valueChanged, this, [this]() { emit_changed(); });
@@ -1253,15 +1287,16 @@ QJsonObject BtSetupPanel::param_values() const {
         for (int i = 0; i < n; ++i) {
             const ComboRow& r = combo_rows_[i];
             QJsonObject ind;
-            ind[QStringLiteral("type")] = r.type->currentText();
+            const QString type = r.type->currentData().toString();
+            ind[QStringLiteral("type")] = type;
             ind[QStringLiteral("period")] = r.period->value();
-            const QString cond = r.cond->currentText();
+            const QString cond = r.cond->currentData().toString();
             ind[QStringLiteral("condition")] = cond;
             ind[QStringLiteral("threshold")] = r.value->value();
             ind[QStringLiteral("exitCondition")] =
                 (cond == QLatin1String("below") || cond == QLatin1String("cross_up")) ? QStringLiteral("above")
                                                                                       : QStringLiteral("below");
-            ind[QStringLiteral("exitThreshold")] = r.type->currentText() == QLatin1String("rsi") ? 70.0 : r.value->value();
+            ind[QStringLiteral("exitThreshold")] = type == QLatin1String("rsi") ? 70.0 : r.value->value();
             inds.append(ind);
         }
         QJsonObject cfg;
@@ -1311,7 +1346,8 @@ void BtSetupPanel::update_param_marks() {
             if (!vals.contains(c.less) || !vals.contains(c.greater))
                 continue;
             if (vals.value(c.less) >= vals.value(c.greater)) {
-                errors << (c.message.isEmpty() ? tr("%1 must be below %2").arg(c.less, c.greater) : c.message);
+                errors << (c.message.isEmpty() ? tr("%1 must be below %2").arg(c.less, c.greater)
+                                               : bt_catalog_text(c.message));
                 bad.insert(c.less);
                 bad.insert(c.greater);
             }
@@ -1453,9 +1489,13 @@ void BtSetupPanel::apply_params(const QJsonObject& params) {
         const QJsonArray inds = cfg.value(QStringLiteral("indicators")).toArray();
         for (int i = 0; i < 3 && i < inds.size(); ++i) {
             const QJsonObject o = inds.at(i).toObject();
-            combo_rows_[i].type->setCurrentText(o.value(QStringLiteral("type")).toString());
+            auto* type = combo_rows_[i].type;
+            if (const int index = type->findData(o.value(QStringLiteral("type")).toString()); index >= 0)
+                type->setCurrentIndex(index);
             combo_rows_[i].period->setValue(o.value(QStringLiteral("period")).toInt(14));
-            combo_rows_[i].cond->setCurrentText(o.value(QStringLiteral("condition")).toString());
+            auto* cond = combo_rows_[i].cond;
+            if (const int index = cond->findData(o.value(QStringLiteral("condition")).toString()); index >= 0)
+                cond->setCurrentIndex(index);
             combo_rows_[i].value->setValue(o.value(QStringLiteral("threshold")).toDouble());
         }
         if (combo_third_)
