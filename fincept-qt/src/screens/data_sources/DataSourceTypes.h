@@ -1,6 +1,7 @@
 #pragma once
 // Data Sources Screen — shared types for connector configs, connections, and UI state.
 
+#include <QCoreApplication>
 #include <QString>
 #include <QStringList>
 #include <QVector>
@@ -96,6 +97,22 @@ inline QString category_label(Category c) {
             return "Open Banking";
     }
     return "Other";
+}
+
+// Translate built-in display metadata at the point of use. The registry is
+// populated before QApplication starts and also backs machine-readable exports.
+inline QString source_label(const QString& text) {
+    return text.isEmpty() ? text : QCoreApplication::translate("DataSourceLabels", text.toUtf8().constData());
+}
+
+inline QString stored_category_label(const QString& id) {
+    for (auto category : {Category::Database, Category::Api, Category::File, Category::Streaming, Category::Cloud,
+                          Category::TimeSeries, Category::MarketData, Category::SearchAnalytics,
+                          Category::DataWarehouse, Category::AlternativeData, Category::OpenBanking}) {
+        if (category_str(category) == id)
+            return source_label(category_label(category));
+    }
+    return id == QLatin1String("other") ? source_label(QStringLiteral("Other")) : id;
 }
 
 struct ConnectorConfig {

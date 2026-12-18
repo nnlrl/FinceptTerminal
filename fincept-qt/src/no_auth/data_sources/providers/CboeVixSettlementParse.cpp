@@ -1,7 +1,7 @@
 #include "no_auth/data_sources/providers/CboeVixSettlement.h"
-
 #include "trading/instruments/parsers/CsvUtil.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QRegularExpression>
 
@@ -13,13 +13,15 @@ namespace fincept::no_auth::data_sources {
 Result<QJsonObject> parse_cboe_vix_settlement(const QByteArray& csv, QDate settlement_date) {
     using namespace trading::csv;
     if (!settlement_date.isValid())
-        return Result<QJsonObject>::err("Invalid Cboe settlement date.");
+        return Result<QJsonObject>::err(
+            QCoreApplication::translate("DataSources", "Invalid Cboe settlement date.").toStdString());
     const QString text = QString::fromUtf8(csv);
     const auto lines = QStringView(text).split(u'\n', Qt::SkipEmptyParts);
     const auto columns = lines.isEmpty() ? QHash<QString, int>{} : header_index(lines.first().trimmed());
     for (const auto* column : {"PRODUCT", "SYMBOL", "EXPIRATION DATE", "PRICE"}) {
         if (!columns.contains(QLatin1String(column)))
-            return Result<QJsonObject>::err("Invalid Cboe settlement CSV columns.");
+            return Result<QJsonObject>::err(
+                QCoreApplication::translate("DataSources", "Invalid Cboe settlement CSV columns.").toStdString());
     }
 
     struct Contract {
@@ -42,7 +44,9 @@ Result<QJsonObject> parse_cboe_vix_settlement(const QByteArray& csv, QDate settl
         bool valid_price = false;
         const double price = field(row, columns, QStringLiteral("PRICE")).toDouble(&valid_price);
         if (!expiry.isValid() || !match.hasMatch() || !valid_price || !std::isfinite(price) || price <= 0)
-            return Result<QJsonObject>::err("Invalid VX contract in the Cboe settlement CSV.");
+            return Result<QJsonObject>::err(
+                QCoreApplication::translate("DataSources", "Invalid VX contract in the Cboe settlement CSV.")
+                    .toStdString());
         active.append({symbol, expiry, price, match.capturedLength(1) > 0});
     }
     if (active.isEmpty())

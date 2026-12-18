@@ -1146,6 +1146,16 @@ fincept_add_test(tst_data_mapping_engine
     "${PROJECT_SOURCE_DIR}/src/services/data_sources/TableParsers.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/data_mapping/MappingSpec.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/data_mapping/MappingEngine.cpp")
+fincept_add_test(tst_data_source_language tst_data_source_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/TabularData.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/SourceError.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/TableParsers.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/ConnectionProfiles.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/RequestSigning.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_mapping/MappingSpec.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_mapping/MappingEngine.cpp")
+add_dependencies(tst_data_source_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_data_source_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 fincept_add_test(tst_data_source_drivers
     tst_data_source_drivers.cpp
     "${PROJECT_SOURCE_DIR}/src/services/data_sources/TabularData.cpp"

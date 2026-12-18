@@ -125,8 +125,8 @@ TypeSupport cp_type(const char* id, DriverKind d, const char* profile, bool list
     t.supported = d != DriverKind::None;
     t.can_list = list;
     t.can_fetch = fetch;
-    t.entity_label = QCoreApplication::translate("ConnectionProfiles", entity);
-    t.query_label = QCoreApplication::translate("ConnectionProfiles", qlabel);
+    t.entity_label = QString::fromUtf8(entity);
+    t.query_label = QString::fromUtf8(qlabel);
     t.query_hint = QString::fromUtf8(qhint);
     t.parity = QString::fromUtf8(parity);
     return t;
@@ -137,8 +137,8 @@ TypeSupport cp_none(const char* id, const char* reason, const char* fix) {
     t.type_id = QString::fromLatin1(id);
     t.driver = DriverKind::None;
     t.supported = false;
-    t.reason = QCoreApplication::translate("ConnectionProfiles", reason);
-    t.fix = QCoreApplication::translate("ConnectionProfiles", fix);
+    t.reason = QString::fromUtf8(reason);
+    t.fix = QString::fromUtf8(fix);
     return t;
 }
 
@@ -446,8 +446,16 @@ QByteArray cp_strip_influx_annotations(const QByteArray& body) {
 
 TypeSupport type_support(const QString& type_id) {
     const auto it = cp_table().constFind(type_id);
-    if (it != cp_table().constEnd())
-        return it.value();
+    if (it != cp_table().constEnd()) {
+        // Cache the original definitions, never the active language.
+        auto support = it.value();
+        auto label = [](const QString& text) { return text.isEmpty() ? text : cp_tr(text.toUtf8().constData()); };
+        support.entity_label = label(support.entity_label);
+        support.query_label = label(support.query_label);
+        support.reason = label(support.reason);
+        support.fix = label(support.fix);
+        return support;
+    }
     TypeSupport t;
     t.type_id = type_id;
     t.reason = cp_tr("Unknown connection type \"%1\".").arg(type_id);
@@ -1308,7 +1316,7 @@ HttpPlan http_plan(const TypeSupport& sup, SourceOp op, const QJsonObject& cfg, 
         const QString vhost = cp_str(cfg, "vhost").isEmpty() ? QStringLiteral("/") : cp_str(cfg, "vhost");
         const QString vh = QString::fromUtf8(QUrl::toPercentEncoding(vhost));
         cp_add_basic_if(c, cfg);
-        c.what = QStringLiteral("the RabbitMQ management API at %1").arg(base.authority());
+        c.what = cp_tr("the RabbitMQ management API at %1").arg(base.authority());
         if (op == SourceOp::Test) {
             c.url = join_url(base.toString(), QStringLiteral("/api/overview"));
             c.post = QStringLiteral("summary_keys");
@@ -1500,10 +1508,12 @@ HttpPlan http_plan(const TypeSupport& sup, SourceOp op, const QJsonObject& cfg, 
             return cp_one(c);
         }
         if (op == SourceOp::List)
-            return cp_static(cp_entities({{"klines", "Daily candles for the symbol"},
-                                          {"ticker_24hr", "24-hour ticker statistics (symbol, or all when empty)"},
-                                          {"depth", "Order book for the symbol"},
-                                          {"exchange_info", "Every trading pair and its rules"}}));
+            return cp_static(cp_entities(
+                {{"klines", QT_TRANSLATE_NOOP("ConnectionProfiles", "Daily candles for the symbol")},
+                 {"ticker_24hr",
+                  QT_TRANSLATE_NOOP("ConnectionProfiles", "24-hour ticker statistics (symbol, or all when empty)")},
+                 {"depth", QT_TRANSLATE_NOOP("ConnectionProfiles", "Order book for the symbol")},
+                 {"exchange_info", QT_TRANSLATE_NOOP("ConnectionProfiles", "Every trading pair and its rules")}}));
         const QString e = entity.isEmpty() ? QStringLiteral("klines") : entity;
         if (e == QLatin1String("ticker_24hr")) {
             c.url = QUrl(base + QStringLiteral("/api/v3/ticker/24hr") +
@@ -1532,9 +1542,10 @@ HttpPlan http_plan(const TypeSupport& sup, SourceOp op, const QJsonObject& cfg, 
             return cp_one(c);
         }
         if (op == SourceOp::List)
-            return cp_static(cp_entities({{"candles", "Daily candles for the product"},
-                                          {"ticker", "Last trade for the product"},
-                                          {"products", "Every product"}}));
+            return cp_static(
+                cp_entities({{"candles", QT_TRANSLATE_NOOP("ConnectionProfiles", "Daily candles for the product")},
+                             {"ticker", QT_TRANSLATE_NOOP("ConnectionProfiles", "Last trade for the product")},
+                             {"products", QT_TRANSLATE_NOOP("ConnectionProfiles", "Every product")}}));
         const QString e = entity.isEmpty() ? QStringLiteral("candles") : entity;
         if (e == QLatin1String("products"))
             c.url = QUrl(base + QStringLiteral("/products"));
@@ -1557,9 +1568,10 @@ HttpPlan http_plan(const TypeSupport& sup, SourceOp op, const QJsonObject& cfg, 
             return cp_one(c);
         }
         if (op == SourceOp::List)
-            return cp_static(cp_entities({{"ohlc", "Daily OHLC for the pair"},
-                                          {"ticker", "Ticker for the pair"},
-                                          {"asset_pairs", "Every tradable pair"}}));
+            return cp_static(
+                cp_entities({{"ohlc", QT_TRANSLATE_NOOP("ConnectionProfiles", "Daily OHLC for the pair")},
+                             {"ticker", QT_TRANSLATE_NOOP("ConnectionProfiles", "Ticker for the pair")},
+                             {"asset_pairs", QT_TRANSLATE_NOOP("ConnectionProfiles", "Every tradable pair")}}));
         const QString e = entity.isEmpty() ? QStringLiteral("ohlc") : entity;
         if (e == QLatin1String("asset_pairs"))
             c.url = QUrl(base + QStringLiteral("/AssetPairs"));
@@ -1586,7 +1598,9 @@ HttpPlan http_plan(const TypeSupport& sup, SourceOp op, const QJsonObject& cfg, 
             return cp_one(c);
         }
         if (op == SourceOp::List)
-            return cp_static(cp_entities({{"quotes", "Quotes for the symbols"}, {"history", "Daily history for the symbol"}}));
+            return cp_static(
+                cp_entities({{"quotes", QT_TRANSLATE_NOOP("ConnectionProfiles", "Quotes for the symbols")},
+                             {"history", QT_TRANSLATE_NOOP("ConnectionProfiles", "Daily history for the symbol")}}));
         if (entity == QLatin1String("history")) {
             c.url = QUrl(base + QStringLiteral("/markets/history?symbol=%1&interval=daily").arg(syms.section(QLatin1Char(','), 0, 0)));
             c.parse.rows_path = QStringLiteral("history.day");
@@ -1604,7 +1618,9 @@ HttpPlan http_plan(const TypeSupport& sup, SourceOp op, const QJsonObject& cfg, 
         c.secrets << key;
         c.what = QStringLiteral("Finage");
         if (op == SourceOp::List)
-            return cp_static(cp_entities({{"last", "Last quote for the stock"}, {"prev_close", "Previous close aggregate"}}));
+            return cp_static(
+                cp_entities({{"last", QT_TRANSLATE_NOOP("ConnectionProfiles", "Last quote for the stock")},
+                             {"prev_close", QT_TRANSLATE_NOOP("ConnectionProfiles", "Previous close aggregate")}}));
         const QString path = entity == QLatin1String("prev_close") ? QStringLiteral("/agg/stock/prev-close/%1").arg(sym)
                                                                     : QStringLiteral("/last/stock/%1").arg(sym);
         c.url = QUrl(QStringLiteral("https://api.finage.co.uk") + path + QStringLiteral("?apikey=") + key);
@@ -1624,9 +1640,10 @@ HttpPlan http_plan(const TypeSupport& sup, SourceOp op, const QJsonObject& cfg, 
             return cp_one(c);
         }
         if (op == SourceOp::List)
-            return cp_static(cp_entities({{"everything", "Articles matching the search"},
-                                          {"top_headlines", "Top business headlines (US)"},
-                                          {"sources", "Every news source"}}));
+            return cp_static(
+                cp_entities({{"everything", QT_TRANSLATE_NOOP("ConnectionProfiles", "Articles matching the search")},
+                             {"top_headlines", QT_TRANSLATE_NOOP("ConnectionProfiles", "Top business headlines (US)")},
+                             {"sources", QT_TRANSLATE_NOOP("ConnectionProfiles", "Every news source")}}));
         QUrlQuery q;
         if (entity == QLatin1String("top_headlines")) {
             c.url = QUrl(QStringLiteral("https://newsapi.org/v2/top-headlines"));
@@ -1652,7 +1669,9 @@ HttpPlan http_plan(const TypeSupport& sup, SourceOp op, const QJsonObject& cfg, 
         c.secrets << key;
         c.what = QStringLiteral("Adanos");
         if (op == SourceOp::List)
-            return cp_static(cp_entities({{"news", "News sentiment"}, {"reddit", "Reddit sentiment"}, {"x", "X / Twitter sentiment"}}));
+            return cp_static(cp_entities({{"news", QT_TRANSLATE_NOOP("ConnectionProfiles", "News sentiment")},
+                                          {"reddit", QT_TRANSLATE_NOOP("ConnectionProfiles", "Reddit sentiment")},
+                                          {"x", QT_TRANSLATE_NOOP("ConnectionProfiles", "X / Twitter sentiment")}}));
         const QString src = entity.isEmpty() || op == SourceOp::Test ? QStringLiteral("news") : entity;
         QString tickers = query.trimmed().isEmpty() ? cp_str(cfg, "defaultUniverse") : query.trimmed();
         if (tickers.isEmpty())
