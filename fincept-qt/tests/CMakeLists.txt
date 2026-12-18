@@ -292,9 +292,13 @@ target_link_libraries(tst_algo_backtest_reference PRIVATE Qt6::Gui)
 
 fincept_add_test(tst_news_headlines
     tst_news_headlines.cpp
+    "${PROJECT_SOURCE_DIR}/src/storage/cache/CacheManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/CacheDatabase.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/SqliteSupport.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/news/NewsHeadlineService.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/news/NewsLanguage.cpp")
-target_link_libraries(tst_news_headlines PRIVATE Qt6::Network)
+target_link_libraries(tst_news_headlines PRIVATE Qt6::Network Qt6::Sql)
 
 # src/services/news — language detection, ticker tagging, analytics maths.
 fincept_add_test(tst_news_nlp

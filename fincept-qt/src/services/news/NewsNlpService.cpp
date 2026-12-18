@@ -258,6 +258,15 @@ void NewsNlpService::translate_text(const QString& text, const QString& target_l
             const auto parsed = result.is_ok() ? news_nlp::parse_gtx_response(result.value())
                                                : std::optional<QPair<QString, QString>>();
             if (!parsed) {
+                // Both manual and automatic translations use the same endpoint.
+                // Honor a throttle before the failed request frees its queue slot.
+                if (HttpClient::response_status() == 429) {
+                    const int seconds = HttpClient::response_header("Retry-After").trimmed().toInt();
+                    const int delay_ms = seconds > 0 ? std::min(seconds, 86400) * 1000 : 60000;
+                    NewsHeadlineService::instance().pause_requests(delay_ms);
+                } else if (HttpClient::response_status() == 0) {
+                    NewsHeadlineService::instance().pause_requests(2000);
+                }
                 LOG_WARN("NewsNlpService",
                          "Translation request failed: " + (result.is_err() ? QString::fromStdString(result.error())
                                                                            : QStringLiteral("unexpected reply")));
