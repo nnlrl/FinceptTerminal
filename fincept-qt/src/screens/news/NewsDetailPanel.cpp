@@ -5,6 +5,7 @@
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
 #include "no_auth/Hidden.h"
+#include "screens/news/NewsCompactHeadline.h"
 #include "screens/news/NewsFeedPanel.h"
 #include "services/file_manager/FileManagerService.h"
 #include "services/news/NewsHeadlineService.h"
@@ -1301,10 +1302,9 @@ void NewsDetailPanel::show_related(const QVector<services::NewsArticle>& related
         auto* btn = new QPushButton(related_section_);
         btn->setObjectName("newsRelatedBtn");
         btn->setCursor(Qt::PointingHandCursor);
-        // Strip '&' so a headline containing one doesn't render as an
-        // accidental mnemonic underline (and swallow the character).
-        btn->setText(QString("%1 - %2").arg(article.source, article.headline.left(55)).replace('&', "&&"));
-        btn->setToolTip(article.headline);
+        const auto source = btn->fontMetrics().elidedText(article.source, Qt::ElideRight, 80);
+        new NewsCompactHeadline(btn, article, source.isEmpty() ? QString() : source + QStringLiteral(" - "),
+                                article.source);
         btn->setAccessibleName(tr("Related article: %1").arg(article.headline.left(80)));
 
         connect(btn, &QPushButton::clicked, this, [this, article]() { emit related_article_clicked(article); });

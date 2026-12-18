@@ -290,6 +290,35 @@ fincept_add_test(tst_algo_backtest_reference
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
 target_link_libraries(tst_algo_backtest_reference PRIVATE Qt6::Gui)
 
+# Offscreen news controls. The test supplies a deterministic translation transport.
+fincept_add_test(tst_news_compact
+    tst_news_compact.cpp
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/news/NewsCompactHeadline.h"
+    "${PROJECT_SOURCE_DIR}/src/screens/news/NewsFeedDelegate.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/news/NewsFeedModel.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/news/NewsSidePanel.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/news/NewsTickerStrip.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/news/NewsHeadlineService.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/news/NewsLanguage.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/cache/CacheManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/CacheDatabase.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/SqliteSupport.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/tables/BarCellDelegate.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/tables/DataTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/StyleSheets.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp")
+target_link_libraries(tst_news_compact PRIVATE Qt6::Widgets Qt6::Network Qt6::Sql Qt6::Concurrent)
+target_include_directories(tst_news_compact BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+set_tests_properties(tst_news_compact PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 fincept_add_test(tst_news_headlines
     tst_news_headlines.cpp
     "${PROJECT_SOURCE_DIR}/src/storage/cache/CacheManager.cpp"

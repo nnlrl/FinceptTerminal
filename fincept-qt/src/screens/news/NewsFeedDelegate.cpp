@@ -98,7 +98,7 @@ QSize NewsFeedDelegate::sizeHint(const QStyleOptionViewItem& option, const QMode
     if (mode == "CLUSTERS") {
         // Variable height: the "Also:" line only when other sources carried it.
         const int also_lines = index.data(CardHeightRole).toInt();
-        const int body = 4 + cluster_headline_height(bold_fm_) + 4 + cluster_meta_height(data_fm_) +
+        const int body = 4 + 2 * cluster_headline_height(bold_fm_) + 4 + cluster_meta_height(data_fm_) +
                          also_lines * std::max(16, tiny_fm_.height() + 4) + 6;
         return QSize(0, std::max(also_lines > 0 ? 62 : 46, body));
     }
@@ -379,7 +379,7 @@ void NewsFeedDelegate::paint_cluster_card(QPainter* painter, const QRect& rect, 
     }
 
     // Row 1: [BREAKING badge] [tier] [headline] [velocity]
-    if (cluster.is_breaking) {
+    if (cluster.is_breaking && rect.width() >= tiny_fm_.horizontalAdvance(tr("BREAKING")) + 150) {
         const QString badge_text = tr("BREAKING");
         painter->setPen(Qt::NoPen);
         painter->setBrush(QColor(ui::colors::DANGER()));
@@ -405,16 +405,24 @@ void NewsFeedDelegate::paint_cluster_card(QPainter* painter, const QRect& rect, 
     x += std::max(14, tiny_fm_.horizontalAdvance(QString::fromUtf8("\xe2\x98\x85")) + 6);
 
     // Headline
-    const int velocity_w =
-        velocity_text.isEmpty() ? 0 : std::max(70, tiny_fm_.horizontalAdvance(velocity_text) + 8);
+    int velocity_w = velocity_text.isEmpty() ? 0 : std::max(70, tiny_fm_.horizontalAdvance(velocity_text) + 8);
+    if (rect.right() - x - velocity_w < 110)
+        velocity_w = 0;
     painter->setFont(bold_font_);
     painter->setPen(QColor(ui::colors::TEXT_PRIMARY()));
-    int headline_w = rect.right() - x - (velocity_w + 10);
-    QString elided = bold_fm_.elidedText(cluster.lead_article.headline, Qt::ElideRight, headline_w);
-    painter->drawText(QRect(x, y, headline_w, line1_h), Qt::AlignVCenter | Qt::AlignLeft, elided);
+    const int headline_w = rect.right() - x - velocity_w - 10;
+    if (headline_w > 0) {
+        const auto lines = services::NewsHeadlineService::instance().request(cluster.lead_article).lines();
+        int top = y;
+        for (const auto& line : lines) {
+            painter->drawText(QRect(x, top, headline_w, line1_h), Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine,
+                              bold_fm_.elidedText(line, Qt::ElideRight, headline_w));
+            top += line1_h;
+        }
+    }
 
     // Velocity badge: rising = more articles per hour than the 6 h before.
-    if (!velocity_text.isEmpty()) {
+    if (velocity_w > 0) {
         int vx = rect.right() - velocity_w;
         painter->setFont(tiny_font_);
         painter->setPen(cluster.velocity == "rising" ? QColor(ui::colors::AMBER()) : muted_text);
@@ -422,7 +430,7 @@ void NewsFeedDelegate::paint_cluster_card(QPainter* painter, const QRect& rect, 
     }
 
     // Row 2: source | time | N sources | sentiment | earnings
-    y += line1_h + 4;
+    y += 2 * line1_h + 4;
     x = rect.left() + 8;
     painter->setFont(data_font_);
     const int line2_h = cluster_meta_height(data_fm_);

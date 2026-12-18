@@ -2078,6 +2078,7 @@ set(SCREEN_SOURCES
     src/screens/news/NewsScreen.cpp
     src/screens/news/NewsAnalyticsPanel.cpp
     src/screens/news/NewsCommandBar.cpp
+    src/screens/news/NewsCompactHeadline.h
     src/screens/news/NewsSidePanel.cpp
     src/screens/news/NewsFeedPanel.cpp
     src/screens/news/NewsFeedModel.cpp
