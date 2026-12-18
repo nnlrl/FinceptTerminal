@@ -1,16 +1,20 @@
 #include "screens/news/NewsTickerStrip.h"
 
+#include "screens/news/NewsCompactHeadline.h"
 #include "services/news/NewsFeedParse.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 
+#include <QHelpEvent>
 #include <QMouseEvent>
 #include <QPaintEvent>
 #include <QPainter>
 #include <QTextLayout>
 #include <QTextOption>
+#include <QToolTip>
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 
 namespace fincept::screens {
@@ -50,13 +54,19 @@ QList<QGlyphRun> news_ticker_layout_runs(const QString& text, const QFont& font,
 NewsTickerStrip::NewsTickerStrip(QWidget* parent)
     : QWidget(parent), ticker_font_(ui::fonts::font(-1)), ticker_fm_(ticker_font_) {
     setObjectName("newsTickerStrip");
-    setFixedHeight(std::max(22, ticker_fm_.height() + 6));
+    refresh_font();
     refresh_colors();
+    auto& service = services::NewsHeadlineService::instance();
+    connect(&service, &services::NewsHeadlineService::updated, this,
+            [this](const QString& feed, const QString& headline) { refresh_matching(feed, headline, false); });
+    connect(&service, &services::NewsHeadlineService::consent_changed, this,
+            [this](const QString& feed) { refresh_matching(feed, {}, true); });
 
     connect(&scroll_timer_, &QTimer::timeout, this, [this]() {
         offset_ += 1.0;
         if (total_width_ > 0 && offset_ >= total_width_)
             offset_ = 0;
+        request_visible();
         update();
     });
     // Timer interval set but NOT started — parent manages via pause/resume (P3)
@@ -79,22 +89,82 @@ void NewsTickerStrip::refresh_colors() {
 void NewsTickerStrip::refresh_font() {
     ticker_font_ = ui::fonts::font(-1);
     ticker_fm_ = QFontMetrics(ticker_font_);
-    setFixedHeight(std::max(22, ticker_fm_.height() + 6));
-
+    setFixedHeight(2 * (ticker_fm_.height() + 2) + 6);
     total_width_ = 0;
     for (auto& entry : entries_) {
-        entry.tag_width = ticker_fm_.horizontalAdvance(entry.tag_text);
-        entry.source_width = ticker_fm_.horizontalAdvance(entry.source_text);
-        entry.headline_width = ticker_fm_.horizontalAdvance(entry.headline_text);
-        entry.total_width =
-            entry.tag_width + SEGMENT_GAP + entry.source_width + SEGMENT_GAP + entry.headline_width + ITEM_SPACING;
-        entry.tag_runs = news_ticker_layout_runs(entry.tag_text, ticker_font_, layoutDirection(), this);
-        entry.source_runs = news_ticker_layout_runs(entry.source_text, ticker_font_, layoutDirection(), this);
-        entry.headline_runs = news_ticker_layout_runs(entry.headline_text, ticker_font_, layoutDirection(), this);
+        layout_entry(entry);
         total_width_ += entry.total_width;
     }
-    if (total_width_ > 0 && offset_ >= total_width_)
+    if (offset_ >= total_width_)
         offset_ = 0;
+    request_visible();
+}
+
+void NewsTickerStrip::resizeEvent(QResizeEvent* event) {
+    QWidget::resizeEvent(event);
+    refresh_font();
+}
+
+void NewsTickerStrip::layout_entry(TickerEntry& entry) {
+    const auto title = services::NewsHeadlineService::instance().lookup(entry.article);
+    const auto lines = title.lines();
+    entry.tooltip = news_headline_tooltip(title, entry.article.source);
+    const auto source = ticker_fm_.elidedText(entry.source_text, Qt::ElideRight, width() / 4);
+    entry.tag_width = ticker_fm_.horizontalAdvance(entry.tag_text);
+    entry.source_width = ticker_fm_.horizontalAdvance(source);
+    const int limit = std::max(80, width() - entry.tag_width - entry.source_width - 2 * SEGMENT_GAP - 8);
+    const auto first = ticker_fm_.elidedText(lines.value(0).simplified(), Qt::ElideRight, limit);
+    const auto second = ticker_fm_.elidedText(lines.value(1).simplified(), Qt::ElideRight, limit);
+    entry.headline_width = std::max(ticker_fm_.horizontalAdvance(first), ticker_fm_.horizontalAdvance(second));
+    entry.total_width = entry.tag_width + entry.source_width + 2 * SEGMENT_GAP + entry.headline_width + ITEM_SPACING;
+    entry.tag_runs = news_ticker_layout_runs(entry.tag_text, ticker_font_, layoutDirection(), this);
+    entry.source_runs = news_ticker_layout_runs(source, ticker_font_, layoutDirection(), this);
+    entry.headline_runs = news_ticker_layout_runs(first, ticker_font_, layoutDirection(), this);
+    entry.second_runs = news_ticker_layout_runs(second, ticker_font_, layoutDirection(), this);
+}
+
+void NewsTickerStrip::refresh_matching(const QString& feed, const QString& headline, bool consent_changed) {
+    int x = 0;
+    bool changed = false;
+    for (auto& entry : entries_) {
+        if (entry.article.feed_id == feed && (consent_changed || entry.article.headline == headline)) {
+            changed = true;
+            const int previous = entry.total_width;
+            if (consent_changed)
+                entry.requested = false;
+            layout_entry(entry);
+            total_width_ += entry.total_width - previous;
+            // A late translation to the left must not move the story under the cursor.
+            if (x + previous <= offset_)
+                offset_ += entry.total_width - previous;
+        }
+        x += entry.total_width;
+    }
+    if (changed) {
+        if (offset_ >= total_width_)
+            offset_ = 0;
+        if (consent_changed && underMouse())
+            QToolTip::hideText();
+        request_visible();
+        update();
+    }
+}
+
+void NewsTickerStrip::request_visible() {
+    if (!isVisible())
+        return;
+    double x = -offset_;
+    for (auto& entry : entries_) {
+        // Include the wrapped copy at the right edge of the viewport.
+        const bool visible = (x + entry.total_width > 0 && x < width()) || x + total_width_ < width();
+        if (visible && !entry.requested) {
+            entry.requested = true;
+            services::NewsHeadlineService::instance().request(entry.article);
+        }
+        if (!visible)
+            entry.requested = false;
+        x += entry.total_width;
+    }
 }
 
 void NewsTickerStrip::set_articles(const QVector<services::NewsArticle>& articles) {
@@ -116,8 +186,15 @@ void NewsTickerStrip::set_articles(const QVector<services::NewsArticle>& article
     // of snapping the strip back to the start each time.
     if (!breaking.isEmpty() && breaking.size() == entries_.size()) {
         bool same = true;
-        for (int i = 0; i < breaking.size() && same; ++i)
-            same = entries_[i].article.id == breaking[i].id;
+        for (int i = 0; i < breaking.size() && same; ++i) {
+            const auto& next = breaking.at(i);
+            auto& current = entries_[i].article;
+            same = current.id == next.id && current.headline == next.headline && current.feed_id == next.feed_id &&
+                   current.public_feed == next.public_feed && current.priority == next.priority &&
+                   current.source == next.source;
+            if (same)
+                current = next; // retain the latest link and detail payload for clicks
+        }
         if (same)
             return;
     }
@@ -130,17 +207,7 @@ void NewsTickerStrip::set_articles(const QVector<services::NewsArticle>& article
         entry.article = article;
         entry.tag_text = services::priority_string(article.priority);
         entry.source_text = article.source.toUpper();
-        entry.headline_text = article.headline;
-
-        entry.tag_width = ticker_fm_.horizontalAdvance(entry.tag_text);
-        entry.source_width = ticker_fm_.horizontalAdvance(entry.source_text);
-        entry.headline_width = ticker_fm_.horizontalAdvance(entry.headline_text);
-        entry.total_width =
-            entry.tag_width + SEGMENT_GAP + entry.source_width + SEGMENT_GAP + entry.headline_width + ITEM_SPACING;
-
-        entry.tag_runs = news_ticker_layout_runs(entry.tag_text, ticker_font_, layoutDirection(), this);
-        entry.source_runs = news_ticker_layout_runs(entry.source_text, ticker_font_, layoutDirection(), this);
-        entry.headline_runs = news_ticker_layout_runs(entry.headline_text, ticker_font_, layoutDirection(), this);
+        layout_entry(entry);
         entry.tag_color = ui::colors::legible_color(QColor(services::priority_color(article.priority)));
 
         total_width_ += entry.total_width;
@@ -148,19 +215,19 @@ void NewsTickerStrip::set_articles(const QVector<services::NewsArticle>& article
     }
 
     offset_ = 0;
+    request_visible();
     // resume() is called from the screen's showEvent, before any articles have
     // arrived — with an empty entries_ it left the timer stopped, so the strip
     // never scrolled for the whole session. Re-evaluate the timer whenever the
     // content changes.
-    if (!paused_ && !entries_.isEmpty())
+    if (isVisible() && !underMouse() && !paused_ && !entries_.isEmpty())
         scroll_timer_.start();
     else if (entries_.isEmpty())
         scroll_timer_.stop();
     setAccessibleName(tr("Breaking news ticker"));
     setAccessibleDescription(
-        entries_.isEmpty()
-            ? tr("No breaking headlines")
-            : tr("%n breaking headline(s); click to open one", "", static_cast<int>(entries_.size())));
+        entries_.isEmpty() ? tr("No breaking headlines")
+                           : tr("%n breaking headline(s); click to open one", "", static_cast<int>(entries_.size())));
     update();
 }
 
@@ -171,15 +238,16 @@ void NewsTickerStrip::pause() {
 
 void NewsTickerStrip::resume() {
     paused_ = false;
-    if (!entries_.isEmpty())
+    if (isVisible() && !underMouse() && !entries_.isEmpty())
         scroll_timer_.start();
 }
 
 void NewsTickerStrip::showEvent(QShowEvent* event) {
     QWidget::showEvent(event);
+    request_visible();
     // Respect an explicit pause() (hover-to-read / edit) — visibility must not
     // silently override a deliberate pause the user is relying on.
-    if (!paused_ && !entries_.isEmpty())
+    if (isVisible() && !underMouse() && !paused_ && !entries_.isEmpty())
         scroll_timer_.start();
 }
 
@@ -196,15 +264,15 @@ void NewsTickerStrip::paintEvent(QPaintEvent*) {
     p.setRenderHint(QPainter::TextAntialiasing);
     p.setFont(ticker_font_);
 
-    int text_y = (height() + ticker_fm_.ascent() - ticker_fm_.descent()) / 2;
+    const int text_y = (height() + ticker_fm_.ascent() - ticker_fm_.descent()) / 2;
     const int viewport_w = width();
     double x = -offset_;
     int passes = total_width_ > 0 ? (width() / total_width_) + 2 : 1;
     // Pixel-identical to drawText(QPointF(x, text_y), text) — the runs carry
     // drawText's own shaping with positions relative to the baseline.
-    auto draw_runs = [&p, text_y](double at_x, const QList<QGlyphRun>& runs) {
+    auto draw_runs = [&p](double at_x, int baseline, const QList<QGlyphRun>& runs) {
         for (const auto& run : runs)
-            p.drawGlyphRun(QPointF(at_x, text_y), run);
+            p.drawGlyphRun(QPointF(at_x, baseline), run);
     };
 
     // Strings, widths, colours and the laid-out text are all prepared outside
@@ -220,39 +288,51 @@ void NewsTickerStrip::paintEvent(QPaintEvent*) {
 
             // Tag in priority color
             p.setPen(entry.tag_color);
-            draw_runs(x, entry.tag_runs);
+            draw_runs(x, text_y, entry.tag_runs);
             x += entry.tag_width + SEGMENT_GAP;
 
             // Source in cyan
             p.setPen(source_color_);
-            draw_runs(x, entry.source_runs);
+            draw_runs(x, text_y, entry.source_runs);
             x += entry.source_width + SEGMENT_GAP;
 
             // Headline in secondary text
             p.setPen(headline_color_);
-            draw_runs(x, entry.headline_runs);
+            const int gap = entry.second_runs.isEmpty() ? 0 : height() / 4;
+            draw_runs(x, text_y - gap, entry.headline_runs);
+            draw_runs(x, text_y + gap, entry.second_runs);
             x += entry.headline_width + ITEM_SPACING;
         }
     }
 }
 
-void NewsTickerStrip::mousePressEvent(QMouseEvent* event) {
-    if (entries_.isEmpty())
-        return;
-
-    double click_x = event->position().x() + offset_;
-    // Normalize to within one cycle
-    if (total_width_ > 0)
-        click_x = std::fmod(click_x, static_cast<double>(total_width_));
-
-    double cumulative = 0;
+const NewsTickerStrip::TickerEntry* NewsTickerStrip::entry_at(double x) const {
+    if (total_width_ <= 0)
+        return nullptr;
+    x = std::fmod(x + offset_, static_cast<double>(total_width_));
     for (const auto& entry : entries_) {
-        cumulative += entry.total_width;
-        if (click_x < cumulative) {
-            emit article_clicked(entry.article);
-            return;
-        }
+        if (x < entry.total_width)
+            return x < entry.total_width - ITEM_SPACING ? &entry : nullptr;
+        x -= entry.total_width;
     }
+    return nullptr;
+}
+
+bool NewsTickerStrip::event(QEvent* event) {
+    if (event->type() == QEvent::ToolTip) {
+        auto* help = static_cast<QHelpEvent*>(event);
+        if (const auto* entry = entry_at(help->pos().x()))
+            QToolTip::showText(help->globalPos(), entry->tooltip, this);
+        else
+            QToolTip::hideText();
+        return true;
+    }
+    return QWidget::event(event);
+}
+
+void NewsTickerStrip::mousePressEvent(QMouseEvent* event) {
+    if (const auto* entry = entry_at(event->position().x()))
+        emit article_clicked(entry->article);
 }
 
 void NewsTickerStrip::enterEvent(QEnterEvent*) {
@@ -260,7 +340,7 @@ void NewsTickerStrip::enterEvent(QEnterEvent*) {
 }
 
 void NewsTickerStrip::leaveEvent(QEvent*) {
-    if (!paused_ && !entries_.isEmpty())
+    if (isVisible() && !paused_ && !entries_.isEmpty())
         scroll_timer_.start();
 }
 

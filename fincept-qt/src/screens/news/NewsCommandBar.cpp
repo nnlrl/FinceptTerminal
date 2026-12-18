@@ -1,5 +1,6 @@
 #include "screens/news/NewsCommandBar.h"
 
+#include "screens/news/NewsCompactHeadline.h"
 #include "services/news/NewsLanguage.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/theme/Theme.h"
@@ -1078,12 +1079,11 @@ void NewsCommandBar::show_brief(const QVector<services::NewsArticle>& items) {
                 hl->addWidget(badge);
             }
             // The headline opens the article (same style as the RELATED list).
-            auto* link = new QPushButton(QString(a.headline.trimmed()).replace('&', "&&"), row);
+            auto* link = new QPushButton(row);
             link->setObjectName("newsRelatedBtn");
             link->setCursor(Qt::PointingHandCursor);
-            link->setToolTip(a.headline);
+            new NewsCompactHeadline(link, a, {}, a.source);
             link->setAccessibleName(tr("Open article: %1").arg(a.headline.left(80)));
-            link->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
             const services::NewsArticle article = a;
             connect(link, &QPushButton::clicked, this, [this, article]() { emit brief_article_clicked(article); });
             hl->addWidget(link, 1);
