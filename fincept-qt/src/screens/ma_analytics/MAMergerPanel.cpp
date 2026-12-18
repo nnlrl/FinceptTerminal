@@ -528,7 +528,9 @@ QWidget* MAModulePanel::build_merger_panel() {
         cvr_vl->setSpacing(8);
 
         auto* cvr_type = new QComboBox(cvr);
-        cvr_type->addItems({"milestone", "revenue", "regulatory"});
+        cvr_type->addItem(tr("milestone"), QStringLiteral("milestone"));
+        cvr_type->addItem(tr("revenue"), QStringLiteral("revenue"));
+        cvr_type->addItem(tr("regulatory"), QStringLiteral("regulatory"));
         cvr_type->setStyleSheet(QString("QComboBox { background:%1; color:%2; border:1px solid %3;"
                                         "font-family:%4; font-size:%5px; padding:4px 6px; }")
                                     .arg(ui::colors::BG_RAISED(), ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_MED())
@@ -553,7 +555,7 @@ QWidget* MAModulePanel::build_merger_panel() {
         connect(cvr_run, &QPushButton::clicked, this, [this]() {
             status_label_->setText(tr("Valuing CVR..."));
             QJsonObject params;
-            params["type"] = combo_inputs_["cvr_type"]->currentText();
+            params["type"] = combo_inputs_["cvr_type"]->currentData().toString();
             params["max_payout"] = double_inputs_["cvr_max_payout"]->value();
             params["probability"] = double_inputs_["cvr_probability"]->value() / 100.0;
             params["expiry_years"] = int_inputs_["cvr_expiry"]->value();

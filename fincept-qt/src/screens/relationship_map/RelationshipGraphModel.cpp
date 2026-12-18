@@ -1,6 +1,8 @@
 // src/screens/relationship_map/RelationshipGraphModel.cpp
+#include "screens/relationship_map/RelationshipMapLabels.h"
 #include "screens/relationship_map/RelationshipGraphModel.h"
 
+#include <QCoreApplication>
 #include <QRegularExpression>
 
 #include <algorithm>
@@ -401,6 +403,30 @@ int chip_count(const RelationshipData& d, RelChip c) {
 
 // ── The model ───────────────────────────────────────────────────────────────
 
+QString sector_label(const QString& key) {
+    static const QHash<QString, const char*> labels = {
+        {QStringLiteral("realestate"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Real estate")},
+        {QStringLiteral("real_estate"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Real estate")},
+        {QStringLiteral("consumer_cyclical"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Consumer cyclical")},
+        {QStringLiteral("consumer_defensive"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Consumer defensive")},
+        {QStringLiteral("basic_materials"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Basic materials")},
+        {QStringLiteral("communication_services"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Communication services")},
+        {QStringLiteral("financial_services"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Financial services")},
+        {QStringLiteral("healthcare"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Healthcare")},
+        {QStringLiteral("technology"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Technology")},
+        {QStringLiteral("industrials"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Industrials")},
+        {QStringLiteral("utilities"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Utilities")},
+        {QStringLiteral("energy"), QT_TRANSLATE_NOOP("RelationshipGraphModel", "Energy")},
+    };
+    if (const auto* label = labels.value(key.toLower()))
+        return QCoreApplication::translate("RelationshipGraphModel", label);
+    QString label = key;
+    label.replace(QLatin1Char('_'), QLatin1Char(' '));
+    if (!label.isEmpty())
+        label[0] = label[0].toUpper();
+    return label;
+}
+
 RelGraphModel build_graph_model(const RelationshipData& d, const RelGraphOptions& opts) {
     RelGraphModel m;
     const CompanyInfo& co = d.company;
@@ -423,7 +449,7 @@ RelGraphModel build_graph_model(const RelationshipData& d, const RelGraphOptions
         c.label = co.name.isEmpty() ? ticker : co.name;
         c.short_label = ticker;
         c.symbol = ticker;
-        c.subtitle = fund ? d.fund.category : (co.industry.isEmpty() ? co.sector : co.industry);
+        c.subtitle = fund ? d.fund.category : (co.industry.isEmpty() ? map_label(co.sector) : co.industry);
         c.size_value = fund ? d.fund.total_assets : co.market_cap;
         c.size_currency = co.currency;
         c.change = co.day_change_pct;
@@ -485,23 +511,7 @@ RelGraphModel build_graph_model(const RelationshipData& d, const RelGraphOptions
             n.id = node_id(RelGroup::Sectors, key);
             n.kind = RelNodeKind::Sector;
             n.group = RelGroup::Sectors;
-            // Yahoo's sector keys ("realestate", "consumer_cyclical") as readable names.
-            static const QHash<QString, QString> kSectorNames = {
-                {QStringLiteral("realestate"), QStringLiteral("Real estate")},
-                {QStringLiteral("real_estate"), QStringLiteral("Real estate")},
-                {QStringLiteral("consumer_cyclical"), QStringLiteral("Consumer cyclical")},
-                {QStringLiteral("consumer_defensive"), QStringLiteral("Consumer defensive")},
-                {QStringLiteral("basic_materials"), QStringLiteral("Basic materials")},
-                {QStringLiteral("communication_services"), QStringLiteral("Communication services")},
-                {QStringLiteral("financial_services"), QStringLiteral("Financial services")},
-            };
-            QString label = kSectorNames.value(key.toLower());
-            if (label.isEmpty()) {
-                label = key;
-                label.replace(QLatin1Char('_'), QLatin1Char(' '));
-                if (!label.isEmpty())
-                    label[0] = label[0].toUpper();
-            }
+            const QString label = sector_label(key);
             n.label = label;
             n.short_label = label;
             n.pct = weight * 100.0;
@@ -649,7 +659,7 @@ RelGraphModel build_graph_model(const RelationshipData& d, const RelGraphOptions
         n.label = p.name.isEmpty() ? p.ticker : p.name;
         n.short_label = p.ticker;
         n.symbol = p.ticker;
-        n.subtitle = p.industry.isEmpty() ? p.sector : p.industry;
+        n.subtitle = p.industry.isEmpty() ? map_label(p.sector) : p.industry;
         n.size_value = p.market_cap > 0 ? p.market_cap : kNaN;
         n.size_currency = p.currency;
         n.value = n.size_value; // the peer's market cap: "value" of the edge
@@ -673,7 +683,9 @@ RelGraphModel build_graph_model(const RelationshipData& d, const RelGraphOptions
         n.label = d.correlation.labels.value(sym, sym);
         n.short_label = sym;
         n.symbol = sym;
-        n.subtitle = role == QLatin1String("index") ? QStringLiteral("benchmark index") : QStringLiteral("sector ETF");
+        n.subtitle = role == QLatin1String("index")
+                             ? QCoreApplication::translate("RelationshipGraphModel", "benchmark index")
+                             : QCoreApplication::translate("RelationshipGraphModel", "sector ETF");
         n.corr = d.correlation.value(ticker, sym);
         const double r = d.correlation.returns.value(sym, kNaN);
         n.change = rgm_finite(r) ? r * 100.0 : kNaN;
@@ -723,8 +735,8 @@ RelGraphModel build_graph_model(const RelationshipData& d, const RelGraphOptions
             st = RelSectionState::Empty;
             grp.status.state = st;
             if (grp.status.note.isEmpty())
-                grp.status.note = g == RelGroup::Peers ? QStringLiteral("No comparable companies found")
-                                                       : QStringLiteral("The source lists none for this listing");
+                grp.status.note = g == RelGroup::Peers ? QCoreApplication::translate("RelationshipGraphModel", "No comparable companies found")
+                                                       : QCoreApplication::translate("RelationshipGraphModel", "The source lists none for this listing");
         }
         if (r.nodes.isEmpty()) {
             // Nothing to draw: a placeholder that says why, or no group at all.

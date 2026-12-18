@@ -126,7 +126,7 @@ void MAAnalyticsService::run_python_json(const QString& script, const QString& c
         auto doc = QJsonDocument::fromJson(json_str.toUtf8());
         if (doc.isNull()) {
             LOG_ERROR("MAAnalytics", QString("Invalid JSON from [%1]").arg(context));
-            emit self->error_occurred(context, "Invalid JSON response");
+            emit self->error_occurred(context, tr("Invalid JSON response"));
             return;
         }
         auto obj = doc.object();

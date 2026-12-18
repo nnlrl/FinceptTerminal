@@ -1,4 +1,5 @@
 // src/screens/relationship_map/RelationshipGraphScene.cpp
+#include "screens/relationship_map/RelationshipMapLabels.h"
 #include "screens/relationship_map/RelationshipGraphScene.h"
 
 #include "screens/relationship_map/RelationshipMapFormat.h"
@@ -179,10 +180,11 @@ RgsText rgs_text_for(const RelGraphNode& n, const RelationshipData& d) {
     t.name = n.kind == RelNodeKind::Company && !n.short_label.isEmpty() && n.group == RelGroup::Peers
                  ? n.short_label + QStringLiteral("  ") + n.label
                  : n.label;
-    t.sub = n.subtitle;
+    t.sub = n.kind == RelNodeKind::Institution && n.subtitle == QLatin1String("issuer")
+                ? RelationshipGraphScene::tr("issuer") : n.subtitle;
     QStringList tip{n.label};
     if (!n.subtitle.isEmpty() && n.subtitle != n.label)
-        tip << n.subtitle;
+        tip << t.sub;
     switch (n.group) {
         case RelGroup::Institutions:
         case RelGroup::Funds:
@@ -196,7 +198,6 @@ RgsText rgs_text_for(const RelGraphNode& n, const RelationshipData& d) {
             if (n.kind == RelNodeKind::Institution && n.subtitle == QLatin1String("issuer")) {
                 t.c[0].clear();
                 t.c[2].clear();
-                t.sub = RelationshipGraphScene::tr("issuer");
             }
             break;
         case RelGroup::Insiders:
@@ -217,7 +218,7 @@ RgsText rgs_text_for(const RelGraphNode& n, const RelationshipData& d) {
             if (rgs_ok(n.shares))
                 tip << RelationshipGraphScene::tr("%1 shares").arg(fmt::compact(n.shares));
             if (!n.note.isEmpty())
-                tip << RelationshipGraphScene::tr("Last transaction: %1 %2").arg(n.note, n.date);
+                tip << RelationshipGraphScene::tr("Last transaction: %1 %2").arg(map_label(n.note), n.date);
             break;
         case RelGroup::Peers:
             t.c[0] = rgs_money(n.size_value, n.size_currency);
@@ -297,13 +298,13 @@ QString rgs_placeholder_text(const RelGraphNode& n) {
             return RelationshipGraphScene::tr("Not loaded — the source failed · RETRY");
         case RelSectionState::Unavailable:
             return n.state_note.isEmpty() ? RelationshipGraphScene::tr("Not available from free sources")
-                                          : n.state_note;
+                                          : map_label(n.state_note);
         case RelSectionState::Empty:
-            return n.state_note.isEmpty() ? RelationshipGraphScene::tr("None reported by the source") : n.state_note;
+            return n.state_note.isEmpty() ? RelationshipGraphScene::tr("None reported by the source") : map_label(n.state_note);
         default:
             break;
     }
-    return n.state_note;
+    return map_label(n.state_note);
 }
 
 // ── Items ───────────────────────────────────────────────────────────────────
@@ -409,7 +410,7 @@ RgsCenterText rgs_center_text(const RelationshipData& d, const RelGraphNode& c) 
         stat(RelationshipGraphScene::tr("FLOAT"), co.float_shares > 0 ? fmt::compact(co.float_shares) : QString());
         QStringList where;
         if (!co.sector.isEmpty())
-            where << co.sector;
+            where << map_label(co.sector);
         if (!co.industry.isEmpty())
             where << co.industry;
         t.line = where.join(QStringLiteral(" · "));

@@ -427,6 +427,20 @@ fincept_add_test(tst_relmap_format
     "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
     "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp")
 
+fincept_add_test(tst_ma_relationship_language
+    tst_ma_relationship_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/screens/relationship_map/RelationshipGraphModel.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/ma_analytics/MaResultFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/ResultLayout.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.h"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp")
+target_link_libraries(tst_ma_relationship_language PRIVATE Qt6::Gui)
+add_dependencies(tst_ma_relationship_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_ma_relationship_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 # Alpha Arena: why a harness model is or is not ready (reasons shown in the wizard).
 fincept_add_test(tst_arena_model_readiness
     tst_arena_model_readiness.cpp
