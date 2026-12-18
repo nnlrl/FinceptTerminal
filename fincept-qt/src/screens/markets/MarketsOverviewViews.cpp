@@ -52,7 +52,7 @@ QHash<QString, QString> ov_first_panel(const QVector<MarketPanelConfig>& panels,
     for (const auto& p : panels)
         for (const QString& s : p.symbols)
             if (!first.contains(s)) {
-                first.insert(s, p.title);
+                first.insert(s, p.display_title());
                 if (order)
                     order->append(s);
             }
@@ -107,7 +107,7 @@ MarketsHeatmapView::MarketsHeatmapView(MarketsQuoteStore* store, QWidget* parent
     connect(map_, &ui::Treemap::item_double_clicked, this, &MarketsHeatmapView::symbol_activated);
     connect(map_, &ui::Treemap::group_clicked, this, [this](const QString& group) {
         for (const auto& p : std::as_const(panels_))
-            if (p.title == group) {
+            if (p.display_title() == group) {
                 emit panel_requested(p.id);
                 return;
             }
@@ -143,7 +143,7 @@ void MarketsHeatmapView::rebuild() {
             it.id = s;
             const QString d = core::instrument::display_symbol(s);
             it.label = d.isEmpty() ? s : d;
-            it.group = p.title;
+            it.group = p.display_title();
             it.weight = 1.0; // equal tiles: no size source exists for indices, FX and futures
             const MarketRow* r = store_ ? store_->row(s) : nullptr;
             if (r && r->has_quote) {
@@ -169,8 +169,10 @@ void MarketsHeatmapView::showEvent(QShowEvent* e) {
 }
 
 void MarketsHeatmapView::changeEvent(QEvent* e) {
-    if (e->type() == QEvent::LanguageChange)
+    if (e->type() == QEvent::LanguageChange) {
         retranslate();
+        rebuild();
+    }
     QWidget::changeEvent(e);
 }
 
@@ -330,8 +332,10 @@ void MarketsMoversView::showEvent(QShowEvent* e) {
 }
 
 void MarketsMoversView::changeEvent(QEvent* e) {
-    if (e->type() == QEvent::LanguageChange)
+    if (e->type() == QEvent::LanguageChange) {
         retranslate();
+        recompute();
+    }
     QWidget::changeEvent(e);
 }
 

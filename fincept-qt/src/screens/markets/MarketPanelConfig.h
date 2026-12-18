@@ -1,4 +1,5 @@
 #pragma once
+#include <QCoreApplication>
 #include <QHash>
 #include <QString>
 #include <QStringList>
@@ -30,6 +31,7 @@ struct MarketPanelConfig {
     QString title;
     QStringList symbols;
     bool show_name = false;   // legacy — kept for JSON compat (read, written, ignored)
+    bool builtin_title = false; // only factory names follow the UI language
     QStringList column_order; // legacy codes, kept for older builds; see legacy_column_codes()
     int column_index = 0;     // which horizontal splitter column (0-based)
     int splitter_index = 0;   // position within that column's vertical splitter
@@ -38,6 +40,10 @@ struct MarketPanelConfig {
     QString sort_id;           // sorted column id; empty = the panel's own order
     bool sort_desc = false;
     QHash<QString, int> widths; // column id -> px (20..2000); missing = computed default
+
+    QString display_title() const {
+        return builtin_title ? QCoreApplication::translate("MarketPanelTitle", title.toUtf8()) : title;
+    }
 
     static MarketPanelConfig make(const QString& title, const QStringList& symbols, bool /*show_name*/ = false) {
         MarketPanelConfig c;

@@ -199,46 +199,110 @@
     </message>
 </context>
 <context>
-    <name>LaunchpadTemplates</name>
+    <name>InstrumentResolver</name>
     <message>
-        <source>Equity Trader</source>
-        <translation>股票交易员</translation>
+        <source>That text is too long to be a symbol or a company name.</source>
+        <translation>输入文本过长，无法识别为代码或公司名称。</translation>
     </message>
     <message>
-        <source>Stock trading with watchlist, ticker chart, and order book.</source>
-        <translation>自选股、行情图和订单簿</translation>
+        <source>%1 looks like an ISIN, but its check digit is wrong.</source>
+        <translation>%1 看似 ISIN，但校验位有误。</translation>
     </message>
     <message>
-        <source>Crypto Trader</source>
-        <translation>加密资产交易员</translation>
+        <source>%1 contains characters that no symbol uses.</source>
+        <translation>%1 包含代码中不能使用的字符。</translation>
     </message>
     <message>
-        <source>Live order book and chart for spot and perpetual markets.</source>
-        <translation>现货与永续合约实时订单簿和图表</translation>
+        <source>%1 is not a symbol or a name the terminal can look up.</source>
+        <translation>终端无法按此代码或名称查询 %1。</translation>
     </message>
     <message>
-        <source>Portfolio Manager</source>
-        <translation>投资组合经理</translation>
+        <source>Type a symbol or a company name.</source>
+        <translation>请输入代码或公司名称。</translation>
     </message>
     <message>
-        <source>Holdings, allocation, risk and performance dashboard.</source>
-        <translation>持仓、配置、风险与绩效仪表盘</translation>
+        <source>The symbol index did not answer in time.</source>
+        <translation>代码索引未及时响应。</translation>
     </message>
     <message>
-        <source>Research Analyst</source>
-        <translation>研究分析师</translation>
+        <source>No symbol is stored.</source>
+        <translation>没有已保存的代码。</translation>
     </message>
     <message>
-        <source>Equity research with fundamentals, news, and financials.</source>
-        <translation>个股基本面、新闻和财务分析</translation>
+        <source>%1 is an ISIN; the symbol index is not available to look it up.</source>
+        <translation>%1 是 ISIN，当前代码索引不可用，无法查询。</translation>
     </message>
     <message>
-        <source>Macro Economist</source>
-        <translation>宏观经济学家</translation>
+        <source>No instrument with ISIN %1 is known to the terminal yet.</source>
+        <translation>终端尚未收录 ISIN 为 %1 的标的。</translation>
     </message>
     <message>
-        <source>DBnomics series, economic calendar, world maps.</source>
-        <translation>DBnomics 序列、经济日历和世界地图</translation>
+        <source>%1 is not a symbol the terminal can price.</source>
+        <translation>终端无法提供 %1 的行情。</translation>
+    </message>
+    <message>
+        <source>%1 on %2 is not a symbol the terminal can price.</source>
+        <translation>终端无法提供 %2 市场上 %1 的行情。</translation>
+    </message>
+    <message>
+        <source>%1 is now %2.</source>
+        <translation>%1 的代码现已改为 %2。</translation>
+    </message>
+    <message>
+        <source>%1 was renamed; its new symbol is not known yet.</source>
+        <translation>%1 已更名，新代码暂不明确。</translation>
+    </message>
+    <message>
+        <source>%1 was renamed.</source>
+        <translation>%1 已更名。</translation>
+    </message>
+    <message>
+        <source>The exchange %1 is not known to the terminal.</source>
+        <translation>终端无法识别交易所 %1。</translation>
+    </message>
+    <message>
+        <source>The terminal has no market data for instruments on that exchange.</source>
+        <translation>终端没有该交易所的标的行情。</translation>
+    </message>
+    <message>
+        <source>%1 is not one of the instrument types this field accepts.</source>
+        <translation>此字段不接受 %1 所属的标的类型。</translation>
+    </message>
+    <message>
+        <source>Nothing matches %1.</source>
+        <translation>没有与 %1 匹配的结果。</translation>
+    </message>
+    <message>
+        <source>Online search is unavailable — showing instruments already known to the terminal.</source>
+        <translation>联网搜索不可用，显示终端已收录的标的。</translation>
+    </message>
+    <message>
+        <source>ISIN %1 is listed on more than one exchange — pick the listing.</source>
+        <translation>ISIN %1 在多个交易所上市，请选择交易市场。</translation>
+    </message>
+    <message>
+        <source>%1 is delisted — it no longer trades.</source>
+        <translation>%1 已退市，无法继续交易。</translation>
+    </message>
+    <message>
+        <source>%1 has no exchange, so it is read as a US symbol. If you meant another listing, pick it again.</source>
+        <translation>%1 未指定交易所，按美股代码处理。如需其他市场的标的，请重新选择。</translation>
+    </message>
+    <message>
+        <source>No exact match for %1 — did you mean %2?</source>
+        <translation>没有与 %1 完全匹配的标的，您要找的是 %2 吗？</translation>
+    </message>
+    <message>
+        <source>%1 matches more than one instrument — pick one.</source>
+        <translation>%1 匹配多个标的，请选择一个。</translation>
+    </message>
+    <message>
+        <source>No exact match for %1 — the closest matches are listed.</source>
+        <translation>没有与 %1 完全匹配的标的，已列出最接近的结果。</translation>
+    </message>
+    <message>
+        <source>%1 is a futures or options contract; contracts are picked in the F&amp;O and trading screens.</source>
+        <translation>%1 是期货或期权合约，请在期货期权或交易页面选择合约。</translation>
     </message>
 </context>
 <context>
@@ -258,6 +322,2359 @@
     <message>
         <source>Value</source>
         <translation>数值</translation>
+    </message>
+</context>
+<context>
+    <name>MarketClassification</name>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>墨西哥</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>巴西</translation>
+    </message>
+    <message>
+        <source>Argentina</source>
+        <translation>阿根廷</translation>
+    </message>
+    <message>
+        <source>Chile</source>
+        <translation>智利</translation>
+    </message>
+    <message>
+        <source>Venezuela</source>
+        <translation>委内瑞拉</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>德国</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>法国</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>意大利</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>西班牙</translation>
+    </message>
+    <message>
+        <source>Netherlands</source>
+        <translation>荷兰</translation>
+    </message>
+    <message>
+        <source>Belgium</source>
+        <translation>比利时</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>瑞士</translation>
+    </message>
+    <message>
+        <source>Austria</source>
+        <translation>奥地利</translation>
+    </message>
+    <message>
+        <source>Ireland</source>
+        <translation>爱尔兰</translation>
+    </message>
+    <message>
+        <source>Portugal</source>
+        <translation>葡萄牙</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>瑞典</translation>
+    </message>
+    <message>
+        <source>Denmark</source>
+        <translation>丹麦</translation>
+    </message>
+    <message>
+        <source>Norway</source>
+        <translation>挪威</translation>
+    </message>
+    <message>
+        <source>Finland</source>
+        <translation>芬兰</translation>
+    </message>
+    <message>
+        <source>Iceland</source>
+        <translation>冰岛</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>波兰</translation>
+    </message>
+    <message>
+        <source>Czechia</source>
+        <translation>捷克</translation>
+    </message>
+    <message>
+        <source>Hungary</source>
+        <translation>匈牙利</translation>
+    </message>
+    <message>
+        <source>Romania</source>
+        <translation>罗马尼亚</translation>
+    </message>
+    <message>
+        <source>Greece</source>
+        <translation>希腊</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>土耳其</translation>
+    </message>
+    <message>
+        <source>Estonia</source>
+        <translation>爱沙尼亚</translation>
+    </message>
+    <message>
+        <source>Latvia</source>
+        <translation>拉脱维亚</translation>
+    </message>
+    <message>
+        <source>Lithuania</source>
+        <translation>立陶宛</translation>
+    </message>
+    <message>
+        <source>Israel</source>
+        <translation>以色列</translation>
+    </message>
+    <message>
+        <source>Saudi Arabia</source>
+        <translation>沙特阿拉伯</translation>
+    </message>
+    <message>
+        <source>Qatar</source>
+        <translation>卡塔尔</translation>
+    </message>
+    <message>
+        <source>Kuwait</source>
+        <translation>科威特</translation>
+    </message>
+    <message>
+        <source>Egypt</source>
+        <translation>埃及</translation>
+    </message>
+    <message>
+        <source>South Africa</source>
+        <translation>南非</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>印度</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>中国内地</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>香港</translation>
+    </message>
+    <message>
+        <source>Taiwan</source>
+        <translation>台湾</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>South Korea</source>
+        <translation>韩国</translation>
+    </message>
+    <message>
+        <source>Singapore</source>
+        <translation>新加坡</translation>
+    </message>
+    <message>
+        <source>Malaysia</source>
+        <translation>马来西亚</translation>
+    </message>
+    <message>
+        <source>Thailand</source>
+        <translation>泰国</translation>
+    </message>
+    <message>
+        <source>Indonesia</source>
+        <translation>印度尼西亚</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>澳大利亚</translation>
+    </message>
+    <message>
+        <source>New Zealand</source>
+        <translation>新西兰</translation>
+    </message>
+    <message>
+        <source>Basic Materials</source>
+        <translation>基础材料</translation>
+    </message>
+    <message>
+        <source>Communication Services</source>
+        <translation>通信服务</translation>
+    </message>
+    <message>
+        <source>Consumer Cyclical</source>
+        <translation>可选消费</translation>
+    </message>
+    <message>
+        <source>Consumer Defensive</source>
+        <translation>必需消费</translation>
+    </message>
+    <message>
+        <source>Energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>Financial Services</source>
+        <translation>金融服务</translation>
+    </message>
+    <message>
+        <source>Healthcare</source>
+        <translation>医疗保健</translation>
+    </message>
+    <message>
+        <source>Industrials</source>
+        <translation>工业</translation>
+    </message>
+    <message>
+        <source>Real Estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>科技</translation>
+    </message>
+    <message>
+        <source>Utilities</source>
+        <translation>公用事业</translation>
+    </message>
+    <message>
+        <source>Aerospace &amp; Defense</source>
+        <translation>航空航天与国防</translation>
+    </message>
+    <message>
+        <source>Auto Components</source>
+        <translation>汽车零部件</translation>
+    </message>
+    <message>
+        <source>Automobiles</source>
+        <translation>汽车</translation>
+    </message>
+    <message>
+        <source>Banks</source>
+        <translation>银行</translation>
+    </message>
+    <message>
+        <source>Building Products</source>
+        <translation>建筑产品</translation>
+    </message>
+    <message>
+        <source>Chemicals</source>
+        <translation>化工</translation>
+    </message>
+    <message>
+        <source>Commercial Services</source>
+        <translation>商业服务</translation>
+    </message>
+    <message>
+        <source>Construction &amp; Engineering</source>
+        <translation>建筑与工程</translation>
+    </message>
+    <message>
+        <source>Construction Materials</source>
+        <translation>建筑材料</translation>
+    </message>
+    <message>
+        <source>Consumer Durables</source>
+        <translation>耐用消费品</translation>
+    </message>
+    <message>
+        <source>Consumer Services</source>
+        <translation>消费者服务</translation>
+    </message>
+    <message>
+        <source>Containers &amp; Packaging</source>
+        <translation>容器与包装</translation>
+    </message>
+    <message>
+        <source>Diversified Financials</source>
+        <translation>综合金融</translation>
+    </message>
+    <message>
+        <source>Diversified Metals</source>
+        <translation>多元化金属</translation>
+    </message>
+    <message>
+        <source>Electrical Equipment</source>
+        <translation>电气设备</translation>
+    </message>
+    <message>
+        <source>Energy Services</source>
+        <translation>能源服务</translation>
+    </message>
+    <message>
+        <source>Food Products</source>
+        <translation>食品</translation>
+    </message>
+    <message>
+        <source>Food Retailers</source>
+        <translation>食品零售</translation>
+    </message>
+    <message>
+        <source>Homebuilders</source>
+        <translation>住宅建筑商</translation>
+    </message>
+    <message>
+        <source>Household Products</source>
+        <translation>家居用品</translation>
+    </message>
+    <message>
+        <source>Industrial Conglomerates</source>
+        <translation>综合工业</translation>
+    </message>
+    <message>
+        <source>Insurance</source>
+        <translation>保险</translation>
+    </message>
+    <message>
+        <source>Machinery</source>
+        <translation>机械</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>传媒</translation>
+    </message>
+    <message>
+        <source>Oil &amp; Gas Producers</source>
+        <translation>油气生产</translation>
+    </message>
+    <message>
+        <source>Paper &amp; Forestry</source>
+        <translation>造纸与林业</translation>
+    </message>
+    <message>
+        <source>Pharmaceuticals</source>
+        <translation>制药</translation>
+    </message>
+    <message>
+        <source>Precious Metals</source>
+        <translation>贵金属</translation>
+    </message>
+    <message>
+        <source>Refiners &amp; Pipelines</source>
+        <translation>炼油与管道</translation>
+    </message>
+    <message>
+        <source>Retailing</source>
+        <translation>零售</translation>
+    </message>
+    <message>
+        <source>Semiconductors</source>
+        <translation>半导体</translation>
+    </message>
+    <message>
+        <source>Software &amp; Services</source>
+        <translation>软件与服务</translation>
+    </message>
+    <message>
+        <source>Steel</source>
+        <translation>钢铁</translation>
+    </message>
+    <message>
+        <source>Technology Hardware</source>
+        <translation>科技硬件</translation>
+    </message>
+    <message>
+        <source>Telecommunication Services</source>
+        <translation>电信服务</translation>
+    </message>
+    <message>
+        <source>Textiles &amp; Apparel</source>
+        <translation>纺织与服装</translation>
+    </message>
+    <message>
+        <source>Traders &amp; Distributors</source>
+        <translation>贸易与分销</translation>
+    </message>
+    <message>
+        <source>Transportation</source>
+        <translation>交通运输</translation>
+    </message>
+    <message>
+        <source>Transportation Infrastructure</source>
+        <translation>交通基础设施</translation>
+    </message>
+    <message>
+        <source>Agricultural Inputs</source>
+        <translation>农业投入品</translation>
+    </message>
+    <message>
+        <source>Aluminum</source>
+        <translation>铝</translation>
+    </message>
+    <message>
+        <source>Building Materials</source>
+        <translation>建材</translation>
+    </message>
+    <message>
+        <source>Coking Coal</source>
+        <translation>焦煤</translation>
+    </message>
+    <message>
+        <source>Copper</source>
+        <translation>铜</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>黄金</translation>
+    </message>
+    <message>
+        <source>Lumber &amp; Wood Production</source>
+        <translation>木材与木制品</translation>
+    </message>
+    <message>
+        <source>Other Industrial Metals &amp; Mining</source>
+        <translation>其他工业金属及采矿</translation>
+    </message>
+    <message>
+        <source>Other Precious Metals &amp; Mining</source>
+        <translation>其他贵金属及采矿</translation>
+    </message>
+    <message>
+        <source>Paper &amp; Paper Products</source>
+        <translation>纸与纸制品</translation>
+    </message>
+    <message>
+        <source>Silver</source>
+        <translation>白银</translation>
+    </message>
+    <message>
+        <source>Specialty Chemicals</source>
+        <translation>特种化学品</translation>
+    </message>
+    <message>
+        <source>Advertising Agencies</source>
+        <translation>广告代理</translation>
+    </message>
+    <message>
+        <source>Broadcasting</source>
+        <translation>广播电视</translation>
+    </message>
+    <message>
+        <source>Electronic Gaming &amp; Multimedia</source>
+        <translation>电子游戏与多媒体</translation>
+    </message>
+    <message>
+        <source>Entertainment</source>
+        <translation>娱乐</translation>
+    </message>
+    <message>
+        <source>Internet Content &amp; Information</source>
+        <translation>互联网内容与信息</translation>
+    </message>
+    <message>
+        <source>Publishing</source>
+        <translation>出版</translation>
+    </message>
+    <message>
+        <source>Telecom Services</source>
+        <translation>电信服务</translation>
+    </message>
+    <message>
+        <source>Apparel Manufacturing</source>
+        <translation>服装制造</translation>
+    </message>
+    <message>
+        <source>Apparel Retail</source>
+        <translation>服装零售</translation>
+    </message>
+    <message>
+        <source>Auto &amp; Truck Dealerships</source>
+        <translation>汽车与卡车经销商</translation>
+    </message>
+    <message>
+        <source>Auto Manufacturers</source>
+        <translation>整车制造</translation>
+    </message>
+    <message>
+        <source>Auto Parts</source>
+        <translation>汽车配件</translation>
+    </message>
+    <message>
+        <source>Department Stores</source>
+        <translation>百货商店</translation>
+    </message>
+    <message>
+        <source>Footwear &amp; Accessories</source>
+        <translation>鞋履与配饰</translation>
+    </message>
+    <message>
+        <source>Furnishings, Fixtures &amp; Appliances</source>
+        <translation>家具、装饰与家电</translation>
+    </message>
+    <message>
+        <source>Gambling</source>
+        <translation>博彩</translation>
+    </message>
+    <message>
+        <source>Home Improvement Retail</source>
+        <translation>家装零售</translation>
+    </message>
+    <message>
+        <source>Internet Retail</source>
+        <translation>网络零售</translation>
+    </message>
+    <message>
+        <source>Leisure</source>
+        <translation>休闲</translation>
+    </message>
+    <message>
+        <source>Lodging</source>
+        <translation>住宿</translation>
+    </message>
+    <message>
+        <source>Luxury Goods</source>
+        <translation>奢侈品</translation>
+    </message>
+    <message>
+        <source>Packaging &amp; Containers</source>
+        <translation>包装与容器</translation>
+    </message>
+    <message>
+        <source>Personal Services</source>
+        <translation>个人服务</translation>
+    </message>
+    <message>
+        <source>Recreational Vehicles</source>
+        <translation>休旅车</translation>
+    </message>
+    <message>
+        <source>Residential Construction</source>
+        <translation>住宅建设</translation>
+    </message>
+    <message>
+        <source>Resorts &amp; Casinos</source>
+        <translation>度假村与赌场</translation>
+    </message>
+    <message>
+        <source>Restaurants</source>
+        <translation>餐饮</translation>
+    </message>
+    <message>
+        <source>Specialty Retail</source>
+        <translation>专营零售</translation>
+    </message>
+    <message>
+        <source>Textile Manufacturing</source>
+        <translation>纺织制造</translation>
+    </message>
+    <message>
+        <source>Travel Services</source>
+        <translation>旅游服务</translation>
+    </message>
+    <message>
+        <source>Confectioners</source>
+        <translation>糖果制造</translation>
+    </message>
+    <message>
+        <source>Discount Stores</source>
+        <translation>折扣商店</translation>
+    </message>
+    <message>
+        <source>Education &amp; Training Services</source>
+        <translation>教育与培训服务</translation>
+    </message>
+    <message>
+        <source>Farm Products</source>
+        <translation>农产品</translation>
+    </message>
+    <message>
+        <source>Food Distribution</source>
+        <translation>食品分销</translation>
+    </message>
+    <message>
+        <source>Grocery Stores</source>
+        <translation>食品杂货店</translation>
+    </message>
+    <message>
+        <source>Household &amp; Personal Products</source>
+        <translation>家庭及个人用品</translation>
+    </message>
+    <message>
+        <source>Packaged Foods</source>
+        <translation>包装食品</translation>
+    </message>
+    <message>
+        <source>Tobacco</source>
+        <translation>烟草</translation>
+    </message>
+    <message>
+        <source>Oil &amp; Gas Drilling</source>
+        <translation>油气钻探</translation>
+    </message>
+    <message>
+        <source>Oil &amp; Gas E&amp;P</source>
+        <translation>油气勘探与生产</translation>
+    </message>
+    <message>
+        <source>Oil &amp; Gas Equipment &amp; Services</source>
+        <translation>油气设备与服务</translation>
+    </message>
+    <message>
+        <source>Oil &amp; Gas Integrated</source>
+        <translation>综合油气</translation>
+    </message>
+    <message>
+        <source>Oil &amp; Gas Midstream</source>
+        <translation>油气中游</translation>
+    </message>
+    <message>
+        <source>Oil &amp; Gas Refining &amp; Marketing</source>
+        <translation>油气炼化与销售</translation>
+    </message>
+    <message>
+        <source>Thermal Coal</source>
+        <translation>动力煤</translation>
+    </message>
+    <message>
+        <source>Uranium</source>
+        <translation>铀</translation>
+    </message>
+    <message>
+        <source>Asset Management</source>
+        <translation>资产管理</translation>
+    </message>
+    <message>
+        <source>Capital Markets</source>
+        <translation>资本市场</translation>
+    </message>
+    <message>
+        <source>Credit Services</source>
+        <translation>信贷服务</translation>
+    </message>
+    <message>
+        <source>Financial Conglomerates</source>
+        <translation>金融控股集团</translation>
+    </message>
+    <message>
+        <source>Financial Data &amp; Stock Exchanges</source>
+        <translation>金融数据与证券交易所</translation>
+    </message>
+    <message>
+        <source>Insurance Brokers</source>
+        <translation>保险经纪</translation>
+    </message>
+    <message>
+        <source>Mortgage Finance</source>
+        <translation>抵押贷款融资</translation>
+    </message>
+    <message>
+        <source>Shell Companies</source>
+        <translation>壳公司</translation>
+    </message>
+    <message>
+        <source>Biotechnology</source>
+        <translation>生物科技</translation>
+    </message>
+    <message>
+        <source>Diagnostics &amp; Research</source>
+        <translation>诊断与研究</translation>
+    </message>
+    <message>
+        <source>Health Information Services</source>
+        <translation>健康信息服务</translation>
+    </message>
+    <message>
+        <source>Healthcare Plans</source>
+        <translation>医疗保险计划</translation>
+    </message>
+    <message>
+        <source>Medical Care Facilities</source>
+        <translation>医疗机构</translation>
+    </message>
+    <message>
+        <source>Medical Devices</source>
+        <translation>医疗器械</translation>
+    </message>
+    <message>
+        <source>Medical Distribution</source>
+        <translation>医疗分销</translation>
+    </message>
+    <message>
+        <source>Medical Instruments &amp; Supplies</source>
+        <translation>医疗仪器与耗材</translation>
+    </message>
+    <message>
+        <source>Pharmaceutical Retailers</source>
+        <translation>药品零售</translation>
+    </message>
+    <message>
+        <source>Airlines</source>
+        <translation>航空公司</translation>
+    </message>
+    <message>
+        <source>Airports &amp; Air Services</source>
+        <translation>机场与航空服务</translation>
+    </message>
+    <message>
+        <source>Building Products &amp; Equipment</source>
+        <translation>建筑产品与设备</translation>
+    </message>
+    <message>
+        <source>Business Equipment &amp; Supplies</source>
+        <translation>办公设备及用品</translation>
+    </message>
+    <message>
+        <source>Conglomerates</source>
+        <translation>多元化集团</translation>
+    </message>
+    <message>
+        <source>Consulting Services</source>
+        <translation>咨询服务</translation>
+    </message>
+    <message>
+        <source>Electrical Equipment &amp; Parts</source>
+        <translation>电气设备及零部件</translation>
+    </message>
+    <message>
+        <source>Engineering &amp; Construction</source>
+        <translation>工程建设</translation>
+    </message>
+    <message>
+        <source>Farm &amp; Heavy Construction Machinery</source>
+        <translation>农业与重型工程机械</translation>
+    </message>
+    <message>
+        <source>Industrial Distribution</source>
+        <translation>工业分销</translation>
+    </message>
+    <message>
+        <source>Infrastructure Operations</source>
+        <translation>基础设施运营</translation>
+    </message>
+    <message>
+        <source>Integrated Freight &amp; Logistics</source>
+        <translation>综合货运与物流</translation>
+    </message>
+    <message>
+        <source>Marine Shipping</source>
+        <translation>海运</translation>
+    </message>
+    <message>
+        <source>Metal Fabrication</source>
+        <translation>金属加工</translation>
+    </message>
+    <message>
+        <source>Pollution &amp; Treatment Controls</source>
+        <translation>污染控制与治理</translation>
+    </message>
+    <message>
+        <source>Railroads</source>
+        <translation>铁路</translation>
+    </message>
+    <message>
+        <source>Rental &amp; Leasing Services</source>
+        <translation>租赁服务</translation>
+    </message>
+    <message>
+        <source>Security &amp; Protection Services</source>
+        <translation>安保与防护服务</translation>
+    </message>
+    <message>
+        <source>Specialty Business Services</source>
+        <translation>专业商业服务</translation>
+    </message>
+    <message>
+        <source>Specialty Industrial Machinery</source>
+        <translation>专用工业机械</translation>
+    </message>
+    <message>
+        <source>Staffing &amp; Employment Services</source>
+        <translation>人力资源与就业服务</translation>
+    </message>
+    <message>
+        <source>Tools &amp; Accessories</source>
+        <translation>工具与配件</translation>
+    </message>
+    <message>
+        <source>Trucking</source>
+        <translation>公路货运</translation>
+    </message>
+    <message>
+        <source>Waste Management</source>
+        <translation>废弃物管理</translation>
+    </message>
+    <message>
+        <source>Real Estate Services</source>
+        <translation>房地产服务</translation>
+    </message>
+    <message>
+        <source>Communication Equipment</source>
+        <translation>通信设备</translation>
+    </message>
+    <message>
+        <source>Computer Hardware</source>
+        <translation>计算机硬件</translation>
+    </message>
+    <message>
+        <source>Consumer Electronics</source>
+        <translation>消费电子</translation>
+    </message>
+    <message>
+        <source>Electronic Components</source>
+        <translation>电子元器件</translation>
+    </message>
+    <message>
+        <source>Electronics &amp; Computer Distribution</source>
+        <translation>电子产品与计算机分销</translation>
+    </message>
+    <message>
+        <source>Information Technology Services</source>
+        <translation>信息技术服务</translation>
+    </message>
+    <message>
+        <source>Scientific &amp; Technical Instruments</source>
+        <translation>科学技术仪器</translation>
+    </message>
+    <message>
+        <source>Semiconductor - Broad Line</source>
+        <translation>综合半导体</translation>
+    </message>
+    <message>
+        <source>Semiconductor Equipment &amp; Materials</source>
+        <translation>半导体设备与材料</translation>
+    </message>
+    <message>
+        <source>Solar</source>
+        <translation>太阳能</translation>
+    </message>
+    <message>
+        <source>Banks—Diversified</source>
+        <translation>综合银行</translation>
+    </message>
+    <message>
+        <source>Banks—Regional</source>
+        <translation>区域银行</translation>
+    </message>
+    <message>
+        <source>Insurance—Diversified</source>
+        <translation>综合保险</translation>
+    </message>
+    <message>
+        <source>Insurance—Life</source>
+        <translation>人寿保险</translation>
+    </message>
+    <message>
+        <source>Insurance—Property &amp; Casualty</source>
+        <translation>财产与意外保险</translation>
+    </message>
+    <message>
+        <source>Insurance—Reinsurance</source>
+        <translation>再保险</translation>
+    </message>
+    <message>
+        <source>Insurance—Specialty</source>
+        <translation>特种保险</translation>
+    </message>
+    <message>
+        <source>Beverages—Brewers</source>
+        <translation>啤酒酿造</translation>
+    </message>
+    <message>
+        <source>Beverages—Non-Alcoholic</source>
+        <translation>非酒精饮料</translation>
+    </message>
+    <message>
+        <source>Beverages—Wineries &amp; Distilleries</source>
+        <translation>葡萄酒与烈酒</translation>
+    </message>
+    <message>
+        <source>Drug Manufacturers—General</source>
+        <translation>综合制药</translation>
+    </message>
+    <message>
+        <source>Drug Manufacturers—Specialty &amp; Generic</source>
+        <translation>专科药与仿制药</translation>
+    </message>
+    <message>
+        <source>REIT—Diversified</source>
+        <translation>综合 REIT</translation>
+    </message>
+    <message>
+        <source>REIT—Healthcare Facilities</source>
+        <translation>医疗设施 REIT</translation>
+    </message>
+    <message>
+        <source>REIT—Hotel &amp; Motel</source>
+        <translation>酒店与汽车旅馆 REIT</translation>
+    </message>
+    <message>
+        <source>REIT—Industrial</source>
+        <translation>工业 REIT</translation>
+    </message>
+    <message>
+        <source>REIT—Mortgage</source>
+        <translation>抵押贷款 REIT</translation>
+    </message>
+    <message>
+        <source>REIT—Office</source>
+        <translation>办公楼 REIT</translation>
+    </message>
+    <message>
+        <source>REIT—Residential</source>
+        <translation>住宅 REIT</translation>
+    </message>
+    <message>
+        <source>REIT—Retail</source>
+        <translation>零售 REIT</translation>
+    </message>
+    <message>
+        <source>REIT—Specialty</source>
+        <translation>专业 REIT</translation>
+    </message>
+    <message>
+        <source>Real Estate—Development</source>
+        <translation>房地产开发</translation>
+    </message>
+    <message>
+        <source>Real Estate—Diversified</source>
+        <translation>综合房地产</translation>
+    </message>
+    <message>
+        <source>Software—Application</source>
+        <translation>应用软件</translation>
+    </message>
+    <message>
+        <source>Software—Infrastructure</source>
+        <translation>基础设施软件</translation>
+    </message>
+    <message>
+        <source>Utilities—Diversified</source>
+        <translation>综合公用事业</translation>
+    </message>
+    <message>
+        <source>Utilities—Independent Power Producers</source>
+        <translation>独立发电商</translation>
+    </message>
+    <message>
+        <source>Utilities—Regulated Electric</source>
+        <translation>受监管电力</translation>
+    </message>
+    <message>
+        <source>Utilities—Regulated Gas</source>
+        <translation>受监管燃气</translation>
+    </message>
+    <message>
+        <source>Utilities—Regulated Water</source>
+        <translation>受监管供水</translation>
+    </message>
+    <message>
+        <source>Utilities—Renewable</source>
+        <translation>可再生能源</translation>
+    </message>
+</context>
+<context>
+    <name>MarketColumns</name>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Instrument name (ticker beside it when there is room)</source>
+        <translation>证券名称（空间足够时在旁边显示代码）</translation>
+    </message>
+    <message>
+        <source>TICKER</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Display ticker</source>
+        <translation>显示用代码</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>Last price</source>
+        <translation>最新成交价</translation>
+    </message>
+    <message>
+        <source>CHG</source>
+        <translation>涨跌额</translation>
+    </message>
+    <message>
+        <source>Change from the previous close</source>
+        <translation>相对昨收的涨跌额</translation>
+    </message>
+    <message>
+        <source>CHG %</source>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>Percent change from the previous close (+/-3 % = full colour)</source>
+        <translation>相对昨收的涨跌幅（±3% 时颜色最深）</translation>
+    </message>
+    <message>
+        <source>5D TREND</source>
+        <translation>5 日走势</translation>
+    </message>
+    <message>
+        <source>Five days of hourly closes; baseline = previous close</source>
+        <translation>近 5 日每小时收盘价，以昨收为基准</translation>
+    </message>
+    <message>
+        <source>DAY RANGE</source>
+        <translation>日内区间</translation>
+    </message>
+    <message>
+        <source>Today's low - high, with the last price</source>
+        <translation>当日最低价、最高价及最新价</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>Volume today</source>
+        <translation>当日成交量</translation>
+    </message>
+    <message>
+        <source>REL VOL</source>
+        <translation>相对量</translation>
+    </message>
+    <message>
+        <source>Volume today / 3-month average daily volume</source>
+        <translation>当日成交量 / 近 3 个月日均成交量</translation>
+    </message>
+    <message>
+        <source>DAY HIGH</source>
+        <translation>最高</translation>
+    </message>
+    <message>
+        <source>Day high</source>
+        <translation>当日最高价</translation>
+    </message>
+    <message>
+        <source>DAY LOW</source>
+        <translation>最低</translation>
+    </message>
+    <message>
+        <source>Day low</source>
+        <translation>当日最低价</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>Opening price</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>PREV CLOSE</source>
+        <translation>昨收</translation>
+    </message>
+    <message>
+        <source>Previous close (what the change is measured from)</source>
+        <translation>上一交易日收盘价（涨跌基准）</translation>
+    </message>
+    <message>
+        <source>52W RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>52-week low - high, with the last price</source>
+        <translation>52 周最低价、最高价及最新价</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Session state of the instrument's market</source>
+        <translation>标的所属市场的交易状态</translation>
+    </message>
+    <message>
+        <source>PANEL</source>
+        <translation>面板</translation>
+    </message>
+    <message>
+        <source>The panel the symbol is listed in</source>
+        <translation>标的所在面板</translation>
+    </message>
+    <message>
+        <source>currency pairs</source>
+        <translation>货币对</translation>
+    </message>
+    <message>
+        <source>indices</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>futures</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>crypto</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>ETFs</source>
+        <translation>ETF</translation>
+    </message>
+    <message>
+        <source>funds</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>this instrument</source>
+        <translation>此标的</translation>
+    </message>
+</context>
+<context>
+    <name>MarketDataService</name>
+    <message>
+        <source>Yahoo Finance is rate limiting requests (too many requests) - retrying automatically in %1 min</source>
+        <translation>Yahoo Finance 请求过于频繁，%1 分钟后自动重试</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance is rate limiting requests (too many requests) - retrying automatically in a minute</source>
+        <translation>Yahoo Finance 请求过于频繁，1 分钟后自动重试</translation>
+    </message>
+    <message>
+        <source>Market data refresh failed</source>
+        <translation>市场数据刷新失败</translation>
+    </message>
+    <message>
+        <source>Quote fetch failed</source>
+        <translation>行情获取失败</translation>
+    </message>
+    <message>
+        <source>%1: symbol not found on Yahoo Finance (it may be delisted, or need an exchange suffix such as .NS)</source>
+        <translation>Yahoo Finance 未找到代码 %1，可能已退市或需添加交易所后缀（如 .NS）</translation>
+    </message>
+    <message>
+        <source>Could not reach Yahoo Finance for %1 (network error)</source>
+        <translation>查询 %1 时无法连接 Yahoo Finance（网络错误）</translation>
+    </message>
+    <message>
+        <source>No quote returned for %1 by Yahoo Finance</source>
+        <translation>Yahoo Finance 未返回 %1 的行情</translation>
+    </message>
+</context>
+<context>
+    <name>MarketPanelModel</name>
+    <message numerus="yes">
+        <source>Next retry in about %n minute(s).</source>
+        <translation>
+            <numerusform>约 %n 分钟后重试。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Retrying automatically.</source>
+        <translation>将自动重试。</translation>
+    </message>
+    <message>
+        <source>Press F5 to retry now.</source>
+        <translation>按 F5 立即重试。</translation>
+    </message>
+</context>
+<context>
+    <name>MarketPanelTitle</name>
+    <message>
+        <source>Stock Indices</source>
+        <translation>股票指数</translation>
+    </message>
+    <message>
+        <source>Forex</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>Commodities</source>
+        <translation>大宗商品</translation>
+    </message>
+    <message>
+        <source>Bonds</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>ETFs</source>
+        <translation>ETF</translation>
+    </message>
+    <message>
+        <source>Cryptocurrencies</source>
+        <translation>加密货币</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>印度</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>中国</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+</context>
+<context>
+    <name>MarketPanelView</name>
+    <message>
+        <source>Low %1</source>
+        <translation>最低 %1</translation>
+    </message>
+    <message>
+        <source>High %1</source>
+        <translation>最高 %1</translation>
+    </message>
+    <message>
+        <source>Last %1</source>
+        <translation>最新 %1</translation>
+    </message>
+</context>
+<context>
+    <name>MarketProfile</name>
+    <message>
+        <source>Metals</source>
+        <translation>金属</translation>
+    </message>
+    <message>
+        <source>Energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>Agriculture</source>
+        <translation>农业</translation>
+    </message>
+    <message>
+        <source>Technology</source>
+        <translation>科技</translation>
+    </message>
+    <message>
+        <source>Financials</source>
+        <translation>金融</translation>
+    </message>
+    <message>
+        <source>Consumer Discretionary</source>
+        <translation>非必需消费品</translation>
+    </message>
+    <message>
+        <source>Communication Services</source>
+        <translation>通信服务</translation>
+    </message>
+    <message>
+        <source>Health Care</source>
+        <translation>医疗保健</translation>
+    </message>
+    <message>
+        <source>Industrials</source>
+        <translation>工业</translation>
+    </message>
+    <message>
+        <source>Consumer Staples</source>
+        <translation>必需消费品</translation>
+    </message>
+    <message>
+        <source>Utilities</source>
+        <translation>公用事业</translation>
+    </message>
+    <message>
+        <source>Real Estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Materials</source>
+        <translation>原材料</translation>
+    </message>
+    <message>
+        <source>Banks</source>
+        <translation>银行</translation>
+    </message>
+    <message>
+        <source>Financial Services</source>
+        <translation>金融服务</translation>
+    </message>
+    <message>
+        <source>Insurance</source>
+        <translation>保险</translation>
+    </message>
+    <message>
+        <source>Industrial Goods &amp; Services</source>
+        <translation>工业品与服务</translation>
+    </message>
+    <message>
+        <source>Automobiles &amp; Parts</source>
+        <translation>汽车及零部件</translation>
+    </message>
+    <message>
+        <source>Oil &amp; Gas</source>
+        <translation>石油与天然气</translation>
+    </message>
+    <message>
+        <source>Basic Resources</source>
+        <translation>基础资源</translation>
+    </message>
+    <message>
+        <source>Chemicals</source>
+        <translation>化工</translation>
+    </message>
+    <message>
+        <source>Construction &amp; Materials</source>
+        <translation>建筑与建材</translation>
+    </message>
+    <message>
+        <source>Food &amp; Beverage</source>
+        <translation>食品饮料</translation>
+    </message>
+    <message>
+        <source>Personal &amp; Household Goods</source>
+        <translation>个人及家庭用品</translation>
+    </message>
+    <message>
+        <source>Retail</source>
+        <translation>零售</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>传媒</translation>
+    </message>
+    <message>
+        <source>Telecommunications</source>
+        <translation>电信</translation>
+    </message>
+    <message>
+        <source>Travel &amp; Leisure</source>
+        <translation>旅游休闲</translation>
+    </message>
+    <message>
+        <source>IT</source>
+        <translation>信息技术</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>汽车</translation>
+    </message>
+    <message>
+        <source>Pharma</source>
+        <translation>医药</translation>
+    </message>
+    <message>
+        <source>FMCG</source>
+        <translation>快速消费品</translation>
+    </message>
+    <message>
+        <source>Metal</source>
+        <translation>金属</translation>
+    </message>
+    <message>
+        <source>Infrastructure</source>
+        <translation>基础设施</translation>
+    </message>
+    <message>
+        <source>PSU Banks</source>
+        <translation>国有银行</translation>
+    </message>
+    <message>
+        <source>Realty</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Foods</source>
+        <translation>食品</translation>
+    </message>
+    <message>
+        <source>Energy Resources</source>
+        <translation>能源资源</translation>
+    </message>
+    <message>
+        <source>Raw Materials &amp; Chemicals</source>
+        <translation>原材料与化工</translation>
+    </message>
+    <message>
+        <source>Pharmaceutical</source>
+        <translation>制药</translation>
+    </message>
+    <message>
+        <source>Automobiles &amp; Transport Equipment</source>
+        <translation>汽车与运输设备</translation>
+    </message>
+    <message>
+        <source>Steel &amp; Nonferrous Metals</source>
+        <translation>钢铁与有色金属</translation>
+    </message>
+    <message>
+        <source>Machinery</source>
+        <translation>机械</translation>
+    </message>
+    <message>
+        <source>Electric Appliances &amp; Precision</source>
+        <translation>电器与精密仪器</translation>
+    </message>
+    <message>
+        <source>IT &amp; Services</source>
+        <translation>信息技术与服务</translation>
+    </message>
+    <message>
+        <source>Electric Power &amp; Gas</source>
+        <translation>电力与燃气</translation>
+    </message>
+    <message>
+        <source>Transportation &amp; Logistics</source>
+        <translation>运输与物流</translation>
+    </message>
+    <message>
+        <source>Commercial &amp; Wholesale Trade</source>
+        <translation>商贸与批发</translation>
+    </message>
+    <message>
+        <source>Retail Trade</source>
+        <translation>零售业</translation>
+    </message>
+    <message>
+        <source>Financials (ex Banks)</source>
+        <translation>金融（银行除外）</translation>
+    </message>
+    <message>
+        <source>Real Estate (A-REIT)</source>
+        <translation>房地产（A-REIT）</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 sectors (SPDR ETFs)</source>
+        <translation>标普 500 行业板块（SPDR ETF）</translation>
+    </message>
+    <message>
+        <source>Global sectors (iShares Global ETFs, US-listed)</source>
+        <translation>全球行业板块（美国上市的 iShares 全球 ETF）</translation>
+    </message>
+    <message>
+        <source>STOXX Europe 600 sectors (iShares ETFs, Xetra)</source>
+        <translation>STOXX 欧洲 600 行业板块（Xetra 上市的 iShares ETF）</translation>
+    </message>
+    <message>
+        <source>NSE sectoral indices</source>
+        <translation>NSE 行业指数</translation>
+    </message>
+    <message>
+        <source>TOPIX-17 sectors (NEXT FUNDS ETFs)</source>
+        <translation>TOPIX-17 行业板块（NEXT FUNDS ETF）</translation>
+    </message>
+    <message>
+        <source>S&amp;P/ASX 200 sector indices</source>
+        <translation>标普/ASX 200 行业指数</translation>
+    </message>
+    <message>
+        <source>S&amp;P/TSX capped sectors (iShares ETFs)</source>
+        <translation>标普/TSX 权重设限行业板块（iShares ETF）</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>巴西</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>Eurozone</source>
+        <translation>欧元区</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>印度</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>China &amp; Hong Kong</source>
+        <translation>中国内地与香港</translation>
+    </message>
+    <message>
+        <source>South Korea</source>
+        <translation>韩国</translation>
+    </message>
+    <message>
+        <source>Australia &amp; New Zealand</source>
+        <translation>澳大利亚与新西兰</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <translation>全球</translation>
+    </message>
+    <message>
+        <source>Americas</source>
+        <translation>美洲</translation>
+    </message>
+    <message>
+        <source>Europe</source>
+        <translation>欧洲</translation>
+    </message>
+    <message>
+        <source>Middle East &amp; Africa</source>
+        <translation>中东与非洲</translation>
+    </message>
+    <message>
+        <source>Asia-Pacific</source>
+        <translation>亚太地区</translation>
+    </message>
+</context>
+<context>
+    <name>MarketSessions</name>
+    <message>
+        <source>New York Stock Exchange</source>
+        <translation>纽约证券交易所</translation>
+    </message>
+    <message>
+        <source>Nasdaq</source>
+        <translation>Nasdaq</translation>
+    </message>
+    <message>
+        <source>CME Globex</source>
+        <translation>CME Globex</translation>
+    </message>
+    <message>
+        <source>Toronto Stock Exchange</source>
+        <translation>多伦多证券交易所</translation>
+    </message>
+    <message>
+        <source>TSX Venture Exchange</source>
+        <translation>TSX 创业交易所</translation>
+    </message>
+    <message>
+        <source>Canadian Securities Exchange</source>
+        <translation>加拿大证券交易所</translation>
+    </message>
+    <message>
+        <source>Cboe Canada</source>
+        <translation>Cboe 加拿大</translation>
+    </message>
+    <message>
+        <source>B3 (Brasil Bolsa Balcao)</source>
+        <translation>B3（巴西证券交易所）</translation>
+    </message>
+    <message>
+        <source>Bolsa Mexicana de Valores</source>
+        <translation>墨西哥证券交易所</translation>
+    </message>
+    <message>
+        <source>London Stock Exchange</source>
+        <translation>伦敦证券交易所</translation>
+    </message>
+    <message>
+        <source>Xetra</source>
+        <translation>Xetra</translation>
+    </message>
+    <message>
+        <source>Frankfurt Stock Exchange</source>
+        <translation>法兰克福证券交易所</translation>
+    </message>
+    <message>
+        <source>Berlin Stock Exchange</source>
+        <translation>柏林证券交易所</translation>
+    </message>
+    <message>
+        <source>Dusseldorf Stock Exchange</source>
+        <translation>杜塞尔多夫证券交易所</translation>
+    </message>
+    <message>
+        <source>Hamburg Stock Exchange</source>
+        <translation>汉堡证券交易所</translation>
+    </message>
+    <message>
+        <source>Hannover Stock Exchange</source>
+        <translation>汉诺威证券交易所</translation>
+    </message>
+    <message>
+        <source>Munich Stock Exchange</source>
+        <translation>慕尼黑证券交易所</translation>
+    </message>
+    <message>
+        <source>Stuttgart Stock Exchange</source>
+        <translation>斯图加特证券交易所</translation>
+    </message>
+    <message>
+        <source>Vienna Stock Exchange</source>
+        <translation>维也纳证券交易所</translation>
+    </message>
+    <message>
+        <source>Euronext Paris</source>
+        <translation>泛欧交易所巴黎市场</translation>
+    </message>
+    <message>
+        <source>Euronext Amsterdam</source>
+        <translation>泛欧交易所阿姆斯特丹市场</translation>
+    </message>
+    <message>
+        <source>Euronext Brussels</source>
+        <translation>泛欧交易所布鲁塞尔市场</translation>
+    </message>
+    <message>
+        <source>Euronext Lisbon</source>
+        <translation>泛欧交易所里斯本市场</translation>
+    </message>
+    <message>
+        <source>Euronext Dublin</source>
+        <translation>泛欧交易所都柏林市场</translation>
+    </message>
+    <message>
+        <source>Euronext Oslo Bors</source>
+        <translation>泛欧交易所奥斯陆市场</translation>
+    </message>
+    <message>
+        <source>Euronext Milan (Borsa Italiana)</source>
+        <translation>泛欧交易所米兰市场（意大利证券交易所）</translation>
+    </message>
+    <message>
+        <source>SIX Swiss Exchange</source>
+        <translation>瑞士证券交易所（SIX）</translation>
+    </message>
+    <message>
+        <source>BME Spanish Exchanges</source>
+        <translation>西班牙证券交易所（BME）</translation>
+    </message>
+    <message>
+        <source>Nasdaq Stockholm</source>
+        <translation>Nasdaq 斯德哥尔摩市场</translation>
+    </message>
+    <message>
+        <source>Nasdaq Helsinki</source>
+        <translation>Nasdaq 赫尔辛基市场</translation>
+    </message>
+    <message>
+        <source>Nasdaq Copenhagen</source>
+        <translation>Nasdaq 哥本哈根市场</translation>
+    </message>
+    <message>
+        <source>Nasdaq Iceland</source>
+        <translation>Nasdaq 冰岛市场</translation>
+    </message>
+    <message>
+        <source>Warsaw Stock Exchange</source>
+        <translation>华沙证券交易所</translation>
+    </message>
+    <message>
+        <source>Borsa Istanbul</source>
+        <translation>伊斯坦布尔证券交易所</translation>
+    </message>
+    <message>
+        <source>Johannesburg Stock Exchange</source>
+        <translation>约翰内斯堡证券交易所</translation>
+    </message>
+    <message>
+        <source>Saudi Exchange (Tadawul)</source>
+        <translation>沙特证券交易所（Tadawul）</translation>
+    </message>
+    <message>
+        <source>Dubai Financial Market</source>
+        <translation>迪拜金融市场</translation>
+    </message>
+    <message>
+        <source>Abu Dhabi Securities Exchange</source>
+        <translation>阿布扎比证券交易所</translation>
+    </message>
+    <message>
+        <source>Tel Aviv Stock Exchange</source>
+        <translation>特拉维夫证券交易所</translation>
+    </message>
+    <message>
+        <source>National Stock Exchange of India</source>
+        <translation>印度国家证券交易所</translation>
+    </message>
+    <message>
+        <source>BSE (Bombay Stock Exchange)</source>
+        <translation>孟买证券交易所（BSE）</translation>
+    </message>
+    <message>
+        <source>Singapore Exchange</source>
+        <translation>新加坡交易所</translation>
+    </message>
+    <message>
+        <source>Hong Kong Exchanges and Clearing</source>
+        <translation>香港交易所</translation>
+    </message>
+    <message>
+        <source>Shanghai Stock Exchange</source>
+        <translation>上海证券交易所</translation>
+    </message>
+    <message>
+        <source>Shenzhen Stock Exchange</source>
+        <translation>深圳证券交易所</translation>
+    </message>
+    <message>
+        <source>Tokyo Stock Exchange</source>
+        <translation>东京证券交易所</translation>
+    </message>
+    <message>
+        <source>Korea Exchange</source>
+        <translation>韩国交易所</translation>
+    </message>
+    <message>
+        <source>Taiwan Stock Exchange</source>
+        <translation>台湾证券交易所</translation>
+    </message>
+    <message>
+        <source>Taipei Exchange</source>
+        <translation>台北交易所</translation>
+    </message>
+    <message>
+        <source>Australian Securities Exchange</source>
+        <translation>澳大利亚证券交易所</translation>
+    </message>
+    <message>
+        <source>NZX</source>
+        <translation>NZX</translation>
+    </message>
+    <message>
+        <source>Indonesia Stock Exchange</source>
+        <translation>印度尼西亚证券交易所</translation>
+    </message>
+    <message>
+        <source>Stock Exchange of Thailand</source>
+        <translation>泰国证券交易所</translation>
+    </message>
+    <message>
+        <source>Bursa Malaysia</source>
+        <translation>马来西亚交易所</translation>
+    </message>
+    <message>
+        <source>Foreign Exchange (24x5)</source>
+        <translation>外汇（每周 5 天，每天 24 小时）</translation>
+    </message>
+    <message>
+        <source>Crypto (24x7)</source>
+        <translation>加密资产（每周 7 天，每天 24 小时）</translation>
+    </message>
+    <message>
+        <source>New Year's Day</source>
+        <translation>元旦</translation>
+    </message>
+    <message>
+        <source>Martin Luther King Jr. Day</source>
+        <translation>马丁·路德·金纪念日</translation>
+    </message>
+    <message>
+        <source>Washington's Birthday</source>
+        <translation>华盛顿诞辰</translation>
+    </message>
+    <message>
+        <source>Good Friday</source>
+        <translation>耶稣受难日</translation>
+    </message>
+    <message>
+        <source>Memorial Day</source>
+        <translation>阵亡将士纪念日</translation>
+    </message>
+    <message>
+        <source>Juneteenth</source>
+        <translation>六月节</translation>
+    </message>
+    <message>
+        <source>Independence Day</source>
+        <translation>独立日</translation>
+    </message>
+    <message>
+        <source>Labor Day</source>
+        <translation>劳动节</translation>
+    </message>
+    <message>
+        <source>Thanksgiving Day</source>
+        <translation>感恩节</translation>
+    </message>
+    <message>
+        <source>Christmas Day</source>
+        <translation>圣诞节</translation>
+    </message>
+    <message>
+        <source>Day after Thanksgiving</source>
+        <translation>感恩节翌日</translation>
+    </message>
+    <message>
+        <source>Independence Day Eve</source>
+        <translation>独立日前夕</translation>
+    </message>
+    <message>
+        <source>Christmas Eve</source>
+        <translation>平安夜</translation>
+    </message>
+    <message>
+        <source>Special closure</source>
+        <translation>临时休市</translation>
+    </message>
+    <message>
+        <source>Easter Monday</source>
+        <translation>复活节星期一</translation>
+    </message>
+    <message>
+        <source>Early May Bank Holiday</source>
+        <translation>五月初银行假日</translation>
+    </message>
+    <message>
+        <source>Golden Jubilee</source>
+        <translation>登基金禧纪念日</translation>
+    </message>
+    <message>
+        <source>Spring Bank Holiday</source>
+        <translation>春季银行假日</translation>
+    </message>
+    <message>
+        <source>Diamond Jubilee</source>
+        <translation>登基钻禧纪念日</translation>
+    </message>
+    <message>
+        <source>Platinum Jubilee</source>
+        <translation>登基白金禧纪念日</translation>
+    </message>
+    <message>
+        <source>Summer Bank Holiday</source>
+        <translation>夏季银行假日</translation>
+    </message>
+    <message>
+        <source>Boxing Day</source>
+        <translation>节礼日</translation>
+    </message>
+    <message>
+        <source>Royal Wedding</source>
+        <translation>王室婚礼</translation>
+    </message>
+    <message>
+        <source>State Funeral</source>
+        <translation>国葬日</translation>
+    </message>
+    <message>
+        <source>Coronation</source>
+        <translation>加冕日</translation>
+    </message>
+    <message>
+        <source>New Year's Eve</source>
+        <translation>跨年夜</translation>
+    </message>
+    <message>
+        <source>Labour Day</source>
+        <translation>劳动节</translation>
+    </message>
+    <message>
+        <source>Coming of Age Day</source>
+        <translation>成人日</translation>
+    </message>
+    <message>
+        <source>National Foundation Day</source>
+        <translation>建国纪念日</translation>
+    </message>
+    <message>
+        <source>Emperor's Birthday</source>
+        <translation>天皇诞辰</translation>
+    </message>
+    <message>
+        <source>Vernal Equinox Day</source>
+        <translation>春分日</translation>
+    </message>
+    <message>
+        <source>Showa Day</source>
+        <translation>昭和日</translation>
+    </message>
+    <message>
+        <source>Constitution Memorial Day</source>
+        <translation>宪法纪念日</translation>
+    </message>
+    <message>
+        <source>Greenery Day</source>
+        <translation>绿之日</translation>
+    </message>
+    <message>
+        <source>Children's Day</source>
+        <translation>儿童节</translation>
+    </message>
+    <message>
+        <source>Marine Day</source>
+        <translation>海之日</translation>
+    </message>
+    <message>
+        <source>Mountain Day</source>
+        <translation>山之日</translation>
+    </message>
+    <message>
+        <source>Respect for the Aged Day</source>
+        <translation>敬老日</translation>
+    </message>
+    <message>
+        <source>Autumnal Equinox Day</source>
+        <translation>秋分日</translation>
+    </message>
+    <message>
+        <source>Sports Day</source>
+        <translation>体育日</translation>
+    </message>
+    <message>
+        <source>Culture Day</source>
+        <translation>文化日</translation>
+    </message>
+    <message>
+        <source>Labour Thanksgiving Day</source>
+        <translation>勤劳感谢日</translation>
+    </message>
+    <message>
+        <source>Citizens' Holiday</source>
+        <translation>国民假日</translation>
+    </message>
+    <message>
+        <source>Substitute Holiday</source>
+        <translation>补休日</translation>
+    </message>
+    <message>
+        <source>Market Holiday</source>
+        <translation>休市日</translation>
+    </message>
+    <message>
+        <source>Municipal Corporation Elections (Maharashtra)</source>
+        <translation>市政选举（马哈拉施特拉邦）</translation>
+    </message>
+    <message>
+        <source>Republic Day</source>
+        <translation>共和国日</translation>
+    </message>
+    <message>
+        <source>Holi</source>
+        <translation>洒红节</translation>
+    </message>
+    <message>
+        <source>Shri Ram Navami</source>
+        <translation>罗摩诞辰</translation>
+    </message>
+    <message>
+        <source>Shri Mahavir Jayanti</source>
+        <translation>大雄诞辰</translation>
+    </message>
+    <message>
+        <source>Dr. Baba Saheb Ambedkar Jayanti</source>
+        <translation>安贝德卡尔博士诞辰</translation>
+    </message>
+    <message>
+        <source>Maharashtra Day</source>
+        <translation>马哈拉施特拉邦日</translation>
+    </message>
+    <message>
+        <source>Bakri Id</source>
+        <translation>宰牲节</translation>
+    </message>
+    <message>
+        <source>Muharram</source>
+        <translation>穆哈兰姆节</translation>
+    </message>
+    <message>
+        <source>Ganesh Chaturthi</source>
+        <translation>象神节</translation>
+    </message>
+    <message>
+        <source>Mahatma Gandhi Jayanti</source>
+        <translation>甘地诞辰</translation>
+    </message>
+    <message>
+        <source>Dussehra</source>
+        <translation>十胜节</translation>
+    </message>
+    <message>
+        <source>Diwali Balipratipada</source>
+        <translation>排灯节（巴厘王节）</translation>
+    </message>
+    <message>
+        <source>Prakash Gurpurb Sri Guru Nanak Dev</source>
+        <translation>古鲁·那纳克诞辰</translation>
+    </message>
+    <message>
+        <source>Christmas</source>
+        <translation>圣诞节</translation>
+    </message>
+    <message>
+        <source>Lunar New Year's Eve</source>
+        <translation>农历除夕</translation>
+    </message>
+    <message>
+        <source>Lunar New Year</source>
+        <translation>农历新年</translation>
+    </message>
+    <message>
+        <source>The day following Ching Ming Festival</source>
+        <translation>清明节翌日</translation>
+    </message>
+    <message>
+        <source>The day following Easter Monday</source>
+        <translation>复活节星期一翌日</translation>
+    </message>
+    <message>
+        <source>The day following the Birthday of the Buddha</source>
+        <translation>佛诞翌日</translation>
+    </message>
+    <message>
+        <source>Tuen Ng Festival</source>
+        <translation>端午节</translation>
+    </message>
+    <message>
+        <source>HKSAR Establishment Day</source>
+        <translation>香港特别行政区成立纪念日</translation>
+    </message>
+    <message>
+        <source>National Day</source>
+        <translation>国庆节</translation>
+    </message>
+    <message>
+        <source>The day following Chung Yeung Festival</source>
+        <translation>重阳节翌日</translation>
+    </message>
+    <message>
+        <source>Ching Ming Festival</source>
+        <translation>清明节</translation>
+    </message>
+    <message>
+        <source>Birthday of the Buddha</source>
+        <translation>佛诞</translation>
+    </message>
+    <message>
+        <source>The day following Mid-Autumn Festival</source>
+        <translation>中秋节翌日</translation>
+    </message>
+    <message>
+        <source>Chung Yeung Festival</source>
+        <translation>重阳节</translation>
+    </message>
+    <message>
+        <source>The first weekday after Christmas Day</source>
+        <translation>圣诞节后首个工作日</translation>
+    </message>
+    <message>
+        <source>Spring Festival</source>
+        <translation>春节</translation>
+    </message>
+    <message>
+        <source>Qingming Festival</source>
+        <translation>清明节</translation>
+    </message>
+    <message>
+        <source>Dragon Boat Festival</source>
+        <translation>端午节</translation>
+    </message>
+    <message>
+        <source>Mid-Autumn Festival</source>
+        <translation>中秋节</translation>
+    </message>
+    <message>
+        <source>Pre-market</source>
+        <translation>盘前</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>交易中</translation>
+    </message>
+    <message>
+        <source>Lunch break</source>
+        <translation>午间休市</translation>
+    </message>
+    <message>
+        <source>After hours</source>
+        <translation>盘后</translation>
+    </message>
+    <message>
+        <source>Holiday</source>
+        <translation>假期休市</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>已休市</translation>
+    </message>
+</context>
+<context>
+    <name>MarketsCommandBar</name>
+    <message>
+        <source>1M</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实时</translation>
+    </message>
+    <message>
+        <source>10M</source>
+        <translation>10 分钟</translation>
+    </message>
+    <message>
+        <source>5M</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>15M</source>
+        <translation>15 分钟</translation>
+    </message>
+    <message>
+        <source>30M</source>
+        <translation>30 分钟</translation>
+    </message>
+    <message>
+        <source>1H</source>
+        <translation>1 小时</translation>
+    </message>
+    <message>
+        <source>OFF</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>MarketsDetailPane</name>
+    <message>
+        <source>DAY RANGE</source>
+        <translation>日内区间</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>PREV CLOSE</source>
+        <translation>昨收</translation>
+    </message>
+    <message>
+        <source>52W RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>50D AVG</source>
+        <translation>50 日均价</translation>
+    </message>
+    <message>
+        <source>200D AVG</source>
+        <translation>200 日均价</translation>
+    </message>
+    <message>
+        <source>1M %</source>
+        <translation>月涨跌幅</translation>
+    </message>
+    <message>
+        <source>YTD %</source>
+        <translation>年初至今涨跌幅</translation>
+    </message>
+    <message>
+        <source>1Y %</source>
+        <translation>年涨跌幅</translation>
+    </message>
+    <message>
+        <source>20D VOL</source>
+        <translation>20 日波动率</translation>
+    </message>
+</context>
+<context>
+    <name>MarketsPulseRibbon</name>
+    <message>
+        <source>S&amp;P 500</source>
+        <translation>标普 500</translation>
+    </message>
+    <message>
+        <source>NASDAQ 100</source>
+        <translation>纳斯达克 100</translation>
+    </message>
+    <message>
+        <source>DOW</source>
+        <translation>道指</translation>
+    </message>
+    <message>
+        <source>RUSSELL 2K</source>
+        <translation>罗素 2000</translation>
+    </message>
+    <message>
+        <source>VIX</source>
+        <translation>VIX</translation>
+    </message>
+    <message>
+        <source>US 10Y</source>
+        <translation>美国 10 年期国债</translation>
+    </message>
+    <message>
+        <source>DOLLAR</source>
+        <translation>美元</translation>
+    </message>
+    <message>
+        <source>GOLD</source>
+        <translation>黄金</translation>
+    </message>
+    <message>
+        <source>WTI</source>
+        <translation>WTI</translation>
+    </message>
+    <message>
+        <source>BITCOIN</source>
+        <translation>比特币</translation>
+    </message>
+</context>
+<context>
+    <name>MarketsStatusBar</name>
+    <message>
+        <source>NY</source>
+        <translation>纽约</translation>
+    </message>
+    <message>
+        <source>LON</source>
+        <translation>伦敦</translation>
+    </message>
+    <message>
+        <source>TOK</source>
+        <translation>东京</translation>
+    </message>
+    <message>
+        <source>%1d %2h</source>
+        <translation>%1 天 %2 小时</translation>
+    </message>
+    <message>
+        <source>%1h %2m</source>
+        <translation>%1 小时 %2 分钟</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实时</translation>
+    </message>
+    <message>
+        <source>%1H</source>
+        <translation>%1 小时</translation>
+    </message>
+    <message>
+        <source>%1M</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>Advancing / declining / unchanged among the symbols in your panels</source>
+        <translation>各面板标的的上涨 / 下跌 / 平盘数量</translation>
+    </message>
+    <message>
+        <source>Feed state</source>
+        <translation>行情源状态</translation>
+    </message>
+    <message>
+        <source>Quotes loaded</source>
+        <translation>已加载行情</translation>
+    </message>
+    <message>
+        <source>● LOADING %1/%2</source>
+        <translation>● 正在加载 %1/%2</translation>
+    </message>
+    <message>
+        <source>● RETRYING</source>
+        <translation>● 正在重试</translation>
+    </message>
+    <message>
+        <source>No quote could be loaded in the last refresh. Retrying automatically - press F5 to retry now.</source>
+        <translation>上次刷新未能获取任何行情。正在自动重试，也可按 F5 立即重试。</translation>
+    </message>
+    <message>
+        <source>|| OFF</source>
+        <translation>Ⅱ 已关闭</translation>
+    </message>
+    <message>
+        <source>Automatic refresh is off. Press F5 to refresh.</source>
+        <translation>自动刷新已关闭。按 F5 刷新。</translation>
+    </message>
+    <message>
+        <source>Live: quotes refresh about every 30 s while this screen is visible.</source>
+        <translation>实时模式下，此页面可见时约每 30 秒刷新一次行情。</translation>
+    </message>
+    <message>
+        <source>Panel quotes refresh every %1; the market pulse is always live.</source>
+        <translation>面板行情每 %1 刷新一次，市场脉搏始终实时更新。</translation>
+    </message>
+    <message>
+        <source>%1/%2 quotes</source>
+        <translation>行情 %1/%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n failed</source>
+        <translation>
+            <numerusform>%n 项失败</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>...and %1 more</source>
+        <translation>另有 %1 项</translation>
+    </message>
+    <message numerus="yes">
+        <source>Yahoo Finance · delayed up to %n min</source>
+        <translation>
+            <numerusform>Yahoo Finance · 最多延迟 %n 分钟</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Yahoo Finance · real time</source>
+        <translation>Yahoo Finance · 实时</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance · delay unknown</source>
+        <translation>Yahoo Finance · 延迟未知</translation>
+    </message>
+    <message>
+        <source>Updated --:--</source>
+        <translation>更新于 --:--</translation>
+    </message>
+    <message>
+        <source>Updated %1</source>
+        <translation>更新于 %1</translation>
+    </message>
+    <message>
+        <source>No quote has arrived for %1 - the data may be stale.</source>
+        <translation>已持续 %1 未收到行情，数据可能已过期。</translation>
+    </message>
+    <message>
+        <source> · closes in %1</source>
+        <translation> · 距收盘 %1</translation>
+    </message>
+    <message>
+        <source> · opens in %1</source>
+        <translation> · 距开盘 %1</translation>
+    </message>
+</context>
+<context>
+    <name>MarketsSymbolEntry</name>
+    <message>
+        <source>No instrument found for: %1. Check the spelling or add an exchange (e.g. RELIANCE.NS, 7203.T).</source>
+        <translation>未找到标的 %1。请检查拼写或添加交易所后缀（如 RELIANCE.NS、7203.T）。</translation>
     </message>
 </context>
 <context>
@@ -600,57 +3017,6 @@
     <message>
         <source>GENERAL</source>
         <translation>常规</translation>
-    </message>
-</context>
-<context>
-    <name>NotificationDelivery</name>
-    <message>
-        <source>The service reported that the message was not delivered</source>
-        <translation>服务返回消息未送达</translation>
-    </message>
-    <message>
-        <source>Not delivered: %1</source>
-        <translation>未送达：%1</translation>
-    </message>
-    <message>
-        <source>Could not reach the service</source>
-        <translation>无法连接服务</translation>
-    </message>
-    <message>
-        <source>the request timed out</source>
-        <translation>请求超时</translation>
-    </message>
-    <message>
-        <source>Could not reach the service: %1</source>
-        <translation>无法连接服务：%1</translation>
-    </message>
-    <message>
-        <source>Rate limited (HTTP 429)</source>
-        <translation>请求频率超限（HTTP 429）</translation>
-    </message>
-    <message>
-        <source>Service error (HTTP %1)</source>
-        <translation>服务错误（HTTP %1）</translation>
-    </message>
-    <message>
-        <source>Unexpected answer (HTTP %1)</source>
-        <translation>服务响应异常（HTTP %1）</translation>
-    </message>
-    <message>
-        <source>Rejected (HTTP %1)</source>
-        <translation>请求被拒绝（HTTP %1）</translation>
-    </message>
-    <message>
-        <source>Not configured</source>
-        <translation>尚未配置</translation>
-    </message>
-    <message>
-        <source>The email could not be sent</source>
-        <translation>邮件发送失败</translation>
-    </message>
-    <message>
-        <source>Refusing to send the SMTP password over an unencrypted connection. Use an https:// relay endpoint (or a relay on 127.0.0.1).</source>
-        <translation>无法通过未加密连接发送 SMTP 密码。请使用 https:// 中继地址或 127.0.0.1 上的中继服务。</translation>
     </message>
 </context>
 <context>
@@ -1348,6 +3714,34 @@ Technical details are in the log file:
 %2</translation>
     </message>
     <message>
+        <source>High</source>
+        <translation>最高</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>最低</translation>
+    </message>
+    <message>
+        <source>Current</source>
+        <translation>当前值</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>目标值</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Marker</source>
+        <translation>标记</translation>
+    </message>
+    <message>
+        <source>%1% of range</source>
+        <translation>占区间的 %1%</translation>
+    </message>
+    <message>
         <source>RETRY</source>
         <translation>重试</translation>
     </message>
@@ -1706,118 +4100,1206 @@ Technical details are in the log file:
     </message>
 </context>
 <context>
-    <name>Requirements</name>
+    <name>ScreenerCatalog</name>
     <message>
-        <source>RETRY</source>
-        <translation>重试</translation>
+        <source>Price &amp; Performance</source>
+        <translation>价格与表现</translation>
     </message>
     <message>
-        <source>Checking sign-in…</source>
-        <translation>正在检查登录状态…</translation>
+        <source>Size</source>
+        <translation>规模</translation>
     </message>
     <message>
-        <source>Your saved sign-in is being confirmed — this view loads as soon as it is.</source>
-        <translation>正在确认已保存的登录信息，确认后将自动加载此页面。</translation>
+        <source>Volume &amp; Ownership</source>
+        <translation>成交量与持股</translation>
     </message>
     <message>
-        <source>Sign in to load this view</source>
-        <translation>请登录后查看</translation>
+        <source>Short Interest</source>
+        <translation>卖空余额</translation>
     </message>
     <message>
-        <source>This view needs your Fincept account. Sign in again, then come back.</source>
-        <translation>此页面需要使用 Fincept 账户，请重新登录后返回。</translation>
+        <source>Valuation</source>
+        <translation>估值</translation>
     </message>
     <message>
-        <source>SIGN IN</source>
-        <translation>登录</translation>
+        <source>Dividends</source>
+        <translation>股息</translation>
     </message>
     <message>
-        <source>Could not read secure storage</source>
-        <translation>无法读取安全存储</translation>
+        <source>Profitability</source>
+        <translation>盈利能力</translation>
     </message>
     <message>
-        <source>Could not read secure storage: %1. Your %2 key may already be saved — nothing needs to be entered again.</source>
-        <translation>无法读取安全存储：%1。你的 %2 密钥可能已保存，无需重新输入。</translation>
+        <source>Growth</source>
+        <translation>增长</translation>
     </message>
     <message>
-        <source>unknown error</source>
-        <translation>未知错误</translation>
+        <source>Income Statement</source>
+        <translation>利润表</translation>
     </message>
     <message>
-        <source>Needs a %1 API key</source>
-        <translation>需要 %1 API 密钥</translation>
+        <source>Balance Sheet</source>
+        <translation>资产负债表</translation>
     </message>
     <message>
-        <source>Add %1 in Settings &gt; Credentials. It is stored encrypted on this computer; nothing else needs to change.</source>
-        <translation>请在“设置 &gt; 凭据”中添加 %1。密钥将加密保存在本机，无需更改其他设置。</translation>
+        <source>Cash Flow</source>
+        <translation>现金流</translation>
     </message>
     <message>
-        <source>OPEN SETTINGS &gt; CREDENTIALS</source>
-        <translation>打开设置 &gt; 凭据</translation>
+        <source>Leverage &amp; Liquidity</source>
+        <translation>杠杆与流动性</translation>
     </message>
     <message>
-        <source>No AI model configured</source>
-        <translation>尚未配置 AI 模型</translation>
+        <source>ESG</source>
+        <translation>ESG</translation>
     </message>
     <message>
-        <source>OPEN SETTINGS &gt; LLM CONFIG</source>
-        <translation>打开设置 &gt; LLM 配置</translation>
+        <source>Price</source>
+        <translation>价格</translation>
     </message>
     <message>
-        <source>Python is not set up yet</source>
-        <translation>Python 环境尚未就绪</translation>
+        <source>Last price in the listing's quote currency.</source>
+        <translation>以标的报价币种计的最新价。</translation>
     </message>
     <message>
-        <source>OPEN SETTINGS &gt; PYTHON ENV</source>
-        <translation>打开设置 &gt; Python 环境</translation>
+        <source>quote ccy</source>
+        <translation>报价币种</translation>
     </message>
     <message>
-        <source>Could not read the stored credential.</source>
-        <translation>无法读取已保存的凭据。</translation>
+        <source>Change %</source>
+        <translation>涨跌幅</translation>
     </message>
     <message>
-        <source>%1 Your broker credentials may already be saved — nothing needs to be entered again.</source>
-        <translation>%1 券商凭据可能已保存，无需重新输入。</translation>
+        <source>Change vs. previous close, in percent.</source>
+        <translation>相对昨收的涨跌幅（%）。</translation>
     </message>
     <message>
-        <source>%1 Your %2 credentials may already be saved — nothing needs to be entered again.</source>
-        <translation>%1 你的 %2 凭据可能已保存，无需重新输入。</translation>
+        <source>%</source>
+        <translation>%</translation>
     </message>
     <message>
-        <source>No broker account connected</source>
-        <translation>尚未连接券商账户</translation>
+        <source>Change</source>
+        <translation>涨跌额</translation>
     </message>
     <message>
-        <source>No %1 account connected</source>
-        <translation>尚未连接 %1 账户</translation>
+        <source>Price change vs. previous close.</source>
+        <translation>相对昨收的价格变动。</translation>
     </message>
     <message>
-        <source>Connect a broker account (Equity Trading &gt; Accounts) to load this view.</source>
-        <translation>请在“股票交易 &gt; 账户”中连接券商账户，以加载此页面。</translation>
+        <source>52W Change %</source>
+        <translation>52 周涨跌幅</translation>
     </message>
     <message>
-        <source>OPEN ACCOUNTS</source>
-        <translation>打开账户</translation>
+        <source>Price change over the last 52 weeks, in percent.</source>
+        <translation>近 52 周的价格涨跌幅（%）。</translation>
     </message>
     <message>
-        <source>Not enough credits</source>
-        <translation>积分不足</translation>
+        <source>52W High (close)</source>
+        <translation>52 周最高收盘价</translation>
     </message>
     <message>
-        <source>One run costs %1 credits; your balance is %2.</source>
-        <translation>每次运行需要 %1 积分，你的余额为 %2 积分。</translation>
+        <source>Highest close of the last 52 weeks.</source>
+        <translation>近 52 周的最高收盘价。</translation>
     </message>
     <message>
-        <source>VIEW PLANS</source>
-        <translation>查看套餐</translation>
+        <source>52W Low (close)</source>
+        <translation>52 周最低收盘价</translation>
     </message>
     <message>
-        <source>Choose a provider and a model in Settings &gt; LLM Config — this view sends its request to that model.</source>
-        <translation>请在“设置 &gt; LLM 配置”中选择服务商和模型。此页面会将请求发送至该模型。</translation>
+        <source>Lowest close of the last 52 weeks.</source>
+        <translation>近 52 周的最低收盘价。</translation>
     </message>
     <message>
-        <source>The analytics environment is still being prepared. Settings &gt; Python Env shows its progress; this view loads as soon as it is ready.</source>
-        <translation>正在准备分析环境。可在“设置 &gt; Python 环境”中查看进度，就绪后将自动加载此页面。</translation>
+        <source>Market Cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Market capitalisation, compared in the listing's quote currency (minor unit for GBp/ZAc/ILA/KWF listings).</source>
+        <translation>按报价币种比较市值（GBp、ZAc、ILA、KWF 使用辅币单位）。</translation>
+    </message>
+    <message>
+        <source>Shares Outstanding</source>
+        <translation>发行在外股数</translation>
+    </message>
+    <message>
+        <source>Total shares outstanding.</source>
+        <translation>发行在外的股份总数。</translation>
+    </message>
+    <message>
+        <source>shares</source>
+        <translation>股</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>Shares traded in the current session.</source>
+        <translation>本交易时段已成交的股数。</translation>
+    </message>
+    <message>
+        <source>Avg Volume (3M)</source>
+        <translation>3 个月均量</translation>
+    </message>
+    <message>
+        <source>Average daily volume over 3 months.</source>
+        <translation>近 3 个月的日均成交量。</translation>
+    </message>
+    <message>
+        <source>Prior-Session Volume</source>
+        <translation>上一交易日成交量</translation>
+    </message>
+    <message>
+        <source>Volume of the last completed session (Yahoo's default sort for several screens).</source>
+        <translation>最近一个完整交易时段的成交量（Yahoo 多个预设方案的默认排序依据）。</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>Beta vs. the local benchmark.</source>
+        <translation>相对当地基准的贝塔系数。</translation>
+    </message>
+    <message>
+        <source>x</source>
+        <translation>倍</translation>
+    </message>
+    <message>
+        <source>Institutional Ownership %</source>
+        <translation>机构持股比例</translation>
+    </message>
+    <message>
+        <source>Shares held by institutions, % of shares outstanding.</source>
+        <translation>机构持股占发行在外股数的比例。</translation>
+    </message>
+    <message>
+        <source>Insider Ownership %</source>
+        <translation>内部人士持股比例</translation>
+    </message>
+    <message>
+        <source>Shares held by insiders, % of shares outstanding.</source>
+        <translation>内部人士持股占发行在外股数的比例。</translation>
+    </message>
+    <message>
+        <source>Short % of Float</source>
+        <translation>卖空余额占流通股比例</translation>
+    </message>
+    <message>
+        <source>Short interest as % of float (exchange reports, twice monthly).</source>
+        <translation>卖空余额占流通股数的比例（交易所每月公布两次）。</translation>
+    </message>
+    <message>
+        <source>Short % of Shares Out</source>
+        <translation>卖空余额占发行在外股数比例</translation>
+    </message>
+    <message>
+        <source>Short interest as % of shares outstanding.</source>
+        <translation>卖空余额占发行在外股数的比例。</translation>
+    </message>
+    <message>
+        <source>Days to Cover</source>
+        <translation>空头回补天数</translation>
+    </message>
+    <message>
+        <source>Short interest / average daily volume.</source>
+        <translation>卖空余额 / 日均成交量。</translation>
+    </message>
+    <message>
+        <source>days</source>
+        <translation>天</translation>
+    </message>
+    <message>
+        <source>Short Interest (shares)</source>
+        <translation>卖空余额（股）</translation>
+    </message>
+    <message>
+        <source>Shares sold short.</source>
+        <translation>已卖空且尚未回补的股数。</translation>
+    </message>
+    <message>
+        <source>Short Interest Change %</source>
+        <translation>卖空余额变动率</translation>
+    </message>
+    <message>
+        <source>Change in short interest since the prior report.</source>
+        <translation>卖空余额较上期报告的变动率。</translation>
+    </message>
+    <message>
+        <source>P/E (TTM)</source>
+        <translation>市盈率（TTM）</translation>
+    </message>
+    <message>
+        <source>Price / trailing-twelve-month EPS.</source>
+        <translation>股价 / 过去 12 个月的每股收益。</translation>
+    </message>
+    <message>
+        <source>PEG (5Y)</source>
+        <translation>PEG（5 年）</translation>
+    </message>
+    <message>
+        <source>P/E divided by 5-year expected growth.</source>
+        <translation>市盈率 / 未来 5 年预期增长率。</translation>
+    </message>
+    <message>
+        <source>P/B</source>
+        <translation>市净率</translation>
+    </message>
+    <message>
+        <source>Price / book value per share (latest quarter).</source>
+        <translation>股价 / 最近一季每股净资产。</translation>
+    </message>
+    <message>
+        <source>P/S (TTM)</source>
+        <translation>市销率（TTM）</translation>
+    </message>
+    <message>
+        <source>Market cap / trailing-twelve-month revenue.</source>
+        <translation>市值 / 过去 12 个月的营收。</translation>
+    </message>
+    <message>
+        <source>Price / Tangible Book</source>
+        <translation>股价 / 每股有形净资产</translation>
+    </message>
+    <message>
+        <source>Price / tangible book value per share.</source>
+        <translation>股价 / 每股有形净资产。</translation>
+    </message>
+    <message>
+        <source>EV / Revenue</source>
+        <translation>EV / 营收</translation>
+    </message>
+    <message>
+        <source>Enterprise value / TTM revenue.</source>
+        <translation>企业价值 / 过去 12 个月的营收。</translation>
+    </message>
+    <message>
+        <source>EV / EBITDA</source>
+        <translation>EV / EBITDA</translation>
+    </message>
+    <message>
+        <source>Enterprise value / TTM EBITDA.</source>
+        <translation>企业价值 / 过去 12 个月的 EBITDA。</translation>
+    </message>
+    <message>
+        <source>EV / EBIT</source>
+        <translation>EV / EBIT</translation>
+    </message>
+    <message>
+        <source>Enterprise value / TTM EBIT.</source>
+        <translation>企业价值 / 过去 12 个月的 EBIT。</translation>
+    </message>
+    <message>
+        <source>Book Value / Share</source>
+        <translation>每股净资产</translation>
+    </message>
+    <message>
+        <source>Book value per share, reporting currency.</source>
+        <translation>以财报币种计的每股净资产。</translation>
+    </message>
+    <message>
+        <source>reporting ccy / share</source>
+        <translation>财报币种/股</translation>
+    </message>
+    <message>
+        <source>Fwd Dividend Yield %</source>
+        <translation>预期股息率</translation>
+    </message>
+    <message>
+        <source>Forward annual dividend / price, in percent.</source>
+        <translation>预期年度股息 / 股价（%）。</translation>
+    </message>
+    <message>
+        <source>Fwd Dividend / Share</source>
+        <translation>预期每股股息</translation>
+    </message>
+    <message>
+        <source>Forward annual dividend per share.</source>
+        <translation>预期年度每股股息。</translation>
+    </message>
+    <message>
+        <source>Dividend Growth Streak (yrs)</source>
+        <translation>股息连续增长年数</translation>
+    </message>
+    <message>
+        <source>Consecutive years of dividend growth.</source>
+        <translation>股息连续增长的年数。</translation>
+    </message>
+    <message>
+        <source>years</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>ROE %</source>
+        <translation>净资产收益率（ROE）</translation>
+    </message>
+    <message>
+        <source>Return on equity, TTM.</source>
+        <translation>过去 12 个月的净资产收益率。</translation>
+    </message>
+    <message>
+        <source>ROA %</source>
+        <translation>总资产收益率（ROA）</translation>
+    </message>
+    <message>
+        <source>Return on assets, TTM.</source>
+        <translation>过去 12 个月的总资产收益率。</translation>
+    </message>
+    <message>
+        <source>Return on Total Capital %</source>
+        <translation>总资本回报率</translation>
+    </message>
+    <message>
+        <source>Return on total capital, TTM.</source>
+        <translation>过去 12 个月的总资本回报率。</translation>
+    </message>
+    <message>
+        <source>Gross Margin %</source>
+        <translation>毛利率</translation>
+    </message>
+    <message>
+        <source>Gross profit / revenue, TTM.</source>
+        <translation>过去 12 个月的毛利润 / 营收。</translation>
+    </message>
+    <message>
+        <source>EBITDA Margin %</source>
+        <translation>EBITDA 利润率</translation>
+    </message>
+    <message>
+        <source>EBITDA / revenue, TTM.</source>
+        <translation>过去 12 个月的 EBITDA / 营收。</translation>
+    </message>
+    <message>
+        <source>Net Margin %</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>Net income / revenue, TTM.</source>
+        <translation>过去 12 个月的净利润 / 营收。</translation>
+    </message>
+    <message>
+        <source>EPS Growth % (TTM YoY)</source>
+        <translation>EPS 同比增速（TTM）</translation>
+    </message>
+    <message>
+        <source>Year-over-year growth of trailing EPS.</source>
+        <translation>过去 12 个月每股收益的同比增长率。</translation>
+    </message>
+    <message>
+        <source>Diluted EPS 1Y Growth %</source>
+        <translation>稀释 EPS 年增长率</translation>
+    </message>
+    <message>
+        <source>One-year growth of diluted EPS.</source>
+        <translation>稀释每股收益的一年增长率。</translation>
+    </message>
+    <message>
+        <source>Revenue Growth % (Qtr YoY)</source>
+        <translation>季度营收同比增速</translation>
+    </message>
+    <message>
+        <source>Latest quarter revenue vs. the same quarter a year ago.</source>
+        <translation>最近一季营收相对上年同期的增长率。</translation>
+    </message>
+    <message>
+        <source>Revenue 1Y Growth %</source>
+        <translation>营收年增长率</translation>
+    </message>
+    <message>
+        <source>One-year growth of TTM revenue.</source>
+        <translation>滚动 12 个月营收的一年增长率。</translation>
+    </message>
+    <message>
+        <source>Net Income 1Y Growth %</source>
+        <translation>净利润年增长率</translation>
+    </message>
+    <message>
+        <source>One-year growth of TTM net income.</source>
+        <translation>滚动 12 个月净利润的一年增长率。</translation>
+    </message>
+    <message>
+        <source>EBITDA 1Y Growth %</source>
+        <translation>EBITDA 年增长率</translation>
+    </message>
+    <message>
+        <source>One-year growth of TTM EBITDA.</source>
+        <translation>滚动 12 个月 EBITDA 的一年增长率。</translation>
+    </message>
+    <message>
+        <source>Levered FCF 1Y Growth %</source>
+        <translation>杠杆自由现金流年增长率</translation>
+    </message>
+    <message>
+        <source>One-year growth of levered free cash flow.</source>
+        <translation>杠杆自由现金流的一年增长率。</translation>
+    </message>
+    <message>
+        <source>Operating CF 1Y Growth %</source>
+        <translation>经营现金流年增长率</translation>
+    </message>
+    <message>
+        <source>One-year growth of cash from operations.</source>
+        <translation>经营活动现金流的一年增长率。</translation>
+    </message>
+    <message>
+        <source>Revenue (TTM)</source>
+        <translation>营收（TTM）</translation>
+    </message>
+    <message>
+        <source>Trailing-twelve-month revenue, reporting currency.</source>
+        <translation>过去 12 个月的营收，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>reporting ccy</source>
+        <translation>财报币种</translation>
+    </message>
+    <message>
+        <source>Gross Profit (TTM)</source>
+        <translation>毛利润（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM gross profit, reporting currency.</source>
+        <translation>过去 12 个月的毛利润，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>EBITDA (TTM)</source>
+        <translation>EBITDA（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM EBITDA, reporting currency.</source>
+        <translation>过去 12 个月的 EBITDA，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>EBIT (TTM)</source>
+        <translation>EBIT（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM EBIT, reporting currency.</source>
+        <translation>过去 12 个月的 EBIT，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>Operating Income (TTM)</source>
+        <translation>营业利润（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM operating income, reporting currency.</source>
+        <translation>过去 12 个月的营业利润，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>Net Income (TTM)</source>
+        <translation>净利润（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM net income, reporting currency.</source>
+        <translation>过去 12 个月的净利润，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>Diluted EPS (TTM)</source>
+        <translation>稀释 EPS（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM diluted EPS from continuing operations, reporting currency.</source>
+        <translation>过去 12 个月持续经营业务的稀释每股收益，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>Basic EPS (TTM)</source>
+        <translation>基本 EPS（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM basic EPS from continuing operations, reporting currency.</source>
+        <translation>过去 12 个月持续经营业务的基本每股收益，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>Total Assets</source>
+        <translation>总资产</translation>
+    </message>
+    <message>
+        <source>Total assets, reporting currency.</source>
+        <translation>以财报币种计的总资产。</translation>
+    </message>
+    <message>
+        <source>Total Debt</source>
+        <translation>债务总额</translation>
+    </message>
+    <message>
+        <source>Total debt, reporting currency.</source>
+        <translation>以财报币种计的债务总额。</translation>
+    </message>
+    <message>
+        <source>Cash &amp; ST Investments</source>
+        <translation>现金及短期投资</translation>
+    </message>
+    <message>
+        <source>Cash and short-term investments, reporting currency.</source>
+        <translation>以财报币种计的现金及短期投资。</translation>
+    </message>
+    <message>
+        <source>Total Equity</source>
+        <translation>所有者权益合计</translation>
+    </message>
+    <message>
+        <source>Total equity, reporting currency.</source>
+        <translation>以财报币种计的所有者权益合计。</translation>
+    </message>
+    <message>
+        <source>Operating Cash Flow (TTM)</source>
+        <translation>经营现金流（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM cash from operations, reporting currency.</source>
+        <translation>过去 12 个月经营活动产生的现金流，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>Levered FCF (TTM)</source>
+        <translation>杠杆自由现金流（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM levered free cash flow, reporting currency.</source>
+        <translation>过去 12 个月的杠杆自由现金流，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>Unlevered FCF (TTM)</source>
+        <translation>无杠杆自由现金流（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM unlevered free cash flow, reporting currency.</source>
+        <translation>过去 12 个月的无杠杆自由现金流，以财报币种计。</translation>
+    </message>
+    <message>
+        <source>CapEx (TTM)</source>
+        <translation>资本支出（TTM）</translation>
+    </message>
+    <message>
+        <source>TTM capital expenditure (negative = outflow), reporting currency.</source>
+        <translation>过去 12 个月的资本支出（负数表示流出），以财报币种计。</translation>
+    </message>
+    <message>
+        <source>Total Debt / Equity %</source>
+        <translation>总债务 / 权益（%）</translation>
+    </message>
+    <message>
+        <source>Total debt / total equity, in percent (150 = 1.5x).</source>
+        <translation>债务总额 / 所有者权益（%，150 表示 1.5 倍）。</translation>
+    </message>
+    <message>
+        <source>LT Debt / Equity %</source>
+        <translation>长期债务 / 权益（%）</translation>
+    </message>
+    <message>
+        <source>Long-term debt / total equity, in percent.</source>
+        <translation>长期债务 / 所有者权益（%）。</translation>
+    </message>
+    <message>
+        <source>Net Debt / EBITDA</source>
+        <translation>净债务 / EBITDA</translation>
+    </message>
+    <message>
+        <source>Net debt / TTM EBITDA (negative = net cash).</source>
+        <translation>净债务 / 过去 12 个月的 EBITDA（负值表示净现金）。</translation>
+    </message>
+    <message>
+        <source>Total Debt / EBITDA</source>
+        <translation>总债务 / EBITDA</translation>
+    </message>
+    <message>
+        <source>Total debt / TTM EBITDA.</source>
+        <translation>债务总额 / 过去 12 个月的 EBITDA。</translation>
+    </message>
+    <message>
+        <source>EBIT / Interest</source>
+        <translation>EBIT / 利息</translation>
+    </message>
+    <message>
+        <source>EBIT / interest expense (interest coverage).</source>
+        <translation>EBIT / 利息费用（利息保障倍数）。</translation>
+    </message>
+    <message>
+        <source>EBITDA / Interest</source>
+        <translation>EBITDA / 利息</translation>
+    </message>
+    <message>
+        <source>EBITDA / interest expense.</source>
+        <translation>EBITDA / 利息费用。</translation>
+    </message>
+    <message>
+        <source>Current Ratio</source>
+        <translation>流动比率</translation>
+    </message>
+    <message>
+        <source>Current assets / current liabilities.</source>
+        <translation>流动资产 / 流动负债。</translation>
+    </message>
+    <message>
+        <source>Quick Ratio</source>
+        <translation>速动比率</translation>
+    </message>
+    <message>
+        <source>(Current assets - inventory) / current liabilities.</source>
+        <translation>（流动资产 − 存货）/ 流动负债。</translation>
+    </message>
+    <message>
+        <source>Operating CF / Current Liabilities</source>
+        <translation>经营现金流 / 流动负债</translation>
+    </message>
+    <message>
+        <source>Cash from operations / current liabilities.</source>
+        <translation>经营活动现金流 / 流动负债。</translation>
+    </message>
+    <message>
+        <source>Altman Z-Score</source>
+        <translation>Altman Z 评分</translation>
+    </message>
+    <message>
+        <source>Altman Z-score (below ~1.8 = distress zone).</source>
+        <translation>Altman Z 评分（低于约 1.8 表示处于财务困境区）。</translation>
+    </message>
+    <message>
+        <source>ESG Risk Score</source>
+        <translation>ESG 风险评分</translation>
+    </message>
+    <message>
+        <source>Total ESG risk (lower is better).</source>
+        <translation>ESG 总风险（越低越好）。</translation>
+    </message>
+    <message>
+        <source>Environmental Risk</source>
+        <translation>环境风险</translation>
+    </message>
+    <message>
+        <source>Environmental risk (lower is better).</source>
+        <translation>环境风险（越低越好）。</translation>
+    </message>
+    <message>
+        <source>Social Risk</source>
+        <translation>社会风险</translation>
+    </message>
+    <message>
+        <source>Social risk (lower is better).</source>
+        <translation>社会风险（越低越好）。</translation>
+    </message>
+    <message>
+        <source>Governance Risk</source>
+        <translation>治理风险</translation>
+    </message>
+    <message>
+        <source>Governance risk (lower is better).</source>
+        <translation>治理风险（越低越好）。</translation>
+    </message>
+    <message>
+        <source>Highest Controversy</source>
+        <translation>最高争议等级</translation>
+    </message>
+    <message>
+        <source>Highest controversy level, 0 (none) to 5 (severe).</source>
+        <translation>最高争议等级，从 0（无）到 5（严重）。</translation>
+    </message>
+    <message>
+        <source>NASDAQ + NYSE + NYSE American (excl. OTC)</source>
+        <translation>NASDAQ + NYSE + NYSE American（不含 OTC）</translation>
+    </message>
+    <message>
+        <source>NASDAQ (all tiers)</source>
+        <translation>NASDAQ（全部层级）</translation>
+    </message>
+    <message>
+        <source>NASDAQ Global Select</source>
+        <translation>NASDAQ 全球精选市场</translation>
+    </message>
+    <message>
+        <source>NASDAQ Global Market</source>
+        <translation>NASDAQ 全球市场</translation>
+    </message>
+    <message>
+        <source>NASDAQ Capital Market</source>
+        <translation>NASDAQ 资本市场</translation>
+    </message>
+    <message>
+        <source>NYSE</source>
+        <translation>NYSE</translation>
+    </message>
+    <message>
+        <source>NYSE American</source>
+        <translation>NYSE American</translation>
+    </message>
+    <message>
+        <source>NYSE Arca</source>
+        <translation>NYSE Arca</translation>
+    </message>
+    <message>
+        <source>OTC Markets (Pink / QB / QX)</source>
+        <translation>OTC 市场（Pink / QB / QX）</translation>
+    </message>
+    <message>
+        <source>Toronto (TSX)</source>
+        <translation>多伦多（TSX）</translation>
+    </message>
+    <message>
+        <source>TSX Venture</source>
+        <translation>TSX 创业板</translation>
+    </message>
+    <message>
+        <source>Cboe Canada</source>
+        <translation>Cboe 加拿大</translation>
+    </message>
+    <message>
+        <source>Canadian Securities Exchange</source>
+        <translation>加拿大证券交易所</translation>
+    </message>
+    <message>
+        <source>Mexico (BMV)</source>
+        <translation>墨西哥（BMV）</translation>
+    </message>
+    <message>
+        <source>B3 (Sao Paulo)</source>
+        <translation>B3（圣保罗）</translation>
+    </message>
+    <message>
+        <source>Buenos Aires</source>
+        <translation>布宜诺斯艾利斯</translation>
+    </message>
+    <message>
+        <source>Santiago</source>
+        <translation>圣地亚哥</translation>
+    </message>
+    <message>
+        <source>Caracas</source>
+        <translation>加拉加斯</translation>
+    </message>
+    <message>
+        <source>London (LSE)</source>
+        <translation>伦敦（LSE）</translation>
+    </message>
+    <message>
+        <source>LSE International Order Book</source>
+        <translation>LSE 国际订单簿</translation>
+    </message>
+    <message>
+        <source>Aquis</source>
+        <translation>Aquis</translation>
+    </message>
+    <message>
+        <source>XETRA</source>
+        <translation>XETRA</translation>
+    </message>
+    <message>
+        <source>Frankfurt</source>
+        <translation>法兰克福</translation>
+    </message>
+    <message>
+        <source>Stuttgart</source>
+        <translation>斯图加特</translation>
+    </message>
+    <message>
+        <source>Dusseldorf</source>
+        <translation>杜塞尔多夫</translation>
+    </message>
+    <message>
+        <source>Munich</source>
+        <translation>慕尼黑</translation>
+    </message>
+    <message>
+        <source>Hamburg</source>
+        <translation>汉堡</translation>
+    </message>
+    <message>
+        <source>Euronext Paris</source>
+        <translation>泛欧交易所巴黎市场</translation>
+    </message>
+    <message>
+        <source>Borsa Italiana (Milan)</source>
+        <translation>意大利证券交易所（米兰）</translation>
+    </message>
+    <message>
+        <source>Madrid (BME)</source>
+        <translation>马德里（BME）</translation>
+    </message>
+    <message>
+        <source>Euronext Amsterdam</source>
+        <translation>泛欧交易所阿姆斯特丹市场</translation>
+    </message>
+    <message>
+        <source>Euronext Brussels</source>
+        <translation>泛欧交易所布鲁塞尔市场</translation>
+    </message>
+    <message>
+        <source>SIX Swiss Exchange</source>
+        <translation>瑞士证券交易所（SIX）</translation>
+    </message>
+    <message>
+        <source>Vienna</source>
+        <translation>维也纳</translation>
+    </message>
+    <message>
+        <source>Euronext Dublin</source>
+        <translation>泛欧交易所都柏林市场</translation>
+    </message>
+    <message>
+        <source>Euronext Lisbon</source>
+        <translation>泛欧交易所里斯本市场</translation>
+    </message>
+    <message>
+        <source>Nasdaq Stockholm</source>
+        <translation>Nasdaq 斯德哥尔摩市场</translation>
+    </message>
+    <message>
+        <source>Nasdaq Copenhagen</source>
+        <translation>Nasdaq 哥本哈根市场</translation>
+    </message>
+    <message>
+        <source>Oslo Bors</source>
+        <translation>奥斯陆证券交易所</translation>
+    </message>
+    <message>
+        <source>Nasdaq Helsinki</source>
+        <translation>Nasdaq 赫尔辛基市场</translation>
+    </message>
+    <message>
+        <source>Nasdaq Iceland</source>
+        <translation>Nasdaq 冰岛市场</translation>
+    </message>
+    <message>
+        <source>Warsaw (GPW)</source>
+        <translation>华沙（GPW）</translation>
+    </message>
+    <message>
+        <source>Prague</source>
+        <translation>布拉格</translation>
+    </message>
+    <message>
+        <source>Budapest</source>
+        <translation>布达佩斯</translation>
+    </message>
+    <message>
+        <source>Bucharest (BVB)</source>
+        <translation>布加勒斯特（BVB）</translation>
+    </message>
+    <message>
+        <source>Athens</source>
+        <translation>雅典</translation>
+    </message>
+    <message>
+        <source>Borsa Istanbul</source>
+        <translation>伊斯坦布尔证券交易所</translation>
+    </message>
+    <message>
+        <source>Nasdaq Tallinn</source>
+        <translation>Nasdaq 塔林市场</translation>
+    </message>
+    <message>
+        <source>Nasdaq Riga</source>
+        <translation>Nasdaq 里加市场</translation>
+    </message>
+    <message>
+        <source>Nasdaq Vilnius</source>
+        <translation>Nasdaq 维尔纽斯市场</translation>
+    </message>
+    <message>
+        <source>Tel Aviv (TASE)</source>
+        <translation>特拉维夫（TASE）</translation>
+    </message>
+    <message>
+        <source>Saudi Exchange (Tadawul)</source>
+        <translation>沙特证券交易所（Tadawul）</translation>
+    </message>
+    <message>
+        <source>Qatar Stock Exchange</source>
+        <translation>卡塔尔证券交易所</translation>
+    </message>
+    <message>
+        <source>Boursa Kuwait</source>
+        <translation>科威特证券交易所</translation>
+    </message>
+    <message>
+        <source>Egyptian Exchange</source>
+        <translation>埃及证券交易所</translation>
+    </message>
+    <message>
+        <source>Johannesburg (JSE)</source>
+        <translation>约翰内斯堡（JSE）</translation>
+    </message>
+    <message>
+        <source>NSE</source>
+        <translation>NSE</translation>
+    </message>
+    <message>
+        <source>BSE</source>
+        <translation>BSE</translation>
+    </message>
+    <message>
+        <source>Shanghai</source>
+        <translation>上海</translation>
+    </message>
+    <message>
+        <source>Shenzhen</source>
+        <translation>深圳</translation>
+    </message>
+    <message>
+        <source>Hong Kong (HKEX)</source>
+        <translation>香港（HKEX）</translation>
+    </message>
+    <message>
+        <source>Taiwan Stock Exchange</source>
+        <translation>台湾证券交易所</translation>
+    </message>
+    <message>
+        <source>Taipei Exchange (TPEx)</source>
+        <translation>台北交易所（TPEx）</translation>
+    </message>
+    <message>
+        <source>Tokyo (JPX)</source>
+        <translation>东京（JPX）</translation>
+    </message>
+    <message>
+        <source>KOSPI</source>
+        <translation>KOSPI</translation>
+    </message>
+    <message>
+        <source>KOSDAQ</source>
+        <translation>KOSDAQ</translation>
+    </message>
+    <message>
+        <source>Singapore (SGX)</source>
+        <translation>新加坡（SGX）</translation>
+    </message>
+    <message>
+        <source>Bursa Malaysia</source>
+        <translation>马来西亚交易所</translation>
+    </message>
+    <message>
+        <source>Thailand (SET)</source>
+        <translation>泰国（SET）</translation>
+    </message>
+    <message>
+        <source>Indonesia (IDX)</source>
+        <translation>印度尼西亚（IDX）</translation>
+    </message>
+    <message>
+        <source>ASX</source>
+        <translation>ASX</translation>
+    </message>
+    <message>
+        <source>NZX</source>
+        <translation>NZX</translation>
+    </message>
+    <message>
+        <source>US stocks up more than 3% today; market cap &gt;= $2B, price &gt;= $5.</source>
+        <translation>今日涨幅超过 3%、市值 ≥ 20 亿美元且股价 ≥ 5 美元的美股。</translation>
+    </message>
+    <message>
+        <source>US movers</source>
+        <translation>美股异动</translation>
+    </message>
+    <message>
+        <source>Day Gainers</source>
+        <translation>今日涨幅榜</translation>
+    </message>
+    <message>
+        <source>US stocks down more than 2.5% today; market cap &gt;= $2B, price &gt;= $5.</source>
+        <translation>今日跌幅超过 2.5%、市值 ≥ 20 亿美元且股价 ≥ 5 美元的美股。</translation>
+    </message>
+    <message>
+        <source>Day Losers</source>
+        <translation>今日跌幅榜</translation>
+    </message>
+    <message>
+        <source>Highest-volume US stocks today; market cap &gt;= $2B.</source>
+        <translation>今日成交量最高且市值 ≥ 20 亿美元的美股。</translation>
+    </message>
+    <message>
+        <source>Most Actives</source>
+        <translation>成交活跃榜</translation>
+    </message>
+    <message>
+        <source>Largest 52-week price gains.</source>
+        <translation>近 52 周价格涨幅最大的股票。</translation>
+    </message>
+    <message>
+        <source>52-Week Gainers</source>
+        <translation>52 周涨幅榜</translation>
+    </message>
+    <message>
+        <source>Largest 52-week price losses.</source>
+        <translation>近 52 周价格跌幅最大的股票。</translation>
+    </message>
+    <message>
+        <source>52-Week Losers</source>
+        <translation>52 周跌幅榜</translation>
+    </message>
+    <message>
+        <source>Most added to Yahoo Finance watchlists.</source>
+        <translation>加入 Yahoo Finance 自选股次数最多的股票。</translation>
+    </message>
+    <message>
+        <source>Most Watched</source>
+        <translation>关注榜</translation>
+    </message>
+    <message>
+        <source>EPS growth &gt;= 25%, P/E 0-20 and PEG &lt; 1 (NASDAQ / NYSE).</source>
+        <translation>EPS 增长率 ≥ 25%、市盈率为 0–20 且 PEG &lt; 1（NASDAQ / NYSE）。</translation>
+    </message>
+    <message>
+        <source>Strategies</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Undervalued Growth</source>
+        <translation>低估值成长股</translation>
+    </message>
+    <message>
+        <source>P/E 0-20 and PEG &lt; 1 with market cap $10B-$100B (NASDAQ / NYSE).</source>
+        <translation>市盈率为 0–20、PEG &lt; 1 且市值为 100 亿至 1000 亿美元（NASDAQ / NYSE）。</translation>
+    </message>
+    <message>
+        <source>Undervalued Large Caps</source>
+        <translation>低估值大盘股</translation>
+    </message>
+    <message>
+        <source>Technology stocks with quarterly revenue growth and EPS growth &gt;= 25%.</source>
+        <translation>季度营收增长且 EPS 增长率 ≥ 25% 的科技股。</translation>
+    </message>
+    <message>
+        <source>Growth Technology</source>
+        <translation>成长型科技股</translation>
+    </message>
+    <message>
+        <source>Small caps with high earnings growth.</source>
+        <translation>盈利高速增长的小盘股。</translation>
+    </message>
+    <message>
+        <source>Aggressive Small Caps</source>
+        <translation>高增长小盘股</translation>
+    </message>
+    <message>
+        <source>Small caps up more than 5% today.</source>
+        <translation>今日涨幅超过 5% 的小盘股。</translation>
+    </message>
+    <message>
+        <source>Small-Cap Gainers</source>
+        <translation>小盘股涨幅榜</translation>
+    </message>
+    <message>
+        <source>Highest forward dividend yields.</source>
+        <translation>预期股息率最高的股票。</translation>
+    </message>
+    <message>
+        <source>High Dividend Yield</source>
+        <translation>高股息率</translation>
+    </message>
+    <message>
+        <source>Highest short interest as % of shares outstanding (exchange reports, twice monthly).</source>
+        <translation>卖空余额占发行在外股数比例最高的股票（交易所每月公布两次）。</translation>
+    </message>
+    <message>
+        <source>Most Shorted</source>
+        <translation>卖空比例榜</translation>
+    </message>
+    <message>
+        <source>Largest % gainers in the Americas.</source>
+        <translation>美洲涨幅最大的股票。</translation>
+    </message>
+    <message>
+        <source>Regional movers</source>
+        <translation>地区异动榜</translation>
+    </message>
+    <message>
+        <source>Day Gainers - Americas</source>
+        <translation>美洲当日涨幅榜</translation>
+    </message>
+    <message>
+        <source>Largest % losers in the Americas.</source>
+        <translation>美洲跌幅最大的股票。</translation>
+    </message>
+    <message>
+        <source>Day Losers - Americas</source>
+        <translation>美洲当日跌幅榜</translation>
+    </message>
+    <message>
+        <source>Highest volume in the Americas.</source>
+        <translation>美洲成交量最高的股票。</translation>
+    </message>
+    <message>
+        <source>Most Actives - Americas</source>
+        <translation>美洲成交活跃榜</translation>
+    </message>
+    <message>
+        <source>Largest % gainers in Europe.</source>
+        <translation>欧洲涨幅最大的股票。</translation>
+    </message>
+    <message>
+        <source>Day Gainers - Europe</source>
+        <translation>欧洲当日涨幅榜</translation>
+    </message>
+    <message>
+        <source>Largest % losers in Europe.</source>
+        <translation>欧洲跌幅最大的股票。</translation>
+    </message>
+    <message>
+        <source>Day Losers - Europe</source>
+        <translation>欧洲当日跌幅榜</translation>
+    </message>
+    <message>
+        <source>Highest volume in Europe.</source>
+        <translation>欧洲成交量最高的股票。</translation>
+    </message>
+    <message>
+        <source>Most Actives - Europe</source>
+        <translation>欧洲成交活跃榜</translation>
+    </message>
+    <message>
+        <source>Largest % gainers in Asia.</source>
+        <translation>亚洲涨幅最大的股票。</translation>
+    </message>
+    <message>
+        <source>Day Gainers - Asia</source>
+        <translation>亚洲当日涨幅榜</translation>
+    </message>
+    <message>
+        <source>Largest % losers in Asia.</source>
+        <translation>亚洲跌幅最大的股票。</translation>
+    </message>
+    <message>
+        <source>Day Losers - Asia</source>
+        <translation>亚洲当日跌幅榜</translation>
+    </message>
+    <message>
+        <source>Highest volume in Asia.</source>
+        <translation>亚洲成交量最高的股票。</translation>
+    </message>
+    <message>
+        <source>Most Actives - Asia</source>
+        <translation>亚洲成交活跃榜</translation>
+    </message>
+    <message>
+        <source>Criteria are evaluated by Yahoo on its screener snapshot; price, change %, volume, market cap and P/E shown are the current (exchange-delayed) quote, so a row can sit slightly outside a price or % change bound.</source>
+        <translation>Yahoo 使用筛选快照评估条件。当前显示的价格、涨跌幅、成交量、市值及市盈率来自交易所延迟行情，部分结果可能略超出价格或涨跌幅的筛选范围。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance screener</source>
+        <translation>Yahoo Finance 选股器</translation>
+    </message>
+    <message>
+        <source>Price @ screen</source>
+        <translation>快照价格</translation>
+    </message>
+    <message>
+        <source>Price in Yahoo's screener snapshot, which Yahoo filtered and ranked on. The Price column shows the current quote.</source>
+        <translation>Yahoo 据以筛选和排序的快照价格。价格列显示当前行情。</translation>
+    </message>
+    <message>
+        <source>Change % @ screen</source>
+        <translation>快照涨跌幅</translation>
+    </message>
+    <message>
+        <source>Change % in Yahoo's screener snapshot, which Yahoo filtered and ranked on. The Change % column shows the current quote.</source>
+        <translation>Yahoo 据以筛选和排序的快照涨跌幅。涨跌幅列显示当前行情。</translation>
+    </message>
+    <message>
+        <source>Volume @ screen</source>
+        <translation>快照成交量</translation>
+    </message>
+    <message>
+        <source>Volume in Yahoo's screener snapshot, which Yahoo filtered and ranked on. The Volume column shows the current quote.</source>
+        <translation>Yahoo 据以筛选和排序的快照成交量。成交量列显示当前行情。</translation>
     </message>
 </context>
 <context>
@@ -1880,6 +5362,53 @@ Technical details are in the log file:
     <message>
         <source>unknown error</source>
         <translation>未知错误</translation>
+    </message>
+</context>
+<context>
+    <name>SymbolSearchBox</name>
+    <message>
+        <source>STOCK</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>FUND</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>INDEX</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>CRYPTO</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>FUTURE</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>OPTION</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>BOND</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>CMDTY</source>
+        <translation>商品</translation>
+    </message>
+    <message>
+        <source>Matching instruments</source>
+        <translation>匹配的标的</translation>
+    </message>
+    <message>
+        <source>no quote data</source>
+        <translation>无行情数据</translation>
     </message>
 </context>
 <context>
@@ -3510,13 +7039,6 @@ Markets, equities, portfolio, macro insights.</source>
     </message>
 </context>
 <context>
-    <name>fincept::notifications::NotificationService</name>
-    <message>
-        <source>Provider '%1' not found</source>
-        <translation>找不到通知服务“%1”</translation>
-    </message>
-</context>
-<context>
     <name>fincept::python::PythonSetupManager</name>
     <message>
         <source>musl libc detected — Fincept Terminal needs a glibc-based Linux. The Python 3.11 runtime is published for glibc only, and several analytics libraries (PyTorch among them) ship no musl wheels.</source>
@@ -4605,15 +8127,15 @@ ADB 数据免费 — 无需 API 密钥</translation>
     <name>fincept::screens::AddWidgetDialog</name>
     <message>
         <source>Add Widget</source>
-        <translation>添加小组件</translation>
+        <translation>添加组件</translation>
     </message>
     <message>
         <source>ADD WIDGET</source>
-        <translation>添加小组件</translation>
+        <translation>添加组件</translation>
     </message>
     <message>
         <source>%1 AVAILABLE</source>
-        <translation>%1 可用</translation>
+        <translation>%1 个可用组件</translation>
     </message>
     <message>
         <source>Search widgets...</source>
@@ -4626,6 +8148,26 @@ ADB 数据免费 — 无需 API 密钥</translation>
     <message>
         <source>All</source>
         <translation>全部</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Search widgets</source>
+        <translation>搜索组件</translation>
+    </message>
+    <message>
+        <source>Add the selected widget</source>
+        <translation>添加所选组件</translation>
+    </message>
+    <message>
+        <source>No widgets in this category.</source>
+        <translation>此类别暂无组件。</translation>
+    </message>
+    <message>
+        <source>No widgets match "%1".</source>
+        <translation>没有与“%1”匹配的组件。</translation>
     </message>
 </context>
 <context>
@@ -6542,11 +10084,11 @@ sectors</source>
     </message>
     <message>
         <source>398+ STOCK ENDPOINTS | CN A/B, HK, US</source>
-        <translation>398+ 股票端点 | 中国 A/B、香港、美国</translation>
+        <translation>398+ 股票接口 | 中国 A/B、香港、美国</translation>
     </message>
     <message>
         <source>Search endpoints...</source>
-        <translation>搜索端点…</translation>
+        <translation>搜索接口…</translation>
     </message>
     <message>
         <source>SYMBOL</source>
@@ -6586,7 +10128,7 @@ sectors</source>
     </message>
     <message>
         <source>%1 endpoints</source>
-        <translation>%1 个端点</translation>
+        <translation>%1 个接口</translation>
     </message>
     <message>
         <source>Select a category to begin</source>
@@ -6594,15 +10136,15 @@ sectors</source>
     </message>
     <message>
         <source>Loading endpoints...</source>
-        <translation>正在加载端点…</translation>
+        <translation>正在加载接口…</translation>
     </message>
     <message>
         <source>Failed to load endpoints</source>
-        <translation>加载端点失败</translation>
+        <translation>加载接口失败</translation>
     </message>
     <message>
         <source>Select an endpoint</source>
-        <translation>选择一个端点</translation>
+        <translation>选择一个接口</translation>
     </message>
     <message>
         <source>%1 records</source>
@@ -6631,6 +10173,286 @@ sectors</source>
     <message>
         <source>Error</source>
         <translation>错误</translation>
+    </message>
+    <message>
+        <source>Show only %1 endpoints (click again to show all)</source>
+        <translation>仅显示%1的接口（再次点击显示全部）</translation>
+    </message>
+    <message>
+        <source>ALL</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Available endpoints</source>
+        <translation>可用接口</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>加载中…</translation>
+    </message>
+    <message>
+        <source>%1 STOCK ENDPOINTS IN %2 CATEGORIES | CN A/B, HK, US</source>
+        <translation>%1 个股票接口，分属 %2 类 · 沪深 A/B 股、港股、美股</translation>
+    </message>
+    <message>
+        <source>%1 ENDPOINTS IN %2 | CN A/B, HK, US</source>
+        <translation>%2 共 %1 个接口 · 沪深 A/B 股、港股、美股</translation>
+    </message>
+    <message>
+        <source>STOCK ENDPOINTS | CN A/B, HK, US</source>
+        <translation>股票接口 · 沪深 A/B 股、港股、美股</translation>
+    </message>
+    <message>
+        <source>Querying %1…</source>
+        <translation>正在查询 %1…</translation>
+    </message>
+    <message>
+        <source>Loading the %1 endpoint list…</source>
+        <translation>正在加载%1接口列表…</translation>
+    </message>
+    <message>
+        <source>Loading endpoints…</source>
+        <translation>正在加载接口…</translation>
+    </message>
+    <message>
+        <source>The %1 endpoint list did not load.</source>
+        <translation>未能加载%1接口列表。</translation>
+    </message>
+    <message>
+        <source>Could not list endpoints</source>
+        <translation>无法列出接口</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>%1 publishes no endpoints.</source>
+        <translation>%1 未提供接口。</translation>
+    </message>
+    <message>
+        <source>No endpoints</source>
+        <translation>暂无接口</translation>
+    </message>
+    <message>
+        <source>No %1 endpoints here</source>
+        <translation>此处没有%1接口</translation>
+    </message>
+    <message>
+        <source>%1 has no %2 endpoints. Show every region, or pick another category.</source>
+        <translation>%1 没有%2接口。请显示所有地区或选择其他类别。</translation>
+    </message>
+    <message>
+        <source>SHOW ALL REGIONS</source>
+        <translation>显示所有地区</translation>
+    </message>
+    <message>
+        <source>CLEAR SEARCH</source>
+        <translation>清空搜索</translation>
+    </message>
+    <message>
+        <source>No endpoint matches “%1”.</source>
+        <translation>没有与“%1”匹配的接口。</translation>
+    </message>
+    <message>
+        <source>No match</source>
+        <translation>无匹配项</translation>
+    </message>
+    <message>
+        <source>The endpoint list did not load, so there is nothing to run yet.</source>
+        <translation>接口列表未加载，暂时无法执行查询。</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>%1 publishes no endpoints to query.</source>
+        <translation>%1 未提供可查询的接口。</translation>
+    </message>
+    <message>
+        <source>No %1 endpoints in %2</source>
+        <translation>%2 中没有%1接口</translation>
+    </message>
+    <message>
+        <source>The region filter hides every endpoint of this category. Show every region, or pick another category above.</source>
+        <translation>地区筛选已隐藏此类别的全部接口。请显示所有地区，或在上方选择其他类别。</translation>
+    </message>
+    <message>
+        <source>No endpoint selected</source>
+        <translation>尚未选择接口</translation>
+    </message>
+    <message>
+        <source>Pick an endpoint in the list on the left.</source>
+        <translation>请从左侧列表选择一个接口。</translation>
+    </message>
+    <message>
+        <source>No data for these inputs</source>
+        <translation>当前输入没有对应数据</translation>
+    </message>
+    <message>
+        <source>%1 answered with an empty table — the market may be closed for the day, or the symbol matches nothing. Try another symbol.</source>
+        <translation>%1 返回了空表，可能当日休市或代码不匹配。请尝试其他代码。</translation>
+    </message>
+    <message>
+        <source>RUN AGAIN</source>
+        <translation>重新执行</translation>
+    </message>
+    <message>
+        <source>The query failed.</source>
+        <translation>查询失败。</translation>
+    </message>
+    <message>
+        <source>%1 needs an input</source>
+        <translation>%1 需要输入参数</translation>
+    </message>
+    <message>
+        <source>It needs a value for: %1. Type it in SYMBOL on the left and press EXECUTE.</source>
+        <translation>请在左侧的代码框中输入 %1 的值，再点击“执行”。</translation>
+    </message>
+    <message>
+        <source>RUN WITH %1</source>
+        <translation>使用 %1 执行</translation>
+    </message>
+    <message>
+        <source>Sample symbol</source>
+        <translation>示例代码</translation>
+    </message>
+    <message>
+        <source>TRY IT WITH</source>
+        <translation>试用示例</translation>
+    </message>
+    <message>
+        <source>The AKShare Python package is not installed in the terminal's Python environment.</source>
+        <translation>终端的 Python 环境尚未安装 AKShare 包。</translation>
+    </message>
+    <message>
+        <source>AKShare is not installed</source>
+        <translation>未安装 AKShare</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; PYTHON</source>
+        <translation>打开设置中的 Python 选项</translation>
+    </message>
+    <message>
+        <source>%1 is not available here</source>
+        <translation>此处无法使用 %1</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>The data source did not answer</source>
+        <translation>数据源无响应</translation>
+    </message>
+    <message>
+        <source>The source is limiting requests</source>
+        <translation>数据源限制了请求频率</translation>
+    </message>
+    <message>
+        <source>Retrying at once extends the block — wait a few minutes.</source>
+        <translation>立即重试会延长限制时间，请等待几分钟。</translation>
+    </message>
+    <message>
+        <source>Could not load %1</source>
+        <translation>无法加载 %1</translation>
+    </message>
+    <message>
+        <source>%1 — not used by this endpoint: %2</source>
+        <translation>%1 — 此接口不使用 %2</translation>
+    </message>
+    <message>
+        <source>// The first %1 of %2 rows — the TABLE view shows them all.</source>
+        <translation>// 仅显示前 %1 行，共 %2 行。切换到表格视图可查看全部。</translation>
+    </message>
+    <message>
+        <source>Preparing the JSON view…</source>
+        <translation>正在准备 JSON 视图…</translation>
+    </message>
+    <message>
+        <source>Asian stock quotes</source>
+        <translation>亚洲股票行情</translation>
+    </message>
+    <message>
+        <source>Asian stock price history</source>
+        <translation>亚洲股票历史价格</translation>
+    </message>
+    <message>
+        <source>Asian company financials</source>
+        <translation>亚洲公司财务数据</translation>
+    </message>
+    <message>
+        <source>Asian stock shareholders</source>
+        <translation>亚洲股票股东</translation>
+    </message>
+    <message>
+        <source>Asian fund flows</source>
+        <translation>亚洲资金流向</translation>
+    </message>
+    <message>
+        <source>Asian sector boards</source>
+        <translation>亚洲行业板块</translation>
+    </message>
+    <message>
+        <source>Margin &amp; Stock Connect</source>
+        <translation>融资融券与互联互通</translation>
+    </message>
+    <message>
+        <source>Asian hot stocks &amp; news</source>
+        <translation>亚洲热门股票与新闻</translation>
+    </message>
+    <message>
+        <source>China A-shares</source>
+        <translation>中国 A 股</translation>
+    </message>
+    <message>
+        <source>China B-shares</source>
+        <translation>中国 B 股</translation>
+    </message>
+    <message>
+        <source>Hong Kong stocks</source>
+        <translation>港股</translation>
+    </message>
+    <message>
+        <source>US-listed Chinese stocks</source>
+        <translation>在美上市中概股</translation>
+    </message>
+    <message>
+        <source>Asia Markets</source>
+        <translation>亚洲市场</translation>
+    </message>
+    <message>
+        <source>REALTIME</source>
+        <translation>实时行情</translation>
+    </message>
+    <message>
+        <source>HISTORICAL</source>
+        <translation>历史行情</translation>
+    </message>
+    <message>
+        <source>FINANCIAL</source>
+        <translation>财务</translation>
+    </message>
+    <message>
+        <source>HOLDERS</source>
+        <translation>股东</translation>
+    </message>
+    <message>
+        <source>FUND FLOW</source>
+        <translation>资金流向</translation>
+    </message>
+    <message>
+        <source>BOARDS</source>
+        <translation>板块</translation>
+    </message>
+    <message>
+        <source>MARGIN/HSGT</source>
+        <translation>融资融券与沪深港通</translation>
+    </message>
+    <message>
+        <source>HOT &amp; NEWS</source>
+        <translation>热点与新闻</translation>
     </message>
 </context>
 <context>
@@ -9571,6 +13393,42 @@ Click  + ADD SLOT  in the left panel to begin</source>
         <source>LAT: %1ms</source>
         <translation>延迟: %1ms</translation>
     </message>
+    <message>
+        <source>API:</source>
+        <translation>API：</translation>
+    </message>
+    <message>
+        <source>CHECKING</source>
+        <translation>检查中</translation>
+    </message>
+    <message>
+        <source>Fincept API %1 reachable — round trip %2 ms (checked %3)</source>
+        <translation>Fincept API %1 可用，往返耗时 %2 毫秒（检查时间 %3）</translation>
+    </message>
+    <message>
+        <source>Fincept API %1 unreachable: %2 (checked %3)</source>
+        <translation>无法连接 Fincept API %1：%2（检查时间 %3）</translation>
+    </message>
+    <message>
+        <source>OFFLINE</source>
+        <translation>离线</translation>
+    </message>
+    <message>
+        <source>ONLINE</source>
+        <translation>在线</translation>
+    </message>
+    <message>
+        <source>%1 — no quote received this session (no widget on screen is subscribed to this asset class)</source>
+        <translation>%1 本次会话尚未收到报价（屏幕上没有组件订阅此资产类别）</translation>
+    </message>
+    <message>
+        <source>%1 — newest quote %2 ago (%3)</source>
+        <translation>%1 最新报价来自 %2 前（%3）</translation>
+    </message>
+    <message>
+        <source>Fincept API health — probed every 30 s while the dashboard is visible</source>
+        <translation>仪表盘显示时，每 30 秒检查一次 Fincept API 连接状态</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::DashboardTemplates</name>
@@ -9621,6 +13479,784 @@ Click  + ADD SLOT  in the left panel to begin</source>
     <message>
         <source>News, sentiment, economic calendar and screener</source>
         <translation>新闻、情绪、经济日历和筛选器</translation>
+    </message>
+    <message>
+        <source>US rates</source>
+        <translation>美国利率</translation>
+    </message>
+    <message>
+        <source>US RATES</source>
+        <translation>美国利率</translation>
+    </message>
+    <message>
+        <source>Market Overview</source>
+        <translation>市场概览</translation>
+    </message>
+    <message>
+        <source>Your region at a glance: indices, sectors, risk regime, movers, news and the calendar</source>
+        <translation>纵览本地区的指数、板块、风险环境、异动股、新闻与财经日历</translation>
+    </message>
+    <message>
+        <source>Global Macro</source>
+        <translation>全球宏观</translation>
+    </message>
+    <message>
+        <source>Cross-asset view: world indices by session, rates, FX, commodities, volatility and the macro calendar</source>
+        <translation>跨资产观察各交易时段的全球指数、利率、外汇、大宗商品、波动率与宏观日历</translation>
+    </message>
+    <message>
+        <source>World</source>
+        <translation>全球</translation>
+    </message>
+    <message>
+        <source>Equities Trader</source>
+        <translation>股票交易</translation>
+    </message>
+    <message>
+        <source>Single names in play: quote and candles, movers, watchlist, screener, sectors and breadth</source>
+        <translation>跟踪活跃个股的报价和 K 线，查看异动股、自选股、选股器、板块和市场广度</translation>
+    </message>
+    <message>
+        <source>Your portfolio's value, performance, allocation and risk, with its earnings, news and market context</source>
+        <translation>投资组合的市值、绩效、配置、风险及相关财报、新闻和市场环境</translation>
+    </message>
+    <message>
+        <source>Portfolio tiles need a portfolio — they show how to create one</source>
+        <translation>投资组合组件需要先创建投资组合，组件内有创建说明</translation>
+    </message>
+    <message>
+        <source>Crypto Desk</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>Top coins, BTC candles, returns by period, market cap and dominance, crypto stocks and ETFs, crypto news and the risk regime</source>
+        <translation>主流币种、BTC K 线、区间收益、市值和占比、加密概念股与 ETF、加密新闻和风险环境</translation>
+    </message>
+    <message>
+        <source>Top coins</source>
+        <translation>主流币种</translation>
+    </message>
+    <message>
+        <source>Coins</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Crypto stocks &amp; ETFs</source>
+        <translation>加密概念股与 ETF</translation>
+    </message>
+    <message>
+        <source>CRYPTO STOCKS &amp; ETFS</source>
+        <translation>加密概念股与 ETF</translation>
+    </message>
+    <message>
+        <source>FX &amp; Rates</source>
+        <translation>外汇与利率</translation>
+    </message>
+    <message>
+        <source>Currencies against rates: FX and the cross matrix, US yields and the curve, EUR/USD candles, currency performance and the data calendar</source>
+        <translation>对照汇率和利率，查看外汇行情与交叉汇率矩阵、美债收益率及曲线、EUR/USD K 线、货币表现和数据日历</translation>
+    </message>
+    <message>
+        <source>Currencies</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>Volatility &amp; Risk</source>
+        <translation>波动率与风险</translation>
+    </message>
+    <message>
+        <source>The price of protection: VIX family and futures curve, market risk, risk regime, breadth and sector rotation</source>
+        <translation>观察对冲成本，涵盖 VIX 系列及期货曲线、市场风险、风险环境、市场广度与板块轮动</translation>
+    </message>
+    <message>
+        <source>News &amp; Geopolitics</source>
+        <translation>新闻与地缘政治</translation>
+    </message>
+    <message>
+        <source>Headlines with impact, geopolitics and energy news, commodities, prediction markets and the world's indices</source>
+        <translation>附带影响程度的头条、地缘政治与能源新闻、大宗商品、预测市场和全球指数</translation>
+    </message>
+    <message>
+        <source>Research Desk</source>
+        <translation>研究工作台</translation>
+    </message>
+    <message>
+        <source>From screen to conviction: quality screen, quote and one-year chart, earnings calendar, sector trends and news</source>
+        <translation>从筛选到判断，查看质量选股、报价、一年走势图、财报日历、板块趋势和新闻</translation>
+    </message>
+    <message>
+        <source>India Markets</source>
+        <translation>印度市场</translation>
+    </message>
+    <message>
+        <source>Nifty, Sensex and Bank Nifty, NSE sectors, FII / DII flows, India VIX, rupee and Indian news</source>
+        <translation>Nifty、Sensex、Bank Nifty、NSE 板块、FII / DII 资金流、印度 VIX、卢比和印度新闻</translation>
+    </message>
+    <message>
+        <source>Asia-Pacific</source>
+        <translation>亚太市场</translation>
+    </message>
+    <message>
+        <source>The Asian session: regional indices and their trends, exchange clocks, Asian FX, Japan's sectors and movers, Asian news</source>
+        <translation>亚洲交易时段的区域指数与趋势、交易所时钟、亚洲外汇、日本板块与异动股、亚洲新闻</translation>
+    </message>
+    <message>
+        <source>Its own Asia-Pacific lists of indices and currencies; the sector map, movers and commodities use the Japan profile</source>
+        <translation>使用独立的亚太指数与货币列表，板块图、异动股和大宗商品采用日本市场配置</translation>
+    </message>
+    <message>
+        <source>Europe</source>
+        <translation>欧洲市场</translation>
+    </message>
+    <message>
+        <source>Euro Stoxx, DAX and CAC, STOXX 600 sectors, euro crosses, the euro-area curve, energy and the ECB calendar</source>
+        <translation>Euro Stoxx、DAX、CAC、STOXX 600 板块、欧元交叉汇率、欧元区收益率曲线、能源和欧洲央行日历</translation>
+    </message>
+    <message>
+        <source>Quant / Systematic</source>
+        <translation>量化与系统化交易</translation>
+    </message>
+    <message>
+        <source>Regime and internals: sector trends, volatility, market risk, factor screen, most active, breadth, your scans and runs</source>
+        <translation>观察市场环境及内部结构，包括板块趋势、波动率、市场风险、因子选股、活跃股、市场广度、扫描和运行记录</translation>
+    </message>
+    <message>
+        <source>Scan alerts and automation runs fill in once you run strategies from Algo Trading</source>
+        <translation>在算法交易中运行策略后，即可查看扫描提醒与自动化运行记录</translation>
+    </message>
+    <message>
+        <source>Focus</source>
+        <translation>专注模式</translation>
+    </message>
+    <message>
+        <source>Minimal: headline indices, one large chart, your watchlist, the news and a note — one screen</source>
+        <translation>一屏简览主要指数、大图表、自选股、新闻和笔记</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+The day's tone in your region: do indices, sectors and cross-asset risk tell the same story, and what on the calendar could change it?
+
+**Read together**
+
+- **Indices + sector map** — a rally led by defensives (staples, utilities, health care) is weaker than one led by cyclicals and financials.
+- **Risk-on / risk-off + breadth** — an index making highs while the score falls or breadth narrows is a divergence to respect.
+- **Top movers + news** — a big move with a headline behind it is information; one without is often flow.
+- **FX + commodities** — a firm dollar with soft copper usually leans against risk appetite.
+
+**Routine**
+
+1. Before the open: today's high-importance releases and their times.
+2. At the open: is sector leadership the same as yesterday?
+3. Midday: breadth and the risk score against the index.
+4. Close: write down what moved and why.
+
+**Track**
+
+Central-bank decisions, inflation and jobs data, large-cap earnings in your region, index rebalances.</source>
+        <translation>**关注要点**
+
+本地区今日走势如何？指数、板块与跨资产风险信号是否一致？哪些日历事件可能改变行情？
+
+**对照观察**
+
+- **指数与板块地图** · 必需消费品、公用事业和医疗保健等防御板块领涨时，涨势通常弱于周期和金融板块领涨时。
+- **风险偏好与市场广度** · 指数创新高时，若风险偏好评分下滑或上涨范围收窄，应留意背离。
+- **异动股与新闻** · 大幅波动若有新闻佐证，往往反映新信息。没有消息时，可能由资金流驱动。
+- **外汇与大宗商品** · 美元走强、铜价走弱通常不利于风险偏好。
+
+**日常检查**
+
+1. 盘前核对今日重要数据和发布时间。
+2. 开盘时查看领涨板块是否与昨日相同。
+3. 午间对比市场广度、风险评分和指数。
+4. 收盘时记录哪些资产出现异动及其原因。
+
+**持续跟踪**
+
+央行决议、通胀和就业数据、本地区大盘股财报、指数调仓。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+How growth, inflation and policy expectations move through rates, currencies, commodities and equities — and where regions disagree.
+
+**Read together**
+
+- **Yield curve + US rates** — steepening because short yields fall usually prices rate cuts; steepening because long yields rise points to inflation or term-premium worries.
+- **FX cross matrix** — one currency moving against all others is that currency's story; a broad dollar bid while equities fall is a stress signal.
+- **Commodities** — copper against gold reads growth against fear; oil feeds inflation expectations.
+- **Volatility term structure** — front months above later months mark acute stress.
+- **Global indices by session** — does a move carry from Asia to Europe to the US?
+
+**Routine**
+
+1. Europe open: what moved overnight, and why.
+2. Calendar: central banks and tier-one data today.
+3. After each release: curve, dollar and gold first — equities follow.
+4. Weekly: compare 1M and YTD across regions for a change of regime.
+
+**Track**
+
+Policy-rate decisions and minutes, CPI, payrolls, PMIs, GDP, central-bank speeches, OPEC+ meetings, government bond auctions.</source>
+        <translation>**关注要点**
+
+增长、通胀和政策预期如何影响利率、货币、大宗商品和股票？哪些地区走势分化？
+
+**对照观察**
+
+- **收益率曲线与美国利率** · 短端收益率下降导致曲线变陡，常反映降息预期。长端收益率上升导致曲线变陡，则可能反映对通胀或期限溢价的担忧。
+- **交叉汇率矩阵** · 一种货币对其他货币全面波动时，原因多在该货币一方。股市下跌且美元普遍走强是市场承压的信号。
+- **大宗商品** · 铜金比反映增长预期和避险情绪的强弱，油价影响通胀预期。
+- **波动率期限结构** · 近月高于远月意味着短期压力突出。
+- **各交易时段全球指数** · 行情是否从亚洲延续至欧洲和美国？
+
+**日常检查**
+
+1. 欧洲开盘时回顾隔夜行情及原因。
+2. 查看当日央行活动和重要数据日历。
+3. 每次数据发布后，先看收益率曲线、美元和黄金，再看股票。
+4. 每周比较各地区近 1 个月及年初至今的表现，判断市场环境是否改变。
+
+**持续跟踪**
+
+政策利率决议和会议纪要、CPI、非农就业、PMI、GDP、央行官员讲话、OPEC+ 会议及国债拍卖。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+Single names in play today — why they move, and whether volume, the sector and the tape support the move.
+
+**Read together**
+
+- **Top movers, REL VOL column** — a move on high relative volume is real participation; on low volume it fades more easily.
+- **Quote + candles** — where is price against the prior day's range and the 52-week range?
+- **Sector map** — moving with the sector is beta; against it is stock-specific: read the news.
+- **Breadth** — buying into narrowing breadth is fighting the tape.
+
+**Routine**
+
+1. Pre-market: build the list from movers, news and today's earnings.
+2. Mark levels on each name: prior high and low, gaps, 52-week extremes.
+3. First hour: let the open settle; watch relative volume.
+4. After the close: log entries, exits and what you would repeat.
+
+**Track**
+
+Earnings dates of your names, index rebalances, options expiry days, ex-dividend dates, lock-up expiries.
+
+*Tip: the tiles share link group A — click a name in movers, the watchlist or the screener and the quote and the chart follow it. Change a tile's group badge to take it out of the link.*</source>
+        <translation>**关注要点**
+
+今日哪些个股活跃？为何异动？成交量、板块和盘面是否支持当前走势？
+
+**对照观察**
+
+- **异动榜的相对成交量** · 高相对成交量反映参与度高，低成交量的异动更容易消退。
+- **报价与 K 线** · 现价在昨日区间和 52 周区间的什么位置？
+- **板块地图** · 跟随板块多为贝塔效应，逆势则可能与个股有关，需查看新闻。
+- **市场广度** · 上涨范围收窄时买入，可能面临整体盘面的阻力。
+
+**日常检查**
+
+1. 盘前结合异动榜、新闻和当日财报列出关注标的。
+2. 标注各股前一日高低点、跳空缺口和 52 周极值。
+3. 开盘首小时等待走势稳定，观察相对成交量。
+4. 盘后记录入场、出场及值得重复的操作。
+
+**持续跟踪**
+
+关注个股的财报日、指数调仓、期权到期日、除息日和限售股解禁日。
+
+*组件默认加入联动组 A。在异动榜、自选股或选股器中点击标的，报价和图表将同步切换。更改组件的组标记即可退出联动。*</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+The portfolio first — value, P&amp;L, risk and what drives it — then the market context that explains it.
+
+**Read together**
+
+- **Performance vs benchmark** — time-weighted returns separate your decisions from deposits and withdrawals.
+- **Portfolio risk** — compare each holding's share of risk with its weight: a small position carrying a large share of risk deserves a look.
+- **Beta + market regime** — high beta into a rising volatility regime deepens drawdowns.
+- **Earnings calendar (your symbols) + news** — know the event risk before it lands.
+
+**Routine**
+
+1. Daily: which holdings explain most of today's P&amp;L?
+2. Weekly: risk shares against target weights; note the drift.
+3. Before a busy earnings week: review the size of reporting positions.
+4. Monthly: return against the benchmark, and why.
+
+**Track**
+
+Earnings and dividend dates of holdings, rebalancing dates, cash flows, benchmark changes.
+
+*No portfolio yet? Create or import one in the Portfolio screen — the portfolio tiles fill in by themselves.*</source>
+        <translation>**关注要点**
+
+先查看投资组合的市值、盈亏、风险及其来源，再结合市场环境分析原因。
+
+**对照观察**
+
+- **绩效与基准** · 时间加权收益率可剔除出入金的影响，便于评估投资决策。
+- **投资组合风险** · 比较各持仓的风险贡献和权重，留意权重小但风险占比高的持仓。
+- **贝塔系数与市场环境** · 波动率上升时，高贝塔系数会加深回撤。
+- **持仓财报日历与新闻** · 提前识别事件风险。
+
+**日常检查**
+
+1. 每日找出对当日盈亏贡献最大的持仓。
+2. 每周对照风险占比和目标权重，记录偏离。
+3. 财报密集周前复核即将发布业绩的持仓规模。
+4. 每月比较组合和基准收益，分析原因。
+
+**持续跟踪**
+
+持仓的财报和分红日期、再平衡日期、现金流及基准变化。
+
+*还没有投资组合？在投资组合页面新建或导入，相关组件就会自动显示数据。*</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+A market that never closes: bitcoin's lead, rotation across major coins, liquidity and risk appetite.
+
+**Read together**
+
+- **BTC dominance (crypto overview)** — rising dominance with falling prices is risk-off inside crypto; falling dominance with rising prices is rotation into altcoins.
+- **Returns by period** — a coin leading over 1W and 1M but lagging today is a pullback in a trend; the reverse is often a squeeze.
+- **Crypto stocks &amp; ETFs** — spot ETFs and listed crypto firms show how traditional money is positioned; they only trade in exchange hours, coins never stop.
+- **Risk-on / risk-off** — crypto often trades with broad risk appetite; a divergence is information.
+
+**Routine**
+
+1. Start of day: the overnight range of BTC and ETH on the chart.
+2. Dominance and trending coins: is money rotating?
+3. Before a trade: does volume confirm the move?
+4. Set alerts at your levels — the market keeps moving while you are away.
+
+**Track**
+
+Token unlocks, exchange listings and delistings, network upgrades, spot ETF flows, US inflation data and Fed decisions, regulatory announcements.</source>
+        <translation>**关注要点**
+
+在全天候交易的市场里，跟踪比特币的主导地位、主流币种轮动、流动性和风险偏好。
+
+**对照观察**
+
+- **BTC 市值占比（加密市场概览）** · 占比上升且价格下跌，反映加密市场内部避险。占比下降且价格上涨，可能是资金转向其他币种。
+- **区间收益率** · 近 1 周和 1 个月领先但今日落后的币种，可能处于趋势中的回调期。相反的表现常见于逼仓。
+- **加密概念股与 ETF** · 现货 ETF 和上市加密企业反映传统资金的布局。它们仅在交易所开市时交易，币种则全天交易。
+- **风险偏好与避险情绪** · 加密资产经常跟随整体风险偏好波动，背离时值得关注。
+
+**日常检查**
+
+1. 每日先在图上查看 BTC 和 ETH 的隔夜区间。
+2. 结合市值占比和热门币种判断资金是否轮动。
+3. 交易前查看成交量是否支持当前走势。
+4. 在关键价位设置提醒，离开屏幕后行情仍在变化。
+
+**持续跟踪**
+
+代币解锁、交易所上下架、网络升级、现货 ETF 资金流、美国通胀数据、美联储决议和监管公告。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+The price of money: rate differentials drive currencies, and central banks drive both.
+
+**Read together**
+
+- **US rates + yield curve** — the 2-year yield tracks policy expectations, the 10-year adds growth and term premium; MOVE is the bond market's volatility gauge.
+- **FX cross matrix** — a currency moving against all others colours its whole row; when that row is the dollar's, it is a dollar story, not a story about the other currencies.
+- **Currency performance by period** — separates today's noise from the 1M and YTD trend.
+- **Candles** (EUR/USD by default — change it with the gear) — mark the range before a release and compare after.
+
+**Routine**
+
+1. Calendar: decisions and data for the currencies you trade.
+2. Before a release: note the 2-year yield and the dollar; compare after.
+3. On risk-off days: watch the yen and the franc crosses for haven demand.
+4. Week end: which central-bank expectations shifted?
+
+**Track**
+
+Rate decisions and statements, CPI, employment, PMIs, retail sales, minutes, month-end and quarter-end fixings.</source>
+        <translation>**关注要点**
+
+观察资金价格。利差推动汇率变化，央行政策同时影响两者。
+
+**对照观察**
+
+- **美国利率与收益率曲线** · 2 年期收益率反映政策预期，10 年期还包含增长预期和期限溢价。MOVE 衡量债市波动率。
+- **交叉汇率矩阵** · 一种货币相对其他货币普遍变动，会影响整行颜色。若是美元这一行，重点看美元自身的变化。
+- **分区间货币表现** · 区分当日波动与近 1 个月和年初至今的趋势。
+- **K 线** · 默认 EUR/USD，可点击齿轮修改。数据发布前标记价格区间，发布后对比。
+
+**日常检查**
+
+1. 查看相关货币的利率决议和数据日历。
+2. 数据发布前记录 2 年期收益率和美元水平，发布后比较。
+3. 避险日观察日元和瑞郎交叉汇率，判断避险需求。
+4. 周末回顾哪些央行的政策预期发生变化。
+
+**持续跟踪**
+
+利率决议及声明、CPI、就业、PMI、零售销售、会议纪要、月末和季末定盘汇率。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+The price of protection and the shape of the market underneath the index.
+
+**Read together**
+
+- **VIX futures curve** — later months above spot (contango) is the calm norm; spot above later months (backwardation) shows near-term stress.
+- **Implied vs realised (market risk)** — implied well above realised means protection is expensive; below it, complacency.
+- **VVIX** — volatility of volatility rising ahead of the VIX can flag a regime change.
+- **Breadth + sector map** — participation shrinking under a steady index often comes before volatility.
+- **Risk-on / risk-off** — note which of its inputs turns first.
+
+**Routine**
+
+1. Morning: curve shape and the VIX / VIX3M ratio.
+2. Implied against realised volatility for your region.
+3. Around macro events: implied volatility before, and after.
+4. Weekly: each index's distance from its 52-week high.
+
+**Track**
+
+Options expiries, VIX settlement days, central-bank and CPI days, index rebalances, earnings of index heavyweights.</source>
+        <translation>**关注要点**
+
+关注对冲成本和指数背后的市场结构。
+
+**对照观察**
+
+- **VIX 期货曲线** · 远月高于现货（升水）常见于平静期，现货高于远月（贴水）显示近期承压。
+- **隐含与已实现波动率（市场风险）** · 隐含波动率显著高于已实现波动率，说明对冲昂贵。低于后者则可能反映市场过于乐观。
+- **VVIX** · 波动率的波动率若先于 VIX 上升，可能预示市场环境变化。
+- **市场广度与板块地图** · 指数平稳而参与度下降，往往预示波动将要加大。
+- **风险偏好与避险情绪** · 观察哪项输入率先转向。
+
+**日常检查**
+
+1. 早间查看曲线形态和 VIX / VIX3M 比率。
+2. 比较本地区隐含波动率和已实现波动率。
+3. 对比宏观事件前后的隐含波动率。
+4. 每周查看各指数距 52 周高点的幅度。
+
+**持续跟踪**
+
+期权到期日、VIX 结算日、央行决议日、CPI 发布日、指数调仓和指数权重股财报。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+Events before they become prices — conflicts, elections, sanctions, supply shocks — and how markets price them.
+
+**Read together**
+
+- **Headlines with impact tags** — one high-impact headline can outweigh many routine ones.
+- **Geopolitics and energy headlines + commodities** — supply risks show up first in oil, gas, metals and grains.
+- **Prediction markets** — the crowd's probability of an outcome; watch the change after news.
+- **Risk-on / risk-off + global indices** — is the event treated as local or as systemic?
+
+**Routine**
+
+1. Morning: high-impact headlines across regions.
+2. For each developing story: which asset would be hit first? Check it.
+3. Compare prediction-market odds before and after major headlines.
+4. Keep a short log below: event, date, market reaction.
+
+**Track**
+
+Elections and referendums, sanctions decisions, OPEC+ meetings, summits, emergency central-bank actions, shipping-lane disruptions.</source>
+        <translation>**关注要点**
+
+跟踪冲突、选举、制裁和供应冲击等事件，观察市场如何定价。
+
+**对照观察**
+
+- **影响程度标签** · 一条高影响头条可能比多条常规新闻更重要。
+- **地缘政治、能源头条与大宗商品** · 供应风险往往先体现在石油、天然气、金属和谷物价格中。
+- **预测市场** · 观察市场对结果的概率估计在消息发布后如何变化。
+- **风险偏好与全球指数** · 市场认为事件影响仅限当地，还是存在系统性风险？
+
+**日常检查**
+
+1. 早间浏览各地区高影响头条。
+2. 针对正在发展的事件，判断最先受影响的资产并核对走势。
+3. 比较重大新闻发布前后的预测市场赔率。
+4. 在下方简记事件、日期及市场反应。
+
+**持续跟踪**
+
+选举与公投、制裁决定、OPEC+ 会议、峰会、央行紧急行动和航道中断。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+Ideas on their way from a screen to conviction: valuation, quality, trend and catalysts.
+
+**Read together**
+
+- **Screener** (quality by default — switch to value, dividend, growth or defensive) — a starting list, not a conclusion.
+- **Quote card + candles** — valuation context, range position and trend.
+- **Earnings calendar** — the next catalyst for each name.
+- **Sector map (1M)** — is the idea swimming with or against its sector?
+
+**Routine**
+
+1. Run one screen; pick a few names worth a deeper look.
+2. For each: trend, valuation, next earnings date.
+3. Read the recent news; write the thesis and what would prove it wrong.
+4. Keep the survivors on a watchlist; revisit after their results.
+
+**Track**
+
+Earnings and guidance, investor days, index inclusions, rating changes, insider transactions.</source>
+        <translation>**关注要点**
+
+从初筛到形成判断，关注估值、质量、趋势和催化因素。
+
+**对照观察**
+
+- **选股器** · 默认按质量筛选，也可切换到价值、股息、成长或防御。筛选结果仅供进一步研究。
+- **报价与 K 线** · 结合估值背景、价格区间位置和趋势。
+- **财报日历** · 查看每只股票的下一个催化因素。
+- **板块地图（1 个月）** · 标的走势与所在板块一致吗？
+
+**日常检查**
+
+1. 执行一次筛选，挑选几只值得深入研究的股票。
+2. 逐一核对趋势、估值和下次财报日期。
+3. 阅读近期新闻，写下投资逻辑和推翻它的条件。
+4. 将通过筛选的标的加入自选股，业绩公布后再评估。
+
+**持续跟踪**
+
+财报和业绩指引、投资者日、纳入指数、评级变化和内部人交易。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+Indian equities and the flows behind them — foreign against domestic institutions, the banks, the rupee and India VIX.
+
+**Read together**
+
+- **FII / DII flows** — foreign selling absorbed by domestic buying tends to keep the index in a range; both selling is a stronger negative.
+- **Bank Nifty against Nifty 50** — banks are the heaviest sector, so their leadership sets the index's tone.
+- **India VIX (market risk)** — rising into expiry or events signals hedging demand.
+- **USD/INR + sector map** — a weaker rupee tends to help IT and pharma exporters.
+
+**Routine**
+
+1. Pre-open: global cues (US close, Asia), the previous day's FII / DII, overnight news.
+2. Open: sector leadership; Bank Nifty against Nifty.
+3. Into the close: India VIX and the movers.
+4. Evening: the day's provisional flow figures.
+
+**Track**
+
+RBI policy meetings, F&amp;O expiry days, the Union Budget, CPI and IIP releases, results season, US Fed decisions.</source>
+        <translation>**关注要点**
+
+观察印度股市和资金流向，比较境外与境内机构动向，关注银行股、卢比及印度 VIX。
+
+**对照观察**
+
+- **FII / DII 资金流** · 境外机构卖盘被境内机构买盘承接时，指数常维持区间震荡。两者同时卖出时，利空信号更强。
+- **Bank Nifty 与 Nifty 50** · 银行是权重最高的板块，其走势主导指数表现。
+- **印度 VIX（市场风险）** · 到期日或重大事件前走高，反映对冲需求上升。
+- **USD/INR 与板块地图** · 卢比贬值通常有利于 IT 和制药出口商。
+
+**日常检查**
+
+1. 盘前查看美股收盘、亚洲行情、前一日 FII / DII 和隔夜新闻。
+2. 开盘观察领涨板块，对比 Bank Nifty 和 Nifty。
+3. 临近收盘查看印度 VIX 和异动股。
+4. 晚间查看当日初步资金流数据。
+
+**持续跟踪**
+
+印度央行政策会议、期货期权到期日、联邦预算、CPI 和工业生产指数（IIP）、财报季及美联储决议。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+The first sessions of the trading day — Tokyo, Hong Kong, Shanghai, Seoul, Taipei, Mumbai, Sydney — and how they set up Europe and the US.
+
+**Read together**
+
+- **Session clock** — which markets are open, at lunch or closed; Tokyo, Hong Kong and Shanghai pause at midday.
+- **Indices + performance by period** — today's move against each market's trend.
+- **Yen and yuan** — yen strength often comes with risk-off; yuan moves feed into Hong Kong and the commodity currencies.
+- **Commodities** — copper and gold matter for Australia; oil for importers such as Japan, Korea and India.
+
+**Routine**
+
+1. Before Tokyo opens: the US close, futures, data from China and Japan.
+2. Hong Kong and Shanghai open: China-sensitive names and the yuan.
+3. Midday: chip-heavy Taiwan and Korea.
+4. Before Europe opens: summarise the session.
+
+**Track**
+
+BoJ, PBoC and RBA decisions, China activity data, Japanese wage and inflation data, regional holidays such as Lunar New Year and Golden Week.</source>
+        <translation>**关注要点**
+
+东京、香港、上海、首尔、台北、孟买和悉尼等先开市的市场如何影响欧美交易时段？
+
+**对照观察**
+
+- **交易时钟** · 查看各市场开盘、午休与收盘状态。东京、香港和上海均有午休。
+- **指数与区间表现** · 将今日涨跌与各市场趋势对照。
+- **日元与人民币** · 日元走强常伴随避险情绪。人民币波动会影响港股及商品货币。
+- **大宗商品** · 铜和黄金对澳大利亚影响较大，石油则影响日本、韩国和印度等进口国。
+
+**日常检查**
+
+1. 东京开盘前查看美股收盘、期货及中日数据。
+2. 香港和上海开盘时关注对中国市场敏感的股票和人民币。
+3. 午间查看芯片股权重较高的台湾和韩国市场。
+4. 欧洲开盘前总结亚洲行情。
+
+**持续跟踪**
+
+日本央行、中国人民银行和澳大利亚央行决议、中国经济活动数据、日本工资及通胀数据、春节和黄金周等地区假期。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+Eurozone equities, the euro, the euro-area curve and energy prices.
+
+**Read together**
+
+- **Sector map (STOXX 600 sectors)** — banks tend to lead when yields rise; autos and luxury are sensitive to demand from China.
+- **Euro-area curve + EUR crosses** — rate expectations against the euro's moves.
+- **EUR/CHF** — a falling rate is a haven signal.
+- **Energy (Dutch TTF gas, Brent)** — Europe's input costs and inflation expectations.
+
+**Routine**
+
+1. Before the open: the Asia close, US futures, overnight news.
+2. Early session: national data from Germany and France, and sector leadership.
+3. ECB speakers and euro-area data: watch the curve and the euro react.
+4. US open: does European leadership hold?
+
+**Track**
+
+ECB meetings and accounts, flash PMIs, HICP inflation, German Ifo and ZEW surveys, national elections, EU summits, gas-storage reports.</source>
+        <translation>**关注要点**
+
+关注欧元区股票、欧元、欧元区收益率曲线和能源价格。
+
+**对照观察**
+
+- **板块地图（STOXX 600 板块）** · 收益率上升时银行股常领涨，汽车和奢侈品板块对中国需求敏感。
+- **欧元区收益率曲线与欧元交叉汇率** · 对照利率预期和欧元走势。
+- **EUR/CHF** · 汇率下跌是避险信号。
+- **能源（荷兰 TTF 天然气、布伦特原油）** · 反映欧洲的投入成本和通胀预期。
+
+**日常检查**
+
+1. 盘前查看亚洲收盘、美国期货和隔夜新闻。
+2. 开盘后关注德国、法国数据及领涨板块。
+3. 欧洲央行官员讲话或欧元区数据发布时，观察收益率曲线和欧元反应。
+4. 美股开盘时，欧洲领涨板块能否延续强势？
+
+**持续跟踪**
+
+欧洲央行会议及纪要、PMI 初值、调和消费者价格指数（HICP）、德国 Ifo 和 ZEW 调查、各国选举、欧盟峰会和天然气库存报告。</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+Market internals and regime — trend, breadth, volatility and dispersion — the inputs systematic rules depend on.
+
+**Read together**
+
+- **Sparklines** — many trends on one screen; divergences stand out.
+- **Volatility curve + market risk** — the regime filter for position sizing.
+- **Screener (low beta) + most active** — which factor or names carry the tape.
+- **Scan alerts + automation runs** — your strategies' signals and whether every run succeeded.
+
+**Routine**
+
+1. Before the open: overnight runs and any failures.
+2. Does today's regime match what each strategy assumes?
+3. Act on scan alerts by the rules, not by the story.
+4. Weekly: live behaviour against the backtest.
+
+**Track**
+
+Data-provider outages, index reconstitutions, futures rolls and expiries, exchange holidays, corporate actions on traded symbols.
+
+*Scan alerts and automation runs fill in once you run strategies from Algo Trading.*</source>
+        <translation>**关注要点**
+
+观察系统化规则所依赖的市场内部结构与环境，包括趋势、市场广度、波动率和离散程度。
+
+**对照观察**
+
+- **迷你走势图** · 在一屏对比多条趋势，更容易发现背离。
+- **波动率曲线与市场风险** · 结合市场环境判断仓位规模。
+- **选股器（低贝塔）与最活跃标的** · 观察哪些因子或个股主导行情。
+- **扫描提醒与自动化运行记录** · 查看策略信号及各次运行是否成功。
+
+**日常检查**
+
+1. 盘前检查隔夜运行及失败记录。
+2. 核对今日市场环境是否符合各策略假设。
+3. 按策略规则处理扫描提醒，避免受市场叙事影响。
+4. 每周对照实际表现与回测结果。
+
+**持续跟踪**
+
+数据源中断、指数成分调整、期货移仓及到期、交易所假期和交易标的的公司行动。
+
+*在算法交易中运行策略后，即可查看扫描提醒和自动化运行记录。*</translation>
+    </message>
+    <message>
+        <source>**What this desk watches**
+
+Only what you need: the headline indices, your own list, one chart and the news.
+
+**Read together**
+
+- **Indices** — the market's mood at a glance.
+- **Watchlist** — your saved list; double-click any name to open it in Equity Research.
+- **Chart** — follows the name you click in the indices or the watchlist (link group A); set it with the gear.
+
+**Routine**
+
+1. Glance: does anything need a closer look?
+2. If it does, open a fuller desk from RESET → templates.
+
+**Track**
+
+Write here the two or three things you are watching this week.</source>
+        <translation>**关注要点**
+
+集中查看主要指数、自选股、一张图表和新闻。
+
+**对照观察**
+
+- **指数** · 快速了解市场情绪。
+- **自选股** · 查看已保存的列表，双击任意标的即可在个股研究中打开。
+- **图表** · 跟随在指数或自选股中点击的标的（联动组 A），点击齿轮可配置。
+
+**日常检查**
+
+1. 快速浏览，找出值得进一步查看的内容。
+2. 如需更多信息，通过“重置 → 模板”打开更完整的工作台。
+
+**持续跟踪**
+
+在这里记下本周关注的两三件事。</translation>
     </message>
 </context>
 <context>
@@ -9676,6 +14312,90 @@ Click  + ADD SLOT  in the left panel to begin</source>
     <message>
         <source>OFFLINE</source>
         <translation>离线</translation>
+    </message>
+    <message>
+        <source>Save layout</source>
+        <translation>保存布局</translation>
+    </message>
+    <message>
+        <source>LAYOUTS</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <source>Named layouts: save, switch, export and import</source>
+        <translation>保存、切换、导出和导入命名布局</translation>
+    </message>
+    <message>
+        <source>Compact density (on: denser rows, the templates' design) — click for the roomier layout</source>
+        <translation>紧凑模式下行距较小，符合模板设计。点击切换为宽松布局</translation>
+    </message>
+    <message>
+        <source>Show / hide the Market Pulse panel</source>
+        <translation>显示或隐藏市场脉搏面板</translation>
+    </message>
+    <message>
+        <source>Force-refresh all live data on the dashboard (F5)</source>
+        <translation>强制刷新仪表盘上的所有实时数据（F5）</translation>
+    </message>
+    <message>
+        <source>Add a widget to the dashboard (Ctrl+N)</source>
+        <translation>向仪表盘添加组件（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>Save the current widget layout (Ctrl+S)</source>
+        <translation>保存当前组件布局（Ctrl+S）</translation>
+    </message>
+    <message>
+        <source>Replace the current layout with a template</source>
+        <translation>使用模板替换当前布局</translation>
+    </message>
+    <message>
+        <source>Market region — sets the default indices, FX, commodities, sectors, movers and venues of every tile</source>
+        <translation>市场地区决定各组件默认显示的指数、外汇、大宗商品、板块、异动股及交易场所</translation>
+    </message>
+    <message>
+        <source>Market region (inferred from your system locale) — sets the default indices, FX, commodities, sectors, movers and venues of every tile</source>
+        <translation>市场地区（按系统区域推断）决定各组件默认显示的指数、外汇、大宗商品、板块、异动股及交易场所</translation>
+    </message>
+    <message>
+        <source>Clock — click to toggle UTC / local time</source>
+        <translation>点击时钟切换 UTC 和本地时间</translation>
+    </message>
+    <message>
+        <source>Feed status</source>
+        <translation>行情源状态</translation>
+    </message>
+    <message>
+        <source>Widget count</source>
+        <translation>组件数量</translation>
+    </message>
+    <message>
+        <source>Compact density</source>
+        <translation>紧凑模式</translation>
+    </message>
+    <message>
+        <source>Show or hide the Market Pulse panel</source>
+        <translation>显示或隐藏市场脉搏面板</translation>
+    </message>
+    <message>
+        <source>Refresh all dashboard data</source>
+        <translation>刷新所有仪表盘数据</translation>
+    </message>
+    <message>
+        <source>Add widget</source>
+        <translation>添加组件</translation>
+    </message>
+    <message>
+        <source>Reset layout from a template</source>
+        <translation>按模板重置布局</translation>
+    </message>
+    <message>
+        <source>Market region</source>
+        <translation>市场地区</translation>
+    </message>
+    <message>
+        <source>Named layouts</source>
+        <translation>命名布局</translation>
     </message>
 </context>
 <context>
@@ -22512,6 +27232,134 @@ to reset your PIN and regain access.</source>
         <source>Backtest This Symbol</source>
         <translation>回测此代码</translation>
     </message>
+    <message>
+        <source>Open in Equity Research</source>
+        <translation>在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>Open in Equity Trading</source>
+        <translation>在股票交易中打开</translation>
+    </message>
+    <message>
+        <source>Open in News</source>
+        <translation>在新闻中打开</translation>
+    </message>
+    <message>
+        <source>Add to Watchlist</source>
+        <translation>加入自选股</translation>
+    </message>
+    <message>
+        <source>PANEL</source>
+        <translation>面板</translation>
+    </message>
+    <message>
+        <source>...and %1 more</source>
+        <translation>另有 %1 项</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n symbol(s) in this panel</source>
+        <translation>
+            <numerusform>此面板有 %n 个代码</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>列</translation>
+    </message>
+    <message>
+        <source>Edit panel...</source>
+        <translation>编辑面板…</translation>
+    </message>
+    <message>
+        <source>Maximise</source>
+        <translation>最大化</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>还原</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>移动</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>向左</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>向右</translation>
+    </message>
+    <message>
+        <source>Up</source>
+        <translation>向上</translation>
+    </message>
+    <message>
+        <source>Down</source>
+        <translation>向下</translation>
+    </message>
+    <message>
+        <source>Export (CSV)...</source>
+        <translation>导出 CSV…</translation>
+    </message>
+    <message>
+        <source>Remove panel...</source>
+        <translation>移除面板…</translation>
+    </message>
+    <message>
+        <source>Show in detail pane</source>
+        <translation>在详情窗格显示</translation>
+    </message>
+    <message>
+        <source>Replace with %1</source>
+        <translation>替换为 %1</translation>
+    </message>
+    <message>
+        <source>Move to top</source>
+        <translation>移到顶部</translation>
+    </message>
+    <message>
+        <source>Move to bottom</source>
+        <translation>移到底部</translation>
+    </message>
+    <message>
+        <source>Copy symbol</source>
+        <translation>复制代码</translation>
+    </message>
+    <message>
+        <source>Backtest this symbol</source>
+        <translation>回测此代码</translation>
+    </message>
+    <message>
+        <source>Remove from panel</source>
+        <translation>从面板移除</translation>
+    </message>
+    <message>
+        <source>Add to %1: ticker, name or ISIN</source>
+        <translation>添加至 %1，请输入代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>Add a symbol to this panel (Insert)</source>
+        <translation>向此面板添加代码（Insert）</translation>
+    </message>
+    <message>
+        <source>Add a symbol to this panel</source>
+        <translation>向此面板添加代码</translation>
+    </message>
+    <message>
+        <source>Panel menu</source>
+        <translation>面板菜单</translation>
+    </message>
+    <message>
+        <source>Drag to move this panel (keyboard: Ctrl+Shift+Arrow) · double-click to maximise · right-click for the panel menu</source>
+        <translation>拖动移动面板（快捷键 Ctrl+Shift+方向键）· 双击最大化 · 右键打开面板菜单</translation>
+    </message>
+    <message>
+        <source>No symbols in this panel.
+Press + to add one, or open the panel menu &gt; Edit panel.</source>
+        <translation>此面板暂无代码。
+点击 + 添加，或从面板菜单选择“编辑面板”。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::MarketPanelEditor</name>
@@ -22546,6 +27394,142 @@ to reset your PIN and regain access.</source>
     <message>
         <source>Search symbol or name: AAPL, Reliance, Bitcoin ...</source>
         <translation>搜索代码或名称：AAPL、Reliance、Bitcoin …</translation>
+    </message>
+    <message>
+        <source>ADD TICKERS  ·  ticker, name or ISIN; several separated by commas</source>
+        <translation>添加代码 · 输入代码、名称或 ISIN，多个以逗号分隔</translation>
+    </message>
+    <message>
+        <source>Enter a panel title.</source>
+        <translation>请输入面板标题。</translation>
+    </message>
+    <message>
+        <source>Add at least one ticker.</source>
+        <translation>请至少添加一个代码。</translation>
+    </message>
+    <message>
+        <source>Panel title</source>
+        <translation>面板标题</translation>
+    </message>
+    <message>
+        <source>Search for a ticker to add</source>
+        <translation>搜索要添加的代码</translation>
+    </message>
+    <message>
+        <source>Tickers in this panel</source>
+        <translation>此面板中的代码</translation>
+    </message>
+    <message>
+        <source>Remove the selected ticker</source>
+        <translation>移除所选代码</translation>
+    </message>
+    <message>
+        <source>A panel can hold up to %1 symbols.</source>
+        <translation>每个面板最多可容纳 %1 个代码。</translation>
+    </message>
+    <message>
+        <source>This layout already tracks %1 symbols. Remove some before adding more.</source>
+        <translation>此布局已跟踪 %1 个代码。请先移除部分代码再添加。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MarketPanelModel</name>
+    <message>
+        <source>Pre-market</source>
+        <translation>盘前</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>交易中</translation>
+    </message>
+    <message>
+        <source>Holiday</source>
+        <translation>假期休市</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>已休市</translation>
+    </message>
+    <message>
+        <source>Post-market</source>
+        <translation>盘后</translation>
+    </message>
+    <message>
+        <source>Extended hours</source>
+        <translation>延长交易时段</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>Waiting for the first quote</source>
+        <translation>等待首条行情</translation>
+    </message>
+    <message>
+        <source>%1 · last trade %2</source>
+        <translation>%1 · 最新成交 %2</translation>
+    </message>
+    <message>
+        <source>Stale: last refreshed %1.</source>
+        <translation>行情已过期，上次刷新于 %1。</translation>
+    </message>
+    <message>
+        <source>Last refresh failed - showing the last quote.
+%1
+%2</source>
+        <translation>上次刷新失败，显示最近一次行情。
+%1
+%2</translation>
+    </message>
+    <message>
+        <source>No quote: %1
+%2</source>
+        <translation>暂无行情，%1
+%2</translation>
+    </message>
+    <message>
+        <source>Not reported for %1.</source>
+        <translation>%1 未提供此项数据。</translation>
+    </message>
+    <message>
+        <source>n/a</source>
+        <translation>暂无</translation>
+    </message>
+    <message>
+        <source>CURRENCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MarketPanelView</name>
+    <message>
+        <source>Market quotes</source>
+        <translation>市场行情</translation>
+    </message>
+    <message>
+        <source>Click to sort (a third click returns to the panel's order) · drag to reorder · right-click to choose columns</source>
+        <translation>点击排序（第三次点击恢复面板顺序）· 拖动调整顺序 · 右键选择列</translation>
+    </message>
+    <message>
+        <source>Hide "%1"</source>
+        <translation>隐藏“%1”</translation>
+    </message>
+    <message>
+        <source>Fit columns</source>
+        <translation>调整列宽</translation>
+    </message>
+    <message>
+        <source>Back to panel order</source>
+        <translation>恢复面板顺序</translation>
+    </message>
+    <message>
+        <source>Reset columns</source>
+        <translation>重置列</translation>
     </message>
 </context>
 <context>
@@ -22637,6 +27621,406 @@ to reset your PIN and regain access.</source>
     <message>
         <source>NSE (INDIA)</source>
         <translation>NSE（印度）</translation>
+    </message>
+    <message>
+        <source>%1 LARGE CAPS · %2</source>
+        <translation>%1 大盘股 · %2</translation>
+    </message>
+    <message>
+        <source>%1 SECTORS · %2</source>
+        <translation>%1 板块 · %2</translation>
+    </message>
+    <message>
+        <source>WORLD INDICES · %1</source>
+        <translation>全球指数 · %1</translation>
+    </message>
+    <message>
+        <source>RISK-ON / RISK-OFF</source>
+        <translation>风险偏好与避险情绪</translation>
+    </message>
+    <message>
+        <source>Up / down today within three named baskets: your region's large caps, its sector set and the world's headline indices. Not exchange-wide breadth — no source in the terminal publishes advancers / decliners for a whole exchange.</source>
+        <translation>分别统计本地区大盘股、板块和全球主要指数三个篮子的今日涨跌数量。终端没有提供整个交易所涨跌家数的数据源，因此此处仅反映篮子内的市场广度。</translation>
+    </message>
+    <message>
+        <source>Double-click to open %1 in Equity Research</source>
+        <translation>双击在个股研究中打开 %1</translation>
+    </message>
+    <message>
+        <source>Local time %1</source>
+        <translation>当地时间 %1</translation>
+    </message>
+    <message>
+        <source>%1 in %2</source>
+        <translation>%2 中的 %1</translation>
+    </message>
+    <message>
+        <source>INCOMPLETE</source>
+        <translation>数据不完整</translation>
+    </message>
+    <message>
+        <source>Missing: %1</source>
+        <translation>缺少：%1</translation>
+    </message>
+    <message>
+        <source>Market data live</source>
+        <translation>行情已更新</translation>
+    </message>
+    <message>
+        <source>%1 symbol(s) failed to load</source>
+        <translation>%1 个标的加载失败</translation>
+    </message>
+    <message>
+        <source>Market data unavailable — %1</source>
+        <translation>行情不可用，%1</translation>
+    </message>
+    <message>
+        <source>Loading market data…</source>
+        <translation>正在加载行情…</translation>
+    </message>
+    <message>
+        <source>BASKET BREADTH</source>
+        <translation>篮子涨跌广度</translation>
+    </message>
+    <message>
+        <source>US 10Y</source>
+        <translation>美债 10 年</translation>
+    </message>
+    <message>
+        <source>GOLD</source>
+        <translation>黄金</translation>
+    </message>
+    <message>
+        <source>OIL WTI</source>
+        <translation>WTI 原油</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MarketsCommandBar</name>
+    <message>
+        <source>Add panel...</source>
+        <translation>添加面板…</translation>
+    </message>
+    <message>
+        <source>Reset to default panels...</source>
+        <translation>恢复默认面板…</translation>
+    </message>
+    <message>
+        <source>Equalise panel sizes</source>
+        <translation>均分面板大小</translation>
+    </message>
+    <message>
+        <source>Show market pulse</source>
+        <translation>显示市场脉搏</translation>
+    </message>
+    <message>
+        <source>Export all panels (CSV)...</source>
+        <translation>导出所有面板为 CSV…</translation>
+    </message>
+    <message>
+        <source>Columns for all panels</source>
+        <translation>所有面板的列</translation>
+    </message>
+    <message>
+        <source>Reset column widths</source>
+        <translation>重置列宽</translation>
+    </message>
+    <message>
+        <source>PANELS</source>
+        <translation>面板</translation>
+    </message>
+    <message>
+        <source>HEATMAP</source>
+        <translation>热力图</translation>
+    </message>
+    <message>
+        <source>MOVERS</source>
+        <translation>异动榜</translation>
+    </message>
+    <message>
+        <source>Market panels (Alt+1)</source>
+        <translation>市场面板（Alt+1）</translation>
+    </message>
+    <message>
+        <source>Heatmap of every panel symbol (Alt+2)</source>
+        <translation>所有面板标的的热力图（Alt+2）</translation>
+    </message>
+    <message>
+        <source>Top gainers, losers and most extended among your panel symbols (Alt+3)</source>
+        <translation>面板标的涨幅榜、跌幅榜及均线偏离榜（Alt+3）</translation>
+    </message>
+    <message>
+        <source>LAYOUT</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <source>Add, reset or resize panels</source>
+        <translation>添加、重置面板或调整大小</translation>
+    </message>
+    <message>
+        <source>DETAIL</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Show the chart and key figures of the selected symbol (Ctrl+D)</source>
+        <translation>显示所选标的的图表和关键指标（Ctrl+D）</translation>
+    </message>
+    <message>
+        <source>Refresh all quotes (F5)</source>
+        <translation>刷新全部行情（F5）</translation>
+    </message>
+    <message>
+        <source>Refresh all quotes</source>
+        <translation>刷新全部行情</translation>
+    </message>
+    <message>
+        <source>How often panel quotes are refreshed. The market pulse is always live.</source>
+        <translation>面板行情刷新间隔。市场脉搏始终实时更新。</translation>
+    </message>
+    <message>
+        <source>Panel refresh interval</source>
+        <translation>面板刷新间隔</translation>
+    </message>
+    <message>
+        <source>More: export, columns for all panels</source>
+        <translation>更多操作，含导出及所有面板的列设置</translation>
+    </message>
+    <message>
+        <source>More actions</source>
+        <translation>更多操作</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MarketsDetailPane</name>
+    <message>
+        <source>Pre-market</source>
+        <translation>盘前</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>交易中</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>已休市</translation>
+    </message>
+    <message>
+        <source>Post-market</source>
+        <translation>盘后</translation>
+    </message>
+    <message>
+        <source>Not reported for %1.</source>
+        <translation>%1 未提供此项数据。</translation>
+    </message>
+    <message>
+        <source>n/a</source>
+        <translation>暂无</translation>
+    </message>
+    <message>
+        <source>New panel...</source>
+        <translation>新建面板…</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>交易中 %1</translation>
+    </message>
+    <message>
+        <source> · as of %1</source>
+        <translation> · 截至 %1</translation>
+    </message>
+    <message>
+        <source> · last refresh failed</source>
+        <translation> · 上次刷新失败</translation>
+    </message>
+    <message>
+        <source>%1 from high</source>
+        <translation>距最高价 %1</translation>
+    </message>
+    <message>
+        <source>%1x of average</source>
+        <translation>均值的 %1 倍</translation>
+    </message>
+    <message>
+        <source>%1h %2m</source>
+        <translation>%1 小时 %2 分钟</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>closes in %1</source>
+        <translation>距收盘 %1</translation>
+    </message>
+    <message>
+        <source>opens in %1</source>
+        <translation>距开盘 %1</translation>
+    </message>
+    <message>
+        <source>Daily history unavailable</source>
+        <translation>暂无日线历史数据</translation>
+    </message>
+    <message>
+        <source>Loading price history...</source>
+        <translation>正在加载历史价格…</translation>
+    </message>
+    <message>
+        <source>No price history for this range</source>
+        <translation>此区间暂无历史价格</translation>
+    </message>
+    <message>
+        <source>No symbol selected</source>
+        <translation>未选择标的</translation>
+    </message>
+    <message>
+        <source>Select a row to see its chart and key figures.</source>
+        <translation>选择一行查看图表和关键指标。</translation>
+    </message>
+    <message>
+        <source>Close the detail pane (Ctrl+D)</source>
+        <translation>关闭详情窗格（Ctrl+D）</translation>
+    </message>
+    <message>
+        <source>Close the detail pane</source>
+        <translation>关闭详情窗格</translation>
+    </message>
+    <message>
+        <source>RESEARCH</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>TRADE</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>NEWS</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>+ WATCHLIST</source>
+        <translation>+ 自选股</translation>
+    </message>
+    <message>
+        <source>ADD TO PANEL</source>
+        <translation>添加至面板</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MarketsHeatmapView</name>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>CHG %</source>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>PANEL</source>
+        <translation>面板</translation>
+    </message>
+    <message>
+        <source>Waiting for the first quote</source>
+        <translation>等待首条行情</translation>
+    </message>
+    <message>
+        <source>HEATMAP</source>
+        <translation>热力图</translation>
+    </message>
+    <message>
+        <source>Equal-size tiles, colour = today's change, +/-3 % = full colour</source>
+        <translation>等大色块，颜色表示当日涨跌幅，±3% 时颜色最深</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MarketsMoversView</name>
+    <message>
+        <source>Waiting for quotes</source>
+        <translation>等待行情</translation>
+    </message>
+    <message>
+        <source>The lists fill as the quotes of your panel symbols arrive.</source>
+        <translation>收到面板标的行情后将显示榜单。</translation>
+    </message>
+    <message>
+        <source>Nothing to list</source>
+        <translation>暂无可列出的标的</translation>
+    </message>
+    <message>
+        <source>No 50-day average is reported for these symbols yet.</source>
+        <translation>这些标的尚无 50 日均价数据。</translation>
+    </message>
+    <message>
+        <source>No symbol has a fresh quote.</source>
+        <translation>没有标的具备最新行情。</translation>
+    </message>
+    <message numerus="yes">
+        <source>From the %n symbol(s) in your panels - not the whole market.</source>
+        <translation>
+            <numerusform>仅统计面板中的 %n 个代码，范围不含其余市场标的。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>MOST EXTENDED</source>
+        <translation>均线偏离榜</translation>
+    </message>
+    <message>
+        <source>TOP GAINERS</source>
+        <translation>涨幅榜</translation>
+    </message>
+    <message>
+        <source>TOP LOSERS</source>
+        <translation>跌幅榜</translation>
+    </message>
+    <message>
+        <source>Furthest from the 50-day average, either side</source>
+        <translation>与 50 日均价的偏离幅度最大（含正负方向）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MarketsPulseRibbon</name>
+    <message>
+        <source>Pre-market</source>
+        <translation>盘前</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>交易中</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>已休市</translation>
+    </message>
+    <message>
+        <source>Post-market</source>
+        <translation>盘后</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>Click: show it · double-click: Equity Research</source>
+        <translation>单击查看 · 双击进入个股研究</translation>
+    </message>
+    <message>
+        <source>last refreshed %1</source>
+        <translation>上次刷新于 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::MarketsQuoteStore</name>
+    <message>
+        <source>The data source returned no price</source>
+        <translation>数据源未返回价格</translation>
+    </message>
+    <message>
+        <source>Failed to load market data</source>
+        <translation>加载市场数据失败</translation>
+    </message>
+    <message>
+        <source>No response from the data source yet</source>
+        <translation>数据源尚未响应</translation>
     </message>
 </context>
 <context>
@@ -22760,6 +28144,96 @@ to reset your PIN and regain access.</source>
     <message>
         <source>LAST UPDATE  %1</source>
         <translation>最后更新  %1</translation>
+    </message>
+    <message>
+        <source>A panel can hold up to %1 symbols.</source>
+        <translation>每个面板最多可容纳 %1 个代码。</translation>
+    </message>
+    <message>
+        <source>This layout already tracks %1 symbols. Remove some before adding more.</source>
+        <translation>此布局已跟踪 %1 个代码。请先移除部分代码再添加。</translation>
+    </message>
+    <message>
+        <source>New panel...</source>
+        <translation>新建面板…</translation>
+    </message>
+    <message>
+        <source>Search or add a symbol  ( / )</source>
+        <translation>搜索或添加代码  ( / )</translation>
+    </message>
+    <message>
+        <source>Your saved panels could not be read. Showing the default panels; changes will not be saved this session.</source>
+        <translation>无法读取已保存的面板。当前显示默认面板，本次更改不会保存。</translation>
+    </message>
+    <message>
+        <source>No quote could be loaded for any symbol - hover a row for its reason.</source>
+        <translation>所有标的均未能加载行情，悬停查看各行原因。</translation>
+    </message>
+    <message>
+        <source>Press F5 to retry.</source>
+        <translation>按 F5 重试。</translation>
+    </message>
+    <message>
+        <source>Showing the last quotes received.</source>
+        <translation>显示最近一次收到的行情。</translation>
+    </message>
+    <message>
+        <source>%1 is not in any panel.</source>
+        <translation>所有面板中都没有 %1。</translation>
+    </message>
+    <message>
+        <source>Add to panel</source>
+        <translation>添加至面板</translation>
+    </message>
+    <message>
+        <source>No instrument found for: %1</source>
+        <translation>未找到标的 %1</translation>
+    </message>
+    <message>
+        <source>Updated retired tickers: %1.</source>
+        <translation>已更新停用代码 %1。</translation>
+    </message>
+    <message>
+        <source>UNDO</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Search or add a symbol</source>
+        <translation>搜索或添加代码</translation>
+    </message>
+    <message>
+        <source>No market panels.
+Use LAYOUT &gt; Add panel, or LAYOUT &gt; Reset to default panels.</source>
+        <translation>暂无市场面板。
+请在“布局”中选择“添加面板”或“恢复默认面板”。</translation>
+    </message>
+    <message>
+        <source>Markets</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Market panels</source>
+        <translation>市场面板</translation>
+    </message>
+    <message>
+        <source>Market heatmap</source>
+        <translation>市场热力图</translation>
+    </message>
+    <message>
+        <source>Top movers</source>
+        <translation>异动榜</translation>
+    </message>
+    <message>
+        <source>Markets › panel %1</source>
+        <translation>市场 › 面板 %1</translation>
+    </message>
+    <message>
+        <source>Removed the panel "%1".</source>
+        <translation>已移除面板“%1”。</translation>
+    </message>
+    <message>
+        <source>Removed %1 from %2.</source>
+        <translation>已从 %2 移除 %1。</translation>
     </message>
 </context>
 <context>
@@ -37641,6 +43115,701 @@ Save the feed anyway?</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::ScreenerCriteriaBuilder</name>
+    <message>
+        <source>UNIVERSE</source>
+        <translation>选股范围</translation>
+    </message>
+    <message>
+        <source>CRITERIA</source>
+        <translation>筛选条件</translation>
+    </message>
+    <message>
+        <source>SORT</source>
+        <translation>排序</translation>
+    </message>
+    <message>
+        <source>+ ADD CRITERION</source>
+        <translation>+ 添加条件</translation>
+    </message>
+    <message>
+        <source>Values accept K / M / B / T (10B = 10 billion). Percent fields take percent points (25 = 25%). Price and market cap compare in the listing's quote currency.</source>
+        <translation>可用 K、M、B、T 表示数量（10B = 100 亿）。百分比填数值（25 = 25%）。价格和市值按标的报价币种比较。</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>板块</translation>
+    </message>
+    <message>
+        <source>Industry</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>Peer group</source>
+        <translation>同业组</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>排序依据</translation>
+    </message>
+    <message>
+        <source>Order</source>
+        <translation>顺序</translation>
+    </message>
+    <message>
+        <source>Yahoo cannot filter some industries (banks, insurers, REITs, utilities, software, drug makers, beverages) - use Peer group for those.</source>
+        <translation>Yahoo 不支持直接筛选部分行业（银行、保险、REIT、公用事业、软件、制药、饮料），请选择同业组。</translation>
+    </message>
+    <message>
+        <source>Industry peer group (e.g. Banks, Insurance, Utilities, Software &amp; Services).</source>
+        <translation>同行业公司分组（如银行、保险、公用事业、软件与服务）。</translation>
+    </message>
+    <message>
+        <source>Yahoo sorts the whole matching universe by this field before paging.</source>
+        <translation>Yahoo 先按此字段对全部匹配标的排序，再分页。</translation>
+    </message>
+    <message>
+        <source>High to low</source>
+        <translation>从高到低</translation>
+    </message>
+    <message>
+        <source>Low to high</source>
+        <translation>从低到高</translation>
+    </message>
+    <message>
+        <source>Any region</source>
+        <translation>不限地区</translation>
+    </message>
+    <message>
+        <source>Any exchange</source>
+        <translation>不限交易所</translation>
+    </message>
+    <message>
+        <source>Any sector</source>
+        <translation>不限板块</translation>
+    </message>
+    <message>
+        <source>Any industry</source>
+        <translation>不限行业</translation>
+    </message>
+    <message>
+        <source>Any peer group</source>
+        <translation>不限同业组</translation>
+    </message>
+    <message>
+        <source>between</source>
+        <translation>介于</translation>
+    </message>
+    <message>
+        <source>Remove this criterion</source>
+        <translation>移除此条件</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>max</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>e.g. 10B</source>
+        <translation>如 10B</translation>
+    </message>
+    <message>
+        <source>value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Criterion %1 (%2): enter a number such as 15, 2.5, 500M or 10B.</source>
+        <translation>条件 %1（%2）需要输入数值，如 15、2.5、500M 或 10B。</translation>
+    </message>
+    <message>
+        <source>Add at least one criterion: a region, a sector or a numeric filter.</source>
+        <translation>请至少选择一个地区、板块或数值筛选条件。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::ScreenerResultsModel</name>
+    <message>
+        <source>%1 (3M avg %2)</source>
+        <translation>%1（3 个月均量 %2）</translation>
+    </message>
+    <message>
+        <source>Forward P/E %1</source>
+        <translation>预期市盈率 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::ScreenerScreen</name>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>RUN AGAIN</source>
+        <translation>重新执行</translation>
+    </message>
+    <message>
+        <source>Add to Watchlist</source>
+        <translation>加入自选股</translation>
+    </message>
+    <message>
+        <source>Copy Symbol</source>
+        <translation>复制代码</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>CHG %</source>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实时</translation>
+    </message>
+    <message>
+        <source>Loading screener fields...</source>
+        <translation>正在加载选股字段…</translation>
+    </message>
+    <message>
+        <source>Select rows first (Ctrl / Shift-click for several)</source>
+        <translation>请先选中行（按住 Ctrl 或 Shift 点击可多选）</translation>
+    </message>
+    <message>
+        <source>Loading the screener…</source>
+        <translation>正在加载选股器…</translation>
+    </message>
+    <message>
+        <source>EQUITY SCREENER</source>
+        <translation>股票筛选器</translation>
+    </message>
+    <message>
+        <source>Filter results: symbol, name, sector...</source>
+        <translation>筛选结果，输入代码、名称或板块…</translation>
+    </message>
+    <message>
+        <source>Filters the rows on screen (Esc clears). RUN asks Yahoo again.</source>
+        <translation>筛选当前显示的行（Esc 清空）。点击“执行”可重新查询 Yahoo。</translation>
+    </message>
+    <message>
+        <source>SCREENS</source>
+        <translation>选股方案</translation>
+    </message>
+    <message>
+        <source>SCREEN BUILDER</source>
+        <translation>条件设置</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>Start a new screen from the defaults</source>
+        <translation>使用默认条件新建选股方案</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>执行</translation>
+    </message>
+    <message>
+        <source>RUNNING...</source>
+        <translation>执行中…</translation>
+    </message>
+    <message>
+        <source>Run the screen (Enter in a value field, Ctrl+Enter anywhere). F5 re-fetches even when a result less than a minute old is cached.</source>
+        <translation>执行筛选（在数值框按 Enter，或在任意位置按 Ctrl+Enter）。按 F5 强制重新获取，即使缓存不足一分钟。</translation>
+    </message>
+    <message>
+        <source>SAVE SCREEN</source>
+        <translation>保存方案</translation>
+    </message>
+    <message>
+        <source>Save the builder's criteria under a name</source>
+        <translation>为当前筛选条件命名并保存</translation>
+    </message>
+    <message>
+        <source>EXPORT CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>Export the rows on screen (filtered, in display order) with raw values</source>
+        <translation>按显示顺序导出筛选后各行的原始数值</translation>
+    </message>
+    <message>
+        <source>ADD TO WATCHLIST</source>
+        <translation>加入自选股</translation>
+    </message>
+    <message>
+        <source>Add the selected rows to a watchlist</source>
+        <translation>将所选行加入自选股</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>行数</translation>
+    </message>
+    <message>
+        <source>Rows per page (Yahoo returns at most 250 per request)</source>
+        <translation>每页行数（Yahoo 每次最多返回 250 行）</translation>
+    </message>
+    <message>
+        <source>Previous page</source>
+        <translation>上一页</translation>
+    </message>
+    <message>
+        <source>Next page</source>
+        <translation>下一页</translation>
+    </message>
+    <message>
+        <source>MKT CAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>P/E</source>
+        <translation>市盈率</translation>
+    </message>
+    <message>
+        <source>PRICE</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>SECTOR</source>
+        <translation>板块</translation>
+    </message>
+    <message>
+        <source>CCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>EXCHANGE</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Company name (hover for the industry)</source>
+        <translation>公司名称（悬停查看行业）</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance symbol</source>
+        <translation>Yahoo Finance 代码</translation>
+    </message>
+    <message>
+        <source>Last price in the listing's quote currency (CCY), exchange-delayed</source>
+        <translation>以标的报价币种（CCY）计的最新价，行情有交易所延迟</translation>
+    </message>
+    <message>
+        <source>Change vs. previous close, from the current quote</source>
+        <translation>当前行情相对昨收的涨跌幅</translation>
+    </message>
+    <message>
+        <source>Shares traded this session (hover for the 3-month average)</source>
+        <translation>本交易时段成交股数（悬停查看 3 个月均量）</translation>
+    </message>
+    <message>
+        <source>Market cap in the listing's currency, not converted (hover for the exact figure)</source>
+        <translation>按上市币种计的市值，未经换算（悬停查看精确值）</translation>
+    </message>
+    <message>
+        <source>Price / trailing 12-month EPS (hover for forward P/E)</source>
+        <translation>股价 / 过去 12 个月的每股收益（悬停查看预期市盈率）</translation>
+    </message>
+    <message>
+        <source>Sector (hover for the industry)</source>
+        <translation>板块（悬停查看行业）</translation>
+    </message>
+    <message>
+        <source>Listing exchange (hover for Yahoo's code)</source>
+        <translation>上市交易所（悬停查看 Yahoo 代码）</translation>
+    </message>
+    <message>
+        <source>Quote currency. GBp, ZAc, ILA and KWF are minor units (pence, cents, agorot, fils).</source>
+        <translation>报价币种。GBp、ZAc、ILA 和 KWF 为辅币单位，分别是便士、分、阿戈拉和费尔。</translation>
+    </message>
+    <message>
+        <source>Pick a screen on the left or build one, then press RUN.</source>
+        <translation>请在左侧选择或新建选股方案，再点击“执行”。</translation>
+    </message>
+    <message>
+        <source>Screener fields unavailable: %1</source>
+        <translation>选股字段不可用：%1</translation>
+    </message>
+    <message>
+        <source>The screener could not start</source>
+        <translation>无法启动选股器</translation>
+    </message>
+    <message>
+        <source>Screener unavailable: %1</source>
+        <translation>选股器不可用：%1</translation>
+    </message>
+    <message>
+        <source>US Large-Cap Basket</source>
+        <translation>美国大盘股组合</translation>
+    </message>
+    <message>
+        <source>%1 US large caps with streaming quotes (the screener's original view)</source>
+        <translation>%1 只美国大盘股的流式行情（选股器原始视图）</translation>
+    </message>
+    <message>
+        <source>SAVED SCREENS</source>
+        <translation>已保存的方案</translation>
+    </message>
+    <message>
+        <source>Saved screens unavailable</source>
+        <translation>无法读取已保存的方案</translation>
+    </message>
+    <message>
+        <source>None yet: build a screen, then SAVE</source>
+        <translation>暂无方案，请先设置条件并保存</translation>
+    </message>
+    <message>
+        <source>Saved %1 UTC</source>
+        <translation>保存于 %1 UTC</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>执行</translation>
+    </message>
+    <message>
+        <source>Delete Saved Screen</source>
+        <translation>删除已保存的方案</translation>
+    </message>
+    <message>
+        <source>Delete the saved screen "%1"?</source>
+        <translation>删除已保存的方案“%1”？</translation>
+    </message>
+    <message>
+        <source>Could not delete "%1": %2</source>
+        <translation>无法删除“%1”：%2</translation>
+    </message>
+    <message>
+        <source>Deleted saved screen "%1".</source>
+        <translation>已删除选股方案“%1”。</translation>
+    </message>
+    <message>
+        <source>US Large-Cap Basket (live quotes)</source>
+        <translation>美国大盘股组合（实时行情）</translation>
+    </message>
+    <message>
+        <source>Custom screen</source>
+        <translation>自定义选股</translation>
+    </message>
+    <message>
+        <source>%1 (modified)</source>
+        <translation>%1（已修改）</translation>
+    </message>
+    <message>
+        <source>Pick a screen</source>
+        <translation>选择选股方案</translation>
+    </message>
+    <message>
+        <source>Saved screen "%1" was not found.</source>
+        <translation>未找到已保存的方案“%1”。</translation>
+    </message>
+    <message>
+        <source>The screener fields are still loading.</source>
+        <translation>选股字段仍在加载。</translation>
+    </message>
+    <message>
+        <source>Running %1…</source>
+        <translation>正在执行 %1…</translation>
+    </message>
+    <message>
+        <source>Running %1...</source>
+        <translation>正在执行 %1…</translation>
+    </message>
+    <message>
+        <source>The screen could not be run</source>
+        <translation>无法执行选股方案</translation>
+    </message>
+    <message>
+        <source>Screen failed: %1</source>
+        <translation>筛选失败：%1</translation>
+    </message>
+    <message>
+        <source>No rows on this page</source>
+        <translation>本页暂无结果</translation>
+    </message>
+    <message>
+        <source>The screen has %1 matches; this page is past the last of them.</source>
+        <translation>共匹配 %1 条结果，当前页已超出最后一页。</translation>
+    </message>
+    <message>
+        <source>No stocks match these criteria</source>
+        <translation>没有股票符合这些条件</translation>
+    </message>
+    <message>
+        <source>Loosen a filter in the builder on the left (a wider range, fewer conditions), then press RUN.</source>
+        <translation>请在左侧放宽筛选范围或减少条件，再点击“执行”。</translation>
+    </message>
+    <message>
+        <source>No stocks in this screen right now</source>
+        <translation>当前方案暂无股票</translation>
+    </message>
+    <message>
+        <source>Yahoo returned no rows for %1 — it can be empty outside market hours. Try again later or pick another screen.</source>
+        <translation>Yahoo 未返回 %1 的结果。非交易时段可能没有数据，请稍后重试或选择其他方案。</translation>
+    </message>
+    <message>
+        <source>%1-%2 of %3 matches</source>
+        <translation>第 %1–%2 条，共 %3 条匹配结果</translation>
+    </message>
+    <message>
+        <source>0 of %1 matches</source>
+        <translation>当前 0 条，共 %1 条匹配结果</translation>
+    </message>
+    <message>
+        <source>quotes as of %1 %2</source>
+        <translation>行情截至 %1 %2</translation>
+    </message>
+    <message>
+        <source>(exchange delay up to %1 min)</source>
+        <translation>（交易所延迟最多 %1 分钟）</translation>
+    </message>
+    <message>
+        <source>fetched %1, cached (F5 re-fetches)</source>
+        <translation>获取于 %1，来自缓存（F5 重新获取）</translation>
+    </message>
+    <message>
+        <source>fetched %1</source>
+        <translation>获取于 %1</translation>
+    </message>
+    <message>
+        <source>Refresh failed (%1); showing the last good result.</source>
+        <translation>刷新失败（%1），显示上次成功获取的结果。</translation>
+    </message>
+    <message>
+        <source>Criteria: %1</source>
+        <translation>筛选条件：%1</translation>
+    </message>
+    <message>
+        <source>No reason was given.</source>
+        <translation>未提供原因。</translation>
+    </message>
+    <message>
+        <source>FIRST PAGE</source>
+        <translation>首页</translation>
+    </message>
+    <message>
+        <source>NEW SCREEN</source>
+        <translation>新建方案</translation>
+    </message>
+    <message>
+        <source>%1 of %2 rows</source>
+        <translation>显示 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>Criteria changed: press RUN (or Enter) to apply.</source>
+        <translation>条件已更改，请点击“执行”或按 Enter 应用。</translation>
+    </message>
+    <message>
+        <source>New screen: adjust the criteria, then press RUN.</source>
+        <translation>新方案已创建，请调整条件后点击“执行”。</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Save Screen</source>
+        <translation>保存选股方案</translation>
+    </message>
+    <message>
+        <source>A saved screen named "%1" already exists. Replace it?</source>
+        <translation>已存在名为“%1”的选股方案。要替换它吗？</translation>
+    </message>
+    <message>
+        <source>Could not save the screen: %1</source>
+        <translation>无法保存选股方案：%1</translation>
+    </message>
+    <message>
+        <source>Saved screen "%1".</source>
+        <translation>已保存选股方案“%1”。</translation>
+    </message>
+    <message>
+        <source>Quotes are unavailable right now</source>
+        <translation>行情暂不可用</translation>
+    </message>
+    <message>
+        <source>None of the basket's symbols could be quoted. Check your connection, then try again.</source>
+        <translation>未能获取组合中任何标的的行情。请检查网络后重试。</translation>
+    </message>
+    <message>
+        <source>Loading live quotes…</source>
+        <translation>正在加载实时行情…</translation>
+    </message>
+    <message>
+        <source>%1 of %2 symbols quoted</source>
+        <translation>已获取 %1 个代码的行情，共 %2 个</translation>
+    </message>
+    <message>
+        <source>%1 unavailable</source>
+        <translation>%1 个不可用</translation>
+    </message>
+    <message>
+        <source>live quotes via DataHub (Yahoo Finance, exchange-delayed)</source>
+        <translation>DataHub 实时行情（Yahoo Finance，含交易所延迟）</translation>
+    </message>
+    <message>
+        <source>A fixed basket of US large caps; sort by clicking a column header. RUN re-requests every quote.</source>
+        <translation>固定的美国大盘股组合。点击表头排序，点击“执行”重新请求全部行情。</translation>
+    </message>
+    <message>
+        <source>Requesting fresh quotes for %1 symbols...</source>
+        <translation>正在为 %1 个代码请求最新行情…</translation>
+    </message>
+    <message>
+        <source>Open %1 in Equity Research</source>
+        <translation>在个股研究中打开 %1</translation>
+    </message>
+    <message>
+        <source>Open %1 in Equity Trading</source>
+        <translation>在股票交易中打开 %1</translation>
+    </message>
+    <message>
+        <source>Open %1 in News</source>
+        <translation>在新闻中打开 %1</translation>
+    </message>
+    <message>
+        <source>Open %1 in Backtesting</source>
+        <translation>在回测中打开 %1</translation>
+    </message>
+    <message>
+        <source>Add %1 Selected to Watchlist</source>
+        <translation>将所选 %1 项加入自选股</translation>
+    </message>
+    <message>
+        <source>Copy %1 Symbols</source>
+        <translation>复制 %1 个代码</translation>
+    </message>
+    <message>
+        <source>Watchlists unavailable</source>
+        <translation>自选股不可用</translation>
+    </message>
+    <message>
+        <source>New Watchlist...</source>
+        <translation>新建自选股列表…</translation>
+    </message>
+    <message>
+        <source>New Watchlist</source>
+        <translation>新建自选股列表</translation>
+    </message>
+    <message>
+        <source>Screener</source>
+        <translation>选股器</translation>
+    </message>
+    <message>
+        <source>Could not create the watchlist: %1</source>
+        <translation>无法创建自选股列表：%1</translation>
+    </message>
+    <message>
+        <source>Could not add to "%1": %2</source>
+        <translation>无法加入“%1”：%2</translation>
+    </message>
+    <message>
+        <source>Added %1 to "%2".</source>
+        <translation>已将 %1 加入“%2”。</translation>
+    </message>
+    <message>
+        <source>%1 already on the list.</source>
+        <translation>已有 %1 项在列表中。</translation>
+    </message>
+    <message>
+        <source>%1 could not be added.</source>
+        <translation>%1 项添加失败。</translation>
+    </message>
+    <message>
+        <source>CSV Files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Export CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>Could not write %1:
+%2</source>
+        <translation>无法写入 %1：
+%2</translation>
+    </message>
+    <message>
+        <source>Exported %1 rows to %2</source>
+        <translation>已导出 %1 行至 %2</translation>
+    </message>
+    <message>
+        <source>US large-cap live basket</source>
+        <translation>美国大盘股实时组合</translation>
+    </message>
+    <message>
+        <source>Top gainers today</source>
+        <translation>今日涨幅榜</translation>
+    </message>
+    <message>
+        <source>Top losers today</source>
+        <translation>今日跌幅榜</translation>
+    </message>
+    <message>
+        <source>Most active stocks</source>
+        <translation>成交最活跃股票</translation>
+    </message>
+    <message>
+        <source>52-week gainers</source>
+        <translation>52 周涨幅榜</translation>
+    </message>
+    <message>
+        <source>52-week losers</source>
+        <translation>52 周跌幅榜</translation>
+    </message>
+    <message>
+        <source>Most watched stocks</source>
+        <translation>最受关注股票</translation>
+    </message>
+    <message>
+        <source>Undervalued growth stocks</source>
+        <translation>低估值成长股</translation>
+    </message>
+    <message>
+        <source>Undervalued large caps</source>
+        <translation>低估值大盘股</translation>
+    </message>
+    <message>
+        <source>Growth tech stocks</source>
+        <translation>成长型科技股</translation>
+    </message>
+    <message>
+        <source>Aggressive small caps</source>
+        <translation>高增长小盘股</translation>
+    </message>
+    <message>
+        <source>Small-cap gainers</source>
+        <translation>小盘股涨幅榜</translation>
+    </message>
+    <message>
+        <source>High dividend stocks</source>
+        <translation>高股息股票</translation>
+    </message>
+    <message>
+        <source>Most shorted stocks</source>
+        <translation>卖空比例最高的股票</translation>
+    </message>
+</context>
+<context>
     <name>fincept::screens::SectorMappingDialog</name>
     <message>
         <source>Sector Mapping</source>
@@ -40196,6 +46365,56 @@ Create a real ticket and our team will respond within 24 hours.</source>
         <source>CANCEL</source>
         <translation>取消</translation>
     </message>
+    <message>
+        <source>Dashboard Templates</source>
+        <translation>仪表盘模板</translation>
+    </message>
+    <message>
+        <source>CURRENT</source>
+        <translation>当前</translation>
+    </message>
+    <message>
+        <source>%1  ·  current</source>
+        <translation>%1  ·  当前</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n tile(s) · compact density · fills the width at every window size</source>
+        <translation>
+            <numerusform>%n 个组件 · 紧凑模式 · 自动铺满窗口宽度</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Pinned to %1 — these tiles show %1 whatever your region selector says</source>
+        <translation>固定为 %1，切换市场地区后这些组件仍显示 %1</translation>
+    </message>
+    <message>
+        <source>Follows your market region (%1)</source>
+        <translation>跟随所选市场地区（%1）</translation>
+    </message>
+    <message>
+        <source>Your current layout has changes of its own — you will be asked to save it before it is replaced.</source>
+        <translation>当前布局有自定义改动，替换前会提示你保存。</translation>
+    </message>
+    <message>
+        <source>Tiles:</source>
+        <translation>组件：</translation>
+    </message>
+    <message>
+        <source>APPLY TEMPLATE</source>
+        <translation>应用模板</translation>
+    </message>
+    <message>
+        <source>RE-APPLY TEMPLATE</source>
+        <translation>重新应用模板</translation>
+    </message>
+    <message>
+        <source>DASHBOARD TEMPLATES</source>
+        <translation>仪表盘模板</translation>
+    </message>
+    <message>
+        <source>Each template fills the dashboard in compact density, with every tile set up to show data at once and a desk note you can edit. Applying one replaces the current layout — save it first from LAYOUTS if you want to come back to it.</source>
+        <translation>模板以紧凑模式铺满仪表盘，已配置好各组件和可编辑的工作笔记。应用模板将替换当前布局，如需保留，请先在“布局”中保存。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::TermsScreen</name>
@@ -40337,6 +46556,30 @@ Create a real ticket and our team will respond within 24 hours.</source>
     <message>
         <source>Edit Symbols...</source>
         <translation>编辑代码...</translation>
+    </message>
+    <message>
+        <source>Market ticker</source>
+        <translation>滚动行情</translation>
+    </message>
+    <message>
+        <source>Scrolling price ticker. Right-click to edit the symbol list.</source>
+        <translation>滚动显示价格。右键点击可编辑代码列表。</translation>
+    </message>
+    <message>
+        <source>Double-click a symbol to open it; right-click to edit ticker symbols</source>
+        <translation>双击打开标的，右键点击可编辑滚动行情代码</translation>
+    </message>
+    <message>
+        <source>Ticker symbols</source>
+        <translation>滚动行情代码</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Apply ticker symbols</source>
+        <translation>应用滚动行情代码</translation>
     </message>
 </context>
 <context>
@@ -41389,6 +47632,284 @@ Try a different country code or check the indicator is available</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::WatchlistAlertDialog</name>
+    <message>
+        <source>Alerts — %1</source>
+        <translation>提醒 — %1</translation>
+    </message>
+    <message>
+        <source>%1 — last %2</source>
+        <translation>%1 — 最新价 %2</translation>
+    </message>
+    <message>
+        <source>CONDITION</source>
+        <translation>条件</translation>
+    </message>
+    <message>
+        <source>LAST FIRED</source>
+        <translation>上次触发</translation>
+    </message>
+    <message>
+        <source>ON</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>REPEAT</source>
+        <translation>重复</translation>
+    </message>
+    <message>
+        <source>Could not update the alert: %1</source>
+        <translation>无法更新提醒：%1</translation>
+    </message>
+    <message>
+        <source>New alert</source>
+        <translation>新建提醒</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Could not delete the alert: %1</source>
+        <translation>无法删除提醒：%1</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>触发条件</translation>
+    </message>
+    <message>
+        <source>Average</source>
+        <translation>均线</translation>
+    </message>
+    <message>
+        <source>50-day</source>
+        <translation>50 日</translation>
+    </message>
+    <message>
+        <source>200-day</source>
+        <translation>200 日</translation>
+    </message>
+    <message>
+        <source>Repeat (re-arm after the condition clears)</source>
+        <translation>重复提醒（条件解除后重新启用）</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Optional note shown with the notification</source>
+        <translation>通知中显示的备注（可选）</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Save alert</source>
+        <translation>保存提醒</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Alerts need the database upgrade that comes with this version (migration v054); it runs at the next start of the application.</source>
+        <translation>提醒功能需要升级数据库（迁移 v054），将在下次启动应用时执行。</translation>
+    </message>
+    <message>
+        <source>No alerts yet. Alerts are checked on every quote, also while this screen is closed.</source>
+        <translation>暂无提醒。每次收到行情都会检查提醒，即使此页面已关闭。</translation>
+    </message>
+    <message>
+        <source>Once</source>
+        <translation>一次</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>Create alert</source>
+        <translation>创建提醒</translation>
+    </message>
+    <message>
+        <source>Enter a threshold above zero.</source>
+        <translation>请输入大于零的阈值。</translation>
+    </message>
+    <message>
+        <source>Could not save the alert: %1</source>
+        <translation>无法保存提醒：%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::WatchlistCorrelationView</name>
+    <message>
+        <source>1 month</source>
+        <translation>1 个月</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 个月</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>Loading daily history…</source>
+        <translation>正在加载日线历史数据…</translation>
+    </message>
+    <message>
+        <source>WINDOW</source>
+        <translation>时间窗口</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>Cluster similar symbols</source>
+        <translation>聚类相似标的</translation>
+    </message>
+    <message>
+        <source>Order rows and columns so that symbols that move together sit together</source>
+        <translation>调整行列顺序，让走势相近的标的彼此相邻</translation>
+    </message>
+    <message numerus="yes">
+        <source>Loading history for %n more symbol(s)…</source>
+        <translation>
+            <numerusform>另有 %n 个标的正在加载历史数据…</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No history: %1</source>
+        <translation>暂无历史数据：%1</translation>
+    </message>
+    <message>
+        <source>Daily log returns, Pearson</source>
+        <translation>日对数收益率，皮尔逊相关系数</translation>
+    </message>
+    <message>
+        <source>Needs at least two symbols with price history</source>
+        <translation>至少需要两个有历史价格的标的</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::WatchlistDetailPane</name>
+    <message>
+        <source>Open in Equity Research</source>
+        <translation>在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>%1 from high</source>
+        <translation>距最高价 %1</translation>
+    </message>
+    <message>
+        <source>Daily history unavailable</source>
+        <translation>暂无日线历史数据</translation>
+    </message>
+    <message>
+        <source>No price history for this range</source>
+        <translation>此区间暂无历史价格</translation>
+    </message>
+    <message>
+        <source>RESEARCH</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>NOTES</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>No recent headlines for %1.</source>
+        <translation>%1 暂无近期新闻。</translation>
+    </message>
+    <message>
+        <source>Headlines unavailable: %1</source>
+        <translation>新闻标题不可用：%1</translation>
+    </message>
+    <message>
+        <source>Hide the detail pane</source>
+        <translation>隐藏详情窗格</translation>
+    </message>
+    <message>
+        <source>Your notes on this symbol (saved automatically)</source>
+        <translation>此标的的备注（自动保存）</translation>
+    </message>
+    <message>
+        <source>HEADLINES</source>
+        <translation>新闻标题</translation>
+    </message>
+    <message>
+        <source>Select a row to see its chart, key figures and headlines.</source>
+        <translation>选择一行查看图表、关键指标和新闻标题。</translation>
+    </message>
+    <message>
+        <source>Loading headlines…</source>
+        <translation>正在加载新闻标题…</translation>
+    </message>
+    <message>
+        <source>No quote</source>
+        <translation>暂无行情</translation>
+    </message>
+    <message>
+        <source>%1 of average</source>
+        <translation>平均值的 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::WatchlistMapView</name>
+    <message>
+        <source>SIZE</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>COLOUR</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <source>Market cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>等大</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 天</translation>
+    </message>
+    <message>
+        <source>1 month</source>
+        <translation>1 个月</translation>
+    </message>
+    <message>
+        <source>1 week</source>
+        <translation>1 周</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 个月</translation>
+    </message>
+    <message>
+        <source>Year to date</source>
+        <translation>年初至今</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>No symbols to show</source>
+        <translation>暂无可显示的标的</translation>
+    </message>
+</context>
+<context>
     <name>fincept::screens::WatchlistScreen</name>
     <message>
         <source>WATCHLISTS</source>
@@ -41538,6 +48059,809 @@ Try a different country code or check the indicator is available</source>
         <source>BACKTEST</source>
         <translation>回测</translation>
     </message>
+    <message>
+        <source>Open in Equity Research</source>
+        <translation>在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>Open in Equity Trading</source>
+        <translation>在股票交易中打开</translation>
+    </message>
+    <message>
+        <source>Open in News</source>
+        <translation>在新闻中打开</translation>
+    </message>
+    <message>
+        <source>Move to top</source>
+        <translation>移到顶部</translation>
+    </message>
+    <message>
+        <source>Move to bottom</source>
+        <translation>移到底部</translation>
+    </message>
+    <message>
+        <source>Copy symbol</source>
+        <translation>复制代码</translation>
+    </message>
+    <message>
+        <source>Backtest this symbol</source>
+        <translation>回测此代码</translation>
+    </message>
+    <message>
+        <source>DETAIL</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Showing the last quotes received.</source>
+        <translation>显示最近一次收到的行情。</translation>
+    </message>
+    <message>
+        <source>UNDO</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>CCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>GROUP</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>Updated %1</source>
+        <translation>更新于 %1</translation>
+    </message>
+    <message>
+        <source>Automatic · %1</source>
+        <translation>自动 · %1</translation>
+    </message>
+    <message>
+        <source>Automatic (follows Settings): the display currency set in Settings, followed when it changes</source>
+        <translation>自动（跟随设置），显示币种随设置变化。</translation>
+    </message>
+    <message>
+        <source>Could not save the note: %1</source>
+        <translation>无法保存备注：%1</translation>
+    </message>
+    <message>
+        <source>New watchlist</source>
+        <translation>新建自选股列表</translation>
+    </message>
+    <message>
+        <source>Drag to reorder · double-click to rename · right-click for more</source>
+        <translation>拖动调整顺序 · 双击重命名 · 右键查看更多</translation>
+    </message>
+    <message>
+        <source>Watchlist quotes</source>
+        <translation>自选股行情</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n list(s)</source>
+        <translation>
+            <numerusform>%n 个列表</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>Quote table</source>
+        <translation>行情表</translation>
+    </message>
+    <message>
+        <source>MAP</source>
+        <translation>热力图</translation>
+    </message>
+    <message>
+        <source>Market map: size by market cap, colour by performance</source>
+        <translation>市场热力图，面积表示市值，颜色表示表现</translation>
+    </message>
+    <message>
+        <source>CORRELATION</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>Correlation matrix of daily returns</source>
+        <translation>日收益率相关矩阵</translation>
+    </message>
+    <message>
+        <source>Show the chart, key figures and headlines of the selected row</source>
+        <translation>显示所选行的图表、关键指标和新闻标题</translation>
+    </message>
+    <message>
+        <source>Refresh quotes (F5 / Ctrl+R)</source>
+        <translation>刷新行情（F5 / Ctrl+R）</translation>
+    </message>
+    <message>
+        <source>LIST ▾</source>
+        <translation>列表 ▾</translation>
+    </message>
+    <message>
+        <source>Import, export, duplicate, merge, backtest or delete this list</source>
+        <translation>导入、导出、复制、合并、回测或删除此列表</translation>
+    </message>
+    <message>
+        <source>Tickers, e.g. AAPL, RELIANCE, VOD.L, EURUSD=X — or type a name and pick a match (Ctrl+N)</source>
+        <translation>输入代码，如 AAPL、RELIANCE、VOD.L、EURUSD=X，或输入名称选择匹配项（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>REMOVE</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Remove the selected rows (Delete); undo from the message bar</source>
+        <translation>移除所选行（Delete），可在消息栏撤销</translation>
+    </message>
+    <message>
+        <source>Filter (Ctrl+F)</source>
+        <translation>筛选（Ctrl+F）</translation>
+    </message>
+    <message>
+        <source>Matches symbol, name, notes, group, sector, exchange</source>
+        <translation>匹配代码、名称、备注、分组、板块、交易所</translation>
+    </message>
+    <message>
+        <source>Display currency for the converted price column and totals</source>
+        <translation>换算价格列和合计值使用的显示币种</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>NEW WATCHLIST</source>
+        <translation>新建自选股列表</translation>
+    </message>
+    <message>
+        <source>No watchlist selected</source>
+        <translation>未选择自选股列表</translation>
+    </message>
+    <message>
+        <source>Select a watchlist on the left, or create a new one.</source>
+        <translation>请在左侧选择或新建自选股列表。</translation>
+    </message>
+    <message>
+        <source>This watchlist is empty</source>
+        <translation>此自选股列表为空</translation>
+    </message>
+    <message>
+        <source>Add the symbols you want to follow — live quotes, a chart and headlines for each appear here.</source>
+        <translation>添加想关注的标的，即可在此查看各标的的实时行情、图表及新闻标题。</translation>
+    </message>
+    <message>
+        <source>ADD %1 LARGE CAPS</source>
+        <translation>添加 %1 只大盘股</translation>
+    </message>
+    <message>
+        <source>IMPORT…</source>
+        <translation>导入…</translation>
+    </message>
+    <message>
+        <source>WAYS TO ADD SYMBOLS</source>
+        <translation>添加代码的方式</translation>
+    </message>
+    <message>
+        <source>ADD box</source>
+        <translation>添加框</translation>
+    </message>
+    <message>
+        <source>type tickers or company names above, comma-separated (Ctrl+N)</source>
+        <translation>在上方输入代码或公司名称，以逗号分隔（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>拖放</translation>
+    </message>
+    <message>
+        <source>drop a symbol here from any other panel</source>
+        <translation>从其他面板将标的拖至此处</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>导入</translation>
+    </message>
+    <message>
+        <source>LIST ▾ › Import symbols (CSV / JSON), Ctrl+I</source>
+        <translation>列表 ▾ › 导入代码（CSV / JSON），Ctrl+I</translation>
+    </message>
+    <message numerus="yes">
+        <source>Adds %n symbol(s): %1</source>
+        <translation>
+            <numerusform>添加 %n 个代码：%1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No symbol matches "%1"</source>
+        <translation>没有与“%1”匹配的标的</translation>
+    </message>
+    <message>
+        <source>CLEAR FILTER</source>
+        <translation>清空筛选</translation>
+    </message>
+    <message>
+        <source>The filter matches symbol, name, notes, group, sector and exchange.</source>
+        <translation>筛选范围包括代码、名称、备注、分组、板块和交易所。</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Market map</source>
+        <translation>市场热力图</translation>
+    </message>
+    <message>
+        <source>Correlation matrix</source>
+        <translation>相关矩阵</translation>
+    </message>
+    <message>
+        <source>Checking %1…</source>
+        <translation>正在核对 %1…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Checking %n symbol(s) against the market…</source>
+        <translation>
+            <numerusform>正在核对 %n 个代码的市场信息…</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Checking symbols: %1 of %2…</source>
+        <translation>正在核对代码，已完成 %1 项，共 %2 项…</translation>
+    </message>
+    <message>
+        <source>Added %1</source>
+        <translation>已添加 %1</translation>
+    </message>
+    <message>
+        <source>Added: %1</source>
+        <translation>已添加：%1</translation>
+    </message>
+    <message>
+        <source>Added under the listed symbol: %1</source>
+        <translation>按上市代码添加：%1</translation>
+    </message>
+    <message>
+        <source>already listed: %1</source>
+        <translation>已在列表中：%1</translation>
+    </message>
+    <message>
+        <source>Already in this watchlist: %1</source>
+        <translation>已在此自选股列表中：%1</translation>
+    </message>
+    <message>
+        <source>not found: %1</source>
+        <translation>未找到：%1</translation>
+    </message>
+    <message>
+        <source>No such symbol, not added: %1</source>
+        <translation>代码不存在，未添加：%1</translation>
+    </message>
+    <message>
+        <source>not a ticker: %1</source>
+        <translation>代码无效：%1</translation>
+    </message>
+    <message>
+        <source>Not a valid ticker: %1</source>
+        <translation>无效的证券代码：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n added unverified (lookup unavailable)</source>
+        <translation>
+            <numerusform>%n 项未经验证已添加（查询不可用）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not be checked (lookup unavailable), added as typed: %1</source>
+        <translation>无法验证（查询不可用），按输入原样添加：%1</translation>
+    </message>
+    <message>
+        <source>could not save: %1</source>
+        <translation>无法保存：%1</translation>
+    </message>
+    <message>
+        <source>Could not be saved: %1</source>
+        <translation>保存失败：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n repeated in the file</source>
+        <translation>
+            <numerusform>文件中有 %n 项重复</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to import.</source>
+        <translation>没有可导入的内容。</translation>
+    </message>
+    <message>
+        <source>"%1" is not a known symbol — did you mean:</source>
+        <translation>未识别代码“%1”，您是否要找以下标的？</translation>
+    </message>
+    <message numerus="yes">
+        <source>(%n more to check)</source>
+        <translation>
+            <numerusform>（另有 %n 项待核对）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 is already in the list.</source>
+        <translation>%1 已在列表中。</translation>
+    </message>
+    <message>
+        <source>Added %1 (for "%2").</source>
+        <translation>已添加 %1（对应“%2”）。</translation>
+    </message>
+    <message>
+        <source>Could not add %1.</source>
+        <translation>无法添加 %1。</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>跳过</translation>
+    </message>
+    <message>
+        <source>Do not add "%1"</source>
+        <translation>不添加“%1”</translation>
+    </message>
+    <message>
+        <source>Added %1.</source>
+        <translation>已添加 %1。</translation>
+    </message>
+    <message>
+        <source>%1 is already in this list.</source>
+        <translation>%1 已在此列表中。</translation>
+    </message>
+    <message>
+        <source>Select one or more rows first.</source>
+        <translation>请先选择一行或多行。</translation>
+    </message>
+    <message>
+        <source>Could not remove the selected symbols.</source>
+        <translation>无法移除所选代码。</translation>
+    </message>
+    <message>
+        <source>Removed %1.</source>
+        <translation>已移除 %1。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Restored %n symbol(s).</source>
+        <translation>
+            <numerusform>已恢复 %n 个代码。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Import symbols into "%1"</source>
+        <translation>将代码导入“%1”</translation>
+    </message>
+    <message>
+        <source>Watchlist files (*.csv *.tsv *.txt *.json);;All files (*)</source>
+        <translation>自选股文件 (*.csv *.tsv *.txt *.json);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a watchlist (over 5 MB).</source>
+        <translation>文件超过 5 MB，无法作为自选股列表导入。</translation>
+    </message>
+    <message>
+        <source>Could not open %1: %2</source>
+        <translation>无法打开 %1：%2</translation>
+    </message>
+    <message>
+        <source>Import failed: %1</source>
+        <translation>导入失败：%1</translation>
+    </message>
+    <message>
+        <source>The list is empty — nothing to export.</source>
+        <translation>列表为空，没有可导出的内容。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Exported %n row(s) with %1 columns.</source>
+        <translation>
+            <numerusform>已导出 %n 行、%1 列。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Export list</source>
+        <translation>导出列表</translation>
+    </message>
+    <message>
+        <source>Watchlist JSON (*.json)</source>
+        <translation>自选股 JSON (*.json)</translation>
+    </message>
+    <message>
+        <source>Could not write %1: %2</source>
+        <translation>无法写入 %1：%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>Exported %n symbol(s) to %1.</source>
+        <translation>
+            <numerusform>已将 %n 个代码导出至 %1。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Writing %1 failed.</source>
+        <translation>写入 %1 失败。</translation>
+    </message>
+    <message>
+        <source>Could not create the watchlist.</source>
+        <translation>无法创建自选股列表。</translation>
+    </message>
+    <message>
+        <source>Rename Watchlist</source>
+        <translation>重命名自选股列表</translation>
+    </message>
+    <message>
+        <source>Could not rename the watchlist.</source>
+        <translation>无法重命名自选股列表。</translation>
+    </message>
+    <message>
+        <source>Description — %1</source>
+        <translation>说明 — %1</translation>
+    </message>
+    <message>
+        <source>Description:</source>
+        <translation>说明：</translation>
+    </message>
+    <message>
+        <source>Could not save the description.</source>
+        <translation>无法保存说明。</translation>
+    </message>
+    <message>
+        <source>List colour — %1</source>
+        <translation>列表颜色 — %1</translation>
+    </message>
+    <message>
+        <source>Duplicate Watchlist</source>
+        <translation>复制自选股列表</translation>
+    </message>
+    <message>
+        <source>Name of the copy:</source>
+        <translation>副本名称：</translation>
+    </message>
+    <message>
+        <source>%1 copy</source>
+        <translation>%1 副本</translation>
+    </message>
+    <message>
+        <source>Could not duplicate the list: %1</source>
+        <translation>无法复制列表：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Created "%1" with %n symbol(s).</source>
+        <translation>
+            <numerusform>已创建“%1”，共 %n 个代码。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not merge: %1</source>
+        <translation>无法合并：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Merged %n new symbol(s) from "%1" into "%2".</source>
+        <translation>
+            <numerusform>已将“%1”中的 %n 个新代码合并到“%2”。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete "%1"</source>
+        <translation>删除“%1”</translation>
+    </message>
+    <message>
+        <source>Delete "%1"? Its symbols are now also in the merged list.</source>
+        <translation>要删除“%1”吗？其中的代码已在合并后的列表中。</translation>
+    </message>
+    <message>
+        <source>Could not save the list order.</source>
+        <translation>无法保存列表顺序。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete "%1" and its %n symbol(s)?</source>
+        <translation>
+            <numerusform>要删除“%1”及其中的 %n 个代码吗？</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not delete the watchlist.</source>
+        <translation>无法删除自选股列表。</translation>
+    </message>
+    <message>
+        <source>Deleted "%1".</source>
+        <translation>已删除“%1”。</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>重命名…</translation>
+    </message>
+    <message>
+        <source>Description…</source>
+        <translation>说明…</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <source>Custom…</source>
+        <translation>自定义…</translation>
+    </message>
+    <message>
+        <source>Set as default</source>
+        <translation>设为默认</translation>
+    </message>
+    <message>
+        <source>Duplicate…</source>
+        <translation>复制…</translation>
+    </message>
+    <message>
+        <source>Merge into</source>
+        <translation>合并到</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Export list (JSON)…</source>
+        <translation>导出列表（JSON）…</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>删除…</translation>
+    </message>
+    <message>
+        <source>Import symbols (CSV / JSON)…</source>
+        <translation>导入代码（CSV / JSON）…</translation>
+    </message>
+    <message>
+        <source>Export visible columns (CSV)…</source>
+        <translation>导出可见列（CSV）…</translation>
+    </message>
+    <message>
+        <source>Backtest this list</source>
+        <translation>回测此列表</translation>
+    </message>
+    <message>
+        <source>Back to my order</source>
+        <translation>恢复我的顺序</translation>
+    </message>
+    <message>
+        <source>Reset this list's layout</source>
+        <translation>重置此列表的布局</translation>
+    </message>
+    <message>
+        <source>Delete list…</source>
+        <translation>删除列表…</translation>
+    </message>
+    <message>
+        <source>Expand all groups</source>
+        <translation>展开所有分组</translation>
+    </message>
+    <message>
+        <source>Collapse all groups</source>
+        <translation>折叠所有分组</translation>
+    </message>
+    <message>
+        <source>Alerts…</source>
+        <translation>提醒…</translation>
+    </message>
+    <message>
+        <source>Edit note…</source>
+        <translation>编辑备注…</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n symbols</source>
+        <translation>
+            <numerusform>%n 个代码</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Set group…</source>
+        <translation>设置分组…</translation>
+    </message>
+    <message>
+        <source>Copy to list</source>
+        <translation>复制到列表</translation>
+    </message>
+    <message>
+        <source>Move to list</source>
+        <translation>移到列表</translation>
+    </message>
+    <message>
+        <source>Copy symbols</source>
+        <translation>复制代码</translation>
+    </message>
+    <message>
+        <source>Backtest these symbols</source>
+        <translation>回测这些标的</translation>
+    </message>
+    <message>
+        <source>Remove from watchlist (%1)</source>
+        <translation>从自选股移除（%1）</translation>
+    </message>
+    <message>
+        <source>Notes — %1</source>
+        <translation>备注 — %1</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>备注：</translation>
+    </message>
+    <message>
+        <source>Could not save the note.</source>
+        <translation>无法保存备注。</translation>
+    </message>
+    <message>
+        <source>Groups need the database upgrade of this version (migration v054); it runs at the next start.</source>
+        <translation>分组功能需要升级数据库（迁移 v054），将在下次启动时执行。</translation>
+    </message>
+    <message>
+        <source>Set group</source>
+        <translation>设置分组</translation>
+    </message>
+    <message numerus="yes">
+        <source>Group for %n symbol(s) (leave empty for none):</source>
+        <translation>
+            <numerusform>为 %n 个标的设置分组（留空表示不分组）：</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not save the group.</source>
+        <translation>无法保存分组。</translation>
+    </message>
+    <message>
+        <source>Grouped as "%1".</source>
+        <translation>已分到“%1”组。</translation>
+    </message>
+    <message>
+        <source>Show my groups</source>
+        <translation>显示我的分组</translation>
+    </message>
+    <message>
+        <source>Moved %1 to "%2".</source>
+        <translation>已将 %1 移到“%2”。</translation>
+    </message>
+    <message>
+        <source>Copied %1 to "%2".</source>
+        <translation>已将 %1 复制到“%2”。</translation>
+    </message>
+    <message>
+        <source>Already there: %1.</source>
+        <translation>已在目标列表中：%1。</translation>
+    </message>
+    <message>
+        <source>Could not save the new order.</source>
+        <translation>无法保存新顺序。</translation>
+    </message>
+    <message>
+        <source>Saved as your order — the column sort was turned off to show it.</source>
+        <translation>已保存为自定义顺序，并关闭列排序以显示此顺序。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n symbol(s)</source>
+        <translation>
+            <numerusform>%n 个代码</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Default list</source>
+        <translation>默认列表</translation>
+    </message>
+    <message>
+        <source>The data source reported an error.</source>
+        <translation>数据源返回错误。</translation>
+    </message>
+    <message>
+        <source>0 symbols</source>
+        <translation>0 个代码</translation>
+    </message>
+    <message>
+        <source> · %1 failed</source>
+        <translation> · %1 项失败</translation>
+    </message>
+    <message>
+        <source>Quote errors (hover a row for its own):</source>
+        <translation>行情错误（悬停查看各行原因）：</translation>
+    </message>
+    <message>
+        <source>…and %1 more</source>
+        <translation>另有 %1 项</translation>
+    </message>
+    <message>
+        <source>No quote could be loaded for any symbol — hover a row for its reason.</source>
+        <translation>所有标的均未能加载行情，悬停查看各行原因。</translation>
+    </message>
+    <message>
+        <source>Press REFRESH to retry.</source>
+        <translation>点击“刷新”重试。</translation>
+    </message>
+    <message>
+        <source>No quote has arrived for %1 — the data may be stale.</source>
+        <translation>%1 未收到行情，数据可能已过期。</translation>
+    </message>
+    <message>
+        <source>Latest quote received %1</source>
+        <translation>最近收到行情的时间为 %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>Rows shown / rows in the list</source>
+        <translation>当前显示行数 / 列表总行数</translation>
+    </message>
+    <message>
+        <source>Advancers ▲ / decliners ▼ / unchanged = on the day</source>
+        <translation>当日上涨 ▲ / 下跌 ▼ / 平盘 =</translation>
+    </message>
+    <message>
+        <source>Active alerts on the rows shown</source>
+        <translation>当前显示行的有效提醒</translation>
+    </message>
+    <message>
+        <source>Total of %1 symbols in %2; %3 could not be converted yet</source>
+        <translation>共 %1 个标的，按 %2 合计，另有 %3 个尚无法换算</translation>
+    </message>
+    <message>
+        <source>Total of %1 symbols in %2</source>
+        <translation>共 %1 个标的，按 %2 合计</translation>
+    </message>
+    <message numerus="yes">
+        <source>Equal-weighted average of %n symbol(s) with data</source>
+        <translation>
+            <numerusform>%n 个有数据标的的等权平均值</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>fired %1</source>
+        <translation>触发于 %1</translation>
+    </message>
+    <message>
+        <source>(off)</source>
+        <translation>（已关闭）</translation>
+    </message>
+    <message>
+        <source>Right-click the row ▸ Alerts… to edit</source>
+        <translation>右键点击该行并选择“提醒…”进行编辑</translation>
+    </message>
+    <message numerus="yes">
+        <source>Loading history for %n symbol(s)…</source>
+        <translation>
+            <numerusform>正在加载 %n 个标的的历史数据…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n without a market cap shown at the smallest size</source>
+        <translation>
+            <numerusform>%n 个无市值数据的标的以最小面积显示</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::WatchlistView</name>
+    <message>
+        <source>Hide "%1"</source>
+        <translation>隐藏“%1”</translation>
+    </message>
+    <message>
+        <source>Reset columns</source>
+        <translation>重置列</translation>
+    </message>
+    <message>
+        <source>Back to my order</source>
+        <translation>恢复我的顺序</translation>
+    </message>
+    <message>
+        <source>Click to sort (a third click returns to your order) · drag to reorder · right-click to choose columns</source>
+        <translation>点击排序（第三次点击恢复自定义顺序）· 拖动调整顺序 · 右键选择列</translation>
+    </message>
+    <message>
+        <source>Fit columns to content</source>
+        <translation>按内容调整列宽</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::WidgetRegistry</name>
@@ -41587,7 +48911,7 @@ Try a different country code or check the indicator is available</source>
     </message>
     <message>
         <source>Top Movers</source>
-        <translation>涨跌幅榜</translation>
+        <translation>异动榜</translation>
     </message>
     <message>
         <source>Biggest gainers and losers today</source>
@@ -41623,7 +48947,7 @@ Try a different country code or check the indicator is available</source>
     </message>
     <message>
         <source>Stock Screener</source>
-        <translation>股票筛选器</translation>
+        <translation>选股器</translation>
     </message>
     <message>
         <source>Filter stocks by fundamentals and technicals</source>
@@ -41639,7 +48963,7 @@ Try a different country code or check the indicator is available</source>
     </message>
     <message>
         <source>Watchlist</source>
-        <translation>自选列表</translation>
+        <translation>自选股</translation>
     </message>
     <message>
         <source>Portfolio</source>
@@ -41695,7 +49019,7 @@ Try a different country code or check the indicator is available</source>
     </message>
     <message>
         <source>Working Orders</source>
-        <translation>在途订单</translation>
+        <translation>未结订单</translation>
     </message>
     <message>
         <source>Pending/working orders for a broker account — click × to cancel</source>
@@ -41787,7 +49111,7 @@ Try a different country code or check the indicator is available</source>
     </message>
     <message>
         <source>Trade Tape</source>
-        <translation>成交明细</translation>
+        <translation>实时成交</translation>
     </message>
     <message>
         <source>Live trade prints for a crypto pair — ws:&lt;exchange&gt;:trades:&lt;pair&gt;</source>
@@ -41844,6 +49168,254 @@ Try a different country code or check the indicator is available</source>
     <message>
         <source>Candlestick chart for a single ticker — set symbol via gear icon</source>
         <translation>单只标的的 K线图 — 通过齿轮图标设置代码</translation>
+    </message>
+    <message>
+        <source>Headline indices of your market region with day range, 5-day trend and session state — editable list</source>
+        <translation>本地区主要指数的日内区间、5 日趋势与交易状态，列表可编辑</translation>
+    </message>
+    <message>
+        <source>FX Rates</source>
+        <translation>外汇汇率</translation>
+    </message>
+    <message>
+        <source>Your region's currency pairs and the dollar index — editable list</source>
+        <translation>本地区货币对和美元指数，列表可编辑</translation>
+    </message>
+    <message>
+        <source>Major coins (Yahoo pairs), BTC / ETH also in your currency — editable list</source>
+        <translation>主流币种（Yahoo 交易对），另含以本币计价的 BTC 和 ETH，列表可编辑</translation>
+    </message>
+    <message>
+        <source>Energy, metals and agriculture futures grouped by complex — editable list</source>
+        <translation>按能源、金属和农产品分类的期货，列表可编辑</translation>
+    </message>
+    <message>
+        <source>Global Indices</source>
+        <translation>全球指数</translation>
+    </message>
+    <message>
+        <source>World headline indices by region with session state and time to the next open / close</source>
+        <translation>按地区查看全球主要指数、交易状态及距下次开盘或收盘的时间</translation>
+    </message>
+    <message>
+        <source>World Market Clock</source>
+        <translation>全球市场时钟</translation>
+    </message>
+    <message>
+        <source>Exchange local times and today's sessions on one timeline, with holidays and countdowns</source>
+        <translation>在同一时间轴查看各交易所的当地时间、当日交易时段、休市日和倒计时</translation>
+    </message>
+    <message>
+        <source>Yield Curve</source>
+        <translation>收益率曲线</translation>
+    </message>
+    <message>
+        <source>US Treasury (today vs 1M / 1Y ago) or euro-area AAA curve, 2s10s and 3m10y spreads — Fincept data API, refresh on demand</source>
+        <translation>美国国债（今日与 1 个月前、1 年前对比）或欧元区 AAA 级债券曲线，含 2 年与 10 年、3 个月与 10 年期利差。Fincept 数据 API 按需刷新</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>VIX family live (9D, 30D, 3M, 6M, VVIX) and the VIX futures term structure</source>
+        <translation>VIX 系列实时行情（9D、30D、3M、6M、VVIX）及 VIX 期货期限结构</translation>
+    </message>
+    <message>
+        <source>Crypto Overview</source>
+        <translation>加密市场概览</translation>
+    </message>
+    <message>
+        <source>Total crypto market cap, 24 h change, BTC / ETH dominance and trending coins</source>
+        <translation>加密资产总市值、24 小时涨跌幅、BTC 和 ETH 市值占比及热门币种</translation>
+    </message>
+    <message>
+        <source>FX Cross Matrix</source>
+        <translation>交叉汇率矩阵</translation>
+    </message>
+    <message>
+        <source>Today's move of every major currency against every other, your base currency first</source>
+        <translation>主要货币两两之间的今日涨跌幅，基准货币排在首位</translation>
+    </message>
+    <message>
+        <source>Breadth (Basket)</source>
+        <translation>市场广度（篮子）</translation>
+    </message>
+    <message>
+        <source>Advancers / decliners, above 50-day average, near 52-week highs — of a named basket (region large caps or sector set), not the whole exchange</source>
+        <translation>统计指定篮子（地区大盘股或板块）的涨跌数量、站上 50 日均线和接近 52 周新高的数量，范围仅限所选篮子</translation>
+    </message>
+    <message>
+        <source>Sector Map</source>
+        <translation>板块地图</translation>
+    </message>
+    <message>
+        <source>Your region's sector set as a treemap — 1D / 1W / 1M / YTD returns</source>
+        <translation>本地区板块的矩形树图，显示近 1 日、1 周、1 个月及年初至今的收益率</translation>
+    </message>
+    <message>
+        <source>Gainers, losers and most active among your region's large caps (or your own list), with relative volume</source>
+        <translation>本地区大盘股或自定义列表的涨幅榜、跌幅榜和活跃榜，含相对成交量</translation>
+    </message>
+    <message>
+        <source>Risk-On / Risk-Off</source>
+        <translation>风险偏好与避险情绪</translation>
+    </message>
+    <message>
+        <source>Documented 0–100 composite of equity trend, VIX, credit, AUD/JPY and copper/gold — shown only when every input is in</source>
+        <translation>综合股市趋势、VIX、信用市场、AUD/JPY 和铜金比的 0–100 分指标。计算方法可查，所有输入齐备后才显示</translation>
+    </message>
+    <message>
+        <source>Headlines with sentiment, impact and tickers — filter by region, impact or your holdings</source>
+        <translation>附带情绪、影响程度和证券代码的头条，可按地区、影响程度或持仓筛选</translation>
+    </message>
+    <message>
+        <source>One instrument — price, open, ranges, relative volume, session state and a daily chart</source>
+        <translation>单个标的的价格、开盘价、波动区间、相对成交量、交易状态及日线图</translation>
+    </message>
+    <message>
+        <source>OHLC candles with volume, crosshair, zoom and 1D–5Y timeframes</source>
+        <translation>含成交量和十字光标的 OHLC K 线，可缩放，时间范围从 1 日到 5 年</translation>
+    </message>
+    <message>
+        <source>Value, dividend, quality, growth and defensive screens over your region's large caps (Yahoo screener)</source>
+        <translation>按价值、股息、质量、成长性和防御性筛选本地区大盘股（Yahoo 选股器）</translation>
+    </message>
+    <message>
+        <source>Earnings Calendar</source>
+        <translation>财报日历</translation>
+    </message>
+    <message>
+        <source>Earnings reports of the next 14 days — your region, all, or only your portfolio and watchlist symbols</source>
+        <translation>未来 14 天的财报，范围可选本地区、全部或仅投资组合与自选股中的标的</translation>
+    </message>
+    <message>
+        <source>Upcoming macro releases in your time zone — filter by country (your region by default) and importance</source>
+        <translation>按本地时区显示即将公布的宏观数据，可按国家或地区（默认本地区）和重要程度筛选</translation>
+    </message>
+    <message>
+        <source>One of your saved watchlists (or a list kept in this tile) with live prices, ranges and trends</source>
+        <translation>查看已保存的自选股或组件内列表的实时价格、波动区间和趋势</translation>
+    </message>
+    <message>
+        <source>Portfolio Performance</source>
+        <translation>投资组合绩效</translation>
+    </message>
+    <message>
+        <source>Value, today's P&amp;L and time-weighted MTD / YTD / 1Y returns of a portfolio vs its benchmark</source>
+        <translation>对照基准查看投资组合市值、今日盈亏及本月以来、年初至今、近 1 年的时间加权收益率</translation>
+    </message>
+    <message>
+        <source>Market Performance</source>
+        <translation>市场表现</translation>
+    </message>
+    <message>
+        <source>1D / 1W / 1M / YTD / 1Y returns of your region's indices — editable list</source>
+        <translation>本地区指数近 1 日、1 周、1 个月、年初至今及近 1 年的收益率，列表可编辑</translation>
+    </message>
+    <message>
+        <source>Value, day and unrealised P&amp;L in the portfolio's base currency, allocation donut by sector or holding, largest positions</source>
+        <translation>以组合基准货币显示市值、当日和未实现盈亏，按板块或持仓绘制配置环形图，并列出主要持仓</translation>
+    </message>
+    <message>
+        <source>Portfolio Risk</source>
+        <translation>投资组合风险</translation>
+    </message>
+    <message>
+        <source>Ex-ante volatility, beta, VaR / expected shortfall, tracking error and each holding's risk share</source>
+        <translation>预期波动率、贝塔系数、风险价值（VaR）、预期损失、跟踪误差及各持仓风险贡献占比</translation>
+    </message>
+    <message>
+        <source>Market Risk</source>
+        <translation>市场风险</translation>
+    </message>
+    <message>
+        <source>Your region's volatility gauge and regime, realised vs implied volatility, drawdown from the 52-week high, VIX term ratio</source>
+        <translation>本地区波动率指标及市场环境、已实现与隐含波动率对比、相较 52 周高点的回撤及 VIX 期限比率</translation>
+    </message>
+    <message>
+        <source>Quote lookup + order estimate — opens the Equity Trading order ticket</source>
+        <translation>查询报价、估算订单金额并打开股票交易下单窗口</translation>
+    </message>
+    <message>
+        <source>Working orders or a U.S. stock quote — choose the view in settings</source>
+        <translation>在设置中选择查看未结订单或美股报价</translation>
+    </message>
+    <message>
+        <source>Live trades for a crypto pair or U.S. stock</source>
+        <translation>加密货币交易对或美股的实时成交</translation>
+    </message>
+    <message>
+        <source>Desk Note</source>
+        <translation>工作笔记</translation>
+    </message>
+    <message>
+        <source>A note you write and edit right in the tile — templates seed it with what that desk watches and a daily checklist</source>
+        <translation>直接在组件内撰写和编辑笔记，模板预置关注要点和每日检查清单</translation>
+    </message>
+    <message>
+        <source>Connection Health</source>
+        <translation>连接状态</translation>
+    </message>
+    <message>
+        <source>Fincept API, Python env, broker accounts and exchange WebSockets — live status</source>
+        <translation>实时查看 Fincept API、Python 环境、券商账户和交易所 WebSocket 的状态</translation>
+    </message>
+    <message>
+        <source>Scan Alerts</source>
+        <translation>扫描提醒</translation>
+    </message>
+    <message>
+        <source>Recent Algo Trading scan/alert triggers — symbol, condition, time</source>
+        <translation>近期算法交易扫描或提醒的触发记录，含代码、条件和时间</translation>
+    </message>
+    <message>
+        <source>Automation Runs</source>
+        <translation>自动化运行记录</translation>
+    </message>
+    <message>
+        <source>Status of algo deployments and workflow runs — double-click to open</source>
+        <translation>算法部署和工作流运行状态，双击打开</translation>
+    </message>
+    <message>
+        <source>Macro Series</source>
+        <translation>宏观序列</translation>
+    </message>
+    <message>
+        <source>Economic time series (FRED or DBnomics) — line chart, latest value and change; set series via gear icon</source>
+        <translation>经济时间序列（FRED 或 DBnomics）的折线图、最新值和变化量，点击齿轮设置序列</translation>
+    </message>
+    <message>
+        <source>AI Quick Ask</source>
+        <translation>AI 快问</translation>
+    </message>
+    <message>
+        <source>Ask the configured AI model a quick question</source>
+        <translation>向已配置的 AI 模型快速提问</translation>
+    </message>
+    <message>
+        <source>Options Snapshot</source>
+        <translation>期权快照</translation>
+    </message>
+    <message>
+        <source>PCR, max pain and ATM IV for one underlying (nearest expiry) — needs a connected F&amp;O broker; set underlying via gear icon</source>
+        <translation>查看单个标的最近到期日的 PCR、最大痛点和平值隐含波动率（IV）。需连接期货期权券商，点击齿轮设置标的</translation>
+    </message>
+    <message>
+        <source>FII / DII Flows</source>
+        <translation>FII / DII 资金流</translation>
+    </message>
+    <message>
+        <source>Daily FII / DII net buy-sell in ₹ Cr (NSE cash) — chart + table, configurable session count</source>
+        <translation>印度国家证券交易所（NSE）现货市场的 FII / DII 每日净买卖额（₹ Cr），含图表和表格，可设置交易日数</translation>
+    </message>
+    <message>
+        <source>Kalshi</source>
+        <translation>Kalshi</translation>
+    </message>
+    <message>
+        <source>Kalshi prediction-market prices (YES, 24 h change) — no account needed; configurable ticker list</source>
+        <translation>Kalshi 预测市场价格（YES 价格和 24 小时涨跌幅），无需账户，可配置代码列表</translation>
     </message>
 </context>
 <context>
@@ -42888,11 +50460,11 @@ Keys are stored locally in encrypted secure storage.</source>
     <name>fincept::ui::market::MarketOrderBook</name>
     <message>
         <source>ORDER BOOK</source>
-        <translation>订单簿</translation>
+        <translation>盘口</translation>
     </message>
     <message>
         <source>Book</source>
-        <translation>订单簿</translation>
+        <translation>盘口</translation>
     </message>
     <message>
         <source>Vol</source>
@@ -42920,7 +50492,7 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
     <message>
         <source>QTY</source>
-        <translation>QTY</translation>
+        <translation>数量</translation>
     </message>
     <message>
         <source>ASK</source>
@@ -42960,11 +50532,11 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
     <message>
         <source>BUY</source>
-        <translation>BUY</translation>
+        <translation>买入</translation>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>NEUTRAL</source>
@@ -42977,6 +50549,10 @@ Keys are stored locally in encrypted secure storage.</source>
     <message>
         <source>SELL PRESSURE</source>
         <translation>卖盘压力</translation>
+    </message>
+    <message>
+        <source>SPREAD  %1  (%2)</source>
+        <translation>价差  %1  (%2)</translation>
     </message>
 </context>
 <context>
@@ -43135,10 +50711,44 @@ Keys are stored locally in encrypted secure storage.</source>
     </message>
 </context>
 <context>
+    <name>MarketTimeSalesColumns</name>
+    <message>
+        <source>S</source>
+        <comment>column header: trade side (buy/sell)</comment>
+        <translation>方向</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::market::MarketTimeSales</name>
     <message>
         <source>Waiting for trades...</source>
         <translation>等待成交...</translation>
+    </message>
+    <message>
+        <source>PRICE</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>QTY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <comment>trade side: buy</comment>
+        <translation>买</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>trade side: sell</comment>
+        <translation>卖</translation>
+    </message>
+    <message>
+        <source>Waiting for the first trades…</source>
+        <translation>正在等待首批成交…</translation>
     </message>
 </context>
 <context>
@@ -46835,7 +54445,7 @@ to place orders</source>
     <name>fincept::screens::widgets::AgentErrorsWidget</name>
     <message>
         <source>AGENT ERRORS</source>
-        <translation>代理错误</translation>
+        <translation>智能体错误</translation>
     </message>
     <message>
         <source>Time</source>
@@ -46851,11 +54461,19 @@ to place orders</source>
     </message>
     <message>
         <source>Configure — Agent Errors</source>
-        <translation>配置 — 代理错误</translation>
+        <translation>配置智能体错误</translation>
     </message>
     <message>
         <source>Max rows</source>
         <translation>最大行数</translation>
+    </message>
+    <message>
+        <source>No agent errors this session</source>
+        <translation>本次会话无智能体错误</translation>
+    </message>
+    <message>
+        <source>When an AI agent or automation fails, the time, the agent and the error appear here as it happens.</source>
+        <translation>AI 智能体或自动化任务失败时，这里会实时显示时间、智能体和错误信息。</translation>
     </message>
 </context>
 <context>
@@ -46880,6 +54498,128 @@ to place orders</source>
         <source>No data yet — click refresh to retry</source>
         <translation>暂无数据 — 点击刷新以重试</translation>
     </message>
+    <message>
+        <source>The data source reported an error.</source>
+        <translation>数据源返回错误。</translation>
+    </message>
+    <message>
+        <source>Last refresh failed — showing the last data received.
+%1</source>
+        <translation>上次刷新失败，仍显示最近收到的数据。
+%1</translation>
+    </message>
+    <message>
+        <source>No data: %1</source>
+        <translation>暂无数据：%1</translation>
+    </message>
+    <message>
+        <source>…and %1 more</source>
+        <translation>另有 %1 项</translation>
+    </message>
+    <message>
+        <source>No data yet — %1 of %2 failed:</source>
+        <translation>暂无数据，%2 项中有 %1 项失败：</translation>
+    </message>
+    <message>
+        <source>Click refresh to retry.</source>
+        <translation>点击刷新重试。</translation>
+    </message>
+    <message>
+        <source>%1/%2 FAILED</source>
+        <translation>%1/%2 项失败</translation>
+    </message>
+    <message>
+        <source>STALE</source>
+        <translation>已过期</translation>
+    </message>
+    <message>
+        <source>Last refresh failed — showing the last data received.</source>
+        <translation>上次刷新失败，仍显示最近收到的数据。</translation>
+    </message>
+    <message>
+        <source>Some items could not be loaded.</source>
+        <translation>部分项目无法加载。</translation>
+    </message>
+    <message>
+        <source>No broker account connected</source>
+        <translation>未连接券商账户</translation>
+    </message>
+    <message>
+        <source>Connect an account in Equity Trading — this tile fills in as soon as one is active.</source>
+        <translation>请在股票交易中连接账户，账户启用后此处会自动显示数据。</translation>
+    </message>
+    <message>
+        <source>OPEN EQUITY TRADING</source>
+        <translation>打开股票交易</translation>
+    </message>
+    <message>
+        <source>TOKEN EXPIRED — reconnect in Equity Trading</source>
+        <translation>令牌已过期，请在股票交易中重新连接</translation>
+    </message>
+    <message>
+        <source>The broker session has expired. Reconnect the account in Equity Trading.</source>
+        <translation>券商会话已过期。请在股票交易中重新连接账户。</translation>
+    </message>
+    <message>
+        <source>CONNECTION ERROR — reconnect in Equity Trading</source>
+        <translation>连接错误，请在股票交易中重新连接</translation>
+    </message>
+    <message>
+        <source>The broker connection failed. Reconnect the account in Equity Trading.</source>
+        <translation>券商连接失败。请在股票交易中重新连接账户。</translation>
+    </message>
+    <message>
+        <source>The broker connection failed: %1. Reconnect the account in Equity Trading.</source>
+        <translation>券商连接失败：%1。请在股票交易中重新连接账户。</translation>
+    </message>
+    <message>
+        <source>Click to send %1 to linked panels · double-click to open it in Equity Research · right-click for more</source>
+        <translation>单击将 %1 发送到联动面板 · 双击在个股研究中打开 · 右键查看更多操作</translation>
+    </message>
+    <message>
+        <source>Open in Equity Research</source>
+        <translation>在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>Open in Crypto Trading</source>
+        <translation>在加密货币交易中打开</translation>
+    </message>
+    <message>
+        <source>Open in Equity Trading</source>
+        <translation>在股票交易中打开</translation>
+    </message>
+    <message>
+        <source>Open in News</source>
+        <translation>在新闻中打开</translation>
+    </message>
+    <message>
+        <source>Backtest This Symbol</source>
+        <translation>回测此标的</translation>
+    </message>
+    <message>
+        <source>Add to Watchlist</source>
+        <translation>加入自选股</translation>
+    </message>
+    <message>
+        <source>%1 is already in %2</source>
+        <translation>%1 已在 %2 中</translation>
+    </message>
+    <message>
+        <source>Added %1 to %2</source>
+        <translation>已将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>Could not add %1 to %2</source>
+        <translation>无法将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>Copy Symbol</source>
+        <translation>复制代码</translation>
+    </message>
+    <message>
+        <source>Symbol link group</source>
+        <translation>标的联动组</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::BrokerHoldingsWidget</name>
@@ -46901,11 +54641,11 @@ to place orders</source>
     </message>
     <message>
         <source>LTP</source>
-        <translation>LTP</translation>
+        <translation>最新价</translation>
     </message>
     <message>
         <source>P&amp;L %</source>
-        <translation>P&amp;L %</translation>
+        <translation>盈亏率</translation>
     </message>
     <message>
         <source>No active account — click gear to configure</source>
@@ -46918,6 +54658,72 @@ to place orders</source>
     <message>
         <source>Broker account</source>
         <translation>券商账户</translation>
+    </message>
+    <message>
+        <source>SQUARE OFF ALL</source>
+        <translation>全部平仓</translation>
+    </message>
+    <message>
+        <source>Double-click a holding to open it in Equity Trading</source>
+        <translation>双击持仓可在股票交易中打开</translation>
+    </message>
+    <message>
+        <source>This tile lists the long-term holdings of a broker account — quantity, average cost, last price and return.</source>
+        <translation>列出券商账户的长期持仓，包括数量、平均成本、最新价和收益率。</translation>
+    </message>
+    <message>
+        <source>No holdings</source>
+        <translation>暂无持仓</translation>
+    </message>
+    <message>
+        <source>P&amp;L %1</source>
+        <translation>盈亏 %1</translation>
+    </message>
+    <message>
+        <source>Exit</source>
+        <translation>平仓</translation>
+    </message>
+    <message>
+        <source>Square Off Holding</source>
+        <translation>持仓平仓</translation>
+    </message>
+    <message>
+        <source>Place a MARKET SELL order for %1 %2 (CNC)?</source>
+        <translation>确认以市价卖出 %1 %2（CNC）？</translation>
+    </message>
+    <message>
+        <source>Sell order placed for %1 (order %2).</source>
+        <translation>已提交 %1 的卖单（订单 %2）。</translation>
+    </message>
+    <message>
+        <source>Failed to square off %1: %2</source>
+        <translation>%1 平仓失败：%2</translation>
+    </message>
+    <message>
+        <source>No holdings to square off.</source>
+        <translation>没有可平仓的持仓。</translation>
+    </message>
+    <message>
+        <source>Square Off All Holdings</source>
+        <translation>全部持仓平仓</translation>
+    </message>
+    <message>
+        <source>This will place MARKET SELL orders to exit ALL %1 holding(s) in this account.
+
+Positions are NOT affected. Continue?</source>
+        <translation>将提交市价卖单，卖出此账户的全部 %1 项长期持仓。
+
+交易头寸不受影响。是否继续？</translation>
+    </message>
+    <message>
+        <source>Placed %1 sell order(s).</source>
+        <translation>已提交 %1 笔卖单。</translation>
+    </message>
+    <message>
+        <source>Placed %1 order(s). %2 failed:
+%3</source>
+        <translation>已提交 %1 笔订单，另有 %2 笔失败：
+%3</translation>
     </message>
 </context>
 <context>
@@ -46968,6 +54774,42 @@ to place orders</source>
         <source>Symbol</source>
         <translation>代码</translation>
     </message>
+    <message>
+        <source>1 day, 5-minute bars</source>
+        <translation>1 天，5 分钟 K 线</translation>
+    </message>
+    <message>
+        <source>5 days, 15-minute bars</source>
+        <translation>5 天，15 分钟 K 线</translation>
+    </message>
+    <message>
+        <source>1 month, hourly bars</source>
+        <translation>1 个月，小时 K 线</translation>
+    </message>
+    <message>
+        <source>6 months, daily bars</source>
+        <translation>6 个月，日 K 线</translation>
+    </message>
+    <message>
+        <source>1 year, daily bars</source>
+        <translation>1 年，日 K 线</translation>
+    </message>
+    <message>
+        <source>5 years, weekly bars</source>
+        <translation>5 年，周 K 线</translation>
+    </message>
+    <message>
+        <source>CANDLES · %1 · %2</source>
+        <translation>K 线 · %1 · %2</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · double-click to open in Equity Research</source>
+        <translation>%1 · %2 · 双击在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>No price history for %1 (%2).</source>
+        <translation>没有 %1 的历史价格（%2）。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::EconomicCalendarWidget</name>
@@ -46981,7 +54823,7 @@ to place orders</source>
     </message>
     <message>
         <source>CTY</source>
-        <translation>CTY</translation>
+        <translation>地区</translation>
     </message>
     <message>
         <source>DATE</source>
@@ -46989,27 +54831,27 @@ to place orders</source>
     </message>
     <message>
         <source>REF</source>
-        <translation>REF</translation>
+        <translation>报告期</translation>
     </message>
     <message>
         <source>ACT</source>
-        <translation>ACT</translation>
+        <translation>实际</translation>
     </message>
     <message>
         <source>FCST</source>
-        <translation>FCST</translation>
+        <translation>预测</translation>
     </message>
     <message>
         <source>CONS</source>
-        <translation>CONS</translation>
+        <translation>共识</translation>
     </message>
     <message>
         <source>PREV</source>
-        <translation>PREV</translation>
+        <translation>前值</translation>
     </message>
     <message>
         <source>IMP</source>
-        <translation>IMP</translation>
+        <translation>重要性</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -47025,15 +54867,109 @@ to place orders</source>
     </message>
     <message>
         <source>HIGH</source>
-        <translation>最高</translation>
+        <translation>高</translation>
     </message>
     <message>
         <source>MED</source>
-        <translation>MED</translation>
+        <translation>中</translation>
     </message>
     <message>
         <source>LOW</source>
-        <translation>最低</translation>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>China A-shares</source>
+        <translation>中国 A 股</translation>
+    </message>
+    <message>
+        <source>Economic calendar market</source>
+        <translation>经济日历市场</translation>
+    </message>
+    <message>
+        <source>US / Global</source>
+        <translation>美国 / 全球</translation>
+    </message>
+    <message>
+        <source>Country filter</source>
+        <translation>国家或地区筛选</translation>
+    </message>
+    <message>
+        <source>Importance filter</source>
+        <translation>重要程度筛选</translation>
+    </message>
+    <message>
+        <source>All countries</source>
+        <translation>所有国家和地区</translation>
+    </message>
+    <message>
+        <source>Any importance</source>
+        <translation>不限重要程度</translation>
+    </message>
+    <message>
+        <source>Medium + high</source>
+        <translation>中等及以上</translation>
+    </message>
+    <message>
+        <source>High only</source>
+        <translation>仅高重要性</translation>
+    </message>
+    <message>
+        <source>Economic calendar</source>
+        <translation>经济日历</translation>
+    </message>
+    <message>
+        <source>Upcoming macro releases with actual, forecast, consensus and previous values, filtered to your region.</source>
+        <translation>按所在地区筛选近期宏观数据发布，显示实际值、预测值、市场共识和前值。</translation>
+    </message>
+    <message>
+        <source>LOAD CALENDAR</source>
+        <translation>加载日历</translation>
+    </message>
+    <message>
+        <source>Up to 1 credit per load — free when Fincept answers from its cache</source>
+        <translation>每次加载最多消耗 1 点额度，命中 Fincept 缓存时免费</translation>
+    </message>
+    <message>
+        <source>%1 · %2 to %3</source>
+        <translation>%1 · %2 至 %3</translation>
+    </message>
+    <message>
+        <source>Could not load the economic calendar: %1</source>
+        <translation>无法加载经济日历：%1</translation>
+    </message>
+    <message>
+        <source>Double-click to open the Economics screen</source>
+        <translation>双击打开经济数据页面</translation>
+    </message>
+    <message>
+        <source>Release: %1 %2</source>
+        <translation>发布时间：%1 %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>No events match the filters (%n event(s) in the feed)</source>
+        <translation>
+            <numerusform>没有符合筛选条件的事件（数据源共 %n 个事件）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Category: %1</source>
+        <translation>类别：%1</translation>
+    </message>
+    <message>
+        <source>Symbol: %1</source>
+        <translation>代码：%1</translation>
+    </message>
+    <message>
+        <source>Period: %1</source>
+        <translation>报告期：%1</translation>
+    </message>
+    <message>
+        <source>Sentiment: %1</source>
+        <translation>情绪：%1</translation>
+    </message>
+    <message>
+        <source>Revised from: %1</source>
+        <translation>修订前：%1</translation>
     </message>
 </context>
 <context>
@@ -47044,7 +54980,7 @@ to place orders</source>
     </message>
     <message>
         <source>CAT</source>
-        <translation>CAT</translation>
+        <translation>类别</translation>
     </message>
     <message>
         <source>EVENT</source>
@@ -47056,7 +54992,7 @@ to place orders</source>
     </message>
     <message>
         <source>SRC</source>
-        <translation>SRC</translation>
+        <translation>来源</translation>
     </message>
     <message>
         <source>AGE</source>
@@ -47081,6 +55017,46 @@ to place orders</source>
     <message>
         <source>Max rows</source>
         <translation>最大行数</translation>
+    </message>
+    <message>
+        <source>Geopolitics feed failed: %1 — click refresh to retry</source>
+        <translation>地缘政治数据源请求失败：%1，点击刷新重试</translation>
+    </message>
+    <message>
+        <source>Geopolitical events</source>
+        <translation>地缘政治事件</translation>
+    </message>
+    <message>
+        <source>The latest conflict, policy and security events worldwide, newest first, with their location and category.</source>
+        <translation>按时间从新到旧列出全球近期冲突、政策和安全事件，包括地点和类别。</translation>
+    </message>
+    <message>
+        <source>LOAD EVENTS</source>
+        <translation>加载事件</translation>
+    </message>
+    <message>
+        <source>Each load is billed in Fincept credits</source>
+        <translation>每次加载都会消耗 Fincept 额度</translation>
+    </message>
+    <message>
+        <source>Double-click to open the Geopolitics screen</source>
+        <translation>双击打开地缘政治页面</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1分钟前</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1小时前</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1天前</translation>
     </message>
 </context>
 <context>
@@ -47136,6 +55112,14 @@ to place orders</source>
         <source>Broker account</source>
         <translation>券商账户</translation>
     </message>
+    <message>
+        <source>This tile shows a broker account's funds — available, used margin, total, collateral and how much of it is in use.</source>
+        <translation>查看券商账户的可用资金、已用保证金、总额、抵押品和资金使用率。</translation>
+    </message>
+    <message>
+        <source>Used margin exceeds the account balance</source>
+        <translation>已用保证金超过账户余额</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::MaritimeVesselsWidget</name>
@@ -47153,11 +55137,11 @@ to place orders</source>
     </message>
     <message>
         <source>KN</source>
-        <translation>KN</translation>
+        <translation>节</translation>
     </message>
     <message>
         <source>PROG</source>
-        <translation>PROG</translation>
+        <translation>进度</translation>
     </message>
     <message>
         <source>Loading…</source>
@@ -47178,6 +55162,38 @@ to place orders</source>
     <message>
         <source>IMO numbers</source>
         <translation>IMO 编号</translation>
+    </message>
+    <message>
+        <source>Double-click to open the Maritime screen</source>
+        <translation>双击打开海运页面</translation>
+    </message>
+    <message>
+        <source>Vessel positions</source>
+        <translation>船舶位置</translation>
+    </message>
+    <message>
+        <source>Position, route, speed and voyage progress of the vessels in this tile's list.</source>
+        <translation>查看组件列表中各船舶的位置、航线、航速和航程进度。</translation>
+    </message>
+    <message>
+        <source>LOAD POSITIONS</source>
+        <translation>加载位置</translation>
+    </message>
+    <message numerus="yes">
+        <source>1 credit per vessel per load (%n vessel(s))</source>
+        <translation>
+            <numerusform>每次加载每艘船消耗 1 点额度（共 %n 艘）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>vessel</source>
+        <translation>船舶</translation>
+    </message>
+    <message>
+        <source>
+Updated: %1</source>
+        <translation>
+更新时间：%1</translation>
     </message>
 </context>
 <context>
@@ -47256,6 +55272,66 @@ to place orders</source>
     <message>
         <source>BEAR</source>
         <translation>看跌</translation>
+    </message>
+    <message>
+        <source>RISK-ON / RISK-OFF</source>
+        <translation>风险偏好与避险情绪</translation>
+    </message>
+    <message>
+        <source>Risk-off</source>
+        <translation>避险</translation>
+    </message>
+    <message>
+        <source>Leaning risk-off</source>
+        <translation>偏向避险</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>Leaning risk-on</source>
+        <translation>偏向风险</translation>
+    </message>
+    <message>
+        <source>Risk-on</source>
+        <translation>风险偏好高</translation>
+    </message>
+    <message>
+        <source>READING</source>
+        <translation>读数</translation>
+    </message>
+    <message>
+        <source>SIGNAL</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>Z (±2)</source>
+        <translation>Z 值（±2）</translation>
+    </message>
+    <message>
+        <source>%1 · score %2 of 100</source>
+        <translation>%1 · 得分 %2（满分 100）</translation>
+    </message>
+    <message>
+        <source>Incomplete</source>
+        <translation>数据不完整</translation>
+    </message>
+    <message>
+        <source>No score until all inputs are in (%1 of %2) — missing: %3</source>
+        <translation>输入数据齐备后才会评分（已有 %1/%2），缺少：%3</translation>
+    </message>
+    <message>
+        <source>Daily closes to %1</source>
+        <translation>截至 %1 的每日收盘价</translation>
+    </message>
+    <message>
+        <source>Daily closes</source>
+        <translation>每日收盘价</translation>
+    </message>
+    <message>
+        <source>hover for the method</source>
+        <translation>悬停查看计算方法</translation>
     </message>
 </context>
 <context>
@@ -47380,7 +55456,7 @@ to place orders</source>
     <name>fincept::screens::widgets::NotesWidget</name>
     <message>
         <source>NOTES</source>
-        <translation>备注</translation>
+        <translation>笔记</translation>
     </message>
     <message>
         <source>NOTES — FAVORITES</source>
@@ -47426,6 +55502,42 @@ to place orders</source>
         <source>Max rows</source>
         <translation>最大行数</translation>
     </message>
+    <message>
+        <source>now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1分钟前</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1小时前</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1天前</translation>
+    </message>
+    <message>
+        <source>MMM d</source>
+        <translation>M月d日</translation>
+    </message>
+    <message>
+        <source>Bullish</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Bearish</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>Priority: %1</source>
+        <translation>优先级：%1</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::OpenPositionsWidget</name>
@@ -47447,11 +55559,11 @@ to place orders</source>
     </message>
     <message>
         <source>LTP</source>
-        <translation>LTP</translation>
+        <translation>最新价</translation>
     </message>
     <message>
         <source>P&amp;L</source>
-        <translation>P&amp;L</translation>
+        <translation>盈亏</translation>
     </message>
     <message>
         <source>No active account — click gear to configure</source>
@@ -47464,6 +55576,18 @@ to place orders</source>
     <message>
         <source>Broker account</source>
         <translation>券商账户</translation>
+    </message>
+    <message>
+        <source>Double-click a position to open it in Equity Trading</source>
+        <translation>双击头寸在股票交易中打开</translation>
+    </message>
+    <message>
+        <source>This tile lists the open positions of a broker account — quantity, average, last price and P&amp;L, live.</source>
+        <translation>实时列出券商账户的未平仓头寸，包括数量、均价、最新价和盈亏。</translation>
+    </message>
+    <message>
+        <source>No open positions</source>
+        <translation>暂无未平仓头寸</translation>
     </message>
 </context>
 <context>
@@ -47478,7 +55602,7 @@ to place orders</source>
     </message>
     <message>
         <source>WORKING ORDERS</source>
-        <translation>未成交订单</translation>
+        <translation>未结订单</translation>
     </message>
     <message>
         <source>Symbol</source>
@@ -47510,15 +55634,15 @@ to place orders</source>
     </message>
     <message>
         <source>Cancel order %1</source>
-        <translation>取消订单 %1</translation>
+        <translation>撤销订单 %1</translation>
     </message>
     <message>
         <source>Cancel Order</source>
-        <translation>取消订单</translation>
+        <translation>撤单</translation>
     </message>
     <message>
         <source>Cancel order %1?</source>
-        <translation>取消订单 %1？</translation>
+        <translation>确认撤销订单 %1？</translation>
     </message>
     <message>
         <source>Configure — Working Orders</source>
@@ -47527,6 +55651,58 @@ to place orders</source>
     <message>
         <source>Broker account</source>
         <translation>券商账户</translation>
+    </message>
+    <message>
+        <source>This tile lists the working orders of a broker account — side, quantity, price and status, with one-click cancel.</source>
+        <translation>列出券商账户的未结订单，包括方向、数量、价格和状态，支持一键撤单。</translation>
+    </message>
+    <message>
+        <source>No working orders</source>
+        <translation>暂无未结订单</translation>
+    </message>
+    <message>
+        <source>the broker gave no reason</source>
+        <translation>券商未提供原因</translation>
+    </message>
+    <message>
+        <source>Could not cancel %1: %2</source>
+        <translation>无法撤销订单 %1：%2</translation>
+    </message>
+    <message>
+        <source>Configure — Order Book</source>
+        <translation>配置订单与盘口</translation>
+    </message>
+    <message>
+        <source>Working orders</source>
+        <translation>未结订单</translation>
+    </message>
+    <message>
+        <source>China A-shares (Tencent)</source>
+        <translation>中国 A 股（腾讯）</translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation>视图</translation>
+    </message>
+    <message>
+        <source>Stock symbol</source>
+        <translation>股票代码</translation>
+    </message>
+    <message>
+        <source>e.g. 000001.SZ</source>
+        <translation>例如 000001.SZ</translation>
+    </message>
+    <message>
+        <source>e.g. AAPL</source>
+        <translation>例如 AAPL</translation>
+    </message>
+    <message>
+        <source>Five-level snapshot · %1</source>
+        <translation>五档盘口快照 · %1</translation>
+    </message>
+    <message>
+        <source>IEX top of book · %1</source>
+        <translation>IEX 一档盘口 · %1</translation>
     </message>
 </context>
 <context>
@@ -47571,6 +55747,54 @@ to place orders</source>
         <source>TODAY</source>
         <translation>今日</translation>
     </message>
+    <message>
+        <source>Double-click a row to open it in Equity Research</source>
+        <translation>双击一行在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>MARKET PERFORMANCE</source>
+        <translation>市场表现</translation>
+    </message>
+    <message>
+        <source>1D</source>
+        <translation>1 日</translation>
+    </message>
+    <message>
+        <source>1M</source>
+        <translation>1 个月</translation>
+    </message>
+    <message>
+        <source>1W</source>
+        <translation>1 周</translation>
+    </message>
+    <message>
+        <source>1Y</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>INDEX</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>YTD</source>
+        <translation>年初至今</translation>
+    </message>
+    <message>
+        <source>Edit instruments — Market Performance</source>
+        <translation>编辑标的 · 市场表现</translation>
+    </message>
+    <message>
+        <source>No daily history for %1</source>
+        <translation>%1 暂无日线历史</translation>
+    </message>
+    <message>
+        <source>1D from live quotes · 1W–1Y from daily closes to %1</source>
+        <translation>近 1 日取实时行情 · 近 1 周至 1 年取截至 %1 的每日收盘价</translation>
+    </message>
+    <message>
+        <source>1D from live quotes · 1W–1Y from daily closes</source>
+        <translation>近 1 日取实时行情 · 近 1 周至 1 年取每日收盘价</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::PolymarketPriceWidget</name>
@@ -47593,6 +55817,34 @@ to place orders</source>
     <message>
         <source>Markets</source>
         <translation>市场</translation>
+    </message>
+    <message>
+        <source>Finding the most-traded markets…</source>
+        <translation>正在查找成交最活跃的市场…</translation>
+    </message>
+    <message>
+        <source>Double-click to open the Polymarket screen</source>
+        <translation>双击打开 Polymarket 页面</translation>
+    </message>
+    <message>
+        <source>Polymarket returned no open markets.</source>
+        <translation>Polymarket 未返回开放的市场。</translation>
+    </message>
+    <message>
+        <source>The list of most-traded markets could not be loaded: %1</source>
+        <translation>无法加载成交最活跃的市场列表：%1</translation>
+    </message>
+    <message>
+        <source>Could not load Polymarket markets</source>
+        <translation>无法加载 Polymarket 市场</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>CHOOSE MARKETS</source>
+        <translation>选择市场</translation>
     </message>
 </context>
 <context>
@@ -47631,11 +55883,11 @@ to place orders</source>
     </message>
     <message>
         <source>VALUE</source>
-        <translation>数值</translation>
+        <translation>市值</translation>
     </message>
     <message>
         <source>P&amp;L</source>
-        <translation>P&amp;L</translation>
+        <translation>盈亏</translation>
     </message>
     <message>
         <source>No portfolios yet.
@@ -47660,6 +55912,114 @@ Add positions from the Portfolio tab.</source>
     <message>
         <source>Portfolio</source>
         <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Last refresh failed: %1</source>
+        <translation>上次刷新失败：%1</translation>
+    </message>
+    <message>
+        <source>No portfolio yet — create one in the Portfolio screen</source>
+        <translation>暂无投资组合，请在投资组合页面创建</translation>
+    </message>
+    <message>
+        <source>Market value of the valued holdings, in %1</source>
+        <translation>已完成估值的持仓市值，单位为 %1</translation>
+    </message>
+    <message>
+        <source>no quote: %1</source>
+        <translation>无报价：%1</translation>
+    </message>
+    <message>
+        <source>Change of the valued holdings since the previous close, in %1</source>
+        <translation>已完成估值的持仓较上次收盘的变动，单位为 %1</translation>
+    </message>
+    <message>
+        <source>HOLDING</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>UNREALISED</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>POSITIONS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>BY HOLDING</source>
+        <translation>按持仓</translation>
+    </message>
+    <message>
+        <source>BY SECTOR</source>
+        <translation>按板块</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>DAY</source>
+        <translation>当日</translation>
+    </message>
+    <message>
+        <source>Double-click a holding to open it in Equity Research</source>
+        <translation>双击持仓在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>cost %1</source>
+        <translation>成本 %1</translation>
+    </message>
+    <message>
+        <source>Totals cover %1 of %2 positions</source>
+        <translation>合计覆盖 %2 项持仓中的 %1 项</translation>
+    </message>
+    <message>
+        <source>Realised %1 · dividends %2</source>
+        <translation>已实现盈亏 %1 · 股息 %2</translation>
+    </message>
+    <message>
+        <source>Price %1 · FX %2</source>
+        <translation>价格影响 %1 · 汇率影响 %2</translation>
+    </message>
+    <message>
+        <source>Unrealised P&amp;L split into the move of each price in its own currency and the move of that currency against %1 since purchase.</source>
+        <translation>将未实现盈亏拆分为买入以来各标的原币价格变动和原币兑 %1 的汇率变动两部分。</translation>
+    </message>
+    <message>
+        <source>FX split unavailable</source>
+        <translation>暂无汇率影响分解数据</translation>
+    </message>
+    <message>
+        <source>%1 up · %2 down</source>
+        <translation>%1 涨 · %2 跌</translation>
+    </message>
+    <message>
+        <source>Unclassified</source>
+        <translation>未分类</translation>
+    </message>
+    <message>
+        <source>SECTORS</source>
+        <translation>板块</translation>
+    </message>
+    <message>
+        <source>All totals in %1</source>
+        <translation>合计均以 %1 计价</translation>
+    </message>
+    <message>
+        <source>All totals in %1 (≈ stale FX rate)</source>
+        <translation>合计均以 %1 计价（≈ 汇率已过期）</translation>
+    </message>
+    <message>
+        <source>prices of %1</source>
+        <translation>%1 的价格</translation>
+    </message>
+    <message>
+        <source>no FX rate yet: %1</source>
+        <translation>暂无汇率：%1</translation>
     </message>
 </context>
 <context>
@@ -47686,11 +56046,11 @@ Add positions from the Portfolio tab.</source>
     </message>
     <message>
         <source>BUY</source>
-        <translation>BUY</translation>
+        <translation>买入</translation>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>SHORT</source>
@@ -47722,7 +56082,7 @@ Add positions from the Portfolio tab.</source>
     </message>
     <message>
         <source>EST. TOTAL  --</source>
-        <translation>预计总额  --</translation>
+        <translation>预估总额  --</translation>
     </message>
     <message>
         <source>PLACE ORDER</source>
@@ -47774,6 +56134,58 @@ Order sent to trading engine.</source>
         <translation>%1 %2 %3 @ %4
 订单已发送至交易引擎。</translation>
     </message>
+    <message>
+        <source>OPEN BUY TICKET</source>
+        <translation>打开买入单</translation>
+    </message>
+    <message>
+        <source>Open the Equity Trading order ticket for this symbol and side. Quantity, order type and limit price are confirmed on the ticket.</source>
+        <translation>按此标的和方向打开股票交易下单窗口。数量、订单类型和限价需在下单窗口确认。</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Look up symbol</source>
+        <translation>查询代码</translation>
+    </message>
+    <message>
+        <source>Order side</source>
+        <translation>买卖方向</translation>
+    </message>
+    <message>
+        <source>Order type</source>
+        <translation>订单类型</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Limit / stop price</source>
+        <translation>限价 / 止损价</translation>
+    </message>
+    <message>
+        <source>Open order ticket</source>
+        <translation>打开下单窗口</translation>
+    </message>
+    <message>
+        <source>EST. TOTAL  %1</source>
+        <translation>预估总额  %1</translation>
+    </message>
+    <message>
+        <source>OPEN SELL TICKET</source>
+        <translation>打开卖出单</translation>
+    </message>
+    <message>
+        <source>Please enter a symbol.</source>
+        <translation>请输入标的代码。</translation>
+    </message>
+    <message>
+        <source>%1 cannot be traded from the equity order ticket — index levels, FX, futures and crypto pairs have no broker route.</source>
+        <translation>无法在股票交易下单窗口交易 %1。指数点位、外汇、期货及加密货币交易对均无可用的券商路由。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::QuoteTableWidget</name>
@@ -47787,11 +56199,11 @@ Order sent to trading engine.</source>
     </message>
     <message>
         <source>CHG</source>
-        <translation>涨跌</translation>
+        <translation>涨跌额</translation>
     </message>
     <message>
         <source>CHG%</source>
-        <translation>CHG%</translation>
+        <translation>涨跌幅</translation>
     </message>
     <message>
         <source>COMMODITIES</source>
@@ -47809,6 +56221,86 @@ Order sent to trading engine.</source>
         <source>GLOBAL INDICES</source>
         <translation>全球指数</translation>
     </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>delayed up to %1 min</source>
+        <translation>最多延迟 %1 分钟</translation>
+    </message>
+    <message>
+        <source>VOL</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>52W RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>5D</source>
+        <translation>5 日</translation>
+    </message>
+    <message>
+        <source>DAY RANGE</source>
+        <translation>日内区间</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>SESSION</source>
+        <translation>交易状态</translation>
+    </message>
+    <message>
+        <source>Double-click a row to open it in Equity Research · right-click for more</source>
+        <translation>双击一行在个股研究中打开 · 右键查看更多操作</translation>
+    </message>
+    <message>
+        <source>MARKET INDICES</source>
+        <translation>市场指数</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>CRYPTO</source>
+        <translation>加密货币</translation>
+    </message>
+    <message>
+        <source>QUOTES</source>
+        <translation>行情</translation>
+    </message>
+    <message>
+        <source>World headline indices · session state from exchange calendars</source>
+        <translation>全球主要指数 · 交易状态以交易所日历为准</translation>
+    </message>
+    <message>
+        <source>%1 defaults</source>
+        <translation>%1 默认列表</translation>
+    </message>
+    <message>
+        <source>%1 list</source>
+        <translation>%1 列表</translation>
+    </message>
+    <message>
+        <source>Custom list</source>
+        <translation>自定义列表</translation>
+    </message>
+    <message>
+        <source>as of %1 (%2)</source>
+        <translation>截至 %1（%2）</translation>
+    </message>
+    <message>
+        <source>real-time</source>
+        <translation>实时</translation>
+    </message>
+    <message>
+        <source>Edit symbols — %1</source>
+        <translation>编辑代码 · %1</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::RecentFilesWidget</name>
@@ -47819,6 +56311,10 @@ Order sent to trading engine.</source>
     <message>
         <source>No files yet</source>
         <translation>暂无文件</translation>
+    </message>
+    <message>
+        <source>Click to open the File Manager</source>
+        <translation>点击打开文件管理器</translation>
     </message>
 </context>
 <context>
@@ -47871,12 +56367,100 @@ Order sent to trading engine.</source>
         <source>EXTREME FEAR</source>
         <translation>极度恐惧</translation>
     </message>
+    <message>
+        <source>Contango</source>
+        <translation>远月升水</translation>
+    </message>
+    <message>
+        <source>No daily history for %1</source>
+        <translation>%1 暂无日线历史</translation>
+    </message>
+    <message>
+        <source>Calm (&lt; 15)</source>
+        <translation>平静（&lt; 15）</translation>
+    </message>
+    <message>
+        <source>Normal (15–20)</source>
+        <translation>正常（15–20）</translation>
+    </message>
+    <message>
+        <source>Elevated (20–30)</source>
+        <translation>偏高（20–30）</translation>
+    </message>
+    <message>
+        <source>Stress (≥ 30)</source>
+        <translation>承压（≥ 30）</translation>
+    </message>
+    <message>
+        <source>MARKET RISK</source>
+        <translation>市场风险</translation>
+    </message>
+    <message>
+        <source>VOL INDEX</source>
+        <translation>波动率指数</translation>
+    </message>
+    <message>
+        <source>REALISED VOL 20D</source>
+        <translation>20 日已实现波动率</translation>
+    </message>
+    <message>
+        <source>IMPLIED − REALISED</source>
+        <translation>隐含 − 已实现</translation>
+    </message>
+    <message>
+        <source>FROM 52W HIGH</source>
+        <translation>距 52 周高点</translation>
+    </message>
+    <message>
+        <source>VIX / VIX3M</source>
+        <translation>VIX / VIX3M</translation>
+    </message>
+    <message>
+        <source>MARKET RISK · %1</source>
+        <translation>市场风险 · %1</translation>
+    </message>
+    <message>
+        <source>INDIA VIX</source>
+        <translation>印度 VIX</translation>
+    </message>
+    <message>
+        <source>VIX</source>
+        <translation>VIX</translation>
+    </message>
+    <message>
+        <source>Annualised standard deviation of the last 20 daily log returns of %1</source>
+        <translation>%1 最近 20 个交易日对数收益率的年化标准差</translation>
+    </message>
+    <message>
+        <source>30-day implied volatility minus 20-day realised volatility of %1. Negative = the market is realising more volatility than options price in.</source>
+        <translation>%1 的 30 日隐含波动率减去 20 日已实现波动率。负值表示实际波动超过期权定价所反映的波动。</translation>
+    </message>
+    <message>
+        <source>%1 vs its 52-week high (%2). −10 % is a correction, −20 % a bear market.</source>
+        <translation>%1 相对 52 周高点（%2）的变动。−10% 为回调，−20% 为熊市。</translation>
+    </message>
+    <message>
+        <source>Backwardation</source>
+        <translation>远月贴水</translation>
+    </message>
+    <message>
+        <source>1-month over 3-month implied volatility. Above 1 the curve is inverted — near-term stress priced above the longer term.</source>
+        <translation>1 个月与 3 个月隐含波动率之比。高于 1 表示曲线倒挂，市场计入的近期压力高于远期。</translation>
+    </message>
+    <message>
+        <source>Gauge %1 · benchmark %2 · regime bands are VIX-scale levels</source>
+        <translation>指标 %1 · 基准 %2 · 市场状态分界值采用 VIX 刻度</translation>
+    </message>
+    <message>
+        <source>No history</source>
+        <translation>暂无历史数据</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::ScreenerWidget</name>
     <message>
         <source>STOCK SCREENER</source>
-        <translation>股票筛选器</translation>
+        <translation>选股器</translation>
     </message>
     <message>
         <source>SORT BY</source>
@@ -47916,7 +56500,7 @@ Order sent to trading engine.</source>
     </message>
     <message>
         <source>CHG%</source>
-        <translation>CHG%</translation>
+        <translation>涨跌幅</translation>
     </message>
     <message>
         <source>VOLUME</source>
@@ -47925,6 +56509,98 @@ Order sent to trading engine.</source>
     <message>
         <source>FILTER:</source>
         <translation>筛选：</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>MCAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>BETA</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>Largest companies</source>
+        <translation>市值最大的公司</translation>
+    </message>
+    <message>
+        <source>P/E</source>
+        <translation>市盈率</translation>
+    </message>
+    <message>
+        <source>Value — P/E 0–15</source>
+        <translation>价值型 · 市盈率 0–15</translation>
+    </message>
+    <message>
+        <source>Dividend — yield ≥ 4 %</source>
+        <translation>股息型 · 股息率 ≥ 4%</translation>
+    </message>
+    <message>
+        <source>YIELD</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>Quality — ROE 20–100 %, largest first</source>
+        <translation>质量型 · ROE 20%–100%，按市值降序</translation>
+    </message>
+    <message>
+        <source>ROE</source>
+        <translation>ROE</translation>
+    </message>
+    <message>
+        <source>EPS G</source>
+        <translation>EPS 增速</translation>
+    </message>
+    <message>
+        <source>Growth — EPS growth ≥ 25 %</source>
+        <translation>成长型 · EPS 增速 ≥ 25%</translation>
+    </message>
+    <message>
+        <source>Defensive — beta &lt; 0.8</source>
+        <translation>防御型 · 贝塔系数 &lt; 0.8</translation>
+    </message>
+    <message>
+        <source>Yahoo: Undervalued growth (US)</source>
+        <translation>Yahoo：低估成长股（美股）</translation>
+    </message>
+    <message>
+        <source>Yahoo: Undervalued large caps (US)</source>
+        <translation>Yahoo：低估大盘股（美股）</translation>
+    </message>
+    <message>
+        <source>Yahoo: Growth technology (US)</source>
+        <translation>Yahoo：成长科技股（美股）</translation>
+    </message>
+    <message>
+        <source>Yahoo: Most shorted (US)</source>
+        <translation>Yahoo：做空最多（美股）</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>筛选方案</translation>
+    </message>
+    <message>
+        <source>Double-click a row to open it in Equity Research · click a header to sort</source>
+        <translation>双击一行在个股研究中打开 · 点击列头排序</translation>
+    </message>
+    <message>
+        <source>Screen failed: %1</source>
+        <translation>筛选失败：%1</translation>
+    </message>
+    <message>
+        <source>Last refresh failed — showing earlier results: %1</source>
+        <translation>上次刷新失败，显示先前结果：%1</translation>
+    </message>
+    <message>
+        <source>SCREENER · %1</source>
+        <translation>选股器 · %1</translation>
     </message>
 </context>
 <context>
@@ -47981,6 +56657,30 @@ Order sent to trading engine.</source>
         <source>SECTOR HEATMAP</source>
         <translation>板块热力图</translation>
     </message>
+    <message>
+        <source>SECTOR MAP</source>
+        <translation>板块地图</translation>
+    </message>
+    <message>
+        <source>Last %1</source>
+        <translation>最新价 %1</translation>
+    </message>
+    <message>
+        <source>SECTOR MAP · %1</source>
+        <translation>板块地图 · %1</translation>
+    </message>
+    <message>
+        <source>%1 · area: %2 · colour: %3 return, ±%4 % = full colour</source>
+        <translation>%1 · 面积：%2 · 颜色：%3 收益率，达到 ±%4% 时颜色最深</translation>
+    </message>
+    <message>
+        <source>approx. index weight</source>
+        <translation>估算指数权重</translation>
+    </message>
+    <message>
+        <source>equal</source>
+        <translation>等权</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::SparklineStripWidget</name>
@@ -47999,6 +56699,10 @@ Order sent to trading engine.</source>
     <message>
         <source>Symbols</source>
         <translation>代码</translation>
+    </message>
+    <message>
+        <source>No recent prices for %1.</source>
+        <translation>%1 暂无近期价格。</translation>
     </message>
 </context>
 <context>
@@ -48026,6 +56730,42 @@ Order sent to trading engine.</source>
     <message>
         <source>VOLUME</source>
         <translation>成交量</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>No daily history for %1</source>
+        <translation>%1 暂无日线历史</translation>
+    </message>
+    <message>
+        <source>DAY</source>
+        <translation>当日</translation>
+    </message>
+    <message>
+        <source>delayed %1 min</source>
+        <translation>延迟 %1 分钟</translation>
+    </message>
+    <message>
+        <source>REL VOLUME</source>
+        <translation>相对成交量</translation>
+    </message>
+    <message>
+        <source>52W</source>
+        <translation>52 周</translation>
+    </message>
+    <message>
+        <source>Configure — Stock Quote</source>
+        <translation>配置个股报价</translation>
+    </message>
+    <message>
+        <source>Prev close</source>
+        <translation>昨收</translation>
+    </message>
+    <message>
+        <source>Today's volume over the 3-month average (%1)</source>
+        <translation>今日成交量与 3 个月均量（%1）之比</translation>
     </message>
 </context>
 <context>
@@ -48058,12 +56798,28 @@ Order sent to trading engine.</source>
         <source>Broker account</source>
         <translation>券商账户</translation>
     </message>
+    <message>
+        <source>NET P&amp;L · ALL POSITIONS</source>
+        <translation>净盈亏 · 所有头寸</translation>
+    </message>
+    <message>
+        <source>This tile sums a broker account's P&amp;L — net, day and realized, with the count of open positions.</source>
+        <translation>汇总券商账户的净盈亏、当日盈亏、已实现盈亏和未平仓头寸数量。</translation>
+    </message>
+    <message>
+        <source>n/a</source>
+        <translation>暂无</translation>
+    </message>
+    <message>
+        <source>This broker's positions feed does not report day (mark-to-market) P&amp;L.</source>
+        <translation>该券商的头寸数据不含当日盯市盈亏。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::TopMoversWidget</name>
     <message>
         <source>TOP MOVERS</source>
-        <translation>涨跌幅榜</translation>
+        <translation>异动榜</translation>
     </message>
     <message>
         <source>GAINERS</source>
@@ -48083,7 +56839,61 @@ Order sent to trading engine.</source>
     </message>
     <message>
         <source>CHG%</source>
-        <translation>CHG%</translation>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>MCAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>VOL</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>Double-click a row to open it in Equity Research · right-click for more</source>
+        <translation>双击一行在个股研究中打开 · 右键查看更多操作</translation>
+    </message>
+    <message>
+        <source>Last refresh failed — showing earlier results: %1</source>
+        <translation>上次刷新失败，显示先前结果：%1</translation>
+    </message>
+    <message>
+        <source>MOST ACTIVE</source>
+        <translation>最活跃</translation>
+    </message>
+    <message>
+        <source>REL VOL</source>
+        <translation>相对成交量</translation>
+    </message>
+    <message>
+        <source>Movers unavailable: %1</source>
+        <translation>异动股数据不可用：%1</translation>
+    </message>
+    <message>
+        <source>TOP MOVERS · MY LIST</source>
+        <translation>异动榜 · 我的列表</translation>
+    </message>
+    <message>
+        <source>TOP MOVERS · %1</source>
+        <translation>异动榜 · %1</translation>
+    </message>
+    <message>
+        <source>Movers universe — your own list, or Region defaults for the region's large-cap screener</source>
+        <translation>异动榜范围可选自己的列表，或选择地区默认列表来筛选本地区大盘股</translation>
+    </message>
+    <message numerus="yes">
+        <source>Ranked from live quotes of your %n symbol(s)</source>
+        <translation>
+            <numerusform>根据你的 %n 个标的的实时报价排名</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Today's volume over the 3-month average</source>
+        <translation>今日成交量与 3 个月均量之比</translation>
     </message>
 </context>
 <context>
@@ -48127,6 +56937,38 @@ Order sent to trading engine.</source>
     <message>
         <source>Max rows</source>
         <translation>最大行数</translation>
+    </message>
+    <message>
+        <source>Market</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>e.g. 000001.SZ</source>
+        <translation>例如 000001.SZ</translation>
+    </message>
+    <message>
+        <source>e.g. AAPL</source>
+        <translation>例如 AAPL</translation>
+    </message>
+    <message>
+        <source>Choose a U.S. stock symbol.</source>
+        <translation>请选择美股代码。</translation>
+    </message>
+    <message>
+        <source>No displayed Eastmoney split trades.</source>
+        <translation>暂无可显示的东方财富分笔成交。</translation>
+    </message>
+    <message>
+        <source>China A-shares (Eastmoney)</source>
+        <translation>中国 A 股（东方财富）</translation>
+    </message>
+    <message>
+        <source>Symbol or pair</source>
+        <translation>代码或交易对</translation>
+    </message>
+    <message>
+        <source>TRADES · %1 · %2</source>
+        <translation>成交 · %1 · %2</translation>
     </message>
 </context>
 <context>
@@ -48197,12 +57039,48 @@ Build with Qt6 Multimedia for inline playback.</source>
         <source>Resolving stream via yt-dlp...</source>
         <translation>正在通过 yt-dlp 解析流...</translation>
     </message>
+    <message>
+        <source>Playback failed: %1</source>
+        <translation>播放失败：%1</translation>
+    </message>
+    <message>
+        <source>Stream unavailable — the link may be dead or blocked in your region.</source>
+        <translation>直播流不可用，链接可能已失效或在本地区受限。</translation>
+    </message>
+    <message>
+        <source>Stream ended.</source>
+        <translation>直播已结束。</translation>
+    </message>
+    <message>
+        <source>yt-dlp did not answer within 45 s — check the network and try again.</source>
+        <translation>yt-dlp 在 45 秒内未响应，请检查网络后重试。</translation>
+    </message>
+    <message>
+        <source>Global business &amp; markets</source>
+        <translation>全球商业与市场</translation>
+    </message>
+    <message>
+        <source>US market coverage</source>
+        <translation>美国市场报道</translation>
+    </message>
+    <message>
+        <source>Market analysis</source>
+        <translation>市场分析</translation>
+    </message>
+    <message>
+        <source>India business &amp; markets</source>
+        <translation>印度商业与市场</translation>
+    </message>
+    <message>
+        <source>World news &amp; finance</source>
+        <translation>国际新闻与财经</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::widgets::WatchlistWidget</name>
     <message>
         <source>WATCHLIST</source>
-        <translation>自选列表</translation>
+        <translation>自选股</translation>
     </message>
     <message>
         <source>SYMBOLS:</source>
@@ -48226,7 +57104,63 @@ Build with Qt6 Multimedia for inline playback.</source>
     </message>
     <message>
         <source>CHG%</source>
-        <translation>CHG%</translation>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>LIST</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Watchlist source</source>
+        <translation>自选股来源</translation>
+    </message>
+    <message>
+        <source>Show one of your saved watchlists (edited in the Watchlist screen) or a list kept in this tile (edit it with the gear icon)</source>
+        <translation>选择已保存的自选股列表（在自选股页面编辑），或本组件独立的列表（点击齿轮编辑）</translation>
+    </message>
+    <message>
+        <source>This tile's list</source>
+        <translation>组件内列表</translation>
+    </message>
+    <message>
+        <source> (default)</source>
+        <translation>（默认）</translation>
+    </message>
+    <message>
+        <source>This watchlist</source>
+        <translation>此自选股列表</translation>
+    </message>
+    <message>
+        <source>%1 is empty</source>
+        <translation>%1 为空</translation>
+    </message>
+    <message>
+        <source>Add symbols to it in the Watchlist screen and they show here with live prices — or show your region's large caps in this tile meanwhile.</source>
+        <translation>在自选股页面添加代码后，这里会显示实时报价。也可暂时在此组件中显示本地区大盘股。</translation>
+    </message>
+    <message>
+        <source>OPEN WATCHLIST</source>
+        <translation>打开自选股</translation>
+    </message>
+    <message>
+        <source>SHOW REGION LARGE CAPS</source>
+        <translation>显示本地区大盘股</translation>
+    </message>
+    <message>
+        <source>Saved watchlist: %1</source>
+        <translation>已保存的自选股：%1</translation>
+    </message>
+    <message>
+        <source>%1 large caps — pick a saved watchlist above or edit with the gear</source>
+        <translation>%1 大盘股 · 在上方选择已保存的自选股，或点击齿轮编辑</translation>
+    </message>
+    <message>
+        <source>Edit watchlist tile</source>
+        <translation>编辑自选股组件</translation>
+    </message>
+    <message>
+        <source>Edit a copy of %1 (the tile then keeps its own list)</source>
+        <translation>编辑 %1 的副本（之后组件将使用独立列表）</translation>
     </message>
 </context>
 <context>
@@ -48344,6 +57278,52 @@ X-API-Key: xyz</translation>
     <message>
         <source>Auto-detects HTML tables, JSON arrays/objects, CSV/TSV, XML/RSS/Atom. If the page renders tables via JavaScript, use its underlying API URL instead.</source>
         <translation>自动检测 HTML 表格、JSON 数组/对象、CSV/TSV、XML/RSS/Atom。如果页面通过 JavaScript 渲染表格，请改用其底层 API URL。</translation>
+    </message>
+    <message>
+        <source>Web Scraper</source>
+        <translation>网页抓取器</translation>
+    </message>
+    <message>
+        <source>Pulls the tables out of any web page, JSON API, CSV, XML or RSS feed and shows them here — refreshed by hand or on a timer you choose.</source>
+        <translation>从网页、JSON API、CSV、XML 或 RSS 订阅源提取表格并在这里显示。支持手动刷新和自定义定时刷新。</translation>
+    </message>
+    <message>
+        <source>Fetches only the address you enter</source>
+        <translation>仅请求你输入的地址</translation>
+    </message>
+    <message>
+        <source>SET URL</source>
+        <translation>设置网址</translation>
+    </message>
+    <message>
+        <source>Refresh failed: %1 — showing previous data</source>
+        <translation>刷新失败：%1，显示先前数据</translation>
+    </message>
+    <message>
+        <source>No tabular data found — the site may build its tables with JavaScript. Try its JSON API URL instead.</source>
+        <translation>未找到表格数据。网站可能用 JavaScript 生成表格，请尝试使用其 JSON API 地址。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n table(s) · %1 · %2</source>
+        <translation>
+            <numerusform>%n 个表格 · %1 · %2</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>0 = manual refresh only; otherwise at least 10 seconds</source>
+        <translation>0 表示仅手动刷新，自动刷新间隔至少为 10 秒</translation>
+    </message>
+    <message>
+        <source>default Fincept user agent</source>
+        <translation>Fincept 默认用户代理</translation>
+    </message>
+    <message>
+        <source>Stored in the dashboard layout in plain text — use a read-only key.</source>
+        <translation>将以明文存储在仪表盘布局中，请使用只读密钥。</translation>
+    </message>
+    <message>
+        <source>Auto-detects HTML tables, JSON arrays/objects, CSV/TSV, XML/RSS/Atom. Responses are capped at 10 MB and 30 s. If the page renders tables via JavaScript, use its underlying API URL instead.</source>
+        <translation>自动识别 HTML 表格、JSON 数组或对象、CSV/TSV、XML/RSS/Atom。响应上限为 10 MB，超时为 30 秒。若网页使用 JavaScript 生成表格，请改用底层 API 地址。</translation>
     </message>
 </context>
 <context>
@@ -51291,57 +60271,6 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
-    <name>fincept::ui::plan</name>
-    <message>
-        <source>Plans &amp; pricing — Pro is $10/month</source>
-        <translation>套餐与价格 · Pro 每月 10 美元</translation>
-    </message>
-    <message>
-        <source>Pro plan — included at no credit cost: %1.</source>
-        <translation>Pro 套餐已包含以下项目，无需消耗积分：%1。</translation>
-    </message>
-    <message>
-        <source>Saved this month: %1 credits.</source>
-        <translation>本月已节省 %1 积分。</translation>
-    </message>
-    <message>
-        <source>Click to see your plan, renew or add credits.</source>
-        <translation>点击查看套餐、续订或充值积分。</translation>
-    </message>
-    <message>
-        <source>Free plan — data calls are paid from your credits.</source>
-        <translation>免费套餐的数据调用需要消耗积分。</translation>
-    </message>
-    <message>
-        <source>Pro ($10/month) includes at no credit cost: %1.</source>
-        <translation>Pro（每月 10 美元）包含以下项目，无需消耗积分：%1。</translation>
-    </message>
-    <message>
-        <source>Last %1 days: Pro would have saved you %2 credits.</source>
-        <translation>过去 %1 天内，使用 Pro 可节省 %2 积分。</translation>
-    </message>
-    <message>
-        <source>%1 credits from your last pass come back when you renew.</source>
-        <translation>续订后将恢复上期剩余的 %1 积分。</translation>
-    </message>
-    <message>
-        <source>Click for Plans &amp; Pricing.</source>
-        <translation>点击查看套餐与价格。</translation>
-    </message>
-    <message>
-        <source>Fincept credit balance</source>
-        <translation>Fincept 积分余额</translation>
-    </message>
-    <message>
-        <source>Fincept credit balance. On Pro your data calls use no credits — the balance is kept for AI agents, research models and news analysis.</source>
-        <translation>Fincept 积分余额。Pro 套餐的数据调用无需消耗积分，余额可用于 AI 智能体、研究模型和新闻分析。</translation>
-    </message>
-    <message>
-        <source>Fincept credit balance. On Free every data call uses credits; on Pro ($10/month) data is included and credits are kept for AI.</source>
-        <translation>Fincept 积分余额。免费套餐每次调用数据都会消耗积分。Pro（每月 10 美元）已包含数据调用，积分可用于 AI。</translation>
-    </message>
-</context>
-<context>
     <name>fincept::ui::search::SearchField</name>
     <message>
         <source>Search</source>
@@ -51609,6 +60538,95 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>fincept::ui::SymbolSearchBox</name>
+    <message>
+        <source>no quote data</source>
+        <translation>无行情数据</translation>
+    </message>
+    <message>
+        <source>Symbol search</source>
+        <translation>代码搜索</translation>
+    </message>
+    <message>
+        <source>Symbol or company name</source>
+        <translation>代码或公司名称</translation>
+    </message>
+    <message>
+        <source>renamed</source>
+        <translation>已更名</translation>
+    </message>
+    <message>
+        <source>renamed → now %1</source>
+        <translation>已更名 → 现为 %1</translation>
+    </message>
+    <message>
+        <source>delisted</source>
+        <translation>已退市</translation>
+    </message>
+    <message>
+        <source>%1 → now %2</source>
+        <translation>%1 → 现为 %2</translation>
+    </message>
+    <message>
+        <source>not available here</source>
+        <translation>此处不可用</translation>
+    </message>
+    <message>
+        <source>Searching online for more…</source>
+        <translation>正在联网搜索更多结果…</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>正在搜索…</translation>
+    </message>
+    <message>
+        <source>No instrument matches %1.</source>
+        <translation>没有与 %1 匹配的标的。</translation>
+    </message>
+    <message>
+        <source>Recent</source>
+        <translation>最近使用</translation>
+    </message>
+    <message>
+        <source>Looking up %1…</source>
+        <translation>正在查询 %1…</translation>
+    </message>
+    <message>
+        <source>Pick one of these.</source>
+        <translation>请选择其中一项。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Looking up %n symbol(s)…</source>
+        <translation>
+            <numerusform>正在查询 %n 个代码…</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 (no match)</source>
+        <translation>%1（无匹配项）</translation>
+    </message>
+    <message>
+        <source>%1 (several matches — type it alone to choose)</source>
+        <translation>%1（有多个匹配项，请单独输入后选择）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) could not be added: </source>
+        <translation>
+            <numerusform>无法添加 %n 项： </numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>This instrument cannot be picked here.</source>
+        <translation>此处无法选择该标的。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n symbol(s) entered — press Enter to add them.</source>
+        <translation>
+            <numerusform>已输入 %n 个代码，按 Enter 添加。</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::TabBar</name>
     <message>
         <source>DASHBOARD</source>
@@ -51672,6 +60690,676 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>WatchlistColumns</name>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>CHG</source>
+        <translation>涨跌额</translation>
+    </message>
+    <message>
+        <source>Change from the previous close</source>
+        <translation>相对昨收的涨跌额</translation>
+    </message>
+    <message>
+        <source>CHG %</source>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>5D TREND</source>
+        <translation>5 日走势</translation>
+    </message>
+    <message>
+        <source>DAY RANGE</source>
+        <translation>日内区间</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>REL VOL</source>
+        <translation>相对量</translation>
+    </message>
+    <message>
+        <source>DAY HIGH</source>
+        <translation>最高</translation>
+    </message>
+    <message>
+        <source>DAY LOW</source>
+        <translation>最低</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>PREV CLOSE</source>
+        <translation>昨收</translation>
+    </message>
+    <message>
+        <source>52W RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>1M %</source>
+        <translation>月涨跌幅</translation>
+    </message>
+    <message>
+        <source>YTD %</source>
+        <translation>年初至今涨跌幅</translation>
+    </message>
+    <message>
+        <source>1Y %</source>
+        <translation>年涨跌幅</translation>
+    </message>
+    <message>
+        <source>20D VOL</source>
+        <translation>20 日波动率</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>板块</translation>
+    </message>
+    <message>
+        <source>Industry</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>MKT CAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>P/E</source>
+        <translation>市盈率</translation>
+    </message>
+    <message>
+        <source>SECTOR</source>
+        <translation>板块</translation>
+    </message>
+    <message>
+        <source>CCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>EXCHANGE</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Identity</source>
+        <translation>基本信息</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>Performance</source>
+        <translation>表现</translation>
+    </message>
+    <message>
+        <source>Fundamentals</source>
+        <translation>基本面</translation>
+    </message>
+    <message>
+        <source>Events</source>
+        <translation>事件</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>交易时段</translation>
+    </message>
+    <message>
+        <source>My data</source>
+        <translation>我的数据</translation>
+    </message>
+    <message>
+        <source>Ticker</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>ALERT</source>
+        <translation>提醒</translation>
+    </message>
+    <message>
+        <source>Active alerts on the symbol (right-click a row to edit)</source>
+        <translation>此标的的有效提醒（右键点击行可编辑）</translation>
+    </message>
+    <message>
+        <source>Instrument name</source>
+        <translation>标的名称</translation>
+    </message>
+    <message>
+        <source>Last price in the instrument's own currency</source>
+        <translation>以标的原币计的最新价</translation>
+    </message>
+    <message>
+        <source>Percent change from the previous close</source>
+        <translation>相对昨收的涨跌幅</translation>
+    </message>
+    <message>
+        <source>Today's low to high, with the last price</source>
+        <translation>当日最低价、最高价及最新价</translation>
+    </message>
+    <message>
+        <source>Hourly closes over the last five days</source>
+        <translation>近 5 日每小时收盘价</translation>
+    </message>
+    <message>
+        <source>Volume traded today</source>
+        <translation>当日成交量</translation>
+    </message>
+    <message>
+        <source>Today's volume / 3-month average daily volume</source>
+        <translation>当日成交量 / 近 3 个月日均成交量</translation>
+    </message>
+    <message>
+        <source>Change over one month</source>
+        <translation>近 1 个月涨跌幅</translation>
+    </message>
+    <message>
+        <source>Change since the last close of the previous year</source>
+        <translation>相对上年最后收盘价的涨跌幅</translation>
+    </message>
+    <message>
+        <source>52-week low to high, with the last price</source>
+        <translation>52 周最低价、最高价及最新价</translation>
+    </message>
+    <message>
+        <source>Session state and the exchange's local time</source>
+        <translation>交易状态及交易所当地时间</translation>
+    </message>
+    <message>
+        <source>Today's open</source>
+        <translation>当日开盘价</translation>
+    </message>
+    <message>
+        <source>Previous session's close</source>
+        <translation>上一交易日收盘价</translation>
+    </message>
+    <message>
+        <source>Today's high</source>
+        <translation>当日最高价</translation>
+    </message>
+    <message>
+        <source>Today's low</source>
+        <translation>当日最低价</translation>
+    </message>
+    <message>
+        <source>PRE/POST</source>
+        <translation>盘前/盘后</translation>
+    </message>
+    <message>
+        <source>Pre-market or after-hours price, whichever session is current</source>
+        <translation>当前盘前或盘后时段的价格</translation>
+    </message>
+    <message>
+        <source>PRE/POST %</source>
+        <translation>盘前/盘后涨跌幅</translation>
+    </message>
+    <message>
+        <source>Pre-market or after-hours change vs the regular close</source>
+        <translation>盘前或盘后价格相对常规时段收盘价的涨跌幅</translation>
+    </message>
+    <message>
+        <source>LAST (CCY)</source>
+        <translation>最新价（换算）</translation>
+    </message>
+    <message>
+        <source>Last price converted to the display currency</source>
+        <translation>换算为显示币种的最新价</translation>
+    </message>
+    <message>
+        <source>Quote currency</source>
+        <translation>报价币种</translation>
+    </message>
+    <message>
+        <source>AVG VOL</source>
+        <translation>均量</translation>
+    </message>
+    <message>
+        <source>3-month average daily volume</source>
+        <translation>近 3 个月日均成交量</translation>
+    </message>
+    <message>
+        <source>1W %</source>
+        <translation>周涨跌幅</translation>
+    </message>
+    <message>
+        <source>Change over one week</source>
+        <translation>近 1 周涨跌幅</translation>
+    </message>
+    <message>
+        <source>3M %</source>
+        <translation>近 3 个月涨跌幅</translation>
+    </message>
+    <message>
+        <source>Change over three months</source>
+        <translation>近 3 个月涨跌幅</translation>
+    </message>
+    <message>
+        <source>6M %</source>
+        <translation>近 6 个月涨跌幅</translation>
+    </message>
+    <message>
+        <source>Change over six months</source>
+        <translation>近 6 个月涨跌幅</translation>
+    </message>
+    <message>
+        <source>Change over one year</source>
+        <translation>近 1 年涨跌幅</translation>
+    </message>
+    <message>
+        <source>FROM 52W HI</source>
+        <translation>距 52 周高点</translation>
+    </message>
+    <message>
+        <source>Distance below the 52-week high</source>
+        <translation>低于 52 周最高价的幅度</translation>
+    </message>
+    <message>
+        <source>FROM 52W LO</source>
+        <translation>距 52 周低点</translation>
+    </message>
+    <message>
+        <source>Distance above the 52-week low</source>
+        <translation>高于 52 周最低价的幅度</translation>
+    </message>
+    <message>
+        <source>Annualised volatility of the last 20 daily returns</source>
+        <translation>最近 20 个日收益率的年化波动率</translation>
+    </message>
+    <message>
+        <source>VS 50D</source>
+        <translation>较 50 日线</translation>
+    </message>
+    <message>
+        <source>Last price vs the 50-day moving average</source>
+        <translation>最新价相对 50 日移动均线的偏离幅度</translation>
+    </message>
+    <message>
+        <source>VS 200D</source>
+        <translation>较 200 日线</translation>
+    </message>
+    <message>
+        <source>Last price vs the 200-day moving average</source>
+        <translation>最新价相对 200 日移动均线的偏离幅度</translation>
+    </message>
+    <message>
+        <source>Market capitalisation</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Trailing price / earnings</source>
+        <translation>滚动市盈率</translation>
+    </message>
+    <message>
+        <source>YIELD</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>Dividend yield</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>BETA</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>Beta vs the market</source>
+        <translation>相对市场的贝塔系数</translation>
+    </message>
+    <message>
+        <source>INDUSTRY</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>COUNTRY</source>
+        <translation>国家/地区</translation>
+    </message>
+    <message>
+        <source>Country of the company</source>
+        <translation>公司所在国家或地区</translation>
+    </message>
+    <message>
+        <source>Listing exchange</source>
+        <translation>上市交易所</translation>
+    </message>
+    <message>
+        <source>EARNINGS</source>
+        <translation>财报</translation>
+    </message>
+    <message>
+        <source>Next scheduled earnings report</source>
+        <translation>下次计划发布财报的日期</translation>
+    </message>
+    <message>
+        <source>EX-DIV</source>
+        <translation>除息日</translation>
+    </message>
+    <message>
+        <source>Latest or next ex-dividend date</source>
+        <translation>最近或下次除息日</translation>
+    </message>
+    <message>
+        <source>GROUP</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>Your own group for the symbol</source>
+        <translation>自定义标的分组</translation>
+    </message>
+    <message>
+        <source>NOTES</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Your notes on the symbol</source>
+        <translation>标的备注</translation>
+    </message>
+</context>
+<context>
+    <name>WatchlistDetailPane</name>
+    <message>
+        <source>DAY RANGE</source>
+        <translation>日内区间</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>PREV CLOSE</source>
+        <translation>昨收</translation>
+    </message>
+    <message>
+        <source>52W RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>20D VOL</source>
+        <translation>20 日波动率</translation>
+    </message>
+    <message>
+        <source>MKT CAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>P/E</source>
+        <translation>市盈率</translation>
+    </message>
+    <message>
+        <source>YIELD</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>BETA</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>EARNINGS</source>
+        <translation>财报</translation>
+    </message>
+    <message>
+        <source>1Y</source>
+        <translation>1 年</translation>
+    </message>
+</context>
+<context>
+    <name>WatchlistImport</name>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>无效的 JSON：%1</translation>
+    </message>
+    <message>
+        <source>The file lists no symbols.</source>
+        <translation>文件未列出任何代码。</translation>
+    </message>
+    <message>
+        <source>The file is empty.</source>
+        <translation>文件为空。</translation>
+    </message>
+    <message>
+        <source>No SYMBOL (or TICKER) column in the header row.</source>
+        <translation>表头中没有 SYMBOL 或 TICKER 列。</translation>
+    </message>
+</context>
+<context>
+    <name>WatchlistModel</name>
+    <message>
+        <source>Pre-market</source>
+        <translation>盘前</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>交易中</translation>
+    </message>
+    <message>
+        <source>After hours</source>
+        <translation>盘后</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>已休市</translation>
+    </message>
+    <message>
+        <source>ETFs</source>
+        <translation>ETF</translation>
+    </message>
+    <message>
+        <source>Waiting for the first quote</source>
+        <translation>等待首条行情</translation>
+    </message>
+    <message>
+        <source>%1h %2m</source>
+        <translation>%1 小时 %2 分钟</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>板块</translation>
+    </message>
+    <message>
+        <source>Industry</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>%1d %2h</source>
+        <translation>%1 天 %2 小时</translation>
+    </message>
+    <message>
+        <source>Equities</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Funds</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>Indices</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>Currencies</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>Crypto</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>Futures</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>No grouping</source>
+        <translation>不分组</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Asset class</source>
+        <translation>资产类别</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>国家/地区</translation>
+    </message>
+    <message>
+        <source>My groups</source>
+        <translation>我的分组</translation>
+    </message>
+    <message>
+        <source>Unclassified</source>
+        <translation>未分类</translation>
+    </message>
+    <message>
+        <source>Ungrouped</source>
+        <translation>未分组</translation>
+    </message>
+    <message>
+        <source>Last refresh failed — showing the last quote.
+%1</source>
+        <translation>上次刷新失败，显示最近的行情。
+%1</translation>
+    </message>
+    <message>
+        <source>No quote: %1</source>
+        <translation>暂无行情：%1</translation>
+    </message>
+    <message>
+        <source>As of %1 (%2)</source>
+        <translation>截至 %1（%2）</translation>
+    </message>
+    <message>
+        <source>As of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>Session: %1</source>
+        <translation>交易时段：%1</translation>
+    </message>
+    <message>
+        <source>Delayed %1 min</source>
+        <translation>延迟 %1 分钟</translation>
+    </message>
+    <message>
+        <source>Updated %1</source>
+        <translation>更新于 %1</translation>
+    </message>
+    <message>
+        <source>Stale: not refreshed recently.</source>
+        <translation>行情已过期，近期未刷新。</translation>
+    </message>
+    <message>
+        <source>Last refresh failed: %1</source>
+        <translation>上次刷新失败：%1</translation>
+    </message>
+    <message>
+        <source>Previous close %1</source>
+        <translation>昨收 %1</translation>
+    </message>
+    <message>
+        <source>The quote currency is unknown, so the price cannot be converted.</source>
+        <translation>报价币种未知，无法换算价格。</translation>
+    </message>
+    <message>
+        <source>Waiting for the %1/%2 rate</source>
+        <translation>等待 %1/%2 汇率</translation>
+    </message>
+    <message>
+        <source>1 %1 = %2 %3, as of %4%5</source>
+        <translation>1 %1 = %2 %3，截至 %4%5</translation>
+    </message>
+    <message>
+        <source> (via USD)</source>
+        <translation>（通过 USD 换算）</translation>
+    </message>
+    <message>
+        <source>Unknown exchange</source>
+        <translation>未知交易所</translation>
+    </message>
+    <message>
+        <source>Local time %1</source>
+        <translation>当地时间 %1</translation>
+    </message>
+    <message>
+        <source>%1 at %2 (in %3)</source>
+        <translation>%2 %1（还剩 %3）</translation>
+    </message>
+    <message>
+        <source>Data source session: %1</source>
+        <translation>数据源交易时段：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>In %n day(s)</source>
+        <translation>
+            <numerusform>%n 天后</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The daily history could not be loaded.</source>
+        <translation>无法加载日线历史数据。</translation>
+    </message>
+    <message>
+        <source>From daily closes up to %1</source>
+        <translation>截至 %1 的日收盘价</translation>
+    </message>
+    <message>
+        <source>Currency: %1</source>
+        <translation>币种：%1</translation>
+    </message>
+    <message>
+        <source>%1 up · %2 down</source>
+        <translation>上涨 %1 · 下跌 %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 — %n symbol(s)</source>
+        <translation>
+            <numerusform>%1 — %n 个标的</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Equal-weighted average of the group</source>
+        <translation>本组等权平均值</translation>
+    </message>
+    <message>
+        <source>LAST (%1)</source>
+        <translation>最新价（%1）</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ActionRegistry</name>
     <message>
         <source>Unknown action: %1</source>
@@ -51680,6 +61368,404 @@ X-API-Key: xyz</translation>
     <message>
         <source>Action unavailable in current context: %1</source>
         <translation>当前无法执行“%1”</translation>
+    </message>
+</context>
+<context>
+    <name>AsiaEndpointGroup</name>
+    <message>
+        <source>A+H Historical</source>
+        <translation>A+H 股历史行情</translation>
+    </message>
+    <message>
+        <source>A+H Shares</source>
+        <translation>A+H 股</translation>
+    </message>
+    <message>
+        <source>A-Share Utils</source>
+        <translation>A 股工具</translation>
+    </message>
+    <message>
+        <source>A-Shares Historical</source>
+        <translation>A 股历史行情</translation>
+    </message>
+    <message>
+        <source>A-Shares Realtime</source>
+        <translation>A 股实时行情</translation>
+    </message>
+    <message>
+        <source>Allotment</source>
+        <translation>配股</translation>
+    </message>
+    <message>
+        <source>Analyst</source>
+        <translation>分析师</translation>
+    </message>
+    <message>
+        <source>B-Shares</source>
+        <translation>B 股</translation>
+    </message>
+    <message>
+        <source>B-Shares Historical</source>
+        <translation>B 股历史行情</translation>
+    </message>
+    <message>
+        <source>Balance Sheet</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>Bid-Ask</source>
+        <translation>买卖报价</translation>
+    </message>
+    <message>
+        <source>Block Trade</source>
+        <translation>大宗交易</translation>
+    </message>
+    <message>
+        <source>Board Changes</source>
+        <translation>板块异动</translation>
+    </message>
+    <message>
+        <source>CNINFO Holdings</source>
+        <translation>巨潮资讯持股数据</translation>
+    </message>
+    <message>
+        <source>CYQ</source>
+        <translation>筹码分布</translation>
+    </message>
+    <message>
+        <source>Cash Flow</source>
+        <translation>现金流</translation>
+    </message>
+    <message>
+        <source>Classification</source>
+        <translation>分类</translation>
+    </message>
+    <message>
+        <source>Comments</source>
+        <translation>评论</translation>
+    </message>
+    <message>
+        <source>Company Profile</source>
+        <translation>公司概况</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>对比</translation>
+    </message>
+    <message>
+        <source>Concept Board</source>
+        <translation>概念板块</translation>
+    </message>
+    <message>
+        <source>Disclosure</source>
+        <translation>信息披露</translation>
+    </message>
+    <message>
+        <source>Dividend</source>
+        <translation>分红</translation>
+    </message>
+    <message>
+        <source>ESG</source>
+        <translation>ESG</translation>
+    </message>
+    <message>
+        <source>Earnings</source>
+        <translation>业绩</translation>
+    </message>
+    <message>
+        <source>Equity Pledge</source>
+        <translation>股权质押</translation>
+    </message>
+    <message>
+        <source>Exchange Rate</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>Exchange Summary</source>
+        <translation>交易所概况</translation>
+    </message>
+    <message>
+        <source>Executive Holdings</source>
+        <translation>高管持股</translation>
+    </message>
+    <message>
+        <source>Financial Analysis</source>
+        <translation>财务分析</translation>
+    </message>
+    <message>
+        <source>Fund Flow Types</source>
+        <translation>资金流向分类</translation>
+    </message>
+    <message>
+        <source>Fund Holdings</source>
+        <translation>基金持仓</translation>
+    </message>
+    <message>
+        <source>Global Info</source>
+        <translation>全球资讯</translation>
+    </message>
+    <message>
+        <source>HK Financial</source>
+        <translation>港股财务</translation>
+    </message>
+    <message>
+        <source>HK Historical</source>
+        <translation>港股历史行情</translation>
+    </message>
+    <message>
+        <source>HK Hot Stocks</source>
+        <translation>港股热门股</translation>
+    </message>
+    <message>
+        <source>HK Indicator</source>
+        <translation>港股指标</translation>
+    </message>
+    <message>
+        <source>HK Stocks</source>
+        <translation>港股</translation>
+    </message>
+    <message>
+        <source>HSGT</source>
+        <translation>沪深港通</translation>
+    </message>
+    <message>
+        <source>Hot Stocks</source>
+        <translation>热门股</translation>
+    </message>
+    <message>
+        <source>IPO</source>
+        <translation>IPO</translation>
+    </message>
+    <message>
+        <source>Income Statement</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>Index Historical</source>
+        <translation>指数历史行情</translation>
+    </message>
+    <message>
+        <source>Index Realtime</source>
+        <translation>指数实时行情</translation>
+    </message>
+    <message>
+        <source>Individual Fund Flow</source>
+        <translation>个股资金流向</translation>
+    </message>
+    <message>
+        <source>Individual Info</source>
+        <translation>个股资料</translation>
+    </message>
+    <message>
+        <source>Industry Board</source>
+        <translation>行业板块</translation>
+    </message>
+    <message>
+        <source>Industry Category</source>
+        <translation>行业分类</translation>
+    </message>
+    <message>
+        <source>Institutional Holdings</source>
+        <translation>机构持股</translation>
+    </message>
+    <message>
+        <source>Intraday</source>
+        <translation>分时行情</translation>
+    </message>
+    <message>
+        <source>Investor Relations</source>
+        <translation>投资者关系</translation>
+    </message>
+    <message>
+        <source>LHB</source>
+        <translation>龙虎榜</translation>
+    </message>
+    <message>
+        <source>LHB Broker</source>
+        <translation>龙虎榜营业部</translation>
+    </message>
+    <message>
+        <source>Major Shareholders</source>
+        <translation>主要股东</translation>
+    </message>
+    <message>
+        <source>Management</source>
+        <translation>管理层</translation>
+    </message>
+    <message>
+        <source>Management Holdings</source>
+        <translation>管理层持股</translation>
+    </message>
+    <message>
+        <source>Margin Trading</source>
+        <translation>融资融券</translation>
+    </message>
+    <message>
+        <source>Market Activity</source>
+        <translation>市场活跃度</translation>
+    </message>
+    <message>
+        <source>Market Fund Flow</source>
+        <translation>市场资金流向</translation>
+    </message>
+    <message>
+        <source>Market Indicators</source>
+        <translation>市场指标</translation>
+    </message>
+    <message>
+        <source>New Issues</source>
+        <translation>新股发行</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>PE/PB Data</source>
+        <translation>市盈率与市净率</translation>
+    </message>
+    <message>
+        <source>Price Data</source>
+        <translation>价格数据</translation>
+    </message>
+    <message>
+        <source>Profit Forecast</source>
+        <translation>盈利预测</translation>
+    </message>
+    <message>
+        <source>Rankings</source>
+        <translation>排名</translation>
+    </message>
+    <message>
+        <source>Registration</source>
+        <translation>注册登记</translation>
+    </message>
+    <message>
+        <source>Repurchase</source>
+        <translation>回购</translation>
+    </message>
+    <message>
+        <source>Research</source>
+        <translation>研究</translation>
+    </message>
+    <message>
+        <source>Restricted Shares</source>
+        <translation>限售股</translation>
+    </message>
+    <message>
+        <source>SNS Info</source>
+        <translation>社交媒体资讯</translation>
+    </message>
+    <message>
+        <source>STAQ</source>
+        <translation>STAQ</translation>
+    </message>
+    <message>
+        <source>STAR Market</source>
+        <translation>科创板</translation>
+    </message>
+    <message>
+        <source>STAR Market Historical</source>
+        <translation>科创板历史行情</translation>
+    </message>
+    <message>
+        <source>Sector Data</source>
+        <translation>板块数据</translation>
+    </message>
+    <message>
+        <source>Share Changes</source>
+        <translation>股份变动</translation>
+    </message>
+    <message>
+        <source>Shareholder Analysis</source>
+        <translation>股东分析</translation>
+    </message>
+    <message>
+        <source>Shareholder Changes</source>
+        <translation>股东变动</translation>
+    </message>
+    <message>
+        <source>Special Data</source>
+        <translation>特殊数据</translation>
+    </message>
+    <message>
+        <source>Stock Info</source>
+        <translation>股票资料</translation>
+    </message>
+    <message>
+        <source>THS Financial</source>
+        <translation>同花顺财务</translation>
+    </message>
+    <message>
+        <source>Tick Data</source>
+        <translation>分笔成交</translation>
+    </message>
+    <message>
+        <source>US Financial</source>
+        <translation>美股财务</translation>
+    </message>
+    <message>
+        <source>US Historical</source>
+        <translation>美股历史行情</translation>
+    </message>
+    <message>
+        <source>US Stocks</source>
+        <translation>美股</translation>
+    </message>
+    <message>
+        <source>Valuation</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>Vote</source>
+        <translation>投票</translation>
+    </message>
+    <message>
+        <source>Weibo Sentiment</source>
+        <translation>微博情绪</translation>
+    </message>
+    <message>
+        <source>ZT Pool</source>
+        <translation>涨停股池</translation>
+    </message>
+</context>
+<context>
+    <name>AsiaSymbolLinks</name>
+    <message>
+        <source>Open in Equity Research</source>
+        <translation>在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>Open in Equity Trading</source>
+        <translation>在股票交易中打开</translation>
+    </message>
+    <message>
+        <source>Open in News</source>
+        <translation>在新闻中打开</translation>
+    </message>
+    <message>
+        <source>Backtest This Symbol</source>
+        <translation>回测此代码</translation>
+    </message>
+    <message>
+        <source>Add to Watchlist</source>
+        <translation>加入自选股</translation>
+    </message>
+    <message>
+        <source>%1 is already in %2</source>
+        <translation>%1 已在 %2 中</translation>
+    </message>
+    <message>
+        <source>Added %1 to %2</source>
+        <translation>已将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>Could not add %1 to %2</source>
+        <translation>无法将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>Copy Symbol</source>
+        <translation>复制代码</translation>
     </message>
 </context>
 <context>
@@ -52033,21 +62119,6 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
-    <name>fincept::ui::DesktopNotifier</name>
-    <message>
-        <source>Show Fincept</source>
-        <translation>显示 Fincept</translation>
-    </message>
-    <message>
-        <source>Quit</source>
-        <translation>退出</translation>
-    </message>
-    <message>
-        <source>Fincept Alert</source>
-        <translation>Fincept 提醒</translation>
-    </message>
-</context>
-<context>
     <name>fincept::ui::DockToolBar</name>
     <message>
         <source>Main Toolbar</source>
@@ -52099,37 +62170,6 @@ X-API-Key: xyz</translation>
     <message>
         <source>A storage error occurred in %1. The details are in the log.</source>
         <translation>%1发生存储错误，详情请查看日志。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::EmptyState</name>
-    <message>
-        <source>RUN</source>
-        <translation>运行</translation>
-    </message>
-    <message>
-        <source>RETRY</source>
-        <translation>重试</translation>
-    </message>
-    <message>
-        <source>DETAILS ▾</source>
-        <translation>详情 ▾</translation>
-    </message>
-    <message>
-        <source>HIDE DETAILS ▴</source>
-        <translation>收起详情 ▴</translation>
-    </message>
-    <message>
-        <source>SAMPLE INPUTS</source>
-        <translation>示例输入</translation>
-    </message>
-    <message>
-        <source>Could not load</source>
-        <translation>加载失败</translation>
-    </message>
-    <message>
-        <source>Needs setup</source>
-        <translation>需要配置</translation>
     </message>
 </context>
 <context>
@@ -52801,164 +62841,6 @@ Click to cycle • Right-click for menu</source>
     </message>
 </context>
 <context>
-    <name>fincept::ui::AutoLoadPane</name>
-    <message numerus="yes">
-        <source>%n s</source>
-        <translation>
-            <numerusform>%n 秒</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%n min</source>
-        <translation>
-            <numerusform>%n 分钟</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%n h</source>
-        <translation>
-            <numerusform>%n 小时</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>取消</translation>
-    </message>
-    <message>
-        <source>Not run yet</source>
-        <translation>尚未运行</translation>
-    </message>
-    <message>
-        <source>RUN</source>
-        <translation>运行</translation>
-    </message>
-    <message>
-        <source>No answer after %1 seconds. The source may be slow or unreachable — try again.</source>
-        <translation>%1 秒后仍未收到响应。数据源可能较慢或无法连接，请重试。</translation>
-    </message>
-    <message>
-        <source>Timed out</source>
-        <translation>已超时</translation>
-    </message>
-    <message>
-        <source>LOADING…</source>
-        <translation>正在加载…</translation>
-    </message>
-    <message>
-        <source>as of %1</source>
-        <translation>截至 %1</translation>
-    </message>
-    <message>
-        <source>The request failed.</source>
-        <translation>请求失败。</translation>
-    </message>
-    <message numerus="yes">
-        <source>Queued — %n other load(s) ahead</source>
-        <translation>
-            <numerusform>正在排队，前面还有 %n 个加载任务</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Queued — starting next</source>
-        <translation>正在排队，即将开始</translation>
-    </message>
-    <message>
-        <source>Still working…</source>
-        <translation>仍在处理中…</translation>
-    </message>
-    <message>
-        <source>Live updates stopped — %1</source>
-        <translation>实时更新已停止，%1</translation>
-    </message>
-    <message>
-        <source>RETRY</source>
-        <translation>重试</translation>
-    </message>
-    <message>
-        <source>No update for over %1 — showing the last data received.</source>
-        <translation>超过 %1 未更新，现显示上次收到的数据。</translation>
-    </message>
-    <message>
-        <source>RECONNECT</source>
-        <translation>重新连接</translation>
-    </message>
-    <message>
-        <source>Inputs changed — this result is for the previous inputs.</source>
-        <translation>输入已更改，当前结果基于之前的输入。</translation>
-    </message>
-    <message>
-        <source>RUN AGAIN</source>
-        <translation>重新运行</translation>
-    </message>
-    <message>
-        <source>Refresh failed — showing the result %1.</source>
-        <translation>刷新失败，现显示此前的结果（%1）。</translation>
-    </message>
-    <message>
-        <source>Saved result %1 — it may be out of date.</source>
-        <translation>已保存的结果（%1）可能已过期。</translation>
-    </message>
-    <message>
-        <source>REFRESH</source>
-        <translation>刷新</translation>
-    </message>
-    <message>
-        <source>%1 · connecting…</source>
-        <translation>%1 · 正在连接…</translation>
-    </message>
-    <message>
-        <source>%1 · no update for over %2</source>
-        <translation>%1 · 已超过 %2 未更新</translation>
-    </message>
-    <message>
-        <source>%1 · updates stopped</source>
-        <translation>%1 · 更新已停止</translation>
-    </message>
-    <message>
-        <source>Failed</source>
-        <translation>失败</translation>
-    </message>
-    <message>
-        <source>Waiting for data…</source>
-        <translation>正在等待数据…</translation>
-    </message>
-    <message>
-        <source>%1 · refreshing…</source>
-        <translation>%1 · 正在刷新…</translation>
-    </message>
-    <message>
-        <source>%1 · refresh failed</source>
-        <translation>%1 · 刷新失败</translation>
-    </message>
-    <message>
-        <source>%1 · out of date</source>
-        <translation>%1 · 已过期</translation>
-    </message>
-    <message>
-        <source>Loading…</source>
-        <translation>正在加载…</translation>
-    </message>
-    <message>
-        <source>Queued…</source>
-        <translation>正在排队…</translation>
-    </message>
-    <message>
-        <source>The data source reported an error.</source>
-        <translation>数据源返回错误。</translation>
-    </message>
-    <message>
-        <source>Not updating</source>
-        <translation>已停止更新</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::Card</name>
-    <message>
-        <source>Close</source>
-        <translation>关闭</translation>
-    </message>
-</context>
-<context>
     <name>fincept::ui::CommandBar</name>
     <message>
         <source>Dashboard</source>
@@ -53334,12 +63216,52 @@ Click to cycle • Right-click for menu</source>
         <source>+ Indicator</source>
         <translation>+ 指标</translation>
     </message>
+    <message>
+        <source>Auto S/R</source>
+        <translation>自动支撑与阻力</translation>
+    </message>
+    <message>
+        <source>Pivot Points</source>
+        <translation>枢轴点</translation>
+    </message>
+    <message>
+        <source>Trend</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <source>Bollinger (20,2)</source>
+        <translation>布林带 (20,2)</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>Levels</source>
+        <translation>关键价位</translation>
+    </message>
 </context>
 <context>
     <name>fincept::ui::LayoutOpenDialog</name>
     <message>
         <source>Open Layout</source>
         <translation>打开布局</translation>
+    </message>
+    <message>
+        <source>Built-in</source>
+        <translation>内置</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Autosave</source>
+        <translation>自动保存</translation>
     </message>
 </context>
 <context>
@@ -53354,17 +63276,6 @@ Click to cycle • Right-click for menu</source>
     </message>
 </context>
 <context>
-    <name>fincept::ui::LoadingSkeleton</name>
-    <message>
-        <source>Loading</source>
-        <translation>正在加载</translation>
-    </message>
-    <message>
-        <source>%1 % done</source>
-        <translation>已完成 %1%</translation>
-    </message>
-</context>
-<context>
     <name>fincept::ui::NavigationBar</name>
     <message>
         <source> LIVE</source>
@@ -53373,17 +63284,6 @@ Click to cycle • Right-click for menu</source>
     <message>
         <source>LOGOUT</source>
         <translation>退出登录</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::NotifBell</name>
-    <message>
-        <source>ALERTS</source>
-        <translation>提醒</translation>
-    </message>
-    <message>
-        <source>ALERTS [%1]</source>
-        <translation>提醒 [%1]</translation>
     </message>
 </context>
 <context>
@@ -53399,96 +63299,6 @@ Click to cycle • Right-click for menu</source>
     <message>
         <source>No notifications</source>
         <translation>无通知</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::PlanBenefitsView</name>
-    <message>
-        <source>Pro has saved you %1 credits this month — your data calls use none.</source>
-        <translation>本月 Pro 已为你节省 %1 积分，数据调用无需消耗积分。</translation>
-    </message>
-    <message>
-        <source>Your Pro plan is active: data calls use no credits, so your balance is kept for AI.</source>
-        <translation>你的 Pro 套餐已生效。数据调用无需消耗积分，余额可用于 AI。</translation>
-    </message>
-    <message>
-        <source>In the last %1 days you spent %2 credits on data. Pro would have saved %3 of them.</source>
-        <translation>过去 %1 天，你共花费 %2 积分调用数据。使用 Pro 可节省其中的 %3 积分。</translation>
-    </message>
-    <message>
-        <source>On Pro, market, macro and research data use no credits — your balance is kept for AI.</source>
-        <translation>使用 Pro 获取市场、宏观和研究数据无需消耗积分，余额可用于 AI。</translation>
-    </message>
-    <message>
-        <source>%1 credits from your last pass are waiting — renew Pro to get them back.</source>
-        <translation>续订 Pro 即可恢复上期剩余的 %1 积分。</translation>
-    </message>
-    <message>
-        <source>%1 credits from your last pass are waiting — renew Pro by %2 to get them back.</source>
-        <translation>在 %2 前续订 Pro 即可恢复上期剩余的 %1 积分。</translation>
-    </message>
-    <message>
-        <source>INCLUDED IN YOUR PLAN</source>
-        <translation>当前套餐已包含</translation>
-    </message>
-    <message>
-        <source>WHAT PRO ADDS</source>
-        <translation>Pro 新增权益</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <translation>已生效</translation>
-    </message>
-    <message>
-        <source>Available with Pro</source>
-        <translation>Pro 可用</translation>
-    </message>
-    <message>
-        <source>FREE</source>
-        <translation>免费版</translation>
-    </message>
-    <message>
-        <source>PRO</source>
-        <translation>专业版</translation>
-    </message>
-    <message>
-        <source>WHAT A CALL COSTS</source>
-        <translation>每次调用费用</translation>
-    </message>
-    <message>
-        <source>UPGRADE TO PRO</source>
-        <translation>升级到 Pro</translation>
-    </message>
-    <message>
-        <source>Open Plans &amp;&amp; Pricing</source>
-        <translation>查看套餐与价格</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::PlanHintLabel</name>
-    <message>
-        <source>%1 included — no credits used</source>
-        <translation>已包含 %1，无需消耗积分</translation>
-    </message>
-    <message>
-        <source>%1
-Your Pro plan: %2. Free accounts pay %3.</source>
-        <translation>%1
-你的 Pro 套餐收费为 %2。免费账户收费为 %3。</translation>
-    </message>
-    <message>
-        <source>Included with Pro</source>
-        <translation>Pro 套餐已包含</translation>
-    </message>
-    <message>
-        <source>%1 with Pro</source>
-        <translation>Pro 套餐收费为 %1</translation>
-    </message>
-    <message>
-        <source>%1
-Free: %2. Pro ($10/month): %3. Click to see Plans &amp; Pricing.</source>
-        <translation>%1
-免费套餐收费为 %2。Pro（每月 10 美元）收费为 %3。点击查看套餐与价格。</translation>
     </message>
 </context>
 <context>
@@ -53713,13 +63523,6 @@ It downloads several GB and runs in the background, so you can keep using the te
     <message>
         <source>Published %1 to group A · %2</source>
         <translation>已将 %1 发布至 A 组 · %2</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::ScreenCommandBar</name>
-    <message>
-        <source>More</source>
-        <translation>更多</translation>
     </message>
 </context>
 <context>
@@ -55698,29 +65501,227 @@ Type KILL to confirm.</source>
     </message>
 </context>
 <context>
-    <name>fincept::ui::PaginationBar</name>
-    <message>
-        <source>rows</source>
-        <translation>行</translation>
-    </message>
-    <message>
-        <source>%1-%2 of %3</source>
-        <translation>第 %1–%2 行，共 %3 行</translation>
-    </message>
-    <message>
-        <source>0 rows</source>
-        <translation>0 行</translation>
-    </message>
-    <message>
-        <source>Page %1 / %2</source>
-        <translation>第 %1 / %2 页</translation>
-    </message>
-</context>
-<context>
     <name>fincept::ui::PhoneCodeComboBox</name>
     <message>
         <source>Search country…</source>
         <translation>搜索国家…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::FxRateService</name>
+    <message>
+        <source>no %1 rate yet: 1 %1 taken as 1 USD</source>
+        <translation>尚无 %1 汇率，暂按 1 %1 = 1 USD 计算</translation>
+    </message>
+    <message>
+        <source>Unknown currency pair %1/%2.</source>
+        <translation>未知货币对 %1/%2。</translation>
+    </message>
+    <message>
+        <source>Invalid date range for %1/%2 FX history.</source>
+        <translation>%1/%2 的历史汇率日期范围无效。</translation>
+    </message>
+    <message>
+        <source>Timed out fetching %1/%2 FX history.</source>
+        <translation>获取 %1/%2 历史汇率超时。</translation>
+    </message>
+    <message>
+        <source>No %1 FX history returned.</source>
+        <translation>未返回 %1 的历史汇率。</translation>
+    </message>
+    <message>
+        <source>FX history for %1 is unavailable.</source>
+        <translation>无法获取 %1 的历史汇率。</translation>
+    </message>
+    <message>
+        <source>No %1/%2 FX history between %3 and %4.</source>
+        <translation>%3 至 %4 期间没有 %1/%2 的历史汇率。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::RiskCompositeService</name>
+    <message>
+        <source>%1: not enough history yet</source>
+        <translation>%1 的历史数据尚不足</translation>
+    </message>
+    <message>
+        <source>Equity trend</source>
+        <translation>股市趋势</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 vs its 50-day average</source>
+        <translation>标普 500 相对其 50 日均价</translation>
+    </message>
+    <message>
+        <source>%1 vs 50-day avg</source>
+        <translation>%1 相对 50 日均价</translation>
+    </message>
+    <message>
+        <source>VIX level, inverted (low = risk-on)</source>
+        <translation>VIX 水平（反向，低值表示偏好风险）</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>VIX %1</source>
+        <translation>VIX %1</translation>
+    </message>
+    <message>
+        <source>Credit</source>
+        <translation>信用</translation>
+    </message>
+    <message>
+        <source>High yield (HYG) vs Treasuries (IEF), 20-day</source>
+        <translation>高收益债（HYG）相对美国国债（IEF）的 20 日表现</translation>
+    </message>
+    <message>
+        <source>%1 relative, 20d</source>
+        <translation>20 日相对表现 %1</translation>
+    </message>
+    <message>
+        <source>AUD/JPY, 20-day</source>
+        <translation>澳元兑日元（AUD/JPY）20 日表现</translation>
+    </message>
+    <message>
+        <source>Risk FX</source>
+        <translation>风险货币</translation>
+    </message>
+    <message>
+        <source>%1, 20d</source>
+        <translation>%1（20 日）</translation>
+    </message>
+    <message>
+        <source>Copper / gold</source>
+        <translation>铜金比</translation>
+    </message>
+    <message>
+        <source>Copper-to-gold ratio, 20-day</source>
+        <translation>20 日铜金比</translation>
+    </message>
+    <message>
+        <source>Risk-on</source>
+        <translation>偏好风险</translation>
+    </message>
+    <message>
+        <source>Leaning risk-on</source>
+        <translation>略偏好风险</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>Leaning risk-off</source>
+        <translation>偏向避险</translation>
+    </message>
+    <message>
+        <source>Risk-off</source>
+        <translation>避险</translation>
+    </message>
+    <message>
+        <source>Risk-on / risk-off composite from five global signals, each standardised against its own last year (z-score, clipped to ±2):
+• Equity trend — S&amp;P 500 vs its 50-day average
+• Volatility — VIX level, inverted
+• Credit — 20-day return of high yield (HYG) over Treasuries (IEF)
+• Risk FX — 20-day return of AUD/JPY
+• Copper / gold — 20-day return of the copper-to-gold ratio
+Score = 50 + 25 × average z (0 = deep risk-off, 100 = strong risk-on), from daily closes. No score is shown unless all five inputs are available.</source>
+        <translation>综合五项全球信号衡量市场风险偏好，各项分别按过去一年的数据标准化（Z 分数限制在 ±2 以内）。
+• 股市趋势 — 标普 500 相对 50 日均价的表现
+• 波动率 — VIX 水平，反向计分
+• 信用 — 高收益债（HYG）相对美国国债（IEF）的 20 日收益率
+• 风险货币 — AUD/JPY 的 20 日收益率
+• 铜金比 — 铜金比的 20 日变动率
+按每日收盘价计算，得分 = 50 + 25 × 平均 Z 分数（0 表示极度避险，100 表示强烈偏好风险）。五项数据齐全才显示得分。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::WatchlistAlertService</name>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Price rises to or above</source>
+        <translation>价格上涨至或超过</translation>
+    </message>
+    <message>
+        <source>Price falls to or below</source>
+        <translation>价格下跌至或低于</translation>
+    </message>
+    <message>
+        <source>Day change % at least +</source>
+        <translation>当日涨跌幅 ≥ +</translation>
+    </message>
+    <message>
+        <source>Day change % at most −</source>
+        <translation>当日涨跌幅 ≤ −</translation>
+    </message>
+    <message>
+        <source>Volume spike (x average)</source>
+        <translation>成交量激增（均量倍数）</translation>
+    </message>
+    <message>
+        <source>New 52-week high</source>
+        <translation>创 52 周新高</translation>
+    </message>
+    <message>
+        <source>New 52-week low</source>
+        <translation>创 52 周新低</translation>
+    </message>
+    <message>
+        <source>Crosses above moving average</source>
+        <translation>上穿移动均线</translation>
+    </message>
+    <message>
+        <source>Crosses below moving average</source>
+        <translation>下穿移动均线</translation>
+    </message>
+    <message>
+        <source>Percent</source>
+        <translation>百分比</translation>
+    </message>
+    <message>
+        <source>Times the 3-month average</source>
+        <translation>3 个月均量的倍数</translation>
+    </message>
+    <message>
+        <source>Price at or above %1</source>
+        <translation>价格 ≥ %1</translation>
+    </message>
+    <message>
+        <source>Price at or below %1</source>
+        <translation>价格 ≤ %1</translation>
+    </message>
+    <message>
+        <source>Up %1 on the day</source>
+        <translation>当日上涨 %1</translation>
+    </message>
+    <message>
+        <source>Down %1 on the day</source>
+        <translation>当日下跌 %1</translation>
+    </message>
+    <message>
+        <source>Volume %1 the average</source>
+        <translation>成交量为均量的 %1</translation>
+    </message>
+    <message>
+        <source>Crosses above the %1-day average</source>
+        <translation>上穿 %1 日均线</translation>
+    </message>
+    <message>
+        <source>Crosses below the %1-day average</source>
+        <translation>下穿 %1 日均线</translation>
+    </message>
+    <message>
+        <source>%1: %2 — last %3 (%4)</source>
+        <translation>%1：%2 — 最新价 %3（%4）</translation>
+    </message>
+    <message>
+        <source>Watchlist alert: %1</source>
+        <translation>自选股提醒：%1</translation>
     </message>
 </context>
 <context>
@@ -57425,6 +67426,70 @@ Type KILL to confirm.</source>
         <source>%1 ET · %2 trades</source>
         <translation>%1 美东交易日 · %2 笔成交</translation>
     </message>
+    <message>
+        <source>A-share split-trade session</source>
+        <translation>A 股分笔成交交易日</translation>
+    </message>
+    <message>
+        <source>Trading date in New York</source>
+        <translation>纽约交易日期</translation>
+    </message>
+    <message>
+        <source>Waiting for A-share data…</source>
+        <translation>等待 A 股数据…</translation>
+    </message>
+    <message>
+        <source>No displayed Eastmoney split trades.</source>
+        <translation>暂无可显示的东方财富分笔成交。</translation>
+    </message>
+    <message>
+        <source>No displayed IEX quote.</source>
+        <translation>暂无可显示的 IEX 报价。</translation>
+    </message>
+    <message>
+        <source>No displayed Tencent quote.</source>
+        <translation>暂无可显示的腾讯报价。</translation>
+    </message>
+    <message>
+        <source>%1 · Archive unavailable</source>
+        <translation>%1 · 无法使用归档</translation>
+    </message>
+    <message>
+        <source>%1 · Calendar unverified</source>
+        <translation>%1 · 交易日历未经核实</translation>
+    </message>
+    <message>
+        <source>%1 · Loading local archive…</source>
+        <translation>%1 · 正在加载本地归档…</translation>
+    </message>
+    <message>
+        <source>No saved split trades.</source>
+        <translation>暂无已保存的分笔成交。</translation>
+    </message>
+    <message>
+        <source>The local archive for %1 could not be read.</source>
+        <translation>无法读取 %1 的本地归档。</translation>
+    </message>
+    <message>
+        <source>%1 · Market closed.</source>
+        <translation>%1 · 休市。</translation>
+    </message>
+    <message>
+        <source>%1 · Trading calendar unverified.</source>
+        <translation>%1 · 交易日历未经核实。</translation>
+    </message>
+    <message>
+        <source>Saved session with no split trades.</source>
+        <translation>已保存的交易日无分笔成交记录。</translation>
+    </message>
+    <message>
+        <source>Choose a trading date up to today in New York.</source>
+        <translation>请选择不晚于纽约当地今天的交易日。</translation>
+    </message>
+    <message>
+        <source>No IEX trades in this page for %1.</source>
+        <translation>本页没有 %1 的 IEX 逐笔成交。</translation>
+    </message>
 </context>
 <context>
     <name>ChinaEquityFeed</name>
@@ -57467,6 +67532,615 @@ Type KILL to confirm.</source>
     <message>
         <source>Archive unavailable: Eastmoney does not identify the trading date of its split trades.</source>
         <translation>存档不可用，东方财富分笔成交未提供交易日期。</translation>
+    </message>
+</context>
+<context>
+    <name>LaunchpadTemplates</name>
+    <message>
+        <source>Equity Trader</source>
+        <translation>股票交易员</translation>
+    </message>
+    <message>
+        <source>Stock trading with watchlist, ticker chart, and order book.</source>
+        <translation>自选股、行情图和订单簿</translation>
+    </message>
+    <message>
+        <source>Crypto Trader</source>
+        <translation>加密资产交易员</translation>
+    </message>
+    <message>
+        <source>Live order book and chart for spot and perpetual markets.</source>
+        <translation>现货与永续合约实时订单簿和图表</translation>
+    </message>
+    <message>
+        <source>Portfolio Manager</source>
+        <translation>投资组合经理</translation>
+    </message>
+    <message>
+        <source>Holdings, allocation, risk and performance dashboard.</source>
+        <translation>持仓、配置、风险与绩效仪表盘</translation>
+    </message>
+    <message>
+        <source>Research Analyst</source>
+        <translation>研究分析师</translation>
+    </message>
+    <message>
+        <source>Equity research with fundamentals, news, and financials.</source>
+        <translation>个股基本面、新闻和财务分析</translation>
+    </message>
+    <message>
+        <source>Macro Economist</source>
+        <translation>宏观经济学家</translation>
+    </message>
+    <message>
+        <source>DBnomics series, economic calendar, world maps.</source>
+        <translation>DBnomics 序列、经济日历和世界地图</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationDelivery</name>
+    <message>
+        <source>The service reported that the message was not delivered</source>
+        <translation>服务返回消息未送达</translation>
+    </message>
+    <message>
+        <source>Not delivered: %1</source>
+        <translation>未送达：%1</translation>
+    </message>
+    <message>
+        <source>Could not reach the service</source>
+        <translation>无法连接服务</translation>
+    </message>
+    <message>
+        <source>the request timed out</source>
+        <translation>请求超时</translation>
+    </message>
+    <message>
+        <source>Could not reach the service: %1</source>
+        <translation>无法连接服务：%1</translation>
+    </message>
+    <message>
+        <source>Rate limited (HTTP 429)</source>
+        <translation>请求频率超限（HTTP 429）</translation>
+    </message>
+    <message>
+        <source>Service error (HTTP %1)</source>
+        <translation>服务错误（HTTP %1）</translation>
+    </message>
+    <message>
+        <source>Unexpected answer (HTTP %1)</source>
+        <translation>服务响应异常（HTTP %1）</translation>
+    </message>
+    <message>
+        <source>Rejected (HTTP %1)</source>
+        <translation>请求被拒绝（HTTP %1）</translation>
+    </message>
+    <message>
+        <source>Not configured</source>
+        <translation>尚未配置</translation>
+    </message>
+    <message>
+        <source>The email could not be sent</source>
+        <translation>邮件发送失败</translation>
+    </message>
+    <message>
+        <source>Refusing to send the SMTP password over an unencrypted connection. Use an https:// relay endpoint (or a relay on 127.0.0.1).</source>
+        <translation>无法通过未加密连接发送 SMTP 密码。请使用 https:// 中继地址或 127.0.0.1 上的中继服务。</translation>
+    </message>
+</context>
+<context>
+    <name>Requirements</name>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Checking sign-in…</source>
+        <translation>正在检查登录状态…</translation>
+    </message>
+    <message>
+        <source>Your saved sign-in is being confirmed — this view loads as soon as it is.</source>
+        <translation>正在确认已保存的登录信息，确认后将自动加载此页面。</translation>
+    </message>
+    <message>
+        <source>Sign in to load this view</source>
+        <translation>请登录后查看</translation>
+    </message>
+    <message>
+        <source>This view needs your Fincept account. Sign in again, then come back.</source>
+        <translation>此页面需要使用 Fincept 账户，请重新登录后返回。</translation>
+    </message>
+    <message>
+        <source>SIGN IN</source>
+        <translation>登录</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage</source>
+        <translation>无法读取安全存储</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. Your %2 key may already be saved — nothing needs to be entered again.</source>
+        <translation>无法读取安全存储：%1。你的 %2 密钥可能已保存，无需重新输入。</translation>
+    </message>
+    <message>
+        <source>unknown error</source>
+        <translation>未知错误</translation>
+    </message>
+    <message>
+        <source>Needs a %1 API key</source>
+        <translation>需要 %1 API 密钥</translation>
+    </message>
+    <message>
+        <source>Add %1 in Settings &gt; Credentials. It is stored encrypted on this computer; nothing else needs to change.</source>
+        <translation>请在“设置 &gt; 凭据”中添加 %1。密钥将加密保存在本机，无需更改其他设置。</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; CREDENTIALS</source>
+        <translation>打开设置 &gt; 凭据</translation>
+    </message>
+    <message>
+        <source>No AI model configured</source>
+        <translation>尚未配置 AI 模型</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; LLM CONFIG</source>
+        <translation>打开设置 &gt; LLM 配置</translation>
+    </message>
+    <message>
+        <source>Python is not set up yet</source>
+        <translation>Python 环境尚未就绪</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; PYTHON ENV</source>
+        <translation>打开设置 &gt; Python 环境</translation>
+    </message>
+    <message>
+        <source>Could not read the stored credential.</source>
+        <translation>无法读取已保存的凭据。</translation>
+    </message>
+    <message>
+        <source>%1 Your broker credentials may already be saved — nothing needs to be entered again.</source>
+        <translation>%1 券商凭据可能已保存，无需重新输入。</translation>
+    </message>
+    <message>
+        <source>%1 Your %2 credentials may already be saved — nothing needs to be entered again.</source>
+        <translation>%1 你的 %2 凭据可能已保存，无需重新输入。</translation>
+    </message>
+    <message>
+        <source>No broker account connected</source>
+        <translation>尚未连接券商账户</translation>
+    </message>
+    <message>
+        <source>No %1 account connected</source>
+        <translation>尚未连接 %1 账户</translation>
+    </message>
+    <message>
+        <source>Connect a broker account (Equity Trading &gt; Accounts) to load this view.</source>
+        <translation>请在“股票交易 &gt; 账户”中连接券商账户，以加载此页面。</translation>
+    </message>
+    <message>
+        <source>OPEN ACCOUNTS</source>
+        <translation>打开账户</translation>
+    </message>
+    <message>
+        <source>Not enough credits</source>
+        <translation>积分不足</translation>
+    </message>
+    <message>
+        <source>One run costs %1 credits; your balance is %2.</source>
+        <translation>每次运行需要 %1 积分，你的余额为 %2 积分。</translation>
+    </message>
+    <message>
+        <source>VIEW PLANS</source>
+        <translation>查看套餐</translation>
+    </message>
+    <message>
+        <source>Choose a provider and a model in Settings &gt; LLM Config — this view sends its request to that model.</source>
+        <translation>请在“设置 &gt; LLM 配置”中选择服务商和模型。此页面会将请求发送至该模型。</translation>
+    </message>
+    <message>
+        <source>The analytics environment is still being prepared. Settings &gt; Python Env shows its progress; this view loads as soon as it is ready.</source>
+        <translation>正在准备分析环境。可在“设置 &gt; Python 环境”中查看进度，就绪后将自动加载此页面。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::notifications::NotificationService</name>
+    <message>
+        <source>Provider '%1' not found</source>
+        <translation>找不到通知服务“%1”</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::plan</name>
+    <message>
+        <source>Plans &amp; pricing — Pro is $10/month</source>
+        <translation>套餐与价格 · Pro 每月 10 美元</translation>
+    </message>
+    <message>
+        <source>Pro plan — included at no credit cost: %1.</source>
+        <translation>Pro 套餐已包含以下项目，无需消耗积分：%1。</translation>
+    </message>
+    <message>
+        <source>Saved this month: %1 credits.</source>
+        <translation>本月已节省 %1 积分。</translation>
+    </message>
+    <message>
+        <source>Click to see your plan, renew or add credits.</source>
+        <translation>点击查看套餐、续订或充值积分。</translation>
+    </message>
+    <message>
+        <source>Free plan — data calls are paid from your credits.</source>
+        <translation>免费套餐的数据调用需要消耗积分。</translation>
+    </message>
+    <message>
+        <source>Pro ($10/month) includes at no credit cost: %1.</source>
+        <translation>Pro（每月 10 美元）包含以下项目，无需消耗积分：%1。</translation>
+    </message>
+    <message>
+        <source>Last %1 days: Pro would have saved you %2 credits.</source>
+        <translation>过去 %1 天内，使用 Pro 可节省 %2 积分。</translation>
+    </message>
+    <message>
+        <source>%1 credits from your last pass come back when you renew.</source>
+        <translation>续订后将恢复上期剩余的 %1 积分。</translation>
+    </message>
+    <message>
+        <source>Click for Plans &amp; Pricing.</source>
+        <translation>点击查看套餐与价格。</translation>
+    </message>
+    <message>
+        <source>Fincept credit balance</source>
+        <translation>Fincept 积分余额</translation>
+    </message>
+    <message>
+        <source>Fincept credit balance. On Pro your data calls use no credits — the balance is kept for AI agents, research models and news analysis.</source>
+        <translation>Fincept 积分余额。Pro 套餐的数据调用无需消耗积分，余额可用于 AI 智能体、研究模型和新闻分析。</translation>
+    </message>
+    <message>
+        <source>Fincept credit balance. On Free every data call uses credits; on Pro ($10/month) data is included and credits are kept for AI.</source>
+        <translation>Fincept 积分余额。免费套餐每次调用数据都会消耗积分。Pro（每月 10 美元）已包含数据调用，积分可用于 AI。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::DesktopNotifier</name>
+    <message>
+        <source>Show Fincept</source>
+        <translation>显示 Fincept</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>Fincept Alert</source>
+        <translation>Fincept 提醒</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::EmptyState</name>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>DETAILS ▾</source>
+        <translation>详情 ▾</translation>
+    </message>
+    <message>
+        <source>HIDE DETAILS ▴</source>
+        <translation>收起详情 ▴</translation>
+    </message>
+    <message>
+        <source>SAMPLE INPUTS</source>
+        <translation>示例输入</translation>
+    </message>
+    <message>
+        <source>Could not load</source>
+        <translation>加载失败</translation>
+    </message>
+    <message>
+        <source>Needs setup</source>
+        <translation>需要配置</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::AutoLoadPane</name>
+    <message numerus="yes">
+        <source>%n s</source>
+        <translation>
+            <numerusform>%n 秒</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n min</source>
+        <translation>
+            <numerusform>%n 分钟</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n h</source>
+        <translation>
+            <numerusform>%n 小时</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Not run yet</source>
+        <translation>尚未运行</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>No answer after %1 seconds. The source may be slow or unreachable — try again.</source>
+        <translation>%1 秒后仍未收到响应。数据源可能较慢或无法连接，请重试。</translation>
+    </message>
+    <message>
+        <source>Timed out</source>
+        <translation>已超时</translation>
+    </message>
+    <message>
+        <source>LOADING…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>The request failed.</source>
+        <translation>请求失败。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Queued — %n other load(s) ahead</source>
+        <translation>
+            <numerusform>正在排队，前面还有 %n 个加载任务</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Queued — starting next</source>
+        <translation>正在排队，即将开始</translation>
+    </message>
+    <message>
+        <source>Still working…</source>
+        <translation>仍在处理中…</translation>
+    </message>
+    <message>
+        <source>Live updates stopped — %1</source>
+        <translation>实时更新已停止，%1</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>No update for over %1 — showing the last data received.</source>
+        <translation>超过 %1 未更新，现显示上次收到的数据。</translation>
+    </message>
+    <message>
+        <source>RECONNECT</source>
+        <translation>重新连接</translation>
+    </message>
+    <message>
+        <source>Inputs changed — this result is for the previous inputs.</source>
+        <translation>输入已更改，当前结果基于之前的输入。</translation>
+    </message>
+    <message>
+        <source>RUN AGAIN</source>
+        <translation>重新运行</translation>
+    </message>
+    <message>
+        <source>Refresh failed — showing the result %1.</source>
+        <translation>刷新失败，现显示此前的结果（%1）。</translation>
+    </message>
+    <message>
+        <source>Saved result %1 — it may be out of date.</source>
+        <translation>已保存的结果（%1）可能已过期。</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>%1 · connecting…</source>
+        <translation>%1 · 正在连接…</translation>
+    </message>
+    <message>
+        <source>%1 · no update for over %2</source>
+        <translation>%1 · 已超过 %2 未更新</translation>
+    </message>
+    <message>
+        <source>%1 · updates stopped</source>
+        <translation>%1 · 更新已停止</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>Waiting for data…</source>
+        <translation>正在等待数据…</translation>
+    </message>
+    <message>
+        <source>%1 · refreshing…</source>
+        <translation>%1 · 正在刷新…</translation>
+    </message>
+    <message>
+        <source>%1 · refresh failed</source>
+        <translation>%1 · 刷新失败</translation>
+    </message>
+    <message>
+        <source>%1 · out of date</source>
+        <translation>%1 · 已过期</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>Queued…</source>
+        <translation>正在排队…</translation>
+    </message>
+    <message>
+        <source>The data source reported an error.</source>
+        <translation>数据源返回错误。</translation>
+    </message>
+    <message>
+        <source>Not updating</source>
+        <translation>已停止更新</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::Card</name>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::LoadingSkeleton</name>
+    <message>
+        <source>Loading</source>
+        <translation>正在加载</translation>
+    </message>
+    <message>
+        <source>%1 % done</source>
+        <translation>已完成 %1%</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::NotifBell</name>
+    <message>
+        <source>ALERTS</source>
+        <translation>提醒</translation>
+    </message>
+    <message>
+        <source>ALERTS [%1]</source>
+        <translation>提醒 [%1]</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::PlanBenefitsView</name>
+    <message>
+        <source>Pro has saved you %1 credits this month — your data calls use none.</source>
+        <translation>本月 Pro 已为你节省 %1 积分，数据调用无需消耗积分。</translation>
+    </message>
+    <message>
+        <source>Your Pro plan is active: data calls use no credits, so your balance is kept for AI.</source>
+        <translation>你的 Pro 套餐已生效。数据调用无需消耗积分，余额可用于 AI。</translation>
+    </message>
+    <message>
+        <source>In the last %1 days you spent %2 credits on data. Pro would have saved %3 of them.</source>
+        <translation>过去 %1 天，你共花费 %2 积分调用数据。使用 Pro 可节省其中的 %3 积分。</translation>
+    </message>
+    <message>
+        <source>On Pro, market, macro and research data use no credits — your balance is kept for AI.</source>
+        <translation>使用 Pro 获取市场、宏观和研究数据无需消耗积分，余额可用于 AI。</translation>
+    </message>
+    <message>
+        <source>%1 credits from your last pass are waiting — renew Pro to get them back.</source>
+        <translation>续订 Pro 即可恢复上期剩余的 %1 积分。</translation>
+    </message>
+    <message>
+        <source>%1 credits from your last pass are waiting — renew Pro by %2 to get them back.</source>
+        <translation>在 %2 前续订 Pro 即可恢复上期剩余的 %1 积分。</translation>
+    </message>
+    <message>
+        <source>INCLUDED IN YOUR PLAN</source>
+        <translation>当前套餐已包含</translation>
+    </message>
+    <message>
+        <source>WHAT PRO ADDS</source>
+        <translation>Pro 新增权益</translation>
+    </message>
+    <message>
+        <source>Active</source>
+        <translation>已生效</translation>
+    </message>
+    <message>
+        <source>Available with Pro</source>
+        <translation>Pro 可用</translation>
+    </message>
+    <message>
+        <source>FREE</source>
+        <translation>免费版</translation>
+    </message>
+    <message>
+        <source>PRO</source>
+        <translation>专业版</translation>
+    </message>
+    <message>
+        <source>WHAT A CALL COSTS</source>
+        <translation>每次调用费用</translation>
+    </message>
+    <message>
+        <source>UPGRADE TO PRO</source>
+        <translation>升级到 Pro</translation>
+    </message>
+    <message>
+        <source>Open Plans &amp;&amp; Pricing</source>
+        <translation>查看套餐与价格</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::PlanHintLabel</name>
+    <message>
+        <source>%1 included — no credits used</source>
+        <translation>已包含 %1，无需消耗积分</translation>
+    </message>
+    <message>
+        <source>%1
+Your Pro plan: %2. Free accounts pay %3.</source>
+        <translation>%1
+你的 Pro 套餐收费为 %2。免费账户收费为 %3。</translation>
+    </message>
+    <message>
+        <source>Included with Pro</source>
+        <translation>Pro 套餐已包含</translation>
+    </message>
+    <message>
+        <source>%1 with Pro</source>
+        <translation>Pro 套餐收费为 %1</translation>
+    </message>
+    <message>
+        <source>%1
+Free: %2. Pro ($10/month): %3. Click to see Plans &amp; Pricing.</source>
+        <translation>%1
+免费套餐收费为 %2。Pro（每月 10 美元）收费为 %3。点击查看套餐与价格。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ScreenCommandBar</name>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::PaginationBar</name>
+    <message>
+        <source>rows</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>%1-%2 of %3</source>
+        <translation>第 %1–%2 行，共 %3 行</translation>
+    </message>
+    <message>
+        <source>0 rows</source>
+        <translation>0 行</translation>
+    </message>
+    <message>
+        <source>Page %1 / %2</source>
+        <translation>第 %1 / %2 页</translation>
     </message>
 </context>
 <context>
@@ -58013,6 +68687,2812 @@ Next 7 days: %2</source>
         <translation>
             <numerusform>%n 条突发新闻，点击打开</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>TileBilling</name>
+    <message>
+        <source>%1 credit(s) per load on your plan</source>
+        <translation>当前套餐每次加载消耗 %1 点额度</translation>
+    </message>
+    <message>
+        <source>%1 credit(s) per %2 per load on your plan</source>
+        <translation>当前套餐每次加载每个%2消耗 %1 点额度</translation>
+    </message>
+    <message>
+        <source>%1 on your plan</source>
+        <translation>当前套餐为 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::DashboardScreen</name>
+    <message>
+        <source>Dashboard is empty</source>
+        <translation>仪表盘为空</translation>
+    </message>
+    <message>
+        <source>Add widgets one by one — quotes, charts, news, portfolio, broker and AI tiles — or start from a ready-made template.</source>
+        <translation>逐个添加行情、图表、新闻、投资组合、券商和 AI 组件，或直接使用现成模板。</translation>
+    </message>
+    <message>
+        <source>ADD WIDGET</source>
+        <translation>添加组件</translation>
+    </message>
+    <message>
+        <source>TEMPLATES</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>Ticker quotes unavailable — %1</source>
+        <translation>滚动行情不可用，%1</translation>
+    </message>
+    <message>
+        <source>FINCEPT TERMINAL ENTERPRISE</source>
+        <translation>Fincept Terminal 企业版</translation>
+    </message>
+    <message>
+        <source>— the private edition for funds and research desks: private datasets, multi-agent research, SSO and SLA.</source>
+        <translation>为基金和研究团队提供私有数据集、多智能体研究、单点登录（SSO）和服务级别协议（SLA）。</translation>
+    </message>
+    <message>
+        <source>SEE ENTERPRISE ↗</source>
+        <translation>查看企业版 ↗</translation>
+    </message>
+    <message>
+        <source>Hide until the next release</source>
+        <translation>下次版本发布前隐藏</translation>
+    </message>
+    <message>
+        <source>Hide the Enterprise strip</source>
+        <translation>隐藏企业版横幅</translation>
+    </message>
+    <message>
+        <source>Dashboard layout unavailable</source>
+        <translation>仪表盘布局不可用</translation>
+    </message>
+    <message>
+        <source>Your saved layout could not be read, so a default is shown. Changes will not be saved this session — restart to retry.</source>
+        <translation>无法读取已保存的布局，现显示默认布局。本次使用期间的改动不会保存，请重启后重试。</translation>
+    </message>
+    <message>
+        <source>Save failed</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>The layout could not be saved: %1</source>
+        <translation>无法保存布局：%1</translation>
+    </message>
+    <message>
+        <source>Save layout</source>
+        <translation>保存布局</translation>
+    </message>
+    <message>
+        <source>Layout name:</source>
+        <translation>布局名称：</translation>
+    </message>
+    <message>
+        <source>Replace your layout?</source>
+        <translation>替换当前布局？</translation>
+    </message>
+    <message>
+        <source>Your current dashboard has changes of its own. %1 replaces it.
+
+Save it as a named layout first? You can switch back to it any time from LAYOUTS.</source>
+        <translation>当前仪表盘有自定义改动。%1将替换当前布局。
+
+是否先将当前布局另存为命名布局？之后可随时从“布局”切换回来。</translation>
+    </message>
+    <message>
+        <source>Save it, then continue</source>
+        <translation>保存并继续</translation>
+    </message>
+    <message>
+        <source>Replace without saving</source>
+        <translation>直接替换</translation>
+    </message>
+    <message>
+        <source>My layout %1</source>
+        <translation>我的布局 %1</translation>
+    </message>
+    <message>
+        <source>Applying the template</source>
+        <translation>应用模板</translation>
+    </message>
+    <message>
+        <source>Save current layout as…</source>
+        <translation>将当前布局另存为…</translation>
+    </message>
+    <message>
+        <source>Switch to</source>
+        <translation>切换到</translation>
+    </message>
+    <message>
+        <source>Switching to “%1”</source>
+        <translation>切换到“%1”</translation>
+    </message>
+    <message>
+        <source>Delete saved layout</source>
+        <translation>删除已保存的布局</translation>
+    </message>
+    <message>
+        <source>Export current layout…</source>
+        <translation>导出当前布局…</translation>
+    </message>
+    <message>
+        <source>Export dashboard layout</source>
+        <translation>导出仪表盘布局</translation>
+    </message>
+    <message>
+        <source>Dashboard layout (*.json)</source>
+        <translation>仪表盘布局 (*.json)</translation>
+    </message>
+    <message>
+        <source>Could not write %1: %2</source>
+        <translation>无法写入 %1：%2</translation>
+    </message>
+    <message>
+        <source>Export failed</source>
+        <translation>导出失败</translation>
+    </message>
+    <message>
+        <source>Import layout…</source>
+        <translation>导入布局…</translation>
+    </message>
+    <message>
+        <source>Import dashboard layout</source>
+        <translation>导入仪表盘布局</translation>
+    </message>
+    <message>
+        <source>Could not read %1</source>
+        <translation>无法读取 %1</translation>
+    </message>
+    <message>
+        <source>Import failed</source>
+        <translation>导入失败</translation>
+    </message>
+    <message>
+        <source>%1 is not a Fincept dashboard layout.</source>
+        <translation>%1 不是 Fincept 仪表盘布局文件。</translation>
+    </message>
+    <message>
+        <source>Importing the layout</source>
+        <translation>导入布局</translation>
+    </message>
+    <message>
+        <source>Dashboard</source>
+        <translation>仪表盘</translation>
+    </message>
+    <message>
+        <source>Dashboard templates</source>
+        <translation>仪表盘模板</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::WidgetTile</name>
+    <message>
+        <source>Drag to move · double-click to maximise / restore · right-click for more</source>
+        <translation>拖动移动 · 双击最大化或还原 · 右键查看更多操作</translation>
+    </message>
+    <message>
+        <source>Maximise</source>
+        <translation>最大化</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>还原</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::AiQuickAskWidget</name>
+    <message>
+        <source>AI QUICK ASK</source>
+        <translation>AI 快问</translation>
+    </message>
+    <message>
+        <source>*The model returned an empty answer.*</source>
+        <translation>*模型返回了空回答。*</translation>
+    </message>
+    <message>
+        <source>What does an inverted yield curve usually signal?</source>
+        <translation>收益率曲线倒挂通常意味着什么？</translation>
+    </message>
+    <message>
+        <source>Explain the difference between VaR and expected shortfall.</source>
+        <translation>请解释风险价值（VaR）与预期损失的区别。</translation>
+    </message>
+    <message>
+        <source>What are the main risks of a covered-call strategy?</source>
+        <translation>备兑看涨期权策略有哪些主要风险？</translation>
+    </message>
+    <message>
+        <source>No AI model configured</source>
+        <translation>尚未配置 AI 模型</translation>
+    </message>
+    <message>
+        <source>Add a provider and its API key — or choose the Fincept provider — in Settings &gt; LLM Configuration, then ask your question here.</source>
+        <translation>在“设置 › LLM 配置”中添加服务商及其 API 密钥，或选择 Fincept 服务商，然后在此提问。</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; LLM CONFIGURATION</source>
+        <translation>打开设置 › LLM 配置</translation>
+    </message>
+    <message>
+        <source>Ask the AI a quick question</source>
+        <translation>向 AI 快速提问</translation>
+    </message>
+    <message>
+        <source>Type a question above, or pick one below to fill it in. Nothing is sent until you press ASK or Enter.</source>
+        <translation>在上方输入问题，或从下方选择问题填入。点击“提问”或按回车键后才会发送。</translation>
+    </message>
+    <message>
+        <source>Answers from %1</source>
+        <translation>由 %1 回答</translation>
+    </message>
+    <message>
+        <source>Fill in this question (it is not sent)</source>
+        <translation>填入此问题（暂不发送）</translation>
+    </message>
+    <message>
+        <source>TRY</source>
+        <translation>试一试</translation>
+    </message>
+    <message>
+        <source>Model: %1</source>
+        <translation>模型：%1</translation>
+    </message>
+    <message>
+        <source>AI not configured</source>
+        <translation>尚未配置 AI</translation>
+    </message>
+    <message>
+        <source>Thinking…</source>
+        <translation>思考中…</translation>
+    </message>
+    <message>
+        <source>%1 tok</source>
+        <translation>%1 个 token</translation>
+    </message>
+    <message>
+        <source>Request failed</source>
+        <translation>请求失败</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>No AI model is configured yet.
+
+Open Settings › LLM Configuration to add a provider and its API key (or choose the Fincept provider), then ask again.</source>
+        <translation>尚未配置 AI 模型。
+
+请前往“设置 › LLM 配置”添加服务商及其 API 密钥，或选择 Fincept 服务商，然后重新提问。</translation>
+    </message>
+    <message>
+        <source>You're out of Fincept credits. Top up, or add your own provider API key in Settings › LLM Configuration.</source>
+        <translation>Fincept 额度已用完。请充值或在“设置 › LLM 配置”中添加自己的服务商 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Fincept did not accept your sign-in. Sign in again, or add your own provider API key in Settings › LLM Configuration.</source>
+        <translation>Fincept 登录验证未通过。请重新登录，或在“设置 › LLM 配置”中添加自己的服务商 API 密钥。</translation>
+    </message>
+    <message>
+        <source>The AI request failed: %1</source>
+        <translation>AI 请求失败：%1</translation>
+    </message>
+    <message>
+        <source>Ask a quick question… (Enter to send)</source>
+        <translation>快速提问…（回车发送）</translation>
+    </message>
+    <message>
+        <source>Question for the AI</source>
+        <translation>给 AI 的问题</translation>
+    </message>
+    <message>
+        <source>ASK</source>
+        <translation>提问</translation>
+    </message>
+    <message>
+        <source>Send the question to the configured AI model</source>
+        <translation>将问题发送给已配置的 AI 模型</translation>
+    </message>
+    <message>
+        <source>Ask the AI</source>
+        <translation>向 AI 提问</translation>
+    </message>
+    <message>
+        <source>AI answer</source>
+        <translation>AI 回答</translation>
+    </message>
+    <message>
+        <source>Open Settings</source>
+        <translation>打开设置</translation>
+    </message>
+    <message>
+        <source>Configure an AI provider in Settings › LLM Configuration</source>
+        <translation>在“设置 › LLM 配置”中配置 AI 服务商</translation>
+    </message>
+    <message>
+        <source>Continue in AI Chat →</source>
+        <translation>在 AI 对话中继续 →</translation>
+    </message>
+    <message>
+        <source>Open the AI Chat screen</source>
+        <translation>打开 AI 对话页面</translation>
+    </message>
+    <message>
+        <source>Continue in AI Chat</source>
+        <translation>在 AI 对话中继续</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::AutomationRunsWidget</name>
+    <message>
+        <source>AUTOMATION RUNS</source>
+        <translation>自动化运行记录</translation>
+    </message>
+    <message>
+        <source>RUNNING</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>STARTING</source>
+        <translation>启动中</translation>
+    </message>
+    <message>
+        <source>PAUSED</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <source>SUCCEEDED</source>
+        <translation>已成功</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>STOPPED</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>No automations yet. Deploy a strategy in Algo Trading or run a workflow in the Node Editor.</source>
+        <translation>暂无自动化任务。请在算法交易中部署策略，或在节点编辑器中运行工作流。</translation>
+    </message>
+    <message>
+        <source>Double-click to open Algo Trading</source>
+        <translation>双击打开算法交易</translation>
+    </message>
+    <message>
+        <source>Double-click to open the Node Editor</source>
+        <translation>双击打开节点编辑器</translation>
+    </message>
+    <message>
+        <source>Unsaved workflow</source>
+        <translation>未保存的工作流</translation>
+    </message>
+    <message>
+        <source>Workflow %1</source>
+        <translation>工作流 %1</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实盘</translation>
+    </message>
+    <message>
+        <source>Mode: %1</source>
+        <translation>模式：%1</translation>
+    </message>
+    <message>
+        <source>PAPER</source>
+        <translation>模拟盘</translation>
+    </message>
+    <message>
+        <source>Timeframe: %1</source>
+        <translation>周期：%1</translation>
+    </message>
+    <message>
+        <source>Trades: %1 · Win rate: %2%</source>
+        <translation>交易次数：%1 · 胜率：%2%</translation>
+    </message>
+    <message>
+        <source>Realized: %1 · Unrealized: %2</source>
+        <translation>已实现：%1 · 未实现：%2</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>The run did not finish (the app may have closed during it).</source>
+        <translation>运行未完成（应用可能在运行期间关闭）。</translation>
+    </message>
+    <message>
+        <source>Last activity: %1</source>
+        <translation>最近活动：%1</translation>
+    </message>
+    <message>
+        <source>ALGO</source>
+        <translation>算法交易</translation>
+    </message>
+    <message>
+        <source>WORKFLOW</source>
+        <translation>工作流</translation>
+    </message>
+    <message>
+        <source>Did not finish</source>
+        <translation>未完成</translation>
+    </message>
+    <message>
+        <source>KIND</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>LAST RUN</source>
+        <translation>上次运行</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>P&amp;L / RESULT</source>
+        <translation>盈亏 / 结果</translation>
+    </message>
+    <message>
+        <source>STATE</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Automation runs</source>
+        <translation>自动化运行记录</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::ConnectionHealthWidget</name>
+    <message>
+        <source>CHECKING</source>
+        <translation>检查中</translation>
+    </message>
+    <message>
+        <source>Fincept API %1 reachable — round trip %2 ms (checked %3)</source>
+        <translation>Fincept API %1 可用，往返耗时 %2 毫秒（检查时间 %3）</translation>
+    </message>
+    <message>
+        <source>Fincept API %1 unreachable: %2 (checked %3)</source>
+        <translation>无法连接 Fincept API %1：%2（检查时间 %3）</translation>
+    </message>
+    <message>
+        <source>OFFLINE</source>
+        <translation>离线</translation>
+    </message>
+    <message>
+        <source>ONLINE</source>
+        <translation>在线</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>STOPPED</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实时</translation>
+    </message>
+    <message>
+        <source>STATE</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>CONNECTION HEALTH</source>
+        <translation>连接状态</translation>
+    </message>
+    <message>
+        <source>Connection health</source>
+        <translation>连接状态</translation>
+    </message>
+    <message>
+        <source>FINCEPT API</source>
+        <translation>Fincept API</translation>
+    </message>
+    <message>
+        <source>waiting for the first health probe</source>
+        <translation>等待首次连接检查</translation>
+    </message>
+    <message>
+        <source>%1 ms · %2 · %3</source>
+        <translation>%1 毫秒 · %2 · %3</translation>
+    </message>
+    <message>
+        <source>PYTHON</source>
+        <translation>Python</translation>
+    </message>
+    <message>
+        <source>INSTALLING</source>
+        <translation>安装中</translation>
+    </message>
+    <message>
+        <source>essentials</source>
+        <translation>基础库</translation>
+    </message>
+    <message>
+        <source>full library set</source>
+        <translation>完整库集</translation>
+    </message>
+    <message>
+        <source>The Python environment is being installed — features that need it wait until it is ready.</source>
+        <translation>正在安装 Python 环境，依赖此环境的功能将在安装完成后可用。</translation>
+    </message>
+    <message>
+        <source>NOT SET UP</source>
+        <translation>未配置</translation>
+    </message>
+    <message>
+        <source>analytics and market data need it</source>
+        <translation>分析和行情功能需要此环境</translation>
+    </message>
+    <message>
+        <source>Installing the Python environment failed:
+%1</source>
+        <translation>Python 环境安装失败：
+%1</translation>
+    </message>
+    <message>
+        <source>Python is not set up yet. Install it from Settings › Python Env.</source>
+        <translation>尚未配置 Python，请在“设置 › Python 环境”中安装。</translation>
+    </message>
+    <message>
+        <source>READY</source>
+        <translation>就绪</translation>
+    </message>
+    <message>
+        <source>%1 · last install failed</source>
+        <translation>%1 · 上次安装失败</translation>
+    </message>
+    <message>
+        <source>The core environment works, but the last install run failed:
+%1</source>
+        <translation>核心环境可用，但上次安装失败：
+%1</translation>
+    </message>
+    <message>
+        <source>All Python environments are installed and ready.</source>
+        <translation>所有 Python 环境均已安装并可使用。</translation>
+    </message>
+    <message>
+        <source>The essential Python libraries are installed.</source>
+        <translation>已安装必要的 Python 库。</translation>
+    </message>
+    <message>
+        <source>BROKERS</source>
+        <translation>券商</translation>
+    </message>
+    <message>
+        <source>NONE</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>no active broker account</source>
+        <translation>没有已启用的券商账户</translation>
+    </message>
+    <message>
+        <source>Add a broker account in Equity Trading.</source>
+        <translation>请在股票交易中添加券商账户。</translation>
+    </message>
+    <message>
+        <source>CONNECTED</source>
+        <translation>已连接</translation>
+    </message>
+    <message>
+        <source>CONNECTING</source>
+        <translation>连接中</translation>
+    </message>
+    <message>
+        <source>TOKEN EXPIRED</source>
+        <translation>令牌已过期</translation>
+    </message>
+    <message>
+        <source>ERROR</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>DISCONNECTED</source>
+        <translation>已断开</translation>
+    </message>
+    <message>
+        <source>live mode</source>
+        <translation>实盘模式</translation>
+    </message>
+    <message>
+        <source>paper mode</source>
+        <translation>模拟盘模式</translation>
+    </message>
+    <message>
+        <source>stream off</source>
+        <translation>数据流已关闭</translation>
+    </message>
+    <message>
+        <source>stream on</source>
+        <translation>数据流已开启</translation>
+    </message>
+    <message>
+        <source>data %1</source>
+        <translation>数据 %1</translation>
+    </message>
+    <message>
+        <source>Last broker data: %1</source>
+        <translation>最新券商数据：%1</translation>
+    </message>
+    <message>
+        <source>No broker data received this session</source>
+        <translation>本次会话未收到券商数据</translation>
+    </message>
+    <message>
+        <source>EXCHANGE WS</source>
+        <translation>交易所 WS</translation>
+    </message>
+    <message>
+        <source>NOT STARTED</source>
+        <translation>未启动</translation>
+    </message>
+    <message>
+        <source>no exchange stream opened this session</source>
+        <translation>本次会话未开启交易所数据流</translation>
+    </message>
+    <message>
+        <source>Crypto exchange WebSockets start when Crypto Trading or a live crypto tile needs them.</source>
+        <translation>加密货币交易页面或实时行情组件需要数据时，会启动交易所 WebSocket 连接。</translation>
+    </message>
+    <message>
+        <source>broker WS</source>
+        <translation>券商 WS</translation>
+    </message>
+    <message>
+        <source>crypto WS</source>
+        <translation>加密货币 WS</translation>
+    </message>
+    <message>
+        <source>DOWN</source>
+        <translation>中断</translation>
+    </message>
+    <message>
+        <source>stream dropped</source>
+        <translation>数据流已断开</translation>
+    </message>
+    <message>
+        <source>no stream running</source>
+        <translation>没有运行中的数据流</translation>
+    </message>
+    <message>
+        <source>%1 pairs</source>
+        <translation>%1 个交易对</translation>
+    </message>
+    <message>
+        <source>dashboard feed</source>
+        <translation>仪表盘行情源</translation>
+    </message>
+    <message>
+        <source>KEYS UNREADABLE</source>
+        <translation>无法读取密钥</translation>
+    </message>
+    <message>
+        <source>%1 WebSocket — %2</source>
+        <translation>%1 WebSocket 连接 · %2</translation>
+    </message>
+    <message>
+        <source>Double-click to retry.</source>
+        <translation>双击重试。</translation>
+    </message>
+    <message>
+        <source>%1 DOWN · %2</source>
+        <translation>%1 项中断 · %2</translation>
+    </message>
+    <message>
+        <source>%1 DEGRADED · %2</source>
+        <translation>%1 项异常 · %2</translation>
+    </message>
+    <message>
+        <source>CHECKING…</source>
+        <translation>检查中…</translation>
+    </message>
+    <message>
+        <source>NO ISSUES</source>
+        <translation>无异常</translation>
+    </message>
+    <message>
+        <source>DETAIL</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>SOURCE</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Double-click a row to open the screen that manages it</source>
+        <translation>双击一行可打开相应管理页面</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::CryptoOverviewWidget</name>
+    <message>
+        <source>CRYPTO OVERVIEW</source>
+        <translation>加密市场概览</translation>
+    </message>
+    <message>
+        <source>24H</source>
+        <translation>24 小时</translation>
+    </message>
+    <message>
+        <source>TOTAL MCAP</source>
+        <translation>总市值</translation>
+    </message>
+    <message>
+        <source>24H VOLUME</source>
+        <translation>24 小时成交量</translation>
+    </message>
+    <message>
+        <source>BTC DOM.</source>
+        <translation>BTC 市值占比</translation>
+    </message>
+    <message>
+        <source>RANK</source>
+        <translation>排名</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>TRENDING</source>
+        <translation>热门币种</translation>
+    </message>
+    <message>
+        <source>Data provided by CoinGecko</source>
+        <translation>数据由 CoinGecko 提供</translation>
+    </message>
+    <message>
+        <source>Crypto market overview</source>
+        <translation>加密市场概览</translation>
+    </message>
+    <message>
+        <source>Total crypto market cap and volume, the 24-hour change, BTC / ETH dominance and the trending coins (CoinGecko).</source>
+        <translation>加密资产总市值、成交量、24 小时涨跌幅、BTC 和 ETH 市值占比及热门币种（CoinGecko）。</translation>
+    </message>
+    <message>
+        <source>LOAD OVERVIEW</source>
+        <translation>加载概览</translation>
+    </message>
+    <message>
+        <source>Bitcoin's share of the total crypto market cap</source>
+        <translation>比特币占加密资产总市值的比例</translation>
+    </message>
+    <message>
+        <source>Others</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>DOMINANCE</source>
+        <translation>市值占比</translation>
+    </message>
+    <message>
+        <source>Global crypto market</source>
+        <translation>全球加密市场</translation>
+    </message>
+    <message>
+        <source>CoinGecko global market</source>
+        <translation>CoinGecko 全球市场</translation>
+    </message>
+    <message>
+        <source>Trending coins: %1</source>
+        <translation>热门币种：%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::DataApiTile</name>
+    <message>
+        <source>Fincept data</source>
+        <translation>Fincept 数据</translation>
+    </message>
+    <message>
+        <source>LOAD</source>
+        <translation>加载</translation>
+    </message>
+    <message>
+        <source>%1 credit(s) per load · a repeat while the source has nothing newer is free</source>
+        <translation>每次加载消耗 %1 点额度，数据源未更新时重复加载免费</translation>
+    </message>
+    <message>
+        <source>Each load is billed like a /market call · a repeat while the source has nothing newer is free</source>
+        <translation>每次加载按调用一次 /market 计费，数据源未更新时重复加载免费</translation>
+    </message>
+    <message>
+        <source>Last refresh failed — showing earlier data: %1</source>
+        <translation>上次刷新失败，显示较早的数据：%1</translation>
+    </message>
+    <message>
+        <source>saved from the last load — refresh asks for newer data (billed)</source>
+        <translation>已保留上次加载的数据，刷新将请求新数据（计费）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::DeskNoteWidget</name>
+    <message>
+        <source>NOTE</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>Double-click to edit</source>
+        <translation>双击编辑</translation>
+    </message>
+    <message>
+        <source>Note text (Markdown)</source>
+        <translation>笔记内容（Markdown）</translation>
+    </message>
+    <message>
+        <source>RESTORE</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>Restore the template's original note (asks first)</source>
+        <translation>恢复模板原始笔记（需确认）</translation>
+    </message>
+    <message>
+        <source>EDIT</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Edit the note (Markdown) — double-click the text works too</source>
+        <translation>编辑笔记（Markdown），也可双击文本编辑</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>DESK NOTE · %1</source>
+        <translation>工作笔记 · %1</translation>
+    </message>
+    <message>
+        <source>*Empty note — double-click or press EDIT to write one. It is saved with this dashboard layout.*</source>
+        <translation>*笔记为空。双击或点击“编辑”开始撰写。笔记将随仪表盘布局保存。*</translation>
+    </message>
+    <message>
+        <source>Editing · Ctrl+Enter saves, Esc cancels · Markdown: **bold**, - lists</source>
+        <translation>编辑中 · Ctrl+Enter 保存，Esc 取消 · Markdown：**粗体**、- 列表</translation>
+    </message>
+    <message>
+        <source>Saved with this layout</source>
+        <translation>已随布局保存</translation>
+    </message>
+    <message>
+        <source>Your text · kept when the template is applied again</source>
+        <translation>自写内容 · 再次应用模板时保留</translation>
+    </message>
+    <message>
+        <source>Template note · edit it, your text is kept</source>
+        <translation>模板笔记 · 编辑后将保留你的内容</translation>
+    </message>
+    <message>
+        <source>Restore template note</source>
+        <translation>恢复模板笔记</translation>
+    </message>
+    <message>
+        <source>Replace your text in this note with the template's original note?
+
+Your edits are discarded, here and for the next time this template is applied.</source>
+        <translation>要用模板原始笔记替换当前内容吗？
+
+本次修改将丢失，再次应用模板时也不会恢复。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::EarningsCalendarWidget</name>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>EARNINGS CALENDAR</source>
+        <translation>财报日历</translation>
+    </message>
+    <message>
+        <source>Market</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>US</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>China A-shares</source>
+        <translation>中国 A 股</translation>
+    </message>
+    <message>
+        <source>My region</source>
+        <translation>本地区</translation>
+    </message>
+    <message>
+        <source>All listings</source>
+        <translation>全部上市公司</translation>
+    </message>
+    <message>
+        <source>My portfolios &amp; watchlists</source>
+        <translation>我的投资组合与自选股</translation>
+    </message>
+    <message>
+        <source>COMPANY</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>EPS EST</source>
+        <translation>预期 EPS</translation>
+    </message>
+    <message>
+        <source>MCAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>WHEN</source>
+        <translation>时段</translation>
+    </message>
+    <message>
+        <source>Double-click a row to open it in Equity Research</source>
+        <translation>双击一行在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>Earnings calendar</source>
+        <translation>财报日历</translation>
+    </message>
+    <message>
+        <source>Earnings reports of the next 14 days, largest companies first — for your region, all listings or your own symbols.</source>
+        <translation>未来 14 天的财报，按公司规模从大到小排列。可选本地区、全部上市公司或自己的标的。</translation>
+    </message>
+    <message>
+        <source>LOAD EARNINGS</source>
+        <translation>加载财报</translation>
+    </message>
+    <message>
+        <source>Next 14 days</source>
+        <translation>未来 14 天</translation>
+    </message>
+    <message>
+        <source>None of your symbols reports in the next 14 days</source>
+        <translation>你的标的未来 14 天均无财报</translation>
+    </message>
+    <message>
+        <source>No reports in this scope in the next 14 days</source>
+        <translation>所选范围内未来 14 天无财报</translation>
+    </message>
+    <message>
+        <source>Before open</source>
+        <translation>盘前</translation>
+    </message>
+    <message>
+        <source>After close</source>
+        <translation>盘后</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::FiiDiiFlowsChart</name>
+    <message>
+        <source>FII</source>
+        <translation>FII</translation>
+    </message>
+    <message>
+        <source>DII</source>
+        <translation>DII</translation>
+    </message>
+    <message>
+        <source>±%1 Cr</source>
+        <translation>±%1 Cr</translation>
+    </message>
+    <message>
+        <source>%1
+FII net: %2 Cr
+DII net: %3 Cr</source>
+        <translation>%1
+FII 净额：%2 Cr
+DII 净额：%3 Cr</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::FiiDiiFlowsWidget</name>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>FII / DII FLOWS</source>
+        <translation>FII / DII 资金流</translation>
+    </message>
+    <message>
+        <source>No FII / DII data yet.
+NSE publishes the day's flows after about 6 PM IST — click refresh to retry.</source>
+        <translation>暂无 FII / DII 数据。
+NSE 通常在印度标准时间 18:00 后发布当日资金流，点击刷新重试。</translation>
+    </message>
+    <message>
+        <source>FII / DII feed failed: %1
+Click refresh to retry.</source>
+        <translation>FII / DII 数据源请求失败：%1
+点击刷新重试。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Total of last %n session(s) · net = buy − sell, ₹ Cr · as of %1</source>
+        <translation>
+            <numerusform>最近 %n 个交易日合计 · 净额 = 买入 − 卖出，₹ Cr · 截至 %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Latest %1: FII net %2 Cr, DII net %3 Cr</source>
+        <translation>最新 %1：FII 净额 %2 Cr，DII 净额 %3 Cr</translation>
+    </message>
+    <message>
+        <source>REFRESH FAILED — cached data shown</source>
+        <translation>刷新失败，显示缓存数据</translation>
+    </message>
+    <message>
+        <source>FII NET</source>
+        <translation>FII 净额</translation>
+    </message>
+    <message>
+        <source>Foreign institutional investors — net buy (+) / sell (−) over the window, ₹ Cr</source>
+        <translation>境外机构投资者在所选期间的净买入（+）或净卖出（−），₹ Cr</translation>
+    </message>
+    <message>
+        <source>DII NET</source>
+        <translation>DII 净额</translation>
+    </message>
+    <message>
+        <source>Domestic institutional investors — net buy (+) / sell (−) over the window, ₹ Cr</source>
+        <translation>印度境内机构投资者在所选期间的净买入（+）或净卖出（−），₹ Cr</translation>
+    </message>
+    <message>
+        <source>FII / DII daily net flows, ₹ crore</source>
+        <translation>FII / DII 每日净流入，单位为千万印度卢比（₹ Cr）</translation>
+    </message>
+    <message>
+        <source>FII / DII net flow chart</source>
+        <translation>FII / DII 净流入图</translation>
+    </message>
+    <message>
+        <source>Double-click to open F&amp;O (full history in its FII/DII tab)</source>
+        <translation>双击打开期货期权页面（完整历史见 FII/DII 标签页）</translation>
+    </message>
+    <message>
+        <source>Configure — FII / DII Flows</source>
+        <translation>配置 FII / DII 资金流</translation>
+    </message>
+    <message>
+        <source> sessions</source>
+        <translation> 个交易日</translation>
+    </message>
+    <message>
+        <source>Sessions shown</source>
+        <translation>显示交易日数</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::FxMatrixWidget</name>
+    <message>
+        <source>FX CROSS MATRIX</source>
+        <translation>交叉汇率矩阵</translation>
+    </message>
+    <message>
+        <source>Today's % move of the row currency against the column currency (±1 % = full colour)</source>
+        <translation>行货币兑列货币的今日涨跌幅（达到 ±1% 时颜色最深）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::KalshiPricesWidget</name>
+    <message>
+        <source>KALSHI</source>
+        <translation>Kalshi</translation>
+    </message>
+    <message>
+        <source>Democrat wins 2028</source>
+        <translation>民主党赢得 2028 年大选</translation>
+    </message>
+    <message>
+        <source>Republican wins 2028</source>
+        <translation>共和党赢得 2028 年大选</translation>
+    </message>
+    <message>
+        <source>J.D. Vance wins 2028</source>
+        <translation>J.D. Vance 赢得 2028 年大选</translation>
+    </message>
+    <message>
+        <source>Gavin Newsom wins 2028</source>
+        <translation>Gavin Newsom 赢得 2028 年大选</translation>
+    </message>
+    <message>
+        <source>Jon Ossoff wins 2028</source>
+        <translation>Jon Ossoff 赢得 2028 年大选</translation>
+    </message>
+    <message>
+        <source>Configure — Kalshi</source>
+        <translation>配置 Kalshi</translation>
+    </message>
+    <message>
+        <source>One per line:  &lt;ticker&gt; | &lt;label (optional)&gt;</source>
+        <translation>每行一个：&lt;代码&gt; | &lt;名称（可选）&gt;</translation>
+    </message>
+    <message>
+        <source>Kalshi markets</source>
+        <translation>Kalshi 市场</translation>
+    </message>
+    <message>
+        <source>Markets</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Market tickers are shown on kalshi.com market pages and in the Prediction Markets screen (Kalshi). Prices are public — no Kalshi account needed.</source>
+        <translation>可在 kalshi.com 的市场页面和预测市场页面（Kalshi）查看市场代码。价格公开，无需 Kalshi 账户。</translation>
+    </message>
+    <message>
+        <source>Not a Kalshi ticker: %1</source>
+        <translation>无效的 Kalshi 代码：%1</translation>
+    </message>
+    <message>
+        <source>At most %1 markets per tile.</source>
+        <translation>每个组件最多显示 %1 个市场。</translation>
+    </message>
+    <message>
+        <source>No markets configured — click gear to add</source>
+        <translation>未配置市场，点击齿轮添加</translation>
+    </message>
+    <message>
+        <source>Double-click to open the Prediction Markets screen</source>
+        <translation>双击打开预测市场页面</translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation>暂无</translation>
+    </message>
+    <message>
+        <source>Kalshi has no market %1 — check the ticker with the gear icon.</source>
+        <translation>Kalshi 没有市场 %1，请点击齿轮检查代码。</translation>
+    </message>
+    <message>
+        <source>Waiting for Kalshi…</source>
+        <translation>正在等待 Kalshi…</translation>
+    </message>
+    <message>
+        <source>YES bid %1¢ · ask %2¢ · last %3¢</source>
+        <translation>YES 买价 %1¢ · 卖价 %2¢ · 最新价 %3¢</translation>
+    </message>
+    <message>
+        <source>Last refresh failed: %1</source>
+        <translation>上次刷新失败：%1</translation>
+    </message>
+    <message>
+        <source>SETTLED %1</source>
+        <translation>已结算 %1</translation>
+    </message>
+    <message>
+        <source>Kalshi market status</source>
+        <translation>Kalshi 市场状态</translation>
+    </message>
+    <message>
+        <source>24 h change in percentage points (24 h ago: %1%)</source>
+        <translation>24 小时变化（百分点），24 小时前为 %1%</translation>
+    </message>
+    <message>
+        <source>No trade 24 h ago to compare with</source>
+        <translation>24 小时前无成交可供比较</translation>
+    </message>
+    <message>
+        <source>Kalshi is unreachable: %1
+Retrying automatically.</source>
+        <translation>无法连接 Kalshi：%1
+正在自动重试。</translation>
+    </message>
+    <message>
+        <source>None of these Kalshi markets exist any more. Edit the list with the gear icon.</source>
+        <translation>这些 Kalshi 市场均已不存在。请点击齿轮编辑列表。</translation>
+    </message>
+    <message>
+        <source>Refresh failed — showing prices from %1. %2</source>
+        <translation>刷新失败，显示 %1 的价格。%2</translation>
+    </message>
+    <message>
+        <source>YES = last trade · change = 24 h, pp · %1</source>
+        <translation>YES 为最新成交价 · 变动为 24 小时变化（百分点）· %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::MacroSeriesCanvas</name>
+    <message>
+        <source>Not enough observations to plot</source>
+        <translation>观测值不足，无法绘图</translation>
+    </message>
+    <message>
+        <source>Waiting for data...</source>
+        <translation>正在等待数据…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::MacroSeriesWidget</name>
+    <message>
+        <source>Double-click to open the Economics screen</source>
+        <translation>双击打开经济数据页面</translation>
+    </message>
+    <message>
+        <source>unknown error</source>
+        <translation>未知错误</translation>
+    </message>
+    <message>
+        <source>Enter a FRED series id such as DGS10, CPIAUCSL or UNRATE.</source>
+        <translation>请输入 FRED 序列 ID，例如 DGS10、CPIAUCSL 或 UNRATE。</translation>
+    </message>
+    <message>
+        <source>Enter a DBnomics series as PROVIDER/DATASET/SERIES, e.g. %1.</source>
+        <translation>请按 PROVIDER/DATASET/SERIES 格式输入 DBnomics 序列，例如 %1。</translation>
+    </message>
+    <message>
+        <source>MACRO · %1</source>
+        <translation>宏观 · %1</translation>
+    </message>
+    <message>
+        <source>Macro series chart</source>
+        <translation>宏观序列图</translation>
+    </message>
+    <message>
+        <source>Double-click to open the DBnomics screen</source>
+        <translation>双击打开 DBnomics 页面</translation>
+    </message>
+    <message>
+        <source>Configure — Macro Series</source>
+        <translation>配置宏观序列</translation>
+    </message>
+    <message>
+        <source>FRED (free API key)</source>
+        <translation>FRED（免费 API 密钥）</translation>
+    </message>
+    <message>
+        <source>DBnomics (no key)</source>
+        <translation>DBnomics（无需密钥）</translation>
+    </message>
+    <message>
+        <source>Data source</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Series ID</source>
+        <translation>序列 ID</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>序列</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n year(s)</source>
+        <translation>
+            <numerusform>%n 年</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Chart range</source>
+        <translation>图表时间范围</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>范围</translation>
+    </message>
+    <message>
+        <source>PROVIDER/DATASET/SERIES</source>
+        <translation>PROVIDER/DATASET/SERIES</translation>
+    </message>
+    <message>
+        <source>e.g. DGS10, CPIAUCSL, UNRATE</source>
+        <translation>例如 DGS10、CPIAUCSL、UNRATE</translation>
+    </message>
+    <message>
+        <source>FRED needs a free API key: Settings › Credentials › FRED (Federal Reserve). Series ids are listed at fred.stlouisfed.org.</source>
+        <translation>FRED 需要免费 API 密钥，请前往“设置 › 凭据 › FRED（美联储）”配置。序列 ID 见 fred.stlouisfed.org。</translation>
+    </message>
+    <message>
+        <source>Any series from db.nomics.world, e.g. %1. No key needed.</source>
+        <translation>可使用 db.nomics.world 的任意序列，例如 %1。无需密钥。</translation>
+    </message>
+    <message>
+        <source>No observations returned for %1.</source>
+        <translation>%1 未返回观测值。</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. The FRED key may be stored but could not be read — click refresh to retry, or switch this tile to a DBnomics series (no key) with the gear icon.</source>
+        <translation>无法读取安全存储：%1。FRED 密钥可能已保存但无法读取，请点击刷新重试，或点击齿轮将组件切换到 DBnomics 序列（无需密钥）。</translation>
+    </message>
+    <message>
+        <source>FRED API key not set. Add a free key in Settings › Credentials › FRED (Federal Reserve), then click refresh. Or switch this tile to a DBnomics series (no key) with the gear icon.</source>
+        <translation>未设置 FRED API 密钥。请在“设置 › 凭据 › FRED（美联储）”中添加免费密钥并点击刷新，或点击齿轮切换到 DBnomics 序列（无需密钥）。</translation>
+    </message>
+    <message>
+        <source>FRED rejected the API key. Check it in Settings › Credentials › FRED (Federal Reserve), then click refresh.</source>
+        <translation>FRED 拒绝了 API 密钥。请在“设置 › 凭据 › FRED（美联储）”中检查密钥，然后点击刷新。</translation>
+    </message>
+    <message>
+        <source>FRED rate limit hit — retrying automatically.</source>
+        <translation>已达到 FRED 请求频率上限，正在自动重试。</translation>
+    </message>
+    <message>
+        <source>Series %1 was not found. Check the id with the gear icon.</source>
+        <translation>找不到序列 %1。请点击齿轮检查 ID。</translation>
+    </message>
+    <message>
+        <source>Could not load %1: %2</source>
+        <translation>无法加载 %1：%2</translation>
+    </message>
+    <message>
+        <source>FRED</source>
+        <translation>FRED</translation>
+    </message>
+    <message>
+        <source> pp</source>
+        <translation> 个百分点</translation>
+    </message>
+    <message>
+        <source>Change vs previous observation (%1: %2)</source>
+        <translation>与上次观测值相比的变化（%1：%2）</translation>
+    </message>
+    <message>
+        <source>Refresh failed — showing last data. %1</source>
+        <translation>刷新失败，显示上次的数据。%1</translation>
+    </message>
+    <message>
+        <source>%1: latest %2 on %3, change %4</source>
+        <translation>%1：%3 最新值 %2，变化 %4</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::MarketBreadthWidget</name>
+    <message>
+        <source>BREADTH</source>
+        <translation>市场广度</translation>
+    </message>
+    <message>
+        <source>Region large-cap basket</source>
+        <translation>本地区大盘股篮子</translation>
+    </message>
+    <message>
+        <source>Region sector set</source>
+        <translation>本地区板块集合</translation>
+    </message>
+    <message>
+        <source>ADVANCING</source>
+        <translation>上涨</translation>
+    </message>
+    <message>
+        <source>DECLINING</source>
+        <translation>下跌</translation>
+    </message>
+    <message>
+        <source>A/D RATIO</source>
+        <translation>涨跌家数比</translation>
+    </message>
+    <message>
+        <source>ABOVE 50D AVG</source>
+        <translation>高于 50 日均线</translation>
+    </message>
+    <message>
+        <source>NEAR 52W HIGH</source>
+        <translation>接近 52 周新高</translation>
+    </message>
+    <message>
+        <source>NEAR 52W LOW</source>
+        <translation>接近 52 周新低</translation>
+    </message>
+    <message>
+        <source>AVERAGE MOVE</source>
+        <translation>平均涨跌幅</translation>
+    </message>
+    <message>
+        <source>%1 large-cap basket</source>
+        <translation>%1 大盘股篮子</translation>
+    </message>
+    <message numerus="yes">
+        <source>BREADTH · %n NAME(S)</source>
+        <translation>
+            <numerusform>市场广度 · %n 个标的</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Price above the 50-day moving average (Yahoo)</source>
+        <translation>价格高于 50 日移动均线（Yahoo）</translation>
+    </message>
+    <message>
+        <source>Within 5 % of the 52-week high</source>
+        <translation>距 52 周高点不超过 5%</translation>
+    </message>
+    <message>
+        <source>Within 5 % of the 52-week low</source>
+        <translation>距 52 周低点不超过 5%</translation>
+    </message>
+    <message>
+        <source>Universe: %1 — %2 of %3 priced, %4 unchanged. Not exchange-wide breadth: no source in the terminal publishes advancers / decliners for a whole exchange.</source>
+        <translation>统计范围：%1，%3 个标的中 %2 个有报价，%4 个持平。终端没有提供整个交易所涨跌家数的数据源，因此仅反映该范围的市场广度。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::OptionsSnapshotWidget</name>
+    <message>
+        <source>OPTIONS · %1</source>
+        <translation>期权 · %1</translation>
+    </message>
+    <message>
+        <source>No F&amp;O broker connected.
+Connect an Indian broker account in Equity Trading, or set a Databento key (Settings › Credentials) and pick a US underlying such as SPY via the gear icon.</source>
+        <translation>未连接期货期权券商。
+请在股票交易中连接印度券商账户，或在“设置 › 凭据”配置 Databento 密钥，再点击齿轮选择 SPY 等美股标的。</translation>
+    </message>
+    <message>
+        <source>Databento is selected but no API key is set.
+Enter it in Settings › Credentials, or pick another broker via the gear icon.</source>
+        <translation>已选择 Databento，但未设置 API 密钥。
+请在“设置 › 凭据”中输入密钥，或点击齿轮选择其他券商。</translation>
+    </message>
+    <message>
+        <source>%1 is not in the Databento options list.
+Pick a US underlying such as SPY via the gear icon.</source>
+        <translation>%1 不在 Databento 期权列表中。
+请点击齿轮选择 SPY 等美股标的。</translation>
+    </message>
+    <message>
+        <source>No %1 account configured.
+Connect one in Equity Trading, or switch broker via the gear icon.</source>
+        <translation>未配置 %1 账户。
+请在股票交易中连接账户，或点击齿轮切换券商。</translation>
+    </message>
+    <message>
+        <source>No Databento expiries found for %1.
+Check the API key and OPRA access in Settings › Credentials.</source>
+        <translation>Databento 未找到 %1 的到期日。
+请在“设置 › 凭据”中检查 API 密钥及 OPRA 权限。</translation>
+    </message>
+    <message>
+        <source>No %1 instruments downloaded yet.
+Open F&amp;O once to download the instrument list — this tile then fills in.</source>
+        <translation>尚未下载 %1 的合约列表。
+打开一次期货期权页面即可下载，随后此组件将显示数据。</translation>
+    </message>
+    <message>
+        <source>No %1 option contracts in the %2 instrument list.
+Pick another underlying via the gear icon, or open F&amp;O to refresh the instruments.</source>
+        <translation>%2 合约列表中没有 %1 期权。
+请点击齿轮选择其他标的，或打开期货期权页面刷新合约列表。</translation>
+    </message>
+    <message>
+        <source>Every listed %1 expiry has passed — the %2 instrument list is out of date.
+Open F&amp;O to refresh it.</source>
+        <translation>%1 的所有到期日均已过，%2 的合约列表已过期。
+请打开期货期权页面刷新。</translation>
+    </message>
+    <message>
+        <source>Option chain unavailable: %1
+Check the Databento API key in Settings › Credentials, then click refresh.</source>
+        <translation>期权链不可用：%1
+请在“设置 › 凭据”中检查 Databento API 密钥，然后点击刷新。</translation>
+    </message>
+    <message>
+        <source>Option chain unavailable: %1
+Check that your %2 account is connected in Equity Trading, then click refresh.</source>
+        <translation>期权链不可用：%1
+请在股票交易中确认已连接 %2 账户，然后点击刷新。</translation>
+    </message>
+    <message>
+        <source>Max pain %1 is %2% %3 spot %4</source>
+        <translation>最大痛点 %1 比现价 %4 %3 %2%</translation>
+    </message>
+    <message>
+        <source>above</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>below</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>SPOT %1</source>
+        <translation>现价 %1</translation>
+    </message>
+    <message>
+        <source>ATM %1</source>
+        <translation>平值 %1</translation>
+    </message>
+    <message>
+        <source>UPD %1</source>
+        <translation>更新 %1</translation>
+    </message>
+    <message>
+        <source>REFRESH FAILED — last good values shown</source>
+        <translation>刷新失败，显示上次有效值</translation>
+    </message>
+    <message>
+        <source>PCR</source>
+        <translation>PCR</translation>
+    </message>
+    <message>
+        <source>Put/Call Ratio — total put open interest ÷ total call open interest, this expiry</source>
+        <translation>认沽认购比（PCR），本到期日的认沽期权总持仓量 ÷ 认购期权总持仓量</translation>
+    </message>
+    <message>
+        <source>MAX PAIN</source>
+        <translation>最大痛点</translation>
+    </message>
+    <message>
+        <source>Max Pain — the strike at which option writers pay out the least at expiry</source>
+        <translation>最大痛点为到期时所有期权卖方合计赔付最少的行权价</translation>
+    </message>
+    <message>
+        <source>ATM IV</source>
+        <translation>平值 IV</translation>
+    </message>
+    <message>
+        <source>Implied volatility at the at-the-money strike (average of call and put)</source>
+        <translation>平值行权价对应的隐含波动率（认购和认沽的平均值）</translation>
+    </message>
+    <message>
+        <source>Double-click to open F&amp;O</source>
+        <translation>双击打开期货期权页面</translation>
+    </message>
+    <message>
+        <source>Configure — Options Snapshot</source>
+        <translation>配置期权快照</translation>
+    </message>
+    <message>
+        <source>Underlying</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>Broker</source>
+        <translation>券商</translation>
+    </message>
+    <message>
+        <source>Auto — first connected F&amp;O broker</source>
+        <translation>自动选择首个已连接的期货期权券商</translation>
+    </message>
+    <message>
+        <source>Databento (US options)</source>
+        <translation>Databento（美股期权）</translation>
+    </message>
+    <message>
+        <source>Uses the nearest expiry and the same option chain as the F&amp;O screen.</source>
+        <translation>采用最近到期日，期权链与期货期权页面一致。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::PortfolioPerformanceWidget</name>
+    <message>
+        <source>1Y</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>YTD</source>
+        <translation>年初至今</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO PERFORMANCE</source>
+        <translation>投资组合绩效</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>TODAY</source>
+        <translation>今日</translation>
+    </message>
+    <message>
+        <source>MTD</source>
+        <translation>本月以来</translation>
+    </message>
+    <message>
+        <source>SINCE START</source>
+        <translation>自起始日</translation>
+    </message>
+    <message>
+        <source>Build 1Y history</source>
+        <translation>补建 1 年历史</translation>
+    </message>
+    <message>
+        <source>Rebuild one year of daily portfolio values from market prices for the current holdings (written to the portfolio's history)</source>
+        <translation>按当前持仓和历史市价重建近一年的每日组合市值（写入投资组合历史记录）</translation>
+    </message>
+    <message>
+        <source>Building history from market prices…</source>
+        <translation>正在根据市价重建历史记录…</translation>
+    </message>
+    <message>
+        <source>No portfolio yet — create one in the Portfolio screen</source>
+        <translation>暂无投资组合，请在投资组合页面创建</translation>
+    </message>
+    <message>
+        <source>No portfolio</source>
+        <translation>暂无投资组合</translation>
+    </message>
+    <message>
+        <source>Market value of the valued holdings, in %1</source>
+        <translation>已完成估值的持仓市值，单位为 %1</translation>
+    </message>
+    <message>
+        <source>no quote: %1</source>
+        <translation>无报价：%1</translation>
+    </message>
+    <message>
+        <source>no FX rate: %1</source>
+        <translation>无汇率：%1</translation>
+    </message>
+    <message>
+        <source>Totals cover %1 of %2 positions — %3</source>
+        <translation>汇总涵盖 %2 项持仓中的 %1 项，%3</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n position(s)</source>
+        <translation>
+            <numerusform>%n 项持仓</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Change of the valued holdings since the previous close, in %1</source>
+        <translation>已完成估值的持仓较上次收盘的变动，单位为 %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Not enough daily history yet (%n snapshot(s)) — build it from market prices</source>
+        <translation>
+            <numerusform>每日历史记录不足（%n 个快照），请根据市价补建历史记录</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No measurable period in the history</source>
+        <translation>历史记录中没有可计算的区间</translation>
+    </message>
+    <message>
+        <source>History starts %1</source>
+        <translation>历史记录始于 %1</translation>
+    </message>
+    <message>
+        <source>Approximate: flows in %1 converted at today's FX rate (the rate of their date is not loaded yet).</source>
+        <translation>估算值：以 %1 计价的资金流按今日汇率换算（尚未加载发生当日的汇率）。</translation>
+    </message>
+    <message>
+        <source>Time-weighted, month to %1</source>
+        <translation>月初至 %1 的时间加权收益率</translation>
+    </message>
+    <message>
+        <source>Time-weighted, year to %1</source>
+        <translation>年初至 %1 的时间加权收益率</translation>
+    </message>
+    <message>
+        <source>Time-weighted, 12 months to %1</source>
+        <translation>截至 %1 的近 12 个月时间加权收益率</translation>
+    </message>
+    <message>
+        <source>Time-weighted, %1 to %2</source>
+        <translation>%1 至 %2 的时间加权收益率</translation>
+    </message>
+    <message>
+        <source>SINCE %1</source>
+        <translation>自 %1 起</translation>
+    </message>
+    <message numerus="yes">
+        <source>Time-weighted returns (deposits and withdrawals removed) from %n daily value(s) to %1 · benchmark %2</source>
+        <translation>
+            <numerusform>根据截至 %1 的 %n 个日市值计算时间加权收益率（剔除出入金影响）· 基准 %2</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>≈ approximate: %1 flows at today's FX rate</source>
+        <translation>≈ 估算值：%1 资金流按今日汇率换算</translation>
+    </message>
+    <message>
+        <source>Not enough history to chart</source>
+        <translation>历史记录不足，无法绘图</translation>
+    </message>
+    <message>
+        <source>Portfolio (TWR)</source>
+        <translation>投资组合（TWR）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::PortfolioRiskWidget</name>
+    <message>
+        <source>VOLATILITY</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>No portfolio yet — create one in the Portfolio screen</source>
+        <translation>暂无投资组合，请在投资组合页面创建</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO RISK</source>
+        <translation>投资组合风险</translation>
+    </message>
+    <message>
+        <source>BETA</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>ES 95% 1D</source>
+        <translation>1 日 ES 95%</translation>
+    </message>
+    <message>
+        <source>VaR 95% 1D</source>
+        <translation>1 日 VaR 95%</translation>
+    </message>
+    <message>
+        <source>DIVERSIFICATION</source>
+        <translation>分散化比率</translation>
+    </message>
+    <message>
+        <source>TRACKING ERR</source>
+        <translation>跟踪误差</translation>
+    </message>
+    <message>
+        <source>HOLDING</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>RISK SHARE</source>
+        <translation>风险占比</translation>
+    </message>
+    <message>
+        <source>VOL</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>WEIGHT</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Share of the portfolio's ex-ante variance each holding contributes (sums to 100 %)</source>
+        <translation>各持仓对投资组合预期方差的贡献占比（合计 100%）</translation>
+    </message>
+    <message>
+        <source>This portfolio has no holdings</source>
+        <translation>此投资组合没有持仓</translation>
+    </message>
+    <message>
+        <source>No holdings yet</source>
+        <translation>暂无持仓</translation>
+    </message>
+    <message>
+        <source>Risk figures need at least one position in %1. Add a trade or import positions in the Portfolio screen.</source>
+        <translation>计算风险指标需要 %1 中至少有一项持仓。请在投资组合页面添加交易或导入持仓。</translation>
+    </message>
+    <message>
+        <source>OPEN PORTFOLIO</source>
+        <translation>打开投资组合</translation>
+    </message>
+    <message>
+        <source>Risk analytics failed</source>
+        <translation>风险分析失败</translation>
+    </message>
+    <message>
+        <source>last refresh failed: %1</source>
+        <translation>上次刷新失败：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Ex-ante annualised volatility at current weights, %n daily observation(s)</source>
+        <translation>
+            <numerusform>按当前权重估计的年化波动率，使用 %n 个日观测值</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Ex-ante beta vs %1</source>
+        <translation>相对 %1 的预期贝塔系数</translation>
+    </message>
+    <message>
+        <source>corr %1</source>
+        <translation>相关系数 %1</translation>
+    </message>
+    <message>
+        <source>1-day historical Value at Risk at 95 %: a loss exceeded on about 1 day in 20</source>
+        <translation>95% 置信水平下的单日历史风险价值（VaR），约每 20 天有 1 天的损失超过该值</translation>
+    </message>
+    <message>
+        <source>Expected shortfall: the average loss on the worst 5 % of days</source>
+        <translation>预期损失（ES）：表现最差的 5% 交易日的平均损失</translation>
+    </message>
+    <message>
+        <source>Ex-ante annualised tracking error vs %1</source>
+        <translation>相对 %1 的预期年化跟踪误差</translation>
+    </message>
+    <message>
+        <source>Sum of weighted holding volatilities over portfolio volatility; above 1 = risk cancelled by imperfect correlation</source>
+        <translation>各持仓波动率加权和除以组合波动率。大于 1 表示持仓间未完全正相关，部分风险相互抵消</translation>
+    </message>
+    <message>
+        <source>Ex-ante, current weights</source>
+        <translation>按当前权重预估</translation>
+    </message>
+    <message>
+        <source>benchmark %1</source>
+        <translation>基准 %1</translation>
+    </message>
+    <message>
+        <source>prices to %1</source>
+        <translation>价格截至 %1</translation>
+    </message>
+    <message>
+        <source>covers %1 of the weight</source>
+        <translation>覆盖权重 %1</translation>
+    </message>
+    <message>
+        <source>no history: %1</source>
+        <translation>暂无历史数据：%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::PortfolioTileBase</name>
+    <message>
+        <source>OPEN PORTFOLIO</source>
+        <translation>打开投资组合</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>No portfolio yet</source>
+        <translation>暂无投资组合</translation>
+    </message>
+    <message>
+        <source>Create a portfolio, import one from a file, or load the demo in the Portfolio screen — this tile fills in as soon as one exists.</source>
+        <translation>请在投资组合页面新建投资组合、从文件导入或加载示例。创建后此组件将自动显示数据。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::QuoteGrid</name>
+    <message>
+        <source>Local time %1</source>
+        <translation>当地时间 %1</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>VOL</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>52W RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>5D</source>
+        <translation>5 日</translation>
+    </message>
+    <message>
+        <source>CHG</source>
+        <translation>涨跌额</translation>
+    </message>
+    <message>
+        <source>CHG%</source>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>DAY RANGE</source>
+        <translation>日内区间</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>SESSION</source>
+        <translation>交易状态</translation>
+    </message>
+    <message>
+        <source>%1 at %2</source>
+        <translation>%1 于 %2</translation>
+    </message>
+    <message>
+        <source>As of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>delayed %1 min</source>
+        <translation>延迟 %1 分钟</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::ScanAlertsWidget</name>
+    <message>
+        <source>Double-click to open Algo Trading</source>
+        <translation>双击打开算法交易</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>SCAN ALERTS</source>
+        <translation>扫描提醒</translation>
+    </message>
+    <message>
+        <source>Could not read the scan alert history — click refresh to retry</source>
+        <translation>无法读取扫描提醒历史，点击刷新重试</translation>
+    </message>
+    <message>
+        <source>Watch: %1</source>
+        <translation>监控：%1</translation>
+    </message>
+    <message>
+        <source>Fired %1</source>
+        <translation>触发于 %1</translation>
+    </message>
+    <message>
+        <source>Double-click to open %1 in Equity Research · right-click for more</source>
+        <translation>双击在个股研究中打开 %1 · 右键查看更多操作</translation>
+    </message>
+    <message>
+        <source>%1 recent alerts · double-click here for Algo Trading</source>
+        <translation>近期 %1 条提醒 · 双击此处打开算法交易</translation>
+    </message>
+    <message>
+        <source>CONDITION</source>
+        <translation>条件</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Scan alerts</source>
+        <translation>扫描提醒</translation>
+    </message>
+    <message>
+        <source>No scan alerts yet.
+Create a watch in Algo Trading › Alerts — double-click here to open it.</source>
+        <translation>暂无扫描提醒。
+请在“算法交易 › 提醒”中创建监控，双击此处打开。</translation>
+    </message>
+    <message>
+        <source>Double-click to open Algo Trading alerts</source>
+        <translation>双击打开算法交易提醒</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::SessionTimeline</name>
+    <message>
+        <source>Local time %1 (%2)</source>
+        <translation>当地时间 %1（%2）</translation>
+    </message>
+    <message>
+        <source>Session %1 – %2 (your time)</source>
+        <translation>交易时段 %1 – %2（你的时区）</translation>
+    </message>
+    <message>
+        <source>Early close</source>
+        <translation>提前收盘</translation>
+    </message>
+    <message>
+        <source>No holiday calendar for this venue — a holiday shows as a trading day</source>
+        <translation>此交易场所没有节假日日历，休市日会显示为交易日</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::SymbolListDialog</name>
+    <message>
+        <source>SYMBOL</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Search by name or ticker, then pick a result.</source>
+        <translation>按名称或代码搜索，然后选择结果。</translation>
+    </message>
+    <message>
+        <source>Search by name or ticker and add results. Yahoo tickers such as ^GSPC, EURUSD=X or GC=F can be added as typed.</source>
+        <translation>按名称或代码搜索并添加结果。也可直接添加 ^GSPC、EURUSD=X 或 GC=F 等 Yahoo 代码。</translation>
+    </message>
+    <message>
+        <source>Search symbols…</source>
+        <translation>搜索代码…</translation>
+    </message>
+    <message>
+        <source>Add as typed</source>
+        <translation>按原文添加</translation>
+    </message>
+    <message>
+        <source>Use the text exactly as typed as a Yahoo Finance ticker</source>
+        <translation>将输入的原文直接作为 Yahoo Finance 代码</translation>
+    </message>
+    <message>
+        <source>LABEL (editable)</source>
+        <translation>名称（可编辑）</translation>
+    </message>
+    <message>
+        <source>Up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Region defaults</source>
+        <translation>地区默认列表</translation>
+    </message>
+    <message>
+        <source>Use the list for the dashboard's market region; it then follows region changes</source>
+        <translation>采用仪表盘所选市场地区的列表，并随地区切换而更新</translation>
+    </message>
+    <message>
+        <source>No matches — you can still add the text as typed.</source>
+        <translation>没有匹配项，仍可按原文添加。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) — double-click to add</source>
+        <translation>
+            <numerusform>%n 个结果 · 双击添加</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Search unavailable: %1</source>
+        <translation>搜索不可用：%1</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>正在搜索…</translation>
+    </message>
+    <message>
+        <source>%1 is already in the list</source>
+        <translation>%1 已在列表中</translation>
+    </message>
+    <message>
+        <source>The list is full (%1 symbols)</source>
+        <translation>列表已满（%1 个标的）</translation>
+    </message>
+    <message>
+        <source>Added %1</source>
+        <translation>已添加 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::VolatilityWidget</name>
+    <message>
+        <source>LOAD CURVE</source>
+        <translation>加载曲线</translation>
+    </message>
+    <message>
+        <source>VOLATILITY</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>VIX futures curve not loaded</source>
+        <translation>尚未加载 VIX 期货曲线</translation>
+    </message>
+    <message>
+        <source>Cboe VIX futures settlements: contango or backwardation and the front-to-second spread.</source>
+        <translation>Cboe VIX 期货结算价，含升贴水及近月与次月价差。</translation>
+    </message>
+    <message>
+        <source>VIX 30-day</source>
+        <translation>VIX 30 天</translation>
+    </message>
+    <message>
+        <source>VIX 9-day</source>
+        <translation>VIX 9 天</translation>
+    </message>
+    <message>
+        <source>VIX 3-month</source>
+        <translation>VIX 3 个月</translation>
+    </message>
+    <message>
+        <source>VIX 6-month</source>
+        <translation>VIX 6 个月</translation>
+    </message>
+    <message>
+        <source>India VIX</source>
+        <translation>印度 VIX</translation>
+    </message>
+    <message>
+        <source>VVIX (vol of VIX)</source>
+        <translation>VVIX（VIX 的波动率）</translation>
+    </message>
+    <message>
+        <source>Contango</source>
+        <translation>远月升水</translation>
+    </message>
+    <message>
+        <source>Backwardation — near-term stress</source>
+        <translation>远月贴水，短期承压</translation>
+    </message>
+    <message>
+        <source>Flat / unknown</source>
+        <translation>平坦 / 未知</translation>
+    </message>
+    <message>
+        <source>VIX futures: %1 · 2nd vs front month %2 · settlements of %3</source>
+        <translation>VIX 期货：%1 · 次月相对近月 %2 · %3 结算价</translation>
+    </message>
+    <message>
+        <source>Cboe VIX futures settlements</source>
+        <translation>Cboe VIX 期货结算价</translation>
+    </message>
+    <message>
+        <source>No futures curve yet</source>
+        <translation>暂无期货曲线</translation>
+    </message>
+    <message>
+        <source>VIX futures</source>
+        <translation>VIX 期货</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::Treemap</name>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Weight</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>分组</translation>
+    </message>
+</context>
+<context>
+    <name>VolatilityWidget</name>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 天</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::DistributionChart</name>
+    <message>
+        <source>Count</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <translation>占比</translation>
+    </message>
+</context>
+<context>
+    <name>DashboardOrderLabels</name>
+    <message>
+        <source>Buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>Sell short</source>
+        <translation>卖空</translation>
+    </message>
+    <message>
+        <source>Buy to cover</source>
+        <translation>买入平空</translation>
+    </message>
+    <message>
+        <source>Partially filled</source>
+        <translation>部分成交</translation>
+    </message>
+    <message>
+        <source>Working</source>
+        <translation>已挂单</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>新订单</translation>
+    </message>
+    <message>
+        <source>Pending new</source>
+        <translation>待确认新单</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>待处理</translation>
+    </message>
+    <message>
+        <source>Pending cancellation</source>
+        <translation>撤单中</translation>
+    </message>
+    <message>
+        <source>Pending replacement</source>
+        <translation>改单中</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>已受理</translation>
+    </message>
+    <message>
+        <source>Accepted for bidding</source>
+        <translation>已受理竞价</translation>
+    </message>
+    <message>
+        <source>Awaiting trigger</source>
+        <translation>待触发</translation>
+    </message>
+    <message>
+        <source>Calculated</source>
+        <translation>已计算</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::DonutChart</name>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <translation>占比</translation>
+    </message>
+    <message>
+        <source>Items</source>
+        <translation>项目</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::FanChart</name>
+    <message>
+        <source>Line %1</source>
+        <translation>线条 %1</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::Gauge</name>
+    <message>
+        <source>Range</source>
+        <translation>范围</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>区间</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::BarChart</name>
+    <message>
+        <source>Total</source>
+        <translation>合计</translation>
+    </message>
+    <message>
+        <source>Series %1</source>
+        <translation>序列 %1</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>Running total</source>
+        <translation>累计值</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::CandleChart</name>
+    <message>
+        <source>Close</source>
+        <translation>收盘</translation>
+    </message>
+    <message>
+        <source>O</source>
+        <comment>open</comment>
+        <translation>开</translation>
+    </message>
+    <message>
+        <source>H</source>
+        <comment>high</comment>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>low</comment>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <comment>close</comment>
+        <translation>收</translation>
+    </message>
+    <message>
+        <source>V</source>
+        <comment>volume</comment>
+        <translation>量</translation>
+    </message>
+    <message>
+        <source>Log Scale</source>
+        <translation>对数坐标</translation>
+    </message>
+    <message>
+        <source>Show Volume</source>
+        <translation>显示成交量</translation>
+    </message>
+    <message>
+        <source>Reset View</source>
+        <translation>重置视图</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>最高</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>最低</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>开盘</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::HeatmapGrid</name>
+    <message>
+        <source>Change</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::KLineChartWidget</name>
+    <message>
+        <source>Advanced charting unavailable.
+Install Qt WebEngine to enable KLineChart.</source>
+        <translation>高级图表不可用。
+请安装 Qt WebEngine 以启用 KLineChart。</translation>
+    </message>
+    <message>
+        <source>Buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>Add to watchlist</source>
+        <translation>加入自选股</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::MatrixHeatmap</name>
+    <message>
+        <source>n/a</source>
+        <translation>暂无</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::MonthlyReturnsHeatmap</name>
+    <message>
+        <source>n/a</source>
+        <translation>暂无</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>Year return</source>
+        <translation>年度收益率</translation>
+    </message>
+    <message>
+        <source>Months</source>
+        <translation>月份</translation>
+    </message>
+    <message>
+        <source>Return</source>
+        <translation>收益率</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::StatTile</name>
+    <message>
+        <source>STALE</source>
+        <translation>已过期</translation>
+    </message>
+    <message>
+        <source>ERROR</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>加载中…</translation>
+    </message>
+    <message>
+        <source>Alert: %1</source>
+        <translation>提醒：%1</translation>
+    </message>
+    <message>
+        <source>OK: %1</source>
+        <translation>正常：%1</translation>
+    </message>
+    <message>
+        <source>Loading</source>
+        <translation>加载中</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Stale</source>
+        <translation>已过期</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::TimeSeriesChart</name>
+    <message>
+        <source>Series %1</source>
+        <translation>序列 %1</translation>
+    </message>
+    <message>
+        <source>Log Scale</source>
+        <translation>对数坐标</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Rebase to 100</source>
+        <translation>以 100 为基准</translation>
+    </message>
+    <message>
+        <source>Percent Change</source>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>Reset Zoom</source>
+        <translation>重置缩放</translation>
+    </message>
+    <message>
+        <source>LOG</source>
+        <comment>log scale toggle</comment>
+        <translation>对数</translation>
+    </message>
+    <message>
+        <source>ALL</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>MAX</source>
+        <translation>最长</translation>
+    </message>
+    <message>
+        <source>YTD</source>
+        <translation>年初至今</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::WorldClockWidget</name>
+    <message>
+        <source>Region defaults</source>
+        <translation>地区默认列表</translation>
+    </message>
+    <message>
+        <source>WORLD MARKET CLOCK</source>
+        <translation>全球市场时钟</translation>
+    </message>
+    <message>
+        <source>Configure — World Market Clock</source>
+        <translation>配置全球市场时钟</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::YieldCurveWidget</name>
+    <message>
+        <source>YIELD CURVE</source>
+        <translation>收益率曲线</translation>
+    </message>
+    <message>
+        <source>Region default</source>
+        <translation>地区默认值</translation>
+    </message>
+    <message>
+        <source>US Treasury</source>
+        <translation>美国国债</translation>
+    </message>
+    <message>
+        <source>US Treasury (Fed H.15)</source>
+        <translation>美国国债（美联储 H.15）</translation>
+    </message>
+    <message>
+        <source>Euro area AAA (ECB)</source>
+        <translation>欧元区 AAA 级债券（欧洲央行）</translation>
+    </message>
+    <message>
+        <source>China government (ChinaBond)</source>
+        <translation>中国国债（中债）</translation>
+    </message>
+    <message>
+        <source>10Y</source>
+        <translation>10 年期</translation>
+    </message>
+    <message>
+        <source>2s10s</source>
+        <translation>2s10s</translation>
+    </message>
+    <message>
+        <source>10Y vs 1M</source>
+        <translation>10 年期月变动</translation>
+    </message>
+    <message>
+        <source>3M10Y</source>
+        <translation>3M10Y</translation>
+    </message>
+    <message>
+        <source>Yield curve</source>
+        <translation>收益率曲线</translation>
+    </message>
+    <message>
+        <source>Government yields across maturities, the 2s10s and 3m10y spreads and the 10-year change.</source>
+        <translation>各期限国债收益率、2s10s 和 3m10y 利差及 10 年期收益率变动。</translation>
+    </message>
+    <message>
+        <source>LOAD CURVE</source>
+        <translation>加载曲线</translation>
+    </message>
+    <message>
+        <source>YIELD CURVE · EURO AREA AAA</source>
+        <translation>收益率曲线 · 欧元区 AAA</translation>
+    </message>
+    <message>
+        <source>YIELD CURVE · CHINA GOVERNMENT</source>
+        <translation>收益率曲线 · 中国国债</translation>
+    </message>
+    <message>
+        <source>YIELD CURVE · US TREASURY</source>
+        <translation>收益率曲线 · 美国国债</translation>
+    </message>
+    <message>
+        <source>10-year minus 2-year yield</source>
+        <translation>10 年期减 2 年期收益率</translation>
+    </message>
+    <message>
+        <source>10-year minus 3-month yield</source>
+        <translation>10 年期减 3 个月期收益率</translation>
+    </message>
+    <message>
+        <source>One-month comparison is unavailable</source>
+        <translation>暂无上月对比数据</translation>
+    </message>
+    <message>
+        <source>ECB AAA spot curve of %1</source>
+        <translation>欧洲央行 %1 的 AAA 级即期收益率曲线</translation>
+    </message>
+    <message>
+        <source>China government yields</source>
+        <translation>中国国债收益率</translation>
+    </message>
+    <message>
+        <source>US Treasury par yields</source>
+        <translation>美国国债平价收益率</translation>
+    </message>
+    <message>
+        <source>US Treasury par yields, Fed H.15</source>
+        <translation>美国国债平价收益率，美联储 H.15</translation>
+    </message>
+    <message>
+        <source>ChinaBond does not publish a 2-year point in this curve</source>
+        <translation>中债未发布这条曲线的 2 年期数据</translation>
+    </message>
+    <message>
+        <source>10-year minus 2-year yield; negative = inverted curve</source>
+        <translation>10 年期减 2 年期收益率，负值表示曲线倒挂</translation>
+    </message>
+    <message>
+        <source>No yield curve in the answer</source>
+        <translation>返回结果中没有收益率曲线</translation>
+    </message>
+    <message>
+        <source>Today (%1)</source>
+        <translation>今日（%1）</translation>
+    </message>
+    <message>
+        <source>1M ago</source>
+        <translation>1 个月前</translation>
+    </message>
+    <message>
+        <source>1Y ago</source>
+        <translation>1 年前</translation>
+    </message>
+    <message>
+        <source>Change of the 10-year yield over one month</source>
+        <translation>10 年期收益率近一个月的变化</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::widgets::dash_screens</name>
+    <message>
+        <source>%1 large caps</source>
+        <translation>%1 大盘股</translation>
+    </message>
+    <message>
+        <source>%1 matches</source>
+        <translation>匹配 %1 项</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>delayed up to %1 min</source>
+        <translation>最多延迟 %1 分钟</translation>
+    </message>
+</context>
+<context>
+    <name>ChartExport</name>
+    <message>
+        <source>Save Chart Image</source>
+        <translation>保存图表图片</translation>
+    </message>
+    <message>
+        <source>PNG image (*.png)</source>
+        <translation>PNG 图片 (*.png)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>Could not write %1.</source>
+        <translation>无法写入 %1。</translation>
+    </message>
+    <message>
+        <source>Export CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>CSV file (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Export Failed</source>
+        <translation>导出失败</translation>
+    </message>
+    <message>
+        <source>Copy Image</source>
+        <translation>复制图片</translation>
+    </message>
+    <message>
+        <source>Save as PNG…</source>
+        <translation>另存为 PNG…</translation>
+    </message>
+    <message>
+        <source>Save as CSV…</source>
+        <translation>另存为 CSV…</translation>
+    </message>
+</context>
+<context>
+    <name>ChartKit</name>
+    <message>
+        <source>Loading…</source>
+        <translation>加载中…</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <comment>trillions suffix</comment>
+        <translation>万亿</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <comment>billions suffix</comment>
+        <translation>十亿</translation>
+    </message>
+    <message>
+        <source>M</source>
+        <comment>millions suffix</comment>
+        <translation>百万</translation>
+    </message>
+    <message>
+        <source>K</source>
+        <comment>thousands suffix</comment>
+        <translation>千</translation>
+    </message>
+    <message>
+        <source>No data</source>
+        <translation>暂无数据</translation>
+    </message>
+    <message>
+        <source>Could not load data</source>
+        <translation>无法加载数据</translation>
+    </message>
+    <message>
+        <source>E</source>
+        <comment>earnings marker</comment>
+        <translation>财</translation>
+    </message>
+    <message>
+        <source>D</source>
+        <comment>dividend marker</comment>
+        <translation>息</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>split marker</comment>
+        <translation>拆</translation>
+    </message>
+    <message>
+        <source>N</source>
+        <comment>news marker</comment>
+        <translation>闻</translation>
     </message>
 </context>
 <context>

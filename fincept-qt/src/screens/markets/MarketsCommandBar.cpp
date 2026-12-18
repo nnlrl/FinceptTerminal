@@ -9,7 +9,6 @@
 #include <QButtonGroup>
 #include <QComboBox>
 #include <QEvent>
-#include <QFontMetrics>
 #include <QHBoxLayout>
 #include <QMenu>
 #include <QPushButton>
@@ -116,8 +115,7 @@ MarketsCommandBar::MarketsCommandBar(QWidget* parent) : QWidget(parent) {
     interval_->setObjectName(QStringLiteral("mcbInterval"));
     for (const auto& c : kIntervals)
         interval_->addItem(QCoreApplication::translate("MarketsCommandBar", c.label), c.ms);
-    interval_->setFixedWidth(QFontMetrics(ui::fonts::font(-3, QFont::DemiBold)).horizontalAdvance(QStringLiteral("LIVE")) +
-                             ui::metrics::width(40));
+    interval_->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     interval_->setMinimumHeight(ui::metrics::height(24));
     connect(interval_, &QComboBox::currentIndexChanged, this, [this](int i) {
         if (!updating_ && i >= 0)

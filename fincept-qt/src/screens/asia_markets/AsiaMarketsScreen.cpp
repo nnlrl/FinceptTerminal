@@ -166,14 +166,14 @@ namespace asia_svc = fincept::services::asia_markets;
 
 static QList<StockCategory> build_categories() {
     return {
-        {"realtime", "REALTIME", "akshare_stocks_realtime.py"},
-        {"historical", "HISTORICAL", "akshare_stocks_historical.py"},
-        {"financial", "FINANCIAL", "akshare_stocks_financial.py"},
-        {"holders", "HOLDERS", "akshare_stocks_holders.py"},
-        {"fund_flow", "FUND FLOW", "akshare_stocks_funds.py"},
-        {"boards", "BOARDS", "akshare_stocks_board.py"},
-        {"margin", "MARGIN/HSGT", "akshare_stocks_margin.py"},
-        {"hot_news", "HOT & NEWS", "akshare_stocks_hot.py"},
+        {"realtime", AsiaMarketsScreen::tr("REALTIME"), "akshare_stocks_realtime.py"},
+        {"historical", AsiaMarketsScreen::tr("HISTORICAL"), "akshare_stocks_historical.py"},
+        {"financial", AsiaMarketsScreen::tr("FINANCIAL"), "akshare_stocks_financial.py"},
+        {"holders", AsiaMarketsScreen::tr("HOLDERS"), "akshare_stocks_holders.py"},
+        {"fund_flow", AsiaMarketsScreen::tr("FUND FLOW"), "akshare_stocks_funds.py"},
+        {"boards", AsiaMarketsScreen::tr("BOARDS"), "akshare_stocks_board.py"},
+        {"margin", AsiaMarketsScreen::tr("MARGIN/HSGT"), "akshare_stocks_margin.py"},
+        {"hot_news", AsiaMarketsScreen::tr("HOT & NEWS"), "akshare_stocks_hot.py"},
     };
 }
 
@@ -247,6 +247,24 @@ void AsiaMarketsScreen::changeEvent(QEvent* event) {
 }
 
 void AsiaMarketsScreen::retranslateUi() {
+    categories_ = build_categories();
+    for (int i = 0; i < cat_btns_.size(); ++i)
+        cat_btns_[i]->setText(QString(categories_[i].name).replace(QLatin1Char('&'), QLatin1String("&&")));
+    fit_category_bar();
+    endpoint_list_->setAccessibleName(tr("Available endpoints"));
+    int count = 0;
+    for (int i = 0; i < endpoint_list_->count(); ++i) {
+        auto* item = endpoint_list_->item(i);
+        if (item->data(Qt::UserRole).isValid()) {
+            ++count;
+            continue;
+        }
+        const auto key = item->data(Qt::UserRole + 1).toString();
+        item->setText(key.isEmpty() ? tr("Other").toUpper()
+                                    : QCoreApplication::translate("AsiaEndpointGroup", key.toUtf8()).toUpper());
+    }
+    endpoint_count_label_->setText(tr("%1 endpoints").arg(count));
+
     // Header
     if (header_title_)
         header_title_->setText(tr("ASIA MARKETS TERMINAL"));
@@ -611,7 +629,7 @@ QWidget* AsiaMarketsScreen::create_status_bar() {
     hl->addWidget(status_left_);
     hl->addStretch(1);
 
-    status_category_ = new QLabel(tr("CATEGORY: %1").arg(QStringLiteral("REALTIME")));
+    status_category_ = new QLabel(tr("CATEGORY: %1").arg(categories_.first().name));
     status_category_->setObjectName("asiaStatusText");
     hl->addWidget(status_category_);
 
@@ -1016,7 +1034,10 @@ void AsiaMarketsScreen::populate_endpoint_list(const QJsonObject& result) {
     if (data_obj.contains("categories") && data_obj["categories"].isObject()) {
         auto add_header = [this](const QString& title) {
             // Category header
-            auto* header = new QListWidgetItem(title.toUpper());
+            const auto text =
+                title.isEmpty() ? tr("Other") : QCoreApplication::translate("AsiaEndpointGroup", title.toUtf8());
+            auto* header = new QListWidgetItem(text.toUpper());
+            header->setData(Qt::UserRole + 1, title);
             header->setFlags(header->flags() & ~Qt::ItemIsSelectable);
             header->setForeground(asia_header_color());
             header->setFont(fonts::font(-3, QFont::Bold));
@@ -1051,7 +1072,7 @@ void AsiaMarketsScreen::populate_endpoint_list(const QJsonObject& result) {
             }
         }
         if (!rest.isEmpty()) {
-            add_header(tr("Other"));
+            add_header({});
             for (const QString& name : rest) {
                 auto* item = new QListWidgetItem("  " + name);
                 item->setData(Qt::UserRole, name);

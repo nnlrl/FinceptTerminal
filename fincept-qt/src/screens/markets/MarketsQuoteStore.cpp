@@ -5,6 +5,7 @@
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
 #include "services/markets/MarketDataService.h"
+#include "ui/market/MarketLabels.h"
 
 #include <QDateTime>
 #include <QMap>
@@ -764,7 +765,7 @@ QStringList MarketsQuoteStore::failed_lines() const {
     for (const QString& s : panel_symbols_) {
         const MarketRow* r = row(s);
         if (r && !r->error.isEmpty())
-            out << QStringLiteral("%1: %2").arg(display_name(s), r->error);
+            out << QStringLiteral("%1: %2").arg(display_name(s), ui::market_labels::quote_error(r->error, s));
     }
     return out;
 }
@@ -783,7 +784,7 @@ QString MarketsQuoteStore::shared_failure_reason() const {
         else if (reason != e)
             return {};
     }
-    return reason.contains(QStringLiteral("%1")) ? QString() : reason;
+    return reason.contains(QStringLiteral("%1")) ? QString() : ui::market_labels::quote_error(reason);
 }
 
 void MarketsQuoteStore::set_linked_symbol(const QString& symbol) {

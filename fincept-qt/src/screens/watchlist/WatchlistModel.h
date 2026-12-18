@@ -206,7 +206,6 @@ class WatchlistModel : public QAbstractItemModel {
   private:
     struct Group {
         QString key;
-        QString label;
         QVector<int> members; ///< row indexes, manual order
     };
     struct SessionCache {

@@ -30,11 +30,16 @@ struct PresetChannel {
 };
 
 static const PresetChannel kPresets[] = {
-    {"Bloomberg TV", "https://www.youtube.com/watch?v=iEpJwprxDdk", "Global business & markets"},
-    {"CNBC Live", "https://www.youtube.com/watch?v=rGgBsS3cm7E", "US market coverage"},
-    {"Yahoo Finance", "https://www.youtube.com/@YahooFinance/live", "Market analysis"},
-    {"NDTV Profit", "https://www.youtube.com/watch?v=kf8tVmwfUHI", "India business & markets"},
-    {"Al Jazeera", "https://www.youtube.com/watch?v=gCNeDWCI0vo", "World news & finance"},
+    {"Bloomberg TV", "https://www.youtube.com/watch?v=iEpJwprxDdk",
+     QT_TRANSLATE_NOOP("fincept::screens::widgets::VideoPlayerWidget", "Global business & markets")},
+    {"CNBC Live", "https://www.youtube.com/watch?v=rGgBsS3cm7E",
+     QT_TRANSLATE_NOOP("fincept::screens::widgets::VideoPlayerWidget", "US market coverage")},
+    {"Yahoo Finance", "https://www.youtube.com/@YahooFinance/live",
+     QT_TRANSLATE_NOOP("fincept::screens::widgets::VideoPlayerWidget", "Market analysis")},
+    {"NDTV Profit", "https://www.youtube.com/watch?v=kf8tVmwfUHI",
+     QT_TRANSLATE_NOOP("fincept::screens::widgets::VideoPlayerWidget", "India business & markets")},
+    {"Al Jazeera", "https://www.youtube.com/watch?v=gCNeDWCI0vo",
+     QT_TRANSLATE_NOOP("fincept::screens::widgets::VideoPlayerWidget", "World news & finance")},
 };
 
 static constexpr int kPresetCount = static_cast<int>(sizeof(kPresets) / sizeof(kPresets[0]));
@@ -102,7 +107,7 @@ void VideoPlayerWidget::build_channel_list() {
         channel_name_labels_.append(name);
         rl->addWidget(name);
 
-        auto* desc = new QLabel(ch.description);
+        auto* desc = new QLabel(tr(ch.description));
         channel_desc_labels_.append(desc);
         rl->addWidget(desc, 1);
 
@@ -562,6 +567,8 @@ void VideoPlayerWidget::retranslateUi() {
     // again, which built a second, never-shown list page on top of the stack
     // (and appended to channel_rows_, so apply_styles() then restyled the old
     // rows) — a leak that translated nothing visible.
+    for (int i = 0; i < channel_desc_labels_.size(); ++i)
+        channel_desc_labels_[i]->setText(tr(kPresets[i].description));
     if (channel_header_)
         channel_header_->setText(tr("FINANCIAL TV"));
     if (custom_header_)

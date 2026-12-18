@@ -3,8 +3,6 @@
 // columns / views need them), per-list layout, status, footer and the
 // analytics views.
 
-#include "screens/watchlist/WatchlistScreen.h"
-
 #include "core/logging/Logger.h"
 #include "core/market/InstrumentCurrency.h"
 #include "core/session/ScreenStateManager.h"
@@ -14,6 +12,7 @@
 #include "screens/watchlist/WatchlistAnalyticsViews.h"
 #include "screens/watchlist/WatchlistColumns.h"
 #include "screens/watchlist/WatchlistDetailPane.h"
+#include "screens/watchlist/WatchlistScreen.h"
 #include "screens/watchlist/WatchlistScreenInternal.h"
 #include "screens/watchlist/WatchlistView.h"
 #include "services/markets/FxRateService.h"
@@ -22,6 +21,7 @@
 #include "storage/repositories/SettingsRepository.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/formatting/NumberFormat.h"
+#include "ui/market/MarketLabels.h"
 #include "ui/theme/Theme.h"
 
 #include <QComboBox>
@@ -540,9 +540,10 @@ void WatchlistScreen::update_quote_status() {
         ++failed;
         if (!r.has_quote)
             ++failed_without_quote;
-        if (!reasons.contains(r.error))
-            reasons << r.error;
-        lines << QStringLiteral("%1: %2").arg(r.stock.symbol, r.error);
+        const auto reason = ui::market_labels::quote_error(r.error, r.stock.symbol);
+        if (!reasons.contains(reason))
+            reasons << reason;
+        lines << QStringLiteral("%1: %2").arg(r.stock.symbol, reason);
     }
     const int n = static_cast<int>(model_->states().size());
     QString text = tr("%n symbol(s)", "", n);

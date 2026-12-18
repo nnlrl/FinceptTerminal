@@ -5,6 +5,7 @@
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
 #include "screens/dashboard/widgets/DashboardFormat.h"
+#include "screens/dashboard/widgets/DashboardOrderLabels.h"
 #include "ui/market/EquityMarketPanel.h"
 #include "services/equity_market_data/AlpacaIexService.h"
 #include "services/equity_market_data/ChinaEquityFeed.h"
@@ -148,7 +149,8 @@ void OrderBookMiniWidget::apply_config(const QJsonObject& cfg) {
         else
             market_book_->set_iex_symbol(market_symbol_);
         market_book_->show();
-        set_title(tr("MARKET BOOK · %1").arg(market_symbol_));
+        set_title((market_source_ == "tencent" ? tr("Five-level snapshot · %1") : tr("IEX top of book · %1"))
+                      .arg(market_symbol_));
         return;
     }
     market_book_->hide();
@@ -298,7 +300,7 @@ void OrderBookMiniWidget::populate(const QVector<trading::BrokerOrderInfo>& rows
         const auto& o = working[i];
         cell(i, 0)->setText(o.symbol);
         auto* side = cell(i, 1);
-        side->setText(o.side);
+        side->setText(order_labels::side(o.side));
         side->setForeground(o.side.compare("BUY", Qt::CaseInsensitive) == 0 ? buy_color : sell_color);
         auto* qty = cell(i, 2);
         // Fractional orders (0.5 share, 0.0123 BTC) used to print as "0" / "1".
@@ -307,7 +309,7 @@ void OrderBookMiniWidget::populate(const QVector<trading::BrokerOrderInfo>& rows
         auto* price = cell(i, 3);
         price->setText(o.price > 0 ? dash_fmt::grouped(o.price, dash_fmt::price_decimals(o.price)) : tr("MKT"));
         price->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
-        cell(i, 4)->setText(o.status);
+        cell(i, 4)->setText(order_labels::status(o.status));
 
         // Styling comes from the table-level stylesheet (see apply_styles) via
         // the `obCancel` dynamic property — a per-row setStyleSheet here meant
@@ -467,7 +469,8 @@ void OrderBookMiniWidget::apply_styles() {
 void OrderBookMiniWidget::retranslateUi() {
     BaseWidget::retranslateUi();
     if (market_mode_) {
-        set_title(tr("MARKET BOOK · %1").arg(market_symbol_));
+        set_title((market_source_ == "tencent" ? tr("Five-level snapshot · %1") : tr("IEX top of book · %1"))
+                      .arg(market_symbol_));
         return;
     }
     set_title(tr("WORKING ORDERS"));
@@ -480,6 +483,8 @@ void OrderBookMiniWidget::retranslateUi() {
         show_no_account_state();
     } else {
         update_session_state();
+        if (table_ && table_->rowCount() > 0)
+            populate(orders_);
     }
 }
 

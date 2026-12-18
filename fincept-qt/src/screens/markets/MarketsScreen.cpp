@@ -690,7 +690,7 @@ void MarketsScreen::ensure_detail() {
     detail_->set_panel_titles([this]() {
         QStringList t;
         for (MarketPanel* p : panels_in_reading_order())
-            t << p->config().title;
+            t << p->config().display_title();
         return t;
     }());
     connect(detail_, &MarketsDetailPane::close_requested, this, [this]() { set_detail_visible(false, true); });
@@ -872,7 +872,7 @@ void MarketsScreen::push_panel_symbols() {
     if (detail_) {
         QStringList titles;
         for (MarketPanel* p : panels_in_reading_order())
-            titles << p->config().title;
+            titles << p->config().display_title();
         detail_->set_panel_titles(titles);
     }
     QStringList hint;
@@ -940,7 +940,7 @@ void MarketsScreen::show_add_to_panel_menu(const QString& symbol) {
     markets_set_sheet(&menu, markets_menu_css());
     for (MarketPanel* p : panels_in_reading_order()) {
         const QString id = p->panel_id();
-        connect(menu.addAction(p->config().title), &QAction::triggered, this, [this, id, symbol]() {
+        connect(menu.addAction(p->config().display_title()), &QAction::triggered, this, [this, id, symbol]() {
             if (add_symbol(id, symbol, true) && detail_)
                 detail_->set_listed(true);
         });
@@ -1118,6 +1118,12 @@ void MarketsScreen::retranslateUi() {
     markets_symbol_entry_set_placeholder(search_, tr("Search or add a symbol  ( / )"));
     search_->setAccessibleName(tr("Search or add a symbol"));
     no_panels_->setText(tr("No market panels.\nUse LAYOUT > Add panel, or LAYOUT > Reset to default panels."));
+    if (detail_) {
+        QStringList titles;
+        for (MarketPanel* p : panels_in_reading_order())
+            titles << p->config().display_title();
+        detail_->set_panel_titles(titles);
+    }
     mss_retranslate(status_bar_);
     mss_sessions(status_bar_);
     if (status_have_coverage_)
@@ -1144,7 +1150,8 @@ bool MarketsScreen::open_section(const QString& section, const QString& focus) {
         MarketPanel* p = panel_by_id(rest);
         if (!p)
             for (const MarketPanelConfig& c : std::as_const(configs_))
-                if (c.title.compare(rest, Qt::CaseInsensitive) == 0) {
+                if (c.title.compare(rest, Qt::CaseInsensitive) == 0 ||
+                    c.display_title().compare(rest, Qt::CaseInsensitive) == 0) {
                     p = panel_by_id(c.id);
                     break;
                 }
