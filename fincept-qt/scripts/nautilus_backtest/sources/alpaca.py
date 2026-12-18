@@ -156,6 +156,9 @@ class Alpaca(HistoricalSource):
                 "Configure a complete Alpaca Market Data or Nautilus Alpaca Paper Data pair in Settings > Credentials."}
 
     def variant(self, granularity: str) -> dict:
+        return {**self.legacy_variant(granularity), "price_increment": "0.000001"}
+
+    def legacy_variant(self, granularity: str) -> dict:
         variant = {"feed": "sip", "currency": "USD", "asof": "-", "normalization": 1}
         if granularity == "trades":
             return {**variant, "updates": "historical_valid_prints"}

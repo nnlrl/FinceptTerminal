@@ -217,3 +217,60 @@ def test_alpaca_discovers_complete_cli_market_data_credentials(cli, monkeypatch,
         monkeypatch.setenv(key, value)
     sources = {source["source"]: source for source in cli.execute(["list_datasets"], "{}")["sources"]}
     assert sources["alpaca"]["status"] == status
+
+
+def test_current_ingest_reuses_legacy_catalog_and_preserves_saved_replay(cli, monkeypatch, tmp_path):
+    from nautilus_backtest.protocol import UserError
+    from nautilus_backtest.sources import alpaca
+
+    class LegacyAlpaca(alpaca.Alpaca):
+        def variant(self, granularity):
+            return super().legacy_variant(granularity)
+
+        def legacy_variant(self, granularity):
+            return None
+
+    def fetch(url, params, headers):
+        row = {"t": "2024-01-02T14:30:00Z", "p": 101.0043, "i": 1, "s": 100, "x": "V", "z": "C"}
+        return 200, {}, json.dumps({"symbol": "SPY", "trades": [row], "next_page_token": None})
+
+    def unexpected_fetch(*args):
+        pytest.fail("Already cached range must not contact Alpaca")
+
+    def execute(command, payload):
+        return cli.execute([command], json.dumps(payload))
+
+    monkeypatch.setenv("FINCEPT_NAUTILUS_ALPACA_KEY", "fixture-key")
+    monkeypatch.setenv("FINCEPT_NAUTILUS_ALPACA_SECRET", "fixture-secret")
+    monkeypatch.setattr(alpaca, "SOURCE", LegacyAlpaca(fetcher=fetch))
+    selector = {"source": "alpaca", "symbol": "SPY", "start_ns": "2024-01-02T14:30:00Z",
+                "end_ns": "2024-01-02T14:31:00Z"}
+    legacy = execute("ingest_data", selector)
+    saved_selector = {"source": "alpaca", "snapshot_id": legacy["snapshot_id"]}
+    strategy = {"source": """
+from nautilus_trader.trading import Strategy
+
+def make_strategy(context, parameters):
+    return Strategy()
+"""}
+    original = execute("run_backtest", {"data": saved_selector, "strategy": strategy})["run_id"]
+
+    monkeypatch.delenv("FINCEPT_NAUTILUS_ALPACA_SECRET")
+    monkeypatch.setattr(alpaca, "SOURCE", alpaca.Alpaca(fetcher=unexpected_fetch))
+    current = execute("ingest_data", selector)
+    assert current["fetched"] == []
+    assert current["snapshot_id"] != legacy["snapshot_id"]
+    assert current["source_variant"]["price_increment"] == "0.000001"
+    assert current["row_count"] == legacy["row_count"] == 1
+
+    loaded = execute("run_backtest", {"data": saved_selector, "strategy": strategy})["run_id"]
+    replayed = execute("replay", {"run_id": original})["run_id"]
+    runs = tmp_path / "script-data" / "nautilus_backtest" / "runs"
+    for name in ("manifest", "fills", "equity_curve", "metrics"):
+        expected = (runs / original / f"{name}.json").read_bytes()
+        assert (runs / loaded / f"{name}.json").read_bytes() == expected
+        assert (runs / replayed / f"{name}.json").read_bytes() == expected
+
+    with pytest.raises(UserError, match="Run ingest_data for the same range") as failure:
+        execute("compare_granularity", {"data": saved_selector})
+    assert failure.value.code == "legacy_snapshot"

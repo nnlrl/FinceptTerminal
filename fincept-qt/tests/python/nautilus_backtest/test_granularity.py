@@ -36,15 +36,15 @@ def test_native_bars_and_default_trades_are_separate_backtest_inputs(cli, monkey
     start = "2024-01-02T14:30:00Z"
     second = "2024-01-02T14:31:00Z"
     trades = [
-        {"t": timestamp, "p": price, "i": index, "s": 100, "x": "V", "z": "C", "c": ["@"]}
+        {"t": timestamp, "p": price, "i": index, "s": 1 if index == 5 else 100, "x": "V", "z": "C", "c": ["@"]}
         for index, (timestamp, price) in enumerate([
-            (start, 100), ("2024-01-02T14:30:30Z", 103), ("2024-01-02T14:30:59Z", 104),
-            (second, 105), ("2024-01-02T14:31:30Z", 106), ("2024-01-02T14:31:59Z", 107),
+            (start, 100), ("2024-01-02T14:30:30Z", 103.0015), ("2024-01-02T14:30:59Z", 104.0031),
+            (second, 105), ("2024-01-02T14:31:30Z", 106.0025), ("2024-01-02T14:31:59Z", 107.0081),
         ], start=1)
     ]
     bars = [
         {"t": timestamp, "o": price, "h": price, "l": price, "c": price, "v": 1000}
-        for timestamp, price in ((start, 200), (second, 205))
+        for timestamp, price in ((start, 200.0041), (second, 205.0021))
     ]
     requests = []
 
@@ -88,7 +88,7 @@ def make_strategy(context, parameters):
         assert manifest["source_variant"]["feed"] == "sip"
         if granularity == "1m":
             fill, = report["fills"]
-            assert fill["price"] == "200.000000"
+            assert fill["price"] == "200.004100"
 
     with pytest.raises(UserError, match="Supported granularities for alpaca: trades, 1m, 1d") as error:
         cli.execute(["run_backtest"], json.dumps({
@@ -99,7 +99,16 @@ def make_strategy(context, parameters):
     saved_trades = {"source": "alpaca", "snapshot_id": trade_snapshot}
     study = cli.execute(["compare_granularity"], json.dumps({"data": saved_trades}))
     assert study["provenance"]["source_variant"]["feed"] == "sip"
-    assert [row["bar_open_price"] for row in study["fills"]] == ["100.000000", "105.000000"]
+    assert [
+        (row["side"], row["trade_fill_price"], row["bar_fill_price"], row["bar_open_price"])
+        for row in study["fills"]
+    ] == [
+        ("BUY", "103.001500", "104.003100", "100.000000"),
+        ("SELL", "106.0024991", "107.008100", "105.000000"),
+    ]
+    sell = study["fills"][1]
+    assert sell["trade_execution_count"] == 2
+    assert sell["trade_commission_usd"] == sell["bar_commission_usd"] == "1.25"
     assert requests == ["trades", "bars"]
 
 

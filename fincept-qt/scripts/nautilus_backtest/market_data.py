@@ -39,11 +39,16 @@ def resolve_source(request: dict, *, fallback: str | None = None) -> str:
     return source
 
 
-def load_market_data(request: dict) -> MarketData:
+def load_market_data(request: dict, *, saved_variant: dict | None = None) -> MarketData:
+    from .historical import HistoricalSource
+
     source = resolve_source(request, fallback="local_file" if "path" in request else None)
     if not isinstance(source, str):
         raise UserError("invalid_data", "data.source must be a source name.")
     adapter = data_sources().get(source)
     if adapter is None:
         raise UserError("unknown_source", f"Unknown data source: {source}")
-    return adapter.load({**request, "source": source})
+    selector = {**request, "source": source}
+    if saved_variant is not None and isinstance(adapter, HistoricalSource):
+        return adapter.load(selector, saved_variant=saved_variant)
+    return adapter.load(selector)
