@@ -9,12 +9,12 @@
 namespace fincept {
 
 /// Persists NewsArticle records to the news_articles SQLite table.
-/// INSERT OR IGNORE keeps the first-seen enriched copy; duplicates are skipped.
+/// Same-source revisions keep the original id, timestamp, read and saved state.
 class NewsArticleRepository : public BaseRepository<fincept::services::NewsArticle> {
   public:
     static NewsArticleRepository& instance();
 
-    /// Insert a batch of articles; ignores duplicates (same id).
+    /// Insert a batch of articles, refreshing changed text and feed context.
     /// Call this off the UI thread — wraps in a single transaction for speed.
     Result<void> upsert_batch(const QVector<fincept::services::NewsArticle>& articles);
 
@@ -75,17 +75,20 @@ class NewsArticleRepository : public BaseRepository<fincept::services::NewsArtic
     /// when none is stored.
     Result<QString> load_analysis(const QString& url) const;
 
-    /// Full-text search over headline + summary using the FTS5 index.
-    /// Returns matching articles ordered by FTS rank (best match first).
-    /// Falls back to LIKE scan if FTS table is unavailable.
+    /// Shared by live and stored articles. Reads the local cache only, on a worker thread.
+    using Matcher = std::function<bool(const services::NewsArticle&)>;
+    static Matcher search_matcher(const QString& text, bool include_translations = true);
+
+    /// Literal full-text search over original fields, tickers and permitted
+    /// cached headlines. Ranked hits first, then additional matches newest first.
     Result<QVector<fincept::services::NewsArticle>> search_fts(const QString& query, int64_t since_ts = 0,
-                                                               int limit = 500) const;
+                                                               int limit = 500, Matcher matches = {}) const;
 
   private:
     NewsArticleRepository() = default;
     static fincept::services::NewsArticle map_row(QSqlQuery& q);
     /// map_row + the v058 columns (sentiment_score, event_type, ticker_conf,
-    /// unverified_tickers) at indexes 18..21.
+    /// unverified_tickers) at indexes 21..24.
     static fincept::services::NewsArticle map_row_ext(QSqlQuery& q);
     /// The SELECT column list (with or without the v058 columns), prefixed
     /// with `alias` + "." when given.

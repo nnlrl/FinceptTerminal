@@ -221,6 +221,10 @@ class EquityResearchService : public QObject {
     // Dedicated NAM for third-party NewsAPI.org calls — kept separate from the
     // Fincept-backend HttpClient singleton (which carries base-url/session token).
     QNetworkAccessManager* news_nam_ = nullptr;
+    // Refresh may overlap the previous provider request. Only its latest
+    // generation can populate the article cache or publish a result.
+    quint64 news_generation_ = 0;
+    QHash<QPair<QString, NewsProvider>, quint64> news_requests_;
 
     // In-flight guards: the Financials/Valuation tabs and the Sentiment blend all
     // ask for the same symbol at about the same time, and each used to spawn its own

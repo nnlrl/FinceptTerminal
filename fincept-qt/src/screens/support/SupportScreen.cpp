@@ -72,6 +72,32 @@ QString SupportScreen::priority_color(const QString& p) {
     return ui::colors::TEXT_SECONDARY();
 }
 
+QString SupportScreen::category_label(const QString& key) {
+    const auto category = key.toLower();
+    if (category == "technical")
+        return tr("Technical");
+    if (category == "billing")
+        return tr("Billing");
+    if (category == "general")
+        return tr("General");
+    if (category == "bug_report")
+        return tr("Bug Report");
+    return key;
+}
+
+QString SupportScreen::priority_label(const QString& key) {
+    const auto priority = key.toLower();
+    if (priority == "low")
+        return tr("Low");
+    if (priority == "medium")
+        return tr("Medium");
+    if (priority == "high")
+        return tr("High");
+    if (priority == "urgent")
+        return tr("Urgent");
+    return key;
+}
+
 QString SupportScreen::status_label(const QString& s) {
     QString l = s.toLower();
     // Static method — qualify tr() through the class so lupdate ties the strings
@@ -86,7 +112,7 @@ QString SupportScreen::status_label(const QString& s) {
         return tr("CLOSED");
     if (l == "pending")
         return tr("PENDING");
-    return s.toUpper();
+    return s;
 }
 
 // ── Constructor ───────────────────────────────────────────────────────────────
@@ -221,18 +247,7 @@ void SupportScreen::start_initial_load() {
                         const QString cat = v.isString() ? v.toString() : v.toObject()["name"].toString();
                         if (cat.isEmpty())
                             continue;
-                        QString display;
-                        if (cat == QLatin1String("technical"))
-                            display = tr("Technical");
-                        else if (cat == QLatin1String("billing"))
-                            display = tr("Billing");
-                        else if (cat == QLatin1String("general"))
-                            display = tr("General");
-                        else if (cat == QLatin1String("bug_report"))
-                            display = tr("Bug Report");
-                        else
-                            display = cat.at(0).toUpper() + QString(cat.mid(1)).replace('_', ' ');
-                        server_categories_.append({display, cat});
+                        server_categories_.append(cat);
                     }
                     populate_category_combo();
                 }
@@ -362,8 +377,8 @@ void SupportScreen::populate_category_combo() {
         return;
     const QString keep = category_combo_->currentData().toString();
     category_combo_->clear();
-    for (const auto& [display, key] : server_categories_)
-        category_combo_->addItem(display, key);
+    for (const auto& key : server_categories_)
+        category_combo_->addItem(category_label(key), key);
     const int idx = category_combo_->findData(keep);
     if (idx >= 0)
         category_combo_->setCurrentIndex(idx);
@@ -468,6 +483,8 @@ void SupportScreen::retranslateUi() {
         const QString saved_subject = subject_input_ ? subject_input_->text() : QString();
         const QString saved_desc = desc_input_ ? desc_input_->toPlainText() : QString();
         const QString saved_reply = msg_input_ ? msg_input_->toPlainText() : QString();
+        const auto category = category_combo_ ? category_combo_->currentData() : QVariant();
+        const auto priority = priority_combo_ ? priority_combo_->currentData() : QVariant();
         const int saved_view = content_stack_->currentIndex();
 
         // Tear down the three existing pages.
@@ -527,6 +544,11 @@ void SupportScreen::retranslateUi() {
             }
         }
         populate_category_combo(); // restore the server-provided category list
+
+        if (const int index = category_combo_->findData(category); index >= 0)
+            category_combo_->setCurrentIndex(index);
+        if (const int index = priority_combo_->findData(priority); index >= 0)
+            priority_combo_->setCurrentIndex(index);
 
         // Restore form text the user was composing.
         if (subject_input_ && !saved_subject.isEmpty())

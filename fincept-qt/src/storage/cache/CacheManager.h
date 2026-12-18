@@ -1,5 +1,6 @@
 #pragma once
 #include <QObject>
+#include <QSet>
 #include <QString>
 #include <QVariant>
 
@@ -20,6 +21,8 @@ class CacheManager : public QObject {
     /// Single-query variant of get(): std::nullopt on miss, value on hit. Prefer this over has()+get()
     /// — those two-round-trips duplicate work since get() already checks expiry.
     std::optional<QString> try_get(const QString& key) const;
+    /// Stream one category, returning only unexpired keys whose stored text contains the literal.
+    QSet<QString> keys_containing(const QString& category, const QString& text) const;
     bool has(const QString& key) const;
     void remove(const QString& key);
     void remove_prefix(const QString& prefix);

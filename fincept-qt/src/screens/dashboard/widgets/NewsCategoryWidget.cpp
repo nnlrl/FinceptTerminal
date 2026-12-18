@@ -2,6 +2,8 @@
 
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
+#include "screens/news/NewsCompactHeadline.h"
+#include "screens/news/NewsLabels.h"
 #include "services/news/NewsService.h"
 #include "ui/theme/Theme.h"
 
@@ -14,7 +16,8 @@
 #include <QHBoxLayout>
 #include <QJsonObject>
 #include <QLabel>
-#include <QListWidget>
+#include <QPushButton>
+#include <QScrollArea>
 #include <QSpinBox>
 #include <QUrl>
 
@@ -45,21 +48,10 @@ NewsCategoryWidget::NewsCategoryWidget(const QJsonObject& cfg, QWidget* parent)
     header->addStretch(1);
     vl->addLayout(header);
 
-    list_ = new QListWidget(this);
-    list_->setUniformItemSizes(false);
-    list_->setWordWrap(true);
-    list_->setSelectionMode(QAbstractItemView::NoSelection);
-    list_->setFocusPolicy(Qt::NoFocus);
-    list_->setToolTip(tr("Click a headline to open the article"));
+    list_ = new QScrollArea(this);
+    list_->setWidgetResizable(true);
+    list_->setFrameShape(QFrame::NoFrame);
     vl->addWidget(list_, 1);
-
-    // Headline → article. The URL rides on the item (Qt::UserRole); only
-    // http(s) links are opened.
-    connect(list_, &QListWidget::itemClicked, this, [](QListWidgetItem* item) {
-        const QUrl url(item->data(Qt::UserRole).toString());
-        if (url.isValid() && (url.scheme() == QLatin1String("http") || url.scheme() == QLatin1String("https")))
-            QDesktopServices::openUrl(url);
-    });
 
     // The title-bar refresh button was not connected here at all (the
     // watchdog's "click refresh to retry" pointed at a dead button).
@@ -88,8 +80,8 @@ void NewsCategoryWidget::apply_config(const QJsonObject& cfg) {
     if (category_.isEmpty())
         category_ = QStringLiteral("MARKETS");
     max_rows_ = qBound(3, cfg.value("max_rows").toInt(12), 50);
-    badge_->setText(category_);
-    list_->clear();
+    badge_->setText(news_labels::category(category_));
+    delete list_->takeWidget();
     // Show the loading overlay until the first delivery for this category —
     // the list used to sit blank (indistinguishable from "broken") while the
     // topic fetched.
@@ -103,12 +95,15 @@ void NewsCategoryWidget::hub_resubscribe() {
     auto& hub = datahub::DataHub::instance();
     hub.unsubscribe(this);
     const QString topic = QStringLiteral("news:category:") + category_;
-    hub.subscribe(this, topic, [this](const QVariant& v) { on_articles(v); });
-    hub.subscribe_errors(this, topic, [this](const QString& error) {
-        if (is_waiting_for_first_data())
+    hub.subscribe(this, topic, [this, category = category_, topic](const QVariant&) {
+        if (category == category_)
+            on_articles(datahub::DataHub::instance().peek_raw(topic));
+    });
+    hub.subscribe_errors(this, topic, [this, category = category_](const QString& error) {
+        if (category == category_ && is_waiting_for_first_data())
             set_error(tr("News feed failed: %1 — click refresh to retry").arg(error));
     });
-    const QVariant snap = hub.peek(topic);
+    const QVariant snap = hub.peek_raw(topic);
     if (snap.isValid())
         on_articles(snap);
     hub_active_ = true;
@@ -136,22 +131,38 @@ void NewsCategoryWidget::on_articles(const QVariant& v) {
         return;
     const auto articles = v.value<QVector<fincept::services::NewsArticle>>();
 
-    list_->clear();
-    int n = std::min<int>(max_rows_, articles.size());
+    auto* rows = new QWidget;
+    auto* layout = new QVBoxLayout(rows);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(0);
+    const int n = std::min<int>(max_rows_, articles.size());
     for (int i = 0; i < n; ++i) {
         const auto& a = articles[i];
-        const QString time = (a.sort_ts > 0) ? QDateTime::fromSecsSinceEpoch(a.sort_ts).toString("HH:mm") : a.time;
-        const QString line = QString("[%1]  %2").arg(time, a.headline);
-        auto* item = new QListWidgetItem(line, list_);
-        item->setToolTip(a.summary.isEmpty() ? a.headline : a.summary);
-        item->setData(Qt::UserRole, a.link);
+        const QString time = !a.undated && a.sort_ts > 0 ? QDateTime::fromSecsSinceEpoch(a.sort_ts).toString("HH:mm")
+                                                         : a.time;
+        const QString prefix = time.isEmpty() ? QString() : QStringLiteral("[%1]  ").arg(time);
+        auto* button = new QPushButton(rows);
+        const QString meta = a.summary.isEmpty() ? a.source : a.source + QStringLiteral(" · ") + a.summary;
+        new NewsCompactHeadline(button, a, prefix, meta);
+        const QUrl url(a.link);
+        if (url.isValid() && (url.scheme() == QLatin1String("http") || url.scheme() == QLatin1String("https"))) {
+            button->setCursor(Qt::PointingHandCursor);
+            button->setAccessibleName(tr("Click a headline to open the article"));
+            connect(button, &QPushButton::clicked, button, [url] { QDesktopServices::openUrl(url); });
+        } else {
+            button->setFlat(true);
+            button->setFocusPolicy(Qt::NoFocus);
+        }
+        layout->addWidget(button);
     }
-    // Empty state — an unknown/quiet category rendered a blank list.
     if (n == 0) {
-        auto* empty = new QListWidgetItem(tr("No articles in this category"), list_);
-        empty->setFlags(Qt::NoItemFlags);
-        empty->setTextAlignment(Qt::AlignCenter);
+        auto* empty = new QLabel(tr("No articles in this category"), rows);
+        empty->setAlignment(Qt::AlignCenter);
+        empty->setWordWrap(true);
+        layout->addWidget(empty);
     }
+    layout->addStretch();
+    list_->setWidget(rows);
     set_loading(false);
 }
 
@@ -163,10 +174,11 @@ QDialog* NewsCategoryWidget::make_config_dialog(QWidget* parent) {
     // A fixed list of the categories the news service actually publishes — free
     // text let the user type a key that never matches a topic.
     auto* combo = new QComboBox(dlg);
-    combo->addItems(kNewsCategories);
+    for (const auto& key : kNewsCategories)
+        combo->addItem(news_labels::category(key), key);
     if (!kNewsCategories.contains(category_))
-        combo->addItem(category_); // keep an unusual saved key selectable
-    combo->setCurrentText(category_);
+        combo->addItem(category_, category_); // keep an unusual saved key selectable
+    combo->setCurrentIndex(combo->findData(category_));
     form->addRow(tr("Category"), combo);
 
     auto* spin = new QSpinBox(dlg);
@@ -179,7 +191,7 @@ QDialog* NewsCategoryWidget::make_config_dialog(QWidget* parent) {
 
     connect(buttons, &QDialogButtonBox::accepted, dlg, [this, dlg, combo, spin]() {
         QJsonObject cfg;
-        cfg.insert("category", combo->currentText().trimmed().toUpper());
+        cfg.insert("category", combo->currentData().toString());
         cfg.insert("max_rows", spin->value());
         apply_config(cfg);
         emit config_changed(cfg);
@@ -197,14 +209,16 @@ void NewsCategoryWidget::apply_styles() {
     set_css_cached(badge_, QString("color:%1;background:%2;border:1px solid %3;"
                                   "border-radius:3px;padding:1px 6px;font-size:" + fincept::ui::fonts::px(-5) + "px;font-weight:700;")
                               .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
-    set_css_cached(list_, QString("QListWidget{background:transparent;color:%1;font-size:" + fincept::ui::fonts::px(-4) + "px;border:none;}"
-                                 "QListWidget::item{padding:3px 4px;border-bottom:1px solid %2;}")
-                             .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BORDER_DIM()));
+    set_css_cached(list_, QString("QScrollArea, QScrollArea QWidget { background:transparent; border:none; }"
+                                  "QScrollArea QPushButton, QScrollArea QLabel { color:%1; font-size:%2px; "
+                                  "text-align:left; padding:3px 4px; border-bottom:1px solid %3; }")
+                              .arg(ui::colors::TEXT_PRIMARY(), ui::fonts::px(-4), ui::colors::BORDER_DIM()));
 }
 
 void NewsCategoryWidget::retranslateUi() {
     BaseWidget::retranslateUi();
     set_title(tr("NEWS — CATEGORY"));
+    badge_->setText(news_labels::category(category_));
     // Re-render from the hub — but only while subscribed. This used to call
     // hub_resubscribe() unconditionally, so a language switch made every hidden
     // tile subscribe (and stay subscribed until its next hide).

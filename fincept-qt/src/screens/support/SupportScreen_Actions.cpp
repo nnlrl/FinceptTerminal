@@ -242,6 +242,7 @@ void SupportScreen::rebuild_ticket_rows() {
             continue;
         if (!needle.isEmpty()) {
             const QString hay = (obj["subject"].toString() + ' ' + obj["category"].toString() + ' ' +
+                                 category_label(obj["category"].toString()) + ' ' +
                                  obj["ticket_number"].toString() + ' ' + obj["id"].toVariant().toString())
                                     .toLower();
             if (!hay.contains(needle))
@@ -328,9 +329,9 @@ void SupportScreen::rebuild_ticket_rows() {
 
         auto* meta = new QHBoxLayout;
         meta->setSpacing(8);
-        meta->addWidget(lbl(obj["category"].toString().toLower().replace('_', ' '), ui::colors::TEXT_TERTIARY(), 10));
+        meta->addWidget(lbl(category_label(obj["category"].toString()), ui::colors::TEXT_TERTIARY(), 10));
         meta->addWidget(lbl("·", ui::colors::BORDER_MED(), 10));
-        meta->addWidget(lbl(priority.toLower(), priority_color(priority), 10));
+        meta->addWidget(lbl(priority_label(priority), priority_color(priority), 10));
         meta->addStretch();
         if (!date_str.isEmpty())
             meta->addWidget(lbl(date_str, ui::colors::TEXT_TERTIARY(), 9));
@@ -372,7 +373,7 @@ void SupportScreen::apply_detail_status(const QString& status) {
     // accepted by the API (it reopens the ticket), so the reply box stays.
     selected_is_closed_ = (st == QLatin1String("closed"));
     if (detail_status_lbl_) {
-        detail_status_lbl_->setText(" " + status_label(st) + " ");
+        detail_status_lbl_->setText(" " + status_label(status) + " ");
         detail_status_lbl_->setStyleSheet(QString("background:%1;color:%2;font-size:" + fincept::ui::fonts::px(-4) + "px;font-weight:700;"
                                                   "padding:0 10px;letter-spacing:0.5px;%3")
                                               .arg(status_color(st), ui::colors::TEXT_ON_ACCENT(), MF()));
@@ -394,8 +395,8 @@ void SupportScreen::open_ticket(const QJsonObject& ticket) {
     detail_subject_lbl_->setText(ticket["subject"].toString());
     const QDateTime opened = support_parse_utc(ticket["created_at"].toString());
     detail_meta_lbl_->setText(tr("%1  ·  %2  ·  Opened %3")
-                                  .arg(ticket["category"].toString().toLower().replace('_', ' '),
-                                       ticket["priority"].toString().toLower(),
+                                  .arg(category_label(ticket["category"].toString()),
+                                       priority_label(ticket["priority"].toString()),
                                        opened.isValid() ? opened.toString("d MMM yyyy  hh:mm") : QString()));
     // The list endpoint carries no description; it arrives with the details.
     // Until then the description line is hidden and the conversation area shows

@@ -82,6 +82,25 @@ std::optional<QString> CacheManager::try_get(const QString& key) const {
     return v.toString();
 }
 
+QSet<QString> CacheManager::keys_containing(const QString& category, const QString& text) const {
+    QSet<QString> keys;
+    auto& cache = CacheDatabase::instance();
+    if (!cache.is_open())
+        return keys;
+    QSqlQuery rows(cache.connection());
+    rows.setForwardOnly(true);
+    rows.prepare(QStringLiteral("SELECT key, value FROM unified_cache WHERE category = ? "
+                                "AND expires_at > datetime('now')"));
+    rows.addBindValue(category);
+    if (rows.exec()) {
+        while (rows.next()) {
+            if (rows.value(1).toString().contains(text, Qt::CaseInsensitive))
+                keys.insert(rows.value(0).toString());
+        }
+    }
+    return keys;
+}
+
 bool CacheManager::has(const QString& key) const {
     if (key.isEmpty())
         return false;

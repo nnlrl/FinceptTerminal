@@ -1099,6 +1099,7 @@ set(STORAGE_SOURCES
     # Notes board: status / order / review rows, named boards, wall layout (v065 is Derivatives').
     src/storage/sqlite/migrations/v066_notes_board.cpp
     src/storage/sqlite/migrations/v067_china_trade_archive.cpp
+    src/storage/sqlite/migrations/v068_news_article_context.cpp
     src/storage/ChinaTradeArchive.cpp
     src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp
     src/services/equity_market_data/ChinaTradeArchiveService.cpp
@@ -3792,6 +3793,7 @@ set_source_files_properties(
 set_source_files_properties(
     src/storage/sqlite/migrations/v066_notes_board.cpp
     src/storage/sqlite/migrations/v067_china_trade_archive.cpp
+    src/storage/sqlite/migrations/v068_news_article_context.cpp
     src/storage/ChinaTradeArchive.cpp
     src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp
     src/services/equity_market_data/ChinaTradeArchiveService.cpp

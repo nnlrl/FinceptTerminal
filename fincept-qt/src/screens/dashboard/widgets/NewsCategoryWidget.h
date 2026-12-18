@@ -12,7 +12,7 @@
 
 #include <QString>
 
-class QListWidget;
+class QScrollArea;
 class QLabel;
 
 namespace fincept::screens::widgets {
@@ -40,7 +40,7 @@ class NewsCategoryWidget : public BaseWidget {
 
     QString category_ = "MARKETS";
     int max_rows_ = 12;
-    QListWidget* list_ = nullptr;
+    QScrollArea* list_ = nullptr;
     QLabel* badge_ = nullptr;
     bool hub_active_ = false;
 };
