@@ -2,13 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN" sourcelanguage="en">
 <context>
-    <name></name>
-    <message>
-        <source>FAILED</source>
-        <translation>失败</translation>
-    </message>
-</context>
-<context>
     <name>ActivityTab</name>
     <message>
         <source>SWAP</source>
