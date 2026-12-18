@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "runtime": {
+    "native_qt_checkpoint": "e182ff36",
+    "nautilus_python_checkout": "622919fe",
+    "codex_adapter_commit": "8ff6e72f",
+    "codex_cli_version": "0.172.0",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "nautilus_trader": "2.0.0rc10",
+    "docker_image_id": "sha256:5611dd6b4e0a88a8412b02b3679e2fe47c23dcacf4158d80b265389f6d21027a"
+  },
+  "snapshot": {
+    "data": {
+      "source": "alpaca",
+      "symbol": "SPY",
+      "granularity": "1m",
+      "start_ns": "1797431400000000000",
+      "end_ns": "1797454800000000000"
+    },
+    "snapshot_hash": "bcf0cb5c9e94daef7c33309b4a8d44a5b9c2577ef9c3cd342f6589ad7e5b71fb",
+    "source_variant": {
+      "feed": "sip",
+      "currency": "USD",
+      "asof": "-",
+      "normalization": 1,
+      "adjustment": "raw",
+      "bar_availability": "bucket_end",
+      "price_increment": "0.000001"
+    },
+    "snapshot_id": "b53f5ec507b02a7c5b8ebd5fdfc8b7a2ba750aba5321445a452df3b30b1c4e97",
+    "requested": {
+      "start_ns": "1797431400000000000",
+      "end_ns": "1797454800000000000"
+    },
+    "effective": {
+      "start_ns": "1797431400000000000",
+      "end_ns": "1797454800000000000"
+    },
+    "row_count": 390,
+    "fetched": []
+  },
+  "config": {
+    "starting_cash": "10000.00",
+    "fixed_fee": "1.00",
+    "seed": 0
+  },
+  "archived_round_1_replays": [
+    {
+      "case": "breakout-filter",
+      "arm": "json",
+      "submission_sha256": "4c1543e2a51ec7846a77de2d9413f5b981c1dba2379b28313df83bdca84caf09",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 0,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "10000.00",
+      "expected_net_pnl": "0.00",
+      "observed_net_pnl": "0.00",
+      "observed_fill_count": 0,
+      "run_id": "67f1b1a2425e4d62ab25fa3a8a40551d",
+      "report_sha256": {
+        "manifest": "4f8ebaa19b731f826ac359876ab93d88a98340c083cfc804b986102502c954b4",
+        "fills": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "equity_curve": "fc0ed579cf6e474a04f2e2bc06ab4f7649acf957cfc406f77263bf6df9e60a9f",
+        "metrics": "aebe920423ebd280242adc70a35b35706485bfc2fe981f7845ed4a419e2b4972"
+      }
+    },
+    {
+      "case": "breakout-filter",
+      "arm": "native",
+      "submission_sha256": "a00f7eedc765d3ab2c812c71c4dbb308d369188a0594e12275c80f555e503a0d",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 0,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "10000.00",
+      "expected_net_pnl": "0.00",
+      "observed_net_pnl": "0.00",
+      "observed_fill_count": 0,
+      "run_id": "96260e3bb813463491a1a52e62ebdde9",
+      "report_sha256": {
+        "manifest": "6c9f7568e9299444d76ff5532818de2eaee549c3a2b2619056fd5e6530b8f0f4",
+        "fills": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "equity_curve": "fc0ed579cf6e474a04f2e2bc06ab4f7649acf957cfc406f77263bf6df9e60a9f",
+        "metrics": "aebe920423ebd280242adc70a35b35706485bfc2fe981f7845ed4a419e2b4972"
+      }
+    },
+    {
+      "case": "ema-cross",
+      "arm": "json",
+      "submission_sha256": "149bd7a7f62dc837911e08df02e0a8b002295f8a9cc6d1c8e9558e52a62fa17e",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 120,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "9905.36",
+      "expected_net_pnl": "-94.64",
+      "observed_net_pnl": "-94.64",
+      "observed_fill_count": 120,
+      "run_id": "3a9e8764cc764b4d8d7b8ef218f6348d",
+      "report_sha256": {
+        "manifest": "29f29a6c16f52ded47b5491296e21b1a6d3f2b95266118f9f672fecd0762c818",
+        "fills": "2ed76fbe972da53cbabfe87a116ff306400efa793a432b1adb2614c980717e5a",
+        "equity_curve": "8577283fb45dd1cf677f4aa71f44caff8f1274ab16fec6c9e2762a2c16dfc523",
+        "metrics": "f2a77f023eed52f820d927e80311d50838c54ac52b0b2cd0276f8ba16184851a"
+      }
+    },
+    {
+      "case": "ema-cross",
+      "arm": "native",
+      "submission_sha256": "38d331c81f4a34d1da62c1c0c265fb13f693181f7431fde88175b6568a1e10d6",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 120,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "9905.36",
+      "expected_net_pnl": "-94.64",
+      "observed_net_pnl": "-94.64",
+      "observed_fill_count": 120,
+      "run_id": "1ed3aacddd8d4a09a212a2257677583f",
+      "report_sha256": {
+        "manifest": "66e8776b3aff53d7e571053a11b102819ca7d1a3843c569e8c495505815cd081",
+        "fills": "2ed76fbe972da53cbabfe87a116ff306400efa793a432b1adb2614c980717e5a",
+        "equity_curve": "8577283fb45dd1cf677f4aa71f44caff8f1274ab16fec6c9e2762a2c16dfc523",
+        "metrics": "f2a77f023eed52f820d927e80311d50838c54ac52b0b2cd0276f8ba16184851a"
+      }
+    },
+    {
+      "case": "hysteresis",
+      "arm": "json",
+      "submission_sha256": "0d8744a848d1ff361c13ff955d7da78a8ac35f17d3ec956a4199928c896a3698",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 0,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "10000.00",
+      "expected_net_pnl": "0.00",
+      "observed_net_pnl": "0.00",
+      "observed_fill_count": 0,
+      "run_id": "032fdc88d62241d4b1070a794c2251da",
+      "report_sha256": {
+        "manifest": "d3390e74afa094218dc6c3a0c36fd7fc23d5eb5b70def1f5ee78147067d3258f",
+        "fills": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "equity_curve": "fc0ed579cf6e474a04f2e2bc06ab4f7649acf957cfc406f77263bf6df9e60a9f",
+        "metrics": "aebe920423ebd280242adc70a35b35706485bfc2fe981f7845ed4a419e2b4972"
+      }
+    },
+    {
+      "case": "hysteresis",
+      "arm": "native",
+      "submission_sha256": "0d84d27dba8b4c63b0caa1fc93e824d4e080864457c474b29f44d9a7284d10d0",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 0,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "10000.00",
+      "expected_net_pnl": "0.00",
+      "observed_net_pnl": "0.00",
+      "observed_fill_count": 0,
+      "run_id": "ca805905959546639adbfe2e78cc804a",
+      "report_sha256": {
+        "manifest": "b2ceb88481a9692051ca5210a5a51bfca4efbc54906929d05727a844f975a2a1",
+        "fills": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "equity_curve": "fc0ed579cf6e474a04f2e2bc06ab4f7649acf957cfc406f77263bf6df9e60a9f",
+        "metrics": "aebe920423ebd280242adc70a35b35706485bfc2fe981f7845ed4a419e2b4972"
+      }
+    },
+    {
+      "case": "loss-cooldown",
+      "arm": "json",
+      "submission_sha256": "c4fadc48c7d65c08693cd37f9409fffa524017afac93fc25e4d8b8dc35386ad4",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 0,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "10000.00",
+      "expected_net_pnl": "0.00",
+      "observed_net_pnl": "0.00",
+      "observed_fill_count": 0,
+      "run_id": "bbe7893078cb42e9acb63ac04ed57b50",
+      "report_sha256": {
+        "manifest": "2857d8c622f414cd1abae815f96fcb65d89190924222fb2d49a5e10d68a49988",
+        "fills": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "equity_curve": "fc0ed579cf6e474a04f2e2bc06ab4f7649acf957cfc406f77263bf6df9e60a9f",
+        "metrics": "aebe920423ebd280242adc70a35b35706485bfc2fe981f7845ed4a419e2b4972"
+      }
+    },
+    {
+      "case": "loss-cooldown",
+      "arm": "native",
+      "submission_sha256": "b2d06bba80e47969918b6e601fdbdcb166774531112636453a2a6bfbdf1be9f9",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 0,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "10000.00",
+      "expected_net_pnl": "0.00",
+      "observed_net_pnl": "0.00",
+      "observed_fill_count": 0,
+      "run_id": "f247df88900e49488ec1541697ed1d92",
+      "report_sha256": {
+        "manifest": "fb38db8359a75fd70763301c5afe9772230306bd831adb28f84e850b5bd8926d",
+        "fills": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "equity_curve": "fc0ed579cf6e474a04f2e2bc06ab4f7649acf957cfc406f77263bf6df9e60a9f",
+        "metrics": "aebe920423ebd280242adc70a35b35706485bfc2fe981f7845ed4a419e2b4972"
+      }
+    },
+    {
+      "case": "sma-cross",
+      "arm": "json",
+      "submission_sha256": "a6b86777025fc9c54a6fa4c0b8a1fb4aaf9aa6b2fbf78777e53caa1658585edb",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 130,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "9885.19",
+      "expected_net_pnl": "-114.81",
+      "observed_net_pnl": "-114.81",
+      "observed_fill_count": 130,
+      "run_id": "9176a0365d22482b868246ca71572feb",
+      "report_sha256": {
+        "manifest": "6f20c18886dd68620a598794ef4f3e3b4e9e55a0bcccc8ae30f473a8242ead3d",
+        "fills": "3fe62fdc679d8405d25b71d454f2dcf2cb8c9408802184ba47ede41a70ff4a76",
+        "equity_curve": "4bd5db409645448bb66845ed480678981c8491cdc06f140fcbfbd3145d17a604",
+        "metrics": "21a51f0b16742844259780a16d3f80b096d3075b490753917534287ac9448027"
+      }
+    },
+    {
+      "case": "sma-cross",
+      "arm": "native",
+      "submission_sha256": "7d1ee53e978ac474a7d34ae9577c08c23560162562095e2cc7d283d27016ded7",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 130,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "9885.19",
+      "expected_net_pnl": "-114.81",
+      "observed_net_pnl": "-114.81",
+      "observed_fill_count": 130,
+      "run_id": "a66308d9f6ba49428c2384942e70caeb",
+      "report_sha256": {
+        "manifest": "f48c6ff448531662f7a03d0beefe7716cc9bc8b480b02816664b4e1b3f5841a3",
+        "fills": "3fe62fdc679d8405d25b71d454f2dcf2cb8c9408802184ba47ede41a70ff4a76",
+        "equity_curve": "4bd5db409645448bb66845ed480678981c8491cdc06f140fcbfbd3145d17a604",
+        "metrics": "21a51f0b16742844259780a16d3f80b096d3075b490753917534287ac9448027"
+      }
+    },
+    {
+      "case": "trailing-reentry",
+      "arm": "json",
+      "submission_sha256": "44154ba414234355111bb51fb10b618dc748bf389a1ca030689dd11c254d3b49",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 2,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "9984.14",
+      "expected_net_pnl": "-15.86",
+      "observed_net_pnl": "-15.86",
+      "observed_fill_count": 2,
+      "run_id": "89a23d3d5fd142269b2f712a947b31e9",
+      "report_sha256": {
+        "manifest": "10581eae3240b4b5b1ec1b5d09d9e5271af99f9757cff9618b58ee1e0a15d4aa",
+        "fills": "65b24a208ae797a5e57e80ccff7415c8c3cd37ef0a15f4914eb3476929983c16",
+        "equity_curve": "3d8a2b042eea83bd6b64bed02d750254a778fb00e0927d11d4b99c26b2535624",
+        "metrics": "9d3d66ea20729b76db6ca76309d3fc13f630cc9467eda60010d295cb3565e0c9"
+      }
+    },
+    {
+      "case": "trailing-reentry",
+      "arm": "native",
+      "submission_sha256": "3d811dfb149a68ba0a38a784d21599ec773d9bc3434f5a19bf8eaebaea4a323e",
+      "calls": [
+        "validate_strategy",
+        "run_backtest",
+        "get_run_report"
+      ],
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 2,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "9984.14",
+      "expected_net_pnl": "-15.86",
+      "observed_net_pnl": "-15.86",
+      "observed_fill_count": 2,
+      "run_id": "f6d84fb0a0ac4ae1b5de920228dedb7e",
+      "report_sha256": {
+        "manifest": "56195bbe0ebabb6f9b399aedefc21104f9e8fddf2c470c55ac6166c06271d5da",
+        "fills": "65b24a208ae797a5e57e80ccff7415c8c3cd37ef0a15f4914eb3476929983c16",
+        "equity_curve": "3d8a2b042eea83bd6b64bed02d750254a778fb00e0927d11d4b99c26b2535624",
+        "metrics": "9d3d66ea20729b76db6ca76309d3fc13f630cc9467eda60010d295cb3565e0c9"
+      }
+    }
+  ],
+  "isolated_fresh_codex_trial": {
+    "case": "sma-cross",
+    "arm": "native",
+    "workflow_first_pass": true,
+    "tool_calls": [
+      {
+        "tool": "validate_strategy",
+        "status": "completed",
+        "error": null,
+        "args": {
+          "data": {
+            "source": "alpaca",
+            "snapshot_id": "b53f5ec507b02a7c5b8ebd5fdfc8b7a2ba750aba5321445a452df3b30b1c4e97"
+          }
+        },
+        "result": {
+          "valid": true
+        },
+        "source_sha256": "6c0bdd57cb4eee8bb38f01e33519e443e51aaf89731497a6483c1b63da6956bc"
+      },
+      {
+        "tool": "run_backtest",
+        "status": "completed",
+        "error": null,
+        "args": {
+          "data": {
+            "source": "alpaca",
+            "snapshot_id": "b53f5ec507b02a7c5b8ebd5fdfc8b7a2ba750aba5321445a452df3b30b1c4e97"
+          },
+          "config": {
+            "starting_cash": "10000.00",
+            "fixed_fee": "1.00",
+            "seed": 0
+          }
+        },
+        "result": {
+          "metrics": {
+            "currency": "USD",
+            "deflated_sharpe": null,
+            "deflated_sharpe_unavailable_reason": "not_in_research",
+            "ending_equity": "9885.19",
+            "fill_count": 130,
+            "multiple_testing": {
+              "attempt_count": null,
+              "status": "未计入多重检验"
+            },
+            "net_pnl": "-114.81",
+            "sharpe": null,
+            "sharpe_basis": "unannualized_simple_utc_daily_returns_zero_risk_free_rate",
+            "sharpe_return_count": 1,
+            "sharpe_unavailable_reason": "insufficient_daily_returns",
+            "starting_cash": "10000.00",
+            "total_fees": "130.00"
+          },
+          "run_id": "4714353412ad41089d671a4885b6aa0c"
+        },
+        "source_sha256": "6c0bdd57cb4eee8bb38f01e33519e443e51aaf89731497a6483c1b63da6956bc"
+      },
+      {
+        "tool": "get_run_report",
+        "status": "completed",
+        "error": null,
+        "args": {
+          "run_id": "4714353412ad41089d671a4885b6aa0c",
+          "section": "index"
+        },
+        "result": {
+          "equity_row_count": 390,
+          "fill_count": 130,
+          "run_id": "4714353412ad41089d671a4885b6aa0c"
+        }
+      }
+    ],
+    "packet_sha256": "58570f6afe58f09ac4bb65e236f485f0b5f3ff9b4d6e9f6e1327ff0863858484",
+    "session_sha256": "5b41618497143092932d600f6471d65958617c9765c74e5f142f0c9b791aa04c",
+    "independent_score": {
+      "checks": {
+        "full_fills_match": true,
+        "full_ledger_matches": true,
+        "metrics_match": true
+      },
+      "mismatch": {},
+      "fills": 130,
+      "equity_points": 390,
+      "ending_position": 0,
+      "expected_ending_equity": "9885.19",
+      "expected_net_pnl": "-114.81",
+      "observed_net_pnl": "-114.81",
+      "observed_fill_count": 130,
+      "run_id": "4714353412ad41089d671a4885b6aa0c",
+      "report_sha256": {
+        "manifest": "1c4c78e7e767a6ae176eb3d0fb87e88ee8d5fd4e61e4091728d7577d42b9d396",
+        "fills": "3fe62fdc679d8405d25b71d454f2dcf2cb8c9408802184ba47ede41a70ff4a76",
+        "equity_curve": "4bd5db409645448bb66845ed480678981c8491cdc06f140fcbfbd3145d17a604",
+        "metrics": "21a51f0b16742844259780a16d3f80b096d3075b490753917534287ac9448027"
+      }
+    },
+    "strategy_source": "from decimal import Decimal\nfrom collections import deque\nfrom nautilus_trader.model import OrderSide, Quantity\nfrom nautilus_trader.trading import Strategy\n\n\nclass MovingAverageCross(Strategy):\n    def __init__(self, context):\n        super().__init__()\n        self.context = context\n        self.closes = deque(maxlen=3)\n        self.previous_short = None\n        self.previous_long = None\n        self.position = 0\n\n    def on_start(self):\n        self.subscribe_bars(self.context.bar_type)\n\n    def on_bar(self, bar):\n        self.closes.append(bar.close.as_decimal())\n        if len(self.closes) < 3:\n            return\n\n        short_ma = (self.closes[-1] + self.closes[-2]) / Decimal(2)\n        long_ma = sum(self.closes, Decimal(0)) / Decimal(3)\n\n        if self.previous_short is not None and self.previous_long is not None:\n            crossed_up = self.previous_short <= self.previous_long and short_ma > long_ma\n            crossed_down = self.previous_short >= self.previous_long and short_ma < long_ma\n\n            if crossed_up and self.position == 0:\n                order = self.order_factory.market(\n                    self.context.instrument_id, OrderSide.BUY, Quantity.from_int(3)\n                )\n                self.submit_order(order)\n                self.position = 3\n            elif crossed_down and self.position == 3:\n                order = self.order_factory.market(\n                    self.context.instrument_id, OrderSide.SELL, Quantity.from_int(3)\n                )\n                self.submit_order(order)\n                self.position = 0\n\n        self.previous_short = short_ma\n        self.previous_long = long_ma\n\n\ndef make_strategy(context, parameters):\n    return MovingAverageCross(context)\n"
+  },
+  "additional_fresh_codex_default_home_smoke": {
+    "run_id": "0e77e271f51d4f07b3a1c82b68cccc1b",
+    "workflow_first_pass": true,
+    "checks": {
+      "full_fills_match": true,
+      "full_ledger_matches": true,
+      "metrics_match": true
+    },
+    "qualification": "Signed-in default global instructions were available. This run is a smoke check only."
+  }
+}

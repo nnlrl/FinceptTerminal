@@ -222,7 +222,7 @@ at its trigger timestamp. The report uses their quantity-weighted price.
 These measurements describe this simulated strategy and sample. They
 include different order submission times across granularities.
 
-## NNL-191 offline strategy interface study
+## NNL-191 strategy interface study
 
 In six paired synthetic US-equity tasks, both native Python and the JSON
 prototype achieved **6/6 first-pass workflows**, **6/6 correct strategies**
@@ -236,8 +236,17 @@ NNL-183 uses Codex as the primary live MCP client. An authenticated Codex CLI
 0.172.0 session submitted a synthetic SPY strategy against the local native HTTP
 server and retrieved the two fills by run ID. The run bought ten shares at
 USD 100, sold at USD 112 and returned USD 120 net PnL with zero fees.
-The synthetic workflow used the same validate, run and report tools as the
-real-data acceptance workflow.
+The Alpaca follow-up replayed all 12 unchanged submissions on a cached
+390-bar native SPY SIP session through authenticated native HTTP MCP.
+Both arms matched the independent full fill and cash, position and equity
+ledger checks for all six requests. A fresh isolated Codex CLI session then
+authored a native SMA crossover strategy from the interface and task packet.
+It validated and ran identical source and retrieved its report on the first
+tool sequence. The independently verified run had 130 fills, 390 equity
+marks, USD 130 in fees and −USD 114.81 net PnL. Three archived cases stayed
+flat with their original thresholds on this session. The archived replays
+measure execution and correctness. The fresh Codex run measures authoring
+on one task. See the [Alpaca acceptance evidence](../../experiments/nnl191/ALPACA_RESULTS.md).
 
 **Recommendation:** use native Python Strategy subclasses for the first
 release and keep the JSON prototype as an experiment. Both arms covered the

@@ -38,7 +38,9 @@ The tested harness commit was `35e8203c1e88159a011347c760436b994f861b4b`.
 The wrapper translated JSON into Python before sending it down the same
 validation and execution path. This round exercised CLI MCP semantics with
 synthetic bars. It provides no direct HTTP MCP, Claude Code, or authenticated
-Schwab data-ingestion evidence. Those live-path checks remain open.
+Schwab data-ingestion evidence. The [Alpaca SIP follow-up](ALPACA_RESULTS.md) records native HTTP
+MCP replays and the fresh Codex verification. Schwab account acceptance
+is tracked separately in NNL-185.
 
 Six paired requests with one agent per arm and request, one model setting and
 fixed short tapes give limited ability to detect a reliability difference.
