@@ -312,18 +312,20 @@ void AltInvestmentsScreen::changeEvent(QEvent* e) {
     QWidget::changeEvent(e);
 }
 
+QString AltInvestmentsScreen::header_subtitle() const {
+    qsizetype total = 0;
+    for (const auto& category : categories_)
+        total += category.analyzers.size();
+    return tr("%1 ANALYZERS  ·  %2 ASSET CLASSES  ·  MULTI-ASSET ANALYTICS").arg(total).arg(categories_.size());
+}
+
 void AltInvestmentsScreen::retranslateUi() {
+    categories_ = build_categories();
     // Fixed chrome labels
     if (header_title_)
         header_title_->setText(tr("ALTERNATIVE INVESTMENTS"));
-    if (header_sub_) {
-        int analyzer_total = 0;
-        for (const auto& cat : categories_)
-            analyzer_total += static_cast<int>(cat.analyzers.size());
-        header_sub_->setText(tr("%1 ANALYZERS  \xB7  %2 ASSET CLASSES  \xB7  MULTI-ASSET ANALYTICS")
-                                 .arg(analyzer_total)
-                                 .arg(categories_.size()));
-    }
+    if (header_sub_)
+        header_sub_->setText(header_subtitle());
     if (method_label_)
         method_label_->setText(tr("METHOD"));
     if (header_badge_)
@@ -352,7 +354,6 @@ void AltInvestmentsScreen::retranslateUi() {
     // Rebuild the data-driven category/analyzer labels (they were translated at
     // construction); re-apply to the left buttons + combo + center via the
     // normal selection path so the active category/analyzer text refreshes too.
-    categories_ = build_categories();
     for (int i = 0; i < cat_btns_.size() && i < categories_.size(); ++i)
         cat_btns_[i]->setText(QString(categories_[i].name).replace(QLatin1Char('&'), QLatin1String("&&")));
     if (active_category_ >= 0 && active_category_ < categories_.size()) {

@@ -25,7 +25,7 @@ QString field(const QJsonObject& item, const char* name) {
 }
 
 QJsonValue reading(const QString& value) {
-    if (value.isEmpty() || value == QLatin1String("-") || value == QLatin1String("—") ||
+    if (value.isEmpty() || value == QLatin1String("-") || value == QStringLiteral("—") ||
         value == QLatin1String("&nbsp;") || value == QLatin1String("N/A"))
         return QJsonValue(QJsonValue::Null);
     return value;

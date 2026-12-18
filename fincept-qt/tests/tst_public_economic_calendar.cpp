@@ -78,6 +78,16 @@ class TestPublicEconomicCalendar : public QObject {
         QVERIFY(japanese.value("datetime").toString().isEmpty());
     }
 
+    void nasdaq_em_dash_means_no_reading_but_a_minus_sign_keeps_the_value() {
+        const auto response = QJsonDocument::fromJson(R"({"status":{"rCode":200},"data":{"rows":[
+            {"country":"United States","eventName":"Example","gmt":"09:00","actual":"—","consensus":"−1.2%"}]}})");
+        const auto feed = parse_nasdaq_economic_calendar(response, QDate(2026, 6, 2));
+        QVERIFY(feed.is_ok());
+        const auto row = find_event(feed.value().events, "Example");
+        QVERIFY(row.value("actual").isNull());
+        QCOMPARE(row.value("consensus").toString(), QStringLiteral("−1.2%"));
+    }
+
     void nasdaq_no_record_day_keeps_coverage_and_does_not_discard_other_days() {
         // Nasdaq's date parameter is one calendar day later than the events day.
         const QDate day(2026, 12, 12);
