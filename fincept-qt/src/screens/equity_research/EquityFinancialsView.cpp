@@ -93,7 +93,7 @@ void EquityFinancialsView::build_ui() {
     header_ = new QWidget(this);
     header_->setObjectName(QStringLiteral("finHeader"));
     header_->setAttribute(Qt::WA_StyledBackground, true);
-    header_->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
+    // FlowLayout and KpiStrip need their full height when the controls wrap.
     auto* hf = new ui::FlowLayout(header_);
     hf->setContentsMargins(10, 6, 10, 6);
     symbol_lbl_ = new QLabel(header_);
@@ -140,7 +140,6 @@ void EquityFinancialsView::build_ui() {
     section_bar_ = new QWidget(this);
     section_bar_->setObjectName(QStringLiteral("finSectionBar"));
     section_bar_->setAttribute(Qt::WA_StyledBackground, true);
-    section_bar_->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
     auto* sf = new ui::FlowLayout(section_bar_);
     sf->setContentsMargins(10, 6, 10, 6);
     section_seg_ = new er_ui::Segmented(section_bar_);
@@ -198,7 +197,6 @@ void EquityFinancialsView::build_ui() {
     auto* kw = new QVBoxLayout(kpi_wrap);
     kw->setContentsMargins(8, 8, 8, 0);
     kw->addWidget(kpis_);
-    kpi_wrap->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
     cl->addWidget(kpi_wrap);
     sections_ = new QStackedWidget(content_);
     cl->addWidget(sections_, 1);

@@ -51,6 +51,2378 @@
     </message>
 </context>
 <context>
+    <name>EquityFilingsTab</name>
+    <message>
+        <source>Buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>Exercise</source>
+        <translation>行权</translation>
+    </message>
+    <message>
+        <source>Grant</source>
+        <translation>授予</translation>
+    </message>
+    <message>
+        <source>Tax w/h</source>
+        <translation>代扣税款</translation>
+    </message>
+    <message>
+        <source>Gift</source>
+        <translation>赠与</translation>
+    </message>
+    <message>
+        <source>To issuer</source>
+        <translation>转让给发行人</translation>
+    </message>
+    <message>
+        <source>Conversion</source>
+        <translation>转换</translation>
+    </message>
+    <message>
+        <source>Revenue</source>
+        <translation>营业收入</translation>
+    </message>
+    <message>
+        <source>Operating income</source>
+        <translation>营业利润</translation>
+    </message>
+    <message>
+        <source>Net income</source>
+        <translation>净利润</translation>
+    </message>
+    <message>
+        <source>EPS (diluted)</source>
+        <translation>稀释每股收益</translation>
+    </message>
+    <message>
+        <source>Operating cash flow</source>
+        <translation>经营现金流</translation>
+    </message>
+    <message>
+        <source>Capital expenditure</source>
+        <translation>资本支出</translation>
+    </message>
+    <message>
+        <source>Free cash flow (OCF − capex)</source>
+        <translation>自由现金流（经营现金流 − 资本支出）</translation>
+    </message>
+    <message>
+        <source>Total assets</source>
+        <translation>总资产</translation>
+    </message>
+    <message>
+        <source>Total liabilities</source>
+        <translation>负债总额</translation>
+    </message>
+    <message>
+        <source>Shareholders' equity</source>
+        <translation>股东权益</translation>
+    </message>
+    <message>
+        <source>Cash &amp; equivalents</source>
+        <translation>现金及现金等价物</translation>
+    </message>
+    <message>
+        <source>Long-term debt (non-current)</source>
+        <translation>长期债务（非流动）</translation>
+    </message>
+    <message>
+        <source>%1 sh</source>
+        <translation>%1 股</translation>
+    </message>
+</context>
+<context>
+    <name>EquityFinancials</name>
+    <message>
+        <source>Selling, general &amp; administrative</source>
+        <translation>销售及管理费用</translation>
+    </message>
+    <message>
+        <source>Selling &amp; marketing</source>
+        <translation>销售与营销费用</translation>
+    </message>
+    <message>
+        <source>General &amp; administrative</source>
+        <translation>一般及行政管理费用</translation>
+    </message>
+    <message>
+        <source>Depreciation &amp; amortisation</source>
+        <translation>折旧与摊销</translation>
+    </message>
+    <message>
+        <source>Net non-operating interest</source>
+        <translation>营业外利息净额</translation>
+    </message>
+    <message>
+        <source>Other income / expense</source>
+        <translation>其他收入或支出</translation>
+    </message>
+    <message>
+        <source>Special income / charges</source>
+        <translation>特别收益或费用</translation>
+    </message>
+    <message>
+        <source>Net income from continuing operations</source>
+        <translation>持续经营净利润</translation>
+    </message>
+    <message>
+        <source>Discontinued operations</source>
+        <translation>终止经营损益</translation>
+    </message>
+    <message>
+        <source>Minority interests</source>
+        <translation>少数股东损益</translation>
+    </message>
+    <message>
+        <source>Preferred dividends</source>
+        <translation>优先股股息</translation>
+    </message>
+    <message>
+        <source>Net income to common</source>
+        <translation>归属普通股股东的净利润</translation>
+    </message>
+    <message>
+        <source>EPS — basic</source>
+        <translation>基本每股收益</translation>
+    </message>
+    <message>
+        <source>EPS — diluted</source>
+        <translation>稀释每股收益</translation>
+    </message>
+    <message>
+        <source>Average shares — basic</source>
+        <translation>基本加权平均股数</translation>
+    </message>
+    <message>
+        <source>Average shares — diluted</source>
+        <translation>稀释加权平均股数</translation>
+    </message>
+    <message>
+        <source>SUPPLEMENTAL</source>
+        <translation>补充信息</translation>
+    </message>
+    <message>
+        <source>EBITDA (normalised)</source>
+        <translation>调整后 EBITDA</translation>
+    </message>
+    <message>
+        <source>Net income (normalised)</source>
+        <translation>调整后净利润</translation>
+    </message>
+    <message>
+        <source>Depreciation (reconciled)</source>
+        <translation>调节后折旧</translation>
+    </message>
+    <message>
+        <source>Unusual items</source>
+        <translation>非经常性项目</translation>
+    </message>
+    <message>
+        <source>Total revenue (net)</source>
+        <translation>营业收入净额</translation>
+    </message>
+    <message>
+        <source>Fees &amp; commissions</source>
+        <translation>手续费及佣金</translation>
+    </message>
+    <message>
+        <source>Gain on sale of securities</source>
+        <translation>出售证券收益</translation>
+    </message>
+    <message>
+        <source>Provision for credit losses</source>
+        <translation>信用损失准备</translation>
+    </message>
+    <message>
+        <source>Salaries &amp; wages</source>
+        <translation>薪酬及工资</translation>
+    </message>
+    <message>
+        <source>Occupancy &amp; equipment</source>
+        <translation>场地及设备费用</translation>
+    </message>
+    <message>
+        <source>Professional &amp; contract services</source>
+        <translation>专业及合同服务费</translation>
+    </message>
+    <message>
+        <source>Other non-interest expense</source>
+        <translation>其他非利息支出</translation>
+    </message>
+    <message>
+        <source>Special charges</source>
+        <translation>特别费用</translation>
+    </message>
+    <message>
+        <source>Premiums earned</source>
+        <translation>已赚保费</translation>
+    </message>
+    <message>
+        <source>Net investment income</source>
+        <translation>投资净收益</translation>
+    </message>
+    <message>
+        <source>Total benefits &amp; expenses</source>
+        <translation>赔付及费用合计</translation>
+    </message>
+    <message>
+        <source>Policyholder benefits &amp; claims (net)</source>
+        <translation>保单给付及赔款净额</translation>
+    </message>
+    <message>
+        <source>Benefits — gross</source>
+        <translation>给付总额</translation>
+    </message>
+    <message>
+        <source>Benefits — ceded to reinsurers</source>
+        <translation>分出再保险给付</translation>
+    </message>
+    <message>
+        <source>Loss adjustment expense</source>
+        <translation>理赔费用</translation>
+    </message>
+    <message>
+        <source>Cash, equivalents &amp; short-term investments</source>
+        <translation>现金、现金等价物及短期投资</translation>
+    </message>
+    <message>
+        <source>Accounts receivable</source>
+        <translation>应收账款</translation>
+    </message>
+    <message>
+        <source>Other current assets</source>
+        <translation>其他流动资产</translation>
+    </message>
+    <message>
+        <source>Total current assets</source>
+        <translation>流动资产合计</translation>
+    </message>
+    <message>
+        <source>Net PP&amp;E</source>
+        <translation>固定资产净额</translation>
+    </message>
+    <message>
+        <source>Gross PP&amp;E</source>
+        <translation>固定资产原值</translation>
+    </message>
+    <message>
+        <source>Accumulated depreciation</source>
+        <translation>累计折旧</translation>
+    </message>
+    <message>
+        <source>Goodwill</source>
+        <translation>商誉</translation>
+    </message>
+    <message>
+        <source>Other intangibles</source>
+        <translation>其他无形资产</translation>
+    </message>
+    <message>
+        <source>Investments &amp; advances</source>
+        <translation>投资及垫款</translation>
+    </message>
+    <message>
+        <source>Deferred tax assets</source>
+        <translation>递延所得税资产</translation>
+    </message>
+    <message>
+        <source>Other non-current assets</source>
+        <translation>其他非流动资产</translation>
+    </message>
+    <message>
+        <source>Total non-current assets</source>
+        <translation>非流动资产合计</translation>
+    </message>
+    <message>
+        <source>LIABILITIES</source>
+        <translation>负债</translation>
+    </message>
+    <message>
+        <source>Payables &amp; accrued expenses</source>
+        <translation>应付款及应计费用</translation>
+    </message>
+    <message>
+        <source>Accounts payable</source>
+        <translation>应付账款</translation>
+    </message>
+    <message>
+        <source>Accrued expenses</source>
+        <translation>应计费用</translation>
+    </message>
+    <message>
+        <source>Deferred revenue (current)</source>
+        <translation>递延收入（流动）</translation>
+    </message>
+    <message>
+        <source>Other current liabilities</source>
+        <translation>其他流动负债</translation>
+    </message>
+    <message>
+        <source>Total current liabilities</source>
+        <translation>流动负债合计</translation>
+    </message>
+    <message>
+        <source>Deferred tax liabilities</source>
+        <translation>递延所得税负债</translation>
+    </message>
+    <message>
+        <source>Other non-current liabilities</source>
+        <translation>其他非流动负债</translation>
+    </message>
+    <message>
+        <source>Total non-current liabilities</source>
+        <translation>非流动负债合计</translation>
+    </message>
+    <message>
+        <source>EQUITY</source>
+        <translation>股东权益</translation>
+    </message>
+    <message>
+        <source>Share capital</source>
+        <translation>股本</translation>
+    </message>
+    <message>
+        <source>Additional paid-in capital</source>
+        <translation>资本公积（股本溢价）</translation>
+    </message>
+    <message>
+        <source>Retained earnings</source>
+        <translation>留存收益</translation>
+    </message>
+    <message>
+        <source>Treasury stock</source>
+        <translation>库存股</translation>
+    </message>
+    <message>
+        <source>Accumulated other comprehensive income</source>
+        <translation>累计其他综合收益</translation>
+    </message>
+    <message>
+        <source>Minority interest</source>
+        <translation>少数股东权益</translation>
+    </message>
+    <message>
+        <source>Total equity</source>
+        <translation>权益合计</translation>
+    </message>
+    <message>
+        <source>Working capital</source>
+        <translation>营运资本</translation>
+    </message>
+    <message>
+        <source>Invested capital</source>
+        <translation>投入资本</translation>
+    </message>
+    <message>
+        <source>Tangible book value</source>
+        <translation>有形资产净值</translation>
+    </message>
+    <message>
+        <source>Shares outstanding</source>
+        <translation>发行在外股数</translation>
+    </message>
+    <message>
+        <source>Treasury shares</source>
+        <translation>库存股股数</translation>
+    </message>
+    <message>
+        <source>Cash &amp; due from banks</source>
+        <translation>现金及存放同业款项</translation>
+    </message>
+    <message>
+        <source>Cash incl. fed funds sold</source>
+        <translation>现金（含拆出的联邦基金）</translation>
+    </message>
+    <message>
+        <source>Trading securities</source>
+        <translation>交易性证券</translation>
+    </message>
+    <message>
+        <source>Available-for-sale securities</source>
+        <translation>可供出售证券</translation>
+    </message>
+    <message>
+        <source>Held-to-maturity securities</source>
+        <translation>持有至到期证券</translation>
+    </message>
+    <message>
+        <source>Net loans</source>
+        <translation>贷款净额</translation>
+    </message>
+    <message>
+        <source>Allowance for loan losses</source>
+        <translation>贷款损失准备</translation>
+    </message>
+    <message>
+        <source>Preferred stock</source>
+        <translation>优先股</translation>
+    </message>
+    <message>
+        <source>Common equity</source>
+        <translation>普通股股东权益</translation>
+    </message>
+    <message>
+        <source>Investments</source>
+        <translation>投资</translation>
+    </message>
+    <message>
+        <source>Equity-method investments</source>
+        <translation>权益法核算的投资</translation>
+    </message>
+    <message>
+        <source>Premiums &amp; other receivables</source>
+        <translation>应收保费及其他应收款</translation>
+    </message>
+    <message>
+        <source>Reinsurance recoverable</source>
+        <translation>应收分保款</translation>
+    </message>
+    <message>
+        <source>Deferred acquisition costs</source>
+        <translation>递延保单获取成本</translation>
+    </message>
+    <message>
+        <source>Loss &amp; loss-adjustment reserves</source>
+        <translation>赔款及理赔费用准备金</translation>
+    </message>
+    <message>
+        <source>Unearned premiums</source>
+        <translation>未赚保费</translation>
+    </message>
+    <message>
+        <source>Policy reserves</source>
+        <translation>保单准备金</translation>
+    </message>
+    <message>
+        <source>OPERATING ACTIVITIES</source>
+        <translation>经营活动</translation>
+    </message>
+    <message>
+        <source>Stock-based compensation</source>
+        <translation>股份支付</translation>
+    </message>
+    <message>
+        <source>Deferred taxes</source>
+        <translation>递延所得税</translation>
+    </message>
+    <message>
+        <source>Gains / losses</source>
+        <translation>损益</translation>
+    </message>
+    <message>
+        <source>Other non-cash items</source>
+        <translation>其他非现金项目</translation>
+    </message>
+    <message>
+        <source>Change in working capital</source>
+        <translation>营运资本变动</translation>
+    </message>
+    <message>
+        <source>Other working capital</source>
+        <translation>其他营运资本</translation>
+    </message>
+    <message>
+        <source>Cash from operations</source>
+        <translation>经营活动现金流量净额</translation>
+    </message>
+    <message>
+        <source>INVESTING ACTIVITIES</source>
+        <translation>投资活动</translation>
+    </message>
+    <message>
+        <source>Sale of PP&amp;E</source>
+        <translation>出售固定资产</translation>
+    </message>
+    <message>
+        <source>Purchase of investments</source>
+        <translation>购入投资</translation>
+    </message>
+    <message>
+        <source>Sale of investments</source>
+        <translation>出售投资</translation>
+    </message>
+    <message>
+        <source>Other investing</source>
+        <translation>其他投资活动</translation>
+    </message>
+    <message>
+        <source>Cash from investing</source>
+        <translation>投资活动现金流量净额</translation>
+    </message>
+    <message>
+        <source>FINANCING ACTIVITIES</source>
+        <translation>筹资活动</translation>
+    </message>
+    <message>
+        <source>Debt issued</source>
+        <translation>举债</translation>
+    </message>
+    <message>
+        <source>Debt repaid</source>
+        <translation>偿还债务</translation>
+    </message>
+    <message>
+        <source>Shares issued</source>
+        <translation>发行股份</translation>
+    </message>
+    <message>
+        <source>Other financing</source>
+        <translation>其他筹资活动</translation>
+    </message>
+    <message>
+        <source>Cash from financing</source>
+        <translation>筹资活动现金流量净额</translation>
+    </message>
+    <message>
+        <source>Effect of exchange rates</source>
+        <translation>汇率变动影响</translation>
+    </message>
+    <message>
+        <source>Net change in cash</source>
+        <translation>现金净变动额</translation>
+    </message>
+    <message>
+        <source>Cash at beginning</source>
+        <translation>期初现金</translation>
+    </message>
+    <message>
+        <source>Cash at end</source>
+        <translation>期末现金</translation>
+    </message>
+    <message>
+        <source>Interest paid</source>
+        <translation>支付的利息</translation>
+    </message>
+    <message>
+        <source>Income tax paid</source>
+        <translation>支付的所得税</translation>
+    </message>
+    <message>
+        <source>Fiscal year ended %1</source>
+        <translation>截至 %1 的财年</translation>
+    </message>
+    <message>
+        <source>Quarter ended %1</source>
+        <translation>截至 %1 的季度</translation>
+    </message>
+    <message>
+        <source>LTM %1</source>
+        <translation>LTM %1</translation>
+    </message>
+    <message>
+        <source>Twelve months to %1</source>
+        <translation>截至 %1 的十二个月</translation>
+    </message>
+    <message>
+        <source>Twelve months to %1 (Yahoo trailing figures)</source>
+        <translation>截至 %1 的十二个月（Yahoo 滚动数据）</translation>
+    </message>
+    <message>
+        <source>OTHER REPORTED LINES</source>
+        <translation>其他披露项目</translation>
+    </message>
+    <message>
+        <source>Net income ÷ average shareholders' equity</source>
+        <translation>净利润 ÷ 平均股东权益</translation>
+    </message>
+    <message>
+        <source>Net income ÷ average total assets</source>
+        <translation>净利润 ÷ 平均总资产</translation>
+    </message>
+    <message>
+        <source>EBIT × (1 − tax rate) ÷ average invested capital (equity + debt − cash)</source>
+        <translation>EBIT ×（1 − 税率）÷ 平均投入资本（权益 + 债务 − 现金）</translation>
+    </message>
+    <message>
+        <source>Net income ÷ average tangible book value</source>
+        <translation>净利润 ÷ 平均有形资产净值</translation>
+    </message>
+    <message>
+        <source>Tax burden (NI ÷ EBT)</source>
+        <translation>税收负担系数（NI ÷ EBT）</translation>
+    </message>
+    <message>
+        <source>5-step DuPont: net income ÷ pretax income</source>
+        <translation>五因素杜邦分析中净利润 ÷ 税前利润</translation>
+    </message>
+    <message>
+        <source>Interest burden (EBT ÷ EBIT)</source>
+        <translation>利息负担系数（EBT ÷ EBIT）</translation>
+    </message>
+    <message>
+        <source>5-step DuPont: pretax income ÷ EBIT</source>
+        <translation>五因素杜邦分析中税前利润 ÷ EBIT</translation>
+    </message>
+    <message>
+        <source>EBIT margin</source>
+        <translation>EBIT 利润率</translation>
+    </message>
+    <message>
+        <source>5-step DuPont: EBIT ÷ revenue</source>
+        <translation>五因素杜邦分析中 EBIT ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>3-step DuPont: net income ÷ revenue</source>
+        <translation>三因素杜邦分析中净利润 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Revenue ÷ average total assets</source>
+        <translation>营业收入 ÷ 平均总资产</translation>
+    </message>
+    <message>
+        <source>ROE (DuPont product)</source>
+        <translation>净资产收益率（杜邦乘积）</translation>
+    </message>
+    <message>
+        <source>Net margin × asset turnover × equity multiplier</source>
+        <translation>净利率 × 总资产周转率 × 权益乘数</translation>
+    </message>
+    <message>
+        <source>(Total debt − cash &amp; short-term investments) ÷ EBITDA; negative = net cash</source>
+        <translation>（债务总额 − 现金及短期投资）÷ EBITDA，负值表示净现金</translation>
+    </message>
+    <message>
+        <source>Interest coverage</source>
+        <translation>利息保障倍数</translation>
+    </message>
+    <message>
+        <source>Average receivables ÷ revenue × 365</source>
+        <translation>平均应收账款 ÷ 营业收入 × 365</translation>
+    </message>
+    <message>
+        <source>Average inventory ÷ cost of revenue × 365</source>
+        <translation>平均存货 ÷ 营业成本 × 365</translation>
+    </message>
+    <message>
+        <source>Average accounts payable ÷ cost of revenue × 365</source>
+        <translation>平均应付账款 ÷ 营业成本 × 365</translation>
+    </message>
+    <message>
+        <source>Cost of revenue ÷ average inventory</source>
+        <translation>营业成本 ÷ 平均存货</translation>
+    </message>
+    <message>
+        <source>Net interest income ÷ assets</source>
+        <translation>利息净收入 ÷ 资产</translation>
+    </message>
+    <message>
+        <source>Net interest income ÷ average total assets (a margin proxy)</source>
+        <translation>利息净收入 ÷ 平均总资产（近似衡量净息差）</translation>
+    </message>
+    <message>
+        <source>Benefits &amp; claims ÷ revenue</source>
+        <translation>给付及赔款 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Net policyholder benefits and claims ÷ total revenue (a loss-ratio proxy)</source>
+        <translation>保单给付及赔款净额 ÷ 营业总收入（近似衡量赔付率）</translation>
+    </message>
+    <message>
+        <source>Total expenses ÷ revenue</source>
+        <translation>费用总额 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Diluted earnings per share as reported</source>
+        <translation>披露的稀释每股收益</translation>
+    </message>
+    <message>
+        <source>Shareholders' equity ÷ shares outstanding</source>
+        <translation>股东权益 ÷ 发行在外股数</translation>
+    </message>
+    <message>
+        <source>Free cash flow per share</source>
+        <translation>每股自由现金流</translation>
+    </message>
+    <message>
+        <source>Cash dividends paid ÷ diluted average shares</source>
+        <translation>已付现金股利 ÷ 稀释加权平均股数</translation>
+    </message>
+    <message>
+        <source>Weighted average diluted share count</source>
+        <translation>稀释加权平均股数</translation>
+    </message>
+    <message>
+        <source>Ordinary shares outstanding at period end</source>
+        <translation>期末发行在外的普通股股数</translation>
+    </message>
+    <message>
+        <source>Change in diluted average shares vs a year earlier; negative = net buybacks</source>
+        <translation>稀释加权平均股数同比变动，负值表示净回购</translation>
+    </message>
+    <message>
+        <source>Operating cash flow ÷ net income</source>
+        <translation>经营现金流 ÷ 净利润</translation>
+    </message>
+    <message>
+        <source>Earnings quality: above 1 = profits backed by cash</source>
+        <translation>盈利质量指标，高于 1 表示利润有现金流支持</translation>
+    </message>
+    <message>
+        <source>Capital expenditure ÷ revenue</source>
+        <translation>资本支出 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Above 1 = investing beyond maintenance</source>
+        <translation>高于 1 表示投资超过维持现有业务所需的水平</translation>
+    </message>
+    <message>
+        <source>Shareholder returns as a share of free cash flow</source>
+        <translation>股东回报占自由现金流的比例</translation>
+    </message>
+    <message>
+        <source>Revenue</source>
+        <translation>营业收入</translation>
+    </message>
+    <message>
+        <source>Operating income</source>
+        <translation>营业利润</translation>
+    </message>
+    <message>
+        <source>Net income</source>
+        <translation>净利润</translation>
+    </message>
+    <message>
+        <source>EPS (diluted)</source>
+        <translation>稀释每股收益</translation>
+    </message>
+    <message>
+        <source>Operating cash flow</source>
+        <translation>经营现金流</translation>
+    </message>
+    <message>
+        <source>Capital expenditure</source>
+        <translation>资本支出</translation>
+    </message>
+    <message>
+        <source>Total assets</source>
+        <translation>总资产</translation>
+    </message>
+    <message>
+        <source>Total liabilities</source>
+        <translation>负债总额</translation>
+    </message>
+    <message>
+        <source>Shareholders' equity</source>
+        <translation>股东权益</translation>
+    </message>
+    <message>
+        <source>Cash &amp; equivalents</source>
+        <translation>现金及现金等价物</translation>
+    </message>
+    <message>
+        <source>SHARES</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>n/a — %1 not reported</source>
+        <translation>暂无数据，未披露%1</translation>
+    </message>
+    <message>
+        <source>n/a — %1 is zero or negative</source>
+        <translation>无法计算，%1为零或负数</translation>
+    </message>
+    <message>
+        <source>on the period-end balance — the previous balance sheet is not on file</source>
+        <translation>缺少上期资产负债表，按期末余额计算</translation>
+    </message>
+    <message>
+        <source>NM — negative in both periods; the loss narrowed</source>
+        <translation>NM（不可比），两期均为负值，亏损收窄</translation>
+    </message>
+    <message>
+        <source>NM — negative in both periods; the loss widened</source>
+        <translation>NM（不可比），两期均为负值，亏损扩大</translation>
+    </message>
+    <message>
+        <source>n/a — no period a year earlier on file</source>
+        <translation>暂无上年同期数据</translation>
+    </message>
+    <message>
+        <source>n/a — not reported in both periods</source>
+        <translation>两期披露数据不全</translation>
+    </message>
+    <message>
+        <source>revenue</source>
+        <translation>营业收入</translation>
+    </message>
+    <message>
+        <source>net income</source>
+        <translation>净利润</translation>
+    </message>
+    <message>
+        <source>PROFITABILITY</source>
+        <translation>盈利能力</translation>
+    </message>
+    <message>
+        <source>Gross margin</source>
+        <translation>毛利率</translation>
+    </message>
+    <message>
+        <source>Gross profit ÷ revenue</source>
+        <translation>毛利润 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>gross profit</source>
+        <translation>毛利润</translation>
+    </message>
+    <message>
+        <source>EBITDA margin</source>
+        <translation>EBITDA 利润率</translation>
+    </message>
+    <message>
+        <source>EBITDA ÷ revenue</source>
+        <translation>EBITDA ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>EBITDA</source>
+        <translation>EBITDA</translation>
+    </message>
+    <message>
+        <source>Operating margin</source>
+        <translation>营业利润率</translation>
+    </message>
+    <message>
+        <source>Operating income ÷ revenue</source>
+        <translation>营业利润 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>operating income</source>
+        <translation>营业利润</translation>
+    </message>
+    <message>
+        <source>Pretax income ÷ revenue</source>
+        <translation>税前利润 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Pretax margin</source>
+        <translation>税前利润率</translation>
+    </message>
+    <message>
+        <source>pretax income</source>
+        <translation>税前利润</translation>
+    </message>
+    <message>
+        <source>Net income to common ÷ revenue</source>
+        <translation>归属普通股股东的净利润 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Net margin</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>FCF margin</source>
+        <translation>自由现金流率</translation>
+    </message>
+    <message>
+        <source>Free cash flow ÷ revenue</source>
+        <translation>自由现金流 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>free cash flow</source>
+        <translation>自由现金流</translation>
+    </message>
+    <message>
+        <source>R&amp;D ÷ revenue</source>
+        <translation>研发费用 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Research &amp; development ÷ revenue</source>
+        <translation>研发费用 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>R&amp;D</source>
+        <translation>研发费用</translation>
+    </message>
+    <message>
+        <source>SG&amp;A ÷ revenue</source>
+        <translation>销售及管理费用 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Selling, general &amp; administrative expense ÷ revenue</source>
+        <translation>销售及管理费用 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>SG&amp;A</source>
+        <translation>销售及管理费用</translation>
+    </message>
+    <message>
+        <source>Effective tax rate</source>
+        <translation>实际税率</translation>
+    </message>
+    <message>
+        <source>Income tax ÷ pretax income</source>
+        <translation>所得税 ÷ 税前利润</translation>
+    </message>
+    <message>
+        <source>income tax</source>
+        <translation>所得税</translation>
+    </message>
+    <message>
+        <source>RETURNS</source>
+        <translation>回报率</translation>
+    </message>
+    <message>
+        <source>average equity</source>
+        <translation>平均股东权益</translation>
+    </message>
+    <message>
+        <source>average total assets</source>
+        <translation>平均总资产</translation>
+    </message>
+    <message>
+        <source>Return on equity</source>
+        <translation>净资产收益率</translation>
+    </message>
+    <message>
+        <source>Net income ÷ average shareholders' equity (annualised)</source>
+        <translation>净利润 ÷ 平均股东权益（年化）</translation>
+    </message>
+    <message>
+        <source>Return on assets</source>
+        <translation>总资产收益率</translation>
+    </message>
+    <message>
+        <source>Net income ÷ average total assets (annualised)</source>
+        <translation>净利润 ÷ 平均总资产（年化）</translation>
+    </message>
+    <message>
+        <source>Return on invested capital</source>
+        <translation>投入资本回报率</translation>
+    </message>
+    <message>
+        <source>EBIT × (1 − effective tax rate) ÷ average (total debt + equity − cash &amp; short-term investments)</source>
+        <translation>EBIT ×（1 − 实际税率）÷（债务总额 + 权益 − 现金及短期投资）的平均值</translation>
+    </message>
+    <message>
+        <source>tax rate</source>
+        <translation>税率</translation>
+    </message>
+    <message>
+        <source>EBIT</source>
+        <translation>EBIT</translation>
+    </message>
+    <message>
+        <source>average invested capital</source>
+        <translation>平均投入资本</translation>
+    </message>
+    <message>
+        <source>Return on capital employed</source>
+        <translation>资本使用回报率</translation>
+    </message>
+    <message>
+        <source>EBIT ÷ average (total assets − current liabilities)</source>
+        <translation>EBIT ÷（总资产 − 流动负债）的平均值</translation>
+    </message>
+    <message>
+        <source>capital employed</source>
+        <translation>使用资本</translation>
+    </message>
+    <message>
+        <source>Return on tangible equity</source>
+        <translation>有形净资产收益率</translation>
+    </message>
+    <message>
+        <source>Net income ÷ average tangible book value (annualised)</source>
+        <translation>净利润 ÷ 平均有形资产净值（年化）</translation>
+    </message>
+    <message>
+        <source>average tangible book value</source>
+        <translation>平均有形资产净值</translation>
+    </message>
+    <message>
+        <source>DUPONT</source>
+        <translation>杜邦分析</translation>
+    </message>
+    <message>
+        <source>Asset turnover</source>
+        <translation>总资产周转率</translation>
+    </message>
+    <message>
+        <source>Revenue ÷ average total assets (annualised)</source>
+        <translation>营业收入 ÷ 平均总资产（年化）</translation>
+    </message>
+    <message>
+        <source>Equity multiplier</source>
+        <translation>权益乘数</translation>
+    </message>
+    <message>
+        <source>Average total assets ÷ average equity</source>
+        <translation>平均总资产 ÷ 平均股东权益</translation>
+    </message>
+    <message>
+        <source>GROWTH</source>
+        <translation>成长性</translation>
+    </message>
+    <message>
+        <source>Net interest income</source>
+        <translation>利息净收入</translation>
+    </message>
+    <message>
+        <source>Gross profit</source>
+        <translation>毛利润</translation>
+    </message>
+    <message>
+        <source>EBIT (operating income)</source>
+        <translation>EBIT（营业利润）</translation>
+    </message>
+    <message>
+        <source>Pretax income</source>
+        <translation>税前利润</translation>
+    </message>
+    <message>
+        <source>Free cash flow</source>
+        <translation>自由现金流</translation>
+    </message>
+    <message>
+        <source>Total debt</source>
+        <translation>债务总额</translation>
+    </message>
+    <message>
+        <source>(|this period| − |a year earlier|) ÷ |a year earlier|; none across a sign change</source>
+        <translation>（|本期值| − |上年同期值|）÷ |上年同期值|，符号变化时不计算</translation>
+    </message>
+    <message>
+        <source>LIQUIDITY</source>
+        <translation>流动性</translation>
+    </message>
+    <message>
+        <source>current liabilities</source>
+        <translation>流动负债</translation>
+    </message>
+    <message>
+        <source>Current assets ÷ current liabilities</source>
+        <translation>流动资产 ÷ 流动负债</translation>
+    </message>
+    <message>
+        <source>Current ratio</source>
+        <translation>流动比率</translation>
+    </message>
+    <message>
+        <source>current assets</source>
+        <translation>流动资产</translation>
+    </message>
+    <message>
+        <source>Quick ratio</source>
+        <translation>速动比率</translation>
+    </message>
+    <message>
+        <source>(Current assets − inventory) ÷ current liabilities</source>
+        <translation>（流动资产 − 存货）÷ 流动负债</translation>
+    </message>
+    <message>
+        <source>Cash ratio</source>
+        <translation>现金比率</translation>
+    </message>
+    <message>
+        <source>Cash &amp; short-term investments ÷ current liabilities</source>
+        <translation>现金及短期投资 ÷ 流动负债</translation>
+    </message>
+    <message>
+        <source>cash</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>LEVERAGE</source>
+        <translation>杠杆水平</translation>
+    </message>
+    <message>
+        <source>Debt ÷ equity</source>
+        <translation>债务 ÷ 权益</translation>
+    </message>
+    <message>
+        <source>Total debt ÷ shareholders' equity (period end)</source>
+        <translation>债务总额 ÷ 股东权益（期末）</translation>
+    </message>
+    <message>
+        <source>equity</source>
+        <translation>股东权益</translation>
+    </message>
+    <message>
+        <source>total debt</source>
+        <translation>债务总额</translation>
+    </message>
+    <message>
+        <source>Net debt</source>
+        <translation>净债务</translation>
+    </message>
+    <message>
+        <source>Total debt − cash &amp; short-term investments; negative = net cash</source>
+        <translation>债务总额 − 现金及短期投资，负值表示净现金</translation>
+    </message>
+    <message>
+        <source>Net debt ÷ EBITDA</source>
+        <translation>净债务 ÷ EBITDA</translation>
+    </message>
+    <message>
+        <source>(Total debt − cash &amp; short-term investments) ÷ EBITDA (annualised); negative = net cash</source>
+        <translation>（债务总额 − 现金及短期投资）÷ EBITDA（年化），负值表示净现金</translation>
+    </message>
+    <message>
+        <source>net debt</source>
+        <translation>净债务</translation>
+    </message>
+    <message>
+        <source>EBIT ÷ interest expense</source>
+        <translation>EBIT ÷ 利息费用</translation>
+    </message>
+    <message>
+        <source>Interest cover</source>
+        <translation>利息保障倍数</translation>
+    </message>
+    <message>
+        <source>n/a — operating loss (EBIT not positive)</source>
+        <translation>无法计算，经营亏损或盈亏平衡（EBIT 不为正）</translation>
+    </message>
+    <message>
+        <source>interest expense</source>
+        <translation>利息费用</translation>
+    </message>
+    <message>
+        <source>Debt ÷ assets</source>
+        <translation>债务 ÷ 资产</translation>
+    </message>
+    <message>
+        <source>Total debt ÷ total assets</source>
+        <translation>债务总额 ÷ 总资产</translation>
+    </message>
+    <message>
+        <source>total assets</source>
+        <translation>总资产</translation>
+    </message>
+    <message>
+        <source>Equity ÷ assets</source>
+        <translation>权益 ÷ 资产</translation>
+    </message>
+    <message>
+        <source>Shareholders' equity ÷ total assets (capital strength)</source>
+        <translation>股东权益 ÷ 总资产（资本实力）</translation>
+    </message>
+    <message>
+        <source>EFFICIENCY</source>
+        <translation>营运效率</translation>
+    </message>
+    <message>
+        <source>cost of revenue</source>
+        <translation>营业成本</translation>
+    </message>
+    <message>
+        <source>Days sales outstanding</source>
+        <translation>应收账款周转天数</translation>
+    </message>
+    <message>
+        <source>Average accounts receivable ÷ revenue × days in period</source>
+        <translation>平均应收账款 ÷ 营业收入 × 当期天数</translation>
+    </message>
+    <message>
+        <source>receivables</source>
+        <translation>应收账款</translation>
+    </message>
+    <message>
+        <source>Days inventory outstanding</source>
+        <translation>存货周转天数</translation>
+    </message>
+    <message>
+        <source>Average inventory ÷ cost of revenue × days in period (0 without an inventory line)</source>
+        <translation>平均存货 ÷ 营业成本 × 当期天数（无存货科目时为 0）</translation>
+    </message>
+    <message>
+        <source>no inventory line — an asset-light business</source>
+        <translation>轻资产企业，无存货科目</translation>
+    </message>
+    <message>
+        <source>inventory</source>
+        <translation>存货</translation>
+    </message>
+    <message>
+        <source>Days payables outstanding</source>
+        <translation>应付账款周转天数</translation>
+    </message>
+    <message>
+        <source>Average accounts payable ÷ cost of revenue × days in period</source>
+        <translation>平均应付账款 ÷ 营业成本 × 当期天数</translation>
+    </message>
+    <message>
+        <source>payables</source>
+        <translation>应付账款</translation>
+    </message>
+    <message>
+        <source>Cash conversion cycle</source>
+        <translation>现金转换周期</translation>
+    </message>
+    <message>
+        <source>DSO + DIO − DPO (days of working capital tied up)</source>
+        <translation>DSO + DIO − DPO（营运资金占用天数）</translation>
+    </message>
+    <message>
+        <source>Inventory turnover</source>
+        <translation>存货周转率</translation>
+    </message>
+    <message>
+        <source>Cost of revenue ÷ average inventory (annualised)</source>
+        <translation>营业成本 ÷ 平均存货（年化）</translation>
+    </message>
+    <message>
+        <source>average inventory</source>
+        <translation>平均存货</translation>
+    </message>
+    <message>
+        <source>BANKING</source>
+        <translation>银行业</translation>
+    </message>
+    <message>
+        <source>INSURANCE</source>
+        <translation>保险业</translation>
+    </message>
+    <message>
+        <source>Net interest income share</source>
+        <translation>利息净收入占比</translation>
+    </message>
+    <message>
+        <source>Net interest income ÷ total revenue</source>
+        <translation>利息净收入 ÷ 营业总收入</translation>
+    </message>
+    <message>
+        <source>net interest income</source>
+        <translation>利息净收入</translation>
+    </message>
+    <message>
+        <source>NII ÷ average assets</source>
+        <translation>利息净收入 ÷ 平均资产</translation>
+    </message>
+    <message>
+        <source>Net interest income ÷ average total assets (annualised; a net-interest-margin proxy)</source>
+        <translation>利息净收入 ÷ 平均总资产（年化，近似衡量净息差）</translation>
+    </message>
+    <message>
+        <source>Efficiency ratio</source>
+        <translation>成本收入比</translation>
+    </message>
+    <message>
+        <source>Non-interest expense ÷ total revenue (lower is better)</source>
+        <translation>非利息支出 ÷ 营业总收入（越低越好）</translation>
+    </message>
+    <message>
+        <source>non-interest expense</source>
+        <translation>非利息支出</translation>
+    </message>
+    <message>
+        <source>Loans ÷ deposits</source>
+        <translation>贷存比</translation>
+    </message>
+    <message>
+        <source>Net loans ÷ total deposits</source>
+        <translation>贷款净额 ÷ 存款总额</translation>
+    </message>
+    <message>
+        <source>loans</source>
+        <translation>贷款</translation>
+    </message>
+    <message>
+        <source>deposits</source>
+        <translation>存款</translation>
+    </message>
+    <message>
+        <source>Provisions ÷ revenue</source>
+        <translation>拨备 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Credit-loss provisions ÷ total revenue</source>
+        <translation>信用损失准备 ÷ 营业总收入</translation>
+    </message>
+    <message>
+        <source>credit-loss provisions</source>
+        <translation>信用损失准备</translation>
+    </message>
+    <message>
+        <source>Expenses ÷ revenue</source>
+        <translation>费用 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Total benefits and expenses ÷ total revenue (a combined-ratio proxy)</source>
+        <translation>给付及费用合计 ÷ 营业总收入（近似衡量综合成本率）</translation>
+    </message>
+    <message>
+        <source>total expenses</source>
+        <translation>费用总额</translation>
+    </message>
+    <message>
+        <source>CASH FLOW QUALITY</source>
+        <translation>现金流质量</translation>
+    </message>
+    <message>
+        <source>Cash conversion (CFO ÷ NI)</source>
+        <translation>净现比（CFO ÷ NI）</translation>
+    </message>
+    <message>
+        <source>Operating cash flow ÷ net income; above 1 = profits backed by cash</source>
+        <translation>经营现金流 ÷ 净利润，高于 1 表示利润有现金流支持</translation>
+    </message>
+    <message>
+        <source>operating cash flow</source>
+        <translation>经营现金流</translation>
+    </message>
+    <message>
+        <source>FCF conversion</source>
+        <translation>自由现金流转化率</translation>
+    </message>
+    <message>
+        <source>Free cash flow ÷ net income</source>
+        <translation>自由现金流 ÷ 净利润</translation>
+    </message>
+    <message>
+        <source>Accruals ratio</source>
+        <translation>应计比率</translation>
+    </message>
+    <message>
+        <source>(Net income − operating cash flow) ÷ average total assets (annualised); high = earnings ahead of cash</source>
+        <translation>（净利润 − 经营现金流）÷ 平均总资产（年化），数值偏高表示利润领先于现金流</translation>
+    </message>
+    <message>
+        <source>Capex ÷ depreciation</source>
+        <translation>资本支出 ÷ 折旧</translation>
+    </message>
+    <message>
+        <source>|Capital expenditure| ÷ depreciation &amp; amortisation; above 1 = investing beyond upkeep</source>
+        <translation>|资本支出| ÷ 折旧与摊销，高于 1 表示投资超过维持现有业务所需的水平</translation>
+    </message>
+    <message>
+        <source>capex</source>
+        <translation>资本支出</translation>
+    </message>
+    <message>
+        <source>depreciation</source>
+        <translation>折旧</translation>
+    </message>
+    <message>
+        <source>Capex ÷ revenue</source>
+        <translation>资本支出 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>|Capital expenditure| ÷ revenue</source>
+        <translation>|资本支出| ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>SBC ÷ revenue</source>
+        <translation>股份支付 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>Stock-based compensation ÷ revenue (a non-cash cost added back to cash flow)</source>
+        <translation>股份支付 ÷ 营业收入（股份支付为计算现金流时加回的非现金成本）</translation>
+    </message>
+    <message>
+        <source>stock-based compensation</source>
+        <translation>股份支付</translation>
+    </message>
+    <message>
+        <source>Receivables vs revenue growth</source>
+        <translation>应收账款与营收增速差</translation>
+    </message>
+    <message>
+        <source>Receivables growth − revenue growth (pp); above 0 = receivables outgrow sales</source>
+        <translation>应收账款增速 − 营收增速（百分点），高于 0 表示应收账款增长更快</translation>
+    </message>
+    <message>
+        <source>PER SHARE</source>
+        <translation>每股指标</translation>
+    </message>
+    <message>
+        <source>diluted shares</source>
+        <translation>稀释后股数</translation>
+    </message>
+    <message>
+        <source>Diluted earnings per share as filed</source>
+        <translation>披露的稀释每股收益</translation>
+    </message>
+    <message>
+        <source>diluted EPS</source>
+        <translation>稀释每股收益</translation>
+    </message>
+    <message>
+        <source>Revenue per share</source>
+        <translation>每股营业收入</translation>
+    </message>
+    <message>
+        <source>Revenue ÷ diluted average shares</source>
+        <translation>营业收入 ÷ 稀释加权平均股数</translation>
+    </message>
+    <message>
+        <source>FCF per share</source>
+        <translation>每股自由现金流</translation>
+    </message>
+    <message>
+        <source>Free cash flow ÷ diluted average shares</source>
+        <translation>自由现金流 ÷ 稀释加权平均股数</translation>
+    </message>
+    <message>
+        <source>Book value per share</source>
+        <translation>每股净资产</translation>
+    </message>
+    <message>
+        <source>Shareholders' equity ÷ shares outstanding (period end)</source>
+        <translation>股东权益 ÷ 发行在外股数（期末）</translation>
+    </message>
+    <message>
+        <source>shares outstanding</source>
+        <translation>发行在外股数</translation>
+    </message>
+    <message>
+        <source>Dividends per share (cash paid)</source>
+        <translation>每股股息（已付现金）</translation>
+    </message>
+    <message>
+        <source>|Cash dividends paid| ÷ diluted average shares</source>
+        <translation>|已付现金股利| ÷ 稀释加权平均股数</translation>
+    </message>
+    <message>
+        <source>dividends paid</source>
+        <translation>已付股利</translation>
+    </message>
+    <message>
+        <source>Diluted average shares</source>
+        <translation>稀释加权平均股数</translation>
+    </message>
+    <message>
+        <source>Weighted-average diluted share count</source>
+        <translation>稀释加权平均股数</translation>
+    </message>
+    <message>
+        <source>Share count change (YoY)</source>
+        <translation>股数同比变动</translation>
+    </message>
+    <message>
+        <source>Diluted average shares vs a year earlier; negative = net buybacks</source>
+        <translation>稀释加权平均股数同比变动，负值表示净回购</translation>
+    </message>
+    <message>
+        <source>diluted shares a year earlier</source>
+        <translation>上年同期稀释股数</translation>
+    </message>
+    <message>
+        <source>CAPITAL RETURN</source>
+        <translation>股东回报</translation>
+    </message>
+    <message>
+        <source>Cash dividends paid (as a positive amount)</source>
+        <translation>已付现金股利（按正数列示）</translation>
+    </message>
+    <message>
+        <source>Dividends paid</source>
+        <translation>已付股利</translation>
+    </message>
+    <message>
+        <source>Repurchase of shares (as a positive amount)</source>
+        <translation>股票回购金额（按正数列示）</translation>
+    </message>
+    <message>
+        <source>Share buybacks</source>
+        <translation>股票回购</translation>
+    </message>
+    <message>
+        <source>share buybacks</source>
+        <translation>股票回购</translation>
+    </message>
+    <message>
+        <source>Dividend payout</source>
+        <translation>股利支付率</translation>
+    </message>
+    <message>
+        <source>|Cash dividends paid| ÷ net income</source>
+        <translation>|已付现金股利| ÷ 净利润</translation>
+    </message>
+    <message>
+        <source>Dividends + buybacks ÷ NI</source>
+        <translation>（股利 + 回购）÷ 净利润</translation>
+    </message>
+    <message>
+        <source>(|Dividends| + |buybacks|) ÷ net income</source>
+        <translation>（|股利| + |回购|）÷ 净利润</translation>
+    </message>
+    <message>
+        <source>dividends and buybacks</source>
+        <translation>股利与回购</translation>
+    </message>
+    <message>
+        <source>Dividends + buybacks ÷ FCF</source>
+        <translation>（股利 + 回购）÷ 自由现金流</translation>
+    </message>
+    <message>
+        <source>(|Dividends| + |buybacks|) ÷ free cash flow</source>
+        <translation>（|股利| + |回购|）÷ 自由现金流</translation>
+    </message>
+    <message>
+        <source>Cash &amp; ST investments</source>
+        <translation>现金及短期投资</translation>
+    </message>
+    <message>
+        <source>Receivables</source>
+        <translation>应收账款</translation>
+    </message>
+    <message>
+        <source>Inventory</source>
+        <translation>存货</translation>
+    </message>
+    <message>
+        <source>PP&amp;E</source>
+        <translation>固定资产（PP&amp;E）</translation>
+    </message>
+    <message>
+        <source>Goodwill &amp; intangibles</source>
+        <translation>商誉及无形资产</translation>
+    </message>
+    <message>
+        <source>Other assets</source>
+        <translation>其他资产</translation>
+    </message>
+    <message>
+        <source>Payables &amp; accruals</source>
+        <translation>应付款及应计费用</translation>
+    </message>
+    <message>
+        <source>Short-term debt</source>
+        <translation>短期债务</translation>
+    </message>
+    <message>
+        <source>Long-term debt</source>
+        <translation>长期债务</translation>
+    </message>
+    <message>
+        <source>Other liabilities</source>
+        <translation>其他负债</translation>
+    </message>
+    <message>
+        <source>Equity</source>
+        <translation>股东权益</translation>
+    </message>
+    <message>
+        <source>Cash &amp; fed funds</source>
+        <translation>现金及联邦基金</translation>
+    </message>
+    <message>
+        <source>Short-term investments</source>
+        <translation>短期投资</translation>
+    </message>
+    <message>
+        <source>Loans</source>
+        <translation>贷款</translation>
+    </message>
+    <message>
+        <source>Securities &amp; investments</source>
+        <translation>证券及投资</translation>
+    </message>
+    <message>
+        <source>Deposits</source>
+        <translation>存款</translation>
+    </message>
+    <message>
+        <source>Short-term borrowings</source>
+        <translation>短期借款</translation>
+    </message>
+    <message>
+        <source>Payables</source>
+        <translation>应付账款</translation>
+    </message>
+    <message>
+        <source>left out — overlaps the securities line</source>
+        <translation>与证券科目重叠，已剔除</translation>
+    </message>
+    <message>
+        <source>shareholders' deficit — liabilities exceed assets</source>
+        <translation>股东权益为负，负债超过资产</translation>
+    </message>
+    <message>
+        <source>Loans &amp; other assets</source>
+        <translation>贷款及其他资产</translation>
+    </message>
+    <message>
+        <source>Deposits &amp; other liabilities</source>
+        <translation>存款及其他负债</translation>
+    </message>
+    <message>
+        <source>Piotroski F-score</source>
+        <translation>Piotroski F 评分</translation>
+    </message>
+    <message>
+        <source>Nine pass / fail tests on profitability, funding and efficiency; 8–9 strong, 0–2 weak</source>
+        <translation>对盈利、融资与效率进行九项通过或未通过测试，8–9 分为强，0–2 分为弱</translation>
+    </message>
+    <message>
+        <source>%1 vs %2</source>
+        <translation>%1 对比 %2</translation>
+    </message>
+    <message>
+        <source>last year's ROA on its year-end assets</source>
+        <translation>按上年年末资产计算的上年 ROA</translation>
+    </message>
+    <message>
+        <source>Return on assets &gt; 0</source>
+        <translation>总资产收益率 &gt; 0</translation>
+    </message>
+    <message>
+        <source>Net income before extraordinary items ÷ beginning-of-year total assets</source>
+        <translation>扣除非常项目前的净利润 ÷ 年初总资产</translation>
+    </message>
+    <message>
+        <source>net income or total assets</source>
+        <translation>净利润或总资产</translation>
+    </message>
+    <message>
+        <source>Cash from operations this year</source>
+        <translation>本年经营现金流</translation>
+    </message>
+    <message>
+        <source>Operating cash flow &gt; 0</source>
+        <translation>经营现金流 &gt; 0</translation>
+    </message>
+    <message>
+        <source>ROA improved</source>
+        <translation>ROA 改善</translation>
+    </message>
+    <message>
+        <source>ROA this year &gt; ROA last year</source>
+        <translation>本年 ROA &gt; 上年 ROA</translation>
+    </message>
+    <message>
+        <source>last year's net income or assets</source>
+        <translation>上年净利润或资产</translation>
+    </message>
+    <message>
+        <source>Cash flow &gt; net income</source>
+        <translation>现金流 &gt; 净利润</translation>
+    </message>
+    <message>
+        <source>CFO ÷ beginning assets &gt; ROA (earnings backed by cash)</source>
+        <translation>经营现金流 ÷ 期初资产 &gt; ROA（盈利有现金流支持）</translation>
+    </message>
+    <message>
+        <source>operating cash flow or net income</source>
+        <translation>经营现金流或净利润</translation>
+    </message>
+    <message>
+        <source>Leverage fell</source>
+        <translation>杠杆下降</translation>
+    </message>
+    <message>
+        <source>Long-term debt ÷ average total assets lower than last year</source>
+        <translation>长期债务 ÷ 平均总资产低于上年</translation>
+    </message>
+    <message>
+        <source>no long-term debt either year</source>
+        <translation>两年均无长期债务</translation>
+    </message>
+    <message>
+        <source>Current ratio improved</source>
+        <translation>流动比率改善</translation>
+    </message>
+    <message>
+        <source>Current assets ÷ current liabilities higher than last year</source>
+        <translation>流动资产 ÷ 流动负债高于上年</translation>
+    </message>
+    <message>
+        <source>n/a — banks and insurers do not classify current items</source>
+        <translation>不适用，银行和保险公司不区分流动项目</translation>
+    </message>
+    <message>
+        <source>current assets or liabilities</source>
+        <translation>流动资产或流动负债</translation>
+    </message>
+    <message>
+        <source>No new shares issued</source>
+        <translation>未发行新股</translation>
+    </message>
+    <message>
+        <source>Shares outstanding did not rise (0.1 % tolerance)</source>
+        <translation>发行在外股数未增加（允许 0.1% 误差）</translation>
+    </message>
+    <message>
+        <source>on diluted average shares</source>
+        <translation>按稀释加权平均股数计算</translation>
+    </message>
+    <message>
+        <source>share count</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>Gross margin improved</source>
+        <translation>毛利率改善</translation>
+    </message>
+    <message>
+        <source>Gross profit ÷ revenue higher than last year</source>
+        <translation>毛利润 ÷ 营业收入高于上年</translation>
+    </message>
+    <message>
+        <source>n/a — no gross margin for banks and insurers</source>
+        <translation>不适用，银行和保险公司无毛利率指标</translation>
+    </message>
+    <message>
+        <source>Asset turnover improved</source>
+        <translation>总资产周转率改善</translation>
+    </message>
+    <message>
+        <source>Revenue ÷ beginning-of-year total assets higher than last year</source>
+        <translation>营业收入 ÷ 年初总资产高于上年</translation>
+    </message>
+    <message>
+        <source>revenue or total assets</source>
+        <translation>营业收入或总资产</translation>
+    </message>
+    <message>
+        <source>n/a — two fiscal years of statements are needed</source>
+        <translation>无法计算，需要两个财年的报表</translation>
+    </message>
+    <message>
+        <source>%1 of 9 tests computable</source>
+        <translation>9 项测试中可计算 %1 项</translation>
+    </message>
+    <message>
+        <source>Altman Z-score</source>
+        <translation>Altman Z 评分</translation>
+    </message>
+    <message>
+        <source>n/a — not defined for banks and insurers</source>
+        <translation>不适用，银行和保险公司无此指标</translation>
+    </message>
+    <message>
+        <source>(Current assets − current liabilities) ÷ total assets</source>
+        <translation>（流动资产 − 流动负债）÷ 总资产</translation>
+    </message>
+    <message>
+        <source>X1 working capital ÷ assets</source>
+        <translation>X1 营运资本 ÷ 资产</translation>
+    </message>
+    <message>
+        <source>working capital</source>
+        <translation>营运资本</translation>
+    </message>
+    <message>
+        <source>Retained earnings ÷ total assets</source>
+        <translation>留存收益 ÷ 总资产</translation>
+    </message>
+    <message>
+        <source>X2 retained earnings ÷ assets</source>
+        <translation>X2 留存收益 ÷ 资产</translation>
+    </message>
+    <message>
+        <source>retained earnings</source>
+        <translation>留存收益</translation>
+    </message>
+    <message>
+        <source>EBIT ÷ total assets</source>
+        <translation>EBIT ÷ 总资产</translation>
+    </message>
+    <message>
+        <source>X3 EBIT ÷ assets</source>
+        <translation>X3 EBIT ÷ 资产</translation>
+    </message>
+    <message>
+        <source>X4 book equity ÷ liabilities</source>
+        <translation>X4 权益账面价值 ÷ 负债</translation>
+    </message>
+    <message>
+        <source>X4 market value ÷ liabilities</source>
+        <translation>X4 股权市值 ÷ 负债</translation>
+    </message>
+    <message>
+        <source>Market value of equity ÷ total liabilities</source>
+        <translation>股权市值 ÷ 负债总额</translation>
+    </message>
+    <message>
+        <source>Book value of equity ÷ total liabilities</source>
+        <translation>权益账面价值 ÷ 负债总额</translation>
+    </message>
+    <message>
+        <source>market value</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>total liabilities</source>
+        <translation>负债总额</translation>
+    </message>
+    <message>
+        <source>Revenue ÷ total assets</source>
+        <translation>营业收入 ÷ 总资产</translation>
+    </message>
+    <message>
+        <source>X5 revenue ÷ assets</source>
+        <translation>X5 营业收入 ÷ 资产</translation>
+    </message>
+    <message>
+        <source>Z (1968, public manufacturers)</source>
+        <translation>Z（1968，上市制造企业）</translation>
+    </message>
+    <message>
+        <source>Z = 1.2·X1 + 1.4·X2 + 3.3·X3 + 0.6·X4 + 1.0·X5; safe above 2.99, distress below 1.81</source>
+        <translation>Z = 1.2·X1 + 1.4·X2 + 3.3·X3 + 0.6·X4 + 1.0·X5，高于 2.99 为安全区，低于 1.81 为困境区</translation>
+    </message>
+    <message>
+        <source>Z'' (1995, non-manufacturers)</source>
+        <translation>Z''（1995，非制造企业）</translation>
+    </message>
+    <message>
+        <source>Z'' = 6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4 (book equity); safe above 2.60, distress below 1.10</source>
+        <translation>Z'' = 6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4（账面权益），高于 2.60 为安全区，低于 1.10 为困境区</translation>
+    </message>
+    <message>
+        <source>market value not available</source>
+        <translation>暂无市值数据</translation>
+    </message>
+    <message>
+        <source>not a manufacturer</source>
+        <translation>非制造企业</translation>
+    </message>
+    <message>
+        <source>Beneish M-score</source>
+        <translation>Beneish M 评分</translation>
+    </message>
+    <message>
+        <source>8-variable model (1999)</source>
+        <translation>八变量模型（1999）</translation>
+    </message>
+    <message>
+        <source>M = −4.84 + 0.920·DSRI + 0.528·GMI + 0.404·AQI + 0.892·SGI + 0.115·DEPI − 0.172·SGAI + 4.679·TATA − 0.327·LVGI; above −1.78 = likely manipulator</source>
+        <translation>M = −4.84 + 0.920·DSRI + 0.528·GMI + 0.404·AQI + 0.892·SGI + 0.115·DEPI − 0.172·SGAI + 4.679·TATA − 0.327·LVGI，高于 −1.78 提示可能存在盈余操纵</translation>
+    </message>
+    <message>
+        <source>n/a — not designed for banks and insurers</source>
+        <translation>不适用，该模型未针对银行和保险公司设计</translation>
+    </message>
+    <message>
+        <source>last year's receivables</source>
+        <translation>上年应收账款</translation>
+    </message>
+    <message>
+        <source>last year's revenue</source>
+        <translation>上年营业收入</translation>
+    </message>
+    <message>
+        <source>last year's gross profit</source>
+        <translation>上年毛利润</translation>
+    </message>
+    <message>
+        <source>last year's current assets</source>
+        <translation>上年流动资产</translation>
+    </message>
+    <message>
+        <source>last year's PP&amp;E</source>
+        <translation>上年固定资产</translation>
+    </message>
+    <message>
+        <source>last year's total assets</source>
+        <translation>上年总资产</translation>
+    </message>
+    <message>
+        <source>last year's depreciation</source>
+        <translation>上年折旧</translation>
+    </message>
+    <message>
+        <source>last year's SG&amp;A</source>
+        <translation>上年销售及管理费用</translation>
+    </message>
+    <message>
+        <source>last year's current liabilities</source>
+        <translation>上年流动负债</translation>
+    </message>
+    <message>
+        <source>n/a — needs positive revenue and gross profit in both years</source>
+        <translation>无法计算，两年的营业收入和毛利润均须为正</translation>
+    </message>
+    <message>
+        <source>DSRI receivables ÷ sales index</source>
+        <translation>DSRI 应收账款与销售额比率指数</translation>
+    </message>
+    <message>
+        <source>(Receivables ÷ revenue) this year ÷ last year</source>
+        <translation>本年（应收账款 ÷ 营业收入）÷ 上年同一比率</translation>
+    </message>
+    <message>
+        <source>GMI gross margin index</source>
+        <translation>GMI 毛利率指数</translation>
+    </message>
+    <message>
+        <source>Gross margin last year ÷ this year</source>
+        <translation>上年毛利率 ÷ 本年毛利率</translation>
+    </message>
+    <message>
+        <source>AQI asset quality index</source>
+        <translation>AQI 资产质量指数</translation>
+    </message>
+    <message>
+        <source>Share of soft assets (not current, PP&amp;E or investments) this year ÷ last year</source>
+        <translation>本年软资产占比 ÷ 上年软资产占比（软资产不含流动资产、固定资产及投资）</translation>
+    </message>
+    <message>
+        <source>SGI sales growth index</source>
+        <translation>SGI 销售增长指数</translation>
+    </message>
+    <message>
+        <source>Revenue this year ÷ last year</source>
+        <translation>本年营业收入 ÷ 上年营业收入</translation>
+    </message>
+    <message>
+        <source>DEPI depreciation index</source>
+        <translation>DEPI 折旧指数</translation>
+    </message>
+    <message>
+        <source>Depreciation rate last year ÷ this year</source>
+        <translation>上年折旧率 ÷ 本年折旧率</translation>
+    </message>
+    <message>
+        <source>SGAI SG&amp;A index</source>
+        <translation>SGAI 销售及管理费用指数</translation>
+    </message>
+    <message>
+        <source>(SG&amp;A ÷ revenue) this year ÷ last year</source>
+        <translation>本年（销售及管理费用 ÷ 营业收入）÷ 上年同一比率</translation>
+    </message>
+    <message>
+        <source>TATA total accruals ÷ assets</source>
+        <translation>TATA 应计总额 ÷ 资产</translation>
+    </message>
+    <message>
+        <source>(Income from continuing operations − CFO) ÷ total assets</source>
+        <translation>（持续经营收益 − 经营现金流）÷ 总资产</translation>
+    </message>
+    <message>
+        <source>LVGI leverage index</source>
+        <translation>LVGI 杠杆指数</translation>
+    </message>
+    <message>
+        <source>((Current liabilities + long-term debt) ÷ assets) this year ÷ last year</source>
+        <translation>本年［（流动负债 + 长期债务）÷ 资产］÷ 上年同一比率</translation>
+    </message>
+    <message>
+        <source>n/a — division by zero</source>
+        <translation>无法计算，除数为零</translation>
+    </message>
+    <message>
+        <source>n/a — %1 cannot be computed</source>
+        <translation>无法计算，缺少可用的%1</translation>
+    </message>
+    <message>
+        <source>n/a — no annual balance sheet</source>
+        <translation>暂无年度资产负债表</translation>
+    </message>
+    <message>
+        <source>n/a — zero a year earlier</source>
+        <translation>无法计算，上年同期值为零</translation>
+    </message>
+    <message>
+        <source>n/a — turned negative</source>
+        <translation>不可比，转为负值</translation>
+    </message>
+    <message>
+        <source>n/a — turned positive</source>
+        <translation>不可比，转为正值</translation>
+    </message>
+    <message>
+        <source>n/a — needs two readings</source>
+        <translation>无法计算，需要两个观测值</translation>
+    </message>
+    <message>
+        <source>n/a — less than two years of history</source>
+        <translation>无法计算，历史数据不足两年</translation>
+    </message>
+    <message>
+        <source>n/a — a negative or zero end point</source>
+        <translation>无法计算，起始值或期末值为零或负数</translation>
+    </message>
+    <message>
+        <source>Safe</source>
+        <translation>安全区</translation>
+    </message>
+    <message>
+        <source>Grey zone</source>
+        <translation>灰色地带</translation>
+    </message>
+    <message>
+        <source>Distress</source>
+        <translation>困境区</translation>
+    </message>
+    <message>
+        <source>n/a</source>
+        <translation>不适用</translation>
+    </message>
+    <message>
+        <source>No quarterly statements — the company reports half-yearly, or the source has none.</source>
+        <translation>暂无季报，公司可能按半年披露，或数据源未提供季报。</translation>
+    </message>
+    <message>
+        <source>Interest income</source>
+        <translation>利息收入</translation>
+    </message>
+    <message>
+        <source>Interest expense</source>
+        <translation>利息费用</translation>
+    </message>
+    <message>
+        <source>Non-interest income</source>
+        <translation>非利息收入</translation>
+    </message>
+    <message>
+        <source>Total revenue</source>
+        <translation>营业总收入</translation>
+    </message>
+    <message>
+        <source>Non-interest expense</source>
+        <translation>非利息支出</translation>
+    </message>
+    <message>
+        <source>Credit-loss provisions</source>
+        <translation>信用损失准备</translation>
+    </message>
+    <message>
+        <source>Other items</source>
+        <translation>其他项目</translation>
+    </message>
+    <message>
+        <source>Provisions &amp; other</source>
+        <translation>拨备及其他</translation>
+    </message>
+    <message>
+        <source>Benefits, claims &amp; expenses</source>
+        <translation>给付、赔款及费用</translation>
+    </message>
+    <message>
+        <source>Cost of revenue</source>
+        <translation>营业成本</translation>
+    </message>
+    <message>
+        <source>Research &amp; development</source>
+        <translation>研发费用</translation>
+    </message>
+    <message>
+        <source>Other operating expenses</source>
+        <translation>其他营业费用</translation>
+    </message>
+    <message>
+        <source>Operating expenses</source>
+        <translation>营业费用</translation>
+    </message>
+    <message>
+        <source>Other non-operating items</source>
+        <translation>其他营业外项目</translation>
+    </message>
+    <message>
+        <source>Income tax</source>
+        <translation>所得税</translation>
+    </message>
+    <message>
+        <source>Costs &amp; other items</source>
+        <translation>成本及其他项目</translation>
+    </message>
+    <message>
+        <source>Minorities, preferred &amp; other</source>
+        <translation>少数股东、优先股及其他</translation>
+    </message>
+    <message>
+        <source>Opening cash</source>
+        <translation>期初现金</translation>
+    </message>
+    <message>
+        <source>Acquisitions</source>
+        <translation>收购</translation>
+    </message>
+    <message>
+        <source>Dividends</source>
+        <translation>股利</translation>
+    </message>
+    <message>
+        <source>Buybacks</source>
+        <translation>回购</translation>
+    </message>
+    <message>
+        <source>Debt issued − repaid</source>
+        <translation>新增债务 − 偿还债务</translation>
+    </message>
+    <message>
+        <source>Investments, other &amp; FX</source>
+        <translation>投资、其他及汇率影响</translation>
+    </message>
+    <message>
+        <source>Closing cash</source>
+        <translation>期末现金</translation>
+    </message>
+    <message>
+        <source>REVENUE</source>
+        <translation>营业收入</translation>
+    </message>
+    <message>
+        <source>GROSS MARGIN</source>
+        <translation>毛利率</translation>
+    </message>
+    <message>
+        <source>OPERATING MARGIN</source>
+        <translation>营业利润率</translation>
+    </message>
+    <message>
+        <source>NET MARGIN</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>EPS (DILUTED)</source>
+        <translation>稀释 EPS</translation>
+    </message>
+    <message>
+        <source>Diluted earnings per share, reporting currency</source>
+        <translation>稀释每股收益，以财报币种计</translation>
+    </message>
+    <message>
+        <source>FREE CASH FLOW</source>
+        <translation>自由现金流</translation>
+    </message>
+    <message>
+        <source>Operating cash flow − capital expenditure</source>
+        <translation>经营现金流 − 资本支出</translation>
+    </message>
+    <message>
+        <source>FCF MARGIN</source>
+        <translation>自由现金流率</translation>
+    </message>
+    <message>
+        <source>ROE</source>
+        <translation>ROE</translation>
+    </message>
+    <message>
+        <source>ROIC</source>
+        <translation>ROIC</translation>
+    </message>
+    <message>
+        <source>NET DEBT / EBITDA</source>
+        <translation>净债务 / EBITDA</translation>
+    </message>
+    <message>
+        <source>INTEREST COVER</source>
+        <translation>利息保障倍数</translation>
+    </message>
+    <message>
+        <source>CASH CONVERSION</source>
+        <translation>净现比</translation>
+    </message>
+    <message>
+        <source>Total (net) revenue</source>
+        <translation>营业总收入（净额）</translation>
+    </message>
+    <message>
+        <source>NET INTEREST INCOME</source>
+        <translation>利息净收入</translation>
+    </message>
+    <message>
+        <source>Interest income − interest expense</source>
+        <translation>利息收入 − 利息费用</translation>
+    </message>
+    <message>
+        <source>NII SHARE</source>
+        <translation>利息净收入占比</translation>
+    </message>
+    <message>
+        <source>EFFICIENCY RATIO</source>
+        <translation>成本收入比</translation>
+    </message>
+    <message>
+        <source>ROTE</source>
+        <translation>ROTE</translation>
+    </message>
+    <message>
+        <source>ROA</source>
+        <translation>ROA</translation>
+    </message>
+    <message>
+        <source>EQUITY / ASSETS</source>
+        <translation>权益 / 资产</translation>
+    </message>
+    <message>
+        <source>BOOK VALUE / SHARE</source>
+        <translation>每股净资产</translation>
+    </message>
+    <message>
+        <source>PAYOUT (DIV + BUYBACK)</source>
+        <translation>派付率（股利及回购）</translation>
+    </message>
+    <message>
+        <source>TOTAL EXPENSES</source>
+        <translation>费用总额</translation>
+    </message>
+    <message>
+        <source>Benefits, claims and operating expenses</source>
+        <translation>给付、赔款及营业费用</translation>
+    </message>
+    <message>
+        <source>EXPENSE RATIO</source>
+        <translation>费用率</translation>
+    </message>
+    <message>
+        <source>PRETAX MARGIN</source>
+        <translation>税前利润率</translation>
+    </message>
+    <message>
+        <source>average balances</source>
+        <translation>平均余额</translation>
+    </message>
+    <message>
+        <source>quoted in %1, reports in %2</source>
+        <translation>以 %1 报价，以 %2 编制财报</translation>
+    </message>
+    <message>
+        <source>crore</source>
+        <translation>千万</translation>
+    </message>
+    <message>
+        <source>billions</source>
+        <translation>十亿</translation>
+    </message>
+    <message>
+        <source>millions</source>
+        <translation>百万</translation>
+    </message>
+    <message>
+        <source>thousands</source>
+        <translation>千</translation>
+    </message>
+    <message>
+        <source>units</source>
+        <translation>原单位</translation>
+    </message>
+    <message>
+        <source>%1 d</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>ASSETS</source>
+        <translation>资产</translation>
+    </message>
+    <message>
+        <source>RATIO</source>
+        <translation>比率</translation>
+    </message>
+    <message>
+        <source>TREND</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <source>Click to select this period</source>
+        <translation>点击选择该期间</translation>
+    </message>
+    <message>
+        <source>Uses average balances (this and the previous period end).</source>
+        <translation>按平均余额（本期期末与上期期末的平均值）计算。</translation>
+    </message>
+    <message>
+        <source>≥ 1.0x: profits backed by cash</source>
+        <translation>≥ 1.0 倍，利润有现金流支持</translation>
+    </message>
+    <message>
+        <source>≥ 90 %: earnings turn into free cash</source>
+        <translation>≥ 90%，利润能转化为自由现金流</translation>
+    </message>
+    <message>
+        <source>≤ 0: earnings not ahead of cash</source>
+        <translation>≤ 0，利润未超过经营现金流</translation>
+    </message>
+    <message>
+        <source>&lt; 0.8x may be under-investing</source>
+        <translation>&lt; 0.8 倍，可能投资不足</translation>
+    </message>
+    <message>
+        <source>&gt; 5 %: heavy non-cash pay</source>
+        <translation>&gt; 5%，非现金薪酬占比较高</translation>
+    </message>
+    <message>
+        <source>&gt; 10 pp: receivables outgrow sales</source>
+        <translation>&gt; 10 个百分点，应收账款增长快于营收</translation>
+    </message>
+    <message>
+        <source>Revenue growth</source>
+        <translation>营收增长率</translation>
+    </message>
+    <message>
+        <source>Earnings growth</source>
+        <translation>盈利增长率</translation>
+    </message>
+    <message>
+        <source>balance sheet</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>cash-flow statement</source>
+        <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>income statement</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>LINE ITEM</source>
+        <translation>报表项目</translation>
+    </message>
+    <message>
+        <source>YOY</source>
+        <translation>同比</translation>
+    </message>
+    <message>
+        <source>CAGR</source>
+        <translation>CAGR</translation>
+    </message>
+    <message>
+        <source>Selected period vs the same period a year earlier</source>
+        <translation>所选期间与上年同期对比</translation>
+    </message>
+    <message>
+        <source>Compound annual growth from the first positive reading to the selected period</source>
+        <translation>从首次出现正值的期间至所选期间的复合年增长率</translation>
+    </message>
+    <message>
+        <source>PINNED  (right-click or P to unpin)</source>
+        <translation>已置顶（右键或按 P 取消置顶）</translation>
+    </message>
+    <message>
+        <source>Click to collapse or expand this section</source>
+        <translation>点击折叠或展开本节</translation>
+    </message>
+    <message>
+        <source>%1
+Yahoo line: "%2" · %3</source>
+        <translation>%1
+Yahoo 原始科目“%2” · %3</translation>
+    </message>
+    <message>
+        <source>As reported: %1 %2</source>
+        <translation>披露值为 %1 %2</translation>
+    </message>
+    <message>
+        <source>Not reported for this period</source>
+        <translation>本期未披露</translation>
+    </message>
+    <message>
+        <source>= %1 of revenue</source>
+        <translation>占营业收入的 %1</translation>
+    </message>
+    <message>
+        <source>= %1 of total assets</source>
+        <translation>占总资产的 %1</translation>
+    </message>
+    <message>
+        <source>Source: Yahoo Finance · %1 · line "%2"</source>
+        <translation>数据来自 Yahoo Finance · %1 · 原始科目“%2”</translation>
+    </message>
+    <message>
+        <source>%1 — as reported, oldest to newest</source>
+        <translation>%1 按披露值从早到晚排列</translation>
+    </message>
+    <message>
+        <source>As reported: %1</source>
+        <translation>披露值为 %1</translation>
+    </message>
+    <message>
+        <source>As reported: %1 shares</source>
+        <translation>披露值为 %1 股</translation>
+    </message>
+</context>
+<context>
     <name>EquitySentimentTab</name>
     <message>
         <source>ALIGNED</source>
@@ -18591,6 +20963,776 @@ Free key at: www.eia.gov/opendata/register.php</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::EquityDataTab</name>
+    <message>
+        <source>LOAD</source>
+        <translation>加载</translation>
+    </message>
+    <message>
+        <source>Load this tab's data.</source>
+        <translation>加载本页数据。</translation>
+    </message>
+    <message>
+        <source>Load this tab's data. Each data call is billed like a /market call.</source>
+        <translation>加载本页数据。每次请求按 /market 接口标准计费。</translation>
+    </message>
+    <message>
+        <source>⟳ REFRESH</source>
+        <translation>⟳ 刷新</translation>
+    </message>
+    <message>
+        <source>Refresh this tab's data.</source>
+        <translation>刷新本页数据。</translation>
+    </message>
+    <message>
+        <source>Ask for newer data. Each data call is billed like a /market call; while the source has nothing newer the answer comes from this terminal's copy, free.</source>
+        <translation>请求最新数据。每次请求按 /market 接口标准计费。若数据源没有更新，免费使用本机副本。</translation>
+    </message>
+    <message>
+        <source>Nothing is loaded for %1 yet. This tab's data is billed per load, like a /market call — press LOAD to fetch it.</source>
+        <translation>尚未加载 %1 的数据。本页按次计费，费用与调用 /market 相同。点击“加载”获取数据。</translation>
+    </message>
+    <message>
+        <source>Did you mean: %1?</source>
+        <translation>你要找的是 %1 吗？</translation>
+    </message>
+    <message>
+        <source>Could not refresh — %1</source>
+        <translation>刷新失败，%1</translation>
+    </message>
+    <message>
+        <source>Example: %1</source>
+        <translation>示例为 %1</translation>
+    </message>
+    <message>
+        <source>saved from your last load — REFRESH asks for newer data (billed)</source>
+        <translation>上次加载时保存的副本，点击“刷新”请求最新数据（计费）</translation>
+    </message>
+    <message>
+        <source>Fetched from the source at %1 (your time).</source>
+        <translation>于本地时间 %1 从数据源获取。</translation>
+    </message>
+    <message>
+        <source>The server re-reads this data every %1.</source>
+        <translation>服务器每隔 %1 从数据源重新读取一次。</translation>
+    </message>
+    <message>
+        <source>Shown from this terminal's copy — no new request was made.</source>
+        <translation>当前显示本机副本，未发起新请求。</translation>
+    </message>
+    <message>
+        <source>The source is failing, so the server returned its last good copy.</source>
+        <translation>数据源异常，服务器返回了上次成功获取的副本。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::EquityDividendsTab</name>
+    <message>
+        <source>Dividend data unavailable for %1: %2</source>
+        <translation>无法获取 %1 的分红数据，%2</translation>
+    </message>
+    <message>
+        <source>Loading dividends for %1…</source>
+        <translation>正在加载 %1 的分红记录…</translation>
+    </message>
+    <message>
+        <source>No dividends on record</source>
+        <translation>暂无分红记录</translation>
+    </message>
+    <message>
+        <source>%1 has paid no dividend that Yahoo Finance records.</source>
+        <translation>Yahoo Finance 没有 %1 的派息记录。</translation>
+    </message>
+    <message>
+        <source>TRAILING 12M</source>
+        <translation>过去 12 个月</translation>
+    </message>
+    <message>
+        <source>yield %1</source>
+        <translation>股息率 %1</translation>
+    </message>
+    <message>
+        <source>Dividends with an ex-date in the last 12 months, in the quote's units</source>
+        <translation>除息日在过去 12 个月内的股息，以报价单位表示</translation>
+    </message>
+    <message>
+        <source>FORWARD RATE</source>
+        <translation>预期年股息</translation>
+    </message>
+    <message>
+        <source>Annual dividend rate Yahoo reports (the quote's major currency)</source>
+        <translation>Yahoo 公布的年股息，按报价币种的主要货币单位计</translation>
+    </message>
+    <message>
+        <source>PAYOUT (EPS)</source>
+        <translation>股利支付率（EPS）</translation>
+    </message>
+    <message>
+        <source>Dividends ÷ earnings per share (trailing)</source>
+        <translation>每股股息 ÷ 过去 12 个月每股收益</translation>
+    </message>
+    <message>
+        <source>PAYOUT (FCF)</source>
+        <translation>股利支付率（FCF）</translation>
+    </message>
+    <message>
+        <source>Cash dividends paid ÷ free cash flow</source>
+        <translation>已付现金股利 ÷ 自由现金流</translation>
+    </message>
+    <message>
+        <source>GROWTH (CAGR)</source>
+        <translation>复合年增长率（CAGR）</translation>
+    </message>
+    <message>
+        <source>3y %1 · 5y %2 · 10y %3</source>
+        <translation>3 年 %1 · 5 年 %2 · 10 年 %3</translation>
+    </message>
+    <message>
+        <source>Compound growth of calendar-year totals to the last complete year</source>
+        <translation>截至上一完整自然年，按历年股息总额计算的复合增长率</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n year(s)</source>
+        <translation>
+            <numerusform>%n 年</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>GROWTH STREAK</source>
+        <translation>连续未减派年数</translation>
+    </message>
+    <message>
+        <source>Consecutive complete calendar years with no cut in the total dividend</source>
+        <translation>股息总额未减少的连续完整自然年数</translation>
+    </message>
+    <message>
+        <source>LAST EX-DATE</source>
+        <translation>上次除息日</translation>
+    </message>
+    <message>
+        <source>NEXT EX-DATE</source>
+        <translation>下次除息日</translation>
+    </message>
+    <message>
+        <source>pay %1</source>
+        <translation>派息日 %1</translation>
+    </message>
+    <message>
+        <source>Dividends per share</source>
+        <translation>每股股息</translation>
+    </message>
+    <message>
+        <source>%1 YTD</source>
+        <translation>%1 年初至今</translation>
+    </message>
+    <message>
+        <source>Trailing yield</source>
+        <translation>过去 12 个月股息率</translation>
+    </message>
+    <message>
+        <source>avg %1</source>
+        <translation>平均 %1</translation>
+    </message>
+    <message>
+        <source>Waiting for price history…</source>
+        <translation>正在等待历史股价…</translation>
+    </message>
+    <message>
+        <source>AMOUNT</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>CHANGE VS A YEAR EARLIER</source>
+        <translation>同比变动</translation>
+    </message>
+    <message>
+        <source>EX-DATE</source>
+        <translation>除息日</translation>
+    </message>
+    <message>
+        <source>YEAR TOTAL</source>
+        <translation>全年合计</translation>
+    </message>
+    <message>
+        <source>Per-share amounts as Yahoo Finance quotes them (%1), split-adjusted</source>
+        <translation>每股金额使用 Yahoo Finance 的报价单位（%1），已按拆股调整</translation>
+    </message>
+    <message>
+        <source>quote units</source>
+        <translation>报价单位</translation>
+    </message>
+    <message>
+        <source>%1 is 1/%2 of a %3</source>
+        <translation>1 %1 等于 1/%2 %3</translation>
+    </message>
+    <message>
+        <source>the yield history divides by dividend-adjusted closes, so older yields read slightly high</source>
+        <translation>历史股息率以股息调整后的收盘价为分母，较早时期的数值略偏高</translation>
+    </message>
+    <message>
+        <source>DIVIDENDS PER SHARE BY YEAR</source>
+        <translation>历年每股股息</translation>
+    </message>
+    <message>
+        <source>TRAILING DIVIDEND YIELD</source>
+        <translation>过去 12 个月股息率走势</translation>
+    </message>
+    <message>
+        <source>PAYMENT HISTORY</source>
+        <translation>派息记录</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::EquityEarningsTab</name>
+    <message>
+        <source>Earnings data unavailable for %1: %2</source>
+        <translation>无法获取 %1 的盈利数据，%2</translation>
+    </message>
+    <message>
+        <source>Loading earnings for %1…</source>
+        <translation>正在加载 %1 的盈利数据…</translation>
+    </message>
+    <message>
+        <source>LAST REPORT</source>
+        <translation>上次财报</translation>
+    </message>
+    <message>
+        <source>next date not announced yet</source>
+        <translation>尚未公布下次披露日期</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) ago</source>
+        <translation>
+            <numerusform>%n 天前</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>EPS est. %1</source>
+        <translation>预期 EPS %1</translation>
+    </message>
+    <message>
+        <source>NEXT REPORT</source>
+        <translation>下次财报</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) away</source>
+        <translation>
+            <numerusform>还有 %n 天</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>预期值</translation>
+    </message>
+    <message>
+        <source>Actual</source>
+        <translation>实际值</translation>
+    </message>
+    <message>
+        <source>Surprise</source>
+        <translation>预期差</translation>
+    </message>
+    <message>
+        <source>EPS ACTUAL</source>
+        <translation>实际 EPS</translation>
+    </message>
+    <message>
+        <source>EPS ESTIMATE</source>
+        <translation>预期 EPS</translation>
+    </message>
+    <message>
+        <source>QUARTER</source>
+        <translation>季度</translation>
+    </message>
+    <message>
+        <source>REPORTED</source>
+        <translation>披露日</translation>
+    </message>
+    <message>
+        <source>SURPRISE</source>
+        <translation>预期差</translation>
+    </message>
+    <message>
+        <source>−1/+1 DAY</source>
+        <translation>前后各 1 日</translation>
+    </message>
+    <message>
+        <source>−5/+5 DAYS</source>
+        <translation>前后各 5 日</translation>
+    </message>
+    <message>
+        <source>Estimated from the trading volume — Yahoo no longer serves this report date</source>
+        <translation>Yahoo 已不再提供本次披露日期，日期根据成交量估算</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>BEAT RATE</source>
+        <translation>超预期比例</translation>
+    </message>
+    <message>
+        <source>Quarters whose reported EPS beat the consensus estimate</source>
+        <translation>实际 EPS 高于市场一致预期的季度占比</translation>
+    </message>
+    <message>
+        <source>LAST SURPRISE</source>
+        <translation>上次预期差</translation>
+    </message>
+    <message>
+        <source>AVG MOVE −1/+1 DAY</source>
+        <translation>前后各 1 日平均涨跌幅</translation>
+    </message>
+    <message>
+        <source>avg absolute %1</source>
+        <translation>平均绝对涨跌幅 %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Close the day before the report to the close the day after, averaged over %n report(s)</source>
+        <translation>
+            <numerusform>从披露前一天收盘至披露后一天收盘的涨跌幅，取 %n 次披露的平均值</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>AVG MOVE −5/+5 DAYS</source>
+        <translation>前后各 5 日平均涨跌幅</translation>
+    </message>
+    <message>
+        <source>No quarterly EPS history (half-yearly reporters have none)</source>
+        <translation>无季度 EPS 记录（按半年披露的公司无此数据）</translation>
+    </message>
+    <message>
+        <source>No estimates on record</source>
+        <translation>暂无预期数据</translation>
+    </message>
+    <message>
+        <source>EPS in %1 (the reporting currency)</source>
+        <translation>EPS 以 %1 计（财报币种）</translation>
+    </message>
+    <message>
+        <source>* report date estimated from the trading volume after the quarter end</source>
+        <translation>* 依据季末后的成交量估算披露日期</translation>
+    </message>
+    <message>
+        <source>reactions from daily closes; fiscal quarters follow the fiscal year ending in %1</source>
+        <translation>股价反应按每日收盘价计算，财季以 %1 结束的财年为准</translation>
+    </message>
+    <message>
+        <source>EPS — ESTIMATE VS ACTUAL</source>
+        <translation>每股收益（EPS）预期与实际</translation>
+    </message>
+    <message>
+        <source>SURPRISE (%)</source>
+        <translation>预期差（%）</translation>
+    </message>
+    <message>
+        <source>EARNINGS HISTORY AND PRICE REACTION</source>
+        <translation>历史盈利与股价反应</translation>
+    </message>
+    <message>
+        <source>EPS in the reporting currency</source>
+        <translation>EPS 以财报币种计</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::EquityFilingsTab</name>
+    <message>
+        <source>QUARTER</source>
+        <translation>季报</translation>
+    </message>
+    <message>
+        <source>REPORTED</source>
+        <translation>披露日</translation>
+    </message>
+    <message>
+        <source>Open a US-listed symbol to see its SEC filings.</source>
+        <translation>选择在美国上市的证券以查看其 SEC 披露文件。</translation>
+    </message>
+    <message>
+        <source>RECENT FILINGS</source>
+        <translation>近期披露文件</translation>
+    </message>
+    <message>
+        <source>KEY FINANCIALS — 10-K / 10-Q (XBRL)</source>
+        <translation>主要财务数据 · 10-K / 10-Q（XBRL）</translation>
+    </message>
+    <message>
+        <source>8-K CURRENT EVENTS</source>
+        <translation>8-K 重大事项</translation>
+    </message>
+    <message>
+        <source>INSIDER ACTIVITY — FORM 4</source>
+        <translation>内部人交易 · Form 4</translation>
+    </message>
+    <message>
+        <source>INSTITUTIONAL HOLDERS — 13F</source>
+        <translation>机构持股 · 13F</translation>
+    </message>
+    <message>
+        <source>SEC FILINGS</source>
+        <translation>SEC 披露文件</translation>
+    </message>
+    <message>
+        <source>EDGAR ↗</source>
+        <translation>EDGAR ↗</translation>
+    </message>
+    <message>
+        <source>Open this company's filing index on sec.gov</source>
+        <translation>在 sec.gov 打开该公司的披露文件索引</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Re-fetch every panel from SEC EDGAR, bypassing the cache</source>
+        <translation>跳过缓存，从 SEC EDGAR 重新获取所有面板的数据</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>All forms (excl. insider Forms 3/4/5/144)</source>
+        <translation>全部表格（不含内部人表格 3/4/5/144）</translation>
+    </message>
+    <message>
+        <source>Annual &amp; quarterly reports</source>
+        <translation>年报及季报</translation>
+    </message>
+    <message>
+        <source>Current reports (8-K)</source>
+        <translation>重大事项报告（8-K）</translation>
+    </message>
+    <message>
+        <source>Proxy statements</source>
+        <translation>委托投票说明书</translation>
+    </message>
+    <message>
+        <source>Registrations &amp; prospectuses</source>
+        <translation>注册文件及招股说明书</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Ownership (13D/13G/13F)</source>
+        <translation>持股披露（13D/13G/13F）</translation>
+    </message>
+    <message>
+        <source>Double-click to open the filing on sec.gov · right-click for more</source>
+        <translation>双击在 sec.gov 打开文件，右键查看更多操作</translation>
+    </message>
+    <message>
+        <source>Double-click to open the 8-K on sec.gov</source>
+        <translation>双击在 sec.gov 打开 8-K</translation>
+    </message>
+    <message>
+        <source>Double-click to open the Form 4 on sec.gov</source>
+        <translation>双击在 sec.gov 打开 Form 4</translation>
+    </message>
+    <message>
+        <source>Double-click a position to research it</source>
+        <translation>双击持仓以研究该证券</translation>
+    </message>
+    <message>
+        <source>No 8-K filings in the recent filing history.</source>
+        <translation>近期披露记录中没有 8-K 文件。</translation>
+    </message>
+    <message>
+        <source>refresh failed — showing copy from %1</source>
+        <translation>刷新失败，显示 %1 的副本</translation>
+    </message>
+    <message>
+        <source>Loading from SEC EDGAR…</source>
+        <translation>正在从 SEC EDGAR 加载…</translation>
+    </message>
+    <message>
+        <source>Could not load this panel.</source>
+        <translation>无法加载此面板。</translation>
+    </message>
+    <message>
+        <source>cached copy from %1 — refreshing…</source>
+        <translation>正在刷新，当前显示 %1 的缓存副本…</translation>
+    </message>
+    <message>
+        <source>refreshing…</source>
+        <translation>正在刷新…</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>DESCRIPTION / 8-K ITEMS</source>
+        <translation>说明 / 8-K 条目</translation>
+    </message>
+    <message>
+        <source>FILED</source>
+        <translation>提交日</translation>
+    </message>
+    <message>
+        <source>FORM</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>PERIOD</source>
+        <translation>报告期</translation>
+    </message>
+    <message>
+        <source>EVENT (8-K ITEMS)</source>
+        <translation>事项（8-K 条目）</translation>
+    </message>
+    <message>
+        <source>INSIDER</source>
+        <translation>内部人</translation>
+    </message>
+    <message>
+        <source>ROLE</source>
+        <translation>职务</translation>
+    </message>
+    <message>
+        <source>SHARES</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>TRADE DATE</source>
+        <translation>交易日</translation>
+    </message>
+    <message>
+        <source>TXN</source>
+        <translation>交易类型</translation>
+    </message>
+    <message>
+        <source>OWNED AFTER</source>
+        <translation>交易后持股</translation>
+    </message>
+    <message>
+        <source>PRICE</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>% OUT</source>
+        <translation>占总股数</translation>
+    </message>
+    <message>
+        <source>HOLDER</source>
+        <translation>持有人</translation>
+    </message>
+    <message>
+        <source>Δ SHARES QoQ</source>
+        <translation>持股数环比变动</translation>
+    </message>
+    <message>
+        <source>POSITION</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>TICKER</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>VALUE (USD)</source>
+        <translation>市值（USD）</translation>
+    </message>
+    <message>
+        <source>CIK %1</source>
+        <translation>CIK %1</translation>
+    </message>
+    <message>
+        <source>SIC %1</source>
+        <translation>SIC %1</translation>
+    </message>
+    <message>
+        <source>SIC %1 %2</source>
+        <translation>SIC %1 %2</translation>
+    </message>
+    <message>
+        <source>FY ends %1-%2</source>
+        <translation>财年结束日 %1-%2</translation>
+    </message>
+    <message>
+        <source>LATEST: %1</source>
+        <translation>最新披露 %1</translation>
+    </message>
+    <message>
+        <source>Open the latest annual/quarterly report or proxy on sec.gov</source>
+        <translation>在 sec.gov 打开最新的年报、季报或委托投票说明书</translation>
+    </message>
+    <message>
+        <source>[Amended] </source>
+        <translation>[修订] </translation>
+    </message>
+    <message>
+        <source>(no items listed)</source>
+        <translation>（未列明条目）</translation>
+    </message>
+    <message>
+        <source>Items %1</source>
+        <translation>条目 %1</translation>
+    </message>
+    <message>
+        <source>%1 · items %2</source>
+        <translation>%1 · 条目 %2</translation>
+    </message>
+    <message>
+        <source>%1 shown · %2 insider forms in the Form 4 panel</source>
+        <translation>已显示 %1 份 · 另有 %2 份内部人表格位于 Form 4 面板</translation>
+    </message>
+    <message>
+        <source>%1 %2 FY%3</source>
+        <translation>%1 %2 FY%3</translation>
+    </message>
+    <message>
+        <source>%1 FY%2</source>
+        <translation>%1 FY%2</translation>
+    </message>
+    <message>
+        <source>ANNUAL</source>
+        <translation>年报</translation>
+    </message>
+    <message>
+        <source>METRIC</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>YoY</source>
+        <translation>同比</translation>
+    </message>
+    <message>
+        <source>12 months to %1 · filed %2</source>
+        <translation>截至 %1 的 12 个月 · 提交日 %2</translation>
+    </message>
+    <message>
+        <source>Quarter to %1 · filed %2</source>
+        <translation>截至 %1 的季度 · 提交日 %2</translation>
+    </message>
+    <message>
+        <source>n/m</source>
+        <translation>不可比</translation>
+    </message>
+    <message>
+        <source>Prior period: %1</source>
+        <translation>上年同期为 %1</translation>
+    </message>
+    <message>
+        <source> (%1M YTD)</source>
+        <translation>（年内累计 %1 个月）</translation>
+    </message>
+    <message>
+        <source>%1 · %2 months</source>
+        <translation>%1 · %2 个月</translation>
+    </message>
+    <message>
+        <source>%1 · balance at period end</source>
+        <translation>%1 · 期末余额</translation>
+    </message>
+    <message>
+        <source>Source: SEC XBRL company facts (%1), values as filed. YoY compares the same period a year earlier; "n/m" = prior period zero or negative.</source>
+        <translation>数据来自 SEC XBRL 公司披露数据（%1），按原披露值显示。同比基准为上年同期，“不可比”表示上年同期数值为零或负数。</translation>
+    </message>
+    <message>
+        <source>Shares outstanding %1 as of %2 (cover page).</source>
+        <translation>截至 %2 的发行在外股数为 %1（封面）。</translation>
+    </message>
+    <message>
+        <source>No 10-Q on file — foreign private issuers report interim results on Form 6-K without XBRL.</source>
+        <translation>未备案 10-Q。外国私人发行人通过 6-K 报告中期业绩，不含 XBRL。</translation>
+    </message>
+    <message>
+        <source>open %1</source>
+        <translation>打开 %1</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n trade(s) · %1 shares · %2</source>
+        <translation>
+            <numerusform>%n 笔交易 · %1 股 · %2</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>OPEN-MARKET BUYS (P): %1</source>
+        <translation>公开市场买入（P）%1</translation>
+    </message>
+    <message>
+        <source>OPEN-MARKET SELLS (S): %1</source>
+        <translation>公开市场卖出（S）%1</translation>
+    </message>
+    <message>
+        <source>Last %1 Form 4 filings (%2 → %3), %4 insider(s).</source>
+        <translation>最近 %1 份 Form 4（%2 → %3），共 %4 名内部人。</translation>
+    </message>
+    <message>
+        <source>%1 of %2 sales under Rule 10b5-1 plans (pre-scheduled).</source>
+        <translation>%2 笔卖出中有 %1 笔按规则 10b5-1 预先制定的计划执行。</translation>
+    </message>
+    <message>
+        <source>Not trading decisions: %1.</source>
+        <translation>不属于自主交易决策的项目包括 %1。</translation>
+    </message>
+    <message>
+        <source>%1 filing(s) could not be parsed.</source>
+        <translation>有 %1 份文件解析失败。</translation>
+    </message>
+    <message>
+        <source>Filed %1</source>
+        <translation>提交日 %1</translation>
+    </message>
+    <message>
+        <source> · under a Rule 10b5-1 plan</source>
+        <translation> · 按规则 10b5-1 计划执行</translation>
+    </message>
+    <message>
+        <source>No non-derivative transactions in this window.</source>
+        <translation>该时段内无非衍生证券交易。</translation>
+    </message>
+    <message>
+        <source>Institutions hold %1 of shares outstanding (%2 of float) across %3 holders · insiders %4.</source>
+        <translation>%3 家机构合计持有发行在外股份的 %1（占流通股的 %2），内部人持股占 %4。</translation>
+    </message>
+    <message>
+        <source>Ownership breakdown not reported.</source>
+        <translation>未披露持股结构。</translation>
+    </message>
+    <message>
+        <source>THIS COMPANY FILES 13F-HR AS AN INSTITUTIONAL MANAGER — top positions of its %1 report (%2 across %3 positions, filed %4):</source>
+        <translation>该公司作为机构投资管理人提交了 13F-HR。%1 报告中的主要持仓如下（%3 项持仓合计 %2，提交日 %4）。</translation>
+    </message>
+    <message>
+        <source>Source: %1. Δ shares = change in the holder's position vs the prior quarter.</source>
+        <translation>数据来自 %1。持股数变动指各持有人与上季度相比的持股增减。</translation>
+    </message>
+    <message>
+        <source>No institutional holder list is published for %1.</source>
+        <translation>尚未公布 %1 的机构持有人名单。</translation>
+    </message>
+    <message>
+        <source>Open document on sec.gov</source>
+        <translation>在 sec.gov 打开文件</translation>
+    </message>
+    <message>
+        <source>Open filing index (all exhibits)</source>
+        <translation>打开披露文件索引（含全部附件）</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>复制链接</translation>
+    </message>
+    <message>
+        <source>TRADE VALUE</source>
+        <translation>交易金额</translation>
+    </message>
+</context>
+<context>
     <name>fincept::screens::EquityFinancialsTab</name>
     <message>
         <source>LOADING FINANCIALS…</source>
@@ -18895,6 +22037,269 @@ Free key at: www.eia.gov/opendata/register.php</source>
     <message>
         <source>CASH FLOW STATEMENT</source>
         <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>No same-industry peers found for %1.</source>
+        <translation>未找到与 %1 同行业的公司。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::EquityFinancialsView</name>
+    <message>
+        <source>REPORTED</source>
+        <translation>披露值</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>ANNUAL</source>
+        <translation>年报</translation>
+    </message>
+    <message>
+        <source>%1 vs %2</source>
+        <translation>%1 对比 %2</translation>
+    </message>
+    <message>
+        <source>CASH FLOW</source>
+        <translation>现金流</translation>
+    </message>
+    <message>
+        <source>balance sheet</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>cash-flow statement</source>
+        <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>income statement</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>BALANCE SHEET</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>INCOME STATEMENT</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>Line item</source>
+        <translation>报表项目</translation>
+    </message>
+    <message>
+        <source>Source line</source>
+        <translation>原始科目</translation>
+    </message>
+    <message>
+        <source>Statement</source>
+        <translation>报表</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>单位</translation>
+    </message>
+    <message>
+        <source>Fiscal years</source>
+        <translation>财年</translation>
+    </message>
+    <message>
+        <source>QUARTERLY</source>
+        <translation>季报</translation>
+    </message>
+    <message>
+        <source>Fiscal quarters (returns and turnover annualised)</source>
+        <translation>财季（回报率和周转率已年化）</translation>
+    </message>
+    <message>
+        <source>No quarterly statements — the company reports half-yearly, or the source has none</source>
+        <translation>暂无季报，公司可能按半年披露，或数据源未提供季报</translation>
+    </message>
+    <message>
+        <source>TTM</source>
+        <translation>TTM</translation>
+    </message>
+    <message>
+        <source>Trailing twelve months: each fiscal year, then rolling four-quarter sums (balances at the latest quarter)</source>
+        <translation>过去十二个月，先列各财年数据，再列滚动四季合计值（余额取最近季末）</translation>
+    </message>
+    <message>
+        <source>Statement figures as filed, in the scale shown</source>
+        <translation>按所示单位缩放的报表披露值</translation>
+    </message>
+    <message>
+        <source>COMMON SIZE %</source>
+        <translation>共同比 %</translation>
+    </message>
+    <message>
+        <source>Income and cash flow as % of revenue; balance sheet as % of total assets</source>
+        <translation>利润表及现金流量表各项占营业收入的比例，资产负债表各项占总资产的比例</translation>
+    </message>
+    <message>
+        <source>Change vs the same period a year earlier</source>
+        <translation>与上年同期相比的变动</translation>
+    </message>
+    <message>
+        <source>YOY %</source>
+        <translation>同比 %</translation>
+    </message>
+    <message>
+        <source>Charts: earnings, margins, structure, cash, returns, growth</source>
+        <translation>查看盈利、利润率、结构、现金、回报率和增长图表</translation>
+    </message>
+    <message>
+        <source>OVERVIEW</source>
+        <translation>概览</translation>
+    </message>
+    <message>
+        <source>Income statement</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>Balance sheet (point in time)</source>
+        <translation>资产负债表（时点数据）</translation>
+    </message>
+    <message>
+        <source>Cash-flow statement</source>
+        <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>RATIOS &amp;&amp; QUALITY</source>
+        <translation>比率与质量</translation>
+    </message>
+    <message>
+        <source>Ratio families, earnings quality, Piotroski, Altman, Beneish</source>
+        <translation>各类财务比率、盈利质量、Piotroski、Altman 和 Beneish 评分</translation>
+    </message>
+    <message>
+        <source>Margins, growth, returns and leverage vs the peer median</source>
+        <translation>与同业中位数比较利润率、增长率、回报率和杠杆水平</translation>
+    </message>
+    <message>
+        <source>PEERS</source>
+        <translation>同业</translation>
+    </message>
+    <message>
+        <source>EXPORT ▾</source>
+        <translation>导出 ▾</translation>
+    </message>
+    <message>
+        <source>Plain numbers in full units with an ISO currency column</source>
+        <translation>按原单位导出纯数值，另附 ISO 货币代码列</translation>
+    </message>
+    <message>
+        <source>Save as CSV…</source>
+        <translation>另存为 CSV…</translation>
+    </message>
+    <message>
+        <source>Copy to clipboard (tab-separated)</source>
+        <translation>复制到剪贴板（制表符分隔）</translation>
+    </message>
+    <message>
+        <source>LATEST</source>
+        <translation>最新一期</translation>
+    </message>
+    <message>
+        <source>Select the latest period</source>
+        <translation>选择最新一期</translation>
+    </message>
+    <message>
+        <source>FINANCIALS</source>
+        <translation>财务报表</translation>
+    </message>
+    <message>
+        <source>No symbol selected</source>
+        <translation>尚未选择证券</translation>
+    </message>
+    <message>
+        <source>Enter a ticker above to load its income statement, balance sheet and cash flow with ratios, quality scores and charts.</source>
+        <translation>在上方输入证券代码，加载利润表、资产负债表、现金流量表及相关比率、质量评分和图表。</translation>
+    </message>
+    <message>
+        <source>Loading statements for %1…</source>
+        <translation>正在加载 %1 的报表…</translation>
+    </message>
+    <message>
+        <source>No financial statements for %1</source>
+        <translation>暂无 %1 的财务报表</translation>
+    </message>
+    <message>
+        <source>ETFs, indices, currencies and crypto file no income statement, balance sheet or cash flow. For a company, the source may not cover this listing — try its home-market ticker.</source>
+        <translation>ETF、指数、货币及加密资产不披露三大财务报表。若查询的是公司，数据源可能未覆盖该上市地，请尝试其本土市场的证券代码。</translation>
+    </message>
+    <message>
+        <source>Statements could not be loaded</source>
+        <translation>无法加载财务报表</translation>
+    </message>
+    <message>
+        <source>Refresh failed — showing the statements as of %1. %2</source>
+        <translation>刷新失败，显示截至 %1 的财务报表。%2</translation>
+    </message>
+    <message>
+        <source>the last download</source>
+        <translation>上次下载时间</translation>
+    </message>
+    <message>
+        <source>reporting currency</source>
+        <translation>财报币种</translation>
+    </message>
+    <message>
+        <source>Statement figures are in %1 %2 (the company's reporting currency); per-share figures in %1.</source>
+        <translation>报表金额按公司财报币种 %1 列示，缩放单位为%2。每股金额以 %1 计。</translation>
+    </message>
+    <message>
+        <source>The shares trade in %1, so per-share figures are not in the quote's currency.</source>
+        <translation>股票以 %1 交易，每股金额与报价币种不同。</translation>
+    </message>
+    <message>
+        <source>FY ends %1</source>
+        <translation>财年结束于 %1</translation>
+    </message>
+    <message>
+        <source>bank layout</source>
+        <translation>银行报表</translation>
+    </message>
+    <message>
+        <source>insurer layout</source>
+        <translation>保险公司报表</translation>
+    </message>
+    <message>
+        <source>industrial layout</source>
+        <translation>一般企业报表</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance</source>
+        <translation>Yahoo Finance</translation>
+    </message>
+    <message>
+        <source>saved copy, refreshing…</source>
+        <translation>正在刷新，当前显示已保存的副本…</translation>
+    </message>
+    <message>
+        <source>Free statements from Yahoo Finance (about four fiscal years and five quarters). TTM = sum of the last four quarters for flows, the latest quarter for balances.</source>
+        <translation>Yahoo Finance 提供免费报表（约四个财年和五个季度）。TTM 的流量项目取最近四季合计，余额项目取最近季末值。</translation>
+    </message>
+    <message>
+        <source>PERIOD  %1</source>
+        <translation>期间 %1</translation>
+    </message>
+    <message>
+        <source>Click a bar, a heat-map cell or a column header to select another period</source>
+        <translation>点击柱形、热力图单元格或列表头切换期间</translation>
+    </message>
+    <message>
+        <source>A year earlier: %1</source>
+        <translation>上年同期为 %1</translation>
+    </message>
+    <message>
+        <source>ratios</source>
+        <translation>财务比率</translation>
     </message>
 </context>
 <context>
@@ -20453,6 +23858,676 @@ from any screen. You can also upload files manually using the button above.</sou
     <message>
         <source>Type</source>
         <translation>类型</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::FinOverviewPage</name>
+    <message>
+        <source>Revenue</source>
+        <translation>营业收入</translation>
+    </message>
+    <message>
+        <source>Operating income</source>
+        <translation>营业利润</translation>
+    </message>
+    <message>
+        <source>Net income</source>
+        <translation>净利润</translation>
+    </message>
+    <message>
+        <source>Operating cash flow</source>
+        <translation>经营现金流</translation>
+    </message>
+    <message>
+        <source>YoY</source>
+        <translation>同比</translation>
+    </message>
+    <message>
+        <source>net income</source>
+        <translation>净利润</translation>
+    </message>
+    <message>
+        <source>Operating margin</source>
+        <translation>营业利润率</translation>
+    </message>
+    <message>
+        <source>Pretax margin</source>
+        <translation>税前利润率</translation>
+    </message>
+    <message>
+        <source>Net margin</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>Net interest income</source>
+        <translation>利息净收入</translation>
+    </message>
+    <message>
+        <source>Free cash flow</source>
+        <translation>自由现金流</translation>
+    </message>
+    <message>
+        <source>Debt ÷ assets</source>
+        <translation>债务 ÷ 资产</translation>
+    </message>
+    <message>
+        <source>Equity ÷ assets</source>
+        <translation>权益 ÷ 资产</translation>
+    </message>
+    <message>
+        <source>Cash conversion cycle</source>
+        <translation>现金转换周期</translation>
+    </message>
+    <message>
+        <source>Efficiency ratio</source>
+        <translation>成本收入比</translation>
+    </message>
+    <message>
+        <source>Expenses ÷ revenue</source>
+        <translation>费用 ÷ 营业收入</translation>
+    </message>
+    <message>
+        <source>CAPITAL RETURN</source>
+        <translation>股东回报</translation>
+    </message>
+    <message>
+        <source>Dividends</source>
+        <translation>股利</translation>
+    </message>
+    <message>
+        <source>Buybacks</source>
+        <translation>回购</translation>
+    </message>
+    <message>
+        <source>NET MARGIN</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>ROE</source>
+        <translation>ROE</translation>
+    </message>
+    <message>
+        <source>ROIC</source>
+        <translation>ROIC</translation>
+    </message>
+    <message>
+        <source>ROTE</source>
+        <translation>ROTE</translation>
+    </message>
+    <message>
+        <source>ROA</source>
+        <translation>ROA</translation>
+    </message>
+    <message>
+        <source>%1 d</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>REVENUE &amp; EARNINGS</source>
+        <translation>营业收入与利润</translation>
+    </message>
+    <message>
+        <source>INCOME WATERFALL</source>
+        <translation>利润瀑布图</translation>
+    </message>
+    <message>
+        <source>MARGIN TREND</source>
+        <translation>利润率趋势</translation>
+    </message>
+    <message>
+        <source>MARGINS &amp; EFFICIENCY</source>
+        <translation>利润率与效率</translation>
+    </message>
+    <message>
+        <source>BALANCE SHEET STRUCTURE</source>
+        <translation>资产负债结构</translation>
+    </message>
+    <message>
+        <source>CAPITAL STRENGTH</source>
+        <translation>资本实力</translation>
+    </message>
+    <message>
+        <source>CASH FLOW</source>
+        <translation>现金流</translation>
+    </message>
+    <message>
+        <source>CASH BRIDGE</source>
+        <translation>现金变动桥接图</translation>
+    </message>
+    <message>
+        <source>RETURNS · DUPONT · ROE vs ROTE</source>
+        <translation>回报率 · 杜邦分析 · ROE 与 ROTE</translation>
+    </message>
+    <message>
+        <source>RETURNS · DUPONT · ROIC</source>
+        <translation>回报率 · 杜邦分析 · ROIC</translation>
+    </message>
+    <message>
+        <source>GROWTH HEAT MAP (YOY)</source>
+        <translation>同比增长热力图</translation>
+    </message>
+    <message>
+        <source>BANKING RATIOS</source>
+        <translation>银行业比率</translation>
+    </message>
+    <message>
+        <source>UNDERWRITING</source>
+        <translation>承保业务</translation>
+    </message>
+    <message>
+        <source>WORKING CAPITAL &amp; EFFICIENCY</source>
+        <translation>营运资本与效率</translation>
+    </message>
+    <message>
+        <source>Cash-flow charts are not shown for banks and insurers: their operating cash flow moves with trading, lending and deposit balances rather than with earnings power. Capital return is measured against net income instead, and the cash-flow statement is on the CASH FLOW tab.</source>
+        <translation>银行和保险公司的经营现金流受交易、贷款和存款余额影响，难以反映盈利能力，因此不显示现金流图表。股东回报以净利润为基准，现金流量表可在“现金流”页查看。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Only %n period(s) on file — a trend needs at least three.</source>
+        <translation>
+            <numerusform>仅有 %n 期数据，趋势图至少需要三期。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Total expenses</source>
+        <translation>费用总额</translation>
+    </message>
+    <message>
+        <source>NII share</source>
+        <translation>利息净收入占比</translation>
+    </message>
+    <message>
+        <source>Gross</source>
+        <translation>毛利率</translation>
+    </message>
+    <message>
+        <source>Operating</source>
+        <translation>营业利润率</translation>
+    </message>
+    <message>
+        <source>Net</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>FCF</source>
+        <translation>FCF</translation>
+    </message>
+    <message>
+        <source>ASSETS</source>
+        <translation>资产</translation>
+    </message>
+    <message>
+        <source>LIABILITIES + EQUITY</source>
+        <translation>负债 + 权益</translation>
+    </message>
+    <message>
+        <source>No balance sheet on file for this basis.</source>
+        <translation>当前口径下暂无资产负债表。</translation>
+    </message>
+    <message>
+        <source>Capex</source>
+        <translation>资本支出</translation>
+    </message>
+    <message>
+        <source>Cumulative FCF</source>
+        <translation>累计自由现金流</translation>
+    </message>
+    <message>
+        <source>%1 hurdle</source>
+        <translation>%1 门槛</translation>
+    </message>
+    <message>
+        <source>No period a year earlier on file — growth needs two.</source>
+        <translation>缺少上年同期数据，计算增速需要两期数据。</translation>
+    </message>
+    <message>
+        <source>NII ÷ avg assets</source>
+        <translation>利息净收入 ÷ 平均资产</translation>
+    </message>
+    <message>
+        <source>DSO</source>
+        <translation>DSO</translation>
+    </message>
+    <message>
+        <source>DIO</source>
+        <translation>DIO</translation>
+    </message>
+    <message>
+        <source>DPO</source>
+        <translation>DPO</translation>
+    </message>
+    <message>
+        <source>Payout ÷ net income</source>
+        <translation>派付额 ÷ 净利润</translation>
+    </message>
+    <message>
+        <source>Payout ÷ FCF</source>
+        <translation>派付额 ÷ 自由现金流</translation>
+    </message>
+    <message>
+        <source>%1 revenue %2</source>
+        <translation>%1 营业收入 %2</translation>
+    </message>
+    <message>
+        <source> · net margin %1 · pretax margin %2</source>
+        <translation> · 净利率 %1 · 税前利润率 %2</translation>
+    </message>
+    <message>
+        <source> · operating margin %1 (%2) · net margin %3</source>
+        <translation> · 营业利润率 %1（%2）· 净利率 %3</translation>
+    </message>
+    <message>
+        <source>Revenue or net income not reported for %1.</source>
+        <translation>%1 未披露营业收入或净利润。</translation>
+    </message>
+    <message>
+        <source>Net income %1 = %2 of revenue</source>
+        <translation>净利润 %1，占营业收入的 %2</translation>
+    </message>
+    <message>
+        <source> · effective tax rate %1</source>
+        <translation> · 实际税率 %1</translation>
+    </message>
+    <message>
+        <source>%1: net %2 · pretax %3 · efficiency ratio %4</source>
+        <translation>%1 净利率 %2 · 税前利润率 %3 · 成本收入比 %4</translation>
+    </message>
+    <message>
+        <source>%1: gross %2 · operating %3 · net %4 · FCF %5</source>
+        <translation>%1 毛利率 %2 · 营业利润率 %3 · 净利率 %4 · 自由现金流率 %5</translation>
+    </message>
+    <message>
+        <source>%1: total assets %2 · equity %3 of assets · debt %4</source>
+        <translation>%1 总资产 %2 · 权益占总资产 %3 · 债务 %4</translation>
+    </message>
+    <message>
+        <source> · cash &amp; ST investments %1</source>
+        <translation> · 现金及短期投资 %1</translation>
+    </message>
+    <message>
+        <source>%1: equity %2 of assets · debt %3 of assets</source>
+        <translation>%1 权益占总资产 %2 · 债务占总资产 %3</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: operating cash flow %2 · capex %3 · FCF %4 (%5 of revenue) · cumulative FCF %6 over %n period(s)</source>
+        <translation>
+            <numerusform>%1 经营现金流 %2 · 资本支出 %3 · 自由现金流 %4（占营业收入 %5）· %n 期累计自由现金流 %6</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Opening / closing cash not reported for %1.</source>
+        <translation>%1 未披露期初或期末现金。</translation>
+    </message>
+    <message>
+        <source>Cash %1 → %2</source>
+        <translation>现金 %1 → %2</translation>
+    </message>
+    <message>
+        <source> · dividends + buybacks used %1 of operating cash flow</source>
+        <translation> · 股利及回购合计占经营现金流的 %1</translation>
+    </message>
+    <message>
+        <source>%1 %2 YoY</source>
+        <translation>%1 同比 %2</translation>
+    </message>
+    <message>
+        <source>RETURN ON EQUITY</source>
+        <translation>净资产收益率</translation>
+    </message>
+    <message>
+        <source>Net income ÷ average equity = net margin × asset turnover × equity multiplier</source>
+        <translation>净利润 ÷ 平均股东权益 = 净利率 × 总资产周转率 × 权益乘数</translation>
+    </message>
+    <message>
+        <source>ASSET TURNOVER</source>
+        <translation>总资产周转率</translation>
+    </message>
+    <message>
+        <source>EQUITY MULTIPLIER</source>
+        <translation>权益乘数</translation>
+    </message>
+    <message>
+        <source>%1: ROE %2 · ROTE %3 vs a %4 hurdle</source>
+        <translation>%1 ROE %2 · ROTE %3，门槛 %4</translation>
+    </message>
+    <message>
+        <source>%1: ROE %2 = %3 × %4 × %5 · ROIC %6 vs a %7 hurdle</source>
+        <translation>%1 ROE %2 = %3 × %4 × %5 · ROIC %6，门槛 %7</translation>
+    </message>
+    <message>
+        <source>%1: no year-earlier period on file · blank cell = not comparable (NM)</source>
+        <translation>%1 无上年同期数据 · 空白表示不可比（NM）</translation>
+    </message>
+    <message>
+        <source>%1: %2 · blank cell = not comparable</source>
+        <translation>%1 %2 · 空白表示不可比</translation>
+    </message>
+    <message>
+        <source>%1: efficiency ratio %2 · NII ÷ assets %3 · ROA %4</source>
+        <translation>%1 成本收入比 %2 · 利息净收入 ÷ 资产 %3 · ROA %4</translation>
+    </message>
+    <message>
+        <source>%1: cash conversion cycle %2 = DSO %3 + DIO %4 − DPO %5</source>
+        <translation>%1 现金转换周期 %2 = DSO %3 + DIO %4 − DPO %5</translation>
+    </message>
+    <message>
+        <source> · suppliers fund the working capital</source>
+        <translation> · 供应商提供营运资金</translation>
+    </message>
+    <message>
+        <source>%1: dividends %2 · buybacks %3 · %4 of %5</source>
+        <translation>%1 股利 %2 · 回购 %3 · 占%5的 %4</translation>
+    </message>
+    <message>
+        <source>Diluted shares %1</source>
+        <translation>稀释股数 %1</translation>
+    </message>
+    <message>
+        <source> (%1 YoY)</source>
+        <translation>（同比 %1）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::FinPeersPage</name>
+    <message>
+        <source>PEERS IN CONTEXT</source>
+        <translation>同业对比</translation>
+    </message>
+    <message>
+        <source>LOAD PEER GROUP</source>
+        <translation>加载同业数据</translation>
+    </message>
+    <message>
+        <source>RELOAD PEERS</source>
+        <translation>重新加载同业数据</translation>
+    </message>
+    <message>
+        <source>Finds same-industry peers and loads their ratios from Yahoo Finance (free, cached and shared with the Peers and Valuation tabs)</source>
+        <translation>查找同行业公司并从 Yahoo Finance 获取其财务比率（免费，缓存与同业和估值页共享）</translation>
+    </message>
+    <message>
+        <source>Company versus peer median</source>
+        <translation>本公司与同业中位数对比</translation>
+    </message>
+    <message>
+        <source>Finding industry peers and loading their ratios…</source>
+        <translation>正在查找同行业公司并加载其财务比率…</translation>
+    </message>
+    <message>
+        <source>Peer data could not be loaded.</source>
+        <translation>无法加载同业数据。</translation>
+    </message>
+    <message>
+        <source>Press RELOAD PEERS to try again.</source>
+        <translation>点击“重新加载同业数据”重试。</translation>
+    </message>
+    <message>
+        <source>No peer group loaded for %1 yet.</source>
+        <translation>尚未加载 %1 的同业数据。</translation>
+    </message>
+    <message>
+        <source>Peer medians come from the same free Yahoo peer group the Peers and Valuation tabs use. LOAD PEER GROUP fetches it once; it is cached and shared, so opening the Peers tab afterwards costs nothing. If the Peers tab already loaded it, it appears here by itself.</source>
+        <translation>同业中位数来自同业和估值页共用的 Yahoo 免费数据。点击“加载同业数据”后，结果会保存在共享缓存中，之后打开同业页无需额外付费。若已在同业页加载数据，此处会自动显示。</translation>
+    </message>
+    <message>
+        <source>%1 of %2 peers report it · range %3 – %4 · trailing figures from Yahoo Finance for every company</source>
+        <translation>%2 家同业中有 %1 家披露 · 范围 %3 – %4 · 各公司均采用 Yahoo Finance 滚动数据</translation>
+    </message>
+    <message>
+        <source>%1 %2 vs median %3</source>
+        <translation>%1 %2 对比中位数 %3</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n peer(s)</source>
+        <translation>
+            <numerusform>%n 家同业</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The peers report none of the compared ratios.</source>
+        <translation>同业公司均未披露可供比较的比率。</translation>
+    </message>
+    <message>
+        <source>Peers: %1. Trailing-twelve-month ratios from Yahoo Finance for this company and its peers alike (so they may differ slightly from the statement-based figures on the other sections). Band = peer range, darker band = middle half, tick = median.</source>
+        <translation>同业公司包括 %1。本公司和同业均采用 Yahoo Finance 过去十二个月的财务比率，可能与其他页面根据报表计算的结果略有不同。色带表示同业范围，深色区间为中间 50%，刻度线表示中位数。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::FinRatiosPage</name>
+    <message>
+        <source>n/a</source>
+        <translation>不适用</translation>
+    </message>
+    <message>
+        <source>RATIOS BY FAMILY</source>
+        <translation>分类财务比率</translation>
+    </message>
+    <message>
+        <source>Ratios by family across periods</source>
+        <translation>各类财务比率的历期数据</translation>
+    </message>
+    <message>
+        <source>EARNINGS QUALITY</source>
+        <translation>盈利质量</translation>
+    </message>
+    <message>
+        <source>PIOTROSKI F-SCORE</source>
+        <translation>Piotroski F 评分</translation>
+    </message>
+    <message>
+        <source>ALTMAN Z-SCORE</source>
+        <translation>Altman Z 评分</translation>
+    </message>
+    <message>
+        <source>BENEISH M-SCORE</source>
+        <translation>Beneish M 评分</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not computable from the filing</source>
+        <translation>
+            <numerusform>有 %n 项无法根据披露数据计算</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cash-flow quality tests are not meaningful for banks and insurers: their operating cash flow moves with trading, lending and deposit balances.</source>
+        <translation>银行和保险公司的经营现金流随交易、贷款和存款余额变化，现金流质量测试对其不适用。</translation>
+    </message>
+    <message>
+        <source>! WATCH</source>
+        <translation>! 关注</translation>
+    </message>
+    <message>
+        <source>· FAIR</source>
+        <translation>· 一般</translation>
+    </message>
+    <message>
+        <source>✓ OK</source>
+        <translation>✓ 良好</translation>
+    </message>
+    <message>
+        <source>Thresholds are rules of thumb, not verdicts; hover a line for its formula.</source>
+        <translation>阈值仅供参考。悬停在各行可查看公式。</translation>
+    </message>
+    <message>
+        <source>MIXED</source>
+        <translation>表现不一</translation>
+    </message>
+    <message>
+        <source>STRONG</source>
+        <translation>强</translation>
+    </message>
+    <message>
+        <source>WEAK</source>
+        <translation>弱</translation>
+    </message>
+    <message>
+        <source>UNLIKELY MANIPULATOR</source>
+        <translation>盈余操纵可能性低</translation>
+    </message>
+    <message>
+        <source>FLAG: LIKELY MANIPULATOR</source>
+        <translation>警示，可能存在盈余操纵</translation>
+    </message>
+    <message>
+        <source>GREY ZONE</source>
+        <translation>灰色地带</translation>
+    </message>
+    <message>
+        <source>DISTRESS</source>
+        <translation>困境区</translation>
+    </message>
+    <message>
+        <source>GREY</source>
+        <translation>灰色区</translation>
+    </message>
+    <message>
+        <source>SAFE</source>
+        <translation>安全区</translation>
+    </message>
+    <message>
+        <source>LIKELY</source>
+        <translation>可能性高</translation>
+    </message>
+    <message>
+        <source>UNLIKELY</source>
+        <translation>可能性低</translation>
+    </message>
+    <message>
+        <source> vs %1</source>
+        <translation> 对比 %1</translation>
+    </message>
+    <message>
+        <source>– N/A</source>
+        <translation>– 不适用</translation>
+    </message>
+    <message>
+        <source>✓ PASS</source>
+        <translation>✓ 通过</translation>
+    </message>
+    <message>
+        <source>✗ FAIL</source>
+        <translation>✗ 未通过</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::FinStatementPage</name>
+    <message>
+        <source>n/a</source>
+        <translation>不适用</translation>
+    </message>
+    <message>
+        <source>BALANCE SHEET</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>CASH FLOW STATEMENT</source>
+        <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>INCOME STATEMENT</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>Filter lines…</source>
+        <translation>筛选项目…</translation>
+    </message>
+    <message>
+        <source>Filter statement lines</source>
+        <translation>筛选报表项目</translation>
+    </message>
+    <message>
+        <source>COLLAPSE ALL</source>
+        <translation>全部折叠</translation>
+    </message>
+    <message>
+        <source>EXPAND ALL</source>
+        <translation>全部展开</translation>
+    </message>
+    <message>
+        <source>▸ / ▾ collapses a section · select a row to chart it · right-click or P pins it · click a period header to select that period everywhere</source>
+        <translation>点击 ▸ / ▾ 折叠或展开，选中项目查看图表，右键或按 P 置顶，点击期间表头同步切换各页期间</translation>
+    </message>
+    <message>
+        <source>LINE DETAIL</source>
+        <translation>项目详情</translation>
+    </message>
+    <message>
+        <source>YoY change</source>
+        <translation>同比变动</translation>
+    </message>
+    <message>
+        <source>% of revenue</source>
+        <translation>占营业收入比例</translation>
+    </message>
+    <message>
+        <source>% of total assets</source>
+        <translation>占总资产比例</translation>
+    </message>
+    <message>
+        <source>not reported for this basis</source>
+        <translation>当前口径下未披露</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 · %n period(s)</source>
+        <translation>
+            <numerusform>%1 · %n 期</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No %1 figures for this basis.</source>
+        <translation>当前口径下无%1数据。</translation>
+    </message>
+    <message>
+        <source>YoY growth</source>
+        <translation>同比增长率</translation>
+    </message>
+    <message>
+        <source>YoY %1</source>
+        <translation>同比 %1</translation>
+    </message>
+    <message>
+        <source>n/a (no year-earlier period)</source>
+        <translation>无上年同期数据</translation>
+    </message>
+    <message>
+        <source>CAGR %1</source>
+        <translation>复合年增长率 %1</translation>
+    </message>
+    <message>
+        <source>range %1 – %2</source>
+        <translation>范围 %1 – %2</translation>
+    </message>
+    <message>
+        <source>%1 by period. %2</source>
+        <translation>%1 的历期数据。%2</translation>
+    </message>
+    <message>
+        <source>Pin row to the top</source>
+        <translation>置顶此行</translation>
+    </message>
+    <message>
+        <source>Unpin row</source>
+        <translation>取消置顶</translation>
+    </message>
+    <message>
+        <source>Chart this line</source>
+        <translation>查看此行图表</translation>
+    </message>
+    <message>
+        <source>Line item</source>
+        <translation>报表项目</translation>
+    </message>
+    <message>
+        <source>Source line</source>
+        <translation>原始科目</translation>
+    </message>
+    <message>
+        <source>Statement</source>
+        <translation>报表</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>单位</translation>
     </message>
 </context>
 <context>
@@ -50847,6 +54922,138 @@ Are you sure?</source>
     <message>
         <source>CHG%</source>
         <translation>CHG%</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::fin_charts::FinBulletChart</name>
+    <message>
+        <source>Peer range</source>
+        <translation>同业范围</translation>
+    </message>
+    <message>
+        <source>Peer 25th–75th</source>
+        <translation>同业第 25–75 百分位</translation>
+    </message>
+    <message>
+        <source>Peer median</source>
+        <translation>同业中位数</translation>
+    </message>
+    <message>
+        <source>Better</source>
+        <translation>较优</translation>
+    </message>
+    <message>
+        <source>Worse</source>
+        <translation>较差</translation>
+    </message>
+    <message>
+        <source>This company</source>
+        <translation>本公司</translation>
+    </message>
+    <message>
+        <source>Peer maximum</source>
+        <translation>同业最大值</translation>
+    </message>
+    <message>
+        <source>Peer 75th percentile</source>
+        <translation>同业第 75 百分位</translation>
+    </message>
+    <message>
+        <source>Peer 25th percentile</source>
+        <translation>同业第 25 百分位</translation>
+    </message>
+    <message>
+        <source>Peer minimum</source>
+        <translation>同业最小值</translation>
+    </message>
+    <message>
+        <source>In line</source>
+        <translation>相近</translation>
+    </message>
+    <message>
+        <source>higher is better</source>
+        <translation>越高越好</translation>
+    </message>
+    <message>
+        <source>lower is better</source>
+        <translation>越低越好</translation>
+    </message>
+    <message>
+        <source>vs peer median</source>
+        <translation>与同业中位数比较</translation>
+    </message>
+    <message>
+        <source>%1 vs median %2</source>
+        <translation>%1 对比中位数 %2</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::fin_charts::FinComboChart</name>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>%1 (R)</source>
+        <translation>%1（右轴）</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation>参考值</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::fin_charts::FinDupontView</name>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>变动</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::fin_charts::FinWaterfallChart</name>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>Running total</source>
+        <translation>累计值</translation>
+    </message>
+    <message>
+        <source>Subtotal</source>
+        <translation>小计</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>期初</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>期末</translation>
+    </message>
+    <message>
+        <source>Share of %1</source>
+        <translation>占%1的比例</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>合计</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>增加</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>减少</translation>
     </message>
 </context>
 <context>

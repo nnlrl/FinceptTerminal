@@ -8,6 +8,7 @@
 #include "ui/formatting/FormatWidgets.h"
 
 #include <QDateTime>
+#include <QEvent>
 #include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrent>
 
@@ -73,6 +74,18 @@ EquityFinancialsTab::EquityFinancialsTab(QWidget* parent) : QWidget(parent) {
 
 EquityFinancialsTab::~EquityFinancialsTab() = default;
 
+void EquityFinancialsTab::changeEvent(QEvent* event) {
+    if (event->type() == QEvent::LanguageChange) {
+        // A bundle includes translated periods, ratio names and explanations. Rebuild from
+        // the existing payload on the worker, without fetching the statements again.
+        for (auto& memo : memo_)
+            memo.needs_translation = true;
+        if (have_raw_)
+            compute();
+    }
+    QWidget::changeEvent(event);
+}
+
 void EquityFinancialsTab::set_symbol(const QString& symbol) {
     if (symbol == current_symbol_)
         return;
@@ -89,9 +102,17 @@ void EquityFinancialsTab::set_symbol(const QString& symbol) {
         return;
     }
     // Remembered this session: on screen at once; refreshed quietly only once a day old.
-    if (const FinBundlePtr b = memo_.value(symbol)) {
+    const auto memo = memo_.value(symbol);
+    if (const FinBundlePtr& b = memo.bundle) {
         info_ = b->info;
-        view_->set_bundle(b);
+        raw_ = b->data;
+        have_raw_ = true;
+        if (memo.needs_translation) {
+            view_->show_loading(symbol);
+            compute();
+        } else {
+            view_->set_bundle(b);
+        }
         const qint64 age = QDateTime::currentSecsSinceEpoch() - b->fetched_at;
         if (b->fetched_at > 0 && !b->stale && age < kQuietRefreshSec)
             return;
@@ -150,7 +171,7 @@ void EquityFinancialsTab::on_computed() {
 }
 
 void EquityFinancialsTab::remember(const FinBundlePtr& bundle) {
-    memo_.insert(bundle->symbol, bundle);
+    memo_.insert(bundle->symbol, Memo{bundle});
     memo_order_.removeAll(bundle->symbol);
     memo_order_.append(bundle->symbol);
     while (memo_order_.size() > kMemoSize)

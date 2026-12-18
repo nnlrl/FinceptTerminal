@@ -73,7 +73,7 @@ QString unit_value(double v, const QString& unit) {
     if (fmt::missing(v))
         return fmt::dash();
     if (unit.compare(QLatin1String("shares"), Qt::CaseInsensitive) == 0)
-        return fmt::large(v) + QStringLiteral(" sh");
+        return QCoreApplication::translate("EquityFilingsTab", "%1 sh").arg(fmt::large(v));
     const bool per_share = unit.contains(QLatin1Char('/'));
     const QString code = per_share ? unit.section(QLatin1Char('/'), 0, 0) : unit;
     return per_share ? ui::formatting::money(v, code, ui::formatting::Compact::None, 2) : fmt::money(v, code);
@@ -415,7 +415,7 @@ QWidget* EquityFilingsTab::build_financials_body() {
     vl->setSpacing(6);
     fin_table_ = make_table(w);
     fin_table_->setColumnCount(5);
-    fin_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
+    fin_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
     fin_table_->setMinimumHeight(13 * 22 + 30);
     fin_table_->setContextMenuPolicy(Qt::NoContextMenu);
     vl->addWidget(fin_table_);
@@ -705,7 +705,7 @@ void EquityFilingsTab::set_table_headers() {
     filings_table_->setHorizontalHeaderLabels({tr("FILED"), tr("FORM"), tr("PERIOD"), tr("DESCRIPTION / 8-K ITEMS")});
     events_table_->setHorizontalHeaderLabels({tr("FILED"), tr("EVENT (8-K ITEMS)")});
     ins_table_->setHorizontalHeaderLabels({tr("TRADE DATE"), tr("INSIDER"), tr("ROLE"), tr("TXN"), tr("SHARES"),
-                                           tr("PRICE"), tr("VALUE"), tr("OWNED AFTER")});
+                                           tr("PRICE"), tr("TRADE VALUE"), tr("OWNED AFTER")});
     hold_table_->setHorizontalHeaderLabels(
         {tr("HOLDER"), tr("SHARES"), tr("% OUT"), tr("VALUE"), tr("Δ SHARES QoQ"), tr("REPORTED")});
     own13f_table_->setHorizontalHeaderLabels({tr("POSITION"), tr("TICKER"), tr("SHARES"), tr("VALUE (USD)")});
@@ -901,7 +901,7 @@ void EquityFilingsTab::render_financials(const QJsonObject& d) {
         fin_table_->setItem(r, 4, qm.isEmpty() ? num_item(fmt::dash(), std::nan("")) : yoy_item(qm));
     }
     fin_table_->resizeColumnsToContents();
-    fin_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
+    fin_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
 
     QStringList notes;
     notes << tr("Source: SEC XBRL company facts (%1), values as filed. YoY compares the same period a year earlier; "
@@ -1128,6 +1128,8 @@ void EquityFilingsTab::changeEvent(QEvent* e) {
 void EquityFilingsTab::retranslateUi() {
     title_lbl_->setText(tr("SEC FILINGS"));
     edgar_btn_->setText(tr("EDGAR ↗"));
+    edgar_btn_->setToolTip(tr("Open this company's filing index on sec.gov"));
+    refresh_btn_->setToolTip(tr("Re-fetch every panel from SEC EDGAR, bypassing the cache"));
     refresh_btn_->setText(tr("REFRESH"));
     for (auto& sec : sections_) {
         if (sec.title && sec.title_key)
