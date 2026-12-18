@@ -53,7 +53,17 @@ class TestBacktestResultModel : public QObject {
         auto meta = bt_export_meta(original);
         meta.generated_at = QStringLiteral("2026-11-17T12:00:00");
         const QString trades = bt_trades_csv(original, meta);
-        const QString metrics = bt_metrics_csv(original, meta);
+        // The CSV's final column is a human-readable explanation for undefined metrics.
+        // Only this column can vary with the language. Compare each machine key and value.
+        const auto metric_values = [&meta](const BtRun& run) {
+            QStringList values;
+            for (const auto& row : bt_metrics_csv(run, meta).split(QLatin1Char('\n'))) {
+                if (!row.isEmpty() && !row.startsWith(QLatin1Char('#')))
+                    values << row.section(QLatin1Char(','), 0, 1);
+            }
+            return values;
+        };
+        const QStringList metrics = metric_values(original);
         QTranslator zh;
         QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
         QVERIFY(QCoreApplication::installTranslator(&zh));
@@ -68,7 +78,10 @@ class TestBacktestResultModel : public QObject {
         const auto localized = parse_backtest(data);
         QCOMPARE(localized.payload, data);
         QCOMPARE(bt_trades_csv(localized, meta), trades);
-        QCOMPARE(bt_metrics_csv(localized, meta), metrics);
+        QCOMPARE(metric_values(localized), metrics);
+        QCOMPARE(localized.metrics, original.metrics);
+        QCOMPARE(localized.why_blank(QStringLiteral("tradeStats.profitFactor")),
+                 QStringLiteral("没有亏损交易，盈利因子无上限（∞）"));
         QCOMPARE(localized.engine_version, original.engine_version);
         QCOMPARE(localized.provenance.strategy_type, original.provenance.strategy_type);
         QCOMPARE(localized.provenance.parameters, original.provenance.parameters);
