@@ -6,6 +6,7 @@
 
 #include "no_auth/Config.h"
 
+#include <QCoreApplication>
 #include <QStringList>
 
 namespace fincept::ai_chat {
@@ -93,31 +94,52 @@ using namespace model_router_detail;
 const QVector<FeatureSpec>& feature_specs() {
     // key, label, fit, financial data, streaming, tools, json, explicit-only, routed, why not routed
     static const QVector<FeatureSpec> k = {
-        {kFeatureAiChat, "AI Chat", HarnessFit::Good, false, true, true, false, false, true, ""},
-        {kFeatureQuickChat, "Quick Chat bubble", HarnessFit::Ok, false, true, true, false, false, true, ""},
-        {kFeatureQuickAsk, "Dashboard Quick Ask", HarnessFit::Good, false, true, false, false, false, true, ""},
-        {kFeatureToolPicker, "Workflow tool-picker node", HarnessFit::Ok, false, false, false, true, false, true, ""},
-        {kFeatureChatModeHarness, "Chat Mode · harness tasks", HarnessFit::Good, true, true, true, false, false, true,
-         ""},
+        {kFeatureAiChat, QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "AI Chat"), HarnessFit::Good, false,
+         true, true, false, false, true, ""},
+        {kFeatureQuickChat, QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Quick Chat bubble"),
+         HarnessFit::Ok, false, true, true, false, false, true, ""},
+        {kFeatureQuickAsk, QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Dashboard Quick Ask"),
+         HarnessFit::Good, false, true, false, false, false, true, ""},
+        {kFeatureToolPicker, QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Workflow tool-picker node"),
+         HarnessFit::Ok, false, false, false, true, false, true, ""},
+        {kFeatureChatModeHarness, QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Chat Mode · harness tasks"),
+         HarnessFit::Good, true, true, true, false, false, true, ""},
         // Report data may include portfolio holdings: a harness only with the per-feature switch.
-        {"report_draft", "Report Builder drafting", HarnessFit::Ok, true, true, false, false, false, true, ""},
-        {kFeatureArena, "Alpha Arena", HarnessFit::Ok, true, false, false, true, true, false,
-         "Chosen per competitor in the arena wizard; a harness is never picked automatically (about 480 calls per "
-         "agent per day at the default cadence)."},
-        {"portfolio_insights", "Portfolio insights", HarnessFit::Ok, true, false, true, false, false, false,
-         "Runs on the Python agent runtime; harnesses need its loopback gateway first."},
-        {"agent", "Agent Studio agents", HarnessFit::No, false, true, true, false, false, false,
-         "Tool-using agents run on the Python agent runtime: not available for harnesses yet."},
-        {"team", "Agent Studio teams", HarnessFit::No, false, true, true, false, false, false,
-         "One call per member per round: a harness process per call is too slow."},
-        {"workflow", "Agent workflows and planner", HarnessFit::No, false, false, true, true, false, false,
-         "Run by the Python agent runtime: not available for harnesses yet."},
-        {"agentic_task", "Agentic tasks (Agent Studio)", HarnessFit::No, true, false, true, false, false, false,
-         "Use Chat Mode's harness engine for long harness tasks."},
-        {"ai_quant_lab", "AI Quant Lab", HarnessFit::No, false, false, true, false, false, false,
-         "LangChain tool loops and embeddings: API providers only."},
-        {"news_analysis", "News analysis", HarnessFit::Ok, false, false, false, true, false, false,
-         "Answered by the Fincept server."},
+        {"report_draft", QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Report Builder drafting"),
+         HarnessFit::Ok, true, true, false, false, false, true, ""},
+        {kFeatureArena, QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Alpha Arena"), HarnessFit::Ok, true,
+         false, false, true, true, false,
+         QT_TRANSLATE_NOOP(
+             "fincept::screens::LlmConfigSection",
+             "Chosen per competitor in the arena wizard; a harness is never picked automatically (about 480 calls per "
+             "agent per day at the default cadence).")},
+        {"portfolio_insights", QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Portfolio insights"),
+         HarnessFit::Ok, true, false, true, false, false, false,
+         QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection",
+                           "Runs on the Python agent runtime; harnesses need its loopback gateway first.")},
+        {"agent", QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Agent Studio agents"), HarnessFit::No, false,
+         true, true, false, false, false,
+         QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection",
+                           "Tool-using agents run on the Python agent runtime: not available for harnesses yet.")},
+        {"team", QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Agent Studio teams"), HarnessFit::No, false,
+         true, true, false, false, false,
+         QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection",
+                           "One call per member per round: a harness process per call is too slow.")},
+        {"workflow", QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Agent workflows and planner"),
+         HarnessFit::No, false, false, true, true, false, false,
+         QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection",
+                           "Run by the Python agent runtime: not available for harnesses yet.")},
+        {"agentic_task", QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Agentic tasks (Agent Studio)"),
+         HarnessFit::No, true, false, true, false, false, false,
+         QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection",
+                           "Use Chat Mode's harness engine for long harness tasks.")},
+        {"ai_quant_lab", QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "AI Quant Lab"), HarnessFit::No, false,
+         false, true, false, false, false,
+         QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection",
+                           "LangChain tool loops and embeddings: API providers only.")},
+        {"news_analysis", QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "News analysis"), HarnessFit::Ok,
+         false, false, false, true, false, false,
+         QT_TRANSLATE_NOOP("fincept::screens::LlmConfigSection", "Answered by the Fincept server.")},
     };
     return k;
 }
@@ -180,10 +202,11 @@ QString ModelRouter::billing_note(const ModelChoice& c) {
     switch (c.kind) {
         case ModelChoice::Kind::Harness:
             return c.require_api_key_source
-                       ? QStringLiteral("0 credits · billed to your %1 API key").arg(c.vendor)
-                       : QStringLiteral("0 credits · billed to your %1 key").arg(c.vendor);
+                       ? QCoreApplication::translate("ModelRouter", "0 credits · billed to your %1 API key")
+                             .arg(c.vendor)
+                       : QCoreApplication::translate("ModelRouter", "0 credits · billed to your %1 key").arg(c.vendor);
         case ModelChoice::Kind::Api:
-            return QStringLiteral("0 credits · billed to your %1 API key").arg(c.vendor);
+            return QCoreApplication::translate("ModelRouter", "0 credits · billed to your %1 API key").arg(c.vendor);
         case ModelChoice::Kind::Fincept:
         case ModelChoice::Kind::None:
             break;
@@ -196,7 +219,7 @@ QString ModelRouter::billing_note(const ModelChoice& c) {
 RouteResult ModelRouter::resolve_with(const RouterState& state, const QString& feature, const QString& context_id) {
     RouteResult out;
     const FeatureSpec spec = mr_spec_or_default(feature);
-    const QString feature_label = QString::fromUtf8(spec.label);
+    const QString feature_label = QCoreApplication::translate("fincept::screens::LlmConfigSection", spec.label);
     const auto add = [&out](const ModelChoice& c) {
         for (const ModelChoice& existing : out.chain) {
             if (existing.same_route(c))
@@ -223,12 +246,14 @@ RouteResult ModelRouter::resolve_with(const RouterState& state, const QString& f
             const QString hid = provider.mid(static_cast<qsizetype>(qstrlen(kMrHarnessPrefix)));
             const RouterHarness* h = mr_find_harness(state, hid);
             if (!h) {
-                skip(QStringLiteral("Profile “%1”").arg(p.name), QStringLiteral("this build has no harness “%1”").arg(hid),
-                     hid);
+                skip(QCoreApplication::translate("ModelRouter", "Profile “%1”").arg(p.name),
+                     QCoreApplication::translate("ModelRouter", "this build has no harness “%1”").arg(hid), hid);
             } else if (spec.harness_fit == HarnessFit::No) {
-                skip(h->display_name, QStringLiteral("%1 cannot use a harness yet").arg(feature_label), hid);
+                skip(h->display_name,
+                     QCoreApplication::translate("ModelRouter", "%1 cannot use a harness yet").arg(feature_label), hid);
             } else if (no_auth::kNoAuth && hid != state.default_harness) {
-                skip(h->display_name, QStringLiteral("this harness is not selected for terminal AI"), hid);
+                skip(h->display_name,
+                     QCoreApplication::translate("ModelRouter", "this harness is not selected for terminal AI"), hid);
             } else if (!h->eligibility.usable || (no_auth::kNoAuth && !h->eligibility.usable_by_default)) {
                 skip(h->display_name, h->eligibility.label + QStringLiteral(" — ") + h->eligibility.reason, hid);
             } else {
@@ -237,12 +262,13 @@ RouteResult ModelRouter::resolve_with(const RouterState& state, const QString& f
             }
         } else if (provider == QLatin1String("fincept")) {
             if constexpr (no_auth::kNoAuth)
-                skip(QStringLiteral("Profile “%1”").arg(p.name),
-                     QStringLiteral("Fincept LLM is disabled in this build"));
+                skip(QCoreApplication::translate("ModelRouter", "Profile “%1”").arg(p.name),
+                     QCoreApplication::translate("ModelRouter", "Fincept LLM is disabled in this build"));
             else
                 add(mr_fincept(p.model, QStringLiteral("explicit"), p.id));
         } else if (p.key_required && !p.has_key) {
-            skip(QStringLiteral("Profile “%1”").arg(p.name), QStringLiteral("it has no API key"));
+            skip(QCoreApplication::translate("ModelRouter", "Profile “%1”").arg(p.name),
+                 QCoreApplication::translate("ModelRouter", "it has no API key"));
         } else {
             add(mr_api(state, provider, p.model, QStringLiteral("explicit"), p.id));
         }
@@ -275,8 +301,10 @@ RouteResult ModelRouter::resolve_with(const RouterState& state, const QString& f
             }
             if (!allowed) {
                 skip(h->display_name,
-                     QStringLiteral("not used automatically for %1: it sends your financial data to %2. Allow it for "
-                                    "this feature in Settings › LLM Configuration › Terminal AI.")
+                     QCoreApplication::translate(
+                         "ModelRouter",
+                         "not used automatically for %1: it sends your financial data to %2. Allow it for "
+                         "this feature in Settings › LLM Configuration › Terminal AI.")
                          .arg(feature_label, h->vendor.isEmpty() ? h->display_name : h->vendor),
                      h->id);
                 break;
@@ -293,14 +321,15 @@ RouteResult ModelRouter::resolve_with(const RouterState& state, const QString& f
             continue;
         if (p.provider.compare(QLatin1String("fincept"), Qt::CaseInsensitive) == 0) {
             if constexpr (no_auth::kNoAuth)
-                skip(QStringLiteral("Default profile “%1”").arg(p.name),
-                     QStringLiteral("Fincept LLM is disabled in this build"));
+                skip(QCoreApplication::translate("ModelRouter", "Default profile “%1”").arg(p.name),
+                     QCoreApplication::translate("ModelRouter", "Fincept LLM is disabled in this build"));
             else
                 add(mr_fincept(p.model, QStringLiteral("profile"), p.id));
         } else if (!p.key_required || p.has_key)
             add(mr_api(state, p.provider, p.model, QStringLiteral("profile"), p.id));
         else
-            skip(QStringLiteral("Default profile “%1”").arg(p.name), QStringLiteral("it has no API key"));
+            skip(QCoreApplication::translate("ModelRouter", "Default profile “%1”").arg(p.name),
+                 QCoreApplication::translate("ModelRouter", "it has no API key"));
         break;
     }
     const RouterActiveRow& row = state.active_row;
@@ -330,18 +359,18 @@ FallbackDecision ModelRouter::decide_fallback(const QVector<ModelChoice>& chain,
     const QString who = mr_who(chain[failed_index]);
     QString what;
     if (subscription_detected)
-        what = QStringLiteral("is not using an API key");
+        what = QCoreApplication::translate("ModelRouter", "is not using an API key");
     else if (kind == FailureKind::Auth)
-        what = QStringLiteral("is signed out");
+        what = QCoreApplication::translate("ModelRouter", "is signed out");
     else if (kind == FailureKind::RateLimit)
-        what = QStringLiteral("is rate limited");
+        what = QCoreApplication::translate("ModelRouter", "is rate limited");
     else if (kind == FailureKind::NotInstalled)
-        what = QStringLiteral("is not available");
+        what = QCoreApplication::translate("ModelRouter", "is not available");
     else
-        what = QStringLiteral("did not answer in time");
+        what = QCoreApplication::translate("ModelRouter", "did not answer in time");
     const int next = failed_index + 1;
     if (next >= chain.size()) {
-        d.notice = QStringLiteral("%1 %2.").arg(who, what);
+        d.notice = QCoreApplication::translate("ModelRouter", "%1 %2.").arg(who, what);
         return d;
     }
     const QString next_label = chain[next].label;
@@ -349,15 +378,16 @@ FallbackDecision ModelRouter::decide_fallback(const QVector<ModelChoice>& chain,
         case UnavailableBehaviour::Fallback:
             d.fall_back = true;
             d.next_index = next;
-            d.notice = QStringLiteral("%1 %2 — answered by %3").arg(who, what, next_label);
+            d.notice = QCoreApplication::translate("ModelRouter", "%1 %2 — answered by %3").arg(who, what, next_label);
             break;
         case UnavailableBehaviour::Ask:
             d.ask = true;
             d.next_index = next;
-            d.notice = QStringLiteral("%1 %2. Answer with %3 instead?").arg(who, what, next_label);
+            d.notice =
+                QCoreApplication::translate("ModelRouter", "%1 %2. Answer with %3 instead?").arg(who, what, next_label);
             break;
         case UnavailableBehaviour::Fail:
-            d.notice = QStringLiteral("%1 %2.").arg(who, what);
+            d.notice = QCoreApplication::translate("ModelRouter", "%1 %2.").arg(who, what);
             break;
     }
     return d;

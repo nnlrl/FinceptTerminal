@@ -136,7 +136,9 @@ QWidget* TeamsViewPanel::build_team_panel() {
     mode_caption_->setStyleSheet(QString("color:%1;font-size:" + fincept::ui::fonts::px(-4) + "px;").arg(ui::colors::TEXT_SECONDARY()));
     vl->addWidget(mode_caption_);
     mode_combo_ = new QComboBox;
-    mode_combo_->addItems({"coordinate", "route", "collaborate"});
+    mode_combo_->addItem(tr("Coordinate"), "coordinate");
+    mode_combo_->addItem(tr("Route"), "route");
+    mode_combo_->addItem(tr("Collaborate"), "collaborate");
     mode_combo_->setStyleSheet(QString("QComboBox{%1}QComboBox::drop-down{border:none;}").arg(in_ss()));
     vl->addWidget(mode_combo_);
 
@@ -466,8 +468,8 @@ void TeamsViewPanel::setup_connections() {
         if (row >= 0 && row < all_agents_.size())
             add_to_team(all_agents_[row]);
     });
-    connect(mode_combo_, &QComboBox::currentTextChanged, this,
-            [this](const QString& mode) { mode_desc_label_->setText(mode_description(mode)); });
+    connect(mode_combo_, &QComboBox::currentIndexChanged, this,
+            [this]() { mode_desc_label_->setText(mode_description(mode_combo_->currentData().toString())); });
 }
 
 void TeamsViewPanel::populate_available_agents(const QVector<services::AgentInfo>& agents) {
@@ -593,7 +595,7 @@ void TeamsViewPanel::run_team() {
     set_exec_status(exec_status_, tr("Executing..."), ui::colors::AMBER());
     log_display_->append(QString("[START] Running team (%1 members, mode: %2)")
                              .arg(team_members_.size())
-                             .arg(mode_combo_->currentText()));
+                             .arg(mode_combo_->currentData().toString()));
 
     // Resolve coordinator profile
     const QString coord_profile_id = team_profile_combo_->currentData().toString();
@@ -619,7 +621,7 @@ void TeamsViewPanel::run_team() {
 
     QJsonObject tc;
     tc["name"] = "Custom Team";
-    tc["mode"] = mode_combo_->currentText();
+    tc["mode"] = mode_combo_->currentData().toString();
     tc["show_members_responses"] = show_responses_check_->isChecked();
     tc["leader_index"] = leader_combo_->currentIndex();
     tc["model"] = ai_chat::LlmService::profile_to_json(coord);
@@ -701,7 +703,7 @@ void TeamsViewPanel::save_team() {
     for (const auto& m : team_members_)
         member_ids.append(m.id);
     cfg["members"] = member_ids;
-    cfg["mode"] = mode_combo_->currentText();
+    cfg["mode"] = mode_combo_->currentData().toString();
     cfg["leader_index"] = leader_combo_->currentIndex();
     cfg["show_members_responses"] = show_responses_check_->isChecked();
     cfg["coordinator_profile_id"] = team_profile_combo_->currentData().toString();
@@ -709,7 +711,8 @@ void TeamsViewPanel::save_team() {
     AgentConfig row;
     row.id = id;
     row.name = name;
-    row.description = QStringLiteral("%1 team, %2 member(s)").arg(mode_combo_->currentText()).arg(team_members_.size());
+    row.description =
+        QStringLiteral("%1 team, %2 member(s)").arg(mode_combo_->currentData().toString()).arg(team_members_.size());
     row.category = QStringLiteral("team");
     row.config_json = QString::fromUtf8(QJsonDocument(cfg).toJson(QJsonDocument::Compact));
     services::AgentService::instance().save_config(row);
@@ -772,7 +775,7 @@ void TeamsViewPanel::apply_team_row(const AgentConfig& row) {
     update_leader_combo(); // also covers the all-members-missing case (clears the combo)
     team_count_->setText(QString::number(team_members_.size()));
 
-    const int mode_idx = mode_combo_->findText(cfg.value("mode").toString());
+    const int mode_idx = mode_combo_->findData(cfg.value("mode").toString());
     if (mode_idx >= 0)
         mode_combo_->setCurrentIndex(mode_idx);
     show_responses_check_->setChecked(cfg.value("show_members_responses").toBool());
@@ -834,9 +837,13 @@ void TeamsViewPanel::retranslateUi() {
         team_load_btn_->setText(tr("LOAD TEAM"));
         team_load_btn_->setToolTip(tr("Replace the current team with a saved one"));
     }
-    // Mode description tracks the selected mode code (combo items stay as codes).
+    if (mode_combo_) {
+        mode_combo_->setItemText(0, tr("Coordinate"));
+        mode_combo_->setItemText(1, tr("Route"));
+        mode_combo_->setItemText(2, tr("Collaborate"));
+    }
     if (mode_desc_label_ && mode_combo_)
-        mode_desc_label_->setText(mode_description(mode_combo_->currentText()));
+        mode_desc_label_->setText(mode_description(mode_combo_->currentData().toString()));
 
     // Center: available agents.
     if (available_title_)

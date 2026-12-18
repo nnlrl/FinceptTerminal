@@ -6,6 +6,7 @@
 #include "services/harness/HarnessDetect.h"
 #include "services/harness/IHarnessAdapter.h"
 
+#include <QCoreApplication>
 #include <QHash>
 #include <QProcessEnvironment>
 
@@ -178,10 +179,14 @@ bool answer_pending(Snapshot& snap, QString* error) {
     if (!r.started || r.timed_out || r.exit_code != 0) {
         if (error) {
             const QString err = QString::fromUtf8(r.err).trimmed();
-            *error = !r.started    ? (r.error.isEmpty() ? QStringLiteral("the host command could not be started") : r.error)
-                     : r.timed_out ? QStringLiteral("your system did not answer in time")
-                     : !err.isEmpty() ? err.left(300)
-                                      : QStringLiteral("exit code %1").arg(r.exit_code);
+            *error =
+                !r.started
+                    ? (r.error.isEmpty()
+                           ? QCoreApplication::translate("HarnessRegistry", "the host command could not be started")
+                           : r.error)
+                : r.timed_out    ? QCoreApplication::translate("HarnessRegistry", "your system did not answer in time")
+                : !err.isEmpty() ? err.left(300)
+                                 : QCoreApplication::translate("HarnessRegistry", "exit code %1").arg(r.exit_code);
         }
         return false;
     }
@@ -249,7 +254,8 @@ HostSearchResult search_on_host(const IHarnessAdapter& adapter, const QString& o
     }
     const host::HostProfile profile = host::host_profile_blocking();
     if (!profile.ok) {
-        res.error = QStringLiteral("Fincept Terminal could not ask your system where %1 is installed: %2")
+        res.error = QCoreApplication::translate("HarnessRegistry",
+                                                "Fincept Terminal could not ask your system where %1 is installed: %2")
                         .arg(adapter.descriptor().display_name, profile.error);
         return res;
     }
@@ -266,8 +272,9 @@ HostSearchResult search_on_host(const IHarnessAdapter& adapter, const QString& o
         &error);
     if (!ok) {
         res.candidates.clear();
-        res.error = QStringLiteral("Fincept Terminal could not search your system for %1: %2")
-                        .arg(adapter.descriptor().display_name, error);
+        res.error =
+            QCoreApplication::translate("HarnessRegistry", "Fincept Terminal could not search your system for %1: %2")
+                .arg(adapter.descriptor().display_name, error);
         return res;
     }
     for (Installation& c : res.candidates) {

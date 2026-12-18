@@ -449,7 +449,6 @@ inline QString title_from(const QString& instruction) {
 /// steps the reply held before the cap (0 on the fallback).
 inline QVector<RunStep> parse_plan_reply(const QString& reply, const QString& goal, int max_steps,
                                          QString* error = nullptr, int* proposed_steps = nullptr) {
-    const auto tr = [](const char* s) { return QCoreApplication::translate("fincept::agent_tasks::RunPlanPrompts", s); };
     if (error)
         error->clear();
     if (proposed_steps)
@@ -457,7 +456,10 @@ inline QVector<RunStep> parse_plan_reply(const QString& reply, const QString& go
 
     QStringList candidates = detail::fenced_blocks(reply);
     candidates += detail::balanced_spans(reply);
-    QString why = reply.trimmed().isEmpty() ? tr("the agent's reply was empty") : tr("the reply held no JSON plan");
+    QString why =
+        reply.trimmed().isEmpty()
+            ? QCoreApplication::translate("fincept::agent_tasks::RunPlanPrompts", "the agent's reply was empty")
+            : QCoreApplication::translate("fincept::agent_tasks::RunPlanPrompts", "the reply held no JSON plan");
 
     QVector<RunStep> steps;
     for (const QString& candidate : std::as_const(candidates)) {
@@ -467,12 +469,14 @@ inline QVector<RunStep> parse_plan_reply(const QString& reply, const QString& go
             doc = QJsonDocument::fromJson(detail::repair_json(candidate.trimmed()).toUtf8(), &pe);
         if (pe.error != QJsonParseError::NoError) {
             // A fenced block that is not JSON may wrap one: its spans are tried too.
-            why = tr("the plan JSON did not parse (%1)").arg(pe.errorString());
+            why =
+                QCoreApplication::translate("fincept::agent_tasks::RunPlanPrompts", "the plan JSON did not parse (%1)")
+                    .arg(pe.errorString());
             continue;
         }
         const QJsonArray arr = detail::steps_of(doc);
         if (arr.isEmpty()) {
-            why = tr("the JSON held no steps");
+            why = QCoreApplication::translate("fincept::agent_tasks::RunPlanPrompts", "the JSON held no steps");
             continue;
         }
         QSet<QString> seen;
@@ -505,7 +509,7 @@ inline QVector<RunStep> parse_plan_reply(const QString& reply, const QString& go
             parsed.append(s);
         }
         if (parsed.isEmpty()) {
-            why = tr("the plan had no usable steps");
+            why = QCoreApplication::translate("fincept::agent_tasks::RunPlanPrompts", "the plan had no usable steps");
             continue;
         }
         steps = parsed;
@@ -517,9 +521,10 @@ inline QVector<RunStep> parse_plan_reply(const QString& reply, const QString& go
             *error = why;
         RunStep only;
         only.idx = 0;
-        only.title = tr("Carry out the task");
+        only.title = QCoreApplication::translate("fincept::agent_tasks::RunPlanPrompts", "Carry out the task");
         only.instruction = goal.trimmed();
-        only.deliverable = tr("The complete answer to the task");
+        only.deliverable =
+            QCoreApplication::translate("fincept::agent_tasks::RunPlanPrompts", "The complete answer to the task");
         return {only};
     }
     if (proposed_steps)
