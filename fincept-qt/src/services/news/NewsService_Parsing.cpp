@@ -133,6 +133,8 @@ QVector<NewsArticle> NewsService::parse_rss_xml(const QByteArray& xml, const RSS
         if (a.headline.isEmpty())
             continue;
         a.summary = news_feed::clean_text(item.summary).left(kSummaryMaxChars);
+        if (item.detail_text != a.summary)
+            a.detail_text = std::move(item.detail_text);
 
         // Untrusted link: keep web URLs only (see is_web_url()); a relative
         // link is resolved against the feed's own URL first.

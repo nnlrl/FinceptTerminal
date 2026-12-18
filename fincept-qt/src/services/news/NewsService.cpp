@@ -73,6 +73,8 @@ QString NewsService::serialize_articles(const QVector<NewsArticle>& articles) {
         o["feed_id"] = a.feed_id;
         o["public_feed"] = a.public_feed;
         o["summary"] = a.summary;
+        if (!a.detail_text.isNull())
+            o["detail_text"] = a.detail_text;
         o["source"] = a.source;
         o["region"] = a.region;
         o["category"] = a.category;
@@ -119,6 +121,7 @@ QVector<NewsArticle> NewsService::deserialize_articles(const QString& json) {
         a.feed_id = o["feed_id"].toString();
         a.public_feed = o["public_feed"].toBool();
         a.summary = o["summary"].toString();
+        a.detail_text = o["detail_text"].toString();
         a.source = o["source"].toString();
         a.region = o["region"].toString();
         a.category = o["category"].toString();
