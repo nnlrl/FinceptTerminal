@@ -2,7 +2,11 @@
 
 #include "services/news/NewsLanguage.h"
 #include "services/news/NewsService.h"
+#include "storage/cache/CacheManager.h"
 
+#include <QCryptographicHash>
+#include <QJsonArray>
+#include <QJsonDocument>
 #include <QPointer>
 
 namespace fincept::services {
@@ -18,67 +22,176 @@ QStringList NewsHeadline::lines(bool with_original) const {
     return result;
 }
 
-NewsHeadlineService::NewsHeadlineService(Translate translate) : translate_(std::move(translate)) {}
-
-NewsHeadline NewsHeadlineService::lookup(const NewsArticle& article) const {
-    if (!article.public_feed || article.feed_id.isEmpty())
-        return {article.headline, {}, {}};
-    return entries_.value({article.feed_id, article.headline}, {article.headline, {}, {}});
+NewsHeadlineService::NewsHeadlineService(Translate translate, int timeout_ms)
+    : translate_(std::move(translate)), timeout_ms_(timeout_ms) {
+    pause_.setSingleShot(true);
+    pause_.setTimerType(Qt::PreciseTimer);
+    connect(&pause_, &QTimer::timeout, this, &NewsHeadlineService::dispatch);
 }
 
-NewsHeadline NewsHeadlineService::request(const NewsArticle& article) {
-    const auto key = std::make_pair(article.feed_id, article.headline);
-    if (!article.public_feed || article.feed_id.isEmpty() || article.headline.trimmed().isEmpty() ||
-        entries_.contains(key))
-        return lookup(article);
+void NewsHeadlineService::pause_requests(int delay_ms) {
+    if (delay_ms > pause_.remainingTime())
+        pause_.start(delay_ms);
+}
 
-    // The article language also takes the summary into account. Use it only
-    // as a hint when the headline gives too little evidence on its own.
-    const QString lang = news_lang::detect(article.headline, article.lang).code;
-    NewsHeadline initial{article.headline, {}, {}};
-    if (lang == QLatin1String("en"))
-        initial.english = article.headline;
-    if (lang == QLatin1String("zh"))
-        initial.simplified = article.headline;
-    entries_.insert(key, initial);
+bool NewsHeadlineService::Key::allowed() const {
+    return public_feed && !feed_id.isEmpty() && !original.trimmed().isEmpty();
+}
 
-    if (initial.english.isEmpty())
-        request_target(key, QStringLiteral("en"));
-    if (initial.simplified.isEmpty())
-        request_target(key, QStringLiteral("zh-CN"));
+QString NewsHeadlineService::Key::cache_key() const {
+    const auto bytes = QJsonDocument(QJsonArray{feed_id, public_feed, original}).toJson(QJsonDocument::Compact);
+    return QStringLiteral("news:headline:v1:") +
+           QString::fromLatin1(QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toHex());
+}
+
+NewsHeadline NewsHeadlineService::cached(const NewsArticle& article) {
+    const Key key{article.feed_id, article.public_feed, article.headline};
+    if (key.allowed()) {
+        if (const auto data = CacheManager::instance().try_get(key.cache_key())) {
+            const auto obj = QJsonDocument::fromJson(data->toUtf8()).object();
+            return {article.headline, obj["en"].toString(), obj["zh-CN"].toString()};
+        }
+    }
+    return {article.headline, {}, {}};
+}
+
+NewsHeadline NewsHeadlineService::lookup(const NewsArticle& article) const {
+    const Key key{article.feed_id, article.public_feed, article.headline};
+    if (!key.allowed())
+        return {article.headline, {}, {}};
+    const auto* entry = entries_.object(key);
+    return entry ? *entry : cached(article);
+}
+
+NewsHeadline NewsHeadlineService::request(const NewsArticle& article, Priority priority) {
+    const Key key{article.feed_id, article.public_feed, article.headline};
+    if (!key.allowed())
+        return {key.original, {}, {}};
+
+    auto* entry = entries_.object(key);
+    if (!entry) {
+        entry = new NewsHeadline(cached(article));
+        // Only guess on a cold miss. A cached partial response can already have
+        // corrected an inaccurate local language guess.
+        if (entry->english.isEmpty() && entry->simplified.isEmpty()) {
+            const QString lang = news_lang::detect(article.headline, article.lang).code;
+            if (lang == QLatin1String("en"))
+                entry->english = article.headline;
+            if (lang == QLatin1String("zh"))
+                entry->simplified = article.headline;
+        }
+        entries_.insert(key, entry);
+    }
+
+    if (entry->english.isEmpty())
+        enqueue({key, QStringLiteral("en")}, priority);
+    if (entry->simplified.isEmpty())
+        enqueue({key, QStringLiteral("zh-CN")}, priority);
+    dispatch();
     return lookup(article);
 }
 
-void NewsHeadlineService::request_target(const Key& key, const QString& target) {
-    translate_(key.second, target, [self = QPointer(this), key, target](bool ok, QString translated, QString detected) {
-        translated = translated.trimmed();
-        if (!self || !ok || translated.isEmpty() || translated == key.second.trimmed())
-            return;
-        NewsHeadline& result = self->entries_[key];
-        if (translated == result.english || translated == result.simplified)
-            return;
-        if (target == QLatin1String("en"))
-            result.english = translated;
-        else
-            result.simplified = translated;
+void NewsHeadlineService::enqueue(const Job& job, Priority priority) {
+    if (active_.contains(job) || cooling_.contains(job))
+        return;
+    // Scrolling and opening a detail move that title ahead of old viewport work.
+    if (priority == Priority::Visible) {
+        pending_.removeOne(job);
+        pending_.prepend(job);
+    } else if (!pending_.contains(job)) {
+        pending_.append(job);
+    }
+    if (pending_.size() > 128)
+        failures_.remove(pending_.takeLast());
+}
 
-        // The local detector groups all Han text under zh and can mistake
-        // short Latin headlines for English. Correct only a reused original.
-        QString missing;
-        if (!detected.isEmpty() && detected != QLatin1String("auto")) {
-            if (result.simplified == result.original && detected != QLatin1String("zh") &&
-                detected != QLatin1String("zh-CN") && detected != QLatin1String("zh-Hans")) {
-                result.simplified.clear();
-                missing = QStringLiteral("zh-CN");
-            } else if (result.english == result.original && detected != QLatin1String("en")) {
-                result.english.clear();
-                missing = QStringLiteral("en");
-            }
+void NewsHeadlineService::dispatch() {
+    while (!pause_.isActive() && active_.size() < 3 && !pending_.isEmpty()) {
+        const auto job = pending_.takeFirst();
+        if (!job.first.allowed() || !entries_.contains(job.first)) {
+            failures_.remove(job);
+            continue;
         }
-        emit self->updated(key.first, key.second);
-        if (self && !missing.isEmpty())
-            self->request_target(key, missing);
+
+        // HttpClient has an inactivity timeout. Bound total time as well, and
+        // identify each attempt so a late reply cannot finish its successor.
+        auto* deadline = new QTimer(this);
+        deadline->setSingleShot(true);
+        active_.insert(job, deadline);
+        const auto reply = [self = QPointer(this), job, timer = QPointer(deadline)](
+                               bool ok, QString translated, const QString& detected) {
+            if (!self || !timer || self->active_.value(job) != timer)
+                return;
+            self->active_.remove(job);
+            timer->stop();
+            timer->deleteLater();
+            self->finish(job, ok, std::move(translated), detected);
+            if (self)
+                self->dispatch();
+        };
+        connect(deadline, &QTimer::timeout, this, [reply] { reply(false, {}, {}); });
+        deadline->start(timeout_ms_);
+        translate_(job.first.original, job.second, reply);
+    }
+}
+
+void NewsHeadlineService::retry_later(const Job& job) {
+    // Two automatic retries. After that only a fresh view request may restart
+    // the cycle, and a repaint during the cooldown cannot bypass it.
+    const int failures = ++failures_[job];
+    cooling_.insert(job);
+    const int delay = failures == 1 ? 1000 : failures == 2 ? 4000 : 60000;
+    QTimer::singleShot(delay, this, [this, job, failures] {
+        cooling_.remove(job);
+        if (failures > 2 || !job.first.allowed()) {
+            failures_.remove(job);
+            return;
+        }
+        enqueue(job, Priority::Background);
+        dispatch();
     });
+}
+
+void NewsHeadlineService::finish(const Job& job, bool ok, QString translated, const QString& detected) {
+    const auto& [key, target] = job;
+    translated = translated.trimmed();
+    auto* entry = entries_.object(key);
+    if (!entry || !key.allowed()) {
+        failures_.remove(job);
+        return;
+    }
+    NewsHeadline& result = *entry;
+    if (!ok || translated.isEmpty() || translated == key.original.trimmed() || translated == result.english ||
+        translated == result.simplified) {
+        retry_later(job);
+        return;
+    }
+    failures_.remove(job);
+    if (target == QLatin1String("en"))
+        result.english = translated;
+    else
+        result.simplified = translated;
+
+    // The local detector groups all Han text under zh and can mistake
+    // short Latin headlines for English. Correct only a reused original.
+    QString missing;
+    if (!detected.isEmpty() && detected != QLatin1String("auto")) {
+        if (result.simplified == result.original && detected != QLatin1String("zh") &&
+            detected != QLatin1String("zh-CN") && detected != QLatin1String("zh-Hans")) {
+            result.simplified.clear();
+            missing = QStringLiteral("zh-CN");
+        } else if (result.english == result.original && detected != QLatin1String("en")) {
+            result.english.clear();
+            missing = QStringLiteral("en");
+        }
+    }
+    // Keep both targets, including partial results, through the 30-day history window.
+    const QJsonObject obj{{"en", result.english}, {"zh-CN", result.simplified}};
+    CacheManager::instance().put(key.cache_key(), QString::fromUtf8(QJsonDocument(obj).toJson(QJsonDocument::Compact)),
+                                 35 * 86400, "news_headlines");
+    if (!missing.isEmpty())
+        enqueue({key, missing}, Priority::Visible);
+    emit updated(key.feed_id, key.original);
 }
 
 } // namespace fincept::services
