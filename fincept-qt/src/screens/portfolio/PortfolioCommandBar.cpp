@@ -2,6 +2,7 @@
 #include "screens/portfolio/PortfolioCommandBar.h"
 
 #include "ui/theme/Theme.h"
+#include "ui/widgets/FlowLayout.h"
 
 #include <QAction>
 #include <QApplication>
@@ -17,6 +18,19 @@
 #include <algorithm>
 
 namespace fincept::screens {
+
+static constexpr struct {
+    const char* label;
+    int ms;
+} kRefreshIntervals[] = {
+    {QT_TRANSLATE_NOOP("fincept::screens::PortfolioCommandBar", "1m"), 60000},
+    {QT_TRANSLATE_NOOP("fincept::screens::PortfolioCommandBar", "5m"), 300000},
+    {QT_TRANSLATE_NOOP("fincept::screens::PortfolioCommandBar", "10m"), 600000},
+    {QT_TRANSLATE_NOOP("fincept::screens::PortfolioCommandBar", "30m"), 1800000},
+    {QT_TRANSLATE_NOOP("fincept::screens::PortfolioCommandBar", "1h"), 3600000},
+    {QT_TRANSLATE_NOOP("fincept::screens::PortfolioCommandBar", "3h"), 10800000},
+    {QT_TRANSLATE_NOOP("fincept::screens::PortfolioCommandBar", "1d"), 86400000},
+};
 
 struct DetailBtnDef {
     const char* label;
@@ -119,13 +133,8 @@ void PortfolioCommandBar::build_row1(QHBoxLayout* layout) {
     interval_cb_ = new QComboBox;
     interval_cb_->setMinimumHeight(22);
     interval_cb_->setToolTip(tr("Auto-refresh interval"));
-    interval_cb_->addItem("1m", 60000);
-    interval_cb_->addItem("5m", 300000);
-    interval_cb_->addItem("10m", 600000);
-    interval_cb_->addItem("30m", 1800000);
-    interval_cb_->addItem("1h", 3600000);
-    interval_cb_->addItem("3h", 10800000);
-    interval_cb_->addItem("1d", 86400000);
+    for (const auto& interval : kRefreshIntervals)
+        interval_cb_->addItem(tr(interval.label), interval.ms);
     connect(interval_cb_, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
             [this](int idx) { emit refresh_interval_changed(interval_cb_->itemData(idx).toInt()); });
     layout->addWidget(interval_cb_);
@@ -296,13 +305,9 @@ void PortfolioCommandBar::build_row2(QHBoxLayout* layout) {
     // Middle: detail tabs (pill-style)
     tabs_container_ = new QWidget(this);
     tabs_container_->setStyleSheet("background:transparent;");
-    auto* tabs_layout = new QHBoxLayout(tabs_container_);
-    tabs_layout->setContentsMargins(0, 0, 0, 0);
-    tabs_layout->setSpacing(2);
-    build_detail_tabs(tabs_layout);
-    layout->addWidget(tabs_container_);
-
-    layout->addStretch(1);
+    // The eleven tabs must wrap between the two action groups at large text sizes.
+    build_detail_tabs(new ui::FlowLayout(tabs_container_, 2, 2));
+    layout->addWidget(tabs_container_, 1, Qt::AlignVCenter);
 
     // Right: AI / Agent
     tools_cluster_ = new QWidget(this);
@@ -356,7 +361,7 @@ void PortfolioCommandBar::build_trade_cluster(QHBoxLayout* layout) {
     div_btn_->setAccessibleName(tr("Record a dividend payment"));
 }
 
-void PortfolioCommandBar::build_detail_tabs(QHBoxLayout* layout) {
+void PortfolioCommandBar::build_detail_tabs(QLayout* layout) {
     for (const auto& def : kDetailButtons) {
         // Translate the English source label at the call site so lupdate sees
         // all 9 literals; the static array stores the source key for stable
@@ -503,7 +508,7 @@ void PortfolioCommandBar::toggle_dropdown() {
 void PortfolioCommandBar::update_selector_label() {
     for (const auto& p : portfolios_) {
         if (p.id == selected_id_) {
-            selector_btn_->setText(QString("%1 (%2)  \u25BE").arg(p.name.toUpper(), p.currency));
+            selector_btn_->setText(QString("%1 (%2)  \u25BE").arg(p.name, p.currency));
             return;
         }
     }
@@ -632,8 +637,11 @@ void PortfolioCommandBar::retranslateUi() {
         refresh_btn_->setToolTip(tr("Refresh portfolio data (F5)"));
         refresh_btn_->setAccessibleName(tr("Refresh portfolio data"));
     }
-    if (interval_cb_)
+    if (interval_cb_) {
         interval_cb_->setToolTip(tr("Auto-refresh interval"));
+        for (int i = 0; i < interval_cb_->count(); ++i)
+            interval_cb_->setItemText(i, tr(kRefreshIntervals[i].label));
+    }
     if (overflow_btn_)
         overflow_btn_->setToolTip(tr("More actions"));
 

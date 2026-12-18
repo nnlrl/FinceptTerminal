@@ -554,7 +554,15 @@ class PfBlotterModel : public QAbstractTableModel {
             }
             case kPbStatus: {
                 QStringList parts;
-                if (!h.market_state.isEmpty())
+                if (h.market_state == "PRE")
+                    parts << PortfolioBlotter::tr("Pre-market");
+                else if (h.market_state == "REGULAR")
+                    parts << PortfolioBlotter::tr("Regular session");
+                else if (h.market_state == "POST")
+                    parts << PortfolioBlotter::tr("After hours");
+                else if (h.market_state == "CLOSED")
+                    parts << PortfolioBlotter::tr("Closed");
+                else if (!h.market_state.isEmpty())
                     parts << h.market_state;
                 if (!h.as_of.isEmpty())
                     parts << pfmt::date(h.as_of, ui::formatting::DateStyle::Short);

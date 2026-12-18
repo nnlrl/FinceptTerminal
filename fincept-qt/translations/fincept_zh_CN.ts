@@ -5888,6 +5888,13 @@ Yahoo 原始科目“%2” · %3</translation>
     </message>
 </context>
 <context>
+    <name>PortfolioSharedRun</name>
+    <message>
+        <source>Nothing to run.</source>
+        <translation>暂无可运行的任务。</translation>
+    </message>
+</context>
+<context>
     <name>PublicMacro</name>
     <message>
         <source>United States</source>
@@ -10051,6 +10058,10 @@ ADB 数据免费 — 无需 API 密钥</translation>
         <source>No %1 held on the ex-date according to the ledger — enter the units entitled.</source>
         <translation>账本显示除息日未持有 %1，请输入享有股息的数量。</translation>
     </message>
+    <message>
+        <source>Quantity must be greater than 0</source>
+        <translation>数量必须大于 0</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::AddWidgetDialog</name>
@@ -13794,6 +13805,22 @@ Free key at: data.bls.gov/registrationEngine/</source>
     <message>
         <source>A cost: counted in total fees / taxes and reduces the return.</source>
         <translation>支出。计入费用或税费总额，并扣减收益。</translation>
+    </message>
+    <message>
+        <source>Enter an amount greater than 0.</source>
+        <translation>请输入大于 0 的金额。</translation>
+    </message>
+    <message>
+        <source>Enter a valid currency code, e.g. EUR.</source>
+        <translation>请输入有效的币种代码，例如 EUR。</translation>
+    </message>
+    <message>
+        <source>The FX rate must be greater than 0 (or blank).</source>
+        <translation>汇率必须大于 0，也可留空。</translation>
+    </message>
+    <message>
+        <source>Enter a non-negative amount for tax withheld.</source>
+        <translation>预扣税金额必须为非负数。</translation>
     </message>
 </context>
 <context>
@@ -23488,6 +23515,18 @@ It is stored encrypted and shared with all FRED-backed features.</source>
     <message>
         <source>Amount:</source>
         <translation>金额：</translation>
+    </message>
+    <message>
+        <source>Enter a value greater than 0.</source>
+        <translation>请输入大于 0 的数值。</translation>
+    </message>
+    <message>
+        <source>A split factor of 1 changes nothing.</source>
+        <translation>拆并股比例为 1，持仓不变。</translation>
+    </message>
+    <message>
+        <source>Price must be greater than 0</source>
+        <translation>价格必须大于 0</translation>
     </message>
 </context>
 <context>
@@ -42428,7 +42467,7 @@ Country examples: United States, China, Germany, India, Japan, World</source>
     </message>
     <message>
         <source>QTY</source>
-        <translation>QTY</translation>
+        <translation>数量</translation>
     </message>
     <message>
         <source>LAST</source>
@@ -42440,7 +42479,7 @@ Country examples: United States, China, Germany, India, Japan, World</source>
     </message>
     <message>
         <source>MKT VAL</source>
-        <translation>MKT VAL</translation>
+        <translation>市值</translation>
     </message>
     <message>
         <source>COST BASIS</source>
@@ -42448,15 +42487,15 @@ Country examples: United States, China, Germany, India, Japan, World</source>
     </message>
     <message>
         <source>P&amp;L</source>
-        <translation>P&amp;L</translation>
+        <translation>盈亏</translation>
     </message>
     <message>
         <source>P&amp;L%</source>
-        <translation>P&amp;L%</translation>
+        <translation>盈亏率</translation>
     </message>
     <message>
         <source>CHG%</source>
-        <translation>CHG%</translation>
+        <translation>涨跌幅</translation>
     </message>
     <message>
         <source>TREND</source>
@@ -42464,7 +42503,7 @@ Country examples: United States, China, Germany, India, Japan, World</source>
     </message>
     <message>
         <source>WT%</source>
-        <translation>WT%</translation>
+        <translation>权重</translation>
     </message>
     <message>
         <source>Showing 0 of 0</source>
@@ -42910,6 +42949,22 @@ FX move (%2→%3 since purchase): %4</source>
         <source>Close Position…</source>
         <translation>平仓…</translation>
     </message>
+    <message>
+        <source>Pre-market</source>
+        <translation>盘前</translation>
+    </message>
+    <message>
+        <source>Regular session</source>
+        <translation>常规交易时段</translation>
+    </message>
+    <message>
+        <source>After hours</source>
+        <translation>盘后</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>休市</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PortfolioCommandBar</name>
@@ -42919,7 +42974,7 @@ FX move (%2→%3 since purchase): %4</source>
     </message>
     <message>
         <source>PERF/RISK</source>
-        <translation>业绩/风险</translation>
+        <translation>绩效/风险</translation>
     </message>
     <message>
         <source>OPTIMIZE</source>
@@ -42939,7 +42994,7 @@ FX move (%2→%3 since purchase): %4</source>
     </message>
     <message>
         <source>RISK</source>
-        <translation>RISK</translation>
+        <translation>风险</translation>
     </message>
     <message>
         <source>PLANNING</source>
@@ -42947,7 +43002,7 @@ FX move (%2→%3 since purchase): %4</source>
     </message>
     <message>
         <source>ECONOMICS</source>
-        <translation>经济学</translation>
+        <translation>经济分析</translation>
     </message>
     <message>
         <source>Refresh portfolio data</source>
@@ -42995,15 +43050,15 @@ FX move (%2→%3 since purchase): %4</source>
     </message>
     <message>
         <source>BUY</source>
-        <translation>BUY</translation>
+        <translation>买入</translation>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>DIV</source>
-        <translation>DIV</translation>
+        <translation>股息</translation>
     </message>
     <message>
         <source>AI</source>
@@ -43011,7 +43066,7 @@ FX move (%2→%3 since purchase): %4</source>
     </message>
     <message>
         <source>AGENT</source>
-        <translation>AGENT</translation>
+        <translation>智能体</translation>
     </message>
     <message>
         <source>SELECT PORTFOLIO  ▾</source>
@@ -43100,6 +43155,34 @@ FX move (%2→%3 since purchase): %4</source>
     <message>
         <source>Add a position first</source>
         <translation>请先添加持仓</translation>
+    </message>
+    <message>
+        <source>1m</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source>5m</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>10m</source>
+        <translation>10 分钟</translation>
+    </message>
+    <message>
+        <source>30m</source>
+        <translation>30 分钟</translation>
+    </message>
+    <message>
+        <source>1h</source>
+        <translation>1 小时</translation>
+    </message>
+    <message>
+        <source>3h</source>
+        <translation>3 小时</translation>
+    </message>
+    <message>
+        <source>1d</source>
+        <translation>1 天</translation>
     </message>
 </context>
 <context>
@@ -43909,15 +43992,15 @@ Select a portfolio to see estimated impact per scenario.</source>
     <name>fincept::screens::PortfolioOrderPanel</name>
     <message>
         <source>ORDER ENTRY</source>
-        <translation>下单</translation>
+        <translation>交易录入</translation>
     </message>
     <message>
         <source>BUY</source>
-        <translation>BUY</translation>
+        <translation>买入</translation>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>PRICE</source>
@@ -43929,21 +44012,21 @@ Select a portfolio to see estimated impact per scenario.</source>
     </message>
     <message>
         <source>MKT VAL</source>
-        <translation>MKT VAL</translation>
+        <translation>市值</translation>
     </message>
     <message>
         <source>OPEN BUY ORDER</source>
-        <translation>打开买入订单</translation>
+        <translation>录入买入交易</translation>
     </message>
     <message>
         <source>Orders are recorded
 in your portfolio</source>
-        <translation>订单记录在
-您的投资组合中</translation>
+        <translation>交易将记录在
+投资组合中</translation>
     </message>
     <message>
         <source>OPEN SELL ORDER</source>
-        <translation>打开卖出订单</translation>
+        <translation>录入卖出交易</translation>
     </message>
     <message>
         <source>Buy side</source>
@@ -44641,11 +44724,11 @@ The position and its tax lots are re-derived from the ledger; the cost basis is 
     </message>
     <message>
         <source>NAV %1 %2</source>
-        <translation>NAV %1 %2</translation>
+        <translation>资产净值 %1 %2</translation>
     </message>
     <message>
         <source>P&amp;L %1%2</source>
-        <translation>P&amp;L %1%2</translation>
+        <translation>盈亏 %1%2</translation>
     </message>
     <message>
         <source>The last refresh failed — values shown may be out of date.</source>
@@ -55880,7 +55963,7 @@ Save the feed anyway?</source>
     </message>
     <message>
         <source>SELL</source>
-        <translation>SELL</translation>
+        <translation>卖出</translation>
     </message>
     <message>
         <source>Trade date:</source>
@@ -88286,6 +88369,26 @@ Next 7 days: %2</source>
     <message>
         <source>%1 %2: not saved — the database refused the row.</source>
         <translation>%1 %2：数据库拒绝了这条记录，未保存。</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>缺失</translation>
+    </message>
+    <message>
+        <source>an array</source>
+        <translation>数组</translation>
+    </message>
+    <message>
+        <source>an object</source>
+        <translation>对象</translation>
+    </message>
+    <message>
+        <source>SELL %1: position not found</source>
+        <translation>卖出 %1：未找到持仓</translation>
+    </message>
+    <message>
+        <source>SPLIT %1: position not found</source>
+        <translation>拆并股 %1：未找到持仓</translation>
     </message>
 </context>
 <context>

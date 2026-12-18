@@ -202,14 +202,15 @@ LedgerResult replay_ledger(const QVector<Transaction>& txns, const LedgerOptions
         c.type = txns[i].transaction_type.trimmed().toUpper();
         c.order = i;
         if (!c.date.isValid()) {
-            out.warnings << QCoreApplication::translate("PortfolioLots",
-                                                    "%1 %2: unreadable date '%3' — row ignored")
-                                .arg(txn::label(c.type), txns[i].symbol, txns[i].transaction_date);
+            out.warnings << QCoreApplication::translate(
+                                "PortfolioLots", "%1 %2: unreadable date '%3' — row ignored")
+                                .arg(txn::label(txns[i].transaction_type), txns[i].symbol, txns[i].transaction_date);
             continue;
         }
         if (!txn::is_valid_type(c.type)) {
-            out.warnings << QCoreApplication::translate("PortfolioLots",
-                                                    "%1 %2: unknown type — row ignored").arg(c.type, txns[i].symbol);
+            out.warnings << QCoreApplication::translate(
+                                "PortfolioLots", "%1 %2: unknown type — row ignored")
+                                .arg(txns[i].transaction_type, txns[i].symbol);
             continue;
         }
         rows.append(c);
@@ -242,8 +243,8 @@ LedgerResult replay_ledger(const QVector<Transaction>& txns, const LedgerOptions
         out.flows.append(f);
     };
     auto fx_note = [&out](const Transaction& t, const QString& ccy) {
-        out.warnings << QCoreApplication::translate("PortfolioLots",
-                                                    "%1 %2 on %3: no %4→base FX rate — base-currency figures for it are absent")
+        out.warnings << QCoreApplication::translate(
+                            "PortfolioLots", "%1 %2 on %3: no %4→base FX rate — base-currency figures for it are absent")
                             .arg(txn::label(t.transaction_type.toUpper()), t.symbol, t.transaction_date.left(10), ccy);
     };
 
@@ -258,8 +259,8 @@ LedgerResult replay_ledger(const QVector<Transaction>& txns, const LedgerOptions
         const double taxes = major(pld::lots_nonneg(t.taxes));
 
         if (!pld::lots_finite(t.quantity) || !pld::lots_finite(t.price)) {
-            out.warnings << QCoreApplication::translate("PortfolioLots",
-                                                    "%1 %2 on %3: non-numeric quantity/price — row ignored")
+            out.warnings << QCoreApplication::translate(
+                                "PortfolioLots", "%1 %2 on %3: non-numeric quantity/price — row ignored")
                                 .arg(txn::label(type), sym, t.transaction_date.left(10));
             continue;
         }
@@ -267,8 +268,8 @@ LedgerResult replay_ledger(const QVector<Transaction>& txns, const LedgerOptions
 
         if (type == txn::kBuy) {
             if (t.quantity <= 0 || t.price < 0 || sym.isEmpty()) {
-                out.warnings << QCoreApplication::translate("PortfolioLots",
-                                                    "BUY %1 on %2: quantity must be > 0 — row ignored")
+                out.warnings << QCoreApplication::translate(
+                                    "PortfolioLots", "BUY %1 on %2: quantity must be > 0 — row ignored")
                                     .arg(sym, t.transaction_date.left(10));
                 continue;
             }
@@ -304,8 +305,8 @@ LedgerResult replay_ledger(const QVector<Transaction>& txns, const LedgerOptions
                 add_flow(row.date, pld::lots_finite(fx) ? cost * fx : kAbsent, type, t.id);
         } else if (type == txn::kSell) {
             if (t.quantity <= 0 || t.price < 0 || sym.isEmpty()) {
-                out.warnings << QCoreApplication::translate("PortfolioLots",
-                                                    "SELL %1 on %2: quantity must be > 0 — row ignored")
+                out.warnings << QCoreApplication::translate(
+                                    "PortfolioLots", "SELL %1 on %2: quantity must be > 0 — row ignored")
                                     .arg(sym, t.transaction_date.left(10));
                 continue;
             }
@@ -330,8 +331,8 @@ LedgerResult replay_ledger(const QVector<Transaction>& txns, const LedgerOptions
             }
             if (opt.method == LotMethod::SpecificLot && !t.lot_id.isEmpty() &&
                 std::none_of(pos.lots.begin(), pos.lots.end(), [&t](const TaxLot& l) { return l.lot_id == t.lot_id; }))
-                out.warnings << QCoreApplication::translate("PortfolioLots",
-                                                    "SELL %1 on %2: lot %3 is not open — sold FIFO instead")
+                out.warnings << QCoreApplication::translate(
+                                    "PortfolioLots", "SELL %1 on %2: lot %3 is not open — sold FIFO instead")
                                     .arg(sym, t.transaction_date.left(10), t.lot_id);
 
             double remaining = t.quantity;
@@ -389,9 +390,9 @@ LedgerResult replay_ledger(const QVector<Transaction>& txns, const LedgerOptions
                            pos.lots.end());
             if (remaining > pld::lots_eps(t.quantity)) {
                 pos.unmatched_sell_quantity += remaining;
-                out.warnings << QCoreApplication::translate("PortfolioLots",
-                                                    "SELL %1 on %2: %3 units exceed the ledger's position — no realised "
-                                               "gain computed for them (cost unknown)")
+                out.warnings << QCoreApplication::translate(
+                                    "PortfolioLots", "SELL %1 on %2: %3 units exceed the ledger's position — no realised "
+                                                     "gain computed for them (cost unknown)")
                                     .arg(sym, t.transaction_date.left(10), QString::number(remaining, 'g', 12));
             }
             portfolio_lots_recompute_position(pos);
@@ -405,8 +406,8 @@ LedgerResult replay_ledger(const QVector<Transaction>& txns, const LedgerOptions
         } else if (type == txn::kSplit) {
             const double factor = t.quantity;
             if (!(factor > 0) || sym.isEmpty()) {
-                out.warnings << QCoreApplication::translate("PortfolioLots",
-                                                    "SPLIT %1 on %2: factor must be > 0 — row ignored")
+                out.warnings << QCoreApplication::translate(
+                                    "PortfolioLots", "SPLIT %1 on %2: factor must be > 0 — row ignored")
                                     .arg(sym, t.transaction_date.left(10));
                 continue;
             }

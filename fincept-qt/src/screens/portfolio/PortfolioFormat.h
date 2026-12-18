@@ -165,8 +165,9 @@ inline bool fx_split_shown(const portfolio::PortfolioSummary& s) {
 
 /// Why a holding's FX P&L is "—" (fx_pnl NaN): its cost has no trade-date rate.
 inline QString fx_pnl_unknown_reason() {
-    return QCoreApplication::translate("PortfolioFormat", "Cost converted at today's rate: the trade-date FX rate is unknown, so the P&L cannot be split "
-                 "into price and FX parts. Record the FX rate on the BUY rows to enable it.");
+    return QCoreApplication::translate(
+        "PortfolioFormat", "Cost converted at today's rate: the trade-date FX rate is unknown, so the P&L cannot be split "
+                           "into price and FX parts. Record the FX rate on the BUY rows to enable it.");
 }
 
 /// "≈ " when a converted total rests on a stale FX rate (R3: marked in the figure
@@ -181,10 +182,13 @@ inline QString approx_prefix(const portfolio::PortfolioSummary& s) {
 inline QString fx_stale_line(const portfolio::PortfolioSummary& s) {
     if (s.fx_stale.isEmpty())
         return {};
-    QString t = QCoreApplication::translate("PortfolioFormat", "FX rate stale: %1 → %2").arg(s.fx_stale.join(QStringLiteral(", ")), base_ccy(s));
+    QString t = QCoreApplication::translate("PortfolioFormat", "FX rate stale: %1 → %2")
+                    .arg(s.fx_stale.join(QStringLiteral(", ")), base_ccy(s));
     if (s.fx_stale_as_of.isValid())
-        t += QStringLiteral(" — ") + QCoreApplication::translate("PortfolioFormat", "oldest rate as of %1").arg(uf::date_time(s.fx_stale_as_of));
-    t += QStringLiteral(". ") + QCoreApplication::translate("PortfolioFormat", "Converted figures use the last known rate and are approximate (≈).");
+        t += QStringLiteral(" — ") + QCoreApplication::translate("PortfolioFormat", "oldest rate as of %1")
+                                       .arg(uf::date_time(s.fx_stale_as_of));
+    t += QStringLiteral(". ") + QCoreApplication::translate(
+                                    "PortfolioFormat", "Converted figures use the last known rate and are approximate (≈).");
     return t;
 }
 
@@ -203,13 +207,16 @@ inline QString incomplete_line(const portfolio::PortfolioSummary& s) {
                     .arg(s.total_positions);
     QStringList why;
     if (!s.unpriced.isEmpty())
-        why << QCoreApplication::translate("PortfolioFormat", "no live price: %1").arg(s.unpriced.join(QStringLiteral(", ")));
+        why << QCoreApplication::translate("PortfolioFormat", "no live price: %1")
+                   .arg(s.unpriced.join(QStringLiteral(", ")));
     if (!s.fx_missing.isEmpty())
-        why << QCoreApplication::translate("PortfolioFormat", "no FX rate yet: %1").arg(s.fx_missing.join(QStringLiteral(", ")));
+        why << QCoreApplication::translate("PortfolioFormat", "no FX rate yet: %1")
+                   .arg(s.fx_missing.join(QStringLiteral(", ")));
     if (!why.isEmpty())
         t += QStringLiteral(" — ") + why.join(QStringLiteral("; "));
     if (missing > 0)
-        t += QStringLiteral(". ") + QCoreApplication::translate("PortfolioFormat", "Totals, weights and risk cover the valued positions only.");
+        t += QStringLiteral(". ") + QCoreApplication::translate(
+                                        "PortfolioFormat", "Totals, weights and risk cover the valued positions only.");
     return t;
 }
 

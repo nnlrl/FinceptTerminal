@@ -200,7 +200,7 @@ std::optional<double> to_number(const QJsonValue& v) {
 /// Short rendering of an offending value for an error message.
 QString describe(const QJsonValue& v) {
     if (v.isUndefined())
-        return QStringLiteral("missing");
+        return PortfolioService::tr("missing");
     if (v.isString())
         return QStringLiteral("\"%1\"").arg(v.toString().left(30));
     if (v.isDouble())
@@ -208,9 +208,9 @@ QString describe(const QJsonValue& v) {
     if (v.isBool())
         return v.toBool() ? QStringLiteral("true") : QStringLiteral("false");
     if (v.isArray())
-        return QStringLiteral("an array");
+        return PortfolioService::tr("an array");
     if (v.isObject())
-        return QStringLiteral("an object");
+        return PortfolioService::tr("an object");
     return QStringLiteral("null");
 }
 
@@ -460,7 +460,7 @@ void PortfolioService::import_json(const QString& file_path, portfolio::ImportMo
         const QString reason = QString::fromStdString(raw);
         schema_failure = schema_failure || is_schema_failure(reason);
         raw_errors << QStringLiteral("%1 %2: %3").arg(type, symbol, reason);
-        errors << tr("%1 %2: not saved — the database refused the row.").arg(type, symbol);
+        errors << tr("%1 %2: not saved — the database refused the row.").arg(portfolio::txn::label(type), symbol);
     };
     for (const auto& r : rows) {
         if (r.type == QLatin1String("BUY")) {
@@ -486,7 +486,7 @@ void PortfolioService::import_json(const QString& file_path, portfolio::ImportMo
                 }
             }
             if (!sold) {
-                errors << QStringLiteral("SELL %1: position not found").arg(r.symbol);
+                errors << tr("SELL %1: position not found").arg(r.symbol);
                 continue;
             }
         } else if (r.type == QLatin1String("SPLIT")) {
@@ -501,7 +501,7 @@ void PortfolioService::import_json(const QString& file_path, portfolio::ImportMo
                 }
             }
             if (!split) {
-                errors << QStringLiteral("SPLIT %1: position not found").arg(r.symbol);
+                errors << tr("SPLIT %1: position not found").arg(r.symbol);
                 continue;
             }
         }

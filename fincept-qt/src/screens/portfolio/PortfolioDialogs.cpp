@@ -429,12 +429,16 @@ AddAssetDialog::AddAssetDialog(QWidget* parent) : QDialog(parent) {
         if (quantity() <= 0) {
             quantity_edit_->setStyleSheet(err_style);
             quantity_edit_->setPlaceholderText(tr("Quantity must be greater than 0"));
+            if (!quantity_edit_->text().isEmpty())
+                QMessageBox::warning(this, windowTitle(), quantity_edit_->placeholderText());
             quantity_edit_->setFocus();
             return;
         }
         if (price() <= 0) {
             price_edit_->setStyleSheet(err_style);
             price_edit_->setPlaceholderText(tr("Price must be greater than 0"));
+            if (!price_edit_->text().isEmpty())
+                QMessageBox::warning(this, windowTitle(), price_edit_->placeholderText());
             price_edit_->setFocus();
             return;
         }
@@ -875,6 +879,8 @@ SellAssetDialog::SellAssetDialog(const QString& symbol, double held_qty, QWidget
         if (quantity() <= 0) {
             quantity_edit_->setStyleSheet(err_style);
             quantity_edit_->setPlaceholderText(tr("Quantity must be greater than 0"));
+            if (!quantity_edit_->text().isEmpty())
+                QMessageBox::warning(this, windowTitle(), quantity_edit_->placeholderText());
             quantity_edit_->setFocus();
             return;
         }
@@ -888,6 +894,8 @@ SellAssetDialog::SellAssetDialog(const QString& symbol, double held_qty, QWidget
         if (price() <= 0) {
             price_edit_->setStyleSheet(err_style);
             price_edit_->setPlaceholderText(tr("Price must be greater than 0"));
+            if (!price_edit_->text().isEmpty())
+                QMessageBox::warning(this, windowTitle(), price_edit_->placeholderText());
             price_edit_->setFocus();
             return;
         }
@@ -1337,11 +1345,13 @@ EditTransactionDialog::EditTransactionDialog(const portfolio::Transaction& txn, 
         if (quantity() <= 0) {
             quantity_edit_->setStyleSheet(err_style);
             quantity_edit_->setFocus();
+            QMessageBox::warning(this, windowTitle(), tr("Enter a value greater than 0."));
             return;
         }
         if (txn_type_ == portfolio::txn::kSplit && std::abs(quantity() - 1.0) < 1e-12) {
             quantity_edit_->setStyleSheet(err_style);
             quantity_edit_->setFocus();
+            QMessageBox::warning(this, windowTitle(), tr("A split factor of 1 changes nothing."));
             return;
         }
         const bool needs_price = txn_type_ == portfolio::txn::kBuy || txn_type_ == portfolio::txn::kSell ||
@@ -1349,6 +1359,7 @@ EditTransactionDialog::EditTransactionDialog(const portfolio::Transaction& txn, 
         if (needs_price && price() <= 0) {
             price_edit_->setStyleSheet(err_style);
             price_edit_->setFocus();
+            QMessageBox::warning(this, windowTitle(), tr("Price must be greater than 0"));
             return;
         }
         QString why;
@@ -1565,6 +1576,7 @@ AddDividendDialog::AddDividendDialog(const QStringList& symbols, QWidget* parent
         if (quantity() <= 0.0) {
             qty_edit_->setStyleSheet(QString("border:1px solid %1;").arg(ui::colors::NEGATIVE()));
             qty_edit_->setFocus();
+            QMessageBox::warning(this, windowTitle(), tr("Quantity must be greater than 0"));
             return;
         }
         QString why;
