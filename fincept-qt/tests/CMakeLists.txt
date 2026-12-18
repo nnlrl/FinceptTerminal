@@ -1279,6 +1279,13 @@ fincept_add_test(tst_account_language tst_account_language.cpp)
 add_dependencies(tst_account_language FinceptTerminal_lrelease)
 target_compile_definitions(tst_account_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 
+fincept_add_test(tst_dashboard_language tst_dashboard_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/ui/workspace/LayoutSaveAsDialog.cpp")
+target_link_libraries(tst_dashboard_language PRIVATE Qt6::Widgets)
+add_dependencies(tst_dashboard_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_dashboard_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_dashboard_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 fincept_add_test(tst_zh_rendering tst_zh_rendering.cpp)
 target_link_libraries(tst_zh_rendering PRIVATE Qt6::Widgets)
 add_dependencies(tst_zh_rendering FinceptTerminal_lrelease)

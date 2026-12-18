@@ -42,6 +42,16 @@ bool tsp_is_all_preset(const QString& code) {
     return c == QLatin1String("ALL") || c == QLatin1String("MAX");
 }
 
+QString tsp_preset_label(const QString& code) {
+    if (code == "ALL")
+        return TimeSeriesChart::tr("ALL");
+    if (code == "MAX")
+        return TimeSeriesChart::tr("MAX");
+    if (code == "YTD")
+        return TimeSeriesChart::tr("YTD");
+    return code;
+}
+
 /// Turn a polyline into horizontal-then-vertical steps.
 QPolygonF tsp_steps(const QPolygonF& seg) {
     QPolygonF out;
@@ -114,7 +124,7 @@ void TimeSeriesChart::compute_layout() {
     int right_x = W - gap / 2;
     QVector<ts_detail::HitItem> right_items;
     for (int i = static_cast<int>(d->presets.size()) - 1; i >= 0; --i) {
-        const int w = fm.horizontalAdvance(d->presets[i]) + gap * 2;
+        const int w = fm.horizontalAdvance(tsp_preset_label(d->presets[i])) + gap * 2;
         right_x -= w;
         right_items.prepend({ts_detail::HitKind::Preset, QRect(right_x, 0, w, row_h), i});
     }
@@ -468,7 +478,7 @@ void TimeSeriesChart::paint_header(QPainter& p) {
                 if (active)
                     p.fillRect(br, chartkit::with_alpha(chartkit::accent(), 0.16));
                 p.setPen(active ? chartkit::accent() : chartkit::axis_text());
-                p.drawText(br, Qt::AlignCenter, code);
+                p.drawText(br, Qt::AlignCenter, tsp_preset_label(code));
                 break;
             }
             case ts_detail::HitKind::ModeLog:
