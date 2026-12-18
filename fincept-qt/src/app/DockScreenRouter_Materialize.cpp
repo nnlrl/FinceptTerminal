@@ -181,21 +181,23 @@ ads::CDockWidget* DockScreenRouter::create_dock_widget(const QString& id) {
     if (!saved_title.isEmpty())
         dw->setWindowTitle(saved_title);
 
-    // Follow language changes only while the tab still has its default name.
-    connect(&i18n::LanguageManager::instance(), &i18n::LanguageManager::language_changed, dw,
-            [id, dw, previous = title_for_id(id)]() mutable {
-                const QString translated = title_for_id(id);
-                if (dw->windowTitle() == previous)
-                    dw->setWindowTitle(translated);
-                previous = translated;
-            });
+    // A custom name may coincide with the default in a different language.
+    // Track the override itself, not the last text rendered on the tab.
+    dw->setProperty("customTabTitle", !saved_title.isEmpty());
+    connect(&i18n::LanguageManager::instance(), &i18n::LanguageManager::language_changed, dw, [id, dw]() {
+        if (!dw->property("customTabTitle").toBool()) {
+            dw->setProperty("translatingTabTitle", true);
+            dw->setWindowTitle(title_for_id(id));
+            dw->setProperty("translatingTabTitle", false);
+        }
+    });
 
-    // Persist the title whenever the user renames it via the inline editor.
-    // A rename back to the default title clears the override (an empty saved
-    // title means "none" in load_tab_title) — otherwise the older custom name
-    // would come back on the next start.
-    connect(dw, &ads::CDockWidget::titleChanged, this, [this, id](const QString& title) {
-        save_tab_title(id, title == title_for_id(id) ? QString() : title);
+    connect(dw, &ads::CDockWidget::titleChanged, this, [this, id, dw](const QString& title) {
+        if (dw->property("translatingTabTitle").toBool())
+            return;
+        const bool custom = title != title_for_id(id);
+        dw->setProperty("customTabTitle", custom);
+        save_tab_title(id, custom ? title : QString());
     });
 
     // Materialize on first show; save state on hide.

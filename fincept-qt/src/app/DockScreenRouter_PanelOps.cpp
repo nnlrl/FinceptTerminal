@@ -403,7 +403,6 @@ void DockScreenRouter::show_tab_context_menu(const QString& id, const QPoint& gl
             QInputDialog::getText(nullptr, tr("Rename Tab"), tr("New name:"), QLineEdit::Normal, dw->windowTitle(), &ok);
         if (ok && !name.trimmed().isEmpty()) {
             dw->setWindowTitle(name.trimmed());
-            save_tab_title(id, name.trimmed());
         }
     });
 

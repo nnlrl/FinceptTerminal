@@ -290,6 +290,7 @@ class ReportBuilderService : public QObject {
 
     mutable QMutex mutex_;
     report::ReportDocument doc_;
+    bool default_title_ = true;
     QUndoStack* undo_stack_;
     QTimer* autosave_timer_;
     QTimer* library_timer_;    // single-shot: library copy a few seconds after edits stop

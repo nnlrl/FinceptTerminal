@@ -274,6 +274,8 @@ void ServiceFriend::direct_move_by_id(ReportBuilderService* svc, int id, int new
 void ServiceFriend::direct_set_metadata(ReportBuilderService* svc, rep::ReportMetadata m) {
     {
         QMutexLocker lock(&svc->mutex_);
+        if (svc->doc_.metadata.title != m.title)
+            svc->default_title_ = false;
         svc->doc_.metadata = std::move(m);
     }
     emit svc->metadata_changed();
@@ -449,6 +451,7 @@ ReportBuilderService::ReportBuilderService() {
         auto r = rep::ReportDocument::from_json(json);
         if (r.is_ok()) {
             doc_ = r.value();
+            default_title_ = false;
             LOG_INFO(RB_SVC_TAG, "Restored from autosave: " + autosave_path_);
         }
     }
@@ -746,6 +749,10 @@ void ReportBuilderService::clear_document() {
     apply_identity_defaults(fresh.metadata);
     fresh.theme = theme(); // the look the user picked carries over
     open_document(fresh, 0, QString());
+    {
+        QMutexLocker lock(&mutex_);
+        default_title_ = true;
+    }
     // trigger_autosave() deliberately never writes an EMPTY document (so a stray timer tick
     // can't clobber a good recovery copy) — which meant "New Report" left the previous
     // report's autosave behind, and the next launch brought it back from the dead.
@@ -760,6 +767,7 @@ void ReportBuilderService::replace_document(const rep::ReportDocument& doc) {
     {
         QMutexLocker lock(&mutex_);
         doc_ = doc;
+        default_title_ = false;
     }
     undo_stack_->clear();
     emit document_changed();
@@ -786,6 +794,7 @@ void ReportBuilderService::open_document(const rep::ReportDocument& doc, qint64 
     {
         QMutexLocker lock(&mutex_);
         doc_ = doc;
+        default_title_ = false;
         current_file_ = file_path;
         library_id_ = library_id;
     }
@@ -1026,7 +1035,7 @@ void ReportBuilderService::trigger_autosave() {
         QMutexLocker lock(&mutex_);
         // Skip writing an empty doc — avoids clobbering a useful autosave
         // with nothing if the user just bumped the timer with no content.
-        if (doc_.components.isEmpty() && doc_.metadata.title == tr("Untitled Report"))
+        if (doc_.components.isEmpty() && default_title_)
             return;
         json = doc_.to_json();
     }
@@ -1065,7 +1074,7 @@ void ReportBuilderService::save_recent() const {
 bool ReportBuilderService::worth_saving_locked() const {
     // An existing row is always kept current; a new one is only created for a report
     // with something in it (not for every blank "New Report").
-    return library_id_ > 0 || !doc_.components.isEmpty() || doc_.metadata.title != tr("Untitled Report");
+    return library_id_ > 0 || !doc_.components.isEmpty() || !default_title_;
 }
 
 void ReportBuilderService::set_library_id(qint64 id) {

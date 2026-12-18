@@ -512,8 +512,12 @@ void ReportBuilderScreen::hideEvent(QHideEvent* e) {
 }
 
 void ReportBuilderScreen::changeEvent(QEvent* e) {
-    if (e->type() == QEvent::LanguageChange)
+    if (e->type() == QEvent::LanguageChange) {
+        // Commit the editor's debounce buffer before reading the latest model.
+        properties_->flush_pending();
+        refresh_properties(true);
         retranslateUi();
+    }
     QWidget::changeEvent(e);
 }
 
