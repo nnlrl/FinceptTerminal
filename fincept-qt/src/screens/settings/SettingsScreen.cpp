@@ -41,12 +41,13 @@
 #include <QEvent>
 #include <QFontMetrics>
 #include <QFrame>
-#include <QScrollArea>
 #include <QHash>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPointer>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QStyle>
 #include <QVBoxLayout>
 
 namespace fincept::screens {
@@ -124,7 +125,6 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
 
     // Left nav panel
     nav_ = new QWidget(this);
-    nav_->setFixedWidth(200);
     auto* nvl = new QVBoxLayout(nav_);
     nvl->setContentsMargins(8, 16, 8, 8);
     nvl->setSpacing(2);
@@ -226,78 +226,73 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
         scope_header_keys_.append(key);
     };
 
-    // The keyword strings are search aliases only — never displayed, so they
-    // stay in English (the filter also matches the translated label text).
+    // Keep the English search aliases alongside the current language's labels.
     // Sections whose content is data-driven (credential providers, LLM
     // providers, keyboard actions) add those names too, so e.g. "tiingo",
     // "deepseek" or "screenshot" lands on the right section.
     QStringList llm_terms;
     for (const QString& id : ai_chat::ProviderCatalog::known_providers())
         llm_terms << id << ai_chat::ProviderCatalog::display_name(id);
-    QStringList key_terms;
-    for (KeyAction a : KeyConfigManager::instance().all_actions())
-        key_terms << KeyConfigManager::instance().display_name(a);
 
-    add_scope_header(QStringLiteral("SHELL"));
-    auto* first = make_btn(QStringLiteral("General"), 14,
+    add_scope_header(QT_TR_NOOP("SHELL"));
+    auto* first = make_btn(QT_TR_NOOP("General"), 14,
                            QStringLiteral("language translation window close last window launchpad quit interface"));
-    make_btn(QStringLiteral("Appearance"), 1,
+    make_btn(QT_TR_NOOP("Appearance"), 1,
              QStringLiteral("theme font size family density spacing padding ticker bar chat bubble animation "
                             "typography interface dashboard"));
-    make_btn(QStringLiteral("Currency & Number Format"), 17,
+    make_btn(QT_TR_NOOP("Currency & Number Format"), 17,
              QStringLiteral("currency number format symbol locale decimal decimals lakh crore grouping thousands "
                             "separator negative parentheses compact pence minor units fx display currency ") +
                  ui::formatting::FormatSettingsPanel::search_keywords().join(QLatin1Char(' ')));
-    make_btn(QStringLiteral("Notifications"), 2,
+    make_btn(QT_TR_NOOP("Notifications"), 2,
              QStringLiteral("telegram discord slack email smtp whatsapp twilio pushover ntfy pushbullet gotify "
                             "mattermost teams webhook pagerduty opsgenie sms alerts price news order fill breaking "
                             "monitors deviations flash trigger test send provider"));
-    make_btn(QStringLiteral("Keybindings"), 10,
-             QStringLiteral("shortcut hotkey keyboard rebind keys keymap accelerator ") + key_terms.join(' '));
-    make_btn(QStringLiteral("Voice"), 13,
+    make_btn(QT_TR_NOOP("Keybindings"), 10,
+             QStringLiteral("shortcut hotkey keyboard rebind keys keymap accelerator"));
+    make_btn(QT_TR_NOOP("Voice"), 13,
              QStringLiteral("speech stt tts deepgram microphone mic clap wake trigger aura pyttsx3 voice dictation "
                             "text to speech"));
-    make_btn(QStringLiteral("Logging"), 7,
+    make_btn(QT_TR_NOOP("Logging"), 7,
              QStringLiteral("log level debug trace warn error verbose json log file folder path tags override "
                             "diagnostics"));
-    make_btn(QStringLiteral("Developer"), 12,
+    make_btn(QT_TR_NOOP("Developer"), 12,
              QStringLiteral("datahub inspector agentic mode autonomous tasks schedules background pubsub topics "
                             "experimental devtools"));
 
-    add_scope_header(QStringLiteral("PROFILE"));
-    make_btn(QStringLiteral("Profiles"), 9,
+    add_scope_header(QT_TR_NOOP("PROFILE"));
+    make_btn(QT_TR_NOOP("Profiles"), 9,
              QStringLiteral("account switch multi profile workspace isolation create restart"));
-    make_btn(QStringLiteral("Credentials"), 0,
-             QStringLiteral("api key secret token encrypted secure storage ") +
-                 CredentialsSection::search_terms().join(' '));
-    make_btn(QStringLiteral("Security"), 8,
+    make_btn(QT_TR_NOOP("Credentials"), 0,
+             QStringLiteral("api key secret token encrypted secure storage"));
+    make_btn(QT_TR_NOOP("Security"), 8,
              no_auth::is_hidden(u"terminal.lock_now")
                  ? QStringLiteral("audit log destructive ai tools permissions")
                  : QStringLiteral("pin lock auto-lock timeout inactivity audit log attempts lockout minimize destructive "
                                   "ai tools permissions"));
     if constexpr (no_auth::kNoAuth)
-        make_btn(QStringLiteral("Data Sources"), 18,
+        make_btn(QT_TR_NOOP("Data Sources"), 18,
                  QStringLiteral("dataset market public source available unavailable calendar yield rates finnhub nasdaq"));
-    make_btn(no_auth::kNoAuth ? QStringLiteral("Data Connections") : QStringLiteral("Data Sources"), 4,
+    make_btn(no_auth::kNoAuth ? QT_TR_NOOP("Data Connections") : QT_TR_NOOP("Data Sources"), 4,
              QStringLiteral("connections connectors websocket rest sql providers enable disable delete bulk"));
-    make_btn(QStringLiteral("LLM Config"), 5,
+    make_btn(QT_TR_NOOP("LLM Config"), 5,
              QStringLiteral("ai model llm provider profile temperature max tokens system prompt tool rounds base url "
                             "fetch test connection mcp tools ") +
                  llm_terms.join(' '));
     make_btn(
-        QStringLiteral("AI Agents (MCP)"), 16,
+        QT_TR_NOOP("AI Agents (MCP)"), 16,
         QStringLiteral("mcp server claude code codex gemini cli cursor vs code copilot windsurf claude desktop agent "
                        "connect external token port permissions automation operate terminal ui tools python "
                        "harness harnesses grok qwen workbench model effort sign in login api key path detect"));
-    make_btn(QStringLiteral("MCP Servers"), 6,
+    make_btn(QT_TR_NOOP("MCP Servers"), 6,
              QStringLiteral("model context protocol tools external server stdio command env"));
-    make_btn(QStringLiteral("Python Env"), 11,
+    make_btn(QT_TR_NOOP("Python Env"), 11,
              QStringLiteral("packages venv pip uv numpy libraries install upgrade python interpreter environment"));
-    make_btn(QStringLiteral("Storage & Cache"), 3,
+    make_btn(QT_TR_NOOP("Storage & Cache"), 3,
              QStringLiteral("disk database sqlite sql console query cache clear delete data danger zone workspaces "
                             "logs reset ui state wipe"));
     if (section_factories_[15])
-        make_btn(QStringLiteral("Cloud Sync"), 15,
+        make_btn(QT_TR_NOOP("Cloud Sync"), 15,
                  QStringLiteral("backup sync account devices domains credits cloud watchlists notes portfolios reports "
                                 "workflows dashboard preferences notebooks upload merge"));
 
@@ -319,7 +314,14 @@ SettingsScreen::SettingsScreen(QWidget* parent) : QWidget(parent) {
         ent_link->setObjectName("settingsEnterpriseLink");
         nvl->addWidget(ent_link);
     }
-    root->addWidget(nav_);
+    // All groups remain reachable in short windows and at large font sizes.
+    auto* nav_scroll = new QScrollArea(this);
+    nav_scroll->setWidgetResizable(true);
+    nav_scroll->setFrameShape(QFrame::NoFrame);
+    nav_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    nav_scroll->setWidget(nav_);
+    nav_scroll_ = nav_scroll;
+    root->addWidget(nav_scroll);
     root->addWidget(sections_, 1);
 
     retranslateUi();
@@ -353,7 +355,17 @@ void SettingsScreen::apply_nav_filter(const QString& text) {
             continue;
         bool match = true;
         if (filtering) {
-            const QString hay = nb.btn->text() + QLatin1Char(' ') + nb.source_key + QLatin1Char(' ') + nb.keywords;
+            QString hay = nb.btn->text() + QLatin1Char(' ') + nb.source_key + QLatin1Char(' ') + nb.keywords;
+            if (nb.source_key == QLatin1String("Appearance"))
+                hay += ' ' + tr("theme font size density");
+            else if (nb.source_key == QLatin1String("General"))
+                hay += ' ' + tr("language");
+            else if (nb.source_key == QLatin1String("Credentials"))
+                hay += ' ' + tr("API key secret token") + ' ' + CredentialsSection::search_terms().join(' ');
+            else if (nb.source_key == QLatin1String("Keybindings")) {
+                for (KeyAction a : KeyConfigManager::instance().all_actions())
+                    hay += ' ' + KeyConfigManager::instance().display_name(a);
+            }
             for (const QString& t : terms) {
                 if (!hay.contains(t, Qt::CaseInsensitive)) {
                     match = false;
@@ -438,8 +450,10 @@ void SettingsScreen::forward_search_to_section(int idx) {
 void SettingsScreen::retranslateUi() {
     if (nav_title_)
         nav_title_->setText(tr("SETTINGS"));
-    if (nav_filter_)
+    if (nav_filter_) {
+        nav_filter_->setAccessibleName(tr("Search settings"));
         nav_filter_->setPlaceholderText(tr("Search settings…"));
+    }
     for (const auto& nb : nav_buttons_) {
         if (nb.btn)
             // "&" would be read as a shortcut marker ("Storage & Cache" showed as "Storage _Cache").
@@ -451,6 +465,8 @@ void SettingsScreen::retranslateUi() {
     }
     if (auto* ent_link = findChild<QPushButton*>(QStringLiteral("settingsEnterpriseLink")))
         ent_link->setText(tr("Fincept Terminal Enterprise ↗"));
+    if (nav_filter_ && !nav_filter_->text().isEmpty())
+        apply_nav_filter(nav_filter_->text());
     fit_nav_width(); // the footer link's length depends on the language
 }
 
@@ -468,8 +484,13 @@ void SettingsScreen::fit_nav_width() {
         const int text_w = QFontMetrics(ui::fonts::font(-3)).horizontalAdvance(ent_link->text());
         width = qMax(width, text_w + 8 + 8 + 6); // panel margins + a little air
     }
-    if (nav_->minimumWidth() != width || nav_->maximumWidth() != width)
-        nav_->setFixedWidth(width);
+    const QFontMetrics fm(ui::fonts::font());
+    for (const auto& nb : nav_buttons_) {
+        if (nb.btn)
+            width = qMax(width, fm.horizontalAdvance(nb.btn->text()) + 16 + 24 + 6);
+    }
+    if (nav_scroll_)
+        nav_scroll_->setFixedWidth(width + style()->pixelMetric(QStyle::PM_ScrollBarExtent));
 }
 
 void SettingsScreen::rebuild_sections_for_language_change() {

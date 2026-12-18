@@ -337,7 +337,7 @@ void KeybindingsSection::apply_theme() {
                 "QLabel#kbKey[custom=\"true\"]{color:%3;font-weight:700;}"
                 "QLabel#kbKey[conflict=\"true\"]{color:%4;font-weight:700;}"
                 "QLabel#kbConflict{color:%4;font-weight:700;}"
-                "QPushButton#kbResetBtn{background:%5;color:%2;border:1px solid %6;}"
+                "QPushButton#kbResetBtn{background:%5;color:%2;border:1px solid %6;padding:1px 6px;}"
                 "QPushButton#kbResetBtn:hover{background:%7;}"
                 "QPushButton#kbResetBtn:disabled{background:transparent;color:%8;border-color:%6;}"
                 "QPushButton#kbResetAllBtn{background:%5;color:%1;border:1px solid %9;padding:0 12px;"
@@ -497,6 +497,7 @@ QWidget* KeybindingsSection::build_group(const QString& group_name, const QList<
 
         auto* name_lbl = new QLabel(km.display_name(a));
         name_lbl->setObjectName(QStringLiteral("kbActionName"));
+        name_lbl->setWordWrap(true);
 
         const QKeySequence seq = km.key(a);
         const bool custom = seq != km.default_key(a);

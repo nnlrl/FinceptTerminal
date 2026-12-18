@@ -45,7 +45,9 @@ void LoggingSection::build_ui() {
     using namespace settings_helpers;
 
     // Full level range — matches LogLevel enum in core/logging/Logger.h.
-    static const QStringList LEVEL_NAMES = {"Trace", "Debug", "Info", "Warn", "Error", "Fatal"};
+    static const QStringList LEVEL_NAMES = {
+        QT_TR_NOOP("Trace"), QT_TR_NOOP("Debug"), QT_TR_NOOP("Info"),
+        QT_TR_NOOP("Warn"), QT_TR_NOOP("Error"), QT_TR_NOOP("Fatal")};
 
     auto level_to_idx = [](const QString& s) -> int {
         int i = LEVEL_NAMES.indexOf(s);
@@ -81,7 +83,8 @@ void LoggingSection::build_ui() {
     vl->addWidget(global_desc_);
 
     log_global_level_ = new QComboBox;
-    log_global_level_->addItems(LEVEL_NAMES);
+    for (const auto& level : LEVEL_NAMES)
+        log_global_level_->addItem(tr(level.toUtf8().constData()), level);
     log_global_level_->setStyleSheet(combo_ss());
     log_global_level_->setFixedWidth(160);
 
@@ -188,7 +191,8 @@ void LoggingSection::build_ui() {
         tag_edit->setStyleSheet(input_ss());
 
         auto* lvl_combo = new QComboBox;
-        lvl_combo->addItems(LEVEL_NAMES);
+        for (const auto& name : LEVEL_NAMES)
+            lvl_combo->addItem(tr(name.toUtf8().constData()), name);
         lvl_combo->setStyleSheet(combo_ss());
         lvl_combo->setFixedWidth(120);
         lvl_combo->setCurrentIndex(level_to_idx(level));
@@ -230,7 +234,7 @@ void LoggingSection::build_ui() {
     save_btn_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 
     connect(save_btn_, &QPushButton::clicked, this, [this]() {
-        const QString gl = log_global_level_->currentText();
+        const QString gl = log_global_level_->currentData().toString();
         const LogLevel global = Logger::parse_level(gl).value_or(LogLevel::Info);
         const bool json_on = log_json_mode_ && log_json_mode_->isChecked();
 
@@ -244,7 +248,7 @@ void LoggingSection::build_ui() {
             const QString tag = tag_edit->text().trimmed();
             if (tag.isEmpty())
                 continue;
-            tags.insert(tag, Logger::parse_level(lvl_combo->currentText()).value_or(LogLevel::Info));
+            tags.insert(tag, Logger::parse_level(lvl_combo->currentData().toString()).value_or(LogLevel::Info));
         }
         // Saves the log/* keys and applies them (an environment override still wins).
         save_log_settings(global, tags, json_on);
