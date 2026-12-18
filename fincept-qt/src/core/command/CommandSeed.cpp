@@ -616,10 +616,12 @@ const ActionRow kActions[] = {
      QT_TRANSLATE_NOOP("CommandSeed", "Opens Support to send a report"), "", "support", "new", ""},
 };
 
-CommandItem cs_item(const QString& id, const QString& title, const QStringList& keywords, const char* group) {
+CommandItem cs_item(const QString& id, const char* title, const QStringList& keywords, const char* group) {
     CommandItem it;
     it.id = id;
-    it.title = title;
+    it.title = cs_tr(title);
+    if (it.title != QString::fromUtf8(title))
+        it.aliases.append(QString::fromUtf8(title));
     it.keywords = keywords;
     it.group = QString::fromLatin1(group);
     it.owner = QString::fromLatin1(kOwner);
@@ -645,9 +647,9 @@ QString screen_title(const QString& id) {
 QList<CommandItem> screen_items() {
     QList<CommandItem> out;
     for (const ScreenRow& r : kScreens) {
-        CommandItem it = cs_item(QStringLiteral("screen:") + QString::fromLatin1(r.id), cs_tr(r.title), cs_words(r.keywords),
+        CommandItem it = cs_item(QStringLiteral("screen:") + QString::fromLatin1(r.id), r.title, cs_words(r.keywords),
                                  groups::kScreen);
-        it.aliases = cs_words(r.aliases);
+        it.aliases.append(cs_words(r.aliases));
         it.screen_id = QString::fromLatin1(r.id);
         it.subtitle = cs_tr(r.description);
         it.priority = 5; // a screen beats a same-tier sub-tab / setting of the same name
@@ -663,7 +665,7 @@ QList<CommandItem> section_items() {
         const QString section = QString::fromLatin1(r.section);
         QString id_part = section;
         id_part.replace(QLatin1Char(':'), QLatin1Char('.'));
-        CommandItem it = cs_item(screen + QLatin1Char('.') + id_part, cs_tr(r.title), cs_words(r.keywords), groups::kScreen);
+        CommandItem it = cs_item(screen + QLatin1Char('.') + id_part, r.title, cs_words(r.keywords), groups::kScreen);
         it.screen_id = screen;
         it.section = section;
         it.context = screen_title(screen);
@@ -678,7 +680,7 @@ QList<CommandItem> setting_items() {
         const QString section = QString::fromLatin1(r.section);
         const QString focus = QString::fromLatin1(r.focus);
         CommandItem it = cs_item(QStringLiteral("settings.") + section + (focus.isEmpty() ? QString() : QLatin1Char('.') + focus),
-                                 cs_tr(r.title), cs_words(r.keywords), groups::kSetting);
+                                 r.title, cs_words(r.keywords), groups::kSetting);
         it.keywords.append(QStringLiteral("settings"));
         it.screen_id = QStringLiteral("settings");
         it.section = section;
@@ -692,7 +694,7 @@ QList<CommandItem> setting_items() {
 QList<CommandItem> help_items() {
     QList<CommandItem> out;
     for (const DocRow& r : kDocs) {
-        CommandItem it = cs_item(QStringLiteral("docs.") + QString::fromLatin1(r.topic), cs_tr(r.title), cs_words(r.keywords),
+        CommandItem it = cs_item(QStringLiteral("docs.") + QString::fromLatin1(r.topic), r.title, cs_words(r.keywords),
                                  groups::kHelp);
         it.keywords.append(QStringLiteral("docs"));
         it.keywords.append(QStringLiteral("help"));
@@ -701,12 +703,12 @@ QList<CommandItem> help_items() {
         it.context = cs_tr(QT_TRANSLATE_NOOP("CommandSeed", "Docs"));
         out.append(it);
     }
-    CommandItem tour = cs_item(QStringLiteral("help.tour"), cs_tr(QT_TRANSLATE_NOOP("CommandSeed", "Replay the welcome tour")),
+    CommandItem tour = cs_item(QStringLiteral("help.tour"), QT_TRANSLATE_NOOP("CommandSeed", "Replay the welcome tour"),
                                cs_words("tour, onboarding, introduction, how to start"), groups::kHelp);
     tour.args.insert(QStringLiteral("action_id"), QStringLiteral("help.replay_tour"));
     tour.subtitle = cs_tr(QT_TRANSLATE_NOOP("CommandSeed", "Shows the short tour of the terminal again"));
     out.append(tour);
-    CommandItem faq = cs_item(QStringLiteral("help.center"), cs_tr(QT_TRANSLATE_NOOP("CommandSeed", "Help Center & FAQ")),
+    CommandItem faq = cs_item(QStringLiteral("help.center"), QT_TRANSLATE_NOOP("CommandSeed", "Help Center & FAQ"),
                               cs_words("faq, questions, help"), groups::kHelp);
     faq.screen_id = QStringLiteral("help");
     out.append(faq);
@@ -716,7 +718,7 @@ QList<CommandItem> help_items() {
 QList<CommandItem> action_items() {
     QList<CommandItem> out;
     for (const ActionRow& r : kActions) {
-        CommandItem it = cs_item(QString::fromLatin1(r.id), cs_tr(r.title), cs_words(r.keywords), groups::kAction);
+        CommandItem it = cs_item(QString::fromLatin1(r.id), r.title, cs_words(r.keywords), groups::kAction);
         it.subtitle = cs_tr(r.subtitle);
         if (*r.toolbar_action)
             it.args.insert(QStringLiteral("toolbar_action"), QString::fromLatin1(r.toolbar_action));
@@ -744,6 +746,15 @@ QList<CommandItem> all() {
     out += help_items();
     out += action_items();
     return out;
+}
+
+void install(CommandRegistry& registry) {
+    QList<CommandItem> fresh;
+    for (const CommandItem& row : all()) {
+        if (!registry.contains(row.id) || registry.item(row.id).owner == QLatin1String(kOwner))
+            fresh.append(row);
+    }
+    registry.register_items(fresh);
 }
 
 } // namespace fincept::command::seed

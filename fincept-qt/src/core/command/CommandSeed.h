@@ -42,6 +42,9 @@ QList<CommandItem> help_items();    ///< group help (docs topics, help pages)
 QList<CommandItem> action_items();  ///< group action (shell menu actions, theme, common intents)
 QList<CommandItem> all();
 
+/// Install or retranslate built-ins, preserving screen-owned overrides.
+void install(CommandRegistry& registry);
+
 /// Owner string of every seeded row ("seed"): unregister_owner("seed") removes them.
 inline constexpr char kOwner[] = "seed";
 

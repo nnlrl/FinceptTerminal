@@ -103,6 +103,12 @@ ParsedCommand CommandParser::try_verb_object_(const QString& input) {
         const ActionDef* def = reg.find(id);
         if (!def)
             continue;
+        if (input.compare(def->display_name(), Qt::CaseInsensitive) == 0) {
+            ParsedCommand p;
+            p.kind = ParsedCommand::Kind::Action;
+            p.action_id = id;
+            return p;
+        }
         for (const QString& alias : def->aliases) {
             if (input.startsWith(alias, Qt::CaseInsensitive)) {
                 const QStringList rest = tokenise(input.mid(alias.size()).trimmed());

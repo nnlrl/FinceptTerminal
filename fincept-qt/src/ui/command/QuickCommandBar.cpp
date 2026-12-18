@@ -111,6 +111,21 @@ void QuickCommandBar::on_submit() {
         return;
 
     const auto parsed = CommandParser::parse(raw);
+    if (parsed.kind == ParsedCommand::Kind::Unknown) {
+        // A localized screen name is not a ticker. Resolve only exact titles
+        // on the current frame so hidden pages cannot be opened.
+        auto* frame = WindowCycler::instance().focused_frame();
+        if (frame && frame->dock_router()) {
+            for (const QString& id : frame->dock_router()->all_screen_ids()) {
+                if (!id.contains('#') && DockScreenRouter::title_for_id(id).compare(raw, Qt::CaseInsensitive) == 0) {
+                    frame->dock_router()->navigate(id);
+                    show_hint(tr("Opened %1").arg(raw), false);
+                    input_->clear();
+                    return;
+                }
+            }
+        }
+    }
     switch (parsed.kind) {
         case ParsedCommand::Kind::Empty:
             return;
@@ -208,7 +223,7 @@ void QuickCommandBar::on_submit() {
             return;
         }
         case ParsedCommand::Kind::Unknown:
-            show_hint(parsed.error.isEmpty() ? tr("Unknown command") : parsed.error, true);
+            show_hint(tr("Unknown command: '%1'").arg(raw), true);
             return;
     }
 }

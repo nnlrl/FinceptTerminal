@@ -5,6 +5,7 @@
 #include "core/command/CommandRank.h"
 #include "core/command/CommandRegistry.h"
 #include "core/command/CommandSeed.h"
+#include "core/i18n/LanguageManager.h"
 #include "core/layout/LayoutCatalog.h"
 #include "core/logging/Logger.h"
 #include "services/agent_tasks/TaskRunService.h"
@@ -75,7 +76,7 @@ QString ss_action_subtitle(const ActionDef& def) {
         return QCoreApplication::translate("CommandBar", it.value());
     if (def.id.startsWith(QLatin1String("debug.")))
         return ss_tr("Developer tool");
-    return ss_tr("Runs “%1”").arg(def.display);
+    return ss_tr("Runs “%1”").arg(def.display_name());
 }
 
 QString ss_action_risk(const ActionDef& def) {
@@ -112,7 +113,9 @@ void ss_sync_action(const QString& id) {
     }
     cmd::CommandItem it;
     it.id = row_id;
-    it.title = def->display;
+    it.title = def->display_name();
+    if (it.title != def->display)
+        it.aliases.append(def->display);
     it.keywords = def->aliases;
     it.keywords.append(def->category);
     it.group = QString::fromLatin1(cmd::groups::kAction);
@@ -386,12 +389,14 @@ void ensure_installed() {
     QElapsedTimer t;
     t.start();
     auto& reg = cmd::CommandRegistry::instance();
-    // Built-in rows never replace a row a screen registered first (same id = that screen's own row).
-    QList<cmd::CommandItem> fresh;
-    for (const cmd::CommandItem& it : cmd::seed::all())
-        if (!reg.contains(it.id))
-            fresh.append(it);
-    reg.register_items(fresh);
+    cmd::seed::install(reg);
+    QObject::connect(&i18n::LanguageManager::instance(), &i18n::LanguageManager::language_changed, &reg, [] {
+        cmd::seed::install(cmd::CommandRegistry::instance());
+        for (const QString& id : ActionRegistry::instance().all_ids())
+            ss_sync_action(id);
+        ss_saved().loaded_ms = 0;
+        ss_load_connectors();
+    });
     ss_install_bridge();
     ss_register_saved_provider();
     ss_register_notes_provider();

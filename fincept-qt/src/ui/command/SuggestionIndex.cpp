@@ -25,7 +25,7 @@ QList<SuggestionIndex::Match> SuggestionIndex::query(const QString& prefix, int 
         Match m;
         m.source = SourceKind::Action;
         m.id = def->id;
-        m.display = def->display.isEmpty() ? def->id : def->display;
+        m.display = def->display.isEmpty() ? def->id : def->display_name();
         m.category = def->category;
         m.score = score--;
         out.append(m);

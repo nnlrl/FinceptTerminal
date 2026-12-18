@@ -174,7 +174,7 @@ bool collect_action_args(const QString& action_id, WindowFrame* frame, CommandCo
             continue;
         }
         if (slot.required)
-            missing << (slot.display.isEmpty() ? slot.name : slot.display);
+            missing << (slot.display.isEmpty() ? slot.name : QCoreApplication::translate("BuiltinActions", slot.display.toUtf8().constData()));
     }
     if (missing.isEmpty())
         return true;
@@ -184,7 +184,7 @@ bool collect_action_args(const QString& action_id, WindowFrame* frame, CommandCo
         bar->surface_with(typed, hint);
     else
         ToastService::instance().post(ToastService::Severity::Info,
-                                      CommandPalette::tr("%1 needs: %2").arg(def->display, missing.join(", ")),
+                                      CommandPalette::tr("%1 needs: %2").arg(def->display_name(), missing.join(", ")),
                                       "palette");
     return false;
 }
@@ -204,7 +204,7 @@ void CommandPalette::on_text_changed(const QString& text) {
             const auto* def = ActionRegistry::instance().find(id);
             if (!def)
                 continue;
-            auto* item = new QListWidgetItem(def->display.isEmpty() ? def->id : def->display);
+            auto* item = new QListWidgetItem(def->display.isEmpty() ? def->id : def->display_name());
             item->setData(Qt::UserRole, def->id);
             item->setData(kKindRole, kKindAction);
             suggestions_->addItem(item);
@@ -217,7 +217,7 @@ void CommandPalette::on_text_changed(const QString& text) {
             item->setData(Qt::UserRole, m.id);
             item->setData(kKindRole, m.source == SuggestionIndex::SourceKind::Layout ? kKindLayout : kKindAction);
             // Decorate the item with category in a smaller secondary line.
-            item->setToolTip(QString("%1  [%2]").arg(m.id, m.category));
+            item->setToolTip(QString("%1  [%2]").arg(m.id, QCoreApplication::translate("BuiltinActions", m.category.toUtf8().constData())));
             suggestions_->addItem(item);
         }
     }

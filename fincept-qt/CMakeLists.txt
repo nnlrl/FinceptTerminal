@@ -4052,6 +4052,16 @@ qt6_add_resources(FinceptTerminal "fincept_i18n"
     FILES ${FINCEPT_QM_FILES}
 )
 
+# Pack Qt's standard button and edit-menu labels even when the installer
+# omits external translation files. Some Linux distributions split these out.
+set(FINCEPT_QTBASE_ZH "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_TRANSLATIONS}/qtbase_zh_CN.qm")
+if(EXISTS "${FINCEPT_QTBASE_ZH}")
+    qt6_add_resources(FinceptTerminal "fincept_qtbase_zh"
+        PREFIX "/i18n"
+        BASE "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_TRANSLATIONS}"
+        FILES "${FINCEPT_QTBASE_ZH}")
+endif()
+
 # ── Optional translator-refresh target (manual) ───────────────────────────────
 # Run with:
 #   cmake --build build/win-release --target update_translations

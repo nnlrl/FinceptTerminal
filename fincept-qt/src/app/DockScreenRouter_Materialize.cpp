@@ -10,6 +10,7 @@
 #include "app/WindowFrame.h"
 #include "auth/InactivityGuard.h"
 #include "core/components/PopularityTracker.h"
+#include "core/i18n/LanguageManager.h"
 #include "core/keys/WindowCycler.h"
 #include "core/logging/Logger.h"
 #include "core/panel/PanelHandle.h"
@@ -179,6 +180,15 @@ ads::CDockWidget* DockScreenRouter::create_dock_widget(const QString& id) {
     const QString saved_title = load_tab_title(id);
     if (!saved_title.isEmpty())
         dw->setWindowTitle(saved_title);
+
+    // Follow language changes only while the tab still has its default name.
+    connect(&i18n::LanguageManager::instance(), &i18n::LanguageManager::language_changed, dw,
+            [id, dw, previous = title_for_id(id)]() mutable {
+                const QString translated = title_for_id(id);
+                if (dw->windowTitle() == previous)
+                    dw->setWindowTitle(translated);
+                previous = translated;
+            });
 
     // Persist the title whenever the user renames it via the inline editor.
     // A rename back to the default title clears the override (an empty saved
