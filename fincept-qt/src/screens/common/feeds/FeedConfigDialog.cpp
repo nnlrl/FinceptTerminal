@@ -75,7 +75,11 @@ FeedConfigDialog::FeedConfigDialog(const FeedSubscription& initial, QWidget* par
     parse_ = new QComboBox;
     parse_->addItems({tr("Auto"), tr("Manual")});
     format_ = new QComboBox;
-    format_->addItems({"auto", "rss", "atom", "xml", "json", "csv"});
+    format_->addItem(tr("Auto"), to_token(FeedFormat::Auto));
+    for (auto format : {FeedFormat::Rss, FeedFormat::Atom, FeedFormat::Xml, FeedFormat::Json, FeedFormat::Csv}) {
+        const QString token = to_token(format);
+        format_->addItem(token.toUpper(), token);
+    }
     persist_ = new QCheckBox(tr("Store history (offline cache + past items)"));
     persist_->setChecked(true);
     persist_->setToolTip(tr("Keep fetched items in the local database so they show when the feed is "
@@ -269,7 +273,7 @@ void FeedConfigDialog::apply(const FeedSubscription& s) {
     refresh_->setValue(qMax(15, s.refresh_sec));
     display_->setCurrentIndex(s.display_mode == DisplayMode::Table ? 1 : 0);
     parse_->setCurrentIndex(s.parse_mode == ParseMode::Manual ? 1 : 0);
-    format_->setCurrentText(to_token(s.format));
+    format_->setCurrentIndex(qMax(0, format_->findData(to_token(s.format))));
     persist_->setChecked(s.persist);
     item_combo_->setCurrentText(s.mapping.item_selector);
 
@@ -291,7 +295,7 @@ FeedSubscription FeedConfigDialog::collect() const {
     s.refresh_sec = refresh_->value();
     s.display_mode = display_->currentIndex() == 1 ? DisplayMode::Table : DisplayMode::Cards;
     s.parse_mode = parse_->currentIndex() == 1 ? ParseMode::Manual : ParseMode::Auto;
-    s.format = feed_format_from(format_->currentText());
+    s.format = feed_format_from(format_->currentData().toString());
     s.persist = persist_->isChecked();
 
     FieldMapping m;
@@ -364,7 +368,7 @@ void FeedConfigDialog::apply_discovery(const DiscoveredSchema& schema) {
 
     // Reflect the detected format so parsing matches.
     if (!schema.format.isEmpty()) {
-        const int fi = format_->findText(schema.format);
+        const int fi = format_->findData(schema.format);
         if (fi >= 0)
             format_->setCurrentIndex(fi);
     }

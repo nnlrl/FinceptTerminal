@@ -161,6 +161,8 @@ DWORD find_relaunched_child(DWORD parent, const QString& image) {
 }
 
 class WindowsIfwInstaller final : public UpdateInstaller {
+    Q_DECLARE_TR_FUNCTIONS(fincept::services::updater::WindowsIfwInstaller)
+
   public:
     WindowsIfwInstaller(const InstallContext& context, QObject* parent) : UpdateInstaller(context, parent) {
         poll_.setInterval(kPollIntervalMs);

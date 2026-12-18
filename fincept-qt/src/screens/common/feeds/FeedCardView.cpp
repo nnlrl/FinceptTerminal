@@ -22,12 +22,12 @@ QString relative_time(qint64 ts) {
         return {};
     const qint64 d = QDateTime::currentSecsSinceEpoch() - ts;
     if (d < 60)
-        return QStringLiteral("just now");
+        return FeedCardView::tr("just now");
     if (d < 3600)
-        return QString("%1m ago").arg(d / 60);
+        return FeedCardView::tr("%1m ago").arg(d / 60);
     if (d < 86400)
-        return QString("%1h ago").arg(d / 3600);
-    return QString("%1d ago").arg(d / 86400);
+        return FeedCardView::tr("%1h ago").arg(d / 3600);
+    return FeedCardView::tr("%1d ago").arg(d / 86400);
 }
 
 /// A QFrame that opens a URL on left-click.

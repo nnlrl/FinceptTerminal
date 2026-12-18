@@ -37,6 +37,8 @@ QString shorten(const QString& line) {
 // ── .deb through pkexec ──────────────────────────────────────────────────────
 
 class PackageInstaller final : public UpdateInstaller {
+    Q_DECLARE_TR_FUNCTIONS(fincept::services::updater::PackageInstaller)
+
   public:
     PackageInstaller(const InstallContext& context, QObject* parent) : UpdateInstaller(context, parent) {}
 
@@ -195,6 +197,8 @@ class PackageInstaller final : public UpdateInstaller {
 // ── Flatpak ──────────────────────────────────────────────────────────────────
 
 class FlatpakInstaller final : public UpdateInstaller {
+    Q_DECLARE_TR_FUNCTIONS(fincept::services::updater::FlatpakInstaller)
+
   public:
     FlatpakInstaller(const InstallContext& context, QObject* parent) : UpdateInstaller(context, parent) {}
 

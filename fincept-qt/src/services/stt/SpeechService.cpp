@@ -22,6 +22,7 @@
 #include "python/PythonSetupManager.h"
 #include "storage/secure/SecureStorage.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -355,6 +356,8 @@ class GoogleSttProvider final : public PythonSttProvider {
 // from AppConfig.
 
 class DeepgramSttProvider final : public PythonSttProvider {
+    Q_DECLARE_TR_FUNCTIONS(fincept::services::DeepgramSttProvider)
+
   public:
     using PythonSttProvider::PythonSttProvider;
 

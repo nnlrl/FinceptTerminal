@@ -86,6 +86,7 @@ class NbOutputView : public QWidget {
 };
 
 class NbTextOutput : public NbOutputView {
+    Q_OBJECT
   public:
     NbTextOutput(const notebook::CellOutput& out, bool large, QWidget* parent = nullptr);
     void update_output(const notebook::CellOutput& out) override;
@@ -102,6 +103,7 @@ class NbTextOutput : public NbOutputView {
 };
 
 class NbTableOutput : public NbOutputView {
+    Q_OBJECT
   public:
     NbTableOutput(const notebook::CellOutput& out, bool large, QWidget* parent = nullptr);
     void refresh_theme() override;
@@ -118,6 +120,7 @@ class NbTableOutput : public NbOutputView {
 };
 
 class NbImageOutput : public NbOutputView {
+    Q_OBJECT
   public:
     NbImageOutput(const notebook::CellOutput& out, bool large, QWidget* parent = nullptr);
     void refit() override;
@@ -138,6 +141,7 @@ class NbImageOutput : public NbOutputView {
 };
 
 class NbErrorOutput : public NbOutputView {
+    Q_OBJECT
   public:
     NbErrorOutput(const notebook::CellOutput& out, bool large, QWidget* parent = nullptr);
     void refresh_theme() override;

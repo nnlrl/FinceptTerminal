@@ -13,6 +13,7 @@
 
 #include <QDateTime>
 #include <QString>
+#include <QStringList>
 #include <QVector>
 #include <QWidget>
 
@@ -30,6 +31,10 @@ struct RecentNotebook {
     QString path;
     QDateTime opened;
 };
+
+/// Display metadata from the bundled manifest only. Never pass notebook or cell contents.
+QString nb_template_label(const QString& source);
+QStringList nb_template_tags(const QStringList& tags);
 
 /// "2 h ago" / "yesterday" / "12 Nov" for a recent notebook.
 QString nb_relative_time(const QDateTime& when);

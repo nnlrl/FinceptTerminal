@@ -132,23 +132,31 @@ QString title(Kind kind) {
 QString description(Kind kind) {
     switch (kind) {
         case Kind::OptionsPositioning:
-            return pro_analytics_tr("How the options market is positioned in a symbol: put/call ratios, max pain, the "
-                                    "call and put walls, the expected move, implied volatility and skew, dealer gamma "
-                                    "by strike and unusual activity, for the nearest expirations.");
+            return QCoreApplication::translate(
+                "fincept::ui::pro",
+                "How the options market is positioned in a symbol: put/call ratios, max pain, the "
+                "call and put walls, the expected move, implied volatility and skew, dealer gamma "
+                "by strike and unusual activity, for the nearest expirations.");
         case Kind::TechnicalRating:
-            return pro_analytics_tr("A buy / sell rating from 10 moving averages and 6 oscillators, with the trend "
-                                    "state, performance, 52-week range, volatility, volume and relative strength "
-                                    "against the S&P 500.");
+            return QCoreApplication::translate(
+                "fincept::ui::pro",
+                "A buy / sell rating from 10 moving averages and 6 oscillators, with the trend "
+                "state, performance, 52-week range, volatility, volume and relative strength "
+                "against the S&P 500.");
         case Kind::PortfolioRisk:
-            return pro_analytics_tr("The risk of a set of holdings: volatility, drawdown, value at risk, beta and "
-                                    "alpha against the S&P 500, the correlation matrix, how well the holdings "
-                                    "diversify each other and which one carries the most risk.");
+            return QCoreApplication::translate(
+                "fincept::ui::pro",
+                "The risk of a set of holdings: volatility, drawdown, value at risk, beta and "
+                "alpha against the S&P 500, the correlation matrix, how well the holdings "
+                "diversify each other and which one carries the most risk.");
         case Kind::MarketPulse:
             break;
     }
-    return pro_analytics_tr("The market regime in one view: seven risk-appetite signals, sector breadth and "
-                            "leadership, and performance of equities, sectors, bonds, commodities, the dollar and "
-                            "bitcoin from one day to one year.");
+    return QCoreApplication::translate(
+        "fincept::ui::pro",
+        "The market regime in one view: seven risk-appetite signals, sector breadth and "
+        "leadership, and performance of equities, sectors, bonds, commodities, the dollar and "
+        "bitcoin from one day to one year.");
 }
 
 bool available() {

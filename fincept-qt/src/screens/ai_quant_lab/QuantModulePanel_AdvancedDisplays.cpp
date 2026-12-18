@@ -13,6 +13,7 @@
 //   - factor_evaluation (calculate_ic, generate_evaluation_report, calculate_risk_metrics)
 //   - strategy_builder (create_*, portfolio_metrics)
 //   - data_processors (list_processors, create_pipeline, process_data)
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
@@ -63,8 +64,7 @@ void QuantModulePanel::display_data_processors_result(const QString& command, co
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_lab::heading(command);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     if (command == "list_processors") {
@@ -86,8 +86,8 @@ void QuantModulePanel::display_data_processors_result(const QString& command, co
             table->setMaximumHeight(qMin(procs.size() * row_px(26) + row_px(32), 360));
             for (int i = 0; i < procs.size(); ++i) {
                 const QString name = procs[i].toString();
-                table->setItem(i, 0, new QTableWidgetItem(name.toUpper()));
-                table->setItem(i, 1, new QTableWidgetItem(descs.value(name).toString()));
+                table->setItem(i, 0, new QTableWidgetItem(name));
+                table->setItem(i, 1, new QTableWidgetItem(quant_lab::label(descs.value(name).toString())));
                 table->setRowHeight(i, row_px(26));
             }
             results_layout_->addWidget(table);

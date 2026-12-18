@@ -13,6 +13,7 @@
 //   - backtesting — already has display_backtest_result (KPI grid in
 //     QuantModulePanel_Backtesting.cpp). The dispatch in on_result still
 //     routes there directly.
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
@@ -66,8 +67,7 @@ void QuantModulePanel::display_factor_discovery_result(const QString& command, c
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_lab::heading(command);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     // ── get_data ─────────────────────────────────────────────────────────────
@@ -83,7 +83,7 @@ void QuantModulePanel::display_factor_discovery_result(const QString& command, c
             gs_make_card(tr("RECORDS"), QString::number(total), this),
             gs_make_card(tr("INSTRUMENTS"), QString::number(instruments.size()), this),
             gs_make_card(tr("FIELDS"), QString::number(fields.size()), this),
-            gs_make_card(tr("FREQUENCY"), freq.toUpper(), this, ui::colors::INFO()),
+            gs_make_card(tr("FREQUENCY"), quant_lab::heading(freq), this, ui::colors::INFO()),
         };
         results_layout_->addWidget(gs_card_row(top, this));
 
@@ -176,7 +176,7 @@ void QuantModulePanel::display_factor_discovery_result(const QString& command, c
 
         QList<QWidget*> top = {
             gs_make_card(tr("DATES"), QString::number(count), this),
-            gs_make_card(tr("FREQUENCY"), freq.toUpper(), this, ui::colors::INFO()),
+            gs_make_card(tr("FREQUENCY"), quant_lab::heading(freq), this, ui::colors::INFO()),
             gs_make_card(tr("FIRST"), dates.isEmpty() ? "—" : dates.first().toString(), this),
             gs_make_card(tr("LAST"), dates.isEmpty() ? "—" : dates.last().toString(), this),
         };
@@ -257,8 +257,7 @@ void QuantModulePanel::display_model_library_result(const QString& command, cons
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_lab::heading(command);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     // ── list_models ──────────────────────────────────────────────────────────
@@ -282,8 +281,7 @@ void QuantModulePanel::display_model_library_result(const QString& command, cons
             QList<QWidget*> type_cards;
             for (auto it = types.begin(); it != types.end(); ++it) {
                 const auto arr = it.value().toArray();
-                QString lbl = it.key().toUpper();
-                lbl.replace('_', ' ');
+                const QString lbl = quant_lab::heading(it.key());
                 type_cards << gs_make_card(lbl, QString::number(arr.size()), this, ui::colors::INFO());
                 if (type_cards.size() == 4) {
                     results_layout_->addWidget(gs_card_row(type_cards, this));
@@ -307,11 +305,9 @@ void QuantModulePanel::display_model_library_result(const QString& command, cons
             table->setMaximumHeight(qMin(models.size() * row_px(26) + row_px(32), 360));
             for (int i = 0; i < models.size(); ++i) {
                 const auto m = models[i].toObject();
-                table->setItem(i, 0, new QTableWidgetItem(m.value("id").toString().toUpper()));
+                table->setItem(i, 0, new QTableWidgetItem(m.value("id").toString()));
                 table->setItem(i, 1, new QTableWidgetItem(m.value("name").toString()));
-                QString t = m.value("type").toString();
-                t.replace('_', ' ');
-                table->setItem(i, 2, new QTableWidgetItem(t.toUpper()));
+                table->setItem(i, 2, new QTableWidgetItem(quant_lab::heading(m.value("type").toString())));
                 const bool ok = m.value("available").toBool();
                 auto* a = new QTableWidgetItem(ok ? tr("YES") : tr("NO"));
                 a->setForeground(QColor(ok ? ui::colors::SUCCESS() : ui::colors::DANGER()));
@@ -456,8 +452,7 @@ void QuantModulePanel::display_model_library_result(const QString& command, cons
             QList<QWidget*> metric_cards;
             for (auto it = metrics.begin(); it != metrics.end(); ++it) {
                 const double v = it.value().toDouble();
-                QString lbl = it.key().toUpper();
-                lbl.replace('_', ' ');
+                const QString lbl = quant_lab::heading(it.key());
                 metric_cards << gs_make_card(lbl, QString::number(v, 'f', 4), this, gs_pos_neg_color(v));
                 if (metric_cards.size() == 4) {
                     results_layout_->addWidget(gs_card_row(metric_cards, this));
@@ -591,8 +586,7 @@ void QuantModulePanel::display_live_signals_result(const QString& command, const
         return;
 
     const QString accent = ui::colors::legible(module_.color);
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_lab::heading(command);
     results_layout_->addWidget(gs_section_header(header_text, accent));
 
     // ── get_data (same shape as factor_discovery::get_data) ──────────────────
@@ -608,7 +602,7 @@ void QuantModulePanel::display_live_signals_result(const QString& command, const
             gs_make_card(tr("RECORDS"), QString::number(total), this),
             gs_make_card(tr("INSTRUMENTS"), QString::number(instruments.size()), this),
             gs_make_card(tr("FIELDS"), QString::number(fields.size()), this),
-            gs_make_card(tr("FREQUENCY"), freq.toUpper(), this, ui::colors::INFO()),
+            gs_make_card(tr("FREQUENCY"), quant_lab::heading(freq), this, ui::colors::INFO()),
         };
         results_layout_->addWidget(gs_card_row(top, this));
 
@@ -665,7 +659,7 @@ void QuantModulePanel::display_live_signals_result(const QString& command, const
 
             QList<QWidget*> top = {
                 gs_make_card(tr("MODEL"), model_id.isEmpty() ? "—" : model_id, this),
-                gs_make_card(tr("TYPE"), analysis.toUpper().isEmpty() ? "—" : analysis.toUpper(), this,
+                gs_make_card(tr("TYPE"), quant_lab::heading(analysis).isEmpty() ? "—" : quant_lab::heading(analysis), this,
                              ui::colors::INFO()),
                 gs_make_card(tr("IC MEAN"), QString::number(ic_mean, 'f', 4), this, gs_pos_neg_color(ic_mean)),
                 gs_make_card(tr("ICIR"), QString::number(icir, 'f', 3), this,
@@ -783,7 +777,7 @@ void QuantModulePanel::display_live_signals_result(const QString& command, const
                 auto* rank = num_item(QString::number(r.value("rank").toInt()), r.value("rank").toInt());
                 rank->setTextAlignment(Qt::AlignCenter);
                 table->setItem(i, 0, rank);
-                table->setItem(i, 1, new QTableWidgetItem(r.value("instrument").toString().toUpper()));
+                table->setItem(i, 1, new QTableWidgetItem(r.value("instrument").toString()));
                 const double sc = r.value("score").toDouble();
                 table->setItem(i, 2, num_item(QString::number(sc, 'f', 5), sc));
                 table->setRowHeight(i, row_px(24));
@@ -795,7 +789,7 @@ void QuantModulePanel::display_live_signals_result(const QString& command, const
         }
         const QString note_text = payload.value("note").toString();
         if (!note_text.isEmpty()) {
-            auto* note = new QLabel(note_text);
+            auto* note = new QLabel(quant_lab::label(note_text));
             note->setWordWrap(true);
             note->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-4) + "px; padding:6px 10px;")
                                     .arg(ui::colors::TEXT_SECONDARY()));
