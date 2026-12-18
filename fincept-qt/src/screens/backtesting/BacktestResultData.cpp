@@ -4,6 +4,7 @@
 #include "core/currency/Currency.h"
 #include "core/market/InstrumentCurrency.h"
 #include "core/market/MarketSessions.h"
+#include "screens/backtesting/BtResearchLabels.h"
 #include "ui/formatting/FormatSettings.h"
 #include "ui/formatting/NumberFormat.h"
 
@@ -292,6 +293,9 @@ QVector<double> thin(const QVector<double>& v, int max_points) {
 }
 
 QString humanize_key(const QString& key) {
+    const QString label = research_field(key);
+    if (label != key)
+        return label;
     QString k = key;
     k.replace(QLatin1Char('_'), QLatin1Char(' '));
     static const QRegularExpression camel(QStringLiteral("([a-z0-9])([A-Z])"));

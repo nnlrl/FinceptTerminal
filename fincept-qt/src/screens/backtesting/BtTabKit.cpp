@@ -36,10 +36,6 @@ namespace fmt = fincept::ui::formatting;
 
 namespace {
 
-QString bt_kit_tr(const char* text, const char* disambiguation = nullptr, int n = -1) {
-    return QCoreApplication::translate("fincept::screens::bt::BtTabKit", text, disambiguation, n);
-}
-
 constexpr int kSortRole = Qt::UserRole + 1; // ui::LiveTableModel<...>::SortRole
 
 void bt_kit_apply_row_height(QTableView* view) {
@@ -56,7 +52,7 @@ void bt_kit_apply_column_chars(QTableView* view) {
     for (int i = 0; i < chars.size(); ++i) {
         const int c = chars.at(i).toInt();
         if (c > 0)
-            view->setColumnWidth(i, c * avg + 14);
+            view->setColumnWidth(i, std::max(c * avg + 14, view->horizontalHeader()->sectionSizeHint(i)));
     }
 }
 
@@ -129,35 +125,31 @@ QString bars(double v) {
     if (!std::isfinite(v) || v < 0)
         return dash();
     const int n = static_cast<int>(std::llround(v));
-    return bt_kit_tr("%n bar(s)", nullptr, n);
+    return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "%n bar(s)", nullptr, n);
 }
 
 QString exit_reason_text(const QString& id) {
     if (id.isEmpty())
         return dash();
     if (id == QLatin1String("signal"))
-        return bt_kit_tr("Signal");
+        return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "Signal");
     if (id == QLatin1String("stop_loss"))
-        return bt_kit_tr("Stop-loss");
+        return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "Stop-loss");
     if (id == QLatin1String("take_profit"))
-        return bt_kit_tr("Take-profit");
+        return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "Take-profit");
     if (id == QLatin1String("trailing_stop"))
-        return bt_kit_tr("Trailing stop");
+        return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "Trailing stop");
     if (id == QLatin1String("end_of_data"))
-        return bt_kit_tr("End of data");
+        return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "End of data");
     if (id == QLatin1String("rebalance"))
-        return bt_kit_tr("Rebalance");
+        return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "Rebalance");
     if (id == QLatin1String("open"))
-        return bt_kit_tr("Open");
+        return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "Open");
     if (id == QLatin1String("time_limit"))
-        return bt_kit_tr("Time limit");
+        return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "Time limit");
     if (id == QLatin1String("margin_call"))
-        return bt_kit_tr("Margin call");
-    QString s = id;
-    s.replace(QLatin1Char('_'), QLatin1Char(' '));
-    if (!s.isEmpty())
-        s[0] = s[0].toUpper();
-    return s;
+        return QCoreApplication::translate("fincept::screens::bt::BtTabKit", "Margin call");
+    return id;
 }
 
 QString date_text(const QString& iso) {
@@ -290,7 +282,9 @@ void set_tile(ui::StatTile* tile, double v, Unit unit, Rule rule, const QString&
         tile->set_value(dash());
         tile->set_tone(ui::StatTile::Tone::Neutral);
         tile->set_state(ui::StatTile::State::Error,
-                        why_blank.isEmpty() ? bt_kit_tr("Not reported for this run") : why_blank);
+                        why_blank.isEmpty()
+                            ? QCoreApplication::translate("fincept::screens::bt::BtTabKit", "Not reported for this run")
+                            : why_blank);
         return;
     }
     tile->set_state(ui::StatTile::State::Normal);

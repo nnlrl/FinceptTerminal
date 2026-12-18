@@ -19,6 +19,7 @@
 #include "screens/backtesting/BacktestViews.h"
 #include "screens/backtesting/BtAnalysisTabs.h"
 #include "screens/backtesting/BtAnalysisViews.h"
+#include "screens/backtesting/BtResearchLabels.h"
 #include "screens/backtesting/BtRunController.h"
 #include "services/backtesting/BacktestRequest.h"
 #include "services/backtesting/BacktestRunProtocol.h"
@@ -402,8 +403,9 @@ QComboBox* BtResearchTab::Impl::combo(const QStringList& items) {
     auto* c = new QComboBox(flow);
     c->setObjectName(QStringLiteral("btCombo"));
     c->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+    // Filtering, persistence and engine requests all use the untranslated item data.
     for (const QString& it : items)
-        c->addItem(it, it);
+        c->addItem(btview::research_option(it), it);
     return c;
 }
 
@@ -464,7 +466,7 @@ void BtResearchTab::Impl::build() {
         for (const char* m : modes)
             ms << QString::fromLatin1(m);
         return [this, ms](const QString& t) {
-            return t == QLatin1String("indicator_signals") && ms.contains(is_mode->currentText());
+            return t == QLatin1String("indicator_signals") && ms.contains(is_mode->currentData().toString());
         };
     };
     is_fast = ispin(2, 200, 10);
@@ -505,7 +507,9 @@ void BtResearchTab::Impl::build() {
         QStringList gs;
         for (const char* g : gens)
             gs << QString::fromLatin1(g);
-        return [this, gs](const QString& t) { return t == QLatin1String("signals") && gs.contains(sig_gen->currentText()); };
+        return [this, gs](const QString& t) {
+            return t == QLatin1String("signals") && gs.contains(sig_gen->currentData().toString());
+        };
     };
     sig_n = ispin(1, 1000, 10);
     add_field(BtResearchTab::tr("COUNT (n)"), sig_n, sig_g({"RAND", "RANDX", "RANDNX"}));
@@ -535,9 +539,9 @@ void BtResearchTab::Impl::build() {
             ts << QString::fromLatin1(t);
         return [this, ts](const QString& t) {
             if (t == QLatin1String("labels"))
-                return ts.contains(lab_type->currentText());
+                return ts.contains(lab_type->currentData().toString());
             if (t == QLatin1String("labels_to_signals"))
-                return ts.contains(l2s_type->currentText());
+                return ts.contains(l2s_type->currentData().toString());
             return false;
         };
     };
@@ -557,7 +561,9 @@ void BtResearchTab::Impl::build() {
         QStringList ts;
         for (const char* t : types)
             ts << QString::fromLatin1(t);
-        return [this, ts](const QString& t) { return t == QLatin1String("splits") && ts.contains(spl_type->currentText()); };
+        return [this, ts](const QString& t) {
+            return t == QLatin1String("splits") && ts.contains(spl_type->currentData().toString());
+        };
     };
     spl_window = ispin(10, 2000, 252);
     add_field(BtResearchTab::tr("WINDOW LENGTH"), spl_window, spl_t({"RollingSplitter"}));
@@ -579,7 +585,7 @@ void BtResearchTab::Impl::build() {
     add_field(BtResearchTab::tr("ANALYSIS TYPE"), ret_type, on("returns"));
     const auto ret_t = [this](const char* at) {
         return [this, at](const QString& t) {
-            return t == QLatin1String("returns") && ret_type->currentText() == QLatin1String(at);
+            return t == QLatin1String("returns") && ret_type->currentData().toString() == QLatin1String(at);
         };
     };
     ret_window = ispin(5, 504, 63);
@@ -824,7 +830,7 @@ void BtResearchTab::Impl::fill_indicators(const QVector<QPair<QString, QString>>
         const bool blocked = c->blockSignals(true);
         c->clear();
         for (const auto& it : list)
-            c->addItem(it.second, it.first);
+            c->addItem(btview::research_option(it.second), it.first);
         int idx = c->findData(keep);
         if (idx < 0 && c == is_ind)
             idx = c->findData(QStringLiteral("rsi"));
@@ -891,7 +897,7 @@ QJsonObject BtResearchTab::Impl::request(const QString& t) const {
         a.insert(QStringLiteral("params"), p);
     } else if (t == QLatin1String("indicator_signals")) {
         a.insert(QStringLiteral("indicator"), is_ind->currentData().toString());
-        const QString m = is_mode->currentText();
+        const QString m = is_mode->currentData().toString();
         a.insert(QStringLiteral("mode"), m);
         QJsonObject p;
         if (m == QLatin1String("crossover_signals") || m == QLatin1String("crossover")) {
@@ -899,17 +905,17 @@ QJsonObject BtResearchTab::Impl::request(const QString& t) const {
             p.insert(QStringLiteral("slow_period"), is_slow->value());
             p.insert(QStringLiteral("fastPeriod"), is_fast->value()); // zipline alias
             p.insert(QStringLiteral("slowPeriod"), is_slow->value());
-            p.insert(QStringLiteral("ma_type"), is_ma->currentText());
-            p.insert(QStringLiteral("maType"), is_ma->currentText());
-            p.insert(QStringLiteral("fast_indicator"), is_ma->currentText()); // vectorbt key
-            p.insert(QStringLiteral("slow_indicator"), is_ma->currentText());
+            p.insert(QStringLiteral("ma_type"), is_ma->currentData().toString());
+            p.insert(QStringLiteral("maType"), is_ma->currentData().toString());
+            p.insert(QStringLiteral("fast_indicator"), is_ma->currentData().toString()); // vectorbt key
+            p.insert(QStringLiteral("slow_indicator"), is_ma->currentData().toString());
         } else if (m == QLatin1String("threshold_signals") || m == QLatin1String("threshold")) {
             p.insert(QStringLiteral("period"), is_period->value());
             p.insert(QStringLiteral("lower"), is_lower->value());
             p.insert(QStringLiteral("upper"), is_upper->value());
         } else if (m == QLatin1String("breakout_signals") || m == QLatin1String("breakout")) {
             p.insert(QStringLiteral("period"), is_period->value());
-            p.insert(QStringLiteral("channel"), is_channel->currentText());
+            p.insert(QStringLiteral("channel"), is_channel->currentData().toString());
         } else if (m == QLatin1String("mean_reversion_signals") || m == QLatin1String("mean_reversion")) {
             p.insert(QStringLiteral("period"), is_period->value());
             p.insert(QStringLiteral("z_entry"), is_z_entry->value());
@@ -917,15 +923,15 @@ QJsonObject BtResearchTab::Impl::request(const QString& t) const {
         } else if (m == QLatin1String("signal_filter") || m == QLatin1String("filter")) {
             p.insert(QStringLiteral("base_indicator"), is_ind->currentData().toString());
             p.insert(QStringLiteral("base_period"), is_period->value());
-            p.insert(QStringLiteral("filter_indicator"), is_filt_ind->currentText());
+            p.insert(QStringLiteral("filter_indicator"), is_filt_ind->currentData().toString());
             p.insert(QStringLiteral("filter_period"), is_filt_period->value());
             p.insert(QStringLiteral("filter_threshold"), is_filt_thr->value());
-            p.insert(QStringLiteral("filter_type"), is_filt_type->currentText());
+            p.insert(QStringLiteral("filter_type"), is_filt_type->currentData().toString());
         }
         a.insert(QStringLiteral("params"), p);
     } else if (t == QLatin1String("labels") || t == QLatin1String("labels_to_signals")) {
         const bool l2s = t == QLatin1String("labels_to_signals");
-        const QString lt = l2s ? l2s_type->currentText() : lab_type->currentText();
+        const QString lt = l2s ? l2s_type->currentData().toString() : lab_type->currentData().toString();
         a.insert(QStringLiteral("labelType"), lt);
         if (l2s) {
             a.insert(QStringLiteral("entryLabel"), l2s_entry->value());
@@ -946,7 +952,7 @@ QJsonObject BtResearchTab::Impl::request(const QString& t) const {
         }
         a.insert(QStringLiteral("params"), p);
     } else if (t == QLatin1String("splits")) {
-        const QString st = spl_type->currentText();
+        const QString st = spl_type->currentData().toString();
         a.insert(QStringLiteral("splitterType"), st);
         QJsonObject p;
         // vectorbt reads snake_case, zipline camelCase: both are sent.
@@ -972,7 +978,7 @@ QJsonObject BtResearchTab::Impl::request(const QString& t) const {
         }
         a.insert(QStringLiteral("params"), p);
     } else if (t == QLatin1String("returns")) {
-        const QString at = ret_type->currentText();
+        const QString at = ret_type->currentData().toString();
         a.insert(QStringLiteral("analysisType"), at);
         const QString bench = base.value(QStringLiteral("benchmarkSymbol")).toString().trimmed();
         if (!bench.isEmpty())
@@ -983,7 +989,7 @@ QJsonObject BtResearchTab::Impl::request(const QString& t) const {
         if (at == QLatin1String("rolling")) {
             p.insert(QStringLiteral("window"), ret_window->value());
             // vectorbt reads `metric`, zipline `metrics` (a list): both are sent.
-            const QString m = ret_metric->currentText();
+            const QString m = ret_metric->currentData().toString();
             p.insert(QStringLiteral("metric"), m);
             p.insert(QStringLiteral("metrics"), QJsonArray{m});
         } else if (at == QLatin1String("ranges")) {
@@ -992,7 +998,7 @@ QJsonObject BtResearchTab::Impl::request(const QString& t) const {
         if (!p.isEmpty())
             a.insert(QStringLiteral("params"), p);
     } else if (t == QLatin1String("signals")) {
-        const QString g = sig_gen->currentText();
+        const QString g = sig_gen->currentData().toString();
         a.insert(QStringLiteral("generatorType"), g);
         QJsonObject p;
         if (g == QLatin1String("RAND") || g == QLatin1String("RANDX") || g == QLatin1String("RANDNX"))
