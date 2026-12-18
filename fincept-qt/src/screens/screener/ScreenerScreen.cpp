@@ -9,6 +9,7 @@
 #include "screens/screener/ScreenerCriteriaBuilder.h"
 #include "screens/screener/ScreenerResultsModel.h"
 #include "ui/formatting/NumberFormat.h"
+#include "ui/market/MarketLabels.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/EmptyState.h"
@@ -648,9 +649,10 @@ void ScreenerScreen::rebuild_tree() {
             const QJsonObject p = v.toObject();
             const QString group = p.value("group").toString();
             if (!groups.contains(group))
-                groups.insert(group, add_group(group.toUpper()));
-            add_item(groups.value(group), p.value("title").toString(), kPredefinedPrefix + p.value("id").toString(),
-                     p.value("description").toString());
+                groups.insert(group, add_group(ui::market_labels::catalog(group).toUpper()));
+            add_item(groups.value(group), ui::market_labels::catalog(p.value("title").toString()),
+                     kPredefinedPrefix + p.value("id").toString(),
+                     ui::market_labels::catalog(p.value("description").toString()));
         }
         QTreeWidgetItem* saved = add_group(tr("SAVED SCREENS"));
         const auto list = svc.saved_screens();
@@ -733,8 +735,8 @@ QString ScreenerScreen::active_title() const {
             for (const auto& v : services::ScreenerService::instance().catalog().value("predefined").toArray()) {
                 const QJsonObject p = v.toObject();
                 if (p.value("id").toString() == predefined_id_)
-                    return p.value("title").toString() + QStringLiteral("  ·  ") +
-                           p.value("description").toString();
+                    return ui::market_labels::catalog(p.value("title").toString()) + QStringLiteral("  ·  ") +
+                           ui::market_labels::catalog(p.value("description").toString());
             }
             return predefined_id_;
         }
@@ -943,7 +945,7 @@ void ScreenerScreen::show_result(const services::ScreenerResult& r, const QStrin
     const qint64 age_s = r.fetched_at.secsTo(QDateTime::currentDateTimeUtc());
     parts << (age_s >= 5 ? tr("fetched %1, cached (F5 re-fetches)").arg(fetched.toString(QStringLiteral("HH:mm:ss")))
                          : tr("fetched %1").arg(fetched.toString(QStringLiteral("HH:mm:ss"))));
-    parts << r.source;
+    parts << ui::market_labels::catalog(r.source);
     QString text = parts.join(QStringLiteral("  ·  "));
     bool warn = false;
     if (!failure.isEmpty()) {
@@ -956,11 +958,11 @@ void ScreenerScreen::show_result(const services::ScreenerResult& r, const QStrin
     }
     QStringList tip;
     if (!r.description.isEmpty())
-        tip << r.description;
+        tip << ui::market_labels::catalog(r.description);
     if (!r.criteria_text.isEmpty())
         tip << tr("Criteria: %1").arg(r.criteria_text);
     if (!r.criteria_note.isEmpty())
-        tip << r.criteria_note;
+        tip << ui::market_labels::catalog(r.criteria_note);
     tip << r.warnings;
     set_status(text, tip.join(QStringLiteral("\n\n")), warn);
 

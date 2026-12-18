@@ -516,10 +516,13 @@ fincept_add_test(tst_venue_symbols
 # its column registry (MarketColumns.cpp): Qt Core + core::instrument only.
 fincept_add_test(tst_markets_logic
     tst_markets_logic.cpp
+    "${PROJECT_SOURCE_DIR}/src/screens/watchlist/WatchlistColumns.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/markets/MarketColumns.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/instrument/SymbolInput.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/instrument/VenueSymbols.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp")
+add_dependencies(tst_markets_logic FinceptTerminal_lrelease)
+target_compile_definitions(tst_markets_logic PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 # src/screens/code_editor — the notebook model (.ipynb read/write/migration, exports, outputs): Qt Core only.
 fincept_add_test(tst_notebook_document
     tst_notebook_document.cpp

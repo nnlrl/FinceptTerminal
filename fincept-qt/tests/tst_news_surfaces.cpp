@@ -4,6 +4,7 @@
 #include "screens/dashboard/widgets/NewsWidget.h"
 #include "screens/equity_research/EquityNewsTab.h"
 #include "screens/equity_research/EquitySentimentTab.h"
+#include "screens/watchlist/WatchlistHeadline.h"
 #include "services/equity/EquitySentimentService.h"
 #include "services/news/NewsHeadlineService.h"
 #include "services/portfolio/PortfolioService.h"
@@ -208,6 +209,37 @@ class TestNewsSurfaces : public QObject {
         QTest::mouseClick(title, Qt::LeftButton);
         QVERIFY(!opened.isEmpty());
         QCOMPARE(opened.takeLast(), QUrl(current.url));
+    }
+
+    void watchlist_replaces_a_story_while_its_translation_is_pending() {
+        QListWidget list;
+        list.resize(220, 170);
+        list.show();
+        equity::NewsArticle a;
+        a.title = "Shares drop by 7% after earnings";
+        a.publisher = "Wire";
+        a.url = "https://example.test/old";
+        a.description = "Private description";
+        new WatchlistHeadline(&list, a, "Wire · 10:05");
+        QTRY_COMPARE_WITH_TIMEOUT(pending.keys(), QStringList{a.title + "zh-CN"}, 1000);
+        auto old = pending.take(a.title + "zh-CN");
+        list.clear();
+        a.title = en.repeated(4);
+        a.url = "https://example.test/current";
+        new WatchlistHeadline(&list, a, "Wire · 10:15");
+        old(true, "旧新闻", "en");
+        QTRY_COMPARE_WITH_TIMEOUT(pending.keys(), QStringList{a.title + "zh-CN"}, 1000);
+        pending.take(a.title + "zh-CN")(true, zh.repeated(4), "en");
+        auto* item = list.item(0);
+        auto* title = list.itemWidget(item)->findChild<QLabel*>("newsTitle");
+        QVERIFY(title);
+        QVERIFY(!title->toolTip().contains("旧新闻"));
+        QVERIFY(title->toolTip().contains(a.title));
+        QVERIFY(title->toolTip().contains(zh.repeated(4)));
+        QVERIFY(title->toolTip().contains("10:15"));
+        QCOMPARE(title->text().count(QChar(0x2026)), 2);
+        QVERIFY(title->height() >= 2 * title->fontMetrics().height());
+        QCOMPARE(item->data(Qt::UserRole + 1).toString(), a.url);
     }
 
     void sentiment_and_news_share_the_public_provider_and_keep_links() {

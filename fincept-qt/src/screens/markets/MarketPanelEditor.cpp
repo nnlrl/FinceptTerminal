@@ -52,7 +52,7 @@ MarketPanelEditor::MarketPanelEditor(const MarketPanelConfig& config, QWidget* p
 }
 
 void MarketPanelEditor::build_ui() {
-    setWindowTitle(config_.id.isEmpty() ? tr("New Panel") : tr("Edit Panel — %1").arg(config_.title));
+    setWindowTitle(config_.id.isEmpty() ? tr("New Panel") : tr("Edit Panel — %1").arg(config_.display_title()));
     setModal(true);
     setMinimumSize(440, 520);
     setStyleSheet(QString("QDialog{background:%1;color:%2;}").arg(ui::colors::BG_BASE(), ui::colors::TEXT_PRIMARY()));
@@ -66,7 +66,7 @@ void MarketPanelEditor::build_ui() {
     title_lbl_->setStyleSheet(section_lbl_ss());
     root->addWidget(title_lbl_);
 
-    title_edit_ = new QLineEdit(config_.title);
+    title_edit_ = new QLineEdit(config_.display_title());
     title_edit_->setPlaceholderText(tr("e.g. My Tech Stocks"));
     title_edit_->setStyleSheet(input_ss());
     connect(title_edit_, &QLineEdit::textChanged, this, [this](const QString&) {
@@ -155,7 +155,10 @@ void MarketPanelEditor::build_ui() {
             markets_symbol_entry_focus(entry_);
             return;
         }
-        config_.title = title;
+        if (title != config_.display_title()) {
+            config_.title = title;
+            config_.builtin_title = false;
+        }
         config_.symbols.clear();
         for (int i = 0; i < ticker_list_->count(); ++i)
             config_.symbols << ticker_list_->item(i)->data(Qt::UserRole).toString(); // the stored symbol
@@ -265,11 +268,14 @@ void MarketPanelEditor::changeEvent(QEvent* event) {
 }
 
 void MarketPanelEditor::retranslateUi() {
-    setWindowTitle(config_.id.isEmpty() ? tr("New Panel") : tr("Edit Panel — %1").arg(config_.title));
+    setWindowTitle(config_.id.isEmpty() ? tr("New Panel") : tr("Edit Panel — %1").arg(config_.display_title()));
     if (title_lbl_)
         title_lbl_->setText(tr("PANEL TITLE"));
-    if (title_edit_)
+    if (title_edit_) {
         title_edit_->setPlaceholderText(tr("e.g. My Tech Stocks"));
+        if (config_.builtin_title && !title_edit_->isModified())
+            title_edit_->setText(config_.display_title());
+    }
     if (tickers_lbl_)
         tickers_lbl_->setText(tr("TICKERS"));
     if (remove_btn_)

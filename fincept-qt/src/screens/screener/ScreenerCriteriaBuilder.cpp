@@ -1,5 +1,6 @@
 #include "screens/screener/ScreenerCriteriaBuilder.h"
 
+#include "ui/market/MarketLabels.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 
@@ -205,16 +206,29 @@ void ScreenerCriteriaBuilder::retranslate() {
         sort_dir_->setItemText(0, tr("High to low"));
         sort_dir_->setItemText(1, tr("Low to high"));
     }
-    if (region_->count() > 0)
+    if (has_catalog()) {
+        // Rebuild labels only. In particular, do not reset a partially edited number or operator.
+        const auto refresh = [this](QComboBox* combo) {
+            const QSignalBlocker block(combo);
+            const auto selected = combo->currentData();
+            populate_field_combo(combo);
+            select_data(combo, selected);
+        };
+        refresh(sort_field_);
+        for (const auto& row : std::as_const(rows_))
+            refresh(row.field);
         region_->setItemText(0, tr("Any region"));
-    if (exchange_->count() > 0)
-        exchange_->setItemText(0, tr("Any exchange"));
-    if (sector_->count() > 0)
+        int index = 1;
+        for (const auto& v : catalog_.value("regions").toArray())
+            region_->setItemText(index++, ui::market_labels::classification(v.toObject().value("name").toString()));
         sector_->setItemText(0, tr("Any sector"));
-    if (industry_->count() > 0)
-        industry_->setItemText(0, tr("Any industry"));
-    if (peer_->count() > 0)
         peer_->setItemText(0, tr("Any peer group"));
+        for (auto* combo : {sector_, peer_})
+            for (int i = 1; i < combo->count(); ++i)
+                combo->setItemText(i, ui::market_labels::classification(combo->itemData(i).toString()));
+        populate_exchanges();
+        populate_industries();
+    }
     for (const auto& row : std::as_const(rows_)) {
         const int b = row.op->findData(kBetweenOp);
         if (b >= 0)
@@ -250,16 +264,16 @@ void ScreenerCriteriaBuilder::set_catalog(const QJsonObject& catalog) {
         region_->addItem(tr("Any region"), QString());
         for (const auto& v : catalog.value("regions").toArray()) {
             const QJsonObject r = v.toObject();
-            region_->addItem(r.value("name").toString(), r.value("code").toString());
+            region_->addItem(ui::market_labels::classification(r.value("name").toString()), r.value("code").toString());
         }
         sector_->clear();
         sector_->addItem(tr("Any sector"), QString());
         for (const auto& v : catalog.value("sectors").toArray())
-            sector_->addItem(v.toString(), v.toString());
+            sector_->addItem(ui::market_labels::classification(v.toString()), v.toString());
         peer_->clear();
         peer_->addItem(tr("Any peer group"), QString());
         for (const auto& v : catalog.value("peer_groups").toArray())
-            peer_->addItem(v.toString(), v.toString());
+            peer_->addItem(ui::market_labels::classification(v.toString()), v.toString());
         populate_field_combo(sort_field_);
     }
     loading_ = false;
@@ -268,7 +282,7 @@ void ScreenerCriteriaBuilder::set_catalog(const QJsonObject& catalog) {
 
 QString ScreenerCriteriaBuilder::field_label(const QString& id) const {
     const auto it = fields_by_id_.constFind(id);
-    return it == fields_by_id_.constEnd() ? id : it->value("label").toString(id);
+    return it == fields_by_id_.constEnd() ? id : ui::market_labels::catalog(it->value("label").toString(id));
 }
 
 void ScreenerCriteriaBuilder::populate_field_combo(QComboBox* combo) const {
@@ -277,13 +291,15 @@ void ScreenerCriteriaBuilder::populate_field_combo(QComboBox* combo) const {
     const QJsonArray fields = catalog_.value("fields").toArray();
     for (const auto& cat : catalog_.value("categories").toArray()) {
         const QString category = cat.toString();
-        add_combo_header(combo, category.toUpper());
+        add_combo_header(combo, ui::market_labels::catalog(category).toUpper());
         for (const auto& v : fields) {
             const QJsonObject f = v.toObject();
             if (f.value("category").toString() != category)
                 continue;
-            combo->addItem(QStringLiteral("  ") + f.value("label").toString(), f.value("id").toString());
-            combo->setItemData(combo->count() - 1, f.value("description").toString(), Qt::ToolTipRole);
+            combo->addItem(QStringLiteral("  ") + ui::market_labels::catalog(f.value("label").toString()),
+                           f.value("id").toString());
+            combo->setItemData(combo->count() - 1, ui::market_labels::catalog(f.value("description").toString()),
+                               Qt::ToolTipRole);
         }
     }
 }
@@ -308,7 +324,7 @@ void ScreenerCriteriaBuilder::populate_exchanges() {
         QStringList codes;
         for (const auto& c : g.value("codes").toArray())
             codes.append(c.toString());
-        exchange_->addItem(g.value("label").toString(), codes.join(QLatin1Char(',')));
+        exchange_->addItem(ui::market_labels::catalog(g.value("label").toString()), codes.join(QLatin1Char(',')));
         exchange_->setItemData(exchange_->count() - 1, codes.join(QStringLiteral(", ")), Qt::ToolTipRole);
     }
     exchange_->setEnabled(!region.isEmpty() && !groups.isEmpty());
@@ -333,7 +349,7 @@ void ScreenerCriteriaBuilder::populate_industries() {
     industry_->clear();
     industry_->addItem(tr("Any industry"), QString());
     for (const auto& n : std::as_const(names))
-        industry_->addItem(n, n);
+        industry_->addItem(ui::market_labels::classification(n), n);
     industry_->setEnabled(!names.isEmpty());
     select_data(industry_, keep);
 }
@@ -437,8 +453,8 @@ void ScreenerCriteriaBuilder::update_row(const CriterionRow& row) {
     const QJsonObject f = fields_by_id_.value(row.field->currentData().toString());
     const QString unit = f.value("unit").toString();
     const bool between = row.op->currentData().toString() == kBetweenOp;
-    row.unit->setText(f.value("unit_label").toString());
-    row.field->setToolTip(f.value("description").toString());
+    row.unit->setText(ui::market_labels::catalog(f.value("unit_label").toString()));
+    row.field->setToolTip(ui::market_labels::catalog(f.value("description").toString()));
     row.hi->setVisible(between);
     const bool large = unit == QLatin1String("mcap") || unit == QLatin1String("money") ||
                        unit == QLatin1String("shares");

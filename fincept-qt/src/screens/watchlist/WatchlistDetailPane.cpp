@@ -3,6 +3,7 @@
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
 #include "screens/watchlist/WatchlistColumns.h"
+#include "screens/watchlist/WatchlistHeadline.h"
 #include "services/equity/EquityResearchService.h"
 #include "services/markets/MarketDataService.h"
 #include "ui/charts/TimeSeriesChart.h"
@@ -146,7 +147,8 @@ WatchlistDetailPane::WatchlistDetailPane(QWidget* parent) : QWidget(parent) {
     connect(&ers, &EquityResearchService::news_loaded, this,
             [this](QString sym, services::equity::NewsProvider provider, bool,
                    QVector<services::equity::NewsArticle> articles) {
-                if (sym != loaded_symbol_ || provider != services::equity::NewsProvider::Auto)
+                if (sym.isEmpty() || sym != symbol_ || sym != loaded_symbol_ ||
+                    provider != services::equity::NewsProvider::Auto)
                     return;
                 news_->clear();
                 int shown = 0;
@@ -157,17 +159,14 @@ WatchlistDetailPane::WatchlistDetailPane(QWidget* parent) : QWidget(parent) {
                     QString meta = a.publisher;
                     if (ts > 0)
                         meta += (meta.isEmpty() ? QString() : QStringLiteral(" · ")) + fmt::relative(ts);
-                    auto* item = new QListWidgetItem(a.title.trimmed() + QLatin1Char('\n') + meta);
-                    item->setData(kWldUrlRole, a.url);
-                    item->setToolTip(a.description.isEmpty() ? a.title : a.description);
-                    news_->addItem(item);
+                    new WatchlistHeadline(news_, a, meta);
                     if (++shown >= kWldNewsCount)
                         break;
                 }
                 set_news_status(shown == 0 ? tr("No recent headlines for %1.").arg(sym) : QString());
             });
     connect(&ers, &EquityResearchService::load_failed, this, [this](services::equity::LoadFailure f) {
-        if (f.symbol == loaded_symbol_ && f.leg == QLatin1String("News"))
+        if (!symbol_.isEmpty() && f.symbol == symbol_ && f.symbol == loaded_symbol_ && f.leg == QLatin1String("News"))
             set_news_status(tr("Headlines unavailable: %1").arg(f.message));
     });
 
@@ -278,7 +277,7 @@ void WatchlistDetailPane::build_ui() {
     nh->addWidget(news_status_, 1);
     bl->addLayout(nh);
     news_ = new QListWidget(body_);
-    news_->setWordWrap(true);
+    news_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     news_->setMinimumHeight(160);
     news_->setSelectionMode(QAbstractItemView::SingleSelection);
     news_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
@@ -347,7 +346,8 @@ void WatchlistDetailPane::refresh_theme() {
                             .arg(fonts::px(-1))
                             .arg(colors::BORDER_BRIGHT()));
     wld_set_css(news_, QStringLiteral("QListWidget { background:%1; border:1px solid %2; font-size:%3px; }"
-                                      "QListWidget::item { color:%4; padding:5px 6px; border-bottom:1px solid %2; }"
+                                      "QListWidget QLabel { color:%4; background:transparent; font-size:%3px; }"
+                                      "QListWidget::item { color:%4; border-bottom:1px solid %2; }"
                                       "QListWidget::item:hover { background:%5; }"
                                       "QListWidget::item:selected { background:%5; color:%4; }")
                            .arg(colors::BG_SURFACE(), colors::BORDER_DIM())
@@ -370,6 +370,8 @@ void WatchlistDetailPane::set_row(const WatchlistRowState* row) {
             emit notes_edited(symbol_, notes_->toPlainText());
         }
         symbol_.clear();
+        loaded_symbol_.clear();
+        news_->clear();
         return;
     }
     if (row->stock.symbol != symbol_) {
@@ -378,6 +380,7 @@ void WatchlistDetailPane::set_row(const WatchlistRowState* row) {
             notes_dirty_ = false;
             emit notes_edited(symbol_, notes_->toPlainText());
         }
+        loaded_symbol_.clear();
         symbol_ = row->stock.symbol;
         setting_notes_ = true;
         notes_->setPlainText(row->stock.notes);
