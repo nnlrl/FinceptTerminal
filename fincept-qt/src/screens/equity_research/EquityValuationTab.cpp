@@ -228,7 +228,7 @@ void EquityValuationTab::build_ui() {
     scroll->setObjectName(QStringLiteral("valScroll"));
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
-    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     auto* content = new QWidget;
     content->setObjectName(QStringLiteral("valContent"));
     auto* vbox = new QVBoxLayout(content);
@@ -1271,9 +1271,11 @@ void EquityValuationTab::run_scoring_models() {
         }
         static const QStringList kManufacturing = {"Industrials", "Basic Materials", "Energy", "Consumer Cyclical"};
         const bool manufacturer = kManufacturing.contains(last_info_.sector, Qt::CaseInsensitive);
-        if (!last_info_.sector.isEmpty())
-            notes << (manufacturer ? tr("%1: the original Altman Z applies.").arg(last_info_.sector)
-                                   : tr("%1 is not a manufacturing sector — read Altman Z″, not Z.").arg(last_info_.sector));
+        if (!last_info_.sector.isEmpty()) {
+            const QString sector = equity_fmt::classification(last_info_.sector);
+            notes << (manufacturer ? tr("%1: the original Altman Z applies.").arg(sector)
+                                   : tr("%1 is not a manufacturing sector — read Altman Z″, not Z.").arg(sector));
+        }
     }
 
     // Altman Z: the market cap converted to the statements' currency (FX when they differ).
@@ -1538,6 +1540,17 @@ void EquityValuationTab::changeEvent(QEvent* e) {
                               tr("Two-stage dividend discount model — for steady dividend payers and banks"));
         method_seg_->set_text(QStringLiteral("ri"), tr("RESIDUAL INCOME"),
                               tr("Book value + PV of returns above the cost of equity — for banks and insurers"));
+        fcf_input_->setSuffix(tr(" M"));
+        shares_input_->setSuffix(tr(" M"));
+        years_input_->setSuffix(tr(" yrs"));
+        if (base_source_->count() > 0) {
+            const QSignalBlocker block(base_source_);
+            base_source_->setItemText(0, tr("TTM"));
+            base_source_->setItemText(1, tr("Latest fiscal year"));
+            base_source_->setItemText(2, tr("3-year average (normalised)"));
+            base_source_->setItemText(3, tr("All years on file (normalised)"));
+            base_source_->setItemText(4, tr("Custom (typed)"));
+        }
         if (calc_btn_)
             calc_btn_->setText(tr("CALCULATE"));
         if (fade_check_)

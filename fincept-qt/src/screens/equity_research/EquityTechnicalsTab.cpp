@@ -63,13 +63,12 @@ QTableWidgetItem* tt_cell(const QString& text, Qt::Alignment a = Qt::AlignRight 
 }
 
 QVector<ui::GaugeZone> tt_zones() {
-    const char* ctx = "EquityTechnicalsTab";
     return {
-        {-1.0, -0.5, ui::GaugeZone::Tone::Down, QCoreApplication::translate(ctx, "Strong sell")},
-        {-0.5, -0.1, ui::GaugeZone::Tone::Down, QCoreApplication::translate(ctx, "Sell")},
-        {-0.1, 0.1, ui::GaugeZone::Tone::Neutral, QCoreApplication::translate(ctx, "Neutral")},
-        {0.1, 0.5, ui::GaugeZone::Tone::Up, QCoreApplication::translate(ctx, "Buy")},
-        {0.5, 1.0, ui::GaugeZone::Tone::Up, QCoreApplication::translate(ctx, "Strong buy")},
+        {-1.0, -0.5, ui::GaugeZone::Tone::Down, QCoreApplication::translate("EquityTechnicalsTab", "Strong sell")},
+        {-0.5, -0.1, ui::GaugeZone::Tone::Down, QCoreApplication::translate("EquityTechnicalsTab", "Sell")},
+        {-0.1, 0.1, ui::GaugeZone::Tone::Neutral, QCoreApplication::translate("EquityTechnicalsTab", "Neutral")},
+        {0.1, 0.5, ui::GaugeZone::Tone::Up, QCoreApplication::translate("EquityTechnicalsTab", "Buy")},
+        {0.5, 1.0, ui::GaugeZone::Tone::Up, QCoreApplication::translate("EquityTechnicalsTab", "Strong buy")},
     };
 }
 

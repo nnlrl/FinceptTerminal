@@ -40,6 +40,16 @@ QFrame* sentiment_make_panel(const QString& title, QVBoxLayout** body_out, QLabe
     return frame;
 }
 
+QString sentiment_display_label(const QString& label) {
+    if (label == QLatin1String("BULLISH"))
+        return EquitySentimentTab::tr("BULLISH");
+    if (label == QLatin1String("BEARISH"))
+        return EquitySentimentTab::tr("BEARISH");
+    if (label == QLatin1String("NEUTRAL"))
+        return EquitySentimentTab::tr("NEUTRAL");
+    return label;
+}
+
 QString sentiment_label_color(const QString& label) {
     if (label == "BULLISH")
         return ui::colors::POSITIVE();
@@ -260,7 +270,7 @@ void EquitySentimentTab::clear_layout(QLayout* layout) {
 
 void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapshot& snapshot) {
     // ── Net badge ──────────────────────────────────────────────────────────────
-    net_label_->setText(snapshot.label);
+    net_label_->setText(sentiment_display_label(snapshot.label));
     net_label_->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(12) + "px; font-weight:800; background:transparent; border:0;")
                                   .arg(sentiment_label_color(snapshot.label)));
     net_score_label_->setText(sentiment_fmt_score(snapshot.overall_score));
@@ -300,7 +310,10 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         row_layout->setContentsMargins(0, 0, 0, 0);
         row_layout->setSpacing(8);
 
-        auto* name = new QLabel(src.label);
+        const QString source = src.id == QLatin1String("news")    ? tr("News Sentiment")
+                               : src.id == QLatin1String("price") ? tr("Price Momentum")
+                                                                  : src.label;
+        auto* name = new QLabel(source);
         name->setObjectName(QStringLiteral("sentSrcName"));
         row_layout->addWidget(name);
         row_layout->addStretch();
@@ -336,7 +349,7 @@ void EquitySentimentTab::populate(const services::equity::EquitySentimentSnapsho
         row_layout->setContentsMargins(8, 6, 8, 6);
         row_layout->setSpacing(8);
 
-        auto* chip = new QLabel(article.label.left(4));
+        auto* chip = new QLabel(sentiment_display_label(article.label).left(4));
         chip->setObjectName(QStringLiteral("sentChip"));
         chip->setProperty("tone", article.label == QLatin1String("BULLISH")   ? QStringLiteral("up")
                                   : article.label == QLatin1String("BEARISH") ? QStringLiteral("down")

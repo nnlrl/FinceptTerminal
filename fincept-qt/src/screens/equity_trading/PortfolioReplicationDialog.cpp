@@ -5,6 +5,7 @@
 #include "services/markets/FxRateService.h"
 #include "trading/AccountManager.h"
 #include "trading/BrokerRegistry.h"
+#include "trading/OrderLabels.h"
 #include "trading/PaperTrading.h"
 #include "trading/instruments/InstrumentService.h"
 #include "ui/formatting/NumberFormat.h"
@@ -372,10 +373,10 @@ void PortfolioReplicationDialog::fetch_source(const QString& src_id, quint64 gen
                 if (holdings_failed || positions_failed) {
                     const QString why = (holdings_failed ? holdings_err : positions_err).trimmed();
                     note = (holdings_failed
-                                ? self->tr("The source account's holdings could not be read%1 — the plan below covers "
-                                           "its positions only.")
-                                : self->tr("The source account's positions could not be read%1 — the plan below covers "
-                                           "its holdings only."))
+                                ? tr("The source account's holdings could not be read%1 — the plan below covers "
+                                     "its positions only.")
+                                : tr("The source account's positions could not be read%1 — the plan below covers "
+                                     "its holdings only."))
                                .arg(why.isEmpty() ? QString() : QStringLiteral(" (%1)").arg(why));
                 }
                 self->apply_items(items, err, note);
@@ -468,7 +469,7 @@ void PortfolioReplicationDialog::fill_table() {
                             new QTableWidgetItem(po.kind == ItemKind::Holding ? tr("Holding") : tr("Position")));
             table_->setItem(row, kPrdSource, new QTableWidgetItem(po.src_symbol));
             table_->setItem(row, kPrdTarget, new QTableWidgetItem(po.norm_symbol));
-            table_->setItem(row, kPrdSide, new QTableWidgetItem(po.side.toUpper()));
+            table_->setItem(row, kPrdSide, new QTableWidgetItem(trading::order_labels::side(po.side)));
             table_->setItem(row, kPrdQty, prd_number_item(equity::format_quantity(po.quantity), po.quantity));
             // The source price in its own currency (never converted).
             table_->setItem(row, kPrdPrice,

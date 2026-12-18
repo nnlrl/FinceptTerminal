@@ -10,6 +10,8 @@
 //    instead of twice; separate statements keep the two roundings pandas performed.
 #include "services/equity/TechnicalIndicators.h"
 
+#include <QCoreApplication>
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -1412,7 +1414,7 @@ bool read_price_series(const QJsonArray& bars, const QStringList& required, Pric
         const QJsonValue bar = bars.at(i);
         if (!bar.isObject()) {
             if (error)
-                *error = QStringLiteral("Price row %1 is not an object").arg(i);
+                *error = QCoreApplication::translate("TechnicalIndicators", "Price row %1 is not an object").arg(i);
             return false;
         }
         const QJsonObject o = bar.toObject();
@@ -1423,7 +1425,7 @@ bool read_price_series(const QJsonArray& bars, const QStringList& required, Pric
         for (int k = 0; k < 5; ++k) {
             if (col == kKeys[k] && !present[k]) {
                 if (error)
-                    *error = QStringLiteral("Missing required column: %1").arg(col);
+                    *error = QCoreApplication::translate("TechnicalIndicators", "Missing required column: %1").arg(col);
                 return false;
             }
         }
@@ -1508,8 +1510,9 @@ bool ti_extract_bars(const QJsonValue& input, QJsonArray* bars, QString* error) 
         return true;
     }
     if (!input.isObject()) {
-        *error = QStringLiteral("Technical Indicators needs price data — connect a Historical Data node (an array "
-                                "of OHLCV rows)");
+        *error = QCoreApplication::translate(
+            "TechnicalIndicators", "Technical Indicators needs price data — connect a Historical Data node (an array "
+                                   "of OHLCV rows)");
         return false;
     }
     const QJsonObject o = input.toObject();
@@ -1529,8 +1532,9 @@ bool ti_extract_bars(const QJsonValue& input, QJsonArray* bars, QString* error) 
     }
     const bool has_close = o.value(QStringLiteral("close")).isArray() || o.value(QStringLiteral("Close")).isArray();
     if (len < 0 || !has_close) {
-        *error = QStringLiteral("Technical Indicators could not find price rows in the input (expected an array "
-                                "of OHLCV rows, or an object with them under \"data\")");
+        *error = QCoreApplication::translate(
+            "TechnicalIndicators", "Technical Indicators could not find price rows in the input (expected an array "
+                                   "of OHLCV rows, or an object with them under \"data\")");
         return false;
     }
     QJsonArray out;
@@ -1566,12 +1570,13 @@ SingleIndicatorResult compute_single(const QJsonValue& price_data, const QString
             def = &d;
     }
     if (!def) {
-        res.error = QStringLiteral("Unknown indicator '%1' (expected one of %2)")
+        res.error = QCoreApplication::translate("TechnicalIndicators", "Unknown indicator '%1' (expected one of %2)")
                         .arg(indicator, single_indicator_names().join(QStringLiteral(", ")));
         return res;
     }
     if (def->uses_period && (period < 1 || period > kMaxIndicatorPeriod)) {
-        res.error = QStringLiteral("Period must be between 1 and %1 bars").arg(kMaxIndicatorPeriod);
+        res.error = QCoreApplication::translate(
+            "TechnicalIndicators", "Period must be between 1 and %1 bars").arg(kMaxIndicatorPeriod);
         return res;
     }
 
@@ -1579,19 +1584,20 @@ SingleIndicatorResult compute_single(const QJsonValue& price_data, const QString
     if (!ti_extract_bars(price_data, &bars, &res.error))
         return res;
     if (bars.isEmpty()) {
-        res.error = QStringLiteral("The price data is empty — there are no bars to compute %1 on")
+        res.error = QCoreApplication::translate(
+            "TechnicalIndicators", "The price data is empty — there are no bars to compute %1 on")
                         .arg(QLatin1String(def->name));
         return res;
     }
     QStringList required{QStringLiteral("close")};
     if (def->needs_high_low)
         required << QStringLiteral("high") << QStringLiteral("low");
-    if (def->needs_volume)
-        required << QStringLiteral("volume");
     PriceSeries s;
-    if (!read_price_series(bars, required, &s, &res.error)) {
-        if (res.error == QLatin1String("Missing required column: volume"))
-            res.error = QStringLiteral("%1 needs a volume column in the price data").arg(QLatin1String(def->name));
+    if (!read_price_series(bars, required, &s, &res.error))
+        return res;
+    if (def->needs_volume && !s.has_volume) {
+        res.error = QCoreApplication::translate(
+            "TechnicalIndicators", "%1 needs a volume column in the price data").arg(QLatin1String(def->name));
         return res;
     }
     const qsizetype n = s.close.size();
@@ -1599,8 +1605,9 @@ SingleIndicatorResult compute_single(const QJsonValue& price_data, const QString
                                            : QString::fromLatin1(def->name);
     const qint64 min_bars = ti_single_min_bars(def->id, period);
     if (n < min_bars) {
-        res.error =
-            QStringLiteral("%1 needs at least %2 bars of price data; the input has %3").arg(label).arg(min_bars).arg(n);
+        res.error = QCoreApplication::translate(
+            "TechnicalIndicators",
+            "%1 needs at least %2 bars of price data; the input has %3").arg(label).arg(min_bars).arg(n);
         return res;
     }
 
@@ -1703,7 +1710,8 @@ SingleIndicatorResult compute_single(const QJsonValue& price_data, const QString
         }
     }
     if (!any_value) {
-        res.error = QStringLiteral("%1 has no value for any bar — the input's %2 values are missing or constant")
+        res.error = QCoreApplication::translate(
+            "TechnicalIndicators", "%1 has no value for any bar — the input's %2 values are missing or constant")
                         .arg(label, def->needs_high_low ? QStringLiteral("high/low/close") : QStringLiteral("close"));
         return res;
     }

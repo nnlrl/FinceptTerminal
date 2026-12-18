@@ -212,7 +212,9 @@ void EquityAnalystTab::populate_targets() {
     target_stats_[kAnalysts].value->setText(count(t.analysts));
     QString consensus = equity_fmt::dash();
     if (!t.recommendation_key.isEmpty()) {
-        consensus = t.recommendation_key.toUpper().replace(QLatin1Char('_'), QLatin1Char(' '));
+        consensus = equity_fmt::recommendation(t.recommendation_key).text;
+        if (consensus.isEmpty())
+            consensus = t.recommendation_key;
         if (fd::has(t.recommendation_mean))
             consensus += QStringLiteral(" (%1)").arg(QString::number(t.recommendation_mean, 'f', 2));
     }

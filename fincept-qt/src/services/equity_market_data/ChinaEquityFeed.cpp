@@ -32,9 +32,6 @@ QString tencent_key(const QString& symbol) {
 
 namespace market = core::market;
 
-QString cn_text(const char* text) {
-    return QCoreApplication::translate("ChinaEquityFeed", text);
-}
 
 constexpr int kMaxDataAgeSeconds = 90;
 constexpr int kFutureToleranceSeconds = 5;
@@ -108,7 +105,10 @@ Result<CnTradeSnapshot> parse_eastmoney_trades(const QByteArray& response, const
     const auto details = data.value("details");
     if (object.value("rc").toInt(-1) != 0 || data.value("code").toString() != symbol.left(6) ||
         data.value("market").toInt(-1) != (is_shanghai(symbol) ? 1 : 0) || !details.isArray())
-        return Reply::err("Eastmoney did not return a valid split-trade snapshot for this symbol.");
+        return Reply::err(
+            QCoreApplication::translate("ChinaEquityFeed",
+                                        "Eastmoney did not return a valid split-trade snapshot for this symbol.")
+                .toStdString());
 
     CnTradeSnapshot snapshot;
     const auto rows = details.toArray();
@@ -116,7 +116,9 @@ Result<CnTradeSnapshot> parse_eastmoney_trades(const QByteArray& response, const
     for (const auto& row : rows) {
         const auto fields = row.toString().split(',');
         if (fields.size() != 5)
-            return Reply::err("Eastmoney returned an invalid split-trade row.");
+            return Reply::err(
+                QCoreApplication::translate("ChinaEquityFeed", "Eastmoney returned an invalid split-trade row.")
+                    .toStdString());
         const auto time = QTime::fromString(fields[0], "HH:mm:ss");
         bool price_ok = false;
         bool volume_ok = false;
@@ -124,7 +126,9 @@ Result<CnTradeSnapshot> parse_eastmoney_trades(const QByteArray& response, const
         const double lots = fields[2].toDouble(&volume_ok);
         if (!time.isValid() || (!snapshot.trades.isEmpty() && time < snapshot.trades.last().exchange_time) ||
             !price_ok || !valid_nonnegative(price) || price == 0 || !volume_ok || !valid_nonnegative(lots))
-            return Reply::err("Eastmoney returned invalid split-trade time, price, or size.");
+            return Reply::err(QCoreApplication::translate(
+                                  "ChinaEquityFeed", "Eastmoney returned invalid split-trade time, price, or size.")
+                                  .toStdString());
         const auto flow = fields[4];
         const QString side = flow == "2" ? QStringLiteral("buy") : flow == "1" ? QStringLiteral("sell") : QString();
         snapshot.trades.append({time, price, lots, side});
@@ -139,15 +143,21 @@ Result<CnBookSnapshot> parse_tencent_book(const QByteArray& response, const QStr
     const auto trimmed = response.trimmed();
     const auto end = trimmed.indexOf('"', prefix.size());
     if (!trimmed.startsWith(prefix) || end < 0)
-        return Reply::err("Tencent did not return a quote for this symbol.");
+        return Reply::err(
+            QCoreApplication::translate("ChinaEquityFeed", "Tencent did not return a quote for this symbol.")
+                .toStdString());
     const auto fields = QString::fromLatin1(trimmed.sliced(prefix.size(), end - prefix.size())).split('~');
     if (fields.size() <= 30 || fields[2] != symbol.left(6))
-        return Reply::err("Tencent returned an invalid five-level snapshot.");
+        return Reply::err(
+            QCoreApplication::translate("ChinaEquityFeed", "Tencent returned an invalid five-level snapshot.")
+                .toStdString());
 
     const auto date = QDate::fromString(fields[30].left(8), "yyyyMMdd");
     const auto time = QTime::fromString(fields[30].mid(8), "HHmmss");
     if (!date.isValid() || !time.isValid() || fields[30].size() != 14)
-        return Reply::err("Tencent did not include a valid quote timestamp.");
+        return Reply::err(
+            QCoreApplication::translate("ChinaEquityFeed", "Tencent did not include a valid quote timestamp.")
+                .toStdString());
 
     CnBookSnapshot snapshot;
     snapshot.exchange_timestamp = QDateTime(date, time, kShanghai);
@@ -165,7 +175,9 @@ Result<CnBookSnapshot> parse_tencent_book(const QByteArray& response, const QStr
             const double lots = fields[start + level * 2 + 1].toDouble(&size_ok);
             if (!price_ok || !size_ok || !valid_nonnegative(price) || !valid_nonnegative(lots) ||
                 (price == 0 && lots > 0))
-                return Reply::err("Tencent did not include all five bid and ask fields.");
+                return Reply::err(QCoreApplication::translate("ChinaEquityFeed",
+                                                              "Tencent did not include all five bid and ask fields.")
+                                      .toStdString());
             if (price > 0 && lots > 0)
                 levels->append({price, lots});
         }
@@ -189,22 +201,29 @@ bool china_equity_session_open(const QString& symbol, const QDateTime& now) {
 QString china_equity_session_status(const QString& symbol, const QDateTime& now) {
     const auto* venue = china_venue(symbol);
     if (!venue)
-        return cn_text("Choose a Shanghai or Shenzhen A-share symbol. Beijing is unavailable.");
+        return QCoreApplication::translate("ChinaEquityFeed",
+                                           "Choose a Shanghai or Shenzhen A-share symbol. Beijing is unavailable.");
     const auto state = market::session_status(*venue, now).state;
     return state == market::SessionState::Open ? QString()
-           : state == market::SessionState::Lunch ? cn_text("A-share lunch break · polling paused")
-           : state == market::SessionState::Holiday ? cn_text("A-share market holiday · polling paused")
-                                                    : cn_text("A-share market closed · polling paused");
+           : state == market::SessionState::Lunch
+               ? QCoreApplication::translate("ChinaEquityFeed", "A-share lunch break · polling paused")
+           : state == market::SessionState::Holiday
+               ? QCoreApplication::translate("ChinaEquityFeed", "A-share market holiday · polling paused")
+               : QCoreApplication::translate("ChinaEquityFeed", "A-share market closed · polling paused");
 }
 
 Result<CnTradeSnapshot> china_live_trades(CnTradeSnapshot snapshot, const QDateTime& now) {
     using Reply = Result<CnTradeSnapshot>;
     if (!now.isValid())
-        return Reply::err(cn_text("Eastmoney split-trade snapshot has an invalid observation time.").toStdString());
+        return Reply::err(QCoreApplication::translate("ChinaEquityFeed",
+                                                      "Eastmoney split-trade snapshot has an invalid observation time.")
+                              .toStdString());
     if (!snapshot.trades.isEmpty()) {
         const auto latest = snapshot.trades.last().exchange_time;
         if (!latest.isValid() || now.toTimeZone(kShanghai).time().msecsTo(latest) > kFutureToleranceSeconds * 1000)
-            return Reply::err(cn_text("Eastmoney split trades are ahead of the Shanghai clock.").toStdString());
+            return Reply::err(QCoreApplication::translate("ChinaEquityFeed",
+                                                          "Eastmoney split trades are ahead of the Shanghai clock.")
+                                  .toStdString());
     }
     snapshot.observed_at = now;
     return Reply::ok(std::move(snapshot));
@@ -216,7 +235,8 @@ Result<trading::OrderBookData> china_live_book(CnBookSnapshot snapshot, const QD
     if (!snapshot.exchange_timestamp.isValid() || !now.isValid() ||
         snapshot.exchange_timestamp.date() != now.toTimeZone(kShanghai).date() ||
         age > kMaxDataAgeSeconds || age < -kFutureToleranceSeconds)
-        return Reply::err(cn_text("Tencent five-level snapshot is stale.").toStdString());
+        return Reply::err(
+            QCoreApplication::translate("ChinaEquityFeed", "Tencent five-level snapshot is stale.").toStdString());
     return Reply::ok(std::move(snapshot.book));
 }
 
@@ -259,7 +279,8 @@ QNetworkReply* ChinaEquityFeed::request(const QUrl& url, const QByteArray& refer
     connect(reply, &QNetworkReply::finished, this, [reply, callback = std::move(callback)] {
         reply->deleteLater();
         if (reply->property("requestDeadline").toBool())
-            callback(Result<QByteArray>::err("Market data request timed out."));
+            callback(Result<QByteArray>::err(
+                QCoreApplication::translate("ChinaEquityFeed", "Market data request timed out.").toStdString()));
         else if (reply->error() != QNetworkReply::NoError)
             callback(Result<QByteArray>::err(reply->errorString().toStdString()));
         else

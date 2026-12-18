@@ -5,6 +5,7 @@
 #include "core/logging/Logger.h"
 #include "trading/AccountManager.h"
 #include "trading/BrokerRegistry.h"
+#include "trading/OrderLabels.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/formatting/FormatWidgets.h"
 #include "ui/formatting/NumberFormat.h"
@@ -33,10 +34,10 @@
 #include <QScrollBar>
 #include <QSet>
 #include <QShowEvent>
-#include <QTimer>
 #include <QSplitter>
 #include <QStackedWidget>
 #include <QTimeZone>
+#include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
 #include <QtConcurrent>
@@ -720,8 +721,10 @@ void EquityBottomPanel::apply_collapsed() {
 }
 
 void EquityBottomPanel::changeEvent(QEvent* event) {
-    if (event->type() == QEvent::LanguageChange)
+    if (event->type() == QEvent::LanguageChange) {
         retranslateUi();
+        rerender_from_cache();
+    }
     QWidget::changeEvent(event);
 }
 
@@ -944,7 +947,7 @@ void EquityBottomPanel::setup_positions_tab() {
         // Direction-aware exit: paper shorts render side "SHORT" with positive qty,
         // live broker shorts a signed qty and/or side "SHORT"/"SELL" (col 3).
         auto* side_item = positions_table_->item(row, 3); // Side column
-        const QString side_txt = side_item ? side_item->text() : QString();
+        const QString side_txt = side_item ? side_item->data(Qt::UserRole).toString() : QString();
         auto* qty_item = positions_table_->item(row, 4); // Qty column
         double raw_qty = qty_item ? qty_item->text().toDouble() : 0.0;
         // The row's own exchange / product / unrounded quantity from the row-aligned
@@ -1495,7 +1498,7 @@ void EquityBottomPanel::set_paper_trades(const QVector<trading::PtTrade>& trades
         eqbp_set_time_cell(ensure_num_item(fills_table_, i, 0), t.timestamp, QTimeZone(QTimeZone::UTC), QTimeZone());
         ensure_item(fills_table_, i, 1)->setText(t.symbol);
         auto* side_item = ensure_item(fills_table_, i, 2);
-        side_item->setText(t.side.toUpper());
+        side_item->setText(trading::order_labels::side(t.side));
         side_item->setForeground(side_qcolor(t.side));
         set_right_cell(ensure_item(fills_table_, i, 3), format_quantity(t.quantity));
         set_right_cell(ensure_item(fills_table_, i, 4), px_text(t.symbol, t.price));
@@ -1638,8 +1641,9 @@ void EquityBottomPanel::request_square_off_group(int sign) {
         const auto& t = targets[i];
         lines << QString::fromUtf8("• %1 · %2 · %3 · %4 %5 · P&L %6")
                      .arg(t.symbol, t.exchange.isEmpty() ? QStringLiteral("--") : t.exchange,
-                          t.product_type.isEmpty() ? QStringLiteral("--") : t.product_type.toUpper(), t.side.toUpper(),
-                          format_quantity(t.quantity), eqbp_money(t.pnl, currency_, true));
+                          t.product_type.isEmpty() ? QStringLiteral("--") : t.product_type.toUpper(),
+                          trading::order_labels::side(t.side), format_quantity(t.quantity),
+                          eqbp_money(t.pnl, currency_, true));
     }
     const QString more =
         targets.size() > kMaxListed ? tr("\n… and %1 more").arg(targets.size() - kMaxListed) : QString();
@@ -1673,7 +1677,8 @@ void EquityBottomPanel::set_paper_positions(const QVector<trading::PtPosition>& 
         }
 
         auto* side_item = ensure_item(positions_table_, i, 3);
-        side_item->setText(p.side.toUpper());
+        side_item->setData(Qt::UserRole, p.side);
+        side_item->setText(trading::order_labels::side(p.side));
         side_item->setForeground(side_qcolor(p.side));
         set_right_cell(ensure_item(positions_table_, i, 4), format_quantity(p.quantity));
         // Prices in the instrument's own currency; money in the account currency.
@@ -1723,9 +1728,9 @@ void EquityBottomPanel::set_paper_orders(const QVector<trading::PtOrder>& orders
                            QTimeZone());
         ensure_item(orders_table_, i, OC_Symbol)->setText(o.symbol);
         auto* side_item = ensure_item(orders_table_, i, OC_Side);
-        side_item->setText(o.side.toUpper());
+        side_item->setText(trading::order_labels::side(o.side));
         side_item->setForeground(side_qcolor(o.side));
-        ensure_item(orders_table_, i, OC_Type)->setText(o.order_type.toUpper());
+        ensure_item(orders_table_, i, OC_Type)->setText(trading::order_labels::type(o.order_type));
         ensure_item(orders_table_, i, OC_Product)
             ->setText(o.product.isEmpty() ? QStringLiteral("MIS") : o.product.toUpper());
 
@@ -1750,7 +1755,8 @@ void EquityBottomPanel::set_paper_orders(const QVector<trading::PtOrder>& orders
         num(OC_AvgFill, avg, avg > 0.0 ? px_text(o.symbol, avg) : dash);
 
         auto* status_item = ensure_item(orders_table_, i, OC_Status);
-        status_item->setText(o.status.toUpper());
+        status_item->setText(trading::order_labels::status(o.status));
+        status_item->setToolTip(Qt::mightBeRichText(o.status) ? Qt::convertFromPlainText(o.status) : o.status);
         status_item->setForeground(order_status_color(o.status));
         auto* id_item = ensure_item(orders_table_, i, OC_OrderId);
         id_item->setText(o.id.left(8));
@@ -1762,7 +1768,7 @@ void EquityBottomPanel::set_paper_orders(const QVector<trading::PtOrder>& orders
         ensure_item(orders_table_, i, OC_Action)->setText("");
         const QString st = o.status.trimmed().toLower();
         if (st == QLatin1String("pending") || st == QLatin1String("partial")) {
-            auto* cancel_btn = new QPushButton(tr("CANCEL"));
+            auto* cancel_btn = new QPushButton(tr("CANCEL ORDER"));
             cancel_btn->setObjectName("eqTableBtn");
             cancel_btn->setProperty("act", "cancel");
             cancel_btn->setProperty("fincept_agent_risk", "order");
@@ -2034,7 +2040,8 @@ void EquityBottomPanel::set_positions(const QVector<trading::BrokerPosition>& po
         ensure_item(positions_table_, i, 1)->setText(p.product_type.isEmpty() ? "--" : p.product_type.toUpper());
         ensure_item(positions_table_, i, 2)->setText(p.exchange.isEmpty() ? "--" : p.exchange);
         auto* side_item = ensure_item(positions_table_, i, 3);
-        side_item->setText(p.side.toUpper());
+        side_item->setData(Qt::UserRole, p.side);
+        side_item->setText(trading::order_labels::side(p.side));
         // Signed-quantity brokers (net qty < 0 = short) may send no side word.
         side_item->setForeground(p.quantity < 0 ? QColor(fincept::ui::colors::NEGATIVE()) : side_qcolor(p.side));
         set_right_cell(ensure_item(positions_table_, i, 4), format_quantity(p.quantity));
@@ -2407,9 +2414,9 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
         eqbp_set_time_cell(ensure_num_item(orders_table_, i, OC_Time), o.timestamp, naive_zone, naive_zone);
         ensure_item(orders_table_, i, OC_Symbol)->setText(o.symbol);
         auto* side_item = ensure_item(orders_table_, i, OC_Side);
-        side_item->setText(o.side.toUpper());
+        side_item->setText(trading::order_labels::side(o.side));
         side_item->setForeground(side_qcolor(o.side));
-        ensure_item(orders_table_, i, OC_Type)->setText(o.order_type.toUpper());
+        ensure_item(orders_table_, i, OC_Type)->setText(trading::order_labels::type(o.order_type));
         ensure_item(orders_table_, i, OC_Product)
             ->setText(o.product_type.isEmpty() ? "--" : o.product_type.toUpper());
 
@@ -2443,12 +2450,15 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
         // Status keeps its colour; the broker's message (reject / cancel reason)
         // rides in the tooltip, flagged with "ⓘ" so there is a reason to hover.
         auto* status_item = ensure_item(orders_table_, i, OC_Status);
-        const QString msg = o.message.trimmed();
+        const QString& msg = o.message;
         const bool explain = !msg.isEmpty() && (st == QLatin1String("rejected") || st == QLatin1String("cancelled") ||
                                                 st == QLatin1String("canceled"));
-        status_item->setText(explain ? o.status.toUpper() + QStringLiteral(" ⓘ") : o.status.toUpper());
+        status_item->setText(trading::order_labels::status(o.status) + (explain ? QStringLiteral(" ⓘ") : QString()));
         status_item->setForeground(order_status_color(o.status));
-        status_item->setToolTip(msg);
+        // A narrow column may elide a vendor-specific status. Preserve its full spelling
+        // and the unmodified reason even when the broker sent markup-like text.
+        const QString detail = msg.isEmpty() ? o.status : o.status + QLatin1Char('\n') + msg;
+        status_item->setToolTip(Qt::mightBeRichText(detail) ? Qt::convertFromPlainText(detail) : detail);
         auto* id_item = ensure_item(orders_table_, i, OC_OrderId);
         id_item->setText(o.order_id.left(12));
         id_item->setToolTip(o.order_id);
@@ -2470,7 +2480,7 @@ void EquityBottomPanel::set_orders(const QVector<trading::BrokerOrderInfo>& orde
                     [this, oid, qty, prc]() { open_modify_dialog(oid, qty, prc, tr("LIMIT PRICE")); });
             // CANCEL — kills the open order. Confirmed here because on_cancel_order
             // cancels immediately with no downstream prompt and equity orders are live.
-            auto* cancel_row_btn = new QPushButton(tr("CANCEL"));
+            auto* cancel_row_btn = new QPushButton(tr("CANCEL ORDER"));
             cancel_row_btn->setObjectName("eqTableBtn");
             cancel_row_btn->setProperty("act", "cancel");
             cancel_row_btn->setProperty("fincept_agent_risk", "order");
