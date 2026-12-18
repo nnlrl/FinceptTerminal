@@ -148,8 +148,8 @@ void FiiDiiService::kick_off_refresh() {
         self->in_flight_ = false;
 
         if (reply->error() != QNetworkReply::NoError) {
-            const QString err = QString("HTTP fetch failed: %1").arg(reply->errorString());
-            LOG_WARN("FiiDii", err);
+            LOG_WARN("FiiDii", QString("HTTP fetch failed: %1").arg(reply->errorString()));
+            const QString err = tr("HTTP fetch failed: %1").arg(reply->errorString());
             fincept::datahub::DataHub::instance().publish_error(kTopic, err);
             emit self->failed(err);
             return;
@@ -177,8 +177,8 @@ void FiiDiiService::kick_off_refresh() {
         if (qr.is_err()) {
             // Must publish_error so the hub clears the in-flight state for kTopic;
             // otherwise subscribers spin on "loading" until the ~30s watchdog.
-            const QString err = QString("get_recent failed: %1").arg(QString::fromStdString(qr.error()));
-            LOG_WARN("FiiDii", err);
+            LOG_WARN("FiiDii", QString("get_recent failed: %1").arg(QString::fromStdString(qr.error())));
+            const QString err = tr("get_recent failed: %1").arg(QString::fromStdString(qr.error()));
             fincept::datahub::DataHub::instance().publish_error(kTopic, err);
             return;
         }
@@ -191,7 +191,7 @@ void FiiDiiService::kick_off_refresh() {
                                .arg(rows.size())
                                .arg(rows.isEmpty() ? QString("—") : rows.last().date_iso));
         if (source_empty) {
-            const QString err = QStringLiteral("source unavailable — the FII/DII page returned no data rows");
+            const QString err = tr("source unavailable — the FII/DII page returned no data rows");
             fincept::datahub::DataHub::instance().publish_error(kTopic, err);
             emit self->failed(err);
         }

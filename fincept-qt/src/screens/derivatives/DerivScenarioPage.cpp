@@ -1,5 +1,6 @@
 #include "screens/derivatives/DerivScenarioPage.h"
 
+#include "services/options/DerivText.h"
 #include "services/options/OptionModels.h"
 #include "services/options/ScenarioMath.h"
 #include "services/options/StrategyMath.h"
@@ -36,6 +37,8 @@
 #include <cmath>
 
 namespace fincept::screens::deriv {
+
+namespace dt = services::options::deriv_text;
 
 namespace st = services::options::strategy;
 namespace sc = services::options::scenario;
@@ -266,17 +269,7 @@ void DerivScenarioPage::build() {
     cl->addWidget(cone_note_);
     views_->addWidget(cone_host);
     stress_ = new ui::ScenarioGrid(views_);
-    stress_->set_columns({{tr("Spot %"), 1, tr("Spot change in percent")},
-                          {tr("Vol pts"), 1, tr("Change of every leg's IV in vol points")},
-                          {tr("Rate bp"), 0, tr("Change of the risk-free rate in basis points")},
-                          {tr("Days"), 0, tr("Calendar days forward")}},
-                         {{tr("P&L"), [this](double v) { return signed_money(v, currency_); }, true,
-                           tr("Against the position's current model value")},
-                          {tr("Value"), [this](double v) { return money(v, currency_); }, false, {}},
-                          {tr("Delta"), [](double v) { return num(v, 1); }, false, tr("Shares")},
-                          {tr("Gamma"), [](double v) { return num(v, 3); }, false, {}},
-                          {tr("Vega / pt"), [this](double v) { return money(v, currency_); }, false, {}},
-                          {tr("Theta / day"), [this](double v) { return money(v, currency_); }, false, {}}});
+    set_stress_columns();
     views_->addWidget(stress_);
     pane_->set_content(views_);
     pane_->set_persist_limit(0);
@@ -492,6 +485,20 @@ void DerivScenarioPage::load_contract(const ContractRef& c) {
     refresh();
 }
 
+void DerivScenarioPage::set_stress_columns() {
+    stress_->set_columns({{tr("Spot %"), 1, tr("Spot change in percent")},
+                          {tr("Vol pts"), 1, tr("Change of every leg's IV in vol points")},
+                          {tr("Rate bp"), 0, tr("Change of the risk-free rate in basis points")},
+                          {tr("Days"), 0, tr("Calendar days forward")}},
+                         {{tr("P&L"), [this](double v) { return signed_money(v, currency_); }, true,
+                           tr("Against the position's current model value")},
+                          {tr("Value"), [this](double v) { return money(v, currency_); }, false, {}},
+                          {tr("Delta"), [](double v) { return num(v, 1); }, false, tr("Shares")},
+                          {tr("Gamma"), [](double v) { return num(v, 3); }, false, {}},
+                          {tr("Vega / pt"), [this](double v) { return money(v, currency_); }, false, {}},
+                          {tr("Theta / day"), [this](double v) { return money(v, currency_); }, false, {}}});
+}
+
 void DerivScenarioPage::save_stress() {
     QJsonArray a;
     for (const ui::ScenarioRow& r : stress_->scenarios()) {
@@ -521,7 +528,10 @@ void DerivScenarioPage::restore_stress() {
         }
     } else {
         for (const sc::Preset& p : sc::stress_presets())
-            rows.append({tr(p.name.c_str()), {p.shock.spot_pct, p.shock.vol_pts, p.shock.rate_bp, p.shock.days}, {}, false});
+            rows.append({dt::label(QString::fromStdString(p.name)),
+                         {p.shock.spot_pct, p.shock.vol_pts, p.shock.rate_bp, p.shock.days},
+                         {},
+                         false});
     }
     stress_->set_rows(rows);
 }
@@ -678,8 +688,14 @@ report::ReportPayload DerivScenarioPage::report_payload() const {
 // ── Language ─────────────────────────────────────────────────────────────────
 
 void DerivScenarioPage::changeEvent(QEvent* e) {
-    if (e->type() == QEvent::LanguageChange)
+    if (e->type() == QEvent::LanguageChange) {
+        set_stress_columns();
+        // Saved rows belong to the user. Reload their names verbatim, translating
+        // only the built-in presets and base row.
+        restore_stress();
+        pane_->set_loading_text(tr("Calculating scenarios…"));
         retranslate();
+    }
     QWidget::changeEvent(e);
 }
 

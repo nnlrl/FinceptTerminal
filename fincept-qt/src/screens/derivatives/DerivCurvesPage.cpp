@@ -1,3 +1,4 @@
+#include "services/options/DerivText.h"
 #include "screens/derivatives/DerivCurvesPage.h"
 
 #include "core/logging/Logger.h"
@@ -44,6 +45,8 @@
 #include <iterator>
 
 namespace fincept::screens::deriv {
+
+namespace dt = services::options::deriv_text;
 
 namespace mk = services::options::market;
 namespace rt = services::options::rates;
@@ -671,7 +674,8 @@ QWidget* DerivCurvesPage::build_bond(QWidget* parent) {
     auto* vl = new QVBoxLayout(w);
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(6);
-    Card card = make_card(w, QStringLiteral("BOND"), tr("FIXED-COUPON BOND OFF THIS CURVE"));
+    Card card = make_card(w, tr("BOND"), tr("FIXED-COUPON BOND OFF THIS CURVE"));
+    book_.label(card.tag, QT_TR_NOOP("BOND"));
     book_.label(card.title, QT_TR_NOOP("FIXED-COUPON BOND OFF THIS CURVE"));
     QGridLayout* g = nullptr;
     QWidget* gw = dcp_grid_host(card.body->parentWidget(), &g);
@@ -725,7 +729,8 @@ QWidget* DerivCurvesPage::build_carry(QWidget* parent) {
     auto* vl = new QVBoxLayout(w);
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(6);
-    Card card = make_card(w, QStringLiteral("CARRY"), tr("FUTURES FAIR VALUE · COST OF CARRY · IMPLIED REPO"));
+    Card card = make_card(w, tr("CARRY"), tr("FUTURES FAIR VALUE · COST OF CARRY · IMPLIED REPO"));
+    book_.label(card.tag, QT_TR_NOOP("CARRY"));
     book_.label(card.title, QT_TR_NOOP("FUTURES FAIR VALUE · COST OF CARRY · IMPLIED REPO"));
     QGridLayout* g = nullptr;
     QWidget* gw = dcp_grid_host(card.body->parentWidget(), &g);
@@ -817,7 +822,8 @@ void DerivCurvesPage::set_view(int index) {
         tab_btns_[i]->style()->polish(tab_btns_[i]);
     }
     if (index == kRates && treasury_)
-        status_->setText(tr("%1 · curve of %2").arg(treasury_->source_label, treasury_->date.toString(Qt::ISODate)));
+        status_->setText(tr("%1 · curve of %2")
+                             .arg(dt::label(treasury_->source_label), treasury_->date.toString(Qt::ISODate)));
     else if (index != kFutures || !futures_)
         status_->clear();
     if (index >= kKeyRates) {
@@ -1041,7 +1047,7 @@ void DerivCurvesPage::render_futures() {
         QList<QStandardItem*> row;
         auto* name = new QStandardItem(k.symbol);
         name->setEditable(false);
-        row << name << dcp_cell(k.month.toString(QStringLiteral("MMM yyyy"))) << dcp_cell(num(k.last, 4))
+        row << name << dcp_cell(k.month.toString(dt::month_format())) << dcp_cell(num(k.last, 4))
             << dcp_cell(std::isfinite(k.prev) ? signed_num(k.last - k.prev, 4) : QStringLiteral("—"));
         if (i + 1 < c.contracts.size()) {
             const mk::FuturesContract& n = c.contracts[i + 1];
@@ -1056,7 +1062,14 @@ void DerivCurvesPage::render_futures() {
         fut_model_->appendRow(row);
     }
     fut_chart_->clear();
-    fut_chart_->set_title(tr("%1 FUTURES CURVE").arg(c.name.toUpper()));
+    QString name = c.name;
+    for (const auto& root : kDcpRoots) {
+        if (c.root == QLatin1String(root.code)) {
+            name = tr(root.name);
+            break;
+        }
+    }
+    fut_chart_->set_title(tr("%1 FUTURES CURVE").arg(name.toUpper()));
     fut_chart_->set_time_formatter([](double v) { return DerivCurvesPage::tr("%1 months").arg(num(v, 1)); });
     fut_chart_->set_tick_time_formatter([](double v) { return num(v, 0); });
     ui::TimeSeriesChart::SeriesSpec s;
@@ -1088,11 +1101,12 @@ void DerivCurvesPage::render_futures() {
     fut_note_->setText(tr("%1 · %2 · delayed. Roll yield = ln(F near / F next) / years between nominal maturities "
                           "(the middle of each contract month); positive in backwardation. Right-click a month to "
                           "open it in CARRY or add it to the book. %3")
-                           .arg(c.unit, c.source_label,
+                           .arg(dt::label(c.unit), dt::label(c.source_label),
                                 c.missing.isEmpty() ? QString()
                                                     : tr("Months without a price: %1.").arg(c.missing.join(QStringLiteral(", ")))));
     if (view_ == kFutures)
-        status_->setText(tr("%1 · fetched %2").arg(c.source_label, c.fetched_at.toLocalTime().toString(QStringLiteral("d MMM HH:mm"))));
+        status_->setText(tr("%1 · fetched %2")
+                             .arg(dt::label(c.source_label), c.fetched_at.toLocalTime().toString(dt::timestamp_format())));
 }
 
 int DerivCurvesPage::selected_future() const {
@@ -1134,7 +1148,8 @@ void DerivCurvesPage::use_future_in_carry(int row) {
     }
     cy_source_->setText(tr("Market price %1 of %2 (%3, delayed); delivery taken as the middle of %4. Type the spot "
                            "price of the underlying.")
-                            .arg(num(k.last, 4), k.symbol, futures_->source_label, k.month.toString(QStringLiteral("MMM yyyy"))));
+                            .arg(num(k.last, 4), k.symbol, dt::label(futures_->source_label),
+                                 k.month.toString(dt::month_format())));
     set_view(kCarry);
 }
 
@@ -1247,7 +1262,7 @@ void DerivCurvesPage::render_rates() {
         tile(tr("10Y"), pct_points(par_at(i10)), tr("par"));
     if (i2 >= 0 && i10 >= 0)
         tile(tr("2S10S"), fmt::bp((par_at(i10) - par_at(i2)) * 100.0), tr("10Y − 2Y"));
-    tile(tr("CURVE DATE"), c.date.toString(QStringLiteral("d MMM yyyy")), treasury_stale_ ? tr("saved copy") : tr("latest"));
+    tile(tr("CURVE DATE"), c.date.toString(dt::date_format()), treasury_stale_ ? tr("saved copy") : tr("latest"));
     if (applied_overrides_ > 0)
         tile(tr("YOUR OVERRIDES"), QString::number(applied_overrides_), tr("tenors edited"));
     ust_note_->setText(tr("%1 (public domain). Par yields are bootstrapped to continuously compounded zero rates: bills "
@@ -1255,7 +1270,7 @@ void DerivCurvesPage::render_rates() {
                           "yields. The Treasury curve stands in for a risk-free curve (no free OIS swap curve exists); "
                           "swap, FRA, cap, swaption, bond and carry values on this page use it to project and discount "
                           "(single curve).")
-                           .arg(c.source_label));
+                           .arg(dt::label(c.source_label)));
     ovr_note_->setText(applied_overrides_ > 0
                            ? tr("Your overrides on %n tenor(s) are kept when a new Treasury curve arrives. They apply to "
                                 "this page's calculators only; the option pages keep the published curve.",
@@ -1263,7 +1278,7 @@ void DerivCurvesPage::render_rates() {
                            : tr("Double-click a par yield to override it. Overrides apply to this page's calculators only."));
     ovr_reset_->setEnabled(!overrides_.isEmpty());
     if (view_ == kRates)
-        status_->setText(tr("%1 · curve of %2").arg(c.source_label, c.date.toString(Qt::ISODate)));
+        status_->setText(tr("%1 · curve of %2").arg(dt::label(c.source_label), c.date.toString(Qt::ISODate)));
     recompute_calculators();
 }
 
@@ -1442,8 +1457,8 @@ void DerivCurvesPage::compute_swaption() {
     tile(tr("ANNUITY (PV01)"), money(N * r.annuity * 1e-4, kDcpCcy), tr("per bp of the swap rate, %1 payments").arg(r.payments));
     sv_chart_->clear();
     if (!r.ok) {
-        sv_note_->setText(QString::fromStdString(r.message));
-        sv_chart_->set_state(ui::ChartState::Empty, QString::fromStdString(r.message));
+        sv_note_->setText(dt::label(QString::fromStdString(r.message)));
+        sv_chart_->set_state(ui::ChartState::Empty, dt::label(QString::fromStdString(r.message)));
         return;
     }
     tile(tr("PREMIUM"), money(r.premium, kDcpCcy), tr("%1 of notional").arg(fmt::fraction_pct(r.premium / N, 3, false)));
@@ -1545,7 +1560,8 @@ void DerivCurvesPage::compute_bond() {
         tile(tr("POSITION DV01"), signed_money(-cz.dirty * cz.duration * 1e-4 * face / 100.0, kDcpCcy),
              tr("per +1 bp of yield or spread"));
     } else {
-        tile(tr("Z-SPREAD"), QStringLiteral("—"), QString::fromStdString(z.message), ui::StatTile::Tone::Warning);
+        tile(tr("Z-SPREAD"), QStringLiteral("—"), dt::label(QString::fromStdString(z.message)),
+             ui::StatTile::Tone::Warning);
     }
     // Clean price against the Z-spread, ±150 bp around the solved one.
     const double z_mid = z.ok ? z.spread : 0.0;
@@ -1618,7 +1634,7 @@ void DerivCurvesPage::compute_carry() {
     };
     cy_chart_->clear();
     if (!r.ok) {
-        cy_note_->setText(QString::fromStdString(r.message));
+        cy_note_->setText(dt::label(QString::fromStdString(r.message)));
         cy_chart_->set_state(ui::ChartState::Empty, cy_note_->text());
         return;
     }

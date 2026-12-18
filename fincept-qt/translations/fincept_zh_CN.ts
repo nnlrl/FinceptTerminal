@@ -7129,6 +7129,22 @@ Technical details are in the log file:
         <source>Weighted by each holding's portfolio weight when the index was created</source>
         <translation>按创建指数时各持仓在投资组合中的权重加权</translation>
     </message>
+    <message>
+        <source>The position book is not available yet: this version's database update has not run. Restart the terminal to apply it.</source>
+        <translation>持仓簿尚不可用，本版本的数据库更新尚未执行。请重启终端以应用更新。</translation>
+    </message>
+    <message>
+        <source>The database is busy. Try again in a moment.</source>
+        <translation>数据库繁忙，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Give the strategy a name.</source>
+        <translation>请为策略命名。</translation>
+    </message>
+    <message>
+        <source>The position book could not be read or written.</source>
+        <translation>无法读写持仓簿。</translation>
+    </message>
 </context>
 <context>
     <name>QuantModulePanel</name>
@@ -20286,6 +20302,1334 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
         <source>put</source>
         <translation>看跌</translation>
     </message>
+    <message>
+        <source>CURRENCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>MULTIPLIER</source>
+        <translation>乘数</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>FREQUENCY</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>NOTIONAL</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>Theta per day</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>per vol point</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>THETA</source>
+        <translation>Theta</translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>RHO</source>
+        <translation>Rho</translation>
+    </message>
+    <message>
+        <source>Strike</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>PREMIUM PAYMENTS</source>
+        <translation>保费支付频率</translation>
+    </message>
+    <message>
+        <source>PAR SPREAD</source>
+        <translation>平价利差</translation>
+    </message>
+    <message>
+        <source>UPFRONT</source>
+        <translation>前端支付额</translation>
+    </message>
+    <message>
+        <source>POSITION VALUE</source>
+        <translation>持仓价值</translation>
+    </message>
+    <message>
+        <source>TENOR</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>MODEL</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Clean price</source>
+        <translation>净价</translation>
+    </message>
+    <message>
+        <source>SPOT PRICE</source>
+        <translation>现货价格</translation>
+    </message>
+    <message>
+        <source>Bachelier</source>
+        <translation>Bachelier</translation>
+    </message>
+    <message>
+        <source>Black-76</source>
+        <translation>Black-76</translation>
+    </message>
+    <message>
+        <source>PREMIUM</source>
+        <translation>期权费</translation>
+    </message>
+    <message>
+        <source>INTRINSIC</source>
+        <translation>内在价值</translation>
+    </message>
+    <message>
+        <source>ACCRUED</source>
+        <translation>应计利息</translation>
+    </message>
+    <message>
+        <source>per 100 face</source>
+        <translation>每 100 面值</translation>
+    </message>
+    <message>
+        <source>CONVEXITY</source>
+        <translation>凸性</translation>
+    </message>
+    <message>
+        <source>years²</source>
+        <translation>年²</translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>CLEAN PRICE VS YIELD</source>
+        <translation>净价与收益率</translation>
+    </message>
+    <message>
+        <source>Duration estimate</source>
+        <translation>久期估算</translation>
+    </message>
+    <message>
+        <source>Yield %</source>
+        <translation>收益率 %</translation>
+    </message>
+    <message>
+        <source>Input yield</source>
+        <translation>输入收益率</translation>
+    </message>
+    <message>
+        <source>Intrinsic value</source>
+        <translation>内在价值</translation>
+    </message>
+    <message>
+        <source>PREMIUM PER UNIT VS SPOT</source>
+        <translation>单位期权费与现价</translation>
+    </message>
+    <message>
+        <source>Premium</source>
+        <translation>期权费</translation>
+    </message>
+    <message>
+        <source>Current spot</source>
+        <translation>当前现价</translation>
+    </message>
+    <message>
+        <source>Flat rate %</source>
+        <translation>单一利率 %</translation>
+    </message>
+    <message>
+        <source>SWAP VALUE VS DISCOUNT RATE</source>
+        <translation>互换价值与贴现率</translation>
+    </message>
+    <message>
+        <source>Swap value</source>
+        <translation>互换价值</translation>
+    </message>
+    <message>
+        <source>Zero value</source>
+        <translation>零价值</translation>
+    </message>
+    <message>
+        <source>Input rate</source>
+        <translation>输入利率</translation>
+    </message>
+    <message>
+        <source>CDS value</source>
+        <translation>CDS 价值</translation>
+    </message>
+    <message>
+        <source>Spread bp</source>
+        <translation>利差 bp</translation>
+    </message>
+    <message>
+        <source>VALUE VS MARKET SPREAD</source>
+        <translation>价值与市场利差</translation>
+    </message>
+    <message>
+        <source>Input spread</source>
+        <translation>输入利差</translation>
+    </message>
+    <message>
+        <source>Unknown calculator</source>
+        <translation>未知计算器</translation>
+    </message>
+    <message>
+        <source>Time to expiry must be positive.</source>
+        <translation>剩余到期时间必须大于零。</translation>
+    </message>
+    <message>
+        <source>The spot (or forward) price must be positive for this model; Bachelier accepts zero and negative forwards.</source>
+        <translation>本模型要求现价（或远期价格）为正。Bachelier 允许远期价格为零或负数。</translation>
+    </message>
+    <message>
+        <source>The strike must be positive for this model.</source>
+        <translation>本模型要求行权价为正。</translation>
+    </message>
+    <message>
+        <source>Kirk's approximation needs the second forward plus the strike to be positive.</source>
+        <translation>Kirk 近似法要求第二个远期价格与行权价之和为正。</translation>
+    </message>
+    <message>
+        <source>For an average that has already started, give both the average so far and the years already averaged (set both to 0 when the averaging starts today).</source>
+        <translation>若平均期已开始，请同时输入迄今的平均价格和已过去的年数（今天开始则两者均填 0）。</translation>
+    </message>
+    <message>
+        <source>The dividends are worth more than the spot price - check the amounts.</source>
+        <translation>股息现值大于现价，请检查金额。</translation>
+    </message>
+    <message>
+        <source>The model could not price these inputs - check the volatility and the dates.</source>
+        <translation>模型无法按这些输入定价，请检查波动率和日期。</translation>
+    </message>
+    <message>
+        <source>Binomial (CRR)</source>
+        <translation>二叉树（CRR）</translation>
+    </message>
+    <message>
+        <source>Black-Scholes-Merton</source>
+        <translation>Black-Scholes-Merton</translation>
+    </message>
+    <message>
+        <source>Barone-Adesi-Whaley</source>
+        <translation>Barone-Adesi-Whaley</translation>
+    </message>
+    <message>
+        <source>Binomial (CRR) in place of Barone-Adesi-Whaley (discrete dividends)</source>
+        <translation>采用二叉树（CRR）代替 Barone-Adesi-Whaley（离散股息）</translation>
+    </message>
+    <message>
+        <source>American</source>
+        <translation>美式</translation>
+    </message>
+    <message>
+        <source>European</source>
+        <translation>欧式</translation>
+    </message>
+    <message>
+        <source>Enter the option's market price — implied volatility is solved from it.</source>
+        <translation>请输入期权市价，以便反推隐含波动率。</translation>
+    </message>
+    <message>
+        <source>the price is below the option's intrinsic value, so no volatility reproduces it</source>
+        <translation>价格低于期权内在价值，无法由任何波动率得到</translation>
+    </message>
+    <message>
+        <source>the price is above the most the option can be worth, so no volatility reproduces it</source>
+        <translation>价格高于期权价值上限，无法由任何波动率得到</translation>
+    </message>
+    <message>
+        <source>spot, strike and time to expiry must be positive</source>
+        <translation>现价、行权价和剩余到期时间必须为正</translation>
+    </message>
+    <message>
+        <source>no volatility in the search range reproduces the price</source>
+        <translation>搜索范围内没有能得到该价格的波动率</translation>
+    </message>
+    <message>
+        <source>No implied volatility: %1.</source>
+        <translation>无法求得隐含波动率，%1。</translation>
+    </message>
+    <message>
+        <source>Delta</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Option value</source>
+        <translation>期权价值</translation>
+    </message>
+    <message>
+        <source>Vega per vol point</source>
+        <translation>Vega（每个波动率百分点）</translation>
+    </message>
+    <message>
+        <source>Charm per day</source>
+        <translation>每日 Charm</translation>
+    </message>
+    <message>
+        <source>Vanna</source>
+        <translation>Vanna</translation>
+    </message>
+    <message>
+        <source>Volga</source>
+        <translation>Volga</translation>
+    </message>
+    <message>
+        <source>OPTION VALUE VS TIME TO EXPIRY</source>
+        <translation>期权价值与剩余到期时间</translation>
+    </message>
+    <message>
+        <source>Years</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>当前</translation>
+    </message>
+    <message>
+        <source>OPTION VALUE VS SPOT</source>
+        <translation>期权价值与现价</translation>
+    </message>
+    <message>
+        <source>%1 VS SPOT</source>
+        <translation>%1 与现价</translation>
+    </message>
+    <message>
+        <source>OPTION PRICE</source>
+        <translation>期权价格</translation>
+    </message>
+    <message>
+        <source>per share · %1</source>
+        <translation>每股 · %1</translation>
+    </message>
+    <message>
+        <source>per 1.0 forward</source>
+        <translation>远期价格每变动 1.0</translation>
+    </message>
+    <message>
+        <source>per 1.0 spot</source>
+        <translation>现价每变动 1.0</translation>
+    </message>
+    <message>
+        <source>per 0.01 normal vol</source>
+        <translation>正态波动率每变动 0.01</translation>
+    </message>
+    <message>
+        <source>per calendar day</source>
+        <translation>每自然日</translation>
+    </message>
+    <message>
+        <source>per 1% rate</source>
+        <translation>利率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>TIME VALUE</source>
+        <translation>时间价值</translation>
+    </message>
+    <message>
+        <source>American − European</source>
+        <translation>美式 − 欧式</translation>
+    </message>
+    <message>
+        <source>EARLY-EXERCISE PREMIUM</source>
+        <translation>提前行权溢价</translation>
+    </message>
+    <message>
+        <source>% per 1% spot</source>
+        <translation>现价每变动 1% 的变化率（%）</translation>
+    </message>
+    <message>
+        <source>ELASTICITY</source>
+        <translation>弹性</translation>
+    </message>
+    <message>
+        <source>VANNA</source>
+        <translation>Vanna</translation>
+    </message>
+    <message>
+        <source>delta per vol pt</source>
+        <translation>波动率每变动 1 个百分点的 Delta 变化</translation>
+    </message>
+    <message>
+        <source>VOLGA</source>
+        <translation>Volga</translation>
+    </message>
+    <message>
+        <source>vega per vol pt</source>
+        <translation>波动率每变动 1 个百分点的 Vega 变化</translation>
+    </message>
+    <message>
+        <source>CHARM</source>
+        <translation>Charm</translation>
+    </message>
+    <message>
+        <source>delta per day</source>
+        <translation>每日 Delta 变化</translation>
+    </message>
+    <message>
+        <source>SPEED</source>
+        <translation>Speed</translation>
+    </message>
+    <message>
+        <source>gamma per 1.0 spot</source>
+        <translation>现价每变动 1.0 的 Gamma 变化</translation>
+    </message>
+    <message>
+        <source>COLOUR</source>
+        <translation>Colour</translation>
+    </message>
+    <message>
+        <source>gamma per day</source>
+        <translation>每日 Gamma 变化</translation>
+    </message>
+    <message>
+        <source>ZOMMA</source>
+        <translation>Zomma</translation>
+    </message>
+    <message>
+        <source>gamma per vol pt</source>
+        <translation>波动率每变动 1 个百分点的 Gamma 变化</translation>
+    </message>
+    <message>
+        <source>ULTIMA</source>
+        <translation>Ultima</translation>
+    </message>
+    <message>
+        <source>volga per vol pt</source>
+        <translation>波动率每变动 1 个百分点的 Volga 变化</translation>
+    </message>
+    <message>
+        <source>VETA</source>
+        <translation>Veta</translation>
+    </message>
+    <message>
+        <source>vega per day</source>
+        <translation>每日 Vega 变化</translation>
+    </message>
+    <message>
+        <source>DUAL DELTA</source>
+        <translation>对偶 Delta</translation>
+    </message>
+    <message>
+        <source>per 1.0 strike</source>
+        <translation>行权价每变动 1.0</translation>
+    </message>
+    <message>
+        <source>%1 units</source>
+        <translation>%1 单位</translation>
+    </message>
+    <message>
+        <source>DOLLAR DELTA</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>delta × spot × units</source>
+        <translation>Delta × 现价 × 单位数</translation>
+    </message>
+    <message>
+        <source>GAMMA P&amp;L, 1% MOVE</source>
+        <translation>现价变动 1% 的 Gamma 盈亏</translation>
+    </message>
+    <message>
+        <source>CHART</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Delta vs spot</source>
+        <translation>Delta 与现价</translation>
+    </message>
+    <message>
+        <source>Gamma vs spot</source>
+        <translation>Gamma 与现价</translation>
+    </message>
+    <message>
+        <source>Value vs spot</source>
+        <translation>价值与现价</translation>
+    </message>
+    <message>
+        <source>Vega vs spot</source>
+        <translation>Vega 与现价</translation>
+    </message>
+    <message>
+        <source>Charm vs spot</source>
+        <translation>Charm 与现价</translation>
+    </message>
+    <message>
+        <source>Theta vs spot</source>
+        <translation>Theta 与现价</translation>
+    </message>
+    <message>
+        <source>Vanna vs spot</source>
+        <translation>Vanna 与现价</translation>
+    </message>
+    <message>
+        <source>Volga vs spot</source>
+        <translation>Volga 与现价</translation>
+    </message>
+    <message>
+        <source>Value vs time to expiry</source>
+        <translation>价值与剩余到期时间</translation>
+    </message>
+    <message>
+        <source>American exercise. Theta per calendar day, vega per volatility point, rho per 1% rate. Dollar Greeks are for the position (contracts × multiplier).</source>
+        <translation>美式行权。Theta 按自然日计，Vega 按波动率每变动 1 个百分点计，Rho 按利率每变动 1 个百分点计。金额希腊值按持仓总量（合约数 × 乘数）计算。</translation>
+    </message>
+    <message>
+        <source>European exercise. Theta per calendar day, vega per volatility point, rho per 1% rate. Higher-order Greeks are closed form where the model has them. Dollar Greeks are for the position (contracts × multiplier).</source>
+        <translation>欧式行权。Theta 按自然日计，Vega 按波动率每变动 1 个百分点计，Rho 按利率每变动 1 个百分点计。模型有解析解时用解析解计算高阶希腊值。金额希腊值按持仓总量（合约数 × 乘数）计算。</translation>
+    </message>
+    <message>
+        <source>Barone-Adesi-Whaley has no form for discrete cash dividends: this price comes from the binomial tree (escrowed dividends) instead.</source>
+        <translation>Barone-Adesi-Whaley 不支持离散现金股息，本次采用二叉树（股息托管模型）定价。</translation>
+    </message>
+    <message>
+        <source>Averaging already started: the remaining average is priced on the adjusted strike (Haug §4.20.2).</source>
+        <translation>平均期已经开始，剩余期间按调整后的行权价定价（Haug §4.20.2）。</translation>
+    </message>
+    <message>
+        <source>needs a Pro plan</source>
+        <translation>需要 Pro 套餐</translation>
+    </message>
+    <message>
+        <source>1 credit</source>
+        <translation>1 积分</translation>
+    </message>
+    <message>
+        <source>included in your plan</source>
+        <translation>已包含在您的套餐中</translation>
+    </message>
+    <message>
+        <source>CROSS-CHECK IN QUANTLIB · %1</source>
+        <translation>用 QuantLib 复核 · %1</translation>
+    </message>
+    <message>
+        <source>Optional: price the same option with the QuantLib cloud (%1) and show the difference. Your local result does not depend on it.%2</source>
+        <translation>可选用 QuantLib 云端（%1）对同一期权定价并显示差额。本地结果独立计算。%2</translation>
+    </message>
+    <message>
+        <source>CLEAN PRICE</source>
+        <translation>净价</translation>
+    </message>
+    <message>
+        <source>DIRTY PRICE</source>
+        <translation>全价</translation>
+    </message>
+    <message>
+        <source>YIELD TO MATURITY</source>
+        <translation>到期收益率</translation>
+    </message>
+    <message>
+        <source>coupon-frequency compounding</source>
+        <translation>按付息频率复利</translation>
+    </message>
+    <message>
+        <source>MODIFIED DURATION</source>
+        <translation>修正久期</translation>
+    </message>
+    <message>
+        <source>years</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>MACAULAY DURATION</source>
+        <translation>麦考利久期</translation>
+    </message>
+    <message>
+        <source>NEXT COUPON</source>
+        <translation>下次付息</translation>
+    </message>
+    <message>
+        <source>COUPONS REMAINING</source>
+        <translation>剩余付息次数</translation>
+    </message>
+    <message>
+        <source>Price from a yield compounded at the coupon frequency; accrued interest actual/actual within the coupon period. A 1bp yield rise changes the dirty price by about −modified duration × dirty price × 0.0001.</source>
+        <translation>按付息频率复利的收益率定价，付息期内按实际天数 / 实际天数计息。收益率上升 1 bp，全价变动约为 −修正久期 × 全价 × 0.0001。</translation>
+    </message>
+    <message>
+        <source>solved from the clean price</source>
+        <translation>由净价反推</translation>
+    </message>
+    <message>
+        <source>Compounded at the coupon frequency, solved from the clean price.</source>
+        <translation>按付息频率复利，由净价反推。</translation>
+    </message>
+    <message>
+        <source>whole notional</source>
+        <translation>全部名义本金</translation>
+    </message>
+    <message>
+        <source>PER 1 FOREIGN UNIT</source>
+        <translation>每 1 单位外币</translation>
+    </message>
+    <message>
+        <source>domestic ccy</source>
+        <translation>本币</translation>
+    </message>
+    <message>
+        <source>% OF FOREIGN NOTIONAL</source>
+        <translation>占外币名义本金的 %</translation>
+    </message>
+    <message>
+        <source>foreign ccy</source>
+        <translation>外币</translation>
+    </message>
+    <message>
+        <source>foreign ccy / 1% spot</source>
+        <translation>外币 / 即期汇率变动 1%</translation>
+    </message>
+    <message>
+        <source>per 1 vol pt</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>RHO (DOMESTIC)</source>
+        <translation>Rho（本币）</translation>
+    </message>
+    <message>
+        <source>Garman-Kohlhagen, continuous rates. Per 1 unit of foreign notional: delta %1, gamma %2 (per 1.0 spot move), vega %3, theta %4, rho %5.</source>
+        <translation>采用 Garman-Kohlhagen 模型和连续复利利率。每 1 单位外币名义本金对应 Delta %1、Gamma %2（即期汇率每变动 1.0）、Vega %3、Theta %4、Rho %5。</translation>
+    </message>
+    <message>
+        <source>per share, European</source>
+        <translation>每股，欧式</translation>
+    </message>
+    <message>
+        <source>Black-Scholes-Merton, European exercise.</source>
+        <translation>Black-Scholes-Merton 模型，欧式行权。</translation>
+    </message>
+    <message>
+        <source>IMPLIED NORMAL VOL</source>
+        <translation>隐含正态波动率</translation>
+    </message>
+    <message>
+        <source>price units per year^0.5</source>
+        <translation>价格单位/√年</translation>
+    </message>
+    <message>
+        <source>IMPLIED VOLATILITY</source>
+        <translation>隐含波动率（IV）</translation>
+    </message>
+    <message>
+        <source>annualised</source>
+        <translation>年化</translation>
+    </message>
+    <message>
+        <source>The volatility that reprices the market option price under %1 (bracketed Brent / rational solver; no solution is reported as such).</source>
+        <translation>在 %1 模型下使期权理论价等于市价的波动率（带区间的 Brent 法 / 有理函数求解器，无解时明确提示）。</translation>
+    </message>
+    <message>
+        <source>SWAP VALUE</source>
+        <translation>互换价值</translation>
+    </message>
+    <message>
+        <source>to the payer of fixed</source>
+        <translation>固定利率支付方视角</translation>
+    </message>
+    <message>
+        <source>PAR SWAP RATE</source>
+        <translation>互换平价利率</translation>
+    </message>
+    <message>
+        <source>FIXED LEG PV</source>
+        <translation>固定腿现值</translation>
+    </message>
+    <message>
+        <source>FLOATING LEG PV</source>
+        <translation>浮动腿现值</translation>
+    </message>
+    <message>
+        <source>PAYMENTS</source>
+        <translation>支付次数</translation>
+    </message>
+    <message>
+        <source>Valued at the effective date to the PAYER of fixed / receiver of floating, on a flat continuously-compounded curve. Positive = the fixed rate is below the par rate.</source>
+        <translation>按平坦连续复利曲线，以生效日为估值日，从支付固定利率、收取浮动利率一方的视角定价。正值表示固定利率低于平价利率。</translation>
+    </message>
+    <message>
+        <source>VALUE TO PROTECTION BUYER</source>
+        <translation>保护买方价值</translation>
+    </message>
+    <message>
+        <source>protection − premium leg</source>
+        <translation>保护腿 − 保费腿</translation>
+    </message>
+    <message>
+        <source>points per 100</source>
+        <translation>每 100 面值的点数</translation>
+    </message>
+    <message>
+        <source>PREMIUM LEG PV</source>
+        <translation>保费腿现值</translation>
+    </message>
+    <message>
+        <source>PROTECTION LEG PV</source>
+        <translation>保护腿现值</translation>
+    </message>
+    <message>
+        <source>RISKY PV01</source>
+        <translation>风险 PV01</translation>
+    </message>
+    <message>
+        <source>per 1bp</source>
+        <translation>每 1 bp</translation>
+    </message>
+    <message>
+        <source>HAZARD RATE</source>
+        <translation>违约强度</translation>
+    </message>
+    <message>
+        <source>per year</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>SURVIVAL TO MATURITY</source>
+        <translation>存续至到期的概率</translation>
+    </message>
+    <message>
+        <source>Flat hazard rate calibrated to the market spread; quarterly premiums with accrual on default; flat continuously-compounded discounting. Positive value = the protection buyer pays upfront.</source>
+        <translation>用市场利差校准恒定违约强度。按季支付保费，违约时计提保费，按固定连续复利利率贴现。正值表示保护买方支付前端费用。</translation>
+    </message>
+    <message>
+        <source>Unrecognised result: press CALCULATE to price it again.</source>
+        <translation>无法识别结果，请点击“计算”重新定价。</translation>
+    </message>
+    <message>
+        <source>QuantLib prices it on a binomial tree, not with Barone-Adesi-Whaley: expect a small gap.</source>
+        <translation>QuantLib 采用二叉树定价，与 Barone-Adesi-Whaley 模型的结果可能略有差异。</translation>
+    </message>
+    <message>
+        <source>The route's digital pays 1; its price is multiplied by your cash payout.</source>
+        <translation>该接口按支付额 1 计算数字期权价格，再将价格乘以设定的现金支付额。</translation>
+    </message>
+    <message>
+        <source>QuantLib checks the barrier on a binomial tree (at each step), the local price monitors it continuously: a gap of some cents is expected.</source>
+        <translation>QuantLib 在二叉树每一步检查障碍，本地模型连续监测，两者可能相差几美分。</translation>
+    </message>
+    <message>
+        <source>QuantLib has no route for these inputs.</source>
+        <translation>QuantLib 没有适用于此组输入的接口。</translation>
+    </message>
+    <message>
+        <source>Asking QuantLib…</source>
+        <translation>正在请求 QuantLib…</translation>
+    </message>
+    <message>
+        <source>This cross-check needs a Pro plan - your local result is unaffected.</source>
+        <translation>此复核功能需要 Pro 套餐，本地结果不受影响。</translation>
+    </message>
+    <message>
+        <source>QuantLib did not answer (%1) - your local result is unaffected.</source>
+        <translation>QuantLib 未响应（%1），本地结果不受影响。</translation>
+    </message>
+    <message>
+        <source>QuantLib answered without a price field - your local result is unaffected.</source>
+        <translation>QuantLib 响应中缺少价格字段，本地结果不受影响。</translation>
+    </message>
+    <message>
+        <source>QuantLib price %1 · local %2 · difference %3</source>
+        <translation>QuantLib 价格 %1 · 本地 %2 · 差额 %3</translation>
+    </message>
+    <message>
+        <source>Derivatives pricer: %1</source>
+        <translation>衍生品定价 %1</translation>
+    </message>
+    <message>
+        <source>All figures</source>
+        <translation>全部指标</translation>
+    </message>
+    <message>
+        <source>Spot / forward</source>
+        <translation>现价 / 远期价格</translation>
+    </message>
+    <message>
+        <source>Years to expiry</source>
+        <translation>距到期年数</translation>
+    </message>
+    <message>
+        <source>Rate (cont.)</source>
+        <translation>利率（连续复利）</translation>
+    </message>
+    <message>
+        <source>Dividend yield</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>Payoff</source>
+        <translation>收益结构</translation>
+    </message>
+    <message>
+        <source>BONDS</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>EQUITY OPTIONS</source>
+        <translation>股票期权</translation>
+    </message>
+    <message>
+        <source>FX OPTIONS</source>
+        <translation>外汇期权</translation>
+    </message>
+    <message>
+        <source>CREDIT</source>
+        <translation>信用</translation>
+    </message>
+    <message>
+        <source>IR SWAPS</source>
+        <translation>利率互换</translation>
+    </message>
+    <message>
+        <source>Calculate (Enter)</source>
+        <translation>计算（Enter）</translation>
+    </message>
+    <message>
+        <source>BOND PRICE CALCULATOR</source>
+        <translation>债券价格计算器</translation>
+    </message>
+    <message>
+        <source>Semi-Annual</source>
+        <translation>每半年</translation>
+    </message>
+    <message>
+        <source>Yield to maturity, compounded at the coupon frequency (street convention).</source>
+        <translation>到期收益率，按付息频率复利（市场惯例）。</translation>
+    </message>
+    <message>
+        <source>ISSUE DATE</source>
+        <translation>发行日</translation>
+    </message>
+    <message>
+        <source>SETTLEMENT DATE</source>
+        <translation>结算日</translation>
+    </message>
+    <message>
+        <source>MATURITY DATE</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>COUPON RATE (% P.A.)</source>
+        <translation>年票面利率（%）</translation>
+    </message>
+    <message>
+        <source>YTM (%, COUPON-FREQ COMPOUNDING)</source>
+        <translation>到期收益率（%，按付息频率复利）</translation>
+    </message>
+    <message>
+        <source>PAYMENT FREQUENCY</source>
+        <translation>支付频率</translation>
+    </message>
+    <message>
+        <source>CALCULATE BOND PRICE</source>
+        <translation>计算债券价格</translation>
+    </message>
+    <message>
+        <source>CLEAN PRICE (PER 100 FACE)</source>
+        <translation>净价（每 100 面值）</translation>
+    </message>
+    <message>
+        <source>CALCULATE YTM</source>
+        <translation>计算到期收益率</translation>
+    </message>
+    <message>
+        <source>OPTION PRICING</source>
+        <translation>期权定价</translation>
+    </message>
+    <message>
+        <source>Load from market: ticker or name (optional)</source>
+        <translation>加载行情，输入代码或名称（可选）</translation>
+    </message>
+    <message>
+        <source>LOAD FROM MARKET (SPOT, DIVIDEND, RATE, IV)</source>
+        <translation>加载行情（现价、股息、利率、IV）</translation>
+    </message>
+    <message>
+        <source>Continuous yield</source>
+        <translation>连续股息率</translation>
+    </message>
+    <message>
+        <source>Discrete cash dividends</source>
+        <translation>离散现金股息</translation>
+    </message>
+    <message>
+        <source>Binomial (Cox-Ross-Rubinstein)</source>
+        <translation>二叉树（Cox-Ross-Rubinstein）</translation>
+    </message>
+    <message>
+        <source>Black-76 (option on a forward)</source>
+        <translation>Black-76（远期期权）</translation>
+    </message>
+    <message>
+        <source>Bachelier (normal model)</source>
+        <translation>Bachelier（正态模型）</translation>
+    </message>
+    <message>
+        <source>Digital: asset-or-nothing</source>
+        <translation>数字期权（资产或无）</translation>
+    </message>
+    <message>
+        <source>Digital: cash-or-nothing</source>
+        <translation>数字期权（现金或无）</translation>
+    </message>
+    <message>
+        <source>Vanilla</source>
+        <translation>普通期权</translation>
+    </message>
+    <message>
+        <source>Asian: arithmetic average</source>
+        <translation>亚式期权（算术平均）</translation>
+    </message>
+    <message>
+        <source>Barrier (continuous monitoring)</source>
+        <translation>障碍期权（连续监测）</translation>
+    </message>
+    <message>
+        <source>Asian: geometric average</source>
+        <translation>亚式期权（几何平均）</translation>
+    </message>
+    <message>
+        <source>Spread on two forwards (Kirk)</source>
+        <translation>双远期价差期权（Kirk）</translation>
+    </message>
+    <message>
+        <source>OPTION TYPE</source>
+        <translation>期权类型</translation>
+    </message>
+    <message>
+        <source>EXERCISE</source>
+        <translation>行权方式</translation>
+    </message>
+    <message>
+        <source>DIVIDENDS</source>
+        <translation>股息</translation>
+    </message>
+    <message>
+        <source>PAYOFF</source>
+        <translation>收益结构</translation>
+    </message>
+    <message>
+        <source>STRIKE PRICE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>TIME TO EXPIRY (YEARS)</source>
+        <translation>距到期时间（年）</translation>
+    </message>
+    <message>
+        <source>VOLATILITY (% ANNUAL)</source>
+        <translation>年化波动率（%）</translation>
+    </message>
+    <message>
+        <source>RISK-FREE RATE (% CONT.)</source>
+        <translation>无风险利率（%，连续复利）</translation>
+    </message>
+    <message>
+        <source>DIVIDEND YIELD (% CONT.)</source>
+        <translation>股息率（%，连续复利）</translation>
+    </message>
+    <message>
+        <source>Cash amount</source>
+        <translation>现金金额</translation>
+    </message>
+    <message>
+        <source>Days from today</source>
+        <translation>距今天数</translation>
+    </message>
+    <message>
+        <source>Escrowed-dividend model: the tree (or Black-Scholes) runs on spot minus the present value of these dividends. Leave rows empty to ignore them.</source>
+        <translation>股息托管模型用现价减去这些股息的现值后代入二叉树（或 Black-Scholes）模型。空行将被忽略。</translation>
+    </message>
+    <message>
+        <source>DISCRETE DIVIDENDS (UP TO 4)</source>
+        <translation>离散股息（最多 4 笔）</translation>
+    </message>
+    <message>
+        <source>TREE STEPS</source>
+        <translation>二叉树步数</translation>
+    </message>
+    <message>
+        <source>Absolute volatility of the forward in price units per square-root year (e.g. 25 for a 100 forward is about 25 % lognormal at the money).</source>
+        <translation>远期价格的绝对波动率，单位为价格单位/√年（例如远期价格为 100 时，25 约相当于 25% 的平值对数正态波动率）。</translation>
+    </message>
+    <message>
+        <source>NORMAL VOL (PRICE UNITS PER YEAR^0.5)</source>
+        <translation>正态波动率（价格单位/√年）</translation>
+    </message>
+    <message>
+        <source>CASH PAYOUT</source>
+        <translation>现金支付额</translation>
+    </message>
+    <message>
+        <source>Down-and-in</source>
+        <translation>向下敲入</translation>
+    </message>
+    <message>
+        <source>Down-and-out</source>
+        <translation>向下敲出</translation>
+    </message>
+    <message>
+        <source>Up-and-in</source>
+        <translation>向上敲入</translation>
+    </message>
+    <message>
+        <source>Up-and-out</source>
+        <translation>向上敲出</translation>
+    </message>
+    <message>
+        <source>BARRIER TYPE</source>
+        <translation>障碍类型</translation>
+    </message>
+    <message>
+        <source>BARRIER LEVEL</source>
+        <translation>障碍价格</translation>
+    </message>
+    <message>
+        <source>REBATE</source>
+        <translation>返还金额</translation>
+    </message>
+    <message>
+        <source>The average of the underlying observed so far, when the averaging period has already started. 0 = averaging starts today.</source>
+        <translation>若平均期已开始，请输入迄今观测的标的平均价格。0 表示今天开始计算平均值。</translation>
+    </message>
+    <message>
+        <source>Years of the averaging period already run (the time to expiry is what is left).</source>
+        <translation>平均期已经过去的年数（剩余期间即距到期时间）。</translation>
+    </message>
+    <message>
+        <source>AVERAGE SO FAR (0 = NOT STARTED)</source>
+        <translation>迄今平均价格（0 表示尚未开始）</translation>
+    </message>
+    <message>
+        <source>YEARS ALREADY AVERAGED</source>
+        <translation>已平均年数</translation>
+    </message>
+    <message>
+        <source>SECOND FORWARD (F2)</source>
+        <translation>第二个远期价格（F2）</translation>
+    </message>
+    <message>
+        <source>VOLATILITY OF F2</source>
+        <translation>F2 波动率</translation>
+    </message>
+    <message>
+        <source>CORRELATION</source>
+        <translation>相关系数</translation>
+    </message>
+    <message>
+        <source>Signed number of contracts (negative = short) for the position's dollar Greeks.</source>
+        <translation>带符号的合约数（负值为空头），用于计算持仓的金额希腊值。</translation>
+    </message>
+    <message>
+        <source>CONTRACTS (POSITION)</source>
+        <translation>合约数（持仓）</translation>
+    </message>
+    <message>
+        <source>CALCULATE PRICE &amp; GREEKS</source>
+        <translation>计算价格与希腊值</translation>
+    </message>
+    <message>
+        <source>American: binomial</source>
+        <translation>美式（二叉树）</translation>
+    </message>
+    <message>
+        <source>Black-Scholes-Merton (European)</source>
+        <translation>Black-Scholes-Merton（欧式）</translation>
+    </message>
+    <message>
+        <source>American: Barone-Adesi-Whaley</source>
+        <translation>美式（Barone-Adesi-Whaley）</translation>
+    </message>
+    <message>
+        <source>Black-76 (on a forward)</source>
+        <translation>Black-76（远期期权）</translation>
+    </message>
+    <message>
+        <source>Bachelier: normal vol</source>
+        <translation>Bachelier（正态波动率）</translation>
+    </message>
+    <message>
+        <source>SPOT / FORWARD</source>
+        <translation>现价 / 远期价格</translation>
+    </message>
+    <message>
+        <source>MARKET OPTION PRICE</source>
+        <translation>期权市价</translation>
+    </message>
+    <message>
+        <source>CALCULATE IMPLIED VOL</source>
+        <translation>计算隐含波动率</translation>
+    </message>
+    <message>
+        <source>FX VANILLA OPTION PRICING</source>
+        <translation>普通外汇期权定价</translation>
+    </message>
+    <message>
+        <source>Domestic currency per 1 unit of foreign currency (e.g. EURUSD: USD per EUR).</source>
+        <translation>每 1 单位外币对应的本币金额（例如 EURUSD 即每欧元对应的美元数）。</translation>
+    </message>
+    <message>
+        <source>Foreign-currency notional (units of the base currency).</source>
+        <translation>外币名义本金（以基础货币为单位）。</translation>
+    </message>
+    <message>
+        <source>Domestic currency: the premium and the desk Greeks are amounts in it.</source>
+        <translation>本币为期权费和交易台希腊值的计价币种。</translation>
+    </message>
+    <message>
+        <source>SPOT (DOM PER 1 FOR)</source>
+        <translation>即期汇率（本币/外币）</translation>
+    </message>
+    <message>
+        <source>STRIKE (DOM PER 1 FOR)</source>
+        <translation>行权汇率（本币/外币）</translation>
+    </message>
+    <message>
+        <source>DOMESTIC RATE (% CONT.)</source>
+        <translation>本币利率（%，连续复利）</translation>
+    </message>
+    <message>
+        <source>FOREIGN RATE (% CONT.)</source>
+        <translation>外币利率（%，连续复利）</translation>
+    </message>
+    <message>
+        <source>NOTIONAL (FOREIGN CCY)</source>
+        <translation>名义本金（外币）</translation>
+    </message>
+    <message>
+        <source>OPTION TYPE (CALL = BUY FOREIGN)</source>
+        <translation>期权类型（看涨即买入外币）</translation>
+    </message>
+    <message>
+        <source>DOMESTIC CURRENCY</source>
+        <translation>本币</translation>
+    </message>
+    <message>
+        <source>CALCULATE FX OPTION PRICE</source>
+        <translation>计算外汇期权价格</translation>
+    </message>
+    <message>
+        <source>INTEREST RATE SWAP PRICING</source>
+        <translation>利率互换定价</translation>
+    </message>
+    <message>
+        <source>Start of the swap. The swap is valued AS OF this date (spot-starting): the floating leg is worth par minus the discounted notional.</source>
+        <translation>互换起始日，也是估值日（即期起息）。浮动腿价值等于名义本金减去其贴现值。</translation>
+    </message>
+    <message>
+        <source>Flat, continuously-compounded discount rate used for every cash flow.</source>
+        <translation>所有现金流均按同一连续复利贴现率贴现。</translation>
+    </message>
+    <message>
+        <source>EFFECTIVE (VALUATION) DATE</source>
+        <translation>生效日（估值日）</translation>
+    </message>
+    <message>
+        <source>FIXED RATE (% P.A.)</source>
+        <translation>年固定利率（%）</translation>
+    </message>
+    <message>
+        <source>DISCOUNT RATE (% CONT., FLAT)</source>
+        <translation>贴现率（%，连续复利，固定）</translation>
+    </message>
+    <message>
+        <source>NOTIONAL AMOUNT</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>CALCULATE SWAP VALUE</source>
+        <translation>计算互换价值</translation>
+    </message>
+    <message>
+        <source>CREDIT DEFAULT SWAP PRICING</source>
+        <translation>信用违约互换定价</translation>
+    </message>
+    <message>
+        <source>Market (par) CDS spread. The flat hazard rate is calibrated so a CDS paying this spread is worth zero.</source>
+        <translation>市场（平价）CDS 利差。校准恒定违约强度，使按该利差支付保费的 CDS 价值为零。</translation>
+    </message>
+    <message>
+        <source>Premium actually paid under the contract. The value is the protection leg minus the premium leg at THIS coupon; set it equal to the spread and the value is zero.</source>
+        <translation>实际支付的合约票息。合约价值等于保护腿现值减去按此票息计算的保费腿现值。当票息等于市场利差时，价值为零。</translation>
+    </message>
+    <message>
+        <source>Flat continuously-compounded risk-free rate used to discount both legs.</source>
+        <translation>两腿均按同一连续复利无风险利率贴现。</translation>
+    </message>
+    <message>
+        <source>VALUATION DATE</source>
+        <translation>估值日</translation>
+    </message>
+    <message>
+        <source>RECOVERY RATE (%)</source>
+        <translation>回收率（%）</translation>
+    </message>
+    <message>
+        <source>MARKET SPREAD (BPS)</source>
+        <translation>市场利差（bp）</translation>
+    </message>
+    <message>
+        <source>CONTRACT COUPON (BPS)</source>
+        <translation>合约票息（bp）</translation>
+    </message>
+    <message>
+        <source>CALCULATE CDS VALUE</source>
+        <translation>计算 CDS 价值</translation>
+    </message>
+    <message>
+        <source>RESULTS</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Pricing…</source>
+        <translation>正在定价…</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>FIRST FORWARD (F1)</source>
+        <translation>第一个远期价格（F1）</translation>
+    </message>
+    <message>
+        <source>FORWARD / FUTURES PRICE</source>
+        <translation>远期 / 期货价格</translation>
+    </message>
+    <message>
+        <source>SPREAD STRIKE (F1 - F2)</source>
+        <translation>价差行权价（F1 − F2）</translation>
+    </message>
+    <message>
+        <source>Arithmetic average, Turnbull-Wakeman approximation (European, Black-Scholes-Merton world). When the averaging has already started, give the average so far and the years already averaged: the rest is priced on an adjusted strike (Haug §4.20.2); if that strike is below zero a call is certain to be exercised and is worth its discounted forward. Greeks by finite differences.</source>
+        <translation>算术平均采用 Turnbull-Wakeman 近似法（欧式，Black-Scholes-Merton 模型假设）。若平均期已开始，请提供迄今平均价格和已过去的年数，剩余期间按调整后的行权价定价（Haug §4.20.2）。若调整后行权价为负，看涨期权必然行权，价值取贴现后的远期价值。希腊值用有限差分法计算。</translation>
+    </message>
+    <message>
+        <source>Exotic payoffs are priced in closed form (European, Black-Scholes-Merton world); Greeks by finite differences.</source>
+        <translation>奇异期权收益采用解析解定价（欧式，Black-Scholes-Merton 模型假设），希腊值用有限差分法计算。</translation>
+    </message>
+    <message>
+        <source>Barone-Adesi-Whaley has no form for discrete cash dividends, so this option is priced on the Cox-Ross-Rubinstein tree instead (escrowed dividends, the tree steps below, early exercise at every step). Switch the dividends to a continuous yield to use Barone-Adesi-Whaley itself.</source>
+        <translation>Barone-Adesi-Whaley 不支持离散现金股息，此处采用 Cox-Ross-Rubinstein 二叉树定价（股息托管模型，按下方步数，每一步均可提前行权）。如需使用 Barone-Adesi-Whaley，请将股息改为连续股息率。</translation>
+    </message>
+    <message>
+        <source>Cox-Ross-Rubinstein tree with early exercise at every step; Greeks from the tree (vega and rho by re-pricing).</source>
+        <translation>Cox-Ross-Rubinstein 二叉树每一步均可提前行权。从树中计算希腊值，Vega 和 Rho 通过重新定价计算。</translation>
+    </message>
+    <message>
+        <source>Cox-Ross-Rubinstein tree, European exercise (converges to Black-Scholes-Merton).</source>
+        <translation>Cox-Ross-Rubinstein 二叉树，欧式行权（收敛至 Black-Scholes-Merton）。</translation>
+    </message>
+    <message>
+        <source>Barone-Adesi &amp; Whaley (1987) quadratic approximation of American exercise with a continuous dividend yield; Greeks by finite differences.</source>
+        <translation>Barone-Adesi 与 Whaley（1987）在连续股息率下对美式行权的二次近似，希腊值用有限差分法计算。</translation>
+    </message>
+    <message>
+        <source>Black (1976): the input is the forward or futures price, discounted at the risk-free rate.</source>
+        <translation>Black（1976）采用远期或期货价格，按无风险利率贴现。</translation>
+    </message>
+    <message>
+        <source>Bachelier: the forward moves in price units (negative prices allowed); the volatility is absolute.</source>
+        <translation>Bachelier 模型下，远期价格按价格单位变动（允许负价），采用绝对波动率。</translation>
+    </message>
+    <message>
+        <source>Black-Scholes-Merton, European exercise, continuous rate and dividend yield.</source>
+        <translation>Black-Scholes-Merton 模型，欧式行权，连续复利利率及连续股息率。</translation>
+    </message>
+    <message>
+        <source>Dividend row %1: enter the days from today as a positive number.</source>
+        <translation>股息第 %1 行，请输入距今天数，必须为正数。</translation>
+    </message>
+    <message>
+        <source>Dividend row %1: %2</source>
+        <translation>股息第 %1 行，%2</translation>
+    </message>
+    <message>
+        <source>Dividend row %1: the cash amount must be positive.</source>
+        <translation>股息第 %1 行的现金金额必须为正。</translation>
+    </message>
+    <message>
+        <source>dividend yield %1</source>
+        <translation>股息率 %1</translation>
+    </message>
+    <message>
+        <source>52-week range %1–%2</source>
+        <translation>52 周区间 %1–%2</translation>
+    </message>
+    <message>
+        <source>BOND</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>OPT</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Vega per 0.01 normal vol</source>
+        <translation>Vega（正态波动率每变动 0.01）</translation>
+    </message>
+    <message>
+        <source>Bachelier: theta per calendar day, vega per 0.01 of absolute normal volatility, rho per 1% rate. Dollar Greeks are for the position (contracts × multiplier).</source>
+        <translation>Bachelier 模型下，Theta 按自然日计，Vega 按绝对正态波动率每变动 0.01 计，Rho 按利率每变动 1 个百分点计。金额希腊值按持仓总量（合约数 × 乘数）计算。</translation>
+    </message>
+    <message>
+        <source>Normal volatility (price units per year^0.5)</source>
+        <translation>正态波动率（价格单位/√年）</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::DerivativesScreen</name>
@@ -20608,6 +21952,66 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
     <message>
         <source>SURVIVAL PROB</source>
         <translation>存活概率</translation>
+    </message>
+    <message>
+        <source>BOOK</source>
+        <translation>持仓簿</translation>
+    </message>
+    <message>
+        <source>PRICER</source>
+        <translation>定价</translation>
+    </message>
+    <message>
+        <source>CHAIN &amp; VOL</source>
+        <translation>期权链与波动率</translation>
+    </message>
+    <message>
+        <source>STRATEGY</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>SCENARIOS</source>
+        <translation>情景分析</translation>
+    </message>
+    <message>
+        <source>CURVES</source>
+        <translation>曲线</translation>
+    </message>
+    <message>
+        <source>PRICER · %1</source>
+        <translation>定价 · %1</translation>
+    </message>
+    <message>
+        <source>PRICING · FREE DELAYED OPTION CHAINS · STRATEGIES · SCENARIOS · CURVES · CREDIT · BOOK</source>
+        <translation>定价 · 免费延迟期权链 · 策略 · 情景分析 · 曲线 · 信用 · 持仓簿</translation>
+    </message>
+    <message>
+        <source>LOCAL ENGINE</source>
+        <translation>本地引擎</translation>
+    </message>
+    <message>
+        <source>Recalculate or reload the page in view (F5)</source>
+        <translation>重新计算或加载当前页（F5）</translation>
+    </message>
+    <message>
+        <source>TRADE IN F&amp;&amp;O</source>
+        <translation>前往期货期权交易</translation>
+    </message>
+    <message>
+        <source>Ctrl+%1</source>
+        <translation>Ctrl+%1</translation>
+    </message>
+    <message>
+        <source>C++ ENGINE · FREE DELAYED DATA</source>
+        <translation>C++ 引擎 · 免费延迟行情</translation>
+    </message>
+    <message>
+        <source>Live trading with your connected broker happens in the F&amp;O tab</source>
+        <translation>请在期货期权页通过已连接的券商进行实盘交易</translation>
+    </message>
+    <message>
+        <source>Connect a broker in Settings to trade F&amp;O</source>
+        <translation>在设置中连接券商后可交易期货期权</translation>
     </message>
 </context>
 <context>
@@ -116179,6 +117583,4846 @@ This is paper trading — no real money.</source>
     <message>
         <source>Money-weighted return not computed: a flow in the window has no FX rate</source>
         <translation>区间内有一笔资金流缺少汇率，未计算资金加权收益率</translation>
+    </message>
+</context>
+<context>
+    <name>DerivText</name>
+    <message>
+        <source>d MMM yy</source>
+        <translation>yy-MM-dd</translation>
+    </message>
+    <message>
+        <source>d MMM HH:mm</source>
+        <translation>MM-dd HH:mm</translation>
+    </message>
+    <message>
+        <source>MMM yyyy</source>
+        <translation>yyyy-MM</translation>
+    </message>
+    <message>
+        <source>d MMM yyyy</source>
+        <translation>yyyy-MM-dd</translation>
+    </message>
+    <message>
+        <source>d MMM</source>
+        <translation>MM-dd</translation>
+    </message>
+    <message>
+        <source>Payment frequency must be one of 1, 2, 3, 4, 6 or 12 per year</source>
+        <translation>每年支付次数须为 1、2、3、4、6 或 12</translation>
+    </message>
+    <message>
+        <source>Yield is too low to discount cash flows (YTM &lt;= -100% per year)</source>
+        <translation>到期收益率过低，无法贴现现金流（年化 YTM ≤ −100%）</translation>
+    </message>
+    <message>
+        <source>Settlement must be before maturity</source>
+        <translation>结算日必须早于到期日</translation>
+    </message>
+    <message>
+        <source>Coupon schedule too long - check the dates</source>
+        <translation>付息期数过多，请检查日期</translation>
+    </message>
+    <message>
+        <source>Invalid coupon schedule</source>
+        <translation>付息安排无效</translation>
+    </message>
+    <message>
+        <source>Bond price underflows to zero at this yield - check the maturity date</source>
+        <translation>按此收益率计算的债券价格过小，下溢为零，请检查到期日</translation>
+    </message>
+    <message>
+        <source>Bond price underflows to zero within the -5% to 100% yield search - check the maturity date</source>
+        <translation>在 −5% 至 100% 的收益率范围内搜索时债券价格下溢为零，请检查到期日</translation>
+    </message>
+    <message>
+        <source>Could not converge on YTM - the clean price is outside what any yield between -5% and 100% can produce for this bond</source>
+        <translation>无法求得到期收益率，净价超出了该债券在 −5% 至 100% 收益率下的价格范围</translation>
+    </message>
+    <message>
+        <source>Spot and strike must be positive</source>
+        <translation>现价与行权价必须为正</translation>
+    </message>
+    <message>
+        <source>Time to expiry must be positive</source>
+        <translation>剩余到期时间必须为正</translation>
+    </message>
+    <message>
+        <source>Volatility must be positive</source>
+        <translation>波动率必须为正</translation>
+    </message>
+    <message>
+        <source>Notional must be positive</source>
+        <translation>名义本金必须为正</translation>
+    </message>
+    <message>
+        <source>Maturity must be after effective date</source>
+        <translation>到期日必须晚于生效日</translation>
+    </message>
+    <message>
+        <source>Payment schedule too long - check the dates</source>
+        <translation>支付期数过多，请检查日期</translation>
+    </message>
+    <message>
+        <source>Discount factors overflow at this rate and tenor - check the dates</source>
+        <translation>按此利率和期限计算的贴现因子溢出，请检查日期</translation>
+    </message>
+    <message>
+        <source>Maturity must be after valuation date</source>
+        <translation>到期日必须晚于估值日</translation>
+    </message>
+    <message>
+        <source>LGD must be positive (recovery &lt; 100%)</source>
+        <translation>违约损失率必须为正（回收率 &lt; 100%）</translation>
+    </message>
+    <message>
+        <source>Spread and coupon must not be negative</source>
+        <translation>利差和票息不能为负</translation>
+    </message>
+    <message>
+        <source>Premium schedule too long - check the dates</source>
+        <translation>保费支付期数过多，请检查日期</translation>
+    </message>
+    <message>
+        <source>Could not calibrate a hazard rate to this spread and recovery</source>
+        <translation>无法根据此利差和回收率校准违约强度</translation>
+    </message>
+    <message>
+        <source>The swap has no payments: check the expiry and the tenor.</source>
+        <translation>该互换没有现金流，请检查到期日和期限。</translation>
+    </message>
+    <message>
+        <source>Black-76 needs a positive forward swap rate and strike; use the Bachelier (normal) model.</source>
+        <translation>Black-76 要求远期互换利率和行权利率均为正，请使用 Bachelier（正态）模型。</translation>
+    </message>
+    <message>
+        <source>Enter a positive market price.</source>
+        <translation>请输入正的市场价格。</translation>
+    </message>
+    <message>
+        <source>The bond has no cash flows left or no curve is loaded.</source>
+        <translation>债券已无剩余现金流或尚未加载曲线。</translation>
+    </message>
+    <message>
+        <source>No spread over the curve reprices this price: check the price, the coupon and the maturity.</source>
+        <translation>无法按此价格反推相对曲线的利差，请检查价格、票息和到期日。</translation>
+    </message>
+    <message>
+        <source>Spot and the time to delivery must be positive.</source>
+        <translation>现价与距交割时间必须为正。</translation>
+    </message>
+    <message>
+        <source>The income is worth more than the spot price: check the amounts.</source>
+        <translation>收入现值超过现价，请检查金额。</translation>
+    </message>
+    <message>
+        <source>the expiry has no time left</source>
+        <translation>合约已到期</translation>
+    </message>
+    <message>
+        <source>fewer than 5 usable quotes</source>
+        <translation>可用报价不足 5 条</translation>
+    </message>
+    <message>
+        <source>the quotes cover too narrow a strike range</source>
+        <translation>报价覆盖的行权价范围过窄</translation>
+    </message>
+    <message>
+        <source>the fit did not converge</source>
+        <translation>拟合未收敛</translation>
+    </message>
+    <message>
+        <source>choose an expiry first</source>
+        <translation>请先选择到期日</translation>
+    </message>
+    <message>
+        <source>this strategy needs a later expiry than the one chosen</source>
+        <translation>此策略还需要一个晚于所选日期的到期日</translation>
+    </message>
+    <message>
+        <source>no strikes are listed for that expiry</source>
+        <translation>该到期日没有挂牌行权价</translation>
+    </message>
+    <message>
+        <source>not enough strikes listed for this width - use a smaller width</source>
+        <translation>挂牌行权价不足以覆盖当前宽度，请减小宽度</translation>
+    </message>
+    <message>
+        <source>no usable quote for one of the legs - pick another expiry or width</source>
+        <translation>部分策略腿缺少可用报价，请改选到期日或宽度</translation>
+    </message>
+    <message>
+        <source>defined risk: maximum loss at expiry</source>
+        <translation>风险有限，按到期最大亏损计</translation>
+    </message>
+    <message>
+        <source>covered by the stock; long options paid in full</source>
+        <translation>股票备兑，买入期权全额支付权利金</translation>
+    </message>
+    <message>
+        <source>uncovered short options: 15 % / 10 % rule</source>
+        <translation>无担保期权空头，按 15% / 10% 规则</translation>
+    </message>
+    <message>
+        <source>uncovered short options: 20 % / 10 % rule</source>
+        <translation>无担保期权空头，按 20% / 10% 规则</translation>
+    </message>
+    <message>
+        <source>stock at 50 % (Reg-T initial)</source>
+        <translation>股票按 50% 计（Reg-T 初始保证金）</translation>
+    </message>
+    <message>
+        <source>Bullish, limited risk</source>
+        <translation>看涨，风险有限</translation>
+    </message>
+    <message>
+        <source>Bearish, limited risk</source>
+        <translation>看跌，风险有限</translation>
+    </message>
+    <message>
+        <source>Moderately bullish</source>
+        <translation>温和看涨</translation>
+    </message>
+    <message>
+        <source>Moderately bearish</source>
+        <translation>温和看跌</translation>
+    </message>
+    <message>
+        <source>Neutral to bullish</source>
+        <translation>中性偏多</translation>
+    </message>
+    <message>
+        <source>Neutral to bearish</source>
+        <translation>中性偏空</translation>
+    </message>
+    <message>
+        <source>Big move either way</source>
+        <translation>预期双向大幅波动</translation>
+    </message>
+    <message>
+        <source>Range-bound, unlimited risk</source>
+        <translation>预期区间震荡，风险无限</translation>
+    </message>
+    <message>
+        <source>Big move either way, cheaper</source>
+        <translation>预期双向大幅波动，成本较低</translation>
+    </message>
+    <message>
+        <source>Pinned near the middle strike</source>
+        <translation>预期价格维持在中间行权价附近</translation>
+    </message>
+    <message>
+        <source>Pinned near the money, defined risk</source>
+        <translation>预期维持在平值附近，风险有限</translation>
+    </message>
+    <message>
+        <source>Range-bound, defined risk</source>
+        <translation>预期区间震荡，风险有限</translation>
+    </message>
+    <message>
+        <source>Neutral near term, vol up</source>
+        <translation>短期中性，预期波动率上升</translation>
+    </message>
+    <message>
+        <source>Mildly bullish over time</source>
+        <translation>预期逐步小幅上涨</translation>
+    </message>
+    <message>
+        <source>Mildly bullish, risk above</source>
+        <translation>温和看涨，风险在上方</translation>
+    </message>
+    <message>
+        <source>Mildly bearish, risk below</source>
+        <translation>温和看跌，风险在下方</translation>
+    </message>
+    <message>
+        <source>Own the stock, capped both ways</source>
+        <translation>持有股票，收益和亏损均有限</translation>
+    </message>
+    <message>
+        <source>Own the stock, earn premium</source>
+        <translation>持有股票，收取权利金</translation>
+    </message>
+    <message>
+        <source>Own the stock, insured</source>
+        <translation>持有股票并对冲下跌风险</translation>
+    </message>
+    <message>
+        <source>Willing to buy lower</source>
+        <translation>愿以较低价格买入</translation>
+    </message>
+    <message>
+        <source>Spot -20%</source>
+        <translation>现价 −20%</translation>
+    </message>
+    <message>
+        <source>Spot -10%</source>
+        <translation>现价 −10%</translation>
+    </message>
+    <message>
+        <source>Spot +10%</source>
+        <translation>现价 +10%</translation>
+    </message>
+    <message>
+        <source>Spot +20%</source>
+        <translation>现价 +20%</translation>
+    </message>
+    <message>
+        <source>Vol crush -10 pts</source>
+        <translation>波动率骤降 10 个百分点</translation>
+    </message>
+    <message>
+        <source>Vol spike +10 pts</source>
+        <translation>波动率骤升 10 个百分点</translation>
+    </message>
+    <message>
+        <source>Rates +100 bp</source>
+        <translation>利率 +100 bp</translation>
+    </message>
+    <message>
+        <source>Rates -100 bp</source>
+        <translation>利率 −100 bp</translation>
+    </message>
+    <message>
+        <source>One week of decay</source>
+        <translation>一周时间衰减</translation>
+    </message>
+    <message>
+        <source>Crash: -20% and +25 vol pts</source>
+        <translation>暴跌，现价 −20%，波动率 +25 个百分点</translation>
+    </message>
+    <message>
+        <source>Rally: +10% and -5 vol pts</source>
+        <translation>上涨，现价 +10%，波动率 −5 个百分点</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes</source>
+        <translation>Cboe 延迟行情</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance (delayed)</source>
+        <translation>Yahoo Finance（延迟）</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury daily par yield curve (CMT)</source>
+        <translation>美国国债每日平价收益率曲线（CMT）</translation>
+    </message>
+    <message>
+        <source>USD per barrel</source>
+        <translation>USD/桶</translation>
+    </message>
+    <message>
+        <source>USD per MMBtu</source>
+        <translation>USD/百万英热单位</translation>
+    </message>
+    <message>
+        <source>USD per gallon</source>
+        <translation>USD/加仑</translation>
+    </message>
+    <message>
+        <source>USD per troy ounce</source>
+        <translation>USD/金衡盎司</translation>
+    </message>
+    <message>
+        <source>USD per pound</source>
+        <translation>USD/磅</translation>
+    </message>
+    <message>
+        <source>US cents per bushel</source>
+        <translation>美分/蒲式耳</translation>
+    </message>
+    <message>
+        <source>index points</source>
+        <translation>指数点</translation>
+    </message>
+    <message>
+        <source>points of par</source>
+        <translation>面值点数</translation>
+    </message>
+    <message>
+        <source>USD per EUR</source>
+        <translation>USD/EUR</translation>
+    </message>
+    <message>
+        <source>USD per JPY</source>
+        <translation>USD/JPY</translation>
+    </message>
+    <message>
+        <source>USD per BTC</source>
+        <translation>USD/BTC</translation>
+    </message>
+    <message>
+        <source>The option chain reply could not be read.</source>
+        <translation>无法读取期权链响应。</translation>
+    </message>
+    <message>
+        <source>The option chain reply has no contract columns.</source>
+        <translation>期权链响应缺少合约列。</translation>
+    </message>
+    <message>
+        <source>The Treasury curve reply could not be read.</source>
+        <translation>无法读取美国国债曲线响应。</translation>
+    </message>
+    <message>
+        <source>The Treasury curve reply has too few points.</source>
+        <translation>美国国债曲线返回的数据点不足。</translation>
+    </message>
+    <message>
+        <source>The futures curve reply could not be read.</source>
+        <translation>无法读取期货曲线响应。</translation>
+    </message>
+    <message>
+        <source>Cboe returned an unreadable reply.</source>
+        <translation>无法读取 Cboe 返回的数据。</translation>
+    </message>
+    <message>
+        <source>The Yahoo Finance library is not installed.</source>
+        <translation>尚未安装 Yahoo Finance 库。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance quotes are delayed; bid and ask are often zero outside market hours.</source>
+        <translation>Yahoo Finance 行情有延迟，非交易时段买卖报价常为零。</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes were unavailable.</source>
+        <translation>Cboe 延迟行情不可用。</translation>
+    </message>
+    <message>
+        <source>year %1 is out of range</source>
+        <translation>年份 %1 超出范围</translation>
+    </message>
+    <message>
+        <source>No current option contracts were found for %1.</source>
+        <translation>未找到 %1 的有效期权合约。</translation>
+    </message>
+    <message>
+        <source>No contract months could be priced for %1.</source>
+        <translation>无法为 %1 的任何合约月份定价。</translation>
+    </message>
+    <message>
+        <source>No US-listed options for %1. Options are available for US-listed stocks, ETFs and indices.</source>
+        <translation>没有 %1 在美国挂牌的期权。仅支持美国上市股票、ETF 和指数的期权。</translation>
+    </message>
+    <message>
+        <source>No listed options found for %1. Options are available for US-listed stocks, ETFs and indices.</source>
+        <translation>未找到 %1 的挂牌期权。仅支持美国上市股票、ETF 和指数的期权。</translation>
+    </message>
+    <message>
+        <source>'%1' is not a symbol Cboe lists.</source>
+        <translation>Cboe 未列出代码“%1”。</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes could not be reached (%1).</source>
+        <translation>无法连接 Cboe 延迟行情源（%1）。</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes answered HTTP %1.</source>
+        <translation>Cboe 延迟行情返回 HTTP %1。</translation>
+    </message>
+    <message>
+        <source>Cboe lists no options for %1 (HTTP %2).</source>
+        <translation>Cboe 未列出 %1 的期权（HTTP %2）。</translation>
+    </message>
+    <message>
+        <source>Cboe lists no options for %1.</source>
+        <translation>Cboe 未列出 %1 的期权。</translation>
+    </message>
+    <message>
+        <source>Cboe lists no current options for %1.</source>
+        <translation>Cboe 未列出 %1 的有效期权。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance could not be reached (%1).</source>
+        <translation>无法连接 Yahoo Finance（%1）。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance lists no options for %1.</source>
+        <translation>Yahoo Finance 未列出 %1 的期权。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance returned no option quotes for %1.</source>
+        <translation>Yahoo Finance 未返回 %1 的期权报价。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance returned no prices for %1 contract months.</source>
+        <translation>Yahoo Finance 未返回 %1 各合约月份的价格。</translation>
+    </message>
+    <message>
+        <source>Left out %1 contracts with non-standard roots (%2).</source>
+        <translation>已排除 %1 个使用非标准品种代码（%2）的合约。</translation>
+    </message>
+    <message>
+        <source>Merged %1 contracts listed under two roots (AM / PM settlement); kept the one with more open interest.</source>
+        <translation>已合并 %1 个使用两个品种代码挂牌的合约（上午 / 下午结算），保留持仓量较大者。</translation>
+    </message>
+    <message>
+        <source>Dropped %1 contracts that had already expired at the quote time.</source>
+        <translation>已排除 %1 个报价时已到期的合约。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivBookModel</name>
+    <message>
+        <source>Future</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>KIND</source>
+        <translation>品种</translation>
+    </message>
+    <message>
+        <source>UNDERLYING</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>CONTRACT</source>
+        <translation>合约</translation>
+    </message>
+    <message>
+        <source>chain mid</source>
+        <translation>期权链中间价</translation>
+    </message>
+    <message>
+        <source>model at chain IV</source>
+        <translation>按期权链 IV 估值</translation>
+    </message>
+    <message>
+        <source>model at entry IV</source>
+        <translation>按建仓时 IV 估值</translation>
+    </message>
+    <message>
+        <source>expired: intrinsic</source>
+        <translation>已到期，按内在价值计</translation>
+    </message>
+    <message>
+        <source>spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>futures last</source>
+        <translation>期货最新价</translation>
+    </message>
+    <message>
+        <source>Treasury curve</source>
+        <translation>美国国债曲线</translation>
+    </message>
+    <message>
+        <source>entry price (no market data)</source>
+        <translation>建仓价（无行情）</translation>
+    </message>
+    <message>
+        <source>Stock</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Swap</source>
+        <translation>互换</translation>
+    </message>
+    <message>
+        <source>Strategy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>%1 legs, first expiry %2</source>
+        <translation>%1 条腿，首次到期日 %2</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>%1 shares</source>
+        <translation>%1 股</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3 y, %4</source>
+        <translation>%1 %2 %3 年，%4</translation>
+    </message>
+    <message>
+        <source>Pay</source>
+        <translation>支付</translation>
+    </message>
+    <message>
+        <source>Receive</source>
+        <translation>收取</translation>
+    </message>
+    <message>
+        <source>Leg %1: %2</source>
+        <translation>第 %1 腿，%2</translation>
+    </message>
+    <message>
+        <source>expired</source>
+        <translation>已到期</translation>
+    </message>
+    <message>
+        <source>%1 (%2 d)</source>
+        <translation>%1（%2 天）</translation>
+    </message>
+    <message>
+        <source>not valued yet</source>
+        <translation>尚未估值</translation>
+    </message>
+    <message>
+        <source>market data</source>
+        <translation>市场行情</translation>
+    </message>
+    <message>
+        <source>partly at entry prices</source>
+        <translation>部分按建仓价计</translation>
+    </message>
+    <message>
+        <source>Entry price per share (single legs) or the net premium paid (+) / received (−)</source>
+        <translation>每股建仓价（单腿）或净权利金支出（+）/ 收入（−）</translation>
+    </message>
+    <message>
+        <source>Current mark per share / unit</source>
+        <translation>当前每股 / 每单位估值</translation>
+    </message>
+    <message>
+        <source>Market value; futures: open P&amp;L (marked to market daily); swaps: present value</source>
+        <translation>市值。期货按未平仓盈亏计（每日盯市），互换按现值计</translation>
+    </message>
+    <message>
+        <source>Delta in units of the underlying (shares)</source>
+        <translation>以标的单位（股）计的 Delta</translation>
+    </message>
+    <message>
+        <source>Delta × spot</source>
+        <translation>Delta × 现价</translation>
+    </message>
+    <message>
+        <source>Change of dollar delta for a 1% move of the underlying</source>
+        <translation>标的价格变动 1% 时金额 Delta 的变化量</translation>
+    </message>
+    <message>
+        <source>Value change for +1 volatility point</source>
+        <translation>波动率上升 1 个百分点时的价值变动</translation>
+    </message>
+    <message>
+        <source>Value change for one calendar day</source>
+        <translation>经过一个自然日的价值变动</translation>
+    </message>
+    <message>
+        <source>Value change for +1% of rates (swaps: DV01 × 100)</source>
+        <translation>利率上升 1 个百分点时的价值变动（互换为 DV01 × 100）</translation>
+    </message>
+    <message>
+        <source>Where the mark came from, and its time (delayed data)</source>
+        <translation>估值来源及时间（延迟行情）</translation>
+    </message>
+    <message>
+        <source>POSITION</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>ENTRY</source>
+        <translation>建仓价</translation>
+    </message>
+    <message>
+        <source>MARK</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>MKT VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>$ DELTA</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>$ GAMMA 1%</source>
+        <translation>金额 Gamma 1%</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>THETA/DAY</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>RHO 1%</source>
+        <translation>Rho 1%</translation>
+    </message>
+    <message>
+        <source>MARKED FROM</source>
+        <translation>估值依据</translation>
+    </message>
+    <message>
+        <source>NOTES</source>
+        <translation>备注</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivBookPage</name>
+    <message>
+        <source>Add a position</source>
+        <translation>添加持仓</translation>
+    </message>
+    <message>
+        <source>Edit position</source>
+        <translation>编辑持仓</translation>
+    </message>
+    <message>
+        <source>Future</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>Interest rate swap</source>
+        <translation>利率互换</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>期权</translation>
+    </message>
+    <message>
+        <source>Stock / ETF</source>
+        <translation>股票 / ETF</translation>
+    </message>
+    <message>
+        <source>Strategy (legs)</source>
+        <translation>策略（多腿）</translation>
+    </message>
+    <message>
+        <source>Optional: a name for this position</source>
+        <translation>持仓名称（选填）</translation>
+    </message>
+    <message>
+        <source>SPY, ^SPX, AAPL … (futures: the root, e.g. CL)</source>
+        <translation>SPY、^SPX、AAPL 等（期货填品种代码，如 CL）</translation>
+    </message>
+    <message>
+        <source>BOOK</source>
+        <translation>持仓簿</translation>
+    </message>
+    <message>
+        <source>KIND</source>
+        <translation>品种</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>UNDERLYING</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>CURRENCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>ENTRY DATE</source>
+        <translation>建仓日</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>CONTRACTS (− = SHORT)</source>
+        <translation>合约数（− 为空头）</translation>
+    </message>
+    <message>
+        <source>MULTIPLIER</source>
+        <translation>乘数</translation>
+    </message>
+    <message>
+        <source>ENTRY PRICE (PER SHARE)</source>
+        <translation>建仓价（每股）</translation>
+    </message>
+    <message>
+        <source>IV AT ENTRY</source>
+        <translation>建仓时 IV</translation>
+    </message>
+    <message>
+        <source>USE CHAIN MID</source>
+        <translation>使用期权链中间价</translation>
+    </message>
+    <message>
+        <source>Fill the entry price and IV with the delayed chain's mid for this contract</source>
+        <translation>按延迟期权链中该合约的中间价及对应 IV 填入建仓价和隐含波动率</translation>
+    </message>
+    <message>
+        <source>SHARES (− = SHORT)</source>
+        <translation>股数（− 为空头）</translation>
+    </message>
+    <message>
+        <source>ENTRY PRICE</source>
+        <translation>建仓价</translation>
+    </message>
+    <message>
+        <source>Exchange symbol, e.g. CLZ26.NYM</source>
+        <translation>交易所代码，如 CLZ26.NYM</translation>
+    </message>
+    <message>
+        <source>CONTRACT</source>
+        <translation>合约</translation>
+    </message>
+    <message>
+        <source>LAST TRADING DAY</source>
+        <translation>最后交易日</translation>
+    </message>
+    <message>
+        <source>CONTRACT SIZE</source>
+        <translation>合约规模</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>Semi-annual</source>
+        <translation>每半年</translation>
+    </message>
+    <message>
+        <source>Pay fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>Receive fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>The swap's value when you booked it (0 for a swap at the market rate)</source>
+        <translation>入账时的互换价值（按市场利率成交的互换为 0）</translation>
+    </message>
+    <message>
+        <source>START (YEARS FROM ENTRY)</source>
+        <translation>起始时间（建仓后年数）</translation>
+    </message>
+    <message>
+        <source>TENOR (YEARS)</source>
+        <translation>期限（年）</translation>
+    </message>
+    <message>
+        <source>FIXED RATE</source>
+        <translation>固定利率</translation>
+    </message>
+    <message>
+        <source>FREQUENCY</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>NOTIONAL</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>VALUE AT ENTRY</source>
+        <translation>建仓价值</translation>
+    </message>
+    <message>
+        <source>Notes (optional)</source>
+        <translation>备注（选填）</translation>
+    </message>
+    <message>
+        <source>ADD TO BOOK</source>
+        <translation>加入持仓簿</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>Sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>shares</source>
+        <translation>股</translation>
+    </message>
+    <message>
+        <source>Legs (edit them on the STRATEGY page and add the strategy again):</source>
+        <translation>各腿（请到策略页编辑后重新添加策略）</translation>
+    </message>
+    <message>
+        <source>Type the underlying first.</source>
+        <translation>请先输入标的。</translation>
+    </message>
+    <message>
+        <source>Mid %1, IV %2 (%3, delayed)</source>
+        <translation>中间价 %1，IV %2（%3，延迟行情）</translation>
+    </message>
+    <message>
+        <source>The chain has no quote for this strike on that expiry.</source>
+        <translation>该到期日下没有此行权价的报价。</translation>
+    </message>
+    <message>
+        <source>The chain has no expiry on %1.</source>
+        <translation>期权链中没有到期日为 %1 的合约。</translation>
+    </message>
+    <message>
+        <source>Loading the delayed chain for %1…</source>
+        <translation>正在加载 %1 的延迟期权链…</translation>
+    </message>
+    <message>
+        <source>Type the underlying (for example SPY).</source>
+        <translation>请输入标的（如 SPY）。</translation>
+    </message>
+    <message>
+        <source>The number of contracts cannot be zero.</source>
+        <translation>合约数不能为零。</translation>
+    </message>
+    <message>
+        <source>The number of shares cannot be zero.</source>
+        <translation>股数不能为零。</translation>
+    </message>
+    <message>
+        <source>Type the futures contract symbol (for example CLZ26.NYM): its last price marks the position.</source>
+        <translation>请输入期货合约代码（如 CLZ26.NYM），持仓将按最新成交价估值。</translation>
+    </message>
+    <message>
+        <source>This strategy has no legs.</source>
+        <translation>此策略没有持仓腿。</translation>
+    </message>
+    <message>
+        <source>Stock</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Swap</source>
+        <translation>互换</translation>
+    </message>
+    <message>
+        <source>not valued yet</source>
+        <translation>尚未估值</translation>
+    </message>
+    <message>
+        <source>ENTRY</source>
+        <translation>建仓价</translation>
+    </message>
+    <message>
+        <source>MARK</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>MKT VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>$ DELTA</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>$ GAMMA 1%</source>
+        <translation>金额 Gamma 1%</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>THETA/DAY</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>RHO 1%</source>
+        <translation>Rho 1%</translation>
+    </message>
+    <message>
+        <source>MARKED FROM</source>
+        <translation>估值依据</translation>
+    </message>
+    <message>
+        <source>Opening the position book…</source>
+        <translation>正在打开持仓簿…</translation>
+    </message>
+    <message>
+        <source>All books</source>
+        <translation>全部持仓簿</translation>
+    </message>
+    <message>
+        <source>ADD POSITION</source>
+        <translation>添加持仓</translation>
+    </message>
+    <message>
+        <source>REFRESH MARKS</source>
+        <translation>刷新估值</translation>
+    </message>
+    <message>
+        <source>Re-mark every position from the free delayed data, one underlying at a time (F5)</source>
+        <translation>按免费延迟行情逐个标的更新全部持仓估值（F5）</translation>
+    </message>
+    <message>
+        <source>Option…</source>
+        <translation>期权…</translation>
+    </message>
+    <message>
+        <source>Stock or ETF…</source>
+        <translation>股票或 ETF…</translation>
+    </message>
+    <message>
+        <source>Future…</source>
+        <translation>期货…</translation>
+    </message>
+    <message>
+        <source>Interest rate swap…</source>
+        <translation>利率互换…</translation>
+    </message>
+    <message>
+        <source>EXPIRY LADDER</source>
+        <translation>到期分布</translation>
+    </message>
+    <message>
+        <source>EXPOSURE BY UNDERLYING</source>
+        <translation>各标的敞口</translation>
+    </message>
+    <message>
+        <source>LEGS OF THE SELECTED POSITION</source>
+        <translation>所选持仓的各腿</translation>
+    </message>
+    <message>
+        <source>Dollar delta</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>Market value</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Theta per day</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>Vega</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>Could not open the position book</source>
+        <translation>无法打开持仓簿</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>No positions in this book yet</source>
+        <translation>此持仓簿暂无持仓</translation>
+    </message>
+    <message>
+        <source>Save options, stock, futures, swaps or whole strategies here to follow their marks, P&amp;L since entry and Greeks on free delayed data. Add one by hand, from a chain row (right-click), or with ADD TO BOOK on the STRATEGY page.</source>
+        <translation>可保存期权、股票、期货、互换或整套策略，用免费延迟行情跟踪估值、建仓以来的盈亏和希腊值。可手动添加、右键点击期权链中的合约，或在策略页点击“加入持仓簿”。</translation>
+    </message>
+    <message>
+        <source>ADD A POSITION</source>
+        <translation>添加持仓</translation>
+    </message>
+    <message>
+        <source>ADD THE STRATEGY PAGE'S POSITION</source>
+        <translation>添加策略页的持仓</translation>
+    </message>
+    <message>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>Saved “%1” in %2.</source>
+        <translation>已将“%1”保存到 %2。</translation>
+    </message>
+    <message>
+        <source>delayed quote</source>
+        <translation>延迟行情</translation>
+    </message>
+    <message>
+        <source>no price found</source>
+        <translation>未找到价格</translation>
+    </message>
+    <message>
+        <source>futures months unavailable</source>
+        <translation>暂无期货合约月份</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable</source>
+        <translation>美国国债曲线不可用</translation>
+    </message>
+    <message>
+        <source>mixed currencies</source>
+        <translation>涉及多币种</translation>
+    </message>
+    <message>
+        <source>%1 underlyings</source>
+        <translation>%1 个标的</translation>
+    </message>
+    <message>
+        <source>POSITIONS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>MARKET VALUE</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>futures: open P&amp;L</source>
+        <translation>期货按未平仓盈亏计</translation>
+    </message>
+    <message>
+        <source>P&amp;L SINCE ENTRY</source>
+        <translation>建仓以来盈亏</translation>
+    </message>
+    <message>
+        <source>delta × spot</source>
+        <translation>Delta × 现价</translation>
+    </message>
+    <message>
+        <source>$ GAMMA</source>
+        <translation>金额 Gamma</translation>
+    </message>
+    <message>
+        <source>per 1% move</source>
+        <translation>标的每变动 1%</translation>
+    </message>
+    <message>
+        <source>per vol point</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>THETA</source>
+        <translation>Theta</translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>RHO</source>
+        <translation>Rho</translation>
+    </message>
+    <message>
+        <source>per 1% rates</source>
+        <translation>利率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>MARKS AS OF</source>
+        <translation>估值截至</translation>
+    </message>
+    <message>
+        <source>%1 at entry price</source>
+        <translation>%1 笔按建仓价计</translation>
+    </message>
+    <message>
+        <source>delayed data</source>
+        <translation>延迟行情</translation>
+    </message>
+    <message>
+        <source>The oldest market time behind the marks on screen. Quotes are delayed (about 15 minutes for Cboe; Yahoo Finance varies).</source>
+        <translation>当前显示的估值所用行情中最早的时间。行情有延迟（Cboe 约 15 分钟，Yahoo Finance 延迟不定）。</translation>
+    </message>
+    <message>
+        <source>Options are marked at the delayed chain's mid, else Black-Scholes-Merton at the chain's IV for that strike, else at the IV recorded at entry (European approximation of American contracts); stock at the spot; futures at the contract's last price (value = open P&amp;L); swaps off the U.S. Treasury curve (a proxy: no free OIS curve exists). Greeks are position totals. Totals %1. Marks refresh only while this page is in view: up to %2 underlyings a minute for the rows on screen.</source>
+        <translation>期权优先按延迟期权链中间价估值，其次用该行权价的 IV 代入 Black-Scholes-Merton 模型，最后使用建仓时记录的 IV（美式期权按欧式近似）。股票按现价计，期货按合约最新价计（价值为未平仓盈亏），互换采用美国国债曲线（无免费 OIS 曲线，用国债曲线替代）。希腊值为各持仓的合计值。汇总值%1。仅在查看本页时刷新估值，每分钟最多更新当前可见的 %2 个标的。</translation>
+    </message>
+    <message>
+        <source>are in %1</source>
+        <translation>以 %1 计</translation>
+    </message>
+    <message>
+        <source>mix currencies and are not meaningful</source>
+        <translation>涉及多种币种，合计无实际意义</translation>
+    </message>
+    <message>
+        <source>No positions to show</source>
+        <translation>暂无可显示的持仓</translation>
+    </message>
+    <message>
+        <source>8–30 days</source>
+        <translation>8–30 天</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>已到期</translation>
+    </message>
+    <message>
+        <source>≤ 7 days</source>
+        <translation>≤ 7 天</translation>
+    </message>
+    <message>
+        <source>181–365 days</source>
+        <translation>181–365 天</translation>
+    </message>
+    <message>
+        <source>31–90 days</source>
+        <translation>31–90 天</translation>
+    </message>
+    <message>
+        <source>91–180 days</source>
+        <translation>91–180 天</translation>
+    </message>
+    <message>
+        <source>&gt; 1 year</source>
+        <translation>&gt; 1 年</translation>
+    </message>
+    <message>
+        <source>BUCKET</source>
+        <translation>期限区间</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>LEGS</source>
+        <translation>各腿</translation>
+    </message>
+    <message>
+        <source>No options or futures with an expiry</source>
+        <translation>没有带到期日的期权或期货</translation>
+    </message>
+    <message>
+        <source>QTY</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>Select a position above to see its legs.</source>
+        <translation>选中上方持仓可查看各腿。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · multiplier %3</source>
+        <translation>%1 · %2 · 乘数 %3</translation>
+    </message>
+    <message>
+        <source>%1 y + %2 y</source>
+        <translation>%1 年 + %2 年</translation>
+    </message>
+    <message>
+        <source>Refreshing marks for %1…</source>
+        <translation>正在刷新 %1 的估值…</translation>
+    </message>
+    <message>
+        <source>%1 more queued</source>
+        <translation>另有 %1 个待刷新</translation>
+    </message>
+    <message>
+        <source>Could not refresh marks for %1 - showing the last values from %2</source>
+        <translation>无法刷新 %1 的估值，显示 %2 的上次估值</translation>
+    </message>
+    <message>
+        <source>Could not refresh marks for %1 - carried at entry prices</source>
+        <translation>无法刷新 %1 的估值，按建仓价计</translation>
+    </message>
+    <message>
+        <source>Valued %1 · delayed data</source>
+        <translation>估值时间 %1 · 延迟行情</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>编辑…</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>创建副本</translation>
+    </message>
+    <message>
+        <source> (copy)</source>
+        <translation>（副本）</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>删除…</translation>
+    </message>
+    <message>
+        <source>Delete position</source>
+        <translation>删除持仓</translation>
+    </message>
+    <message>
+        <source>Delete “%1” from the book?</source>
+        <translation>要从持仓簿删除“%1”吗？</translation>
+    </message>
+    <message>
+        <source>Open in STRATEGY</source>
+        <translation>在策略页打开</translation>
+    </message>
+    <message>
+        <source>Run SCENARIOS on this position</source>
+        <translation>对此持仓做情景分析</translation>
+    </message>
+    <message>
+        <source>Run SCENARIOS on every %1 position (%2)</source>
+        <translation>对 %1 全部持仓做情景分析（%2）</translation>
+    </message>
+    <message>
+        <source>Book: every %1 position</source>
+        <translation>持仓簿中 %1 的全部持仓</translation>
+    </message>
+    <message>
+        <source>Price in PRICER</source>
+        <translation>在定价页估值</translation>
+    </message>
+    <message>
+        <source>No spot price for %1 yet - refresh the marks first.</source>
+        <translation>暂无 %1 的现价，请先刷新估值。</translation>
+    </message>
+    <message>
+        <source>Nothing left to stress: the option legs have expired.</source>
+        <translation>期权各腿均已到期，没有可做压力测试的持仓。</translation>
+    </message>
+    <message>
+        <source>%1 futures / swap leg(s) are not part of the option scenarios.</source>
+        <translation>期权情景分析不包含 %1 条期货 / 互换腿。</translation>
+    </message>
+    <message>
+        <source>Derivatives position book: %1</source>
+        <translation>衍生品持仓簿 %1</translation>
+    </message>
+    <message>
+        <source>Book at a glance</source>
+        <translation>持仓簿概览</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Exposure by underlying</source>
+        <translation>各标的敞口</translation>
+    </message>
+    <message>
+        <source>$ delta</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>Theta/day</source>
+        <translation>每日 Theta</translation>
+    </message>
+    <message>
+        <source>Underlying</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>Book</source>
+        <translation>持仓簿</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Free delayed quotes (Cboe / Yahoo Finance), U.S. Treasury curve</source>
+        <translation>免费延迟行情（Cboe / Yahoo Finance）、美国国债曲线</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivChainModel</name>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>THETA</source>
+        <translation>Theta</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>%1 %2 · IV from the mid %3 · source IV %4 · last %5</source>
+        <translation>%1 %2 · 中间价反推 IV %3 · 行情源 IV %4 · 最新价 %5</translation>
+    </message>
+    <message>
+        <source>Strike. The highlighted row is the strike nearest the forward (at the money).</source>
+        <translation>行权价。高亮行的行权价最接近远期价格（平值）。</translation>
+    </message>
+    <message>
+        <source>IV and Greeks are computed locally from the bid/ask mid (Black-Scholes-Merton on the implied forward). Theta per day, vega per vol point.</source>
+        <translation>隐含波动率（IV）和希腊值由本地根据买卖中间价计算（将隐含远期价格代入 Black-Scholes-Merton 模型）。Theta 按日计，Vega 按波动率每变动 1 个百分点计。</translation>
+    </message>
+    <message>
+        <source>C OI</source>
+        <translation>看涨持仓量</translation>
+    </message>
+    <message>
+        <source>C VOL</source>
+        <translation>看涨成交量</translation>
+    </message>
+    <message>
+        <source>C IV</source>
+        <translation>看涨 IV</translation>
+    </message>
+    <message>
+        <source>C DELTA</source>
+        <translation>看涨 Δ</translation>
+    </message>
+    <message>
+        <source>C BID</source>
+        <translation>看涨买价</translation>
+    </message>
+    <message>
+        <source>C ASK</source>
+        <translation>看涨卖价</translation>
+    </message>
+    <message>
+        <source>C MID</source>
+        <translation>看涨中价</translation>
+    </message>
+    <message>
+        <source>P MID</source>
+        <translation>看跌中价</translation>
+    </message>
+    <message>
+        <source>P BID</source>
+        <translation>看跌买价</translation>
+    </message>
+    <message>
+        <source>P ASK</source>
+        <translation>看跌卖价</translation>
+    </message>
+    <message>
+        <source>P DELTA</source>
+        <translation>看跌 Δ</translation>
+    </message>
+    <message>
+        <source>P IV</source>
+        <translation>看跌 IV</translation>
+    </message>
+    <message>
+        <source>P VOL</source>
+        <translation>看跌成交量</translation>
+    </message>
+    <message>
+        <source>P OI</source>
+        <translation>看跌持仓量</translation>
+    </message>
+    <message>
+        <source>BID</source>
+        <translation>买价</translation>
+    </message>
+    <message>
+        <source>ASK</source>
+        <translation>卖价</translation>
+    </message>
+    <message>
+        <source>MID</source>
+        <translation>中间价</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>VOLUME</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>OPEN INT.</source>
+        <translation>持仓量</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivChainPage</name>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>Could not load the option chain</source>
+        <translation>无法加载期权链</translation>
+    </message>
+    <message>
+        <source>No listed options</source>
+        <translation>没有挂牌期权</translation>
+    </message>
+    <message>
+        <source>Not an optionable symbol</source>
+        <translation>此标的没有可交易的期权</translation>
+    </message>
+    <message>
+        <source>The delayed option feeds (Cboe, then Yahoo Finance) did not answer: %1</source>
+        <translation>延迟期权行情源（先 Cboe，后 Yahoo Finance）未响应，详情为 %1</translation>
+    </message>
+    <message>
+        <source>Cboe only</source>
+        <translation>仅 Cboe</translation>
+    </message>
+    <message>
+        <source>Cboe, Yahoo fallback</source>
+        <translation>优先 Cboe，备用 Yahoo</translation>
+    </message>
+    <message>
+        <source>Yahoo only</source>
+        <translation>仅 Yahoo</translation>
+    </message>
+    <message>
+        <source>Delayed quote source. Cboe's public delayed feed covers every expiry in one request; Yahoo Finance needs one request per expiry (the nearest 12 are loaded).</source>
+        <translation>延迟行情源。Cboe 公开延迟行情一次请求覆盖全部到期日，Yahoo Finance 每次仅提供一个到期日（加载最近 12 个）。</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Load the delayed chain again (F5)</source>
+        <translation>重新加载延迟期权链（F5）</translation>
+    </message>
+    <message>
+        <source>SURFACE ANALYTICS</source>
+        <translation>波动率曲面分析</translation>
+    </message>
+    <message>
+        <source>Open this underlying in the Surface Analytics tab (its surfaces are samples until you load data there)</source>
+        <translation>在曲面分析页打开此标的（加载数据前显示示例曲面）</translation>
+    </message>
+    <message>
+        <source>EXPIRIES</source>
+        <translation>到期日列表</translation>
+    </message>
+    <message>
+        <source>STRIKES EACH SIDE OF ATM</source>
+        <translation>平值两侧各取行权价数</translation>
+    </message>
+    <message>
+        <source>all</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>0 = every strike</source>
+        <translation>0 表示全部行权价</translation>
+    </message>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>All contracts (sortable)</source>
+        <translation>全部合约（可排序）</translation>
+    </message>
+    <message>
+        <source>Calls | strike | puts</source>
+        <translation>看涨 | 行权价 | 看跌</translation>
+    </message>
+    <message>
+        <source>Double-click a contract to price it; right-click to add it to a strategy.</source>
+        <translation>双击合约进行定价，右键可将其加入策略。</translation>
+    </message>
+    <message>
+        <source>SMILE</source>
+        <translation>波动率微笑</translation>
+    </message>
+    <message>
+        <source>SURFACE</source>
+        <translation>波动率曲面</translation>
+    </message>
+    <message>
+        <source>TERM &amp; EXPECTED MOVE</source>
+        <translation>期限与预期波幅</translation>
+    </message>
+    <message>
+        <source>OPEN INTEREST</source>
+        <translation>持仓量</translation>
+    </message>
+    <message>
+        <source>X AXIS</source>
+        <translation>横轴</translation>
+    </message>
+    <message>
+        <source>Call delta</source>
+        <translation>看涨 Delta</translation>
+    </message>
+    <message>
+        <source>Log-moneyness ln(K/F)</source>
+        <translation>对数价内程度 ln(K/F)</translation>
+    </message>
+    <message>
+        <source>Strike</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>IMPLIED VOLATILITY SMILE</source>
+        <translation>隐含波动率微笑</translation>
+    </message>
+    <message>
+        <source>ATM IMPLIED VOLATILITY TERM STRUCTURE</source>
+        <translation>平值隐含波动率期限结构</translation>
+    </message>
+    <message>
+        <source>SHOW</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Open interest</source>
+        <translation>持仓量</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>%1   %2d</source>
+        <translation>%1   %2 天</translation>
+    </message>
+    <message>
+        <source>ATM IV %1 · forward %2</source>
+        <translation>平值 IV %1 · 远期价格 %2</translation>
+    </message>
+    <message>
+        <source>DELAYED · %1 · AS OF %2 NEW YORK</source>
+        <translation>延迟 · %1 · 截至纽约时间 %2</translation>
+    </message>
+    <message>
+        <source>Quotes are delayed (about 15 minutes for Cboe). Fetched %1.</source>
+        <translation>行情有延迟（Cboe 约 15 分钟）。获取时间 %1。</translation>
+    </message>
+    <message>
+        <source>Cboe was unavailable (%1): showing Yahoo Finance delayed quotes.</source>
+        <translation>Cboe 不可用（%1），现显示 Yahoo Finance 延迟行情。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance: %1 of %2 expiries loaded (one request per expiry).</source>
+        <translation>Yahoo Finance 已加载 %1 / %2 个到期日（每个到期日请求一次）。</translation>
+    </message>
+    <message>
+        <source>US market closed: quotes are from the last session.</source>
+        <translation>美股已收盘，显示上一交易时段行情。</translation>
+    </message>
+    <message>
+        <source>Showing the chain saved earlier while a fresh one loads.</source>
+        <translation>正在加载最新期权链，暂时显示之前保存的数据。</translation>
+    </message>
+    <message>
+        <source>Delayed quotes (about 15 minutes) · source: %1 · IV and Greeks computed locally from the bid/ask mid (Black-Scholes-Merton on the forward implied by put-call parity; a European approximation of American contracts). %2</source>
+        <translation>延迟行情（约 15 分钟）· 来源 %1 · 本地按买卖中间价计算 IV 和希腊值（通过看涨看跌平价推算远期价格，再代入 Black-Scholes-Merton 模型，美式期权按欧式近似）。%2</translation>
+    </message>
+    <message>
+        <source>IMPLIED VOLATILITY SMILE · %1 (%2 DAYS)</source>
+        <translation>隐含波动率微笑 · %1（%2 天）</translation>
+    </message>
+    <message>
+        <source>k</source>
+        <translation>k</translation>
+    </message>
+    <message>
+        <source>Market (out-of-the-money mids)</source>
+        <translation>市场报价（虚值期权中间价）</translation>
+    </message>
+    <message>
+        <source>SVI fit</source>
+        <translation>SVI 拟合</translation>
+    </message>
+    <message>
+        <source>Forward %1, ATM IV %2</source>
+        <translation>远期价格 %1，平值 IV %2</translation>
+    </message>
+    <message>
+        <source>Too few two-sided quotes for a smile on this expiry.</source>
+        <translation>该到期日双边报价过少，无法绘制波动率微笑。</translation>
+    </message>
+    <message>
+        <source>ATM IV</source>
+        <translation>平值 IV</translation>
+    </message>
+    <message>
+        <source>at the forward</source>
+        <translation>按远期价格确定平值</translation>
+    </message>
+    <message>
+        <source>25Δ RISK REVERSAL</source>
+        <translation>25Δ 风险逆转</translation>
+    </message>
+    <message>
+        <source>call − put vol</source>
+        <translation>看涨 IV − 看跌 IV</translation>
+    </message>
+    <message>
+        <source>25Δ BUTTERFLY</source>
+        <translation>25Δ 蝶式价差</translation>
+    </message>
+    <message>
+        <source>wings − ATM</source>
+        <translation>两翼平均 IV − 平值 IV</translation>
+    </message>
+    <message>
+        <source>EXPECTED MOVE</source>
+        <translation>预期波幅</translation>
+    </message>
+    <message>
+        <source>ATM straddle · %1 of spot</source>
+        <translation>平值跨式 · 占现价 %1</translation>
+    </message>
+    <message>
+        <source>1σ MOVE</source>
+        <translation>1σ 波幅</translation>
+    </message>
+    <message>
+        <source>spot × ATM IV × √T</source>
+        <translation>现价 × 平值 IV × √T</translation>
+    </message>
+    <message>
+        <source>SVI FIT</source>
+        <translation>SVI 拟合</translation>
+    </message>
+    <message>
+        <source>no fit</source>
+        <translation>未拟合</translation>
+    </message>
+    <message>
+        <source>RMSE, %1 quotes</source>
+        <translation>均方根误差（%1 条报价）</translation>
+    </message>
+    <message>
+        <source>ARBITRAGE</source>
+        <translation>套利</translation>
+    </message>
+    <message>
+        <source>BUTTERFLY</source>
+        <translation>蝶式套利</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>needs a fit</source>
+        <translation>需先拟合</translation>
+    </message>
+    <message>
+        <source>density ≥ 0 on the quoted range</source>
+        <translation>报价区间内概率密度 ≥ 0</translation>
+    </message>
+    <message>
+        <source>negative density near k = %1</source>
+        <translation>k = %1 附近概率密度为负</translation>
+    </message>
+    <message>
+        <source>CALENDAR</source>
+        <translation>日历套利</translation>
+    </message>
+    <message>
+        <source>vs the previous expiry</source>
+        <translation>与前一到期日相比</translation>
+    </message>
+    <message>
+        <source>total variance rises with time</source>
+        <translation>总方差随时间增大</translation>
+    </message>
+    <message>
+        <source>variance falls vs the previous expiry</source>
+        <translation>方差低于前一到期日</translation>
+    </message>
+    <message>
+        <source>Raw SVI w(k) = a + b(ρ(k − m) + √((k − m)² + σ²)): a %1, b %2, ρ %3, m %4, σ %5. Forward %6 (%7), rate %8, implied carry %9.</source>
+        <translation>原始 SVI 参数化 w(k) = a + b(ρ(k − m) + √((k − m)² + σ²))，a %1，b %2，ρ %3，m %4，σ %5。远期价格 %6（%7），利率 %8，隐含持有收益率 %9。</translation>
+    </message>
+    <message>
+        <source>put-call parity</source>
+        <translation>看涨看跌平价</translation>
+    </message>
+    <message>
+        <source>spot at the risk-free rate</source>
+        <translation>现价按无风险利率增长</translation>
+    </message>
+    <message>
+        <source>No SVI fit for this expiry: %1.</source>
+        <translation>此到期日未能拟合 SVI，原因是%1。</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>ATM implied vol</source>
+        <translation>平值隐含波动率</translation>
+    </message>
+    <message>
+        <source>Forward vol between expiries</source>
+        <translation>到期日之间的远期波动率</translation>
+    </message>
+    <message>
+        <source>Too few expiries with an ATM volatility.</source>
+        <translation>具有平值波动率的到期日过少。</translation>
+    </message>
+    <message>
+        <source>30-day implied vol of %1</source>
+        <translation>%1 的 30 天隐含波动率</translation>
+    </message>
+    <message>
+        <source>CBOE IV30</source>
+        <translation>CBOE IV30</translation>
+    </message>
+    <message>
+        <source>ATM IV 30D</source>
+        <translation>30 天平值 IV</translation>
+    </message>
+    <message>
+        <source>interpolated</source>
+        <translation>插值</translation>
+    </message>
+    <message>
+        <source>ATM IV 90D</source>
+        <translation>90 天平值 IV</translation>
+    </message>
+    <message>
+        <source>TERM SLOPE</source>
+        <translation>期限斜率</translation>
+    </message>
+    <message>
+        <source>90D − 30D</source>
+        <translation>90 天 − 30 天</translation>
+    </message>
+    <message>
+        <source>CALENDAR FLAGS</source>
+        <translation>日历套利提示</translation>
+    </message>
+    <message>
+        <source>expiries with falling variance</source>
+        <translation>方差下降的到期日</translation>
+    </message>
+    <message>
+        <source>MOVE %</source>
+        <translation>波幅 %</translation>
+    </message>
+    <message>
+        <source>STRADDLE</source>
+        <translation>跨式组合</translation>
+    </message>
+    <message>
+        <source>RANGE (STRADDLE)</source>
+        <translation>区间（跨式）</translation>
+    </message>
+    <message>
+        <source>Rows: strike as a share of each expiry's forward (K/F). Cells: SVI where it fits within 3 vol points, otherwise the market smile; blank where nothing is quoted.</source>
+        <translation>每行表示行权价与该到期日远期价格之比（K/F）。拟合误差在 3 个波动率百分点以内时显示 SVI 值，否则显示市场波动率微笑，无报价处留空。</translation>
+    </message>
+    <message>
+        <source>Calls</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Puts</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>PUT/CALL OI</source>
+        <translation>看跌 / 看涨持仓量比</translation>
+    </message>
+    <message>
+        <source>this expiry</source>
+        <translation>本到期日</translation>
+    </message>
+    <message>
+        <source>PUT/CALL VOLUME</source>
+        <translation>看跌 / 看涨成交量比</translation>
+    </message>
+    <message>
+        <source>MAX PAIN</source>
+        <translation>最大痛点</translation>
+    </message>
+    <message>
+        <source>least paid out to holders at expiry</source>
+        <translation>到期时持有人获偿总额最低</translation>
+    </message>
+    <message>
+        <source>contracts, this expiry</source>
+        <translation>本到期日合约数</translation>
+    </message>
+    <message>
+        <source>PUT/CALL OI (ALL)</source>
+        <translation>看跌 / 看涨持仓量比（全部）</translation>
+    </message>
+    <message>
+        <source>every expiry</source>
+        <translation>所有到期日</translation>
+    </message>
+    <message>
+        <source>Price the %1 %2 in the pricer</source>
+        <translation>在定价页计算 %1 %2</translation>
+    </message>
+    <message>
+        <source>Buy the %1 %2 → strategy</source>
+        <translation>买入 %1 %2 → 策略</translation>
+    </message>
+    <message>
+        <source>Sell the %1 %2 → strategy</source>
+        <translation>卖出 %1 %2 → 策略</translation>
+    </message>
+    <message>
+        <source>Scenarios on the %1 %2</source>
+        <translation>对 %1 %2 做情景分析</translation>
+    </message>
+    <message>
+        <source>Add the %1 %2 to the book…</source>
+        <translation>将 %1 %2 加入持仓簿…</translation>
+    </message>
+    <message>
+        <source>Option chain</source>
+        <translation>期权链</translation>
+    </message>
+    <message>
+        <source>No chain loaded.</source>
+        <translation>尚未加载期权链。</translation>
+    </message>
+    <message>
+        <source>Options on %1 · %2 expiry</source>
+        <translation>%1 期权 · 到期日 %2</translation>
+    </message>
+    <message>
+        <source>Volatility and positioning (%1, delayed)</source>
+        <translation>波动率与持仓（%1，延迟）</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>25Δ risk reversal</source>
+        <translation>25Δ 风险逆转</translation>
+    </message>
+    <message>
+        <source>25Δ butterfly</source>
+        <translation>25Δ 蝶式价差</translation>
+    </message>
+    <message>
+        <source>Expected move (straddle)</source>
+        <translation>预期波幅（跨式）</translation>
+    </message>
+    <message>
+        <source>Put/call OI</source>
+        <translation>看跌 / 看涨持仓量比</translation>
+    </message>
+    <message>
+        <source>Max pain</source>
+        <translation>最大痛点</translation>
+    </message>
+    <message>
+        <source>SVI fit RMSE</source>
+        <translation>SVI 拟合均方根误差</translation>
+    </message>
+    <message>
+        <source>Smile (out-of-the-money mids)</source>
+        <translation>波动率微笑（虚值期权中间价）</translation>
+    </message>
+    <message>
+        <source>Implied vol</source>
+        <translation>隐含波动率</translation>
+    </message>
+    <message>
+        <source>ln(K/F)</source>
+        <translation>ln(K/F)</translation>
+    </message>
+    <message>
+        <source>Term structure and expected move</source>
+        <translation>期限结构与预期波幅</translation>
+    </message>
+    <message>
+        <source>1σ move</source>
+        <translation>1σ 波幅</translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>Expiry</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>Straddle</source>
+        <translation>跨式组合</translation>
+    </message>
+    <message>
+        <source>Implied volatility</source>
+        <translation>隐含波动率（IV）</translation>
+    </message>
+    <message>
+        <source> (delayed)</source>
+        <translation>（延迟）</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Delayed quotes. IV and Greeks computed locally from bid/ask mids (Black-Scholes-Merton on the forward implied by put-call parity). SVI = Gatheral's raw parameterisation, fitted per expiry.</source>
+        <translation>延迟行情。IV 和希腊值由本地按买卖中间价计算（将看涨看跌平价推算的远期价格代入 Black-Scholes-Merton 模型）。SVI 采用 Gatheral 的原始参数化形式，按到期日分别拟合。</translation>
+    </message>
+    <message>
+        <source>Underlying: US stock, ETF or index</source>
+        <translation>标的为美国股票、ETF 或指数</translation>
+    </message>
+    <message>
+        <source>%1 (%2d)</source>
+        <translation>%1（%2 天）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivCreditPage</name>
+    <message>
+        <source>CURRENCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>Semi-annual</source>
+        <translation>每半年</translation>
+    </message>
+    <message>
+        <source>NOTIONAL</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>POSITION</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>No free single-name CDS quote feed exists - type the par spreads by tenor (from a dealer run, your broker or a data terminal). Sovereign and index levels are not prefilled either: the terminal has no free source for them.</source>
+        <translation>暂无免费的单一参考实体 CDS 行情。请按期限输入平价利差（可从交易商报价、券商或数据终端获取）。主权及指数利差同样缺少免费来源，终端不会预填。</translation>
+    </message>
+    <message>
+        <source>Quoted-spread convention: a flat hazard curve fitted to the quoted spread at the position's maturity, coupon and recovery; upfront = (spread − coupon) × risky annuity, paid by the protection buyer when positive.</source>
+        <translation>报价利差惯例为按持仓到期日、票息及回收率，以常数违约强度拟合报价利差。前端支付额 =（利差 − 票息）× 风险年金，正值表示保护买方支付。</translation>
+    </message>
+    <message>
+        <source>PAR SPREAD CURVE (TYPED)</source>
+        <translation>平价利差曲线（手动输入）</translation>
+    </message>
+    <message>
+        <source>Tenor (6M, 1Y, 5 …) and par spread in basis points. Edit a cell to refit.</source>
+        <translation>输入期限（6M、1Y、5 等）和平价利差（基点）。编辑单元格后重新拟合。</translation>
+    </message>
+    <message>
+        <source>+ ROW</source>
+        <translation>+ 添加行</translation>
+    </message>
+    <message>
+        <source>REMOVE ROW</source>
+        <translation>删除行</translation>
+    </message>
+    <message>
+        <source>SAMPLE CURVE</source>
+        <translation>示例曲线</translation>
+    </message>
+    <message>
+        <source>Replace the quotes with the sample curve (60 to 150 bp from 6 months to 10 years)</source>
+        <translation>用示例曲线替换报价（6 个月至 10 年，60 至 150 bp）</translation>
+    </message>
+    <message>
+        <source>Expected recovery on default (40% is the market standard for senior unsecured debt)</source>
+        <translation>违约时的预期回收率（高级无担保债务的市场惯例为 40%）</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>ACT/360</source>
+        <translation>ACT/360</translation>
+    </message>
+    <message>
+        <source>ACT/365F</source>
+        <translation>ACT/365F</translation>
+    </message>
+    <message>
+        <source>Flat rate</source>
+        <translation>单一利率</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury curve</source>
+        <translation>美国国债曲线</translation>
+    </message>
+    <message>
+        <source>Continuously compounded; used for "Flat rate" and while the Treasury curve is not loaded</source>
+        <translation>连续复利，选择“单一利率”或尚未加载美国国债曲线时使用</translation>
+    </message>
+    <message>
+        <source>PREMIUM PAYMENTS</source>
+        <translation>保费支付频率</translation>
+    </message>
+    <message>
+        <source>RECOVERY</source>
+        <translation>回收率</translation>
+    </message>
+    <message>
+        <source>ACCRUAL DAY COUNT</source>
+        <translation>计息天数规则</translation>
+    </message>
+    <message>
+        <source>DISCOUNTING</source>
+        <translation>贴现</translation>
+    </message>
+    <message>
+        <source>FLAT RATE (CONT.)</source>
+        <translation>单一利率（连续复利）</translation>
+    </message>
+    <message>
+        <source>Buy protection</source>
+        <translation>买入保护</translation>
+    </message>
+    <message>
+        <source>Sell protection</source>
+        <translation>卖出保护</translation>
+    </message>
+    <message>
+        <source>Running coupon in basis points (standard contracts pay 100 or 500 bp)</source>
+        <translation>定期支付的票息，以基点计（标准合约为 100 或 500 bp）</translation>
+    </message>
+    <message>
+        <source>MATURITY (YEARS)</source>
+        <translation>到期期限（年）</translation>
+    </message>
+    <message>
+        <source>RUNNING COUPON (BP)</source>
+        <translation>定期票息（bp）</translation>
+    </message>
+    <message>
+        <source>%1 BP</source>
+        <translation>%1 bp</translation>
+    </message>
+    <message>
+        <source>Standard coupon of %1 bp</source>
+        <translation>标准票息 %1 bp</translation>
+    </message>
+    <message>
+        <source>UPFRONT ↔ RUNNING SPREAD</source>
+        <translation>前端支付额 ↔ 定期利差</translation>
+    </message>
+    <message>
+        <source>QUOTED SPREAD (BP)</source>
+        <translation>报价利差（bp）</translation>
+    </message>
+    <message>
+        <source>UPFRONT (% OF NOTIONAL)</source>
+        <translation>前端支付额（名义本金的 %）</translation>
+    </message>
+    <message>
+        <source>HAZARD CURVE</source>
+        <translation>违约强度曲线</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>计算</translation>
+    </message>
+    <message>
+        <source>Refit the curve and recompute (F5)</source>
+        <translation>重新拟合曲线并计算（F5）</translation>
+    </message>
+    <message>
+        <source>SURVIVAL PROBABILITY AND HAZARD RATE</source>
+        <translation>生存概率与违约强度</translation>
+    </message>
+    <message>
+        <source>Fitting the hazard curve…</source>
+        <translation>正在拟合违约强度曲线…</translation>
+    </message>
+    <message>
+        <source>Row %1: "%2" is not a tenor. Use years (5, 2.5) or 6M / 1Y.</source>
+        <translation>第 %1 行的“%2”不是有效期限。请填写年数（5、2.5）或 6M / 1Y。</translation>
+    </message>
+    <message>
+        <source>Check the spreads</source>
+        <translation>请检查利差</translation>
+    </message>
+    <message>
+        <source>Row %1: the spread must be a number of basis points.</source>
+        <translation>第 %1 行的利差必须为数值，单位为基点。</translation>
+    </message>
+    <message>
+        <source>Type at least one tenor and par spread.</source>
+        <translation>请至少输入一组期限和平价利差。</translation>
+    </message>
+    <message>
+        <source>Every tenor must be a positive number of years (100 at most).</source>
+        <translation>期限必须为正数，最长 100 年。</translation>
+    </message>
+    <message>
+        <source>The %1 tenor is listed twice - keep one.</source>
+        <translation>期限 %1 重复，请只保留一条。</translation>
+    </message>
+    <message>
+        <source>The %1 spread must be a positive number of basis points.</source>
+        <translation>期限 %1 的利差必须为正数，单位为基点。</translation>
+    </message>
+    <message>
+        <source>Recovery must be between 0% and 98%.</source>
+        <translation>回收率须在 0% 到 98% 之间。</translation>
+    </message>
+    <message>
+        <source>The maturity must be a positive number of years.</source>
+        <translation>到期期限（年）必须为正数。</translation>
+    </message>
+    <message>
+        <source>The %1 spread (%2 bp) is too low after the shorter tenors: no positive default intensity reproduces it. Raise it or lower the shorter spreads.</source>
+        <translation>相较于较短期限，%1 的利差（%2 bp）过低，无法用正违约强度拟合。请调高该利差或调低较短期限的利差。</translation>
+    </message>
+    <message>
+        <source>No default intensity reproduces the %1 spread (%2 bp). Check it.</source>
+        <translation>无法拟合 %1 的利差（%2 bp），请检查报价。</translation>
+    </message>
+    <message>
+        <source>Discounting at a flat %1 (continuous).</source>
+        <translation>按单一利率 %1 贴现（连续复利）。</translation>
+    </message>
+    <message>
+        <source>Discounting: U.S. Treasury curve of %1, bootstrapped to zero rates (a proxy for the risk-free curve; %2).</source>
+        <translation>按 %1 的美国国债曲线贴现，采用自举法推导零息利率（作为无风险曲线的替代，%2）。</translation>
+    </message>
+    <message>
+        <source>The Treasury curve is not loaded yet - discounting at the flat %1 until it arrives.</source>
+        <translation>美国国债曲线尚未加载，暂按单一利率 %1 贴现。</translation>
+    </message>
+    <message>
+        <source>%1 bp</source>
+        <translation>%1 bp</translation>
+    </message>
+    <message>
+        <source>PAR SPREAD</source>
+        <translation>平价利差</translation>
+    </message>
+    <message>
+        <source>%1-year, off the fitted curve</source>
+        <translation>%1 年期，按拟合曲线计算</translation>
+    </message>
+    <message>
+        <source>UPFRONT</source>
+        <translation>前端支付额</translation>
+    </message>
+    <message>
+        <source>buyer pays %1 at %2 bp</source>
+        <translation>票息 %2 bp 时买方支付 %1</translation>
+    </message>
+    <message>
+        <source>buyer receives %1 at %2 bp</source>
+        <translation>票息 %2 bp 时买方收取 %1</translation>
+    </message>
+    <message>
+        <source>POSITION VALUE</source>
+        <translation>持仓价值</translation>
+    </message>
+    <message>
+        <source>to the protection buyer</source>
+        <translation>保护买方视角</translation>
+    </message>
+    <message>
+        <source>to the protection seller</source>
+        <translation>保护卖方视角</translation>
+    </message>
+    <message>
+        <source>RISKY ANNUITY</source>
+        <translation>风险年金</translation>
+    </message>
+    <message>
+        <source>RPV01 per 1 of notional</source>
+        <translation>每单位名义本金的 RPV01</translation>
+    </message>
+    <message>
+        <source>DEFAULT PROBABILITY</source>
+        <translation>违约概率</translation>
+    </message>
+    <message>
+        <source>to the maturity, risk-neutral</source>
+        <translation>截至到期日，风险中性</translation>
+    </message>
+    <message>
+        <source>5Y DEFAULT PROBABILITY</source>
+        <translation>5 年违约概率</translation>
+    </message>
+    <message>
+        <source>risk-neutral</source>
+        <translation>风险中性</translation>
+    </message>
+    <message>
+        <source>+1 bp on every quote, refitted</source>
+        <translation>所有报价上调 1 bp 后重新拟合</translation>
+    </message>
+    <message>
+        <source>CS01</source>
+        <translation>CS01</translation>
+    </message>
+    <message>
+        <source>+1% recovery, refitted</source>
+        <translation>回收率上调 1 个百分点后重新拟合</translation>
+    </message>
+    <message>
+        <source>RECOVERY 01</source>
+        <translation>回收率敏感度</translation>
+    </message>
+    <message>
+        <source>+1 bp on the discount curve</source>
+        <translation>贴现曲线上移 1 bp</translation>
+    </message>
+    <message>
+        <source>RATES DV01</source>
+        <translation>利率 DV01</translation>
+    </message>
+    <message>
+        <source>JUMP TO DEFAULT</source>
+        <translation>跳跃违约风险</translation>
+    </message>
+    <message>
+        <source>P&amp;L if the name defaulted today</source>
+        <translation>参考实体今日违约时的盈亏</translation>
+    </message>
+    <message>
+        <source>PROTECTION LEG</source>
+        <translation>保护腿</translation>
+    </message>
+    <message>
+        <source>present value</source>
+        <translation>现值</translation>
+    </message>
+    <message>
+        <source>PREMIUM LEG</source>
+        <translation>保费腿</translation>
+    </message>
+    <message>
+        <source>present value at the coupon</source>
+        <translation>按票息计算的现值</translation>
+    </message>
+    <message>
+        <source>%1 years</source>
+        <translation>%1 年</translation>
+    </message>
+    <message>
+        <source>Survival probability</source>
+        <translation>生存概率</translation>
+    </message>
+    <message>
+        <source>Hazard rate (right axis)</source>
+        <translation>违约强度（右轴）</translation>
+    </message>
+    <message>
+        <source>HAZARD / YEAR</source>
+        <translation>年化违约强度</translation>
+    </message>
+    <message>
+        <source>QUOTE</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>SURVIVAL</source>
+        <translation>生存概率</translation>
+    </message>
+    <message>
+        <source>TENOR</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>DEFAULT PROB.</source>
+        <translation>违约概率</translation>
+    </message>
+    <message>
+        <source>REPRICED</source>
+        <translation>重新定价</translation>
+    </message>
+    <message>
+        <source>CS01 BUCKET</source>
+        <translation>分期限 CS01</translation>
+    </message>
+    <message>
+        <source>%1 bp quoted → upfront %2 of notional (%3) at a %4 bp coupon; flat hazard %5.</source>
+        <translation>报价 %1 bp → 票息 %4 bp 时，前端支付额占名义本金 %2（%3），恒定违约强度 %5。</translation>
+    </message>
+    <message>
+        <source>No upfront for this spread: check the spread and the maturity.</source>
+        <translation>无法根据此利差计算前端支付额，请检查利差和期限。</translation>
+    </message>
+    <message>
+        <source>Upfront %1 → quoted spread %2 bp at a %3 bp coupon; flat hazard %4.</source>
+        <translation>前端支付额 %1 → 票息 %3 bp 时，报价利差 %2 bp，恒定违约强度 %4。</translation>
+    </message>
+    <message>
+        <source>No positive spread gives this upfront at this coupon: it must lie above −coupon × risky annuity and below 1 − recovery.</source>
+        <translation>此票息下没有正利差能得到该前端支付额。支付比例必须高于 −票息 × 风险年金，低于 1 − 回收率。</translation>
+    </message>
+    <message>
+        <source>Method: piecewise-constant hazard rates bootstrapped tenor by tenor so every quote prices to par (ISDA CDS Standard Model, simplified: premiums in arrears on a schedule rolled back from the maturity with a short first period starting today, accrual on default, no IMM-date roll, no accrued premium at entry). Protection pays 1 − recovery at default; both legs are integrated exactly under flat hazard and flat forward rates. Sensitivities refit the curve. Jump to default ignores accrued premium. References: O'Kane (2008) Modelling Single-name and Multi-name Credit Derivatives, ch. 5-6; Hull, Options, Futures and Other Derivatives, ch. 25.</source>
+        <translation>采用自举法按期限逐段推导分段常数违约强度，使各报价均按平价定价。采用简化的 ISDA CDS 标准模型，保费期末支付，付息日从到期日倒推，首期从今天开始且可能较短，违约时计提保费，不按 IMM 日滚动，建仓时不计应计保费。违约时保护赔付比例为 1 − 回收率。假设分段违约强度和远期利率恒定，对两腿精确积分。计算敏感度时重新拟合曲线，计算跳跃违约风险时忽略应计保费。参考 O'Kane（2008）《Modelling Single-name and Multi-name Credit Derivatives》第 5–6 章及 Hull《Options, Futures and Other Derivatives》第 25 章。</translation>
+    </message>
+    <message>
+        <source>Credit default swap: %1, %2 years, %3 bp coupon</source>
+        <translation>信用违约互换（%1，%2 年期，票息 %3 bp）</translation>
+    </message>
+    <message>
+        <source>protection bought</source>
+        <translation>已买入保护</translation>
+    </message>
+    <message>
+        <source>protection sold</source>
+        <translation>已卖出保护</translation>
+    </message>
+    <message>
+        <source>Position and risks</source>
+        <translation>持仓与风险</translation>
+    </message>
+    <message>
+        <source>Fitted hazard curve</source>
+        <translation>拟合的违约强度曲线</translation>
+    </message>
+    <message>
+        <source>Par spreads typed by the user; hazards bootstrapped so every quote reprices to par.</source>
+        <translation>用户输入平价利差，以自举法推导违约强度，使各报价均按平价重新定价。</translation>
+    </message>
+    <message>
+        <source>Survival probability and hazard rate</source>
+        <translation>生存概率与违约强度</translation>
+    </message>
+    <message>
+        <source>Side</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Notional</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>Maturity</source>
+        <translation>到期期限</translation>
+    </message>
+    <message>
+        <source>Running coupon</source>
+        <translation>定期票息</translation>
+    </message>
+    <message>
+        <source>Recovery</source>
+        <translation>回收率</translation>
+    </message>
+    <message>
+        <source>Premium payments</source>
+        <translation>保费支付频率</translation>
+    </message>
+    <message>
+        <source>Accrual day count</source>
+        <translation>计息天数规则</translation>
+    </message>
+    <message>
+        <source>Discounting</source>
+        <translation>贴现</translation>
+    </message>
+    <message>
+        <source>PAR SPREAD (BP)</source>
+        <translation>平价利差（bp）</translation>
+    </message>
+    <message>
+        <source>POS</source>
+        <translation>持仓</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivCurvesPage</name>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>CONTRACT</source>
+        <translation>合约</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>每年</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>Semi-annual</source>
+        <translation>每半年</translation>
+    </message>
+    <message>
+        <source>Pay fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>Receive fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>TENOR (YEARS)</source>
+        <translation>期限（年）</translation>
+    </message>
+    <message>
+        <source>FREQUENCY</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>NOTIONAL</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>SIDE</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>ADD TO BOOK</source>
+        <translation>加入持仓簿</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable</source>
+        <translation>美国国债曲线不可用</translation>
+    </message>
+    <message>
+        <source>LAST</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Strike</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>Expiry</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury curve</source>
+        <translation>美国国债曲线</translation>
+    </message>
+    <message>
+        <source>MATURITY (YEARS)</source>
+        <translation>到期期限（年）</translation>
+    </message>
+    <message>
+        <source>%1 years</source>
+        <translation>%1 年</translation>
+    </message>
+    <message>
+        <source>TENOR</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>Notional</source>
+        <translation>名义本金</translation>
+    </message>
+    <message>
+        <source>Maturity</source>
+        <translation>到期期限</translation>
+    </message>
+    <message>
+        <source>WTI crude oil</source>
+        <translation>WTI 原油</translation>
+    </message>
+    <message>
+        <source>Brent crude oil</source>
+        <translation>布伦特原油</translation>
+    </message>
+    <message>
+        <source>Natural gas</source>
+        <translation>天然气</translation>
+    </message>
+    <message>
+        <source>RBOB gasoline</source>
+        <translation>RBOB 汽油</translation>
+    </message>
+    <message>
+        <source>Heating oil</source>
+        <translation>取暖油</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>黄金</translation>
+    </message>
+    <message>
+        <source>Silver</source>
+        <translation>白银</translation>
+    </message>
+    <message>
+        <source>Copper</source>
+        <translation>铜</translation>
+    </message>
+    <message>
+        <source>Corn</source>
+        <translation>玉米</translation>
+    </message>
+    <message>
+        <source>Soybeans</source>
+        <translation>大豆</translation>
+    </message>
+    <message>
+        <source>Wheat</source>
+        <translation>小麦</translation>
+    </message>
+    <message>
+        <source>E-mini S&amp;P 500</source>
+        <translation>E-mini 标普 500</translation>
+    </message>
+    <message>
+        <source>E-mini Nasdaq-100</source>
+        <translation>E-mini 纳斯达克 100</translation>
+    </message>
+    <message>
+        <source>E-mini Dow</source>
+        <translation>E-mini 道琼斯</translation>
+    </message>
+    <message>
+        <source>E-mini Russell 2000</source>
+        <translation>E-mini 罗素 2000</translation>
+    </message>
+    <message>
+        <source>10-year T-note</source>
+        <translation>10 年期美国国债</translation>
+    </message>
+    <message>
+        <source>30-year T-bond</source>
+        <translation>30 年期美国国债</translation>
+    </message>
+    <message>
+        <source>Euro FX</source>
+        <translation>欧元外汇</translation>
+    </message>
+    <message>
+        <source>Japanese yen</source>
+        <translation>日元</translation>
+    </message>
+    <message>
+        <source>Bitcoin</source>
+        <translation>比特币</translation>
+    </message>
+    <message>
+        <source>RATES</source>
+        <translation>利率</translation>
+    </message>
+    <message>
+        <source>KEY-RATE DV01</source>
+        <translation>关键期限 DV01</translation>
+    </message>
+    <message>
+        <source>SWAPTION</source>
+        <translation>互换期权</translation>
+    </message>
+    <message>
+        <source>BOND</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>FUTURES</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>CARRY</source>
+        <translation>持有成本</translation>
+    </message>
+    <message>
+        <source>Reload the curve in view (F5)</source>
+        <translation>重新加载当前曲线（F5）</translation>
+    </message>
+    <message>
+        <source>U.S. TREASURY CURVE</source>
+        <translation>美国国债曲线</translation>
+    </message>
+    <message>
+        <source>Double-click a par yield to override it (percent). Your overrides re-price this page's calculators.</source>
+        <translation>双击可修改平价收益率（百分比）。本页计算器将按修改后的曲线重新定价。</translation>
+    </message>
+    <message>
+        <source>RESET TO TREASURY</source>
+        <translation>恢复国债曲线</translation>
+    </message>
+    <message>
+        <source>Remove every override and use the published Treasury par curve</source>
+        <translation>清除所有修改，使用已公布的美国国债平价收益率曲线</translation>
+    </message>
+    <message>
+        <source>SWAP · FRA · CAP / FLOOR OFF THIS CURVE</source>
+        <translation>基于此曲线的互换 · FRA · 利率上限 / 下限</translation>
+    </message>
+    <message>
+        <source>Cap</source>
+        <translation>利率上限</translation>
+    </message>
+    <message>
+        <source>Floor</source>
+        <translation>利率下限</translation>
+    </message>
+    <message>
+        <source>Bachelier (vol bp)</source>
+        <translation>Bachelier（波动率 bp）</translation>
+    </message>
+    <message>
+        <source>Black-76 (vol %)</source>
+        <translation>Black-76（波动率 %）</translation>
+    </message>
+    <message>
+        <source>START (YEARS)</source>
+        <translation>起始时间（年）</translation>
+    </message>
+    <message>
+        <source>SWAP FIXED RATE</source>
+        <translation>互换固定利率</translation>
+    </message>
+    <message>
+        <source>FRA END (YEARS)</source>
+        <translation>FRA 终止时间（年）</translation>
+    </message>
+    <message>
+        <source>FRA START (YEARS)</source>
+        <translation>FRA 起始时间（年）</translation>
+    </message>
+    <message>
+        <source>CAP / FLOOR STRIKE</source>
+        <translation>利率上限 / 下限的行权利率</translation>
+    </message>
+    <message>
+        <source>FRA RATE</source>
+        <translation>FRA 利率</translation>
+    </message>
+    <message>
+        <source>CAP OR FLOOR</source>
+        <translation>上限或下限</translation>
+    </message>
+    <message>
+        <source>FLAT VOLATILITY</source>
+        <translation>恒定波动率</translation>
+    </message>
+    <message>
+        <source>CAP MODEL</source>
+        <translation>利率上限模型</translation>
+    </message>
+    <message>
+        <source>ADD SWAP TO BOOK</source>
+        <translation>将互换加入持仓簿</translation>
+    </message>
+    <message>
+        <source>Save this swap (start, tenor, fixed rate, frequency, notional, side) in the position book</source>
+        <translation>将此互换的起始时间、期限、固定利率、频率、名义本金及方向保存到持仓簿</translation>
+    </message>
+    <message>
+        <source>Loading the U.S. Treasury par curve…</source>
+        <translation>正在加载美国国债平价收益率曲线…</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable (%1) - using the saved curve of %2.</source>
+        <translation>美国国债曲线不可用（%1），使用已保存的 %2 曲线。</translation>
+    </message>
+    <message>
+        <source>FUTURES ROOT</source>
+        <translation>期货品种代码</translation>
+    </message>
+    <message>
+        <source>FAIR VALUE IN CARRY</source>
+        <translation>查看持有成本与公允价值</translation>
+    </message>
+    <message>
+        <source>Open the selected contract month (or the front month) in CARRY: fair value, basis, implied repo</source>
+        <translation>在持有成本页打开所选合约月份（默认近月），查看公允价值、基差和隐含回购利率</translation>
+    </message>
+    <message>
+        <source>Save the selected contract month (or the front month) in the position book</source>
+        <translation>将所选合约月份（默认近月）保存到持仓簿</translation>
+    </message>
+    <message>
+        <source>FUTURES CURVE</source>
+        <translation>期货曲线</translation>
+    </message>
+    <message>
+        <source>Loading futures contract months (Yahoo Finance, delayed)…</source>
+        <translation>正在加载期货合约月份（Yahoo Finance，延迟行情）…</translation>
+    </message>
+    <message>
+        <source>KEY-RATE DV01 BY PAR TENOR</source>
+        <translation>各平价收益率期限的关键期限 DV01</translation>
+    </message>
+    <message>
+        <source>A fixed-coupon bond</source>
+        <translation>固定票息债券</translation>
+    </message>
+    <message>
+        <source>The swap of the RATES calculator</source>
+        <translation>利率计算器中的互换</translation>
+    </message>
+    <message>
+        <source>INSTRUMENT</source>
+        <translation>金融工具</translation>
+    </message>
+    <message>
+        <source>BOND COUPON</source>
+        <translation>债券票息</translation>
+    </message>
+    <message>
+        <source>COUPON FREQUENCY</source>
+        <translation>付息频率</translation>
+    </message>
+    <message>
+        <source>FACE AMOUNT HELD</source>
+        <translation>持有面值</translation>
+    </message>
+    <message>
+        <source>%1 %2-year swap starting in %3 years at %4, notional %5 (edit it on RATES).</source>
+        <translation>%1互换，期限 %2 年，%3 年后起息，利率 %4，名义本金 %5（可在利率页编辑）。</translation>
+    </message>
+    <message>
+        <source>Pay-fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>Receive-fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>EUROPEAN SWAPTION OFF THIS CURVE</source>
+        <translation>基于此曲线的欧式互换期权</translation>
+    </message>
+    <message>
+        <source>Payer (right to pay fixed)</source>
+        <translation>支付方（有权支付固定利率）</translation>
+    </message>
+    <message>
+        <source>Receiver (right to receive fixed)</source>
+        <translation>收取方（有权收取固定利率）</translation>
+    </message>
+    <message>
+        <source>Bachelier (normal vol bp)</source>
+        <translation>Bachelier（正态波动率 bp）</translation>
+    </message>
+    <message>
+        <source>Black-76 (lognormal vol %)</source>
+        <translation>Black-76（对数正态波动率 %）</translation>
+    </message>
+    <message>
+        <source>EXPIRY (YEARS)</source>
+        <translation>到期期限（年）</translation>
+    </message>
+    <message>
+        <source>SWAP TENOR (YEARS)</source>
+        <translation>互换期限（年）</translation>
+    </message>
+    <message>
+        <source>STRIKE (FIXED RATE)</source>
+        <translation>行权利率（固定利率）</translation>
+    </message>
+    <message>
+        <source>MODEL</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>VOLATILITY</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>FIXED-LEG FREQUENCY</source>
+        <translation>固定腿付息频率</translation>
+    </message>
+    <message>
+        <source>STRIKE AT THE FORWARD</source>
+        <translation>按远期利率行权</translation>
+    </message>
+    <message>
+        <source>Set the strike to the forward swap rate (at the money)</source>
+        <translation>将行权利率设为远期互换利率（平值）</translation>
+    </message>
+    <message>
+        <source>SWAPTION PREMIUM VS STRIKE</source>
+        <translation>互换期权费与行权利率</translation>
+    </message>
+    <message>
+        <source>Absolute (normal) volatility of the swap rate in basis points per year^0.5</source>
+        <translation>互换利率的绝对波动率（正态），单位为基点/√年</translation>
+    </message>
+    <message>
+        <source>Lognormal (Black) volatility of the swap rate, percent per year^0.5</source>
+        <translation>互换利率的对数正态波动率（Black），单位为 %/√年</translation>
+    </message>
+    <message>
+        <source>FIXED-COUPON BOND OFF THIS CURVE</source>
+        <translation>基于此曲线的固定票息债券</translation>
+    </message>
+    <message>
+        <source>Clean price</source>
+        <translation>净价</translation>
+    </message>
+    <message>
+        <source>Dirty (full) price</source>
+        <translation>全价（含息）</translation>
+    </message>
+    <message>
+        <source>COUPON (ANNUAL)</source>
+        <translation>年票面利率</translation>
+    </message>
+    <message>
+        <source>MARKET PRICE (PER 100)</source>
+        <translation>市价（每 100 面值）</translation>
+    </message>
+    <message>
+        <source>PRICE QUOTED AS</source>
+        <translation>报价方式</translation>
+    </message>
+    <message>
+        <source>PRICE VS Z-SPREAD</source>
+        <translation>价格与 Z 利差</translation>
+    </message>
+    <message>
+        <source>FUTURES FAIR VALUE · COST OF CARRY · IMPLIED REPO</source>
+        <translation>期货公允价值 · 持有成本 · 隐含回购利率</translation>
+    </message>
+    <message>
+        <source>Financing rate from the curve</source>
+        <translation>从曲线获取融资利率</translation>
+    </message>
+    <message>
+        <source>Use the zero rate of this page's curve at the delivery date</source>
+        <translation>使用本页曲线上交割日对应的零息利率</translation>
+    </message>
+    <message>
+        <source>Continuous storage / carry cost (e.g. warehousing, insurance) as a yield</source>
+        <translation>连续复利的仓储 / 持有成本率（如仓储费、保险费）</translation>
+    </message>
+    <message>
+        <source>Continuous income: dividend yield, foreign rate or convenience yield</source>
+        <translation>连续收益率，包括股息率、外币利率或便利收益率</translation>
+    </message>
+    <message>
+        <source>Cash income paid before delivery (dividend, coupon); a negative amount is a cost paid in cash (e.g. storage)</source>
+        <translation>交割前收到的现金收入（股息、票息），负值表示现金支出（如仓储费）</translation>
+    </message>
+    <message>
+        <source>Market futures price; 0 = none (fair value only)</source>
+        <translation>期货市价，0 表示无报价（仅计算公允价值）</translation>
+    </message>
+    <message>
+        <source>DAYS TO DELIVERY</source>
+        <translation>距交割天数</translation>
+    </message>
+    <message>
+        <source>SPOT PRICE</source>
+        <translation>现货价格</translation>
+    </message>
+    <message>
+        <source>CARRY COST (CONT.)</source>
+        <translation>持有成本率（连续）</translation>
+    </message>
+    <message>
+        <source>FINANCING RATE (CONT.)</source>
+        <translation>融资利率（连续）</translation>
+    </message>
+    <message>
+        <source>INCOME YIELD (CONT.)</source>
+        <translation>收益率（连续）</translation>
+    </message>
+    <message>
+        <source>MARKET FUTURES PRICE</source>
+        <translation>期货市价</translation>
+    </message>
+    <message>
+        <source>CASH INCOME 1: AMOUNT</source>
+        <translation>现金收入 1 金额</translation>
+    </message>
+    <message>
+        <source>CASH INCOME 1: DAY</source>
+        <translation>现金收入 1 天数</translation>
+    </message>
+    <message>
+        <source>CASH INCOME 2: AMOUNT</source>
+        <translation>现金收入 2 金额</translation>
+    </message>
+    <message>
+        <source>CASH INCOME 2: DAY</source>
+        <translation>现金收入 2 天数</translation>
+    </message>
+    <message>
+        <source>USE SELECTED FUTURE</source>
+        <translation>使用所选期货</translation>
+    </message>
+    <message>
+        <source>Fill the market price and the days to delivery from the contract month selected on FUTURES (the front month when none is selected)</source>
+        <translation>按期货页选中的合约月份（未选择时用近月）填入市价及距交割天数</translation>
+    </message>
+    <message>
+        <source>FAIR FUTURES PRICE VS DAYS TO DELIVERY</source>
+        <translation>期货公允价格与距交割天数</translation>
+    </message>
+    <message>
+        <source>%1 · curve of %2</source>
+        <translation>%1 · 曲线日期 %2</translation>
+    </message>
+    <message>
+        <source>Reloading the U.S. Treasury curve…</source>
+        <translation>正在重新加载美国国债曲线…</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable (%1) - the calculators keep the curve on screen.</source>
+        <translation>美国国债曲线不可用（%1），计算器继续使用当前曲线。</translation>
+    </message>
+    <message>
+        <source>Treasury curve unavailable (%1). Open RATES and press REFRESH, or try again later.</source>
+        <translation>美国国债曲线不可用（%1）。请打开利率页点击“刷新”，或稍后重试。</translation>
+    </message>
+    <message>
+        <source>Type a par yield in percent between -5 and 30, for example 4.25.</source>
+        <translation>请按百分比输入 −5 至 30 之间的平价收益率，如 4.25。</translation>
+    </message>
+    <message>
+        <source>CHANGE</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>MONTH</source>
+        <translation>月份</translation>
+    </message>
+    <message>
+        <source>SPREAD TO NEXT</source>
+        <translation>与次月价差</translation>
+    </message>
+    <message>
+        <source>ROLL YIELD (ANN.)</source>
+        <translation>年化展期收益率</translation>
+    </message>
+    <message>
+        <source>%1 FUTURES CURVE</source>
+        <translation>%1 期货曲线</translation>
+    </message>
+    <message>
+        <source>%1 months</source>
+        <translation>%1 个月</translation>
+    </message>
+    <message>
+        <source>Last price</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>FRONT</source>
+        <translation>近月</translation>
+    </message>
+    <message>
+        <source>LAST LISTED</source>
+        <translation>最远挂牌月</translation>
+    </message>
+    <message>
+        <source>Backwardation</source>
+        <translation>近高远低（现货溢价）</translation>
+    </message>
+    <message>
+        <source>Contango</source>
+        <translation>近低远高（期货溢价）</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>平坦</translation>
+    </message>
+    <message>
+        <source>STRUCTURE</source>
+        <translation>期限结构</translation>
+    </message>
+    <message>
+        <source>back vs front %1</source>
+        <translation>远月相对近月 %1</translation>
+    </message>
+    <message>
+        <source>FRONT ROLL YIELD</source>
+        <translation>近月展期收益率</translation>
+    </message>
+    <message>
+        <source>annualised, front → next</source>
+        <translation>年化，近月 → 次月</translation>
+    </message>
+    <message>
+        <source>CONTINUOUS (=F)</source>
+        <translation>连续合约（=F）</translation>
+    </message>
+    <message>
+        <source>Yahoo front contract</source>
+        <translation>Yahoo 近月合约</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · delayed. Roll yield = ln(F near / F next) / years between nominal maturities (the middle of each contract month); positive in backwardation. Right-click a month to open it in CARRY or add it to the book. %3</source>
+        <translation>%1 · %2 · 延迟行情。展期收益率 = ln(近月价格 / 次月价格) / 名义到期日之间的年数（按各合约月份的月中计算）。近高远低时为正。右键点击月份可在持有成本页打开或加入持仓簿。%3</translation>
+    </message>
+    <message>
+        <source>Months without a price: %1.</source>
+        <translation>无报价月份为 %1。</translation>
+    </message>
+    <message>
+        <source>%1 · fetched %2</source>
+        <translation>%1 · 获取时间 %2</translation>
+    </message>
+    <message>
+        <source>Fair value, basis and implied repo in CARRY</source>
+        <translation>在持有成本页查看公允价值、基差及隐含回购利率</translation>
+    </message>
+    <message>
+        <source>Add %1 to the book</source>
+        <translation>将 %1 加入持仓簿</translation>
+    </message>
+    <message>
+        <source>Load a futures curve on FUTURES first.</source>
+        <translation>请先在期货页加载期货曲线。</translation>
+    </message>
+    <message>
+        <source>Market price %1 of %2 (%3, delayed); delivery taken as the middle of %4. Type the spot price of the underlying.</source>
+        <translation>%2 的市价为 %1（%3，延迟），交割日按 %4 月中估算。请输入标的现价。</translation>
+    </message>
+    <message>
+        <source>%1 sent to the book at %2.</source>
+        <translation>已将 %1 按 %2 加入持仓簿。</translation>
+    </message>
+    <message>
+        <source>PAR YIELD</source>
+        <translation>平价收益率</translation>
+    </message>
+    <message>
+        <source>ZERO (CONT.)</source>
+        <translation>零息利率（连续）</translation>
+    </message>
+    <message>
+        <source>6M FORWARD</source>
+        <translation>6 个月远期利率</translation>
+    </message>
+    <message>
+        <source>DISCOUNT FACTOR</source>
+        <translation>贴现因子</translation>
+    </message>
+    <message>
+        <source>SOURCE</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Double-click to override this par yield (percent)</source>
+        <translation>双击修改此平价收益率（百分比）</translation>
+    </message>
+    <message>
+        <source>Edited (Treasury %1)</source>
+        <translation>已修改（国债 %1）</translation>
+    </message>
+    <message>
+        <source>Treasury</source>
+        <translation>美国国债</translation>
+    </message>
+    <message>
+        <source>U.S. TREASURY CURVE · %1 · EDITED</source>
+        <translation>美国国债曲线 · %1 · 已修改</translation>
+    </message>
+    <message>
+        <source>U.S. TREASURY CURVE · %1</source>
+        <translation>美国国债曲线 · %1</translation>
+    </message>
+    <message>
+        <source>Par yield</source>
+        <translation>平价收益率</translation>
+    </message>
+    <message>
+        <source>Par yield (edited)</source>
+        <translation>平价收益率（已修改）</translation>
+    </message>
+    <message>
+        <source>Zero rate (cont.)</source>
+        <translation>零息利率（连续复利）</translation>
+    </message>
+    <message>
+        <source>6-month forward</source>
+        <translation>6 个月远期利率</translation>
+    </message>
+    <message>
+        <source>Published Treasury par</source>
+        <translation>已公布国债平价收益率</translation>
+    </message>
+    <message>
+        <source>3M BILL</source>
+        <translation>3 个月期国库券</translation>
+    </message>
+    <message>
+        <source>par</source>
+        <translation>平价</translation>
+    </message>
+    <message>
+        <source>2Y</source>
+        <translation>2 年期</translation>
+    </message>
+    <message>
+        <source>10Y</source>
+        <translation>10 年期</translation>
+    </message>
+    <message>
+        <source>10Y − 2Y</source>
+        <translation>10 年 − 2 年</translation>
+    </message>
+    <message>
+        <source>2S10S</source>
+        <translation>2S10S</translation>
+    </message>
+    <message>
+        <source>CURVE DATE</source>
+        <translation>曲线日期</translation>
+    </message>
+    <message>
+        <source>latest</source>
+        <translation>最新</translation>
+    </message>
+    <message>
+        <source>saved copy</source>
+        <translation>已保存副本</translation>
+    </message>
+    <message>
+        <source>YOUR OVERRIDES</source>
+        <translation>自定义修改</translation>
+    </message>
+    <message>
+        <source>tenors edited</source>
+        <translation>已修改期限数</translation>
+    </message>
+    <message>
+        <source>%1 (public domain). Par yields are bootstrapped to continuously compounded zero rates: bills as zero-coupon yields, longer tenors as semi-annual par bonds with linearly interpolated par yields. The Treasury curve stands in for a risk-free curve (no free OIS swap curve exists); swap, FRA, cap, swaption, bond and carry values on this page use it to project and discount (single curve).</source>
+        <translation>%1（公有领域）。用自举法从平价收益率推导连续复利零息利率。短期国库券按零息收益率处理，较长期限视为半年付息的平价债券，平价收益率用线性插值。因无免费的 OIS 互换曲线，以美国国债曲线替代无风险曲线。本页互换、FRA、利率上限、互换期权、债券和持有成本均用同一曲线预测和贴现。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Your overrides on %n tenor(s) are kept when a new Treasury curve arrives. They apply to this page's calculators only; the option pages keep the published curve.</source>
+        <translation>
+            <numerusform>更新美国国债曲线时保留您对 %n 个期限的修改。修改仅适用于本页计算器，期权页仍使用已公布的曲线。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Double-click a par yield to override it. Overrides apply to this page's calculators only.</source>
+        <translation>双击平价收益率即可修改，修改仅适用于本页计算器。</translation>
+    </message>
+    <message>
+        <source>%1 payments</source>
+        <translation>%1 次支付</translation>
+    </message>
+    <message>
+        <source>SWAP PAR RATE</source>
+        <translation>互换平价利率</translation>
+    </message>
+    <message>
+        <source>SWAP PV</source>
+        <translation>互换现值</translation>
+    </message>
+    <message>
+        <source>to the fixed payer</source>
+        <translation>固定利率支付方视角</translation>
+    </message>
+    <message>
+        <source>to the fixed receiver</source>
+        <translation>固定利率收取方视角</translation>
+    </message>
+    <message>
+        <source>PV change, +1 bp parallel</source>
+        <translation>平行上移 1 bp 的现值变动</translation>
+    </message>
+    <message>
+        <source>SWAP DV01</source>
+        <translation>互换 DV01</translation>
+    </message>
+    <message>
+        <source>FRA FORWARD</source>
+        <translation>FRA 远期利率</translation>
+    </message>
+    <message>
+        <source>simple, %1–%2 y</source>
+        <translation>单利，%1–%2 年</translation>
+    </message>
+    <message>
+        <source>FRA VALUE</source>
+        <translation>FRA 价值</translation>
+    </message>
+    <message>
+        <source>pay fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>receive fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>CAP VALUE</source>
+        <translation>利率上限价值</translation>
+    </message>
+    <message>
+        <source>FLOOR VALUE</source>
+        <translation>利率下限价值</translation>
+    </message>
+    <message>
+        <source>%1 caplets, %2</source>
+        <translation>%1 个单期利率期权，%2</translation>
+    </message>
+    <message>
+        <source>Bachelier</source>
+        <translation>Bachelier</translation>
+    </message>
+    <message>
+        <source>Black-76</source>
+        <translation>Black-76</translation>
+    </message>
+    <message>
+        <source>+1 bp, vol unchanged</source>
+        <translation>上移 1 bp，波动率不变</translation>
+    </message>
+    <message>
+        <source>CAP DV01</source>
+        <translation>利率上限 DV01</translation>
+    </message>
+    <message>
+        <source>Waiting for the U.S. Treasury curve…</source>
+        <translation>正在等待美国国债曲线…</translation>
+    </message>
+    <message>
+        <source>%1 %2-year bond, face %3</source>
+        <translation>%1，%2 年期债券，面值 %3</translation>
+    </message>
+    <message>
+        <source>%1 %2-year swap, notional %3</source>
+        <translation>%1，%2 年期互换，名义本金 %3</translation>
+    </message>
+    <message>
+        <source>pay-fixed</source>
+        <translation>支付固定利率</translation>
+    </message>
+    <message>
+        <source>receive-fixed</source>
+        <translation>收取固定利率</translation>
+    </message>
+    <message>
+        <source>Calculating key-rate DV01…</source>
+        <translation>正在计算关键期限 DV01…</translation>
+    </message>
+    <message>
+        <source>PAR TENOR</source>
+        <translation>平价曲线期限</translation>
+    </message>
+    <message>
+        <source>PAR YIELD USED</source>
+        <translation>采用的平价收益率</translation>
+    </message>
+    <message>
+        <source>SHARE OF TOTAL</source>
+        <translation>占总额比例</translation>
+    </message>
+    <message>
+        <source>Key-rate DV01</source>
+        <translation>关键期限 DV01</translation>
+    </message>
+    <message>
+        <source>PV</source>
+        <translation>现值</translation>
+    </message>
+    <message>
+        <source>SUM OF KEY RATES</source>
+        <translation>关键期限合计</translation>
+    </message>
+    <message>
+        <source>per +1 bp on every bucket</source>
+        <translation>各期限均上移 1 bp</translation>
+    </message>
+    <message>
+        <source>PARALLEL (PAR CURVE)</source>
+        <translation>平行移动（平价曲线）</translation>
+    </message>
+    <message>
+        <source>every par yield +1 bp</source>
+        <translation>各平价收益率上调 1 bp</translation>
+    </message>
+    <message>
+        <source>PARALLEL (ZERO CURVE)</source>
+        <translation>平行移动（零息曲线）</translation>
+    </message>
+    <message>
+        <source>every zero rate +1 bp</source>
+        <translation>各零息利率上调 1 bp</translation>
+    </message>
+    <message>
+        <source>LARGEST BUCKET</source>
+        <translation>最大期限敞口</translation>
+    </message>
+    <message>
+        <source>Each bucket bumps ONE par yield of the curve on RATES (your overrides included) by 1 bp, re-bootstraps the zero curve and re-prices (central difference). The bootstrap interpolates par yields linearly, so a bucket is a tent-shaped bump between its neighbouring tenors and the buckets add up to the parallel par-curve move. Positive = gains when that rate rises.</source>
+        <translation>每次只对利率页曲线（含自定义修改）上的一个平价收益率施加 1 bp 冲击，重新自举零息曲线并定价（中心差分）。平价收益率采用线性插值，因此每个冲击在相邻期限之间呈三角形，分期限结果相加对应平价曲线平移。正值表示该利率上升时获利。</translation>
+    </message>
+    <message>
+        <source>%1 into %2 y</source>
+        <translation>%1 年后起息，期限 %2 年</translation>
+    </message>
+    <message>
+        <source>FORWARD SWAP RATE</source>
+        <translation>远期互换利率</translation>
+    </message>
+    <message>
+        <source>ANNUITY (PV01)</source>
+        <translation>年金（PV01）</translation>
+    </message>
+    <message>
+        <source>per bp of the swap rate, %1 payments</source>
+        <translation>互换利率每变动 1 bp，共 %1 次支付</translation>
+    </message>
+    <message>
+        <source>%1 of notional</source>
+        <translation>占名义本金 %1</translation>
+    </message>
+    <message>
+        <source>PREMIUM</source>
+        <translation>期权费</translation>
+    </message>
+    <message>
+        <source>PREMIUM (RUNNING)</source>
+        <translation>期权费（分期）</translation>
+    </message>
+    <message>
+        <source>per year over the swap</source>
+        <translation>互换期内每年</translation>
+    </message>
+    <message>
+        <source>INTRINSIC</source>
+        <translation>内在价值</translation>
+    </message>
+    <message>
+        <source>time value %1</source>
+        <translation>时间价值 %1</translation>
+    </message>
+    <message>
+        <source>per +1 bp of the forward rate</source>
+        <translation>远期利率每上升 1 bp</translation>
+    </message>
+    <message>
+        <source>per 1 bp normal vol</source>
+        <translation>正态波动率每变动 1 bp</translation>
+    </message>
+    <message>
+        <source>per 1 vol point</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>+1 bp parallel curve, vol fixed</source>
+        <translation>曲线平行上移 1 bp，波动率不变</translation>
+    </message>
+    <message>
+        <source>DV01</source>
+        <translation>DV01</translation>
+    </message>
+    <message>
+        <source>%1 PREMIUM VS STRIKE</source>
+        <translation>%1期权费与行权利率</translation>
+    </message>
+    <message>
+        <source>PAYER</source>
+        <translation>支付方</translation>
+    </message>
+    <message>
+        <source>RECEIVER</source>
+        <translation>收取方</translation>
+    </message>
+    <message>
+        <source>Strike %1</source>
+        <translation>行权利率 %1</translation>
+    </message>
+    <message>
+        <source>Bachelier premium</source>
+        <translation>Bachelier 期权费</translation>
+    </message>
+    <message>
+        <source>Black-76 premium</source>
+        <translation>Black-76 期权费</translation>
+    </message>
+    <message>
+        <source>Intrinsic (forward)</source>
+        <translation>内在价值（远期）</translation>
+    </message>
+    <message>
+        <source>K</source>
+        <translation>K</translation>
+    </message>
+    <message>
+        <source>Strike %1 · premium %2</source>
+        <translation>行权利率 %1 · 期权费 %2</translation>
+    </message>
+    <message>
+        <source>European swaption exercised at %1 years into a %2-year swap; forward swap rate and annuity from this page's curve (single curve, ACT/365 accruals). %3 Delta and vega hold the annuity fixed; DV01 re-prices on the curve shifted ±1 bp with the volatility unchanged.</source>
+        <translation>欧式互换期权于 %1 年后行权，进入 %2 年期互换。远期互换利率和年金由本页曲线计算（单曲线，按 ACT/365 计息）。%3 计算 Delta 和 Vega 时保持年金不变，计算 DV01 时保持波动率不变并将曲线平移 ±1 bp 后重新定价。</translation>
+    </message>
+    <message>
+        <source>Bachelier: premium = N·A·[(F−K)·N(d) + σn·√T·n(d)], normal vol in bp.</source>
+        <translation>Bachelier 期权费 = N·A·[(F−K)·N(d) + σn·√T·n(d)]，正态波动率以 bp 计。</translation>
+    </message>
+    <message>
+        <source>Black-76: premium = N·A·[F·N(d1) − K·N(d2)] (payer), lognormal vol.</source>
+        <translation>Black-76 期权费 = N·A·[F·N(d1) − K·N(d2)]（支付方），采用对数正态波动率。</translation>
+    </message>
+    <message>
+        <source>Swaption off the curve of %1%2</source>
+        <translation>按 %1 曲线定价的互换期权%2</translation>
+    </message>
+    <message>
+        <source> (edited)</source>
+        <translation>（已修改）</translation>
+    </message>
+    <message>
+        <source>The bond has no cash flows left: check the maturity.</source>
+        <translation>债券已无剩余现金流，请检查到期日。</translation>
+    </message>
+    <message>
+        <source>CURVE PRICE</source>
+        <translation>曲线定价</translation>
+    </message>
+    <message>
+        <source>clean, dirty %1</source>
+        <translation>净价，全价 %1</translation>
+    </message>
+    <message>
+        <source>MARKET PRICE</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>ACCRUED</source>
+        <translation>应计利息</translation>
+    </message>
+    <message>
+        <source>per 100 face</source>
+        <translation>每 100 面值</translation>
+    </message>
+    <message>
+        <source>Z-SPREAD</source>
+        <translation>Z 利差</translation>
+    </message>
+    <message>
+        <source>continuous, over the zero curve</source>
+        <translation>相对零息曲线，连续复利</translation>
+    </message>
+    <message>
+        <source>ASSET-SWAP SPREAD</source>
+        <translation>资产互换利差</translation>
+    </message>
+    <message>
+        <source>par-par; + = cheap to the curve</source>
+        <translation>平价对平价，正值表示相对曲线低估</translation>
+    </message>
+    <message>
+        <source>EFFECTIVE DURATION</source>
+        <translation>有效久期</translation>
+    </message>
+    <message>
+        <source>years, at the market price</source>
+        <translation>年，按市价计算</translation>
+    </message>
+    <message>
+        <source>CONVEXITY</source>
+        <translation>凸性</translation>
+    </message>
+    <message>
+        <source>years²</source>
+        <translation>年²</translation>
+    </message>
+    <message>
+        <source>POSITION DV01</source>
+        <translation>持仓 DV01</translation>
+    </message>
+    <message>
+        <source>per +1 bp of yield or spread</source>
+        <translation>收益率或利差每上升 1 bp</translation>
+    </message>
+    <message>
+        <source>CLEAN PRICE VS Z-SPREAD</source>
+        <translation>净价与 Z 利差</translation>
+    </message>
+    <message>
+        <source>Z-spread %1</source>
+        <translation>Z 利差 %1</translation>
+    </message>
+    <message>
+        <source>Market %1</source>
+        <translation>市价 %1</translation>
+    </message>
+    <message>
+        <source>Z</source>
+        <translation>Z</translation>
+    </message>
+    <message>
+        <source>Cash flows on a schedule rolled back from maturity (the first coupon period may be short), discounted on this page's curve. Z-spread: the constant continuously compounded spread over the zero curve that reprices the market dirty price. Asset-swap spread (par-par): (curve price − market price) / (100 × annuity of the bond's coupon schedule). Accrued interest is linear since the previous coupon date. The Treasury curve is a proxy: spreads are over Treasuries, not over swaps.</source>
+        <translation>现金流日期从到期日倒推（首个付息期可能较短），按本页曲线贴现。Z 利差为使模型全价等于市场全价、加在零息曲线上的固定连续复利利差。资产互换利差（平价对平价）=（曲线价格 − 市价）/（100 × 债券付息安排对应的年金）。应计利息从上个付息日起线性累积。此处以美国国债曲线作为替代，利差均相对美国国债计算，基准为国债收益率。</translation>
+    </message>
+    <message>
+        <source>Bond off the curve of %1%2</source>
+        <translation>按 %1 曲线定价的债券%2</translation>
+    </message>
+    <message>
+        <source>%1 days, rate %2</source>
+        <translation>%1 天，利率 %2</translation>
+    </message>
+    <message>
+        <source>FAIR FUTURES PRICE</source>
+        <translation>期货公允价格</translation>
+    </message>
+    <message>
+        <source>PV OF CASH INCOME</source>
+        <translation>现金收入现值</translation>
+    </message>
+    <message>
+        <source>discounted at the financing rate</source>
+        <translation>按融资利率贴现</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>spot basis %1</source>
+        <translation>现货基差 %1</translation>
+    </message>
+    <message>
+        <source>%1 of fair</source>
+        <translation>占公允价值 %1</translation>
+    </message>
+    <message>
+        <source>BASIS TO FAIR</source>
+        <translation>相对公允价值的基差</translation>
+    </message>
+    <message>
+        <source>IMPLIED REPO</source>
+        <translation>隐含回购利率</translation>
+    </message>
+    <message>
+        <source>continuous; simple %1</source>
+        <translation>连续复利，单利 %1</translation>
+    </message>
+    <message>
+        <source>IMPLIED INCOME YIELD</source>
+        <translation>隐含收益率</translation>
+    </message>
+    <message>
+        <source>continuous, at the financing rate</source>
+        <translation>连续复利，按融资利率计算</translation>
+    </message>
+    <message>
+        <source>Fair value</source>
+        <translation>公允价值</translation>
+    </message>
+    <message>
+        <source>Spot %1</source>
+        <translation>现价 %1</translation>
+    </message>
+    <message>
+        <source>Market</source>
+        <translation>市价</translation>
+    </message>
+    <message>
+        <source>Cost of carry: F = (S − PV(cash income)) · e^((r + c − y)·T), r the financing rate%1, c the carry cost, y the income / dividend / convenience yield, cash income discounted at r. Implied repo: the financing rate that makes the market price fair (continuous; simple-rate version beside it). Implied income yield: the y that makes it fair at r. Not an exchange's or broker's settlement or delivery-option-adjusted figure.</source>
+        <translation>持有成本模型 F = (S − PV(现金收入)) · e^((r + c − y)·T)，其中 r 为融资利率%1，c 为持有成本率，y 为收入、股息或便利收益率，现金收入按 r 贴现。隐含回购利率是使市价等于公允价值的融资利率（连续复利，旁列单利）。隐含收益率是在给定 r 时使二者相等的 y。结果未经交易所或券商的结算或交割选择权调整。</translation>
+    </message>
+    <message>
+        <source> (zero rate of this page's curve at delivery)</source>
+        <translation>（本页曲线上交割日的零息利率）</translation>
+    </message>
+    <message>
+        <source>Financing rate from the curve of %1</source>
+        <translation>融资利率来自 %1 的曲线</translation>
+    </message>
+    <message>
+        <source>Financing rate typed by you</source>
+        <translation>手动输入的融资利率</translation>
+    </message>
+    <message>
+        <source>Instrument</source>
+        <translation>金融工具</translation>
+    </message>
+    <message>
+        <source>Bond coupon</source>
+        <translation>债券票息</translation>
+    </message>
+    <message>
+        <source>Bond maturity</source>
+        <translation>债券到期期限</translation>
+    </message>
+    <message>
+        <source>Swap tenor</source>
+        <translation>互换期限</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>Coupon</source>
+        <translation>票息</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>Face held</source>
+        <translation>持有面值</translation>
+    </message>
+    <message>
+        <source>Days to delivery</source>
+        <translation>距交割天数</translation>
+    </message>
+    <message>
+        <source>Financing rate</source>
+        <translation>融资利率</translation>
+    </message>
+    <message>
+        <source>Carry cost</source>
+        <translation>持有成本率</translation>
+    </message>
+    <message>
+        <source>Income yield</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>Market futures price</source>
+        <translation>期货市价</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>曲线</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury par curve of %1%2</source>
+        <translation>%1 的美国国债平价收益率曲线%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>, %n tenor(s) edited</source>
+        <translation>
+            <numerusform>，已修改 %n 个期限</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>input</source>
+        <translation>输入</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury curve (edited)</source>
+        <translation>美国国债曲线（已修改）</translation>
+    </message>
+    <message>
+        <source>Par, zero and forward rates</source>
+        <translation>平价、零息与远期利率</translation>
+    </message>
+    <message>
+        <source>Futures curve: %1</source>
+        <translation>期货曲线 %1</translation>
+    </message>
+    <message>
+        <source>Contract months</source>
+        <translation>合约月份</translation>
+    </message>
+    <message>
+        <source>Key-rate buckets</source>
+        <translation>关键期限分组</translation>
+    </message>
+    <message>
+        <source>Swaption off the Treasury curve</source>
+        <translation>基于美国国债曲线的互换期权</translation>
+    </message>
+    <message>
+        <source>Swaption figures</source>
+        <translation>互换期权指标</translation>
+    </message>
+    <message>
+        <source>Bond off the Treasury curve: Z-spread and asset-swap spread</source>
+        <translation>基于美国国债曲线的债券定价、Z 利差和资产互换利差</translation>
+    </message>
+    <message>
+        <source>Bond figures</source>
+        <translation>债券指标</translation>
+    </message>
+    <message>
+        <source>Futures fair value and implied repo</source>
+        <translation>期货公允价值与隐含回购利率</translation>
+    </message>
+    <message>
+        <source>Cost-of-carry figures</source>
+        <translation>持有成本指标</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivLegsModel</name>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>Stock</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>ENTRY</source>
+        <translation>建仓价</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>Buy %1</source>
+        <translation>买入 %1</translation>
+    </message>
+    <message>
+        <source>Sell %1</source>
+        <translation>卖出 %1</translation>
+    </message>
+    <message>
+        <source>Contracts (shares for stock). Edit it: a negative number sells.</source>
+        <translation>合约数（股票填股数），可编辑，负数表示卖出。</translation>
+    </message>
+    <message>
+        <source>Price paid or received per share. Edit it to test a fill.</source>
+        <translation>每股支付或收取的价格，可修改以模拟成交。</translation>
+    </message>
+    <message>
+        <source>Volatility that values the leg before its expiry (percent).</source>
+        <translation>用于该腿到期前估值的波动率（百分比）。</translation>
+    </message>
+    <message>
+        <source>Position delta of the leg in shares.</source>
+        <translation>该腿的持仓 Delta，以股计。</translation>
+    </message>
+    <message>
+        <source>ON</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>SIDE / QTY</source>
+        <translation>方向 / 数量</translation>
+    </message>
+    <message>
+        <source>MID NOW</source>
+        <translation>当前中间价</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivResultBar</name>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the result as tab-separated text (pastes into a spreadsheet)</source>
+        <translation>复制为制表符分隔的文本（可粘贴到电子表格）</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Save the result table as a CSV file</source>
+        <translation>将结果表保存为 CSV 文件</translation>
+    </message>
+    <message>
+        <source>PNG</source>
+        <translation>PNG</translation>
+    </message>
+    <message>
+        <source>Save the chart as an image</source>
+        <translation>将图表保存为图片</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivScenarioPage</name>
+    <message>
+        <source>Call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>STRIKE</source>
+        <translation>行权价</translation>
+    </message>
+    <message>
+        <source>CONTRACTS (− = SHORT)</source>
+        <translation>合约数（− 为空头）</translation>
+    </message>
+    <message>
+        <source>call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>%1 days</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>计算</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Delta</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Vega per vol point</source>
+        <translation>Vega（每个波动率百分点）</translation>
+    </message>
+    <message>
+        <source>Position from the STRATEGY page</source>
+        <translation>策略页的持仓</translation>
+    </message>
+    <message>
+        <source>Single option (inputs below)</source>
+        <translation>单个期权（参数见下方）</translation>
+    </message>
+    <message>
+        <source>Position from the BOOK</source>
+        <translation>持仓簿中的持仓</translation>
+    </message>
+    <message>
+        <source>Recompute (F5)</source>
+        <translation>重新计算（F5）</translation>
+    </message>
+    <message>
+        <source>SPOT SHOCK ± (%)</source>
+        <translation>现价冲击 ±（%）</translation>
+    </message>
+    <message>
+        <source>SPOT STEPS EACH SIDE</source>
+        <translation>现价每侧步数</translation>
+    </message>
+    <message>
+        <source>VOL SHOCK ± (POINTS)</source>
+        <translation>波动率冲击 ±（百分点）</translation>
+    </message>
+    <message>
+        <source>VOL STEPS EACH SIDE</source>
+        <translation>波动率每侧步数</translation>
+    </message>
+    <message>
+        <source>RATE SHIFT (BP)</source>
+        <translation>利率变动（bp）</translation>
+    </message>
+    <message>
+        <source>DAYS FORWARD (TIME DECAY)</source>
+        <translation>向前推移天数（时间衰减）</translation>
+    </message>
+    <message>
+        <source>SPOT</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source>DAYS TO EXPIRY</source>
+        <translation>距到期天数</translation>
+    </message>
+    <message>
+        <source>IMPLIED VOL</source>
+        <translation>隐含波动率（IV）</translation>
+    </message>
+    <message>
+        <source>RATE (CONT.)</source>
+        <translation>利率（连续复利）</translation>
+    </message>
+    <message>
+        <source>PROBABILITY CONE</source>
+        <translation>概率锥</translation>
+    </message>
+    <message>
+        <source>SPOT × VOL GRID</source>
+        <translation>现价 × 波动率网格</translation>
+    </message>
+    <message>
+        <source>STRESS PRESETS</source>
+        <translation>预设压力情景</translation>
+    </message>
+    <message>
+        <source>%1 d</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>Spot %</source>
+        <translation>现价 %</translation>
+    </message>
+    <message>
+        <source>Spot change in percent</source>
+        <translation>现价变动百分比</translation>
+    </message>
+    <message>
+        <source>Change of every leg's IV in vol points</source>
+        <translation>各腿 IV 的变动（百分点）</translation>
+    </message>
+    <message>
+        <source>Vol pts</source>
+        <translation>波动率（百分点）</translation>
+    </message>
+    <message>
+        <source>Change of the risk-free rate in basis points</source>
+        <translation>无风险利率变动（基点）</translation>
+    </message>
+    <message>
+        <source>Rate bp</source>
+        <translation>利率 bp</translation>
+    </message>
+    <message>
+        <source>Calendar days forward</source>
+        <translation>向前推移的自然日数</translation>
+    </message>
+    <message>
+        <source>Against the position's current model value</source>
+        <translation>相对持仓当前模型价值</translation>
+    </message>
+    <message>
+        <source>Shares</source>
+        <translation>股数</translation>
+    </message>
+    <message>
+        <source>Vega / pt</source>
+        <translation>Vega / 百分点</translation>
+    </message>
+    <message>
+        <source>Theta / day</source>
+        <translation>Theta / 日</translation>
+    </message>
+    <message>
+        <source>Calculating scenarios…</source>
+        <translation>正在计算情景…</translation>
+    </message>
+    <message>
+        <source>Build a position on the STRATEGY page, or choose "Single option" above.</source>
+        <translation>请在策略页建立持仓，或在上方选择“单个期权”。</translation>
+    </message>
+    <message>
+        <source>No position to analyse</source>
+        <translation>没有可分析的持仓</translation>
+    </message>
+    <message>
+        <source>%1 on %2 · %3 legs</source>
+        <translation>%2 的 %1 · %3 条腿</translation>
+    </message>
+    <message>
+        <source>%1 · %2 legs</source>
+        <translation>%1 · %2 条腿</translation>
+    </message>
+    <message>
+        <source>%1 × %2 %3, %4 days</source>
+        <translation>%1 × %2 %3，%4 天</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3 %4 from the chain (carry not included in the single-option inputs).</source>
+        <translation>来自期权链的 %1 %2 %3 %4（单个期权参数不含持有收益率）。</translation>
+    </message>
+    <message>
+        <source>Base (no shock)</source>
+        <translation>基准（无冲击）</translation>
+    </message>
+    <message>
+        <source>%1 pts</source>
+        <translation>%1 个百分点</translation>
+    </message>
+    <message>
+        <source>P&amp;L against today's value</source>
+        <translation>相对今日价值的盈亏</translation>
+    </message>
+    <message>
+        <source>%1 days forward · rate %2</source>
+        <translation>向前推移 %1 天 · 利率 %2</translation>
+    </message>
+    <message>
+        <source>Spot shock</source>
+        <translation>现价冲击</translation>
+    </message>
+    <message>
+        <source>Vol shock</source>
+        <translation>波动率冲击</translation>
+    </message>
+    <message>
+        <source>Delta (shares)</source>
+        <translation>Delta（股）</translation>
+    </message>
+    <message>
+        <source>Each leg revalued with Black-Scholes-Merton at its IV plus the vol shock; spot and rate shocked as shown. The outlined cell is today's state.</source>
+        <translation>各腿按自身 IV 加上波动率冲击后，以 Black-Scholes-Merton 模型重新估值。现价和利率按图示冲击调整，边框标出的单元格表示今日状态。</translation>
+    </message>
+    <message>
+        <source>Breakeven %1</source>
+        <translation>盈亏平衡点 %1</translation>
+    </message>
+    <message>
+        <source>Lognormal cone of the underlying from %1 at %2 implied volatility: the inner band holds about 68 % of outcomes (±1σ), the outer about 95 % (±2σ). Lines: the position's breakevens at its first expiry.</source>
+        <translation>标的从 %1 出发、隐含波动率为 %2 时的对数正态概率锥。内带约覆盖 68% 的结果（±1σ），外带约覆盖 95%（±2σ）。线条表示持仓在首次到期日的盈亏平衡点。</translation>
+    </message>
+    <message>
+        <source>Current model value of the position: %1. P&amp;L is measured against it, so the unshocked cell is zero. European Black-Scholes-Merton revaluation; American early exercise is not modelled here.</source>
+        <translation>持仓当前模型价值为 %1。盈亏以此为基准，无冲击的单元格为零。采用欧式 Black-Scholes-Merton 模型重新估值，未考虑美式提前行权。</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>Scenario analysis: %1</source>
+        <translation>情景分析 %1</translation>
+    </message>
+    <message>
+        <source>Current model value</source>
+        <translation>当前模型价值</translation>
+    </message>
+    <message>
+        <source>Worst grid P&amp;L</source>
+        <translation>网格最低盈亏</translation>
+    </message>
+    <message>
+        <source>Best grid P&amp;L</source>
+        <translation>网格最高盈亏</translation>
+    </message>
+    <message>
+        <source>P&amp;L over spot × vol shocks</source>
+        <translation>现价与波动率冲击下的盈亏</translation>
+    </message>
+    <message>
+        <source>Stress scenarios</source>
+        <translation>压力情景</translation>
+    </message>
+    <message>
+        <source>Probability cone</source>
+        <translation>概率锥</translation>
+    </message>
+    <message>
+        <source>± %1 pts</source>
+        <translation>± %1 个百分点</translation>
+    </message>
+    <message>
+        <source>Days forward</source>
+        <translation>向前推移天数</translation>
+    </message>
+    <message>
+        <source>Rate shift</source>
+        <translation>利率变动</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::deriv::DerivStrategyPage</name>
+    <message>
+        <source>UNDERLYING</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>EXPIRY</source>
+        <translation>到期日</translation>
+    </message>
+    <message>
+        <source>ADD TO BOOK</source>
+        <translation>加入持仓簿</translation>
+    </message>
+    <message>
+        <source>shares</source>
+        <translation>股</translation>
+    </message>
+    <message>
+        <source>POSITION</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>DELTA</source>
+        <translation>Delta</translation>
+    </message>
+    <message>
+        <source>GAMMA</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>VEGA</source>
+        <translation>Vega</translation>
+    </message>
+    <message>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>per vol point</source>
+        <translation>波动率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>THETA</source>
+        <translation>Theta</translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>RHO</source>
+        <translation>Rho</translation>
+    </message>
+    <message>
+        <source>LEGS</source>
+        <translation>各腿</translation>
+    </message>
+    <message>
+        <source>Underlying</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>No listed options</source>
+        <translation>没有挂牌期权</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>现价</translation>
+    </message>
+    <message>
+        <source> (delayed)</source>
+        <translation>（延迟）</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Underlying: US stock, ETF or index</source>
+        <translation>标的为美国股票、ETF 或指数</translation>
+    </message>
+    <message>
+        <source>Spot %1</source>
+        <translation>现价 %1</translation>
+    </message>
+    <message>
+        <source>per 1% rate</source>
+        <translation>利率每变动 1 个百分点</translation>
+    </message>
+    <message>
+        <source>DOLLAR DELTA</source>
+        <translation>金额 Delta</translation>
+    </message>
+    <message>
+        <source>Breakeven %1</source>
+        <translation>盈亏平衡点 %1</translation>
+    </message>
+    <message>
+        <source>Long call</source>
+        <translation>买入看涨期权</translation>
+    </message>
+    <message>
+        <source>Long put</source>
+        <translation>买入看跌期权</translation>
+    </message>
+    <message>
+        <source>Bull call spread (debit vertical)</source>
+        <translation>牛市看涨价差（净支出垂直价差）</translation>
+    </message>
+    <message>
+        <source>Bear put spread (debit vertical)</source>
+        <translation>熊市看跌价差（净支出垂直价差）</translation>
+    </message>
+    <message>
+        <source>Bull put spread (credit vertical)</source>
+        <translation>牛市看跌价差（净收入垂直价差）</translation>
+    </message>
+    <message>
+        <source>Bear call spread (credit vertical)</source>
+        <translation>熊市看涨价差（净收入垂直价差）</translation>
+    </message>
+    <message>
+        <source>Long straddle</source>
+        <translation>买入跨式组合</translation>
+    </message>
+    <message>
+        <source>Short straddle</source>
+        <translation>卖出跨式组合</translation>
+    </message>
+    <message>
+        <source>Long strangle</source>
+        <translation>买入宽跨式组合</translation>
+    </message>
+    <message>
+        <source>Short strangle</source>
+        <translation>卖出宽跨式组合</translation>
+    </message>
+    <message>
+        <source>Long call butterfly</source>
+        <translation>买入看涨蝶式价差</translation>
+    </message>
+    <message>
+        <source>Iron butterfly</source>
+        <translation>铁蝶式组合</translation>
+    </message>
+    <message>
+        <source>Iron condor</source>
+        <translation>铁鹰式组合</translation>
+    </message>
+    <message>
+        <source>Call calendar</source>
+        <translation>看涨日历价差</translation>
+    </message>
+    <message>
+        <source>Put calendar</source>
+        <translation>看跌日历价差</translation>
+    </message>
+    <message>
+        <source>Call diagonal</source>
+        <translation>看涨对角价差</translation>
+    </message>
+    <message>
+        <source>Call ratio spread (1x2)</source>
+        <translation>看涨比率价差（1×2）</translation>
+    </message>
+    <message>
+        <source>Put ratio spread (1x2)</source>
+        <translation>看跌比率价差（1×2）</translation>
+    </message>
+    <message>
+        <source>Collar</source>
+        <translation>领口策略</translation>
+    </message>
+    <message>
+        <source>Covered call</source>
+        <translation>备兑看涨</translation>
+    </message>
+    <message>
+        <source>Protective put</source>
+        <translation>保护性看跌</translation>
+    </message>
+    <message>
+        <source>Cash-secured put</source>
+        <translation>现金担保卖出看跌</translation>
+    </message>
+    <message>
+        <source>Distance between the strikes of the template, in listed strike steps.</source>
+        <translation>模板各行权价的间距，按挂牌行权价档数计。</translation>
+    </message>
+    <message>
+        <source>TEMPLATE</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>WIDTH (STRIKE STEPS)</source>
+        <translation>宽度（行权价档数）</translation>
+    </message>
+    <message>
+        <source>QUANTITY (×)</source>
+        <translation>数量（倍）</translation>
+    </message>
+    <message>
+        <source>APPLY TEMPLATE</source>
+        <translation>应用模板</translation>
+    </message>
+    <message>
+        <source>+ CALL</source>
+        <translation>+ 看涨</translation>
+    </message>
+    <message>
+        <source>+ PUT</source>
+        <translation>+ 看跌</translation>
+    </message>
+    <message>
+        <source>+ STOCK</source>
+        <translation>+ 股票</translation>
+    </message>
+    <message>
+        <source>REMOVE</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>USE MIDS</source>
+        <translation>使用中间价</translation>
+    </message>
+    <message>
+        <source>Set every entry price and IV to the chain's current mid</source>
+        <translation>按期权链当前中间价及对应 IV 设置各腿建仓价和隐含波动率</translation>
+    </message>
+    <message>
+        <source>SAVE AS…</source>
+        <translation>另存为…</translation>
+    </message>
+    <message>
+        <source>Save these legs under a name (saving under an existing name replaces it)</source>
+        <translation>为各腿命名并保存（同名策略将被覆盖）</translation>
+    </message>
+    <message>
+        <source>SAVED STRATEGIES</source>
+        <translation>已保存策略</translation>
+    </message>
+    <message>
+        <source>Open or delete a saved strategy</source>
+        <translation>打开或删除已保存的策略</translation>
+    </message>
+    <message>
+        <source>Save this position in the BOOK to follow its marks, P&amp;L and Greeks</source>
+        <translation>将此持仓保存到持仓簿，跟踪估值、盈亏和希腊值</translation>
+    </message>
+    <message>
+        <source>PROFIT / LOSS</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>RUN SCENARIOS</source>
+        <translation>运行情景分析</translation>
+    </message>
+    <message>
+        <source>Stress this position: spot × volatility grid, time decay, presets</source>
+        <translation>对持仓做压力测试，包括现价与波动率网格、时间衰减及预设情景</translation>
+    </message>
+    <message>
+        <source>TARGET DATE</source>
+        <translation>目标日期</translation>
+    </message>
+    <message>
+        <source>Days from today for the dashed curve (valued with the model)</source>
+        <translation>虚线对应的距今天数（按模型估值）</translation>
+    </message>
+    <message>
+        <source>Loading the delayed option chain…</source>
+        <translation>正在加载延迟期权链…</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3 · delayed</source>
+        <translation>%1 %2 · %3 · 延迟行情</translation>
+    </message>
+    <message>
+        <source>%1 (%2d)</source>
+        <translation>%1（%2 天）</translation>
+    </message>
+    <message>
+        <source>Load a chain first.</source>
+        <translation>请先加载期权链。</translation>
+    </message>
+    <message>
+        <source>Cannot build this template here: %1.</source>
+        <translation>无法构建此模板，%1。</translation>
+    </message>
+    <message>
+        <source>%1 saved leg(s) have expired and were left out.</source>
+        <translation>已排除 %1 条已到期的策略腿。</translation>
+    </message>
+    <message>
+        <source>Loading the %1 chain to place “%2”…</source>
+        <translation>正在加载 %1 的期权链以构建“%2”…</translation>
+    </message>
+    <message>
+        <source>Nothing to save: add legs first.</source>
+        <translation>暂无可保存的内容，请先添加策略腿。</translation>
+    </message>
+    <message>
+        <source>Name (an existing name is replaced):</source>
+        <translation>名称（同名策略将被覆盖）</translation>
+    </message>
+    <message>
+        <source>Save strategy</source>
+        <translation>保存策略</translation>
+    </message>
+    <message>
+        <source>Saved “%1”.</source>
+        <translation>已保存“%1”。</translation>
+    </message>
+    <message>
+        <source>No saved strategies yet - use SAVE AS…</source>
+        <translation>暂无已保存策略，请使用“另存为”…</translation>
+    </message>
+    <message>
+        <source>%1 (%2, %3 legs)</source>
+        <translation>%1（%2，%3 条腿）</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Deleted “%1”.</source>
+        <translation>已删除“%1”。</translation>
+    </message>
+    <message>
+        <source>Nothing to add: add legs first.</source>
+        <translation>暂无可加入的持仓，请先添加策略腿。</translation>
+    </message>
+    <message>
+        <source>Apply a template or add legs to see the payoff.</source>
+        <translation>应用模板或添加策略腿即可查看盈亏。</translation>
+    </message>
+    <message>
+        <source>in %1 days (%2)</source>
+        <translation>%1 天后（%2）</translation>
+    </message>
+    <message>
+        <source>NET CREDIT</source>
+        <translation>净收入</translation>
+    </message>
+    <message>
+        <source>NET DEBIT</source>
+        <translation>净支出</translation>
+    </message>
+    <message>
+        <source>paid at entry</source>
+        <translation>建仓时支付</translation>
+    </message>
+    <message>
+        <source>received at entry</source>
+        <translation>建仓时收取</translation>
+    </message>
+    <message>
+        <source>MAX PROFIT</source>
+        <translation>最大利润</translation>
+    </message>
+    <message>
+        <source>Unlimited</source>
+        <translation>无限</translation>
+    </message>
+    <message>
+        <source>at the first expiry</source>
+        <translation>首次到期时</translation>
+    </message>
+    <message>
+        <source>MAX LOSS</source>
+        <translation>最大亏损</translation>
+    </message>
+    <message>
+        <source>BREAKEVENS</source>
+        <translation>盈亏平衡点</translation>
+    </message>
+    <message>
+        <source>PROBABILITY OF PROFIT</source>
+        <translation>盈利概率</translation>
+    </message>
+    <message>
+        <source>lognormal, IV %1</source>
+        <translation>对数正态，IV %1</translation>
+    </message>
+    <message>
+        <source>EXPECTED P&amp;L</source>
+        <translation>预期盈亏</translation>
+    </message>
+    <message>
+        <source>same measure</source>
+        <translation>同一概率测度</translation>
+    </message>
+    <message>
+        <source>MARGIN (ESTIMATE)</source>
+        <translation>保证金（估算）</translation>
+    </message>
+    <message>
+        <source>rule-based, not your broker's</source>
+        <translation>按规则估算，以券商为准</translation>
+    </message>
+    <message>
+        <source>Estimate from Reg-T / Cboe strategy-based rules (%1). Your broker's or the exchange's margin can differ.</source>
+        <translation>按 Reg-T / Cboe 策略保证金规则估算（%1）。券商或交易所的保证金要求可能不同。</translation>
+    </message>
+    <message>
+        <source>shares per 1.0 spot</source>
+        <translation>现价每变动 1.0 对应的股数</translation>
+    </message>
+    <message>
+        <source>At the first expiry</source>
+        <translation>首次到期时</translation>
+    </message>
+    <message>
+        <source>At the target date</source>
+        <translation>目标日期</translation>
+    </message>
+    <message>
+        <source>BE</source>
+        <translation>盈亏平衡</translation>
+    </message>
+    <message>
+        <source>Model: Black-Scholes-Merton per leg at its own IV (European approximation of American contracts), rate %1, carry %2, multiplier %3. "At the first expiry" values later legs with the model. Probability of profit: the underlying lognormal under the risk-neutral drift with the expiry's ATM IV. Margin: %4 — an estimate, not a broker's figure.</source>
+        <translation>各腿均按自身 IV 用 Black-Scholes-Merton 模型估值（美式合约按欧式近似），利率 %1，持有收益率 %2，乘数 %3。“首次到期时”按模型估算较晚到期的各腿。计算盈利概率时，假设标的服从对数正态分布，采用风险中性漂移率及对应到期日的平值 IV。保证金按%4估算，实际金额以券商为准。</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>Option strategy: %1 on %2</source>
+        <translation>%2 的期权策略 %1</translation>
+    </message>
+    <message>
+        <source>Position at a glance</source>
+        <translation>持仓概览</translation>
+    </message>
+    <message>
+        <source>Legs</source>
+        <translation>各腿</translation>
+    </message>
+    <message>
+        <source>Profit / loss</source>
+        <translation>盈亏</translation>
+    </message>
+    <message>
+        <source>Multiplier</source>
+        <translation>乘数</translation>
+    </message>
+    <message>
+        <source>STRAT</source>
+        <translation>策略</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::CurveDataService</name>
+    <message>
+        <source>assumed %1 % (Treasury curve not loaded)</source>
+        <translation>假设为 %1%（未加载美国国债曲线）</translation>
+    </message>
+    <message>
+        <source>UST %1 zero %2 % (curve of %3)</source>
+        <translation>美国国债 %1 零息利率 %2%（%3 的曲线）</translation>
+    </message>
+    <message>
+        <source>The Treasury curve script did not run.</source>
+        <translation>美国国债曲线脚本未运行。</translation>
+    </message>
+    <message>
+        <source>The Treasury curve could not be loaded.</source>
+        <translation>无法加载美国国债曲线。</translation>
+    </message>
+    <message>
+        <source>The futures curve script did not run.</source>
+        <translation>期货曲线脚本未运行。</translation>
+    </message>
+    <message>
+        <source>The futures curve could not be loaded.</source>
+        <translation>无法加载期货曲线。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::FiiDiiService</name>
+    <message>
+        <source>HTTP fetch failed: %1</source>
+        <translation>HTTP 获取失败，%1</translation>
+    </message>
+    <message>
+        <source>get_recent failed: %1</source>
+        <translation>读取近期记录失败（get_recent），%1</translation>
+    </message>
+    <message>
+        <source>source unavailable — the FII/DII page returned no data rows</source>
+        <translation>数据源不可用，FII/DII 页面未返回数据</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::FreeOptionChainService</name>
+    <message>
+        <source>Choose a symbol first.</source>
+        <translation>请先选择标的代码。</translation>
+    </message>
+    <message>
+        <source>The option chain could not be loaded.</source>
+        <translation>无法加载期权链。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::OISnapshotter</name>
+    <message>
+        <source>malformed topic</source>
+        <translation>订阅主题格式无效</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::options::OptionChainService</name>
+    <message>
+        <source>malformed topic</source>
+        <translation>订阅主题格式无效</translation>
+    </message>
+    <message>
+        <source>Unknown error</source>
+        <translation>未知错误</translation>
+    </message>
+    <message>
+        <source>broker not registered: %1</source>
+        <translation>未注册的券商 %1</translation>
+    </message>
+    <message>
+        <source>no instruments cached for %1 / %2</source>
+        <translation>未缓存 %1 / %2 的合约</translation>
+    </message>
+    <message>
+        <source>No Databento API key configured</source>
+        <translation>尚未配置 Databento API 密钥</translation>
+    </message>
+    <message>
+        <source>JSON parse error: %1</source>
+        <translation>JSON 解析失败，%1</translation>
     </message>
 </context>
 </TS>

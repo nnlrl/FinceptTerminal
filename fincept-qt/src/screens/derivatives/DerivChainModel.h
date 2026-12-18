@@ -15,7 +15,12 @@
 #include <QAbstractTableModel>
 #include <QVector>
 
+class QTableView;
+
 namespace fincept::screens::deriv {
+
+/// Keep strike, date and translated headers readable without scanning every quote.
+void fit_chain_columns(QTableView* table);
 
 class DerivChainModel : public QAbstractTableModel {
     Q_OBJECT

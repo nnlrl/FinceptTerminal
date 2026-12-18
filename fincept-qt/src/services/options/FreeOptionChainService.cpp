@@ -1,6 +1,7 @@
 #include "services/options/FreeOptionChainService.h"
 
 #include "core/config/AppPaths.h"
+#include "services/options/DerivText.h"
 #include "core/logging/Logger.h"
 #include "python/PythonRunner.h"
 #include "services/options/CurveDataService.h"
@@ -213,7 +214,8 @@ void FreeOptionChainService::run_script(quint64 id, const QString& symbol, const
                             r.chain = c;
                         } else {
                             r.stage = Stage::Failed;
-                            r.message = c->message.isEmpty() ? tr("The option chain could not be loaded.") : c->message;
+                            r.message = c->message.isEmpty() ? tr("The option chain could not be loaded.")
+                                                             : deriv_text::message(c->message);
                         }
                         deliver(id, r, true);
                     },

@@ -1048,6 +1048,27 @@ fincept_add_test(tst_alt_dd_templates
 fincept_add_test(tst_ma_football_field
     tst_ma_football_field.cpp)
 
+fincept_add_test(tst_deriv_language
+    tst_deriv_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/options/OptionModels.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/OptionPricing.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/options/DerivativesPricing.cpp"
+    "${PROJECT_SOURCE_DIR}/src/screens/derivatives/DerivChainModel.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_link_libraries(tst_deriv_language PRIVATE Qt6::Widgets Qt6::Network)
+target_include_directories(tst_deriv_language BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+add_dependencies(tst_deriv_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_deriv_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_deriv_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # Derivatives tab maths (pure C++, std only): BSM Greeks to third order, Black-76, Bachelier,
 # CRR binomial with discrete dividends, Barone-Adesi-Whaley, IV solvers, digitals, barriers,
 # Asians, Kirk / Margrabe. Published reference values (Haug 2007, Hull) are cited in the test.

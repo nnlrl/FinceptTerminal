@@ -1,6 +1,7 @@
 #include "services/options/CurveDataService.h"
 
 #include "core/config/AppPaths.h"
+#include "services/options/DerivText.h"
 #include "core/logging/Logger.h"
 #include "python/PythonRunner.h"
 
@@ -161,7 +162,7 @@ quint64 CurveDataService::treasury_curve(bool force, QObject* ctx, TreasuryCallb
                         } else {
                             LOG_WARN("Derivatives", "Treasury curve refresh failed: " + parsed->message);
                             r.message = parsed->message.isEmpty() ? tr("The Treasury curve could not be loaded.")
-                                                                  : parsed->message;
+                                                                  : deriv_text::message(parsed->message);
                             r.curve = treasury_now();
                             r.stale = r.curve != nullptr;
                         }
@@ -221,7 +222,7 @@ quint64 CurveDataService::futures_curve(const QString& root_in, int months, bool
                             r.curve = parsed;
                         } else {
                             r.message = parsed->message.isEmpty() ? tr("The futures curve could not be loaded.")
-                                                                  : parsed->message;
+                                                                  : deriv_text::message(parsed->message);
                             const auto old = futures_.constFind(root);
                             if (old != futures_.constEnd())
                                 r.curve = old->curve;

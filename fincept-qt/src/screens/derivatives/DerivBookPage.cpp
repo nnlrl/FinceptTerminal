@@ -2,6 +2,7 @@
 
 #include "core/logging/Logger.h"
 #include "services/markets/MarketDataService.h"
+#include "services/options/DerivText.h"
 #include "services/options/CurveDataService.h"
 #include "services/options/DerivBookStore.h"
 #include "services/options/FreeOptionChainService.h"
@@ -49,6 +50,8 @@
 
 namespace fincept::screens::deriv {
 
+namespace dt = services::options::deriv_text;
+
 namespace bk = services::options::book;
 namespace mk = services::options::market;
 namespace fmt = fincept::ui::formatting;
@@ -69,7 +72,7 @@ QString dbp_dash() {
 }
 
 QString dbp_date(const QDate& d) {
-    return d.isValid() ? d.toString(QStringLiteral("d MMM yy")) : dbp_dash();
+    return d.isValid() ? d.toString(dt::short_date_format()) : dbp_dash();
 }
 
 /// What a position needs fetched: "C:<key>" a chain, "Q:<key>" a spot quote, "F:<root>" futures months.
@@ -360,7 +363,7 @@ class DbpEditDialog : public QDialog {
                     if (iv > 0)
                         opt_iv_->setValue(iv * 100.0);
                     mid_status_->setText(dbp_tr("Mid %1, IV %2 (%3, delayed)")
-                                             .arg(fmt::number(mid, 2), vol_pct(iv), c->source_label));
+                                             .arg(fmt::number(mid, 2), vol_pct(iv), dt::label(c->source_label)));
                     return true;
                 }
                 mid_status_->setText(dbp_tr("The chain has no quote for this strike on that expiry."));
@@ -710,7 +713,7 @@ QVariant DerivBookModel::data(const QModelIndex& index, int role) const {
             QString s = r->legs.size() == 1 ? source_text(r->legs.first().source)
                                              : (r->stale ? tr("partly at entry prices") : tr("market data"));
             if (r->as_of.isValid())
-                s += tr(" · %1").arg(r->as_of.toLocalTime().toString(QStringLiteral("d MMM HH:mm")));
+                s += tr(" · %1").arg(r->as_of.toLocalTime().toString(dt::timestamp_format()));
             return s;
         }
         case kNotes:
@@ -1596,7 +1599,7 @@ void DerivBookPage::update_kpis() {
                                                                (!oldest.isValid() || res->as_of < oldest))
             oldest = res->as_of;
     ui::StatTile* marks = tile(tr("MARKS AS OF"),
-                               oldest.isValid() ? oldest.toLocalTime().toString(QStringLiteral("d MMM HH:mm")) : dbp_dash(),
+                               oldest.isValid() ? oldest.toLocalTime().toString(dt::timestamp_format()) : dbp_dash(),
                                summary_.stale > 0 ? tr("%1 at entry price").arg(summary_.stale) : tr("delayed data"));
     marks->set_tooltip_text(tr("The oldest market time behind the marks on screen. Quotes are delayed (about 15 minutes "
                                "for Cboe; Yahoo Finance varies)."));
@@ -1727,9 +1730,9 @@ void DerivBookPage::update_status() {
             if (const bk::PositionResult* res = model_->result(r); res && res->as_of.isValid() &&
                                                                    (!last.isValid() || res->as_of > last))
                 last = res->as_of;
+        const auto last_text = last.toLocalTime().toString(dt::timestamp_format());
         parts << (last.isValid() ? tr("Could not refresh marks for %1 - showing the last values from %2")
-                                       .arg(names.join(QStringLiteral(", ")),
-                                            last.toLocalTime().toString(QStringLiteral("d MMM HH:mm")))
+                                       .arg(names.join(QStringLiteral(", ")), last_text)
                                  : tr("Could not refresh marks for %1 - carried at entry prices")
                                        .arg(names.join(QStringLiteral(", "))));
     }

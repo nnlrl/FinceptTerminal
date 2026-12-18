@@ -1,5 +1,6 @@
 #include "screens/derivatives/DerivStrategyPage.h"
 
+#include "services/options/DerivText.h"
 #include "services/options/DerivBookStore.h"
 #include "services/options/OptionModels.h"
 #include "services/options/StrategyMath.h"
@@ -38,6 +39,8 @@
 #include <cmath>
 
 namespace fincept::screens::deriv {
+
+namespace dt = services::options::deriv_text;
 
 namespace st = services::options::strategy;
 namespace mk = services::options::market;
@@ -335,7 +338,8 @@ QWidget* DerivStrategyPage::build_controls(QWidget* parent) {
     auto* vl = new QVBoxLayout(w);
     vl->setContentsMargins(0, 0, 0, 0);
     vl->setSpacing(8);
-    Card card = make_card(w, QStringLiteral("STRAT"), tr("POSITION"));
+    Card card = make_card(w, tr("STRAT"), tr("POSITION"));
+    book_.label(card.tag, QT_TR_NOOP("STRAT"));
     book_.label(card.title, QT_TR_NOOP("POSITION"));
     vl->addWidget(card.frame, 1);
     auto* gw = new QWidget(card.body->parentWidget());
@@ -398,7 +402,7 @@ QWidget* DerivStrategyPage::build_controls(QWidget* parent) {
         const auto& all = st::templates();
         const int i = template_->currentIndex();
         if (i >= 0 && i < static_cast<int>(all.size()))
-            template_->setToolTip(QString::fromStdString(all[i].outlook));
+            template_->setToolTip(dt::label(QString::fromStdString(all[i].outlook)));
     });
 
     auto* sec = make_section(card.frame, tr("LEGS"));
@@ -599,7 +603,8 @@ void DerivStrategyPage::on_chain(const DerivContext::ChainPtr& chain) {
     const mk::FreeExpiry* x0 = chain->expiries.isEmpty() ? nullptr : &chain->expiries.first();
     legs_->set_chain(chain);
     legs_->set_market(chain->spot, x0 ? x0->rate : 0.04, x0 ? x0->carry_q : 0.0);
-    chain_status_->setText(tr("%1 %2 · %3 · delayed").arg(chain->symbol, num(chain->spot, 2), chain->source_label));
+    chain_status_->setText(tr("%1 %2 · %3 · delayed")
+                               .arg(chain->symbol, num(chain->spot, 2), dt::label(chain->source_label)));
     fill_expiries();
     if (first) {
         restore_legs();
@@ -663,7 +668,7 @@ void DerivStrategyPage::apply_template() {
     const std::vector<st::Leg> legs =
         st::instantiate(all[ti], acc, e, c->spot, width_->value(), qty_->value(), kMultiplier, &err);
     if (legs.empty()) {
-        status_->setText(tr("Cannot build this template here: %1.").arg(QString::fromStdString(err)));
+        status_->setText(tr("Cannot build this template here: %1.").arg(dt::label(QString::fromStdString(err))));
         return;
     }
     QVector<LegView> views;
@@ -1027,7 +1032,7 @@ void DerivStrategyPage::recompute() {
     }
     const double t_target = std::min(target_->value() / 365.0, h);
     target_label_->setText(tr("in %1 days (%2)").arg(target_->value()).arg(
-        QDate::currentDate().addDays(target_->value()).toString(QStringLiteral("d MMM"))));
+        QDate::currentDate().addDays(target_->value()).toString(dt::day_format())));
     const double sig = horizon_vol();
     const double span = std::max(0.15, 3.0 * sig * std::sqrt(std::max(h, 1.0 / 365.0)));
     double lo = m.spot * std::exp(-span), hi = m.spot * std::exp(span);
@@ -1074,7 +1079,7 @@ void DerivStrategyPage::recompute() {
     ui::StatTile* mt = tile(kpis_, tr("MARGIN (ESTIMATE)"), money(mg.requirement, c), tr("rule-based, not your broker's"), true);
     mt->set_tooltip_text(tr("Estimate from Reg-T / Cboe strategy-based rules (%1). Your broker's or the exchange's "
                             "margin can differ.")
-                             .arg(QString::fromStdString(mg.method)));
+                             .arg(dt::margin(mg.method)));
     tile(greek_kpis_, tr("DELTA"), num(g.delta, 1), tr("shares"), true);
     tile(greek_kpis_, tr("DOLLAR DELTA"), money(g.dollar_delta, c), QString(), true);
     tile(greek_kpis_, tr("GAMMA"), num(g.gamma, 3), tr("shares per 1.0 spot"), true);
@@ -1115,7 +1120,7 @@ void DerivStrategyPage::recompute() {
                       "contracts), rate %1, carry %2, multiplier %3. \"At the first expiry\" values later legs with "
                       "the model. Probability of profit: the underlying lognormal under the risk-neutral drift with "
                       "the expiry's ATM IV. Margin: %4 — an estimate, not a broker's figure.")
-                       .arg(vol_pct(m.r), vol_pct(m.q), num(kMultiplier, 0), QString::fromStdString(mg.method)));
+                       .arg(vol_pct(m.r), vol_pct(m.q), num(kMultiplier, 0), dt::margin(mg.method)));
     // Share the position with SCENARIOS.
     if (ctx_) {
         DerivContext::Position p;
@@ -1191,7 +1196,7 @@ report::ReportPayload DerivStrategyPage::report_payload() const {
     }
     p.inputs = {{tr("Underlying"), chain_ ? chain_->symbol : symbol_},
                 {tr("Spot"), chain_ ? num(chain_->spot, 2) : QStringLiteral("—")},
-                {tr("Source"), chain_ ? chain_->source_label + tr(" (delayed)") : QString()},
+                {tr("Source"), chain_ ? dt::label(chain_->source_label) + tr(" (delayed)") : QString()},
                 {tr("Multiplier"), num(kMultiplier, 0)}};
     p.notes = note_ ? note_->text() : QString();
     return p;
@@ -1210,6 +1215,9 @@ void DerivStrategyPage::retranslate() {
     const auto& all = st::templates();
     for (int i = 0; i < template_->count() && i < static_cast<int>(all.size()); ++i)
         template_->setItemText(i, dsp_template_name(all[i].id, all[i].name));
+    const int index = template_->currentIndex();
+    if (index >= 0 && index < static_cast<int>(all.size()))
+        template_->setToolTip(dt::label(QString::fromStdString(all[index].outlook)));
     sym_box_->set_placeholder(tr("Underlying: US stock, ETF or index"));
     if (chain_) {
         fill_expiries();
