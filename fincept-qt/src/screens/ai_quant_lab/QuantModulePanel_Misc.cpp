@@ -10,6 +10,7 @@
 // RL Trading in QuantModulePanel_RL.cpp.
 #include "core/config/AppPaths.h"
 #include "core/logging/Logger.h"
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -278,7 +279,7 @@ QWidget* QuantModulePanel::build_feature_engineering_panel() {
         ivl->addWidget(build_input_row(tr("Volume"), ind_volume, ind));
 
         auto* ind_indicator = new QComboBox(ind);
-        ind_indicator->addItems({"moving_average", "rsi", "macd", "bollinger_bands", "momentum", "volatility", "returns",
+        quant_lab::add_options(ind_indicator, {"moving_average", "rsi", "macd", "bollinger_bands", "momentum", "volatility", "returns",
                                  "log_returns", "drawdown", "atr", "stochastic_oscillator", "obv", "vwap"});
         ind_indicator->setStyleSheet(combo_ss());
         combo_inputs_["fe_indicator"] = ind_indicator;
@@ -306,14 +307,15 @@ QWidget* QuantModulePanel::build_feature_engineering_panel() {
         auto sync_window = [ind_window, ind_high, ind_low, ind_volume, windowed, extra_series](const QString& indicator) {
             const bool uses = windowed.contains(indicator);
             ind_window->setEnabled(uses);
-            ind_window->setToolTip(uses ? QString() : tr("%1 does not use a window.").arg(indicator));
+            ind_window->setToolTip(uses ? QString() : tr("%1 does not use a window.").arg(quant_lab::label(indicator)));
             const QStringList needs = extra_series.value(indicator);
             ind_high->setEnabled(needs.contains(QStringLiteral("high")));
             ind_low->setEnabled(needs.contains(QStringLiteral("low")));
             ind_volume->setEnabled(needs.contains(QStringLiteral("volume")));
         };
-        connect(ind_indicator, &QComboBox::currentTextChanged, ind_window, sync_window);
-        sync_window(ind_indicator->currentText());
+        connect(ind_indicator, &QComboBox::currentIndexChanged, ind_window,
+                [ind_indicator, sync_window] { sync_window(ind_indicator->currentData().toString()); });
+        sync_window(ind_indicator->currentData().toString());
 
         auto* ind_run = make_run_button(tr("COMPUTE INDICATOR"), ind);
         set_action(ind_run, [this, windowed, extra_series]() {
@@ -323,7 +325,7 @@ QWidget* QuantModulePanel::build_feature_engineering_panel() {
                 display_error(tr("Price Data: '%1' is not numeric.").arg(bad));
                 return;
             }
-            const QString indicator = combo_inputs_["fe_indicator"]->currentText();
+            const QString indicator = combo_inputs_["fe_indicator"]->currentData().toString();
             const bool uses_window = windowed.contains(indicator);
             const int window = int_inputs_["fe_window"]->value();
             if (uses_window && series.size() < window) {
@@ -356,7 +358,7 @@ QWidget* QuantModulePanel::build_feature_engineering_panel() {
                 }
                 params[key] = extra;
             }
-            show_loading(tr("Computing %1 over %2 prices...").arg(indicator).arg(series.size()));
+            show_loading(tr("Computing %1 over %2 prices...").arg(quant_lab::label(indicator)).arg(series.size()));
             params["data"] = series; // the validated numeric array, not the raw text field
             params["indicator"] = indicator;
             if (indicator == QLatin1String("stochastic_oscillator"))
@@ -788,7 +790,7 @@ QWidget* QuantModulePanel::build_factor_evaluation_panel() {
                                                            "predictions, so IC ≈ 0)"),
                                            []() { return sample_returns(312); }));
         auto* ic_method = new QComboBox(ic);
-        ic_method->addItems({"pearson", "spearman"});
+        quant_lab::add_options(ic_method, {"pearson", "spearman"});
         ic_method->setStyleSheet(combo_ss());
         combo_inputs_["ev_ic_method"] = ic_method;
         icvl->addWidget(build_input_row(tr("Method"), ic_method, ic));
@@ -821,7 +823,7 @@ QWidget* QuantModulePanel::build_factor_evaluation_panel() {
             QJsonObject params;
             params["predictions"] = preds;
             params["returns"] = rets;
-            params["method"] = combo_inputs_["ev_ic_method"]->currentText();
+            params["method"] = combo_inputs_["ev_ic_method"]->currentData().toString();
             AIQuantLabService::instance().evaluation_ic(params);
         });
         icvl->addWidget(ic_run);
@@ -981,7 +983,7 @@ QWidget* QuantModulePanel::build_factor_evaluation_panel() {
         mark_series_input(comb_rets, SeriesKind::FwdReturns);
         combvl->addWidget(build_input_row(tr("Returns (opt.)"), comb_rets, comb));
         auto* comb_method = new QComboBox(comb);
-        comb_method->addItems({"equal_weight", "ic_weight", "max_ic", "custom"});
+        quant_lab::add_options(comb_method, {"equal_weight", "ic_weight", "max_ic", "custom"});
         comb_method->setStyleSheet(combo_ss());
         comb_method->setToolTip(tr("equal_weight: 1/n each · ic_weight: weights ∝ each factor's IC · max_ic: weights that "
                                    "maximise the composite IC (C⁻¹·IC) · custom: your weights. ic_weight / max_ic are "
@@ -996,8 +998,9 @@ QWidget* QuantModulePanel::build_factor_evaluation_panel() {
         auto sync_comb = [comb_weights](const QString& method) {
             comb_weights->setEnabled(method == QLatin1String("custom"));
         };
-        connect(comb_method, &QComboBox::currentTextChanged, comb_weights, sync_comb);
-        sync_comb(comb_method->currentText());
+        connect(comb_method, &QComboBox::currentIndexChanged, comb_weights,
+                [comb_method, sync_comb] { sync_comb(comb_method->currentData().toString()); });
+        sync_comb(comb_method->currentData().toString());
         auto* comb_run = make_run_button(tr("COMBINE FACTORS"), comb);
         set_action(comb_run, [this]() {
             QJsonParseError perr{};
@@ -1038,7 +1041,7 @@ QWidget* QuantModulePanel::build_factor_evaluation_panel() {
                 display_error(tr("Each factor needs at least 3 observations."));
                 return;
             }
-            const QString method = combo_inputs_["ev_comb_method"]->currentText();
+            const QString method = combo_inputs_["ev_comb_method"]->currentData().toString();
             QJsonObject params;
             params["factors"] = factors;
             params["method"] = method;
@@ -1056,7 +1059,7 @@ QWidget* QuantModulePanel::build_factor_evaluation_panel() {
                 }
                 params["returns"] = rets;
             } else if (method == QLatin1String("ic_weight") || method == QLatin1String("max_ic")) {
-                display_error(tr("%1 estimates the weights from the forward returns — enter the returns.").arg(method));
+                display_error(tr("%1 estimates the weights from the forward returns — enter the returns.").arg(quant_lab::label(method)));
                 return;
             }
             if (method == QLatin1String("custom")) {
@@ -1069,7 +1072,7 @@ QWidget* QuantModulePanel::build_factor_evaluation_panel() {
                 }
                 params["weights"] = wdoc.object();
             }
-            show_loading(tr("Combining %1 factors (%2) over %3 observations...").arg(factors.size()).arg(method).arg(n_obs));
+            show_loading(tr("Combining %1 factors (%2) over %3 observations...").arg(factors.size()).arg(quant_lab::label(method)).arg(n_obs));
             AIQuantLabService::instance().run_module(module_.id, QStringLiteral("combine_factors"), params);
         });
         combvl->addWidget(comb_run);
@@ -1198,7 +1201,7 @@ QWidget* QuantModulePanel::build_strategy_builder_panel() {
         double_inputs_["st_rp_target"] = rp_target;
         rpvl->addWidget(build_input_row(tr("Target Vol (ann.)"), rp_target, rp));
         auto* rp_freq = new QComboBox(rp);
-        rp_freq->addItems({"monthly", "weekly", "daily", "quarterly"});
+        quant_lab::add_options(rp_freq, {"monthly", "weekly", "daily", "quarterly"});
         rp_freq->setStyleSheet(combo_ss());
         combo_inputs_["st_rp_freq"] = rp_freq;
         rpvl->addWidget(build_input_row(tr("Rebalance"), rp_freq, rp));
@@ -1241,7 +1244,7 @@ QWidget* QuantModulePanel::build_strategy_builder_panel() {
             if (!names.isEmpty())
                 params["assets"] = names;
             params["target_risk"] = double_inputs_["st_rp_target"]->value() / 100.0;
-            params["rebalance_frequency"] = combo_inputs_["st_rp_freq"]->currentText();
+            params["rebalance_frequency"] = combo_inputs_["st_rp_freq"]->currentData().toString();
             AIQuantLabService::instance().strategy_create("create_risk_parity", params);
         });
         rpvl->addWidget(rp_run);
@@ -1748,7 +1751,7 @@ QWidget* QuantModulePanel::build_model_library_panel() {
                  tr("Train Model"), [this](QWidget* train_tab, QVBoxLayout* ttvl) {
         auto* ml_type = new QComboBox(train_tab);
         ml_type->setStyleSheet(combo_ss());
-        ml_type->addItems({"lightgbm", "xgboost", "catboost", "linear", "lstm", "gru", "transformer"});
+        quant_lab::add_options(ml_type, {"lightgbm", "xgboost", "catboost", "linear", "lstm", "gru", "transformer"});
         combo_inputs_["ml_model_type"] = ml_type;
         ttvl->addWidget(build_input_row(tr("Model Type"), ml_type, train_tab));
         auto* ml_instr = new QLineEdit(train_tab);
@@ -1810,7 +1813,7 @@ QWidget* QuantModulePanel::build_model_library_panel() {
             show_loading(tr("Training %1 on %2 instrument(s) — this can take several minutes...")
                              .arg(combo_inputs_["ml_model_type"]->currentText())
                              .arg(instr.size()));
-            params["model_type"] = combo_inputs_["ml_model_type"]->currentText();
+            params["model_type"] = combo_inputs_["ml_model_type"]->currentData().toString();
             params["instruments"] = instr;
             if (split) {
                 params["train_start"] = train_start;

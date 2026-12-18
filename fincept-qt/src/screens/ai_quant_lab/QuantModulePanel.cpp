@@ -4,6 +4,7 @@
 // build_generic_panel, clear_results, display_error, show_loading, on_error.
 // Result rendering (display_result + the huge on_result dispatch) lives in
 // QuantModulePanel_Results.cpp.
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 
 #include "core/logging/Logger.h"
@@ -427,9 +428,9 @@ QWidget* make_qlib_dataset_bar(QWidget* panel, const QString& module_id, const Q
         for (const auto& v : state->universes) {
             const QJsonObject u = v.toObject();
             const int n = u.value("count").toInt();
-            uni->addItem(n > 0 ? QuantModulePanel::tr("%1 (%2)").arg(u.value("label").toString()).arg(n) : u.value("label").toString(),
-                         u.value("id").toString());
-            uni->setItemData(uni->count() - 1, u.value("description").toString(), Qt::ToolTipRole);
+            const QString label = quant_lab::label(u.value("label").toString());
+            uni->addItem(n > 0 ? QuantModulePanel::tr("%1 (%2)").arg(label).arg(n) : label, u.value("id").toString());
+            uni->setItemData(uni->count() - 1, quant_lab::label(u.value("description").toString()), Qt::ToolTipRole);
         }
         uni->setCurrentIndex(std::max(0, uni->findData(state->default_build.value("universe").toString())));
         auto* tickers = new QLineEdit(form);
@@ -881,8 +882,8 @@ void QuantModulePanel::refresh_theme() {
 
 // ── Re-translation ───────────────────────────────────────────────────────────
 // Static chrome only: re-apply tr() text to the persistent, member-stored
-// widgets. The module header (label/category) is data-derived and kept
-// verbatim; status_label_ is transient state set per-operation; dynamically
+// widgets. The module header uses the translated display names.
+// status_label_ is transient state set per-operation; dynamically
 // built input forms and result cards re-render in the active language on their
 // next build/fetch.
 
@@ -909,6 +910,10 @@ void QuantModulePanel::hideEvent(QHideEvent* event) {
 }
 
 void QuantModulePanel::retranslateUi() {
+    if (header_title_)
+        header_title_->setText(module_.display_label().toUpper());
+    if (header_cat_)
+        header_cat_->setText(module_.display_category());
     // deep_agent / rd_agent persistent output surfaces
     if (agent_output_)
         agent_output_->setPlaceholderText(tr("Analysis results will appear here..."));
@@ -967,7 +972,7 @@ void QuantModulePanel::build_ui() {
     hhl->setContentsMargins(16, 0, 16, 0);
     hhl->setSpacing(8);
 
-    header_title_ = new QLabel(module_.label.toUpper(), panel_header_);
+    header_title_ = new QLabel(module_.display_label().toUpper(), panel_header_);
     hhl->addWidget(header_title_);
 
     auto* div = new QWidget(panel_header_);
@@ -975,9 +980,7 @@ void QuantModulePanel::build_ui() {
     div->setFixedSize(1, 14);
     hhl->addWidget(div);
 
-    QString cat_label = module_.category;
-    cat_label.replace('_', '/');
-    header_cat_ = new QLabel(cat_label, panel_header_);
+    header_cat_ = new QLabel(module_.display_category(), panel_header_);
     hhl->addWidget(header_cat_);
 
     hhl->addStretch();
@@ -1108,7 +1111,7 @@ QWidget* QuantModulePanel::build_generic_panel() {
     vl->setContentsMargins(16, 16, 16, 16);
     vl->setSpacing(12);
 
-    auto* desc = new QLabel(module_.description, w);
+    auto* desc = new QLabel(module_.display_description(), w);
     desc->setWordWrap(true);
     desc->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; line-height:1.5;")
                             .arg(ui::colors::TEXT_PRIMARY())

@@ -8,6 +8,7 @@
 
 // keep that file maintainable.
 #include "core/logging/Logger.h"
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
@@ -114,10 +115,9 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
     const QString accent = ui::colors::legible(module_.color);
 
     // ── Section header ──────────────────────────────────────────────────────
-    QString header_text = analysis_type.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_lab::heading(analysis_type);
     if (!method.isEmpty())
-        header_text += QString("  |  %1").arg(method.toUpper());
+        header_text += QString("  |  %1").arg(quant_lab::heading(method));
     if (calc_time > 0.0)
         header_text += tr("  |  %1 ms").arg(QString::number(calc_time * 1000.0, 'f', 1));
     results_layout_->addWidget(gs_section_header(header_text, accent));
@@ -146,7 +146,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
         };
 
         QList<QWidget*> top = {
-            gs_make_card(tr("DIRECTION"), direction.isEmpty() ? QStringLiteral("—") : direction, this, dir_color()),
+            gs_make_card(tr("DIRECTION"), direction.isEmpty() ? QStringLiteral("—") : quant_lab::label(direction), this, dir_color()),
             gs_make_card(tr("SLOPE"), gs_fmt_num(slope, 6), this, gs_pos_neg_color(slope)),
             gs_make_card(tr("INTERCEPT"), gs_fmt_num(intercept, 4), this),
             gs_make_card(tr("R²"), gs_fmt_num(r2, 4), this,
@@ -167,7 +167,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
         };
         results_layout_->addWidget(gs_card_row(stats, this));
         status_label_->setText(tr("Trend %1  slope=%2  R²=%3  p=%4")
-                                   .arg(direction)
+                                   .arg(quant_lab::label(direction))
                                    .arg(slope, 0, 'g', 4)
                                    .arg(r2, 0, 'f', 3)
                                    .arg(pval, 0, 'f', 4));
@@ -277,7 +277,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
     // ── 4. FORECASTING ──────────────────────────────────────────────────────
     else if (command == "forecasting") {
         const QJsonObject params = result.value("parameters").toObject();
-        const QString fmethod = params.value("method").toString().toUpper();
+        const QString fmethod = quant_lab::heading(params.value("method").toString());
         const int horizon = meta.value("forecast_horizon").toInt();
         const int train_n = meta.value("train_data_size").toInt();
         const int test_n = meta.value("test_data_size").toInt();
@@ -472,7 +472,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
         const QJsonValue baseline = meta.value("majority_class_accuracy");
 
         QList<QWidget*> top = {
-            gs_make_card(tr("PROBLEM"), problem.toUpper(), this),
+            gs_make_card(tr("PROBLEM"), quant_lab::heading(problem), this),
             gs_make_card(tr("BEST ALGORITHM"), best.isEmpty() ? QStringLiteral("—") : best, this,
                          ui::colors::POSITIVE()),
             gs_make_card(tr("FEATURES"), QString::number(n_feat), this),
@@ -540,7 +540,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
             }
             results_layout_->addWidget(table);
         }
-        QString status = tr("Supervised %1: best=%2 (%3 algos)").arg(problem).arg(best).arg(rows.size());
+        QString status = tr("Supervised %1: best=%2 (%3 algos)").arg(quant_lab::label(problem)).arg(best).arg(rows.size());
         if (!is_reg && baseline.isDouble())
             status += tr("  ·  baseline %1").arg(fmt_num_safe(baseline, 4));
         status_label_->setText(status);
@@ -682,7 +682,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
         const QString model = !model_run.isEmpty() ? model_run
                               : requested.isEmpty() ? QStringLiteral("—")
                                                     : requested.toUpper();
-        const QString problem = params.value("problem_type").toString().toUpper();
+        const QString problem = quant_lab::heading(params.value("problem_type").toString());
         const QString scoring = meta.value("scoring").toString(); // r2 | accuracy
         const QString score_name = scoring == QLatin1String("r2")         ? QStringLiteral("R²")
                                    : scoring == QLatin1String("accuracy") ? tr("ACCURACY")
@@ -905,7 +905,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
             for (int r = 0; r < methods.size(); ++r) {
                 const auto& name = methods[r].first;
                 const auto& m = methods[r].second;
-                table->setItem(r, 0, new QTableWidgetItem(name.toUpper()));
+                table->setItem(r, 0, new QTableWidgetItem(quant_lab::heading(name)));
                 if (m.contains("error")) {
                     auto* e = new QTableWidgetItem(tr("ERR: %1").arg(m.value("error").toString()));
                     e->setForeground(QColor(ui::colors::NEGATIVE()));
@@ -947,7 +947,7 @@ void QuantModulePanel::display_cfa_result(const QString& command, const QJsonObj
     // ── 10. CENTRAL LIMIT THEOREM ───────────────────────────────────────────
     else if (command == "central_limit_theorem") {
         const QJsonObject params = result.value("parameters").toObject();
-        const QString dist = params.value("population_dist").toString().toUpper();
+        const QString dist = quant_lab::heading(params.value("population_dist").toString());
         const double pmean = meta.value("population_mean").toDouble();
         const double pstd = meta.value("population_std").toDouble();
         const int pop_n = meta.value("population_size").toInt();
