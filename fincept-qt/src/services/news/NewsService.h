@@ -86,6 +86,9 @@ struct NewsArticle {
     /// Opaque identity from RSSFeed::article_feed_id(), including the URL scope for custom feeds.
     QString feed_id;
     bool public_feed = false;
+    // Plain summary + supplied body, never fetched. Null reuses the list summary
+    // (also for older rows); explicitly empty means there was no readable text.
+    QString detail_text;
 };
 
 struct SentimentAnalysis {

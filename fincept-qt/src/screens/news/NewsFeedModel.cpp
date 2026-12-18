@@ -40,10 +40,9 @@ NewsFeedModel::NewsFeedModel(QObject* parent) : QAbstractListModel(parent) {
             });
     connect(&services::NewsHeadlineService::instance(), &services::NewsHeadlineService::updated, this,
             [this](const QString& feed_id, const QString& headline) {
-                if (view_mode_ != QLatin1String("WIRE"))
-                    return;
-                for (int row = 0; row < articles_.size(); ++row) {
-                    const auto& article = articles_.at(row);
+                const bool wire = view_mode_ == QLatin1String("WIRE");
+                for (int row = 0; row < rowCount(); ++row) {
+                    const auto& article = wire ? articles_.at(row) : clusters_.at(row).lead_article;
                     if (article.feed_id == feed_id && article.headline == headline)
                         emit dataChanged(index(row), index(row), {Qt::DisplayRole, Qt::ToolTipRole});
                 }
@@ -199,7 +198,7 @@ QVariant NewsFeedModel::data(const QModelIndex& index, int role) const {
 
     switch (role) {
         case Qt::DisplayRole:
-            return cluster.lead_article.headline;
+            return services::NewsHeadlineService::instance().lookup(cluster.lead_article).lines().join(QLatin1Char('\n'));
         case Qt::ToolTipRole:
             return tooltip_for(cluster.lead_article, std::max(0, cluster.source_count - 1));
         case ClusterRole:

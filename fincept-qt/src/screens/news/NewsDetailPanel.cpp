@@ -5,6 +5,8 @@
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
 #include "no_auth/Hidden.h"
+#include "screens/news/NewsCompactHeadline.h"
+#include "screens/news/NewsDetailText.h"
 #include "screens/news/NewsFeedPanel.h"
 #include "services/file_manager/FileManagerService.h"
 #include "services/news/NewsHeadlineService.h"
@@ -295,12 +297,12 @@ QWidget* NewsDetailPanel::build_content_view() {
     source_layout->addStretch();
     layout->addWidget(source_row);
 
-    // Summary (untrusted feed text — see the headline note).
-    summary_label_ = new QLabel(content);
-    summary_label_->setObjectName("newsDetailSummary");
-    summary_label_->setWordWrap(true);
-    summary_label_->setTextFormat(Qt::PlainText);
-    layout->addWidget(summary_label_);
+    detail_text_ = new NewsDetailText(
+        [](const QString& text, const QString& target, NewsDetailText::Reply reply) {
+            services::NewsNlpService::instance().translate_text(text, target, std::move(reply));
+        },
+        ndp_ui_language, content);
+    layout->addWidget(detail_text_);
 
     // Impact
     impact_label_ = new QLabel(content);
@@ -364,20 +366,16 @@ QWidget* NewsDetailPanel::build_content_view() {
     bookmark_btn_->setToolTip(tr("Bookmark article"));
     bookmark_btn_->setCheckable(true);
 
-    // Translate button
-    translate_btn_ = new QPushButton(tr("TRANSLATE"), content);
-    translate_btn_->setObjectName("newsDetailOpenBtn");
-
     // All action buttons share a uniform height and expand to fill their grid
     // cell — no fixed widths, so nothing can overflow the panel.
     for (QPushButton* b :
-         {open_btn_, copy_btn_, copy_title_btn_, analyze_btn_, save_btn_, bookmark_btn_, translate_btn_}) {
+         {open_btn_, copy_btn_, copy_title_btn_, analyze_btn_, save_btn_, bookmark_btn_}) {
         b->setMinimumHeight(24);
         b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
 
     QPushButton* action_btns[] = {open_btn_, copy_btn_,     copy_title_btn_, analyze_btn_,
-                                  save_btn_, bookmark_btn_, translate_btn_};
+                                  save_btn_, bookmark_btn_};
     constexpr int kCols = 3;
     int action_index = 0;
     for (auto* button : action_btns) {
@@ -480,50 +478,6 @@ QWidget* NewsDetailPanel::build_content_view() {
         if (!has_article_)
             return;
         emit bookmark_requested(current_article_);
-    });
-    connect(translate_btn_, &QPushButton::clicked, this, [this]() {
-        if (!has_article_)
-            return;
-        translate_btn_->setText(tr("..."));
-        translate_btn_->setEnabled(false);
-        // The service callback is not lifetime-bound to this widget, so a raw
-        // [this] capture would dangle if the panel is destroyed while the
-        // translation is in flight (P8). Guard with QPointer, and pin the
-        // article id so a late result can't overwrite a different article.
-        QPointer<NewsDetailPanel> self = this;
-        const QString for_article = current_article_.id;
-        const QString source_text = current_article_.headline + "\n\n" + current_article_.summary;
-        // Into the language the terminal is displayed in (English when it is English).
-        const QString target = ndp_ui_language();
-        services::NewsNlpService::instance().translate_text(
-            source_text, target,
-            [self, for_article, source_text, target](bool ok, QString translated, QString detected_lang) {
-                if (!self)
-                    return;
-                self->translate_btn_->setEnabled(true);
-                if (self->current_article_.id != for_article) {
-                    self->translate_btn_->setText(self->tr("TRANSLATE"));
-                    return; // user moved on to another article
-                }
-                // Say what happened instead of silently resetting the button.
-                QString result_label = self->tr("TRANSLATE");
-                if (!ok || translated.isEmpty()) {
-                    result_label = self->tr("FAILED");
-                } else if (translated.trimmed() == source_text.trimmed()) {
-                    result_label = self->tr("ALREADY %1").arg(target.toUpper()); // nothing to translate
-                } else {
-                    self->summary_label_->setText(
-                        self->tr("[%1 -> %2] %3").arg(detected_lang.toUpper(), target.toUpper(), translated));
-                }
-                self->translate_btn_->setText(result_label);
-                if (result_label != self->tr("TRANSLATE")) {
-                    QPointer<NewsDetailPanel> guard = self;
-                    QTimer::singleShot(1500, self->translate_btn_, [guard]() {
-                        if (guard)
-                            guard->translate_btn_->setText(guard->tr("TRANSLATE"));
-                    });
-                }
-            });
     });
 
     // Separator
@@ -833,7 +787,7 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
             QString("color: %1; font-weight: 700; background: transparent;").arg(ui::colors::CYAN()));
     }
 
-    summary_label_->setText(article.summary.isEmpty() ? tr("No summary available.") : article.summary);
+    detail_text_->set_article(article);
 
     // Market impact (what the event can do to prices) and threat (security /
     // physical / systemic risk) are separate judgements, shown separately.
@@ -1301,10 +1255,9 @@ void NewsDetailPanel::show_related(const QVector<services::NewsArticle>& related
         auto* btn = new QPushButton(related_section_);
         btn->setObjectName("newsRelatedBtn");
         btn->setCursor(Qt::PointingHandCursor);
-        // Strip '&' so a headline containing one doesn't render as an
-        // accidental mnemonic underline (and swallow the character).
-        btn->setText(QString("%1 - %2").arg(article.source, article.headline.left(55)).replace('&', "&&"));
-        btn->setToolTip(article.headline);
+        const auto source = btn->fontMetrics().elidedText(article.source, Qt::ElideRight, 80);
+        new NewsCompactHeadline(btn, article, source.isEmpty() ? QString() : source + QStringLiteral(" - "),
+                                article.source);
         btn->setAccessibleName(tr("Related article: %1").arg(article.headline.left(80)));
 
         connect(btn, &QPushButton::clicked, this, [this, article]() { emit related_article_clicked(article); });
@@ -1463,8 +1416,6 @@ void NewsDetailPanel::retranslateUi() {
         save_btn_->setText(tr("SAVE"));
         save_btn_->setToolTip(tr("Save article to File Manager"));
     }
-    if (translate_btn_)
-        translate_btn_->setText(tr("TRANSLATE"));
     if (bookmark_btn_)
         bookmark_btn_->setToolTip(tr("Bookmark article"));
     if (tickers_label_)

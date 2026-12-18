@@ -2,6 +2,7 @@
 
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
+#include "screens/news/NewsCompactHeadline.h"
 #include "storage/repositories/WatchlistRepository.h"
 #include "ui/theme/Theme.h"
 
@@ -165,8 +166,6 @@ NewsFeedPanel::NewsFeedPanel(QWidget* parent) : QWidget(parent) {
 void NewsFeedPanel::build_breaking_banner() {
     banner_widget_ = new QWidget(this);
     banner_widget_->setObjectName("newsBreakingBanner");
-    // Minimums, not fixed sizes: the banner and its tag grow with the user's font.
-    banner_widget_->setMinimumHeight(28);
     banner_widget_->hide();
 
     auto* layout = new QHBoxLayout(banner_widget_);
@@ -180,9 +179,9 @@ void NewsFeedPanel::build_breaking_banner() {
 
     // Headline and source come straight from the feed: pin them to plain text so
     // a headline that looks like markup can't be rendered as rich text.
-    banner_headline_ = new QLabel(banner_widget_);
-    banner_headline_->setObjectName("newsBreakingHeadline");
-    banner_headline_->setTextFormat(Qt::PlainText);
+    auto* headline = new QLabel(banner_widget_);
+    headline->setObjectName("newsBreakingHeadline");
+    banner_headline_ = new NewsCompactHeadline(headline);
 
     banner_source_ = new QLabel(banner_widget_);
     banner_source_->setObjectName("newsBreakingSource");
@@ -211,7 +210,7 @@ void NewsFeedPanel::build_breaking_banner() {
     connect(banner_next_, &QPushButton::clicked, this, [this]() { show_banner_item(banner_index_ + 1); });
 
     layout->addWidget(banner_tag_);
-    layout->addWidget(banner_headline_, 1);
+    layout->addWidget(headline, 1);
     layout->addWidget(banner_source_);
     layout->addWidget(banner_prev_);
     layout->addWidget(banner_pos_);
@@ -244,8 +243,7 @@ void NewsFeedPanel::show_banner_item(int index) {
     banner_index_ = ((index % n) + n) % n;
     const auto& lead = banner_items_[banner_index_];
     banner_tag_->setText(lead.priority == services::Priority::FLASH ? tr("FLASH") : tr("BREAKING"));
-    banner_headline_->setText(lead.headline);
-    banner_headline_->setToolTip(lead.headline);
+    banner_headline_->set_article(lead, lead.source);
     banner_source_->setText(lead.source.toUpper());
     banner_article_ = lead;
     const bool several = n > 1;

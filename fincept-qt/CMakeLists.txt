@@ -2078,11 +2078,13 @@ set(SCREEN_SOURCES
     src/screens/news/NewsScreen.cpp
     src/screens/news/NewsAnalyticsPanel.cpp
     src/screens/news/NewsCommandBar.cpp
+    src/screens/news/NewsCompactHeadline.h
     src/screens/news/NewsSidePanel.cpp
     src/screens/news/NewsFeedPanel.cpp
     src/screens/news/NewsFeedModel.cpp
     src/screens/news/NewsFeedDelegate.cpp
     src/screens/news/NewsDetailPanel.cpp
+    src/screens/news/NewsDetailText.cpp
     src/screens/news/NewsTickerStrip.cpp
     src/screens/news/dialogs/RssFeedManagerDialog.cpp
     src/screens/news/dialogs/RssFeedEditDialog.cpp
@@ -3078,6 +3080,7 @@ set_source_files_properties(
     src/screens/agent_config/HarnessListWidget.cpp
     src/screens/news/NewsCommandBar.cpp
     src/screens/news/NewsDetailPanel.cpp
+    src/screens/news/NewsDetailText.cpp
     src/screens/news/NewsFeedDelegate.cpp
     src/screens/news/NewsFeedModel.cpp
     src/screens/news/NewsFeedPanel.cpp

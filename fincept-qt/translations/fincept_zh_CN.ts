@@ -19323,6 +19323,37 @@ Click '+ Add' to add one.</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::NewsDetailText</name>
+    <message>
+        <source>No summary or article text available.</source>
+        <translation>暂无摘要或正文。</translation>
+    </message>
+    <message>
+        <source>TRANSLATE</source>
+        <translation>翻译</translation>
+    </message>
+    <message>
+        <source>Send the displayed summary and article text to Google Translate</source>
+        <translation>将当前显示的摘要和正文发送至 Google 翻译</translation>
+    </message>
+    <message>
+        <source>TRANSLATING…</source>
+        <translation>翻译中…</translation>
+    </message>
+    <message>
+        <source>TEXT UNCHANGED — RETRY</source>
+        <translation>译文与原文相同，点击重试</translation>
+    </message>
+    <message>
+        <source>SHOW ORIGINAL</source>
+        <translation>查看原文</translation>
+    </message>
+    <message>
+        <source>TRANSLATION FAILED — RETRY</source>
+        <translation>翻译失败，点击重试</translation>
+    </message>
+</context>
+<context>
     <name>fincept::screens::NewsFeedDelegate</name>
     <message>
         <source>BREAKING</source>

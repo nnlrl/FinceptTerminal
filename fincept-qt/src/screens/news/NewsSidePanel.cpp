@@ -1,5 +1,6 @@
 #include "screens/news/NewsSidePanel.h"
 
+#include "screens/news/NewsCompactHeadline.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/tables/BarCellDelegate.h"
 #include "ui/tables/DataTable.h"
@@ -25,33 +26,7 @@ int text_width(int chars, int offset, int weight = QFont::Normal) {
     return QFontMetrics(ui::fonts::font(offset, weight)).horizontalAdvance(QString(chars, QLatin1Char('M')));
 }
 
-/// A push button that shows as much of its text as fits and elides the rest
-/// (the full text is its tooltip), re-eliding when the drawer is resized —
-/// drawer rows used to be cut to a fixed 16–50 characters.
-class NewsElidedButton final : public QPushButton {
-  public:
-    NewsElidedButton(const QString& full, QWidget* parent) : QPushButton(parent), full_(full) {
-        setMinimumWidth(40);
-        setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
-        relabel();
-    }
-
-  protected:
-    void resizeEvent(QResizeEvent* e) override {
-        QPushButton::resizeEvent(e);
-        relabel();
-    }
-
-  private:
-    void relabel() {
-        const int w = std::max(20, width() - 14);
-        QString t = fontMetrics().elidedText(full_, Qt::ElideRight, w);
-        setText(t.replace(QLatin1Char('&'), QStringLiteral("&&"))); // '&' is a mnemonic marker
-    }
-    QString full_;
-};
-
-/// The QLabel counterpart of NewsElidedButton.
+/// A single-line label for non-article data.
 class NewsElidedLabel final : public QLabel {
   public:
     NewsElidedLabel(const QString& full, QWidget* parent) : QLabel(parent), full_(full) {
@@ -126,6 +101,7 @@ NewsSidePanel::NewsSidePanel(QWidget* parent) : QWidget(parent) {
 
     auto* content = new QWidget(scroll);
     content->setObjectName("newsDrawerContent");
+    content->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     auto* layout = new QVBoxLayout(content);
     layout->setContentsMargins(10, 8, 10, 8);
     layout->setSpacing(10);
@@ -367,12 +343,13 @@ void NewsSidePanel::update_top_stories(const QVector<services::NewsArticle>& top
     nsp_clear_layout(top_stories_layout_);
     for (int i = 0; i < top.size(); ++i) {
         const auto& article = top[i];
-        auto* btn = new NewsElidedButton(QString("%1. %2").arg(i + 1).arg(article.headline), this);
+        auto* btn = new QPushButton(this);
         btn->setObjectName("newsTopStoryBtn");
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setToolTip(article.headline + QLatin1Char('\n') + article.source + QStringLiteral(" · ") +
-                        (article.undated ? tr("undated")
-                                         : ui::formatting::relative(static_cast<qint64>(article.sort_ts))));
+        const auto meta = article.source + QStringLiteral(" · ") +
+                          (article.undated ? tr("undated")
+                                           : ui::formatting::relative(static_cast<qint64>(article.sort_ts)));
+        new NewsCompactHeadline(btn, article, QStringLiteral("%1. ").arg(i + 1), meta);
         // Priority stripe (left border) — a rule per priority in the screen's sheet.
         btn->setProperty("prio", services::priority_string(article.priority).toLower());
         connect(btn, &QPushButton::clicked, this, [this, article]() { emit article_clicked(article); });
@@ -710,10 +687,10 @@ void NewsSidePanel::render_saved() {
     const int shown = saved_show_all_ ? n : std::min(kSavedPreview, n);
     for (int i = 0; i < shown; ++i) {
         const auto& a = saved_all_[i];
-        auto* btn = new NewsElidedButton(a.headline, this);
+        auto* btn = new QPushButton(this);
         btn->setObjectName("newsTopStoryBtn");
-        btn->setToolTip(a.headline + "\n" + a.source + QStringLiteral(" · ") +
-                        ui::formatting::date_time(static_cast<qint64>(a.sort_ts)));
+        const auto meta = a.source + QStringLiteral(" · ") + ui::formatting::date_time(static_cast<qint64>(a.sort_ts));
+        new NewsCompactHeadline(btn, a, {}, meta);
         btn->setFlat(true);
         btn->setCursor(Qt::PointingHandCursor);
         connect(btn, &QPushButton::clicked, this, [this, a]() { emit article_clicked(a); });
