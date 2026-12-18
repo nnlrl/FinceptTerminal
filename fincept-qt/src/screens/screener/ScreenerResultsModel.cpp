@@ -2,6 +2,7 @@
 
 #include "ui/formatting/FormatWidgets.h"
 #include "ui/formatting/NumberFormat.h"
+#include "ui/market/MarketLabels.h"
 #include "ui/theme/Theme.h"
 
 #include <QColor>
@@ -109,7 +110,7 @@ void ScreenerResultsModel::apply_headers() {
     while (all.size() < kBaseColumnCount)
         all.append(QString());
     for (const auto& c : extra_)
-        all.append(c.label.toUpper());
+        all.append(ui::market_labels::catalog(c.label).toUpper());
     set_headers(all);
 }
 
@@ -148,7 +149,7 @@ QVariant ScreenerResultsModel::headerData(int section, Qt::Orientation o, int ro
             return section < base_tooltips_.size() ? QVariant(base_tooltips_.at(section)) : QVariant();
         const int i = section - kBaseColumnCount;
         if (i >= 0 && i < extra_.size())
-            return extra_[i].description;
+            return ui::market_labels::catalog(extra_[i].description);
         return {};
     }
     if (o == Qt::Horizontal && role == Qt::TextAlignmentRole)
@@ -157,10 +158,17 @@ QVariant ScreenerResultsModel::headerData(int section, Qt::Orientation o, int ro
 }
 
 QVariant ScreenerResultsModel::cell(const services::ScreenerRow& r, int col, int role) const {
-    if (role == SearchRole)
-        return col == ColSymbol ? QVariant(r.symbol + QLatin1Char(' ') + r.name + QLatin1Char(' ') + r.sector +
-                                           QLatin1Char(' ') + r.industry)
-                                : QVariant();
+    if (role == SearchRole) {
+        if (col != ColSymbol)
+            return {};
+        return QStringList{r.symbol,
+                           r.name,
+                           r.sector,
+                           r.industry,
+                           ui::market_labels::classification(r.sector),
+                           ui::market_labels::classification(r.industry)}
+            .join(QLatin1Char(' '));
+    }
     if (role == Qt::TextAlignmentRole)
         return int((is_numeric_column(col) ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter);
     if (col < kBaseColumnCount)
@@ -191,7 +199,9 @@ QVariant ScreenerResultsModel::base_cell(const services::ScreenerRow& r, int col
             if (role == SortRole)
                 return text_or_invalid(r.name);
             if (role == Qt::ToolTipRole)
-                return r.industry.isEmpty() ? r.name : r.name + QLatin1Char('\n') + r.industry;
+                return r.industry.isEmpty()
+                           ? r.name
+                           : r.name + QLatin1Char('\n') + ui::market_labels::classification(r.industry);
             return {};
         case ColPrice:
             if (role == Qt::DisplayRole)
@@ -242,11 +252,11 @@ QVariant ScreenerResultsModel::base_cell(const services::ScreenerRow& r, int col
             return {};
         case ColSector:
             if (role == Qt::DisplayRole)
-                return r.sector.isEmpty() ? QStringLiteral("—") : r.sector;
+                return r.sector.isEmpty() ? QStringLiteral("—") : ui::market_labels::classification(r.sector);
             if (role == SortRole)
                 return text_or_invalid(r.sector);
             if (role == Qt::ToolTipRole)
-                return r.industry;
+                return ui::market_labels::classification(r.industry);
             return {};
         case ColExchange:
             if (role == Qt::DisplayRole)

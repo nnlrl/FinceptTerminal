@@ -294,9 +294,15 @@ void GeopoliticsScreen::retranslateUi() {
     update_pager();
     if (legend_title_)
         legend_title_->setText(tr("LEGEND"));
-    // Combo's first row is the fixed "All Categories" entry (others are data).
-    if (category_combo_ && category_combo_->count() > 0)
-        category_combo_->setItemText(0, tr("All Categories"));
+    if (category_combo_) {
+        const auto& categories = have_categories_ ? last_categories_ : page_categories_;
+        const QSignalBlocker block(category_combo_);
+        const QString selected = category_combo_->currentData().toString();
+        fill_category_combo(categories);
+        if (selected.isEmpty())
+            category_combo_->setCurrentIndex(0);
+        rebuild_legend(categories);
+    }
 
     // Status bar — static label keys (values are tech/brand identifiers).
     if (status_source_lbl_)

@@ -4,6 +4,7 @@
 #include "services/fincept_data/FinceptDataParse.h"
 #include "storage/secure/SecureStorage.h"
 
+#include <QCoreApplication>
 #include <QSharedPointer>
 #include <QUrlQuery>
 
@@ -66,7 +67,8 @@ CompanyBatch company_calendar_request(CalendarKind kind, const QString& key, con
     const auto end = QDate::fromString(query.queryItemValue("end_date"), Qt::ISODate);
     const auto days = services::fincept_data::calendar_max_days(kind, !query.queryItemValue("symbol").isEmpty());
     if (!start.isValid() || !end.isValid() || start > end || start.daysTo(end) > days) {
-        reply(placeholder::request_error(QStringLiteral("Choose a valid calendar range of at most %1 days.").arg(days)));
+        reply(placeholder::request_error(
+            QCoreApplication::translate("DataSources", "Choose a valid calendar range of at most %1 days.").arg(days)));
         return {};
     }
     return CompanyBatch::create(CompanyCalendarRequest{kind, key, start, end, context, std::move(reply), {}, 0});
@@ -139,7 +141,8 @@ void fetch_finnhub_earnings(const QString& key, const QObject* context, placehol
         return;
     const auto token = SecureStorage::instance().read(QStringLiteral("FINNHUB_API_KEY"));
     if (!token.found() || token.value.trimmed().isEmpty()) {
-        batch->fail(QStringLiteral("Could not read FINNHUB_API_KEY from Settings › Credentials."));
+        batch->fail(
+            QCoreApplication::translate("DataSources", "Could not read FINNHUB_API_KEY from Settings › Credentials."));
         return;
     }
     const auto url = QStringLiteral("https://finnhub.io/api/v1/calendar/earnings?from=%1&to=%2")
@@ -153,8 +156,11 @@ void fetch_finnhub_earnings(const QString& key, const QObject* context, placehol
         [batch](const Result<QByteArray>& response) {
             if (response.is_err()) {
                 const auto status = HttpClient::response_status();
-                batch->fail(status > 0 ? QStringLiteral("Finnhub earnings request failed (HTTP %1).").arg(status)
-                                       : QStringLiteral("Could not reach the Finnhub earnings service."));
+                batch->fail(
+                    status > 0
+                        ? QCoreApplication::translate("DataSources", "Finnhub earnings request failed (HTTP %1).")
+                              .arg(status)
+                        : QCoreApplication::translate("DataSources", "Could not reach the Finnhub earnings service."));
                 return;
             }
             batch->finish(parse_finnhub_earnings(QJsonDocument::fromJson(response.value())));

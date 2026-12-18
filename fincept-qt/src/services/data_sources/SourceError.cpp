@@ -61,6 +61,13 @@ ErrorCode error_code_from_name(const QString& name) {
     return ErrorCode::Unknown;
 }
 
+QString error_code_label(const QString& name) {
+    const auto code = error_code_from_name(name);
+    if (code == ErrorCode::None || (code == ErrorCode::Unknown && name != QLatin1String("unknown")))
+        return name;
+    return SourceError::make(code, {}).title();
+}
+
 SourceError SourceError::make(ErrorCode code, const QString& message, const QString& field) {
     SourceError e;
     e.code = code;

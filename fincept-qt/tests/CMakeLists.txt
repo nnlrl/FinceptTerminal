@@ -530,10 +530,13 @@ fincept_add_test(tst_venue_symbols
 # its column registry (MarketColumns.cpp): Qt Core + core::instrument only.
 fincept_add_test(tst_markets_logic
     tst_markets_logic.cpp
+    "${PROJECT_SOURCE_DIR}/src/screens/watchlist/WatchlistColumns.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/markets/MarketColumns.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/instrument/SymbolInput.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/instrument/VenueSymbols.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp")
+add_dependencies(tst_markets_logic FinceptTerminal_lrelease)
+target_compile_definitions(tst_markets_logic PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 # src/screens/code_editor — the notebook model (.ipynb read/write/migration, exports, outputs): Qt Core only.
 fincept_add_test(tst_notebook_document
     tst_notebook_document.cpp
@@ -1155,6 +1158,16 @@ fincept_add_test(tst_data_mapping_engine
     "${PROJECT_SOURCE_DIR}/src/services/data_sources/TableParsers.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/data_mapping/MappingSpec.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/data_mapping/MappingEngine.cpp")
+fincept_add_test(tst_data_source_language tst_data_source_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/TabularData.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/SourceError.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/TableParsers.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/ConnectionProfiles.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_sources/RequestSigning.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_mapping/MappingSpec.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/data_mapping/MappingEngine.cpp")
+add_dependencies(tst_data_source_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_data_source_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 fincept_add_test(tst_data_source_drivers
     tst_data_source_drivers.cpp
     "${PROJECT_SOURCE_DIR}/src/services/data_sources/TabularData.cpp"
@@ -1284,6 +1297,13 @@ target_compile_definitions(tst_help_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BI
 fincept_add_test(tst_account_language tst_account_language.cpp)
 add_dependencies(tst_account_language FinceptTerminal_lrelease)
 target_compile_definitions(tst_account_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
+fincept_add_test(tst_dashboard_language tst_dashboard_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/ui/workspace/LayoutSaveAsDialog.cpp")
+target_link_libraries(tst_dashboard_language PRIVATE Qt6::Widgets)
+add_dependencies(tst_dashboard_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_dashboard_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_dashboard_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 fincept_add_test(tst_zh_rendering tst_zh_rendering.cpp)
 target_link_libraries(tst_zh_rendering PRIVATE Qt6::Widgets)

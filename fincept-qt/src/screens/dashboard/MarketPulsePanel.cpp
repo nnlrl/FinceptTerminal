@@ -688,13 +688,13 @@ QWidget* MarketPulsePanel::build_global_snapshot_section() {
 
     // Build stat rows — colors are applied by refresh_theme()
     struct RowDef {
-        const char* label;
+        QString label;
         StatRow& row;
         const char* symbol; // quote symbol the row is fed from (see rebuild_snapshot_from_cache)
     };
     RowDef defs[] = {
-        {"VIX", vix_row_, "^VIX"},       {"US 10Y", us10y_row_, "^TNX"}, {"DXY", dxy_row_, "DX-Y.NYB"},
-        {"GOLD", gold_row_, "GC=F"},     {"OIL WTI", oil_row_, "CL=F"},  {"BTC", btc_row_, "BTC-USD"},
+        {"VIX", vix_row_, "^VIX"},       {tr("US 10Y"), us10y_row_, "^TNX"}, {"DXY", dxy_row_, "DX-Y.NYB"},
+        {tr("GOLD"), gold_row_, "GC=F"},     {tr("OIL WTI"), oil_row_, "CL=F"},  {"BTC", btc_row_, "BTC-USD"},
     };
 
     for (auto& d : defs) {
@@ -1218,6 +1218,12 @@ void MarketPulsePanel::retranslateUi() {
     set_sh(sh_losers_);
     set_sh(sh_snapshot_);
     set_sh(sh_hours_);
+    if (us10y_row_.name_lbl)
+        us10y_row_.name_lbl->setText(tr("US 10Y"));
+    if (gold_row_.name_lbl)
+        gold_row_.name_lbl->setText(tr("GOLD"));
+    if (oil_row_.name_lbl)
+        oil_row_.name_lbl->setText(tr("OIL WTI"));
 
     // The risk regime label comes translated from RiskCompositeService.
     render_risk();

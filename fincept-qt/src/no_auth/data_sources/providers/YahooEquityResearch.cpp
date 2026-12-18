@@ -3,6 +3,8 @@
 #include "python/PythonRunner.h"
 #include "services/options/CurveDataService.h"
 
+#include <QCoreApplication>
+#include <QJsonObject>
 #include <QRegularExpression>
 #include <QUrlQuery>
 
@@ -17,7 +19,8 @@ void fetch_yahoo_equity(const QString& dataset, const QString& request_key, plac
     // Reject malformed requests without giving them a chance to be read as command flags.
     static const QRegularExpression yahoo_symbol(QStringLiteral("^[A-Z0-9^][A-Z0-9.^=-]{0,31}$"));
     if (!yahoo_symbol.match(symbol).hasMatch()) {
-        reply(placeholder::request_error(QStringLiteral("Enter a valid Yahoo Finance symbol.")));
+        reply(placeholder::request_error(
+            QCoreApplication::translate("DataSources", "Enter a valid Yahoo Finance symbol.")));
         return;
     }
 
@@ -26,7 +29,8 @@ void fetch_yahoo_equity(const QString& dataset, const QString& request_key, plac
         const QString expiration = query.queryItemValue(QStringLiteral("expiration"));
         if (!expiration.isEmpty()) {
             if (!QDate::fromString(expiration, Qt::ISODate).isValid()) {
-                reply(placeholder::request_error(QStringLiteral("Enter a valid option expiration date.")));
+                reply(placeholder::request_error(
+                    QCoreApplication::translate("DataSources", "Enter a valid option expiration date.")));
                 return;
             }
             args << QStringLiteral("--expiration") << expiration;
@@ -47,7 +51,8 @@ void fetch_yahoo_equity(const QString& dataset, const QString& request_key, plac
         [dataset, request_key, reply = std::move(reply)](python::PythonResult result) {
             const auto response = QJsonDocument::fromJson(result.output.toUtf8());
             if (!result.success && response.object().value(QStringLiteral("error")).toString().isEmpty()) {
-                reply(placeholder::request_error(QStringLiteral("The Yahoo Finance data script could not complete. Try again.")));
+                reply(placeholder::request_error(QCoreApplication::translate(
+                    "DataSources", "The Yahoo Finance data script could not complete. Try again.")));
                 return;
             }
             const auto curve = result.success && dataset == QLatin1String("options")

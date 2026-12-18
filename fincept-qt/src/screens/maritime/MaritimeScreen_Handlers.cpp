@@ -94,11 +94,16 @@ QString age_text(const PositionAge& a) {
         return QCoreApplication::translate("MaritimeScreen", "position age unknown");
     if (a.minutes < 0)
         return QCoreApplication::translate("MaritimeScreen", "just now");
-    if (a.minutes < 60)
-        return QCoreApplication::translate("MaritimeScreen", "%n min old", "", static_cast<int>(a.minutes));
-    if (a.minutes < 60 * 48)
-        return QCoreApplication::translate("MaritimeScreen", "%n hour(s) old", "", static_cast<int>(a.minutes / 60));
-    return QCoreApplication::translate("MaritimeScreen", "%n day(s) old", "", static_cast<int>(a.minutes / 1440));
+    if (a.minutes < 60) {
+        const int minutes = static_cast<int>(a.minutes);
+        return QCoreApplication::translate("MaritimeScreen", "%n min old", "", minutes);
+    }
+    if (a.minutes < 60 * 48) {
+        const int hours = static_cast<int>(a.minutes / 60);
+        return QCoreApplication::translate("MaritimeScreen", "%n hour(s) old", "", hours);
+    }
+    const int days = static_cast<int>(a.minutes / 1440);
+    return QCoreApplication::translate("MaritimeScreen", "%n day(s) old", "", days);
 }
 
 /// Anything older than this is flagged so the user doesn't trust the fix.
@@ -380,14 +385,15 @@ void MaritimeScreen::on_places_found(QVector<services::maritime::GeoPlace> place
     for (int i = 0; i < places.size(); ++i) {
         const auto& p = places[i];
         auto* name = new QTableWidgetItem(p.display_name);
-        name->setToolTip(QString("%1\nbbox: %2,%3 → %4,%5")
+        name->setData(Qt::UserRole, i);
+        name->setToolTip(tr("%1\nbbox: %2,%3 → %4,%5")
                              .arg(p.display_name)
                              .arg(p.min_lat, 0, 'f', 3)
                              .arg(p.min_lng, 0, 'f', 3)
                              .arg(p.max_lat, 0, 'f', 3)
                              .arg(p.max_lng, 0, 'f', 3));
         place_table_->setItem(i, 0, name);
-        place_table_->setItem(i, 1, new QTableWidgetItem(p.type));
+        place_table_->setItem(i, 1, new QTableWidgetItem(place_type_label(p.type)));
     }
     place_table_->setSortingEnabled(true);
     place_table_->resizeColumnsToContents();
@@ -814,8 +820,9 @@ void MaritimeScreen::on_ports_found(QVector<services::maritime::PortRecord> port
         // Name cell carries the LOCODE in its tooltip — that's a useful
         // detail without burning a column for fields most rows won't have.
         auto* name = new QTableWidgetItem(p.name);
+        name->setData(Qt::UserRole, i);
         if (!p.locode.isEmpty())
-            name->setToolTip(QString("%1\nUN/LOCODE: %2").arg(p.name, p.locode));
+            name->setToolTip(tr("%1\nUN/LOCODE: %2").arg(p.name, p.locode));
         ports_table_->setItem(i, 0, name);
         ports_table_->setItem(i, 1, new QTableWidgetItem(p.country));
         ports_table_->setItem(i, 2, new QTableWidgetItem(services::maritime::port_source_name(p.source)));
@@ -993,6 +1000,7 @@ void MaritimeScreen::update_credits(double remaining) {
     // < 0 = not reported (cache hits never report a balance — it would be stale).
     if (!credits_label_ || remaining < 0)
         return;
+    last_credits_ = remaining;
     credits_label_->setText(tr("CREDITS: %1").arg(auth::format_credits(remaining)));
     mt_set_tone(credits_label_, remaining < kMaritimeLowCredits ? "negative" : (remaining < 100.0 ? "amber" : "positive"));
     if (plans_btn_)
@@ -1053,7 +1061,7 @@ void MaritimeScreen::show_vessel_card(const VesselData& v) {
     }
     namespace fmt = fincept::ui::formatting;
     if (search_result_card_) {
-        search_result_card_->set_title(v.name.isEmpty() ? tr("SELECTED VESSEL") : v.name.toUpper());
+        search_result_card_->set_title(v.name.isEmpty() ? tr("SELECTED VESSEL") : v.name);
         search_result_card_->setVisible(true);
     }
     if (search_result_label_)

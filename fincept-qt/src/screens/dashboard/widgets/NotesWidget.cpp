@@ -1,6 +1,9 @@
 #include "screens/dashboard/widgets/NotesWidget.h"
 
 #include "screens/dashboard/canvas/DashboardTemplates.h"
+#include "screens/notes/NotesCardPainter.h"
+#include "screens/notes/NotesEditor.h"
+#include "screens/notes/NotesLogic.h"
 #include "storage/repositories/NotesRepository.h"
 #include "ui/theme/Theme.h"
 
@@ -37,14 +40,14 @@ QString notes_format_relative(const QString& iso) {
         return iso.left(10);
     const qint64 secs = dt.secsTo(QDateTime::currentDateTime());
     if (secs < 60)
-        return QStringLiteral("now");
+        return NotesWidget::tr("now");
     if (secs < 3600)
-        return QString::number(secs / 60) + QStringLiteral("m");
+        return NotesWidget::tr("%1m").arg(secs / 60);
     if (secs < 86400)
-        return QString::number(secs / 3600) + QStringLiteral("h");
+        return NotesWidget::tr("%1h").arg(secs / 3600);
     if (secs < qint64{7} * 86400)
-        return QString::number(secs / 86400) + QStringLiteral("d");
-    return dt.toString("MMM d");
+        return NotesWidget::tr("%1d").arg(secs / 86400);
+    return dt.toString(NotesWidget::tr("MMM d"));
 }
 
 QString priority_color(const QString& p) {
@@ -253,7 +256,9 @@ void NotesWidget::refresh_data() {
         const QString sgly = sentiment_glyph(note.sentiment);
         if (!sgly.isEmpty()) {
             auto* sent = new QLabel(sgly);
-            sent->setToolTip(note.sentiment);
+            sent->setToolTip(note.sentiment == "BULLISH" ? tr("Bullish")
+                           : note.sentiment == "BEARISH" ? tr("Bearish")
+                                                         : tr("Neutral"));
             sent->setStyleSheet(
                 QString("color:%1;font-size:" + fincept::ui::fonts::px(-4) + "px;background:transparent;").arg(sentiment_color(note.sentiment)));
             top->addWidget(sent);
@@ -267,14 +272,18 @@ void NotesWidget::refresh_data() {
 
         if (!note.priority.isEmpty()) {
             auto* prio = new QLabel(QStringLiteral("●"));
-            prio->setToolTip(QStringLiteral("Priority: ") + note.priority);
+            const auto priority = notes::priority_rank(note.priority) ? notes::priority_label(note.priority.toUpper())
+                                                                      : note.priority;
+            prio->setToolTip(tr("Priority: %1").arg(priority));
             prio->setStyleSheet(
                 QString("color:%1;font-size:" + fincept::ui::fonts::px(-5) + "px;background:transparent;").arg(priority_color(note.priority)));
             bot->addWidget(prio);
         }
 
         if (!note.category.isEmpty()) {
-            auto* cat = new QLabel(note.category);
+            auto* cat = new QLabel(notes::default_category_codes().contains(note.category)
+                                       ? notes::category_label(note.category)
+                                       : note.category);
             cat->setStyleSheet(
                 QString("color:%1;font-size:" + fincept::ui::fonts::px(-5) + "px;font-weight:600;background:transparent;").arg(ui::colors::CYAN()));
             bot->addWidget(cat);

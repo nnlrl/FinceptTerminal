@@ -88,8 +88,10 @@ void IndicatorParamDialog::setup_bollinger_ui() {
 void IndicatorParamDialog::setup_pivot_ui() {
     auto* form = new QFormLayout();
     pivot_combo_ = new QComboBox(this);
-    // Pivot calculation methods — fixed UI labels (not data values).
-    pivot_combo_->addItems({tr("Standard"), tr("Camarilla"), tr("Woodie"), tr("Fibonacci")});
+    pivot_combo_->addItem(tr("Standard"), "Standard");
+    pivot_combo_->addItem(tr("Camarilla"), "Camarilla");
+    pivot_combo_->addItem(tr("Woodie"), "Woodie");
+    pivot_combo_->addItem(tr("Fibonacci"), "Fibonacci");
     pivot_label_ = new QLabel(tr("Type:"), this);
     form->addRow(pivot_label_, pivot_combo_);
     qobject_cast<QVBoxLayout*>(layout())->insertLayout(0, form);
@@ -104,7 +106,7 @@ double IndicatorParamDialog::std_dev() const {
 }
 
 QString IndicatorParamDialog::pivot_type() const {
-    return pivot_combo_ ? pivot_combo_->currentText() : "Standard";
+    return pivot_combo_ ? pivot_combo_->currentData().toString() : "Standard";
 }
 
 } // namespace fincept::ui

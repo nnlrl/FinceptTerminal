@@ -680,7 +680,7 @@ void MarketsScreen::on_panel_delete(const QString& panel_id) {
     flush_config_save();
     build_grid();
     push_panel_symbols();
-    status_bar_->show_notice(tr("Removed the panel \"%1\".").arg(undo_.panel.title), tr("UNDO"), [this]() {
+    status_bar_->show_notice(tr("Removed the panel \"%1\".").arg(undo_.panel.display_title()), tr("UNDO"), [this]() {
         if (undo_.kind != Undo::Kind::Panel || config_by_id(undo_.panel.id))
             return;
         configs_.insert(std::clamp(undo_.panel_pos, 0, static_cast<int>(configs_.size())), undo_.panel);
@@ -742,8 +742,8 @@ void MarketsScreen::remove_symbol(const QString& panel_id, const QString& symbol
     undo_.panel_id = panel_id;
     undo_.symbol = symbol;
     undo_.index = at;
-    status_bar_->show_notice(tr("Removed %1 from %2.").arg(store_->display_name(symbol), p->config().title), tr("UNDO"),
-                             [this]() {
+    status_bar_->show_notice(tr("Removed %1 from %2.").arg(store_->display_name(symbol), p->config().display_title()),
+                             tr("UNDO"), [this]() {
                                  if (undo_.kind != Undo::Kind::Symbol)
                                      return;
                                  const Undo u = undo_;

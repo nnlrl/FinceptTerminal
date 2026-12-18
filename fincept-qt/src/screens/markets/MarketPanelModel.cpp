@@ -8,6 +8,7 @@
 #include "ui/formatting/DateFormat.h"
 #include "ui/formatting/FormatWidgets.h"
 #include "ui/formatting/NumberFormat.h"
+#include "ui/market/MarketLabels.h"
 #include "ui/tables/RangeBarDelegate.h"
 #include "ui/tables/SparklineDelegate.h"
 #include "ui/theme/Theme.h"
@@ -356,10 +357,12 @@ QString MarketPanelModel::row_tooltip(const QString& symbol, const MarketRow* r)
             lines << tr("Stale: last refreshed %1.").arg(fmt::relative(r->quote_ms / 1000));
             break;
         case RowState::FailedOld:
-            lines << tr("Last refresh failed - showing the last quote.\n%1\n%2").arg(r->error, mpm_retry_line(r->error));
+            lines << tr("Last refresh failed - showing the last quote.\n%1\n%2")
+                         .arg(ui::market_labels::quote_error(r->error, symbol), mpm_retry_line(r->error));
             break;
         case RowState::FailedNoData:
-            lines << tr("No quote: %1\n%2").arg(r->error, mpm_retry_line(r->error));
+            lines << tr("No quote: %1\n%2")
+                         .arg(ui::market_labels::quote_error(r->error, symbol), mpm_retry_line(r->error));
             break;
         case RowState::Ok:
             break;

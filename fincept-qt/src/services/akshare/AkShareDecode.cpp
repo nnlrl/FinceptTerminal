@@ -3,6 +3,7 @@
 #include "python/PythonRunner.h"
 #include "ui/widgets/AutoLoadPolicy.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -110,7 +111,7 @@ QueryResult decode_query(const fincept::python::PythonResult& py, const QString&
     QueryResult out;
     if (!py.success) {
         const QJsonObject failure = akdec_failure_json(py);
-        out.error = akdec_failure_message(py, failure, QStringLiteral("Query failed"));
+        out.error = akdec_failure_message(py, failure, QCoreApplication::translate("AkShareDecode", "Query failed"));
         out.error_type = akdec_error_type(failure);
         out.missing = akdec_missing(failure);
         return out;
@@ -120,10 +121,10 @@ QueryResult decode_query(const fincept::python::PythonResult& py, const QString&
     QString parse_error;
     switch (akdec_parse(py.output, &doc, &parse_error)) {
         case AkDecParse::NoJson:
-            out.error = QStringLiteral("No data from %1").arg(endpoint);
+            out.error = QCoreApplication::translate("AkShareDecode", "No data from %1").arg(endpoint);
             return out;
         case AkDecParse::Invalid:
-            out.error = QStringLiteral("JSON parse error: %1").arg(parse_error);
+            out.error = QCoreApplication::translate("AkShareDecode", "JSON parse error: %1").arg(parse_error);
             return out;
         case AkDecParse::Ok:
             break;
@@ -133,7 +134,7 @@ QueryResult decode_query(const fincept::python::PythonResult& py, const QString&
     if (akdec_has_error(obj.value(QLatin1String("error"))) ||
         (obj.contains(QLatin1String("success")) && !obj.value(QLatin1String("success")).toBool())) {
         const QString msg = akdec_error_text(obj.value(QLatin1String("error")));
-        out.error = msg.isEmpty() ? QStringLiteral("Query returned failure") : msg;
+        out.error = msg.isEmpty() ? QCoreApplication::translate("AkShareDecode", "Query returned failure") : msg;
         out.error_type = akdec_error_type(obj);
         out.missing = akdec_missing(obj);
         return out;
@@ -182,7 +183,8 @@ QueryResult decode_query(const fincept::python::PythonResult& py, const QString&
 EndpointsResult decode_endpoints(const fincept::python::PythonResult& py) {
     EndpointsResult out;
     if (!py.success) {
-        out.error = akdec_failure_message(py, akdec_failure_json(py), QStringLiteral("Endpoint listing failed"));
+        out.error = akdec_failure_message(py, akdec_failure_json(py),
+                                          QCoreApplication::translate("AkShareDecode", "Endpoint listing failed"));
         return out;
     }
 
@@ -190,12 +192,13 @@ EndpointsResult decode_endpoints(const fincept::python::PythonResult& py) {
     QString parse_error;
     const AkDecParse parsed = akdec_parse(py.output, &doc, &parse_error);
     if (parsed == AkDecParse::NoJson) {
-        out.error = QStringLiteral("Empty endpoint response");
+        out.error = QCoreApplication::translate("AkShareDecode", "Empty endpoint response");
         return out;
     }
     if (parsed == AkDecParse::Invalid || !doc.isObject()) {
-        out.error = QStringLiteral("Invalid endpoint JSON: %1")
-                        .arg(parse_error.isEmpty() ? QStringLiteral("not a JSON object") : parse_error);
+        out.error = QCoreApplication::translate("AkShareDecode", "Invalid endpoint JSON: %1")
+                        .arg(parse_error.isEmpty() ? QCoreApplication::translate("AkShareDecode", "not a JSON object")
+                                                   : parse_error);
         return out;
     }
 
@@ -205,7 +208,7 @@ EndpointsResult decode_endpoints(const fincept::python::PythonResult& py) {
     if (akdec_has_error(eobj.value(QLatin1String("error"))) ||
         (eobj.contains(QLatin1String("success")) && !eobj.value(QLatin1String("success")).toBool())) {
         const QString msg = akdec_error_text(eobj.value(QLatin1String("error")));
-        out.error = msg.isEmpty() ? QStringLiteral("Endpoint listing failed") : msg;
+        out.error = msg.isEmpty() ? QCoreApplication::translate("AkShareDecode", "Endpoint listing failed") : msg;
         return out;
     }
 

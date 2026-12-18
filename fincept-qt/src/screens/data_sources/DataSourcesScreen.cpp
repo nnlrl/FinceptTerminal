@@ -485,7 +485,7 @@ void DataSourcesScreen::reload(bool with_sources) {
                         while (self->category_filter_->count() > 1)
                             self->category_filter_->removeItem(1);
                         for (const QString& c : self->sources_model_->categories())
-                            self->category_filter_->addItem(c, c);
+                            self->category_filter_->addItem(source_label(c), c);
                         self->category_filter_->setCurrentIndex(std::max(0, self->category_filter_->findData(cur)));
                     }
                     self->sources_stack_->setCurrentWidget(self->sources_proxy_->rowCount() > 0
@@ -622,13 +622,13 @@ void DataSourcesScreen::show_type_card(const QString& type_id) {
     fincept::ui::EmptyState::Spec spec;
     spec.glyph = connector_code(*cfg);
     spec.glyph_tone = s.supported ? fincept::ui::EmptyState::Tone::Accent : fincept::ui::EmptyState::Tone::Neutral;
-    spec.title = cfg->name;
-    spec.message = cfg->description;
+    spec.title = source_label(cfg->name);
+    spec.message = source_label(cfg->description);
     const int saved = total_connections_for_provider(conns_model_->connections(), cfg->id);
     spec.details = {
         {tr("Works in this build"), s.supported ? tr("yes") : tr("no")},
         {tr("Reached through"), ds_driver_label(s.driver)},
-        {tr("Browse"), s.can_list ? (s.entity_label.isEmpty() ? tr("yes") : s.entity_label + QStringLiteral("s")) : tr("—")},
+        {tr("Browse"), s.can_list ? (s.entity_label.isEmpty() ? tr("yes") : tr("%1s").arg(s.entity_label)) : tr("—")},
         {tr("Query"), s.query_label.isEmpty() ? tr("—") : s.query_label},
         {tr("Saved connections"), QString::number(saved)},
     };

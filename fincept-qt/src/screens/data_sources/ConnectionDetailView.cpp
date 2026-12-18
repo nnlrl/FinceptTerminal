@@ -347,18 +347,21 @@ void ConnectionDetailView::update_from(const DataSource& ds) {
 }
 
 void ConnectionDetailView::update_header() {
-    const QString type_name = connector_ ? connector_->name : type_id_;
+    const QString type_name = connector_ ? source_label(connector_->name) : type_id_;
     if (id_.isEmpty()) {
         title_->setText(form_->current_name().isEmpty() ? tr("New %1 connection").arg(type_name)
                                                         : tr("New: %1").arg(form_->current_name()));
-        subtitle_->setText(connector_ ? QStringLiteral("%1 · %2").arg(type_name, category_label(connector_->category))
-                                      : type_name);
+        subtitle_->setText(
+            connector_ ? QStringLiteral("%1 · %2").arg(type_name, source_label(category_label(connector_->category)))
+                       : type_name);
         set_status_line(tr("Not saved yet. TEST sends a real request with the typed settings; SAVE keeps them."), "idle");
         return;
     }
     title_->setText(ds_.display_name.isEmpty() ? ds_.alias : ds_.display_name);
-    subtitle_->setText(QStringLiteral("%1 · %2%3").arg(type_name, connector_ ? category_label(connector_->category) : ds_.category,
-                                                       ds_.enabled ? QString() : tr(" · disabled")));
+    subtitle_->setText(QStringLiteral("%1 · %2%3")
+                           .arg(type_name,
+                                connector_ ? source_label(category_label(connector_->category)) : ds_.category,
+                                ds_.enabled ? QString() : tr(" · disabled")));
     if (ds_.last_status.isEmpty()) {
         set_status_line(tr("Not tested yet — TEST sends a real request (not a socket check)."), "idle");
     } else if (ds_.last_status == QLatin1String("ok")) {
@@ -370,7 +373,7 @@ void ConnectionDetailView::update_header() {
         set_status_line(t, "ok");
     } else {
         set_status_line(tr("● %1 · tested %2 · %3")
-                            .arg(ds_.last_code.isEmpty() ? tr("ERROR") : ds_.last_code.toUpper(),
+                            .arg(ds_.last_code.isEmpty() ? tr("ERROR") : dsrc::error_code_label(ds_.last_code),
                                  relative_time_text(ds_.last_tested_at), ds_.last_message),
                         "error");
     }
@@ -445,7 +448,7 @@ void ConnectionDetailView::on_test() {
                 self->data_stack_->setCurrentWidget(self->result_);
             }
         } else {
-            QString t = tr("● %1%2 · %3").arg(dsrc::error_code_name(reply.error.code).toUpper(), where, reply.error.message);
+            QString t = tr("● %1%2 · %3").arg(reply.error.title(), where, reply.error.message);
             if (!reply.error.fix.isEmpty())
                 t += QStringLiteral("  ") + reply.error.fix;
             self->set_status_line(t, "error");

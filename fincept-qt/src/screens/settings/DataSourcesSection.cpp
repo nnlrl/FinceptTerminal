@@ -4,6 +4,7 @@
 
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
+#include "screens/data_sources/DataSourceTypes.h"
 #include "screens/settings/SettingsRowHelpers.h"
 #include "screens/settings/SettingsStyles.h"
 #include "storage/repositories/DataSourceRepository.h"
@@ -270,7 +271,8 @@ QWidget* DataSourcesSection::build_content() {
                                    .arg(ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
             auto* ghl = new QHBoxLayout(grp);
             ghl->setContentsMargins(12, 0, 12, 0);
-            auto* glbl = new QLabel(it.key().toUpper() + QString("  (%1)").arg(it.value().size()));
+            auto* glbl = new QLabel(datasources::stored_category_label(it.key()).toUpper() +
+                                    QString("  (%1)").arg(it.value().size()));
             glbl->setStyleSheet(QString("color:%1;font-weight:700;letter-spacing:0.5px;background:transparent;")
                                     .arg(ui::colors::AMBER_DIM()));
             ghl->addWidget(glbl);
@@ -302,7 +304,8 @@ QWidget* DataSourcesSection::build_content() {
                         .arg(ui::colors::TEXT_SECONDARY(), ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
                 rhl->addWidget(badge);
 
-                auto* cat_lbl = new QLabel(ds.category.isEmpty() ? "—" : ds.category);
+                auto* cat_lbl =
+                    new QLabel(ds.category.isEmpty() ? "—" : datasources::stored_category_label(ds.category));
                 cat_lbl->setFixedWidth(col_w(80));
                 cat_lbl->setAlignment(Qt::AlignCenter);
                 cat_lbl->setStyleSheet(QString("color:%1;background:transparent;").arg(ui::colors::TEXT_TERTIARY()));

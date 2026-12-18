@@ -52,15 +52,20 @@ inline fincept::auth::RefusalLatch::Kind geo_svc_publish_error(const QString& to
     const int status = HttpClient::status_from_error(message.toStdString());
     auto& hub = fincept::datahub::DataHub::instance();
     if (status == 401) {
-        hub.publish_error(topic, QStringLiteral("Sign in to Fincept to load geopolitics events."), kGeoSvcRefusedRetry);
+        hub.publish_error(topic,
+                          QCoreApplication::translate("fincept::services::geo::GeopoliticsService",
+                                                      "Sign in to Fincept to load geopolitics events."),
+                          kGeoSvcRefusedRetry);
         return Kind::Access;
     }
     if (status == 402) {
         // On Free the message also says what Pro changes for events (included).
         hub.publish_error(topic,
                           fincept::billing::PlanAccess::instance().with_upgrade_note(
-                              QStringLiteral("Out of Fincept credits (3 per update). Top up or upgrade in Plans & "
-                                             "Pricing, then refresh — paused until then."),
+                              QCoreApplication::translate(
+                                  "fincept::services::geo::GeopoliticsService",
+                                  "Out of Fincept credits (3 per update). Top up or upgrade in Plans & "
+                                  "Pricing, then refresh — paused until then."),
                               QStringLiteral("news_events")),
                           kGeoSvcRefusedRetry);
         return Kind::Credits;
@@ -697,7 +702,7 @@ void GeopoliticsService::refresh(const QStringList& topics) {
             if (topic == QStringLiteral("geopolitics:events") || topic == QStringLiteral("geopolitics:countries") ||
                 topic == QStringLiteral("geopolitics:categories") || topic == QStringLiteral("geopolitics:cities")) {
                 fincept::datahub::DataHub::instance().publish_error(
-                    topic, QStringLiteral("Sign in to Fincept to load geopolitics events."), kGeoSvcRefusedRetry);
+                    topic, tr("Sign in to Fincept to load geopolitics events."), kGeoSvcRefusedRetry);
                 note_hub_refusal(topic, auth::RefusalLatch::Kind::Access);
             }
         }

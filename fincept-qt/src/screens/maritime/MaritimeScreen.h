@@ -182,6 +182,7 @@ class MaritimeScreen : public QWidget, public IStatefulScreen, public fincept::s
     // Top bar widgets (needed for apply_theme)
     QWidget* top_bar_ = nullptr;
     QLabel* brand_label_ = nullptr;
+    double last_credits_ = -1;
     QLabel* credits_label_ = nullptr;
     QPushButton* plans_btn_ = nullptr; // Plans & Pricing — shown when credits run low / out
     QLabel* not_found_label_ = nullptr; // shown when multi-vessel returns missing IMOs

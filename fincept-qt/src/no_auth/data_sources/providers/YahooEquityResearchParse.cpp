@@ -2,6 +2,7 @@
 #include "services/options/OptionModels.h"
 #include "services/options/OptionPricing.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QTimeZone>
@@ -154,7 +155,9 @@ QJsonDocument yahoo_equity_envelope(const QJsonDocument& response, const QString
     if (!result.value("success").toBool() || !result.value("data").isObject()) {
         const QString message = result.value("error").toString(result.value("message").toString());
         return placeholder::request_error(
-            message.isEmpty() ? QStringLiteral("Yahoo Finance returned an invalid response.") : message);
+            message.isEmpty()
+                ? QCoreApplication::translate("DataSources", "Yahoo Finance returned an invalid response.")
+                : message);
     }
 
     auto data = result.value("data").toObject();

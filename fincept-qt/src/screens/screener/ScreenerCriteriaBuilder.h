@@ -41,7 +41,7 @@ class ScreenerCriteriaBuilder : public QWidget {
     /// The default new screen: US major exchanges, market cap >= 2B, largest first.
     void reset_to_default();
 
-    /// Plain-English label of a catalogue field id (falls back to the id).
+    /// Localized label of a catalogue field id (falls back to the id).
     QString field_label(const QString& id) const;
 
   signals:

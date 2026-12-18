@@ -367,7 +367,7 @@ void MaritimeVesselsWidget::on_vessel(const QString& imo, const QVariant& v) {
     const QString display_name = vd.name.isEmpty() ? (QStringLiteral("IMO ") + imo) : vd.name;
     it->name->setText(display_name);
     it->name->setToolTip(QStringLiteral("IMO ") + imo +
-                         (vd.last_updated.isEmpty() ? QString() : QStringLiteral("\nUpdated: ") + vd.last_updated));
+                         (vd.last_updated.isEmpty() ? QString() : tr("\nUpdated: %1").arg(vd.last_updated)));
 
     QString from = vd.from_port.isEmpty() ? QStringLiteral("?") : vd.from_port;
     QString to = vd.to_port.isEmpty() ? QStringLiteral("?") : vd.to_port;

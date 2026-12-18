@@ -9,6 +9,7 @@
 #include "services/data_sources/ConnectionDrivers.h"
 #include "ui/theme/Theme.h"
 
+#include <QCoreApplication>
 #include <QHash>
 #include <QSet>
 
@@ -74,15 +75,15 @@ QVector<SourceRow> build_source_rows(const QVector<DataSource>& connections) {
         SourceRow r;
         r.kind = SourceKind::Type;
         r.id = cfg.id;
-        r.title = cfg.name;
+        r.title = source_label(cfg.name);
         r.category = category_label(cfg.category);
-        r.description = cfg.description;
+        r.description = source_label(cfg.description);
         r.saved = saved.value(cfg.id);
         const dsrc::TypeSupport s = dsrc::effective_support(cfg.id);
         if (s.supported) {
             r.health = SourceHealth::Works;
             r.health_text = QObject::tr("works here");
-            r.reason = s.parity.isEmpty() ? cfg.description : cfg.description + QStringLiteral("\n\n") + s.parity;
+            r.reason = s.parity.isEmpty() ? r.description : r.description + QStringLiteral("\n\n") + s.parity;
         } else if (s.driver == dsrc::DriverKind::Sql) {
             r.health = SourceHealth::NeedsDriver;
             r.health_text = QObject::tr("driver missing");
@@ -93,6 +94,7 @@ QVector<SourceRow> build_source_rows(const QVector<DataSource>& connections) {
             r.reason = s.fix.isEmpty() ? s.reason : s.reason + QStringLiteral("\n") + s.fix;
         }
         r.search = QStringLiteral("%1 %2 %3 %4 %5").arg(cfg.name, cfg.id, r.category, cfg.description, r.health_text).toLower();
+        r.search += QStringLiteral(" %1 %2 %3").arg(r.title, source_label(r.category), r.description).toLower();
         rows.append(r);
     }
 
@@ -105,11 +107,11 @@ QVector<SourceRow> build_source_rows(const QVector<DataSource>& connections) {
             r.id = c.name;
             r.title = c.title;
             r.category = c.category;
-            r.description = c.description;
+            r.description = source_label(c.description);
             if (!c.broken.isEmpty()) {
                 r.health = SourceHealth::Broken;
                 r.health_text = QObject::tr("upstream broken");
-                r.reason = c.broken;
+                r.reason = source_label(c.broken);
             } else {
                 switch (catalog.key_state(c)) {
                     case conn::KeyState::NotNeeded:
@@ -146,6 +148,7 @@ QVector<SourceRow> build_source_rows(const QVector<DataSource>& connections) {
                            .arg(c.title, c.name, c.category, c.region, c.description, c.env_keys.join(QLatin1Char(' ')),
                                 c.command_names().join(QLatin1Char(' ')))
                            .toLower();
+            r.search += QStringLiteral(" %1 %2 %3").arg(r.title, source_label(r.category), r.description).toLower();
             rows.append(r);
         }
     }
@@ -225,7 +228,7 @@ QVariant SourceCatalogModel::data(const QModelIndex& index, int role) const {
                 return r->kind == SourceKind::Type && r->saved > 0 ? QStringLiteral("%1  (%2)").arg(r->title).arg(r->saved)
                                                                      : r->title;
             if (index.column() == ColCategory)
-                return r->category;
+                return source_label(r->category);
             if (index.column() == ColStatus)
                 return r->health_text;
             return {};
@@ -374,24 +377,30 @@ QVariant ConnectionListModel::data(const QModelIndex& index, int role) const {
                 case ColName:
                     return d.display_name.isEmpty() ? d.alias : d.display_name;
                 case ColType:
-                    return cfg ? cfg->name : d.provider;
+                    return cfg ? source_label(cfg->name) : d.provider;
                 case ColStatus:
                     if (!d.enabled)
-                        return tr("disabled");
+                        return QCoreApplication::translate("ConnectionListModel", "disabled");
                     if (!tested)
-                        return tr("not tested");
-                    return ok ? tr("OK") : (d.last_code.isEmpty() ? tr("error") : d.last_code);
+                        return QCoreApplication::translate("ConnectionListModel", "not tested");
+                    return ok ? QCoreApplication::translate("ConnectionListModel", "OK")
+                              : (d.last_code.isEmpty() ? QCoreApplication::translate("ConnectionListModel", "error")
+                                                       : dsrc::error_code_label(d.last_code));
                 case ColTested:
                     return relative_time_text(d.last_tested_at);
                 case ColLatency:
-                    return ok && d.last_latency_ms >= 0 ? tr("%1 ms").arg(d.last_latency_ms) : QString();
+                    return ok && d.last_latency_ms >= 0
+                               ? QCoreApplication::translate("ConnectionListModel", "%1 ms").arg(d.last_latency_ms)
+                               : QString();
                 default:
                     return {};
             }
         case Qt::ToolTipRole:
             if (index.column() == ColStatus || index.column() == ColTested)
-                return tested ? d.last_message : tr("Select it and press TEST to check it for real");
-            return d.description;
+                return tested ? d.last_message
+                              : QCoreApplication::translate("ConnectionListModel",
+                                                            "Select it and press TEST to check it for real");
+            return cfg && cfg->description == d.description ? source_label(d.description) : d.description;
         case Qt::ForegroundRole:
             if (index.column() == ColStatus) {
                 if (!d.enabled || !tested)
@@ -434,15 +443,15 @@ QVariant ConnectionListModel::headerData(int section, Qt::Orientation orientatio
         return {};
     switch (section) {
         case ColName:
-            return tr("NAME");
+            return QCoreApplication::translate("ConnectionListModel", "NAME");
         case ColType:
-            return tr("TYPE");
+            return QCoreApplication::translate("ConnectionListModel", "TYPE");
         case ColStatus:
-            return tr("STATUS");
+            return QCoreApplication::translate("ConnectionListModel", "STATUS");
         case ColTested:
-            return tr("LAST TEST");
+            return QCoreApplication::translate("ConnectionListModel", "LAST TEST");
         case ColLatency:
-            return tr("LATENCY");
+            return QCoreApplication::translate("ConnectionListModel", "LATENCY");
         default:
             return {};
     }
