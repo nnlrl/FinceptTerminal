@@ -39,7 +39,8 @@ SourceStatus credential_status(const QString& credential) {
 
 SourceStatus resolve_status(const Source& source, QHash<QString, SourceStatus>* credentials) {
     if (!source.unavailable_reason.isEmpty())
-        return {Status::Unavailable, source.unavailable_reason};
+        return {Status::Unavailable,
+                QCoreApplication::translate("DatasetCatalog", source.unavailable_reason.toUtf8().constData())};
     if (!source.fetch && !source.stream)
         return {Status::Unavailable, QCoreApplication::translate("DataSources", "This source is not connected.")};
     for (const auto& key : {source.credential, source.additional_credential}) {

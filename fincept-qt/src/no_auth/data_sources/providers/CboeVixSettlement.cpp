@@ -2,6 +2,7 @@
 
 #include "network/http/HttpClient.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QTimeZone>
 
@@ -10,7 +11,8 @@ namespace {
 
 void request_settlement(QDate date, int days_left, const QObject* context, placeholder::Reply reply) {
     if (days_left == 0) {
-        reply(placeholder::request_error(QStringLiteral("Cboe published no VX settlements in the past week.")));
+        reply(placeholder::request_error(
+            QCoreApplication::translate("DataSources", "Cboe published no VX settlements in the past week.")));
         return;
     }
     const auto url = QStringLiteral("https://www.cboe.com/us/futures/market_statistics/settlement/csv?dt=%1")
@@ -20,7 +22,8 @@ void request_settlement(QDate date, int days_left, const QObject* context, place
         [date, days_left, context, reply = std::move(reply)](const Result<QByteArray>& response) {
             if (response.is_err()) {
                 reply(placeholder::request_error(
-                    QStringLiteral("Cboe settlement request failed: %1").arg(QString::fromStdString(response.error()))));
+                    QCoreApplication::translate("DataSources", "Cboe settlement request failed: %1")
+                        .arg(QString::fromStdString(response.error()))));
                 return;
             }
             const auto result = parse_cboe_vix_settlement(response.value(), date);

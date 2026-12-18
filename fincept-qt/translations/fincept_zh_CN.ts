@@ -3741,6 +3741,332 @@ Technical details are in the log file:
         <source>%1% of range</source>
         <translation>占区间的 %1%</translation>
     </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Catalogue connector</source>
+        <translation>目录连接器</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>%1 h</source>
+        <translation>%1 小时</translation>
+    </message>
+    <message>
+        <source>ADD KEY</source>
+        <translation>添加密钥</translation>
+    </message>
+    <message>
+        <source>CHECK KEY</source>
+        <translation>检查密钥</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>密钥</translation>
+    </message>
+    <message>
+        <source>NEEDED</source>
+        <translation>必需</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Data files (%1)</source>
+        <translation>数据文件 (%1)</translation>
+    </message>
+    <message>
+        <source>works here</source>
+        <translation>本机可用</translation>
+    </message>
+    <message>
+        <source>driver missing</source>
+        <translation>缺少驱动</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>upstream broken</source>
+        <translation>上游故障</translation>
+    </message>
+    <message>
+        <source>no key needed</source>
+        <translation>无需密钥</translation>
+    </message>
+    <message>
+        <source>key ready</source>
+        <translation>密钥就绪</translation>
+    </message>
+    <message>
+        <source>key partly set</source>
+        <translation>密钥未配齐</translation>
+    </message>
+    <message>
+        <source>key missing</source>
+        <translation>缺少密钥</translation>
+    </message>
+    <message>
+        <source>optional key</source>
+        <translation>密钥可选</translation>
+    </message>
+    <message>
+        <source>key unknown</source>
+        <translation>密钥状态未知</translation>
+    </message>
+    <message>
+        <source>key unreadable</source>
+        <translation>无法读取密钥</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1</source>
+        <translation>无法读取安全存储：%1</translation>
+    </message>
+    <message>
+        <source>HTTP API</source>
+        <translation>HTTP 接口</translation>
+    </message>
+    <message>
+        <source>Server-Sent Events</source>
+        <translation>服务器发送事件（SSE）</translation>
+    </message>
+    <message>
+        <source>WebSocket sample</source>
+        <translation>WebSocket 样本</translation>
+    </message>
+    <message>
+        <source>Local file (read-only)</source>
+        <translation>本地文件（只读）</translation>
+    </message>
+    <message>
+        <source>SQL driver</source>
+        <translation>SQL 驱动</translation>
+    </message>
+    <message>
+        <source>Redis protocol</source>
+        <translation>Redis 协议</translation>
+    </message>
+    <message>
+        <source>Memcached protocol</source>
+        <translation>Memcached 协议</translation>
+    </message>
+    <message>
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>%1 分钟前</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>%1 小时前</translation>
+    </message>
+    <message>
+        <source>The source did not answer.</source>
+        <translation>数据源未响应。</translation>
+    </message>
+    <message>
+        <source>More: %1</source>
+        <translation>更多信息：%1</translation>
+    </message>
+    <message>
+        <source>EDIT SETTINGS</source>
+        <translation>编辑设置</translation>
+    </message>
+    <message>
+        <source>The service limits how often it may be called</source>
+        <translation>此服务限制调用频率</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <source>EDIT INPUTS</source>
+        <translation>编辑输入</translation>
+    </message>
+    <message>
+        <source>No rows for this request</source>
+        <translation>本次请求没有返回数据行</translation>
+    </message>
+    <message>
+        <source>Needs a paid plan</source>
+        <translation>需要付费方案</translation>
+    </message>
+    <message>
+        <source>This endpoint is paid; the terminal uses free data only. Try another command.</source>
+        <translation>此接口需要付费，终端仅使用免费数据。请尝试其他命令。</translation>
+    </message>
+    <message>
+        <source>Could not load</source>
+        <translation>加载失败</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json);;All files (*)</source>
+        <translation>JSON 文件 (*.json);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Export connections</source>
+        <translation>导出连接</translation>
+    </message>
+    <message>
+        <source>Connection settings are exported. What about their secrets (passwords, API keys, tokens, auth headers)?</source>
+        <translation>将导出连接设置。如何处理其中的敏感信息（密码、API 密钥、令牌、认证请求头）？</translation>
+    </message>
+    <message>
+        <source>Leave secrets out (recommended) — re-enter them after import</source>
+        <translation>排除敏感信息（推荐），导入后重新输入</translation>
+    </message>
+    <message>
+        <source>Include secrets, encrypted with a passphrase</source>
+        <translation>包含敏感信息，使用口令加密</translation>
+    </message>
+    <message>
+        <source>Passphrase (at least 8 characters)</source>
+        <translation>口令（至少 8 个字符）</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>再次输入口令</translation>
+    </message>
+    <message>
+        <source>The passphrase is not stored anywhere: without it the secrets in the file cannot be read — by anyone, including you.</source>
+        <translation>口令不会保存到任何位置。若丢失口令，包括你在内的任何人都无法读取文件中的敏感信息。</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>导出…</translation>
+    </message>
+    <message>
+        <source>The passphrase needs at least 8 characters.</source>
+        <translation>口令至少需要 8 个字符。</translation>
+    </message>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>两次输入的口令不一致。</translation>
+    </message>
+    <message>
+        <source>Import connections</source>
+        <translation>导入连接</translation>
+    </message>
+    <message>
+        <source>This file holds encrypted secrets. Enter the passphrase it was exported with, or import the connections without their secrets.</source>
+        <translation>文件包含加密的敏感信息。请输入导出时的口令，或选择仅导入连接。</translation>
+    </message>
+    <message>
+        <source>Import with secrets</source>
+        <translation>同时导入敏感信息</translation>
+    </message>
+    <message>
+        <source>Import without secrets</source>
+        <translation>不导入敏感信息</translation>
+    </message>
+    <message>
+        <source>The file has no connections to import.</source>
+        <translation>文件中没有可导入的连接。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Import %n connection(s) from %1?</source>
+        <translation>
+            <numerusform>从 %1 导入 %n 个连接吗？</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n secret(s) restored.</source>
+        <translation>
+            <numerusform>已恢复 %n 项敏感信息。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n secret(s) are not in the file — re-enter them after import.</source>
+        <translation>
+            <numerusform>文件中缺少 %n 项敏感信息，请在导入后重新输入。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Only import files you created or trust: a connection can point at any host.</source>
+        <translation>请仅导入自己创建或信任的文件，连接可能指向任意主机。</translation>
+    </message>
+    <message>
+        <source>Imported %1 connection(s), skipped %2.</source>
+        <translation>已导入 %1 个连接，跳过 %2 个。</translation>
+    </message>
+    <message>
+        <source>%1 named a connection type this version does not have.</source>
+        <translation>其中 %1 个连接使用当前版本不支持的类型。</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase — nothing was imported.</source>
+        <translation>口令错误，未导入任何内容。</translation>
+    </message>
+    <message>
+        <source>Could not read the connections: %1</source>
+        <translation>无法读取连接：%1</translation>
+    </message>
+    <message>
+        <source>Could not write %1: %2</source>
+        <translation>无法写入 %1：%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n connection(s) were exported without secrets: secure storage could not be read for them.</source>
+        <translation>
+            <numerusform>%n 个连接因无法读取安全存储，导出时未包含敏感信息。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Exported %1 connection(s) to %2 · %3 secret(s) encrypted with your passphrase.</source>
+        <translation>已将 %1 个连接导出至 %2 · %3 项敏感信息已使用口令加密。</translation>
+    </message>
+    <message>
+        <source>Exported %1 connection(s) to %2 · %3 secret(s) left out.</source>
+        <translation>已将 %1 个连接导出至 %2 · 已排除 %3 项敏感信息。</translation>
+    </message>
+    <message>
+        <source>Could not open %1: %2</source>
+        <translation>无法打开 %1：%2</translation>
+    </message>
+    <message>
+        <source>%1 is too large for a connections file</source>
+        <translation>%1 超过连接文件大小限制</translation>
+    </message>
+    <message>
+        <source>Save connection template</source>
+        <translation>保存连接模板</translation>
+    </message>
+    <message>
+        <source>Could not write to:
+%1
+
+%2</source>
+        <translation>无法写入：
+%1
+
+%2</translation>
+    </message>
+    <message>
+        <source>CSV / text (*.csv *.tsv *.txt)</source>
+        <translation>CSV / 文本 (*.csv *.tsv *.txt)</translation>
+    </message>
+    <message>
+        <source>Excel workbooks (*.xlsx *.xlsm *.xls)</source>
+        <translation>Excel 工作簿 (*.xlsx *.xlsm *.xls)</translation>
+    </message>
+    <message>
+        <source>SQLite databases (*.db *.sqlite *.sqlite3 *.db3)</source>
+        <translation>SQLite 数据库 (*.db *.sqlite *.sqlite3 *.db3)</translation>
+    </message>
 </context>
 <context>
     <name>QuantModulePanel</name>
@@ -8736,11 +9062,11 @@ Note: column headers are in Chinese as provided by the source</source>
     <name>fincept::screens::AkShareScreen</name>
     <message>
         <source>AKSHARE DATA EXPLORER</source>
-        <translation>AKSHARE 数据浏览器</translation>
+        <translation>AKShare 数据浏览器</translation>
     </message>
     <message>
         <source>1000+ CHINESE &amp; GLOBAL FINANCIAL DATA ENDPOINTS</source>
-        <translation>1000+ 中国及全球金融数据端点</translation>
+        <translation>1,000 多个中国及全球金融数据接口</translation>
     </message>
     <message>
         <source>FREE API</source>
@@ -8748,13 +9074,13 @@ Note: column headers are in Chinese as provided by the source</source>
     </message>
     <message>
         <source>Search endpoints...</source>
-        <translation>搜索端点…</translation>
+        <translation>搜索接口…</translation>
     </message>
     <message>
         <source>Select a data source above
 to load available endpoints</source>
         <translation>在上方选择数据源
-以加载可用端点</translation>
+以加载可用接口</translation>
     </message>
     <message>
         <source>SYMBOL</source>
@@ -8790,7 +9116,7 @@ to load available endpoints</source>
     </message>
     <message>
         <source>AKSHARE DATA</source>
-        <translation>AKSHARE 数据</translation>
+        <translation>AKShare 数据</translation>
     </message>
     <message>
         <source>SOURCE: --</source>
@@ -8798,7 +9124,7 @@ to load available endpoints</source>
     </message>
     <message>
         <source>%1 endpoints</source>
-        <translation>%1 个端点</translation>
+        <translation>%1 个接口</translation>
     </message>
     <message>
         <source>Ready</source>
@@ -8810,15 +9136,15 @@ to load available endpoints</source>
     </message>
     <message>
         <source>Loading endpoints...</source>
-        <translation>正在加载端点…</translation>
+        <translation>正在加载接口…</translation>
     </message>
     <message>
         <source>Failed to load endpoints</source>
-        <translation>加载端点失败</translation>
+        <translation>加载接口失败</translation>
     </message>
     <message>
         <source>Select an endpoint</source>
-        <translation>选择一个端点</translation>
+        <translation>选择一个接口</translation>
     </message>
     <message>
         <source>%1 records</source>
@@ -8851,6 +9177,410 @@ to load available endpoints</source>
     <message>
         <source>Loading...</source>
         <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>e.g. 000001</source>
+        <translation>例如 000001</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Bar size for endpoints that take a daily / weekly / monthly period</source>
+        <translation>适用于支持日、周、月周期的接口，指定 K 线周期</translation>
+    </message>
+    <message>
+        <source>Filter endpoints</source>
+        <translation>筛选接口</translation>
+    </message>
+    <message>
+        <source>Available endpoints</source>
+        <translation>可用接口</translation>
+    </message>
+    <message>
+        <source>Symbol parameter</source>
+        <translation>证券代码参数</translation>
+    </message>
+    <message>
+        <source>Start date parameter</source>
+        <translation>开始日期参数</translation>
+    </message>
+    <message>
+        <source>End date parameter</source>
+        <translation>结束日期参数</translation>
+    </message>
+    <message>
+        <source>Period parameter</source>
+        <translation>周期参数</translation>
+    </message>
+    <message>
+        <source>Execute query</source>
+        <translation>执行查询</translation>
+    </message>
+    <message>
+        <source>Querying %1 · %2…</source>
+        <translation>正在查询 %1 · %2…</translation>
+    </message>
+    <message>
+        <source>Loading the endpoint list of %1…</source>
+        <translation>正在加载 %1 的接口列表…</translation>
+    </message>
+    <message>
+        <source>Loading endpoints…</source>
+        <translation>正在加载接口…</translation>
+    </message>
+    <message>
+        <source>%1 — not used by this endpoint: %2</source>
+        <translation>%1 — 此接口不使用该参数：%2</translation>
+    </message>
+    <message>
+        <source>The endpoint list of %1 did not load.</source>
+        <translation>未能加载 %1 的接口列表。</translation>
+    </message>
+    <message>
+        <source>Could not list endpoints</source>
+        <translation>无法列出接口</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>%1 publishes no endpoints.</source>
+        <translation>%1 未提供接口。</translation>
+    </message>
+    <message>
+        <source>No endpoints</source>
+        <translation>没有可用接口</translation>
+    </message>
+    <message>
+        <source>No match</source>
+        <translation>无匹配结果</translation>
+    </message>
+    <message>
+        <source>No endpoint matches “%1”.</source>
+        <translation>没有与“%1”匹配的接口。</translation>
+    </message>
+    <message>
+        <source>CLEAR SEARCH</source>
+        <translation>清除搜索</translation>
+    </message>
+    <message>
+        <source>The endpoint list did not load, so there is nothing to run yet.</source>
+        <translation>接口列表加载失败，暂时无法执行查询。</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>%1 publishes no endpoints to query.</source>
+        <translation>%1 没有可供查询的接口。</translation>
+    </message>
+    <message>
+        <source>No endpoint selected</source>
+        <translation>尚未选择接口</translation>
+    </message>
+    <message>
+        <source>Pick an endpoint in the list on the left.</source>
+        <translation>请在左侧列表中选择接口。</translation>
+    </message>
+    <message>
+        <source>No data for these inputs</source>
+        <translation>当前参数下没有数据</translation>
+    </message>
+    <message>
+        <source>%1 answered with an empty table — the market may be closed for the day, or the parameters match nothing. Try another date or symbol.</source>
+        <translation>%1 返回空表。当天可能休市，或没有符合参数的数据。请换个日期或证券代码。</translation>
+    </message>
+    <message>
+        <source>RUN AGAIN</source>
+        <translation>重新运行</translation>
+    </message>
+    <message>
+        <source>The query failed.</source>
+        <translation>查询失败。</translation>
+    </message>
+    <message>
+        <source>%1 needs an input</source>
+        <translation>%1 需要输入参数</translation>
+    </message>
+    <message>
+        <source>It needs a value for: %1. Type it in the box above and press EXECUTE.</source>
+        <translation>请在上方输入 %1 的值，然后点击“执行”。</translation>
+    </message>
+    <message>
+        <source>RUN WITH %1</source>
+        <translation>使用 %1 运行</translation>
+    </message>
+    <message>
+        <source>Sample symbol</source>
+        <translation>示例代码</translation>
+    </message>
+    <message>
+        <source>TRY IT WITH</source>
+        <translation>试用示例</translation>
+    </message>
+    <message>
+        <source>The AKShare Python package is not installed in the terminal's Python environment.</source>
+        <translation>终端的 Python 环境中未安装 AKShare 包。</translation>
+    </message>
+    <message>
+        <source>AKShare is not installed</source>
+        <translation>尚未安装 AKShare</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; PYTHON</source>
+        <translation>打开设置 &gt; Python</translation>
+    </message>
+    <message>
+        <source>%1 is not available here</source>
+        <translation>此处无法使用 %1</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>The data source did not answer</source>
+        <translation>数据源未响应</translation>
+    </message>
+    <message>
+        <source>The source is limiting requests</source>
+        <translation>数据源正在限制请求频率</translation>
+    </message>
+    <message>
+        <source>Retrying at once extends the block — wait a few minutes.</source>
+        <translation>立即重试会延长限制时间，请稍等几分钟。</translation>
+    </message>
+    <message>
+        <source>Could not load %1</source>
+        <translation>无法加载 %1</translation>
+    </message>
+    <message>
+        <source>%1 — sample symbol %2 (type another in SYMBOL)</source>
+        <translation>%1 — 示例代码 %2（可在“代码”中输入其他代码）</translation>
+    </message>
+    <message>
+        <source>// The first %1 of %2 rows — the TABLE view shows them all.</source>
+        <translation>// 共 %2 行，此处显示前 %1 行。可在表格视图中查看全部。</translation>
+    </message>
+    <message>
+        <source>Preparing the JSON view…</source>
+        <translation>正在准备 JSON 视图…</translation>
+    </message>
+    <message>
+        <source>China stock quotes</source>
+        <translation>中国股票行情</translation>
+    </message>
+    <message>
+        <source>China stock price history</source>
+        <translation>中国股票历史价格</translation>
+    </message>
+    <message>
+        <source>China company financials</source>
+        <translation>中国公司财务数据</translation>
+    </message>
+    <message>
+        <source>China shareholders</source>
+        <translation>中国股东数据</translation>
+    </message>
+    <message>
+        <source>China fund flows</source>
+        <translation>中国资金流向</translation>
+    </message>
+    <message>
+        <source>China sector boards</source>
+        <translation>中国行业板块</translation>
+    </message>
+    <message>
+        <source>China margin trading</source>
+        <translation>中国融资融券</translation>
+    </message>
+    <message>
+        <source>China hot stocks</source>
+        <translation>中国热门股票</translation>
+    </message>
+    <message>
+        <source>China indices</source>
+        <translation>中国指数</translation>
+    </message>
+    <message>
+        <source>China futures</source>
+        <translation>中国期货</translation>
+    </message>
+    <message>
+        <source>China bonds</source>
+        <translation>中国债券</translation>
+    </message>
+    <message>
+        <source>Currencies</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>Energy data</source>
+        <translation>能源数据</translation>
+    </message>
+    <message>
+        <source>Crypto data</source>
+        <translation>加密资产数据</translation>
+    </message>
+    <message>
+        <source>China financial news</source>
+        <translation>中国财经新闻</translation>
+    </message>
+    <message>
+        <source>REITs</source>
+        <translation>房地产投资信托基金（REITs）</translation>
+    </message>
+    <message>
+        <source>China market data</source>
+        <translation>中国市场数据</translation>
+    </message>
+    <message>
+        <source>Alternative data</source>
+        <translation>另类数据</translation>
+    </message>
+    <message>
+        <source>Market analysis</source>
+        <translation>市场分析</translation>
+    </message>
+    <message>
+        <source>China options</source>
+        <translation>中国期权</translation>
+    </message>
+    <message>
+        <source>China economy</source>
+        <translation>中国经济</translation>
+    </message>
+    <message>
+        <source>China funds</source>
+        <translation>中国基金</translation>
+    </message>
+    <message>
+        <source>China company profiles</source>
+        <translation>中国公司概况</translation>
+    </message>
+    <message>
+        <source>Global macro data</source>
+        <translation>全球宏观数据</translation>
+    </message>
+    <message>
+        <source>Other AkShare data</source>
+        <translation>其他 AKShare 数据</translation>
+    </message>
+    <message>
+        <source>AkShare Data</source>
+        <translation>AKShare 数据</translation>
+    </message>
+    <message>
+        <source>Stocks: Realtime</source>
+        <translation>股票实时行情</translation>
+    </message>
+    <message>
+        <source>Stocks: Historical</source>
+        <translation>股票历史行情</translation>
+    </message>
+    <message>
+        <source>Stocks: Financial</source>
+        <translation>股票财务数据</translation>
+    </message>
+    <message>
+        <source>Stocks: Shareholders</source>
+        <translation>股票股东</translation>
+    </message>
+    <message>
+        <source>Stocks: Fund Flows</source>
+        <translation>股票资金流向</translation>
+    </message>
+    <message>
+        <source>Stocks: Boards</source>
+        <translation>股票板块</translation>
+    </message>
+    <message>
+        <source>Stocks: Margin</source>
+        <translation>融资融券</translation>
+    </message>
+    <message>
+        <source>Stocks: Hot &amp; News</source>
+        <translation>热门股票与新闻</translation>
+    </message>
+    <message>
+        <source>Index Data</source>
+        <translation>指数数据</translation>
+    </message>
+    <message>
+        <source>Futures</source>
+        <translation>期货</translation>
+    </message>
+    <message>
+        <source>Bonds</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>Currency / Forex</source>
+        <translation>货币与外汇</translation>
+    </message>
+    <message>
+        <source>Energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>Crypto</source>
+        <translation>加密货币</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>Market Data</source>
+        <translation>市场数据</translation>
+    </message>
+    <message>
+        <source>Alternative Data</source>
+        <translation>另类数据</translation>
+    </message>
+    <message>
+        <source>Market Analysis</source>
+        <translation>市场分析</translation>
+    </message>
+    <message>
+        <source>Derivatives</source>
+        <translation>衍生品</translation>
+    </message>
+    <message>
+        <source>China Economics</source>
+        <translation>中国经济</translation>
+    </message>
+    <message>
+        <source>Funds Expanded</source>
+        <translation>基金扩展数据</translation>
+    </message>
+    <message>
+        <source>Company Info</source>
+        <translation>公司信息</translation>
+    </message>
+    <message>
+        <source>Macro Global</source>
+        <translation>全球宏观</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>daily</source>
+        <translation>日线</translation>
+    </message>
+    <message>
+        <source>weekly</source>
+        <translation>周线</translation>
+    </message>
+    <message>
+        <source>monthly</source>
+        <translation>月线</translation>
     </message>
 </context>
 <context>
@@ -13700,7 +14430,7 @@ Write here the two or three things you are watching this week.</source>
     </message>
     <message>
         <source>SCHEMA</source>
-        <translation>模式</translation>
+        <translation>字段方案</translation>
     </message>
     <message>
         <source>FIELD MAPPING</source>
@@ -14130,6 +14860,568 @@ API 详情：
 
 标签：%12</translation>
     </message>
+    <message>
+        <source>Opening Data Mapping…</source>
+        <translation>正在打开数据映射…</translation>
+    </message>
+    <message>
+        <source>DATA MAPPING</source>
+        <translation>数据映射</translation>
+    </message>
+    <message>
+        <source>Map the rows of any source onto typed fields — every value cast by an explicit rule, every failure shown with its reason</source>
+        <translation>将任意数据源的行映射到指定类型的字段。每个值按明确规则转换，失败时显示原因。</translation>
+    </message>
+    <message>
+        <source>Map a source onto typed fields</source>
+        <translation>将数据源映射到指定类型的字段</translation>
+    </message>
+    <message>
+        <source>Pick a mapping on the left, or start one: choose a source (a saved connection, a catalogue connector, a file), load its rows, match columns to fields, check the preview, SAVE and RUN.</source>
+        <translation>从左侧选择映射，或新建映射。选择已保存的连接、目录中的连接器或文件，加载数据行，匹配列与字段，检查预览，然后保存并运行。</translation>
+    </message>
+    <message>
+        <source>+ NEW</source>
+        <translation>+ 新建</translation>
+    </message>
+    <message>
+        <source>Loading mappings…</source>
+        <translation>正在加载映射…</translation>
+    </message>
+    <message>
+        <source>A mapping turns any source's rows into typed fields you can export and reuse.</source>
+        <translation>映射将任意数据源的行转换为指定类型的字段，可供导出和复用。</translation>
+    </message>
+    <message>
+        <source>No mappings yet</source>
+        <translation>尚无映射</translation>
+    </message>
+    <message>
+        <source>Mapping name</source>
+        <translation>映射名称</translation>
+    </message>
+    <message>
+        <source>CUSTOM (the source's columns)</source>
+        <translation>自定义（使用原始列）</translation>
+    </message>
+    <message>
+        <source>The fields to map onto. CUSTOM keeps the source's own columns, with the types you choose.</source>
+        <translation>选择目标字段。自定义模式保留原始列，类型由你指定。</translation>
+    </message>
+    <message>
+        <source>Every SAVE keeps a revision; pick an older one to bring it back</source>
+        <translation>每次保存都会保留一个版本，可选择旧版本恢复</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Map every row of the source, keep the output and publish it on DataHub</source>
+        <translation>映射数据源的全部行，保存输出并发布至 DataHub</translation>
+    </message>
+    <message>
+        <source>EXPORT</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>CSV…</source>
+        <translation>导出 CSV…</translation>
+    </message>
+    <message>
+        <source>JSON…</source>
+        <translation>导出 JSON…</translation>
+    </message>
+    <message>
+        <source>SQLite table…</source>
+        <translation>SQLite 表…</translation>
+    </message>
+    <message>
+        <source>1 · SOURCE</source>
+        <translation>1 · 数据源</translation>
+    </message>
+    <message>
+        <source>Saved connection</source>
+        <translation>已保存的连接</translation>
+    </message>
+    <message>
+        <source>Catalogue connector</source>
+        <translation>目录连接器</translation>
+    </message>
+    <message>
+        <source>Local file</source>
+        <translation>本地文件</translation>
+    </message>
+    <message>
+        <source>HTTP request</source>
+        <translation>HTTP 请求</translation>
+    </message>
+    <message>
+        <source>The source returned several tables — pick the one to map</source>
+        <translation>数据源返回了多个表，请选择要映射的表</translation>
+    </message>
+    <message>
+        <source>LOAD SOURCE</source>
+        <translation>加载数据源</translation>
+    </message>
+    <message>
+        <source>Fetch the first %1 rows to build and check the mapping</source>
+        <translation>获取前 %1 行以创建并检查映射</translation>
+    </message>
+    <message>
+        <source>table / path / key (blank = default sample)</source>
+        <translation>表、路径或键（留空使用默认样本）</translation>
+    </message>
+    <message>
+        <source>query (SQL, PromQL, … — optional)</source>
+        <translation>查询语句（SQL、PromQL 等，可选）</translation>
+    </message>
+    <message>
+        <source>CSV, TSV, JSON, NDJSON, XML, Excel, Parquet or Arrow / Feather file</source>
+        <translation>CSV、TSV、JSON、NDJSON、XML、Excel、Parquet 或 Arrow / Feather 文件</translation>
+    </message>
+    <message>
+        <source>BROWSE…</source>
+        <translation>浏览…</translation>
+    </message>
+    <message>
+        <source>sheet / rows path (optional)</source>
+        <translation>工作表或行路径（可选）</translation>
+    </message>
+    <message>
+        <source>Excel: the worksheet (listed once the file is chosen). JSON / XML: where the rows are, e.g. data.items</source>
+        <translation>Excel 选择工作表（选定文件后列出）。JSON / XML 填写行所在的路径，如 data.items</translation>
+    </message>
+    <message>
+        <source>auth value — kept encrypted on this computer</source>
+        <translation>认证信息（在本机加密保存）</translation>
+    </message>
+    <message>
+        <source>extra headers: Name: value; Name2: value2 ({AUTH} = the auth value)</source>
+        <translation>附加请求头：Name: value; Name2: value2（{AUTH} 代表认证信息）</translation>
+    </message>
+    <message>
+        <source>rows path, e.g. data.items (blank = detect)</source>
+        <translation>行路径，如 data.items（留空自动检测）</translation>
+    </message>
+    <message>
+        <source>Select a data file</source>
+        <translation>选择数据文件</translation>
+    </message>
+    <message>
+        <source>Data files (*.csv *.tsv *.txt *.json *.jsonl *.ndjson *.xml *.xlsx *.xlsm *.xls *.parquet *.feather *.arrow);;All files (*)</source>
+        <translation>数据文件 (*.csv *.tsv *.txt *.json *.jsonl *.ndjson *.xml *.xlsx *.xlsm *.xls *.parquet *.feather *.arrow);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>2 · MAPPING</source>
+        <translation>2 · 映射</translation>
+    </message>
+    <message>
+        <source>AUTO-MATCH</source>
+        <translation>自动匹配</translation>
+    </message>
+    <message>
+        <source>Match every field to the most likely source column (date ↔ timestamp, close ↔ price, …)</source>
+        <translation>为每个字段匹配最可能的源列（如 date ↔ timestamp、close ↔ price）</translation>
+    </message>
+    <message>
+        <source>+ FIELD</source>
+        <translation>+ 字段</translation>
+    </message>
+    <message>
+        <source>REMOVE FIELD</source>
+        <translation>移除字段</translation>
+    </message>
+    <message>
+        <source>NUMBERS</source>
+        <translation>数字</translation>
+    </message>
+    <message>
+        <source>auto-detect 1,234.5 / 1.234,5</source>
+        <translation>自动检测 1,234.5 / 1.234,5</translation>
+    </message>
+    <message>
+        <source>1,234.5 (dot decimals)</source>
+        <translation>1,234.5（点号作小数点）</translation>
+    </message>
+    <message>
+        <source>1.234,5 (comma decimals)</source>
+        <translation>1.234,5（逗号作小数点）</translation>
+    </message>
+    <message>
+        <source>DUPLICATES</source>
+        <translation>重复行</translation>
+    </message>
+    <message>
+        <source>keep</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <source>drop</source>
+        <translation>丢弃</translation>
+    </message>
+    <message>
+        <source>flag</source>
+        <translation>标记</translation>
+    </message>
+    <message>
+        <source>key fields, e.g. symbol, date</source>
+        <translation>键字段，如 symbol, date</translation>
+    </message>
+    <message>
+        <source>Leave out rows with a failed cell</source>
+        <translation>跳过含转换失败单元格的行</translation>
+    </message>
+    <message>
+        <source>LOAD SOURCE fills the fields from its columns (CUSTOM) or from the chosen schema.</source>
+        <translation>点击“加载数据源”，根据原始列（自定义）或所选字段方案填充字段。</translation>
+    </message>
+    <message>
+        <source>No fields yet</source>
+        <translation>尚无字段</translation>
+    </message>
+    <message>
+        <source>LOAD SOURCE first: matching needs the source's columns.</source>
+        <translation>请先加载数据源，匹配需要使用源列。</translation>
+    </message>
+    <message>
+        <source>3 · PREVIEW</source>
+        <translation>3 · 预览</translation>
+    </message>
+    <message>
+        <source>Only rows with problems</source>
+        <translation>仅显示有问题的行</translation>
+    </message>
+    <message>
+        <source>Could not read the mappings: %1</source>
+        <translation>无法读取映射：%1</translation>
+    </message>
+    <message>
+        <source>no saved connections — add one in Data Sources</source>
+        <translation>暂无保存的连接，请在“数据源”中添加</translation>
+    </message>
+    <message>
+        <source>%1 (deleted?)</source>
+        <translation>%1（可能已删除）</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>更改尚未保存</translation>
+    </message>
+    <message>
+        <source>The mapping on screen has unsaved changes. Leave it without saving?</source>
+        <translation>当前映射的更改尚未保存。要放弃更改并离开吗？</translation>
+    </message>
+    <message>
+        <source>could not read the saved value — type it again to replace it</source>
+        <translation>无法读取已保存的值，重新输入即可替换</translation>
+    </message>
+    <message>
+        <source>Source not loaded yet — LOAD SOURCE fetches its first %1 rows.</source>
+        <translation>尚未加载数据源。点击“加载数据源”获取前 %1 行。</translation>
+    </message>
+    <message>
+        <source>Made before mappings had versions: converted to the new format without losing anything. SAVE to keep it in the new format.</source>
+        <translation>此映射创建于引入版本管理之前，已无损转换。点击“保存”即可使用新格式保存。</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. The saved auth value is kept; type it again only to replace it.</source>
+        <translation>无法读取安全存储：%1。已保留原有认证信息，仅在需要替换时重新输入。</translation>
+    </message>
+    <message>
+        <source>LOAD SOURCE fetches the first rows and checks every field.</source>
+        <translation>点击“加载数据源”获取开头几行并检查所有字段。</translation>
+    </message>
+    <message>
+        <source>Load the source</source>
+        <translation>加载数据源</translation>
+    </message>
+    <message>
+        <source>not versioned</source>
+        <translation>无版本记录</translation>
+    </message>
+    <message>
+        <source>rev %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>rev %1 (current) · %2</source>
+        <translation>版本 %1（当前）· %2</translation>
+    </message>
+    <message>
+        <source>rev %1 · %2</source>
+        <translation>版本 %1 · %2</translation>
+    </message>
+    <message>
+        <source>Output of the last RUN (%1): %2 rows, %3 cell problem(s). LOAD SOURCE to check the mapping against fresh rows.</source>
+        <translation>上次运行结果（%1）：%2 行，%3 个单元格有问题。点击“加载数据源”用最新数据检查映射。</translation>
+    </message>
+    <message>
+        <source>New mapping</source>
+        <translation>新建映射</translation>
+    </message>
+    <message>
+        <source>new</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>From Data Sources: %1. Keep CUSTOM or pick a schema, check each field's type and format, then SAVE.</source>
+        <translation>来自“数据源”：%1。保留自定义模式或选择字段方案，检查字段类型与格式后保存。</translation>
+    </message>
+    <message>
+        <source>Choose a source, then LOAD SOURCE.</source>
+        <translation>选择数据源，然后点击“加载数据源”。</translation>
+    </message>
+    <message>
+        <source>Choose the source above, then LOAD SOURCE: the grid fills from its columns and every value is checked here.</source>
+        <translation>在上方选择数据源，然后点击“加载数据源”。系统会自动填入源列并在此检查所有值。</translation>
+    </message>
+    <message>
+        <source>%1 (not loaded)</source>
+        <translation>%1（未加载）</translation>
+    </message>
+    <message>
+        <source>New mapping — not saved</source>
+        <translation>新映射，尚未保存</translation>
+    </message>
+    <message>
+        <source>Not versioned yet</source>
+        <translation>尚无版本</translation>
+    </message>
+    <message>
+        <source>Revision %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>saved %1</source>
+        <translation>已保存于 %1</translation>
+    </message>
+    <message>
+        <source>last run %1: %2 rows, %3 cell problem(s)</source>
+        <translation>上次运行于 %1：%2 行，%3 个单元格有问题</translation>
+    </message>
+    <message>
+        <source>DataHub topic %1</source>
+        <translation>DataHub 主题 %1</translation>
+    </message>
+    <message>
+        <source>unsaved changes</source>
+        <translation>更改未保存</translation>
+    </message>
+    <message>
+        <source>SAVE + RUN</source>
+        <translation>保存并运行</translation>
+    </message>
+    <message>
+        <source>arguments (none needed)</source>
+        <translation>无需参数</translation>
+    </message>
+    <message>
+        <source>arguments: %1</source>
+        <translation>参数：%1</translation>
+    </message>
+    <message>
+        <source>Choose the source first: a saved connection, a connector, a file or an HTTP address.</source>
+        <translation>请先选择数据源，可使用已保存的连接、连接器、文件或 HTTP 地址。</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. Type the auth value again to load this source.</source>
+        <translation>无法读取安全存储：%1。请重新输入认证信息以加载此数据源。</translation>
+    </message>
+    <message>
+        <source>Loading the first %1 rows of %2…</source>
+        <translation>正在加载 %2 的前 %1 行…</translation>
+    </message>
+    <message>
+        <source>TRY AGAIN</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>%1 Add the key in Settings &gt; Credentials (%2), then LOAD SOURCE again.</source>
+        <translation>%1 请在“设置 &gt; 凭据”中添加密钥（%2），然后重新加载数据源。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 rows</source>
+        <translation>%1 · %2 行</translation>
+    </message>
+    <message>
+        <source>table %1</source>
+        <translation>表 %1</translation>
+    </message>
+    <message>
+        <source>%1 rows × %2 columns loaded%3 from %4 · columns: %5</source>
+        <translation>已从 %4 加载 %1 行 × %2 列%3 · 列名：%5</translation>
+    </message>
+    <message>
+        <source> (more at the source; RUN reads them all)</source>
+        <translation>（数据源还有更多行，运行时将全部读取）</translation>
+    </message>
+    <message>
+        <source>Change schema</source>
+        <translation>更改字段方案</translation>
+    </message>
+    <message numerus="yes">
+        <source>Replace the %n field(s) on screen with the %1 fields?</source>
+        <translation>
+            <numerusform>用 %1 的字段替换当前 %n 个字段吗？</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Add fields to the grid (or AUTO-MATCH a schema) to see the mapped rows.</source>
+        <translation>请在表格中添加字段或自动匹配字段方案，以查看映射结果。</translation>
+    </message>
+    <message>
+        <source>No fields to map</source>
+        <translation>没有可映射的字段</translation>
+    </message>
+    <message>
+        <source>Mapping the loaded rows…</source>
+        <translation>正在映射已加载的行…</translation>
+    </message>
+    <message>
+        <source>Rows in %1 → out %2</source>
+        <translation>输入 %1 行 → 输出 %2 行</translation>
+    </message>
+    <message>
+        <source>%1 cell(s) could not be cast in %2 field(s) — marked below</source>
+        <translation>%2 个字段中有 %1 个单元格无法转换，已在下方标出</translation>
+    </message>
+    <message>
+        <source>every cell cast</source>
+        <translation>所有单元格转换成功</translation>
+    </message>
+    <message>
+        <source> dropped</source>
+        <translation>（已丢弃）</translation>
+    </message>
+    <message>
+        <source>%1 duplicate row(s)%2</source>
+        <translation>%1 行重复%2</translation>
+    </message>
+    <message>
+        <source>%1 row(s) left out for failed cells</source>
+        <translation>因单元格转换失败跳过 %1 行</translation>
+    </message>
+    <message>
+        <source>preview of the first %1 rows — RUN maps all</source>
+        <translation>预览前 %1 行，运行时映射所有行</translation>
+    </message>
+    <message>
+        <source>Mapping problems: %1</source>
+        <translation>映射问题：%1</translation>
+    </message>
+    <message>
+        <source>No rows after mapping</source>
+        <translation>映射后没有数据行</translation>
+    </message>
+    <message>
+        <source>Every row was left out — check the options above.</source>
+        <translation>所有行均已跳过，请检查上方选项。</translation>
+    </message>
+    <message>
+        <source>Give the mapping a name.</source>
+        <translation>请为映射命名。</translation>
+    </message>
+    <message>
+        <source>Add at least one field before saving.</source>
+        <translation>保存前请至少添加一个字段。</translation>
+    </message>
+    <message>
+        <source>Not saved: %1</source>
+        <translation>未保存：%1</translation>
+    </message>
+    <message>
+        <source>Saved as revision %1.</source>
+        <translation>已保存为版本 %1。</translation>
+    </message>
+    <message>
+        <source>rev %1 (current)</source>
+        <translation>版本 %1（当前）</translation>
+    </message>
+    <message>
+        <source>Choose the source first.</source>
+        <translation>请先选择数据源。</translation>
+    </message>
+    <message>
+        <source>Running: reading every row of %1…</source>
+        <translation>运行中，正在读取 %1 的所有行…</translation>
+    </message>
+    <message>
+        <source>Run stored: %1 rows, %2 cell problem(s). Published on DataHub topic %3.</source>
+        <translation>运行结果已保存：%1 行，%2 个单元格有问题。已发布至 DataHub 主题 %3。</translation>
+    </message>
+    <message>
+        <source>Delete mapping</source>
+        <translation>删除映射</translation>
+    </message>
+    <message>
+        <source>Delete "%1" with its revisions and stored output?</source>
+        <translation>要删除“%1”及其所有版本和已保存的输出吗？</translation>
+    </message>
+    <message>
+        <source>Not deleted: %1</source>
+        <translation>未删除：%1</translation>
+    </message>
+    <message>
+        <source>Nothing to export yet: LOAD SOURCE (or RUN) first.</source>
+        <translation>暂无可导出的内容，请先加载数据源或运行。</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json)</source>
+        <translation>JSON 文件 (*.json)</translation>
+    </message>
+    <message>
+        <source>SQLite databases (*.db *.sqlite *.sqlite3)</source>
+        <translation>SQLite 数据库 (*.db *.sqlite *.sqlite3)</translation>
+    </message>
+    <message>
+        <source>Export mapped rows</source>
+        <translation>导出映射结果</translation>
+    </message>
+    <message>
+        <source>SQLite table</source>
+        <translation>SQLite 表</translation>
+    </message>
+    <message>
+        <source>Table name (replaced when it exists):</source>
+        <translation>表名（同名表将被替换）：</translation>
+    </message>
+    <message>
+        <source>Saved the preview rows to %1 — RUN first to export every row.</source>
+        <translation>已将预览行保存至 %1。要导出所有行，请先运行。</translation>
+    </message>
+    <message>
+        <source>Saved %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>Revision %1 loaded — SAVE makes it the newest revision.</source>
+        <translation>已加载版本 %1，点击“保存”即可设为最新版本。</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无认证</translation>
+    </message>
+    <message>
+        <source>API Key</source>
+        <translation>API 密钥</translation>
+    </message>
+    <message>
+        <source>Bearer Token</source>
+        <translation>Bearer 令牌</translation>
+    </message>
+    <message>
+        <source>Basic Auth</source>
+        <translation>基本认证</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::DataSourcesSection</name>
@@ -14147,7 +15439,7 @@ API 详情：
     </message>
     <message>
         <source>ACTIVE</source>
-        <translation>活跃</translation>
+        <translation>已启用</translation>
     </message>
     <message>
         <source>INACTIVE</source>
@@ -14163,7 +15455,7 @@ API 详情：
     </message>
     <message>
         <source>SOURCE</source>
-        <translation>源</translation>
+        <translation>数据源</translation>
     </message>
     <message>
         <source>TYPE</source>
@@ -14240,6 +15532,32 @@ This cannot be undone. You can re-add them from the full Data Sources screen.</s
     <message>
         <source>For adding new connections, testing connectivity, and import/export, use the full Data Sources screen.</source>
         <translation>如需添加新连接、测试连通性以及导入/导出，请使用完整的“数据源”界面。</translation>
+    </message>
+    <message>
+        <source>Data Sources</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>%1 connection(s) could not be updated — see the log.</source>
+        <translation>%1 个连接未能更新，请查看日志。</translation>
+    </message>
+    <message>
+        <source>No data sources connected yet</source>
+        <translation>尚未连接数据源</translation>
+    </message>
+    <message>
+        <source>Connect databases, brokers, market-data APIs and files; they are listed here with their status and can be switched on and off in bulk.</source>
+        <translation>连接数据库、券商、行情 API 和文件后，可在此查看状态并批量启用或禁用。</translation>
+    </message>
+    <message>
+        <source>BROWSE CONNECTORS</source>
+        <translation>浏览连接器</translation>
+    </message>
+    <message>
+        <source>Could not delete "%1":
+%2</source>
+        <translation>无法删除“%1”：
+%2</translation>
     </message>
 </context>
 <context>
@@ -49750,6 +51068,226 @@ Keys are stored locally in encrypted secure storage.</source>
         <source>Unreachable: %1</source>
         <translation>不可达: %1</translation>
     </message>
+    <message>
+        <source>+ NEW</source>
+        <translation>+ 新建</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>更改尚未保存</translation>
+    </message>
+    <message>
+        <source>New %1 connection</source>
+        <translation>新建 %1 连接</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>Opening Data Sources…</source>
+        <translation>正在打开数据源…</translation>
+    </message>
+    <message>
+        <source>Import connections from a file (secrets are restored only with the file's passphrase)</source>
+        <translation>从文件导入连接（须输入文件口令才可恢复敏感信息）</translation>
+    </message>
+    <message>
+        <source>Export every connection; secrets are left out unless you encrypt them with a passphrase</source>
+        <translation>导出所有连接，默认排除敏感信息，除非使用口令加密</translation>
+    </message>
+    <message>
+        <source>Save a blank file with every connection type, to fill in and import</source>
+        <translation>保存含全部连接类型的空白文件，填写后即可导入</translation>
+    </message>
+    <message>
+        <source>Template saved. Fill in the settings and use IMPORT.</source>
+        <translation>模板已保存。填写设置后点击“导入”。</translation>
+    </message>
+    <message>
+        <source>SOURCES</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>search types and connectors…</source>
+        <translation>搜索类型和连接器…</translation>
+    </message>
+    <message>
+        <source>All sources</source>
+        <translation>全部数据源</translation>
+    </message>
+    <message>
+        <source>Connection types</source>
+        <translation>连接类型</translation>
+    </message>
+    <message>
+        <source>Catalogue connectors</source>
+        <translation>目录连接器</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>全部类别</translation>
+    </message>
+    <message>
+        <source>Only what works here</source>
+        <translation>仅显示本机可用项</translation>
+    </message>
+    <message>
+        <source>Hide types this build cannot reach and connectors whose upstream is broken</source>
+        <translation>隐藏当前版本无法访问的类型和上游故障的连接器</translation>
+    </message>
+    <message>
+        <source>Checking what works on this computer…</source>
+        <translation>正在检查本机可用项…</translation>
+    </message>
+    <message>
+        <source>No source matches</source>
+        <translation>没有匹配的数据源</translation>
+    </message>
+    <message>
+        <source>Change the search or the filters.</source>
+        <translation>请更改搜索内容或筛选条件。</translation>
+    </message>
+    <message>
+        <source>CLEAR FILTERS</source>
+        <translation>清除筛选</translation>
+    </message>
+    <message>
+        <source>%1 shown</source>
+        <translation>显示 %1 项</translation>
+    </message>
+    <message>
+        <source>filter connections…</source>
+        <translation>筛选连接…</translation>
+    </message>
+    <message>
+        <source>Pick a connection type on the left first</source>
+        <translation>请先在左侧选择连接类型</translation>
+    </message>
+    <message>
+        <source>Only the selected type</source>
+        <translation>仅显示所选类型</translation>
+    </message>
+    <message>
+        <source>Loading saved connections…</source>
+        <translation>正在加载已保存的连接…</translation>
+    </message>
+    <message>
+        <source>Pick a source</source>
+        <translation>选择数据源</translation>
+    </message>
+    <message>
+        <source>Left: connection types (databases, APIs, files, streams, cloud stores) and catalogue connectors (ready-made public data). Middle: your saved connections — TEST sends a real request, not a socket check.</source>
+        <translation>左侧为连接类型（数据库、API、文件、数据流、云存储）和目录连接器（可直接使用的公开数据）。中间为已保存的连接。点击“测试”会发送真实请求并验证响应。</translation>
+    </message>
+    <message>
+        <source>Connection deleted.</source>
+        <translation>连接已删除。</translation>
+    </message>
+    <message>
+        <source>Could not read the saved connections: %1</source>
+        <translation>无法读取已保存的连接：%1</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>No saved connections yet</source>
+        <translation>暂无保存的连接</translation>
+    </message>
+    <message>
+        <source>Pick a connection type on the left (a database, an API, a file…), then + NEW. TEST checks it for real.</source>
+        <translation>在左侧选择连接类型（数据库、API、文件等），然后点击“+ 新建”。点击“测试”可验证实际连接。</translation>
+    </message>
+    <message>
+        <source>+ NEW CONNECTION</source>
+        <translation>+ 新建连接</translation>
+    </message>
+    <message>
+        <source>SHOW CONNECTION TYPES</source>
+        <translation>显示连接类型</translation>
+    </message>
+    <message>
+        <source>No connection matches</source>
+        <translation>没有匹配的连接</translation>
+    </message>
+    <message>
+        <source>Change the filter, or add one of this type.</source>
+        <translation>请调整筛选条件，或添加此类型的连接。</translation>
+    </message>
+    <message>
+        <source>%1 connection types · %2 catalogue connectors · %3 saved connections</source>
+        <translation>%1 种连接类型 · %2 个目录连接器 · %3 个已保存的连接</translation>
+    </message>
+    <message>
+        <source>The connection on the right has unsaved changes. Leave it without saving?</source>
+        <translation>右侧连接的更改尚未保存。要放弃更改并离开吗？</translation>
+    </message>
+    <message>
+        <source>Only %1</source>
+        <translation>仅 %1</translation>
+    </message>
+    <message>
+        <source>Works in this build</source>
+        <translation>当前版本可用</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Reached through</source>
+        <translation>访问方式</translation>
+    </message>
+    <message>
+        <source>Browse</source>
+        <translation>浏览</translation>
+    </message>
+    <message>
+        <source>Query</source>
+        <translation>查询</translation>
+    </message>
+    <message>
+        <source>Saved connections</source>
+        <translation>已保存的连接</translation>
+    </message>
+    <message>
+        <source>THIS TYPE</source>
+        <translation>此类型</translation>
+    </message>
+    <message>
+        <source>Same target from outside: %1</source>
+        <translation>外部访问同一目标：%1</translation>
+    </message>
+    <message>
+        <source>SHOW ITS CONNECTIONS</source>
+        <translation>查看此类型的连接</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>创建副本</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>禁用</translation>
+    </message>
+    <message>
+        <source>Enable</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>删除…</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::devtools::DataHubInspector</name>
@@ -69955,6 +71493,6629 @@ Install Qt WebEngine to enable KLineChart.</source>
         <source>N</source>
         <comment>news marker</comment>
         <translation>闻</translation>
+    </message>
+</context>
+<context>
+    <name>DatasetCatalog</name>
+    <message>
+        <source>Dashboard · Yield curves</source>
+        <translation>仪表盘 · 收益率曲线</translation>
+    </message>
+    <message>
+        <source>Treasury yield curve</source>
+        <translation>美国国债收益率曲线</translation>
+    </message>
+    <message>
+        <source>US</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>Euro area</source>
+        <translation>欧元区</translation>
+    </message>
+    <message>
+        <source>Euro area yield curve</source>
+        <translation>欧元区收益率曲线</translation>
+    </message>
+    <message>
+        <source>China A-shares</source>
+        <translation>中国 A 股</translation>
+    </message>
+    <message>
+        <source>China government yield curve</source>
+        <translation>中国国债收益率曲线</translation>
+    </message>
+    <message>
+        <source>Dashboard · Volatility</source>
+        <translation>仪表盘 · 波动率</translation>
+    </message>
+    <message>
+        <source>VIX futures</source>
+        <translation>VIX 期货</translation>
+    </message>
+    <message>
+        <source>Cboe VIX futures settlements</source>
+        <translation>Cboe VIX 期货结算价</translation>
+    </message>
+    <message>
+        <source>Cboe CDN</source>
+        <translation>Cboe 内容分发网络（CDN）</translation>
+    </message>
+    <message>
+        <source>The endpoint blocks public requests (Cloudflare).</source>
+        <translation>此接口通过 Cloudflare 阻止公开请求。</translation>
+    </message>
+    <message>
+        <source>Dashboard · Crypto</source>
+        <translation>仪表盘 · 加密资产</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <translation>全球</translation>
+    </message>
+    <message>
+        <source>Global crypto market</source>
+        <translation>全球加密资产市场</translation>
+    </message>
+    <message>
+        <source>CoinGecko public API</source>
+        <translation>CoinGecko 公开 API</translation>
+    </message>
+    <message>
+        <source>Trending cryptocurrencies</source>
+        <translation>热门加密货币</translation>
+    </message>
+    <message>
+        <source>Calendars · Dashboard</source>
+        <translation>日历 · 仪表盘</translation>
+    </message>
+    <message>
+        <source>Economic calendar</source>
+        <translation>经济日历</translation>
+    </message>
+    <message>
+        <source>US / global</source>
+        <translation>美国 / 全球</translation>
+    </message>
+    <message>
+        <source>Nasdaq economic events</source>
+        <translation>Nasdaq 经济事件</translation>
+    </message>
+    <message>
+        <source>WallstreetCN China macro calendar</source>
+        <translation>WallstreetCN 中国宏观日历</translation>
+    </message>
+    <message>
+        <source>Macro</source>
+        <translation>宏观经济</translation>
+    </message>
+    <message>
+        <source>Upcoming economic events</source>
+        <translation>近期经济事件</translation>
+    </message>
+    <message>
+        <source>Earnings calendar</source>
+        <translation>财报日历</translation>
+    </message>
+    <message>
+        <source>Nasdaq earnings calendar</source>
+        <translation>Nasdaq 财报日历</translation>
+    </message>
+    <message>
+        <source>Eastmoney disclosures (AKShare)</source>
+        <translation>东方财富公告（AKShare）</translation>
+    </message>
+    <message>
+        <source>Calendars</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>IPO calendar</source>
+        <translation>IPO 日历</translation>
+    </message>
+    <message>
+        <source>Nasdaq IPO calendar</source>
+        <translation>Nasdaq IPO 日历</translation>
+    </message>
+    <message>
+        <source>Stock split calendar</source>
+        <translation>拆股日历</translation>
+    </message>
+    <message>
+        <source>Nasdaq splits calendar</source>
+        <translation>Nasdaq 拆股日历</translation>
+    </message>
+    <message>
+        <source>Analyst overview</source>
+        <translation>分析师概览</translation>
+    </message>
+    <message>
+        <source>Equity Research</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance via yfinance</source>
+        <translation>Yahoo Finance（通过 yfinance）</translation>
+    </message>
+    <message>
+        <source>Options chain</source>
+        <translation>期权链</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes</source>
+        <translation>Cboe 延迟行情</translation>
+    </message>
+    <message>
+        <source>Ownership overview</source>
+        <translation>股权结构概览</translation>
+    </message>
+    <message>
+        <source>Requires a contact User-Agent and a holdings adapter.</source>
+        <translation>需提供带联系方式的 User-Agent 并接入持仓数据适配器。</translation>
+    </message>
+    <message>
+        <source>Equity Trading · Dashboard</source>
+        <translation>股票交易 · 仪表盘</translation>
+    </message>
+    <message>
+        <source>Trades</source>
+        <translation>成交明细</translation>
+    </message>
+    <message>
+        <source>Alpaca IEX trade-by-trade</source>
+        <translation>Alpaca IEX 逐笔成交</translation>
+    </message>
+    <message>
+        <source>Top of book</source>
+        <translation>一档盘口</translation>
+    </message>
+    <message>
+        <source>Alpaca IEX top of book (1 level)</source>
+        <translation>Alpaca IEX 一档盘口</translation>
+    </message>
+    <message>
+        <source>Split trades</source>
+        <translation>分笔成交</translation>
+    </message>
+    <message>
+        <source>Eastmoney split trades (5 s polling)</source>
+        <translation>东方财富分笔成交（每 5 秒轮询）</translation>
+    </message>
+    <message>
+        <source>Five-level snapshot</source>
+        <translation>五档盘口快照</translation>
+    </message>
+    <message>
+        <source>Tencent five-level snapshot (3 s polling)</source>
+        <translation>腾讯五档盘口快照（每 3 秒轮询）</translation>
+    </message>
+    <message>
+        <source>Economic indicators</source>
+        <translation>经济指标</translation>
+    </message>
+    <message>
+        <source>The endpoint returned HTTP 403.</source>
+        <translation>接口返回 HTTP 403。</translation>
+    </message>
+    <message>
+        <source>China macro indicators via AKShare</source>
+        <translation>中国宏观指标（通过 AKShare）</translation>
+    </message>
+    <message>
+        <source>Indicator history</source>
+        <translation>指标历史数据</translation>
+    </message>
+    <message>
+        <source>Countries with indicator history</source>
+        <translation>有指标历史数据的国家或地区</translation>
+    </message>
+    <message>
+        <source>US and China</source>
+        <translation>美国与中国</translation>
+    </message>
+    <message>
+        <source>Indicators with history</source>
+        <translation>有历史数据的指标</translation>
+    </message>
+    <message>
+        <source>Central bank policy rates</source>
+        <translation>央行政策利率</translation>
+    </message>
+    <message>
+        <source>US, China and euro area</source>
+        <translation>美国、中国和欧元区</translation>
+    </message>
+    <message>
+        <source>BIS policy rates</source>
+        <translation>BIS 政策利率</translation>
+    </message>
+    <message>
+        <source>Country rates and yields</source>
+        <translation>各国利率与收益率</translation>
+    </message>
+    <message>
+        <source>BIS and U.S. Treasury</source>
+        <translation>BIS 和美国财政部</translation>
+    </message>
+    <message>
+        <source>BIS and ChinaBond</source>
+        <translation>BIS 和 ChinaBond</translation>
+    </message>
+    <message>
+        <source>BIS and ECB</source>
+        <translation>BIS 和 ECB</translation>
+    </message>
+    <message>
+        <source>Inverted yield curves</source>
+        <translation>倒挂的收益率曲线</translation>
+    </message>
+</context>
+<context>
+    <name>DatasetSourcesSection</name>
+    <message>
+        <source>Available</source>
+        <translation>可用</translation>
+    </message>
+    <message>
+        <source>Missing API key</source>
+        <translation>缺少 API 密钥</translation>
+    </message>
+    <message>
+        <source>Unavailable</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>Credential read error</source>
+        <translation>凭据读取失败</translation>
+    </message>
+</context>
+<context>
+    <name>FieldGridModel</name>
+    <message>
+        <source>(constant)</source>
+        <translation>（常量）</translation>
+    </message>
+    <message>
+        <source>(none)</source>
+        <translation>（无）</translation>
+    </message>
+    <message>
+        <source>%1 failed</source>
+        <translation>%1 项失败</translation>
+    </message>
+    <message>
+        <source>ok · %1 empty</source>
+        <translation>正常 · %1 项为空</translation>
+    </message>
+    <message>
+        <source>ok</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>%1 cells ok, %2 empty</source>
+        <translation>%1 个单元格正常，%2 个为空</translation>
+    </message>
+    <message>
+        <source>The source has no column "%1"</source>
+        <translation>数据源中没有“%1”列</translation>
+    </message>
+    <message>
+        <source>Dates: auto (ISO; a day/month order that cannot be decided is flagged, never guessed), iso, a pattern like dd.MM.yyyy or MM/dd/yyyy, epoch_s, epoch_ms, year, quarter, month. Periods: start, end or code.</source>
+        <translation>日期支持 auto（ISO 格式，日月顺序不明时标记问题）、iso、dd.MM.yyyy 或 MM/dd/yyyy 等格式，以及 epoch_s、epoch_ms、year、quarter、month。期间支持 start、end 或 code。</translation>
+    </message>
+    <message>
+        <source>Multiply numbers: 0.01 turns cents into units, 1000 turns thousands into units</source>
+        <translation>数字乘数，如用 0.01 将分换算为元，用 1000 将千单位换算为基本单位</translation>
+    </message>
+    <message>
+        <source>Used when the cell is empty — or as a constant when no source column is set</source>
+        <translation>单元格为空时使用。未指定源列时作为常量。</translation>
+    </message>
+    <message>
+        <source>Required: an empty cell (after the default) is reported as a problem</source>
+        <translation>必填，应用默认值后仍为空的单元格将标记为有问题</translation>
+    </message>
+    <message>
+        <source>TARGET FIELD</source>
+        <translation>目标字段</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>SOURCE COLUMN</source>
+        <translation>源列</translation>
+    </message>
+    <message>
+        <source>FORMAT</source>
+        <translation>格式</translation>
+    </message>
+    <message>
+        <source>SCALE</source>
+        <translation>乘数</translation>
+    </message>
+    <message>
+        <source>DEFAULT</source>
+        <translation>默认值</translation>
+    </message>
+    <message>
+        <source>REQ</source>
+        <translation>必填</translation>
+    </message>
+    <message>
+        <source>FIRST VALUE</source>
+        <translation>首个值</translation>
+    </message>
+    <message>
+        <source>CHECK</source>
+        <translation>检查</translation>
+    </message>
+    <message>
+        <source>string</source>
+        <translation>字符串</translation>
+    </message>
+    <message>
+        <source>integer</source>
+        <translation>整数</translation>
+    </message>
+    <message>
+        <source>number</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>bool</source>
+        <translation>布尔值</translation>
+    </message>
+    <message>
+        <source>date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>datetime</source>
+        <translation>日期时间</translation>
+    </message>
+    <message>
+        <source>period</source>
+        <translation>期间</translation>
+    </message>
+</context>
+<context>
+    <name>MappingEngine</name>
+    <message>
+        <source>not a number</source>
+        <translation>不是数字</translation>
+    </message>
+    <message>
+        <source>out of range for an epoch timestamp</source>
+        <translation>超出 Unix 时间戳范围</translation>
+    </message>
+    <message>
+        <source>a number that is neither a year nor an epoch timestamp</source>
+        <translation>该数字既不是年份，也不是 Unix 时间戳</translation>
+    </message>
+    <message>
+        <source>not a date value</source>
+        <translation>不是日期值</translation>
+    </message>
+    <message>
+        <source>empty</source>
+        <translation>为空</translation>
+    </message>
+    <message>
+        <source>not an epoch number</source>
+        <translation>不是 Unix 时间戳数值</translation>
+    </message>
+    <message>
+        <source>not a period such as 2024, 2024-Q1 or 2024-03</source>
+        <translation>不是有效期间（如 2024、2024-Q1 或 2024-03）</translation>
+    </message>
+    <message>
+        <source>not an ISO date (YYYY-MM-DD)</source>
+        <translation>不是 ISO 日期（YYYY-MM-DD）</translation>
+    </message>
+    <message>
+        <source>ambiguous day/month order — choose a date format (dd/MM/yyyy or MM/dd/yyyy)</source>
+        <translation>日月顺序不明确，请选择日期格式（dd/MM/yyyy 或 MM/dd/yyyy）</translation>
+    </message>
+    <message>
+        <source>not a recognisable date — choose a date format</source>
+        <translation>无法识别日期，请选择日期格式</translation>
+    </message>
+    <message>
+        <source>does not match the date format %1</source>
+        <translation>与日期格式 %1 不符</translation>
+    </message>
+    <message>
+        <source>%1 is not a yes/no value</source>
+        <translation>%1 不是布尔值</translation>
+    </message>
+    <message>
+        <source>%1 is not a number</source>
+        <translation>%1 不是数字</translation>
+    </message>
+    <message>
+        <source>an object or list is not a number</source>
+        <translation>对象或列表不是数字</translation>
+    </message>
+    <message>
+        <source>%1 is out of range</source>
+        <translation>%1 超出范围</translation>
+    </message>
+    <message>
+        <source>%1 is not a whole number</source>
+        <translation>%1 不是整数</translation>
+    </message>
+    <message>
+        <source>%1 is too large for an integer</source>
+        <translation>%1 超出整数范围</translation>
+    </message>
+    <message>
+        <source>%1 is not a period (2024, 2024-Q1, 2024-03) or a date</source>
+        <translation>%1 不是期间（2024、2024-Q1、2024-03）或日期</translation>
+    </message>
+    <message>
+        <source>No target fields are mapped yet</source>
+        <translation>尚未映射目标字段</translation>
+    </message>
+    <message>
+        <source>Field %1 has no target name</source>
+        <translation>字段 %1 没有目标名称</translation>
+    </message>
+    <message>
+        <source>Target "%1" is mapped twice</source>
+        <translation>目标“%1”被映射了两次</translation>
+    </message>
+    <message>
+        <source>Source column "%1" (for %2) is not in the data</source>
+        <translation>数据中不存在源列“%1”（用于 %2）</translation>
+    </message>
+    <message>
+        <source>Required field "%1" has no source column and no default</source>
+        <translation>必填字段“%1”既无源列，也无默认值</translation>
+    </message>
+    <message>
+        <source>default %1 — %2</source>
+        <translation>默认值 %1 — %2</translation>
+    </message>
+    <message>
+        <source>row %1: %2</source>
+        <translation>第 %1 行：%2</translation>
+    </message>
+    <message>
+        <source>required value is missing</source>
+        <translation>缺少必填值</translation>
+    </message>
+    <message>
+        <source>duplicate of row %1</source>
+        <translation>与第 %1 行重复</translation>
+    </message>
+</context>
+<context>
+    <name>MappingRunner</name>
+    <message>
+        <source>Cannot write %1: %2</source>
+        <translation>无法写入 %1：%2</translation>
+    </message>
+    <message>
+        <source>Table "%1" is not in this result; the first table is used</source>
+        <translation>结果中没有表“%1”，已使用首个表</translation>
+    </message>
+    <message>
+        <source>Choose a source for this mapping first</source>
+        <translation>请先为此映射选择数据源</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>无法打开 %1：%2</translation>
+    </message>
+    <message>
+        <source>SQLite export failed: %1</source>
+        <translation>SQLite 导出失败：%1</translation>
+    </message>
+</context>
+<context>
+    <name>MappingSpec</name>
+    <message>
+        <source>connection</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>connection · %1</source>
+        <translation>连接 · %1</translation>
+    </message>
+    <message>
+        <source>file · %1</source>
+        <translation>文件 · %1</translation>
+    </message>
+    <message>
+        <source>HTTP %1 %2%3</source>
+        <translation>HTTP 请求 %1 %2%3</translation>
+    </message>
+    <message>
+        <source>no source</source>
+        <translation>无数据源</translation>
+    </message>
+    <message>
+        <source>Price bars: open, high, low, close and volume per period</source>
+        <translation>K 线：每个周期的开盘价、最高价、最低价、收盘价和成交量</translation>
+    </message>
+    <message>
+        <source>Trading symbol</source>
+        <translation>交易代码</translation>
+    </message>
+    <message>
+        <source>Bar time</source>
+        <translation>K 线时间</translation>
+    </message>
+    <message>
+        <source>Opening price</source>
+        <translation>开盘价</translation>
+    </message>
+    <message>
+        <source>Highest price</source>
+        <translation>最高价</translation>
+    </message>
+    <message>
+        <source>Lowest price</source>
+        <translation>最低价</translation>
+    </message>
+    <message>
+        <source>Closing price</source>
+        <translation>收盘价</translation>
+    </message>
+    <message>
+        <source>Traded volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>Volume weighted average price</source>
+        <translation>成交量加权平均价</translation>
+    </message>
+    <message>
+        <source>Number of trades</source>
+        <translation>成交笔数</translation>
+    </message>
+    <message>
+        <source>Latest quote per symbol</source>
+        <translation>各代码最新行情</translation>
+    </message>
+    <message>
+        <source>Quote time</source>
+        <translation>报价时间</translation>
+    </message>
+    <message>
+        <source>Last traded price</source>
+        <translation>最新成交价</translation>
+    </message>
+    <message>
+        <source>Best bid</source>
+        <translation>买一价</translation>
+    </message>
+    <message>
+        <source>Best ask</source>
+        <translation>卖一价</translation>
+    </message>
+    <message>
+        <source>Bid size</source>
+        <translation>买一量</translation>
+    </message>
+    <message>
+        <source>Ask size</source>
+        <translation>卖一量</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>Change from previous close</source>
+        <translation>较前收盘价涨跌额</translation>
+    </message>
+    <message>
+        <source>Change in percent</source>
+        <translation>涨跌幅</translation>
+    </message>
+    <message>
+        <source>Day open</source>
+        <translation>当日开盘价</translation>
+    </message>
+    <message>
+        <source>Day high</source>
+        <translation>当日最高价</translation>
+    </message>
+    <message>
+        <source>Day low</source>
+        <translation>当日最低价</translation>
+    </message>
+    <message>
+        <source>Previous close</source>
+        <translation>前收盘价</translation>
+    </message>
+    <message>
+        <source>Individual trades</source>
+        <translation>逐笔成交</translation>
+    </message>
+    <message>
+        <source>Trade time</source>
+        <translation>成交时间</translation>
+    </message>
+    <message>
+        <source>Trade price</source>
+        <translation>成交价格</translation>
+    </message>
+    <message>
+        <source>Trade quantity</source>
+        <translation>成交数量</translation>
+    </message>
+    <message>
+        <source>BUY / SELL / UNKNOWN</source>
+        <translation>买入 BUY / 卖出 SELL / 未知 UNKNOWN</translation>
+    </message>
+    <message>
+        <source>Trade id</source>
+        <translation>成交编号</translation>
+    </message>
+    <message>
+        <source>Orders</source>
+        <translation>委托</translation>
+    </message>
+    <message>
+        <source>Order id</source>
+        <translation>委托编号</translation>
+    </message>
+    <message>
+        <source>BUY / SELL</source>
+        <translation>买入 BUY / 卖出 SELL</translation>
+    </message>
+    <message>
+        <source>MARKET / LIMIT / STOP / STOP_LIMIT</source>
+        <translation>市价 MARKET / 限价 LIMIT / 止损 STOP / 止损限价 STOP_LIMIT</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Filled quantity</source>
+        <translation>已成交数量</translation>
+    </message>
+    <message>
+        <source>Limit price</source>
+        <translation>限价</translation>
+    </message>
+    <message>
+        <source>Average fill price</source>
+        <translation>成交均价</translation>
+    </message>
+    <message>
+        <source>PENDING / OPEN / FILLED / CANCELLED</source>
+        <translation>待处理 PENDING / 挂单中 OPEN / 已成交 FILLED / 已撤单 CANCELLED</translation>
+    </message>
+    <message>
+        <source>Placement time</source>
+        <translation>委托时间</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>Open positions</source>
+        <translation>当前持仓</translation>
+    </message>
+    <message>
+        <source>Average entry price</source>
+        <translation>开仓均价</translation>
+    </message>
+    <message>
+        <source>Current price</source>
+        <translation>当前价格</translation>
+    </message>
+    <message>
+        <source>Market value</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Cost basis</source>
+        <translation>成本基础</translation>
+    </message>
+    <message>
+        <source>Unrealised P&amp;L</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>P&amp;L percent</source>
+        <translation>盈亏比例</translation>
+    </message>
+    <message>
+        <source>Portfolio snapshots</source>
+        <translation>投资组合快照</translation>
+    </message>
+    <message>
+        <source>Snapshot time</source>
+        <translation>快照时间</translation>
+    </message>
+    <message>
+        <source>Total value</source>
+        <translation>总价值</translation>
+    </message>
+    <message>
+        <source>Cash</source>
+        <translation>现金</translation>
+    </message>
+    <message>
+        <source>Invested</source>
+        <translation>已投资金额</translation>
+    </message>
+    <message>
+        <source>Market value of holdings</source>
+        <translation>持仓市值</translation>
+    </message>
+    <message>
+        <source>Today's P&amp;L</source>
+        <translation>当日盈亏</translation>
+    </message>
+    <message>
+        <source>Instrument master</source>
+        <translation>金融工具基础信息</translation>
+    </message>
+    <message>
+        <source>Instrument name</source>
+        <translation>金融工具名称</translation>
+    </message>
+    <message>
+        <source>EQUITY / FUTURES / OPTIONS / …</source>
+        <translation>股票 EQUITY / 期货 FUTURES / 期权 OPTIONS / …</translation>
+    </message>
+    <message>
+        <source>Trading currency</source>
+        <translation>交易币种</translation>
+    </message>
+    <message>
+        <source>ISIN</source>
+        <translation>国际证券识别码（ISIN）</translation>
+    </message>
+    <message>
+        <source>Lot size</source>
+        <translation>每手数量</translation>
+    </message>
+    <message>
+        <source>Tick size</source>
+        <translation>最小价格变动单位</translation>
+    </message>
+    <message>
+        <source>One value per date (macro series, indicators, rates)</source>
+        <translation>每个日期对应一个值（宏观序列、指标、利率）</translation>
+    </message>
+    <message>
+        <source>Series id / name</source>
+        <translation>序列编号或名称</translation>
+    </message>
+    <message>
+        <source>Observation date</source>
+        <translation>观测日期</translation>
+    </message>
+    <message>
+        <source>Observation value</source>
+        <translation>观测值</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>单位</translation>
+    </message>
+    <message>
+        <source>Indicator values by country and period (2024, 2024-Q1, 2024-03)</source>
+        <translation>按国家和期间列出的指标值（2024、2024-Q1、2024-03）</translation>
+    </message>
+    <message>
+        <source>Country code or name</source>
+        <translation>国家代码或名称</translation>
+    </message>
+    <message>
+        <source>Indicator id</source>
+        <translation>指标编号</translation>
+    </message>
+    <message>
+        <source>Year, quarter or month</source>
+        <translation>年、季度或月份</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>值</translation>
+    </message>
+</context>
+<context>
+    <name>SourceError</name>
+    <message>
+        <source>Cancelled</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>Needs %1</source>
+        <translation>缺少 %1</translation>
+    </message>
+    <message>
+        <source>Credentials rejected</source>
+        <translation>凭据被拒绝</translation>
+    </message>
+    <message>
+        <source>Rate limited</source>
+        <translation>请求受限</translation>
+    </message>
+    <message>
+        <source>Source not reachable</source>
+        <translation>暂时无法连接数据源</translation>
+    </message>
+    <message>
+        <source>No data for this request</source>
+        <translation>本次请求未返回数据</translation>
+    </message>
+    <message>
+        <source>Not available</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>%1 rejected the credentials (HTTP 401)%2</source>
+        <translation>%1 拒绝了凭据（HTTP 401）%2</translation>
+    </message>
+    <message>
+        <source>%1 refused access with these credentials (HTTP 403)%2</source>
+        <translation>%1 拒绝使用当前凭据访问（HTTP 403）%2</translation>
+    </message>
+    <message>
+        <source>%1 is rate limiting requests (HTTP 429)%2</source>
+        <translation>%1 已限制请求频率（HTTP 429）%2</translation>
+    </message>
+    <message>
+        <source>%1 has no such endpoint or resource (HTTP %2)%3</source>
+        <translation>%1 没有该接口或资源（HTTP %2）%3</translation>
+    </message>
+    <message>
+        <source>%1 rejected the request (HTTP %2)%3</source>
+        <translation>%1 拒绝了请求（HTTP %2）%3</translation>
+    </message>
+    <message>
+        <source>%1 answered with no content (HTTP 204)</source>
+        <translation>%1 返回空内容（HTTP 204）</translation>
+    </message>
+    <message>
+        <source>%1 failed on its side (HTTP %2)%3</source>
+        <translation>%1 服务端出错（HTTP %2）%3</translation>
+    </message>
+    <message>
+        <source>%1 answered HTTP %2%3</source>
+        <translation>%1 返回 HTTP %2%3</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>Needs an API key</source>
+        <translation>需要 API 密钥</translation>
+    </message>
+    <message>
+        <source>Could not load</source>
+        <translation>加载失败</translation>
+    </message>
+</context>
+<context>
+    <name>TableParsers</name>
+    <message>
+        <source>The file is empty</source>
+        <translation>文件为空</translation>
+    </message>
+    <message>
+        <source>delimiter '%1'</source>
+        <translation>分隔符为“%1”</translation>
+    </message>
+    <message>
+        <source>tab separated</source>
+        <translation>以制表符分隔</translation>
+    </message>
+    <message>
+        <source>The file has a header row but no data rows</source>
+        <translation>文件只有表头，没有数据行</translation>
+    </message>
+    <message>
+        <source>the whole response is one row</source>
+        <translation>整个响应作为一行</translation>
+    </message>
+    <message>
+        <source>Nothing at rows path "%1" in the response</source>
+        <translation>响应中的行路径“%1”下没有数据</translation>
+    </message>
+    <message>
+        <source>rows taken from %1</source>
+        <translation>从 %1 读取数据行</translation>
+    </message>
+    <message>
+        <source>The response holds no rows</source>
+        <translation>响应中没有数据行</translation>
+    </message>
+    <message>
+        <source>The XML is not well formed: %1 (line %2)</source>
+        <translation>XML 格式错误：%1（第 %2 行）</translation>
+    </message>
+    <message>
+        <source>No repeated record elements in the XML</source>
+        <translation>XML 中没有重复的记录元素</translation>
+    </message>
+    <message>
+        <source>records &lt;%1&gt;</source>
+        <translation>&lt;%1&gt; 记录</translation>
+    </message>
+    <message>
+        <source>No &lt;%1&gt; records in the XML</source>
+        <translation>XML 中没有 &lt;%1&gt; 记录</translation>
+    </message>
+    <message>
+        <source>The source answered with an empty body</source>
+        <translation>数据源返回的响应正文为空</translation>
+    </message>
+    <message>
+        <source>Line %1 is not JSON: %2</source>
+        <translation>第 %1 行不是 JSON：%2</translation>
+    </message>
+    <message>
+        <source>The response is not valid JSON (%1 at byte %2). It starts with: %3</source>
+        <translation>响应不是有效的 JSON（%1，字节位置 %2）。开头为：%3</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::DatasetSourcesSection</name>
+    <message>
+        <source>DATASET SOURCES</source>
+        <translation>数据集来源</translation>
+    </message>
+    <message>
+        <source>Loading data sources…</source>
+        <translation>正在加载数据源…</translation>
+    </message>
+    <message>
+        <source>Open Credentials</source>
+        <translation>打开凭据设置</translation>
+    </message>
+    <message>
+        <source>Could not read the saved source selection. Reopen this page to retry.</source>
+        <translation>无法读取已保存的数据源选择，请重新打开此页重试。</translation>
+    </message>
+    <message>
+        <source>Could not save the source selection. Try again.</source>
+        <translation>无法保存数据源选择，请重试。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::datasources::ResultPane</name>
+    <message>
+        <source>EXPORT</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>CSV…</source>
+        <translation>导出 CSV…</translation>
+    </message>
+    <message>
+        <source>JSON…</source>
+        <translation>导出 JSON…</translation>
+    </message>
+    <message>
+        <source>%1 · %2 rows</source>
+        <translation>%1 · %2 行</translation>
+    </message>
+    <message>
+        <source>table %1</source>
+        <translation>表 %1</translation>
+    </message>
+    <message>
+        <source>Saved %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>This result has several tables — pick the one to show</source>
+        <translation>结果包含多个表，请选择要显示的表</translation>
+    </message>
+    <message>
+        <source>filter rows…</source>
+        <translation>筛选数据行…</translation>
+    </message>
+    <message>
+        <source>SEND TO DATA MAPPING</source>
+        <translation>发送至数据映射</translation>
+    </message>
+    <message>
+        <source>Open these rows in Data Mapping to map them onto typed fields</source>
+        <translation>在“数据映射”中打开这些行以映射至指定类型的字段</translation>
+    </message>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>SERIES</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>CHART</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>No rows yet</source>
+        <translation>暂无数据行</translation>
+    </message>
+    <message>
+        <source>%1 rows × %2 columns</source>
+        <translation>%1 行 × %2 列</translation>
+    </message>
+    <message>
+        <source> · more available at the source</source>
+        <translation> · 数据源还有更多数据</translation>
+    </message>
+    <message>
+        <source> · as of %1</source>
+        <translation> · 截至 %1</translation>
+    </message>
+    <message>
+        <source>Empty result</source>
+        <translation>结果为空</translation>
+    </message>
+    <message>
+        <source>Needs a date / timestamp column and a numeric column</source>
+        <translation>需要日期或时间戳列及数值列</translation>
+    </message>
+    <message>
+        <source>OHLC (candles)</source>
+        <translation>OHLC（K 线）</translation>
+    </message>
+    <message>
+        <source>No date / timestamp column with numeric values in this result.</source>
+        <translation>结果中没有可与数值匹配的日期或时间戳列。</translation>
+    </message>
+    <message>
+        <source>Fewer than two dated values in this column</source>
+        <translation>此列带日期的值不足两个</translation>
+    </message>
+    <message>
+        <source>Export CSV</source>
+        <translation>导出 CSV</translation>
+    </message>
+    <message>
+        <source>CSV files (*.csv);;All files (*)</source>
+        <translation>CSV 文件 (*.csv);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Export JSON</source>
+        <translation>导出 JSON</translation>
+    </message>
+    <message>
+        <source>JSON files (*.json);;All files (*)</source>
+        <translation>JSON 文件 (*.json);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>First %1 of %2 rows</source>
+        <translation>共 %2 行，显示前 %1 行</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::datasources::SourceCatalogModel</name>
+    <message>
+        <source>SOURCE</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>CATEGORY</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>HERE</source>
+        <translation>本机状态</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::datamapping::MappingListModel</name>
+    <message>
+        <source>Revision %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>not run</source>
+        <translation>未运行</translation>
+    </message>
+    <message>
+        <source>failed</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>%1 rows · %2 issues</source>
+        <translation>%1 行 · %2 个问题</translation>
+    </message>
+    <message>
+        <source>%1 rows</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>Last run %1</source>
+        <translation>上次运行于 %1</translation>
+    </message>
+    <message>
+        <source>Saved before mappings had versions</source>
+        <translation>保存于引入版本管理前</translation>
+    </message>
+    <message>
+        <source>MAPPING</source>
+        <translation>映射</translation>
+    </message>
+    <message>
+        <source>SCHEMA</source>
+        <translation>字段方案</translation>
+    </message>
+    <message>
+        <source>LAST RUN</source>
+        <translation>上次运行</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::datasources::CatalogConnectorView</name>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>ADD KEY</source>
+        <translation>添加密钥</translation>
+    </message>
+    <message>
+        <source>Opens Settings &gt; Credentials on this key</source>
+        <translation>在“设置 &gt; 凭据”中打开此密钥</translation>
+    </message>
+    <message>
+        <source>COMMAND</source>
+        <translation>命令</translation>
+    </message>
+    <message>
+        <source>Edit as text</source>
+        <translation>以文本编辑</translation>
+    </message>
+    <message>
+        <source>Type the arguments as one line instead of one field each</source>
+        <translation>在一行内输入所有参数，无需逐项填写</translation>
+    </message>
+    <message>
+        <source>Skip cache</source>
+        <translation>跳过缓存</translation>
+    </message>
+    <message>
+        <source>Fetch again even when a recent result is cached</source>
+        <translation>即使已有近期缓存也重新获取</translation>
+    </message>
+    <message>
+        <source>Run this command (Enter in a field does the same)</source>
+        <translation>运行此命令（也可在输入框按回车）</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>RETRY IN %1 s</source>
+        <translation>%1 秒后重试</translation>
+    </message>
+    <message>
+        <source>This connector is not in the catalogue any more.</source>
+        <translation>此连接器已从目录移除。</translation>
+    </message>
+    <message>
+        <source>The catalogue has no connector named %1.</source>
+        <translation>目录中没有名为 %1 的连接器。</translation>
+    </message>
+    <message>
+        <source>Unknown connector</source>
+        <translation>未知连接器</translation>
+    </message>
+    <message>
+        <source>No description.</source>
+        <translation>暂无说明。</translation>
+    </message>
+    <message>
+        <source>Upstream problem when last checked: %1</source>
+        <translation>上次检查发现上游问题：%1</translation>
+    </message>
+    <message>
+        <source>Not working upstream</source>
+        <translation>上游不可用</translation>
+    </message>
+    <message>
+        <source>Checked when the catalogue was built — RUN still tries, in case it works again.</source>
+        <translation>状态基于生成目录时的检查结果。服务可能已恢复，点击“运行”仍会尝试。</translation>
+    </message>
+    <message>
+        <source>RUN ANYWAY</source>
+        <translation>仍要运行</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. The %2 key may already be saved — nothing needs to be entered again.</source>
+        <translation>无法读取安全存储：%1。%2 密钥可能已保存，无需重复输入。</translation>
+    </message>
+    <message>
+        <source>Could not read the stored key</source>
+        <translation>无法读取已存密钥</translation>
+    </message>
+    <message>
+        <source>Loading a sample of %1…</source>
+        <translation>正在加载 %1 的样本…</translation>
+    </message>
+    <message>
+        <source>Key stored: %1</source>
+        <translation>已保存密钥：%1</translation>
+    </message>
+    <message>
+        <source> · some keys are not stored</source>
+        <translation> · 部分密钥未保存</translation>
+    </message>
+    <message>
+        <source> · not stored (optional)</source>
+        <translation> · 未保存（可选）</translation>
+    </message>
+    <message>
+        <source> · not stored yet</source>
+        <translation> · 尚未保存</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. The key may already be saved.</source>
+        <translation>无法读取安全存储：%1。密钥可能已保存。</translation>
+    </message>
+    <message>
+        <source>CHANGE KEY</source>
+        <translation>更换密钥</translation>
+    </message>
+    <message>
+        <source>CHECK KEY</source>
+        <translation>检查密钥</translation>
+    </message>
+    <message>
+        <source>no arguments</source>
+        <translation>无参数</translation>
+    </message>
+    <message>
+        <source>args: %1</source>
+        <translation>参数：%1</translation>
+    </message>
+    <message>
+        <source>No arguments needed</source>
+        <translation>无需参数</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>开</translation>
+    </message>
+    <message>
+        <source>(default: %1)</source>
+        <translation>（默认：%1）</translation>
+    </message>
+    <message>
+        <source>(not set)</source>
+        <translation>（未设置）</translation>
+    </message>
+    <message>
+        <source>Type: %1</source>
+        <translation>类型：%1</translation>
+    </message>
+    <message>
+        <source>default %1</source>
+        <translation>默认 %1</translation>
+    </message>
+    <message>
+        <source>several values: separate with spaces</source>
+        <translation>多个值用空格分隔</translation>
+    </message>
+    <message>
+        <source>These arguments do not fit the fields — keep editing them as text.</source>
+        <translation>这些参数与表单字段不匹配，请继续以文本编辑。</translation>
+    </message>
+    <message>
+        <source>Needs an API key</source>
+        <translation>需要 API 密钥</translation>
+    </message>
+    <message>
+        <source>%1 returns data only with your key. Add it once in Settings &gt; Credentials; every tab and the AI tools use the same key.</source>
+        <translation>%1 需要密钥才能返回数据。在“设置 &gt; 凭据”中添加一次，所有标签页和 AI 工具均可使用。</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>密钥</translation>
+    </message>
+    <message>
+        <source>NEEDED</source>
+        <translation>必需</translation>
+    </message>
+    <message>
+        <source>Get a key: %1</source>
+        <translation>获取密钥：%1</translation>
+    </message>
+    <message>
+        <source>Fill in the inputs, then RUN</source>
+        <translation>填写参数后点击“运行”</translation>
+    </message>
+    <message>
+        <source>%1 needs %2 — enter it above.</source>
+        <translation>%1 需要 %2，请在上方输入。</translation>
+    </message>
+    <message>
+        <source>Runs %1 on this computer</source>
+        <translation>在本机运行 %1</translation>
+    </message>
+    <message>
+        <source>Uses your %1 key</source>
+        <translation>使用你的 %1 密钥</translation>
+    </message>
+    <message>
+        <source>Fetches rows from %1.</source>
+        <translation>从 %1 获取数据行。</translation>
+    </message>
+    <message>
+        <source>Run %1</source>
+        <translation>运行 %1</translation>
+    </message>
+    <message>
+        <source>Runs %1 on this computer · results are cached</source>
+        <translation>在本机运行 %1 · 结果将缓存</translation>
+    </message>
+    <message>
+        <source>Uses your %1 key · results are cached</source>
+        <translation>使用你的 %1 密钥 · 结果将缓存</translation>
+    </message>
+    <message>
+        <source>Running %1 %2…</source>
+        <translation>正在运行 %1 %2…</translation>
+    </message>
+    <message>
+        <source>Queued — other loads are running</source>
+        <translation>已排队，正在加载其他请求</translation>
+    </message>
+    <message>
+        <source>%1 %2 answered without rows.</source>
+        <translation>%1 %2 未返回数据行。</translation>
+    </message>
+    <message>
+        <source>From the cache · fetched %1 ago (tick Skip cache to fetch again)</source>
+        <translation>来自缓存 · 获取于 %1 前（勾选“跳过缓存”重新获取）</translation>
+    </message>
+    <message>
+        <source>Live · %1 ms</source>
+        <translation>实时 · %1 毫秒</translation>
+    </message>
+    <message>
+        <source>Upstream warning: %1</source>
+        <translation>上游警告：%1</translation>
+    </message>
+    <message>
+        <source>Large detail fields left out: %1</source>
+        <translation>已略去较大的详情字段：%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::datasources::ConnectionDetailView</name>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Not saved: %1</source>
+        <translation>未保存：%1</translation>
+    </message>
+    <message>
+        <source>Not deleted: %1</source>
+        <translation>未删除：%1</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>RETRY IN %1 s</source>
+        <translation>%1 秒后重试</translation>
+    </message>
+    <message>
+        <source>TEST</source>
+        <translation>测试</translation>
+    </message>
+    <message>
+        <source>Send a real request with these settings (a handshake, a login and a small query — not just a socket)</source>
+        <translation>使用当前设置发送真实请求，包括握手、登录和小规模查询</translation>
+    </message>
+    <message>
+        <source>DUPLICATE</source>
+        <translation>创建副本</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>SETTINGS</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>LIST</source>
+        <translation>列出</translation>
+    </message>
+    <message>
+        <source>Double-click to load its rows</source>
+        <translation>双击加载数据行</translation>
+    </message>
+    <message>
+        <source>BROWSE</source>
+        <translation>浏览</translation>
+    </message>
+    <message>
+        <source>ROWS</source>
+        <translation>行数</translation>
+    </message>
+    <message>
+        <source>FETCH</source>
+        <translation>获取</translation>
+    </message>
+    <message>
+        <source>DATA</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Edited — not saved. TEST checks the typed settings; SAVE keeps them.</source>
+        <translation>更改尚未保存。点击“测试”检查当前设置，点击“保存”保留更改。</translation>
+    </message>
+    <message>
+        <source>Entity</source>
+        <translation>实体</translation>
+    </message>
+    <message>
+        <source>%1 (blank = default sample)</source>
+        <translation>%1（留空使用默认样本）</translation>
+    </message>
+    <message>
+        <source>This type has no schema browser</source>
+        <translation>该类型不支持浏览结构</translation>
+    </message>
+    <message>
+        <source>This type does not return rows</source>
+        <translation>该类型不返回数据行</translation>
+    </message>
+    <message>
+        <source>Not available in this build: %1</source>
+        <translation>当前版本不可用：%1</translation>
+    </message>
+    <message>
+        <source>Not available in this build: %1  What works: %2</source>
+        <translation>当前版本不可用：%1。可用功能：%2</translation>
+    </message>
+    <message>
+        <source>%1s of this connection</source>
+        <translation>此连接的%1</translation>
+    </message>
+    <message>
+        <source>Browse this connection</source>
+        <translation>浏览此连接</translation>
+    </message>
+    <message>
+        <source>Lists what it exposes (%1s) — double-click one to load its rows.</source>
+        <translation>列出此连接提供的%1，双击加载相应数据行。</translation>
+    </message>
+    <message>
+        <source>entitie</source>
+        <translation>实体</translation>
+    </message>
+    <message>
+        <source>Fetches the first rows — or the %1 / query above — from this connection.</source>
+        <translation>获取此连接的开头几行，或按上方指定的%1或查询获取。</translation>
+    </message>
+    <message>
+        <source>Load a sample</source>
+        <translation>加载样本</translation>
+    </message>
+    <message>
+        <source>entity</source>
+        <translation>实体</translation>
+    </message>
+    <message>
+        <source>LOAD SAMPLE</source>
+        <translation>加载样本</translation>
+    </message>
+    <message>
+        <source>SAVE CONNECTION</source>
+        <translation>保存连接</translation>
+    </message>
+    <message>
+        <source>New %1 connection</source>
+        <translation>新建 %1 连接</translation>
+    </message>
+    <message>
+        <source>New: %1</source>
+        <translation>新建：%1</translation>
+    </message>
+    <message>
+        <source>Not saved yet. TEST sends a real request with the typed settings; SAVE keeps them.</source>
+        <translation>尚未保存。点击“测试”会使用当前设置发送真实请求，点击“保存”保留设置。</translation>
+    </message>
+    <message>
+        <source> · disabled</source>
+        <translation> · 已禁用</translation>
+    </message>
+    <message>
+        <source>Not tested yet — TEST sends a real request (not a socket check).</source>
+        <translation>尚未测试。点击“测试”将发送真实请求，包括连接后的验证。</translation>
+    </message>
+    <message>
+        <source>● OK · tested %1</source>
+        <translation>● 正常 · 测试于 %1</translation>
+    </message>
+    <message>
+        <source> · %1 ms</source>
+        <translation> · %1 毫秒</translation>
+    </message>
+    <message>
+        <source>● %1 · tested %2 · %3</source>
+        <translation>● %1 · 测试于 %2 · %3</translation>
+    </message>
+    <message>
+        <source>ERROR</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. The saved credentials are kept — type new values only to replace them.</source>
+        <translation>无法读取安全存储：%1。已保存的凭据将保留，仅在需要替换时输入新值。</translation>
+    </message>
+    <message>
+        <source> (typed settings, not saved)</source>
+        <translation>（使用未保存的当前设置）</translation>
+    </message>
+    <message>
+        <source>● OK%1 · just now · %2 ms%3</source>
+        <translation>● 正常%1 · 刚刚 · %2 毫秒%3</translation>
+    </message>
+    <message>
+        <source>%1 · sample</source>
+        <translation>%1 · 样本</translation>
+    </message>
+    <message>
+        <source>Testing… (a real request — up to 20 s)</source>
+        <translation>正在测试…（真实请求，最长 20 秒）</translation>
+    </message>
+    <message>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>Saved. TEST checks it for real.</source>
+        <translation>已保存，点击“测试”验证实际连接。</translation>
+    </message>
+    <message>
+        <source>Delete connection</source>
+        <translation>删除连接</translation>
+    </message>
+    <message>
+        <source>Delete "%1"? Its stored credentials are removed too.</source>
+        <translation>要删除“%1”吗？保存的凭据也将一并删除。</translation>
+    </message>
+    <message>
+        <source>%1 %2(s)%3</source>
+        <translation>%1 个%2%3</translation>
+    </message>
+    <message>
+        <source>entry</source>
+        <translation>条目</translation>
+    </message>
+    <message>
+        <source> · more exist</source>
+        <translation> · 还有更多</translation>
+    </message>
+    <message>
+        <source>Nothing to list</source>
+        <translation>没有可列出的条目</translation>
+    </message>
+    <message>
+        <source>The connection answered but exposes no %1s.</source>
+        <translation>连接已响应，但未提供%1。</translation>
+    </message>
+    <message>
+        <source>LIST AGAIN</source>
+        <translation>重新列出</translation>
+    </message>
+    <message>
+        <source>Listing…</source>
+        <translation>正在列出…</translation>
+    </message>
+    <message>
+        <source>Fetched with the typed settings — SAVE the connection to send it to Data Mapping.</source>
+        <translation>已按当前设置获取，请先保存连接再发送至“数据映射”。</translation>
+    </message>
+    <message>
+        <source>Fetching %1…</source>
+        <translation>正在获取 %1…</translation>
+    </message>
+    <message>
+        <source>Fetching a sample…</source>
+        <translation>正在获取样本…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::datasources::ConnectionForm</name>
+    <message>
+        <source>BROWSE…</source>
+        <translation>浏览…</translation>
+    </message>
+    <message>
+        <source>Connection name</source>
+        <translation>连接名称</translation>
+    </message>
+    <message>
+        <source>Active</source>
+        <translation>有效</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>%1 connection</source>
+        <translation>%1 连接</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>可选</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>必填</translation>
+    </message>
+    <message>
+        <source>%1 (secret)</source>
+        <translation>%1（保密）</translation>
+    </message>
+    <message>
+        <source>Select file</source>
+        <translation>选择文件</translation>
+    </message>
+    <message>
+        <source>Example: %1</source>
+        <translation>示例：%1</translation>
+    </message>
+    <message>
+        <source>Comma-separated, e.g. prod, research</source>
+        <translation>以逗号分隔，如 prod, research</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Secrets are stored encrypted on this computer (never in the connection table). EXPORT leaves them out unless you choose to include them, encrypted with a passphrase.</source>
+        <translation>敏感信息在本机加密存储，不写入连接表。导出时默认排除，选择包含时须用口令加密。</translation>
+    </message>
+    <message>
+        <source>Copy of %1</source>
+        <translation>%1 的副本</translation>
+    </message>
+    <message>
+        <source>Pick a connection type first</source>
+        <translation>请先选择连接类型</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 为必填项</translation>
+    </message>
+    <message>
+        <source>%1 must be a full URL including the scheme, e.g. %2</source>
+        <translation>%1 必须是包含协议的完整 URL，例如 %2</translation>
+    </message>
+    <message>
+        <source>%1 must be between 1 and 65535</source>
+        <translation>%1 必须介于 1 和 65535 之间</translation>
+    </message>
+    <message>
+        <source>%1 must be a valid JSON object</source>
+        <translation>%1 必须是有效的 JSON 对象</translation>
+    </message>
+    <message>
+        <source>Connection name *</source>
+        <translation>连接名称 *</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::datasources::ConnectorParamForm</name>
+    <message>
+        <source>BROWSE…</source>
+        <translation>浏览…</translation>
+    </message>
+    <message>
+        <source>(not set)</source>
+        <translation>（未设置）</translation>
+    </message>
+    <message>
+        <source>Required · %1</source>
+        <translation>必填 · %1</translation>
+    </message>
+    <message>
+        <source>Optional · %1 · default %2</source>
+        <translation>可选 · %1 · 默认 %2</translation>
+    </message>
+    <message>
+        <source>Optional · %1</source>
+        <translation>可选 · %1</translation>
+    </message>
+    <message>
+        <source> · sent as --%1=…</source>
+        <translation> · 以 --%1=… 形式发送</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>(choose)</source>
+        <translation>（请选择）</translation>
+    </message>
+    <message>
+        <source>(choose a date)</source>
+        <translation>（选择日期）</translation>
+    </message>
+    <message>
+        <source>CLEAR</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Leave this date out</source>
+        <translation>不使用此日期</translation>
+    </message>
+    <message>
+        <source>whole number</source>
+        <translation>整数</translation>
+    </message>
+    <message>
+        <source>number, e.g. 2.5</source>
+        <translation>数字，如 2.5</translation>
+    </message>
+    <message>
+        <source>ticker, name or ISIN</source>
+        <translation>证券代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>codes separated by commas, e.g. USA,CHN</source>
+        <translation>代码以逗号分隔，如 USA,CHN</translation>
+    </message>
+    <message>
+        <source>country</source>
+        <translation>国家或地区</translation>
+    </message>
+    <message>
+        <source>first sheet</source>
+        <translation>首个工作表</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>必填</translation>
+    </message>
+    <message>
+        <source>path of a file on this computer</source>
+        <translation>本机文件路径</translation>
+    </message>
+    <message>
+        <source>Choose a data file</source>
+        <translation>选择数据文件</translation>
+    </message>
+</context>
+<context>
+    <name>AkShareCategory</name>
+    <message>
+        <source>A+H Historical</source>
+        <translation>A+H 股历史行情</translation>
+    </message>
+    <message>
+        <source>A+H Shares</source>
+        <translation>A+H 股</translation>
+    </message>
+    <message>
+        <source>A-Share Utils</source>
+        <translation>A 股工具</translation>
+    </message>
+    <message>
+        <source>A-Shares Historical</source>
+        <translation>A 股历史行情</translation>
+    </message>
+    <message>
+        <source>A-Shares Realtime</source>
+        <translation>A 股实时行情</translation>
+    </message>
+    <message>
+        <source>AMAC</source>
+        <translation>中国证券投资基金业协会（AMAC）</translation>
+    </message>
+    <message>
+        <source>Agriculture</source>
+        <translation>农业</translation>
+    </message>
+    <message>
+        <source>Air Quality</source>
+        <translation>空气质量</translation>
+    </message>
+    <message>
+        <source>Allotment</source>
+        <translation>配股</translation>
+    </message>
+    <message>
+        <source>Analyst</source>
+        <translation>分析师</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>澳大利亚</translation>
+    </message>
+    <message>
+        <source>B-Shares</source>
+        <translation>B 股</translation>
+    </message>
+    <message>
+        <source>B-Shares Historical</source>
+        <translation>B 股历史行情</translation>
+    </message>
+    <message>
+        <source>Balance Sheet</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>Bid-Ask</source>
+        <translation>买卖报价</translation>
+    </message>
+    <message>
+        <source>Bitcoin</source>
+        <translation>比特币</translation>
+    </message>
+    <message>
+        <source>Block Trade</source>
+        <translation>大宗交易</translation>
+    </message>
+    <message>
+        <source>Board Changes</source>
+        <translation>板块异动</translation>
+    </message>
+    <message>
+        <source>Bond Info</source>
+        <translation>债券信息</translation>
+    </message>
+    <message>
+        <source>CFFEX Options</source>
+        <translation>中金所期权</translation>
+    </message>
+    <message>
+        <source>CN Stocks</source>
+        <translation>中国股票</translation>
+    </message>
+    <message>
+        <source>CNI Index</source>
+        <translation>国证指数</translation>
+    </message>
+    <message>
+        <source>CNINFO Holdings</source>
+        <translation>巨潮资讯持股数据</translation>
+    </message>
+    <message>
+        <source>CYQ</source>
+        <translation>筹码分布（CYQ）</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>Carbon Trading</source>
+        <translation>碳交易</translation>
+    </message>
+    <message>
+        <source>Cash Flow</source>
+        <translation>现金流量</translation>
+    </message>
+    <message>
+        <source>Chinese Index</source>
+        <translation>中国指数</translation>
+    </message>
+    <message>
+        <source>Classification</source>
+        <translation>分类</translation>
+    </message>
+    <message>
+        <source>Comments</source>
+        <translation>评论</translation>
+    </message>
+    <message>
+        <source>Commodity Index</source>
+        <translation>商品指数</translation>
+    </message>
+    <message>
+        <source>Company Profile</source>
+        <translation>公司概况</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>对比</translation>
+    </message>
+    <message>
+        <source>Concept Board</source>
+        <translation>概念板块</translation>
+    </message>
+    <message>
+        <source>Consumption</source>
+        <translation>消费</translation>
+    </message>
+    <message>
+        <source>Contract Info</source>
+        <translation>合约信息</translation>
+    </message>
+    <message>
+        <source>Convertible Bonds</source>
+        <translation>可转债</translation>
+    </message>
+    <message>
+        <source>Core Indicators</source>
+        <translation>核心指标</translation>
+    </message>
+    <message>
+        <source>Currency Data</source>
+        <translation>货币数据</translation>
+    </message>
+    <message>
+        <source>Delivery</source>
+        <translation>交割</translation>
+    </message>
+    <message>
+        <source>Disclosure</source>
+        <translation>信息披露</translation>
+    </message>
+    <message>
+        <source>Dividend</source>
+        <translation>分红</translation>
+    </message>
+    <message>
+        <source>ESG</source>
+        <translation>环境、社会与治理（ESG）</translation>
+    </message>
+    <message>
+        <source>Earnings</source>
+        <translation>业绩</translation>
+    </message>
+    <message>
+        <source>Economic Index</source>
+        <translation>经济指数</translation>
+    </message>
+    <message>
+        <source>Employment</source>
+        <translation>就业</translation>
+    </message>
+    <message>
+        <source>Energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <source>Equity Pledge</source>
+        <translation>股权质押</translation>
+    </message>
+    <message>
+        <source>Euro</source>
+        <translation>欧元区</translation>
+    </message>
+    <message>
+        <source>Exchange Rate</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>Exchange Rates</source>
+        <translation>汇率</translation>
+    </message>
+    <message>
+        <source>Exchange Summaries</source>
+        <translation>交易所汇总</translation>
+    </message>
+    <message>
+        <source>Exchange Summary</source>
+        <translation>交易所概况</translation>
+    </message>
+    <message>
+        <source>Executive Holdings</source>
+        <translation>高管持股</translation>
+    </message>
+    <message>
+        <source>Financial Analysis</source>
+        <translation>财务分析</translation>
+    </message>
+    <message>
+        <source>Fund Dividends</source>
+        <translation>基金分红</translation>
+    </message>
+    <message>
+        <source>Fund Flow Types</source>
+        <translation>资金流向类型</translation>
+    </message>
+    <message>
+        <source>Fund Flows</source>
+        <translation>资金流向</translation>
+    </message>
+    <message>
+        <source>Fund Holdings</source>
+        <translation>基金持仓</translation>
+    </message>
+    <message>
+        <source>Fund Info</source>
+        <translation>基金信息</translation>
+    </message>
+    <message>
+        <source>Fund Managers</source>
+        <translation>基金经理</translation>
+    </message>
+    <message>
+        <source>Fund Rankings</source>
+        <translation>基金排名</translation>
+    </message>
+    <message>
+        <source>Get Functions</source>
+        <translation>数据获取函数</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <translation>全球</translation>
+    </message>
+    <message>
+        <source>Global Index</source>
+        <translation>全球指数</translation>
+    </message>
+    <message>
+        <source>Global Info</source>
+        <translation>全球资讯</translation>
+    </message>
+    <message>
+        <source>HK Financial</source>
+        <translation>港股财务</translation>
+    </message>
+    <message>
+        <source>HK Historical</source>
+        <translation>港股历史行情</translation>
+    </message>
+    <message>
+        <source>HK Hot Stocks</source>
+        <translation>港股热门股</translation>
+    </message>
+    <message>
+        <source>HK Indicator</source>
+        <translation>港股指标</translation>
+    </message>
+    <message>
+        <source>HK Stocks</source>
+        <translation>港股</translation>
+    </message>
+    <message>
+        <source>HSGT</source>
+        <translation>沪深港通</translation>
+    </message>
+    <message>
+        <source>Historical</source>
+        <translation>历史数据</translation>
+    </message>
+    <message>
+        <source>Hog</source>
+        <translation>生猪</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>中国香港</translation>
+    </message>
+    <message>
+        <source>Hot Stocks</source>
+        <translation>热门股票</translation>
+    </message>
+    <message>
+        <source>IPO</source>
+        <translation>首次公开发行（IPO）</translation>
+    </message>
+    <message>
+        <source>Income Statement</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>Index</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>Index Historical</source>
+        <translation>指数历史行情</translation>
+    </message>
+    <message>
+        <source>Index Realtime</source>
+        <translation>指数实时行情</translation>
+    </message>
+    <message>
+        <source>Individual Fund Flow</source>
+        <translation>个股资金流向</translation>
+    </message>
+    <message>
+        <source>Individual Info</source>
+        <translation>个股信息</translation>
+    </message>
+    <message>
+        <source>Industry &amp; Production</source>
+        <translation>工业与生产</translation>
+    </message>
+    <message>
+        <source>Industry Board</source>
+        <translation>行业板块</translation>
+    </message>
+    <message>
+        <source>Industry Category</source>
+        <translation>行业分类</translation>
+    </message>
+    <message>
+        <source>Institutional Holdings</source>
+        <translation>机构持股</translation>
+    </message>
+    <message>
+        <source>Intraday</source>
+        <translation>日内行情</translation>
+    </message>
+    <message>
+        <source>Inventory</source>
+        <translation>库存</translation>
+    </message>
+    <message>
+        <source>Investor Relations</source>
+        <translation>投资者关系</translation>
+    </message>
+    <message>
+        <source>Issuance</source>
+        <translation>发行</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>LHB</source>
+        <translation>龙虎榜</translation>
+    </message>
+    <message>
+        <source>LHB Broker</source>
+        <translation>龙虎榜营业部</translation>
+    </message>
+    <message>
+        <source>Major Shareholders</source>
+        <translation>主要股东</translation>
+    </message>
+    <message>
+        <source>Management</source>
+        <translation>管理层</translation>
+    </message>
+    <message>
+        <source>Management Holdings</source>
+        <translation>管理层持股</translation>
+    </message>
+    <message>
+        <source>Margin Trading</source>
+        <translation>融资融券</translation>
+    </message>
+    <message>
+        <source>Market Activity</source>
+        <translation>市场活跃度</translation>
+    </message>
+    <message>
+        <source>Market Data</source>
+        <translation>市场数据</translation>
+    </message>
+    <message>
+        <source>Market Fund Flow</source>
+        <translation>市场资金流向</translation>
+    </message>
+    <message>
+        <source>Market Indicators</source>
+        <translation>市场指标</translation>
+    </message>
+    <message>
+        <source>Markets</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Monetary &amp; Financial</source>
+        <translation>货币与金融</translation>
+    </message>
+    <message>
+        <source>New Issues</source>
+        <translation>新发行</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>News Feeds</source>
+        <translation>新闻资讯</translation>
+    </message>
+    <message>
+        <source>Oil</source>
+        <translation>石油</translation>
+    </message>
+    <message>
+        <source>Option QVIX</source>
+        <translation>期权波动率指数（QVIX）</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Other Index</source>
+        <translation>其他指数</translation>
+    </message>
+    <message>
+        <source>PE/PB Data</source>
+        <translation>市盈率与市净率</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Price Data</source>
+        <translation>价格数据</translation>
+    </message>
+    <message>
+        <source>Profit Forecast</source>
+        <translation>盈利预测</translation>
+    </message>
+    <message>
+        <source>REITs</source>
+        <translation>房地产投资信托基金（REITs）</translation>
+    </message>
+    <message>
+        <source>Rankings</source>
+        <translation>排名</translation>
+    </message>
+    <message>
+        <source>Real Estate</source>
+        <translation>房地产</translation>
+    </message>
+    <message>
+        <source>Realtime</source>
+        <translation>实时行情</translation>
+    </message>
+    <message>
+        <source>Registration</source>
+        <translation>注册</translation>
+    </message>
+    <message>
+        <source>Repo / Buyback</source>
+        <translation>回购</translation>
+    </message>
+    <message>
+        <source>Repurchase</source>
+        <translation>股份回购</translation>
+    </message>
+    <message>
+        <source>Research</source>
+        <translation>研究</translation>
+    </message>
+    <message>
+        <source>Restricted Shares</source>
+        <translation>限售股</translation>
+    </message>
+    <message>
+        <source>SNS Info</source>
+        <translation>社交网络资讯</translation>
+    </message>
+    <message>
+        <source>SSE Options</source>
+        <translation>上交所期权</translation>
+    </message>
+    <message>
+        <source>STAQ</source>
+        <translation>STAQ 系统</translation>
+    </message>
+    <message>
+        <source>STAR Market</source>
+        <translation>科创板</translation>
+    </message>
+    <message>
+        <source>STAR Market Historical</source>
+        <translation>科创板历史行情</translation>
+    </message>
+    <message>
+        <source>Sector Data</source>
+        <translation>板块数据</translation>
+    </message>
+    <message>
+        <source>Share Changes</source>
+        <translation>股本变动</translation>
+    </message>
+    <message>
+        <source>Shareholder Analysis</source>
+        <translation>股东分析</translation>
+    </message>
+    <message>
+        <source>Shareholder Changes</source>
+        <translation>股东变动</translation>
+    </message>
+    <message>
+        <source>Shenwan Index</source>
+        <translation>申万指数</translation>
+    </message>
+    <message>
+        <source>Special Data</source>
+        <translation>特色数据</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>现货</translation>
+    </message>
+    <message>
+        <source>Spot Functions</source>
+        <translation>现货接口</translation>
+    </message>
+    <message>
+        <source>Stock</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Stock Info</source>
+        <translation>股票信息</translation>
+    </message>
+    <message>
+        <source>THS Financial</source>
+        <translation>同花顺财务</translation>
+    </message>
+    <message>
+        <source>Tick Data</source>
+        <translation>分笔成交</translation>
+    </message>
+    <message>
+        <source>Trade &amp; FX</source>
+        <translation>贸易与外汇</translation>
+    </message>
+    <message>
+        <source>Trade Notifications</source>
+        <translation>交易通知</translation>
+    </message>
+    <message>
+        <source>UK</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>US Financial</source>
+        <translation>美股财务</translation>
+    </message>
+    <message>
+        <source>US Historical</source>
+        <translation>美股历史行情</translation>
+    </message>
+    <message>
+        <source>US Stocks</source>
+        <translation>美股</translation>
+    </message>
+    <message>
+        <source>USA</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>Valuation</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>Vote</source>
+        <translation>投票</translation>
+    </message>
+    <message>
+        <source>Warehouse</source>
+        <translation>仓库</translation>
+    </message>
+    <message>
+        <source>Weibo Sentiment</source>
+        <translation>微博情绪</translation>
+    </message>
+    <message>
+        <source>ZT Pool</source>
+        <translation>涨停股池</translation>
+    </message>
+    <message>
+        <source>Fund Flow</source>
+        <translation>资金流向</translation>
+    </message>
+    <message>
+        <source>Cost Distribution &amp; Order Book</source>
+        <translation>成本分布与盘口</translation>
+    </message>
+    <message>
+        <source>Corporate &amp; Research</source>
+        <translation>公司与研究</translation>
+    </message>
+    <message>
+        <source>Sentiment</source>
+        <translation>市场情绪</translation>
+    </message>
+    <message>
+        <source>Stocks</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Funds</source>
+        <translation>基金</translation>
+    </message>
+    <message>
+        <source>Macro</source>
+        <translation>宏观经济</translation>
+    </message>
+    <message>
+        <source>Bonds</source>
+        <translation>债券</translation>
+    </message>
+    <message>
+        <source>Forex</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>Futures</source>
+        <translation>期货</translation>
+    </message>
+</context>
+<context>
+    <name>AkShareDecode</name>
+    <message>
+        <source>Query failed</source>
+        <translation>查询失败</translation>
+    </message>
+    <message>
+        <source>No data from %1</source>
+        <translation>%1 未返回数据</translation>
+    </message>
+    <message>
+        <source>JSON parse error: %1</source>
+        <translation>JSON 解析错误：%1</translation>
+    </message>
+    <message>
+        <source>Query returned failure</source>
+        <translation>查询返回失败</translation>
+    </message>
+    <message>
+        <source>Endpoint listing failed</source>
+        <translation>获取接口列表失败</translation>
+    </message>
+    <message>
+        <source>Empty endpoint response</source>
+        <translation>接口响应为空</translation>
+    </message>
+    <message>
+        <source>Invalid endpoint JSON: %1</source>
+        <translation>接口返回的 JSON 无效：%1</translation>
+    </message>
+    <message>
+        <source>not a JSON object</source>
+        <translation>不是 JSON 对象</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionDrivers</name>
+    <message>
+        <source>The host name of %1 could not be resolved</source>
+        <translation>无法解析 %1 的主机名</translation>
+    </message>
+    <message>
+        <source>%1 did not answer in time</source>
+        <translation>%1 响应超时</translation>
+    </message>
+    <message>
+        <source>The TLS handshake with %1 failed: %2</source>
+        <translation>与 %1 的 TLS 握手失败：%2</translation>
+    </message>
+    <message>
+        <source>The proxy requires authentication</source>
+        <translation>代理需要身份验证</translation>
+    </message>
+    <message>
+        <source>%1 closed the connection</source>
+        <translation>%1 已关闭连接</translation>
+    </message>
+    <message>
+        <source>Could not reach %1: %2</source>
+        <translation>无法连接 %1：%2</translation>
+    </message>
+    <message>
+        <source>IBM Cloud IAM returned no access token</source>
+        <translation>IBM Cloud IAM 未返回访问令牌</translation>
+    </message>
+    <message>
+        <source>The file is not a readable .xlsx workbook</source>
+        <translation>无法将文件读取为 .xlsx 工作簿</translation>
+    </message>
+    <message>
+        <source>The workbook has no sheets</source>
+        <translation>工作簿没有工作表</translation>
+    </message>
+    <message>
+        <source>No sheet named "%1" (sheets: %2)</source>
+        <translation>找不到名为“%1”的工作表（现有工作表：%2）</translation>
+    </message>
+    <message>
+        <source>"%1" is a chart sheet, not a table</source>
+        <translation>“%1”是图表工作表，无法作为数据表读取</translation>
+    </message>
+    <message>
+        <source>sheet %1 · %2 row(s)</source>
+        <translation>工作表 %1 · %2 行</translation>
+    </message>
+    <message>
+        <source>This build has no Excel reader; save the sheet as CSV.</source>
+        <translation>当前版本没有 Excel 读取器，请将工作表保存为 CSV。</translation>
+    </message>
+    <message>
+        <source>Legacy .xls workbooks are not supported; save it as .xlsx or CSV.</source>
+        <translation>不支持旧版 .xls 工作簿，请另存为 .xlsx 或 CSV。</translation>
+    </message>
+    <message>
+        <source>%1 row(s) · %2 column(s)</source>
+        <translation>%1 行 · %2 列</translation>
+    </message>
+    <message>
+        <source>%1 endpoint(s)</source>
+        <translation>%1 个接口</translation>
+    </message>
+    <message>
+        <source>stream open (HTTP %1) — no event in the first seconds</source>
+        <translation>数据流已打开（HTTP %1），最初几秒内没有事件</translation>
+    </message>
+    <message>
+        <source>The stream sent no events during the sample window</source>
+        <translation>采样期间数据流未发送任何事件</translation>
+    </message>
+    <message>
+        <source>HTTP %1 — answered with no rows</source>
+        <translation>HTTP %1 · 未返回数据行</translation>
+    </message>
+    <message>
+        <source>HTTP %1 in %2 ms</source>
+        <translation>HTTP %1 · 耗时 %2 毫秒</translation>
+    </message>
+    <message>
+        <source>Enter the WebSocket URL</source>
+        <translation>请输入 WebSocket URL</translation>
+    </message>
+    <message>
+        <source>A WebSocket URL starts with ws:// or wss://</source>
+        <translation>WebSocket URL 应以 ws:// 或 wss:// 开头</translation>
+    </message>
+    <message>
+        <source>no handshake within %1 s</source>
+        <translation>%1 秒内未完成握手</translation>
+    </message>
+    <message>
+        <source>The server refused the WebSocket handshake: %1</source>
+        <translation>服务器拒绝 WebSocket 握手：%1</translation>
+    </message>
+    <message>
+        <source>Could not open the WebSocket: %1</source>
+        <translation>无法打开 WebSocket：%1</translation>
+    </message>
+    <message>
+        <source>connected in %1 ms · no message in %2 s (send a subscribe message?)</source>
+        <translation>连接耗时 %1 毫秒 · %2 秒内未收到消息（是否需发送订阅消息？）</translation>
+    </message>
+    <message>
+        <source>Connected, but no message arrived in %1 s. Many feeds need a subscribe message first.</source>
+        <translation>已连接，但 %1 秒内未收到消息。许多数据源需要先发送订阅消息。</translation>
+    </message>
+    <message>
+        <source>connected in %1 ms · %2 message(s) in %3 s</source>
+        <translation>连接耗时 %1 毫秒 · %3 秒内收到 %2 条消息</translation>
+    </message>
+    <message>
+        <source>This build was made without Qt WebSockets.</source>
+        <translation>当前版本未包含 Qt WebSockets。</translation>
+    </message>
+    <message>
+        <source>Choose the file</source>
+        <translation>请选择文件</translation>
+    </message>
+    <message>
+        <source>File not found: %1</source>
+        <translation>找不到文件：%1</translation>
+    </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>该路径不是文件：%1</translation>
+    </message>
+    <message>
+        <source>The file cannot be read: %1</source>
+        <translation>无法读取文件：%1</translation>
+    </message>
+    <message>
+        <source>%1 sheet(s)</source>
+        <translation>%1 个工作表</translation>
+    </message>
+    <message>
+        <source>%1 · %2 · %3 column(s)</source>
+        <translation>%1 · %2 · %3 列</translation>
+    </message>
+    <message>
+        <source>Only the first %1 MB of the file were read</source>
+        <translation>仅读取了文件的前 %1 MB</translation>
+    </message>
+    <message>
+        <source>Install the Snowflake ODBC driver (SnowflakeDSIIDriver) on Windows.</source>
+        <translation>请在 Windows 上安装 Snowflake ODBC 驱动（SnowflakeDSIIDriver）。</translation>
+    </message>
+    <message>
+        <source>Install the Vertica ODBC client driver on Windows.</source>
+        <translation>请在 Windows 上安装 Vertica ODBC 客户端驱动。</translation>
+    </message>
+    <message>
+        <source>Choose the database file</source>
+        <translation>请选择数据库文件</translation>
+    </message>
+    <message>
+        <source>Enter the host</source>
+        <translation>请输入主机地址</translation>
+    </message>
+    <message>
+        <source>Could not open the database: %1</source>
+        <translation>无法打开数据库：%1</translation>
+    </message>
+    <message>
+        <source>%1 table(s), %2 view(s)</source>
+        <translation>%1 个表，%2 个视图</translation>
+    </message>
+    <message>
+        <source>%1 · %2 table(s) · connected in %3 ms</source>
+        <translation>%1 · %2 个表 · 连接耗时 %3 毫秒</translation>
+    </message>
+    <message>
+        <source>Pick a table or enter a query</source>
+        <translation>请选择表或输入查询语句</translation>
+    </message>
+    <message>
+        <source>Only read queries (SELECT, WITH, SHOW, DESCRIBE, EXPLAIN) run from Data Sources</source>
+        <translation>“数据源”仅执行只读查询（SELECT、WITH、SHOW、DESCRIBE、EXPLAIN）</translation>
+    </message>
+    <message>
+        <source>The query failed: %1</source>
+        <translation>查询失败：%1</translation>
+    </message>
+    <message>
+        <source>%1 row(s)</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>Fields over 2 KB were left out of the details: %1</source>
+        <translation>详情中已略去超过 2 KB 的字段：%1</translation>
+    </message>
+    <message>
+        <source>The connector catalogue is unavailable: %1</source>
+        <translation>连接器目录不可用：%1</translation>
+    </message>
+    <message>
+        <source>The %1 connector is missing from the catalogue</source>
+        <translation>目录中缺少 %1 连接器</translation>
+    </message>
+    <message>
+        <source>%1 command(s)</source>
+        <translation>%1 条命令</translation>
+    </message>
+    <message>
+        <source>%1 %2 · %3 row(s)</source>
+        <translation>%1 %2 · %3 行</translation>
+    </message>
+    <message>
+        <source>The local file connector (local_file_data.py) is not in this build's catalogue.</source>
+        <translation>当前版本的目录中没有本地文件连接器（local_file_data.py）。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 column(s)</source>
+        <translation>%1 · %2 列</translation>
+    </message>
+    <message>
+        <source>Enter the Redis host</source>
+        <translation>请输入 Redis 主机地址</translation>
+    </message>
+    <message>
+        <source>Could not connect to Redis at %1:%2 — %3</source>
+        <translation>无法连接到 %1:%2 上的 Redis：%3</translation>
+    </message>
+    <message>
+        <source>Redis closed the connection during AUTH</source>
+        <translation>Redis 在 AUTH 验证期间关闭了连接</translation>
+    </message>
+    <message>
+        <source>Redis rejected the password: %1</source>
+        <translation>Redis 拒绝了密码：%1</translation>
+    </message>
+    <message>
+        <source>SELECT %1 failed: %2</source>
+        <translation>SELECT %1 失败：%2</translation>
+    </message>
+    <message>
+        <source>No answer to INFO</source>
+        <translation>INFO 未收到响应</translation>
+    </message>
+    <message>
+        <source>Redis requires a password (NOAUTH)</source>
+        <translation>Redis 需要密码（NOAUTH）</translation>
+    </message>
+    <message>
+        <source>Redis %1 · connected in %2 ms</source>
+        <translation>Redis %1 · 连接耗时 %2 毫秒</translation>
+    </message>
+    <message>
+        <source>no keys match %1</source>
+        <translation>没有匹配 %1 的键</translation>
+    </message>
+    <message>
+        <source>%1 key(s)</source>
+        <translation>%1 个键</translation>
+    </message>
+    <message>
+        <source>Redis closed the connection</source>
+        <translation>Redis 已关闭连接</translation>
+    </message>
+    <message>
+        <source>No key named %1</source>
+        <translation>不存在名为 %1 的键</translation>
+    </message>
+    <message>
+        <source>Keys of type %1 are not read here</source>
+        <translation>此处不读取 %1 类型的键</translation>
+    </message>
+    <message>
+        <source>%1 is empty</source>
+        <translation>%1 为空</translation>
+    </message>
+    <message>
+        <source>%1 · %2 row(s)</source>
+        <translation>%1 · %2 行</translation>
+    </message>
+    <message>
+        <source>Enter a server (host:port)</source>
+        <translation>请输入服务器地址（主机:端口）</translation>
+    </message>
+    <message>
+        <source>Could not connect to %1:%2 — %3</source>
+        <translation>无法连接 %1:%2：%3</translation>
+    </message>
+    <message>
+        <source>The server did not answer "stats"</source>
+        <translation>服务器未响应“stats”</translation>
+    </message>
+    <message>
+        <source>memcached %1 · connected in %2 ms</source>
+        <translation>memcached %1 · 连接耗时 %2 毫秒</translation>
+    </message>
+    <message>
+        <source>The Qt SQLite driver did not load</source>
+        <translation>Qt SQLite 驱动未能加载</translation>
+    </message>
+    <message>
+        <source>No database driver for this engine loads in this build on this machine.</source>
+        <translation>当前版本在本机无法加载适用于此引擎的数据库驱动。</translation>
+    </message>
+    <message>
+        <source>No database driver for this engine is part of this build on this platform.</source>
+        <translation>当前版本在此平台上未包含适用于该引擎的数据库驱动。</translation>
+    </message>
+    <message>
+        <source>Use a Server-Sent Events or REST endpoint of the same feed.</source>
+        <translation>请使用同一数据源的服务器发送事件（SSE）或 REST 接口。</translation>
+    </message>
+    <message>
+        <source>Save the file as CSV and add it as a CSV file source.</source>
+        <translation>请将文件保存为 CSV，然后添加为 CSV 文件数据源。</translation>
+    </message>
+    <message>
+        <source>The %1 connector is not in this build's catalogue.</source>
+        <translation>当前版本的目录中没有 %1 连接器。</translation>
+    </message>
+    <message>
+        <source>Use the REST API type with the vendor's HTTP endpoint.</source>
+        <translation>请选择 REST API 类型，并使用服务商的 HTTP 接口。</translation>
+    </message>
+    <message>
+        <source>The source answered but returned no rows for this request</source>
+        <translation>数据源已响应，但此次请求没有返回数据行</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionListModel</name>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>disabled</source>
+        <translation>已禁用</translation>
+    </message>
+    <message>
+        <source>not tested</source>
+        <translation>未测试</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>Select it and press TEST to check it for real</source>
+        <translation>请选择此项并点击“测试”验证实际连接</translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>LAST TEST</source>
+        <translation>上次测试</translation>
+    </message>
+    <message>
+        <source>LATENCY</source>
+        <translation>延迟</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionProfiles</name>
+    <message>
+        <source>%1 row(s)</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>%1 key(s)</source>
+        <translation>%1 个键</translation>
+    </message>
+    <message>
+        <source>The answer is not JSON: %1</source>
+        <translation>响应不是 JSON：%1</translation>
+    </message>
+    <message>
+        <source>The answer holds no rows</source>
+        <translation>响应中没有数据行</translation>
+    </message>
+    <message>
+        <source>Unknown connection type "%1".</source>
+        <translation>未知连接类型“%1”。</translation>
+    </message>
+    <message>
+        <source>Enter the bearer token</source>
+        <translation>请输入 Bearer 令牌</translation>
+    </message>
+    <message>
+        <source>Enter the API key</source>
+        <translation>请输入 API 密钥</translation>
+    </message>
+    <message>
+        <source>Enter the user name and password</source>
+        <translation>请输入用户名和密码</translation>
+    </message>
+    <message>
+        <source>Unknown authentication type "%1"</source>
+        <translation>未知认证类型“%1”</translation>
+    </message>
+    <message>
+        <source>Enter the base URL</source>
+        <translation>请输入基础 URL</translation>
+    </message>
+    <message>
+        <source>the endpoint answered</source>
+        <translation>接口已响应</translation>
+    </message>
+    <message>
+        <source>Enter the event-stream URL</source>
+        <translation>请输入事件流 URL</translation>
+    </message>
+    <message>
+        <source>Enter the GraphQL endpoint</source>
+        <translation>请输入 GraphQL 接口地址</translation>
+    </message>
+    <message>
+        <source>Enter a GraphQL query</source>
+        <translation>请输入 GraphQL 查询语句</translation>
+    </message>
+    <message>
+        <source>Enter the OData service root URL</source>
+        <translation>请输入 OData 服务根 URL</translation>
+    </message>
+    <message>
+        <source>Pick an entity set</source>
+        <translation>请选择实体集</translation>
+    </message>
+    <message>
+        <source>the OData service document was read</source>
+        <translation>已读取 OData 服务文档</translation>
+    </message>
+    <message>
+        <source>Enter the WSDL URL</source>
+        <translation>请输入 WSDL URL</translation>
+    </message>
+    <message>
+        <source>Paste the SOAP request envelope</source>
+        <translation>请粘贴 SOAP 请求信封</translation>
+    </message>
+    <message>
+        <source>Enter the node URL</source>
+        <translation>请输入节点 URL</translation>
+    </message>
+    <message>
+        <source>Pick an index</source>
+        <translation>请选择索引</translation>
+    </message>
+    <message>
+        <source>Enter the Solr URL</source>
+        <translation>请输入 Solr URL</translation>
+    </message>
+    <message>
+        <source>Pick a collection</source>
+        <translation>请选择集合</translation>
+    </message>
+    <message>
+        <source>Enter the MeiliSearch URL</source>
+        <translation>请输入 MeiliSearch URL</translation>
+    </message>
+    <message>
+        <source>Enter the Algolia application id</source>
+        <translation>请输入 Algolia 应用 ID</translation>
+    </message>
+    <message>
+        <source>Enter the Algolia API key</source>
+        <translation>请输入 Algolia API 密钥</translation>
+    </message>
+    <message>
+        <source>Enter the CouchDB URL</source>
+        <translation>请输入 CouchDB URL</translation>
+    </message>
+    <message>
+        <source>Pick a database</source>
+        <translation>请选择数据库</translation>
+    </message>
+    <message>
+        <source>The Mango selector must be a JSON object</source>
+        <translation>Mango 选择器必须是 JSON 对象</translation>
+    </message>
+    <message>
+        <source>Enter the Neo4j URI</source>
+        <translation>请输入 Neo4j URI</translation>
+    </message>
+    <message>
+        <source>Pick a label or enter a Cypher query</source>
+        <translation>请选择标签或输入 Cypher 查询语句</translation>
+    </message>
+    <message>
+        <source>Enter the ArangoDB URL</source>
+        <translation>请输入 ArangoDB URL</translation>
+    </message>
+    <message>
+        <source>Pick a collection or enter an AQL query</source>
+        <translation>请选择集合或输入 AQL 查询语句</translation>
+    </message>
+    <message>
+        <source>Enter the etcd endpoint</source>
+        <translation>请输入 etcd 接口地址</translation>
+    </message>
+    <message>
+        <source>Enter the OrientDB host</source>
+        <translation>请输入 OrientDB 主机地址</translation>
+    </message>
+    <message>
+        <source>Enter the database</source>
+        <translation>请输入数据库</translation>
+    </message>
+    <message>
+        <source>Enter the InfluxDB URL</source>
+        <translation>请输入 InfluxDB URL</translation>
+    </message>
+    <message>
+        <source>Enter the API token</source>
+        <translation>请输入 API 令牌</translation>
+    </message>
+    <message>
+        <source>Enter the organization</source>
+        <translation>请输入组织</translation>
+    </message>
+    <message>
+        <source>Enter the bucket</source>
+        <translation>请输入存储桶</translation>
+    </message>
+    <message>
+        <source>Enter the server URL</source>
+        <translation>请输入服务器 URL</translation>
+    </message>
+    <message>
+        <source>Pick a metric or enter a PromQL query</source>
+        <translation>请选择指标或输入 PromQL 查询语句</translation>
+    </message>
+    <message>
+        <source>Enter the OpenTSDB URL</source>
+        <translation>请输入 OpenTSDB URL</translation>
+    </message>
+    <message>
+        <source>Pick a metric</source>
+        <translation>请选择指标</translation>
+    </message>
+    <message>
+        <source>Enter the QuestDB host</source>
+        <translation>请输入 QuestDB 主机地址</translation>
+    </message>
+    <message>
+        <source>Enter the ClickHouse host</source>
+        <translation>请输入 ClickHouse 主机地址</translation>
+    </message>
+    <message>
+        <source>Enter the kdb+ host</source>
+        <translation>请输入 kdb+ 主机地址</translation>
+    </message>
+    <message>
+        <source>Enter the server hostname</source>
+        <translation>请输入服务器主机名</translation>
+    </message>
+    <message>
+        <source>Enter the access token</source>
+        <translation>请输入访问令牌</translation>
+    </message>
+    <message>
+        <source>The HTTP path must be a SQL warehouse path (/sql/1.0/warehouses/&lt;id&gt;)</source>
+        <translation>HTTP 路径必须为 SQL 仓库路径（/sql/1.0/warehouses/&lt;id&gt;）</translation>
+    </message>
+    <message>
+        <source>Only the Iceberg REST catalog is supported in this build</source>
+        <translation>当前版本仅支持 Iceberg REST 目录</translation>
+    </message>
+    <message>
+        <source>Enter the REST catalog URI</source>
+        <translation>请输入 REST 目录 URI</translation>
+    </message>
+    <message>
+        <source>Enter the namespace and pick a table</source>
+        <translation>请输入命名空间并选择表</translation>
+    </message>
+    <message>
+        <source>Enter the job manager URL</source>
+        <translation>请输入作业管理器 URL</translation>
+    </message>
+    <message>
+        <source>Enter the RabbitMQ host</source>
+        <translation>请输入 RabbitMQ 主机地址</translation>
+    </message>
+    <message>
+        <source>Enter the storage endpoint</source>
+        <translation>请输入存储服务接口地址</translation>
+    </message>
+    <message>
+        <source>Enter the IBM Cloud API key</source>
+        <translation>请输入 IBM Cloud API 密钥</translation>
+    </message>
+    <message>
+        <source>Enter the access key and secret</source>
+        <translation>请输入访问密钥 ID 和密钥</translation>
+    </message>
+    <message>
+        <source>Enter the storage account name</source>
+        <translation>请输入存储账户名称</translation>
+    </message>
+    <message>
+        <source>Enter the account key or a SAS token</source>
+        <translation>请输入账户密钥或 SAS 令牌</translation>
+    </message>
+    <message>
+        <source>Enter the container</source>
+        <translation>请输入容器</translation>
+    </message>
+    <message>
+        <source>Enter the NewsAPI key</source>
+        <translation>请输入 NewsAPI 密钥</translation>
+    </message>
+    <message>
+        <source>No HTTP plan for "%1"</source>
+        <translation>“%1”没有可用的 HTTP 请求方案</translation>
+    </message>
+    <message>
+        <source>credentials accepted · nothing listed here yet</source>
+        <translation>凭据有效 · 此处暂无条目</translation>
+    </message>
+    <message>
+        <source>credentials accepted · %1 item(s) listed</source>
+        <translation>凭据有效 · 已列出 %1 项</translation>
+    </message>
+    <message>
+        <source>The Flux query returned no rows</source>
+        <translation>Flux 查询未返回数据行</translation>
+    </message>
+    <message>
+        <source>The WSDL URL did not return a WSDL document</source>
+        <translation>WSDL URL 未返回 WSDL 文档</translation>
+    </message>
+    <message>
+        <source>WSDL read: %1 operation(s)</source>
+        <translation>已读取 WSDL：%1 个操作</translation>
+    </message>
+    <message>
+        <source>signed in as %1</source>
+        <translation>已登录为 %1</translation>
+    </message>
+    <message>
+        <source>anonymous</source>
+        <translation>匿名</translation>
+    </message>
+    <message>
+        <source>%1 item(s) visible with these credentials</source>
+        <translation>使用当前凭据可见 %1 项</translation>
+    </message>
+    <message>
+        <source>credentials accepted</source>
+        <translation>凭据有效</translation>
+    </message>
+    <message>
+        <source>%1 item(s)</source>
+        <translation>%1 项</translation>
+    </message>
+    <message>
+        <source>GraphQL error: %1</source>
+        <translation>GraphQL 错误：%1</translation>
+    </message>
+    <message>
+        <source>GraphQL endpoint answered</source>
+        <translation>GraphQL 接口已响应</translation>
+    </message>
+    <message>
+        <source>%1 query field(s)</source>
+        <translation>%1 个查询字段</translation>
+    </message>
+    <message>
+        <source>partial result — GraphQL error: %1</source>
+        <translation>部分结果 · GraphQL 错误：%1</translation>
+    </message>
+    <message>
+        <source>%1 core(s)</source>
+        <translation>%1 个核心</translation>
+    </message>
+    <message>
+        <source>Neo4j: %1</source>
+        <translation>Neo4j 返回：%1</translation>
+    </message>
+    <message>
+        <source>no keys</source>
+        <translation>没有键</translation>
+    </message>
+    <message>
+        <source>Query rejected: %1</source>
+        <translation>查询被拒绝：%1</translation>
+    </message>
+    <message>
+        <source>unknown error</source>
+        <translation>未知错误</translation>
+    </message>
+    <message>
+        <source>%1 metric(s)</source>
+        <translation>%1 个指标</translation>
+    </message>
+    <message>
+        <source>query API answered</source>
+        <translation>查询 API 已响应</translation>
+    </message>
+    <message>
+        <source>QuestDB: %1</source>
+        <translation>QuestDB 返回：%1</translation>
+    </message>
+    <message>
+        <source>Databricks: %1</source>
+        <translation>Databricks 返回：%1</translation>
+    </message>
+    <message>
+        <source>The SQL warehouse did not finish within 30 s (it may be starting). Retry in a minute.</source>
+        <translation>SQL 仓库未在 30 秒内完成请求，可能仍在启动。请在一分钟后重试。</translation>
+    </message>
+    <message>
+        <source>Kraken: %1</source>
+        <translation>Kraken 返回：%1</translation>
+    </message>
+    <message>
+        <source>Kraken answered</source>
+        <translation>Kraken 已响应</translation>
+    </message>
+    <message>
+        <source>Tickers</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Search text</source>
+        <translation>搜索文本</translation>
+    </message>
+    <message>
+        <source>Index</source>
+        <translation>索引</translation>
+    </message>
+    <message>
+        <source>Arguments</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>命令</translation>
+    </message>
+    <message>
+        <source>Job id</source>
+        <translation>作业 ID</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>表</translation>
+    </message>
+    <message>
+        <source>Collection</source>
+        <translation>集合</translation>
+    </message>
+    <message>
+        <source>Convert the file to Parquet or CSV, e.g. python -c "import pyarrow.orc as o, pyarrow.parquet as pq; pq.write_table(o.read_table('in.orc'), 'out.parquet')", and add it as a Parquet or CSV file source.</source>
+        <translation>请将文件转换为 Parquet 或 CSV，例如执行 python -c "import pyarrow.orc as o, pyarrow.parquet as pq; pq.write_table(o.read_table('in.orc'), 'out.parquet')"，然后添加为 Parquet 或 CSV 文件数据源。</translation>
+    </message>
+    <message>
+        <source>ORC and Avro files are not read: the local file connector reads CSV, JSON, Excel, Parquet and Arrow / Feather.</source>
+        <translation>本地文件连接器支持 CSV、JSON、Excel、Parquet 和 Arrow / Feather，无法读取 ORC 和 Avro 文件。</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>前缀</translation>
+    </message>
+    <message>
+        <source>Object key</source>
+        <translation>对象键</translation>
+    </message>
+    <message>
+        <source>Blob</source>
+        <translation>Blob 对象</translation>
+    </message>
+    <message>
+        <source>Export the table (bq extract --destination_format CSV) and add the CSV as a file source.</source>
+        <translation>请导出表（bq extract --destination_format CSV），然后将 CSV 添加为文件数据源。</translation>
+    </message>
+    <message>
+        <source>Google Cloud APIs need a service-account OAuth sign-in this build does not implement.</source>
+        <translation>Google Cloud API 需要服务账号 OAuth 登录，当前版本未实现此功能。</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>接口</translation>
+    </message>
+    <message>
+        <source>Export the data from the vendor's own tool (CSV / Excel) and add it as a file source, or use a catalogue connector with a keyless or free-key alternative.</source>
+        <translation>请通过服务商自带工具导出数据（CSV / Excel）并添加为文件数据源，或改用目录中免密钥或提供免费密钥的连接器。</translation>
+    </message>
+    <message>
+        <source>This vendor's API needs an enterprise contract and an OAuth / entitlement sign-in that this build has no client for.</source>
+        <translation>该服务商的 API 需要企业合同和 OAuth 或授权登录，当前版本没有相应客户端。</translation>
+    </message>
+    <message>
+        <source>Export with cqlsh: COPY ks.table TO 'table.csv' WITH HEADER = true; then add the CSV as a file source.</source>
+        <translation>请在 cqlsh 中执行 COPY ks.table TO 'table.csv' WITH HEADER = true; 然后将 CSV 添加为文件数据源。</translation>
+    </message>
+    <message>
+        <source>Cassandra's CQL protocol needs a driver this build does not ship.</source>
+        <translation>当前版本未包含 Cassandra 的 CQL 协议驱动。</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>Export the container to JSON (Azure Data Studio / dt.exe) and add it as a JSON file source.</source>
+        <translation>请使用 Azure Data Studio 或 dt.exe 将容器导出为 JSON，再添加为 JSON 文件数据源。</translation>
+    </message>
+    <message>
+        <source>Cosmos DB's REST API (account-key request signing) is not implemented in this build.</source>
+        <translation>当前版本未实现 Cosmos DB REST API（账户密钥请求签名）。</translation>
+    </message>
+    <message>
+        <source>Mango selector (JSON)</source>
+        <translation>Mango 选择器（JSON）</translation>
+    </message>
+    <message>
+        <source>Database</source>
+        <translation>数据库</translation>
+    </message>
+    <message>
+        <source>Read one snapshot's Parquet files as a Parquet source, or export the table to Parquet / CSV with deltalake (python -m pip install deltalake) and add that file.</source>
+        <translation>请将某一快照的 Parquet 文件添加为 Parquet 数据源，或用 deltalake（python -m pip install deltalake）将表导出为 Parquet 或 CSV 后添加。</translation>
+    </message>
+    <message>
+        <source>Delta Lake tables are Parquet files plus a transaction log; the log is not read here.</source>
+        <translation>Delta Lake 表由 Parquet 文件和事务日志组成，此处无法读取事务日志。</translation>
+    </message>
+    <message>
+        <source>Export the table (aws dynamodb scan --table-name T --output json &gt; t.json) and add it as a JSON file source.</source>
+        <translation>请导出表（aws dynamodb scan --table-name T --output json &gt; t.json），然后添加为 JSON 文件数据源。</translation>
+    </message>
+    <message>
+        <source>DynamoDB's API is not implemented in this build.</source>
+        <translation>当前版本未实现 DynamoDB API。</translation>
+    </message>
+    <message>
+        <source>Query string</source>
+        <translation>查询字符串</translation>
+    </message>
+    <message>
+        <source>Key prefix</source>
+        <translation>键前缀</translation>
+    </message>
+    <message>
+        <source>Sheet</source>
+        <translation>工作表</translation>
+    </message>
+    <message>
+        <source>Download statements as CSV from the provider's dashboard and add them as a CSV file source.</source>
+        <translation>请从服务商的仪表盘下载 CSV 对账单，再添加为 CSV 文件数据源。</translation>
+    </message>
+    <message>
+        <source>Open-banking data needs an end-user consent flow (OAuth / Link) that the terminal does not run.</source>
+        <translation>开放银行数据需要终端用户授权（OAuth / Link），终端未提供此流程。</translation>
+    </message>
+    <message>
+        <source>Use the Markets / Economics screens, or a catalogue connector, for the same data.</source>
+        <translation>请通过“市场”或“经济”页面，或使用目录连接器获取相同数据。</translation>
+    </message>
+    <message>
+        <source>The Fincept Data API already powers the terminal's own screens with your sign-in; a separate connection adds nothing.</source>
+        <translation>登录后，Fincept Data API 已为终端页面提供数据，无需重复连接。</translation>
+    </message>
+    <message>
+        <source>Export the collection (gcloud firestore export) to JSON and add it as a JSON file source.</source>
+        <translation>请将集合导出为 JSON（gcloud firestore export），然后添加为 JSON 文件数据源。</translation>
+    </message>
+    <message>
+        <source>Use your broker's REST / WebSocket market-data API, or the broker connections in Equity / Crypto Trading.</source>
+        <translation>请使用券商的 REST / WebSocket 行情 API，或在股票、加密货币交易页面连接券商。</translation>
+    </message>
+    <message>
+        <source>FIX is a stateful order / market-data session protocol; the terminal does not run FIX sessions.</source>
+        <translation>FIX 是有状态的委托和行情会话协议，终端不运行 FIX 会话。</translation>
+    </message>
+    <message>
+        <source>Download the file (curl -O ftp://host/path/file.csv) and add it as a file source.</source>
+        <translation>请下载文件（curl -O ftp://host/path/file.csv），并添加为文件数据源。</translation>
+    </message>
+    <message>
+        <source>Qt 6 has no FTP client and this build ships none.</source>
+        <translation>Qt 6 和当前版本均未包含 FTP 客户端。</translation>
+    </message>
+    <message>
+        <source>Create HMAC keys (gcloud storage hmac create &lt;service-account&gt;) and add the bucket as a MinIO / S3-compatible connection with endpoint https://storage.googleapis.com.</source>
+        <translation>请创建 HMAC 密钥（gcloud storage hmac create &lt;service-account&gt;），将存储桶添加为兼容 MinIO / S3 的连接，接口地址为 https://storage.googleapis.com。</translation>
+    </message>
+    <message>
+        <source>GraphQL query</source>
+        <translation>GraphQL 查询</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <source>Expose the service through grpc-gateway or another HTTP/JSON endpoint and add it as a REST API source.</source>
+        <translation>请通过 grpc-gateway 或其他 HTTP/JSON 接口提供服务，再添加为 REST API 数据源。</translation>
+    </message>
+    <message>
+        <source>gRPC needs the service's .proto contract compiled into a client; this build has no gRPC client.</source>
+        <translation>gRPC 需要将服务的 .proto 定义编译为客户端，当前版本没有 gRPC 客户端。</translation>
+    </message>
+    <message>
+        <source>Start the HBase REST server (hbase rest start) and add it as a REST API source (GET /&lt;table&gt;/*).</source>
+        <translation>请启动 HBase REST 服务器（hbase rest start），再添加为 REST API 数据源（GET /&lt;table&gt;/*）。</translation>
+    </message>
+    <message>
+        <source>HBase's native client protocol is not available in this build.</source>
+        <translation>当前版本不支持 HBase 原生客户端协议。</translation>
+    </message>
+    <message>
+        <source>Measurement</source>
+        <translation>测量项</translation>
+    </message>
+    <message>
+        <source>Run the Kafka REST Proxy and add it as a REST API source (GET /topics, consumer endpoints).</source>
+        <translation>请运行 Kafka REST Proxy 并将其添加为 REST API 数据源（GET /topics、消费者接口）。</translation>
+    </message>
+    <message>
+        <source>Kafka's binary protocol needs a Kafka client library, which this build does not ship.</source>
+        <translation>Kafka 二进制协议需要 Kafka 客户端库，当前版本未包含该库。</translation>
+    </message>
+    <message>
+        <source>q expression</source>
+        <translation>q 表达式</translation>
+    </message>
+    <message>
+        <source>Pair</source>
+        <translation>交易对</translation>
+    </message>
+    <message>
+        <source>Export the collection (mongoexport --jsonArray -c prices -o prices.json) and add it as a JSON file source, or expose it over HTTP (Atlas Data API) and add a REST API source.</source>
+        <translation>请导出集合（mongoexport --jsonArray -c prices -o prices.json）并添加为 JSON 文件数据源，或通过 HTTP（Atlas Data API）提供集合，再添加 REST API 数据源。</translation>
+    </message>
+    <message>
+        <source>MongoDB's wire protocol needs a driver this build does not ship.</source>
+        <translation>当前版本未包含 MongoDB 通信协议驱动。</translation>
+    </message>
+    <message>
+        <source>Enable the broker's WebSocket listener with a JSON bridge (or an HTTP bridge) and add it as a WebSocket or REST API source.</source>
+        <translation>请启用消息代理的 WebSocket 监听和 JSON 桥接（或 HTTP 桥接），然后添加为 WebSocket 或 REST API 数据源。</translation>
+    </message>
+    <message>
+        <source>This build has no MQTT client.</source>
+        <translation>当前版本没有 MQTT 客户端。</translation>
+    </message>
+    <message>
+        <source>Enable a NATS websocket listener (websocket { port: 8080, no_tls: true } in nats-server.conf) and add it as a WebSocket source with the subscribe message: CONNECT {} then SUB &lt;subject&gt; 1.</source>
+        <translation>请在 nats-server.conf 中设置 websocket { port: 8080, no_tls: true } 启用 NATS WebSocket 监听，添加为 WebSocket 数据源，并依次发送订阅消息 CONNECT {} 和 SUB &lt;subject&gt; 1。</translation>
+    </message>
+    <message>
+        <source>This build has no NATS client.</source>
+        <translation>当前版本没有 NATS 客户端。</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Entity set</source>
+        <translation>实体集</translation>
+    </message>
+    <message>
+        <source>Metric</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>类</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>队列</translation>
+    </message>
+    <message>
+        <source>Key pattern</source>
+        <translation>键匹配模式</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>键</translation>
+    </message>
+    <message>
+        <source>Use Redpanda's built-in HTTP Proxy (port 8082) and add it as a REST API source.</source>
+        <translation>请使用 Redpanda 自带的 HTTP 代理（端口 8082），并添加为 REST API 数据源。</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation>路径</translation>
+    </message>
+    <message>
+        <source>Export with rethinkdb export -e db.table --format json and add it as a JSON file source.</source>
+        <translation>请使用 rethinkdb export -e db.table --format json 导出，再添加为 JSON 文件数据源。</translation>
+    </message>
+    <message>
+        <source>RethinkDB's protocol needs a driver this build does not ship.</source>
+        <translation>当前版本未包含 RethinkDB 协议驱动。</translation>
+    </message>
+    <message>
+        <source>ScyllaDB speaks Cassandra's CQL protocol, which needs a driver this build does not ship.</source>
+        <translation>ScyllaDB 使用 Cassandra 的 CQL 协议，当前版本未包含所需驱动。</translation>
+    </message>
+    <message>
+        <source>Copy the file locally (scp user@host:/path/file.csv .) and add it as a file source.</source>
+        <translation>请将文件复制到本地（scp user@host:/path/file.csv .），再添加为文件数据源。</translation>
+    </message>
+    <message>
+        <source>This build has no SSH / SFTP client.</source>
+        <translation>当前版本没有 SSH / SFTP 客户端。</translation>
+    </message>
+    <message>
+        <source>SOAP envelope</source>
+        <translation>SOAP 信封</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Query (q)</source>
+        <translation>查询（q）</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Subscribe message</source>
+        <translation>订阅消息</translation>
+    </message>
+    <message>
+        <source>the RabbitMQ management API at %1</source>
+        <translation>%1 上的 RabbitMQ 管理 API</translation>
+    </message>
+    <message>
+        <source>Daily candles for the symbol</source>
+        <translation>该代码的日 K 线</translation>
+    </message>
+    <message>
+        <source>24-hour ticker statistics (symbol, or all when empty)</source>
+        <translation>24 小时行情统计（留空查询所有代码）</translation>
+    </message>
+    <message>
+        <source>Order book for the symbol</source>
+        <translation>该代码的订单簿</translation>
+    </message>
+    <message>
+        <source>Every trading pair and its rules</source>
+        <translation>全部交易对及其交易规则</translation>
+    </message>
+    <message>
+        <source>Daily candles for the product</source>
+        <translation>该产品的日 K 线</translation>
+    </message>
+    <message>
+        <source>Last trade for the product</source>
+        <translation>该产品的最新成交</translation>
+    </message>
+    <message>
+        <source>Every product</source>
+        <translation>所有产品</translation>
+    </message>
+    <message>
+        <source>Daily OHLC for the pair</source>
+        <translation>该交易对的日度 OHLC</translation>
+    </message>
+    <message>
+        <source>Ticker for the pair</source>
+        <translation>该交易对的行情</translation>
+    </message>
+    <message>
+        <source>Every tradable pair</source>
+        <translation>所有可交易的交易对</translation>
+    </message>
+    <message>
+        <source>Quotes for the symbols</source>
+        <translation>所选代码的行情</translation>
+    </message>
+    <message>
+        <source>Daily history for the symbol</source>
+        <translation>该代码的历史日线</translation>
+    </message>
+    <message>
+        <source>Last quote for the stock</source>
+        <translation>股票最新报价</translation>
+    </message>
+    <message>
+        <source>Previous close aggregate</source>
+        <translation>前收盘汇总</translation>
+    </message>
+    <message>
+        <source>Articles matching the search</source>
+        <translation>匹配搜索的文章</translation>
+    </message>
+    <message>
+        <source>Top business headlines (US)</source>
+        <translation>美国商业头条</translation>
+    </message>
+    <message>
+        <source>Every news source</source>
+        <translation>全部新闻来源</translation>
+    </message>
+    <message>
+        <source>News sentiment</source>
+        <translation>新闻情绪</translation>
+    </message>
+    <message>
+        <source>Reddit sentiment</source>
+        <translation>Reddit 情绪</translation>
+    </message>
+    <message>
+        <source>X / Twitter sentiment</source>
+        <translation>X / Twitter 情绪</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionService</name>
+    <message>
+        <source>The connection no longer exists</source>
+        <translation>此连接已不存在</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionTransfer</name>
+    <message>
+        <source>The passphrase must have at least 8 characters</source>
+        <translation>口令至少需要 8 个字符</translation>
+    </message>
+    <message>
+        <source>The encryption library failed; nothing was exported</source>
+        <translation>加密库故障，未导出任何内容</translation>
+    </message>
+    <message>
+        <source>The file is not valid JSON: %1 (at offset %2)</source>
+        <translation>文件不是有效的 JSON：%1（偏移量 %2）</translation>
+    </message>
+    <message>
+        <source>This is not a Fincept connections file</source>
+        <translation>这不是 Fincept 连接文件</translation>
+    </message>
+    <message>
+        <source>This file was written by a newer version of the terminal (format %1)</source>
+        <translation>文件由更新版本的终端写入（格式 %1）</translation>
+    </message>
+    <message>
+        <source>This file holds encrypted secrets: enter the passphrase it was exported with</source>
+        <translation>此文件含加密的敏感信息，请输入导出时的口令</translation>
+    </message>
+    <message>
+        <source>The file's encryption header is damaged</source>
+        <translation>文件加密头已损坏</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase — nothing was imported</source>
+        <translation>口令错误，未导入任何内容</translation>
+    </message>
+    <message>
+        <source>The secrets of "%1" are damaged — nothing was imported</source>
+        <translation>“%1”的敏感信息已损坏，未导入任何内容</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectorArgs</name>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 为必填项</translation>
+    </message>
+    <message>
+        <source>%1 must be a whole number</source>
+        <translation>%1 必须是整数</translation>
+    </message>
+    <message>
+        <source>%1 must be a number</source>
+        <translation>%1 必须是数字</translation>
+    </message>
+    <message>
+        <source>%1 must be one of: %2</source>
+        <translation>%1 必须取以下值之一：%2</translation>
+    </message>
+    <message>
+        <source>one or more, separated by spaces</source>
+        <translation>一个或多个值，用空格分隔</translation>
+    </message>
+    <message>
+        <source>params is not a list</source>
+        <translation>params 不是列表</translation>
+    </message>
+    <message>
+        <source>a param is not an object</source>
+        <translation>有参数不是对象</translation>
+    </message>
+    <message>
+        <source>a param has no name</source>
+        <translation>有参数缺少名称</translation>
+    </message>
+    <message>
+        <source>param %1 has an unknown kind</source>
+        <translation>参数 %1 的类型未知</translation>
+    </message>
+    <message>
+        <source>enum param %1 has no choices</source>
+        <translation>枚举参数 %1 没有选项</translation>
+    </message>
+    <message>
+        <source>param %1 comes after a variadic one</source>
+        <translation>参数 %1 位于可变参数之后</translation>
+    </message>
+    <message>
+        <source>%1 must be a number, e.g. 2.5</source>
+        <translation>%1 必须是数字，如 2.5</translation>
+    </message>
+    <message>
+        <source>%1 must be a date written YYYY-MM-DD</source>
+        <translation>%1 必须为 YYYY-MM-DD 格式的日期</translation>
+    </message>
+    <message>
+        <source>%1 must be true or false</source>
+        <translation>%1 必须为 true 或 false</translation>
+    </message>
+    <message>
+        <source>%1 takes one symbol, without spaces</source>
+        <translation>%1 只接受一个不含空格的代码</translation>
+    </message>
+    <message>
+        <source>Set %1 as well: it has no default, and %2 comes after it (the arguments are positional)</source>
+        <translation>请同时设置 %1，该位置参数无默认值，%2 位于其后</translation>
+    </message>
+    <message>
+        <source>Set %1 as well: the arguments are positional and %2 comes after it</source>
+        <translation>请同时设置 %1，参数按位置传递，%2 位于其后</translation>
+    </message>
+    <message>
+        <source>a later one</source>
+        <translation>后续参数</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectorCatalog</name>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>无法打开 %1：%2</translation>
+    </message>
+    <message>
+        <source>data_connectors.json not found next to the executable (resources/)</source>
+        <translation>在可执行文件旁的 resources/ 中找不到 data_connectors.json</translation>
+    </message>
+    <message>
+        <source>%1 is not valid JSON: %2</source>
+        <translation>%1 不是有效的 JSON：%2</translation>
+    </message>
+    <message>
+        <source>%1 has schema %2, expected %3</source>
+        <translation>%1 的格式版本为 %2，预期为 %3</translation>
+    </message>
+    <message>
+        <source>%1 contains no connectors</source>
+        <translation>%1 不包含连接器</translation>
+    </message>
+    <message>
+        <source>No API key needed.</source>
+        <translation>无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Requires %1.</source>
+        <translation>需要 %1。</translation>
+    </message>
+    <message>
+        <source>Optional key: %1 (works without it).</source>
+        <translation>可选密钥：%1（不提供也可使用）。</translation>
+    </message>
+    <message>
+        <source>FRED_API_KEY is only used by the unemployment command.</source>
+        <translation>只有 unemployment 命令使用 FRED_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Without a key BEA answers with empty results.</source>
+        <translation>没有密钥时 BEA 返回空结果。</translation>
+    </message>
+    <message>
+        <source>Only the company command needs ENTREPRISE_API_KEY.</source>
+        <translation>只有 company 命令需要 ENTREPRISE_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Falls back to the rate-limited DEMO_KEY.</source>
+        <translation>回退使用受频率限制的 DEMO_KEY。</translation>
+    </message>
+    <message>
+        <source>HUD answers HTTP 403 without a token.</source>
+        <translation>没有令牌时 HUD 返回 HTTP 403。</translation>
+    </message>
+    <message>
+        <source>Without UN_COMTRADE_API_KEY calls are limited to 500 records (preview endpoints).</source>
+        <translation>没有 UN_COMTRADE_API_KEY 时，每次调用限 500 条记录（预览接口）。</translation>
+    </message>
+    <message>
+        <source>The WTO data APIs need WTO_API_KEY; available_apis and overview work without it.</source>
+        <translation>WTO 数据 API 需要 WTO_API_KEY，available_apis 和 overview 无需密钥。</translation>
+    </message>
+    <message>
+        <source>An app token only raises Socrata rate limits.</source>
+        <translation>应用令牌仅用于提高 Socrata 请求上限。</translation>
+    </message>
+    <message>
+        <source>Only top_retail (Nasdaq Data Link RTAT) needs NASDAQ_API_KEY.</source>
+        <translation>只有 top_retail（Nasdaq Data Link RTAT）需要 NASDAQ_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Nasdaq Data Link answers HTTP 403 without a key.</source>
+        <translation>没有密钥时 Nasdaq Data Link 返回 HTTP 403。</translation>
+    </message>
+    <message>
+        <source>The OpenBB Hub API answers HTTP 401 without a token.</source>
+        <translation>没有令牌时 OpenBB Hub API 返回 HTTP 401。</translation>
+    </message>
+    <message>
+        <source>OpenCorporates answers HTTP 401 without an API token.</source>
+        <translation>没有 API 令牌时 OpenCorporates 返回 HTTP 401。</translation>
+    </message>
+    <message>
+        <source>A key only raises rate limits.</source>
+        <translation>密钥仅用于提高请求上限。</translation>
+    </message>
+    <message>
+        <source>time_series, quote, price and the other per-symbol endpoints need TWELVE_DATA_API_KEY; the exchange, cryptocurrency and forex-pair lists are keyless.</source>
+        <translation>time_series、quote、price 等按代码查询的接口需要 TWELVE_DATA_API_KEY，交易所、加密货币与外汇货币对列表无需密钥。</translation>
+    </message>
+    <message>
+        <source>A Pro key switches to the Pro API.</source>
+        <translation>使用 Pro 密钥时切换到 Pro API。</translation>
+    </message>
+    <message>
+        <source>min-api.cryptocompare.com (now CoinDesk Data) answers every keyless call with HTTP 401 'API key required'.</source>
+        <translation>未提供密钥时，min-api.cryptocompare.com（现为 CoinDesk Data）返回 HTTP 401 “API key required”。</translation>
+    </message>
+    <message>
+        <source>Messari answers every keyless request with HTTP 402 (checked 2026-11-17): the asset list, metrics catalogue and news need MESSARI_API_KEY too.</source>
+        <translation>Messari 对未提供密钥的请求均返回 HTTP 402（2026-11-17 核查），资产列表、指标目录与新闻也需要 MESSARI_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Short-Term Energy Outlook tables need EIA_API_KEY.</source>
+        <translation>短期能源展望表需要 EIA_API_KEY。</translation>
+    </message>
+    <message>
+        <source>The EIA v2 API answers HTTP 403 without a key.</source>
+        <translation>没有密钥时 EIA v2 API 返回 HTTP 403。</translation>
+    </message>
+    <message>
+        <source>The Ember API answers HTTP 403 without a key.</source>
+        <translation>没有密钥时 Ember API 返回 HTTP 403。</translation>
+    </message>
+    <message>
+        <source>The security token is free: register on the Transparency Platform, then request API access from the ENTSO-E helpdesk.</source>
+        <translation>安全令牌免费。请在 Transparency Platform 注册，再向 ENTSO-E 服务台申请 API 访问权限。</translation>
+    </message>
+    <message>
+        <source>OpenAQ v3 answers HTTP 401 without a key.</source>
+        <translation>没有密钥时 OpenAQ v3 返回 HTTP 401。</translation>
+    </message>
+    <message>
+        <source>Without a key the shared api.data.gov DEMO_KEY is used (about 10 requests/hour per IP); a free api.data.gov key lifts the limit.</source>
+        <translation>没有密钥时使用 api.data.gov 共享的 DEMO_KEY（每个 IP 每小时约 10 次请求），使用 api.data.gov 免费密钥可提高上限。</translation>
+    </message>
+    <message>
+        <source>Without a token the shared 'demo' token only covers a few stations.</source>
+        <translation>没有令牌时使用共享的“demo”令牌，仅覆盖少数站点。</translation>
+    </message>
+    <message>
+        <source>ACLED retired API keys in 2025: the connector signs in with a free myACLED account (ACLED_EMAIL + ACLED_PASSWORD) via OAuth.</source>
+        <translation>ACLED 于 2025 年停用 API 密钥，此连接器通过 OAuth 使用免费 myACLED 账户（ACLED_EMAIL + ACLED_PASSWORD）登录。</translation>
+    </message>
+    <message>
+        <source>Jurisdiction and intervention-type lists are keyless; intervention data needs a GTA API key.</source>
+        <translation>司法辖区和干预类型列表无需密钥，干预数据需要 GTA API 密钥。</translation>
+    </message>
+    <message>
+        <source>ReliefWeb API v2 only answers requests carrying an appname that ReliefWeb has approved; request one (free) and store it as the credential.</source>
+        <translation>ReliefWeb API v2 只响应携带经 ReliefWeb 批准的 appname 的请求。请免费申请并存为凭据。</translation>
+    </message>
+    <message>
+        <source>A token raises the limit from 60 to 5,000 requests per hour.</source>
+        <translation>令牌可将上限从每小时 60 次提高到 5,000 次。</translation>
+    </message>
+    <message>
+        <source>CROSSREF_EMAIL only joins the polite pool.</source>
+        <translation>CROSSREF_EMAIL 仅用于加入 polite pool。</translation>
+    </message>
+    <message>
+        <source>Keyless calls are heavily rate-limited (HTTP 429).</source>
+        <translation>无密钥调用有严格的频率限制（HTTP 429）。</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectorEnvelope</name>
+    <message>
+        <source>The connector printed no result</source>
+        <translation>连接器没有输出结果</translation>
+    </message>
+    <message>
+        <source>The connector printed no JSON result: %1</source>
+        <translation>连接器没有输出 JSON 结果：%1</translation>
+    </message>
+    <message>
+        <source>The connector reported a failure without a message</source>
+        <translation>连接器报告失败，但未提供原因</translation>
+    </message>
+    <message>
+        <source>The connector returned no rows for this request</source>
+        <translation>连接器没有为本次请求返回数据行</translation>
+    </message>
+</context>
+<context>
+    <name>DataSourceLabels</name>
+    <message>
+        <source>API Key</source>
+        <translation>API 密钥</translation>
+    </message>
+    <message>
+        <source>Dataset</source>
+        <translation>数据集</translation>
+    </message>
+    <message>
+        <source>Entity Universe (e.g. S&amp;P 500)</source>
+        <translation>实体范围（如 S&amp;P 500）</translation>
+    </message>
+    <message>
+        <source>Company / Ticker</source>
+        <translation>公司 / 证券代码</translation>
+    </message>
+    <message>
+        <source>Place ID / PLACEKEY</source>
+        <translation>地点 ID / PLACEKEY</translation>
+    </message>
+    <message>
+        <source>Start Date (YYYY-MM-DD)</source>
+        <translation>开始日期（YYYY-MM-DD）</translation>
+    </message>
+    <message>
+        <source>End Date (YYYY-MM-DD)</source>
+        <translation>结束日期（YYYY-MM-DD）</translation>
+    </message>
+    <message>
+        <source>App Key</source>
+        <translation>应用密钥</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>Default RIC</source>
+        <translation>默认 RIC</translation>
+    </message>
+    <message>
+        <source>Fields (comma-separated)</source>
+        <translation>字段（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Metric</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Ticker / Company</source>
+        <translation>证券代码 / 公司</translation>
+    </message>
+    <message>
+        <source>Default Universe (optional)</source>
+        <translation>默认范围（可选）</translation>
+    </message>
+    <message>
+        <source>Base URL</source>
+        <translation>基础 URL</translation>
+    </message>
+    <message>
+        <source>Authentication Type</source>
+        <translation>认证类型</translation>
+    </message>
+    <message>
+        <source>API Key / Token</source>
+        <translation>API 密钥 / 令牌</translation>
+    </message>
+    <message>
+        <source>API Key Name</source>
+        <translation>API 密钥名称</translation>
+    </message>
+    <message>
+        <source>Send API Key In</source>
+        <translation>API 密钥发送位置</translation>
+    </message>
+    <message>
+        <source>Username (Basic Auth)</source>
+        <translation>用户名（基本认证）</translation>
+    </message>
+    <message>
+        <source>Password (Basic Auth)</source>
+        <translation>密码（基本认证）</translation>
+    </message>
+    <message>
+        <source>Default Path</source>
+        <translation>默认路径</translation>
+    </message>
+    <message>
+        <source>Method</source>
+        <translation>请求方法</translation>
+    </message>
+    <message>
+        <source>Request Body (JSON, POST)</source>
+        <translation>请求正文（JSON，POST）</translation>
+    </message>
+    <message>
+        <source>Response Format</source>
+        <translation>响应格式</translation>
+    </message>
+    <message>
+        <source>Rows Path (JSON)</source>
+        <translation>行路径（JSON）</translation>
+    </message>
+    <message>
+        <source>Custom Headers (JSON)</source>
+        <translation>自定义请求头（JSON）</translation>
+    </message>
+    <message>
+        <source>GraphQL Endpoint</source>
+        <translation>GraphQL 接口</translation>
+    </message>
+    <message>
+        <source>Auth Token</source>
+        <translation>认证令牌</translation>
+    </message>
+    <message>
+        <source>Default Query</source>
+        <translation>默认查询</translation>
+    </message>
+    <message>
+        <source>Variables (JSON)</source>
+        <translation>变量（JSON）</translation>
+    </message>
+    <message>
+        <source>Rows Path</source>
+        <translation>行路径</translation>
+    </message>
+    <message>
+        <source>Protocols (comma-separated)</source>
+        <translation>协议（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Bearer Token</source>
+        <translation>Bearer 令牌</translation>
+    </message>
+    <message>
+        <source>Subscribe Message (sent on connect)</source>
+        <translation>订阅消息（连接时发送）</translation>
+    </message>
+    <message>
+        <source>Sample Window (seconds)</source>
+        <translation>采样窗口（秒）</translation>
+    </message>
+    <message>
+        <source>Max Messages per Sample</source>
+        <translation>每次采样的消息上限</translation>
+    </message>
+    <message>
+        <source>Auto Reconnect</source>
+        <translation>自动重连</translation>
+    </message>
+    <message>
+        <source>Stream URL</source>
+        <translation>数据流 URL</translation>
+    </message>
+    <message>
+        <source>Max Events per Sample</source>
+        <translation>每次采样的事件上限</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>主机</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>端口</translation>
+    </message>
+    <message>
+        <source>Use TLS</source>
+        <translation>使用 TLS</translation>
+    </message>
+    <message>
+        <source>Proto File Path</source>
+        <translation>Proto 文件路径</translation>
+    </message>
+    <message>
+        <source>Request Envelope (XML)</source>
+        <translation>请求信封（XML）</translation>
+    </message>
+    <message>
+        <source>Record Element</source>
+        <translation>记录元素</translation>
+    </message>
+    <message>
+        <source>Service Root URL</source>
+        <translation>服务根 URL</translation>
+    </message>
+    <message>
+        <source>Authentication</source>
+        <translation>身份验证</translation>
+    </message>
+    <message>
+        <source>OAuth2 Access Token</source>
+        <translation>OAuth2 访问令牌</translation>
+    </message>
+    <message>
+        <source>Default Entity Set</source>
+        <translation>默认实体集</translation>
+    </message>
+    <message>
+        <source>Broker URL</source>
+        <translation>消息代理 URL</translation>
+    </message>
+    <message>
+        <source>Client ID</source>
+        <translation>客户端 ID</translation>
+    </message>
+    <message>
+        <source>Default Topic</source>
+        <translation>默认主题</translation>
+    </message>
+    <message>
+        <source>Bootstrap Servers (comma-separated)</source>
+        <translation>引导服务器（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Consumer Group ID</source>
+        <translation>消费者组 ID</translation>
+    </message>
+    <message>
+        <source>Use SASL Authentication</source>
+        <translation>使用 SASL 认证</translation>
+    </message>
+    <message>
+        <source>SASL Username</source>
+        <translation>SASL 用户名</translation>
+    </message>
+    <message>
+        <source>SASL Password</source>
+        <translation>SASL 密码</translation>
+    </message>
+    <message>
+        <source>Virtual Host</source>
+        <translation>虚拟主机</translation>
+    </message>
+    <message>
+        <source>Server URLs (comma-separated)</source>
+        <translation>服务器 URL（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Token</source>
+        <translation>令牌</translation>
+    </message>
+    <message>
+        <source>Job Manager URL</source>
+        <translation>作业管理器 URL</translation>
+    </message>
+    <message>
+        <source>Default Parallelism</source>
+        <translation>默认并行度</translation>
+    </message>
+    <message>
+        <source>Checkpoint Interval (ms)</source>
+        <translation>检查点间隔（毫秒）</translation>
+    </message>
+    <message>
+        <source>Counterparty Host</source>
+        <translation>交易对手主机</translation>
+    </message>
+    <message>
+        <source>SenderCompID</source>
+        <translation>发送方 SenderCompID</translation>
+    </message>
+    <message>
+        <source>TargetCompID</source>
+        <translation>接收方 TargetCompID</translation>
+    </message>
+    <message>
+        <source>FIX Version</source>
+        <translation>FIX 版本</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>区域</translation>
+    </message>
+    <message>
+        <source>Bucket Name</source>
+        <translation>存储桶名称</translation>
+    </message>
+    <message>
+        <source>Access Key ID</source>
+        <translation>访问密钥 ID</translation>
+    </message>
+    <message>
+        <source>Secret Access Key</source>
+        <translation>访问密钥机密</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>前缀</translation>
+    </message>
+    <message>
+        <source>Project ID</source>
+        <translation>项目 ID</translation>
+    </message>
+    <message>
+        <source>Service Account JSON</source>
+        <translation>服务账号 JSON</translation>
+    </message>
+    <message>
+        <source>Account Name</source>
+        <translation>账户名称</translation>
+    </message>
+    <message>
+        <source>Account Key</source>
+        <translation>账户密钥</translation>
+    </message>
+    <message>
+        <source>Container Name</source>
+        <translation>容器名称</translation>
+    </message>
+    <message>
+        <source>Space Name</source>
+        <translation>空间名称</translation>
+    </message>
+    <message>
+        <source>Access Key</source>
+        <translation>访问密钥</translation>
+    </message>
+    <message>
+        <source>Secret Key</source>
+        <translation>私密密钥</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>接口地址</translation>
+    </message>
+    <message>
+        <source>Application Key ID</source>
+        <translation>应用密钥 ID</translation>
+    </message>
+    <message>
+        <source>Application Key</source>
+        <translation>应用密钥</translation>
+    </message>
+    <message>
+        <source>Bucket ID</source>
+        <translation>存储桶 ID</translation>
+    </message>
+    <message>
+        <source>S3 Endpoint</source>
+        <translation>S3 接口地址</translation>
+    </message>
+    <message>
+        <source>Account ID</source>
+        <translation>账户 ID</translation>
+    </message>
+    <message>
+        <source>Namespace</source>
+        <translation>命名空间</translation>
+    </message>
+    <message>
+        <source>Service Instance ID</source>
+        <translation>服务实例 ID</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>文件路径</translation>
+    </message>
+    <message>
+        <source>Delimiter</source>
+        <translation>分隔符</translation>
+    </message>
+    <message>
+        <source>Has Header Row</source>
+        <translation>含表头行</translation>
+    </message>
+    <message>
+        <source>Encoding</source>
+        <translation>编码</translation>
+    </message>
+    <message>
+        <source>Sheet Name or Index</source>
+        <translation>工作表名称或索引</translation>
+    </message>
+    <message>
+        <source>JSON Path</source>
+        <translation>JSON 路径</translation>
+    </message>
+    <message>
+        <source>XPath Expression</source>
+        <translation>XPath 表达式</translation>
+    </message>
+    <message>
+        <source>Private Key Path</source>
+        <translation>私钥路径</translation>
+    </message>
+    <message>
+        <source>Catalog URI</source>
+        <translation>目录 URI</translation>
+    </message>
+    <message>
+        <source>Warehouse Path</source>
+        <translation>仓库路径</translation>
+    </message>
+    <message>
+        <source>Catalog Type</source>
+        <translation>目录类型</translation>
+    </message>
+    <message>
+        <source>Namespace / Database</source>
+        <translation>命名空间 / 数据库</translation>
+    </message>
+    <message>
+        <source>Default Table</source>
+        <translation>默认表</translation>
+    </message>
+    <message>
+        <source>Catalog Token (Bearer)</source>
+        <translation>目录令牌（Bearer）</translation>
+    </message>
+    <message>
+        <source>Delta Table Path</source>
+        <translation>Delta 表路径</translation>
+    </message>
+    <message>
+        <source>Azure Storage Account (if ADLS)</source>
+        <translation>Azure 存储账户（使用 ADLS 时）</translation>
+    </message>
+    <message>
+        <source>SAS Token / Access Key</source>
+        <translation>SAS 令牌 / 访问密钥</translation>
+    </message>
+    <message>
+        <source>File Path or S3 URI</source>
+        <translation>文件路径或 S3 URI</translation>
+    </message>
+    <message>
+        <source>Geometry Column</source>
+        <translation>几何列</translation>
+    </message>
+    <message>
+        <source>Coordinate Reference System</source>
+        <translation>坐标参考系</translation>
+    </message>
+    <message>
+        <source>File Path (.arrow or .feather)</source>
+        <translation>文件路径（.arrow 或 .feather）</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>格式</translation>
+    </message>
+    <message>
+        <source>Default Symbols (comma-separated)</source>
+        <translation>默认代码（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Default Interval</source>
+        <translation>默认周期</translation>
+    </message>
+    <message>
+        <source>API Secret</source>
+        <translation>API 私密密钥</translation>
+    </message>
+    <message>
+        <source>Use Testnet</source>
+        <translation>使用测试网</translation>
+    </message>
+    <message>
+        <source>Private Key</source>
+        <translation>私钥</translation>
+    </message>
+    <message>
+        <source>API Key (Pro only)</source>
+        <translation>API 密钥（仅限 Pro）</translation>
+    </message>
+    <message>
+        <source>API Token</source>
+        <translation>API 令牌</translation>
+    </message>
+    <message>
+        <source>Use HTTPS (paid plans)</source>
+        <translation>使用 HTTPS（付费方案）</translation>
+    </message>
+    <message>
+        <source>Access Token</source>
+        <translation>访问令牌</translation>
+    </message>
+    <message>
+        <source>Use Sandbox</source>
+        <translation>使用沙盒</translation>
+    </message>
+    <message>
+        <source>Enable WebSocket Feed</source>
+        <translation>启用 WebSocket 行情</translation>
+    </message>
+    <message>
+        <source>API Key (optional, higher rate limits)</source>
+        <translation>API 密钥（可选，提高请求上限）</translation>
+    </message>
+    <message>
+        <source>Username (username-serialnumber)</source>
+        <translation>用户名（username-serialnumber）</translation>
+    </message>
+    <message>
+        <source>RDP Username</source>
+        <translation>RDP 用户名</translation>
+    </message>
+    <message>
+        <source>RDP Password</source>
+        <translation>RDP 密码</translation>
+    </message>
+    <message>
+        <source>Feed Type</source>
+        <translation>数据流类型</translation>
+    </message>
+    <message>
+        <source>Connection String</source>
+        <translation>连接字符串</translation>
+    </message>
+    <message>
+        <source>Database</source>
+        <translation>数据库</translation>
+    </message>
+    <message>
+        <source>Database Index</source>
+        <translation>数据库索引</translation>
+    </message>
+    <message>
+        <source>Contact Points (comma-separated)</source>
+        <translation>联系节点（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Keyspace</source>
+        <translation>键空间</translation>
+    </message>
+    <message>
+        <source>Custom Endpoint</source>
+        <translation>自定义接口</translation>
+    </message>
+    <message>
+        <source>Connection URI</source>
+        <translation>连接 URI</translation>
+    </message>
+    <message>
+        <source>Servers (comma-separated)</source>
+        <translation>服务器（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>ZooKeeper Quorum</source>
+        <translation>ZooKeeper 集群</translation>
+    </message>
+    <message>
+        <source>Contact Points</source>
+        <translation>联系节点</translation>
+    </message>
+    <message>
+        <source>Primary Key</source>
+        <translation>主键</translation>
+    </message>
+    <message>
+        <source>Database ID</source>
+        <translation>数据库 ID</translation>
+    </message>
+    <message>
+        <source>Hosts (comma-separated)</source>
+        <translation>主机（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>密钥</translation>
+    </message>
+    <message>
+        <source>Environment</source>
+        <translation>环境</translation>
+    </message>
+    <message>
+        <source>Products</source>
+        <translation>产品</translation>
+    </message>
+    <message>
+        <source>Partner ID</source>
+        <translation>合作方 ID</translation>
+    </message>
+    <message>
+        <source>Partner Secret</source>
+        <translation>合作方密钥</translation>
+    </message>
+    <message>
+        <source>Client Secret</source>
+        <translation>客户端密钥</translation>
+    </message>
+    <message>
+        <source>Scopes (space-separated)</source>
+        <translation>授权范围（空格分隔）</translation>
+    </message>
+    <message>
+        <source>FDX Provider Base URL</source>
+        <translation>FDX 服务基础 URL</translation>
+    </message>
+    <message>
+        <source>OAuth2 Client ID</source>
+        <translation>OAuth2 客户端 ID</translation>
+    </message>
+    <message>
+        <source>OAuth2 Client Secret</source>
+        <translation>OAuth2 客户端密钥</translation>
+    </message>
+    <message>
+        <source>OAuth2 Scope</source>
+        <translation>OAuth2 授权范围</translation>
+    </message>
+    <message>
+        <source>FDX Version</source>
+        <translation>FDX 版本</translation>
+    </message>
+    <message>
+        <source>Use SSL</source>
+        <translation>使用 SSL</translation>
+    </message>
+    <message>
+        <source>Database File Path</source>
+        <translation>数据库文件路径</translation>
+    </message>
+    <message>
+        <source>Read Only</source>
+        <translation>只读</translation>
+    </message>
+    <message>
+        <source>Service Name</source>
+        <translation>服务名称</translation>
+    </message>
+    <message>
+        <source>Node URL</source>
+        <translation>节点 URL</translation>
+    </message>
+    <message>
+        <source>Default Index</source>
+        <translation>默认索引</translation>
+    </message>
+    <message>
+        <source>Collection</source>
+        <translation>集合</translation>
+    </message>
+    <message>
+        <source>Application ID</source>
+        <translation>应用 ID</translation>
+    </message>
+    <message>
+        <source>Server Hostname</source>
+        <translation>服务器主机名</translation>
+    </message>
+    <message>
+        <source>HTTP Path</source>
+        <translation>HTTP 路径</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>服务器</translation>
+    </message>
+    <message>
+        <source>Account Identifier</source>
+        <translation>账户标识符</translation>
+    </message>
+    <message>
+        <source>Schema</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>Virtual Warehouse</source>
+        <translation>虚拟仓库</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>角色</translation>
+    </message>
+    <message>
+        <source>Organization</source>
+        <translation>组织</translation>
+    </message>
+    <message>
+        <source>Bucket</source>
+        <translation>存储桶</translation>
+    </message>
+    <message>
+        <source>HTTP Port</source>
+        <translation>HTTP 端口</translation>
+    </message>
+    <message>
+        <source>Default PromQL Query</source>
+        <translation>默认 PromQL 查询</translation>
+    </message>
+    <message>
+        <source>Full (all sources)</source>
+        <translation>完整（所有来源）</translation>
+    </message>
+    <message>
+        <source>Newswire</source>
+        <translation>通讯社</translation>
+    </message>
+    <message>
+        <source>Web</source>
+        <translation>网站</translation>
+    </message>
+    <message>
+        <source>Premium</source>
+        <translation>高级版</translation>
+    </message>
+    <message>
+        <source>Crude Oil Storage</source>
+        <translation>原油库存</translation>
+    </message>
+    <message>
+        <source>Retail Foot Traffic</source>
+        <translation>零售客流量</translation>
+    </message>
+    <message>
+        <source>Construction</source>
+        <translation>建筑业</translation>
+    </message>
+    <message>
+        <source>Agriculture</source>
+        <translation>农业</translation>
+    </message>
+    <message>
+        <source>Sales Index</source>
+        <translation>销售指数</translation>
+    </message>
+    <message>
+        <source>Transaction Count</source>
+        <translation>交易笔数</translation>
+    </message>
+    <message>
+        <source>Basket Size</source>
+        <translation>每单商品数量</translation>
+    </message>
+    <message>
+        <source>Customer Count</source>
+        <translation>客户数</translation>
+    </message>
+    <message>
+        <source>Job Listings</source>
+        <translation>招聘信息</translation>
+    </message>
+    <message>
+        <source>Product Prices</source>
+        <translation>产品价格</translation>
+    </message>
+    <message>
+        <source>App Ratings</source>
+        <translation>应用评分</translation>
+    </message>
+    <message>
+        <source>Employee Reviews</source>
+        <translation>员工评价</translation>
+    </message>
+    <message>
+        <source>Web Traffic</source>
+        <translation>网站流量</translation>
+    </message>
+    <message>
+        <source>Headcount</source>
+        <translation>员工人数</translation>
+    </message>
+    <message>
+        <source>Hiring Rate</source>
+        <translation>招聘率</translation>
+    </message>
+    <message>
+        <source>Attrition Rate</source>
+        <translation>离职率</translation>
+    </message>
+    <message>
+        <source>Skill Demand</source>
+        <translation>技能需求</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Basic Auth</source>
+        <translation>基本认证</translation>
+    </message>
+    <message>
+        <source>Header</source>
+        <translation>请求头</translation>
+    </message>
+    <message>
+        <source>Query parameter</source>
+        <translation>查询参数</translation>
+    </message>
+    <message>
+        <source>Detect</source>
+        <translation>自动检测</translation>
+    </message>
+    <message>
+        <source>Basic</source>
+        <translation>基本认证</translation>
+    </message>
+    <message>
+        <source>Comma (,)</source>
+        <translation>逗号 (,)</translation>
+    </message>
+    <message>
+        <source>Semicolon (;)</source>
+        <translation>分号 (;)</translation>
+    </message>
+    <message>
+        <source>Tab</source>
+        <translation>制表符</translation>
+    </message>
+    <message>
+        <source>Pipe (|)</source>
+        <translation>竖线 (|)</translation>
+    </message>
+    <message>
+        <source>REST Catalog</source>
+        <translation>REST 目录</translation>
+    </message>
+    <message>
+        <source>IPC Stream (.arrow)</source>
+        <translation>IPC 流（.arrow）</translation>
+    </message>
+    <message>
+        <source>IPC File (.arrow)</source>
+        <translation>IPC 文件（.arrow）</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>15 minutes</source>
+        <translation>15 分钟</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 小时</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 天</translation>
+    </message>
+    <message>
+        <source>1 week</source>
+        <translation>1 周</translation>
+    </message>
+    <message>
+        <source>TotalView (full depth)</source>
+        <translation>TotalView（全部深度）</translation>
+    </message>
+    <message>
+        <source>Last Sale</source>
+        <translation>最新成交</translation>
+    </message>
+    <message>
+        <source>Sandbox</source>
+        <translation>沙盒</translation>
+    </message>
+    <message>
+        <source>Development</source>
+        <translation>开发</translation>
+    </message>
+    <message>
+        <source>Production</source>
+        <translation>生产</translation>
+    </message>
+    <message>
+        <source>Transactions</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>Auth</source>
+        <translation>认证</translation>
+    </message>
+    <message>
+        <source>Investments</source>
+        <translation>投资</translation>
+    </message>
+    <message>
+        <source>Liabilities</source>
+        <translation>负债</translation>
+    </message>
+    <message>
+        <source>Identity</source>
+        <translation>身份</translation>
+    </message>
+    <message>
+        <source>Production (UK)</source>
+        <translation>生产（英国）</translation>
+    </message>
+    <message>
+        <source>Production (EU)</source>
+        <translation>生产（欧盟）</translation>
+    </message>
+    <message>
+        <source>FDX v6.4 (latest)</source>
+        <translation>FDX v6.4（最新版）</translation>
+    </message>
+    <message>
+        <source>Databases</source>
+        <translation>数据库</translation>
+    </message>
+    <message>
+        <source>APIs</source>
+        <translation>API 接口</translation>
+    </message>
+    <message>
+        <source>File Sources</source>
+        <translation>文件数据源</translation>
+    </message>
+    <message>
+        <source>Streaming</source>
+        <translation>数据流</translation>
+    </message>
+    <message>
+        <source>Cloud Storage</source>
+        <translation>云存储</translation>
+    </message>
+    <message>
+        <source>Time Series</source>
+        <translation>时间序列</translation>
+    </message>
+    <message>
+        <source>Market Data</source>
+        <translation>市场数据</translation>
+    </message>
+    <message>
+        <source>Search &amp; Analytics</source>
+        <translation>搜索与分析</translation>
+    </message>
+    <message>
+        <source>Data Warehouses</source>
+        <translation>数据仓库</translation>
+    </message>
+    <message>
+        <source>Alternative Data</source>
+        <translation>另类数据</translation>
+    </message>
+    <message>
+        <source>Open Banking</source>
+        <translation>开放银行</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>X-API-Key (header) or api_key (query)</source>
+        <translation>X-API-Key（请求头）或 api_key（查询参数）</translation>
+    </message>
+    <message>
+        <source>Bearer token</source>
+        <translation>Bearer 令牌</translation>
+    </message>
+    <message>
+        <source>Paste JSON credentials</source>
+        <translation>粘贴 JSON 凭据</translation>
+    </message>
+    <message>
+        <source>Select CSV file</source>
+        <translation>选择 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Select Excel file</source>
+        <translation>选择 Excel 文件</translation>
+    </message>
+    <message>
+        <source>Select JSON file</source>
+        <translation>选择 JSON 文件</translation>
+    </message>
+    <message>
+        <source>Select Parquet file</source>
+        <translation>选择 Parquet 文件</translation>
+    </message>
+    <message>
+        <source>Select XML file</source>
+        <translation>选择 XML 文件</translation>
+    </message>
+    <message>
+        <source>Select Avro file</source>
+        <translation>选择 Avro 文件</translation>
+    </message>
+    <message>
+        <source>Select ORC file</source>
+        <translation>选择 ORC 文件</translation>
+    </message>
+    <message>
+        <source>Select Feather file</source>
+        <translation>选择 Feather 文件</translation>
+    </message>
+    <message>
+        <source>Server-Sent Events</source>
+        <translation>服务器发送事件（SSE）</translation>
+    </message>
+    <message>
+        <source>FIX Protocol</source>
+        <translation>FIX 协议</translation>
+    </message>
+    <message>
+        <source>CSV File</source>
+        <translation>CSV 文件</translation>
+    </message>
+    <message>
+        <source>JSON File</source>
+        <translation>JSON 文件</translation>
+    </message>
+    <message>
+        <source>Parquet File</source>
+        <translation>Parquet 文件</translation>
+    </message>
+    <message>
+        <source>XML File</source>
+        <translation>XML 文件</translation>
+    </message>
+    <message>
+        <source>Avro File</source>
+        <translation>Avro 文件</translation>
+    </message>
+    <message>
+        <source>ORC File</source>
+        <translation>ORC 文件</translation>
+    </message>
+    <message>
+        <source>Feather File</source>
+        <translation>Feather 文件</translation>
+    </message>
+    <message>
+        <source>NLP-powered news sentiment analytics. Industry standard for quant funds — structured sentiment scores from 900k+ news sources.</source>
+        <translation>用自然语言处理分析新闻情绪。基于 90 多万个新闻来源生成结构化情绪评分，供量化基金使用。</translation>
+    </message>
+    <message>
+        <source>Credit and debit card transaction data from 4M+ anonymized consumers. Used for earnings pre-announcement alpha signals.</source>
+        <translation>超过 400 万名消费者的匿名信用卡和借记卡交易数据，可用于在财报预告前提取超额收益信号。</translation>
+    </message>
+    <message>
+        <source>Geolocation and foot traffic data from 30M+ devices. Used to predict retail revenue, track store visits, and measure real estate demand.</source>
+        <translation>来自 3,000 多万台设备的地理位置和客流量数据，可用于预测零售收入、跟踪到店量及衡量房地产需求。</translation>
+    </message>
+    <message>
+        <source>Satellite imagery analytics API. Tracks crude oil storage, parking lot occupancy, construction activity, and commodity stockpiles from space.</source>
+        <translation>卫星影像分析 API，可追踪原油库存、停车场占用率、建筑活动和大宗商品库存。</translation>
+    </message>
+    <message>
+        <source>LSEG historical tick-by-tick data for equities, FX, futures, and options. Millisecond-precision trade and quote data across 450+ venues.</source>
+        <translation>LSEG 股票、外汇、期货与期权历史逐笔数据，覆盖超过 450 个交易场所，含毫秒精度的成交和报价。</translation>
+    </message>
+    <message>
+        <source>Consumer spending intelligence from anonymized credit/debit card transactions. Covers 15M+ consumers across US retail, travel, and services.</source>
+        <translation>根据匿名信用卡和借记卡交易分析消费支出，覆盖美国零售、旅游和服务业超过 1,500 万名消费者。</translation>
+    </message>
+    <message>
+        <source>Web-scraped alternative data: job postings, product listings, app store ratings, employee reviews, and web traffic. Updated daily.</source>
+        <translation>每日更新的网络另类数据，包括招聘、商品、应用商店评分、员工评价和网站流量。</translation>
+    </message>
+    <message>
+        <source>Workforce intelligence and employment data. Tracks hiring trends, skill demand, attrition rates, and org structure changes from public job data.</source>
+        <translation>根据公开招聘信息分析劳动力与就业数据，跟踪招聘趋势、技能需求、离职率和组织结构变化。</translation>
+    </message>
+    <message>
+        <source>Cross-source US equity market sentiment across Reddit, X, finance news, and Polymarket. Exposed as an optional overlay in Equity Research.</source>
+        <translation>汇总 Reddit、X、财经新闻和 Polymarket 的美股市场情绪，可在“个股研究”中叠加显示。</translation>
+    </message>
+    <message>
+        <source>Stock and company news from 150k+ sources via newsapi.org. Optional provider in the Equity Research → News tab; get a free key at newsapi.org.</source>
+        <translation>通过 newsapi.org 获取超过 15 万个来源的股票及公司新闻。可在“个股研究 → 新闻”中选用，免费密钥可在 newsapi.org 申请。</translation>
+    </message>
+    <message>
+        <source>Connect to REST API endpoints</source>
+        <translation>连接 REST API 接口</translation>
+    </message>
+    <message>
+        <source>Connect to GraphQL endpoints</source>
+        <translation>连接 GraphQL 接口</translation>
+    </message>
+    <message>
+        <source>Connect to WebSocket streams</source>
+        <translation>连接 WebSocket 数据流</translation>
+    </message>
+    <message>
+        <source>Capture events from an HTTP text/event-stream endpoint (price streams, alerts)</source>
+        <translation>从 HTTP text/event-stream 接口获取事件（行情流、提醒等）</translation>
+    </message>
+    <message>
+        <source>Connect to gRPC services</source>
+        <translation>连接 gRPC 服务</translation>
+    </message>
+    <message>
+        <source>Connect to SOAP web services</source>
+        <translation>连接 SOAP 网络服务</translation>
+    </message>
+    <message>
+        <source>Connect to OData services</source>
+        <translation>连接 OData 服务</translation>
+    </message>
+    <message>
+        <source>Connect to MQTT broker for IoT data</source>
+        <translation>连接 MQTT 消息代理获取物联网数据</translation>
+    </message>
+    <message>
+        <source>Connect to Kafka streaming platform</source>
+        <translation>连接 Kafka 流处理平台</translation>
+    </message>
+    <message>
+        <source>Connect to RabbitMQ message broker</source>
+        <translation>连接 RabbitMQ 消息代理</translation>
+    </message>
+    <message>
+        <source>Connect to NATS messaging system</source>
+        <translation>连接 NATS 消息系统</translation>
+    </message>
+    <message>
+        <source>Kafka-compatible streaming platform written in C++. 3-10x lower latency than Kafka, no JVM. Growing standard in HFT and fintech.</source>
+        <translation>用 C++ 编写、兼容 Kafka 的流处理平台，不依赖 JVM，延迟约为 Kafka 的 1/3 至 1/10，适用于高频交易与金融科技。</translation>
+    </message>
+    <message>
+        <source>Stateful stream processing engine. 2025 standard for real-time P&amp;L calculation, market surveillance, and fraud detection pipelines on top of Kafka.</source>
+        <translation>有状态的流处理引擎，2025 年广泛用于基于 Kafka 的实时盈亏计算、市场监测与欺诈检测。</translation>
+    </message>
+    <message>
+        <source>Financial Information eXchange protocol — industry standard for order management and market data delivery (FAST/FIX FAST).</source>
+        <translation>金融信息交换协议，用于委托管理与行情分发（FAST/FIX FAST）。</translation>
+    </message>
+    <message>
+        <source>Amazon S3 object storage</source>
+        <translation>Amazon S3 对象存储</translation>
+    </message>
+    <message>
+        <source>Google Cloud object storage</source>
+        <translation>Google Cloud 对象存储</translation>
+    </message>
+    <message>
+        <source>Microsoft Azure blob storage</source>
+        <translation>Microsoft Azure Blob 存储</translation>
+    </message>
+    <message>
+        <source>DigitalOcean object storage</source>
+        <translation>DigitalOcean 对象存储</translation>
+    </message>
+    <message>
+        <source>Self-hosted S3-compatible object storage</source>
+        <translation>兼容 S3 的自托管对象存储</translation>
+    </message>
+    <message>
+        <source>Backblaze B2 cloud storage</source>
+        <translation>Backblaze B2 云存储</translation>
+    </message>
+    <message>
+        <source>Wasabi hot cloud storage</source>
+        <translation>Wasabi 热云存储</translation>
+    </message>
+    <message>
+        <source>Cloudflare R2 storage</source>
+        <translation>Cloudflare R2 存储</translation>
+    </message>
+    <message>
+        <source>Oracle Cloud Infrastructure object storage</source>
+        <translation>Oracle Cloud Infrastructure 对象存储</translation>
+    </message>
+    <message>
+        <source>IBM Cloud object storage</source>
+        <translation>IBM Cloud 对象存储</translation>
+    </message>
+    <message>
+        <source>Import data from CSV files</source>
+        <translation>从 CSV 文件导入数据</translation>
+    </message>
+    <message>
+        <source>Import data from Excel files</source>
+        <translation>从 Excel 文件导入数据</translation>
+    </message>
+    <message>
+        <source>Import data from JSON files</source>
+        <translation>从 JSON 文件导入数据</translation>
+    </message>
+    <message>
+        <source>Import data from Apache Parquet files</source>
+        <translation>从 Apache Parquet 文件导入数据</translation>
+    </message>
+    <message>
+        <source>Import data from XML files</source>
+        <translation>从 XML 文件导入数据</translation>
+    </message>
+    <message>
+        <source>Import data from Apache Avro files</source>
+        <translation>从 Apache Avro 文件导入数据</translation>
+    </message>
+    <message>
+        <source>Import data from Apache ORC files</source>
+        <translation>从 Apache ORC 文件导入数据</translation>
+    </message>
+    <message>
+        <source>Import data from Apache Arrow Feather files</source>
+        <translation>从 Apache Arrow Feather 文件导入数据</translation>
+    </message>
+    <message>
+        <source>File Transfer Protocol</source>
+        <translation>文件传输协议</translation>
+    </message>
+    <message>
+        <source>Secure File Transfer Protocol</source>
+        <translation>安全文件传输协议</translation>
+    </message>
+    <message>
+        <source>Open table format winning the lakehouse format war. Used by every major bank and hedge fund. Supports S3, GCS, ADLS as object storage.</source>
+        <translation>银行和对冲基金广泛采用的湖仓开放表格式，支持 S3、GCS、ADLS 对象存储。</translation>
+    </message>
+    <message>
+        <source>Databricks open table format with ACID transactions. UniForm feature allows reading by Iceberg clients. Standard in Databricks-centric finance shops.</source>
+        <translation>Databricks 开放表格式，支持 ACID 事务。UniForm 功能允许 Iceberg 客户端读取，常用于采用 Databricks 的金融机构。</translation>
+    </message>
+    <message>
+        <source>Geospatial Parquet format. Used by ESG and agri-finance quants with satellite imagery, geolocation, and foot traffic data.</source>
+        <translation>地理空间 Parquet 格式，用于 ESG 与农业金融量化分析，可存储卫星图像、地理位置与客流数据。</translation>
+    </message>
+    <message>
+        <source>In-memory columnar format and IPC protocol. Standard interchange format between DuckDB, Polars, pandas, and other modern analytics engines.</source>
+        <translation>内存列式格式与 IPC 协议，用于 DuckDB、Polars、pandas 等现代分析引擎间的数据交换。</translation>
+    </message>
+    <message>
+        <source>Free stock market data from Yahoo Finance</source>
+        <translation>Yahoo Finance 免费股市数据</translation>
+    </message>
+    <message>
+        <source>Stock, forex, and crypto market data API</source>
+        <translation>股票、外汇和加密货币行情 API</translation>
+    </message>
+    <message>
+        <source>Real-time stock, forex, and crypto data</source>
+        <translation>股票、外汇和加密货币实时数据</translation>
+    </message>
+    <message>
+        <source>Real-time and historical financial data</source>
+        <translation>实时及历史金融数据</translation>
+    </message>
+    <message>
+        <source>Financial and alternative datasets</source>
+        <translation>金融与另类数据集</translation>
+    </message>
+    <message>
+        <source>Cryptocurrency exchange data</source>
+        <translation>加密货币交易所数据</translation>
+    </message>
+    <message>
+        <source>Cryptocurrency market data aggregator</source>
+        <translation>加密货币行情聚合服务</translation>
+    </message>
+    <message>
+        <source>Free cryptocurrency data API</source>
+        <translation>免费加密货币数据 API</translation>
+    </message>
+    <message>
+        <source>Historical financial data API</source>
+        <translation>历史金融数据 API</translation>
+    </message>
+    <message>
+        <source>Stock, crypto, and news data</source>
+        <translation>股票、加密货币与新闻数据</translation>
+    </message>
+    <message>
+        <source>Financial data for institutions</source>
+        <translation>面向机构的金融数据</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Data API</source>
+        <translation>Fincept 终端数据 API</translation>
+    </message>
+    <message>
+        <source>Refinitiv financial data API</source>
+        <translation>Refinitiv 金融数据 API</translation>
+    </message>
+    <message>
+        <source>Real-time and historical stock data</source>
+        <translation>实时和历史股票数据</translation>
+    </message>
+    <message>
+        <source>Real-time and historical market data</source>
+        <translation>实时和历史市场数据</translation>
+    </message>
+    <message>
+        <source>Brokerage and market data API</source>
+        <translation>经纪业务与行情 API</translation>
+    </message>
+    <message>
+        <source>US equities, options, forex, and crypto tick data with WebSocket streaming. Free tier available.</source>
+        <translation>美股、期权、外汇和加密货币的逐笔数据，支持 WebSocket 数据流，提供免费套餐。</translation>
+    </message>
+    <message>
+        <source>Instrument identifier mapping: ISIN, CUSIP, SEDOL to FIGI/ticker across 70+ exchanges.</source>
+        <translation>金融工具标识符映射，将 ISIN、CUSIP、SEDOL 转为 70 多家交易所的 FIGI 或交易代码。</translation>
+    </message>
+    <message>
+        <source>Portfolio analytics, fundamentals, and machine-readable financial data (~180k professional users).</source>
+        <translation>投资组合分析、基本面及机器可读金融数据（约 18 万名专业用户）。</translation>
+    </message>
+    <message>
+        <source>Machine-readable news, tick data, and FX from LSEG (~20% terminal market share). Supports Eikon and RDP APIs.</source>
+        <translation>LSEG 机器可读新闻、逐笔数据和外汇数据（终端市场份额约 20%），支持 Eikon 和 RDP API。</translation>
+    </message>
+    <message>
+        <source>Private markets, VC/PE deal data, company financials, and fund performance (~100k users).</source>
+        <translation>私募市场、风险投资及私募股权交易、公司财务与基金业绩数据（约 10 万名用户）。</translation>
+    </message>
+    <message>
+        <source>Full Level 2 Nasdaq order book — all market participant quotes and orders, direct feed.</source>
+        <translation>Nasdaq 完整二级订单簿，直接提供所有市场参与者的报价与委托。</translation>
+    </message>
+    <message>
+        <source>Document-oriented NoSQL database</source>
+        <translation>面向文档的 NoSQL 数据库</translation>
+    </message>
+    <message>
+        <source>In-memory data structure store</source>
+        <translation>内存数据结构存储</translation>
+    </message>
+    <message>
+        <source>Distributed wide-column store</source>
+        <translation>分布式宽列存储</translation>
+    </message>
+    <message>
+        <source>Document-oriented database with HTTP API</source>
+        <translation>提供 HTTP API 的文档型数据库</translation>
+    </message>
+    <message>
+        <source>AWS managed NoSQL database</source>
+        <translation>AWS 托管的 NoSQL 数据库</translation>
+    </message>
+    <message>
+        <source>Graph database management system</source>
+        <translation>图数据库管理系统</translation>
+    </message>
+    <message>
+        <source>Multi-model database (documents, graphs, key-value)</source>
+        <translation>多模型数据库（文档、图、键值）</translation>
+    </message>
+    <message>
+        <source>Distributed memory caching system</source>
+        <translation>分布式内存缓存系统</translation>
+    </message>
+    <message>
+        <source>Real-time database for modern apps</source>
+        <translation>面向现代应用的实时数据库</translation>
+    </message>
+    <message>
+        <source>Cloud-hosted NoSQL database from Firebase</source>
+        <translation>Firebase 云托管 NoSQL 数据库</translation>
+    </message>
+    <message>
+        <source>Distributed column-oriented database on Hadoop</source>
+        <translation>基于 Hadoop 的分布式列式数据库</translation>
+    </message>
+    <message>
+        <source>High-performance Cassandra-compatible database</source>
+        <translation>兼容 Cassandra 的高性能数据库</translation>
+    </message>
+    <message>
+        <source>Multi-model database (graph, document, key-value)</source>
+        <translation>多模型数据库（图、文档、键值）</translation>
+    </message>
+    <message>
+        <source>Globally distributed multi-model database</source>
+        <translation>全球分布式多模型数据库</translation>
+    </message>
+    <message>
+        <source>Distributed key-value store for configuration</source>
+        <translation>用于配置管理的分布式键值存储</translation>
+    </message>
+    <message>
+        <source>Account aggregation for 11,000+ financial institutions. The dominant open banking aggregator in North America. Used in wealth management and PFM apps.</source>
+        <translation>聚合超过 11,000 家金融机构的账户，是北美主要的开放银行聚合服务，应用于财富管理和个人财务管理。</translation>
+    </message>
+    <message>
+        <source>Open banking with best-in-class data enrichment and normalization. Connects to 16,000+ institutions. Strong in financial wellness and lending analytics.</source>
+        <translation>开放银行数据扩充与标准化服务，连接 16,000 多家机构，适用于财务健康和贷款分析。</translation>
+    </message>
+    <message>
+        <source>Mastercard-owned open banking platform. Strongest for lending, underwriting, and credit decisioning use cases. Covers 16,000+ US financial institutions.</source>
+        <translation>Mastercard 旗下开放银行平台，覆盖 16,000 多家美国金融机构，适用于贷款、承保与信用决策。</translation>
+    </message>
+    <message>
+        <source>European and UK open banking connectivity. Covers PSD2-compliant access to 2,500+ banks across UK, EU, and Australia.</source>
+        <translation>欧洲和英国开放银行连接服务，按 PSD2 要求接入英国、欧盟及澳大利亚的 2,500 多家银行。</translation>
+    </message>
+    <message>
+        <source>Financial Data Exchange v6.4 — the US regulatory-recognized standard (CFPB Section 1033). 114M consumer connections as of 2025. Direct FDX implementation.</source>
+        <translation>直接实现美国监管认可的金融数据交换标准 FDX v6.4（CFPB 第 1033 条）。截至 2025 年有 1.14 亿个消费者连接。</translation>
+    </message>
+    <message>
+        <source>Open-source relational database with advanced features</source>
+        <translation>功能丰富的开源关系型数据库</translation>
+    </message>
+    <message>
+        <source>Popular open-source relational database</source>
+        <translation>常用的开源关系型数据库</translation>
+    </message>
+    <message>
+        <source>MySQL-compatible relational database fork</source>
+        <translation>兼容 MySQL 的关系型数据库分支</translation>
+    </message>
+    <message>
+        <source>Lightweight embedded SQL database</source>
+        <translation>轻量级嵌入式 SQL 数据库</translation>
+    </message>
+    <message>
+        <source>Enterprise-grade relational database</source>
+        <translation>企业级关系型数据库</translation>
+    </message>
+    <message>
+        <source>Microsoft enterprise database system</source>
+        <translation>Microsoft 企业数据库系统</translation>
+    </message>
+    <message>
+        <source>Distributed SQL database for cloud applications</source>
+        <translation>面向云应用的分布式 SQL 数据库</translation>
+    </message>
+    <message>
+        <source>Columnar analytics database</source>
+        <translation>列式分析数据库</translation>
+    </message>
+    <message>
+        <source>Distributed search and analytics engine</source>
+        <translation>分布式搜索与分析引擎</translation>
+    </message>
+    <message>
+        <source>Open-source fork of Elasticsearch</source>
+        <translation>Elasticsearch 的开源分支</translation>
+    </message>
+    <message>
+        <source>Enterprise search platform</source>
+        <translation>企业搜索平台</translation>
+    </message>
+    <message>
+        <source>Search-as-a-Service platform</source>
+        <translation>搜索即服务平台</translation>
+    </message>
+    <message>
+        <source>Fast, open-source search engine</source>
+        <translation>快速开源搜索引擎</translation>
+    </message>
+    <message>
+        <source>Google Cloud data warehouse</source>
+        <translation>Google Cloud 数据仓库</translation>
+    </message>
+    <message>
+        <source>AWS cloud data warehouse</source>
+        <translation>AWS 云数据仓库</translation>
+    </message>
+    <message>
+        <source>Unified analytics platform</source>
+        <translation>统一分析平台</translation>
+    </message>
+    <message>
+        <source>Azure analytics service</source>
+        <translation>Azure 分析服务</translation>
+    </message>
+    <message>
+        <source>Cloud data platform used by 57% of Fortune 500 finance firms. Supports Marketplace data sharing for ICE, FactSet, and Refinitiv datasets.</source>
+        <translation>《财富》500 强金融企业中有 57% 使用此云数据平台。支持通过 Marketplace 共享 ICE、FactSet 和 Refinitiv 数据集。</translation>
+    </message>
+    <message>
+        <source>Time series database for metrics and events</source>
+        <translation>用于指标与事件的时间序列数据库</translation>
+    </message>
+    <message>
+        <source>High-performance time series database</source>
+        <translation>高性能时间序列数据库</translation>
+    </message>
+    <message>
+        <source>PostgreSQL extension for time series</source>
+        <translation>PostgreSQL 时间序列扩展</translation>
+    </message>
+    <message>
+        <source>Monitoring system and time series database</source>
+        <translation>监控系统与时间序列数据库</translation>
+    </message>
+    <message>
+        <source>Fast and cost-effective time series database</source>
+        <translation>高速且经济的时间序列数据库</translation>
+    </message>
+    <message>
+        <source>Distributed time series database on HBase</source>
+        <translation>基于 HBase 的分布式时间序列数据库</translation>
+    </message>
+    <message>
+        <source>High-performance time series database for financial data</source>
+        <translation>用于金融数据的高性能时间序列数据库</translation>
+    </message>
+    <message>
+        <source>Fast open-source columnar database</source>
+        <translation>快速开源列式数据库</translation>
+    </message>
+    <message>
+        <source>Macro &amp; Central Banks</source>
+        <translation>宏观经济与央行</translation>
+    </message>
+    <message>
+        <source>Government &amp; Statistics</source>
+        <translation>政府与统计</translation>
+    </message>
+    <message>
+        <source>Markets &amp; Equities</source>
+        <translation>市场与股票</translation>
+    </message>
+    <message>
+        <source>Crypto &amp; DeFi</source>
+        <translation>加密资产与 DeFi</translation>
+    </message>
+    <message>
+        <source>China &amp; Asia</source>
+        <translation>中国与亚洲</translation>
+    </message>
+    <message>
+        <source>Energy, Commodities &amp; Climate</source>
+        <translation>能源、大宗商品与气候</translation>
+    </message>
+    <message>
+        <source>Shipping</source>
+        <translation>航运</translation>
+    </message>
+    <message>
+        <source>Geospatial &amp; Geopolitics</source>
+        <translation>地理空间与地缘政治</translation>
+    </message>
+    <message>
+        <source>News &amp; Alternative Data</source>
+        <translation>新闻与另类数据</translation>
+    </message>
+    <message>
+        <source>Academic &amp; Research</source>
+        <translation>学术与研究</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>巴西</translation>
+    </message>
+    <message>
+        <source>Malaysia</source>
+        <translation>马来西亚</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>Israel</source>
+        <translation>以色列</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <translation>全球</translation>
+    </message>
+    <message>
+        <source>Central &amp; Eastern Europe</source>
+        <translation>中东欧</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>土耳其</translation>
+    </message>
+    <message>
+        <source>Croatia</source>
+        <translation>克罗地亚</translation>
+    </message>
+    <message>
+        <source>Czech Republic</source>
+        <translation>捷克</translation>
+    </message>
+    <message>
+        <source>Euro Area</source>
+        <translation>欧元区</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>Latin America &amp; Caribbean</source>
+        <translation>拉丁美洲和加勒比地区</translation>
+    </message>
+    <message>
+        <source>Hungary</source>
+        <translation>匈牙利</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>波兰</translation>
+    </message>
+    <message>
+        <source>Romania</source>
+        <translation>罗马尼亚</translation>
+    </message>
+    <message>
+        <source>Norway</source>
+        <translation>挪威</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>澳大利亚</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>瑞典</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>瑞士</translation>
+    </message>
+    <message>
+        <source>European Union</source>
+        <translation>欧盟</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>法国</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>德国</translation>
+    </message>
+    <message>
+        <source>Africa</source>
+        <translation>非洲</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>西班牙</translation>
+    </message>
+    <message>
+        <source>Finland</source>
+        <translation>芬兰</translation>
+    </message>
+    <message>
+        <source>Asia-Pacific</source>
+        <translation>亚太地区</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>中国</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>中国香港</translation>
+    </message>
+    <message>
+        <source>Singapore</source>
+        <translation>新加坡</translation>
+    </message>
+    <message>
+        <source>Europe</source>
+        <translation>欧洲</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>UNCTADstat's data API needs per-user ClientId/ClientSecret credentials (unctadstat-user-api.unctad.org answers HTTP 401) and its keyless bulk files are 7z archives; the connector implements neither yet (checked 2026-10-13)</source>
+        <translation>UNCTADstat 数据 API 要求每位用户提供 ClientId/ClientSecret 凭据（unctadstat-user-api.unctad.org 返回 HTTP 401），免密钥批量文件为 7z 压缩包。此连接器暂不支持这两种方式（2026-10-13 核查）。</translation>
+    </message>
+    <message>
+        <source>www.govtrack.us, including /api/v2, answers every non-browser request with a Cloudflare JavaScript challenge (HTTP 403 'Just a moment...', cf-mitigated: challenge) that a script cannot pass, and the API has no key to authenticate with - use congress_gov_data.py for bills, votes and members (checked 2026-11-16)</source>
+        <translation>www.govtrack.us（含 /api/v2）对所有非浏览器请求返回脚本无法通过的 Cloudflare JavaScript 验证（HTTP 403 “Just a moment...”，cf-mitigated: challenge），API 也不提供认证密钥。法案、投票与议员数据可使用 congress_gov_data.py（2026-11-16 核查）。</translation>
+    </message>
+    <message>
+        <source>FAOSTAT's keyless API host fenixservices.fao.org is offline (Cloudflare 521) and its replacement faostatservices.fao.org/api/v1 answers HTTP 401 'Missing Authorization Header' (the website obtains a token through a browser-only guest handshake); only list_domains / list_datasets, which read the keyless bulk catalogue at bulks-faostat.fao.org, still work (checked 2026-11-16)</source>
+        <translation>FAOSTAT 免密钥 API 主机 fenixservices.fao.org 已离线（Cloudflare 521）。新接口 faostatservices.fao.org/api/v1 返回 HTTP 401 “Missing Authorization Header”，网站仅通过浏览器访客握手获取令牌。目前仅能用 list_domains / list_datasets 读取 bulks-faostat.fao.org 的免密钥批量目录（2026-11-16 核查）。</translation>
+    </message>
+    <message>
+        <source>internationalbudget.org/api answers scripts with HTTP 403 and the IBPNetwork/obs-data repository is gone (HTTP 404), so scores, country, rankings, trends and regional come back empty; only the static dimensions list works (checked 2026-11-17)</source>
+        <translation>internationalbudget.org/api 对脚本返回 HTTP 403，IBPNetwork/obs-data 仓库已移除（HTTP 404）。scores、country、rankings、trends 和 regional 均返回空值，只有静态 dimensions 列表可用（2026-11-17 核查）。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the BCB SGS (Sistema Gerenciador de Series Temporais) API.</source>
+        <translation>通过 BCB SGS（时间序列管理系统）API 获取数据。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the BNM Open API.</source>
+        <translation>通过 BNM 开放 API 获取数据。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the Bank of Canada Valet API.</source>
+        <translation>通过加拿大央行 Valet API 获取数据。</translation>
+    </message>
+    <message>
+        <source>Bank of England Statistical Interactive Database: Bank Rate, SONIA, sterling exchange rates, quoted and effective interest rates, monetary aggregates and gilt/OIS yield curves.</source>
+        <translation>英格兰银行交互式统计库，含基准利率、SONIA、英镑汇率、报价利率和实际执行利率、货币总量及英国国债和 OIS 收益率曲线。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the Bank of Israel public APIs.</source>
+        <translation>通过以色列央行公开 API 获取数据。</translation>
+    </message>
+    <message>
+        <source>Bank of Japan Time-Series Data Search: any BoJ series by code (FX, rates, money, prices) as a dated table.</source>
+        <translation>日本央行时间序列检索，按代码获取外汇、利率、货币、物价等带日期的表格。</translation>
+    </message>
+    <message>
+        <source>Bank for International Settlements SDMX API: effective exchange rates, central bank policy rates, credit to the non-financial sector, house prices, long/short-term rates and the full SDMX structure catalogue.</source>
+        <translation>国际清算银行 SDMX API，含有效汇率、央行政策利率、非金融部门信贷、房价、长短期利率和完整的 SDMX 结构目录。</translation>
+    </message>
+    <message>
+        <source>Global credit, debt securities, banking stats, effective exchange rates, property prices. No API key required.</source>
+        <translation>全球信贷、债务证券、银行统计、有效汇率和房价。无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Official exchange-rate tables from the central banks of Poland (incl. gold), Croatia, the Czech Republic, Hungary and Israel.</source>
+        <translation>波兰（含黄金）、克罗地亚、捷克、匈牙利及以色列央行的官方汇率表。</translation>
+    </message>
+    <message>
+        <source>Fetches exchange rate data from the TCMB public XML bulletin service.</source>
+        <translation>通过 TCMB 公开 XML 公报获取汇率。</translation>
+    </message>
+    <message>
+        <source>Fetches exchange rate data from the HNB public REST API.</source>
+        <translation>通过 HNB 公开 REST API 获取汇率。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the CNB public REST API.</source>
+        <translation>通过 CNB 公开 REST API 获取数据。</translation>
+    </message>
+    <message>
+        <source>Official ECB exchange rates, monetary stats, bond yields, balance of payments. No API key required.</source>
+        <translation>欧洲央行官方汇率、货币统计、债券收益率和国际收支。无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>EconDB: global economic indicators by country, country profiles and main macro series.</source>
+        <translation>EconDB 各国经济指标、国家概况与主要宏观序列。</translation>
+    </message>
+    <message>
+        <source>Economic calendar of the current week from Forex Factory's public export: release time, currency, impact, forecast and previous value per event (no actuals).</source>
+        <translation>Forex Factory 公开的本周经济日历，列出事件发布时间、货币、影响、预测值和前值，不含实际值。</translation>
+    </message>
+    <message>
+        <source>ECB statistical data: euro reference exchange rates and euro-area AAA / all-ratings yield curves (spot, instantaneous forward, par).</source>
+        <translation>欧洲央行统计数据，含欧元参考汇率、欧元区 AAA 级及全部评级收益率曲线（即期、瞬时远期、平价）。</translation>
+    </message>
+    <message>
+        <source>Federal Reserve data: fed funds, SOFR and overnight bank funding rates, Treasury rates and yield curve, money measures and SOMA holdings.</source>
+        <translation>美联储数据，含联邦基金利率、SOFR、隔夜银行融资利率、国债利率与收益率曲线、货币指标和 SOMA 持仓。</translation>
+    </message>
+    <message>
+        <source>Federal Reserve Economic Data: 800k+ US and international series — observations, search, categories and releases.</source>
+        <translation>美联储经济数据，含 80 多万个美国及国际序列，提供观测值、搜索、分类和发布数据。</translation>
+    </message>
+    <message>
+        <source>Broader macro coverage from FRED — yield curves, money supply, credit conditions, financial stress, consumer sentiment, PCE inflation, and more.</source>
+        <translation>FRED 扩展宏观数据，含收益率曲线、货币供应量、信贷状况、金融压力、消费者信心和 PCE 通胀等。</translation>
+    </message>
+    <message>
+        <source>IMD World Competitiveness Yearbook + WEF GCI proxy via World Bank: competitiveness indicators by country.</source>
+        <translation>IMD 世界竞争力年鉴及经世界银行获取的 WEF 全球竞争力指数代理指标，按国家列示。</translation>
+    </message>
+    <message>
+        <source>Government, corporate, and household debt ratios globally via the IMF Data Mapper API (covers fiscal monitor, WEO, and global debt database indicators).</source>
+        <translation>通过 IMF DataMapper API 获取全球政府、企业和家庭债务比率，覆盖财政监测、WEO 和全球债务数据库指标。</translation>
+    </message>
+    <message>
+        <source>Banking system depth, efficiency, stability, and access indicators for 200+ countries via the World Bank Global Financial Development database.</source>
+        <translation>通过世界银行全球金融发展数据库获取 200 多国银行系统的深度、效率、稳定性与可及性指标。</translation>
+    </message>
+    <message>
+        <source>IMF World Economic Outlook series and projections (DataMapper), international reserves (IRFCL), direction of trade (IMTS) and any IMF SDMX dataflow.</source>
+        <translation>IMF 世界经济展望序列及预测（DataMapper）、国际储备（IRFCL）、贸易方向（IMTS）和其他 IMF SDMX 数据流。</translation>
+    </message>
+    <message>
+        <source>IMF DataMapper API: WEO forecasts, global debt, fiscal monitor, and financial soundness indicators for 190+ countries.</source>
+        <translation>IMF DataMapper API 提供 190 多国的 WEO 预测、全球债务、财政监测和金融稳健性指标。</translation>
+    </message>
+    <message>
+        <source>IDB lending operations in Latin America and the Caribbean - projects, approvals by country/sector/year, sectors and countries - from the IDB Open Data portal's projects dataset (CKAN datastore API, no key).</source>
+        <translation>美洲开发银行在拉美和加勒比地区的贷款项目、分国家、行业和年份的审批数据及行业和国家清单，来自 IDB 开放数据门户（CKAN，无需密钥）。</translation>
+    </message>
+    <message>
+        <source>Long-term US market valuation and macro history (no key): Shiller CAPE, S&amp;P 500 P/E and price levels (multpl.com tables) and a Buffett indicator, Fed funds rate, GDP and CPI from FRED's public CSV download.</source>
+        <translation>美国市场长期估值与宏观历史，包括 multpl.com 的席勒 CAPE、标普 500 市盈率及点位，以及 FRED 公开 CSV 的巴菲特指标、联邦基金利率、GDP 和 CPI。无需密钥。</translation>
+    </message>
+    <message>
+        <source>Fetches long-run GDP per capita estimates for 169 countries back to year 1 from the Maddison Project Database (MPD 2020).</source>
+        <translation>麦迪森项目数据库（MPD 2020）中 169 个国家最早可追溯至公元 1 年的人均 GDP 长期估算。</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 valuation history from multpl.com: Shiller CAPE, P/E, dividend and earnings yield, price/sales and 40+ other series.</source>
+        <translation>multpl.com 的标普 500 历史估值，包括席勒 CAPE、市盈率、股息率、盈利收益率、市销率及其他 40 多个序列。</translation>
+    </message>
+    <message>
+        <source>Fetches exchange rate data from the MNB SOAP web service.</source>
+        <translation>通过 MNB SOAP 服务获取汇率。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the NBP Public Web API.</source>
+        <translation>通过 NBP 公开 Web API 获取数据。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the BNR public XML API.</source>
+        <translation>通过 BNR 公开 XML API 获取数据。</translation>
+    </message>
+    <message>
+        <source>Fetches NBER (National Bureau of Economic Research) business cycle dates, macroeconomic datasets, and public-use datasets.</source>
+        <translation>美国国家经济研究局（NBER）的经济周期日期、宏观经济数据集与其他公开数据。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the Norges Bank open data SDMX API.</source>
+        <translation>通过挪威央行开放数据 SDMX API 获取数据。</translation>
+    </message>
+    <message>
+        <source>OECD SDMX API: real GDP, CPI, unemployment, GDP forecasts, interest rates and trade balance by country, plus an economic summary.</source>
+        <translation>OECD SDMX API 提供各国实际 GDP、CPI、失业率、GDP 预测、利率、贸易差额和经济概况。</translation>
+    </message>
+    <message>
+        <source>Fetches national accounts, productivity, and living standards data from the Penn World Tables (PWT 10.x) for 183 countries from 1950 to 2019.</source>
+        <translation>宾大世界表（PWT 10.x）中 183 个国家 1950 至 2019 年的国民账户、生产率及生活水平。</translation>
+    </message>
+    <message>
+        <source>Fetches statistical data from RBA published CSV tables.</source>
+        <translation>从澳大利亚储备银行发布的 CSV 表格获取统计数据。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the Riksbank SWEA REST API.</source>
+        <translation>通过瑞典央行 SWEA REST API 获取数据。</translation>
+    </message>
+    <message>
+        <source>Fetches data from the SNB Data Portal REST API.</source>
+        <translation>通过瑞士央行数据门户 REST API 获取数据。</translation>
+    </message>
+    <message>
+        <source>Fetches sovereign credit ratings and government bond yields from the Trading Economics API.</source>
+        <translation>通过 Trading Economics API 获取主权信用评级与国债收益率。</translation>
+    </message>
+    <message>
+        <source>United Nations Conference on Trade and Development: world trade, FDI flows, maritime transport, investment policy, and development data.</source>
+        <translation>联合国贸易和发展会议提供全球贸易、外国直接投资流量、海运、投资政策和发展数据。</translation>
+    </message>
+    <message>
+        <source>Human Development Index (HDI), Gender Inequality Index (GII), and Multidimensional Poverty Index (MPI) for all countries via the UNDP HDR API.</source>
+        <translation>联合国开发计划署 HDR API 提供各国人类发展指数（HDI）、性别不平等指数（GII）和多维贫困指数（MPI）。</translation>
+    </message>
+    <message>
+        <source>World Bank extended indicators: climate, poverty, gender, education, health, and governance data beyond basic coverage.</source>
+        <translation>世界银行扩展指标包括气候、贫困、性别、教育、卫生及治理。</translation>
+    </message>
+    <message>
+        <source>Fetches financial inclusion data — bank accounts, digital payments, credit access, savings rates, and mobile money for 140+ countries from the Global Findex database.</source>
+        <translation>全球普惠金融数据库提供 140 多国银行账户、数字支付、信贷可及性、储蓄率和移动支付数据。</translation>
+    </message>
+    <message>
+        <source>World Bank Open Data (WDI): countries, indicators, GDP per capita, commodity prices, economic snapshots and regional comparisons.</source>
+        <translation>世界银行开放数据（WDI）提供国家、指标、人均 GDP、大宗商品价格、经济概况和区域比较。</translation>
+    </message>
+    <message>
+        <source>Sovereign debt, fiscal balance, tax revenue, expenditure, debt service and external debt from the World Bank Open Finances / WDI APIs (no key needed). Not affiliated with Fitch.</source>
+        <translation>世界银行 Open Finances 和 WDI API 提供主权债务、财政收支差额、税收、支出、偿债及外债数据。无需密钥，与惠誉无关。</translation>
+    </message>
+    <message>
+        <source>ABS Data API (SDMX, keyless): Australian GDP, CPI, labour force, merchandise exports, population and any of the ~1,200 ABS dataflows.</source>
+        <translation>澳大利亚统计局 API（SDMX，无需密钥），含澳大利亚 GDP、CPI、劳动力、商品出口、人口等约 1,200 个数据流。</translation>
+    </message>
+    <message>
+        <source>Bureau of Economic Analysis: NIPA and regional accounts, GDP by industry, international transactions and investment, input-output tables.</source>
+        <translation>美国经济分析局的国民收入和生产账户（NIPA）、地区账户、分行业 GDP、国际交易与投资及投入产出表。</translation>
+    </message>
+    <message>
+        <source>US labor statistics: CPI, employment, wages, productivity and employment-cost series and overviews.</source>
+        <translation>美国劳工统计数据，含 CPI、就业、工资、生产率和雇佣成本序列与概况。</translation>
+    </message>
+    <message>
+        <source>US Census International Data: population, demographics, economic development indicators for all countries (IDB).</source>
+        <translation>美国人口普查局国际数据库（IDB）的各国人口、人口结构与经济发展指标。</translation>
+    </message>
+    <message>
+        <source>National CKAN open-data portals (Argentina, Australia, Chile, Ireland, Italy, Latvia, Mexico, Netherlands, Slovenia, United Kingdom, Uruguay): publishers, datasets, keyword search, resources and dataset details.</source>
+        <translation>各国 CKAN 开放数据门户，含阿根廷、澳大利亚、智利、爱尔兰、意大利、拉脱维亚、墨西哥、荷兰、斯洛文尼亚、英国和乌拉圭的发布机构、数据集、关键词搜索、资源与详情。</translation>
+    </message>
+    <message>
+        <source>Congress.gov: bills by congress and type, bill details, full text, summaries and related data.</source>
+        <translation>Congress.gov 提供按国会届次和类型划分的法案及其详情、全文、摘要和相关数据。</translation>
+    </message>
+    <message>
+        <source>data.gov.au (CKAN): Australian government organizations, datasets, resources and keyword search.</source>
+        <translation>data.gov.au（CKAN）的澳大利亚政府机构、数据集、资源及关键词搜索。</translation>
+    </message>
+    <message>
+        <source>data.gov.uk (CKAN): publishers, datasets, resources, previews and keyword search.</source>
+        <translation>data.gov.uk（CKAN）的发布机构、数据集、资源、预览和关键词搜索。</translation>
+    </message>
+    <message>
+        <source>GDP, employment, trade, prices, population for all EU/EEA countries. No API key required.</source>
+        <translation>欧盟和欧洲经济区各国的 GDP、就业、贸易、物价和人口。无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Eurostat additional datasets: energy balance, industrial production, retail trade, construction output, trade in goods, and tourism statistics.</source>
+        <translation>欧盟统计局扩展数据包括能源平衡、工业生产、零售、建筑业产出、货物贸易及旅游统计。</translation>
+    </message>
+    <message>
+        <source>French public APIs: data.gouv.fr datasets and tabular resources, API Géo (municipalities, departments, regions) and, with an API Entreprise key, company lookups by SIREN/SIRET.</source>
+        <translation>法国公开 API，含 data.gouv.fr 数据集与表格资源、API Géo 的市镇、省和地区，使用 API Entreprise 密钥可按 SIREN/SIRET 查询企业。</translation>
+    </message>
+    <message>
+        <source>GovData.de (CKAN): German federal and state publishers, datasets, resources, previews and keyword search.</source>
+        <translation>GovData.de（CKAN）提供德国联邦和各州发布机构、数据集、资源、预览和关键词搜索。</translation>
+    </message>
+    <message>
+        <source>GovInfo (US GPO): collections, packages, Congressional Record, Federal Register, court opinions, public laws and GAO reports.</source>
+        <translation>美国政府出版局 GovInfo 提供合集、资料包、国会记录、联邦公报、法院意见、公法和政府问责局报告。</translation>
+    </message>
+    <message>
+        <source>GovTrack US Congress: bill tracking, voting records, committee data, member statistics.</source>
+        <translation>GovTrack 美国国会法案追踪、投票记录、委员会数据及议员统计。</translation>
+    </message>
+    <message>
+        <source>HUD: Fair Market Rents, income limits, public housing, opportunity zones via HUD User API (free key required).</source>
+        <translation>通过 HUD User API 获取公平市场租金、收入上限、公共住房和机会区数据，需免费密钥。</translation>
+    </message>
+    <message>
+        <source>ILOSTAT (ILO): unemployment, employment, wages, hours of work, informality and social protection statistics.</source>
+        <translation>国际劳工组织 ILOSTAT 的失业、就业、工资、工时、非正规就业及社会保障统计。</translation>
+    </message>
+    <message>
+        <source>Fetches US tax data from the IRS Statistics of Income (SOI) program — individual income, corporate taxes, and estate taxes by state and income bracket.</source>
+        <translation>美国国税局收入统计（SOI）项目按州和收入区间提供的个人所得税、企业税和遗产税数据。</translation>
+    </message>
+    <message>
+        <source>Official Development Assistance (ODA) flows, multilateral aid, aid by sector, ODA/GNI and donor/recipient lists from the OECD Development Assistance Committee (DAC) tables, via the keyless OECD SDMX API (sdmx.oecd.org; the old stats.oecd.org SDMX-JSON service was retired).</source>
+        <translation>OECD 发展援助委员会（DAC）的官方发展援助流量、多边援助、分行业援助、ODA/GNI 及捐助方和受助方清单。使用免密钥 SDMX API（sdmx.oecd.org），旧 stats.oecd.org SDMX-JSON 服务已停用。</translation>
+    </message>
+    <message>
+        <source>Provides health expenditure, life expectancy, disease burden, pharmaceutical market data, health workforce, and hospital statistics for OECD countries. Source: OECD Data Explorer SDMX API (sdmx.oecd.org, agency OECD.ELS.HD), no key needed.</source>
+        <translation>通过 OECD Data Explorer SDMX API（sdmx.oecd.org，OECD.ELS.HD）获取成员国医疗支出、预期寿命、疾病负担、药品市场、卫生人力和医院统计。无需密钥。</translation>
+    </message>
+    <message>
+        <source>UK Office for National Statistics (ONS): UK GDP, CPI, labour market, trade, earnings, debt, house prices.</source>
+        <translation>英国国家统计局（ONS）的英国 GDP、CPI、劳动力市场、贸易、收入、债务和房价。</translation>
+    </message>
+    <message>
+        <source>Open Government Canada (CKAN): federal publishers, datasets, resources, previews and keyword search.</source>
+        <translation>加拿大开放政府门户（CKAN）提供联邦发布机构、数据集、资源、预览和关键词搜索。</translation>
+    </message>
+    <message>
+        <source>Open Parliament / They Vote For You: parliamentary votes, member records for multiple countries (TheyWorkForYou API).</source>
+        <translation>Open Parliament / They Vote For You 通过 TheyWorkForYou API 提供多国议会投票与议员记录。</translation>
+    </message>
+    <message>
+        <source>openAFRICA: African open-data portal (CKAN) organizations and datasets.</source>
+        <translation>非洲开放数据门户 openAFRICA（CKAN）的组织和数据集。</translation>
+    </message>
+    <message>
+        <source>opendata.swiss (CKAN): Swiss publishers, datasets, resources, previews and keyword search.</source>
+        <translation>opendata.swiss（CKAN）的瑞士发布机构、数据集、资源、预览和关键词搜索。</translation>
+    </message>
+    <message>
+        <source>OpenSecrets: US campaign finance, lobbying data, PAC contributions, revolving door.</source>
+        <translation>OpenSecrets 的美国竞选资金、游说、政治行动委员会捐款及政商旋转门数据。</translation>
+    </message>
+    <message>
+        <source>Our World in Data grapher charts (CO2, energy, life expectancy, poverty, GDP per capita, democracy) by country and year, plus indicator search and lookup.</source>
+        <translation>Our World in Data 按国家和年份提供二氧化碳、能源、预期寿命、贫困、人均 GDP 与民主指标图表，支持指标搜索与查询。</translation>
+    </message>
+    <message>
+        <source>datos.gob.es: Spanish government catalogues, datasets and resources.</source>
+        <translation>datos.gob.es 提供西班牙政府目录、数据集及资源。</translation>
+    </message>
+    <message>
+        <source>Statistics Canada: Canadian economic, social, demographic data — GDP, trade, labour, housing.</source>
+        <translation>加拿大统计局的经济、社会和人口数据，包括 GDP、贸易、劳动与住房。</translation>
+    </message>
+    <message>
+        <source>Statistics Finland PxWeb API: browse the table tree (nodes), read table metadata and query table data.</source>
+        <translation>芬兰统计局 PxWeb API，可浏览表格树节点，读取表格元数据并查询数据。</translation>
+    </message>
+    <message>
+        <source>Statistics Sweden PxWeb API: category tree, table metadata, population, GDP, employment and CPI.</source>
+        <translation>瑞典统计局 PxWeb API 提供分类树、表格元数据、人口、GDP、就业及 CPI。</translation>
+    </message>
+    <message>
+        <source>TreasuryDirect: Treasury security prices and auction results (prices are published end-of-day on business days).</source>
+        <translation>TreasuryDirect 提供美国国债价格和拍卖结果，价格于工作日收盘后公布。</translation>
+    </message>
+    <message>
+        <source>UN Comtrade: bilateral trade flows by reporter, partner, commodity and period; country import/export profiles and sector trade.</source>
+        <translation>联合国 Comtrade 按报告方、伙伴、商品和期间提供双边贸易流量，以及各国进出口概况和行业贸易数据。</translation>
+    </message>
+    <message>
+        <source>Detailed bilateral trade flows by HS chapter, trade balances, and services trade via the UN Comtrade public preview API (500 records per call, no key required).</source>
+        <translation>通过联合国 Comtrade 公开预览 API 获取按 HS 章划分的双边贸易流量、贸易差额和服务贸易。每次限 500 条，无需密钥。</translation>
+    </message>
+    <message>
+        <source>UN World Population Prospects: population projections, demographic indicators for all countries 1950-2100.</source>
+        <translation>联合国《世界人口展望》的各国人口预测与人口指标，覆盖 1950 至 2100 年。</translation>
+    </message>
+    <message>
+        <source>All 17 SDG goals, 230+ indicators for all countries. No API key required.</source>
+        <translation>各国全部 17 项可持续发展目标（SDG）及 230 多项指标。无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Fetches national accounts, environment accounts, demographic statistics, and gender statistics for all countries from the UN Statistics Division SDG and SNA APIs.</source>
+        <translation>联合国统计司 SDG 和 SNA API 提供各国国民账户、环境账户、人口及性别统计。</translation>
+    </message>
+    <message>
+        <source>UNESCO Institute for Statistics: education, science and culture indicators by country and region.</source>
+        <translation>联合国教科文组织统计研究所按国家和地区提供的教育、科学及文化指标。</translation>
+    </message>
+    <message>
+        <source>Provides refugee populations, displacement figures, asylum applications, demographic breakdowns, stateless persons, and returns data from UNHCR.</source>
+        <translation>联合国难民署提供难民人数、流离失所情况、庇护申请、人口结构、无国籍人士及回返数据。</translation>
+    </message>
+    <message>
+        <source>Child mortality, immunization, nutrition, education and water/sanitation indicators for all countries via the keyless UNICEF SDMX API (UNICEF Data Warehouse, GLOBAL_DATAFLOW).</source>
+        <translation>通过 UNICEF 免密钥 SDMX API（UNICEF 数据仓库，GLOBAL_DATAFLOW）获取各国儿童死亡率、免疫、营养、教育、饮水和卫生指标。</translation>
+    </message>
+    <message>
+        <source>US Census Bureau API: ACS demographics, trade statistics, economic census, and population estimates.</source>
+        <translation>美国人口普查局 API 提供 ACS 人口结构、贸易统计、经济普查和人口估计。</translation>
+    </message>
+    <message>
+        <source>US Treasury fiscal data: debt to the penny, interest rates, exchange rates, and account statements via the FiscalData Treasury API.</source>
+        <translation>美国财政部 FiscalData API 提供精确到美分的债务、利率、汇率和账户报表。</translation>
+    </message>
+    <message>
+        <source>US Treasury FiscalData: debt to the penny, average interest rates, interest expense, exchange rates and record debt.</source>
+        <translation>美国财政部 FiscalData 提供精确到美分的债务、平均利率、利息支出、汇率及债务纪录。</translation>
+    </message>
+    <message>
+        <source>Provides mortality, disease burden, health systems, nutrition, and immunization data for 200+ countries via the WHO GHO OData API.</source>
+        <translation>WHO GHO OData API 提供 200 多国的死亡率、疾病负担、卫生系统、营养及免疫数据。</translation>
+    </message>
+    <message>
+        <source>Vaccination coverage (WHO/UNICEF WUENIC estimates) and reported cases of vaccine-preventable diseases, by country, WHO region or globally, from the keyless WHO Global Health Observatory OData API (ghoapi.azureedge.net).</source>
+        <translation>通过 WHO 全球卫生观察站免密钥 OData API（ghoapi.azureedge.net）获取各国、WHO 区域或全球疫苗覆盖率（WHO/UNICEF WUENIC 估计）与疫苗可预防疾病报告病例。</translation>
+    </message>
+    <message>
+        <source>Provides life expectancy, literacy, Gini coefficient, HDI-related indicators, and poverty headcount data for countries worldwide.</source>
+        <translation>全球各国预期寿命、识字率、基尼系数、人类发展指数相关指标及贫困人口比例。</translation>
+    </message>
+    <message>
+        <source>World Bank WITS: trade statistics, tariffs and non-tariff measures by reporter, partner, product and year.</source>
+        <translation>世界银行 WITS 按报告方、合作伙伴、产品和年份提供贸易统计、关税和非关税措施。</translation>
+    </message>
+    <message>
+        <source>Worldometers real-time statistics: world population counter, COVID stats, countries data via disease.sh API.</source>
+        <translation>Worldometers 实时统计，包括全球人口计数器、COVID 统计及通过 disease.sh API 获取的各国数据。</translation>
+    </message>
+    <message>
+        <source>WTO APIs: quantitative restrictions, ePing SPS/TBT notifications, trade timeseries indicators and trade-facilitation data.</source>
+        <translation>WTO API 提供数量限制、ePing SPS/TBT 通报、贸易时间序列指标和贸易便利化数据。</translation>
+    </message>
+    <message>
+        <source>Alpha Vantage real-time and delayed stock quotes.</source>
+        <translation>Alpha Vantage 实时及延迟股票行情。</translation>
+    </message>
+    <message>
+        <source>Forex, crypto, commodities, economic indicators, sector performance.</source>
+        <translation>外汇、加密货币、大宗商品、经济指标及行业表现。</translation>
+    </message>
+    <message>
+        <source>Cboe delayed quotes and history for equities and indices, index constituents and snapshots, symbol / index search and option chains with greeks from Cboe's public CDN.</source>
+        <translation>Cboe 公开 CDN 的股票与指数延迟行情和历史数据、指数成分及快照、证券及指数搜索，以及含希腊字母的期权链。</translation>
+    </message>
+    <message>
+        <source>CBOE VIX historical data and CBOE indices: VIX, VIX3M, VVIX, SKEW directly from the CBOE CDN CSV endpoint. Parses CSV and converts to JSON.</source>
+        <translation>从 CBOE CDN 的 CSV 接口读取 VIX 历史数据及 VIX、VIX3M、VVIX、SKEW 指数，并将 CSV 转换为 JSON。</translation>
+    </message>
+    <message>
+        <source>CFTC Commitments of Traders: COT positions by market, market sentiment, position summaries and historical trends.</source>
+        <translation>美国商品期货交易委员会（CFTC）交易商持仓报告，含各市场 COT 持仓、市场情绪、持仓汇总和历史趋势。</translation>
+    </message>
+    <message>
+        <source>End-of-day historical data for 70+ exchanges, fundamental data, bulk downloads.</source>
+        <translation>70 多家交易所的历史日终数据、基本面数据和批量下载。</translation>
+    </message>
+    <message>
+        <source>200+ currencies, no key, no rate limit. Uses open.er-api.com and fawazahmed0 CDN as fallback.</source>
+        <translation>支持 200 多种货币，无需密钥，无请求频率限制。备用来源为 open.er-api.com 和 fawazahmed0 CDN。</translation>
+    </message>
+    <message>
+        <source>US bank financial health, assets, capital ratios, NPL, and data for all FDIC-insured banks via the FDIC BankFind Suite API.</source>
+        <translation>FDIC BankFind Suite API 提供所有受 FDIC 保险保障的美国银行的财务状况、资产、资本比率及不良贷款等数据。</translation>
+    </message>
+    <message>
+        <source>DCF valuations, analyst estimates, insider trading, institutional holdings — extended free tier.</source>
+        <translation>扩展免费套餐包括现金流折现估值、分析师预测、内部人交易和机构持仓。</translation>
+    </message>
+    <message>
+        <source>Financial Modeling Prep: quotes, profiles, price history, financial statements and ratios, ETFs, crypto, news, economic calendar, insider and institutional ownership.</source>
+        <translation>Financial Modeling Prep 提供行情、概况、历史价格、财务报表及比率、ETF、加密货币、新闻、经济日历、内部人和机构持股。</translation>
+    </message>
+    <message>
+        <source>Real-time quotes, fundamentals, earnings calendar, SEC filings, sentiment, forex, and crypto data via the Finnhub Stock API.</source>
+        <translation>Finnhub Stock API 提供实时行情、基本面、财报日历、SEC 申报、情绪、外汇和加密货币数据。</translation>
+    </message>
+    <message>
+        <source>ECB reference exchange rates, 30+ currencies, daily history back to 1999. No API key required.</source>
+        <translation>欧洲央行参考汇率，覆盖 30 多种货币，日度数据可追溯至 1999 年。无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Fetches Legal Entity Identifier (LEI) data including global company identification, ownership structures, and parent-child relationships from the GLEIF API.</source>
+        <translation>GLEIF API 提供全球法人机构识别编码（LEI），含公司身份、所有权结构和母子公司关系。</translation>
+    </message>
+    <message>
+        <source>Financial data, news sentiment, economic indicators — free tier.</source>
+        <translation>免费套餐提供金融数据、新闻情绪及经济指标。</translation>
+    </message>
+    <message>
+        <source>End-of-day data for 70+ global exchanges, tickers, splits, dividends.</source>
+        <translation>全球 70 多家交易所的日终数据、证券代码、拆股及分红。</translation>
+    </message>
+    <message>
+        <source>Nasdaq public data: equity search and screener, dividend / earnings / IPO / economic calendars and market overview.</source>
+        <translation>Nasdaq 公开数据，包括股票搜索与筛选、分红、财报、IPO 和经济日历及市场概况。</translation>
+    </message>
+    <message>
+        <source>Financial, economic, and alternative datasets — Fed data, commodities, futures.</source>
+        <translation>金融、经济及另类数据集，含美联储数据、大宗商品和期货。</translation>
+    </message>
+    <message>
+        <source>Fetches adjusted end-of-day US stock prices, dividends, and splits for 3000+ stocks via the Nasdaq Data Link (formerly Quandl) WIKI dataset.</source>
+        <translation>Nasdaq Data Link（原 Quandl）的 WIKI 数据集提供 3,000 多只美股的复权日终价格、分红与拆股数据。</translation>
+    </message>
+    <message>
+        <source>Open Exchange Rates free tier: 170+ currency rates, historical rates, time-series, and OHLC data.</source>
+        <translation>Open Exchange Rates 免费套餐含 170 多种货币汇率、历史汇率、时间序列及 OHLC 数据。</translation>
+    </message>
+    <message>
+        <source>OpenBB Platform public endpoints: stocks, macro, alternatives, ETF holdings, economic calendar.</source>
+        <translation>OpenBB Platform 公开接口提供股票、宏观经济、另类投资、ETF 持仓及经济日历。</translation>
+    </message>
+    <message>
+        <source>Fetches global corporate registry data — company information, officers, and filings for 200M+ companies worldwide. Requires a free API key for full access.</source>
+        <translation>全球超过 2 亿家公司的注册、管理人员和申报数据。完整访问需免费 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Map tickers/ISINs/CUSIPs to global FIGI identifiers. 1700+ asset classes globally. No key for basic use (higher rate with OPENFIGI_API_KEY).</source>
+        <translation>将交易代码、ISIN 和 CUSIP 映射到全球 FIGI 标识，涵盖全球 1,700 多个资产类别。基础功能免密钥，使用 OPENFIGI_API_KEY 可提高请求上限。</translation>
+    </message>
+    <message>
+        <source>US stocks OHLCV, trades, quotes, market-wide aggregates, options, crypto, and forex data via the Polygon.io REST API.</source>
+        <translation>通过 Polygon.io REST API 获取美股 OHLCV、成交、报价、全市场汇总、期权、加密货币和外汇数据。</translation>
+    </message>
+    <message>
+        <source>Congress trades, government contracts, insider transactions, lobbying — free tier.</source>
+        <translation>免费套餐包括美国国会议员交易、政府合同、内部人交易和游说数据。</translation>
+    </message>
+    <message>
+        <source>Redfin Data Center: US housing market metrics — median sale price, days on market, sale-to-list ratio, new listings by metro via public S3 bucket. Files: redfin-public-data.s3.us-west-2.amazonaws.com/redfin_data_center/housing_market/ (plain CSV, newest period first; the old redfin_market_tracker/*.tsv000.gz files were withdrawn - S3 answers HTTP 403).</source>
+        <translation>Redfin 数据中心通过公开 S3 存储桶提供美国各都市区住宅成交价中位数、挂牌天数、成交价与挂牌价之比及新增挂牌。文件位于 redfin-public-data.s3.us-west-2.amazonaws.com/redfin_data_center/housing_market/（CSV，最新数据在前），旧 redfin_market_tracker/*.tsv000.gz 文件已下架，S3 返回 HTTP 403。</translation>
+    </message>
+    <message>
+        <source>SEC EDGAR: company filings, CIK/symbol mapping, filing content, insider and institutional ownership, company facts and XBRL financial statements.</source>
+        <translation>SEC EDGAR 提供公司申报、CIK 与交易代码映射、申报内容、内部人和机构持股、公司事实及 XBRL 财报。</translation>
+    </message>
+    <message>
+        <source>SEC EDGAR XBRL Company Facts: structured financial data — revenue, EPS, balance sheet for all public US companies (no API key required).</source>
+        <translation>SEC EDGAR XBRL Company Facts 提供全美上市公司的结构化财务数据，包括营收、每股收益和资产负债表，无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Free fundamental financial data — income statements, balance sheets, cash flows for 4000+ US companies.</source>
+        <translation>4,000 多家美国公司的免费基本面数据，包括利润表、资产负债表和现金流量表。</translation>
+    </message>
+    <message>
+        <source>EOD stock prices, intraday IEX data, crypto prices, forex, news — generous free tier.</source>
+        <translation>免费套餐提供日终股价、日内 IEX 数据、加密货币价格、外汇与新闻，额度较高。</translation>
+    </message>
+    <message>
+        <source>Screener data, economic calendar, market overview using public endpoints.</source>
+        <translation>公开接口提供筛选器数据、经济日历和市场概况。</translation>
+    </message>
+    <message>
+        <source>Global stocks, forex, crypto, ETFs OHLCV — 800+ exchanges, 70+ countries.</source>
+        <translation>全球股票、外汇、加密货币、ETF 的 OHLCV 数据，覆盖 70 多国的 800 多家交易所。</translation>
+    </message>
+    <message>
+        <source>Market summary, trending, movers, options chain via public Yahoo JSON APIs.</source>
+        <translation>通过 Yahoo 公开 JSON API 获取市场概况、热门标的、异动及期权链。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance via yfinance: quotes, price history, company info, financial statements and ratios, news and symbol search.</source>
+        <translation>通过 yfinance 获取 Yahoo Finance 行情、历史价格、公司信息、财务报表与比率、新闻和证券代码搜索结果。</translation>
+    </message>
+    <message>
+        <source>Zillow Research: median home values, rents, inventory, price cuts by zip/metro/state via direct CSV download and parse from Zillow static files.</source>
+        <translation>Zillow Research 按邮编、都市区和州提供房屋估值中位数、租金、库存及降价情况，直接下载并解析 Zillow 静态 CSV 文件。</translation>
+    </message>
+    <message>
+        <source>Alternative.me: Fear &amp; Greed Index, crypto fear gauge, global market sentiment (no API key required).</source>
+        <translation>Alternative.me 提供恐惧与贪婪指数、加密货币恐惧指标和全球市场情绪。无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Bitcoin network stats, hashrate, mempool, tx volumes, address data. No API key required.</source>
+        <translation>比特币网络统计、算力、内存池、交易量和地址数据。无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>1000+ crypto prices, market caps, volumes, exchange data, candles. Requires a free CoinCap API key (COINCAP_API_KEY) - the keyless v2 API (api.coincap.io) was retired.</source>
+        <translation>1,000 多种加密货币的价格、市值、成交量、交易所数据和 K 线。需免费 CoinCap 密钥（COINCAP_API_KEY），免密钥 v2 API（api.coincap.io）已停用。</translation>
+    </message>
+    <message>
+        <source>CoinGecko: coin prices, markets, history, trending coins, exchanges, NFTs and public-company treasuries.</source>
+        <translation>CoinGecko 提供币价、市场、历史数据、热门币种、交易所、NFT 与上市公司持币数据。</translation>
+    </message>
+    <message>
+        <source>Crypto futures open interest, funding rates, liquidations, long/short ratios across 30+ exchanges.</source>
+        <translation>30 多家交易所的加密货币期货未平仓量、资金费率、强平和多空比。</translation>
+    </message>
+    <message>
+        <source>CoinMarketCap Basic tier: top crypto listings, prices, market caps, categories, and global metrics via the CoinMarketCap Pro API.</source>
+        <translation>CoinMarketCap 基础套餐通过 Pro API 提供主流加密货币列表、价格、市值、分类和全球指标。</translation>
+    </message>
+    <message>
+        <source>71000+ assets, market caps, OHLCV, exchanges, events. No API key required for public endpoints.</source>
+        <translation>超过 71,000 种资产的市值、OHLCV、交易所及事件。公开接口无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>OHLCV historical for 5700+ coins, social stats, news, exchange volume. Requires a free CoinDesk Data / CryptoCompare API key (CRYPTOCOMPARE_API_KEY): since the move to CoinDesk Data, min-api.cryptocompare.com answers every keyless call with HTTP 401 "API key required".</source>
+        <translation>5,700 多种加密货币的历史 OHLCV、社交统计、新闻和交易所成交量。需免费 CoinDesk Data / CryptoCompare 密钥（CRYPTOCOMPARE_API_KEY）。迁移至 CoinDesk Data 后，min-api.cryptocompare.com 对无密钥请求返回 HTTP 401 “API key required”。</translation>
+    </message>
+    <message>
+        <source>TVL for 3000+ DeFi protocols, chain TVL, yield pools, bridges, fees. No API key required.</source>
+        <translation>3,000 多个 DeFi 协议的锁仓总价值（TVL）、各链 TVL、收益池、跨链桥及费用。无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>DEX pair prices, volume, liquidity across 80+ chains. No API key required.</source>
+        <translation>80 多条链上的 DEX 交易对价格、成交量及流动性。无需 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Bitcoin/Ethereum on-chain metrics — active addresses, tx count, hash rate, NVT ratio.</source>
+        <translation>比特币与以太坊链上指标，包括活跃地址、交易笔数、算力和 NVT 比率。</translation>
+    </message>
+    <message>
+        <source>Crypto asset directory (sector, category, tags, rank) and the metrics catalogue keyless; asset details, market data, time series and news with a Messari API key (MESSARI_API_KEY).</source>
+        <translation>加密资产目录（板块、类别、标签和排名）与指标目录无需密钥。资产详情、市场数据、时间序列和新闻需要 Messari 密钥（MESSARI_API_KEY）。</translation>
+    </message>
+    <message>
+        <source>Asian Development Bank Key Indicators Database (KIDB): population, GDP, financial and trade indicators for Asia-Pacific economies.</source>
+        <translation>亚洲开发银行关键指标数据库（KIDB）提供亚太经济体人口、GDP、金融及贸易指标。</translation>
+    </message>
+    <message>
+        <source>BaoStock: China A-share daily bars, fundamentals (profit, growth, balance sheet, cash flow, DuPont), index constituents and macro rates.</source>
+        <translation>BaoStock 提供中国 A 股日 K 线、基本面（盈利、增长、资产负债表、现金流及杜邦分析）、指数成分和宏观利率。</translation>
+    </message>
+    <message>
+        <source>Hong Kong government data portal: categories, datasets, resources and historical files.</source>
+        <translation>香港政府数据门户提供分类、数据集、资源和历史文件。</translation>
+    </message>
+    <message>
+        <source>Provides access to Singapore's open data portal including real-time APIs and catalog APIs.</source>
+        <translation>接入新加坡开放数据门户的实时 API 与目录 API。</translation>
+    </message>
+    <message>
+        <source>e-Stat: Japanese official statistics — table catalogue, metadata, classifications and data by area and period.</source>
+        <translation>e-Stat 日本官方统计，含表格目录、元数据、分类及按地区和期间划分的数据。</translation>
+    </message>
+    <message>
+        <source>GHG emissions for 350M+ assets globally, country/sector level, 2015-2024. No API key required (Climate TRACE API v6).</source>
+        <translation>2015 至 2024 年全球超过 3.5 亿项资产的温室气体排放，按国家和行业统计。Climate TRACE API v6 无需密钥。</translation>
+    </message>
+    <message>
+        <source>National climate pledges (NDCs), GHG emissions inventories, sectoral targets, and adaptation data via the Climate Watch API.</source>
+        <translation>Climate Watch API 提供各国气候承诺（NDC）、温室气体排放清单、行业目标和适应性数据。</translation>
+    </message>
+    <message>
+        <source>Provides ERA5 reanalysis data, seasonal forecasts, climate indicators, sea level data, and temperature anomalies via the CDS API.</source>
+        <translation>CDS API 提供 ERA5 再分析、季节预测、气候指标、海平面及气温距平数据。</translation>
+    </message>
+    <message>
+        <source>Provides access to Weekly Petroleum Status Report and Short Term Energy Outlook data.</source>
+        <translation>提供《每周石油状况报告》和《短期能源展望》数据。</translation>
+    </message>
+    <message>
+        <source>EIA Electricity: US generation by source, grid demand, net imports, retail prices by state.</source>
+        <translation>EIA 电力数据，含美国分能源发电量、电网需求、净进口及各州零售电价。</translation>
+    </message>
+    <message>
+        <source>EIA Natural Gas: Henry Hub prices, storage levels, production, consumption, LNG exports.</source>
+        <translation>EIA 天然气数据，含 Henry Hub 价格、库存、产量、消费量和液化天然气出口。</translation>
+    </message>
+    <message>
+        <source>EIA Petroleum data: crude oil inventory, imports/exports, refinery runs, gasoline prices by region.</source>
+        <translation>EIA 石油数据，含原油库存、进出口、炼厂加工量和分地区汽油价格。</translation>
+    </message>
+    <message>
+        <source>Energy forecasts, oil/gas/coal/renewables projections by quarter via EIA API v2 (free key required via EIA_API_KEY).</source>
+        <translation>通过 EIA API v2 获取季度能源预测及石油、天然气、煤炭和可再生能源展望，需免费密钥 EIA_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Provides yearly/monthly electricity generation, demand, CO2 emissions, and carbon intensity for 200+ countries. Data licensed under CC BY 4.0.</source>
+        <translation>200 多国的年度和月度发电量、需求、二氧化碳排放及碳强度，数据遵循 CC BY 4.0 许可。</translation>
+    </message>
+    <message>
+        <source>Renewable power capacity (IRENA), total energy supply by source and CO2 intensity (IEA) from the agencies' open statistics APIs - no API key needed.</source>
+        <translation>通过机构开放统计 API 获取 IRENA 可再生能源发电装机容量，以及 IEA 分能源供应总量和二氧化碳排放强度。无需密钥。</translation>
+    </message>
+    <message>
+        <source>ENTSO-E (European electricity grid): power generation, load, cross-border flows, capacity, prices.</source>
+        <translation>ENTSO-E 欧洲电网的发电量、负荷、跨境电力流量、容量及价格。</translation>
+    </message>
+    <message>
+        <source>ENTSO-G (European gas grid): gas flows, storage levels, LNG sendout, interconnection capacities.</source>
+        <translation>ENTSO-G 欧洲天然气网的天然气流量、库存、液化天然气外输量及互联容量。</translation>
+    </message>
+    <message>
+        <source>Wrapper for the UN Food and Agriculture Organization (FAO) FAOSTAT database. Covers crop production, trade, food security, emissions, prices, land use, and more.</source>
+        <translation>联合国粮农组织 FAOSTAT 数据库接口，覆盖作物产量、贸易、粮食安全、排放、价格和土地利用等。</translation>
+    </message>
+    <message>
+        <source>Country-level tree cover loss and its emissions, integrated deforestation alerts, forest carbon stocks/flux, protected areas and VIIRS fire alerts via the Global Forest Watch Data API (free API key: GFW_API_KEY).</source>
+        <translation>全球森林观察数据 API 提供各国树木覆盖损失及相关排放、综合毁林预警、森林碳储量与通量、保护区及 VIIRS 火灾预警。需免费密钥 GFW_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Global Solar Atlas (World Bank/Solargis): long-term solar irradiance (GHI, DNI, DIF), optimal-tilt irradiance, PV output potential and air temperature for any location worldwide (keyless).</source>
+        <translation>全球太阳能地图集（世界银行 / Solargis）提供全球任意地点的长期太阳辐照度（GHI、DNI、DIF）、最佳倾角辐照度、光伏发电潜力及气温。无需密钥。</translation>
+    </message>
+    <message>
+        <source>IEA world energy statistics (free tier): total energy supply by source, final consumption, electricity generation by fuel and CO2 emissions by sector, for 150+ countries (no key). Uses the keyless JSON endpoints behind the IEA Energy Statistics Data Browser (api.iea.org/stats/indicator); they are not a documented API and may change.</source>
+        <translation>IEA 世界能源统计免费套餐提供 150 多国分来源能源供应总量、终端消费、分燃料发电量和分行业二氧化碳排放。使用 IEA 能源统计浏览器的免密钥 JSON 接口 api.iea.org/stats/indicator，接口无公开文档，可能变更。</translation>
+    </message>
+    <message>
+        <source>IRENASTAT (keyless PxWeb API): installed electricity capacity (MW) and generation (GWh) by country/region and technology, renewable share of capacity/generation, and public investment in energy by technology.</source>
+        <translation>IRENASTAT 免密钥 PxWeb API 按国家、地区和技术提供装机容量（MW）、发电量（GWh）、可再生能源装机与发电占比及各技术的能源公共投资。</translation>
+    </message>
+    <message>
+        <source>Gold, silver, platinum, palladium, and copper real-time and historical prices via the Metals.dev API.</source>
+        <translation>通过 Metals.dev API 获取黄金、白银、铂、钯和铜的实时与历史价格。</translation>
+    </message>
+    <message>
+        <source>Provides weather observations, climate normals, storm events, and sea level data from NOAA's Climate Data Online REST API.</source>
+        <translation>NOAA Climate Data Online REST API 提供气象观测、气候常年值、风暴事件和海平面数据。</translation>
+    </message>
+    <message>
+        <source>Global weather forecasts + 80yr historical for any lat/lon, free, no API key.</source>
+        <translation>任意经纬度的全球天气预报及 80 年历史记录，免费且无需密钥。</translation>
+    </message>
+    <message>
+        <source>Air quality data from 30,000+ stations in 100+ countries — PM2.5, PM10, NO2, CO, SO2, O3 via OpenAQ API v3 (free key required via OPENAQ_API_KEY).</source>
+        <translation>OpenAQ API v3 提供 100 多国逾 30,000 个站点的 PM2.5、PM10、NO2、CO、SO2 和 O3 数据，需免费密钥 OPENAQ_API_KEY。</translation>
+    </message>
+    <message>
+        <source>CO2 emissions, energy mix, per-capita emissions for all countries via OWID GitHub raw CSV (no key required).</source>
+        <translation>通过 OWID 的 GitHub 原始 CSV 获取各国二氧化碳排放、能源结构和人均排放。无需密钥。</translation>
+    </message>
+    <message>
+        <source>USDA Economic Research Service ARMS (Agricultural Resource Management Survey) API: farm income statements, balance sheets and financial ratios by year, state and farm type (api.data.gov key: USDA_ERS_API_KEY).</source>
+        <translation>美国农业部经济研究局 ARMS 农业资源管理调查 API 按年份、州和农场类型提供农场利润表、资产负债表及财务比率。使用 api.data.gov 密钥 USDA_ERS_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Production, Supply and Distribution (PSD) balance sheets - area, yield, production, trade, consumption and stocks - by commodity and country, plus world totals, from the USDA FAS OpenData API (api.data.gov key: USDA_FAS_API_KEY; falls back to the rate-limited public DEMO_KEY).</source>
+        <translation>美国农业部 FAS OpenData API 按商品和国家提供产供销平衡表（面积、单产、产量、贸易、消费及库存）与全球合计。使用 api.data.gov 密钥 USDA_FAS_API_KEY，缺省时回退至限频的公开 DEMO_KEY。</translation>
+    </message>
+    <message>
+        <source>US agricultural production, prices, acreage, and livestock data for all commodities via the USDA National Agricultural Statistics Service Quick Stats API.</source>
+        <translation>通过美国农业部国家农业统计局 Quick Stats API 获取各类农产品的产量、价格、种植面积及畜牧数据。</translation>
+    </message>
+    <message>
+        <source>AQI for 11000+ stations globally, PM2.5/PM10/NO2/CO/SO2/O3. Requires free API key via WAQI_TOKEN env var.</source>
+        <translation>全球 11,000 多个站点的 AQI 及 PM2.5、PM10、NO2、CO、SO2 和 O3 数据。通过环境变量 WAQI_TOKEN 提供免费密钥。</translation>
+    </message>
+    <message>
+        <source>CMIP6 temperature/precipitation projections, climate-hazard indicators and ERA5 history by country via the World Bank Climate Change Knowledge Portal API (cckpapi, no key required).</source>
+        <translation>世界银行气候变化知识门户 API（cckpapi，无需密钥）提供各国 CMIP6 气温与降水预测、气候灾害指标及 ERA5 历史数据。</translation>
+    </message>
+    <message>
+        <source>World Bank Pink Sheet: 70+ commodity prices and price indices, monthly from 1960 (no key required). Read from the official CMO-Historical-Data-Monthly.xlsx workbook (the Pink Sheet is not served by the World Bank indicators API).</source>
+        <translation>世界银行粉红表提供自 1960 年起 70 多种大宗商品的月度价格和价格指数，无需密钥。数据从官方 CMO-Historical-Data-Monthly.xlsx 工作簿读取，世界银行指标 API 不提供此表。</translation>
+    </message>
+    <message>
+        <source>Live AIS vessel positions and ship static data (name, type, destination, ETA) from the AISStream.io WebSocket feed, collected for a few seconds into a snapshot (free key: AISSTREAM_API_KEY).</source>
+        <translation>从 AISStream.io WebSocket 数据流采集数秒，形成实时 AIS 船位和船舶静态数据（名称、类型、目的地及预计抵达时间）快照。需免费密钥 AISSTREAM_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Provides vessel tracking, fishing activity hours, port events, and AIS data for vessels worldwide via the Global Fishing Watch public API.</source>
+        <translation>通过 Global Fishing Watch 公开 API 获取全球船舶追踪、捕捞活动时长、港口事件及 AIS 数据。</translation>
+    </message>
+    <message>
+        <source>MarineTraffic free tier: vessel positions, expected arrivals, port congestion data via MarineTraffic API (free key required).</source>
+        <translation>MarineTraffic 免费套餐通过 API 提供船位、预计抵达时间和港口拥堵数据，需免费密钥。</translation>
+    </message>
+    <message>
+        <source>Provides political violence events, protest data, conflict fatalities, actor information, and trend analysis for countries globally. Needs a free myACLED account (ACLED_EMAIL + ACLED_PASSWORD; ACLED no longer issues API keys).</source>
+        <translation>全球各国政治暴力事件、抗议、冲突死亡人数、参与方信息及趋势分析。需免费 myACLED 账户（ACLED_EMAIL + ACLED_PASSWORD），ACLED 已停止签发 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Global Trade Alert: protectionist and liberalizing trade-policy interventions worldwide (GTA API; jurisdiction and intervention-type lists are keyless, intervention data needs a GTA API key: GTA_API_KEY).</source>
+        <translation>Global Trade Alert 提供全球保护性与自由化贸易政策干预。GTA API 的司法辖区和干预类型列表无需密钥，干预数据需 GTA_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Humanitarian Data Exchange (OCHA): search datasets by keyword, country, organization, topic or data series.</source>
+        <translation>联合国人道主义事务协调厅人道主义数据交换平台，支持按关键词、国家、组织、主题或数据序列搜索。</translation>
+    </message>
+    <message>
+        <source>N2YO: satellite TLEs, positions, visual and radio passes, and what is overhead a location.</source>
+        <translation>N2YO 提供卫星两行轨道根数（TLE）、位置、可见与无线电过境信息和特定地点上空的卫星。</translation>
+    </message>
+    <message>
+        <source>NASA Global Imagery Browse Services: imagery layer catalogue, layer details and time periods, and WMTS tiles for any location and date.</source>
+        <translation>NASA 全球影像浏览服务提供影像图层目录、图层详情和时间范围，以及任意地点和日期的 WMTS 瓦片。</translation>
+    </message>
+    <message>
+        <source>Provides government budget transparency scores, Open Budget Index (OBI), fiscal openness rankings, and governance dimensions for countries globally.</source>
+        <translation>全球各国政府预算透明度评分、开放预算指数（OBI）、财政开放程度排名和治理维度。</translation>
+    </message>
+    <message>
+        <source>Global geocoding, reverse geocoding, place search, address lookup via Nominatim public API (no key, 1 req/sec policy).</source>
+        <translation>Nominatim 公开 API 提供全球地理编码、反向地理编码、地点搜索和地址查询。无需密钥，每秒限 1 次请求。</translation>
+    </message>
+    <message>
+        <source>Query OSM features — banks, ATMs, hospitals, airports, ports, industrial areas globally via Overpass API (no key required).</source>
+        <translation>通过 Overpass API 查询全球 OSM 地物，包括银行、ATM、医院、机场、港口和工业区。无需密钥。</translation>
+    </message>
+    <message>
+        <source>Provides humanitarian crisis reports, disaster events, emergency job listings, training opportunities, and related content from the ReliefWeb API.</source>
+        <translation>ReliefWeb API 提供人道主义危机报告、灾害事件、应急岗位、培训机会及相关内容。</translation>
+    </message>
+    <message>
+        <source>Reporters Without Borders World Press Freedom Index: annual scores, ranks and the five context indicators for 180 countries, read from RSF's official yearly CSV files (no key).</source>
+        <translation>无国界记者组织的世界新闻自由指数，含 180 个国家年度得分、排名和五项背景指标。读取 RSF 官方年度 CSV，无需密钥。</translation>
+    </message>
+    <message>
+        <source>Sentinel Hub: satellite scene search by bounding box or point and processed imagery (true colour, NDVI and more).</source>
+        <translation>Sentinel Hub 支持按边界框或坐标点搜索卫星场景并获取真彩色、NDVI 等处理后的影像。</translation>
+    </message>
+    <message>
+        <source>WMO OSCAR: satellites, instruments and the Earth-observation variables they measure.</source>
+        <translation>世界气象组织 OSCAR 的卫星、仪器及其测量的地球观测变量。</translation>
+    </message>
+    <message>
+        <source>High-resolution population grids, demographic estimates, and urbanization data from the University of Southampton WorldPop project REST API. The API (hub.worldpop.org/rest/data) is a catalogue: each record describes one GeoTIFF dataset (id, year, country, DOI, download links); the grids themselves are not returned as numbers.</source>
+        <translation>南安普敦大学 WorldPop 项目的高分辨率人口网格、人口估算与城市化数据。REST API（hub.worldpop.org/rest/data）返回目录，每条记录描述一个 GeoTIFF 数据集（ID、年份、国家、DOI、下载链接），不直接返回网格数值。</translation>
+    </message>
+    <message>
+        <source>Political stability, rule of law, corruption control, and regulatory quality via the World Bank Worldwide Governance Indicators (WGI) API.</source>
+        <translation>世界银行全球治理指标（WGI）API 提供政治稳定、法治、腐败控制与监管质量数据。</translation>
+    </message>
+    <message>
+        <source>Latest news articles by company or symbol, by topic, or full article text — via GNews.</source>
+        <translation>通过 GNews 按公司、证券代码或主题获取最新新闻，或读取文章全文。</translation>
+    </message>
+    <message>
+        <source>Repo commit activity, star history, contributor stats, language breakdown, trending repos. No key required (60 req/hr); GITHUB_TOKEN for 5000/hr.</source>
+        <translation>代码库提交活跃度、星标历史、贡献者统计、语言分布和热门仓库。免密钥每小时 60 次，提供 GITHUB_TOKEN 后每小时 5,000 次。</translation>
+    </message>
+    <message>
+        <source>Various global price indices: Big Mac Index, Economist commodity indices, CPI comparisons, PPP rates — fetched from public sources.</source>
+        <translation>来自公开来源的全球价格指标，包括巨无霸指数、《经济学人》商品指数、CPI 比较和购买力平价汇率。</translation>
+    </message>
+    <message>
+        <source>Open/free statistics portals: IndexMundi and other free stat aggregators for cross-country data (no key required).</source>
+        <translation>IndexMundi 等开放和免费统计聚合门户的跨国数据，无需密钥。</translation>
+    </message>
+    <message>
+        <source>Numbeo: Cost of living, quality of life, crime, healthcare, property prices by city/country (free key required via NUMBEO_API_KEY).</source>
+        <translation>Numbeo 按城市和国家提供生活成本、生活质量、犯罪、医疗保健和房价数据。需免费密钥 NUMBEO_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Daily/monthly page traffic for any article, top-1000 lists, project-level stats. No API key required.</source>
+        <translation>任意文章的每日和每月访问量、前 1,000 名榜单及项目级统计。无需密钥。</translation>
+    </message>
+    <message>
+        <source>Fetches research papers in finance, economics, machine learning, and quantitative finance from the ArXiv API — full metadata and abstracts.</source>
+        <translation>通过 arXiv API 获取金融、经济学、机器学习及量化金融论文，含完整元数据和摘要。</translation>
+    </message>
+    <message>
+        <source>Fetches academic paper metadata, citations, and DOI resolution for 130M+ scholarly articles from the CrossRef API. Supports polite pool with email header.</source>
+        <translation>通过 Crossref API 获取超过 1.3 亿篇学术文章的元数据、引文及 DOI 解析结果。支持通过邮件地址请求头加入 polite pool。</translation>
+    </message>
+    <message>
+        <source>Fetches community-published datasets from data.world covering finance, economics, ESG, demographics, and more. Requires a free API token.</source>
+        <translation>从 data.world 获取社区发布的金融、经济、ESG、人口等数据集，需免费 API 令牌。</translation>
+    </message>
+    <message>
+        <source>Fetches research datasets in social science, economics, and public health from the Harvard Dataverse repository.</source>
+        <translation>获取 Harvard Dataverse 中的社会科学、经济及公共卫生研究数据集。</translation>
+    </message>
+    <message>
+        <source>Fetches public finance, economics, and ML datasets from Kaggle — stock prices, economic indicators, alternative data, and competitions.</source>
+        <translation>获取 Kaggle 公开金融、经济与机器学习数据集，包括股价、经济指标、另类数据和竞赛。</translation>
+    </message>
+    <message>
+        <source>AI-powered academic search with citation graphs and paper recommendations for 200M+ papers from the Semantic Scholar API.</source>
+        <translation>Semantic Scholar API 提供 AI 学术搜索、引文图谱和论文推荐，覆盖超过 2 亿篇论文。</translation>
+    </message>
+    <message>
+        <source>World Values Survey: cross-national survey data on values, beliefs, norms from 100+ countries.</source>
+        <translation>世界价值观调查提供 100 多国有关价值观、信仰和规范的跨国调查数据。</translation>
+    </message>
+    <message>
+        <source>Fetches open research data from Zenodo (CERN) — datasets, software, and papers across all scientific disciplines. Supports optional access token for higher rate limits.</source>
+        <translation>获取 Zenodo（CERN）各学科的开放研究数据、软件和论文。可选用访问令牌提高请求上限。</translation>
+    </message>
+    <message>
+        <source>Reads a data file on this computer as a typed table: CSV/TSV (delimiter, encoding and header sniffed), JSON/NDJSON, Excel (.xlsx/.xlsm/.xls), Parquet and Arrow/Feather. Read-only; URLs and network (UNC) paths are refused.</source>
+        <translation>以带类型的表格读取本机文件，支持 CSV/TSV（自动检测分隔符、编码与表头）、JSON/NDJSON、Excel（.xlsx/.xlsm/.xls）、Parquet 和 Arrow/Feather。仅限只读，拒绝 URL 和网络路径（UNC）。</translation>
+    </message>
+</context>
+<context>
+    <name>DataSources</name>
+    <message>
+        <source>Could not read secure storage: %1.</source>
+        <translation>无法读取安全存储：%1。</translation>
+    </message>
+    <message>
+        <source>Add %1 in Settings › Credentials.</source>
+        <translation>请在“设置 › 凭据”中添加 %1。</translation>
+    </message>
+    <message>
+        <source>This source is not connected.</source>
+        <translation>此数据源尚未接入。</translation>
+    </message>
+    <message>
+        <source>This market is not supported.</source>
+        <translation>暂不支持此市场。</translation>
+    </message>
+    <message>
+        <source>Could not read the saved data source. Try again.</source>
+        <translation>无法读取已保存的数据源，请重试。</translation>
+    </message>
+    <message>
+        <source>No public source is configured for this dataset.</source>
+        <translation>此数据集未配置公开数据源。</translation>
+    </message>
+    <message>
+        <source>This dataset is delivered over the live market stream.</source>
+        <translation>此数据集通过实时行情流提供。</translation>
+    </message>
+    <message>
+        <source>Cboe published no VX settlements in the past week.</source>
+        <translation>Cboe 过去一周未发布 VX 结算价。</translation>
+    </message>
+    <message>
+        <source>Cboe settlement request failed: %1</source>
+        <translation>Cboe 结算价请求失败：%1</translation>
+    </message>
+    <message>
+        <source>Invalid Cboe settlement date.</source>
+        <translation>Cboe 结算日期无效。</translation>
+    </message>
+    <message>
+        <source>Invalid Cboe settlement CSV columns.</source>
+        <translation>Cboe 结算 CSV 文件的列无效。</translation>
+    </message>
+    <message>
+        <source>Invalid VX contract in the Cboe settlement CSV.</source>
+        <translation>Cboe 结算 CSV 文件中的 VX 合约无效。</translation>
+    </message>
+    <message>
+        <source>Could not read the CoinGecko Demo key. Check Settings › Credentials.</source>
+        <translation>无法读取 CoinGecko Demo 密钥，请检查“设置 › 凭据”。</translation>
+    </message>
+    <message>
+        <source>Add the CoinGecko Demo key in Settings › Credentials.</source>
+        <translation>请在“设置 › 凭据”中添加 CoinGecko Demo 密钥。</translation>
+    </message>
+    <message>
+        <source>CoinGecko is rate-limiting requests (HTTP 429).</source>
+        <translation>CoinGecko 已限制请求频率（HTTP 429）。</translation>
+    </message>
+    <message>
+        <source>CoinGecko request failed (HTTP %1).</source>
+        <translation>CoinGecko 请求失败（HTTP %1）。</translation>
+    </message>
+    <message>
+        <source>Could not load a valid response from CoinGecko.</source>
+        <translation>未能从 CoinGecko 加载有效响应。</translation>
+    </message>
+    <message>
+        <source>CoinGecko returned an incomplete global market overview.</source>
+        <translation>CoinGecko 返回的全球市场概览不完整。</translation>
+    </message>
+    <message>
+        <source>CoinGecko returned an invalid trending coins list.</source>
+        <translation>CoinGecko 返回的热门币种列表无效。</translation>
+    </message>
+    <message>
+        <source>CoinGecko returned no readable trending coins.</source>
+        <translation>CoinGecko 未返回可读取的热门币种。</translation>
+    </message>
+    <message>
+        <source>Choose a valid calendar range of at most %1 days.</source>
+        <translation>请选择不超过 %1 天的有效日历范围。</translation>
+    </message>
+    <message>
+        <source>Could not read FINNHUB_API_KEY from Settings › Credentials.</source>
+        <translation>无法从“设置 › 凭据”读取 FINNHUB_API_KEY。</translation>
+    </message>
+    <message>
+        <source>Finnhub earnings request failed (HTTP %1).</source>
+        <translation>Finnhub 财报请求失败（HTTP %1）。</translation>
+    </message>
+    <message>
+        <source>Could not reach the Finnhub earnings service.</source>
+        <translation>无法连接 Finnhub 财报服务。</translation>
+    </message>
+    <message>
+        <source>Unexpected Nasdaq earnings response.</source>
+        <translation>Nasdaq 财报响应异常。</translation>
+    </message>
+    <message>
+        <source>Unexpected Finnhub earnings response.</source>
+        <translation>Finnhub 财报响应异常。</translation>
+    </message>
+    <message>
+        <source>Unexpected Eastmoney earnings disclosure response.</source>
+        <translation>东方财富财报披露响应异常。</translation>
+    </message>
+    <message>
+        <source>Unexpected Nasdaq IPO response.</source>
+        <translation>Nasdaq IPO 响应异常。</translation>
+    </message>
+    <message>
+        <source>Unexpected Nasdaq splits response.</source>
+        <translation>Nasdaq 拆股响应异常。</translation>
+    </message>
+    <message>
+        <source>%1 request failed: %2</source>
+        <translation>%1 请求失败：%2</translation>
+    </message>
+    <message>
+        <source>Choose a valid range of at most 60 days between start and end.</source>
+        <translation>请选择有效起止日期，间隔不超过 60 天。</translation>
+    </message>
+    <message>
+        <source>Unexpected Forex Factory calendar response.</source>
+        <translation>Forex Factory 日历响应异常。</translation>
+    </message>
+    <message>
+        <source>Forex Factory returned no readable events.</source>
+        <translation>Forex Factory 未返回可读取的事件。</translation>
+    </message>
+    <message>
+        <source>Unexpected Nasdaq economic calendar response.</source>
+        <translation>Nasdaq 经济日历响应异常。</translation>
+    </message>
+    <message>
+        <source>Nasdaq returned no readable economic events.</source>
+        <translation>Nasdaq 未返回可读取的经济事件。</translation>
+    </message>
+    <message>
+        <source>Unexpected WallstreetCN economic calendar response.</source>
+        <translation>WallstreetCN 经济日历响应异常。</translation>
+    </message>
+    <message>
+        <source>The selected source only covers %1 to %2.</source>
+        <translation>所选数据源仅覆盖 %1 至 %2。</translation>
+    </message>
+    <message>
+        <source>Enter a valid Yahoo Finance symbol.</source>
+        <translation>请输入有效的 Yahoo Finance 证券代码。</translation>
+    </message>
+    <message>
+        <source>Enter a valid option expiration date.</source>
+        <translation>请输入有效的期权到期日。</translation>
+    </message>
+    <message>
+        <source>The Yahoo Finance data script could not complete. Try again.</source>
+        <translation>Yahoo Finance 数据脚本未能完成，请重试。</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance returned an invalid response.</source>
+        <translation>Yahoo Finance 返回的响应无效。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::connectors::ConnectorService</name>
+    <message>
+        <source>The key is empty.</source>
+        <translation>密钥为空。</translation>
+    </message>
+    <message>
+        <source>%1 is not a key any catalogue connector uses.</source>
+        <translation>目录中没有连接器使用 %1 密钥。</translation>
+    </message>
+    <message>
+        <source>Could not save the key: %1</source>
+        <translation>无法保存密钥：%1</translation>
     </message>
 </context>
 </TS>

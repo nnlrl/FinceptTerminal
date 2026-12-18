@@ -1,5 +1,6 @@
 #include "no_auth/data_sources/providers/EconomicCalendar.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QHash>
 #include <QLocale>
@@ -145,7 +146,8 @@ int query_number(const QUrlQuery& query, const char* key, int fallback, int maxi
 
 FeedResult parse_forex_factory_calendar(const QJsonDocument& response) {
     if (!response.isArray() || response.array().isEmpty())
-        return FeedResult::err("Unexpected Forex Factory calendar response.");
+        return FeedResult::err(
+            QCoreApplication::translate("DataSources", "Unexpected Forex Factory calendar response.").toStdString());
 
     static const QHash<QString, QString> currencies{{"AUD", "AU"}, {"CAD", "CA"}, {"CHF", "CH"},
                                                      {"CNY", "CN"}, {"EUR", "EU"}, {"GBP", "GB"},
@@ -176,7 +178,8 @@ FeedResult parse_forex_factory_calendar(const QJsonDocument& response) {
              levels.contains(impact) ? QJsonValue(levels.value(impact)) : QJsonValue(QJsonValue::Null)}));
     }
     if (result.events.isEmpty())
-        return FeedResult::err("Forex Factory returned no readable events.");
+        return FeedResult::err(
+            QCoreApplication::translate("DataSources", "Forex Factory returned no readable events.").toStdString());
     // Forex Factory's published week runs Sunday through Saturday in US Eastern time.
     result.first = result.first.addDays(-(result.first.dayOfWeek() % 7));
     result.last = result.first.addDays(6);
@@ -187,7 +190,8 @@ FeedResult parse_nasdaq_economic_calendar(const QJsonDocument& response, QDate d
     const auto root = response.object();
     const auto status = root.value("status").toObject();
     if (status.value("rCode").toInt() != 200)
-        return FeedResult::err("Unexpected Nasdaq economic calendar response.");
+        return FeedResult::err(
+            QCoreApplication::translate("DataSources", "Unexpected Nasdaq economic calendar response.").toStdString());
 
     EconomicCalendarFeed result{day, day, {}};
     const auto data = root.value("data");
@@ -199,7 +203,8 @@ FeedResult parse_nasdaq_economic_calendar(const QJsonDocument& response, QDate d
     }
     const auto rows = data.toObject().value("rows");
     if (!rows.isArray() && !rows.isNull())
-        return FeedResult::err("Unexpected Nasdaq economic calendar response.");
+        return FeedResult::err(
+            QCoreApplication::translate("DataSources", "Unexpected Nasdaq economic calendar response.").toStdString());
 
     const auto source_zone = QTimeZone::fromSecondsAheadOfUtc(-5 * 3600);
     for (const auto& value : rows.toArray()) {
@@ -217,7 +222,8 @@ FeedResult parse_nasdaq_economic_calendar(const QJsonDocument& response, QDate d
              field(item, "previous"), {}, {}}));
     }
     if (result.events.isEmpty() && !rows.toArray().isEmpty())
-        return FeedResult::err("Nasdaq returned no readable economic events.");
+        return FeedResult::err(
+            QCoreApplication::translate("DataSources", "Nasdaq returned no readable economic events.").toStdString());
     return FeedResult::ok(std::move(result));
 }
 
@@ -225,7 +231,9 @@ FeedResult parse_china_economic_calendar(const QJsonDocument& response, QDate st
     const auto root = response.object();
     const auto items = root.value("data").toObject().value("items");
     if (root.value("code").toInt() != 20000 || !items.isArray())
-        return FeedResult::err("Unexpected WallstreetCN economic calendar response.");
+        return FeedResult::err(
+            QCoreApplication::translate("DataSources", "Unexpected WallstreetCN economic calendar response.")
+                .toStdString());
 
     EconomicCalendarFeed result{start, end, {}};
     const QTimeZone shanghai("Asia/Shanghai");
@@ -281,8 +289,9 @@ QJsonDocument economic_calendar_envelope(const QList<EconomicCalendarFeed>& feed
         }
     }
     if (!first.isValid() || start > last || end < first)
-        return placeholder::unavailable(QStringLiteral("The selected source only covers %1 to %2.")
-                                            .arg(first.toString(Qt::ISODate), last.toString(Qt::ISODate)));
+        return placeholder::unavailable(
+            QCoreApplication::translate("DataSources", "The selected source only covers %1 to %2.")
+                .arg(first.toString(Qt::ISODate), last.toString(Qt::ISODate)));
 
     std::stable_sort(eligible.begin(), eligible.end(), [](const QJsonObject& a, const QJsonObject& b) {
         auto time_key = [](const QJsonObject& row) {

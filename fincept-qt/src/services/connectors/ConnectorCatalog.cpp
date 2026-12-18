@@ -120,14 +120,16 @@ bool ConnectorCatalog::load_locked() {
             continue;
         tried << QDir::cleanPath(path);
         if (!f.open(QIODevice::ReadOnly)) {
-            load_error_ = QStringLiteral("Cannot open %1: %2").arg(path, f.errorString());
+            load_error_ =
+                QCoreApplication::translate("ConnectorCatalog", "Cannot open %1: %2").arg(path, f.errorString());
             continue;
         }
         if (parse_locked(f.readAll(), QFileInfo(path).absoluteFilePath()))
             return true;
     }
     if (tried.isEmpty())
-        load_error_ = QStringLiteral("data_connectors.json not found next to the executable (resources/)");
+        load_error_ = QCoreApplication::translate("ConnectorCatalog",
+                                                  "data_connectors.json not found next to the executable (resources/)");
     LOG_ERROR(kConnCatalogTag, "Connector catalogue unavailable: " + load_error_);
     return false;
 }
@@ -136,13 +138,17 @@ bool ConnectorCatalog::parse_locked(const QByteArray& json, const QString& sourc
     QJsonParseError pe{};
     const QJsonDocument doc = QJsonDocument::fromJson(json, &pe);
     if (pe.error != QJsonParseError::NoError || !doc.isObject()) {
-        load_error_ = QStringLiteral("%1 is not valid JSON: %2").arg(source, pe.errorString());
+        load_error_ =
+            QCoreApplication::translate("ConnectorCatalog", "%1 is not valid JSON: %2").arg(source, pe.errorString());
         return false;
     }
     const QJsonObject root = doc.object();
     const int schema = root.value("schema").toInt();
     if (schema != kConnCatalogSchema) {
-        load_error_ = QStringLiteral("%1 has schema %2, expected %3").arg(source).arg(schema).arg(kConnCatalogSchema);
+        load_error_ = QCoreApplication::translate("ConnectorCatalog", "%1 has schema %2, expected %3")
+                          .arg(source)
+                          .arg(schema)
+                          .arg(kConnCatalogSchema);
         return false;
     }
 
@@ -200,7 +206,7 @@ bool ConnectorCatalog::parse_locked(const QByteArray& json, const QString& sourc
         list.append(std::move(c));
     }
     if (list.isEmpty()) {
-        load_error_ = QStringLiteral("%1 contains no connectors").arg(source);
+        load_error_ = QCoreApplication::translate("ConnectorCatalog", "%1 contains no connectors").arg(source);
         return false;
     }
 
@@ -401,12 +407,15 @@ QStringList ConnectorCatalog::all_env_keys() const {
 
 QString key_requirement_text(const ConnectorInfo& connector) {
     if (connector.env_keys.isEmpty())
-        return QStringLiteral("No API key needed.");
+        return QCoreApplication::translate("ConnectorCatalog", "No API key needed.");
     const QString keys = connector.env_keys.join(QStringLiteral(", "));
-    QString text = connector.key_required ? QStringLiteral("Requires %1.").arg(keys)
-                                          : QStringLiteral("Optional key: %1 (works without it).").arg(keys);
+    QString text =
+        connector.key_required
+            ? QCoreApplication::translate("ConnectorCatalog", "Requires %1.").arg(keys)
+            : QCoreApplication::translate("ConnectorCatalog", "Optional key: %1 (works without it).").arg(keys);
     if (!connector.key_note.isEmpty())
-        text += QLatin1Char(' ') + connector.key_note;
+        text +=
+            QLatin1Char(' ') + QCoreApplication::translate("ConnectorCatalog", connector.key_note.toUtf8().constData());
     return text;
 }
 

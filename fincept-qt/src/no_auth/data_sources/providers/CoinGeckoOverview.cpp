@@ -3,6 +3,7 @@
 #include "network/http/HttpClient.h"
 #include "storage/secure/SecureStorage.h"
 
+#include <QCoreApplication>
 #include <QJsonObject>
 
 namespace fincept::no_auth::data_sources {
@@ -11,13 +12,15 @@ placeholder::LiveFn coingecko_overview_provider(CoinGeckoDataset dataset, CoinGe
     return [dataset, access](const QString&, const QObject* context, placeholder::Reply reply) {
         const auto secret = SecureStorage::instance().read(QString::fromLatin1(kCoinGeckoDemoCredential));
         if (secret.failed()) {
-            reply(placeholder::request_error(QStringLiteral("Could not read the CoinGecko Demo key. Check Settings › Credentials.")));
+            reply(placeholder::request_error(QCoreApplication::translate(
+                "DataSources", "Could not read the CoinGecko Demo key. Check Settings › Credentials.")));
             return;
         }
         const auto demo_key = secret.value.trimmed();
         if (demo_key.isEmpty() && access == CoinGeckoAccess::RequireDemo) {
-            reply(placeholder::unavailable(QStringLiteral("Add the CoinGecko Demo key in Settings › Credentials."),
-                                           QStringLiteral("coingecko-demo")));
+            reply(placeholder::unavailable(
+                QCoreApplication::translate("DataSources", "Add the CoinGecko Demo key in Settings › Credentials."),
+                QStringLiteral("coingecko-demo")));
             return;
         }
 
@@ -33,11 +36,15 @@ placeholder::LiveFn coingecko_overview_provider(CoinGeckoDataset dataset, CoinGe
                 if (response.is_err()) {
                     const auto status = HttpClient::status_from_error(response.error());
                     if (status == 429)
-                        reply(placeholder::request_error(QStringLiteral("CoinGecko is rate-limiting requests (HTTP 429).")));
+                        reply(placeholder::request_error(QCoreApplication::translate(
+                            "DataSources", "CoinGecko is rate-limiting requests (HTTP 429).")));
                     else if (status > 0)
-                        reply(placeholder::request_error(QStringLiteral("CoinGecko request failed (HTTP %1).").arg(status)));
+                        reply(placeholder::request_error(
+                            QCoreApplication::translate("DataSources", "CoinGecko request failed (HTTP %1).")
+                                .arg(status)));
                     else
-                        reply(placeholder::request_error(QStringLiteral("Could not load a valid response from CoinGecko.")));
+                        reply(placeholder::request_error(QCoreApplication::translate(
+                            "DataSources", "Could not load a valid response from CoinGecko.")));
                     return;
                 }
 

@@ -21,6 +21,10 @@ namespace {
 
 namespace sources = no_auth::data_sources;
 
+QString catalog_text(const QString& label) {
+    return QCoreApplication::translate("DatasetCatalog", label.toUtf8().constData());
+}
+
 QString status_text(sources::Status status) {
     switch (status) {
     case sources::Status::Available:
@@ -83,8 +87,9 @@ void DatasetSourcesSection::show_catalog(const sources::CatalogState& state) {
         const auto& saved = state.datasets.at(i);
         auto* form = forms.value(dataset.group);
         if (!form) {
-            auto* group = new QGroupBox(dataset.group, content_);
+            auto* group = new QGroupBox(catalog_text(dataset.group), content_);
             form = new QFormLayout(group);
+            form->setRowWrapPolicy(QFormLayout::WrapLongRows);
             forms.insert(dataset.group, form);
             groups->addWidget(group);
         }
@@ -100,12 +105,12 @@ void DatasetSourcesSection::show_catalog(const sources::CatalogState& state) {
         column->addWidget(combo);
         column->addWidget(reason);
         column->addWidget(credentials, 0, Qt::AlignLeft);
-        form->addRow(tr("%1 (%2)").arg(dataset.name, dataset.market_name), row);
+        form->addRow(tr("%1 (%2)").arg(catalog_text(dataset.name), catalog_text(dataset.market_name)), row);
 
         for (qsizetype j = 0; j < dataset.sources.size(); ++j) {
             const auto& source = dataset.sources.at(j);
             const auto& status = saved.statuses.at(j);
-            combo->addItem(tr("%1 — %2").arg(source.name, status_text(status.status)), source.id);
+            combo->addItem(tr("%1 — %2").arg(catalog_text(source.name), status_text(status.status)), source.id);
             combo->setItemData(combo->count() - 1, status.reason, Qt::ToolTipRole);
         }
         combo->setCurrentIndex(combo->findData(saved.selection));
