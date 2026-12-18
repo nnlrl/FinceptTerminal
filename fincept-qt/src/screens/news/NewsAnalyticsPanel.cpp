@@ -3,6 +3,7 @@
 #include "core/logging/Logger.h"
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
+#include "screens/news/NewsLabels.h"
 #include "services/markets/MarketDataService.h"
 #include "ui/charts/HeatmapGrid.h"
 #include "ui/charts/TimeSeriesChart.h"
@@ -312,8 +313,10 @@ void NewsAnalyticsPanel::retranslate() {
 }
 
 void NewsAnalyticsPanel::changeEvent(QEvent* e) {
-    if (e->type() == QEvent::LanguageChange && built_)
+    if (e->type() == QEvent::LanguageChange && built_) {
         retranslate();
+        refresh_all();
+    }
     QWidget::changeEvent(e);
 }
 
@@ -670,7 +673,8 @@ void NewsAnalyticsPanel::rebuild_heatmap() {
     }
     const auto& rows = heat_mode_ == QLatin1String("REGION") ? snap_.regions : snap_.categories;
     for (const auto& r : rows)
-        add(r.key, r.key, r.current, r.mean_score, r.scored);
+        add(r.key, heat_mode_ == QLatin1String("REGION") ? news_labels::region(r.key) : news_labels::category(r.key),
+            r.current, r.mean_score, r.scored);
     heatmap_->set_items(items);
     heatmap_->set_state(items.isEmpty() ? ui::PaintedChart::Empty : ui::PaintedChart::Ready);
 }

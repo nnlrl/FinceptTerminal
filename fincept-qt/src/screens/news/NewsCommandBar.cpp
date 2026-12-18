@@ -1,6 +1,7 @@
 #include "screens/news/NewsCommandBar.h"
 
 #include "screens/news/NewsCompactHeadline.h"
+#include "screens/news/NewsLabels.h"
 #include "services/news/NewsLanguage.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/theme/Theme.h"
@@ -45,7 +46,7 @@ QString ncb_region_label(const QString& code) {
         return QCoreApplication::translate("NewsCommandBar", "AUS / NZ");
     if (code == QLatin1String("CIS"))
         return QCoreApplication::translate("NewsCommandBar", "RUSSIA / CIS");
-    return code;
+    return news_labels::region(code);
 }
 
 void ncb_select_data(QComboBox* combo, const QString& value) {
@@ -165,6 +166,7 @@ void NewsCommandBar::fit_to_font() {
     };
     fit_combo(lang_filter_combo_, 44);
     fit_combo(region_combo_, 70);
+    fit_combo(priority_combo_, 62);
     fit_combo(variant_combo_, 60);
     fit_combo(refresh_combo_, 70);
     fit_combo(my_combo_, 80);
@@ -186,9 +188,9 @@ void NewsCommandBar::fit_to_width() {
     // Least important first: hidden first when the bar gets narrow. Each one
     // stays available in the ⋯ menu. The filter group keeps at least ~40% of
     // the row (it scrolls inside its own area).
-    QWidget* const optional[] = {rtl_btn_,      sources_btn_,  refresh_combo_, variant_combo_, region_combo_,
-                                 lang_filter_combo_, my_combo_, mark_read_btn_, saved_btn_,  charts_btn_,
-                                 unread_btn_,   count_label_};
+    QWidget* const optional[] = {rtl_btn_,      sources_btn_,       refresh_combo_, variant_combo_, priority_combo_,
+                                 region_combo_, lang_filter_combo_, my_combo_,      mark_read_btn_, saved_btn_,
+                                 charts_btn_,   unread_btn_,        count_label_};
     for (QWidget* w : optional)
         w->setVisible(true);
     const int budget = std::max(200, width() - std::max(260, width() * 2 / 5));
@@ -213,8 +215,11 @@ bool NewsCommandBar::eventFilter(QObject* watched, QEvent* event) {
 }
 
 void NewsCommandBar::changeEvent(QEvent* event) {
-    if (event->type() == QEvent::LanguageChange)
+    if (event->type() == QEvent::LanguageChange) {
         retranslateUi();
+        fit_to_font();
+        fit_to_width();
+    }
     QWidget::changeEvent(event);
 }
 
@@ -270,8 +275,36 @@ void NewsCommandBar::retranslateUi() {
         my_combo_->setToolTip(tr("Only news about your holdings and / or watchlists"));
         set_watchlists(watchlists_); // rebuilds the entries in the new language
     }
-    // Pills (category/time/sort/view) and combo entries carry logical code
-    // values used in filter logic — intentionally not retranslated.
+    // Keep labels separate from the codes persisted by NewsScreen.
+    for (auto* b : category_btns_) {
+        b->setText(news_labels::pill(b->property("pillValue").toString()));
+        b->setAccessibleName(tr("Category %1").arg(b->text()));
+    }
+    for (auto* b : time_btns_) {
+        b->setText(news_labels::time_range(b->property("pillValue").toString()));
+        b->setAccessibleName(tr("Time range %1").arg(b->text()));
+    }
+    sort_relevance_->setToolTip(tr("Rank by importance: priority, market impact, source tier, threat, recency"));
+    sort_relevance_->setText(tr("REL"));
+    sort_newest_->setToolTip(tr("Newest first"));
+    sort_newest_->setText(tr("NEW"));
+    view_wire_->setToolTip(tr("Every headline, duplicates across sources collapsed"));
+    view_wire_->setText(tr("WIRE"));
+    view_clusters_->setToolTip(tr("Stories: headlines about the same event grouped, with momentum"));
+    view_clusters_->setText(tr("CLST"));
+    lang_filter_combo_->setItemText(0, tr("ALL"));
+    priority_combo_->setToolTip(tr("Priority"));
+    priority_combo_->setItemText(0, tr("All priorities"));
+    for (int i = 1; i < priority_combo_->count(); ++i)
+        priority_combo_->setItemText(i, news_labels::priority(priority_combo_->itemData(i).toString()));
+    variant_combo_->setToolTip(tr("Coverage"));
+    for (int i = 0; i < variant_combo_->count(); ++i)
+        variant_combo_->setItemText(i, news_labels::coverage(variant_combo_->itemData(i).toString()));
+    refresh_btn_->setText(refresh_btn_->isEnabled() ? tr("REFRESH") : tr("..."));
+    refresh_btn_->setAccessibleName(tr("Refresh news feed"));
+    search_input_->setAccessibleName(tr("Search headlines"));
+    search_input_->setToolTip(tr("Search headlines, summaries, sources or tickers"));
+    more_btn_->setAccessibleName(tr("More news controls"));
 
     // RTL toggle reflects its current checked state.
     if (rtl_btn_)
@@ -297,8 +330,14 @@ void NewsCommandBar::retranslateUi() {
     if (sentiment_caption_)
         sentiment_caption_->setText(tr("TONE"));
 
-    // Dynamic count labels (alerts / unseen / monitors / live badge) reflect
-    // runtime counts and refresh on the next data update — not re-applied here.
+    if (live_badge_) {
+        live_badge_->setToolTip(tr("Live feed status — click to toggle WebSocket connection"));
+        live_badge_->setText(live_badge_->property("live").toBool() ? tr("● LIVE") : tr("OFFLINE"));
+    }
+    if (intel_monitors_)
+        update_monitor_summary(monitor_count_, active_alerts_);
+    set_alert_count(alert_count_);
+    set_unseen_count(unseen_count_);
 }
 
 void NewsCommandBar::fill_language_combo() {
@@ -319,6 +358,9 @@ void NewsCommandBar::fill_region_combo() {
 void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     auto* row = new QWidget(this);
     row->setObjectName("newsCommandRow");
+    // fit_to_width moves controls to the overflow menu. The initial size
+    // hint includes all of them, before the first resize event can run.
+    row->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
     command_row_ = row;
     auto* row_layout = new QHBoxLayout(row);
     row_layout->setContentsMargins(0, 0, 0, 0);
@@ -418,8 +460,6 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // Sort toggle
     sort_relevance_ = make_pill("REL", "RELEVANCE", hl);
     sort_newest_ = make_pill("NEW", "NEWEST", hl);
-    sort_relevance_->setToolTip(tr("Rank by importance: priority, market impact, source tier, threat, recency"));
-    sort_newest_->setToolTip(tr("Newest first"));
     connect(sort_relevance_, &QPushButton::clicked, this, [this]() {
         active_sort_ = "RELEVANCE";
         update_pill_group({sort_relevance_, sort_newest_}, active_sort_);
@@ -437,8 +477,6 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     // View mode toggle
     view_wire_ = make_pill("WIRE", "WIRE", hl);
     view_clusters_ = make_pill("CLST", "CLUSTERS", hl);
-    view_wire_->setToolTip(tr("Every headline, duplicates across sources collapsed"));
-    view_clusters_->setToolTip(tr("Stories: headlines about the same event grouped, with momentum"));
     connect(view_wire_, &QPushButton::clicked, this, [this]() {
         active_view_ = "WIRE";
         update_pill_group({view_wire_, view_clusters_}, active_view_);
@@ -519,11 +557,21 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
     connect(region_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
             [this](int idx) { emit region_filter_changed(region_combo_->itemData(idx).toString()); });
 
+    priority_combo_ = new QComboBox(right);
+    priority_combo_->setObjectName("newsCommandBarCombo");
+    for (const auto& code : QStringList{"ALL", "FLASH", "URGENT", "BREAKING", "ROUTINE"})
+        priority_combo_->addItem(code, code);
+    rl->addWidget(priority_combo_);
+    connect(priority_combo_, &QComboBox::currentIndexChanged, this,
+            [this](int idx) { emit priority_filter_changed(priority_combo_->itemData(idx).toString()); });
+
     variant_combo_ = new QComboBox(right);
     variant_combo_->setObjectName("newsCommandBarCombo");
-    variant_combo_->addItems({"FULL", "FINANCE", "CRYPTO", "MACRO"});
+    for (const auto& code : QStringList{"FULL", "FINANCE", "CRYPTO", "MACRO"})
+        variant_combo_->addItem(news_labels::coverage(code), code);
     rl->addWidget(variant_combo_);
-    connect(variant_combo_, &QComboBox::currentTextChanged, this, &NewsCommandBar::variant_changed);
+    connect(variant_combo_, &QComboBox::currentIndexChanged, this,
+            [this](int idx) { emit variant_changed(variant_combo_->itemData(idx).toString()); });
 
     charts_btn_ = make_pill(tr("CHARTS"), "CHARTS", rl);
     charts_btn_->setCheckable(true);
@@ -608,14 +656,14 @@ void NewsCommandBar::build_command_row(QVBoxLayout* root) {
         QWidget::setTabOrder(prev, b);
         prev = b;
     }
-    for (QWidget* w : {static_cast<QWidget*>(sort_relevance_), static_cast<QWidget*>(sort_newest_),
-                       static_cast<QWidget*>(view_wire_), static_cast<QWidget*>(view_clusters_),
-                       static_cast<QWidget*>(unread_btn_), static_cast<QWidget*>(my_combo_),
-                       static_cast<QWidget*>(lang_filter_combo_), static_cast<QWidget*>(region_combo_),
-                       static_cast<QWidget*>(variant_combo_), static_cast<QWidget*>(charts_btn_),
-                       static_cast<QWidget*>(saved_btn_), static_cast<QWidget*>(summarize_btn_),
-                       static_cast<QWidget*>(refresh_combo_), static_cast<QWidget*>(sources_btn_),
-                       static_cast<QWidget*>(refresh_btn_), static_cast<QWidget*>(more_btn_)}) {
+    for (QWidget* w :
+         {static_cast<QWidget*>(sort_relevance_), static_cast<QWidget*>(sort_newest_),
+          static_cast<QWidget*>(view_wire_), static_cast<QWidget*>(view_clusters_), static_cast<QWidget*>(unread_btn_),
+          static_cast<QWidget*>(my_combo_), static_cast<QWidget*>(lang_filter_combo_),
+          static_cast<QWidget*>(region_combo_), static_cast<QWidget*>(priority_combo_),
+          static_cast<QWidget*>(variant_combo_), static_cast<QWidget*>(charts_btn_), static_cast<QWidget*>(saved_btn_),
+          static_cast<QWidget*>(summarize_btn_), static_cast<QWidget*>(refresh_combo_),
+          static_cast<QWidget*>(sources_btn_), static_cast<QWidget*>(refresh_btn_), static_cast<QWidget*>(more_btn_)}) {
         QWidget::setTabOrder(prev, w);
         prev = w;
     }
@@ -666,12 +714,10 @@ void NewsCommandBar::show_overflow_menu() {
     auto combo_items = [](QComboBox* c) {
         QVector<QPair<QString, QString>> items;
         for (int i = 0; i < c->count(); ++i)
-            items.append({c->itemData(i).isValid() ? c->itemData(i).toString() : c->itemText(i), c->itemText(i)});
+            items.append({c->itemData(i).toString(), c->itemText(i)});
         return items;
     };
-    auto combo_value = [](QComboBox* c) {
-        return c->currentData().isValid() ? c->currentData().toString() : c->currentText();
-    };
+    auto combo_value = [](QComboBox* c) { return c->currentData().toString(); };
     add_choice_menu(tr("My news"), combo_items(my_combo_), combo_value(my_combo_),
                     [this](const QString& v) {
                         set_active_my(v);
@@ -686,11 +732,15 @@ void NewsCommandBar::show_overflow_menu() {
         set_active_region(v);
         emit region_filter_changed(v);
     });
-    add_choice_menu(tr("Coverage"), combo_items(variant_combo_), variant_combo_->currentText(),
+    add_choice_menu(tr("Priority"), combo_items(priority_combo_), combo_value(priority_combo_),
                     [this](const QString& v) {
-                        set_active_variant(v);
-                        emit variant_changed(v);
+                        set_active_priority(v);
+                        emit priority_filter_changed(v);
                     });
+    add_choice_menu(tr("Coverage"), combo_items(variant_combo_), combo_value(variant_combo_), [this](const QString& v) {
+        set_active_variant(v);
+        emit variant_changed(v);
+    });
     QVector<QPair<QString, QString>> cadence;
     for (int i = 0; i < refresh_combo_->count(); ++i)
         cadence.append({QString::number(refresh_combo_->itemData(i).toInt()), refresh_combo_->itemText(i)});
@@ -862,10 +912,8 @@ QPushButton* NewsCommandBar::make_pill(const QString& text, const QString& value
 
 void NewsCommandBar::update_pill_group(const QVector<QPushButton*>& btns, const QString& active_value) {
     for (auto* btn : btns) {
-        // Match against the pill's logical value, falling back to its label so
-        // groups created before pillValue was set still behave.
         const QString value = btn->property("pillValue").toString();
-        bool active = (value == active_value) || (btn->text() == active_value);
+        const bool active = value == active_value;
         btn->setProperty("active", active);
         btn->style()->unpolish(btn);
         btn->style()->polish(btn);
@@ -893,13 +941,7 @@ void NewsCommandBar::set_active_time_range(const QString& range) {
 }
 
 void NewsCommandBar::set_active_variant(const QString& variant) {
-    if (!variant_combo_)
-        return;
-    const int idx = variant_combo_->findText(variant);
-    if (idx < 0)
-        return;
-    QSignalBlocker block(variant_combo_);
-    variant_combo_->setCurrentIndex(idx);
+    ncb_select_data(variant_combo_, variant);
 }
 
 void NewsCommandBar::set_active_language(const QString& lang) {
@@ -908,6 +950,10 @@ void NewsCommandBar::set_active_language(const QString& lang) {
 
 void NewsCommandBar::set_active_region(const QString& region) {
     ncb_select_data(region_combo_, region.toUpper());
+}
+
+void NewsCommandBar::set_active_priority(const QString& priority) {
+    ncb_select_data(priority_combo_, priority);
 }
 
 void NewsCommandBar::set_active_my(const QString& value) {
@@ -979,6 +1025,7 @@ void NewsCommandBar::set_article_count(int count) {
 }
 
 void NewsCommandBar::set_alert_count(int count) {
+    alert_count_ = count;
     if (count > 0) {
         alert_label_->setText(tr("%1 ALERTS").arg(count));
         alert_label_->show();
@@ -988,6 +1035,7 @@ void NewsCommandBar::set_alert_count(int count) {
 }
 
 void NewsCommandBar::set_unseen_count(int count) {
+    unseen_count_ = count;
     if (count > 0) {
         unseen_label_->setText(tr("%1 NEW").arg(count));
         unseen_label_->show();
@@ -1059,7 +1107,7 @@ void NewsCommandBar::show_brief(const QVector<services::NewsArticle>& items) {
     cl->addWidget(kpis);
 
     for (const QString& cat : std::as_const(categories)) {
-        auto* head = new QLabel(cat, card);
+        auto* head = new QLabel(news_labels::category(cat), card);
         head->setStyleSheet(QString("color:%1; font-weight:700; letter-spacing:1px; padding-top:4px; background:transparent;")
                                 .arg(ui::colors::TEXT_TERTIARY()));
         cl->addWidget(head);
@@ -1071,7 +1119,7 @@ void NewsCommandBar::show_brief(const QVector<services::NewsArticle>& items) {
             // Urgency / impact badge in the status colours.
             if (a.priority == services::Priority::FLASH || a.priority == services::Priority::URGENT) {
                 auto* badge = new ui::StatusBadge(row);
-                badge->set_custom(services::priority_string(a.priority), ui::colors::DANGER());
+                badge->set_custom(news_labels::priority(services::priority_string(a.priority)), ui::colors::DANGER());
                 hl->addWidget(badge);
             } else if (a.impact == services::Impact::HIGH) {
                 auto* badge = new ui::StatusBadge(row);
@@ -1089,7 +1137,7 @@ void NewsCommandBar::show_brief(const QVector<services::NewsArticle>& items) {
             hl->addWidget(link, 1);
             QStringList meta;
             if (!a.source.isEmpty())
-                meta << a.source.toUpper();
+                meta << a.source;
             if (a.sort_ts > 0 && !a.undated) // an undated item has no age to show
                 meta << fmtx::relative(static_cast<qint64>(a.sort_ts));
             auto* meta_lbl = new QLabel(meta.join(QStringLiteral(" · ")), row);
@@ -1184,7 +1232,9 @@ void NewsCommandBar::update_deviations(const QVector<QPair<QString, double>>& de
     }
     QStringList parts;
     for (int i = 0; i < std::min(3, static_cast<int>(deviations.size())); ++i)
-        parts << QString("%1 +%2σ").arg(deviations[i].first.left(4)).arg(deviations[i].second, 0, 'f', 1);
+        parts << QString("%1 +%2σ")
+                     .arg(news_labels::category(deviations[i].first).left(4))
+                     .arg(deviations[i].second, 0, 'f', 1);
     intel_deviations_->setText(parts.join("  "));
     intel_deviations_->setToolTip(tr("News-volume spikes: last-hour article count vs the category's hourly "
                                      "baseline (stored history of the last 7 days), in standard deviations"));
@@ -1241,6 +1291,8 @@ void NewsCommandBar::set_drawer_checked(bool checked) {
 }
 
 void NewsCommandBar::update_monitor_summary(int total_monitors, int active_alerts) {
+    monitor_count_ = total_monitors;
+    active_alerts_ = active_alerts;
     if (active_alerts > 0)
         intel_monitors_->setText(tr("%1 WATCHES  %2 HIT").arg(total_monitors).arg(active_alerts));
     else

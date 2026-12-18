@@ -1,6 +1,7 @@
 #include "screens/news/NewsTickerStrip.h"
 
 #include "screens/news/NewsCompactHeadline.h"
+#include "screens/news/NewsLabels.h"
 #include "services/news/NewsFeedParse.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
@@ -205,8 +206,8 @@ void NewsTickerStrip::set_articles(const QVector<services::NewsArticle>& article
     for (const auto& article : std::as_const(breaking)) {
         TickerEntry entry;
         entry.article = article;
-        entry.tag_text = services::priority_string(article.priority);
-        entry.source_text = article.source.toUpper();
+        entry.tag_text = news_labels::priority(services::priority_string(article.priority));
+        entry.source_text = article.source;
         layout_entry(entry);
         entry.tag_color = ui::colors::legible_color(QColor(services::priority_color(article.priority)));
 
@@ -224,11 +225,15 @@ void NewsTickerStrip::set_articles(const QVector<services::NewsArticle>& article
         scroll_timer_.start();
     else if (entries_.isEmpty())
         scroll_timer_.stop();
+    update_accessibility();
+    update();
+}
+
+void NewsTickerStrip::update_accessibility() {
     setAccessibleName(tr("Breaking news ticker"));
     setAccessibleDescription(
         entries_.isEmpty() ? tr("No breaking headlines")
                            : tr("%n breaking headline(s); click to open one", "", static_cast<int>(entries_.size())));
-    update();
 }
 
 void NewsTickerStrip::pause() {
@@ -319,6 +324,13 @@ const NewsTickerStrip::TickerEntry* NewsTickerStrip::entry_at(double x) const {
 }
 
 bool NewsTickerStrip::event(QEvent* event) {
+    if (event->type() == QEvent::LanguageChange) {
+        update_accessibility();
+        for (auto& entry : entries_)
+            entry.tag_text = news_labels::priority(services::priority_string(entry.article.priority));
+        refresh_font();
+        update();
+    }
     if (event->type() == QEvent::ToolTip) {
         auto* help = static_cast<QHelpEvent*>(event);
         if (const auto* entry = entry_at(help->pos().x()))

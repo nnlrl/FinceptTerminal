@@ -1,9 +1,14 @@
 #include "core/config/AppSettings.h"
+#include "screens/news/NewsCommandBar.h"
 #include "screens/news/NewsFeedDelegate.h"
 #include "screens/news/NewsFeedModel.h"
+#include "screens/news/NewsFeedPanel.h"
 #include "screens/news/NewsSidePanel.h"
 #include "screens/news/NewsTickerStrip.h"
+#include "screens/news/dialogs/RssFeedEditDialog.h"
 #include "services/news/NewsHeadlineService.h"
+#include "services/news/RssFeedProbeService.h"
+#include "storage/repositories/WatchlistRepository.h"
 #include "ui/theme/StyleSheets.h"
 #include "ui/theme/ThemeManager.h"
 
@@ -26,6 +31,12 @@ NewsHeadlineService& NewsHeadlineService::instance() {
     return service;
 }
 // Static display helpers normally linked with the RSS catalog and predictions service.
+NewsService& NewsService::instance() {
+    qFatal("Unexpected live feed lookup");
+}
+QVector<NewsService::EditorFeed> NewsService::list_all_feeds_for_editor() const {
+    qFatal("Unexpected live feed lookup");
+}
 QString priority_string(Priority) {
     return "FLASH";
 }
@@ -52,6 +63,22 @@ QString NewsCorrelationService::predictions_source_label() {
 }
 } // namespace fincept::services
 
+// The feed context menu must not touch persisted watchlists while rendering.
+namespace fincept {
+WatchlistRepository& WatchlistRepository::instance() {
+    qFatal("Unexpected lookup");
+}
+Result<QVector<Watchlist>> WatchlistRepository::list_all() {
+    qFatal("Unexpected lookup");
+}
+Result<QVector<WatchlistStock>> WatchlistRepository::get_stocks(const QString&) {
+    qFatal("Unexpected lookup");
+}
+Result<void> WatchlistRepository::add_stock(const QString&, const QString&, const QString&, const QString&) {
+    qFatal("Unexpected lookup");
+}
+} // namespace fincept
+
 class TestNewsCompact : public QObject {
     Q_OBJECT
     QTemporaryDir settings;
@@ -62,6 +89,188 @@ class TestNewsCompact : public QObject {
         QVERIFY(settings.isValid());
         app_settings::use_store_under(settings.path());
         ui::ThemeManager::instance().apply_appearance("Dark", "Menlo", 14, "Default");
+    }
+
+    void translated_filters_keep_machine_values() {
+        NewsCommandBar bar;
+        bar.setStyleSheet(ui::styles::news_screen_styles());
+        bar.resize(780, bar.height());
+        bar.set_active_variant("FINANCE");
+        bar.set_active_region("EUROPE");
+        bar.show();
+        QSignalSpy category(&bar, &NewsCommandBar::category_changed);
+        QSignalSpy variant(&bar, &NewsCommandBar::variant_changed);
+        QSignalSpy region(&bar, &NewsCommandBar::region_filter_changed);
+        QSignalSpy view(&bar, &NewsCommandBar::view_mode_changed);
+        auto button = [&bar](const QString& text) -> QPushButton* {
+            for (auto* b : bar.findChildren<QPushButton*>())
+                if (b->text() == text)
+                    return b;
+            return nullptr;
+        };
+        QVERIFY(button("MKT"));
+        button("MKT")->click();
+        QCOMPARE(category.takeFirst().first().toString(), "MKT");
+        QTranslator zh_cn;
+        QVERIFY(zh_cn.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(qApp->installTranslator(&zh_cn));
+        QCoreApplication::processEvents();
+        QVERIFY(button("市场"));
+        QVERIFY(bar.width() <= 780);
+        button("市场")->click();
+        NewsSidePanel drawer;
+        drawer.update_categories({{"MARKETS", 1}, {"OTHER", 2}});
+        QSignalSpy picked(&drawer, &NewsSidePanel::category_clicked);
+        for (auto* b : drawer.findChildren<QPushButton*>())
+            if (b->text() == "市场")
+                b->click();
+        QCOMPARE(picked.size(), 1);
+        QCOMPARE(picked.first().first().toString(), "MARKETS");
+        QCOMPARE(category.takeFirst().first().toString(), "MKT");
+        QVERIFY(button("聚合"));
+        button("聚合")->click();
+        QCOMPARE(view.takeFirst().first().toString(), "CLUSTERS");
+        QVERIFY(variant.isEmpty() && region.isEmpty());
+        for (auto* combo : bar.findChildren<QComboBox*>()) {
+            if (combo->currentText() == "金融")
+                combo->setCurrentText("宏观");
+            if (combo->currentText() == "欧洲")
+                combo->setCurrentText("日本");
+        }
+        QCOMPARE(variant.size(), 1);
+        QCOMPARE(variant.first().first().toString(), "MACRO");
+        QCOMPARE(region.size(), 1);
+        QCOMPARE(region.first().first().toString(), "JAPAN");
+        qApp->removeTranslator(&zh_cn);
+        QCoreApplication::processEvents();
+        QVERIFY(button("MKT"));
+        QCOMPARE(variant.size(), 1);
+        QCOMPARE(region.size(), 1);
+    }
+
+    void rss_editor_keeps_codes_and_custom_values() {
+        RSSFeed feed;
+        feed.id = "usr-watch";
+        feed.category = "MARKETS";
+        feed.region = "JAPAN";
+        feed.name = "News Wire";
+        feed.url = "https://example.test/rss.xml";
+        RssFeedEditDialog editor(feed, false);
+        editor.show();
+        QTranslator zh_cn;
+        QVERIFY(zh_cn.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(qApp->installTranslator(&zh_cn));
+        QCoreApplication::processEvents();
+        QCOMPARE(editor.feed().category, "MARKETS");
+        QCOMPARE(editor.feed().region, "JAPAN");
+        for (auto* combo : editor.findChildren<QComboBox*>()) {
+            if (combo->currentText() == "市场")
+                combo->setCurrentText("财报");
+            if (combo->currentText() == "日本")
+                combo->setEditText("LOCAL");
+        }
+        QCOMPARE(editor.feed().category, "EARNINGS");
+        QCOMPARE(editor.feed().region, "LOCAL");
+        qApp->removeTranslator(&zh_cn);
+        QCoreApplication::processEvents();
+        QCOMPARE(editor.feed().category, "EARNINGS");
+        QCOMPARE(editor.feed().region, "LOCAL");
+        QCOMPARE(editor.feed().name, feed.name);
+        QCOMPARE(editor.feed().url, feed.url);
+    }
+
+    void localized_article_metadata_leaves_the_story_intact() {
+        NewsArticle article;
+        article.id = "urgent";
+        article.headline = "Fed hikes rates";
+        article.region = "US";
+        article.category = "ECONOMIC";
+        article.event_type = "RATES";
+        article.priority = Priority::FLASH;
+        article.source = "Wire";
+        article.sort_ts = 1750000000;
+        article.link = "https://example.test/story";
+        NewsCluster cluster;
+        cluster.lead_article = article;
+        NewsFeedModel model;
+        model.set_wire_articles({article});
+        model.set_clusters({cluster});
+        QTranslator zh_cn;
+        QVERIFY(zh_cn.load(QStringLiteral(FINCEPT_ZH_QM)));
+        for (bool chinese : {false, true}) {
+            if (chinese)
+                QVERIFY(qApp->installTranslator(&zh_cn));
+            for (const auto& mode : {"WIRE", "CLUSTERS"}) {
+                model.set_view_mode(mode);
+                const auto item = model.index(0);
+                const auto tooltip = item.data(Qt::ToolTipRole).toString();
+                QVERIFY(tooltip.contains(chinese ? "美国" : "US"));
+                QVERIFY(tooltip.contains(chinese ? "利率" : "RATES"));
+                QVERIFY(tooltip.contains(chinese ? "快讯" : "FLASH"));
+                const auto original = item.data(ArticleRole).value<NewsArticle>();
+                QCOMPARE(original.headline, article.headline);
+                QCOMPARE(original.source, article.source);
+                QCOMPARE(original.link, article.link);
+                QCOMPARE(original.sort_ts, article.sort_ts);
+            }
+        }
+    }
+
+    void localized_probe_keeps_the_feed_title_and_item_count() {
+        QTranslator zh_cn;
+        QVERIFY(zh_cn.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(qApp->installTranslator(&zh_cn));
+        RssProbeResult result;
+        result.verdict = RssProbeResult::Verdict::Feed;
+        result.title = "MARKETS";
+        result.item_count = 3;
+        auto text = RssFeedProbeService::describe(result);
+        QVERIFY(text.contains("MARKETS"));
+        QVERIFY(text.contains("3 条内容"));
+        result.verdict = RssProbeResult::Verdict::Html;
+        QVERIFY(RssFeedProbeService::describe(result).contains("服务器返回了 HTML"));
+    }
+
+    void priority_filter_selections_and_empty_states() {
+        QTranslator zh_cn;
+        QVERIFY(zh_cn.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(qApp->installTranslator(&zh_cn));
+        NewsCommandBar bar;
+        bar.setStyleSheet(ui::styles::news_screen_styles());
+        bar.resize(1920, bar.height());
+        bar.show();
+        QComboBox* priority = nullptr;
+        for (auto* combo : bar.findChildren<QComboBox*>())
+            if (combo->currentText() == "全部优先级")
+                priority = combo;
+        QVERIFY(priority);
+        QCOMPARE(priority->currentData().toString(), "ALL");
+        QSignalSpy changed(&bar, &NewsCommandBar::priority_filter_changed);
+        priority->setCurrentText("紧急");
+        QCOMPARE(changed.size(), 1);
+        QCOMPARE(changed.first().first().toString(), "URGENT");
+        QCOMPARE(priority->currentData().toString(), "URGENT");
+        NewsFeedPanel feed;
+        feed.setStyleSheet(ui::styles::news_screen_styles());
+        feed.resize(390, 480);
+        feed.show();
+        auto has_button = [&](const QString& label) {
+            for (auto* b : feed.findChildren<QPushButton*>())
+                if (b->isVisible() && b->text() == label)
+                    return true;
+            return false;
+        };
+        feed.set_empty_state(true, NewsFeedPanel::EmptyKind::Filtered);
+        QTRY_VERIFY(has_button("清除筛选"));
+        feed.set_empty_state(true, NewsFeedPanel::EmptyKind::Error, "Example Wire: HTTP 403");
+        QTRY_VERIFY(has_button("重试"));
+        QVERIFY(feed.width() <= 390);
+        QVERIFY(has_button("来源"));
+        qApp->removeTranslator(&zh_cn);
+        QCoreApplication::processEvents();
+        QCOMPARE(priority->currentText(), "URGENT");
+        QCOMPARE(changed.size(), 1);
+        QTRY_VERIFY(has_button("RETRY"));
     }
 
     void cluster_translates_only_when_painted() {

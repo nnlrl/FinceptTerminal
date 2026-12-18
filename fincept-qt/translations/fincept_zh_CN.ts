@@ -250,6 +250,50 @@
     </message>
 </context>
 <context>
+    <name>NewsAnalyticsPanel</name>
+    <message>
+        <source>n/s</source>
+        <translation>未评分</translation>
+    </message>
+    <message>
+        <source>%1 art · %2</source>
+        <translation>%1 篇 · %2</translation>
+    </message>
+</context>
+<context>
+    <name>NewsCommandBar</name>
+    <message>
+        <source>ALL REGIONS</source>
+        <translation>全部地区</translation>
+    </message>
+    <message>
+        <source>SE ASIA</source>
+        <translation>东南亚</translation>
+    </message>
+    <message>
+        <source>AUS / NZ</source>
+        <translation>澳大利亚及新西兰</translation>
+    </message>
+    <message>
+        <source>RUSSIA / CIS</source>
+        <translation>俄罗斯及独联体</translation>
+    </message>
+</context>
+<context>
+    <name>NewsCorrelationService</name>
+    <message>
+        <source>Manifold Markets (play money)</source>
+        <translation>Manifold Markets（虚拟货币）</translation>
+    </message>
+</context>
+<context>
+    <name>NewsFeedDelegate</name>
+    <message>
+        <source>n/s</source>
+        <translation>未评分</translation>
+    </message>
+</context>
+<context>
     <name>NewsLabels</name>
     <message>
         <source>MARKETS</source>
@@ -358,6 +402,170 @@
     <message>
         <source>ME</source>
         <translation>中东</translation>
+    </message>
+    <message>
+        <source>ALL</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>%1H</source>
+        <translation>%1时</translation>
+    </message>
+    <message>
+        <source>%1D</source>
+        <translation>%1天</translation>
+    </message>
+    <message>
+        <source>FULL</source>
+        <translation>全部范围</translation>
+    </message>
+    <message>
+        <source>FINANCE</source>
+        <translation>金融</translation>
+    </message>
+    <message>
+        <source>MACRO</source>
+        <translation>宏观</translation>
+    </message>
+    <message>
+        <source>FLASH</source>
+        <translation>快讯</translation>
+    </message>
+    <message>
+        <source>URGENT</source>
+        <translation>紧急</translation>
+    </message>
+    <message>
+        <source>BREAKING</source>
+        <translation>突发</translation>
+    </message>
+    <message>
+        <source>ROUTINE</source>
+        <translation>常规</translation>
+    </message>
+    <message>
+        <source>BULLISH</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>BEARISH</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>NEUTRAL</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>CRITICAL</source>
+        <translation>严重</translation>
+    </message>
+    <message>
+        <source>HIGH</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>MEDIUM</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>MODERATE</source>
+        <translation>中等</translation>
+    </message>
+    <message>
+        <source>LOW</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>INFO</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>NONE</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>RATES</source>
+        <translation>利率</translation>
+    </message>
+    <message>
+        <source>M&amp;A</source>
+        <translation>并购</translation>
+    </message>
+    <message>
+        <source>RATING</source>
+        <translation>评级</translation>
+    </message>
+    <message>
+        <source>POLICY</source>
+        <translation>政策</translation>
+    </message>
+    <message>
+        <source>CORPORATE</source>
+        <translation>公司动态</translation>
+    </message>
+    <message>
+        <source>LEGAL</source>
+        <translation>法律</translation>
+    </message>
+    <message>
+        <source>conflict</source>
+        <translation>冲突</translation>
+    </message>
+    <message>
+        <source>market</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>cyber</source>
+        <translation>网络安全</translation>
+    </message>
+    <message>
+        <source>regulatory</source>
+        <translation>监管</translation>
+    </message>
+    <message>
+        <source>natural</source>
+        <translation>自然灾害</translation>
+    </message>
+    <message>
+        <source>general</source>
+        <translation>一般</translation>
+    </message>
+    <message>
+        <source>timed out</source>
+        <translation>请求超时</translation>
+    </message>
+    <message>
+        <source>no items</source>
+        <translation>未返回新闻</translation>
+    </message>
+    <message>
+        <source>returned a web page, not a feed</source>
+        <translation>返回了网页，无法作为订阅源</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1秒</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1分</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1时</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1天</translation>
     </message>
 </context>
 <context>
@@ -1104,6 +1312,73 @@ Technical details are in the log file:
     <message>
         <source>Computation failed: </source>
         <translation>计算失败：</translation>
+    </message>
+</context>
+<context>
+    <name>RssFeedProbeService</name>
+    <message numerus="yes">
+        <source>%n min ago</source>
+        <translation>
+            <numerusform>%n 分钟前</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n h ago</source>
+        <translation>
+            <numerusform>%n 小时前</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) ago</source>
+        <translation>
+            <numerusform>%n 天前</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Only http:// and https:// feed URLs can be checked.</source>
+        <translation>只能检查以 http:// 或 https:// 开头的订阅源地址。</translation>
+    </message>
+    <message>
+        <source>Response exceeds 8 MB — not a normal feed.</source>
+        <translation>响应超过 8 MB，可能不是正常的订阅源。</translation>
+    </message>
+    <message>
+        <source>No response within 8 s.</source>
+        <translation>8 秒内未收到响应。</translation>
+    </message>
+    <message>
+        <source>✗ HTTP %1 — %2</source>
+        <translation>✗ HTTP %1 错误：%2</translation>
+    </message>
+    <message>
+        <source>✗ The server returned an HTML page (login, consent or block page), not a feed.</source>
+        <translation>✗ 服务器返回了 HTML 页面（登录页、授权页或拦截页），无法作为订阅源。</translation>
+    </message>
+    <message>
+        <source>✗ Not RSS/Atom XML (%1 bytes).</source>
+        <translation>✗ 不是 RSS/Atom XML（%1 字节）。</translation>
+    </message>
+    <message>
+        <source>✗ Not an RSS/Atom feed (root element &lt;%1&gt;).</source>
+        <translation>✗ 不是 RSS/Atom 订阅源（根元素 &lt;%1&gt;）。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n 条内容</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>newest %1</source>
+        <translation>最新内容发布于 %1</translation>
+    </message>
+    <message>
+        <source> — newest item is over a week old; the feed may be stale</source>
+        <translation> — 最近一条内容已超过一周，订阅源可能已停止更新</translation>
+    </message>
+    <message>
+        <source> — the feed has no items</source>
+        <translation> — 订阅源暂无内容</translation>
     </message>
 </context>
 <context>
@@ -19164,6 +19439,153 @@ Click '+ Add' to add one.</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::NewsAnalyticsPanel</name>
+    <message>
+        <source>%1 articles · tone scored for %2%</source>
+        <translation>%1 篇新闻 · %2% 已进行情绪评分</translation>
+    </message>
+    <message>
+        <source>Tone is measured for English articles only; other languages are shown as not scored rather than neutral.</source>
+        <translation>仅对英文新闻进行情绪评分，其他语言标为“未评分”，不计入中性。</translation>
+    </message>
+    <message>
+        <source>NEWS ANALYTICS</source>
+        <translation>新闻分析</translation>
+    </message>
+    <message>
+        <source>Show the whole time range again</source>
+        <translation>重新显示整个时间范围</translation>
+    </message>
+    <message>
+        <source>ENTITIES</source>
+        <translation>实体</translation>
+    </message>
+    <message>
+        <source>TICKERS</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>CATEGORY</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>REGION</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>SECTOR</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>ENTITY</source>
+        <translation>实体</translation>
+    </message>
+    <message>
+        <source>MENTIONS</source>
+        <translation>提及次数</translation>
+    </message>
+    <message>
+        <source>TICKER</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>VS PREV</source>
+        <translation>较上期</translation>
+    </message>
+    <message>
+        <source>PX %</source>
+        <translation>涨跌幅 %</translation>
+    </message>
+    <message>
+        <source>TONE</source>
+        <translation>情绪</translation>
+    </message>
+    <message>
+        <source>TREND</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <source>Articles and mean tone</source>
+        <translation>新闻数量与平均情绪得分</translation>
+    </message>
+    <message>
+        <source>Articles per interval (bars) and the mean tone of the scored ones (area, -1 bearish … +1 bullish).
+Scroll to zoom, drag to pan: the feed then shows only that window. Double-click to reset.</source>
+        <translation>柱状图显示各时段的新闻数量，面积图显示已评分新闻的平均情绪得分（-1 为看跌，+1 为看涨）。
+滚动缩放，拖动平移。列表只显示所选时段的新闻。双击重置。</translation>
+    </message>
+    <message>
+        <source>Mean tone of the scored articles; click a cell to filter the feed</source>
+        <translation>已评分新闻的平均情绪得分，点击色块筛选新闻</translation>
+    </message>
+    <message>
+        <source>Window %1 – %2</source>
+        <translation>时段 %1 – %2</translation>
+    </message>
+    <message>
+        <source>Articles</source>
+        <translation>新闻数量</translation>
+    </message>
+    <message>
+        <source>Mean tone</source>
+        <translation>平均情绪得分</translation>
+    </message>
+    <message>
+        <source>No articles in this range</source>
+        <translation>此范围内暂无新闻</translation>
+    </message>
+    <message>
+        <source>%1 price with headlines</source>
+        <translation>%1 价格走势与新闻标题</translation>
+    </message>
+    <message>
+        <source>Tone %1</source>
+        <translation>情绪 %1</translation>
+    </message>
+    <message>
+        <source>No price history for %1</source>
+        <translation>暂无 %1 的历史价格</translation>
+    </message>
+    <message>
+        <source>No ticker is mentioned twice in this range.</source>
+        <translation>此时段内没有被提及两次或以上的证券代码。</translation>
+    </message>
+    <message>
+        <source>Entities appear once the headlines have been analysed (open the INTEL drawer or wait for the next pass).</source>
+        <translation>标题分析完成后将显示实体。可打开情报侧栏，或等待下一轮分析。</translation>
+    </message>
+    <message>
+        <source>Click to filter the feed by %1</source>
+        <translation>点击筛选与 %1 相关的新闻</translation>
+    </message>
+    <message>
+        <source>new</source>
+        <translation>新增</translation>
+    </message>
+    <message>
+        <source>%1 mentions now, %2 in the previous window of the same length</source>
+        <translation>本期提及 %1 次，上一等长时段提及 %2 次</translation>
+    </message>
+    <message numerus="yes">
+        <source>Mean tone of %n scored article(s)</source>
+        <translation>
+            <numerusform>%n 篇已评分新闻的平均情绪得分</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No article about it was tone-scored (non-English sources)</source>
+        <translation>相关新闻均未进行情绪评分（非英文来源）</translation>
+    </message>
+    <message>
+        <source>Mentions over the two windows (oldest left)</source>
+        <translation>两个时段的提及次数（左侧时间较早）</translation>
+    </message>
+    <message>
+        <source>Sectors appear as the mentioned tickers' profiles load</source>
+        <translation>提及证券的资料加载后将显示所属行业</translation>
+    </message>
+</context>
+<context>
     <name>fincept::screens::NewsCommandBar</name>
     <message>
         <source>Auto-refresh interval</source>
@@ -19203,7 +19625,7 @@ Click '+ Add' to add one.</source>
     </message>
     <message>
         <source>Toggle intelligence drawer</source>
-        <translation>切换情报抽屉</translation>
+        <translation>展开或收起情报侧栏</translation>
     </message>
     <message>
         <source>Search...</source>
@@ -19231,7 +19653,7 @@ Click '+ Add' to add one.</source>
     </message>
     <message>
         <source>CLST</source>
-        <translation>聚类</translation>
+        <translation>聚合</translation>
     </message>
     <message>
         <source>SRCS</source>
@@ -19284,6 +19706,294 @@ Click '+ Add' to add one.</source>
     <message>
         <source>%1 WATCHES</source>
         <translation>%1 个监控</translation>
+    </message>
+    <message>
+        <source>TONE</source>
+        <translation>情绪</translation>
+    </message>
+    <message>
+        <source>Headline brief</source>
+        <translation>头条简报</translation>
+    </message>
+    <message>
+        <source>Dismiss the brief</source>
+        <translation>关闭简报</translation>
+    </message>
+    <message>
+        <source>Dismiss headline brief</source>
+        <translation>关闭头条简报</translation>
+    </message>
+    <message>
+        <source>BRIEF</source>
+        <translation>简报</translation>
+    </message>
+    <message>
+        <source>Headline brief — the top stories of the current filter, most important first, grouped by category (built locally, no AI, no credits)</source>
+        <translation>按类别汇总当前筛选结果中的重要新闻，按重要性降序排列。简报在本地生成，不使用 AI，不消耗额度。</translation>
+    </message>
+    <message>
+        <source>UNREAD</source>
+        <translation>未读</translation>
+    </message>
+    <message>
+        <source>Show only articles you have not seen yet</source>
+        <translation>只显示未读新闻</translation>
+    </message>
+    <message>
+        <source>MARK READ</source>
+        <translation>标为已读</translation>
+    </message>
+    <message>
+        <source>Mark every article in the current list as read</source>
+        <translation>将当前列表中的所有新闻标为已读</translation>
+    </message>
+    <message>
+        <source>CHARTS</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>News analytics: volume and tone over time, trending tickers, tone heatmaps</source>
+        <translation>新闻分析包括新闻量和情绪变化、热门证券代码及情绪热力图</translation>
+    </message>
+    <message>
+        <source>SAVED</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>Saved searches and alerts</source>
+        <translation>已保存的搜索与提醒</translation>
+    </message>
+    <message>
+        <source>All news controls</source>
+        <translation>所有新闻控件</translation>
+    </message>
+    <message>
+        <source>Article language (detected from the text)</source>
+        <translation>新闻语言（根据文本识别）</translation>
+    </message>
+    <message>
+        <source>Region of the source</source>
+        <translation>新闻来源所在地区</translation>
+    </message>
+    <message>
+        <source>Only news about your holdings and / or watchlists</source>
+        <translation>只显示涉及持仓或自选股的新闻</translation>
+    </message>
+    <message>
+        <source>ALL</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Search headlines</source>
+        <translation>搜索新闻标题</translation>
+    </message>
+    <message>
+        <source>Category %1</source>
+        <translation>类别 %1</translation>
+    </message>
+    <message>
+        <source>Time range %1</source>
+        <translation>时间范围 %1</translation>
+    </message>
+    <message>
+        <source>Rank by importance: priority, market impact, source tier, threat, recency</source>
+        <translation>按重要性排序，综合考虑优先级、市场影响、来源级别、威胁程度和发布时间</translation>
+    </message>
+    <message>
+        <source>Newest first</source>
+        <translation>最新优先</translation>
+    </message>
+    <message>
+        <source>Every headline, duplicates across sources collapsed</source>
+        <translation>逐条显示新闻，合并不同来源的重复标题</translation>
+    </message>
+    <message>
+        <source>Stories: headlines about the same event grouped, with momentum</source>
+        <translation>按事件聚合新闻并显示热度趋势</translation>
+    </message>
+    <message>
+        <source>Refresh news feed</source>
+        <translation>刷新新闻</translation>
+    </message>
+    <message>
+        <source>More news controls</source>
+        <translation>更多新闻控件</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Time range</source>
+        <translation>时间范围</translation>
+    </message>
+    <message>
+        <source>Newest</source>
+        <translation>最新</translation>
+    </message>
+    <message>
+        <source>Relevance</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>Sort</source>
+        <translation>排序</translation>
+    </message>
+    <message>
+        <source>Stories (clusters)</source>
+        <translation>事件聚合</translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation>视图</translation>
+    </message>
+    <message>
+        <source>Wire (every headline)</source>
+        <translation>逐条列表</translation>
+    </message>
+    <message>
+        <source>My news</source>
+        <translation>我的新闻</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>Coverage</source>
+        <translation>覆盖范围</translation>
+    </message>
+    <message>
+        <source>Auto-refresh</source>
+        <translation>自动刷新</translation>
+    </message>
+    <message>
+        <source>Unread only</source>
+        <translation>仅看未读</translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>全部标为已读</translation>
+    </message>
+    <message>
+        <source>Analytics charts</source>
+        <translation>分析图表</translation>
+    </message>
+    <message>
+        <source>Saved searches and alerts…</source>
+        <translation>已保存的搜索与提醒…</translation>
+    </message>
+    <message>
+        <source>Manage sources…</source>
+        <translation>管理来源…</translation>
+    </message>
+    <message>
+        <source>Source health…</source>
+        <translation>来源状态…</translation>
+    </message>
+    <message>
+        <source>Right-to-left layout</source>
+        <translation>从右向左布局</translation>
+    </message>
+    <message>
+        <source>ALL NEWS</source>
+        <translation>全部新闻</translation>
+    </message>
+    <message>
+        <source>MY HOLDINGS</source>
+        <translation>我的持仓</translation>
+    </message>
+    <message>
+        <source>MY WATCHLISTS</source>
+        <translation>我的自选股</translation>
+    </message>
+    <message>
+        <source>HOLDINGS + WATCHLISTS</source>
+        <translation>持仓和自选股</translation>
+    </message>
+    <message>
+        <source>WL: %1</source>
+        <translation>自选股 %1</translation>
+    </message>
+    <message>
+        <source>No headlines to brief for the current filter.</source>
+        <translation>当前筛选条件下没有可生成简报的新闻。</translation>
+    </message>
+    <message>
+        <source>GENERAL</source>
+        <translation>综合</translation>
+    </message>
+    <message>
+        <source>HEADLINE BRIEF — TOP %1 OF THE CURRENT FILTER</source>
+        <translation>头条简报 · 当前筛选结果中的前 %1 条</translation>
+    </message>
+    <message>
+        <source>HEADLINES</source>
+        <translation>新闻标题</translation>
+    </message>
+    <message>
+        <source>CATEGORIES</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>URGENT</source>
+        <translation>紧急</translation>
+    </message>
+    <message>
+        <source>HIGH IMPACT</source>
+        <translation>高影响</translation>
+    </message>
+    <message>
+        <source>Open article: %1</source>
+        <translation>打开新闻“%1”</translation>
+    </message>
+    <message>
+        <source>Feed tone: %1 bullish · %2 bearish · %3 neutral · %4 not scored.
+Score = mean finance-VADER tone of the scored articles in the current filter (-1 bearish … +1 bullish).
+Only English headlines are scored; other languages are shown as not scored.</source>
+        <translation>新闻情绪分布为看涨 %1 篇、看跌 %2 篇、中性 %3 篇、未评分 %4 篇。
+得分为当前筛选结果中已评分新闻的金融版 VADER 平均情绪得分（-1 为看跌，+1 为看涨）。
+只对英文标题评分，其他语言显示为未评分。</translation>
+    </message>
+    <message>
+        <source>News-volume spikes: last-hour article count vs the category's hourly baseline (stored history of the last 7 days), in standard deviations</source>
+        <translation>新闻量激增。过去一小时的新闻数量偏离该类别每小时基准的标准差数，基准来自过去 7 天的历史记录</translation>
+    </message>
+    <message>
+        <source>SRC %1/%2 · %3 PAUSED</source>
+        <translation>来源 %1/%2 · 暂停 %3</translation>
+    </message>
+    <message>
+        <source>SRC %1/%2</source>
+        <translation>来源 %1/%2</translation>
+    </message>
+    <message>
+        <source>REL</source>
+        <translation>相关</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>最新</translation>
+    </message>
+    <message>
+        <source>WIRE</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation>优先级</translation>
+    </message>
+    <message>
+        <source>All priorities</source>
+        <translation>全部优先级</translation>
+    </message>
+    <message>
+        <source>Search headlines, summaries, sources or tickers</source>
+        <translation>搜索标题、摘要、来源或证券代码</translation>
     </message>
 </context>
 <context>
@@ -19492,6 +20202,268 @@ Click '+ Add' to add one.</source>
         <source>[%1] %2 — %3 km</source>
         <translation>[%1] %2 — %3 km</translation>
     </message>
+    <message>
+        <source>SAVED</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>ER %1d</source>
+        <translation>%1 天后发布财报</translation>
+    </message>
+    <message>
+        <source>ER today</source>
+        <translation>今日发布财报</translation>
+    </message>
+    <message>
+        <source>unverified: %1</source>
+        <translation>未经核实：%1</translation>
+    </message>
+    <message>
+        <source>STILL WORKING…</source>
+        <translation>仍在分析…</translation>
+    </message>
+    <message>
+        <source>Still working — the server is reading the article and running the analysis. This can take up to %1 seconds; the result appears here.</source>
+        <translation>服务器仍在读取新闻并分析，最多可能需要 %1 秒。完成后将在此显示结果。</translation>
+    </message>
+    <message>
+        <source>No answer from the analysis service. Try again in a moment.</source>
+        <translation>分析服务未响应，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>No article selected</source>
+        <translation>尚未选择新闻</translation>
+    </message>
+    <message>
+        <source>Pick a story in the feed (J / K move, Enter opens): its summary, tickers, market impact, related coverage and AI analysis appear here.</source>
+        <translation>请在列表中选择一篇新闻（按 J 或 K 移动，按 Enter 打开）。这里将显示摘要、证券代码、市场影响、相关报道和 AI 分析。</translation>
+    </message>
+    <message>
+        <source>Click a ticker for research, chart, backtest and watchlist actions</source>
+        <translation>点击证券代码可查看研究和图表、执行回测或加入自选股</translation>
+    </message>
+    <message>
+        <source>Fincept AI analysis of the full article — uses Fincept API credits (the cost and remaining balance are shown after each run)</source>
+        <translation>使用 Fincept AI 分析新闻全文，会消耗 Fincept API 额度。每次分析后显示用量和余额</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>AI analysis of this article</source>
+        <translation>本篇新闻的 AI 分析</translation>
+    </message>
+    <message>
+        <source>Sentiment and confidence, urgency and outlook, the key points, risk signals and the companies, people and places in the full article.</source>
+        <translation>查看全文中的情绪和置信度、紧急程度与展望、要点、风险信号，以及涉及的公司、人物与地点。</translation>
+    </message>
+    <message>
+        <source>Uses Fincept credits — the cost and your balance are shown after the run</source>
+        <translation>消耗 Fincept 额度，分析后显示用量和余额</translation>
+    </message>
+    <message>
+        <source>SENTIMENT</source>
+        <translation>情绪</translation>
+    </message>
+    <message>
+        <source>CONFIDENCE</source>
+        <translation>置信度</translation>
+    </message>
+    <message>
+        <source>URGENCY</source>
+        <translation>紧急程度</translation>
+    </message>
+    <message>
+        <source>OUTLOOK</source>
+        <translation>展望</translation>
+    </message>
+    <message>
+        <source>Negative</source>
+        <translation>负面</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>Positive</source>
+        <translation>正面</translation>
+    </message>
+    <message>
+        <source>TONE NOT SCORED</source>
+        <translation>情绪未评分</translation>
+    </message>
+    <message>
+        <source>No tone is stored for this article (it was saved before tone scores were kept).</source>
+        <translation>这篇新闻保存时尚未记录情绪得分。</translation>
+    </message>
+    <message>
+        <source>Tone is measured for English text only; this article is in %1. Use TRANSLATE to read it.</source>
+        <translation>仅对英文进行情绪评分。这篇新闻使用 %1，可点击“翻译”阅读。</translation>
+    </message>
+    <message>
+        <source>Headline tone, finance-tuned VADER: -1 bearish … +1 bullish (±0.15 = neutral)</source>
+        <translation>标题情绪采用金融版 VADER 评分，-1 为看跌，+1 为看涨（±0.15 以内为中性）</translation>
+    </message>
+    <message>
+        <source>Undated</source>
+        <translation>无发布日期</translation>
+    </message>
+    <message>
+        <source>The feed gives no publication time for this item; first seen %1.</source>
+        <translation>订阅源未提供发布时间，首次发现于 %1。</translation>
+    </message>
+    <message>
+        <source>Published %1 (UTC %2)</source>
+        <translation>发布于 %1（UTC %2）</translation>
+    </message>
+    <message>
+        <source>Market impact: %1</source>
+        <translation>市场影响：%1</translation>
+    </message>
+    <message>
+        <source>Threat: %1 (%2, %3% conf)</source>
+        <translation>威胁：%1（%2，置信度 %3%）</translation>
+    </message>
+    <message>
+        <source>Market impact: the kind of event (rate decision, earnings, M&amp;A, rating change …), the source's tier and the strength of the tone.
+Threat: conflict, cyber, natural disasters, sanctions and market-wide breakdowns only.</source>
+        <translation>市场影响取决于事件类型（利率决议、财报、并购、评级变动等）、来源级别和情绪强度。
+威胁仅涵盖冲突、网络安全、自然灾害、制裁和全市场异常。</translation>
+    </message>
+    <message>
+        <source>NO CREDITS</source>
+        <translation>额度已用完</translation>
+    </message>
+    <message>
+        <source>INSUFFICIENT CREDITS — SEE PLANS</source>
+        <translation>额度不足，查看套餐</translation>
+    </message>
+    <message>
+        <source>The article could not be found at its address (it may have been moved or removed), so no analysis was made — you were not charged.</source>
+        <translation>该地址下找不到这篇新闻，可能已移动或删除。未执行分析，未扣费。</translation>
+    </message>
+    <message>
+        <source>The server did not accept this request, so no analysis was made — you were not charged.</source>
+        <translation>服务器未接受此次请求。未执行分析，未扣费。</translation>
+    </message>
+    <message>
+        <source>The article text could not be retrieved, so no analysis was made — you were not charged.</source>
+        <translation>无法获取新闻正文。未执行分析，未扣费。</translation>
+    </message>
+    <message>
+        <source>NOT ANALYZED</source>
+        <translation>未分析</translation>
+    </message>
+    <message>
+        <source>The AI analysis service is busy or temporarily unavailable.</source>
+        <translation>AI 分析服务繁忙或暂时不可用。</translation>
+    </message>
+    <message>
+        <source>This is temporary: try again in a moment.</source>
+        <translation>请稍后重试。</translation>
+    </message>
+    <message>
+        <source>BUSY - RETRY</source>
+        <translation>繁忙，重试</translation>
+    </message>
+    <message>
+        <source>FAILED - RETRY</source>
+        <translation>失败，重试</translation>
+    </message>
+    <message>
+        <source>Analysis failed: %1</source>
+        <translation>分析失败：%1</translation>
+    </message>
+    <message>
+        <source>Based on the feed headline and summary — the article page could not be read.</source>
+        <translation>无法读取新闻原网页，分析依据为订阅源提供的标题和摘要。</translation>
+    </message>
+    <message>
+        <source>intensity %1</source>
+        <translation>强度 %1</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>级别</translation>
+    </message>
+    <message>
+        <source>Signal</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Organisation</source>
+        <translation>机构</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>Sentiment</source>
+        <translation>情绪</translation>
+    </message>
+    <message>
+        <source>Ticker</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Click for research, chart, backtest and watchlist actions</source>
+        <translation>点击可查看研究和图表、执行回测或加入自选股</translation>
+    </message>
+    <message>
+        <source>Credits used: %1</source>
+        <translation>已用额度：%1</translation>
+    </message>
+    <message>
+        <source>remaining: %1</source>
+        <translation>剩余额度：%1</translation>
+    </message>
+    <message>
+        <source>LOW CREDITS — SEE PLANS</source>
+        <translation>额度不足，查看套餐</translation>
+    </message>
+    <message>
+        <source>Related article: %1</source>
+        <translation>相关新闻：%1</translation>
+    </message>
+    <message>
+        <source>BLOG</source>
+        <translation>博客</translation>
+    </message>
+    <message>
+        <source>MAJOR</source>
+        <translation>主流媒体</translation>
+    </message>
+    <message>
+        <source>SPECIALTY</source>
+        <translation>专业媒体</translation>
+    </message>
+    <message>
+        <source>WIRE</source>
+        <translation>通讯社</translation>
+    </message>
+    <message>
+        <source>OTHER</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>CAUTION</source>
+        <translation>需核实</translation>
+    </message>
+    <message>
+        <source>STATE MEDIA</source>
+        <translation>国有媒体</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::NewsDetailText</name>
@@ -19546,12 +20518,70 @@ Click '+ Add' to add one.</source>
         <source>Also: </source>
         <translation>另见：</translation>
     </message>
+    <message>
+        <source> +%1 more</source>
+        <translation> 另有 %1 条</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::NewsFeedModel</name>
     <message>
         <source>+%1 src</source>
         <translation>+%1 来源</translation>
+    </message>
+    <message>
+        <source>ER %1d</source>
+        <translation>%1 天后发布财报</translation>
+    </message>
+    <message>
+        <source>ER today</source>
+        <translation>今日发布财报</translation>
+    </message>
+    <message>
+        <source>undated — the feed gives no publication time</source>
+        <translation>无发布日期，订阅源未提供发布时间</translation>
+    </message>
+    <message>
+        <source>Tone %1 (%2)</source>
+        <translation>情绪 %1（%2）</translation>
+    </message>
+    <message>
+        <source>Tone not scored (%1)</source>
+        <translation>情绪未评分（%1）</translation>
+    </message>
+    <message>
+        <source>unknown language</source>
+        <translation>未知语言</translation>
+    </message>
+    <message>
+        <source>Market impact %1</source>
+        <translation>市场影响 %1</translation>
+    </message>
+    <message>
+        <source>Tickers: %1</source>
+        <translation>证券代码：%1</translation>
+    </message>
+    <message>
+        <source>Unverified: %1</source>
+        <translation>未经核实：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Also carried by %n other source(s)</source>
+        <translation>
+            <numerusform>另有 %n 个来源报道</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>RISING</source>
+        <translation>热度上升</translation>
+    </message>
+    <message>
+        <source>RISING +%1 src</source>
+        <translation>热度上升 +%1 个来源</translation>
+    </message>
+    <message>
+        <source>FADING</source>
+        <translation>热度下降</translation>
     </message>
 </context>
 <context>
@@ -19571,6 +20601,491 @@ Click '+ Add' to add one.</source>
     <message>
         <source>BREAKING</source>
         <translation>突发</translation>
+    </message>
+    <message>
+        <source>News feed</source>
+        <translation>新闻列表</translation>
+    </message>
+    <message>
+        <source>Article list. Use the arrow keys to move, Enter to open the article in a browser.</source>
+        <translation>用方向键在新闻列表中移动，按 Enter 在浏览器中打开新闻。</translation>
+    </message>
+    <message>
+        <source>Empty news feed</source>
+        <translation>新闻列表为空</translation>
+    </message>
+    <message>
+        <source>Breaking news banner</source>
+        <translation>突发新闻横幅</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Previous breaking story</source>
+        <translation>上一条突发新闻</translation>
+    </message>
+    <message>
+        <source>Next breaking story</source>
+        <translation>下一条突发新闻</translation>
+    </message>
+    <message>
+        <source>Open this story</source>
+        <translation>打开这条新闻</translation>
+    </message>
+    <message>
+        <source>Loading news</source>
+        <translation>正在加载新闻</translation>
+    </message>
+    <message>
+        <source>LOADING NEWS</source>
+        <translation>正在加载新闻</translation>
+    </message>
+    <message>
+        <source>%1 of %2 sources answered</source>
+        <translation>已有 %1/%2 个来源响应</translation>
+    </message>
+    <message>
+        <source>Contacting news sources…</source>
+        <translation>正在连接新闻来源…</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n article(s) received</source>
+        <translation>
+            <numerusform>已收到 %n 篇新闻</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Articles have arrived, but none match the current filters (time range, category, region, language, search). More sources are still loading.</source>
+        <translation>已收到新闻，但没有符合当前筛选条件的内容（时间范围、类别、地区、语言或搜索词）。仍在加载其他来源。</translation>
+    </message>
+    <message>
+        <source>CLEAR FILTERS</source>
+        <translation>清除筛选</translation>
+    </message>
+    <message>
+        <source>No articles match the current filters</source>
+        <translation>没有符合筛选条件的新闻</translation>
+    </message>
+    <message>
+        <source>Widen the time range, pick another category, region or language, or clear the search.</source>
+        <translation>请扩大时间范围，更换类别、地区或语言，或清除搜索词。</translation>
+    </message>
+    <message>
+        <source>News could not be loaded</source>
+        <translation>新闻加载失败</translation>
+    </message>
+    <message>
+        <source>Every enabled feed failed on the last refresh. Check the network, then retry; failing feeds are listed below.</source>
+        <translation>上次刷新时所有已启用的订阅源都加载失败。请检查网络并重试，下方列出了失败的订阅源。</translation>
+    </message>
+    <message>
+        <source>No articles yet</source>
+        <translation>暂无新闻</translation>
+    </message>
+    <message>
+        <source>The enabled feeds returned no articles. Enable more sources or refresh.</source>
+        <translation>已启用的订阅源没有返回新闻。请启用更多来源或刷新。</translation>
+    </message>
+    <message>
+        <source>No stories tagged %1</source>
+        <translation>没有标注 %1 的新闻</translation>
+    </message>
+    <message>
+        <source>No article in the current time range and filters names %1 as a security. Show all news, widen the time range, or search the headlines for it as text.</source>
+        <translation>当前时间范围和筛选结果中没有标注证券 %1 的新闻。可显示全部新闻、扩大时间范围，或在标题中搜索该文本。</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>SOURCES</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>SHOW ALL NEWS</source>
+        <translation>显示全部新闻</translation>
+    </message>
+    <message>
+        <source>SEARCH HEADLINES</source>
+        <translation>搜索标题</translation>
+    </message>
+    <message>
+        <source>Search the headlines for "%1" as text</source>
+        <translation>在标题中搜索文本“%1”</translation>
+    </message>
+    <message>
+        <source>Symbol filter</source>
+        <translation>证券代码筛选</translation>
+    </message>
+    <message>
+        <source>NEWS FOR</source>
+        <translation>相关新闻</translation>
+    </message>
+    <message>
+        <source>nothing tagged %1 yet — showing all news</source>
+        <translation>暂未找到标注 %1 的新闻，当前显示全部新闻</translation>
+    </message>
+    <message>
+        <source>following link group %1</source>
+        <translation>跟随联动组 %1</translation>
+    </message>
+    <message>
+        <source>stories tagged with this symbol</source>
+        <translation>标有此证券代码的新闻</translation>
+    </message>
+    <message>
+        <source>Remove the symbol filter</source>
+        <translation>取消证券代码筛选</translation>
+    </message>
+    <message>
+        <source>GROUP %1 IS ON</source>
+        <translation>联动组 %1 已选中</translation>
+    </message>
+    <message>
+        <source>the feed is not filtered</source>
+        <translation>当前未筛选新闻</translation>
+    </message>
+    <message>
+        <source>Another panel in link group %1 selected %2. The news feed only narrows to it when you ask (SHOW ITS NEWS) or follow the link group.</source>
+        <translation>联动组 %1 的其他面板选中了 %2。点击“查看相关新闻”或跟随联动组后，才会按该证券筛选。</translation>
+    </message>
+    <message>
+        <source>SHOW ITS NEWS</source>
+        <translation>查看相关新闻</translation>
+    </message>
+    <message>
+        <source>Show only stories tagged %1</source>
+        <translation>仅显示标注 %1 的新闻</translation>
+    </message>
+    <message>
+        <source>FOLLOW LINK</source>
+        <translation>跟随联动</translation>
+    </message>
+    <message>
+        <source>Follow link group %1: when another panel in the group selects a symbol, show that symbol's news here (the whole feed stays visible while nothing is tagged with it).</source>
+        <translation>跟随联动组 %1。组内其他面板选择证券时，此处会显示该证券的新闻。没有相关标注时仍显示全部新闻。</translation>
+    </message>
+    <message>
+        <source>Open article in browser</source>
+        <translation>在浏览器中打开新闻</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>复制链接</translation>
+    </message>
+    <message>
+        <source>Open %1 in Equity Research</source>
+        <translation>在个股研究中打开 %1</translation>
+    </message>
+    <message>
+        <source>Open %1 chart / order ticket (Equity Trading)</source>
+        <translation>打开 %1 的图表或下单面板（股票交易）</translation>
+    </message>
+    <message>
+        <source>Backtest %1</source>
+        <translation>回测 %1</translation>
+    </message>
+    <message>
+        <source>Add %1 to Watchlist</source>
+        <translation>将 %1 加入自选股</translation>
+    </message>
+    <message>
+        <source>No watchlists yet — create one on the Watchlist screen</source>
+        <translation>暂无自选股列表，请先在自选股页面创建</translation>
+    </message>
+    <message>
+        <source>%1 is already in %2</source>
+        <translation>%2 中已有 %1</translation>
+    </message>
+    <message>
+        <source>Added %1 to %2</source>
+        <translation>已将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>Could not add %1 to %2</source>
+        <translation>无法将 %1 加入 %2</translation>
+    </message>
+    <message>
+        <source>Filter feed by %1</source>
+        <translation>按 %1 筛选新闻</translation>
+    </message>
+    <message>
+        <source>Copy %1</source>
+        <translation>复制 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NewsScreen</name>
+    <message>
+        <source>Articles</source>
+        <translation>新闻数量</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>No headlines to brief for the current filter.</source>
+        <translation>当前筛选条件下没有可生成简报的新闻。</translation>
+    </message>
+    <message>
+        <source>ER %1d</source>
+        <translation>%1 天后发布财报</translation>
+    </message>
+    <message>
+        <source>ER today</source>
+        <translation>今日发布财报</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Ticker</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>%1 of %2 sources answered on the last refresh.</source>
+        <translation>上次刷新时有 %1/%2 个来源响应。</translation>
+    </message>
+    <message>
+        <source>
+… and %1 more</source>
+        <translation>
+…另有 %1 个来源</translation>
+    </message>
+    <message>
+        <source>
+Click for details.</source>
+        <translation>
+点击查看详情。</translation>
+    </message>
+    <message>
+        <source>News source health</source>
+        <translation>新闻来源状态</translation>
+    </message>
+    <message>
+        <source>A source that fails three refreshes in a row is paused and retried later (15 min, doubling up to 6 h) so a dead feed does not cost a request every refresh.</source>
+        <translation>连续三次刷新失败后，系统会暂停该来源并在 15 分钟后重试。此后重试间隔逐次翻倍，最长为 6 小时，以免每次刷新都请求失效的订阅源。</translation>
+    </message>
+    <message>
+        <source>Lang</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <source>Last OK</source>
+        <translation>上次成功</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Last error</source>
+        <translation>上次错误</translation>
+    </message>
+    <message>
+        <source>not fetched yet</source>
+        <translation>尚未获取</translation>
+    </message>
+    <message>
+        <source>paused until %1</source>
+        <translation>暂停至 %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>failed %n time(s)</source>
+        <translation>
+            <numerusform>已失败 %n 次</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Retry paused sources</source>
+        <translation>重试已暂停的来源</translation>
+    </message>
+    <message>
+        <source> · and %1 more</source>
+        <translation> · 另有 %1 个</translation>
+    </message>
+    <message>
+        <source>BREAKING: %1</source>
+        <translation>突发：%1</translation>
+    </message>
+    <message>
+        <source>WATCH "%1": %2</source>
+        <translation>监控“%1”：%2</translation>
+    </message>
+    <message>
+        <source>DEVIATION: %1 news spike</source>
+        <translation>偏离基准：%1 新闻量激增</translation>
+    </message>
+    <message>
+        <source>Unusual volume detected (z-score: %1). More %2 articles than normal.</source>
+        <translation>检测到新闻量异常（z 分数为 %1）。%2 类新闻数量高于正常水平。</translation>
+    </message>
+    <message>
+        <source>FLASH: %1</source>
+        <translation>快讯：%1</translation>
+    </message>
+    <message>
+        <source>EARNINGS TODAY: %1</source>
+        <translation>今日财报：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n REPORT(S) THIS WEEK</source>
+        <translation>
+            <numerusform>本周有 %n 份财报</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Earnings dates of companies in the current headlines
+Today: %1
+Next 7 days: %2</source>
+        <translation>当前头条涉及公司的财报日期
+今天：%1
+未来 7 天：%2</translation>
+    </message>
+    <message>
+        <source>No saved searches yet</source>
+        <translation>暂无已保存的搜索</translation>
+    </message>
+    <message>
+        <source>(alert)</source>
+        <translation>（提醒）</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Save current search…</source>
+        <translation>保存当前搜索…</translation>
+    </message>
+    <message>
+        <source>Saved searches</source>
+        <translation>已保存的搜索</translation>
+    </message>
+    <message>
+        <source>Saved searches need the news analytics database update (migration v058), which has not been applied to this database yet.</source>
+        <translation>保存搜索需要更新新闻分析数据库，当前数据库尚未执行 v058 迁移。</translation>
+    </message>
+    <message>
+        <source>Save search</source>
+        <translation>保存搜索</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Notify me about new matching articles</source>
+        <translation>有新匹配新闻时通知我</translation>
+    </message>
+    <message>
+        <source>Ticker, company name or ISIN (optional)</source>
+        <translation>证券代码、公司名称或 ISIN（可选）</translation>
+    </message>
+    <message>
+        <source>word or phrase in the headline (optional)</source>
+        <translation>标题中的关键词或短语（可选）</translation>
+    </message>
+    <message>
+        <source>Keyword</source>
+        <translation>关键词</translation>
+    </message>
+    <message>
+        <source>Any tone</source>
+        <translation>不限情绪</translation>
+    </message>
+    <message>
+        <source>Tone at or below</source>
+        <translation>情绪得分不高于</translation>
+    </message>
+    <message>
+        <source>Tone at or above</source>
+        <translation>情绪得分不低于</translation>
+    </message>
+    <message>
+        <source>Tone</source>
+        <translation>情绪</translation>
+    </message>
+    <message>
+        <source>Volume spike in the category, z-score at least</source>
+        <translation>该类别新闻量激增，z 分数至少为</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>新闻量</translation>
+    </message>
+    <message>
+        <source>Quiet hours (no notifications), local time</source>
+        <translation>免打扰时段（按本地时间暂停通知）</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>至</translation>
+    </message>
+    <message>
+        <source>Quiet</source>
+        <translation>免打扰</translation>
+    </message>
+    <message>
+        <source>Looking up %1…</source>
+        <translation>正在查找 %1…</translation>
+    </message>
+    <message>
+        <source>No symbol matches "%1". Pick one from the list, or clear the ticker.</source>
+        <translation>没有与“%1”匹配的证券代码。请从列表中选择，或清空证券代码。</translation>
+    </message>
+    <message>
+        <source>"%1" matches more than one listing. Pick one from the list.</source>
+        <translation>“%1”对应多个上市标的，请从列表中选择。</translation>
+    </message>
+    <message>
+        <source>ALERT "%1": %2 news spike</source>
+        <translation>提醒“%1”：%2 新闻量激增</translation>
+    </message>
+    <message>
+        <source>Last-hour volume is %1 standard deviations above the baseline.</source>
+        <translation>过去一小时的新闻量比基准高 %1 个标准差。</translation>
+    </message>
+    <message>
+        <source>ALERT "%1": %2</source>
+        <translation>提醒“%1”：%2</translation>
+    </message>
+    <message>
+        <source>%1 · tone %2</source>
+        <translation>%1 · 情绪 %2</translation>
+    </message>
+    <message>
+        <source>%1 (%2d)</source>
+        <translation>%1（%2 天后）</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
     </message>
 </context>
 <context>
@@ -19630,6 +21145,155 @@ Click '+ Add' to add one.</source>
     <message>
         <source>OFF</source>
         <translation>关闭</translation>
+    </message>
+    <message>
+        <source>n/s</source>
+        <translation>未评分</translation>
+    </message>
+    <message>
+        <source>VS PREV</source>
+        <translation>较上期</translation>
+    </message>
+    <message>
+        <source>TONE</source>
+        <translation>情绪</translation>
+    </message>
+    <message>
+        <source>new</source>
+        <translation>新增</translation>
+    </message>
+    <message>
+        <source>YOUR HOLDINGS IN THE NEWS</source>
+        <translation>持仓相关新闻</translation>
+    </message>
+    <message>
+        <source>TRENDING TICKERS</source>
+        <translation>热门证券代码</translation>
+    </message>
+    <message>
+        <source>PREDICTIONS ON THESE TOPICS</source>
+        <translation>相关话题预测</translation>
+    </message>
+    <message>
+        <source>undated</source>
+        <translation>无发布日期</translation>
+    </message>
+    <message>
+        <source>MENT.</source>
+        <translation>提及</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n article(s) in the current feed</source>
+        <translation>
+            <numerusform>%1 在当前列表中有 %n 篇相关新闻</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+%1 bullish · %2 bearish</source>
+        <translation>
+看涨 %1 篇 · 看跌 %2 篇</translation>
+    </message>
+    <message numerus="yes">
+        <source> · mean tone %1 over %n scored</source>
+        <translation>
+            <numerusform> · 已评分 %n 篇，平均情绪 %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+Latest: %1</source>
+        <translation>
+最新：%1</translation>
+    </message>
+    <message>
+        <source>
+Earnings: %1</source>
+        <translation>
+财报：%1</translation>
+    </message>
+    <message>
+        <source>
+Click to filter the feed by %1.</source>
+        <translation>
+点击按 %1 筛选新闻。</translation>
+    </message>
+    <message>
+        <source>Filter the feed to %1</source>
+        <translation>按 %1 筛选新闻</translation>
+    </message>
+    <message>
+        <source>Volume baseline: %1 of %2 hours of history collected — spikes are flagged once the baseline is complete (history persists across restarts).</source>
+        <translation>新闻量基准已收集 %1/%2 小时的历史数据，收集完成后将标记异常增长。重启后保留历史数据。</translation>
+    </message>
+    <message>
+        <source>Last-hour volume is %1 standard deviations above this category's hourly baseline</source>
+        <translation>过去一小时的新闻量比该类别的每小时基准高 %1 个标准差</translation>
+    </message>
+    <message>
+        <source>CTY</source>
+        <translation>国家</translation>
+    </message>
+    <message>
+        <source>ORG</source>
+        <translation>机构</translation>
+    </message>
+    <message>
+        <source>PER</source>
+        <translation>人物</translation>
+    </message>
+    <message>
+        <source>YES %1%  %2</source>
+        <translation>是 %1%  %2</translation>
+    </message>
+    <message>
+        <source>[%1] YES %2%  %3</source>
+        <translation>[%1] 是 %2%  %3</translation>
+    </message>
+    <message>
+        <source>%1
+YES %2% · volume %3 (play-money mana)%4</source>
+        <translation>%1
+是 %2% · 成交量 %3（虚拟货币 mana）%4</translation>
+    </message>
+    <message>
+        <source>
+Matched to the feed topic "%1"</source>
+        <translation>
+匹配新闻话题“%1”</translation>
+    </message>
+    <message>
+        <source>BOOKMARKS (%1)</source>
+        <translation>收藏（%1）</translation>
+    </message>
+    <message>
+        <source>Show all %1</source>
+        <translation>显示全部 %1 条</translation>
+    </message>
+    <message>
+        <source>Show fewer</source>
+        <translation>收起</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NewsTickerStrip</name>
+    <message>
+        <source>Breaking news ticker</source>
+        <translation>突发新闻滚动条</translation>
+    </message>
+    <message>
+        <source>No breaking headlines</source>
+        <translation>暂无突发新闻</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n breaking headline(s); click to open one</source>
+        <translation>
+            <numerusform>%n 条突发新闻，点击打开</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -31904,6 +33568,18 @@ Save the feed anyway?</source>
         <source>The last URL test didn't return valid RSS. Save anyway?</source>
         <translation>上次 URL 测试未返回有效的 RSS。仍要保存吗？</translation>
     </message>
+    <message>
+        <source>A feed's ID cannot be changed after it is created.</source>
+        <translation>订阅源创建后无法更改 ID。</translation>
+    </message>
+    <message>
+        <source>ID already in use</source>
+        <translation>ID 已被占用</translation>
+    </message>
+    <message>
+        <source>A feed with the ID "%1" already exists. Choose a different ID.</source>
+        <translation>ID 为“%1”的订阅源已存在，请选择其他 ID。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::RssFeedManagerDialog</name>
@@ -32078,6 +33754,18 @@ Save the feed anyway?</source>
     <message>
         <source>Test unclear.</source>
         <translation>测试结果不明确。</translation>
+    </message>
+    <message>
+        <source>%1: OK</source>
+        <translation>%1：正常</translation>
+    </message>
+    <message>
+        <source>%1: failed</source>
+        <translation>%1：失败</translation>
+    </message>
+    <message>
+        <source>Test — %1</source>
+        <translation>测试 — %1</translation>
     </message>
 </context>
 <context>
@@ -41096,7 +42784,7 @@ to place orders</source>
     </message>
     <message>
         <source>%1 feeds</source>
-        <translation>%1新闻源</translation>
+        <translation>%1 个新闻源</translation>
     </message>
     <message>
         <source>Global feeds</source>
@@ -41120,11 +42808,11 @@ to place orders</source>
     </message>
     <message>
         <source>Bearish tone</source>
-        <translation>情绪看涨</translation>
+        <translation>情绪看跌</translation>
     </message>
     <message>
         <source>Bullish tone</source>
-        <translation>情绪看跌</translation>
+        <translation>情绪看涨</translation>
     </message>
     <message>
         <source>Neutral tone</source>
