@@ -20,6 +20,8 @@ class KpiStrip;
 
 namespace fincept::screens {
 
+class NewsDetailText;
+
 /// Overlay detail panel — 420px wide, appears from the right when an article
 /// is selected. Replaces the old fixed 340px panel. Has a close button to
 /// dismiss and return to full-width feed view.
@@ -105,7 +107,7 @@ class NewsDetailPanel : public QWidget {
     QLabel* category_label_ = nullptr;
     QLabel* source_label_ = nullptr;
     QLabel* time_label_ = nullptr;
-    QLabel* summary_label_ = nullptr;
+    NewsDetailText* detail_text_ = nullptr;
     QLabel* impact_label_ = nullptr;
     QLabel* tickers_label_ = nullptr;
 
@@ -145,9 +147,6 @@ class NewsDetailPanel : public QWidget {
     // Related articles section
     QWidget* related_section_ = nullptr;
     QVBoxLayout* related_layout_ = nullptr;
-
-    // Translate button
-    QPushButton* translate_btn_ = nullptr;
 
     // Entities section
     QWidget* entities_section_ = nullptr;

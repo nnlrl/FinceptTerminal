@@ -290,6 +290,11 @@ fincept_add_test(tst_algo_backtest_reference
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
 target_link_libraries(tst_algo_backtest_reference PRIVATE Qt6::Gui)
 
+fincept_add_test(tst_news_detail_text tst_news_detail_text.cpp
+    "${PROJECT_SOURCE_DIR}/src/screens/news/NewsDetailText.cpp")
+target_link_libraries(tst_news_detail_text PRIVATE Qt6::Widgets Qt6::Network)
+set_tests_properties(tst_news_detail_text PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 fincept_add_test(tst_news_headlines
     tst_news_headlines.cpp
     "${PROJECT_SOURCE_DIR}/src/storage/cache/CacheManager.cpp"

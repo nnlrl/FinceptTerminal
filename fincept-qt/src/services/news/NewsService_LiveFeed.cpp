@@ -10,6 +10,7 @@
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
 #include "network/http/HttpClient.h"
+#include "services/news/NewsFeedParse.h"
 #include "services/news/NewsService.h"
 #include "storage/cache/CacheManager.h"
 
@@ -157,6 +158,8 @@ void NewsService::connect_live_feed(const QString& ws_url) {
         if (article.headline.isEmpty())
             return;
         article.summary = obj["summary"].toString(obj["description"].toString());
+        article.detail_text = news_feed::detail_text(article.headline, article.summary,
+                                                     obj["body"].toString(obj["content"].toString()));
         article.source = obj["source"].toString();
         article.link = obj["link"].toString(obj["url"].toString());
         if (!is_web_url(article.link)) // untrusted — web URLs only

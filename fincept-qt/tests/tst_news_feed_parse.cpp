@@ -160,6 +160,32 @@ class TestNewsFeedParse : public QObject {
         QCOMPARE(f.feed_ts, tnf_utc(2026, 11, 16, 7, 0, 0));
     }
 
+    void preserves_feed_text_without_fetching_a_body() {
+        const Feed f = parse_feed(
+            "<feed xmlns='http://www.w3.org/2005/Atom'>"
+            "<entry><title>A</title><summary>Short</summary><content><![CDATA[<p>Longer text</p>]]></content></entry>"
+            "<entry><title>B</title><content>Body only</content></entry>"
+            "<entry><title>C</title><content src='https://example.org/private'/></entry></feed>");
+        QCOMPARE(f.items.size(), 3);
+        QCOMPARE(f.items[0].summary, QStringLiteral("Short"));
+        QCOMPARE(f.items[0].detail_text, QStringLiteral("Short\n\nLonger text"));
+        QCOMPARE(f.items[1].detail_text, QStringLiteral("Body only"));
+        QVERIFY(f.items[2].detail_text.isEmpty());
+    }
+
+    void detail_omits_markup_duplicate_text_and_non_text_atom_content() {
+        const Feed f = parse_feed(
+            "<feed xmlns='http://www.w3.org/2005/Atom'>"
+            "<entry><title>A</title><summary>A</summary>"
+            "<content type='html'><![CDATA[<script>private()</script><p>Text</p><p>More</p>]]></content></entry>"
+            "<entry><title>B</title><summary>Short</summary><content>Short</content></entry>"
+            "<entry><title>C</title><content type='image/png'>aGVsbG8=</content></entry></feed>");
+        QCOMPARE(f.items.size(), 3);
+        QCOMPARE(f.items[0].detail_text, QStringLiteral("Text More"));
+        QCOMPARE(f.items[1].detail_text, QStringLiteral("Short"));
+        QVERIFY(f.items[2].detail_text.isEmpty());
+    }
+
     void parses_rdf() {
         const QByteArray xml =
             "<?xml version=\"1.0\"?><rdf:RDF xmlns=\"http://purl.org/rss/1.0/\" "

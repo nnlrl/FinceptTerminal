@@ -85,6 +85,9 @@ struct NewsArticle {
     bool undated = false;
     QString feed_id;
     bool public_feed = false;
+    // Plain summary + supplied body, never fetched. Null reuses the list summary
+    // (also for older rows); explicitly empty means there was no readable text.
+    QString detail_text;
 };
 
 struct SentimentAnalysis {

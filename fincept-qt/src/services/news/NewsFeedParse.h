@@ -409,6 +409,35 @@ inline qint64 parse_time(const QString& text_in, int naive_offset_min = 0) {
 
 // ── Feed parsing ────────────────────────────────────────────────────────────
 
+/// Plain publisher text only. The list/search excerpt is kept separately.
+/// Bound retained text even if an item embeds a very large document.
+inline QString detail_text(const QString& title, const QString& summary, const QString& body) {
+    constexpr int max_chars = 24000;
+    auto plain = [&](const QString& raw) {
+        static const QRegularExpression hidden(
+            QStringLiteral(R"(<(script|style)\b[^>]*>.*?(?:</\1\s*>|$))"),
+            QRegularExpression::CaseInsensitiveOption | QRegularExpression::DotMatchesEverythingOption);
+        static const QRegularExpression block(QStringLiteral(R"(</?(?:br|p|div|li)\b[^>]*>)"),
+                                               QRegularExpression::CaseInsensitiveOption);
+        QString text = decode_entities(raw);
+        if (text.contains(QLatin1Char('<')))
+            text.remove(hidden).replace(block, QStringLiteral(" "));
+        text = clean_text(text);
+        return text == title ? QString() : text;
+    };
+    QString text = plain(summary);
+    const QString content = plain(body);
+    if (content.startsWith(text))
+        text = content;
+    else if (!content.isEmpty())
+        text += QStringLiteral("\n\n") + content;
+    if (text.size() > max_chars) {
+        text.truncate(max_chars - (text.at(max_chars).isLowSurrogate() ? 1 : 0));
+        text += QChar(0x2026);
+    }
+    return text.isEmpty() ? QStringLiteral("") : text;
+}
+
 struct Item {
     QString title;
     QString link;
@@ -417,6 +446,7 @@ struct Item {
     qint64 updated = 0;   ///< Atom updated / dcterms:modified
     qint64 ts = 0;        ///< chosen publication time (after normalize_times); 0 = no date at all
     bool ts_estimated = false; ///< ts was inferred (neighbour), not stated by the item
+    QString detail_text;
 };
 
 struct Feed {
@@ -624,6 +654,14 @@ inline Feed read_feed(const QByteArray& xml, int naive_offset_min) {
                 child_name = name;
                 child_ns = r.namespaceUri().toString();
                 child_text.clear();
+                if (name == QLatin1String("content")) {
+                    // Atom also permits an external URL or a base64-encoded binary payload.
+                    const auto type = r.attributes().value(QLatin1String("type")).toString().toLower();
+                    if (r.attributes().hasAttribute(QLatin1String("src")) ||
+                        !(type.isEmpty() || type == "text" || type == "html" || type == "xhtml" ||
+                          type.startsWith(QLatin1String("text/")) || type == "application/xhtml+xml"))
+                        in_child = false;
+                }
                 if (name == QLatin1String("link")) {
                     const auto attrs = r.attributes();
                     const QString href = attrs.value(QLatin1String("href")).toString().trimmed();
@@ -657,6 +695,7 @@ inline Feed read_feed(const QByteArray& xml, int naive_offset_min) {
                 if (cur.link.isEmpty())
                     cur.link = !atom_alt_link.isEmpty() ? atom_alt_link : guid_link;
                 cur.summary = !summary_primary.isEmpty() ? summary_primary : summary_content;
+                cur.detail_text = detail_text(cur.title, summary_primary, summary_content);
                 if (!cur.title.isEmpty())
                     feed.items.append(cur);
                 item_depth = -1;
