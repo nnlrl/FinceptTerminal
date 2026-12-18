@@ -554,8 +554,8 @@ void ChatComposer::Impl::build() {
     // ── Controls row ──
     auto* row = new QHBoxLayout;
     row->setSpacing(6);
-    lite = new QPushButton(QStringLiteral("LITE"), q); // fixed mode identifiers, not translated
-    deep = new QPushButton(QStringLiteral("DEEP"), q);
+    lite = new QPushButton(q);
+    deep = new QPushButton(q);
     mode_group = new QButtonGroup(q);
     mode_group->setExclusive(true);
     for (QPushButton* b : {lite, deep}) {
@@ -773,6 +773,8 @@ void ChatComposer::Impl::retranslate() {
                                                      "Type / at the start of a line for task templates, @ to "
                                                      "mention a symbol or attach a file. Esc stops a running reply."));
 
+    lite->setText(rv::run_mode_label(QStringLiteral("lite")));
+    deep->setText(rv::run_mode_label(QStringLiteral("deep")));
     lite->setToolTip(ChatComposer::tr("Lite: faster, shorter replies"));
     lite->setAccessibleName(ChatComposer::tr("Lite mode"));
     deep->setToolTip(ChatComposer::tr("Deep: more thorough analysis (slower)"));

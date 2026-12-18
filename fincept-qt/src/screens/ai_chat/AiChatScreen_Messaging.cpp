@@ -644,7 +644,7 @@ void AiChatScreen::on_turn_action(quint64 turn_id, aichat::TurnAction action) {
         case A::Quote:
             if (const aichat::Turn* t = transcript_->turn(turn_id)) {
                 QStringList lines;
-                for (const QString& l : aichat::turn_markdown(*t).split(QLatin1Char('\n')))
+                for (const QString& l : aichat::turn_markdown(*t).trimmed().split(QLatin1Char('\n')))
                     lines << QStringLiteral("> ") + l;
                 composer_->insert_text(lines.join(QLatin1Char('\n')) + QStringLiteral("\n\n"));
                 composer_->focus_editor();

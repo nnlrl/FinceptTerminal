@@ -477,15 +477,15 @@ class AicTbCode : public QFrame {
         edit_->set_code(b.code);
     }
     void restyle() {
-        using V = AicTranscriptView;
         head_->setFixedHeight(style::button_h() + style::u(1));
         copy_->setFixedHeight(style::button_h());
         open_->setFixedHeight(style::button_h());
-        tb_label_button(copy_, V::tr("COPY"), V::tr("Copy code"), V::tr("Copy this code block"));
-        tb_label_button(open_, V::tr("OPEN IN CODE TAB"), V::tr("Open in the Code tab"),
-                        V::tr("Open this Python code in the Code tab (nothing runs by itself)"));
+        tb_label_button(copy_, AicTranscriptView::tr("COPY"), AicTranscriptView::tr("Copy code"),
+                        AicTranscriptView::tr("Copy this code block"));
+        tb_label_button(open_, AicTranscriptView::tr("OPEN IN CODE TAB"), AicTranscriptView::tr("Open in the Code tab"),
+                        AicTranscriptView::tr("Open this Python code in the Code tab (nothing runs by itself)"));
         if (lang_raw_.isEmpty())
-            lang_->setText(V::tr("CODE"));
+            lang_->setText(AicTranscriptView::tr("CODE"));
         edit_->refont();
     }
 
@@ -802,15 +802,15 @@ class AicTbBox : public QWidget {
 
   private:
     void retranslate() {
-        using V = AicTranscriptView;
         if (csv_)
-            tb_label_button(csv_, V::tr("COPY CSV"), V::tr("Copy the table as CSV"),
-                            V::tr("Copy this table to the clipboard as CSV"));
+            tb_label_button(csv_, AicTranscriptView::tr("COPY CSV"), AicTranscriptView::tr("Copy the table as CSV"),
+                            AicTranscriptView::tr("Copy this table to the clipboard as CSV"));
         if (chart_)
-            tb_label_button(chart_btn_, V::tr("HIDE CHART"), V::tr("Hide the chart"), V::tr("Hide the chart"));
+            tb_label_button(chart_btn_, AicTranscriptView::tr("HIDE CHART"), AicTranscriptView::tr("Hide the chart"),
+                            AicTranscriptView::tr("Hide the chart"));
         else
-            tb_label_button(chart_btn_, V::tr("CHART"), V::tr("Chart these figures"),
-                            V::tr("Chart the figures of this block (local data only)"));
+            tb_label_button(chart_btn_, AicTranscriptView::tr("CHART"), AicTranscriptView::tr("Chart these figures"),
+                            AicTranscriptView::tr("Chart the figures of this block (local data only)"));
     }
     void copy_csv() {
         QApplication::clipboard()->setText(table_to_csv(block_.table));
