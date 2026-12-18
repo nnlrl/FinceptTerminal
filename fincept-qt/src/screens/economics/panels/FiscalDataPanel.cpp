@@ -100,6 +100,12 @@ void FiscalDataPanel::on_result(const QString& request_id, const services::Econo
         "FiscalData: " + (idx >= 0 && idx < kFiscalDataSeries.size() ? econ_labels::preset(kFiscalDataSeries[idx].label)
                                                                      : request_id.mid(7));
 
+    // Keep rate units independent of the translated series title.
+    if (request_id == QStringLiteral("fiscal_avg_interest_rates")) {
+        SeriesMeta meta;
+        meta.percent = 1;
+        set_series_meta(meta);
+    }
     display(rows, title);
     LOG_DEBUG("FiscalDataPanel", QString("Displayed %1 rows: %2").arg(rows.size()).arg(title));
 }

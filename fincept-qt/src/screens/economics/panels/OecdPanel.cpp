@@ -104,6 +104,12 @@ void OecdPanel::on_result(const QString& request_id, const services::EconomicsRe
     if (request_id.startsWith("oecd_")) {
         const QJsonArray arr = result.data["data"].toArray();
         const QString title = dataset_combo_->currentText() + " — " + country_combo_->currentText();
+        // Keep rate units independent of the translated series title.
+        if (request_id.startsWith(QStringLiteral("oecd_interest_rates_"))) {
+            SeriesMeta meta;
+            meta.percent = 1;
+            set_series_meta(meta);
+        }
         display(arr, title);
         LOG_DEBUG("OecdPanel", QString("Displayed %1 rows").arg(arr.size()));
     }

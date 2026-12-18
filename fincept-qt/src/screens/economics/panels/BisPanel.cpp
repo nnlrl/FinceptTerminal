@@ -185,6 +185,12 @@ void BisPanel::on_result(const QString& request_id, const services::EconomicsRes
     const QString title = "BIS: " + dataset_combo_->currentText() + " — " + country_input_->text().trimmed().toUpper();
 
     set_stats_visible(distinct_series.size() <= 1);
+    // Keep rate units independent of the translated series title.
+    if (request_id.startsWith(QStringLiteral("bis_WS_CBPOL_"))) {
+        SeriesMeta meta;
+        meta.percent = 1;
+        set_series_meta(meta);
+    }
     display(rows, title);
     LOG_DEBUG("BisPanel", QString("Displayed %1 rows for %2").arg(rows.size()).arg(request_id));
 }
