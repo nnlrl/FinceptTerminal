@@ -1127,7 +1127,7 @@ void QuantStatsView::update_drawdown() {
             ep->setItem(i, 2,
                         qs_make_item(open ? tr("not yet") : e["end"].toString(), left,
                                   QColor(open ? ui::colors::WARNING() : ui::colors::TEXT_SECONDARY())));
-            ep->setItem(i, 3, qs_make_item(qs_pct_str(e["depth"].toDouble() * 100.0), right, QColor(ui::colors::NEGATIVE())));
+            ep->setItem(i, 3, qs_make_item(qs_pct_str(e["depth"].toDouble(portfolio::kAbsent) * 100.0), right, QColor(ui::colors::NEGATIVE())));
             ep->setItem(i, 4, qs_make_item(QString::number(e["days"].toInt()), right, QColor(ui::colors::TEXT_PRIMARY())));
         }
         ep->setMinimumHeight(qs_row_height(24) * (static_cast<int>(episodes.size()) + 1) + 6);
@@ -1304,7 +1304,7 @@ void QuantStatsView::update_monte_carlo_chart() {
                           .arg(ui::formatting::number(d["num_simulations"].toDouble(), 0))
                           .arg(d["horizon_days"].toInt(252))
                           .arg(method_label);
-    if (d.contains("annual_drift"))
+    if (d["annual_drift"].isDouble() && d["annual_volatility"].isDouble())
         caption += QLatin1Char(' ') +
                    tr("Calibrated to the mix's history: drift %1%/yr, volatility %2%/yr — a projection of the past, "
                       "not a forecast.")

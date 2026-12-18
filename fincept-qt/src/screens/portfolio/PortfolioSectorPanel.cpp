@@ -180,13 +180,15 @@ void PortfolioSectorPanel::update_donut() {
         QMap<QString, double> by;
         for (const auto& h : holdings_)
             if (h.valued() && h.market_value > 0)
-                by[h.sector.isEmpty() ? tr("Unclassified") : h.sector] += h.market_value;
+                by[h.sector.isEmpty() ? QStringLiteral("Unclassified") : h.sector] += h.market_value;
         QVector<QPair<QString, double>> v;
         for (auto it = by.constBegin(); it != by.constEnd(); ++it)
             v.append({it.key(), it.value()});
         std::sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
-        for (const auto& [name, value] : v)
-            slices.append({name, name == selected_sector_ ? QStringLiteral("▶ %1").arg(name) : name, value, {}});
+        for (const auto& [name, value] : v) {
+            const QString label = pfmt::slice_label(AD::Sector, name);
+            slices.append({name, name == selected_sector_ ? QStringLiteral("▶ %1").arg(label) : label, value, {}});
+        }
     } else {
         for (const auto& b : report_.breakdowns) {
             if (b.dimension != dim)

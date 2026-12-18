@@ -144,7 +144,7 @@ void PortfolioHeatmap::rebuild() {
         it.id = h.symbol;
         it.label = h.symbol;
         it.sublabel = h.name;
-        it.group = h.sector.isEmpty() ? tr("Unclassified") : h.sector;
+        it.group = h.sector.isEmpty() ? tr("Unclassified") : pfmt::slice_label(portfolio::AllocationDimension::Sector, h.sector);
         it.weight = h.market_value;
         it.value = mode_ == portfolio::HeatmapMode::DayChange ? h.day_change_percent
                    : mode_ == portfolio::HeatmapMode::Pnl      ? h.unrealized_pnl_percent
@@ -177,7 +177,7 @@ void PortfolioHeatmap::rebuild() {
                                                                           pfmt::smoney(h->day_change_value, ccy))},
             {PortfolioHeatmap::tr("Unrealised"), QStringLiteral("%1 (%2)").arg(pfmt::pct(h->unrealized_pnl_percent),
                                                                                pfmt::smoney(h->unrealized_pnl, ccy))},
-            {PortfolioHeatmap::tr("Sector"), h->sector.isEmpty() ? pfmt::dash() : h->sector},
+            {PortfolioHeatmap::tr("Sector"), h->sector.isEmpty() ? pfmt::dash() : pfmt::slice_label(portfolio::AllocationDimension::Sector, h->sector)},
         };
         return ui::chart_style::tooltip_html(h->name.isEmpty() ? h->symbol : QStringLiteral("%1 — %2").arg(h->symbol, h->name),
                                              rows);

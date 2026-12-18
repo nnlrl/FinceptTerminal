@@ -251,6 +251,18 @@ fincept_add_test(tst_market_sessions
     "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
     "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp")
 
+fincept_add_test(tst_portfolio_language
+    tst_portfolio_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.h"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/portfolio/PortfolioPerformance.cpp")
+target_link_libraries(tst_portfolio_language PRIVATE Qt6::Widgets)
+add_dependencies(tst_portfolio_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_portfolio_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 # src/services/portfolio — ledger replay / tax lots and TWR / XIRR. Leaf TUs only.
 fincept_add_test(tst_portfolio_lots
     tst_portfolio_lots.cpp

@@ -25,6 +25,7 @@
 #include <QMap>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QScrollBar>
 #include <QShowEvent>
 #include <QTabWidget>
 #include <QTableWidget>
@@ -191,7 +192,14 @@ void PerformanceRiskView::build_ui() {
     export_btn_->setToolTip(tr("Every window's figures and the selected window's metrics"));
     connect(export_btn_, &QPushButton::clicked, this, &PerformanceRiskView::export_csv);
     h->addWidget(export_btn_);
-    root->addWidget(bar);
+    // Keep all window controls and the export action reachable with large fonts.
+    auto* bar_scroll = new QScrollArea(this);
+    bar_scroll->setFrameShape(QFrame::NoFrame);
+    bar_scroll->setWidgetResizable(true);
+    bar_scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    bar_scroll->setWidget(bar);
+    bar_scroll->setFixedHeight(bar->sizeHint().height() + bar_scroll->horizontalScrollBar()->sizeHint().height());
+    root->addWidget(bar_scroll);
 
     notice_ = new pfmt::PortfolioNoticeBar(this);
     connect(notice_->retry_button(), &QPushButton::clicked, this, [this]() { request_windows(true); });
@@ -473,13 +481,19 @@ void PerformanceRiskView::render_tiles() {
         m->volatility_is_ex_ante ? tr("ex-ante") : tr("realised"),
         tr("Annualised volatility. Realised: %1. Ex-ante (current weights): %2.")
             .arg(pfmt::opt_pct(m->realised_volatility, 1, false), pfmt::opt_pct(m->ex_ante_volatility, 1, false)));
+    const auto missing = [m](int periods) {
+        return m->perf_observations < periods ? tr("needs %1+ periods").arg(periods) : tr("Undefined");
+    };
+    const auto risk_free = m->risk_free_known ? tr("rf %1").arg(pfmt::fpct(m->risk_free_rate, 2, false))
+                                              : tr("rf unknown · 0 %");
     set("sharpe", pfmt::opt_num(m->sharpe), tone_of(m->sharpe),
-        m->risk_free_known ? tr("rf %1").arg(pfmt::fpct(m->risk_free_rate, 2, false)) : tr("rf unknown · 0 %"),
+        m->sharpe ? risk_free : missing(portfolio::kPerfMinObservations),
         tr("Annualised excess return over the risk-free rate per unit of volatility."));
     set("sortino", pfmt::opt_num(m->sortino), tone_of(m->sortino), tr("downside risk"),
         tr("Like Sharpe, but only returns below the risk-free rate count as risk."));
     set("mdd", pfmt::opt_pct(m->max_drawdown, 1), m->max_drawdown && *m->max_drawdown < 0 ? Tone::Negative : Tone::Neutral,
-        QString(), tr("Worst peak-to-trough fall of the TWR index in the window."));
+        m->max_drawdown ? QString() : missing(portfolio::kPerfMinDrawdownObservations),
+        tr("Worst peak-to-trough fall of the TWR index in the window."));
     set("curdd", pfmt::opt_pct(m->current_drawdown, 1),
         m->current_drawdown && *m->current_drawdown < 0 ? Tone::Negative : Tone::Neutral, tr("below the peak"),
         tr("Latest TWR index vs its running peak."));
