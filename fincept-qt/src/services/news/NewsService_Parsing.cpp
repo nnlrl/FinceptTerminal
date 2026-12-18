@@ -119,11 +119,12 @@ QVector<NewsArticle> NewsService::parse_rss_xml(const QByteArray& xml, const RSS
     articles.reserve(parsed.items.size());
     QSet<QString> ids_in_feed; // guards against a feed that reuses one link for every item
     const QUrl base(feed.url);
+    const QString article_feed_id = feed.article_feed_id();
     for (auto& item : parsed.items) {
         NewsArticle a;
         a.category = feed.category;
         a.source = feed.source;
-        a.feed_id = feed.id;
+        a.feed_id = article_feed_id;
         a.public_feed = feed.public_feed;
         a.region = feed.region;
         a.tier = feed.tier;

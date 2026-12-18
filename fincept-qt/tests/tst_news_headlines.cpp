@@ -1,17 +1,145 @@
+#include "core/config/AppSettings.h"
 #include "services/news/NewsHeadlineService.h"
 #include "services/news/NewsService.h"
 
 #include "storage/sqlite/CacheDatabase.h"
 
+#include <QProcess>
 #include <QTemporaryDir>
 #include <QTest>
+
+#include <future>
 
 using namespace fincept::services;
 
 class TestNewsHeadlines : public QObject {
     Q_OBJECT
 
+    QTemporaryDir settings_;
+
   private slots:
+    void initTestCase() {
+        QVERIFY(settings_.isValid());
+        fincept::app_settings::use_store_under(qEnvironmentVariable("NNL_TEST_RSS_RESTART", settings_.path()));
+    }
+
+    void custom_sources_require_independent_consent_even_for_identical_titles() {
+        RSSFeed first;
+        first.id = "usr-one";
+        first.url = "https://user:secret@private.example/rss?token=123";
+        RSSFeed second = first;
+        second.id = "usr-two";
+        NewsArticle article;
+        article.headline = "Fed holds rates steady";
+        article.source = "Wire";
+        article.summary = "Confidential summary";
+        article.link = first.url;
+        article.feed_id = first.article_feed_id();
+        auto other = article;
+        other.feed_id = second.article_feed_id();
+        QStringList requests;
+        NewsHeadlineService service([&](QString text, QString target, auto reply) {
+            requests << text << target;
+            reply(true, "美联储维持利率不变", "en");
+        });
+
+        QCOMPARE(service.request(article).lines(), QStringList{article.headline});
+        QCOMPARE(service.request(other).lines(), QStringList{article.headline});
+        QVERIFY(requests.isEmpty());
+        QVERIFY(service.set_auto_translate(first, true));
+        QCOMPARE(service.request(article).simplified, "美联储维持利率不变");
+        QCOMPARE(service.request(other).lines(), QStringList{article.headline});
+        QCOMPARE(requests, (QStringList{"Fed holds rates steady", "zh-CN"}));
+        QVERIFY(service.set_auto_translate(first, false));
+        QCOMPARE(service.lookup(article).lines(), QStringList{article.headline});
+        article.headline = "Fed cuts rates";
+        QCOMPARE(service.request(article).lines(), QStringList{article.headline});
+        QCOMPARE(requests.size(), 2);
+    }
+
+    void revocation_discards_queued_work_and_late_language_corrections() {
+        RSSFeed feed;
+        feed.id = "usr-revoked";
+        feed.url = "https://private.example/rss";
+        NewsArticle article;
+        article.feed_id = feed.article_feed_id();
+        article.headline = "聯準會維持利率不變";
+        QStringList requests;
+        QList<NewsHeadlineService::Reply> replies;
+        NewsHeadlineService service([&](QString text, QString target, auto reply) {
+            requests << text << target;
+            replies << reply;
+        });
+        QVERIFY(service.set_auto_translate(feed, true));
+        service.request(article);
+        QCOMPARE(requests, (QStringList{article.headline, "en"}));
+        service.pause_requests(100);
+        auto queued = article;
+        queued.headline = "Private news from yesterday";
+        service.request(queued);
+        QVERIFY(service.set_auto_translate(feed, false));
+        QVERIFY(service.set_auto_translate(feed, true)); // a new grant must not revive the previous queue
+        replies.takeFirst()(true, "Fed holds rates steady", "zh-TW");
+        QTest::qWait(200);
+        QCOMPARE(requests, (QStringList{article.headline, "en"}));
+        QCOMPARE(service.lookup(article).lines(), QStringList{article.headline});
+        service.request(article);
+        QCOMPARE(replies.size(), 1);
+        QVERIFY(service.set_auto_translate(feed, false));
+        replies.takeFirst()(true, "Fed holds rates steady", "zh-TW");
+        QCOMPARE(requests.size(), 4);
+        QVERIFY(service.set_auto_translate(feed, true));
+        QCOMPARE(service.lookup(article).lines(), QStringList{article.headline});
+    }
+
+    void restart_keeps_local_consent_and_worker_cache_isolation() {
+        RSSFeed feed;
+        feed.id = "usr-restart";
+        feed.url = "https://private.example/a";
+        auto other = feed;
+        other.id = "usr-other";
+        auto replacement = feed;
+        replacement.url = "https://private.example/b";
+        NewsArticle article;
+        article.feed_id = feed.article_feed_id();
+        article.headline = "Fed holds rates steady";
+        auto& db = fincept::CacheDatabase::instance();
+        const auto close = qScopeGuard([&] { db.close(); });
+        const auto restart = qEnvironmentVariable("NNL_TEST_RSS_RESTART");
+        if (restart.isEmpty()) {
+            QVERIFY(db.open(settings_.filePath("cache.db")).is_ok());
+            NewsHeadlineService service([](QString, QString, auto reply) {
+                reply(true, "美联储维持利率不变", "en");
+            });
+            QVERIFY(service.set_auto_translate(feed, true));
+            QCOMPARE(service.request(article).simplified, "美联储维持利率不变");
+            db.close();
+            QProcess child;
+            auto env = QProcessEnvironment::systemEnvironment();
+            env.insert("NNL_TEST_RSS_RESTART", settings_.path());
+            child.setProcessEnvironment(env);
+            child.setProcessChannelMode(QProcess::MergedChannels);
+            child.start(QCoreApplication::applicationFilePath(), {QString::fromLatin1(QTest::currentTestFunction())});
+            QVERIFY(child.waitForFinished());
+            QVERIFY2(child.exitStatus() == QProcess::NormalExit && child.exitCode() == 0, child.readAll().constData());
+            return;
+        }
+
+        QVERIFY(db.open(restart + "/cache.db").is_ok());
+        NewsHeadlineService offline([](QString, QString, auto) { QFAIL("unexpected automatic request"); });
+        QVERIFY(offline.auto_translate(feed));
+        QVERIFY(!offline.auto_translate(other));
+        QVERIFY(!offline.auto_translate(replacement));
+        auto worker_read = [&] {
+            return std::async(std::launch::async, [&] { return NewsHeadlineService::cached(article); }).get();
+        };
+        QCOMPARE(worker_read().simplified, "美联储维持利率不变");
+        QCOMPARE(offline.request(article).simplified, "美联储维持利率不变");
+        QVERIFY(offline.set_auto_translate(feed, false));
+        QCOMPARE(worker_read().lines(), QStringList{article.headline});
+        QCOMPARE(offline.request(article).lines(), QStringList{article.headline});
+    }
+
     void offline_restart_keeps_targets_separate_and_respects_title_revisions() {
         QTemporaryDir dir;
         QVERIFY(dir.isValid());

@@ -2,6 +2,7 @@
 
 #include "core/logging/Logger.h"
 #include "screens/news/dialogs/RssFeedEditDialog.h"
+#include "services/news/NewsHeadlineService.h"
 #include "services/news/RssFeedProbeService.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
@@ -53,6 +54,7 @@ void RssFeedManagerDialog::retranslateUi() {
     if (table_)
         table_->setHorizontalHeaderLabels(
             {tr("On"), tr("Type"), tr("Source"), tr("Name"), tr("URL"), tr("Category"), tr("Region"), tr("Tier")});
+    auto_translate_->setText(tr("Automatically send this feed’s headlines to Google Translate"));
     if (add_btn_)
         add_btn_->setText(tr("Add Feed"));
     if (edit_btn_)
@@ -98,6 +100,21 @@ void RssFeedManagerDialog::build_ui() {
     table_->setColumnWidth(kColRegion, 70);
     table_->setColumnWidth(kColTier, 50);
     root->addWidget(table_, 1);
+
+    auto_translate_ = new QCheckBox(tr("Automatically send this feed’s headlines to Google Translate"), this);
+    auto_translate_->setObjectName("rssAutoTranslate");
+    auto_translate_->setProperty("fincept_agent_risk", "account");
+    root->addWidget(auto_translate_);
+    connect(auto_translate_, &QCheckBox::clicked, this, [this](bool checked) {
+        const int row = selected_row();
+        if (row < 0 || row >= rows_.size())
+            return;
+        const auto feed = rows_.at(row).feed;
+        if (!services::NewsHeadlineService::instance().set_auto_translate(feed, checked)) {
+            on_selection_changed();
+            QMessageBox::warning(this, tr("Save failed"), tr("Could not save the headline translation setting."));
+        }
+    });
 
     auto* btn_row = new QHBoxLayout();
     btn_row->setSpacing(6);
@@ -199,6 +216,8 @@ int RssFeedManagerDialog::selected_row() const {
 void RssFeedManagerDialog::on_selection_changed() {
     const int row = selected_row();
     const bool has = row >= 0 && row < rows_.size();
+    auto_translate_->setEnabled(has && !rows_.at(row).feed.public_feed);
+    auto_translate_->setChecked(has && services::NewsHeadlineService::auto_translate(rows_.at(row).feed));
     edit_btn_->setEnabled(has);
     toggle_btn_->setEnabled(has);
     delete_btn_->setEnabled(has);

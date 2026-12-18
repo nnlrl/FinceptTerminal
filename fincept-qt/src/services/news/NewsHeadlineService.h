@@ -3,7 +3,6 @@
 #include <QCache>
 #include <QHash>
 #include <QObject>
-#include <QSet>
 #include <QStringList>
 #include <QTimer>
 
@@ -13,6 +12,7 @@
 namespace fincept::services {
 
 struct NewsArticle;
+struct RSSFeed;
 
 struct NewsHeadline {
     QString original;
@@ -32,6 +32,8 @@ class NewsHeadlineService : public QObject {
 
     static NewsHeadlineService& instance();
     explicit NewsHeadlineService(Translate translate, int timeout_ms = 25000);
+    static bool auto_translate(const RSSFeed& feed);
+    bool set_auto_translate(const RSSFeed& feed, bool enabled);
     /// Persistent cache only. Safe for a history search on a worker thread.
     static NewsHeadline cached(const NewsArticle& article);
     NewsHeadline request(const NewsArticle& article, Priority priority = Priority::Visible);
@@ -40,6 +42,7 @@ class NewsHeadlineService : public QObject {
     NewsHeadline lookup(const NewsArticle& article) const;
 
   signals:
+    void consent_changed(const QString& feed_id);
     void updated(const QString& feed_id, const QString& headline);
 
   private:
@@ -66,7 +69,7 @@ class NewsHeadlineService : public QObject {
     QTimer pause_;
     QList<Job> pending_;
     QHash<Job, QTimer*> active_;
-    QSet<Job> cooling_;
+    QHash<Job, QTimer*> cooling_;
     QHash<Job, int> failures_;
 };
 

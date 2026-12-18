@@ -83,6 +83,7 @@ struct NewsArticle {
     /// seen (it only ages the item out of the time window). Undated articles
     /// sort after dated ones and are shown without an age (NewsFeedParse.h).
     bool undated = false;
+    /// Opaque identity from RSSFeed::article_feed_id(), including the URL scope for custom feeds.
     QString feed_id;
     bool public_feed = false;
 };
@@ -170,8 +171,9 @@ struct RSSFeed {
     /// UTC offset (minutes) of item dates that carry no zone at all — e.g. the
     /// RBI writes Indian wall-clock times with no zone (+330). 0 = read as UTC.
     int naive_utc_offset_min = 0;
-    /// Only the immutable catalogue can opt in. A user URL override clears this.
+    /// Only the immutable catalogue can opt in by default. A user URL override clears this.
     bool public_feed = false;
+    QString article_feed_id() const;
 };
 
 /// Last outcome of one feed, for the source-health display and the per-feed
