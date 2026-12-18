@@ -202,9 +202,15 @@ prototype achieved **6/6 first-pass workflows**, **6/6 correct strategies**
 on all three tapes per task, and **6/6 satisfying both**. The requests ranged
 from SMA crosses and thresholds to recursive EMA, a loss-dependent cooldown,
 and trailing exits with conditional re-entry. The wrapper exercised the
-production CLI MCP mode and the Docker-isolated Nautilus runtime. Direct HTTP
-MCP, Claude Code, and authenticated Schwab history remain separate acceptance
-work. See the [results and reproducible artifacts](../../experiments/nnl191/RESULTS.md).
+production CLI MCP mode and the Docker-isolated Nautilus runtime.
+See the [results and reproducible artifacts](../../experiments/nnl191/RESULTS.md).
+
+NNL-183 uses Codex as the primary live MCP client. An authenticated Codex CLI
+0.172.0 session submitted a synthetic SPY strategy against the local native HTTP
+server and retrieved the two fills by run ID. The run bought ten shares at
+USD 100, sold at USD 112 and returned USD 120 net PnL with zero fees.
+Claude Code and Antigravity are optional MCP clients. Authenticated Schwab
+history is a separate provider acceptance check.
 
 **Recommendation:** use native Python Strategy subclasses for the first
 release and keep the JSON prototype as an experiment. Both arms covered the

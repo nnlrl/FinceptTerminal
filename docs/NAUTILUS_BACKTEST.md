@@ -1,4 +1,4 @@
-# Nautilus backtests from the shell
+# Nautilus backtests from Chat Mode and the shell
 
 Fincept provisions a dedicated `venv-nautilus` during Python setup and updates it
 when the requirements lock changes. The local command runs once per process on
@@ -30,6 +30,25 @@ uv venv --managed-python --python 3.13.4 /tmp/fincept-nautilus-dev
 PYTHON=/tmp/fincept-nautilus-dev/bin/python3
 uv pip sync --only-binary :all: --python "$PYTHON" fincept-qt/resources/requirements-nautilus.txt
 ```
+
+## Run from Fincept Chat Mode
+
+Select Codex in Fincept Chat Mode and enable terminal tools for the chat. Codex
+is the primary client for Nautilus backtests. With Codex authenticated and the
+Nautilus environment and Docker sandbox image ready, ask for a synthetic
+backtest and its fills. For example, use SPY prices 100, 105, 112 and 110, buy
+10 shares on the first bar and sell them on the third bar. With USD 10,000
+starting cash and zero fees, the expected fills are USD 100 and USD 112 and
+the expected net PnL is USD 120.
+
+Chat Mode supplies a run-scoped bearer credential to the local Fincept MCP
+server. Codex receives per-run approval for `validate_strategy`, `run_backtest`
+and `get_run_report` on that endpoint. Ingest historical data separately before
+asking the chat to backtest it. Claude Code and Google Antigravity are optional
+external MCP clients and are outside the Codex acceptance gate. They use the
+authenticated Fincept MCP endpoint through their own MCP configuration.
+[Claude Code MCP](https://docs.anthropic.com/en/docs/claude-code/mcp)
+[Google Antigravity MCP](https://antigravity.google/docs/mcp/)
 
 ## Ingest daily Yahoo Finance bars
 

@@ -12,6 +12,7 @@
 #include <QJsonParseError>
 #include <QJsonValue>
 #include <QRegularExpression>
+#include <QUrl>
 
 #include <algorithm>
 #include <climits>
@@ -445,6 +446,21 @@ LaunchPlan CodexAdapter::build_chat_command(const RunSpec& spec, const Installat
         }
         args << mcp.args;
         plan.temp_files << mcp.temp_files;
+
+        const McpEndpoint& endpoint = *spec.mcp;
+        const int port = QUrl(endpoint.url).port();
+        if (endpoint.name == QLatin1String(kMcpServerName) &&
+            endpoint.token_env_var == QLatin1String(kMcpTokenEnvVar) && port > 0 &&
+            endpoint.url == QStringLiteral("http://127.0.0.1:%1/mcp").arg(port)) {
+            // Codex may require confirmation for analytics tools in a headless chat.
+            // Approve only the local, sandboxed backtest workflow. The server
+            // still enforces its run-token policy, input checks and Python isolation.
+            for (const auto* tool : {"validate_strategy", "run_backtest", "get_run_report"}) {
+                args << QStringLiteral("-c")
+                     << QStringLiteral("mcp_servers.%1.tools.%2.approval_mode=\"approve\"")
+                            .arg(endpoint.name, QLatin1String(tool));
+            }
+        }
     }
     if (!spec.json_schema.isEmpty()) {
         TempFile schema;

@@ -298,6 +298,7 @@ class TestHarnessChat : public QObject {
     void claude_chat_argv();
     void claude_chat_refuses_old_version_and_writes();
     void codex_chat_argv();
+    void codex_chat_preapproves_only_local_nautilus_tools();
     void flatten_prompt_and_system_prompt();
     void claude_stream_maps_to_chat_channels();
     void codex_stream_maps_to_chat_channels();
@@ -420,6 +421,48 @@ void TestHarnessChat::codex_chat_argv() {
     s.resume_session_id = QStringLiteral("0199a213-81c0-7800-8aa1-bbab2a035a53");
     QVERIFY(!codex.build_command(s, inst).error.isEmpty()); // never resumed
 #endif
+}
+
+void TestHarnessChat::codex_chat_preapproves_only_local_nautilus_tools() {
+#ifdef Q_OS_WIN
+    QSKIP("Codex Chat Mode requires a verified read-only sandbox.");
+#endif
+    const CodexAdapter codex;
+    Installation inst;
+    inst.path = QStringLiteral("/usr/local/bin/codex");
+    inst.version = QStringLiteral("0.172.0");
+    RunSpec s;
+    s.chat = true;
+    s.prompt = QStringLiteral("Run a synthetic backtest.");
+    McpEndpoint endpoint;
+    endpoint.name = codex.descriptor().run_mcp_server_name;
+    endpoint.token_env_var = QString::fromLatin1(kMcpTokenEnvVar);
+    endpoint.url = QStringLiteral("http://127.0.0.1:41720/mcp");
+    s.mcp = endpoint;
+    const auto approvals = [](const LaunchPlan& plan) {
+        return plan.args.filter(QStringLiteral(".approval_mode="));
+    };
+    const QString prefix = QStringLiteral("mcp_servers.%1.tools.").arg(endpoint.name);
+    const LaunchPlan local = codex.build_command(s, inst);
+    QVERIFY2(local.error.isEmpty(), qPrintable(local.error));
+    QVERIFY(local.args.contains(QStringLiteral("approval_policy=\"never\"")));
+    QCOMPARE(approvals(local), (QStringList{
+        prefix + QStringLiteral("validate_strategy.approval_mode=\"approve\""),
+        prefix + QStringLiteral("run_backtest.approval_mode=\"approve\""),
+        prefix + QStringLiteral("get_run_report.approval_mode=\"approve\""),
+    }));
+
+    s.mcp->url = QStringLiteral("http://127.0.0.1:41720@mcp.example.test/mcp");
+    QVERIFY(approvals(codex.build_command(s, inst)).isEmpty());
+    s.mcp = endpoint;
+    s.mcp->name = QStringLiteral("unrelated_server");
+    QVERIFY(approvals(codex.build_command(s, inst)).isEmpty());
+    s.mcp = endpoint;
+    s.mcp->token_env_var = QStringLiteral("UNRELATED_TOKEN");
+    QVERIFY(approvals(codex.build_command(s, inst)).isEmpty());
+    s.mcp = endpoint;
+    s.chat = false;
+    QVERIFY(approvals(codex.build_command(s, inst)).isEmpty());
 }
 
 void TestHarnessChat::flatten_prompt_and_system_prompt() {
