@@ -115,17 +115,25 @@ def make_strategy(context, parameters):
 def test_active_session_reports_minute_marks_and_all_fills(cli, monkeypatch):
     from nautilus_backtest.sources import alpaca
 
-    # With one JSON equity object per trade this exceeds the worker's 32 MiB
-    # response cap. An active SPY session can easily have this many prints.
-    trade_count = 370_000
+    # An active SPY session can exceed the sandbox memory budget for a single
+    # engine input and its response cap for an equity row per print.
+    trade_count = 700_000
+    trades_per_minute = trade_count // 2
     page_size = 10_000
+
+    def timestamp(index):
+        minute, offset = divmod(index, trades_per_minute)
+        # Three trades share a timestamp near the first batch boundary;
+        # a gap follows that group so a clock alert can fire between batches.
+        gap = 1_000_000 if minute == 0 and offset >= 32_769 else 0
+        return f"2024-01-02T14:{30 + minute}:00.{offset // 3 + gap:09d}Z"
 
     def fetch(url, params, headers):
         offset = int(params.get("page_token", 0))
         stop = min(trade_count, offset + page_size)
         trades = [
-            {"t": f'2024-01-02T14:{30 + index // 185_000}:00.{index % 185_000:09d}Z',
-             "p": 100 + index // 185_000, "i": index + 1, "s": 100, "x": "V", "z": "C", "c": ["@"]}
+            {"t": timestamp(index),
+             "p": 100 + index // trades_per_minute, "i": index + 1, "s": 100, "x": "V", "z": "C", "c": ["@"]}
             for index in range(offset, stop)
         ]
         following = str(stop) if stop < trade_count else None
@@ -142,29 +150,49 @@ def test_active_session_reports_minute_marks_and_all_fills(cli, monkeypatch):
 from nautilus_trader.model import OrderSide, Quantity
 from nautilus_trader.trading import Strategy
 
-class BuyFirstTrade(Strategy):
-    entered = False
+class RoundTrip(Strategy):
+    count = 0
+    starts = 0
+    alerts = None
 
     def on_start(self):
+        self.starts += 1
+        self.alerts = []
         self.subscribe_trades(self.context.instrument_id)
+        self.clock.set_time_alert_ns("at_batch_end", 1704205800000010922, self.record_count)
+        self.clock.set_time_alert_ns("after_batch_end", 1704205800000100000, self.record_count)
+
+    def record_count(self, event):
+        self.alerts.append((event.name, self.count))
 
     def on_trade(self, trade):
-        if not self.entered:
-            self.entered = True
+        self.count += 1
+        side = {1: OrderSide.BUY, 700_000: OrderSide.SELL}.get(self.count)
+        if side is not None:
             self.submit_order(self.order_factory.market(
-                self.context.instrument_id, OrderSide.BUY, Quantity.from_int(10)))
+                self.context.instrument_id, side, Quantity.from_int(10)))
+
+    def on_stop(self):
+        assert self.starts == 1 and self.count == 700_000
+        assert self.alerts == [("at_batch_end", 32_769), ("after_batch_end", 32_769)]
 
 def make_strategy(context, parameters):
-    strategy = BuyFirstTrade()
+    strategy = RoundTrip()
     strategy.context = context
     return strategy
 """}
-    summary = cli.execute(["run_backtest"], json.dumps({"data": selector, "strategy": strategy}))
+    summary = cli.execute(["--mcp", "run_backtest"], json.dumps({
+        "data": {"source": "alpaca", "snapshot_id": snapshot["snapshot_id"]},
+        "strategy": strategy, "config": {"fixed_fee": "1.25"},
+    }))
     report = cli.execute(["get_run_report"], json.dumps({"run_id": summary["run_id"]}))
     assert report["manifest"]["equity_sampling"] == "last_trade_per_utc_minute"
-    assert report["metrics"]["net_pnl"] == "10.00"
-    assert len(report["fills"]) == 1
-    assert [r["equity"] for r in report["equity_curve"]] == ["10000.00", "10010.00"]
+    assert report["metrics"]["net_pnl"] == "7.50"
+    assert report["metrics"]["total_fees"] == "2.50"
+    assert [(fill["side"], fill["price"]) for fill in report["fills"]] == [
+        ("BUY", "100.000000"), ("SELL", "101.000000"),
+    ]
+    assert [r["equity"] for r in report["equity_curve"]] == ["9998.75", "10007.50"]
     assert [r["ts_event"] for r in report["equity_curve"]] == [
-        1704205800000184999, 1704205860000184999,
+        1704205800001116666, 1704205860000116666,
     ]

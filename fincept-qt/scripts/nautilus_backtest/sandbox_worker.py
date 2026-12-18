@@ -56,25 +56,30 @@ def crash_details(exc: BaseException) -> tuple[str, str]:
 
 
 def read_inputs():
-    from nautilus_trader.model import Bar, BarType, Equity, TradeTick
-    from .market_data import MarketData
+    from nautilus_trader.model import BarType, Equity
 
     request = json.loads((INPUTS / "request.json").read_bytes())
     if sys.version_info[:2] != (3, 13) or version("nautilus_trader") != request["nautilus_version"]:
         raise RuntimeError("The container does not have the pinned Nautilus runtime.")
     bar_type = BarType.from_str(request["bar_type"]) if request["bar_type"] else None
-    event_type = TradeTick if bar_type is None else Bar
+    return request, Equity.from_dict(request["instrument"]), bar_type
+
+
+def read_market_events(bar_type):
+    from nautilus_trader.model import Bar, TradeTick
+
+    decode_event = (TradeTick if bar_type is None else Bar).from_dict
     with (INPUTS / "market.jsonl").open(encoding="utf-8") as stream:
-        events = [event_type.from_dict(json.loads(line)) for line in stream]
-    return request, MarketData(Equity.from_dict(request["instrument"]), events, request["granularity"], bar_type)
+        for line in stream:
+            yield decode_event(json.loads(line))
 
 
 def execute() -> dict:
     try:
         check_containment()
-        request, data = read_inputs()
+        request, instrument, bar_type = read_inputs()
         from .engine import run_engine
-        from .strategy import load_strategy
+        from .strategy import StrategyContext, load_strategy
     except MemoryError:
         return {"code": "strategy_memory_limit", "error": "The container could not allocate memory."}
     except Exception:
@@ -92,9 +97,11 @@ def execute() -> dict:
         else:
             numpy.random.seed(request["seed"])
 
-        strategy = load_strategy(INPUTS / "strategy.py", data, request["parameters"], request["seed"])
+        context = StrategyContext(instrument, bar_type, request["seed"])
+        strategy = load_strategy(INPUTS / "strategy.py", context, request["parameters"])
         record = run_engine(
-            data, strategy, Decimal(request["starting_cash"]), Decimal(request["fixed_fee"]), request["seed"],
+            context, strategy, lambda: read_market_events(bar_type),
+            Decimal(request["starting_cash"]), Decimal(request["fixed_fee"]),
             legacy_equity_timestamps=request["legacy_equity_timestamps"],
         )
         return {"record": record}
