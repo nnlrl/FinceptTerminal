@@ -13,10 +13,6 @@ namespace fincept::services::equity::valuation {
 
 namespace valuation_detail {
 
-QString vtr(const char* text) {
-    return QCoreApplication::translate("EquityValuationModels", text);
-}
-
 bool has(double v) {
     return std::isfinite(v);
 }
@@ -105,20 +101,23 @@ QVector<FiscalYear> fiscal_years(const FinancialsData& fd) {
 DcfResult dcf(const DcfInputs& in) {
     DcfResult r;
     if (!(in.discount > in.terminal_growth)) {
-        r.error = vtr("The discount rate must exceed terminal growth.");
+        r.error = QCoreApplication::translate(
+            "EquityValuationModels", "The discount rate must exceed terminal growth.");
         return r;
     }
     if (in.years < 1 || in.years > 50) {
-        r.error = vtr("Projection years must be between 1 and 50.");
+        r.error = QCoreApplication::translate("EquityValuationModels", "Projection years must be between 1 and 50.");
         return r;
     }
     if (!(in.shares > 0.0) || !has(in.shares)) {
-        r.error = vtr("Shares outstanding are missing.");
+        r.error = QCoreApplication::translate("EquityValuationModels", "Shares outstanding are missing.");
         return r;
     }
     if (!has(in.fcf) || in.fcf <= 0.0) {
-        r.error = vtr("A DCF needs a positive base cash flow — this base is zero or negative. Pick a normalised "
-                      "base (a multi-year average) or the unlevered (FCFF) path.");
+        r.error = QCoreApplication::translate(
+            "EquityValuationModels",
+            "A DCF needs a positive base cash flow — this base is zero or negative. Pick a normalised "
+            "base (a multi-year average) or the unlevered (FCFF) path.");
         return r;
     }
     double fcf_t = in.fcf;
@@ -154,18 +153,20 @@ DcfResult dcf(const DcfInputs& in) {
     r.terminal_fraction = total != 0.0 ? pv_terminal / total : 0.0;
     r.ok = has(r.per_share);
     if (!r.ok)
-        r.error = vtr("The DCF did not produce a finite value.");
+        r.error = QCoreApplication::translate("EquityValuationModels", "The DCF did not produce a finite value.");
     return r;
 }
 
 DdmResult ddm(const DdmInputs& in) {
     DdmResult r;
     if (!(in.dps > 0.0) || !has(in.dps)) {
-        r.error = vtr("No dividend on file — a dividend discount model needs one.");
+        r.error = QCoreApplication::translate(
+            "EquityValuationModels", "No dividend on file — a dividend discount model needs one.");
         return r;
     }
     if (!(in.cost_of_equity > in.terminal_growth)) {
-        r.error = vtr("The cost of equity must exceed terminal growth.");
+        r.error = QCoreApplication::translate(
+            "EquityValuationModels", "The cost of equity must exceed terminal growth.");
         return r;
     }
     double d = in.dps, pv = 0.0;
@@ -185,11 +186,12 @@ DdmResult ddm(const DdmInputs& in) {
 ResidualIncomeResult residual_income(const ResidualIncomeInputs& in) {
     ResidualIncomeResult r;
     if (!(in.book_value_ps > 0.0) || !has(in.book_value_ps)) {
-        r.error = vtr("Book value per share is missing or negative.");
+        r.error = QCoreApplication::translate("EquityValuationModels", "Book value per share is missing or negative.");
         return r;
     }
     if (!has(in.roe) || !(in.cost_of_equity > 0.0)) {
-        r.error = vtr("Return on equity or the cost of equity is missing.");
+        r.error = QCoreApplication::translate(
+            "EquityValuationModels", "Return on equity or the cost of equity is missing.");
         return r;
     }
     const int n = std::clamp(in.years, 1, 30);
@@ -238,23 +240,23 @@ double implied_growth(const DcfInputs& in, double price) {
 AltmanResult altman_z(const FiscalYear& fy, double market_cap) {
     AltmanResult r;
     if (!has(fy.total_assets) || fy.total_assets <= 0.0) {
-        r.missing = vtr("total assets");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "total assets");
         return r;
     }
     if (!has(fy.total_liabilities) || fy.total_liabilities <= 0.0) {
-        r.missing = vtr("total liabilities");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "total liabilities");
         return r;
     }
     if (!has(fy.current_assets) || !has(fy.current_liabilities)) {
-        r.missing = vtr("current assets / liabilities");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "current assets / liabilities");
         return r;
     }
     if (!has(fy.retained_earnings)) {
-        r.missing = vtr("retained earnings");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "retained earnings");
         return r;
     }
     if (!has(fy.ebit)) {
-        r.missing = vtr("EBIT");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "EBIT");
         return r;
     }
     // Z'' needs no price and no sales line, so it is available even where Z is not
@@ -266,11 +268,11 @@ AltmanResult altman_z(const FiscalYear& fy, double market_cap) {
     r.z2 = 6.56 * r.x1 + 3.26 * r.x2 + 6.72 * r.x3 + 1.05 * r.x4_book;
     r.z2_ok = has(r.z2);
     if (!has(fy.revenue)) {
-        r.missing = vtr("revenue");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "revenue");
         return r;
     }
     if (!has(market_cap) || market_cap <= 0.0) {
-        r.missing = vtr("market capitalisation");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "market capitalisation");
         return r;
     }
     r.x1 = (fy.current_assets - fy.current_liabilities) / fy.total_assets;
@@ -286,7 +288,7 @@ AltmanResult altman_z(const FiscalYear& fy, double market_cap) {
 PiotroskiResult piotroski_f(const FiscalYear& c, const FiscalYear& p) {
     PiotroskiResult r;
     auto add = [&r](const char* name, int outcome) {
-        r.tests.append({vtr(name), outcome});
+        r.tests.append({QCoreApplication::translate("EquityValuationModels", name), outcome});
         if (outcome >= 0)
             ++r.tests_available;
         if (outcome == 1)
@@ -327,22 +329,23 @@ PiotroskiResult piotroski_f(const FiscalYear& c, const FiscalYear& p) {
     // Seven of nine is the least that still separates strong (8–9) from weak (0–4) honestly.
     r.ok = r.tests_available >= 7;
     if (!r.ok)
-        r.missing = vtr("only %1 of 9 tests have the statement lines they need").arg(r.tests_available);
+        r.missing = QCoreApplication::translate(
+            "EquityValuationModels", "only %1 of 9 tests have the statement lines they need").arg(r.tests_available);
     return r;
 }
 
 BeneishResult beneish_m(const FiscalYear& c, const FiscalYear& p) {
     BeneishResult r;
     if (!has(c.revenue) || !has(p.revenue) || p.revenue <= 0.0 || c.revenue <= 0.0) {
-        r.missing = vtr("revenue for both years");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "revenue for both years");
         return r;
     }
     if (!has(c.total_assets) || !has(p.total_assets) || c.total_assets <= 0.0 || p.total_assets <= 0.0) {
-        r.missing = vtr("total assets for both years");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "total assets for both years");
         return r;
     }
     if (!has(c.net_income) || !has(c.operating_cash_flow)) {
-        r.missing = vtr("net income and operating cash flow");
+        r.missing = QCoreApplication::translate("EquityValuationModels", "net income and operating cash flow");
         return r;
     }
     // An index whose inputs are not reported is set to the neutral 1.0 and counted.
@@ -378,7 +381,8 @@ BeneishResult beneish_m(const FiscalYear& c, const FiscalYear& p) {
     // More than two neutral stand-ins and the score says more about the gaps than the books.
     r.ok = has(r.m) && r.imputed <= 2;
     if (!r.ok)
-        r.missing = vtr("%1 of 8 indices lack statement lines").arg(r.imputed);
+        r.missing = QCoreApplication::translate(
+            "EquityValuationModels", "%1 of 8 indices lack statement lines").arg(r.imputed);
     return r;
 }
 

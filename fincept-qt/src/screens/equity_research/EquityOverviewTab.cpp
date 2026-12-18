@@ -514,8 +514,11 @@ void EquityOverviewTab::render_company() {
         meta << exch;
     if (!clean(s.country).isEmpty())
         meta << clean(s.country);
-    if (!clean(s.sector).isEmpty())
-        meta << (clean(s.industry).isEmpty() ? clean(s.sector) : tr("%1 › %2").arg(clean(s.sector), clean(s.industry)));
+    if (!clean(s.sector).isEmpty()) {
+        const QString sector = equity_fmt::classification(s.sector);
+        const QString industry = equity_fmt::classification(clean(s.industry));
+        meta << (industry.isEmpty() ? sector : tr("%1 › %2").arg(sector, industry));
+    }
     if (s.employees > 0)
         meta << tr("%1 employees").arg(ov_uf::number(s.employees, 0));
     if (!clean(s.website).isEmpty())

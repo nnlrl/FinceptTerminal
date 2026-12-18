@@ -144,6 +144,12 @@ fincept_add_test(tst_indicator_engine
 fincept_add_test(tst_market_data_requests
     tst_market_data_requests.cpp)
 
+fincept_add_test(tst_equity_language tst_equity_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/equity/TechnicalIndicators.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/equity/EquityValuationModels.cpp")
+add_dependencies(tst_equity_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_equity_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 # src/screens/equity_trading/EquitySymbolMap.h — header-only, zero app sources
 # (Qt Core only, despite living under screens/). Broker symbol -> Yahoo ticker and
 # chart timeframe -> Yahoo history request for the Equity Trading public feed.

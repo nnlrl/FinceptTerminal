@@ -545,7 +545,8 @@ void EquityPeersTab::populate_table(const QVector<services::equity::PeerData>& p
         sym_item->setForeground(subject ? QColor(ui::colors::AMBER()) : QColor(ui::colors::CYAN()));
         sym_item->setFont(bold);
         sym_item->setData(kPeerSymbolRole, p.symbol);
-        sym_item->setToolTip(QStringLiteral("%1\n%2 · %3 · %4").arg(p.name, p.industry, p.country, p.exchange));
+        sym_item->setToolTip(QStringLiteral("%1\n%2 · %3 · %4")
+                                 .arg(p.name, equity_fmt::classification(p.industry), p.country, p.exchange));
         peer_table_->setItem(r, 0, sym_item);
         auto* name = new QTableWidgetItem(p.name);
         name->setToolTip(p.name);

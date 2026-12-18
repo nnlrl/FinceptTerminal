@@ -92,7 +92,8 @@ void MarketSentimentService::fetch_snapshot(const QString& symbol, int days, boo
         MarketSentimentSnapshot snapshot;
         snapshot.symbol = normalized_symbol;
         snapshot.status = "not_configured";
-        snapshot.message = "Configure Adanos Market Sentiment in Data Sources → Alternative Data to enable this view.";
+        snapshot.message =
+            tr("Configure Adanos Market Sentiment in Data Sources → Alternative Data to enable this view.");
         emit snapshot_loaded(normalized_symbol, snapshot);
         return;
     }
@@ -104,6 +105,8 @@ void MarketSentimentService::fetch_snapshot(const QString& symbol, int days, boo
         if (doc.isObject()) {
             auto snapshot = sentiment::snapshot_from_json(doc.object());
             snapshot.configured = true;
+            if (snapshot.status == QLatin1String("unavailable"))
+                snapshot.message = tr("No Adanos market sentiment snapshot is available for this symbol yet.");
             emit snapshot_loaded(normalized_symbol, snapshot);
             return;
         }
@@ -156,13 +159,15 @@ void MarketSentimentService::fetch_snapshot(const QString& symbol, int days, boo
         } else {
             pending->snapshot.available = false;
             pending->snapshot.status = "unavailable";
-            pending->snapshot.message = "No Adanos market sentiment snapshot is available for this symbol yet.";
         }
 
         CacheManager::instance().put(
             key, QVariant(QJsonDocument(sentiment::snapshot_to_json(pending->snapshot)).toJson(QJsonDocument::Compact)),
             kCacheTtlSec, "equity");
 
+        // Keep cached snapshots language-neutral. Format our status on delivery.
+        if (!pending->snapshot.available)
+            pending->snapshot.message = tr("No Adanos market sentiment snapshot is available for this symbol yet.");
         emit snapshot_loaded(pending->symbol, pending->snapshot);
     };
 
@@ -193,7 +198,7 @@ void MarketSentimentService::fetch_snapshot(const QString& symbol, int days, boo
                 if (pending->request_id == active_request_id_) {
                     emit error_occurred(
                         "market_sentiment",
-                        QString("Adanos source %1 returned HTTP %2.").arg(source_id, QString::number(status_code)));
+                        tr("Adanos source %1 returned HTTP %2.").arg(source_id, QString::number(status_code)));
                 }
             }
 

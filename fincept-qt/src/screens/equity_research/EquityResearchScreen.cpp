@@ -104,20 +104,20 @@ struct ResearchTabSpec {
     const char* title;
 };
 static const ResearchTabSpec kResearchTabs[] = {
-    {"overview", QT_TRANSLATE_NOOP("EquityResearchScreen", "Overview")},
-    {"financials", QT_TRANSLATE_NOOP("EquityResearchScreen", "Financials")},
-    {"filings", QT_TRANSLATE_NOOP("EquityResearchScreen", "Filings")},
-    {"analysis", QT_TRANSLATE_NOOP("EquityResearchScreen", "Analysis")},
-    {"technicals", QT_TRANSLATE_NOOP("EquityResearchScreen", "Technicals")},
-    {"peers", QT_TRANSLATE_NOOP("EquityResearchScreen", "Peers")},
-    {"news", QT_TRANSLATE_NOOP("EquityResearchScreen", "News")},
-    {"sentiment", QT_TRANSLATE_NOOP("EquityResearchScreen", "Sentiment")},
-    {"valuation", QT_TRANSLATE_NOOP("EquityResearchScreen", "Valuation")},
-    {"dividends", QT_TRANSLATE_NOOP("EquityResearchScreen", "Dividends")},
-    {"earnings", QT_TRANSLATE_NOOP("EquityResearchScreen", "Earnings")},
-    {"options", QT_TRANSLATE_NOOP("EquityResearchScreen", "Options")},
-    {"analyst", QT_TRANSLATE_NOOP("EquityResearchScreen", "Analyst")},
-    {"ownership", QT_TRANSLATE_NOOP("EquityResearchScreen", "Ownership")},
+    {"overview", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Overview")},
+    {"financials", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Financials")},
+    {"filings", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Filings")},
+    {"analysis", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Analysis")},
+    {"technicals", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Technicals")},
+    {"peers", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Peers")},
+    {"news", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "News")},
+    {"sentiment", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Sentiment")},
+    {"valuation", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Valuation")},
+    {"dividends", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Dividends")},
+    {"earnings", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Earnings")},
+    {"options", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Options")},
+    {"analyst", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Analyst")},
+    {"ownership", QT_TRANSLATE_NOOP("fincept::screens::EquityResearchScreen", "Ownership")},
 };
 static const char* const kLegacyTabOrder[] = {"overview", "financials", "analysis",  "technicals",
                                               "peers",    "news",       "sentiment", "valuation"};
@@ -1004,12 +1004,26 @@ void EquityResearchScreen::on_download_csv_clicked() {
     auto* form = new QFormLayout();
     form->setSpacing(8);
     auto* period_combo = new QComboBox(dlg);
-    period_combo->addItems({"1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "max"});
-    period_combo->setCurrentText("1y");
+    period_combo->addItem(tr("1mo"), QStringLiteral("1mo"));
+    period_combo->addItem(tr("3mo"), QStringLiteral("3mo"));
+    period_combo->addItem(tr("6mo"), QStringLiteral("6mo"));
+    period_combo->addItem(tr("1y"), QStringLiteral("1y"));
+    period_combo->addItem(tr("2y"), QStringLiteral("2y"));
+    period_combo->addItem(tr("5y"), QStringLiteral("5y"));
+    period_combo->addItem(tr("10y"), QStringLiteral("10y"));
+    period_combo->addItem(tr("max"), QStringLiteral("max"));
+    period_combo->setCurrentIndex(period_combo->findData(QStringLiteral("1y")));
     form->addRow(tr("Period:"), period_combo);
     auto* interval_combo = new QComboBox(dlg);
-    interval_combo->addItems({"1m", "5m", "15m", "30m", "1h", "1d", "1wk", "1mo"});
-    interval_combo->setCurrentText("1d");
+    interval_combo->addItem(tr("1m"), QStringLiteral("1m"));
+    interval_combo->addItem(tr("5m"), QStringLiteral("5m"));
+    interval_combo->addItem(tr("15m"), QStringLiteral("15m"));
+    interval_combo->addItem(tr("30m"), QStringLiteral("30m"));
+    interval_combo->addItem(tr("1h"), QStringLiteral("1h"));
+    interval_combo->addItem(tr("1d"), QStringLiteral("1d"));
+    interval_combo->addItem(tr("1wk"), QStringLiteral("1wk"));
+    interval_combo->addItem(tr("1mo"), QStringLiteral("1mo"));
+    interval_combo->setCurrentIndex(interval_combo->findData(QStringLiteral("1d")));
     form->addRow(tr("Interval:"), interval_combo);
     root->addLayout(form);
 
@@ -1038,8 +1052,9 @@ void EquityResearchScreen::on_download_csv_clicked() {
 
     connect(download_btn, &QPushButton::clicked, dlg,
             [dlg, symbol, period_combo, interval_combo, status, download_btn, cancel_btn]() {
-                const QString period = period_combo->currentText();
-                const QString interval = interval_combo->currentText();
+                const QString period = period_combo->currentData().toString();
+                const QString interval = interval_combo->currentData().toString();
+                const QString interval_label = interval_combo->currentText();
                 auto set_busy = [=](bool busy) {
                     download_btn->setEnabled(!busy);
                     cancel_btn->setEnabled(!busy);
@@ -1059,13 +1074,13 @@ void EquityResearchScreen::on_download_csv_clicked() {
                 QPointer<QDialog> guard(dlg);
                 services::equity::EquityResearchService::instance().fetch_price_history(
                     symbol, period, interval,
-                    [guard, dlg, symbol, period, interval, set_busy, set_status](
+                    [guard, dlg, symbol, period, interval, interval_label, set_busy, set_status](
                         bool ok, QVector<services::equity::Candle> candles, QString error) {
                         if (!guard)
                             return;
                         if (!ok || candles.isEmpty()) {
                             set_status(ok ? tr("No data returned for %1 (%2). Try a longer period or a daily interval.")
-                                                .arg(symbol, interval)
+                                                .arg(symbol, interval_label)
                                           : tr("Download failed: %1").arg(error),
                                        true);
                             set_busy(false);

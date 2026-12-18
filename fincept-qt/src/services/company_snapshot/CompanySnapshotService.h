@@ -170,7 +170,7 @@ class CompanySnapshotService : public QObject {
         bool financials_done = false;
         bool sec_started = false;
         bool sec_done = false;
-        QString info_error;
+        bool info_not_found = false;
         QString financials_error;
         QVector<Waiter> waiters;
     };
