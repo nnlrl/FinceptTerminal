@@ -216,7 +216,7 @@ void CredentialsSection::build_more_cards() {
 void CredentialsSection::build_card(int index) {
     const auto& def = CRED_KEYS.at(index);
     const QString& key = def.first;
-    const QString& name = def.second;
+    const QString name = tr(def.second.toUtf8().constData());
 
     // Each card sits in a wrapper that carries the 8px gap, so hiding the
     // wrapper (see apply_filter) also hides the gap — a bare addSpacing()
@@ -240,11 +240,13 @@ void CredentialsSection::build_card(int index) {
     auto* hhl = new QHBoxLayout(hdr);
     hhl->setContentsMargins(12, 0, 12, 0);
     auto* name_lbl = new QLabel(name, hdr);
+    name_lbl->setWordWrap(true);
     name_lbl->setObjectName(QStringLiteral("credName"));
-    hhl->addWidget(name_lbl);
-    hhl->addStretch();
+    hhl->addWidget(name_lbl, 1);
 
     auto* status_lbl = new QLabel(hdr);
+    status_lbl->setWordWrap(true);
+    status_lbl->setAlignment(Qt::AlignVCenter | Qt::AlignRight);
     hhl->addWidget(status_lbl);
     cred_status_[key] = status_lbl;
 
@@ -377,7 +379,8 @@ void CredentialsSection::authorize_schwab() {
                 QMessageBox::information(self, tr("Schwab Authorization"),
                     tr("Schwab Market Data authorization saved."));
             } else {
-                QMessageBox::warning(self, tr("Schwab Authorization"), message);
+                // OAuth::complete supplies local diagnostics, not the callback URL or provider response.
+                QMessageBox::warning(self, tr("Schwab Authorization"), tr(message.toUtf8().constData()));
             }
         });
 }
@@ -395,7 +398,7 @@ void CredentialsSection::load_card_state(const QString& key) {
     } else if (r.failed()) {
         // Not "Not set": a key may be stored and simply unreadable right now.
         field->setPlaceholderText(tr("Stored key could not be read"));
-        cred_set_status(status, tr("Could not read: %1").arg(r.reason()), ui::colors::WARNING());
+        cred_set_status(status, tr("Could not read: %1").arg(settings_helpers::secret_reason(r)), ui::colors::WARNING());
     } else {
         field->setPlaceholderText(tr("Not configured"));
         cred_set_status(status, tr("Not set"), ui::colors::TEXT_SECONDARY());
@@ -423,13 +426,14 @@ QStringList CredentialsSection::search_terms() {
     QStringList out;
     out.reserve(CRED_KEYS.size() * 2);
     for (const auto& def : CRED_KEYS)
-        out << def.second << def.first;
+        out << def.second << def.first << tr(def.second.toUtf8().constData());
     return out;
 }
 
 bool CredentialsSection::matches_filter(const QPair<QString, QString>& def, const QString& needle) {
     return needle.isEmpty() || def.second.contains(needle, Qt::CaseInsensitive) ||
-           def.first.contains(needle, Qt::CaseInsensitive);
+           def.first.contains(needle, Qt::CaseInsensitive) ||
+           tr(def.second.toUtf8().constData()).contains(needle, Qt::CaseInsensitive);
 }
 
 void CredentialsSection::apply_filter(const QString& text) {
@@ -473,8 +477,7 @@ void CredentialsSection::retranslateUi() {
     if (no_match_lbl_)
         no_match_lbl_->setText(tr("No provider matches the filter."));
 
-    // Per-credential Save buttons. (Credential names are product/brand names —
-    // not translated. Provider name labels stay as-is.)
+    // SettingsScreen rebuilds the cards (including provider descriptions) on a language change.
     for (auto it = cred_save_btns_.constBegin(); it != cred_save_btns_.constEnd(); ++it) {
         if (it.value())
             it.value()->setText(tr("Save"));

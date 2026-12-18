@@ -218,91 +218,91 @@ QKeySequence KeyConfigManager::default_key(KeyAction a) const {
 QString KeyConfigManager::display_name(KeyAction a) const {
     switch (a) {
         case KeyAction::Refresh:
-            return "Refresh Screen";
+            return tr("Refresh Screen");
         case KeyAction::ToggleChat:
-            return "Toggle Chat";
+            return tr("Toggle Chat");
         case KeyAction::FocusMode:
-            return "Focus Mode";
+            return tr("Focus Mode");
         case KeyAction::Fullscreen:
-            return "Fullscreen";
+            return tr("Fullscreen");
         case KeyAction::Screenshot:
-            return "Screenshot";
+            return tr("Screenshot");
         case KeyAction::NavNext:
-            return "Next Suggestion";
+            return tr("Next Suggestion");
         case KeyAction::NavPrev:
-            return "Previous Suggestion";
+            return tr("Previous Suggestion");
         case KeyAction::NavAccept:
-            return "Autocomplete";
+            return tr("Autocomplete");
         case KeyAction::NavEscape:
-            return "Dismiss";
+            return tr("Dismiss");
         case KeyAction::NewsNext:
-            return "Next Article";
+            return tr("Next Article");
         case KeyAction::NewsPrev:
-            return "Previous Article";
+            return tr("Previous Article");
         case KeyAction::NewsOpen:
-            return "Open Article";
+            return tr("Open Article");
         case KeyAction::NewsClose:
-            return "Close Panel";
+            return tr("Close Panel");
         case KeyAction::RunCell:
-            return "Run Cell";
+            return tr("Run Cell");
         case KeyAction::RunAndNext:
-            return "Run & Move Next";
+            return tr("Run & Move Next");
         case KeyAction::RenameCell:
-            return "Rename Cell";
+            return tr("Rename Cell");
 
         case KeyAction::FocusWindow1:
-            return "Focus Window 1";
+            return tr("Focus Window 1");
         case KeyAction::FocusWindow2:
-            return "Focus Window 2";
+            return tr("Focus Window 2");
         case KeyAction::FocusWindow3:
-            return "Focus Window 3";
+            return tr("Focus Window 3");
         case KeyAction::FocusWindow4:
-            return "Focus Window 4";
+            return tr("Focus Window 4");
         case KeyAction::FocusWindow5:
-            return "Focus Window 5";
+            return tr("Focus Window 5");
         case KeyAction::FocusWindow6:
-            return "Focus Window 6";
+            return tr("Focus Window 6");
         case KeyAction::FocusWindow7:
-            return "Focus Window 7";
+            return tr("Focus Window 7");
         case KeyAction::FocusWindow8:
-            return "Focus Window 8";
+            return tr("Focus Window 8");
         case KeyAction::FocusWindow9:
-            return "Focus Window 9";
+            return tr("Focus Window 9");
         case KeyAction::CyclePanelsForward:
-            return "Next Panel";
+            return tr("Next Panel");
         case KeyAction::CyclePanelsBack:
-            return "Previous Panel";
+            return tr("Previous Panel");
         case KeyAction::CycleWindowsForward:
-            return "Next Window";
+            return tr("Next Window");
         case KeyAction::CycleWindowsBack:
-            return "Previous Window";
+            return tr("Previous Window");
         case KeyAction::NewWindowNextMonitor:
-            return "New Window (Next Monitor)";
+            return tr("New Window (Next Monitor)");
         case KeyAction::MoveWindowToMonitor1:
-            return "Move Window to Monitor 1";
+            return tr("Move Window to Monitor 1");
         case KeyAction::MoveWindowToMonitor2:
-            return "Move Window to Monitor 2";
+            return tr("Move Window to Monitor 2");
         case KeyAction::MoveWindowToMonitor3:
-            return "Move Window to Monitor 3";
+            return tr("Move Window to Monitor 3");
         case KeyAction::MoveWindowToMonitor4:
-            return "Move Window to Monitor 4";
+            return tr("Move Window to Monitor 4");
         case KeyAction::MoveWindowToMonitor5:
-            return "Move Window to Monitor 5";
+            return tr("Move Window to Monitor 5");
         case KeyAction::MoveWindowToMonitor6:
-            return "Move Window to Monitor 6";
+            return tr("Move Window to Monitor 6");
         case KeyAction::MoveWindowToMonitor7:
-            return "Move Window to Monitor 7";
+            return tr("Move Window to Monitor 7");
         case KeyAction::MoveWindowToMonitor8:
-            return "Move Window to Monitor 8";
+            return tr("Move Window to Monitor 8");
         case KeyAction::MoveWindowToMonitor9:
-            return "Move Window to Monitor 9";
+            return tr("Move Window to Monitor 9");
 
         case KeyAction::BrowseComponents:
-            return "Search"; // Ctrl+K focuses the header search box
+            return tr("Search"); // Ctrl+K focuses the header search box
         case KeyAction::ToggleAlwaysOnTop:
-            return "Toggle Always-on-Top";
+            return tr("Toggle Always-on-Top");
         case KeyAction::LockNow:
-            return "Lock Terminal Now";
+            return tr("Lock Terminal Now");
     }
     return {};
 }

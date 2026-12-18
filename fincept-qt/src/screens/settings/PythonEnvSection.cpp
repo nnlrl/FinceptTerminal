@@ -602,8 +602,8 @@ void PythonEnvSection::load_packages() {
     show_status(tr("Loading..."));
     pkg_stack_->setCurrentWidget(pkg_skeleton_);
 
-    parse_requirements("requirements-numpy1.txt", "venv-numpy1", "Trading");
-    parse_requirements("requirements-numpy2.txt", "venv-numpy2", "Analytics");
+    parse_requirements("requirements-numpy1.txt", "venv-numpy1", tr("Trading"));
+    parse_requirements("requirements-numpy2.txt", "venv-numpy2", tr("Analytics"));
 
     LOG_DEBUG("PythonEnv", QString("Parsed %1 packages from requirements files").arg(all_packages_.size()));
 

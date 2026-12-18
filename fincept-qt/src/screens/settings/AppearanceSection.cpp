@@ -36,6 +36,16 @@ constexpr const char* kDefaultDensity = "Default";
 /// hold defaults, not the user's values, and set() is an INSERT OR REPLACE.
 constexpr const char* kAppearanceReadFailedProp = "fincept_appearance_read_failed";
 
+QString density_label(const QString& density) {
+    if (density == QLatin1String("Compact"))
+        return AppearanceSection::tr("Compact");
+    if (density == QLatin1String("Default"))
+        return AppearanceSection::tr("Default");
+    if (density == QLatin1String("Comfortable"))
+        return AppearanceSection::tr("Comfortable");
+    return density;
+}
+
 // make_row() (shared helper in SettingsRowHelpers.h) builds the label — and the
 // optional description — QLabel internally and only returns the row widget. To
 // re-translate those at runtime we grab them back from the row's direct child
@@ -104,8 +114,9 @@ void AppearanceSection::build_ui() {
     vl->addWidget(theme_row);
 
     app_density_ = new QComboBox;
-    app_density_->addItems(ui::ThemeManager::available_densities());
-    app_density_->setCurrentText("Default");
+    for (const QString& density : ui::ThemeManager::available_densities())
+        app_density_->addItem(density_label(density), density);
+    app_density_->setCurrentIndex(app_density_->findData(kDefaultDensity));
     app_density_->setStyleSheet(combo_ss());
     auto* density_row =
         make_row(tr("Content Density"), app_density_, tr("Controls padding and spacing throughout the UI."));
@@ -260,21 +271,27 @@ void AppearanceSection::build_ui() {
 
         auto& repo = SettingsRepository::instance();
 
-        repo.set("appearance.theme", app_theme_->currentData().toString(), "appearance");
-        repo.set("appearance.font_size", app_font_size_->currentText(), "appearance");
-        repo.set("appearance.font_family", app_font_family_->currentText(), "appearance");
-        repo.set("appearance.density", app_density_->currentText(), "appearance");
+        bool saved = true;
+        auto save = [&](const QString& key, const QString& value) {
+            const bool ok = repo.set(key, value, "appearance").is_ok();
+            saved &= ok;
+            return ok;
+        };
+        save("appearance.theme", app_theme_->currentData().toString());
+        save("appearance.font_size", app_font_size_->currentText());
+        save("appearance.font_family", app_font_family_->currentText());
+        save("appearance.density", app_density_->currentData().toString());
         const QString bubble = chat_bubble_toggle_->isChecked() ? "true" : "false";
         const auto prev_bubble = repo.get("appearance.show_chat_bubble");
         const bool bubble_changed = !prev_bubble.is_ok() || prev_bubble.value() != bubble;
-        repo.set("appearance.show_chat_bubble", bubble, "appearance");
+        const bool bubble_saved = save("appearance.show_chat_bubble", bubble);
         // Every WindowFrame re-applies its chat bubble on this event, so the toggle
         // takes effect now instead of on the next screen change.
-        if (bubble_changed)
+        if (bubble_changed && bubble_saved)
             EventBus::instance().publish("settings.changed",
                                          {{"key", QStringLiteral("appearance.show_chat_bubble")}, {"value", bubble}});
-        repo.set("appearance.show_ticker_bar", ticker_bar_toggle_->isChecked() ? "true" : "false", "appearance");
-        repo.set("appearance.animations", animations_toggle_->isChecked() ? "true" : "false", "appearance");
+        save("appearance.show_ticker_bar", ticker_bar_toggle_->isChecked() ? "true" : "false");
+        save("appearance.animations", animations_toggle_->isChecked() ? "true" : "false");
         // Loading placeholders (shimmer) follow the same switch, app-wide and at once.
         fincept::ui::set_motion_enabled(animations_toggle_->isChecked());
 
@@ -287,7 +304,12 @@ void AppearanceSection::build_ui() {
             apply_from_controls();
         }
 
-        LOG_INFO("Settings", "Appearance saved and applied");
+        save_btn_->setText(saved ? tr("Saved ✓") : tr("Save failed — retry"));
+        QTimer::singleShot(2500, save_btn_, [this]() { save_btn_->setText(tr("Save Settings")); });
+        if (saved)
+            LOG_INFO("Settings", "Appearance saved and applied");
+        else
+            LOG_WARN("Settings", "Some appearance settings could not be saved");
     });
     vl->addWidget(save_btn_);
     vl->addStretch();
@@ -301,7 +323,7 @@ void AppearanceSection::apply_from_controls() {
         return;
     const QString theme = app_theme_->currentData().toString();
     const QString family = app_font_family_->currentText();
-    const QString density = app_density_->currentText();
+    const QString density = app_density_->currentData().toString();
     int px = QString(app_font_size_->currentText()).replace("px", "").toInt();
     if (px <= 0)
         px = ui::ThemeManager::kDefaultFontPx;
@@ -356,7 +378,7 @@ void AppearanceSection::reload() {
         const QString val = r.is_ok() ? r.value() : def;
         // An empty stored value must not match: the font list's separator row
         // has empty text, and selecting it leaves the box blank.
-        const int idx = val.isEmpty() ? -1 : cb->findText(val);
+        const int idx = val.isEmpty() ? -1 : (cb == app_density_ ? cb->findData(val) : cb->findText(val));
         if (idx >= 0)
             cb->setCurrentIndex(idx);
     };
@@ -398,7 +420,7 @@ void AppearanceSection::reload() {
         show_active(app_theme_, app_theme_->findData(tm.theme_choice()));
         show_active(app_font_size_, app_font_size_->findText(QString::number(tm.font_size_px()) + QStringLiteral("px")));
         show_active(app_font_family_, app_font_family_->findText(tm.font_family()));
-        show_active(app_density_, app_density_->findText(tm.density()));
+        show_active(app_density_, app_density_->findData(tm.density()));
     }
 
     load_check(chat_bubble_toggle_, "appearance.show_chat_bubble", true);
@@ -451,6 +473,11 @@ void AppearanceSection::retranslateUi() {
         font_family_label_->setText(tr("Font Family"));
 
     // Density row + description.
+    if (app_density_) {
+        const QSignalBlocker block(app_density_);
+        for (int i = 0; i < app_density_->count(); ++i)
+            app_density_->setItemText(i, density_label(app_density_->itemData(i).toString()));
+    }
     if (density_label_)
         density_label_->setText(tr("Content Density"));
     if (density_desc_)

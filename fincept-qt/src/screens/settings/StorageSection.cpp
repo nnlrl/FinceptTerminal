@@ -18,6 +18,7 @@
 #include <QClipboard>
 #include <QFontMetrics>
 #include <QFrame>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
@@ -147,7 +148,7 @@ QWidget* storage_make_category_row(const QString& name, QLabel* count_lbl, QPush
     hl->addWidget(count_lbl);
 
     clear_btn->setObjectName(QStringLiteral("storClearBtn"));
-    clear_btn->setFixedSize(storage_px(56), storage_px(20));
+    clear_btn->setMinimumSize(storage_px(56), storage_px(24));
     hl->addWidget(clear_btn);
     return row;
 }
@@ -185,7 +186,7 @@ QWidget* storage_make_file_action_row(const QString& name, QLabel* size_lbl, QPu
     hl->addWidget(size_lbl);
 
     btn->setObjectName(QStringLiteral("storClearBtn"));
-    btn->setFixedSize(storage_px(56), storage_px(20));
+    btn->setMinimumSize(storage_px(56), storage_px(24));
     hl->addWidget(btn);
     return row;
 }
@@ -281,7 +282,7 @@ void StorageSection::apply_theme() {
             "QPushButton#storAmberBtn:hover{background:%2;color:%13;}"
             "QPushButton#storAmberBtn:disabled{background:transparent;color:%5;border-color:%6;}"
             "QPushButton#storClearBtn,QPushButton#storDangerBtn{background:%7;color:%8;border:1px solid %9;"
-            "font-weight:700;}"
+            "font-weight:700;padding:0 4px;}"
             "QPushButton#storClearBtn:hover,QPushButton#storDangerBtn:hover{background:%8;color:%13;}"
             "QPushButton#storChipBtn{background:%11;color:%12;border:1px solid %6;padding:0 6px;}"
             "QPushButton#storChipBtn:hover{color:%2;border-color:%2;}"
@@ -447,7 +448,7 @@ void StorageSection::build_ui() {
         for (const auto& cat : stats) {
             if (cat.group != current_group) {
                 current_group = cat.group;
-                storage_categories_->addWidget(storage_make_group_header(cat.group.toUpper()));
+                storage_categories_->addWidget(storage_make_group_header(tr(cat.group.toUtf8().constData()).toUpper()));
                 row_idx = 0;
             }
 
@@ -456,7 +457,7 @@ void StorageSection::build_ui() {
             clear_btn->setProperty("fincept_agent_risk", "delete"); // agents: clears stored data
 
             QString cat_id = cat.id;
-            QString cat_label = cat.label;
+            const QString cat_label = tr(cat.label.toUtf8().constData());
             connect(clear_btn, &QPushButton::clicked, this, [this, cat_id, cat_label, count_lbl]() {
                 auto answer = QMessageBox::warning(
                     this, tr("Clear %1").arg(cat_label),
@@ -468,7 +469,7 @@ void StorageSection::build_ui() {
                 auto r = StorageManager::instance().clear_category(cat_id);
                 if (r.is_ok()) {
                     count_lbl->setText(QStringLiteral("0"));
-                    LOG_INFO("Settings", "Cleared: " + cat_label);
+                    LOG_INFO("Settings", "Cleared: " + cat_id);
                 } else {
                     QMessageBox::critical(
                         this, tr("Error"),
@@ -478,7 +479,7 @@ void StorageSection::build_ui() {
             });
 
             storage_categories_->addWidget(
-                storage_make_category_row(cat.label, count_lbl, clear_btn, (row_idx % 2) == 1));
+                storage_make_category_row(cat_label, count_lbl, clear_btn, (row_idx % 2) == 1));
             ++row_idx;
         }
 
@@ -574,12 +575,13 @@ void StorageSection::build_ui() {
 
         static const QStringList kStorageCacheCats = {"market_data", "news", "quotes", "charts", "general"};
         for (const QString& cat : kStorageCacheCats) {
-            auto* btn = new QPushButton(cat);
+            const QString label = tr(cat.toUtf8().constData());
+            auto* btn = new QPushButton(label);
             btn->setProperty("fincept_agent_risk", "delete"); // agents: clears a cache category
             btn->setObjectName(QStringLiteral("storChipBtn"));
             btn->setMinimumHeight(18);
             btn->setCursor(Qt::PointingHandCursor);
-            btn->setToolTip(tr("Clear the \"%1\" cache category").arg(cat));
+            btn->setToolTip(tr("Clear the \"%1\" cache category").arg(label));
             connect(btn, &QPushButton::clicked, this, [this, cat]() {
                 CacheManager::instance().clear_category(cat);
                 refresh_storage_stats();
@@ -682,12 +684,12 @@ void StorageSection::build_ui() {
         // masked, but a one-click "show me every stored setting" is not something
         // to put a button on.
         auto* tables_row = storage_make_body();
-        auto* trhl = new QHBoxLayout(tables_row);
+        auto* trhl = new QGridLayout(tables_row);
         trhl->setContentsMargins(0, 0, 0, 0);
         trhl->setSpacing(4);
         sql_quick_lbl_ = new QLabel(tr("Quick:"));
         sql_quick_lbl_->setObjectName(QStringLiteral("storHint"));
-        trhl->addWidget(sql_quick_lbl_);
+        trhl->addWidget(sql_quick_lbl_, 0, 0);
 
         struct QuickQuery {
             const char* label;
@@ -703,8 +705,10 @@ void StorageSection::build_ui() {
             {"pt_portfolios", "SELECT * FROM pt_portfolios LIMIT 20"},
             {"workflows", "SELECT * FROM workflows LIMIT 20"},
         };
+        int quick_index = 0;
         for (const auto& q : kStorageQuickQueries) {
-            auto* btn = new QPushButton(QString::fromLatin1(q.label));
+            auto* btn = new QPushButton(tr(q.label));
+            btn->setToolTip(QString::fromLatin1(q.sql));
             btn->setObjectName(QStringLiteral("storChipBtn"));
             btn->setMinimumHeight(18);
             btn->setCursor(Qt::PointingHandCursor);
@@ -714,9 +718,10 @@ void StorageSection::build_ui() {
                 sql_input_->setText(sql);
                 sql_input_->setFocus();
             });
-            trhl->addWidget(btn);
+            trhl->addWidget(btn, quick_index / 4, 1 + quick_index % 4);
+            ++quick_index;
         }
-        trhl->addStretch();
+        trhl->setColumnStretch(5, 1);
         bvl->addWidget(tables_row);
 
         connect(sql_exec_btn_, &QPushButton::clicked, this, &StorageSection::run_sql);
@@ -843,7 +848,7 @@ void StorageSection::build_ui() {
                 }
             };
             for (const auto& info : sm.all_stats())
-                note(info.label, sm.clear_category(info.id));
+                note(tr(info.label.toUtf8().constData()), sm.clear_category(info.id));
             note(tr("Log files"), sm.clear_log_files());
             note(tr("Workspace files"), sm.clear_workspace_files());
             note(tr("Window & UI state"), sm.clear_qsettings());

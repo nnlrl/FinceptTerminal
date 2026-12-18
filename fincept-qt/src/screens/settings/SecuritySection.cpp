@@ -431,10 +431,16 @@ void SecuritySection::build_ui() {
     sec_allow_destructive_ = new QCheckBox(tr("Allow AI agents to modify files, workspaces and data"));
     sec_allow_destructive_->setStyleSheet(check_ss());
     sec_allow_destructive_->setAccessibleName(tr("Allow AI agents to modify files, workspaces and data"));
-    auto* row_destructive =
-        make_row(tr("Destructive AI Tools"), sec_allow_destructive_, destructive_tools_desc());
-    capture_row_labels(row_destructive, &row_destructive_lbl_, &row_destructive_desc_);
-    vl->addWidget(row_destructive);
+    // Keep the permission and its explanation visible without horizontal scrolling.
+    row_destructive_lbl_ = new QLabel(tr("Destructive AI Tools"));
+    row_destructive_lbl_->setStyleSheet(label_ss());
+    row_destructive_lbl_->setWordWrap(true);
+    vl->addWidget(row_destructive_lbl_);
+    vl->addWidget(sec_allow_destructive_);
+    row_destructive_desc_ = new QLabel(destructive_tools_desc());
+    row_destructive_desc_->setStyleSheet(label_ss());
+    row_destructive_desc_->setWordWrap(true);
+    vl->addWidget(row_destructive_desc_);
 
     connect(sec_allow_destructive_, &QCheckBox::toggled, this, [this](bool checked) {
         mcp::McpProvider::set_destructive_allowed(checked);
