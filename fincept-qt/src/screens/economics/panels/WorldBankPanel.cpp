@@ -21,27 +21,27 @@ static constexpr const char* kWorldBankColor = "#22C55E";
 } // namespace
 
 static const QList<QPair<QString, QString>> kWbIndicators = {
-    {"GDP (current US$)", "NY.GDP.MKTP.CD"},
-    {"GDP per capita (current US$)", "NY.GDP.PCAP.CD"},
-    {"GDP growth (annual %)", "NY.GDP.MKTP.KD.ZG"},
-    {"GNI per capita (current US$)", "NY.GNP.PCAP.CD"},
-    {"Inflation, CPI (annual %)", "FP.CPI.TOTL.ZG"},
-    {"Unemployment (% labor force)", "SL.UEM.TOTL.ZS"},
-    {"Population, total", "SP.POP.TOTL"},
-    {"Population growth (annual %)", "SP.POP.GROW"},
-    {"Life expectancy at birth", "SP.DYN.LE00.IN"},
-    {"Exports of goods & services (% GDP)", "NE.EXP.GNFS.ZS"},
-    {"Imports of goods & services (% GDP)", "NE.IMP.GNFS.ZS"},
-    {"Current account balance (% GDP)", "BN.CAB.XOKA.GD.ZS"},
-    {"Government debt (% GDP)", "GC.DOD.TOTL.GD.ZS"},
-    {"FDI net inflows (% GDP)", "BX.KLT.DINV.WD.GD.ZS"},
-    {"Electric power consumption (kWh/cap)", "EG.USE.ELEC.KH.PC"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP (current US$)"), "NY.GDP.MKTP.CD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP per capita (current US$)"), "NY.GDP.PCAP.CD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP growth (annual %)"), "NY.GDP.MKTP.KD.ZG"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GNI per capita (current US$)"), "NY.GNP.PCAP.CD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Inflation, CPI (annual %)"), "FP.CPI.TOTL.ZG"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Unemployment (% labor force)"), "SL.UEM.TOTL.ZS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Population, total"), "SP.POP.TOTL"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Population growth (annual %)"), "SP.POP.GROW"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Life expectancy at birth"), "SP.DYN.LE00.IN"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Exports of goods & services (% GDP)"), "NE.EXP.GNFS.ZS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Imports of goods & services (% GDP)"), "NE.IMP.GNFS.ZS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Current account balance (% GDP)"), "BN.CAB.XOKA.GD.ZS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government debt (% GDP)"), "GC.DOD.TOTL.GD.ZS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "FDI net inflows (% GDP)"), "BX.KLT.DINV.WD.GD.ZS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Electric power consumption (kWh/cap)"), "EG.USE.ELEC.KH.PC"},
     // EN.ATM.CO2E.PC was archived by the World Bank ("indicator not found"); its successor:
-    {"CO2 emissions per capita (t CO2e, excl. LULUCF)", "EN.GHG.CO2.PC.CE.AR5"},
-    {"Internet users (% population)", "IT.NET.USER.ZS"},
-    {"Mobile subscriptions (per 100)", "IT.CEL.SETS.P2"},
-    {"Forest area (% land area)", "AG.LND.FRST.ZS"},
-    {"Access to electricity (% pop)", "EG.ELC.ACCS.ZS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CO2 emissions per capita (t CO2e, excl. LULUCF)"), "EN.GHG.CO2.PC.CE.AR5"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Internet users (% population)"), "IT.NET.USER.ZS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Mobile subscriptions (per 100)"), "IT.CEL.SETS.P2"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Forest area (% land area)"), "AG.LND.FRST.ZS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Access to electricity (% pop)"), "EG.ELC.ACCS.ZS"},
 };
 
 // ── Constructor ───────────────────────────────────────────────────────────────
@@ -97,7 +97,8 @@ WorldBankPanel::WorldBankPanel(QWidget* parent) : EconPanelBase(kWorldBankSource
     indicator_list_ = new QListWidget;
     indicator_list_->setStyleSheet(list_style());
     for (const auto& pair : kWbIndicators) {
-        auto* item = new QListWidgetItem(pair.first, indicator_list_);
+        auto* item = preset_item(pair.first);
+        indicator_list_->addItem(item);
         item->setData(Qt::UserRole, pair.second);
     }
     indicator_list_->setCurrentRow(0);
@@ -203,7 +204,7 @@ void WorldBankPanel::on_result(const QString& request_id, const services::Econom
                 continue;
             if (obj["region"].toString().contains("Aggregates"))
                 continue;
-            auto* item = new QListWidgetItem(n, country_list_);
+            auto* item = new QListWidgetItem(econ_labels::region(n), country_list_);
             item->setData(Qt::UserRole, id);
         }
         // Select the country the query used (the remembered one, else the United States) — the
@@ -238,7 +239,7 @@ void WorldBankPanel::on_result(const QString& request_id, const services::Econom
         QString label = code;
         for (const auto& pair : kWbIndicators) {
             if (pair.second == code) {
-                label = pair.first;
+                label = econ_labels::preset(pair.first);
                 break;
             }
         }
@@ -250,7 +251,7 @@ void WorldBankPanel::on_result(const QString& request_id, const services::Econom
             }
         }
         SeriesMeta meta;
-        meta.frequency = tr("Annual");
+        meta.frequency = QStringLiteral("Annual");
         meta.last_updated = result.data["metadata"].toObject()["last_updated"].toString();
         meta.note = code; // the WDI indicator code, for reproducibility
         set_series_meta(meta);

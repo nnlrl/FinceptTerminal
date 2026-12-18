@@ -36,31 +36,46 @@ struct AdbCategory {
 };
 
 static const QList<AdbCategory> kAdbCategories = {
-    {"GDP / National Accounts", "get_gdp", "NGDP_XDC", "e.g. NGDP_XDC, NGDPPC_XDC", true},
-    {"Population", "get_population", "LP_PE_NUM_MOP", "e.g. LP_PE_NUM_MOP", true},
-    {"Financial Indicators", "get_financial", "", "(all indicators)", false},
-    {"Trade Data", "get_trade", "", "(all indicators)", false},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP / National Accounts"), "get_gdp", "NGDP_XDC",
+     QT_TRANSLATE_NOOP("EconPreset", "e.g. NGDP_XDC, NGDPPC_XDC"), true},
+    {QT_TRANSLATE_NOOP("EconPreset", "Population"), "get_population", "LP_PE_NUM_MOP",
+     QT_TRANSLATE_NOOP("EconPreset", "e.g. LP_PE_NUM_MOP"), true},
+    {QT_TRANSLATE_NOOP("EconPreset", "Financial Indicators"), "get_financial", "",
+     QT_TRANSLATE_NOOP("EconPreset", "(all indicators)"), false},
+    {QT_TRANSLATE_NOOP("EconPreset", "Trade Data"), "get_trade", "",
+     QT_TRANSLATE_NOOP("EconPreset", "(all indicators)"), false},
 };
 
 static const QList<QPair<QString, QString>> kEconomies = {
-    {"Philippines (PHI)", "PHI"}, {"Singapore (SGP)", "SGP"},   {"Japan (JPN)", "JPN"},     {"China (CHN)", "CHN"},
-    {"India (IND)", "IND"},       {"Korea (KOR)", "KOR"},       {"Thailand (THA)", "THA"},  {"Malaysia (MYS)", "MYS"},
-    {"Indonesia (IDN)", "IDN"},   {"Vietnam (VNM)", "VNM"},     {"Hong Kong (HKG)", "HKG"}, {"Taiwan (TWN)", "TWN"},
-    {"Australia (AUS)", "AUS"},   {"New Zealand (NZL)", "NZL"}, {"All Economies", "all"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Philippines (PHI)"), "PHI"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Singapore (SGP)"), "SGP"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Japan (JPN)"), "JPN"},
+    {QT_TRANSLATE_NOOP("EconPreset", "China (CHN)"), "CHN"},
+    {QT_TRANSLATE_NOOP("EconPreset", "India (IND)"), "IND"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Korea (KOR)"), "KOR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Thailand (THA)"), "THA"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Malaysia (MYS)"), "MYS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Indonesia (IDN)"), "IDN"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Vietnam (VNM)"), "VNM"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Hong Kong (HKG)"), "HKG"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Taiwan (TWN)"), "TWN"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Australia (AUS)"), "AUS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "New Zealand (NZL)"), "NZL"},
+    {QT_TRANSLATE_NOOP("EconPreset", "All Economies"), "all"},
 };
 
 // Common GDP/National Accounts indicators (codes verified against the live KIDB DF_NA dataflow)
 static const QList<QPair<QString, QString>> kAdbGdpIndicators = {
-    {"GDP, current prices (NGDP_XDC)", "NGDP_XDC"},
-    {"GDP, constant prices (NGDP_R_XDC)", "NGDP_R_XDC"},
-    {"GDP growth, % annual (NGDP_R_PTX_PS)", "NGDP_R_PTX_PS"},
-    {"GDP per capita (NGDPPC_XDC)", "NGDPPC_XDC"},
-    {"GNI, current prices (NYG_XDC)", "NYG_XDC"},
-    {"Gross fixed capital formation (NFI_XDC_PS)", "NFI_XDC_PS"},
-    {"Exports of goods & services (NEGS_XDC_PS)", "NEGS_XDC_PS"},
-    {"Imports of goods & services (NIGS_XDC_PS)", "NIGS_XDC_PS"},
-    {"Government final consumption (NCGG_XDC)", "NCGG_XDC"},
-    {"GDP, current US$ million (NY_GDP_MKTP_CD)", "NY_GDP_MKTP_CD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP, current prices (NGDP_XDC)"), "NGDP_XDC"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP, constant prices (NGDP_R_XDC)"), "NGDP_R_XDC"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP growth, % annual (NGDP_R_PTX_PS)"), "NGDP_R_PTX_PS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP per capita (NGDPPC_XDC)"), "NGDPPC_XDC"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GNI, current prices (NYG_XDC)"), "NYG_XDC"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gross fixed capital formation (NFI_XDC_PS)"), "NFI_XDC_PS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Exports of goods & services (NEGS_XDC_PS)"), "NEGS_XDC_PS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Imports of goods & services (NIGS_XDC_PS)"), "NIGS_XDC_PS"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government final consumption (NCGG_XDC)"), "NCGG_XDC"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP, current US$ million (NY_GDP_MKTP_CD)"), "NY_GDP_MKTP_CD"},
 };
 
 // ── Constructor ───────────────────────────────────────────────────────────────
@@ -86,19 +101,19 @@ void AdbPanel::build_controls(QHBoxLayout* thl) {
 
     economy_combo_ = new QComboBox;
     for (const auto& e : kEconomies)
-        economy_combo_->addItem(e.first, e.second);
+        add_preset(economy_combo_, e.first, e.second);
     economy_combo_->setMinimumHeight(26);
     economy_combo_->setMinimumWidth(165);
 
     category_combo_ = new QComboBox;
     for (const auto& c : kAdbCategories)
-        category_combo_->addItem(c.label);
+        add_preset(category_combo_, c.label);
     category_combo_->setMinimumHeight(26);
     category_combo_->setMinimumWidth(185);
     connect(category_combo_, &QComboBox::currentIndexChanged, this, &AdbPanel::on_category_changed);
 
     indicator_input_ = new QLineEdit;
-    indicator_input_->setPlaceholderText(kAdbCategories[0].indicator_hint);
+    indicator_input_->setPlaceholderText(econ_labels::preset(kAdbCategories[0].indicator_hint));
     indicator_input_->setText(kAdbCategories[0].default_indicator);
     indicator_input_->setMinimumHeight(26);
     set_text_width(indicator_input_, 130);
@@ -111,7 +126,7 @@ void AdbPanel::build_controls(QHBoxLayout* thl) {
         QString tips;
         for (const auto& gi : kAdbGdpIndicators) {
             completions << gi.second;
-            tips += gi.first + "\n";
+            tips += econ_labels::preset(gi.first) + "\n";
         }
         auto* completer = new QCompleter(completions, indicator_input_);
         completer->setCaseSensitivity(Qt::CaseInsensitive);
@@ -147,7 +162,7 @@ void AdbPanel::on_category_changed(int index) {
     if (index < 0 || index >= kAdbCategories.size())
         return;
     const auto& cat = kAdbCategories[index];
-    indicator_input_->setPlaceholderText(cat.indicator_hint);
+    indicator_input_->setPlaceholderText(econ_labels::preset(cat.indicator_hint));
     indicator_input_->setText(cat.default_indicator);
     indicator_input_->setEnabled(cat.uses_indicator);
 }
@@ -189,7 +204,7 @@ void AdbPanel::on_fetch() {
     if (!start.isEmpty() && !end.isEmpty())
         args << end;
 
-    show_loading(tr("Fetching ADB %1 for %2…").arg(cat.label, economy));
+    show_loading(tr("Fetching ADB %1 for %2…").arg(econ_labels::preset(cat.label), economy));
     execute_query(kAdbSourceId, kAdbScript, cat.command, args,
                   "adb_" + cat.command + "_" + economy + "_" + indicator);
 }

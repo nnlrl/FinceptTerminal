@@ -65,7 +65,7 @@ void EconomicCalendarPanel::build_controls(QHBoxLayout* thl) {
     };
 
     date_edit_ = new QDateEdit(QDate::currentDate());
-    date_edit_->setDisplayFormat("MMM dd yyyy");
+    date_edit_->setDisplayFormat("yyyy-MM-dd");
     date_edit_->setCalendarPopup(true);
     date_edit_->setMinimumHeight(26);
     set_text_width(date_edit_, 120);
@@ -87,7 +87,7 @@ void EconomicCalendarPanel::on_fetch() {
     const QDate date = date_edit_->date();
     const QString iso = date.toString(Qt::ISODate);
 
-    show_loading(tr("Fetching economic calendar for %1…").arg(date.toString("MMM d, yyyy")));
+    show_loading(tr("Fetching economic calendar for %1…").arg(date.toString(Qt::ISODate)));
 
     // economic_calendar.py day <date> — the script's <command> [args] form.
     execute_query(kEconomicCalendarSourceId, kEconomicCalendarScript, QStringLiteral("day"), {iso},
@@ -131,7 +131,7 @@ void EconomicCalendarPanel::on_result(const QString& request_id, const services:
         return;
     }
 
-    const QString date_str = date_edit_->date().toString("MMM d, yyyy");
+    const QString date_str = date_edit_->date().toString(Qt::ISODate);
     const int total = result.data["events_count"].toInt(events.size());
     const QString title = tr("Economic Calendar — %1  (%2 events)").arg(date_str).arg(total);
 

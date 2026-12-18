@@ -12,6 +12,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMap>
+#include <QPushButton>
 #include <QScrollArea>
 #include <QStackedWidget>
 #include <QWidget>
@@ -72,7 +73,7 @@ class EconomicsScreen : public QWidget, public IStatefulScreen, public ISectionL
         QString id;
         QString label;
         QString color;
-        QWidget* badge = nullptr;
+        QPushButton* badge = nullptr;
         EconPanelBase* panel = nullptr;
     };
     QList<SourceEntry> sources_;

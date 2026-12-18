@@ -583,7 +583,7 @@ void FinOverviewPage::fill_selected() {
         QString t = tr("%1 revenue %2").arg(per, fin_money(rev, ccy));
         const double g = M("revenue_growth");
         if (fo_ok(g))
-            t += QStringLiteral(" (%1 YoY)").arg(fin_pct_signed(g));
+            t += tr(" (%1 YoY)").arg(fin_pct_signed(g));
         if (fin)
             t += tr(" · net margin %1 · pretax margin %2").arg(pct(M("net_margin")), pct(M("pretax_margin")));
         else

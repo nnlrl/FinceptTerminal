@@ -1,6 +1,7 @@
 // src/services/dbnomics/DBnomicsDecode.cpp
 #include "services/dbnomics/DBnomicsDecode.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QJsonValue>
@@ -149,7 +150,7 @@ DbnObservationsResult decode_observations(const QJsonDocument& response, const Q
     const QJsonObject root = response.object();
     const QJsonArray docs = root.value(QLatin1String("series")).toObject().value(QLatin1String("docs")).toArray();
     if (docs.isEmpty()) {
-        out.error = QStringLiteral("No data returned for series");
+        out.error = QCoreApplication::translate("DBnomicsDecode", "No data returned for series");
         return out;
     }
     const QJsonObject doc = docs.at(0).toObject();

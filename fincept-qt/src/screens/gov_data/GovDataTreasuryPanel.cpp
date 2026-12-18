@@ -2,6 +2,7 @@
 #include "screens/gov_data/GovDataTreasuryPanel.h"
 
 #include "core/logging/Logger.h"
+#include "screens/economics/panels/EconLabels.h"
 #include "screens/gov_data/GovDataProviderPanel.h"
 #include "screens/gov_data/GovTableModel.h"
 #include "services/gov_data/GovDataService.h"
@@ -44,7 +45,7 @@ QString treasury_extra_qss() {
 }
 
 QString treasury_date_text(const QDate& d) {
-    return QLocale().toString(d, QStringLiteral("d MMM yyyy"));
+    return d.toString(Qt::ISODate);
 }
 
 QString treasury_pct(const QJsonValue& v) {
@@ -154,7 +155,8 @@ void GovDataTreasuryPanel::build_pane(QWidget* parent) {
     prices_model_ = gov::make_model(kGovDataTreasuryColor, this);
     prices_model_->set_columns({
         {.text = field("cusip")},
-        {.text = field("type"), .ink = Ink::Accent},
+        {.text = [](const QJsonObject& r) { return econ_labels::treasury_type(r.value("type").toString()); },
+         .ink = Ink::Accent},
         {.text = pct("rate"), .align = right},
         {.text = field_or_dash("maturity")},
         {.text = num("bid"), .align = right},
@@ -170,23 +172,26 @@ void GovDataTreasuryPanel::build_pane(QWidget* parent) {
     auctions_model_ = gov::make_model(kGovDataTreasuryColor, this);
     auctions_model_->set_columns({
         {.text = field("cusip")},
-        {.text = field("type"), .ink = Ink::Accent},
+        {.text = [](const QJsonObject& r) { return econ_labels::treasury_type(r.value("type").toString()); },
+         .ink = Ink::Accent},
         {.text = field("term")},
         {.text = field_or_dash("date")},
         {.text = pct("rate"), .align = right},
         {.text = num("price"), .align = right},
-        {.text = [](const QJsonObject& r) {
-             const QJsonValue btc = r.value(QStringLiteral("btc"));
-             return btc.isDouble() ? fmt::ratio(btc.toDouble()) : fmt::placeholder();
-         },
+        {.text =
+             [](const QJsonObject& r) {
+                 const QJsonValue btc = r.value(QStringLiteral("btc"));
+                 return btc.isDouble() ? fmt::ratio(btc.toDouble()) : fmt::placeholder();
+             },
          .align = right},
         // Offering amounts are US dollars (the currency of every Treasury security).
-        {.text = [](const QJsonObject& r) {
-             const QJsonValue offering = r.value(QStringLiteral("offering"));
-             return offering.isDouble() && offering.toDouble() > 0
-                        ? fmt::money(offering.toDouble(), QStringLiteral("USD"), fmt::Compact::FromSettings)
-                        : fmt::placeholder();
-         },
+        {.text =
+             [](const QJsonObject& r) {
+                 const QJsonValue offering = r.value(QStringLiteral("offering"));
+                 return offering.isDouble() && offering.toDouble() > 0
+                            ? fmt::money(offering.toDouble(), QStringLiteral("USD"), fmt::Compact::FromSettings)
+                            : fmt::placeholder();
+             },
          .align = right},
     });
     auctions_table_ = gov::make_table_view(content_stack_, auctions_model_);
@@ -710,7 +715,7 @@ void GovDataTreasuryPanel::populate_summary(const QJsonObject& json) {
         gov::TableFill fill(type_breakdown_table_, int(types.size()));
         int row = 0;
         for (auto it = types.begin(); it != types.end(); ++it, ++row) {
-            auto* name_item = new QTableWidgetItem(it.key());
+            auto* name_item = new QTableWidgetItem(econ_labels::treasury_type(it.key()));
             name_item->setForeground(accent);
             type_breakdown_table_->setItem(row, 0, name_item);
             auto* count_item = new QTableWidgetItem(fmt::quantity(gov::integer(it.value(), 0)));

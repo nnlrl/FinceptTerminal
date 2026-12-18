@@ -326,7 +326,7 @@ void FinRatiosPage::build_ui() {
     scroll->setObjectName(QStringLiteral("finScroll"));
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
-    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     auto* col = new QWidget(scroll);
     col->setObjectName(QStringLiteral("finScrollBody"));
     auto* cl = new QVBoxLayout(col);
@@ -416,15 +416,9 @@ void FinRatiosPage::fit_columns() {
     const QFontMetrics fm(ui::fonts::font(-2));
     const int ch = fm.horizontalAdvance(QLatin1Char('0'));
     auto* h = view_->horizontalHeader();
-    h->setSectionResizeMode(0, QHeaderView::Stretch);
-    const int n = model_->period_count();
-    const int w = std::max(ch * 10, fm.horizontalAdvance(QStringLiteral("LTM Q4 FY26")) + 16);
-    for (int c = 1; c <= n; ++c) {
-        h->setSectionResizeMode(c, QHeaderView::Fixed);
-        view_->setColumnWidth(c, w);
-    }
-    h->setSectionResizeMode(n + 1, QHeaderView::Fixed);
-    view_->setColumnWidth(n + 1, ch * 11);
+    h->setMinimumSectionSize(ch * 9);
+    h->setSectionResizeMode(QHeaderView::ResizeToContents);
+    view_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     view_->verticalHeader()->setDefaultSectionSize(ui::metrics::height(24));
 }
 
@@ -463,6 +457,7 @@ QLabel* FinRatiosPage::cell(ScoreCard& card, int row, int col) {
         l->setObjectName(col == 1 ? QStringLiteral("finKey") : QStringLiteral("finVal"));
         if (col == 2)
             l->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+        l->setWordWrap(col == 1);
         card.rows->addWidget(l, row, col);
         card.cells[key] = l;
     }
@@ -503,6 +498,7 @@ void FinRatiosPage::fill_quality() {
         QLabel*& l = quality_cells_[key];
         if (!l) {
             l = new QLabel(quality_rows_->parentWidget());
+            l->setWordWrap(c == 0 || c == 3);
             quality_rows_->addWidget(l, r, c);
             if (c == 1)
                 l->setAlignment(Qt::AlignRight | Qt::AlignVCenter);

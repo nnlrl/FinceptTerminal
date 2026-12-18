@@ -3,6 +3,7 @@
 // MarketDataNodes "FRED Economic Data" workflow node.
 #pragma once
 
+#include <QCoreApplication>
 #include <QPair>
 #include <QString>
 #include <QStringList>
@@ -17,24 +18,24 @@ struct FredPreset {
 
 inline const QVector<FredPreset>& fred_presets() {
     static const QVector<FredPreset> kPresets = {
-        {"-- Custom series ID --", ""},
-        {"Real GDP (GDPC1)", "GDPC1"},
-        {"Nominal GDP (GDP)", "GDP"},
-        {"CPI All Items (CPIAUCSL)", "CPIAUCSL"},
-        {"Core CPI (CPILFESL)", "CPILFESL"},
-        {"Unemployment Rate (UNRATE)", "UNRATE"},
-        {"Federal Funds Rate (FEDFUNDS)", "FEDFUNDS"},
-        {"10-Year Treasury Yield (DGS10)", "DGS10"},
-        {"2-Year Treasury Yield (DGS2)", "DGS2"},
-        {"30-Year Mortgage Rate (MORTGAGE30US)", "MORTGAGE30US"},
-        {"M2 Money Supply (M2SL)", "M2SL"},
-        {"Personal Savings Rate (PSAVERT)", "PSAVERT"},
-        {"Industrial Production (INDPRO)", "INDPRO"},
-        {"Retail Sales (RSXFS)", "RSXFS"},
-        {"Housing Starts (HOUST)", "HOUST"},
-        {"Trade Balance (BOPGSTB)", "BOPGSTB"},
-        {"VIX Volatility Index (VIXCLS)", "VIXCLS"},
-        {"S&P 500 (SP500)", "SP500"},
+        {QT_TRANSLATE_NOOP("EconPreset", "-- Custom series ID --"), ""},
+        {QT_TRANSLATE_NOOP("EconPreset", "Real GDP (GDPC1)"), "GDPC1"},
+        {QT_TRANSLATE_NOOP("EconPreset", "Nominal GDP (GDP)"), "GDP"},
+        {QT_TRANSLATE_NOOP("EconPreset", "CPI All Items (CPIAUCSL)"), "CPIAUCSL"},
+        {QT_TRANSLATE_NOOP("EconPreset", "Core CPI (CPILFESL)"), "CPILFESL"},
+        {QT_TRANSLATE_NOOP("EconPreset", "Unemployment Rate (UNRATE)"), "UNRATE"},
+        {QT_TRANSLATE_NOOP("EconPreset", "Federal Funds Rate (FEDFUNDS)"), "FEDFUNDS"},
+        {QT_TRANSLATE_NOOP("EconPreset", "10-Year Treasury Yield (DGS10)"), "DGS10"},
+        {QT_TRANSLATE_NOOP("EconPreset", "2-Year Treasury Yield (DGS2)"), "DGS2"},
+        {QT_TRANSLATE_NOOP("EconPreset", "30-Year Mortgage Rate (MORTGAGE30US)"), "MORTGAGE30US"},
+        {QT_TRANSLATE_NOOP("EconPreset", "M2 Money Supply (M2SL)"), "M2SL"},
+        {QT_TRANSLATE_NOOP("EconPreset", "Personal Savings Rate (PSAVERT)"), "PSAVERT"},
+        {QT_TRANSLATE_NOOP("EconPreset", "Industrial Production (INDPRO)"), "INDPRO"},
+        {QT_TRANSLATE_NOOP("EconPreset", "Retail Sales (RSXFS)"), "RSXFS"},
+        {QT_TRANSLATE_NOOP("EconPreset", "Housing Starts (HOUST)"), "HOUST"},
+        {QT_TRANSLATE_NOOP("EconPreset", "Trade Balance (BOPGSTB)"), "BOPGSTB"},
+        {QT_TRANSLATE_NOOP("EconPreset", "VIX Volatility Index (VIXCLS)"), "VIXCLS"},
+        {QT_TRANSLATE_NOOP("EconPreset", "S&P 500 (SP500)"), "SP500"},
     };
     return kPresets;
 }
