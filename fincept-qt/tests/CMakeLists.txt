@@ -150,6 +150,10 @@ fincept_add_test(tst_equity_language tst_equity_language.cpp
 add_dependencies(tst_equity_language FinceptTerminal_lrelease)
 target_compile_definitions(tst_equity_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 
+fincept_add_test(tst_equity_order_labels tst_equity_order_labels.cpp)
+add_dependencies(tst_equity_order_labels FinceptTerminal_lrelease)
+target_compile_definitions(tst_equity_order_labels PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 # src/screens/equity_trading/EquitySymbolMap.h — header-only, zero app sources
 # (Qt Core only, despite living under screens/). Broker symbol -> Yahoo ticker and
 # chart timeframe -> Yahoo history request for the Equity Trading public feed.
@@ -1559,6 +1563,8 @@ fincept_add_test(tst_china_equity_feed
     "${PROJECT_SOURCE_DIR}/src/services/equity_market_data/ChinaEquityFeed.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/market/MarketSessions.cpp")
 target_link_libraries(tst_china_equity_feed PRIVATE Qt6::Network)
+add_dependencies(tst_china_equity_feed FinceptTerminal_lrelease)
+target_compile_definitions(tst_china_equity_feed PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 
 fincept_add_test(tst_china_trade_archive
     tst_china_trade_archive.cpp

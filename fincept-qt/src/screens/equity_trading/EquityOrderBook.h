@@ -58,6 +58,7 @@ class EquityOrderBook : public QWidget {
     void changeEvent(QEvent* event) override;
 
   private:
+    void update_badge();
     void rebuild_cache();
     void retranslateUi();
     // Sizes the header and the painted bands for the active font and pins the

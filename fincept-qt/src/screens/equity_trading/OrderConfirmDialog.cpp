@@ -6,6 +6,7 @@
 #include "trading/AccountManager.h"
 #include "trading/BrokerInterface.h"
 #include "trading/BrokerRegistry.h"
+#include "trading/OrderLabels.h"
 #include "ui/formatting/NumberFormat.h"
 #include "ui/theme/Theme.h"
 
@@ -42,20 +43,6 @@ constexpr int kMarginFetchTimeoutMs = 5000;
 // (missing decimal point, wrong tick). Raise a banner rather than silently
 // sending it.
 constexpr double kFatFingerPct = 10.0;
-
-QString type_str(OrderType t) {
-    switch (t) {
-        case OrderType::Market:
-            return QStringLiteral("MARKET");
-        case OrderType::Limit:
-            return QStringLiteral("LIMIT");
-        case OrderType::StopLoss:
-            return QStringLiteral("SL-M");
-        case OrderType::StopLossLimit:
-            return QStringLiteral("SL");
-    }
-    return QStringLiteral("MARKET");
-}
 
 // The broker account's currency (its profile's): margin and the converted value are in it.
 QString account_currency_of(const QString& account_id) {
@@ -175,7 +162,7 @@ OrderConfirmDialog::OrderConfirmDialog(QWidget* parent, const UnifiedOrder& orde
     // previously invisible here even though it always reaches the broker.
     add_row(tr("Product"), QString::fromLatin1(trading::product_to_broker_str(order.product_type)));
     add_row(tr("Quantity"), equity::format_quantity(order.quantity));
-    add_row(tr("Type"), type_str(order.order_type));
+    add_row(tr("Type"), trading::order_labels::type(trading::order_type_str(order.order_type)));
     if (needs_limit(order.order_type))
         add_row(tr("Limit price"), px(order.price));
     if (needs_trigger(order.order_type) || order.stop_price > 0)
