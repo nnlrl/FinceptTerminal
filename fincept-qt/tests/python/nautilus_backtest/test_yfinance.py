@@ -26,7 +26,7 @@ def history_frame():
     index = pd.to_datetime(["2024-03-08", "2024-03-11"]).tz_localize("America/New_York")
     return pd.DataFrame({
         "Open": [511.250000001, 510.25], "High": [512.0, 512.0],
-        "Low": [509.0, 509.0], "Close": [511.11, 511.42],
+        "Low": [509.0, 509.0], "Close": [511.110001, 511.420001],
         "Adj Close": [490.10, 492.25], "Volume": [12345, 43210],
     }, index=index)
 
@@ -66,7 +66,7 @@ def test_default_daily_ingestion_caches_and_reads_the_same_snapshot(cli, monkeyp
     assert (first.ts_event, first.ts_init) == (1709874000000000000, 1709960400000000000)
     assert (second.ts_event, second.ts_init) == (1710129600000000000, 1710216000000000000)
     assert str(first.open) == "511.250000"
-    assert str(first.close) == "511.110000"
+    assert str(first.close) == "511.110001"
 
     repeated = cli.execute(["ingest_data"], json.dumps(HISTORY))
     assert repeated["snapshot_id"] == result["snapshot_id"]
@@ -75,6 +75,16 @@ def test_default_daily_ingestion_caches_and_reads_the_same_snapshot(cli, monkeyp
     assert cli.execute(["--mcp", "validate_strategy"], json.dumps({
         "strategy": STRATEGY, "data": selector,
     })) == {"valid": True}
+    run = cli.execute(["run_backtest"], json.dumps({
+        "data": selector,
+        "strategy": {"path": str(Path(__file__).with_name("schedule_strategy.py")),
+                     "parameters": {"orders": {"1": 10, "2": -10}}},
+    }))
+    assert run["metrics"]["fill_count"] == 2
+    assert run["metrics"]["net_pnl"] == "3.10"
+    monkeypatch.setenv("FINCEPT_NAUTILUS_DEFAULT_SOURCE", "schwab")
+    replay = cli.execute(["replay"], json.dumps({"run_id": run["run_id"]}))
+    assert replay["metrics"] == run["metrics"]
     assert len(requests) == 1
 
 

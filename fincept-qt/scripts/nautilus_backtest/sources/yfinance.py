@@ -29,7 +29,7 @@ class YahooFinance(HistoricalSource):
     def variant(self, granularity: str) -> dict:
         return {"feed": "yahoo_finance", "session": "regular", "currency": "USD",
                 "adjustment": "split_adjusted_no_dividends", "bar_availability": "bucket_end",
-                "normalization": 1}
+                "price_increment": "0.000001", "normalization": 1}
 
     def effective_end(self, series: Series, now_ns: int) -> int:
         return ny_midnight(now_ns)
@@ -85,10 +85,13 @@ class YahooFinance(HistoricalSource):
                 prices = [Decimal(str(value)) for value in (opening, high, low, closing)]
                 if not all(number.is_finite() and 0 < number <= 1_000_000_000 for number in prices):
                     raise ValueError
-                op, hi, lo, cl = (Price.from_str(format(number, f".{series.precision}f")) for number in prices)
+                op, hi, lo, cl = prices
                 integer_volume = int(volume)
-                if (not 0 < lo <= min(op, cl) <= max(op, cl) <= hi
+                if (not lo <= min(op, cl) <= max(op, cl) <= hi
                         or integer_volume != volume or not 0 <= integer_volume < 2**63):
+                    raise ValueError
+                op, hi, lo, cl = (Price.from_str(format(number, f".{series.precision}f")) for number in prices)
+                if lo.as_decimal() <= 0:
                     raise ValueError
                 available = ny_midnight(ts, next_day=True)
                 rows.append(Bar(bar_type, op, hi, lo, cl, Quantity.from_int(integer_volume), ts, available))

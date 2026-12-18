@@ -49,8 +49,9 @@ JSON
 Yahoo Finance provides credential-free regular-session daily OHLCV for US
 equities and ETFs. `auto_adjust=False` preserves Yahoo's split-adjusted OHLC
 without applying dividend adjustment from Adjusted Close. The variant is
-`split_adjusted_no_dividends`. Select bars by their New York midnight bucket
-start, with an exclusive end. A daily bar becomes visible to strategies at the
+`split_adjusted_no_dividends`. Prices are rounded to six decimal places;
+the simulated instrument uses that increment to allow fills at split-adjusted
+sub-cent prices. Select bars by their New York midnight bucket start, with an exclusive end. A daily bar becomes visible to strategies at the
 next New York midnight, and ingestion rejects ranges ending after the current
 New York midnight. [yfinance history](https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html)
 [Yahoo Finance price adjustment](https://help.yahoo.com/kb/SLN28256.html)

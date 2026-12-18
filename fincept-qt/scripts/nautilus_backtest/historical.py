@@ -105,7 +105,7 @@ class Series:
     def instrument(self) -> Equity:
         ticker = Symbol(self.symbol)
         instrument_id = InstrumentId(ticker, Venue("SIM"))
-        increment = Price.from_str(format(0.01, f".{self.precision}f"))
+        increment = Price.from_str(self.variant.get("price_increment", format(0.01, f".{self.precision}f")))
         return Equity(instrument_id, ticker, Currency.from_str("USD"), self.precision, increment, 0, 0)
 
     @property

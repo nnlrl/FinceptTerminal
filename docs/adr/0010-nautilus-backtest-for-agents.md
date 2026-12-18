@@ -170,8 +170,13 @@ against the actual release packaging before distribution.
 
 A credential-free SPY import returned two native daily bars for March 8 and
 11, 2024, in an isolated Python 3.13 environment. This interval spans the
-New York daylight-saving transition. Offline tests cover timestamp conversion,
-local snapshot reuse, rate limiting and malformed provider responses.
+New York daylight-saving transition. A Docker-isolated backtest bought ten
+shares at 511.720001 and sold at 511.279999, giving −$4.40 with zero fees.
+The simulated Yahoo instrument uses a $0.000001 increment to support
+split-adjusted sub-cent prices. Replaying after switching the default to Schwab
+produced byte-identical fills, equity, metrics and manifest files. Offline
+tests cover timestamp conversion, local snapshot reuse, rate limiting and
+malformed provider responses.
 
 ### Account-dependent results
 
