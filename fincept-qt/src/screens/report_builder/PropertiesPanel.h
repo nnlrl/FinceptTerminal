@@ -111,12 +111,6 @@ class PropertiesPanel : public QWidget {
     int format_column_block_ = 0;
 
     // Document page (for retranslate).
-    report::ReportMetadata doc_meta_;
-    report::ReportTheme doc_theme_;
-    int doc_blocks_ = 0;
-    int doc_pages_ = 1;
-    qint64 doc_library_id_ = 0;
-    QString doc_file_;
 };
 
 } // namespace fincept::screens

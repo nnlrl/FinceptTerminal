@@ -149,6 +149,28 @@ class TstEmptyStateTabChain : public QObject {
         QVERIFY(readable);
     }
 
+    void wrapped_notice_fits_its_border() {
+        using fincept::ui::EmptyState;
+        auto& theme = fincept::ui::ThemeManager::instance();
+        theme.apply_font("Helvetica", 18);
+        EmptyState es;
+        auto spec = EmptyState::no_data_spec(QStringLiteral("准备就绪"), QStringLiteral("选择参赛模型"));
+        spec.note = QStringLiteral("尚未配置服务商密钥。Fincept LLM（消耗点数）和本地 Ollama 无需密钥，"
+                                   "可在“设置 → 大语言模型配置”中添加密钥。");
+        es.apply(spec);
+        es.resize(1024, 430);
+        es.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&es));
+        for (int width : {1024, 615, 400}) {
+            es.resize(width, 430);
+            QCoreApplication::processEvents();
+            auto* note = es.findChild<QLabel*>("feEsNote");
+            QVERIFY(note && note->isVisible());
+            QVERIFY(note->height() >= note->heightForWidth(note->width()));
+        }
+        theme.apply_font("Helvetica", fincept::ui::ThemeManager::kDefaultFontPx);
+    }
+
     void moved_between_windows() {
         QWidget a;
         QWidget b;

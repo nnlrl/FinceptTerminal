@@ -105553,6 +105553,14 @@ X-API-Key: xyz</translation>
         <source>MACRO</source>
         <translation>宏观</translation>
     </message>
+    <message>
+        <source>key set</source>
+        <translation>已设置密钥</translation>
+    </message>
+    <message>
+        <source>Settings → Credentials</source>
+        <translation>设置 → 凭据</translation>
+    </message>
 </context>
 <context>
     <name>fincept::surface::SurfaceControlPanel</name>
@@ -186978,6 +186986,40 @@ Type $AAPL to link a ticker.</source>
     <message>
         <source>No data</source>
         <translation>暂无数据</translation>
+    </message>
+</context>
+<context>
+    <name>DiagnosticText</name>
+    <message>
+        <source>Network error: %1</source>
+        <translation>网络错误：%1</translation>
+    </message>
+    <message>
+        <source>The Yahoo Finance library is not installed.</source>
+        <translation>尚未安装 Yahoo Finance 库。</translation>
+    </message>
+</context>
+<context>
+    <name>HarnessBeta</name>
+    <message>
+        <source>Written from the Gemini CLI documentation and source; not yet checked against a recorded run</source>
+        <translation>依据 Gemini CLI 文档和源码编写，尚未对照实际运行记录验证</translation>
+    </message>
+    <message>
+        <source>Written from the Copilot CLI command reference; plain-text output only; not yet checked against a recorded run</source>
+        <translation>依据 Copilot CLI 命令参考编写，仅支持纯文本输出，尚未对照实际运行记录验证</translation>
+    </message>
+    <message>
+        <source>Written from the Qwen Code headless documentation; not yet checked against a recorded run</source>
+        <translation>依据 Qwen Code 无界面模式文档编写，尚未对照实际运行记录验证</translation>
+    </message>
+    <message>
+        <source>Written from Cursor's CLI documentation; not yet checked against a recorded run</source>
+        <translation>依据 Cursor CLI 文档编写，尚未对照实际运行记录验证</translation>
+    </message>
+    <message>
+        <source>Written from grok --help; not yet checked against a recorded run</source>
+        <translation>依据 grok --help 编写，尚未对照实际运行记录验证</translation>
     </message>
 </context>
 </TS>

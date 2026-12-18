@@ -454,7 +454,7 @@ EmptyState::EmptyState(QWidget* parent) : QWidget(parent) {
     note_->setWordWrap(true);
     note_->setTextFormat(Qt::PlainText);
     note_->hide();
-    col->addWidget(note_, 0, Qt::AlignHCenter);
+    col->addWidget(note_);
 
     details_box_ = new QWidget(column_);
     details_box_->setObjectName(QStringLiteral("feEsDetails"));
@@ -975,7 +975,7 @@ empty_state_fit::Parts EmptyState::measure(int colw) const {
         p.message = es_height_for(message_, colw);
     if (!note_->text().isEmpty()) {
         note_->ensurePolished();
-        p.note = es_height_for(note_, std::min(colw, note_->sizeHint().width())); // centred at its own width
+        p.note = es_height_for(note_, colw);
     }
     if (technical_btn_ && !technical_.isEmpty()) {
         technical_btn_->ensurePolished();
@@ -1049,6 +1049,8 @@ void EmptyState::apply_fit() {
     es_set_shown(glyph_, glyph_->has_glyph() && full);
     es_set_shown(title_, has_title && stacked);
     es_set_shown(message_, !message_->text().isEmpty() && stacked);
+    if (!note_->text().isEmpty() && stacked)
+        note_->setMinimumHeight(es_height_for(note_, column_width()));
     es_set_shown(note_, !note_->text().isEmpty() && stacked);
     es_set_shown(details_box_, detail_rows_ > 0 && rows);
     es_set_shown(suggestions_box_, suggestions_shown_ > 0 && rows);

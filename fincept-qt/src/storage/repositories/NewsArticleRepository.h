@@ -18,6 +18,9 @@ class NewsArticleRepository : public BaseRepository<fincept::services::NewsArtic
     /// Call this off the UI thread — wraps in a single transaction for speed.
     Result<void> upsert_batch(const QVector<fincept::services::NewsArticle>& articles);
 
+    /// Create a missing bookmark row without reverting any newer feed revision.
+    Result<bool> toggle_saved(const services::NewsArticle& snapshot);
+
     /// Load articles newer than since_ts (unix seconds).
     /// Optional category filter ("" = all). Ordered newest-first.
     Result<QVector<fincept::services::NewsArticle>> load_recent(int64_t since_ts, const QString& category = {},
@@ -75,16 +78,17 @@ class NewsArticleRepository : public BaseRepository<fincept::services::NewsArtic
     /// when none is stored.
     Result<QString> load_analysis(const QString& url) const;
 
-    /// Shared by live and stored articles. Reads the local cache only, on a worker thread.
+    /// Shared by live and stored articles. The caller supplies any additional title matcher.
     using Matcher = std::function<bool(const services::NewsArticle&)>;
-    static Matcher search_matcher(const QString& text, bool include_translations = true);
+    static Matcher search_matcher(const QString& text, Matcher translated = {});
 
     /// Literal full-text search over original fields, tickers and permitted
-    /// cached headlines. Ranked hits first, then additional matches newest first.
+    /// cached headlines. With a supplied matcher, take the newest matches across all fields.
     Result<QVector<fincept::services::NewsArticle>> search_fts(const QString& query, int64_t since_ts = 0,
                                                                int limit = 500, Matcher matches = {}) const;
 
   private:
+    Result<void> store_batch(const QVector<services::NewsArticle>& articles, bool replace_existing);
     NewsArticleRepository() = default;
     static fincept::services::NewsArticle map_row(QSqlQuery& q);
     /// map_row + the v058 columns (sentiment_score, event_type, ticker_conf,

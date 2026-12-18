@@ -78,12 +78,12 @@ void AltInvestmentsScreen::setup_ui() {
     // at 44 characters the amount column was cut off at every window width.
     // 53: one more character for the date column's full text margins (DataGridEditor).
     const auto form_width = [panel_char]() { return std::max(360, panel_char() * 53); };
-    const auto apply_panel_widths = [left, center, right, panel_char, left_width, form_width]() {
-        left->setMinimumWidth(left_width());
+    const auto apply_panel_widths = [left, center, right, panel_char, form_width]() {
+        left->setMinimumWidth(170);
         left->setMaximumWidth(std::max(220, panel_char() * 34));
-        center->setMinimumWidth(form_width());
+        center->setMinimumWidth(300);
         center->setMaximumWidth(form_width() * 2);
-        right->setMinimumWidth(std::max(320, panel_char() * 40));
+        right->setMinimumWidth(310);
     };
     apply_panel_widths();
     connect(&ThemeManager::instance(), &ThemeManager::theme_changed, this,
@@ -97,7 +97,7 @@ void AltInvestmentsScreen::setup_ui() {
     splitter->setStretchFactor(0, 0);
     splitter->setStretchFactor(1, 0);
     splitter->setStretchFactor(2, 1);
-    splitter->setSizes({left_w, form_w, 4000});
+    splitter->setSizes({left_w, form_w, std::max(320, panel_char() * 40)});
 
     mode_stack_->addWidget(splitter);
     content->addWidget(mode_stack_, 1);
@@ -176,7 +176,7 @@ QWidget* AltInvestmentsScreen::create_center_panel(QWidget* parent) {
     outer->setObjectName("altCenterPanel");
     outer->setWidgetResizable(true);
     outer->setFrameShape(QFrame::NoFrame);
-    outer->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    outer->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
     auto* content = new QWidget(outer);
     content->setObjectName("altCenterContent");
@@ -336,11 +336,12 @@ QWidget* AltInvestmentsScreen::create_right_panel(QWidget* parent) {
     connect(copy_btn_, &QPushButton::clicked, this, &AltInvestmentsScreen::copy_result);
     connect(csv_btn_, &QPushButton::clicked, this, &AltInvestmentsScreen::export_csv);
     connect(image_btn_, &QPushButton::clicked, this, &AltInvestmentsScreen::export_image);
-    bl->addWidget(copy_btn_);
-    bl->addWidget(csv_btn_);
-    bl->addWidget(image_btn_);
-    bl->addWidget(report_btn_);
     vl->addWidget(bar);
+    auto* actions = new QHBoxLayout;
+    for (auto* action : {copy_btn_, csv_btn_, image_btn_})
+        actions->addWidget(action);
+    actions->addWidget(report_btn_);
+    vl->addLayout(actions);
 
     // ── The result: the shared never-blank pane around verdict line + result view ──
     // One view per analyzer + method; the first show of a view displays its remembered result

@@ -1,5 +1,8 @@
 #include "screens/news/NewsAnalyticsPanel.h"
 
+#include "services/news/NewsHeadlineService.h"
+#include "services/news/NewsService.h"
+
 #include "core/logging/Logger.h"
 #include "datahub/DataHub.h"
 #include "datahub/DataHubMetaTypes.h"
@@ -167,6 +170,13 @@ void NewsAnalyticsPanel::build_ui() {
     charts->setChildrenCollapsible(false);
     price_chart_ = new ui::TimeSeriesChart(charts);
     price_chart_->set_show_legend(false);
+    auto& headlines = services::NewsHeadlineService::instance();
+    const auto refresh_hover = [this] {
+        if (price_chart_->underMouse())
+            price_chart_->update();
+    };
+    connect(&headlines, &services::NewsHeadlineService::updated, price_chart_, refresh_hover);
+    connect(&headlines, &services::NewsHeadlineService::consent_changed, price_chart_, refresh_hover);
     price_chart_->set_zoom_enabled(true);
     price_chart_->hide();
     timeline_ = new ui::TimeSeriesChart(charts);
@@ -526,10 +536,25 @@ void NewsAnalyticsPanel::subscribe_market() {
             for (const auto& m : std::as_const(snap_.symbol_news)) {
                 if (pts.isEmpty() || m.ts * 1000.0 < pts.first().x())
                     continue;
-                QString tip = ui::formatting::date_time(m.ts) + QLatin1Char('\n') + m.headline;
-                if (!std::isnan(m.tone))
-                    tip += QLatin1Char('\n') + tr("Tone %1").arg(nap_tone_text(m.tone));
-                price_chart_->add_marker(static_cast<double>(m.ts) * 1000.0, sid, TSC::MarkerKind::News, {}, tip);
+                TSC::MarkerSpec marker;
+                marker.x = static_cast<double>(m.ts) * 1000.0;
+                marker.series = sid;
+                marker.kind = TSC::MarkerKind::News;
+                // Resolve only the hovered marker, using current consent.
+                marker.tooltip_provider = [m] {
+                    services::NewsArticle article;
+                    article.headline = m.headline;
+                    article.feed_id = m.feed_id;
+                    article.public_feed = m.public_feed;
+                    article.lang = m.lang;
+                    const auto pair = services::NewsHeadlineService::instance().request(article);
+                    QStringList lines{ui::formatting::date_time(m.ts)};
+                    lines.append(pair.lines());
+                    if (!std::isnan(m.tone))
+                        lines << tr("Tone %1").arg(nap_tone_text(m.tone));
+                    return lines.join(QLatin1Char('\n'));
+                };
+                price_chart_->add_marker(marker);
             }
             price_chart_->set_state(pts.isEmpty() ? TSC::State::Empty : TSC::State::Ready,
                                     pts.isEmpty() ? tr("No price history for %1").arg(sym) : QString());

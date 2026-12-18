@@ -354,12 +354,6 @@ void PropertiesPanel::show_document(const report::ReportMetadata& meta, const re
     flush_pending();
     current_id_ = 0;
     has_component_ = false;
-    doc_meta_ = meta;
-    doc_theme_ = theme;
-    doc_blocks_ = blocks;
-    doc_pages_ = pages;
-    doc_library_id_ = library_id;
-    doc_file_ = file_path;
     ui::EmptyState::Spec spec;
     spec.glyph = QStringLiteral("☰");
     spec.glyph_tone = ui::EmptyState::Tone::Accent;
@@ -1670,10 +1664,6 @@ void PropertiesPanel::changeEvent(QEvent* event) {
 void PropertiesPanel::retranslateUi() {
     theme_btn_->setText(tr("Report theme…"));
     vars_btn_->setText(tr("Variables…"));
-    if (has_component_)
-        show_component(last_component_);
-    else
-        show_document(doc_meta_, doc_theme_, doc_blocks_, doc_pages_, doc_library_id_, doc_file_);
 }
 
 } // namespace fincept::screens

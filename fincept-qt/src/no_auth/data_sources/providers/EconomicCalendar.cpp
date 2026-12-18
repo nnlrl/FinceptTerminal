@@ -1,3 +1,4 @@
+#include "core/i18n/DiagnosticText.h"
 #include "no_auth/data_sources/providers/EconomicCalendar.h"
 
 #include "network/http/HttpClient.h"
@@ -43,7 +44,7 @@ Result<EconomicCalendarFeed> parse_or_error(const Result<QJsonDocument>& respons
     if (response.is_ok())
         return parse(response.value());
     return Result<EconomicCalendarFeed>::err(QCoreApplication::translate("DataSources", "%1 request failed: %2")
-                                                 .arg(provider, QString::fromStdString(response.error()))
+                                                 .arg(provider, fincept::i18n::diagnostic_text(QString::fromStdString(response.error())))
                                                  .toStdString());
 }
 

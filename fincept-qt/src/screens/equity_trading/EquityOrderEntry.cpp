@@ -858,6 +858,18 @@ void EquityOrderEntry::sync_price_currency() {
     update_cost_preview();
 }
 
+void EquityOrderEntry::render_simulator_labels() {
+    // Keep the product index, balance, quote and draft untouched on language changes.
+    QSignalBlocker block(product_combo_);
+    product_types_ = {{tr("Intraday — squared off at the close"), trading::ProductType::Intraday},
+                      {tr("Delivery — carried overnight"), trading::ProductType::Delivery}};
+    brokerage_label_->setText(tr("Simulated: 0.05% fee per fill, no slippage model."));
+    sim_note_->setText(tr("Paper account \xE2\x80\x94 fills are SIMULATED at delayed public prices "
+                          "(typically 15 min). No order reaches a broker or an exchange."));
+    for (int i = 0; i < product_types_.size(); ++i)
+        product_combo_->setItemText(i, product_types_[i].label);
+}
+
 void EquityOrderEntry::set_builtin_mode(bool on, const QString& account_currency) {
     builtin_mode_ = on;
     if (!account_currency.isEmpty())
@@ -865,21 +877,16 @@ void EquityOrderEntry::set_builtin_mode(bool on, const QString& account_currency
     if (on) {
         // Products of the simulator: intraday squares off at the venue's close,
         // delivery carries overnight. No broker exchange list: the instrument's venue.
-        product_types_ = {{tr("Intraday — squared off at the close"), trading::ProductType::Intraday},
-                          {tr("Delivery — carried overnight"), trading::ProductType::Delivery}};
         {
             QSignalBlocker block(product_combo_);
             product_combo_->clear();
-            for (const auto& pt : product_types_)
-                product_combo_->addItem(pt.label);
+            product_combo_->addItems({QString(), QString()});
+            render_simulator_labels();
             product_combo_->setCurrentIndex(1); // delivery: the safe default for a cash account
         }
-        brokerage_label_->setText(tr("Simulated: 0.05% fee per fill, no slippage model."));
         broker_id_.clear(); // never a broker margin call
         account_id_.clear();
         margin_label_->hide();
-        sim_note_->setText(tr("Paper account \xE2\x80\x94 fills are SIMULATED at delayed public prices "
-                              "(typically 15 min). No order reaches a broker or an exchange."));
         balance_ = 0;
         balance_set_ = false;
         render_balance_label();
@@ -1758,8 +1765,17 @@ void EquityOrderEntry::retranslateUi() {
         buy_tab_->setText(tr("BUY"));
     if (sell_tab_)
         sell_tab_->setText(tr("SELL"));
-    if (submit_btn_)
-        submit_btn_->setText(is_buy_side_ ? tr("BUY %1").arg(current_symbol_) : tr("SELL %1").arg(current_symbol_));
+    if (submit_btn_) {
+        set_symbol_display(symbol_display_);
+        const auto shown = symbol_display_.isEmpty() ? current_symbol_ : symbol_display_.section(QStringLiteral(" · "), 0, 0);
+        submit_btn_->setAccessibleName(is_buy_side_ ? tr("Buy %1").arg(shown) : tr("Sell %1").arg(shown));
+    }
+    if (builtin_mode_) {
+        render_simulator_labels();
+        render_balance_label();
+        qty_edit_->setPlaceholderText(lot_known_ && lot_size_ > 1.0 ? tr("Lot of %1").arg(format_quantity(lot_size_))
+                                                                    : QStringLiteral("0"));
+    }
     if (broadcast_btn_) {
         broadcast_btn_->setText(tr("ALL"));
         broadcast_btn_->setToolTip(tr("Broadcast this order to multiple accounts"));

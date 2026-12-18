@@ -129,7 +129,7 @@ QVector<NewsArticle> NewsService::parse_rss_xml(const QByteArray& xml, const RSS
         a.region = feed.region;
         a.tier = feed.tier;
         a.lang = feed.lang; // prior for language detection in enrich_article
-        a.headline = item.title.left(200);
+        a.headline = item.title;
         if (a.headline.isEmpty())
             continue;
         a.summary = news_feed::clean_text(item.summary).left(kSummaryMaxChars);
@@ -143,9 +143,12 @@ QVector<NewsArticle> NewsService::parse_rss_xml(const QByteArray& xml, const RSS
             link = base.resolved(QUrl(link)).toString();
         a.link = is_web_url(link) ? link : QString();
 
-        a.id = stable_article_id(a.link, a.source, a.headline);
+        // Only the legacy ID used the first 200 UTF-16 units. Preserve that
+        // identity for saved stories, but never truncate the title itself.
+        const QString id_title = a.headline.left(200);
+        a.id = stable_article_id(a.link, a.source, id_title);
         if (ids_in_feed.contains(a.id))
-            a.id = stable_article_id(a.link + QLatin1Char('|') + a.headline, a.source, a.headline);
+            a.id = stable_article_id(a.link + QLatin1Char('|') + id_title, a.source, id_title);
         ids_in_feed.insert(a.id);
 
         // The feed dates none of its items: undated, aged from the first-seen

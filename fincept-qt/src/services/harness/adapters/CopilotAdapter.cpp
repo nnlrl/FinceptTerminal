@@ -74,8 +74,8 @@ CopilotAdapter::CopilotAdapter() {
     desc_.api_key_env_vars = copilot_token_vars();
     desc_.run_mcp_server_name = QString::fromLatin1(kMcpServerName); // "fincept_community" (EditionIdentity.h)
     desc_.beta = true;
-    desc_.beta_note = QStringLiteral("Written from the Copilot CLI command reference; plain-text output only; not yet "
-                                     "checked against a recorded run");
+    desc_.beta_note = QString::fromUtf8(QT_TRANSLATE_NOOP("HarnessBeta", "Written from the Copilot CLI command reference; plain-text output only; not yet "
+                                     "checked against a recorded run"));
 }
 
 QStringList CopilotAdapter::candidate_paths(const DetectContext& ctx) const {

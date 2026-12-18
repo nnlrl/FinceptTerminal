@@ -46,6 +46,7 @@ class NewsSidePanel : public QWidget {
     void update_signals(const QVector<services::CorrelationSignal>& sigs);
     void update_predictions(const QVector<services::PredictionMarket>& predictions);
     /// Bookmarks: the newest kSavedPreview, or all of them after "Show all".
+    void refresh_saved_articles(const QVector<services::NewsArticle>& articles);
     void update_saved(const QVector<services::NewsArticle>& saved);
     /// Deviations section note when the volume baseline is still being built
     /// (`observed_hours` of the 24 needed).

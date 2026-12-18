@@ -514,7 +514,10 @@ QWidget* make_qlib_dataset_bar(QWidget* panel, const QString& module_id, const Q
             info->setText(QuantModulePanel::tr("No local market data"));
             info->setToolTip(QString());
             update_btn->setVisible(false);
-            notice->setText(r.value("message").toString());
+            const auto message = r.value("message").toString();
+            notice->setText(message.startsWith(QLatin1String("No qlib market dataset is available yet."))
+                                ? qlib_dataset_guidance()
+                                : message);
             notice->show();
             ensure_form();
             form->show();

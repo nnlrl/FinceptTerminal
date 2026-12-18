@@ -75,7 +75,7 @@ void NodeCanvas::sync_empty_state() {
         return;
     const bool show = node_scene_ && node_scene_->is_empty();
     if (show)
-        empty_state_->setGeometry(viewport()->rect());
+        empty_state_->setGeometry(viewport()->geometry());
     empty_state_->setVisible(show);
 }
 
@@ -284,7 +284,7 @@ void NodeCanvas::resizeEvent(QResizeEvent* event) {
     // The first-run state covers the viewport (laid out before this handler runs).
     // isHidden(), not isVisible(): the canvas is sized before its window is shown.
     if (empty_state_ && !empty_state_->isHidden())
-        empty_state_->setGeometry(viewport()->rect());
+        empty_state_->setGeometry(viewport()->geometry());
 
     // Reposition minimap child widget if present
     for (auto* child : findChildren<QGraphicsView*>()) {

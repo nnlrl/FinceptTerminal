@@ -1136,7 +1136,8 @@ void TimeSeriesChart::paint_overlay(QPainter& p) {
 
     if (hovered) {
         QVector<chartkit::TooltipRow> mrows;
-        for (const auto& line : hovered->tooltip.split(QLatin1Char('\n'), Qt::SkipEmptyParts))
+        const QString tip = hovered->tooltip_provider ? hovered->tooltip_provider() : hovered->tooltip;
+        for (const auto& line : tip.split(QLatin1Char('\n'), Qt::SkipEmptyParts))
             mrows.append({QColor(), line, QString(), QColor()});
         const QString title = hovered->label.isEmpty() ? QString() : hovered->label;
         chartkit::draw_tooltip(p, rect(), d->mouse, title, mrows, format_time(hovered->x));

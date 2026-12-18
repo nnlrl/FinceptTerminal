@@ -1,5 +1,5 @@
 #include "core/config/AppSettings.h"
-#include "services/news/NewsHeadlineService.h"
+#include "services/news/NewsSearch.h"
 #include "storage/repositories/NewsArticleRepository.h"
 #include "storage/sqlite/CacheDatabase.h"
 #include "storage/sqlite/migrations/MigrationRunner.h"
@@ -16,6 +16,10 @@ class TestNewsSearch : public QObject {
 
     QTemporaryDir tmp_;
     NewsArticleRepository& repo_ = NewsArticleRepository::instance();
+
+    Result<QVector<NewsArticle>> history(const QString& query, qint64 since = 0, int limit = 500) {
+        return repo_.search_fts(query, since, limit, news_search_matcher(query));
+    }
 
   private slots:
     void initTestCase() {
@@ -109,6 +113,35 @@ class TestNewsSearch : public QObject {
         QVERIFY(repo_.search_fts("Fed", 100, 1).value().isEmpty());
     }
 
+    void stale_bookmark_does_not_replace_a_new_revision() {
+        NewsArticle stale;
+        stale.id = "old-detail";
+        stale.headline = "Old version";
+        stale.sort_ts = 500;
+        stale.source = "Daily";
+        NewsArticle revised = stale;
+        revised.headline = "New version";
+        revised.detail_text = "Correction";
+        QVERIFY(repo_.upsert_batch({revised}).is_ok());
+        QVERIFY(repo_.toggle_saved(stale).is_ok());
+        QCOMPARE(repo_.load_saved(1).value().first().detail_text, revised.detail_text);
+    }
+
+    void newest_translation_precedes_older_fts_hits() {
+        NewsArticle older;
+        older.id = "old-rates";
+        older.headline = "Policy update";
+        older.sort_ts = 501;
+        NewsArticle newer = older;
+        newer.headline = "政策更新";
+        newer.id = "new-rates";
+        newer.sort_ts = 502;
+        QVERIFY(repo_.upsert_batch({older, newer}).is_ok());
+        const auto matches = repo_.search_fts("Policy", 501, 1, [](const auto&) { return true; });
+        QVERIFY(matches.is_ok());
+        QCOMPARE(matches.value().first().id, newer.id);
+    }
+
     void live_and_history_keep_third_language_originals_and_distinct_sources() {
         NewsArticle first;
         first.id = "fr1";
@@ -132,29 +165,29 @@ class TestNewsSearch : public QObject {
             reply(true, target == "en" ? "Central bank lowers rates" : "央行下调利率", "fr");
         });
 
-        QVERIFY(!repo_.search_matcher("央行")(first));
-        QVERIFY(repo_.search_fts("央行", 1000).value().isEmpty());
+        QVERIFY(!news_search_matcher("央行")(first));
+        QVERIFY(history("央行", 1000).value().isEmpty());
         online.request(first);
-        QVERIFY(!repo_.search_matcher("央行")(second));
-        QCOMPARE(repo_.search_fts("央行", 1000, 1).value().size(), 1);
+        QVERIFY(!news_search_matcher("央行")(second));
+        QCOMPARE(history("央行", 1000, 1).value().size(), 1);
         online.request(second);
         for (const auto& query : {"BANQUE", "lowers", "下调"}) {
-            QVERIFY(repo_.search_matcher(query)(first));
-            QVERIFY(repo_.search_matcher(query)(second));
-            const auto matches = repo_.search_fts(query, 1000);
+            QVERIFY(news_search_matcher(query)(first));
+            QVERIFY(news_search_matcher(query)(second));
+            const auto matches = history(query, 1000);
             QVERIFY(matches.is_ok());
             QCOMPARE(matches.value().size(), 2);
             const QSet<QString> links{matches.value().at(0).link, matches.value().at(1).link};
             QCOMPARE(links, (QSet<QString>{first.link, second.link}));
-            QCOMPARE(repo_.search_fts(query, 1200).value().size(), 1);
+            QCOMPARE(history(query, 1200).value().size(), 1);
         }
 
         first.headline = "Révision du communiqué";
         QVERIFY(repo_.upsert_batch({first}).is_ok());
-        QVERIFY(!repo_.search_matcher("央行")(first));
-        QVERIFY(repo_.search_fts("央行", 1200).value().isEmpty());
-        QCOMPARE(repo_.search_fts("révision", 1200).value().size(), 1);
-        QCOMPARE(repo_.search_fts("央行", 1000, 1).value().first().id, second.id);
+        QVERIFY(!news_search_matcher("央行")(first));
+        QVERIFY(history("央行", 1200).value().isEmpty());
+        QCOMPARE(history("révision", 1200).value().size(), 1);
+        QCOMPARE(history("央行", 1000, 1).value().first().id, second.id);
         QCOMPARE(calls, 4);
     }
 
@@ -186,9 +219,9 @@ class TestNewsSearch : public QObject {
             QCOMPARE(calls, 1);
         }
         for (const auto& query : {"Fed", "美联储", "Washington", "Statement", "SPY"}) {
-            QVERIFY(repo_.search_matcher(query)(article));
+            QVERIFY(news_search_matcher(query)(article));
             for (const auto days : {7, 30}) {
-                const auto result = repo_.search_fts(query, now - days * day);
+                const auto result = history(query, now - days * day);
                 QVERIFY(result.is_ok());
                 QCOMPARE(result.value().size(), 1);
                 const auto& row = result.value().first();
@@ -197,7 +230,7 @@ class TestNewsSearch : public QObject {
                 QCOMPARE(row.headline, article.headline);
                 QCOMPARE(row.source, article.source);
             }
-            QVERIFY(repo_.search_fts(query, now - day).value().isEmpty());
+            QVERIFY(history(query, now - day).value().isEmpty());
         }
         if (restart.isEmpty()) {
             QCOMPARE(calls, 1);
@@ -211,13 +244,13 @@ class TestNewsSearch : public QObject {
             QVERIFY2(child.exitStatus() == QProcess::NormalExit && child.exitCode() == 0, child.readAll().constData());
             return;
         }
-        auto active_search = repo_.search_matcher("美联储");
+        auto active_search = news_search_matcher("美联储");
         QVERIFY(active_search(article));
         QVERIFY(service.set_auto_translate(feed, false));
         QVERIFY(!active_search(article));
-        QVERIFY(!repo_.search_matcher("美联储")(article));
-        QVERIFY(repo_.search_fts("美联储").value().isEmpty());
-        QCOMPARE(repo_.search_fts("Fed").value().size(), 1);
+        QVERIFY(!news_search_matcher("美联储")(article));
+        QVERIFY(history("美联储").value().isEmpty());
+        QCOMPARE(history("Fed").value().size(), 1);
         QCOMPARE(calls, 0);
     }
 };

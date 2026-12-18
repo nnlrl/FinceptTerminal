@@ -1,4 +1,5 @@
 // src/screens/dbnomics/DBnomicsScreen.cpp
+#include "core/i18n/DiagnosticText.h"
 #include "screens/dbnomics/DBnomicsScreen.h"
 
 #include "core/logging/Logger.h"
@@ -991,7 +992,7 @@ void DBnomicsScreen::on_service_error(const QString& context, const QString& mes
                           : context == QLatin1String("series")   ? tr("Series")
                           : context == QLatin1String("search")   ? tr("Search")
                                                                  : context;
-    set_status(tr("ERROR [%1]: %2").arg(label, message));
+    set_status(tr("ERROR [%1]: %2").arg(label, fincept::i18n::diagnostic_text(message)));
     // Stop any active loading state so it doesn't hang on error
     selection_panel_->set_providers_loading(false);
     selection_panel_->set_datasets_loading(false);

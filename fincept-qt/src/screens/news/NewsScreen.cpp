@@ -22,6 +22,7 @@
 #include "services/news/NewsCorrelationService.h"
 #include "services/news/NewsFeedParse.h"
 #include "services/news/NewsHeadlineService.h"
+#include "services/news/NewsSearch.h"
 #include "services/news/NewsNlpService.h"
 #include "services/news/NewsSymbolDirectory.h"
 #include "services/notifications/NotificationService.h"
@@ -702,8 +703,7 @@ void NewsScreen::connect_signals() {
         QPointer<NewsScreen> self = this;
         (void)QtConcurrent::run([self, article]() {
             auto& repo = fincept::NewsArticleRepository::instance();
-            (void)repo.upsert_batch({article});
-            auto r = repo.toggle_saved(article.id);
+            auto r = repo.toggle_saved(article);
             QVector<services::NewsArticle> saved;
             if (r.is_ok()) {
                 if (auto saved_r = repo.load_saved(); saved_r.is_ok())
@@ -863,8 +863,9 @@ void NewsScreen::connect_signals() {
             [this](QVector<services::NewsArticle> articles) {
                 if (!visible_ || loading_ || articles.isEmpty())
                     return; // a refresh of ours is running: its own callback delivers the list
-                if (articles.size() == all_articles_.size() && articles.first().id == all_articles_.first().id &&
-                    articles.last().id == all_articles_.last().id)
+                // The fetch callback and its paired signal share QVector storage.
+                // The same IDs can also arrive with corrected headlines or bodies.
+                if (articles.constData() == all_articles_.constData())
                     return; // the list our own refresh callback just applied
                 fold_into_stored();
                 all_articles_ = std::move(articles);
@@ -1737,6 +1738,7 @@ void NewsScreen::apply_filters_async() {
 
     QPointer<NewsScreen> self = this;
     // Implicitly shared — the merge of the two runs on the worker.
+    side_panel_->refresh_saved_articles(all_articles_);
     auto live_copy = all_articles_;
     auto stored_copy = stored_articles_;
     const QString category = active_category_;
@@ -1811,7 +1813,7 @@ void NewsScreen::apply_filters_async() {
                                                    .arg(QRegularExpression::escape(symbol_base)))
                           : QRegularExpression();
         const QString fts_query = symbol_mode ? symbol_base.toLower() : search_lower;
-        const auto matches = NewsArticleRepository::search_matcher(fts_query, !symbol_mode);
+        const auto matches = services::news_search_matcher(fts_query, !symbol_mode);
         // 7D/30D history merge — off the UI thread (Database hands out per-thread
         // connections). Rows from the DB carry their persisted tone (or "unknown").
         if (time_range == "7D" || time_range == "30D") {
@@ -1994,7 +1996,8 @@ void NewsScreen::apply_filters_async() {
                 for (const auto& a : std::as_const(in_range))
                     snap.symbol_news.append({a.sort_ts, a.headline,
                                              a.sentiment_scored ? a.sentiment_score
-                                                                : std::numeric_limits<double>::quiet_NaN()});
+                                                                : std::numeric_limits<double>::quiet_NaN(),
+                                             a.feed_id, a.public_feed, a.lang});
             }
             for (const auto& r : std::as_const(snap.tickers)) {
                 out->top_symbols.append(r.key);
