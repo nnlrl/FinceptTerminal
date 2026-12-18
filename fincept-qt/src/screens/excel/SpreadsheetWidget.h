@@ -151,6 +151,9 @@ class SpreadsheetWidget : public QWidget {
     /// The selection moved or changed size (status-bar summary refresh).
     void selection_changed();
 
+  protected:
+    void changeEvent(QEvent* event) override;
+
   private slots:
     void on_cell_changed(int row, int col);
     void on_current_cell_changed(int row, int col, int prev_row, int prev_col);
@@ -170,6 +173,7 @@ class SpreadsheetWidget : public QWidget {
     };
 
     void build_ui(int rows, int cols);
+    void retranslate_ui();
     void setup_headers(int cols);
     /// Size each column to its widest value (clamped). Measured from the source
     /// text so formulas don't have to be evaluated just to lay the grid out.
