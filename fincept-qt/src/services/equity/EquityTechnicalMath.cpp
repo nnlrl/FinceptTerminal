@@ -572,9 +572,11 @@ Rating technical_rating(const Bars& b) {
         ma_vote(QStringLiteral("SMA %1").arg(n), QStringLiteral("sma_%1").arg(n), sma(b.close, n));
         ma_vote(QStringLiteral("EMA %1").arg(n), QStringLiteral("ema_%1").arg(n), ema(b.close, n));
     }
-    ma_vote(QStringLiteral("Ichimoku Base (26)"), QStringLiteral("ichimoku_base"), ichimoku_base(b, 26));
+    ma_vote(QString::fromLatin1(QT_TRANSLATE_NOOP("EquityTechnicalMath", "Ichimoku Base (26)")),
+            QStringLiteral("ichimoku_base"), ichimoku_base(b, 26));
     ma_vote(QStringLiteral("VWMA 20"), QStringLiteral("vwma_20"), vwma(b.close, b.volume, 20));
-    ma_vote(QStringLiteral("Hull MA 9"), QStringLiteral("hma_9"), hma(b.close, 9));
+    ma_vote(QString::fromLatin1(QT_TRANSLATE_NOOP("EquityTechnicalMath", "Hull MA 9")),
+            QStringLiteral("hma_9"), hma(b.close, 9));
     finish_group(r.ma);
 
     // Oscillators: their own zones plus a direction test (no vote while it points the
@@ -588,7 +590,8 @@ Rating technical_rating(const Bars& b) {
     {
         const Stoch s = stochastic(b, 14, 3, 3);
         const double k = last_finite(s.k), d = last_finite(s.d);
-        add_vote(r.osc, QStringLiteral("Stochastic %K (14, 3, 3)"), QStringLiteral("stoch_k"), k,
+        add_vote(r.osc, QString::fromLatin1(QT_TRANSLATE_NOOP("EquityTechnicalMath", "Stochastic %K (14, 3, 3)")),
+                 QStringLiteral("stoch_k"), k,
                  !fin(d) ? 0 : (k < 20 && k > d) ? 1 : (k > 80 && k < d) ? -1 : 0);
     }
     {
@@ -609,13 +612,15 @@ Rating technical_rating(const Bars& b) {
     {
         const QVector<double> x = awesome_oscillator(b);
         const double v = last_finite(x), p = last_finite(x, 1);
-        add_vote(r.osc, QStringLiteral("Awesome Oscillator"), QStringLiteral("ao"), v,
+        add_vote(r.osc, QString::fromLatin1(QT_TRANSLATE_NOOP("EquityTechnicalMath", "Awesome Oscillator")),
+                 QStringLiteral("ao"), v,
                  (v > 0 && v > p) ? 1 : (v < 0 && v < p) ? -1 : 0);
     }
     {
         const QVector<double> x = momentum(b.close, 10);
         const double v = last_finite(x), p = last_finite(x, 1);
-        add_vote(r.osc, QStringLiteral("Momentum (10)"), QStringLiteral("mom"), v, v > p ? 1 : v < p ? -1 : 0);
+        add_vote(r.osc, QString::fromLatin1(QT_TRANSLATE_NOOP("EquityTechnicalMath", "Momentum (10)")),
+                 QStringLiteral("mom"), v, v > p ? 1 : v < p ? -1 : 0);
     }
     {
         const Macd m = macd(b.close, 12, 26, 9);
@@ -626,25 +631,29 @@ Rating technical_rating(const Bars& b) {
     {
         const Stoch s = stoch_rsi(b.close, 14, 14, 3, 3);
         const double k = last_finite(s.k), d = last_finite(s.d);
-        add_vote(r.osc, QStringLiteral("Stochastic RSI Fast"), QStringLiteral("stoch_rsi"), k,
+        add_vote(r.osc, QString::fromLatin1(QT_TRANSLATE_NOOP("EquityTechnicalMath", "Stochastic RSI Fast")),
+                 QStringLiteral("stoch_rsi"), k,
                  !fin(d) ? 0 : (k < 20 && k > d) ? 1 : (k > 80 && k < d) ? -1 : 0);
     }
     {
         const QVector<double> x = williams_r(b, 14);
         const double v = last_finite(x), p = last_finite(x, 1);
-        add_vote(r.osc, QStringLiteral("Williams %R (14)"), QStringLiteral("williams_r"), v,
+        add_vote(r.osc, QString::fromLatin1(QT_TRANSLATE_NOOP("EquityTechnicalMath", "Williams %R (14)")),
+                 QStringLiteral("williams_r"), v,
                  (v < -80 && v > p) ? 1 : (v > -20 && v < p) ? -1 : 0);
     }
     {
         const QVector<double> x = bull_bear_power(b, 13);
         const double v = last_finite(x), p = last_finite(x, 1);
-        add_vote(r.osc, QStringLiteral("Bull Bear Power"), QStringLiteral("bbp"), v,
+        add_vote(r.osc, QString::fromLatin1(QT_TRANSLATE_NOOP("EquityTechnicalMath", "Bull Bear Power")),
+                 QStringLiteral("bbp"), v,
                  (v > 0 && v > p) ? 1 : (v < 0 && v < p) ? -1 : 0);
     }
     {
         const QVector<double> x = ultimate_oscillator(b, 7, 14, 28);
         const double v = last_finite(x);
-        add_vote(r.osc, QStringLiteral("Ultimate Oscillator (7, 14, 28)"), QStringLiteral("uo"), v,
+        add_vote(r.osc, QString::fromLatin1(QT_TRANSLATE_NOOP("EquityTechnicalMath", "Ultimate Oscillator (7, 14, 28)")),
+                 QStringLiteral("uo"), v,
                  v > 70 ? 1 : v < 30 ? -1 : 0);
     }
     finish_group(r.osc);

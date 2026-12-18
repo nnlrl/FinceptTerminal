@@ -1,6 +1,7 @@
 #include "services/equity_market_data/ChinaEquityFeed.h"
 
 #include <QTest>
+#include <QTranslator>
 #include <QTimeZone>
 
 using namespace fincept::services::equity;
@@ -8,6 +9,25 @@ using namespace fincept::services::equity;
 class ChinaEquityFeedTest : public QObject {
     Q_OBJECT
   private slots:
+    void localized_market_depth_and_trade_granularity() {
+        QTranslator translator;
+        QVERIFY(translator.load(FINCEPT_ZH_QM));
+        QVERIFY(QCoreApplication::installTranslator(&translator));
+        const auto trades = china_equity_label(ChinaEquityChannel::Trades);
+        QVERIFY(trades.contains("分笔成交"));
+        QVERIFY(trades.contains("5 秒"));
+        QVERIFY(trades.contains("上海时间"));
+        QVERIFY(trades.contains("手"));
+        const auto book = china_equity_label(ChinaEquityChannel::Book);
+        QVERIFY(book.contains("五档盘口"));
+        QVERIFY(book.contains("3 秒"));
+        QVERIFY(book.contains("手"));
+        QVERIFY(china_equity_session_status("830799.BJ", {}).contains("北交所"));
+        QVERIFY(QString::fromStdString(parse_eastmoney_trades("{}", "000001.SZ").error()).contains("分笔成交"));
+        QCoreApplication::removeTranslator(&translator);
+        QVERIFY(china_equity_label(ChinaEquityChannel::Trades).contains("Split trades"));
+    }
+
     void shenzhen_tencent_snapshot() {
         constexpr auto response = R"(v_sz000001="51~Name~000001~12.09~12.08~12.05~1126803~556444~570358~12.08~923~12.07~3151~12.06~1664~12.05~2154~12.04~1522~12.09~4382~12.10~3163~12.11~5008~12.12~9148~12.13~5806~~20261210160600";)";
         const auto result = parse_tencent_book(response, "000001.SZ");

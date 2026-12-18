@@ -429,7 +429,8 @@ void CompanySnapshotService::connect_equity_once() {
             return;
         if (f.leg == QLatin1String("Info") && !it->info_done) {
             it->info_done = true;
-            it->info_error = f.message;
+            it->info_not_found = f.code == QLatin1String("not_found") ||
+                                 f.message.contains(QLatin1String("no company information"), Qt::CaseInsensitive);
         } else if (f.leg == QLatin1String("Financials") && !it->financials_done) {
             it->financials_done = true;
             it->financials_error = f.message;
@@ -555,7 +556,7 @@ void CompanySnapshotService::finish(const QString& symbol, bool timed_out) {
     if (timed_out)
         s.notes << tr("Some data did not arrive within %1 s; what arrived is shown.").arg(job.options.timeout_ms / 1000);
     if (!s.ok) {
-        if (!job.info_error.isEmpty() && job.info_error.contains(QLatin1String("no company information"), Qt::CaseInsensitive))
+        if (job.info_not_found)
             s.error = tr("No financial data found for %1. Enter the figures by hand.").arg(symbol);
         else if (timed_out)
             s.error = tr("No reply from the market data source for %1. Enter the figures by hand or try again.").arg(symbol);

@@ -6,6 +6,7 @@
 //
 // Part of the partial-class split of EquityTradingScreen.cpp.
 
+#include "core/instrument/VenueSymbols.h"
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
 #include "core/symbol/SymbolContext.h"
@@ -27,15 +28,15 @@
 #include "trading/ActionCenter.h"
 #include "trading/BrokerRegistry.h"
 #include "trading/DataStreamManager.h"
+#include "trading/OrderLabels.h"
 #include "trading/OrderMatcher.h"
 #include "trading/OrderSourceCapture.h"
 #include "trading/OrderThreadPool.h"
 #include "trading/PaperMarkService.h"
 #include "trading/PaperTrading.h"
-#include "core/instrument/VenueSymbols.h"
-#include "ui/formatting/NumberFormat.h"
 #include "trading/instruments/InstrumentNormalize.h"
 #include "trading/instruments/InstrumentService.h"
+#include "ui/formatting/NumberFormat.h"
 #include "ui/theme/StyleSheets.h"
 #include "ui/theme/Theme.h"
 
@@ -719,7 +720,7 @@ void EquityTradingScreen::on_order_submitted(const UnifiedOrder& order) {
                         return;
                     if (result.success) {
                         LOG_DEBUG(TAG, QString("Order placed: %1").arg(result.order_id)); // audited by UnifiedTrading
-                        self->order_entry_->show_order_status(self->tr("Order placed: %1").arg(result.order_id), true);
+                        self->order_entry_->show_order_status(tr("Order placed: %1").arg(result.order_id), true);
                         // A native-paper blotter lives at the broker and otherwise only
                         // refreshes on the 5-min poll — pull it now (async, stream-owned).
                         // The response's own mode tag says whether THIS order went to a
@@ -728,7 +729,7 @@ void EquityTradingScreen::on_order_submitted(const UnifiedOrder& order) {
                             DataStreamManager::instance().refresh_portfolio(acct_id);
                     } else {
                         LOG_DEBUG(TAG, QString("Order failed: %1").arg(result.message)); // audited by UnifiedTrading
-                        self->order_entry_->show_order_status(result.message, false);
+                        self->order_entry_->show_order_status(tr("Order failed: %1").arg(result.message), false);
                     }
                 },
                 Qt::QueuedConnection);
@@ -788,7 +789,7 @@ void EquityTradingScreen::on_multi_broker_submit(const trading::UnifiedOrder& or
     // Quantity unrounded (a fractional quantity used to read as a whole number here).
     QString detail = tr("%1 %2 × %3 @ %4\nType %5 · Product %6 · Exchange %7\n\nOn %8 account(s)%9:\n\n%10")
                          .arg(side, format_quantity(order.quantity), order.symbol, px,
-                              QString::fromLatin1(order_type_str(order.order_type)),
+                              trading::order_labels::type(order_type_str(order.order_type)),
                               QString::fromLatin1(product_to_broker_str(order.product_type)),
                               order.exchange.isEmpty() ? tr("(broker default)") : order.exchange)
                          .arg(lines.size())
@@ -1033,15 +1034,14 @@ void EquityTradingScreen::on_cancel_order(const QString& order_id) {
                     // vanish silently — the trader could not tell whether a REAL order was pulled.
                     if (result.success) {
                         LOG_DEBUG(TAG, QString("Order cancelled: %1").arg(order_id)); // audited by UnifiedTrading
-                        self->order_entry_->show_status_message(
-                            self->tr("Order %1 cancelled").arg(order_id.left(12)), true);
+                        self->order_entry_->show_status_message(tr("Order %1 cancelled").arg(order_id.left(12)), true);
                     } else {
                         LOG_DEBUG(TAG, QString("Order cancel failed: %1 — %2").arg(order_id, result.message)); // audited
-                        self->order_entry_->show_status_message(
-                            self->tr("Cancel of order %1 failed: %2")
-                                .arg(order_id.left(12),
-                                     result.message.isEmpty() ? self->tr("no reason given") : result.message),
-                            false);
+                        self->order_entry_->show_status_message(tr("Cancel of order %1 failed: %2")
+                                                                    .arg(order_id.left(12), result.message.isEmpty()
+                                                                                                ? tr("no reason given")
+                                                                                                : result.message),
+                                                                false);
                     }
                     // The blotter lives at the broker (LIVE or native paper): pull it now
                     // instead of waiting for the 5-min poll (async, stream-owned).
@@ -1111,14 +1111,12 @@ void EquityTradingScreen::async_modify_order(const QString& order_id, double qty
                 // REAL order was changed. Say what happened and repaint the blotter.
                 if (result.success) {
                     LOG_DEBUG(TAG, QString("Order modified: %1").arg(result.order_id)); // audited by UnifiedTrading
-                    self->order_entry_->show_status_message(
-                        self->tr("Order %1 modified").arg(order_id.left(12)), true);
+                    self->order_entry_->show_status_message(tr("Order %1 modified").arg(order_id.left(12)), true);
                 } else {
                     LOG_DEBUG(TAG, QString("Order modify failed: %1").arg(result.message)); // audited by UnifiedTrading
                     self->order_entry_->show_status_message(
-                        self->tr("Modify of order %1 failed: %2")
-                            .arg(order_id.left(12),
-                                 result.message.isEmpty() ? self->tr("no reason given") : result.message),
+                        tr("Modify of order %1 failed: %2")
+                            .arg(order_id.left(12), result.message.isEmpty() ? tr("no reason given") : result.message),
                         false);
                 }
                 // Paper orders cannot be modified (the refusal above says so); a broker blotter
@@ -1437,11 +1435,9 @@ void EquityTradingScreen::on_square_off_group(const QString& account_id, int sig
                 if (!self)
                     return;
                 // The outcome used to be dropped entirely — report it.
-                QString msg = self->tr("Squared off %1 %2 position(s)")
-                                  .arg(ok)
-                                  .arg(sign > 0 ? self->tr("winning") : self->tr("losing"));
+                QString msg = tr("Squared off %1 %2 position(s)").arg(ok).arg(sign > 0 ? tr("winning") : tr("losing"));
                 if (fail > 0)
-                    msg += self->tr(", %1 failed — %2").arg(fail).arg(errors.join(QStringLiteral("; ")));
+                    msg += tr(", %1 failed — %2").arg(fail).arg(errors.join(QStringLiteral("; ")));
                 self->order_entry_->show_status_message(msg, fail == 0);
                 self->refresh_paper_panels(); // paper (local + broker venue) blotter
                 if (is_live)
@@ -1830,7 +1826,7 @@ void EquityTradingScreen::on_chart_exit_position(const QString& symbol, const QS
                 if (!self)
                     return;
                 self->order_entry_->show_order_status(
-                    result.success ? self->tr("Exit order placed: %1").arg(symbol) : result.error, result.success);
+                    result.success ? tr("Exit order placed: %1").arg(symbol) : result.error, result.success);
                 self->refresh_paper_panels(); // paper refreshes here; live flows via the hub
             },
             Qt::QueuedConnection);
@@ -1856,9 +1852,9 @@ void EquityTradingScreen::on_cancel_all_orders() {
                 if (result.success && result.data) {
                     const auto& r = *result.data;
                     self->order_entry_->show_order_status(
-                        self->tr("Cancelled %1 order(s)%2")
+                        tr("Cancelled %1 order(s)%2")
                             .arg(r.canceled_order_ids.size())
-                            .arg(r.failed.isEmpty() ? QString() : self->tr(", %1 failed").arg(r.failed.size())),
+                            .arg(r.failed.isEmpty() ? QString() : tr(", %1 failed").arg(r.failed.size())),
                         r.failed.isEmpty());
                 } else {
                     self->order_entry_->show_order_status(result.error, false);
@@ -1950,9 +1946,7 @@ void EquityTradingScreen::on_close_all_positions() {
                 if (!self)
                     return;
                 self->order_entry_->show_order_status(
-                    self->tr("Closed %1 position(s)%2")
-                        .arg(ok)
-                        .arg(fail > 0 ? self->tr(", %1 failed").arg(fail) : QString()),
+                    tr("Closed %1 position(s)%2").arg(ok).arg(fail > 0 ? tr(", %1 failed").arg(fail) : QString()),
                     fail == 0);
                 self->refresh_paper_panels();
             },
@@ -2040,9 +2034,9 @@ void EquityTradingScreen::on_square_off_all_holdings(const QVector<trading::Brok
                 if (!self)
                     return;
                 self->order_entry_->show_status_message(
-                    self->tr("Squared off %1 holding(s)%2")
+                    tr("Squared off %1 holding(s)%2")
                         .arg(ok)
-                        .arg(fail > 0 ? self->tr(", %1 failed — %2").arg(fail).arg(errors.join(QStringLiteral("; ")))
+                        .arg(fail > 0 ? tr(", %1 failed — %2").arg(fail).arg(errors.join(QStringLiteral("; ")))
                                       : QString()),
                     fail == 0);
                 self->refresh_paper_panels(); // paper (local + broker venue) blotter
@@ -2108,7 +2102,7 @@ void EquityTradingScreen::on_square_off_holding(const QString& symbol, const QSt
                 if (!self)
                     return;
                 self->order_entry_->show_status_message(
-                    r.success ? self->tr("Exit order placed for holding %1").arg(symbol) : r.error, r.success);
+                    r.success ? tr("Exit order placed for holding %1").arg(symbol) : r.error, r.success);
                 self->refresh_paper_panels();
                 if (is_live)
                     DataStreamManager::instance().refresh_portfolio(acct_id);
@@ -2165,10 +2159,10 @@ void EquityTradingScreen::on_strategy_submitted(const trading::BasketOrderReques
                     if (!self)
                         return;
                     self->order_entry_->show_order_status(
-                        self->tr("Strategy: %1/%2 legs placed%3")
+                        tr("Strategy: %1/%2 legs placed%3")
                             .arg(result.successful)
                             .arg(result.total)
-                            .arg(result.failed > 0 ? self->tr(", %1 failed").arg(result.failed) : QString()),
+                            .arg(result.failed > 0 ? tr(", %1 failed").arg(result.failed) : QString()),
                         result.failed == 0);
                     self->refresh_paper_panels();
                     // Partial fill of a multi-leg strategy = unhedged exposure.
@@ -2190,7 +2184,7 @@ bool EquityTradingScreen::confirm_live_basket(const QString& account_id, const t
         // One multi-value call: six markers, six values, nothing re-scanned (the price used to
         // be dropped — the template had five markers).
         legs << QString("  %1  %2 × %3  %4  %5  @ %6")
-                    .arg(QString::fromLatin1(order_side_str(o.side)).toUpper(), format_quantity(o.quantity), o.symbol,
+                    .arg(trading::order_labels::side(order_side_str(o.side)), format_quantity(o.quantity), o.symbol,
                          o.exchange, QString::fromLatin1(product_to_broker_str(o.product_type)),
                          o.order_type == OrderType::Market ? tr("MARKET")
                                                            : eqh_order_px(o.price, o.symbol, o.exchange, acct_ccy));

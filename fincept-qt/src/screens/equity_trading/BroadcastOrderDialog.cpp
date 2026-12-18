@@ -5,6 +5,7 @@
 #include "trading/AccountManager.h"
 #include "trading/ActionCenter.h"
 #include "trading/BrokerRegistry.h"
+#include "trading/OrderLabels.h"
 #include "trading/OrderSourceCapture.h"
 #include "trading/OrderThreadPool.h"
 #include "ui/formatting/NumberFormat.h"
@@ -51,7 +52,7 @@ void BroadcastOrderDialog::setup_ui() {
 
     // Order summary
     const QString side_str = order_.side == OrderSide::Buy ? tr("BUY") : tr("SELL");
-    const QString type_str = order_type_str(order_.order_type);
+    const QString type_str = trading::order_labels::type(order_type_str(order_.order_type));
     // The limit in the exchange's quote currency (venue table; a segment it does not
     // list gets no unit rather than a guessed one).
     const QString px_text =
@@ -258,8 +259,8 @@ void BroadcastOrderDialog::on_place_order() {
                 // show_results() summarises only the immediate placements; keep the
                 // Semi-Auto accounts' queued orders visible in the final status line.
                 if (queued > 0)
-                    self->status_label_->setText(
-                        self->status_label_->text() + self->tr("  ·  %1 queued for approval").arg(queued));
+                    self->status_label_->setText(self->status_label_->text() +
+                                                 tr("  ·  %1 queued for approval").arg(queued));
                 emit self->broadcast_completed(results);
             },
             Qt::QueuedConnection);
@@ -279,13 +280,15 @@ void BroadcastOrderDialog::show_results(const QVector<UnifiedTrading::BroadcastR
     int fail_count = 0;
 
     for (const auto& r : results) {
-        const QString mode_str = r.response.mode.isEmpty() ? "" : QString(" [%1]").arg(r.response.mode.toUpper());
+        const QString mode_str =
+            r.response.mode.isEmpty() ? "" : QString(" [%1]").arg(trading::order_labels::mode(r.response.mode));
         QString text;
         QString obj_name;
         if (r.response.success) {
-            text = QString("%1 %2 %3: %4")
-                       .arg(QString::fromUtf8("\xe2\x9c\x93"), r.display_name, mode_str, // checkmark
-                            r.response.order_id.isEmpty() ? r.response.message : "Order #" + r.response.order_id);
+            text =
+                QString("%1 %2 %3: %4")
+                    .arg(QString::fromUtf8("\xe2\x9c\x93"), r.display_name, mode_str, // checkmark
+                         r.response.order_id.isEmpty() ? r.response.message : tr("Order #%1").arg(r.response.order_id));
             obj_name = "resultOk";
             ++success_count;
         } else {
@@ -295,6 +298,8 @@ void BroadcastOrderDialog::show_results(const QVector<UnifiedTrading::BroadcastR
             ++fail_count;
         }
         auto* label = new QLabel(text);
+        label->setTextFormat(Qt::PlainText);
+        label->setTextInteractionFlags(Qt::TextSelectableByMouse);
         label->setObjectName(obj_name);
         label->setWordWrap(true);
         results_layout_->addWidget(label);

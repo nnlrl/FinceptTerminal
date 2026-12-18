@@ -144,6 +144,13 @@ void EquityOrderBook::set_data(const QVector<QPair<double, double>>& bids, const
     has_data_ = !bids_.isEmpty() || !asks_.isEmpty();
     cache_dirty_ = true;
 
+    update_badge();
+
+    if (!repaint_timer_->isActive())
+        repaint_timer_->start();
+}
+
+void EquityOrderBook::update_badge() {
     // Level badge: L2 with real depth, or a synthetic single-level fallback.
     if (!has_data_) {
         levels_badge_.clear();
@@ -153,9 +160,6 @@ void EquityOrderBook::set_data(const QVector<QPair<double, double>>& bids, const
         levels_badge_ = tr("L2 · %1×%2").arg(bids_.size()).arg(asks_.size());
     }
     header_->set_badge(levels_badge_); // no-op unless the text changes
-
-    if (!repaint_timer_->isActive())
-        repaint_timer_->start();
 }
 
 void EquityOrderBook::clear() {
@@ -194,6 +198,7 @@ void EquityOrderBook::changeEvent(QEvent* event) {
 void EquityOrderBook::retranslateUi() {
     if (header_)
         header_->set_title(tr("Market depth"));
+    update_badge();
 }
 
 void EquityOrderBook::resizeEvent(QResizeEvent* event) {

@@ -15,7 +15,6 @@ namespace {
 QString selection_error(ChinaEquityChannel channel) {
 #if defined(FINCEPT_NO_AUTH) && FINCEPT_NO_AUTH
     using namespace no_auth::data_sources;
-    const auto message = [](const char* text) { return QCoreApplication::translate("ChinaEquityService", text); };
     const auto& spec = china_equity_channel_spec(channel);
     const QLatin1String id(spec.dataset);
     const QLatin1String source_id(spec.source);
@@ -24,18 +23,20 @@ QString selection_error(ChinaEquityChannel channel) {
             continue;
         const auto selection = selected_source(dataset);
         if (selection.is_err())
-            return message("Unable to read the selected A-share data source.");
+            return QCoreApplication::translate("ChinaEquityService",
+                                               "Unable to read the selected A-share data source.");
         for (const auto& source : dataset.sources) {
             if (source.id != selection.value())
                 continue;
             const auto status = source_status(source);
             if (status.status != Status::Available)
-                return message("Unavailable: %1").arg(status.reason);
+                return QCoreApplication::translate("ChinaEquityService", "Unavailable: %1").arg(status.reason);
             if (source.id == source_id)
                 return {};
             break;
         }
-        return message("Unavailable: the selected source has no live A-share adapter.");
+        return QCoreApplication::translate("ChinaEquityService",
+                                           "Unavailable: the selected source has no live A-share adapter.");
     }
 #else
     Q_UNUSED(channel);

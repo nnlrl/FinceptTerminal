@@ -545,7 +545,9 @@ EquityAnalysisTab::Verdict EquityAnalysisTab::assess_valuation_(const services::
         v.line2 += tr("  ·  P/B %1").arg(fmt(s.price_to_book, 1));
     if (s.ev_to_ebitda > 0.0)
         v.line3 = tr("EV/EBITDA %1").arg(fmt(s.ev_to_ebitda, 1));
-    const QString sector = s.sector.isEmpty() || s.sector == QLatin1String("N/A") ? tr("the market") : s.sector;
+    const QString sector = s.sector.isEmpty() || s.sector == QLatin1String("N/A")
+                               ? tr("the market")
+                               : equity_fmt::classification(s.sector);
     v.rationale = tr("P/E %1 vs a usual %2–%3 for %4.")
                       .arg(fmt(pe, 1), QString::number(n.pe_lo, 'f', 0), QString::number(n.pe_hi, 'f', 0), sector);
     if (has_pe && s.forward_pe > 0.0 && s.forward_pe < s.pe_ratio)
@@ -586,7 +588,7 @@ EquityAnalysisTab::Verdict EquityAnalysisTab::assess_health_(const services::equ
         v.tone = Tone::Good;
         v.rationale = tr("Net cash position — more cash than total debt.");
     } else if (std::isfinite(nd_ebitda)) {
-        const QString sector = s.sector.isEmpty() ? tr("this sector") : s.sector;
+        const QString sector = s.sector.isEmpty() ? tr("this sector") : equity_fmt::classification(s.sector);
         if (nd_ebitda <= n.nd_ok) {
             v.rating_key = QT_TR_NOOP("STABLE");
             v.tone = Tone::Good;
@@ -655,7 +657,7 @@ EquityAnalysisTab::Verdict EquityAnalysisTab::assess_profitability_(const servic
     v.line2 = tr("Net margin %1").arg(fmt_pct(s.profit_margins));
     if (s.operating_margins != 0.0)
         v.line3 = tr("Oper. margin %1").arg(fmt_pct(s.operating_margins));
-    const QString sector = s.sector.isEmpty() ? tr("the sector") : s.sector;
+    const QString sector = s.sector.isEmpty() ? tr("the sector") : equity_fmt::classification(s.sector);
     if (s.profit_margins < 0.0) {
         v.rating_key = QT_TR_NOOP("LOSS-MAKING");
         v.tone = Tone::Bad;
@@ -692,7 +694,7 @@ EquityAnalysisTab::Verdict EquityAnalysisTab::assess_growth_(const services::equ
     // yfinance growth fields compare the latest quarter with the year-ago quarter.
     v.line3 = tr("latest quarter, YoY");
     const double g = s.revenue_growth != 0.0 ? s.revenue_growth : s.earnings_growth;
-    const QString sector = s.sector.isEmpty() ? tr("the sector") : s.sector;
+    const QString sector = s.sector.isEmpty() ? tr("the sector") : equity_fmt::classification(s.sector);
     if (g > n.growth_high) {
         v.rating_key = QT_TR_NOOP("HIGH GROWTH");
         v.tone = Tone::Good;
