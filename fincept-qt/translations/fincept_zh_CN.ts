@@ -36,6 +36,2610 @@
     </message>
 </context>
 <context>
+    <name>EconField</name>
+    <message>
+        <source>date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>currency</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>impact_label</source>
+        <translation>影响程度</translation>
+    </message>
+    <message>
+        <source>impact</source>
+        <translation>影响等级</translation>
+    </message>
+    <message>
+        <source>event</source>
+        <translation>事件</translation>
+    </message>
+    <message>
+        <source>forecast</source>
+        <translation>预测值</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <translation>前值</translation>
+    </message>
+    <message>
+        <source>actual</source>
+        <translation>实际值</translation>
+    </message>
+    <message>
+        <source>datetime</source>
+        <translation>日期与时间</translation>
+    </message>
+    <message>
+        <source>period</source>
+        <translation>期间</translation>
+    </message>
+    <message>
+        <source>time_period</source>
+        <translation>期间</translation>
+    </message>
+    <message>
+        <source>obs_date</source>
+        <translation>观测日期</translation>
+    </message>
+    <message>
+        <source>observation_date</source>
+        <translation>观测日期</translation>
+    </message>
+    <message>
+        <source>record_date</source>
+        <translation>记录日期</translation>
+    </message>
+    <message>
+        <source>ref_date</source>
+        <translation>参考日期</translation>
+    </message>
+    <message>
+        <source>report_date</source>
+        <translation>报告日期</translation>
+    </message>
+    <message>
+        <source>year</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>month</source>
+        <translation>月份</translation>
+    </message>
+    <message>
+        <source>week</source>
+        <translation>周</translation>
+    </message>
+    <message>
+        <source>value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>obs_value</source>
+        <translation>观测值</translation>
+    </message>
+    <message>
+        <source>rate</source>
+        <translation>比率</translation>
+    </message>
+    <message>
+        <source>amount</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>series</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>series_id</source>
+        <translation>序列 ID</translation>
+    </message>
+    <message>
+        <source>country</source>
+        <translation>国家/地区</translation>
+    </message>
+    <message>
+        <source>country_code</source>
+        <translation>国家代码</translation>
+    </message>
+    <message>
+        <source>indicator</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>category</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>unit</source>
+        <translation>单位</translation>
+    </message>
+    <message>
+        <source>units</source>
+        <translation>单位</translation>
+    </message>
+    <message>
+        <source>change</source>
+        <translation>变动</translation>
+    </message>
+    <message>
+        <source>pct_change</source>
+        <translation>变动率</translation>
+    </message>
+    <message>
+        <source>yoy</source>
+        <translation>同比（YoY）</translation>
+    </message>
+    <message>
+        <source>mom</source>
+        <translation>月环比（MoM）</translation>
+    </message>
+    <message>
+        <source>qoq</source>
+        <translation>季环比（QoQ）</translation>
+    </message>
+    <message>
+        <source>status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>source</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>region</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>market</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>yield</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>maturity</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>open_interest</source>
+        <translation>未平仓合约量</translation>
+    </message>
+    <message>
+        <source>noncommercial_long</source>
+        <translation>非商业多头</translation>
+    </message>
+    <message>
+        <source>noncommercial_short</source>
+        <translation>非商业空头</translation>
+    </message>
+    <message>
+        <source>commercial_long</source>
+        <translation>商业多头</translation>
+    </message>
+    <message>
+        <source>commercial_short</source>
+        <translation>商业空头</translation>
+    </message>
+    <message>
+        <source>noncommercial_net</source>
+        <translation>非商业净持仓</translation>
+    </message>
+    <message>
+        <source>commercial_net</source>
+        <translation>商业净持仓</translation>
+    </message>
+    <message>
+        <source>net</source>
+        <translation>净持仓</translation>
+    </message>
+    <message>
+        <source>description</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>revision</source>
+        <translation>修订值</translation>
+    </message>
+    <message>
+        <source>projection</source>
+        <translation>预测值</translation>
+    </message>
+    <message>
+        <source>estimate</source>
+        <translation>估计值</translation>
+    </message>
+    <message>
+        <source>ticker</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>provider</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>as_of</source>
+        <translation>截至</translation>
+    </message>
+    <message>
+        <source>change_pct</source>
+        <translation>变动率（%）</translation>
+    </message>
+    <message>
+        <source>change_bp</source>
+        <translation>变动（bp）</translation>
+    </message>
+    <message>
+        <source>comm_net</source>
+        <translation>商业净持仓</translation>
+    </message>
+    <message>
+        <source>noncomm_net</source>
+        <translation>非商业净持仓</translation>
+    </message>
+    <message>
+        <source>oi_trend</source>
+        <translation>未平仓量趋势</translation>
+    </message>
+    <message>
+        <source>comm_bias</source>
+        <translation>商业持仓倾向</translation>
+    </message>
+    <message>
+        <source>noncomm_bias</source>
+        <translation>非商业持仓倾向</translation>
+    </message>
+</context>
+<context>
+    <name>EconImpact</name>
+    <message>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>Holiday</source>
+        <translation>假日</translation>
+    </message>
+    <message>
+        <source>Non-Economic</source>
+        <translation>非经济事件</translation>
+    </message>
+</context>
+<context>
+    <name>EconIndicator</name>
+    <message>
+        <source>Nominal GDP</source>
+        <translation>名义 GDP</translation>
+    </message>
+    <message>
+        <source>Real GDP Growth</source>
+        <translation>实际 GDP 增长率</translation>
+    </message>
+    <message>
+        <source>Consumer Price Inflation</source>
+        <translation>消费价格通胀率</translation>
+    </message>
+    <message>
+        <source>Unemployment (ILO Estimate)</source>
+        <translation>失业率（ILO 估计值）</translation>
+    </message>
+    <message>
+        <source>Population</source>
+        <translation>人口</translation>
+    </message>
+    <message>
+        <source>GDP Growth (Year to Date)</source>
+        <translation>年初至今 GDP 增长率</translation>
+    </message>
+    <message>
+        <source>Manufacturing PMI</source>
+        <translation>制造业 PMI</translation>
+    </message>
+    <message>
+        <source>National Accounts</source>
+        <translation>国民账户</translation>
+    </message>
+    <message>
+        <source>Prices</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Labour</source>
+        <translation>劳动</translation>
+    </message>
+    <message>
+        <source>Industry</source>
+        <translation>工业</translation>
+    </message>
+    <message>
+        <source>Inflation</source>
+        <translation>通胀</translation>
+    </message>
+    <message>
+        <source>Employment</source>
+        <translation>就业</translation>
+    </message>
+    <message>
+        <source>Trade</source>
+        <translation>贸易</translation>
+    </message>
+    <message>
+        <source>GDP</source>
+        <translation>GDP</translation>
+    </message>
+    <message>
+        <source>Holiday</source>
+        <translation>假日</translation>
+    </message>
+</context>
+<context>
+    <name>EconMarket</name>
+    <message>
+        <source>Normal (Upward Sloping)</source>
+        <translation>正常（向上倾斜）</translation>
+    </message>
+    <message>
+        <source>Inverted (Downward Sloping)</source>
+        <translation>倒挂（向下倾斜）</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>平坦</translation>
+    </message>
+    <message>
+        <source>Humped</source>
+        <translation>驼峰形</translation>
+    </message>
+    <message>
+        <source>U-Shaped</source>
+        <translation>U 形</translation>
+    </message>
+    <message>
+        <source>Low Fear (Complacency)</source>
+        <translation>低恐慌（过度乐观）</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Elevated Fear</source>
+        <translation>恐慌加剧</translation>
+    </message>
+    <message>
+        <source>Extreme Fear</source>
+        <translation>极度恐慌</translation>
+    </message>
+    <message>
+        <source>Potential recession signal - markets expect rate cuts</source>
+        <translation>可能预示经济衰退，市场预期降息</translation>
+    </message>
+    <message>
+        <source>Near-term uncertainty with longer-term stability expected</source>
+        <translation>短期存在不确定性，长期预计趋稳</translation>
+    </message>
+    <message>
+        <source>Short end above the belly - markets price near-term rate cuts, with term premium lifting the long end</source>
+        <translation>短端高于中端，市场预期近期降息，期限溢价推高长端收益率</translation>
+    </message>
+    <message>
+        <source>Uncertain outlook - possible transition period</source>
+        <translation>前景不明，可能处于过渡期</translation>
+    </message>
+    <message>
+        <source>Steep curve - strong growth / reflation expectations or a large term premium</source>
+        <translation>曲线陡峭，反映强劲增长或再通胀预期，或较高的期限溢价</translation>
+    </message>
+    <message>
+        <source>Upward sloping - normal term premium, typical of an expansion</source>
+        <translation>曲线向上倾斜，期限溢价正常，常见于经济扩张期</translation>
+    </message>
+    <message>
+        <source>increasing</source>
+        <translation>增加</translation>
+    </message>
+    <message>
+        <source>decreasing</source>
+        <translation>减少</translation>
+    </message>
+    <message>
+        <source>bullish</source>
+        <translation>看多</translation>
+    </message>
+    <message>
+        <source>bearish</source>
+        <translation>看空</translation>
+    </message>
+    <message>
+        <source>neutral</source>
+        <translation>中性</translation>
+    </message>
+</context>
+<context>
+    <name>EconMetadata</name>
+    <message>
+        <source>Daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>月度</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>季度</translation>
+    </message>
+    <message>
+        <source>Semiannual</source>
+        <translation>半年度</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>年度</translation>
+    </message>
+    <message>
+        <source>Yearly</source>
+        <translation>年度</translation>
+    </message>
+    <message>
+        <source>Seasonally Adjusted</source>
+        <translation>经季节调整</translation>
+    </message>
+    <message>
+        <source>Not Seasonally Adjusted</source>
+        <translation>未经季节调整</translation>
+    </message>
+    <message>
+        <source>Seasonally Adjusted Annual Rate</source>
+        <translation>经季节调整的年率</translation>
+    </message>
+    <message>
+        <source>Percent</source>
+        <translation>百分比</translation>
+    </message>
+    <message>
+        <source>Percentage points</source>
+        <translation>百分点</translation>
+    </message>
+    <message>
+        <source>Basis points</source>
+        <translation>基点</translation>
+    </message>
+    <message>
+        <source>Billions of Dollars</source>
+        <translation>十亿美元</translation>
+    </message>
+    <message>
+        <source>Millions of Dollars</source>
+        <translation>百万美元</translation>
+    </message>
+    <message>
+        <source>Billions $</source>
+        <translation>十亿美元</translation>
+    </message>
+    <message>
+        <source>Million US dollar</source>
+        <translation>百万美元</translation>
+    </message>
+    <message>
+        <source>USD billions</source>
+        <translation>十亿 USD</translation>
+    </message>
+    <message>
+        <source>millions</source>
+        <translation>百万</translation>
+    </message>
+    <message>
+        <source>intl $ billions</source>
+        <translation>十亿国际元</translation>
+    </message>
+    <message>
+        <source>intl $</source>
+        <translation>国际元</translation>
+    </message>
+    <message>
+        <source>Percent Change</source>
+        <translation>变动率（%）</translation>
+    </message>
+    <message>
+        <source>Index</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>比率</translation>
+    </message>
+    <message>
+        <source>Persons</source>
+        <translation>人</translation>
+    </message>
+    <message>
+        <source>Thousands of Persons</source>
+        <translation>千人</translation>
+    </message>
+    <message>
+        <source>Contracts</source>
+        <translation>合约数（张）</translation>
+    </message>
+    <message>
+        <source>Current USD</source>
+        <translation>现价 USD</translation>
+    </message>
+    <message>
+        <source>% YoY</source>
+        <translation>同比（%）</translation>
+    </message>
+    <message>
+        <source>% of labour force</source>
+        <translation>占劳动力的 %</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>人</translation>
+    </message>
+    <message>
+        <source>barrels per ounce</source>
+        <translation>桶/盎司</translation>
+    </message>
+    <message>
+        <source>index points</source>
+        <translation>指数点</translation>
+    </message>
+    <message>
+        <source>% change</source>
+        <translation>变化率（%）</translation>
+    </message>
+    <message>
+        <source>$ per capita</source>
+        <translation>美元/人</translation>
+    </message>
+</context>
+<context>
+    <name>EconPreset</name>
+    <message>
+        <source>GDP / National Accounts</source>
+        <translation>GDP / 国民账户</translation>
+    </message>
+    <message>
+        <source>Population</source>
+        <translation>人口</translation>
+    </message>
+    <message>
+        <source>Financial Indicators</source>
+        <translation>金融指标</translation>
+    </message>
+    <message>
+        <source>Trade Data</source>
+        <translation>贸易数据</translation>
+    </message>
+    <message>
+        <source>Philippines (PHI)</source>
+        <translation>菲律宾 (PHI)</translation>
+    </message>
+    <message>
+        <source>Singapore (SGP)</source>
+        <translation>新加坡 (SGP)</translation>
+    </message>
+    <message>
+        <source>Japan (JPN)</source>
+        <translation>日本 (JPN)</translation>
+    </message>
+    <message>
+        <source>China (CHN)</source>
+        <translation>中国 (CHN)</translation>
+    </message>
+    <message>
+        <source>India (IND)</source>
+        <translation>印度 (IND)</translation>
+    </message>
+    <message>
+        <source>Korea (KOR)</source>
+        <translation>韩国 (KOR)</translation>
+    </message>
+    <message>
+        <source>Thailand (THA)</source>
+        <translation>泰国 (THA)</translation>
+    </message>
+    <message>
+        <source>Malaysia (MYS)</source>
+        <translation>马来西亚 (MYS)</translation>
+    </message>
+    <message>
+        <source>Indonesia (IDN)</source>
+        <translation>印度尼西亚 (IDN)</translation>
+    </message>
+    <message>
+        <source>Vietnam (VNM)</source>
+        <translation>越南 (VNM)</translation>
+    </message>
+    <message>
+        <source>Hong Kong (HKG)</source>
+        <translation>中国香港 (HKG)</translation>
+    </message>
+    <message>
+        <source>Taiwan (TWN)</source>
+        <translation>中国台湾 (TWN)</translation>
+    </message>
+    <message>
+        <source>Australia (AUS)</source>
+        <translation>澳大利亚 (AUS)</translation>
+    </message>
+    <message>
+        <source>New Zealand (NZL)</source>
+        <translation>新西兰 (NZL)</translation>
+    </message>
+    <message>
+        <source>All Economies</source>
+        <translation>全部经济体</translation>
+    </message>
+    <message>
+        <source>GDP, current prices (NGDP_XDC)</source>
+        <translation>现价 GDP (NGDP_XDC)</translation>
+    </message>
+    <message>
+        <source>GDP, constant prices (NGDP_R_XDC)</source>
+        <translation>不变价 GDP (NGDP_R_XDC)</translation>
+    </message>
+    <message>
+        <source>GDP growth, % annual (NGDP_R_PTX_PS)</source>
+        <translation>GDP 年增长率，% (NGDP_R_PTX_PS)</translation>
+    </message>
+    <message>
+        <source>GDP per capita (NGDPPC_XDC)</source>
+        <translation>人均 GDP (NGDPPC_XDC)</translation>
+    </message>
+    <message>
+        <source>GNI, current prices (NYG_XDC)</source>
+        <translation>现价 GNI (NYG_XDC)</translation>
+    </message>
+    <message>
+        <source>Gross fixed capital formation (NFI_XDC_PS)</source>
+        <translation>固定资本形成总额 (NFI_XDC_PS)</translation>
+    </message>
+    <message>
+        <source>Exports of goods &amp; services (NEGS_XDC_PS)</source>
+        <translation>商品和服务出口 (NEGS_XDC_PS)</translation>
+    </message>
+    <message>
+        <source>Imports of goods &amp; services (NIGS_XDC_PS)</source>
+        <translation>商品和服务进口 (NIGS_XDC_PS)</translation>
+    </message>
+    <message>
+        <source>Government final consumption (NCGG_XDC)</source>
+        <translation>政府最终消费 (NCGG_XDC)</translation>
+    </message>
+    <message>
+        <source>GDP, current US$ million (NY_GDP_MKTP_CD)</source>
+        <translation>现价 GDP，百万美元 (NY_GDP_MKTP_CD)</translation>
+    </message>
+    <message>
+        <source>CPI (Consumer Price Index)</source>
+        <translation>CPI（居民消费价格指数）</translation>
+    </message>
+    <message>
+        <source>PPI (Producer Price Index)</source>
+        <translation>PPI（生产者价格指数）</translation>
+    </message>
+    <message>
+        <source>GDP (Gross Domestic Product)</source>
+        <translation>GDP（国内生产总值）</translation>
+    </message>
+    <message>
+        <source>PMI (Manufacturing &amp; Services)</source>
+        <translation>PMI（制造业与服务业）</translation>
+    </message>
+    <message>
+        <source>Selic Target Rate</source>
+        <translation>Selic 目标利率</translation>
+    </message>
+    <message>
+        <source>IPCA Inflation</source>
+        <translation>IPCA 通胀率</translation>
+    </message>
+    <message>
+        <source>GDP Growth Rate</source>
+        <translation>GDP 增长率</translation>
+    </message>
+    <message>
+        <source>Unemployment Rate</source>
+        <translation>失业率</translation>
+    </message>
+    <message>
+        <source>Total Credit (BRL M)</source>
+        <translation>信贷总额（百万 BRL）</translation>
+    </message>
+    <message>
+        <source>International Reserves</source>
+        <translation>国际储备</translation>
+    </message>
+    <message>
+        <source>Real GDP Growth (% Change)</source>
+        <translation>实际 GDP 增长率（%）</translation>
+    </message>
+    <message>
+        <source>Nominal GDP (Billions $)</source>
+        <translation>名义 GDP（十亿美元）</translation>
+    </message>
+    <message>
+        <source>Real GDP (Chained 2017 $)</source>
+        <translation>实际 GDP（2017 年链式美元）</translation>
+    </message>
+    <message>
+        <source>GDP Price Index</source>
+        <translation>GDP 价格指数</translation>
+    </message>
+    <message>
+        <source>GDP Price Change (%)</source>
+        <translation>GDP 价格变动率（%）</translation>
+    </message>
+    <message>
+        <source>GDP per Capita (Current $)</source>
+        <translation>人均 GDP（现价美元）</translation>
+    </message>
+    <message>
+        <source>Gross Domestic Income (Billions $)</source>
+        <translation>国内总收入（十亿美元）</translation>
+    </message>
+    <message>
+        <source>Personal Consumption Expenditures</source>
+        <translation>个人消费支出</translation>
+    </message>
+    <message>
+        <source>PCE — Goods</source>
+        <translation>PCE — 商品</translation>
+    </message>
+    <message>
+        <source>PCE — Services</source>
+        <translation>PCE — 服务</translation>
+    </message>
+    <message>
+        <source>Gross Private Domestic Investment</source>
+        <translation>国内私人投资总额</translation>
+    </message>
+    <message>
+        <source>Fixed Investment</source>
+        <translation>固定投资</translation>
+    </message>
+    <message>
+        <source>Net Exports (Billions $)</source>
+        <translation>净出口（十亿美元）</translation>
+    </message>
+    <message>
+        <source>Exports of Goods &amp; Services</source>
+        <translation>商品和服务出口</translation>
+    </message>
+    <message>
+        <source>Imports of Goods &amp; Services</source>
+        <translation>商品和服务进口</translation>
+    </message>
+    <message>
+        <source>Current Account Balance</source>
+        <translation>经常账户余额</translation>
+    </message>
+    <message>
+        <source>Personal Income (Billions $)</source>
+        <translation>个人收入（十亿美元）</translation>
+    </message>
+    <message>
+        <source>Compensation of Employees</source>
+        <translation>雇员报酬</translation>
+    </message>
+    <message>
+        <source>Wages and Salaries</source>
+        <translation>工资与薪金</translation>
+    </message>
+    <message>
+        <source>Disposable Personal Income</source>
+        <translation>个人可支配收入</translation>
+    </message>
+    <message>
+        <source>Personal Saving (Billions $)</source>
+        <translation>个人储蓄（十亿美元）</translation>
+    </message>
+    <message>
+        <source>Personal Saving Rate (%)</source>
+        <translation>个人储蓄率（%）</translation>
+    </message>
+    <message>
+        <source>PCE Inflation (% Change)</source>
+        <translation>PCE 通胀率（%）</translation>
+    </message>
+    <message>
+        <source>Core PCE Inflation (ex F&amp;E)</source>
+        <translation>核心 PCE 通胀率（剔除食品和能源）</translation>
+    </message>
+    <message>
+        <source>Government Spending (Billions $)</source>
+        <translation>政府支出（十亿美元）</translation>
+    </message>
+    <message>
+        <source>Federal Government Spending</source>
+        <translation>联邦政府支出</translation>
+    </message>
+    <message>
+        <source>National Defense Spending</source>
+        <translation>国防支出</translation>
+    </message>
+    <message>
+        <source>Government Current Receipts</source>
+        <translation>政府经常收入</translation>
+    </message>
+    <message>
+        <source>Personal Current Taxes</source>
+        <translation>个人经常税</translation>
+    </message>
+    <message>
+        <source>Taxes on Corporate Income</source>
+        <translation>企业所得税</translation>
+    </message>
+    <message>
+        <source>Gross Saving (Billions $)</source>
+        <translation>储蓄总额（十亿美元）</translation>
+    </message>
+    <message>
+        <source>GDP &amp; Output</source>
+        <translation>GDP 与产出</translation>
+    </message>
+    <message>
+        <source>Consumption &amp; Investment</source>
+        <translation>消费与投资</translation>
+    </message>
+    <message>
+        <source>Trade &amp; External</source>
+        <translation>贸易与对外经济</translation>
+    </message>
+    <message>
+        <source>Income &amp; Saving</source>
+        <translation>收入与储蓄</translation>
+    </message>
+    <message>
+        <source>Government</source>
+        <translation>政府</translation>
+    </message>
+    <message>
+        <source>Central Bank Policy Rates</source>
+        <translation>央行政策利率</translation>
+    </message>
+    <message>
+        <source>Effective Exchange Rates (nominal, broad)</source>
+        <translation>有效汇率（名义，广义）</translation>
+    </message>
+    <message>
+        <source>Exchange Rates vs USD</source>
+        <translation>兑 USD 汇率</translation>
+    </message>
+    <message>
+        <source>Total Credit to Non-Financial Sector</source>
+        <translation>非金融部门信贷总额</translation>
+    </message>
+    <message>
+        <source>Debt Service Ratios</source>
+        <translation>偿债比率</translation>
+    </message>
+    <message>
+        <source>Credit-to-GDP Gaps</source>
+        <translation>信贷与 GDP 比率缺口</translation>
+    </message>
+    <message>
+        <source>Selected Property Prices</source>
+        <translation>部分房地产价格</translation>
+    </message>
+    <message>
+        <source>Long Consumer Price Series</source>
+        <translation>长期消费价格序列</translation>
+    </message>
+    <message>
+        <source>-- Select a series --</source>
+        <translation>-- 请选择序列 --</translation>
+    </message>
+    <message>
+        <source>Total Nonfarm Employment (SA)</source>
+        <translation>非农就业总人数（季调）</translation>
+    </message>
+    <message>
+        <source>Unemployment Rate U-3 (SA)</source>
+        <translation>U-3 失业率（季调）</translation>
+    </message>
+    <message>
+        <source>CPI-U All Items (NSA index)</source>
+        <translation>CPI-U 综合指数（未季调）</translation>
+    </message>
+    <message>
+        <source>CPI-U Less Food &amp; Energy (NSA index)</source>
+        <translation>CPI-U 剔除食品和能源（未季调指数）</translation>
+    </message>
+    <message>
+        <source>PPI Final Demand (NSA index)</source>
+        <translation>最终需求 PPI（未季调指数）</translation>
+    </message>
+    <message>
+        <source>Average Hourly Earnings, Private (SA)</source>
+        <translation>私营部门平均时薪（季调）</translation>
+    </message>
+    <message>
+        <source>Labor Force Participation Rate (SA)</source>
+        <translation>劳动参与率（季调）</translation>
+    </message>
+    <message>
+        <source>Job Openings, JOLTS (SA)</source>
+        <translation>JOLTS 职位空缺数（季调）</translation>
+    </message>
+    <message>
+        <source>Labor Market Overview</source>
+        <translation>劳动力市场概览</translation>
+    </message>
+    <message>
+        <source>Inflation Overview</source>
+        <translation>通胀概览</translation>
+    </message>
+    <message>
+        <source>Employment Cost Index</source>
+        <translation>雇佣成本指数</translation>
+    </message>
+    <message>
+        <source>Productivity &amp; Costs</source>
+        <translation>生产率与成本</translation>
+    </message>
+    <message>
+        <source>Population by State (ACS)</source>
+        <translation>各州人口（ACS）</translation>
+    </message>
+    <message>
+        <source>Housing by State (ACS)</source>
+        <translation>各州住房（ACS）</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>黄金</translation>
+    </message>
+    <message>
+        <source>Silver</source>
+        <translation>白银</translation>
+    </message>
+    <message>
+        <source>Copper</source>
+        <translation>铜</translation>
+    </message>
+    <message>
+        <source>Platinum</source>
+        <translation>铂金</translation>
+    </message>
+    <message>
+        <source>Palladium</source>
+        <translation>钯金</translation>
+    </message>
+    <message>
+        <source>Crude Oil (WTI)</source>
+        <translation>原油（WTI）</translation>
+    </message>
+    <message>
+        <source>Natural Gas</source>
+        <translation>天然气</translation>
+    </message>
+    <message>
+        <source>Gasoline</source>
+        <translation>汽油</translation>
+    </message>
+    <message>
+        <source>Heating Oil</source>
+        <translation>取暖油</translation>
+    </message>
+    <message>
+        <source>Corn</source>
+        <translation>玉米</translation>
+    </message>
+    <message>
+        <source>Wheat</source>
+        <translation>小麦</translation>
+    </message>
+    <message>
+        <source>Soybeans</source>
+        <translation>大豆</translation>
+    </message>
+    <message>
+        <source>Cotton</source>
+        <translation>棉花</translation>
+    </message>
+    <message>
+        <source>Coffee</source>
+        <translation>咖啡</translation>
+    </message>
+    <message>
+        <source>Sugar</source>
+        <translation>糖</translation>
+    </message>
+    <message>
+        <source>Cocoa</source>
+        <translation>可可</translation>
+    </message>
+    <message>
+        <source>Live Cattle</source>
+        <translation>活牛</translation>
+    </message>
+    <message>
+        <source>Lean Hogs</source>
+        <translation>瘦肉猪</translation>
+    </message>
+    <message>
+        <source>Euro (EUR/USD)</source>
+        <translation>欧元（EUR/USD）</translation>
+    </message>
+    <message>
+        <source>Japanese Yen</source>
+        <translation>日元</translation>
+    </message>
+    <message>
+        <source>British Pound</source>
+        <translation>英镑</translation>
+    </message>
+    <message>
+        <source>Swiss Franc</source>
+        <translation>瑞士法郎</translation>
+    </message>
+    <message>
+        <source>Canadian Dollar</source>
+        <translation>加元</translation>
+    </message>
+    <message>
+        <source>Australian Dollar</source>
+        <translation>澳元</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500</source>
+        <translation>标普 500</translation>
+    </message>
+    <message>
+        <source>Nasdaq 100</source>
+        <translation>纳斯达克 100</translation>
+    </message>
+    <message>
+        <source>Dow Jones</source>
+        <translation>道琼斯指数</translation>
+    </message>
+    <message>
+        <source>Nikkei 225</source>
+        <translation>日经 225</translation>
+    </message>
+    <message>
+        <source>T-Bonds (30Y)</source>
+        <translation>30 年期美债</translation>
+    </message>
+    <message>
+        <source>T-Notes (10Y)</source>
+        <translation>10 年期美债</translation>
+    </message>
+    <message>
+        <source>T-Notes (5Y)</source>
+        <translation>5 年期美债</translation>
+    </message>
+    <message>
+        <source>T-Notes (2Y)</source>
+        <translation>2 年期美债</translation>
+    </message>
+    <message>
+        <source>Fed Funds</source>
+        <translation>联邦基金</translation>
+    </message>
+    <message>
+        <source>Bitcoin</source>
+        <translation>比特币</translation>
+    </message>
+    <message>
+        <source>Ethereum</source>
+        <translation>以太坊</translation>
+    </message>
+    <message>
+        <source>US Dollar Index</source>
+        <translation>美元指数</translation>
+    </message>
+    <message>
+        <source>Legacy</source>
+        <translation>传统分类</translation>
+    </message>
+    <message>
+        <source>Disaggregated</source>
+        <translation>细分报告</translation>
+    </message>
+    <message>
+        <source>Financial (TFF)</source>
+        <translation>金融期货（TFF）</translation>
+    </message>
+    <message>
+        <source>COT Table</source>
+        <translation>COT 持仓表</translation>
+    </message>
+    <message>
+        <source>Market Sentiment</source>
+        <translation>市场情绪</translation>
+    </message>
+    <message>
+        <source>Historical Trend</source>
+        <translation>历史趋势</translation>
+    </message>
+    <message>
+        <source>EUR/USD Exchange Rate</source>
+        <translation>EUR/USD 汇率</translation>
+    </message>
+    <message>
+        <source>EUR/GBP Exchange Rate</source>
+        <translation>EUR/GBP 汇率</translation>
+    </message>
+    <message>
+        <source>EUR/JPY Exchange Rate</source>
+        <translation>EUR/JPY 汇率</translation>
+    </message>
+    <message>
+        <source>EUR/CHF Exchange Rate</source>
+        <translation>EUR/CHF 汇率</translation>
+    </message>
+    <message>
+        <source>EUR/CNY Exchange Rate</source>
+        <translation>EUR/CNY 汇率</translation>
+    </message>
+    <message>
+        <source>Euro Area HICP Inflation (annual rate, %)</source>
+        <translation>欧元区 HICP 通胀率（年率，%）</translation>
+    </message>
+    <message>
+        <source>Euro Area M1 (stock)</source>
+        <translation>欧元区 M1 存量</translation>
+    </message>
+    <message>
+        <source>Euro Area M2 (stock)</source>
+        <translation>欧元区 M2 存量</translation>
+    </message>
+    <message>
+        <source>Euro Area M3 (stock)</source>
+        <translation>欧元区 M3 存量</translation>
+    </message>
+    <message>
+        <source>GDP (Nominal)</source>
+        <translation>名义 GDP</translation>
+    </message>
+    <message>
+        <source>Real GDP</source>
+        <translation>实际 GDP</translation>
+    </message>
+    <message>
+        <source>CPI Inflation</source>
+        <translation>CPI 通胀率</translation>
+    </message>
+    <message>
+        <source>PPI Inflation</source>
+        <translation>PPI 通胀率</translation>
+    </message>
+    <message>
+        <source>Core Inflation</source>
+        <translation>核心通胀率</translation>
+    </message>
+    <message>
+        <source>Employment</source>
+        <translation>就业</translation>
+    </message>
+    <message>
+        <source>Industrial Production</source>
+        <translation>工业生产</translation>
+    </message>
+    <message>
+        <source>Retail Sales</source>
+        <translation>零售额</translation>
+    </message>
+    <message>
+        <source>Consumer Confidence</source>
+        <translation>消费者信心</translation>
+    </message>
+    <message>
+        <source>Policy Interest Rate</source>
+        <translation>政策利率</translation>
+    </message>
+    <message>
+        <source>10-Year Yield</source>
+        <translation>10 年期收益率</translation>
+    </message>
+    <message>
+        <source>3-Month Yield</source>
+        <translation>3 个月期收益率</translation>
+    </message>
+    <message>
+        <source>Government Debt (% GDP)</source>
+        <translation>政府债务（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>Current Account (% GDP)</source>
+        <translation>经常账户（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>Trade Balance</source>
+        <translation>贸易余额</translation>
+    </message>
+    <message>
+        <source>Consumer Prices</source>
+        <translation>消费价格</translation>
+    </message>
+    <message>
+        <source>Gross Fixed Capital Fmn</source>
+        <translation>固定资本形成总额</translation>
+    </message>
+    <message>
+        <source>Exports</source>
+        <translation>出口</translation>
+    </message>
+    <message>
+        <source>Imports</source>
+        <translation>进口</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>中国</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>德国</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>法国</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>印度</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>巴西</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>South Korea</source>
+        <translation>韩国</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>澳大利亚</translation>
+    </message>
+    <message>
+        <source>Russia</source>
+        <translation>俄罗斯</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>墨西哥</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>西班牙</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>意大利</translation>
+    </message>
+    <message>
+        <source>Netherlands</source>
+        <translation>荷兰</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>瑞士</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>土耳其</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>波兰</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>瑞典</translation>
+    </message>
+    <message>
+        <source>Belgium</source>
+        <translation>比利时</translation>
+    </message>
+    <message>
+        <source>Argentina</source>
+        <translation>阿根廷</translation>
+    </message>
+    <message>
+        <source>Austria</source>
+        <translation>奥地利</translation>
+    </message>
+    <message>
+        <source>Bangladesh</source>
+        <translation>孟加拉国</translation>
+    </message>
+    <message>
+        <source>Chile</source>
+        <translation>智利</translation>
+    </message>
+    <message>
+        <source>Colombia</source>
+        <translation>哥伦比亚</translation>
+    </message>
+    <message>
+        <source>Czech Republic</source>
+        <translation>捷克</translation>
+    </message>
+    <message>
+        <source>Denmark</source>
+        <translation>丹麦</translation>
+    </message>
+    <message>
+        <source>Egypt</source>
+        <translation>埃及</translation>
+    </message>
+    <message>
+        <source>Finland</source>
+        <translation>芬兰</translation>
+    </message>
+    <message>
+        <source>Greece</source>
+        <translation>希腊</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>中国香港</translation>
+    </message>
+    <message>
+        <source>Hungary</source>
+        <translation>匈牙利</translation>
+    </message>
+    <message>
+        <source>Indonesia</source>
+        <translation>印度尼西亚</translation>
+    </message>
+    <message>
+        <source>Israel</source>
+        <translation>以色列</translation>
+    </message>
+    <message>
+        <source>Malaysia</source>
+        <translation>马来西亚</translation>
+    </message>
+    <message>
+        <source>Nigeria</source>
+        <translation>尼日利亚</translation>
+    </message>
+    <message>
+        <source>Norway</source>
+        <translation>挪威</translation>
+    </message>
+    <message>
+        <source>Pakistan</source>
+        <translation>巴基斯坦</translation>
+    </message>
+    <message>
+        <source>Peru</source>
+        <translation>秘鲁</translation>
+    </message>
+    <message>
+        <source>Philippines</source>
+        <translation>菲律宾</translation>
+    </message>
+    <message>
+        <source>Portugal</source>
+        <translation>葡萄牙</translation>
+    </message>
+    <message>
+        <source>Romania</source>
+        <translation>罗马尼亚</translation>
+    </message>
+    <message>
+        <source>Saudi Arabia</source>
+        <translation>沙特阿拉伯</translation>
+    </message>
+    <message>
+        <source>Singapore</source>
+        <translation>新加坡</translation>
+    </message>
+    <message>
+        <source>South Africa</source>
+        <translation>南非</translation>
+    </message>
+    <message>
+        <source>Taiwan</source>
+        <translation>中国台湾</translation>
+    </message>
+    <message>
+        <source>Thailand</source>
+        <translation>泰国</translation>
+    </message>
+    <message>
+        <source>Ukraine</source>
+        <translation>乌克兰</translation>
+    </message>
+    <message>
+        <source>Vietnam</source>
+        <translation>越南</translation>
+    </message>
+    <message>
+        <source>Balance Sheet</source>
+        <translation>供需平衡表</translation>
+    </message>
+    <message>
+        <source>Inputs &amp; Production</source>
+        <translation>投入与产量</translation>
+    </message>
+    <message>
+        <source>Crude Petroleum Stocks</source>
+        <translation>原油库存</translation>
+    </message>
+    <message>
+        <source>Gasoline &amp; Fuel Stocks</source>
+        <translation>汽油与燃料库存</translation>
+    </message>
+    <message>
+        <source>Gasoline by Sub-PADD</source>
+        <translation>按 PADD 子区划分的汽油数据</translation>
+    </message>
+    <message>
+        <source>Distillate Fuel Oil Stocks</source>
+        <translation>馏分燃料油库存</translation>
+    </message>
+    <message>
+        <source>Imports by Country</source>
+        <translation>按国家划分的进口量</translation>
+    </message>
+    <message>
+        <source>Weekly Estimates</source>
+        <translation>每周估算值</translation>
+    </message>
+    <message>
+        <source>Spot Prices (Crude/Gas/Heating Oil)</source>
+        <translation>现货价格（原油、汽油、取暖油）</translation>
+    </message>
+    <message>
+        <source>Spot Prices (Diesel/Jet/Propane)</source>
+        <translation>现货价格（柴油、航空煤油、丙烷）</translation>
+    </message>
+    <message>
+        <source>Retail Prices</source>
+        <translation>零售价格</translation>
+    </message>
+    <message>
+        <source>Refiner/Blender Net Production</source>
+        <translation>炼油厂及调和厂净产量</translation>
+    </message>
+    <message>
+        <source>01 — US Energy Markets Summary</source>
+        <translation>01 — 美国能源市场概览</translation>
+    </message>
+    <message>
+        <source>02 — Nominal Energy Prices</source>
+        <translation>02 — 名义能源价格</translation>
+    </message>
+    <message>
+        <source>04a — Petroleum &amp; Liquid Fuels</source>
+        <translation>04a — 石油与液体燃料</translation>
+    </message>
+    <message>
+        <source>05a — Natural Gas Supply &amp; Consumption</source>
+        <translation>05a — 天然气供应与消费</translation>
+    </message>
+    <message>
+        <source>07a — US Electricity Industry Overview</source>
+        <translation>07a — 美国电力行业概览</translation>
+    </message>
+    <message>
+        <source>09a — Macroeconomic Indicators &amp; CO2</source>
+        <translation>09a — 宏观经济指标与 CO₂</translation>
+    </message>
+    <message>
+        <source>Retail Trade</source>
+        <translation>零售贸易</translation>
+    </message>
+    <message>
+        <source>Energy Balance</source>
+        <translation>能源平衡</translation>
+    </message>
+    <message>
+        <source>Trade in Goods</source>
+        <translation>货物贸易</translation>
+    </message>
+    <message>
+        <source>Construction Output</source>
+        <translation>建筑业产出</translation>
+    </message>
+    <message>
+        <source>Tourism Statistics</source>
+        <translation>旅游统计</translation>
+    </message>
+    <message>
+        <source>EU27</source>
+        <translation>欧盟 27 国</translation>
+    </message>
+    <message>
+        <source>Euro Area</source>
+        <translation>欧元区</translation>
+    </message>
+    <message>
+        <source>Effective Federal Funds Rate (EFFR)</source>
+        <translation>有效联邦基金利率 (EFFR)</translation>
+    </message>
+    <message>
+        <source>SOFR Overnight Rate</source>
+        <translation>SOFR 隔夜利率</translation>
+    </message>
+    <message>
+        <source>Treasury Constant-Maturity Yields</source>
+        <translation>美国国债固定期限收益率</translation>
+    </message>
+    <message>
+        <source>Yield Curve (latest date)</source>
+        <translation>最新收益率曲线</translation>
+    </message>
+    <message>
+        <source>Money Stock M1 / M2 (H.6)</source>
+        <translation>货币存量 M1 / M2 (H.6)</translation>
+    </message>
+    <message>
+        <source>Fed Balance Sheet: SOMA Holdings</source>
+        <translation>美联储资产负债表：SOMA 持仓</translation>
+    </message>
+    <message>
+        <source>Debt to the Penny</source>
+        <translation>美国国债余额（精确到美分）</translation>
+    </message>
+    <message>
+        <source>Avg Interest Rates</source>
+        <translation>平均利率</translation>
+    </message>
+    <message>
+        <source>Interest Expense</source>
+        <translation>利息支出</translation>
+    </message>
+    <message>
+        <source>US Treasury Exchange Rates</source>
+        <translation>美国财政部汇率</translation>
+    </message>
+    <message>
+        <source>Record-Setting Auction Debt</source>
+        <translation>创纪录的国债拍卖</translation>
+    </message>
+    <message>
+        <source>Yield Curve (Treasury Rates)</source>
+        <translation>收益率曲线（美国国债利率）</translation>
+    </message>
+    <message>
+        <source>M1 Money Supply (M1SL)</source>
+        <translation>M1 货币供应量 (M1SL)</translation>
+    </message>
+    <message>
+        <source>M2 Money Supply (M2SL)</source>
+        <translation>M2 货币供应量 (M2SL)</translation>
+    </message>
+    <message>
+        <source>Monetary Base (BOGMBASE)</source>
+        <translation>基础货币 (BOGMBASE)</translation>
+    </message>
+    <message>
+        <source>M2 Velocity (M2V)</source>
+        <translation>M2 流通速度 (M2V)</translation>
+    </message>
+    <message>
+        <source>Fed Funds Rate, effective (FEDFUNDS)</source>
+        <translation>有效联邦基金利率 (FEDFUNDS)</translation>
+    </message>
+    <message>
+        <source>Bank Prime Loan Rate (DPRIME)</source>
+        <translation>银行最优惠贷款利率 (DPRIME)</translation>
+    </message>
+    <message>
+        <source>Financial Stress Index</source>
+        <translation>金融压力指数</translation>
+    </message>
+    <message>
+        <source>Consumer Sentiment</source>
+        <translation>消费者信心</translation>
+    </message>
+    <message>
+        <source>PCE Price Index</source>
+        <translation>PCE 价格指数</translation>
+    </message>
+    <message>
+        <source>BOE — Bank of England</source>
+        <translation>BOE — 英国央行</translation>
+    </message>
+    <message>
+        <source>Bank Rate</source>
+        <translation>银行利率</translation>
+    </message>
+    <message>
+        <source>SONIA Overnight Rate</source>
+        <translation>SONIA 隔夜利率</translation>
+    </message>
+    <message>
+        <source>Exchange Rates (GBP)</source>
+        <translation>汇率（GBP）</translation>
+    </message>
+    <message>
+        <source>Monetary Aggregates (M0/M4)</source>
+        <translation>货币总量（M0/M4）</translation>
+    </message>
+    <message>
+        <source>Quoted Interest Rates</source>
+        <translation>利率报价</translation>
+    </message>
+    <message>
+        <source>RBA — Reserve Bank of Australia</source>
+        <translation>RBA — 澳大利亚储备银行</translation>
+    </message>
+    <message>
+        <source>Cash Rate (F1)</source>
+        <translation>现金利率 (F1)</translation>
+    </message>
+    <message>
+        <source>Bond Yields (F2)</source>
+        <translation>债券收益率 (F2)</translation>
+    </message>
+    <message>
+        <source>Exchange Rates (F11)</source>
+        <translation>汇率 (F11)</translation>
+    </message>
+    <message>
+        <source>Inflation / CPI</source>
+        <translation>通胀 / CPI</translation>
+    </message>
+    <message>
+        <source>Lending Rates</source>
+        <translation>贷款利率</translation>
+    </message>
+    <message>
+        <source>Monetary Aggregates</source>
+        <translation>货币总量</translation>
+    </message>
+    <message>
+        <source>BOC — Bank of Canada</source>
+        <translation>BOC — 加拿大央行</translation>
+    </message>
+    <message>
+        <source>Overnight Policy Rate</source>
+        <translation>隔夜政策利率</translation>
+    </message>
+    <message>
+        <source>Prime Rate</source>
+        <translation>最优惠利率</translation>
+    </message>
+    <message>
+        <source>Riksbank — Sweden</source>
+        <translation>Riksbank — 瑞典央行</translation>
+    </message>
+    <message>
+        <source>Policy Rate</source>
+        <translation>政策利率</translation>
+    </message>
+    <message>
+        <source>Policy + Deposit + Lending</source>
+        <translation>政策利率、存款利率与贷款利率</translation>
+    </message>
+    <message>
+        <source>T-Bills (1M-6M)</source>
+        <translation>短期国库券（1M–6M）</translation>
+    </message>
+    <message>
+        <source>Mortgage Bond Yields</source>
+        <translation>抵押债券收益率</translation>
+    </message>
+    <message>
+        <source>SNB — Swiss National Bank</source>
+        <translation>SNB — 瑞士央行</translation>
+    </message>
+    <message>
+        <source>Policy Rate + SARON</source>
+        <translation>政策利率与 SARON</translation>
+    </message>
+    <message>
+        <source>Bond Yields (Monthly)</source>
+        <translation>债券收益率（月度）</translation>
+    </message>
+    <message>
+        <source>Bond Yields (Daily)</source>
+        <translation>债券收益率（每日）</translation>
+    </message>
+    <message>
+        <source>CHF Exchange Rates</source>
+        <translation>CHF 汇率</translation>
+    </message>
+    <message>
+        <source>Norges Bank — Norway</source>
+        <translation>Norges Bank — 挪威央行</translation>
+    </message>
+    <message>
+        <source>Policy Rate Announcements</source>
+        <translation>政策利率公告</translation>
+    </message>
+    <message>
+        <source>Exchange Rates (NOK)</source>
+        <translation>汇率（NOK）</translation>
+    </message>
+    <message>
+        <source>NIBOR / Interest Rates</source>
+        <translation>NIBOR / 利率</translation>
+    </message>
+    <message>
+        <source>CNB — Czech National Bank</source>
+        <translation>CNB — 捷克央行</translation>
+    </message>
+    <message>
+        <source>PRIBOR (History)</source>
+        <translation>PRIBOR（历史）</translation>
+    </message>
+    <message>
+        <source>PRIBOR (Year)</source>
+        <translation>PRIBOR（年度）</translation>
+    </message>
+    <message>
+        <source>PRIBOR (Latest)</source>
+        <translation>PRIBOR（最新）</translation>
+    </message>
+    <message>
+        <source>CZEONIA (Year)</source>
+        <translation>CZEONIA（年度）</translation>
+    </message>
+    <message>
+        <source>CZEONIA (Latest)</source>
+        <translation>CZEONIA（最新）</translation>
+    </message>
+    <message>
+        <source>Exchange Rates (Year)</source>
+        <translation>汇率（年度）</translation>
+    </message>
+    <message>
+        <source>Exchange Rates (Latest)</source>
+        <translation>汇率（最新）</translation>
+    </message>
+    <message>
+        <source>Monthly Average FX</source>
+        <translation>月平均汇率</translation>
+    </message>
+    <message>
+        <source>Open Market Operations</source>
+        <translation>公开市场操作</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>概览</translation>
+    </message>
+    <message>
+        <source>NBP — National Bank of Poland</source>
+        <translation>NBP — 波兰央行</translation>
+    </message>
+    <message>
+        <source>Exchange Rates (Range)</source>
+        <translation>汇率（区间）</translation>
+    </message>
+    <message>
+        <source>Major Currencies</source>
+        <translation>主要货币</translation>
+    </message>
+    <message>
+        <source>Bid/Ask Spreads</source>
+        <translation>买卖价差</translation>
+    </message>
+    <message>
+        <source>Single Currency</source>
+        <translation>单一货币</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>今天</translation>
+    </message>
+    <message>
+        <source>MNB — National Bank of Hungary</source>
+        <translation>MNB — 匈牙利央行</translation>
+    </message>
+    <message>
+        <source>BNR — National Bank of Romania</source>
+        <translation>BNR — 罗马尼亚央行</translation>
+    </message>
+    <message>
+        <source>HNB — Croatian National Bank</source>
+        <translation>HNB — 克罗地亚央行</translation>
+    </message>
+    <message>
+        <source>TCMB — Central Bank of Türkiye</source>
+        <translation>TCMB — 土耳其央行</translation>
+    </message>
+    <message>
+        <source>By Date</source>
+        <translation>按日期</translation>
+    </message>
+    <message>
+        <source>BOI — Bank of Israel</source>
+        <translation>BOI — 以色列央行</translation>
+    </message>
+    <message>
+        <source>All Exchange Rates</source>
+        <translation>全部汇率</translation>
+    </message>
+    <message>
+        <source>BNM — Bank Negara Malaysia</source>
+        <translation>BNM — 马来西亚央行</translation>
+    </message>
+    <message>
+        <source>Overnight Policy Rate (OPR)</source>
+        <translation>隔夜政策利率（OPR）</translation>
+    </message>
+    <message>
+        <source>ASEAN Currencies</source>
+        <translation>东盟货币</translation>
+    </message>
+    <message>
+        <source>Trading Sessions</source>
+        <translation>交易时段</translation>
+    </message>
+    <message>
+        <source>Labour Force Participation Rate</source>
+        <translation>劳动参与率</translation>
+    </message>
+    <message>
+        <source>Employment-to-Population Ratio</source>
+        <translation>就业人口比率</translation>
+    </message>
+    <message>
+        <source>Real GDP Growth (%)</source>
+        <translation>实际 GDP 增长率 (%)</translation>
+    </message>
+    <message>
+        <source>Nominal GDP (USD billions)</source>
+        <translation>名义 GDP (USD 十亿)</translation>
+    </message>
+    <message>
+        <source>GDP per capita (USD)</source>
+        <translation>人均 GDP (USD)</translation>
+    </message>
+    <message>
+        <source>GDP, PPP (intl $ billions)</source>
+        <translation>购买力平价 GDP (十亿国际元)</translation>
+    </message>
+    <message>
+        <source>GDP per capita, PPP (intl $)</source>
+        <translation>购买力平价人均 GDP (国际元)</translation>
+    </message>
+    <message>
+        <source>Inflation, End of Period (%)</source>
+        <translation>期末通胀率 (%)</translation>
+    </message>
+    <message>
+        <source>Inflation, Average (%)</source>
+        <translation>平均通胀率 (%)</translation>
+    </message>
+    <message>
+        <source>Unemployment Rate (%)</source>
+        <translation>失业率 (%)</translation>
+    </message>
+    <message>
+        <source>Current Account Balance (USD billions)</source>
+        <translation>经常账户余额 (USD 十亿)</translation>
+    </message>
+    <message>
+        <source>Current Account Balance (% GDP)</source>
+        <translation>经常账户余额 (占 GDP 的 %)</translation>
+    </message>
+    <message>
+        <source>General Gov. Gross Debt (% GDP)</source>
+        <translation>广义政府债务总额 (占 GDP 的 %)</translation>
+    </message>
+    <message>
+        <source>General Gov. Net Lending (% GDP)</source>
+        <translation>广义政府净贷出 (占 GDP 的 %)</translation>
+    </message>
+    <message>
+        <source>Government Revenue (% GDP)</source>
+        <translation>政府收入 (占 GDP 的 %)</translation>
+    </message>
+    <message>
+        <source>Government Expenditure (% GDP)</source>
+        <translation>政府支出 (占 GDP 的 %)</translation>
+    </message>
+    <message>
+        <source>Government Primary Balance (% GDP)</source>
+        <translation>政府基本财政余额 (占 GDP 的 %)</translation>
+    </message>
+    <message>
+        <source>Population (millions)</source>
+        <translation>人口 (百万人)</translation>
+    </message>
+    <message>
+        <source>All Countries</source>
+        <translation>所有国家/地区</translation>
+    </message>
+    <message>
+        <source>Business Cycles (Peaks &amp; Troughs)</source>
+        <translation>经济周期（峰值与谷底）</translation>
+    </message>
+    <message>
+        <source>Recession Indicator (Monthly)</source>
+        <translation>经济衰退指标（月度）</translation>
+    </message>
+    <message>
+        <source>GDP (Real)</source>
+        <translation>实际 GDP</translation>
+    </message>
+    <message>
+        <source>CPI / Inflation</source>
+        <translation>CPI / 通胀</translation>
+    </message>
+    <message>
+        <source>GDP Forecast</source>
+        <translation>GDP 预测</translation>
+    </message>
+    <message>
+        <source>Unemployment</source>
+        <translation>失业</translation>
+    </message>
+    <message>
+        <source>Interest Rates</source>
+        <translation>利率</translation>
+    </message>
+    <message>
+        <source>OECD Total</source>
+        <translation>OECD 总计</translation>
+    </message>
+    <message>
+        <source>GDP (Chained Volume, SA)</source>
+        <translation>GDP（链式物量，季调）</translation>
+    </message>
+    <message>
+        <source>CPI Inflation (12-month rate, %)</source>
+        <translation>CPI 通胀率（12 个月，%）</translation>
+    </message>
+    <message>
+        <source>CPIH Inflation (12-month rate, %)</source>
+        <translation>CPIH 通胀率（12 个月，%）</translation>
+    </message>
+    <message>
+        <source>RPI Inflation (12-month rate, %)</source>
+        <translation>RPI 通胀率（12 个月，%）</translation>
+    </message>
+    <message>
+        <source>Employment Rate (%)</source>
+        <translation>就业率（%）</translation>
+    </message>
+    <message>
+        <source>Trade Balance (BoP)</source>
+        <translation>贸易余额（国际收支口径）</translation>
+    </message>
+    <message>
+        <source>House Prices (UK HPI average price)</source>
+        <translation>房价（英国 HPI 均价）</translation>
+    </message>
+    <message>
+        <source>Average Weekly Earnings</source>
+        <translation>平均周薪</translation>
+    </message>
+    <message>
+        <source>Public Sector Net Debt (% of GDP)</source>
+        <translation>公共部门净债务（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>CO2 Emissions</source>
+        <translation>CO₂ 排放量</translation>
+    </message>
+    <message>
+        <source>CO2 Per Capita</source>
+        <translation>人均 CO₂ 排放量</translation>
+    </message>
+    <message>
+        <source>Energy Consumption</source>
+        <translation>能源消费</translation>
+    </message>
+    <message>
+        <source>Life Expectancy</source>
+        <translation>预期寿命</translation>
+    </message>
+    <message>
+        <source>Poverty Headcount</source>
+        <translation>贫困人口数</translation>
+    </message>
+    <message>
+        <source>GDP Per Capita</source>
+        <translation>人均 GDP</translation>
+    </message>
+    <message>
+        <source>Real GDP (Chained 2017 $, SA)</source>
+        <translation>实际 GDP（2017 年链式美元，季调）</translation>
+    </message>
+    <message>
+        <source>CPI All-Items, Canada</source>
+        <translation>加拿大 CPI 综合指数</translation>
+    </message>
+    <message>
+        <source>Employment Rate</source>
+        <translation>就业率</translation>
+    </message>
+    <message>
+        <source>Population Estimate (Canada)</source>
+        <translation>加拿大人口估计值</translation>
+    </message>
+    <message>
+        <source>Housing Starts (SA, SAAR)</source>
+        <translation>新屋开工（季调，折年率）</translation>
+    </message>
+    <message>
+        <source>Credit Ratings (All)</source>
+        <translation>全部信用评级</translation>
+    </message>
+    <message>
+        <source>US Treasuries</source>
+        <translation>美国国债</translation>
+    </message>
+    <message>
+        <source>European Bonds</source>
+        <translation>欧洲债券</translation>
+    </message>
+    <message>
+        <source>Bond Yield Curve</source>
+        <translation>债券收益率曲线</translation>
+    </message>
+    <message>
+        <source>Country Economic Data</source>
+        <translation>各国经济数据</translation>
+    </message>
+    <message>
+        <source>Economic Calendar</source>
+        <translation>经济日历</translation>
+    </message>
+    <message>
+        <source>World</source>
+        <translation>全球</translation>
+    </message>
+    <message>
+        <source>Gross Enrolment Ratio, Primary</source>
+        <translation>小学毛入学率</translation>
+    </message>
+    <message>
+        <source>Gross Enrolment Ratio, Secondary</source>
+        <translation>中学毛入学率</translation>
+    </message>
+    <message>
+        <source>Gross Enrolment Ratio, Tertiary</source>
+        <translation>高等教育毛入学率</translation>
+    </message>
+    <message>
+        <source>Net Enrolment Rate, Primary</source>
+        <translation>小学净入学率</translation>
+    </message>
+    <message>
+        <source>Net Enrolment Rate, Secondary</source>
+        <translation>中学净入学率</translation>
+    </message>
+    <message>
+        <source>Youth Literacy Rate (15-24)</source>
+        <translation>青年识字率（15–24 岁）</translation>
+    </message>
+    <message>
+        <source>Adult Literacy Rate (15+)</source>
+        <translation>成人识字率（15 岁及以上）</translation>
+    </message>
+    <message>
+        <source>Out-of-School Rate, Primary</source>
+        <translation>小学阶段失学率</translation>
+    </message>
+    <message>
+        <source>Out-of-School Rate, Secondary</source>
+        <translation>中学阶段失学率</translation>
+    </message>
+    <message>
+        <source>Government Expenditure on Education (% GDP)</source>
+        <translation>政府教育支出（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>Pupil-Teacher Ratio, Primary</source>
+        <translation>小学生师比</translation>
+    </message>
+    <message>
+        <source>Trained Teachers, Primary (%)</source>
+        <translation>受过培训的小学教师比例（%）</translation>
+    </message>
+    <message>
+        <source>Completion Rate, Primary</source>
+        <translation>小学完成率</translation>
+    </message>
+    <message>
+        <source>Completion Rate, Secondary</source>
+        <translation>中学完成率</translation>
+    </message>
+    <message>
+        <source>R&amp;D Expenditure (% GDP)</source>
+        <translation>研发支出（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>Researchers per million inhabitants</source>
+        <translation>每百万人研究人员数</translation>
+    </message>
+    <message>
+        <source>Technicians per million inhabitants</source>
+        <translation>每百万人技术人员数</translation>
+    </message>
+    <message>
+        <source>Patent Applications (residents)</source>
+        <translation>专利申请量（居民）</translation>
+    </message>
+    <message>
+        <source>Patent Applications (non-residents)</source>
+        <translation>专利申请量（非居民）</translation>
+    </message>
+    <message>
+        <source>Scientific &amp; Technical Journal Articles</source>
+        <translation>科技期刊论文数</translation>
+    </message>
+    <message>
+        <source>High-tech Exports (% manufactured exports)</source>
+        <translation>高技术产品出口（占制成品出口的 %）</translation>
+    </message>
+    <message>
+        <source>Cultural Employment (% total employment)</source>
+        <translation>文化行业就业（占总就业的 %）</translation>
+    </message>
+    <message>
+        <source>Cultural &amp; Creative Industries (% GDP)</source>
+        <translation>文化创意产业（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>Museum Visitors per 1000 inhabitants</source>
+        <translation>每千人博物馆参观人次</translation>
+    </message>
+    <message>
+        <source>Feature Films Produced</source>
+        <translation>故事片产量</translation>
+    </message>
+    <message>
+        <source>Books Published (per million inhabitants)</source>
+        <translation>每百万人图书出版量</translation>
+    </message>
+    <message>
+        <source>Infant Mortality Rate</source>
+        <translation>婴儿死亡率</translation>
+    </message>
+    <message>
+        <source>Literacy Rate (Adult)</source>
+        <translation>成人识字率</translation>
+    </message>
+    <message>
+        <source>Gini Index (Inequality)</source>
+        <translation>基尼指数（不平等程度）</translation>
+    </message>
+    <message>
+        <source>Human Development Index</source>
+        <translation>人类发展指数</translation>
+    </message>
+    <message>
+        <source>GNI per Capita (PPP, HDI proxy)</source>
+        <translation>人均 GNI（购买力平价，HDI 代理指标）</translation>
+    </message>
+    <message>
+        <source>Poverty Rate ($3.00/day, 2021 PPP)</source>
+        <translation>贫困率（每日 3.00 美元，2021 年购买力平价）</translation>
+    </message>
+    <message>
+        <source>GDP (current US$)</source>
+        <translation>GDP（现价美元）</translation>
+    </message>
+    <message>
+        <source>GDP per capita (current US$)</source>
+        <translation>人均 GDP（现价美元）</translation>
+    </message>
+    <message>
+        <source>GDP growth (annual %)</source>
+        <translation>GDP 年增长率（%）</translation>
+    </message>
+    <message>
+        <source>GNI per capita (current US$)</source>
+        <translation>人均 GNI（现价美元）</translation>
+    </message>
+    <message>
+        <source>Inflation, CPI (annual %)</source>
+        <translation>CPI 年通胀率（%）</translation>
+    </message>
+    <message>
+        <source>Unemployment (% labor force)</source>
+        <translation>失业率（占劳动力的 %）</translation>
+    </message>
+    <message>
+        <source>Population, total</source>
+        <translation>总人口</translation>
+    </message>
+    <message>
+        <source>Population growth (annual %)</source>
+        <translation>人口年增长率（%）</translation>
+    </message>
+    <message>
+        <source>Life expectancy at birth</source>
+        <translation>出生时预期寿命</translation>
+    </message>
+    <message>
+        <source>Exports of goods &amp; services (% GDP)</source>
+        <translation>商品和服务出口（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>Imports of goods &amp; services (% GDP)</source>
+        <translation>商品和服务进口（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>Current account balance (% GDP)</source>
+        <translation>经常账户余额（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>Government debt (% GDP)</source>
+        <translation>政府债务（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>FDI net inflows (% GDP)</source>
+        <translation>FDI 净流入（占 GDP 的 %）</translation>
+    </message>
+    <message>
+        <source>Electric power consumption (kWh/cap)</source>
+        <translation>人均用电量（kWh/人）</translation>
+    </message>
+    <message>
+        <source>CO2 emissions per capita (t CO2e, excl. LULUCF)</source>
+        <translation>人均 CO₂ 排放量（吨 CO₂e，不含 LULUCF）</translation>
+    </message>
+    <message>
+        <source>Internet users (% population)</source>
+        <translation>互联网用户（占人口的 %）</translation>
+    </message>
+    <message>
+        <source>Mobile subscriptions (per 100)</source>
+        <translation>每百人移动通信订阅数</translation>
+    </message>
+    <message>
+        <source>Forest area (% land area)</source>
+        <translation>森林面积（占陆地面积的 %）</translation>
+    </message>
+    <message>
+        <source>Access to electricity (% pop)</source>
+        <translation>通电人口比例（%）</translation>
+    </message>
+    <message>
+        <source>Merchandise exports, total (ITS_MTV_AX)</source>
+        <translation>货物出口总额 (ITS_MTV_AX)</translation>
+    </message>
+    <message>
+        <source>Merchandise imports, total (ITS_MTV_AM)</source>
+        <translation>货物进口总额 (ITS_MTV_AM)</translation>
+    </message>
+    <message>
+        <source>Commercial services exports (ITS_CS_AX6)</source>
+        <translation>商业服务出口 (ITS_CS_AX6)</translation>
+    </message>
+    <message>
+        <source>Commercial services imports (ITS_CS_AM6)</source>
+        <translation>商业服务进口 (ITS_CS_AM6)</translation>
+    </message>
+    <message>
+        <source>Simple average MFN applied tariff, all products (TP_A_0010)</source>
+        <translation>全部产品最惠国实际适用关税简单平均值 (TP_A_0010)</translation>
+    </message>
+    <message>
+        <source>Simple average MFN applied tariff, agricultural (TP_A_0160)</source>
+        <translation>农产品最惠国实际适用关税简单平均值 (TP_A_0160)</translation>
+    </message>
+    <message>
+        <source>Simple average MFN applied tariff, non-agricultural (TP_A_0430)</source>
+        <translation>非农产品最惠国实际适用关税简单平均值 (TP_A_0430)</translation>
+    </message>
+    <message>
+        <source>Trade-weighted MFN applied tariff average, all products (TP_A_0030)</source>
+        <translation>全部产品最惠国实际适用关税贸易加权平均值 (TP_A_0030)</translation>
+    </message>
+    <message>
+        <source>-- Custom series ID --</source>
+        <translation>-- 自定义序列 ID --</translation>
+    </message>
+    <message>
+        <source>Real GDP (GDPC1)</source>
+        <translation>实际 GDP (GDPC1)</translation>
+    </message>
+    <message>
+        <source>Nominal GDP (GDP)</source>
+        <translation>名义 GDP (GDP)</translation>
+    </message>
+    <message>
+        <source>CPI All Items (CPIAUCSL)</source>
+        <translation>CPI 综合指数 (CPIAUCSL)</translation>
+    </message>
+    <message>
+        <source>Core CPI (CPILFESL)</source>
+        <translation>核心 CPI (CPILFESL)</translation>
+    </message>
+    <message>
+        <source>Unemployment Rate (UNRATE)</source>
+        <translation>失业率 (UNRATE)</translation>
+    </message>
+    <message>
+        <source>Federal Funds Rate (FEDFUNDS)</source>
+        <translation>联邦基金利率 (FEDFUNDS)</translation>
+    </message>
+    <message>
+        <source>10-Year Treasury Yield (DGS10)</source>
+        <translation>10 年期美债收益率 (DGS10)</translation>
+    </message>
+    <message>
+        <source>2-Year Treasury Yield (DGS2)</source>
+        <translation>2 年期美债收益率 (DGS2)</translation>
+    </message>
+    <message>
+        <source>30-Year Mortgage Rate (MORTGAGE30US)</source>
+        <translation>30 年期抵押贷款利率 (MORTGAGE30US)</translation>
+    </message>
+    <message>
+        <source>Personal Savings Rate (PSAVERT)</source>
+        <translation>个人储蓄率 (PSAVERT)</translation>
+    </message>
+    <message>
+        <source>Industrial Production (INDPRO)</source>
+        <translation>工业生产 (INDPRO)</translation>
+    </message>
+    <message>
+        <source>Retail Sales (RSXFS)</source>
+        <translation>零售额 (RSXFS)</translation>
+    </message>
+    <message>
+        <source>Housing Starts (HOUST)</source>
+        <translation>新屋开工 (HOUST)</translation>
+    </message>
+    <message>
+        <source>Trade Balance (BOPGSTB)</source>
+        <translation>贸易余额 (BOPGSTB)</translation>
+    </message>
+    <message>
+        <source>VIX Volatility Index (VIXCLS)</source>
+        <translation>VIX 波动率指数 (VIXCLS)</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 (SP500)</source>
+        <translation>标普 500 (SP500)</translation>
+    </message>
+    <message>
+        <source>e.g. NGDP_XDC, NGDPPC_XDC</source>
+        <translation>如 NGDP_XDC、NGDPPC_XDC</translation>
+    </message>
+    <message>
+        <source>e.g. LP_PE_NUM_MOP</source>
+        <translation>如 LP_PE_NUM_MOP</translation>
+    </message>
+    <message>
+        <source>(all indicators)</source>
+        <translation>（全部指标）</translation>
+    </message>
+</context>
+<context>
+    <name>EconRegion</name>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>中国</translation>
+    </message>
+    <message>
+        <source>Euro Area</source>
+        <translation>欧元区</translation>
+    </message>
+    <message>
+        <source>Euro area</source>
+        <translation>欧元区</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>日本</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>英国</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>瑞士</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>德国</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>澳大利亚</translation>
+    </message>
+    <message>
+        <source>New Zealand</source>
+        <translation>新西兰</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>法国</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>意大利</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>西班牙</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>印度</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>巴西</translation>
+    </message>
+    <message>
+        <source>South Korea</source>
+        <translation>韩国</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>中国香港</translation>
+    </message>
+</context>
+<context>
+    <name>EconSource</name>
+    <message>
+        <source>World Bank — World Development Indicators</source>
+        <translation>世界银行 — 世界发展指标</translation>
+    </message>
+    <message>
+        <source>IMF — World Economic Outlook (DataMapper)</source>
+        <translation>IMF —《世界经济展望》（DataMapper）</translation>
+    </message>
+    <message>
+        <source>FRED, Federal Reserve Bank of St. Louis</source>
+        <translation>FRED，圣路易斯联储</translation>
+    </message>
+    <message>
+        <source>European Central Bank — Data Portal</source>
+        <translation>欧洲央行数据门户</translation>
+    </message>
+    <message>
+        <source>Eurostat</source>
+        <translation>欧盟统计局</translation>
+    </message>
+    <message>
+        <source>U.S. Bureau of Labor Statistics</source>
+        <translation>美国劳工统计局</translation>
+    </message>
+    <message>
+        <source>U.S. Census Bureau — ACS 5-year</source>
+        <translation>美国人口普查局 — ACS 五年数据</translation>
+    </message>
+    <message>
+        <source>Forex Factory (scraped)</source>
+        <translation>Forex Factory（采集）</translation>
+    </message>
+    <message>
+        <source>Banco Central do Brasil — SGS</source>
+        <translation>巴西央行 — SGS</translation>
+    </message>
+    <message>
+        <source>China NBS via AkShare</source>
+        <translation>中国国家统计局（通过 AkShare）</translation>
+    </message>
+    <message>
+        <source>UK Office for National Statistics</source>
+        <translation>英国国家统计局</translation>
+    </message>
+    <message>
+        <source>National central bank statistics</source>
+        <translation>各国央行统计数据</translation>
+    </message>
+    <message>
+        <source>Federal Reserve / New York Fed</source>
+        <translation>美联储 / 纽约联储</translation>
+    </message>
+    <message>
+        <source>U.S. Treasury — FiscalData</source>
+        <translation>美国财政部 — FiscalData</translation>
+    </message>
+    <message>
+        <source>NBER Business Cycle Dating Committee</source>
+        <translation>NBER 经济周期测定委员会</translation>
+    </message>
+    <message>
+        <source>Statistics Canada</source>
+        <translation>加拿大统计局</translation>
+    </message>
+    <message>
+        <source>ILO — ILOSTAT</source>
+        <translation>国际劳工组织 — ILOSTAT</translation>
+    </message>
+    <message>
+        <source>World Bank — Health, Nutrition &amp; Population</source>
+        <translation>世界银行 — 卫生、营养与人口</translation>
+    </message>
+    <message>
+        <source>Bank for International Settlements</source>
+        <translation>国际清算银行</translation>
+    </message>
+    <message>
+        <source>Asian Development Bank — KIDB</source>
+        <translation>亚洲开发银行 — KIDB</translation>
+    </message>
+    <message>
+        <source>CFTC — Commitments of Traders</source>
+        <translation>CFTC — 交易商持仓报告</translation>
+    </message>
+    <message>
+        <source>U.S. Energy Information Administration</source>
+        <translation>美国能源信息署</translation>
+    </message>
+    <message>
+        <source>World Trade Organization</source>
+        <translation>世界贸易组织</translation>
+    </message>
+    <message>
+        <source>UNESCO Institute for Statistics</source>
+        <translation>联合国教科文组织统计研究所</translation>
+    </message>
+    <message>
+        <source>U.S. Bureau of Economic Analysis — NIPA</source>
+        <translation>美国经济分析局 — NIPA</translation>
+    </message>
+</context>
+<context>
     <name>EnterprisePromo</name>
     <message>
         <source>Partnership enquiry</source>
@@ -180,6 +2784,29 @@
     </message>
 </context>
 <context>
+    <name>GovDataDecode</name>
+    <message>
+        <source>Request failed</source>
+        <translation>请求失败</translation>
+    </message>
+    <message>
+        <source>Script exited with code %1</source>
+        <translation>脚本已退出，退出码为 %1</translation>
+    </message>
+    <message>
+        <source>No JSON output from script</source>
+        <translation>脚本未输出 JSON 数据</translation>
+    </message>
+    <message>
+        <source>JSON parse error: %1</source>
+        <translation>JSON 解析失败：%1</translation>
+    </message>
+    <message>
+        <source>Cached answer unreadable</source>
+        <translation>无法读取缓存结果</translation>
+    </message>
+</context>
+<context>
     <name>GovDataProviderPanel</name>
     <message>
         <source>Export CSV</source>
@@ -196,6 +2823,141 @@
     <message>
         <source>Unable to open file for writing.</source>
         <translation>无法打开文件进行写入。</translation>
+    </message>
+</context>
+<context>
+    <name>GovProvider</name>
+    <message>
+        <source>US Treasury</source>
+        <translation>美国财政部</translation>
+    </message>
+    <message>
+        <source>U.S. Department of the Treasury</source>
+        <translation>美国财政部</translation>
+    </message>
+    <message>
+        <source>Treasury securities prices, auctions &amp; market data</source>
+        <translation>国债价格、拍卖及市场数据</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>US Congress</source>
+        <translation>美国国会</translation>
+    </message>
+    <message>
+        <source>United States Congress</source>
+        <translation>美国国会</translation>
+    </message>
+    <message>
+        <source>Congressional bills, resolutions &amp; legislative activity</source>
+        <translation>国会法案、决议及立法活动</translation>
+    </message>
+    <message>
+        <source>Canada Open Gov</source>
+        <translation>加拿大开放政府</translation>
+    </message>
+    <message>
+        <source>Government of Canada Open Data</source>
+        <translation>加拿大政府开放数据</translation>
+    </message>
+    <message>
+        <source>Open data from Canadian federal departments &amp; agencies</source>
+        <translation>加拿大联邦政府各部门和机构的开放数据</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>加拿大</translation>
+    </message>
+    <message>
+        <source>Swiss Open Data</source>
+        <translation>瑞士开放数据</translation>
+    </message>
+    <message>
+        <source>Swiss federal open data portal (DE/FR/IT/EN)</source>
+        <translation>瑞士联邦开放数据门户（德语、法语、意大利语、英语）</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>瑞士</translation>
+    </message>
+    <message>
+        <source>France Open Data</source>
+        <translation>法国开放数据</translation>
+    </message>
+    <message>
+        <source>French government APIs: geographic, datasets, company registry</source>
+        <translation>法国政府 API：地理信息、数据集与企业登记</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>法国</translation>
+    </message>
+    <message>
+        <source>Hong Kong Gov</source>
+        <translation>香港特区政府</translation>
+    </message>
+    <message>
+        <source>Hong Kong government open data portal</source>
+        <translation>香港特区政府开放数据门户</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>中国香港</translation>
+    </message>
+    <message>
+        <source>openAFRICA Open Data Portal</source>
+        <translation>openAFRICA 开放数据门户</translation>
+    </message>
+    <message>
+        <source>African open data from organizations across the continent</source>
+        <translation>来自非洲各地组织的开放数据</translation>
+    </message>
+    <message>
+        <source>Africa</source>
+        <translation>非洲</translation>
+    </message>
+    <message>
+        <source>CKAN Portals</source>
+        <translation>CKAN 门户</translation>
+    </message>
+    <message>
+        <source>Universal CKAN Open Data Portals</source>
+        <translation>通用 CKAN 开放数据门户</translation>
+    </message>
+    <message>
+        <source>11 CKAN portals: UK, Ireland, Italy, Netherlands, Australia, Latin America &amp; more</source>
+        <translation>11 个 CKAN 门户，涵盖英国、爱尔兰、意大利、荷兰、澳大利亚、拉丁美洲等地</translation>
+    </message>
+    <message>
+        <source>Multi-Country</source>
+        <translation>多个国家/地区</translation>
+    </message>
+    <message>
+        <source>Australia Gov</source>
+        <translation>澳大利亚政府</translation>
+    </message>
+    <message>
+        <source>Australian government open data portal</source>
+        <translation>澳大利亚政府开放数据门户</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>澳大利亚</translation>
+    </message>
+    <message>
+        <source>UK Open Data</source>
+        <translation>英国开放数据</translation>
+    </message>
+    <message>
+        <source>UK government open data: publishers, popular publishers, datasets</source>
+        <translation>英国政府开放数据：发布机构、热门发布机构及数据集</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>英国</translation>
     </message>
 </context>
 <context>
@@ -751,6 +3513,73 @@
     <message>
         <source>TRADE</source>
         <translation>交易</translation>
+    </message>
+</context>
+<context>
+    <name>PublicMacro</name>
+    <message>
+        <source>United States</source>
+        <translation>美国</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>中国</translation>
+    </message>
+    <message>
+        <source>Euro Area</source>
+        <translation>欧元区</translation>
+    </message>
+    <message>
+        <source>The macro source returned unreadable data.</source>
+        <translation>宏观数据源返回的数据无法解析。</translation>
+    </message>
+    <message>
+        <source>The public macro data script could not complete. Try again.</source>
+        <translation>公开宏观数据脚本未能执行完毕，请重试。</translation>
+    </message>
+    <message>
+        <source>World Bank returned unreadable indicator data.</source>
+        <translation>世界银行返回的指标数据无法解析。</translation>
+    </message>
+    <message>
+        <source>Install the AKShare data package to load China macro indicators.</source>
+        <translation>请安装 AKShare 数据包以加载中国宏观指标。</translation>
+    </message>
+    <message>
+        <source>The selected macro source does not cover this country.</source>
+        <translation>所选宏观数据源不覆盖该国家/地区。</translation>
+    </message>
+    <message>
+        <source>The macro year range is invalid.</source>
+        <translation>宏观数据的年份范围无效。</translation>
+    </message>
+    <message>
+        <source>BIS returned unreadable policy-rate data.</source>
+        <translation>BIS 返回的政策利率数据无法解析。</translation>
+    </message>
+    <message>
+        <source>BIS returned no usable policy-rate observations.</source>
+        <translation>BIS 未返回可用的政策利率观测值。</translation>
+    </message>
+    <message>
+        <source>Invalid macro data request.</source>
+        <translation>宏观数据请求无效。</translation>
+    </message>
+    <message>
+        <source>Unknown macro data request.</source>
+        <translation>未知的宏观数据请求。</translation>
+    </message>
+    <message>
+        <source>AKShare could not load GDP Growth (Year to Date) from Eastmoney.</source>
+        <translation>AKShare 无法从东方财富加载年初至今 GDP 增长率。</translation>
+    </message>
+    <message>
+        <source>AKShare could not load Consumer Price Inflation from Eastmoney.</source>
+        <translation>AKShare 无法从东方财富加载消费价格通胀率。</translation>
+    </message>
+    <message>
+        <source>AKShare could not load Manufacturing PMI from Eastmoney.</source>
+        <translation>AKShare 无法从东方财富加载制造业 PMI。</translation>
     </message>
 </context>
 <context>
@@ -4125,7 +6954,7 @@ Direct download: %1
     <message>
         <source>Select an economy and data category, then click FETCH
 ADB data is free — no API key required</source>
-        <translation>选择一个经济体和数据类别，然后点击 FETCH
+        <translation>选择一个经济体和数据类别，然后点击 获取
 ADB 数据免费 — 无需 API 密钥</translation>
     </message>
     <message>
@@ -4175,6 +7004,20 @@ ADB 数据免费 — 无需 API 密钥</translation>
     <message>
         <source>No data returned — try a different economy, indicator or date range</source>
         <translation>未返回数据 — 请尝试其他经济体、指标或日期范围</translation>
+    </message>
+    <message>
+        <source>ADB indicator code</source>
+        <translation>ADB 指标代码</translation>
+    </message>
+    <message>
+        <source>Common KIDB indicator codes:
+%1</source>
+        <translation>常用 KIDB 指标代码：
+%1</translation>
+    </message>
+    <message>
+        <source>Enter a START period to use END</source>
+        <translation>请先输入起始期，再设置结束期</translation>
     </message>
 </context>
 <context>
@@ -5169,7 +8012,7 @@ Change in Settings &gt; LLM Configuration</source>
         <source>Select a series and click FETCH
 Source: AkShare — China NBS macroeconomic data (no API key required)
 Note: column headers are in Chinese as provided by the source</source>
-        <translation>选择一个序列并点击 FETCH
+        <translation>选择一个序列并点击 获取
 来源：AkShare — 中国国家统计局宏观经济数据（无需 API 密钥）
 注意：列标题为来源提供的中文</translation>
     </message>
@@ -6405,7 +9248,7 @@ Commands: Backtest, Optimize, Walk-Forward, Indicators, ML Labels, CV Splits, Re
     <message>
         <source>Select a series and click FETCH
 Source: Banco Central do Brasil — no API key required</source>
-        <translation>选择一个序列并点击 FETCH
+        <translation>选择一个序列并点击 获取
 来源：Banco Central do Brasil — 无需 API 密钥</translation>
     </message>
     <message>
@@ -6419,6 +9262,14 @@ Source: Banco Central do Brasil — no API key required</source>
     <message>
         <source>No data returned for this series</source>
         <translation>此序列未返回数据</translation>
+    </message>
+    <message>
+        <source>SGS series %1</source>
+        <translation>SGS 序列 %1</translation>
+    </message>
+    <message>
+        <source> · dates after today carry the target in force until the next Copom meeting</source>
+        <translation> · 今天之后的日期沿用现行目标利率，直至下次 Copom 会议</translation>
     </message>
 </context>
 <context>
@@ -6435,7 +9286,7 @@ Source: Banco Central do Brasil — no API key required</source>
         <source>Select a category and indicator, then click FETCH
 Requires BEA_API_KEY — free at: www.bea.gov/data/api/register
 All data is US national accounts (NIPA)</source>
-        <translation>选择一个类别和指标，然后点击 FETCH
+        <translation>选择一个类别和指标，然后点击 获取
 需要 BEA_API_KEY — 免费获取：www.bea.gov/data/api/register
 所有数据均为美国国民经济核算 (NIPA)</translation>
     </message>
@@ -6507,13 +9358,21 @@ Free registration at: www.bea.gov/data/api/register</source>
         <source>Government</source>
         <translation>政府</translation>
     </message>
+    <message>
+        <source>BEA API key not configured.
+Add it in Settings &gt; Credentials (BEA_API_KEY).
+Free registration at: www.bea.gov/data/api/register</source>
+        <translation>未配置 BEA API 密钥。
+请在“设置 &gt; 凭据”中添加 BEA_API_KEY。
+免费注册：www.bea.gov/data/api/register</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::BisPanel</name>
     <message>
         <source>Select a dataset and country code, then click FETCH
 BIS data is free — no API key required</source>
-        <translation>选择一个数据集和国家/地区代码，然后点击 FETCH
+        <translation>选择一个数据集和国家/地区代码，然后点击 获取
 BIS 数据免费 — 无需 API 密钥</translation>
     </message>
     <message>
@@ -6556,13 +9415,17 @@ BIS 数据免费 — 无需 API 密钥</translation>
         <source>No data returned — try a different country or date range</source>
         <translation>未返回数据 — 请尝试其他国家/地区或日期范围</translation>
     </message>
+    <message>
+        <source>Enter a START period to use END</source>
+        <translation>请先输入起始期，再设置结束期</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::BlsPanel</name>
     <message>
         <source>Set BLS_API_KEY environment variable, then select a series and click FETCH
 Get a free key at: data.bls.gov/registrationEngine/</source>
-        <translation>设置 BLS_API_KEY 环境变量，然后选择一个序列并点击 FETCH
+        <translation>设置 BLS_API_KEY 环境变量，然后选择一个序列并点击 获取
 免费获取密钥：data.bls.gov/registrationEngine/</translation>
     </message>
     <message>
@@ -6600,6 +9463,592 @@ Free key at: data.bls.gov/registrationEngine/</source>
     <message>
         <source>No data returned</source>
         <translation>未返回数据</translation>
+    </message>
+    <message>
+        <source>Seasonally adjusted</source>
+        <translation>经季节调整</translation>
+    </message>
+    <message>
+        <source>Not seasonally adjusted</source>
+        <translation>未经季节调整</translation>
+    </message>
+    <message>
+        <source>BLS API key not configured.
+Add it in Settings &gt; Credentials (BLS_API_KEY).
+Free key at: data.bls.gov/registrationEngine/</source>
+        <translation>未配置 BLS API 密钥。
+请在“设置 &gt; 凭据”中添加 BLS_API_KEY。
+免费申请：data.bls.gov/registrationEngine/</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::CalendarPanel</name>
+    <message>
+        <source>Market</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Calendars are not available on this server</source>
+        <translation>此服务器不提供日历</translation>
+    </message>
+    <message>
+        <source>COMPANY</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>EPS ACTUAL</source>
+        <translation>实际 EPS</translation>
+    </message>
+    <message>
+        <source>EPS EST.</source>
+        <translation>预期 EPS</translation>
+    </message>
+    <message>
+        <source>EVENT</source>
+        <translation>事件</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>MARKET CAP</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>SURPRISE</source>
+        <translation>EPS 偏离预期</translation>
+    </message>
+    <message>
+        <source>EXCHANGE</source>
+        <translation>交易所</translation>
+    </message>
+    <message>
+        <source>OFFER PRICE</source>
+        <translation>发行价</translation>
+    </message>
+    <message>
+        <source>PRICE RANGE</source>
+        <translation>发行价格区间</translation>
+    </message>
+    <message>
+        <source>AMENDED</source>
+        <translation>修订日期</translation>
+    </message>
+    <message>
+        <source>FILED</source>
+        <translation>申报日期</translation>
+    </message>
+    <message>
+        <source>SHARES</source>
+        <translation>发行股数</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>EFFECTIVE</source>
+        <translation>生效日</translation>
+    </message>
+    <message>
+        <source>PAYABLE</source>
+        <translation>派发日</translation>
+    </message>
+    <message>
+        <source>RATIO</source>
+        <translation>比例</translation>
+    </message>
+    <message>
+        <source>OPTIONABLE</source>
+        <translation>是否有期权</translation>
+    </message>
+    <message>
+        <source>ACTUAL</source>
+        <translation>实际值</translation>
+    </message>
+    <message>
+        <source>DATE / TIME</source>
+        <translation>日期 / 时间</translation>
+    </message>
+    <message>
+        <source>PERIOD</source>
+        <translation>报告期</translation>
+    </message>
+    <message>
+        <source>REGION</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>FORECAST</source>
+        <translation>预测值</translation>
+    </message>
+    <message>
+        <source>IMPORTANCE</source>
+        <translation>重要性</translation>
+    </message>
+    <message>
+        <source>PRIOR</source>
+        <translation>前值</translation>
+    </message>
+    <message>
+        <source>REVISED FROM</source>
+        <translation>修订前值</translation>
+    </message>
+    <message>
+        <source>TIME (LOCAL)</source>
+        <translation>时间（本地）</translation>
+    </message>
+    <message>
+        <source>CONSENSUS</source>
+        <translation>一致预期</translation>
+    </message>
+    <message>
+        <source>FROM</source>
+        <translation>开始日期</translation>
+    </message>
+    <message>
+        <source>TO</source>
+        <translation>结束日期</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Only this company (a symbol filter allows a range of up to a year)</source>
+        <translation>仅查看该公司（按证券代码筛选时，日期范围最长为一年）</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>US</source>
+        <translation>美股</translation>
+    </message>
+    <message>
+        <source>US / Global</source>
+        <translation>美国 / 全球</translation>
+    </message>
+    <message>
+        <source>China A-shares</source>
+        <translation>中国 A 股</translation>
+    </message>
+    <message>
+        <source>ORDER</source>
+        <translation>排序</translation>
+    </message>
+    <message>
+        <source>By time</source>
+        <translation>按时间</translation>
+    </message>
+    <message>
+        <source>Largest first</source>
+        <translation>市值从高到低</translation>
+    </message>
+    <message>
+        <source>APPLY</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Load the first page for these dates</source>
+        <translation>加载所选日期范围的第一页</translation>
+    </message>
+    <message>
+        <source>⟳ REFRESH</source>
+        <translation>⟳ 刷新</translation>
+    </message>
+    <message>
+        <source>Refresh this calendar from the selected data source.</source>
+        <translation>从所选数据源刷新此日历。</translation>
+    </message>
+    <message>
+        <source>Ask for newer data. Each data call is billed like a /market call; while the source has nothing newer the answer comes from this terminal's copy, free.</source>
+        <translation>获取最新数据。每次请求按 /market 接口标准计费。数据源无更新时免费使用本机缓存。</translation>
+    </message>
+    <message>
+        <source>◀ PREV</source>
+        <translation>◀ 上一页</translation>
+    </message>
+    <message>
+        <source>NEXT ▶</source>
+        <translation>下一页 ▶</translation>
+    </message>
+    <message>
+        <source>Double-click a row to open its symbol in Equity Research · click a header to sort this page</source>
+        <translation>双击行可在个股研究中打开对应证券 · 点击表头可对本页排序</translation>
+    </message>
+    <message>
+        <source>Click a header to sort this page</source>
+        <translation>点击表头可对本页排序</translation>
+    </message>
+    <message>
+        <source>The end date is before the start date.</source>
+        <translation>结束日期早于开始日期。</translation>
+    </message>
+    <message numerus="yes">
+        <source>The range may span at most %n day(s) for this calendar.</source>
+        <translation>
+            <numerusform>此日历的日期范围最长为 %n 天。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Check the dates</source>
+        <translation>请检查日期</translation>
+    </message>
+    <message>
+        <source>No company matches "%1".</source>
+        <translation>未找到与“%1”匹配的公司。</translation>
+    </message>
+    <message>
+        <source>EDIT SYMBOL</source>
+        <translation>修改证券代码</translation>
+    </message>
+    <message>
+        <source>Symbol not found</source>
+        <translation>未找到证券代码</translation>
+    </message>
+    <message>
+        <source>Load this symbol instead</source>
+        <translation>改用此代码加载</translation>
+    </message>
+    <message>
+        <source>DID YOU MEAN</source>
+        <translation>您要找的是</translation>
+    </message>
+    <message>
+        <source>Did you mean: %1?</source>
+        <translation>您要找的是 %1 吗？</translation>
+    </message>
+    <message>
+        <source>Calendar unavailable</source>
+        <translation>日历不可用</translation>
+    </message>
+    <message>
+        <source>This calendar is not available on this server</source>
+        <translation>此服务器不提供此日历</translation>
+    </message>
+    <message>
+        <source>TRY AGAIN</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Not enough credits</source>
+        <translation>积分不足</translation>
+    </message>
+    <message>
+        <source>VIEW PLANS</source>
+        <translation>查看套餐</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Sign in to load this calendar</source>
+        <translation>登录后可加载此日历</translation>
+    </message>
+    <message>
+        <source>Try again shortly</source>
+        <translation>请稍后重试</translation>
+    </message>
+    <message>
+        <source>Nothing found</source>
+        <translation>未找到结果</translation>
+    </message>
+    <message>
+        <source>Could not load the calendar</source>
+        <translation>无法加载日历</translation>
+    </message>
+    <message>
+        <source>Source coverage in this window: %1 to %2.</source>
+        <translation>数据源在此区间内的覆盖范围为 %1 至 %2。</translation>
+    </message>
+    <message>
+        <source>Earnings calendar</source>
+        <translation>财报日历</translation>
+    </message>
+    <message>
+        <source>Company earnings dates for the chosen days, with the timing, EPS estimate, actual, surprise and market cap — biggest companies first or by time.</source>
+        <translation>查看所选日期的财报发布时间、预期和实际 EPS、与预期的偏差及市值，可按市值降序或时间排序。</translation>
+    </message>
+    <message>
+        <source>LOAD EARNINGS</source>
+        <translation>加载财报日历</translation>
+    </message>
+    <message>
+        <source>Loading earnings dates…</source>
+        <translation>正在加载财报发布日期…</translation>
+    </message>
+    <message>
+        <source>IPO calendar</source>
+        <translation>IPO 日历</translation>
+    </message>
+    <message>
+        <source>Upcoming and recent listings: exchange, price range, offer price, shares offered and deal status.</source>
+        <translation>查看近期和即将上市的公司，包括交易所、发行价格区间、发行价、发行股数和发行状态。</translation>
+    </message>
+    <message>
+        <source>LOAD IPOS</source>
+        <translation>加载 IPO 日历</translation>
+    </message>
+    <message>
+        <source>Loading IPOs…</source>
+        <translation>正在加载 IPO 信息…</translation>
+    </message>
+    <message>
+        <source>Stock splits</source>
+        <translation>拆股与合股</translation>
+    </message>
+    <message>
+        <source>Forward and reverse splits with their payable date and ratio.</source>
+        <translation>查看拆股和合股的派发日期及比例。</translation>
+    </message>
+    <message>
+        <source>LOAD SPLITS</source>
+        <translation>加载拆股与合股</translation>
+    </message>
+    <message>
+        <source>Loading stock splits…</source>
+        <translation>正在加载拆股与合股数据…</translation>
+    </message>
+    <message>
+        <source>Economic calendar</source>
+        <translation>经济日历</translation>
+    </message>
+    <message>
+        <source>Macro releases by region in your local time, with actual, consensus, prior and revised values.</source>
+        <translation>按地区查看宏观数据的本地发布时间、实际值、一致预期、前值及修订值。</translation>
+    </message>
+    <message>
+        <source>LOAD ECONOMIC EVENTS</source>
+        <translation>加载经济事件</translation>
+    </message>
+    <message>
+        <source>Loading economic releases…</source>
+        <translation>正在加载经济数据发布信息…</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>开始日期</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>结束日期</translation>
+    </message>
+    <message>
+        <source>All companies</source>
+        <translation>全部公司</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Order</source>
+        <translation>排序</translation>
+    </message>
+    <message>
+        <source>First %1 events</source>
+        <translation>前 %1 个事件</translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation>页码</translation>
+    </message>
+    <message>
+        <source>No credits used</source>
+        <translation>不消耗积分</translation>
+    </message>
+    <message>
+        <source>Included with your plan — no credits used</source>
+        <translation>套餐已包含，不消耗积分</translation>
+    </message>
+    <message>
+        <source>%1 credit(s) per load on your plan · a repeat while the source has nothing newer is free</source>
+        <translation>当前套餐每次加载消耗 %1 积分 · 数据源无更新时重复加载免费</translation>
+    </message>
+    <message>
+        <source>%1 on your plan · a repeat while the source has nothing newer is free</source>
+        <translation>当前套餐为 %1 · 数据源无更新时重复加载免费</translation>
+    </message>
+    <message>
+        <source>%1 credit(s) per load · a repeat while the source has nothing newer is free</source>
+        <translation>每次加载消耗 %1 积分 · 数据源无更新时重复加载免费</translation>
+    </message>
+    <message>
+        <source>Each load is billed like a /market call · a repeat while the source has nothing newer is free</source>
+        <translation>每次加载按 /market 接口标准计费 · 数据源无更新时重复加载免费</translation>
+    </message>
+    <message>
+        <source>WHAT WILL BE LOADED</source>
+        <translation>将加载的内容</translation>
+    </message>
+    <message>
+        <source>%1 to %2</source>
+        <translation>%1 至 %2</translation>
+    </message>
+    <message>
+        <source>Nothing is scheduled from %1.</source>
+        <translation>从 %1 起没有安排事件。</translation>
+    </message>
+    <message>
+        <source>Nothing is scheduled for %1 from %2.</source>
+        <translation>从 %2 起，%1 没有安排事件。</translation>
+    </message>
+    <message>
+        <source>The sample has no events from %1.</source>
+        <translation>样本中从 %1 起没有事件。</translation>
+    </message>
+    <message>
+        <source>The sample has no events for %1 from %2.</source>
+        <translation>样本中从 %2 起没有 %1 的事件。</translation>
+    </message>
+    <message>
+        <source>SHOW ALL COMPANIES</source>
+        <translation>显示全部公司</translation>
+    </message>
+    <message>
+        <source>NEXT %1 DAYS</source>
+        <translation>未来 %1 天</translation>
+    </message>
+    <message>
+        <source>No events in this range</source>
+        <translation>所选日期范围内没有事件</translation>
+    </message>
+    <message>
+        <source>Loads again — each load is billed like a /market call</source>
+        <translation>重新加载，每次按 /market 接口标准计费</translation>
+    </message>
+    <message>
+        <source>Before open</source>
+        <translation>盘前</translation>
+    </message>
+    <message>
+        <source>After close</source>
+        <translation>盘后</translation>
+    </message>
+    <message>
+        <source>Not supplied</source>
+        <translation>未提供</translation>
+    </message>
+    <message>
+        <source>Double-click to open %1 in Equity Research</source>
+        <translation>双击可在个股研究中打开 %1</translation>
+    </message>
+    <message>
+        <source>Release date as published by the data source</source>
+        <translation>数据源公布的发布日期</translation>
+    </message>
+    <message>
+        <source>%1-for-%2</source>
+        <translation>%2 股变 %1 股</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>Above forecast</source>
+        <translation>高于预期</translation>
+    </message>
+    <message>
+        <source>Below forecast</source>
+        <translation>低于预期</translation>
+    </message>
+    <message>
+        <source>In line with forecast</source>
+        <translation>符合预期</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message numerus="yes">
+        <source>Page %1 of %2 · %n event(s)</source>
+        <translation>
+            <numerusform>第 %1 页，共 %2 页 · %n 个事件</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Saved from your last load — REFRESH asks for newer data (billed).</source>
+        <translation>已保存上次加载的结果 · 点击“刷新”可获取最新数据（计费）。</translation>
+    </message>
+    <message>
+        <source>Shown from this terminal's copy — no new request was made.</source>
+        <translation>显示本机缓存，未发起新请求。</translation>
+    </message>
+    <message>
+        <source>All Day</source>
+        <translation>全天</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::CalendarsScreen</name>
+    <message>
+        <source>Earnings calendar</source>
+        <translation>财报日历</translation>
+    </message>
+    <message>
+        <source>IPO calendar</source>
+        <translation>IPO 日历</translation>
+    </message>
+    <message>
+        <source>Economic calendar</source>
+        <translation>经济日历</translation>
+    </message>
+    <message>
+        <source>Earnings</source>
+        <translation>财报</translation>
+    </message>
+    <message>
+        <source>IPOs</source>
+        <translation>IPO</translation>
+    </message>
+    <message>
+        <source>Splits</source>
+        <translation>拆股与合股</translation>
+    </message>
+    <message>
+        <source>Economic</source>
+        <translation>经济</translation>
+    </message>
+    <message>
+        <source>CALENDARS</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>Double-click a symbol to open it in Equity Research</source>
+        <translation>双击证券代码可在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>Calendars</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>Splits calendar</source>
+        <translation>拆股与合股日历</translation>
     </message>
 </context>
 <context>
@@ -6661,7 +10110,7 @@ Free key at: data.bls.gov/registrationEngine/</source>
     <message>
         <source>Select a dataset and click FETCH
 Source: US Census Bureau — American Community Survey (ACS 5-year)</source>
-        <translation>选择一个数据集并点击 FETCH
+        <translation>选择一个数据集并点击 获取
 来源：US Census Bureau — American Community Survey (ACS 5 年期)</translation>
     </message>
     <message>
@@ -6686,8 +10135,8 @@ Source: US Census Bureau — American Community Survey (ACS 5-year)</source>
     <message>
         <source>Select a futures market and view, then click FETCH
 CFTC data is free — no API key required</source>
-        <translation>选择期货市场和视图，然后点击 FETCH
-CFTC 数据免费 — 无需 API key</translation>
+        <translation>选择期货市场和视图，然后点击 获取
+CFTC 数据免费 — 无需 API 密钥</translation>
     </message>
     <message>
         <source>MARKET</source>
@@ -6780,6 +10229,30 @@ CFTC 数据免费 — 无需 API key</translation>
     <message>
         <source>Historical Trend</source>
         <translation>历史趋势</translation>
+    </message>
+    <message>
+        <source>Contracts</source>
+        <translation>合约数（张）</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>Positions as of Tuesday, published Friday · net = non-commercial long − short</source>
+        <translation>周二持仓数据于周五公布 · 净持仓 = 非商业多头持仓 − 非商业空头持仓</translation>
+    </message>
+    <message>
+        <source>Net: %1 contracts</source>
+        <translation>净持仓：%1 张</translation>
+    </message>
+    <message>
+        <source>CFTC Historical Trend: %1</source>
+        <translation>CFTC 历史趋势：%1</translation>
+    </message>
+    <message>
+        <source>CFTC Sentiment: %1</source>
+        <translation>CFTC 市场情绪：%1</translation>
     </message>
 </context>
 <context>
@@ -8519,6 +11992,30 @@ Go to CREATE INDEX tab to build one from your portfolio.</source>
         <source>%1  FETCHING DATA...</source>
         <translation>%1  正在获取数据…</translation>
     </message>
+    <message>
+        <source>thousands</source>
+        <translation>千</translation>
+    </message>
+    <message>
+        <source>millions</source>
+        <translation>百万</translation>
+    </message>
+    <message>
+        <source>billions</source>
+        <translation>十亿</translation>
+    </message>
+    <message>
+        <source>trillions</source>
+        <translation>万亿</translation>
+    </message>
+    <message>
+        <source>x 1e%1</source>
+        <translation>× 10^%1</translation>
+    </message>
+    <message>
+        <source>Loading observations…</source>
+        <translation>正在加载观测值…</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::DBnomicsDataTable</name>
@@ -8542,12 +12039,36 @@ Go to CREATE INDEX tab to build one from your portfolio.</source>
         <source>PERIOD</source>
         <translation>周期</translation>
     </message>
+    <message>
+        <source>Loading observations…</source>
+        <translation>正在加载观测值…</translation>
+    </message>
+    <message>
+        <source>No observations yet</source>
+        <translation>暂无观测值</translation>
+    </message>
+    <message>
+        <source>Pick a series on the left to see its latest values here.</source>
+        <translation>在左侧选择序列，即可在此查看最新观测值。</translation>
+    </message>
+    <message>
+        <source>OBSERVATION DATA — LATEST %1 OF %2 PERIODS</source>
+        <translation>观测数据 — 最近 %1 期，共 %2 期</translation>
+    </message>
+    <message>
+        <source>OBSERVATION DATA — %1 PERIODS</source>
+        <translation>观测数据 — %1 期</translation>
+    </message>
+    <message>
+        <source>Change vs previous observation: %1</source>
+        <translation>较前一期变化：%1</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::DBnomicsScreen</name>
     <message>
         <source>SINGLE</source>
-        <translation>单一</translation>
+        <translation>单图</translation>
     </message>
     <message>
         <source>COMPARE</source>
@@ -8576,8 +12097,8 @@ Go to CREATE INDEX tab to build one from your portfolio.</source>
     <message>
         <source>NO COMPARISON SLOTS
 Click  + ADD SLOT  in the left panel to begin</source>
-        <translation>无对比槽位
-点击左侧面板中的  + 添加槽位  开始</translation>
+        <translation>无对比图位
+点击左侧面板中的  + 添加图位  开始</translation>
     </message>
     <message>
         <source>Ready</source>
@@ -8601,7 +12122,7 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>SLOT %1</source>
-        <translation>槽位 %1</translation>
+        <translation>图位 %1</translation>
     </message>
     <message>
         <source>(%1 series)</source>
@@ -8609,11 +12130,11 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>%1 providers</source>
-        <translation>%1 个提供商</translation>
+        <translation>%1 个数据源</translation>
     </message>
     <message>
         <source>Loaded %1 providers</source>
-        <translation>已加载 %1 个提供商</translation>
+        <translation>已加载 %1 个数据源</translation>
     </message>
     <message>
         <source>Loaded %1 series</source>
@@ -8621,7 +12142,7 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>Loaded: %1  •  Click ADD TO SINGLE VIEW</source>
-        <translation>已加载：%1  •  点击“添加到单一视图”</translation>
+        <translation>已加载：%1  •  点击“添加到单图”</translation>
     </message>
     <message>
         <source>ERROR [%1]: %2</source>
@@ -8629,7 +12150,7 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>Fetching providers...</source>
-        <translation>正在获取提供商…</translation>
+        <translation>正在获取数据源…</translation>
     </message>
     <message>
         <source>Refreshing series data...</source>
@@ -8689,15 +12210,201 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>Added %1 to slot %2</source>
-        <translation>已将 %1 添加到槽位 %2</translation>
+        <translation>已将 %1 添加到图位 %2</translation>
     </message>
     <message>
         <source>Removed series from slot %1</source>
-        <translation>已从槽位 %1 移除序列</translation>
+        <translation>已从图位 %1 移除序列</translation>
     </message>
     <message>
         <source>Slot removed. %1 slot(s) remaining</source>
-        <translation>已移除槽位。剩余 %1 个槽位</translation>
+        <translation>已移除图位。剩余 %1 个图位</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Loading the example: US real GDP growth (IMF World Economic Outlook)…</source>
+        <translation>正在加载示例：美国实际 GDP 增长率（IMF《世界经济展望》）…</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>Source: DBnomics (db.nomics.world) — aggregated public data, terms per originating provider</source>
+        <translation>来源：DBnomics（db.nomics.world）汇总的公开数据，适用各原始数据源的条款</translation>
+    </message>
+    <message>
+        <source>Loading %1 from DBnomics…</source>
+        <translation>正在从 DBnomics 加载 %1…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Restoring %n series…</source>
+        <translation>
+            <numerusform>正在恢复 %n 个序列…</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not load %1</source>
+        <translation>无法加载 %1</translation>
+    </message>
+    <message>
+        <source>LOAD EXAMPLE SERIES</source>
+        <translation>加载示例序列</translation>
+    </message>
+    <message>
+        <source>No series on the chart yet</source>
+        <translation>图表中暂无序列</translation>
+    </message>
+    <message>
+        <source>Pick a provider, a dataset and a series on the left — the series you click is charted here at once. Or start from an example.</source>
+        <translation>在左侧依次选择数据源、数据集和序列，点击序列即可绘图。也可先加载示例。</translation>
+    </message>
+    <message>
+        <source>Provider</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Dataset</source>
+        <translation>数据集</translation>
+    </message>
+    <message>
+        <source>World Economic Outlook (latest)</source>
+        <translation>《世界经济展望》（最新版）</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>United States · real GDP growth</source>
+        <translation>美国 · 实际 GDP 增长率</translation>
+    </message>
+    <message>
+        <source>THE EXAMPLE</source>
+        <translation>示例</translation>
+    </message>
+    <message>
+        <source>%1  •  %2 obs, latest %3  •  DBnomics indexed %4</source>
+        <translation>%1  •  %2 个观测值，最新一期为 %3  •  DBnomics 收录于 %4</translation>
+    </message>
+    <message>
+        <source>Loaded: %1</source>
+        <translation>已加载：%1</translation>
+    </message>
+    <message>
+        <source>Showing: %1  •  ADD TO SINGLE VIEW keeps it on the chart</source>
+        <translation>当前显示：%1  •  点击“添加到单图”可在图中保留此序列</translation>
+    </message>
+    <message>
+        <source>ERROR loading %1: %2</source>
+        <translation>加载 %1 失败：%2</translation>
+    </message>
+    <message>
+        <source>Refresh of %1 failed (%2) — showing the last loaded data</source>
+        <translation>刷新 %1 失败（%2），正在显示上次加载的数据</translation>
+    </message>
+    <message>
+        <source>Providers did not load — press FETCH to retry</source>
+        <translation>数据源加载失败，请点击“获取”重试</translation>
+    </message>
+    <message>
+        <source>Datasets did not load — pick the provider again to retry</source>
+        <translation>数据集加载失败，请重新选择数据源以重试</translation>
+    </message>
+    <message>
+        <source>Series did not load — pick the dataset again to retry</source>
+        <translation>序列加载失败，请重新选择数据集以重试</translation>
+    </message>
+    <message>
+        <source>Nothing to refresh — add a series first</source>
+        <translation>暂无可刷新内容，请先添加序列</translation>
+    </message>
+    <message>
+        <source>Refreshing %1 series…</source>
+        <translation>正在刷新 %1 个序列…</translation>
+    </message>
+    <message>
+        <source>Slot %1: %2</source>
+        <translation>图位 %1：%2</translation>
+    </message>
+    <message>
+        <source>Exporting CSV…</source>
+        <translation>正在导出 CSV…</translation>
+    </message>
+    <message>
+        <source>ERROR [observations]: unsupported series id %1</source>
+        <translation>观测值加载失败：不支持序列 ID %1</translation>
+    </message>
+    <message>
+        <source>Fetching observations for %1…</source>
+        <translation>正在获取 %1 的观测值…</translation>
+    </message>
+    <message>
+        <source>Slot 1 starts with the SINGLE view's series — + ADD SLOT for another chart</source>
+        <translation>图位 1 默认使用单图中的序列，点击“+ 添加图位”可增加图表</translation>
+    </message>
+    <message>
+        <source>Series already kept on the chart</source>
+        <translation>已在图中保留该序列</translation>
+    </message>
+    <message>
+        <source>Kept: %1 — click another series to see it beside this one</source>
+        <translation>已保留 %1，点击其他序列即可同图对比</translation>
+    </message>
+    <message>
+        <source>No data loaded — click a series on the left first</source>
+        <translation>尚未加载数据，请先点击左侧序列</translation>
+    </message>
+    <message>
+        <source>Nothing to compare yet</source>
+        <translation>暂无可对比的序列</translation>
+    </message>
+    <message>
+        <source>A comparison slot puts one or more series on its own chart, beside the other slots. Load a series, then add it to a slot — or start from the example.</source>
+        <translation>每个图位都可绘制一个或多个序列，便于并排对比。请加载序列后将其添加到图位，也可先加载示例。</translation>
+    </message>
+    <message>
+        <source>+ ADD SLOT</source>
+        <translation>+ 添加图位</translation>
+    </message>
+    <message>
+        <source>Empty slot</source>
+        <translation>空图位</translation>
+    </message>
+    <message>
+        <source>Add the series you are looking at, or pick another on the left.</source>
+        <translation>添加当前查看的序列，或在左侧另选一个。</translation>
+    </message>
+    <message>
+        <source>Pick a series on the left, then add it here.</source>
+        <translation>在左侧选择序列后添加到此处。</translation>
+    </message>
+    <message>
+        <source>ADD CURRENT SERIES</source>
+        <translation>添加当前序列</translation>
+    </message>
+    <message>
+        <source>DBnomics series chart</source>
+        <translation>DBnomics 序列图</translation>
+    </message>
+    <message>
+        <source>Compare DBnomics series</source>
+        <translation>对比 DBnomics 序列</translation>
+    </message>
+    <message>
+        <source>Providers</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Datasets</source>
+        <translation>数据集</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
     </message>
 </context>
 <context>
@@ -8708,7 +12415,7 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>PROVIDERS</source>
-        <translation>提供商</translation>
+        <translation>数据源</translation>
     </message>
     <message>
         <source>DATASETS</source>
@@ -8720,15 +12427,15 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>COMPARISON SLOTS</source>
-        <translation>对比槽位</translation>
+        <translation>对比图位</translation>
     </message>
     <message>
         <source>Search providers, datasets...</source>
-        <translation>搜索提供商、数据集…</translation>
+        <translation>搜索数据源、数据集…</translation>
     </message>
     <message>
         <source>Filter providers...</source>
-        <translation>筛选提供商…</translation>
+        <translation>筛选数据源…</translation>
     </message>
     <message>
         <source>Search series...</source>
@@ -8736,7 +12443,7 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>ADD TO SINGLE VIEW</source>
-        <translation>添加到单一视图</translation>
+        <translation>添加到单图</translation>
     </message>
     <message>
         <source>CLEAR ALL</source>
@@ -8744,7 +12451,7 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>+ ADD SLOT</source>
-        <translation>+ 添加槽位</translation>
+        <translation>+ 添加图位</translation>
     </message>
     <message>
         <source>LOAD MORE</source>
@@ -8752,23 +12459,23 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>%1  LOADING PROVIDERS...</source>
-        <translation>%1  正在加载提供方...</translation>
+        <translation>%1  正在加载数据源…</translation>
     </message>
     <message>
         <source>%1  LOADING DATASETS...</source>
-        <translation>%1  正在加载数据集...</translation>
+        <translation>%1  正在加载数据集…</translation>
     </message>
     <message>
         <source>%1  LOADING SERIES...</source>
-        <translation>%1  正在加载序列...</translation>
+        <translation>%1  正在加载序列…</translation>
     </message>
     <message>
         <source>%1  SEARCHING...</source>
-        <translation>%1  正在搜索...</translation>
+        <translation>%1  正在搜索…</translation>
     </message>
     <message>
         <source>SLOT %1</source>
-        <translation>插槽 %1</translation>
+        <translation>图位 %1</translation>
     </message>
     <message>
         <source>+ ADD CURRENT SERIES</source>
@@ -8780,11 +12487,83 @@ Click  + ADD SLOT  in the left panel to begin</source>
     </message>
     <message>
         <source>%1 providers</source>
-        <translation>%1 个提供方</translation>
+        <translation>%1 个数据源</translation>
     </message>
     <message>
         <source>LOADING...</source>
-        <translation>加载中...</translation>
+        <translation>加载中…</translation>
+    </message>
+    <message>
+        <source>Pick a provider above to list its datasets</source>
+        <translation>选择上方的数据源以查看其数据集</translation>
+    </message>
+    <message>
+        <source>Pick a dataset above to list its series</source>
+        <translation>选择上方的数据集以查看其序列</translation>
+    </message>
+    <message>
+        <source>Loading providers…</source>
+        <translation>正在加载数据源…</translation>
+    </message>
+    <message>
+        <source>Loading datasets…</source>
+        <translation>正在加载数据集…</translation>
+    </message>
+    <message>
+        <source>Loading series…</source>
+        <translation>正在加载序列…</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>正在搜索…</translation>
+    </message>
+    <message>
+        <source>Global DBnomics search</source>
+        <translation>搜索整个 DBnomics</translation>
+    </message>
+    <message>
+        <source>Filter provider list</source>
+        <translation>筛选数据源列表</translation>
+    </message>
+    <message>
+        <source>DBnomics providers</source>
+        <translation>DBnomics 数据源</translation>
+    </message>
+    <message>
+        <source>Datasets published by the selected provider</source>
+        <translation>所选数据源发布的数据集</translation>
+    </message>
+    <message>
+        <source>Search series within the selected dataset</source>
+        <translation>在所选数据集中搜索序列</translation>
+    </message>
+    <message>
+        <source>Series in the selected dataset</source>
+        <translation>所选数据集中的序列</translation>
+    </message>
+    <message>
+        <source>This provider lists no datasets</source>
+        <translation>此数据源没有列出数据集</translation>
+    </message>
+    <message>
+        <source>This dataset lists no series</source>
+        <translation>此数据集没有列出序列</translation>
+    </message>
+    <message>
+        <source>No series match “%1”</source>
+        <translation>没有与“%1”匹配的序列</translation>
+    </message>
+    <message>
+        <source>Nothing found — try fewer or other words</source>
+        <translation>未找到结果，请精简或更换关键词</translation>
+    </message>
+    <message>
+        <source>Remove %1 from this slot</source>
+        <translation>从此图位移除 %1</translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation>移除 %1</translation>
     </message>
 </context>
 <context>
@@ -13370,7 +17149,7 @@ HELP — About, Help Center, Contact Us, Terms of Service, Privacy Policy, Trade
     <message>
         <source>Select a series and click FETCH
 Source: European Central Bank SDMX 2.1 API</source>
-        <translation>选择一个序列并点击 FETCH
+        <translation>选择一个序列并点击 获取
 来源：European Central Bank SDMX 2.1 API</translation>
     </message>
     <message>
@@ -13391,7 +17170,7 @@ Source: European Central Bank SDMX 2.1 API</source>
     <message>
         <source>Select an indicator and country, then click FETCH
 Source: EconDB — macroeconomic data, no API key required</source>
-        <translation>选择一个指标和国家，然后点击 FETCH
+        <translation>选择一个指标和国家，然后点击 获取
 来源：EconDB — 宏观经济数据，无需API密钥</translation>
     </message>
     <message>
@@ -13410,12 +17189,40 @@ Source: EconDB — macroeconomic data, no API key required</source>
         <source>No observations returned</source>
         <translation>未返回任何观测值</translation>
     </message>
+    <message>
+        <source>EconDB is refusing anonymous requests</source>
+        <translation>EconDB 拒绝匿名请求</translation>
+    </message>
+    <message>
+        <source>econdb.com now blocks API calls without a browser session (HTTP 403). The same GDP, inflation, unemployment and trade indicators are available key-free on the DBnomics screen.</source>
+        <translation>econdb.com 现已禁止无浏览器会话的 API 调用（HTTP 403）。可在 DBnomics 页面免密钥查询同样的 GDP、通胀、失业和贸易指标。</translation>
+    </message>
+    <message>
+        <source>TRY ECONDB AGAIN</source>
+        <translation>重试 EconDB</translation>
+    </message>
+    <message>
+        <source>Source currently unavailable</source>
+        <translation>数据源暂不可用</translation>
+    </message>
+    <message>
+        <source>OPEN DBNOMICS</source>
+        <translation>打开 DBnomics</translation>
+    </message>
+    <message>
+        <source>econdb.com blocks anonymous API access (HTTP 403). Use the DBnomics screen for the same indicators.</source>
+        <translation>econdb.com 禁止匿名访问 API（HTTP 403）。请在 DBnomics 页面查看相同指标。</translation>
+    </message>
+    <message>
+        <source>transform: %1</source>
+        <translation>变换：%1</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::EconPanelBase</name>
     <message>
         <source>FETCH</source>
-        <translation>FETCH</translation>
+        <translation>获取</translation>
     </message>
     <message>
         <source>CSV</source>
@@ -13447,7 +17254,7 @@ Source: EconDB — macroeconomic data, no API key required</source>
     </message>
     <message>
         <source>Select parameters and click FETCH</source>
-        <translation>选择参数并点击 FETCH</translation>
+        <translation>选择参数并点击 获取</translation>
     </message>
     <message>
         <source>Fetching data…</source>
@@ -13473,13 +17280,277 @@ Source: EconDB — macroeconomic data, no API key required</source>
         <source>CSV Files (*.csv)</source>
         <translation>CSV 文件 (*.csv)</translation>
     </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>WHAT WILL BE LOADED</source>
+        <translation>将加载的内容</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>月度</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>季度</translation>
+    </message>
+    <message>
+        <source>Semiannual</source>
+        <translation>半年度</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>年度</translation>
+    </message>
+    <message>
+        <source>DoD</source>
+        <translation>日环比（DoD）</translation>
+    </message>
+    <message>
+        <source>WoW</source>
+        <translation>周环比（WoW）</translation>
+    </message>
+    <message>
+        <source>MoM</source>
+        <translation>月环比（MoM）</translation>
+    </message>
+    <message>
+        <source>QoQ</source>
+        <translation>季环比（QoQ）</translation>
+    </message>
+    <message>
+        <source>HoH</source>
+        <translation>半年环比（HoH）</translation>
+    </message>
+    <message>
+        <source>YoY</source>
+        <translation>同比（YoY）</translation>
+    </message>
+    <message>
+        <source> pp</source>
+        <translation> 个百分点</translation>
+    </message>
+    <message>
+        <source> bp</source>
+        <translation> 个基点</translation>
+    </message>
+    <message>
+        <source>When the data on screen was retrieved</source>
+        <translation>屏幕中数据的获取时间</translation>
+    </message>
+    <message>
+        <source>Fetch data</source>
+        <translation>获取数据</translation>
+    </message>
+    <message>
+        <source>Run the query against the %1 data source</source>
+        <translation>向 %1 数据源发起查询</translation>
+    </message>
+    <message>
+        <source>Run the query (Enter)</source>
+        <translation>执行查询（回车）</translation>
+    </message>
+    <message>
+        <source>Export results as CSV</source>
+        <translation>将结果导出为 CSV</translation>
+    </message>
+    <message>
+        <source>Export the full result set (all pages) as CSV</source>
+        <translation>将全部结果（所有页）导出为 CSV</translation>
+    </message>
+    <message>
+        <source>CHG vs PREV</source>
+        <translation>较前期变化</translation>
+    </message>
+    <message>
+        <source>Results table</source>
+        <translation>结果表</translation>
+    </message>
+    <message>
+        <source>Click a column header to sort all rows</source>
+        <translation>点击列标题可对全部数据排序</translation>
+    </message>
+    <message>
+        <source>Copy selected rows</source>
+        <translation>复制选中行</translation>
+    </message>
+    <message>
+        <source>Copy all rows (tab-separated)</source>
+        <translation>复制全部行（制表符分隔）</translation>
+    </message>
+    <message>
+        <source>Export CSV…</source>
+        <translation>导出 CSV…</translation>
+    </message>
+    <message>
+        <source>Results chart</source>
+        <translation>结果图表</translation>
+    </message>
+    <message>
+        <source>Loading from %1…</source>
+        <translation>正在从 %1 加载…</translation>
+    </message>
+    <message>
+        <source>Nothing to fetch for these inputs</source>
+        <translation>当前输入条件下无可获取的数据</translation>
+    </message>
+    <message>
+        <source>Complete the inputs above, then press FETCH.</source>
+        <translation>请补全上方输入，然后点击“获取”。</translation>
+    </message>
+    <message>
+        <source>The source did not answer.</source>
+        <translation>数据源未响应。</translation>
+    </message>
+    <message>
+        <source>The source asks for an API key</source>
+        <translation>数据源要求提供 API 密钥</translation>
+    </message>
+    <message>
+        <source>The API key was rejected</source>
+        <translation>API 密钥被拒绝</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; CREDENTIALS</source>
+        <translation>打开设置 &gt; 凭据</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 Try again in %n second(s).</source>
+        <translation>
+            <numerusform>%1 请在 %n 秒后重试。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 Wait a moment, then retry.</source>
+        <translation>%1 请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Rate limited by the source</source>
+        <translation>数据源已限制请求频率</translation>
+    </message>
+    <message>
+        <source>The source is not reachable</source>
+        <translation>无法连接到数据源</translation>
+    </message>
+    <message>
+        <source>No data for these inputs</source>
+        <translation>所选条件下没有数据</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>Not available from %1</source>
+        <translation>%1 不提供该数据</translation>
+    </message>
+    <message>
+        <source>Not available from this source</source>
+        <translation>此数据源不提供该数据</translation>
+    </message>
+    <message>
+        <source>The source returned nothing for this selection.</source>
+        <translation>数据源未返回符合所选条件的内容。</translation>
+    </message>
+    <message>
+        <source>The source returned no rows for this selection.</source>
+        <translation>数据源未返回符合所选条件的记录。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n record(s)</source>
+        <translation>
+            <numerusform>%n 条记录</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>CHG %1</source>
+        <translation>变化 %1</translation>
+    </message>
+    <message>
+        <source>vs %1</source>
+        <translation>对比 %1</translation>
+    </message>
+    <message>
+        <source>Projection</source>
+        <translation>预测值</translation>
+    </message>
+    <message>
+        <source>Units: %1</source>
+        <translation>单位：%1</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>数据源：%1</translation>
+    </message>
+    <message>
+        <source>Latest obs: %1</source>
+        <translation>最新观测值：%1</translation>
+    </message>
+    <message>
+        <source>Updated by source: %1</source>
+        <translation>数据源更新时间：%1</translation>
+    </message>
+    <message>
+        <source>Retrieved %1</source>
+        <translation>获取时间：%1</translation>
+    </message>
+    <message>
+        <source>Retrieved %1 (cached)</source>
+        <translation>获取时间：%1（缓存）</translation>
+    </message>
+    <message>
+        <source>Cards: %1</source>
+        <translation>指标卡：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n projected period(s) kept out of the cards</source>
+        <translation>
+            <numerusform>指标卡未计入 %n 期预测数据</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not write %1:
+%2</source>
+        <translation>无法写入 %1：
+%2</translation>
+    </message>
+    <message>
+        <source>write failed</source>
+        <translation>写入失败</translation>
+    </message>
+    <message>
+        <source>No JSON output from script</source>
+        <translation>脚本未输出 JSON 数据</translation>
+    </message>
+    <message>
+        <source>JSON parse error: %1</source>
+        <translation>JSON 解析失败：%1</translation>
+    </message>
+    <message>
+        <source>Script exited with code %1</source>
+        <translation>脚本已退出，退出码为 %1</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::EconomicCalendarPanel</name>
     <message>
         <source>Select a date and click FETCH to load economic events
 Source: Forex Factory — global economic calendar (no API key required)</source>
-        <translation>选择日期并点击 FETCH 以加载经济事件
+        <translation>选择日期并点击 获取 以加载经济事件
 来源：Forex Factory — 全球经济日历（无需API密钥）</translation>
     </message>
     <message>
@@ -13488,11 +17559,11 @@ Source: Forex Factory — global economic calendar (no API key required)</source
     </message>
     <message>
         <source>Medium + High</source>
-        <translation>中等 + 高</translation>
+        <translation>中高影响</translation>
     </message>
     <message>
         <source>High Only</source>
-        <translation>仅高</translation>
+        <translation>仅高影响</translation>
     </message>
     <message>
         <source>DATE</source>
@@ -13518,6 +17589,14 @@ Source: Forex Factory — global economic calendar (no API key required)</source
         <source>Economic Calendar — %1  (%2 events)</source>
         <translation>经济日历 — %1  (%2 个事件)</translation>
     </message>
+    <message>
+        <source>Times in %1 · Forex Factory weekly export: forecast and previous, no actuals</source>
+        <translation>时间采用 %1 · Forex Factory 周报仅提供预测值和前值，无实际值</translation>
+    </message>
+    <message>
+        <source>local time</source>
+        <translation>本地时间</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::EconomicsScreen</name>
@@ -13528,6 +17607,370 @@ Source: Forex Factory — global economic calendar (no API key required)</source
     <message>
         <source>32 global data sources · 1000+ indicators</source>
         <translation>32个全球数据源 · 1000+ 项指标</translation>
+    </message>
+    <message>
+        <source>Economic calendar</source>
+        <translation>经济日历</translation>
+    </message>
+    <message>
+        <source>%1 global data sources · 1000+ indicators</source>
+        <translation>%1 个全球数据源 · 1000 多项指标</translation>
+    </message>
+    <message>
+        <source>Economics data source selector</source>
+        <translation>宏观经济数据源选择器</translation>
+    </message>
+    <message>
+        <source>Data source: %1</source>
+        <translation>数据源：%1</translation>
+    </message>
+    <message>
+        <source>Switch to the %1 data source</source>
+        <translation>切换到 %1 数据源</translation>
+    </message>
+    <message>
+        <source>World Bank</source>
+        <translation>世界银行</translation>
+    </message>
+    <message>
+        <source>World Bank open data (WDI)</source>
+        <translation>世界银行开放数据（WDI）</translation>
+    </message>
+    <message>
+        <source>IMF</source>
+        <translation>IMF</translation>
+    </message>
+    <message>
+        <source>IMF DataMapper / World Economic Outlook</source>
+        <translation>IMF DataMapper /《世界经济展望》</translation>
+    </message>
+    <message>
+        <source>FRED</source>
+        <translation>FRED</translation>
+    </message>
+    <message>
+        <source>FRED economic series (St. Louis Fed)</source>
+        <translation>圣路易斯联储经济数据序列（FRED）</translation>
+    </message>
+    <message>
+        <source>FRED Analytics</source>
+        <translation>FRED 分析</translation>
+    </message>
+    <message>
+        <source>yield curve, money supply, credit, stress, sentiment, PCE</source>
+        <translation>收益率曲线、货币供应量、信贷、金融压力、市场情绪、PCE</translation>
+    </message>
+    <message>
+        <source>Market Models</source>
+        <translation>市场模型</translation>
+    </message>
+    <message>
+        <source>business cycle, equity risk premium, yield curve analytics</source>
+        <translation>经济周期、股权风险溢价、收益率曲线分析</translation>
+    </message>
+    <message>
+        <source>OECD</source>
+        <translation>OECD</translation>
+    </message>
+    <message>
+        <source>OECD statistics</source>
+        <translation>OECD 统计数据</translation>
+    </message>
+    <message>
+        <source>ECB</source>
+        <translation>欧洲央行（ECB）</translation>
+    </message>
+    <message>
+        <source>European Central Bank: exchange rates, inflation, money supply</source>
+        <translation>欧洲央行：汇率、通胀、货币供应量</translation>
+    </message>
+    <message>
+        <source>EU statistics</source>
+        <translation>欧盟统计数据</translation>
+    </message>
+    <message>
+        <source>Eurostat</source>
+        <translation>欧盟统计局</translation>
+    </message>
+    <message>
+        <source>BLS</source>
+        <translation>美国劳工统计局（BLS）</translation>
+    </message>
+    <message>
+        <source>US Bureau of Labor Statistics</source>
+        <translation>美国劳工统计局</translation>
+    </message>
+    <message>
+        <source>US Census</source>
+        <translation>美国人口普查局</translation>
+    </message>
+    <message>
+        <source>US Census Bureau: population and housing</source>
+        <translation>美国人口普查局：人口与住房</translation>
+    </message>
+    <message>
+        <source>EconDB</source>
+        <translation>EconDB</translation>
+    </message>
+    <message>
+        <source>macro indicators for 49 countries</source>
+        <translation>49 个国家的宏观指标</translation>
+    </message>
+    <message>
+        <source>Trading Economics</source>
+        <translation>Trading Economics</translation>
+    </message>
+    <message>
+        <source>bonds, yield curves, country data</source>
+        <translation>债券、收益率曲线、各国数据</translation>
+    </message>
+    <message>
+        <source>this week's releases (Forex Factory)</source>
+        <translation>本周数据发布（Forex Factory）</translation>
+    </message>
+    <message>
+        <source>Banco Central do Brasil</source>
+        <translation>巴西央行</translation>
+    </message>
+    <message>
+        <source>Brazil central bank (BCB)</source>
+        <translation>巴西央行（BCB）</translation>
+    </message>
+    <message>
+        <source>China CPI, PPI, GDP, PMI</source>
+        <translation>中国 CPI、PPI、GDP、PMI</translation>
+    </message>
+    <message>
+        <source>China macro (AkShare)</source>
+        <translation>中国宏观数据（AkShare）</translation>
+    </message>
+    <message>
+        <source>UK ONS</source>
+        <translation>英国 ONS</translation>
+    </message>
+    <message>
+        <source>UK Office for National Statistics</source>
+        <translation>英国国家统计局</translation>
+    </message>
+    <message>
+        <source>BoE, RBA, BoC, Riksbank, SNB, Norges Bank</source>
+        <translation>英国、澳大利亚、加拿大、瑞典、瑞士及挪威央行</translation>
+    </message>
+    <message>
+        <source>Central banks</source>
+        <translation>各国央行</translation>
+    </message>
+    <message>
+        <source>Federal Reserve</source>
+        <translation>美联储</translation>
+    </message>
+    <message>
+        <source>US Federal Reserve data</source>
+        <translation>美联储数据</translation>
+    </message>
+    <message>
+        <source>US Treasury fiscal data</source>
+        <translation>美国财政部财政数据</translation>
+    </message>
+    <message>
+        <source>US debt, interest rates, exchange rates</source>
+        <translation>美国国债、利率、汇率</translation>
+    </message>
+    <message>
+        <source>NBER recessions</source>
+        <translation>NBER 经济衰退期</translation>
+    </message>
+    <message>
+        <source>US business cycle dates</source>
+        <translation>美国经济周期起止日期</translation>
+    </message>
+    <message>
+        <source>CO2, energy, life expectancy, poverty, GDP</source>
+        <translation>CO₂、能源、预期寿命、贫困、GDP</translation>
+    </message>
+    <message>
+        <source>Our World in Data</source>
+        <translation>Our World in Data</translation>
+    </message>
+    <message>
+        <source>Canadian GDP, CPI, jobs, housing</source>
+        <translation>加拿大 GDP、CPI、就业与住房</translation>
+    </message>
+    <message>
+        <source>Statistics Canada</source>
+        <translation>加拿大统计局</translation>
+    </message>
+    <message>
+        <source>ILO labour statistics</source>
+        <translation>国际劳工组织统计数据</translation>
+    </message>
+    <message>
+        <source>ILOSTAT: unemployment, labour force</source>
+        <translation>ILOSTAT：失业与劳动力</translation>
+    </message>
+    <message>
+        <source>UN Comtrade</source>
+        <translation>联合国商品贸易统计数据库</translation>
+    </message>
+    <message>
+        <source>international trade statistics</source>
+        <translation>国际贸易统计</translation>
+    </message>
+    <message>
+        <source>World Bank health</source>
+        <translation>世界银行卫生数据</translation>
+    </message>
+    <message>
+        <source>health and development indicators</source>
+        <translation>卫生与发展指标</translation>
+    </message>
+    <message>
+        <source>BIS</source>
+        <translation>BIS</translation>
+    </message>
+    <message>
+        <source>Bank for International Settlements statistics</source>
+        <translation>国际清算银行统计数据</translation>
+    </message>
+    <message>
+        <source>ADB</source>
+        <translation>亚洲开发银行（ADB）</translation>
+    </message>
+    <message>
+        <source>Asian Development Bank: Asia-Pacific data</source>
+        <translation>亚洲开发银行：亚太地区数据</translation>
+    </message>
+    <message>
+        <source>CFTC COT reports</source>
+        <translation>CFTC 持仓报告（COT）</translation>
+    </message>
+    <message>
+        <source>CFTC Commitments of Traders</source>
+        <translation>CFTC 交易商持仓报告</translation>
+    </message>
+    <message>
+        <source>EIA petroleum</source>
+        <translation>EIA 石油数据</translation>
+    </message>
+    <message>
+        <source>US Energy Information Administration: weekly petroleum</source>
+        <translation>美国能源信息署：石油周报</translation>
+    </message>
+    <message>
+        <source>WTO</source>
+        <translation>WTO</translation>
+    </message>
+    <message>
+        <source>World Trade Organization</source>
+        <translation>世界贸易组织</translation>
+    </message>
+    <message>
+        <source>UNESCO</source>
+        <translation>UNESCO</translation>
+    </message>
+    <message>
+        <source>UNESCO Institute for Statistics</source>
+        <translation>联合国教科文组织统计研究所</translation>
+    </message>
+    <message>
+        <source>BEA</source>
+        <translation>BEA</translation>
+    </message>
+    <message>
+        <source>US Bureau of Economic Analysis: GDP, income, PCE</source>
+        <translation>美国经济分析局：GDP、收入、PCE</translation>
+    </message>
+    <message>
+        <source>Fincept Macro</source>
+        <translation>Fincept 宏观数据</translation>
+    </message>
+    <message>
+        <source>government bonds, sovereign CDS, ratings (Fincept credits)</source>
+        <translation>国债、主权 CDS、信用评级（消耗 Fincept 积分）</translation>
+    </message>
+    <message>
+        <source>Business cycle dashboard</source>
+        <translation>经济周期仪表盘</translation>
+    </message>
+    <message>
+        <source>Market Models › business cycle</source>
+        <translation>市场模型 › 经济周期</translation>
+    </message>
+    <message>
+        <source>Equity risk premium</source>
+        <translation>股权风险溢价</translation>
+    </message>
+    <message>
+        <source>Market Models › equity risk premium</source>
+        <translation>市场模型 › 股权风险溢价</translation>
+    </message>
+    <message>
+        <source>Market Models › yield curve</source>
+        <translation>市场模型 › 收益率曲线</translation>
+    </message>
+    <message>
+        <source>Yield curve analytics</source>
+        <translation>收益率曲线分析</translation>
+    </message>
+    <message>
+        <source>Economics</source>
+        <translation>宏观经济</translation>
+    </message>
+    <message>
+        <source>Trading Econ</source>
+        <translation>Trading Economics</translation>
+    </message>
+    <message>
+        <source>Econ Calendar</source>
+        <translation>经济日历</translation>
+    </message>
+    <message>
+        <source>BCB Brazil</source>
+        <translation>巴西央行（BCB）</translation>
+    </message>
+    <message>
+        <source>AkShare China</source>
+        <translation>中国宏观（AkShare）</translation>
+    </message>
+    <message>
+        <source>ONS UK</source>
+        <translation>英国 ONS</translation>
+    </message>
+    <message>
+        <source>Central Banks</source>
+        <translation>各国央行</translation>
+    </message>
+    <message>
+        <source>Fiscal Data</source>
+        <translation>财政数据</translation>
+    </message>
+    <message>
+        <source>NBER Cycles</source>
+        <translation>NBER 经济周期</translation>
+    </message>
+    <message>
+        <source>Our World In Data</source>
+        <translation>Our World in Data</translation>
+    </message>
+    <message>
+        <source>WB Health</source>
+        <translation>世界银行卫生数据</translation>
+    </message>
+    <message>
+        <source>StatCan</source>
+        <translation>加拿大统计局</translation>
+    </message>
+    <message>
+        <source>ILO</source>
+        <translation>国际劳工组织（ILO）</translation>
+    </message>
+    <message>
+        <source>CFTC</source>
+        <translation>CFTC</translation>
+    </message>
+    <message>
+        <source>EIA</source>
+        <translation>EIA</translation>
     </message>
 </context>
 <context>
@@ -13724,7 +18167,7 @@ It is stored encrypted and shared with all FRED-backed features.</source>
         <source>Select a data source and category, then click FETCH
 Weekly Petroleum Status Report requires no API key
 Short-Term Energy Outlook requires EIA_API_KEY env var</source>
-        <translation>选择一个数据源和类别，然后点击 FETCH
+        <translation>选择一个数据源和类别，然后点击 获取
 Weekly Petroleum Status Report 无需API密钥
 Short-Term Energy Outlook 需要 EIA_API_KEY 环境变量</translation>
     </message>
@@ -13777,6 +18220,68 @@ Free key at: www.eia.gov/opendata/register.php</source>
     <message>
         <source>No data returned for this selection</source>
         <translation>此选择未返回任何数据</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>Series of the fetched category — shown one at a time</source>
+        <translation>本次获取的类别下的序列，每次显示一个</translation>
+    </message>
+    <message>
+        <source>FULL HISTORY</source>
+        <translation>完整历史</translation>
+    </message>
+    <message>
+        <source>Load every report week of the last five years instead of the latest %1 weeks (the balance sheet is then about 23,500 rows)</source>
+        <translation>加载过去五年全部报告周的数据，默认仅加载最近 %1 周（完整资产负债表约 23,500 行）</translation>
+    </message>
+    <message>
+        <source>Load the full five-year history</source>
+        <translation>加载完整的五年历史数据</translation>
+    </message>
+    <message>
+        <source>SERIES</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>EIA API key not configured.
+Add it in Settings &gt; Credentials (EIA_API_KEY).
+Free key at: www.eia.gov/opendata/register.php</source>
+        <translation>未配置 EIA API 密钥。
+请在“设置 &gt; 凭据”中添加 EIA_API_KEY。
+免费申请：www.eia.gov/opendata/register.php</translation>
+    </message>
+    <message>
+        <source>EIA forecast</source>
+        <translation>EIA 预测</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>历史数据</translation>
+    </message>
+    <message>
+        <source>STEO: months after %1 are EIA forecasts</source>
+        <translation>STEO：%1 之后的月份采用 EIA 预测值</translation>
+    </message>
+    <message>
+        <source>U.S. EIA — Short-Term Energy Outlook</source>
+        <translation>美国 EIA — 短期能源展望</translation>
+    </message>
+    <message>
+        <source>U.S. EIA — Weekly Petroleum Status Report</source>
+        <translation>美国 EIA — 每周石油状况报告</translation>
+    </message>
+    <message>
+        <source>Last five years</source>
+        <translation>过去五年</translation>
+    </message>
+    <message numerus="yes">
+        <source>Latest %n report week(s)</source>
+        <translation>
+            <numerusform>最近 %n 个报告周</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -15366,7 +19871,7 @@ Free key at: www.eia.gov/opendata/register.php</source>
     <message>
         <source>Select a dataset and country, then click FETCH
 Source: Eurostat — EU statistical office</source>
-        <translation>选择数据集和国家/地区，然后点击 FETCH
+        <translation>选择数据集和国家/地区，然后点击 获取
 来源：Eurostat — 欧盟统计局</translation>
     </message>
     <message>
@@ -15537,9 +20042,9 @@ CSV 导出仍可通过工具栏使用。</translation>
         <source>Select a series and click FETCH
 Source: Federal Reserve Economic Data — federal_reserve_data.py
 No API key required</source>
-        <translation>选择一个序列并点击 FETCH
+        <translation>选择一个序列并点击 获取
 来源：Federal Reserve Economic Data — federal_reserve_data.py
-无需 API key</translation>
+无需 API 密钥</translation>
     </message>
     <message>
         <source>SERIES</source>
@@ -15552,6 +20057,10 @@ No API key required</source>
     <message>
         <source>No data returned</source>
         <translation>未返回数据</translation>
+    </message>
+    <message>
+        <source>Not seasonally adjusted</source>
+        <translation>未经季节调整</translation>
     </message>
 </context>
 <context>
@@ -15758,7 +20267,7 @@ Check back in a future release</source>
   · 全球通胀仪表板
   · 新兴市场指标
 
-需要 Fincept 订阅 + API key
+需要 Fincept 订阅 + API 密钥
 请在未来版本中再来查看</translation>
     </message>
     <message>
@@ -15771,6 +20280,732 @@ This panel will be enabled in a future release.</source>
         <translation>Fincept Macro 数据脚本尚不可用。
 此面板将在未来版本中启用。</translation>
     </message>
+    <message>
+        <source>IMPORTANCE</source>
+        <translation>重要性</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>MARKET</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>US / Global</source>
+        <translation>美国 / 全球</translation>
+    </message>
+    <message>
+        <source>China A-shares</source>
+        <translation>中国 A 股</translation>
+    </message>
+    <message>
+        <source>VIEW PLANS</source>
+        <translation>查看套餐</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>Fincept Macro</source>
+        <translation>Fincept 宏观数据</translation>
+    </message>
+    <message>
+        <source>Central Bank Rates</source>
+        <translation>央行利率</translation>
+    </message>
+    <message>
+        <source>Policy rate (%) and the size of the last move (bp) for every central bank</source>
+        <translation>各央行的政策利率（%）及上次调整幅度（bp）</translation>
+    </message>
+    <message>
+        <source>Sovereign CDS</source>
+        <translation>主权 CDS</translation>
+    </message>
+    <message>
+        <source>Sovereign credit-default-swap spreads (bp)</source>
+        <translation>主权信用违约互换利差（bp）</translation>
+    </message>
+    <message>
+        <source>10Y Yields &amp; Spreads</source>
+        <translation>10 年期收益率与利差</translation>
+    </message>
+    <message>
+        <source>10-year government bond yield (%) and its spread (bp) to Germany, the US, China and Japan</source>
+        <translation>10 年期国债收益率（%）及相对德国、美国、中国和日本的利差（bp）</translation>
+    </message>
+    <message>
+        <source>Sovereign Credit Ratings</source>
+        <translation>主权信用评级</translation>
+    </message>
+    <message>
+        <source>S&amp;P, Moody's, Fitch and DBRS sovereign ratings</source>
+        <translation>标普、穆迪、惠誉及 DBRS 主权评级</translation>
+    </message>
+    <message>
+        <source>Inverted Yield Curves</source>
+        <translation>收益率曲线倒挂</translation>
+    </message>
+    <message>
+        <source>Countries whose government yield curve is inverted, grouped by rating</source>
+        <translation>按信用评级列出国债收益率曲线倒挂的国家</translation>
+    </message>
+    <message>
+        <source>Yield Forecasts</source>
+        <translation>收益率预测</translation>
+    </message>
+    <message>
+        <source>Current vs forecast government bond yields (%) by maturity</source>
+        <translation>对比各期限国债当前与预测收益率（%）</translation>
+    </message>
+    <message>
+        <source>Country Bond Summary</source>
+        <translation>各国债券概览</translation>
+    </message>
+    <message>
+        <source>Per-country 10Y yield, policy rate, rating, CDS and implied default probability</source>
+        <translation>按国家列出 10 年期收益率、政策利率、评级、CDS 及隐含违约概率</translation>
+    </message>
+    <message>
+        <source>Upcoming Macro Events</source>
+        <translation>即将发布的宏观数据</translation>
+    </message>
+    <message>
+        <source>Economic calendar: releases with actual, consensus, forecast and previous values</source>
+        <translation>经济日历：实际值、一致预期、预测值和前值</translation>
+    </message>
+    <message>
+        <source>CEIC Series Explorer</source>
+        <translation>CEIC 序列浏览器</translation>
+    </message>
+    <message>
+        <source>CEIC macro time series by country and indicator (or the latest value of every indicator)</source>
+        <translation>按国家和指标查询 CEIC 宏观时间序列，或查看每项指标的最新值</translation>
+    </message>
+    <message>
+        <source>CEIC Indicator Catalogue</source>
+        <translation>CEIC 指标目录</translation>
+    </message>
+    <message>
+        <source>CEIC indicator names, units, frequency and coverage for a country</source>
+        <translation>按国家查看 CEIC 指标名称、单位、频率及覆盖范围</translation>
+    </message>
+    <message>
+        <source>Economic Indicator History</source>
+        <translation>经济指标历史数据</translation>
+    </message>
+    <message>
+        <source>Economic Indicator Catalogue</source>
+        <translation>经济指标目录</translation>
+    </message>
+    <message>
+        <source>2Y–10Y Yield Inversion</source>
+        <translation>2 年期与 10 年期收益率倒挂</translation>
+    </message>
+    <message>
+        <source>10Y government bond yields and policy rates for the US, China and euro area</source>
+        <translation>美国、中国和欧元区的 10 年期国债收益率及政策利率</translation>
+    </message>
+    <message>
+        <source>2Y minus 10Y yields for the US and euro area. The US series requires a FRED key.</source>
+        <translation>美国和欧元区的 2 年期减 10 年期收益率。美国序列需要 FRED 密钥。</translation>
+    </message>
+    <message>
+        <source>Policy rates and the last observed change for the US, China and euro area</source>
+        <translation>美国、中国和欧元区的政策利率及最近一次变动</translation>
+    </message>
+    <message>
+        <source>Indicator history and latest values by country</source>
+        <translation>按国家查看指标历史数据及最新值</translation>
+    </message>
+    <message>
+        <source>Available public indicators, units, frequencies and coverage by country</source>
+        <translation>按国家查看可用公开指标、单位、频率和覆盖范围</translation>
+    </message>
+    <message>
+        <source>%1 h</source>
+        <translation>%1 小时</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>FETCH</source>
+        <translation>获取</translation>
+    </message>
+    <message>
+        <source>Central-bank rates, country bond summaries, inverted yield curves, the macro calendar and economic indicators.</source>
+        <translation>央行利率、各国债券概览、收益率曲线倒挂、宏观日历及经济指标。</translation>
+    </message>
+    <message>
+        <source>Central-bank rates, sovereign CDS, bond spreads, ratings, forecasts, the macro calendar and CEIC series from the Fincept API.</source>
+        <translation>Fincept API 提供央行利率、主权 CDS、债券利差、评级、预测、宏观日历和 CEIC 序列。</translation>
+    </message>
+    <message>
+        <source>Each request uses Fincept credits; repeats inside the reuse window are free</source>
+        <translation>每次请求消耗 Fincept 积分，缓存有效期内的重复查询免费</translation>
+    </message>
+    <message>
+        <source>Included with your Pro plan — no credits used</source>
+        <translation>Pro 套餐已包含，不消耗积分</translation>
+    </message>
+    <message>
+        <source>FETCH · ≈%1 CREDIT(S)</source>
+        <translation>获取 · 约 %1 积分</translation>
+    </message>
+    <message>
+        <source>About %1 credit(s) per request · repeats inside the reuse window are free</source>
+        <translation>每次请求约消耗 %1 积分 · 缓存有效期内的重复查询免费</translation>
+    </message>
+    <message>
+        <source>VIEW</source>
+        <translation>视图</translation>
+    </message>
+    <message>
+        <source>Fincept Macro view</source>
+        <translation>Fincept 宏观数据视图</translation>
+    </message>
+    <message>
+        <source>COUNTRY</source>
+        <translation>国家/地区</translation>
+    </message>
+    <message>
+        <source>Country filter</source>
+        <translation>按国家筛选</translation>
+    </message>
+    <message>
+        <source>MATURITY</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>Economic calendar market</source>
+        <translation>经济日历市场</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>Look-ahead window from today</source>
+        <translation>从今天起向后查看的天数</translation>
+    </message>
+    <message>
+        <source>Press FETCH to load the list</source>
+        <translation>点击“获取”加载列表</translation>
+    </message>
+    <message>
+        <source>INDICATOR</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Pick a country first</source>
+        <translation>请先选择国家/地区</translation>
+    </message>
+    <message>
+        <source>YEARS</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>First year to fetch</source>
+        <translation>起始年份</translation>
+    </message>
+    <message>
+        <source>Last year to fetch</source>
+        <translation>结束年份</translation>
+    </message>
+    <message>
+        <source>CATEGORY</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>e.g. prices</source>
+        <translation>如 prices</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>e.g. US</source>
+        <translation>如 US</translation>
+    </message>
+    <message>
+        <source>US or euro area. Empty = both.</source>
+        <translation>美国或欧元区。留空选择两者。</translation>
+    </message>
+    <message>
+        <source>US, China or euro area. Empty = all three.</source>
+        <translation>美国、中国或欧元区。留空选择全部。</translation>
+    </message>
+    <message>
+        <source>e.g. united-states</source>
+        <translation>如 united-states</translation>
+    </message>
+    <message>
+        <source>Country slug (lower-case, hyphenated). Empty = all countries</source>
+        <translation>国家标识（小写，用连字符连接）。留空选择所有国家</translation>
+    </message>
+    <message>
+        <source>ISO country code (US, DE, JP, GB, …). Empty = all countries</source>
+        <translation>ISO 国家代码（US、DE、JP、GB 等）。留空选择所有国家</translation>
+    </message>
+    <message>
+        <source>e.g. Germany</source>
+        <translation>如 Germany</translation>
+    </message>
+    <message>
+        <source>Country name or part of it. Empty = all countries</source>
+        <translation>国家名称或部分名称。留空选择所有国家</translation>
+    </message>
+    <message>
+        <source>Refresh macro data</source>
+        <translation>刷新宏观数据</translation>
+    </message>
+    <message>
+        <source>≈%1 credit/request · reused %2</source>
+        <translation>每次请求约 %1 积分 · 缓存 %2</translation>
+    </message>
+    <message>
+        <source>≈%1 credit/request (+%2 per country/indicator list, once a day) · reused %3</source>
+        <translation>每次请求约 %1 积分（国家或指标列表每份另计 %2 积分，每天一次）· 缓存 %3</translation>
+    </message>
+    <message>
+        <source>no credits · reused %1</source>
+        <translation>不消耗积分 · 缓存 %1</translation>
+    </message>
+    <message>
+        <source>Fincept bills each live request in credits. Repeating the same query within %1 is answered from the local cache and costs nothing; REFRESH always asks the server.</source>
+        <translation>Fincept 对每次实时请求收取积分。%1 内重复查询使用本地缓存，不收取积分。点击“刷新”始终请求服务器。</translation>
+    </message>
+    <message>
+        <source>Ask the server again, bypassing the local cache (included with Pro)</source>
+        <translation>跳过本地缓存并重新请求服务器（Pro 套餐已包含）</translation>
+    </message>
+    <message>
+        <source>Ask the server again, bypassing the local cache (≈%1 credit)</source>
+        <translation>跳过本地缓存并重新请求服务器（约 %1 积分）</translation>
+    </message>
+    <message>
+        <source>Loading countries…</source>
+        <translation>正在加载国家/地区…</translation>
+    </message>
+    <message>
+        <source>Loading indicators…</source>
+        <translation>正在加载指标…</translation>
+    </message>
+    <message>
+        <source>Loading the country list…</source>
+        <translation>正在加载国家/地区列表…</translation>
+    </message>
+    <message>
+        <source>Loading the CEIC country list (≈%1 credit) — pick a country, then press FETCH.</source>
+        <translation>正在加载 CEIC 国家/地区列表（约 %1 积分），请选择国家/地区后点击“获取”。</translation>
+    </message>
+    <message>
+        <source>Loading the CEIC country list — pick a country, then press FETCH.</source>
+        <translation>正在加载 CEIC 国家/地区列表，请选择国家/地区后点击“获取”。</translation>
+    </message>
+    <message>
+        <source>Pick a CEIC country first.</source>
+        <translation>请先选择 CEIC 国家/地区。</translation>
+    </message>
+    <message>
+        <source>Pick a country first.</source>
+        <translation>请先选择国家/地区。</translation>
+    </message>
+    <message>
+        <source>Loading the CEIC indicator list…</source>
+        <translation>正在加载 CEIC 指标列表…</translation>
+    </message>
+    <message>
+        <source>Loading the indicator list for this country — pick one, then press FETCH.</source>
+        <translation>正在加载该国家/地区的指标列表，请选择一项后点击“获取”。</translation>
+    </message>
+    <message>
+        <source>Loading %1…</source>
+        <translation>正在加载 %1…</translation>
+    </message>
+    <message>
+        <source>Refreshing %1 from Fincept…</source>
+        <translation>正在从 Fincept 刷新 %1…</translation>
+    </message>
+    <message>
+        <source>Fetching %1 from Fincept…</source>
+        <translation>正在从 Fincept 获取 %1…</translation>
+    </message>
+    <message>
+        <source>Unavailable — press FETCH to retry</source>
+        <translation>暂不可用，点击“获取”重试</translation>
+    </message>
+    <message>
+        <source>%1  (%2 obs)</source>
+        <translation>%1（%2 个观测值）</translation>
+    </message>
+    <message>
+        <source>%1  (%2 series)</source>
+        <translation>%1（%2 个序列）</translation>
+    </message>
+    <message>
+        <source>%1  (%2 pts)</source>
+        <translation>%1（%2 个数据点）</translation>
+    </message>
+    <message>
+        <source>All indicators — latest value of each</source>
+        <translation>全部指标的最新值</translation>
+    </message>
+    <message>
+        <source>Sign-in required: the Fincept API rejected this session (HTTP %1).
+Sign in again (your session may have expired), then retry.</source>
+        <translation>需要登录：Fincept API 拒绝了当前会话（HTTP %1）。
+会话可能已过期，请重新登录后重试。</translation>
+    </message>
+    <message>
+        <source>Out of Fincept credits — this request costs about %1 credit(s).
+Recharge or upgrade your plan, then retry.</source>
+        <translation>Fincept 积分不足，本次请求约需 %1 积分。
+请充值或升级套餐后重试。</translation>
+    </message>
+    <message>
+        <source>Server: %1</source>
+        <translation>服务器：%1</translation>
+    </message>
+    <message>
+        <source>Cannot reach the Fincept API — %1
+Check your connection, then retry.</source>
+        <translation>无法连接到 Fincept API：%1
+请检查网络后重试。</translation>
+    </message>
+    <message>
+        <source>Macro data request failed.</source>
+        <translation>宏观数据请求失败。</translation>
+    </message>
+    <message>
+        <source>Fincept API error: %1</source>
+        <translation>Fincept API 错误：%1</translation>
+    </message>
+    <message>
+        <source>unknown failure</source>
+        <translation>未知错误</translation>
+    </message>
+    <message>
+        <source>No events in this window — widen DAYS or clear the filters.</source>
+        <translation>所选时间范围内没有事件，请增加天数或清除筛选条件。</translation>
+    </message>
+    <message>
+        <source>Nothing matches this filter — clear it or try another spelling.</source>
+        <translation>没有符合条件的结果，请清除筛选条件或检查拼写。</translation>
+    </message>
+    <message>
+        <source>WorldGovernmentBonds via Fincept</source>
+        <translation>WorldGovernmentBonds（通过 Fincept）</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>国家/地区</translation>
+    </message>
+    <message>
+        <source>Last Move (bp)</source>
+        <translation>最近变动（bp）</translation>
+    </message>
+    <message>
+        <source>Policy Rate (%)</source>
+        <translation>政策利率（%）</translation>
+    </message>
+    <message>
+        <source>Observed On</source>
+        <translation>观测日期</translation>
+    </message>
+    <message>
+        <source>Rate Since</source>
+        <translation>利率生效日</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>期间</translation>
+    </message>
+    <message>
+        <source>Scraped</source>
+        <translation>采集时间</translation>
+    </message>
+    <message>
+        <source>Rates in % · moves in basis points</source>
+        <translation>利率单位为 % · 变动幅度单位为基点</translation>
+    </message>
+    <message>
+        <source>CDS (bp)</source>
+        <translation>CDS（bp）</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>10Y Yield (%)</source>
+        <translation>10 年期收益率（%）</translation>
+    </message>
+    <message>
+        <source>Spread vs Germany (bp)</source>
+        <translation>相对德国利差（bp）</translation>
+    </message>
+    <message>
+        <source>Spread vs US (bp)</source>
+        <translation>相对美国利差（bp）</translation>
+    </message>
+    <message>
+        <source>Spread vs China (bp)</source>
+        <translation>相对中国利差（bp）</translation>
+    </message>
+    <message>
+        <source>Spread vs Japan (bp)</source>
+        <translation>相对日本利差（bp）</translation>
+    </message>
+    <message>
+        <source>DBRS</source>
+        <translation>DBRS</translation>
+    </message>
+    <message>
+        <source>Fitch</source>
+        <translation>惠誉（Fitch）</translation>
+    </message>
+    <message>
+        <source>Moody's</source>
+        <translation>穆迪（Moody's）</translation>
+    </message>
+    <message>
+        <source>S&amp;P</source>
+        <translation>标普（S&amp;P）</translation>
+    </message>
+    <message>
+        <source>2Y Yield (%)</source>
+        <translation>2 年期收益率（%）</translation>
+    </message>
+    <message>
+        <source>2Y − 10Y (bp)</source>
+        <translation>2 年期 − 10 年期（bp）</translation>
+    </message>
+    <message>
+        <source>Observation Date</source>
+        <translation>观测日期</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Inverted</source>
+        <translation>倒挂</translation>
+    </message>
+    <message>
+        <source>No inversion</source>
+        <translation>未倒挂</translation>
+    </message>
+    <message>
+        <source>Missing yield observation</source>
+        <translation>缺少收益率观测值</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Group / Country</source>
+        <translation>分组 / 国家</translation>
+    </message>
+    <message>
+        <source>Current Yield (%)</source>
+        <translation>当前收益率（%）</translation>
+    </message>
+    <message>
+        <source>Maturity</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>Forecast Yield (%)</source>
+        <translation>预测收益率（%）</translation>
+    </message>
+    <message>
+        <source>Implied Move (bp)</source>
+        <translation>隐含变动（bp）</translation>
+    </message>
+    <message>
+        <source>Implied move = forecast − current, in basis points</source>
+        <translation>隐含变动 = 预测值 − 当前值，单位为基点</translation>
+    </message>
+    <message>
+        <source>Yield Date</source>
+        <translation>收益率日期</translation>
+    </message>
+    <message>
+        <source>Fetched</source>
+        <translation>获取时间</translation>
+    </message>
+    <message>
+        <source>Main Spread (bp)</source>
+        <translation>主要利差（bp）</translation>
+    </message>
+    <message>
+        <source>Rate Observed On</source>
+        <translation>利率观测日期</translation>
+    </message>
+    <message>
+        <source>Rating</source>
+        <translation>评级</translation>
+    </message>
+    <message>
+        <source>Default Prob. (%)</source>
+        <translation>违约概率（%）</translation>
+    </message>
+    <message>
+        <source>Actual</source>
+        <translation>实际值</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Event</source>
+        <translation>事件</translation>
+    </message>
+    <message>
+        <source>Ref. Period</source>
+        <translation>参考期</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Consensus</source>
+        <translation>一致预期</translation>
+    </message>
+    <message>
+        <source>Forecast</source>
+        <translation>预测值</translation>
+    </message>
+    <message>
+        <source>Importance</source>
+        <translation>重要性</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前值</translation>
+    </message>
+    <message>
+        <source>Revised From</source>
+        <translation>修订前值</translation>
+    </message>
+    <message>
+        <source>Trading Economics calendar via Fincept</source>
+        <translation>Trading Economics 日历（通过 Fincept）</translation>
+    </message>
+    <message>
+        <source>Timed releases are shown in UTC</source>
+        <translation>有明确发布时间的事件采用 UTC</translation>
+    </message>
+    <message>
+        <source>Times as published by the source calendar</source>
+        <translation>时间按原始日历显示</translation>
+    </message>
+    <message>
+        <source>Source covers %1 to %2 in this window.</source>
+        <translation>数据源在此区间内覆盖 %1 至 %2。</translation>
+    </message>
+    <message>
+        <source>Showing the first %1 of %2 events — shorten DAYS or add filters.</source>
+        <translation>共 %2 个事件，显示前 %1 个。请缩短天数或添加筛选条件。</translation>
+    </message>
+    <message>
+        <source>Coverage</source>
+        <translation>覆盖范围</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>Indicator</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Slug</source>
+        <translation>标识符</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>单位</translation>
+    </message>
+    <message>
+        <source>Series ID</source>
+        <translation>序列 ID</translation>
+    </message>
+    <message>
+        <source>CEIC via Fincept</source>
+        <translation>CEIC（通过 Fincept）</translation>
+    </message>
+    <message>
+        <source>Indicator catalogue — %1</source>
+        <translation>指标目录 — %1</translation>
+    </message>
+    <message>
+        <source>CEIC catalogue — %1</source>
+        <translation>CEIC 目录 — %1</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 indicators — add a CATEGORY filter to narrow the list.</source>
+        <translation>显示 %1 项指标，共 %2 项。请按类别缩小范围。</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>CEIC — latest values, %1</source>
+        <translation>CEIC — 最新值，%1</translation>
+    </message>
+    <message>
+        <source>Latest indicators — %1</source>
+        <translation>最新指标 — %1</translation>
+    </message>
+    <message>
+        <source>Each row is a different indicator — units differ; see the CEIC Indicator Catalogue</source>
+        <translation>每行对应不同指标，单位各异，详见 CEIC 指标目录</translation>
+    </message>
+    <message>
+        <source>CEIC — %1, %2</source>
+        <translation>CEIC — %1，%2</translation>
+    </message>
+    <message>
+        <source>Units not included in CEIC series rows — open the CEIC Indicator Catalogue view for this country to label them</source>
+        <translation>CEIC 序列记录中不含单位，请打开该国家/地区的 CEIC 指标目录查看</translation>
+    </message>
+    <message>
+        <source>Showing the OLDEST %1 of %2 observations (the API returns oldest first) — raise the first YEAR to include the latest.</source>
+        <translation>共 %2 个观测值，显示最早的 %1 个（API 按时间升序返回）。请调晚起始年份以查看最新数据。</translation>
+    </message>
+    <message>
+        <source>OFFLINE — the live request failed (%1). Showing the copy retrieved %2.</source>
+        <translation>离线，实时请求失败（%1）。显示 %2 获取的缓存数据。</translation>
+    </message>
+    <message>
+        <source>FINCEPT API ERROR — %1. Showing the copy retrieved %2.</source>
+        <translation>Fincept API 错误：%1。显示 %2 获取的缓存数据。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::FiscalDataPanel</name>
@@ -15778,9 +21013,9 @@ This panel will be enabled in a future release.</source>
         <source>Select a dataset and click FETCH
 Source: US Treasury FiscalData API (fiscaldata.treasury.gov)
 No API key required</source>
-        <translation>选择一个数据集并点击 FETCH
+        <translation>选择一个数据集并点击 获取
 来源：US Treasury FiscalData API (fiscaldata.treasury.gov)
-无需 API key</translation>
+无需 API 密钥</translation>
     </message>
     <message>
         <source>DATASET</source>
@@ -16297,7 +21532,7 @@ No API key required</source>
     <message>
         <source>Set FRED_API_KEY environment variable, then select a dataset and click FETCH
 Uses the same key as the FRED panel — fred.stlouisfed.org/docs/api/api_key.html</source>
-        <translation>设置 FRED_API_KEY 环境变量，然后选择数据集并点击 FETCH
+        <translation>设置 FRED_API_KEY 环境变量，然后选择数据集并点击 获取
 与 FRED 面板使用同一密钥 — fred.stlouisfed.org/docs/api/api_key.html</translation>
     </message>
     <message>
@@ -16320,13 +21555,27 @@ Free key at: fred.stlouisfed.org/docs/api/api_key.html</source>
         <source>No data returned — check FRED_API_KEY is set</source>
         <translation>未返回数据 — 请检查是否已设置 FRED_API_KEY</translation>
     </message>
+    <message>
+        <source>FRED API key not configured.
+Add it in Settings &gt; Credentials (FRED_API_KEY).
+Free key at: fred.stlouisfed.org/docs/api/api_key.html</source>
+        <translation>未配置 FRED API 密钥。
+请在“设置 &gt; 凭据”中添加 FRED_API_KEY。
+免费申请：fred.stlouisfed.org/docs/api/api_key.html</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n series unavailable: %1</source>
+        <translation>
+            <numerusform>%n 个序列不可用：%1</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::FredPanel</name>
     <message>
         <source>Set FRED_API_KEY environment variable, then select a series and click FETCH
 Get a free key at: fred.stlouisfed.org/docs/api/api_key.html</source>
-        <translation>设置 FRED_API_KEY 环境变量，然后选择数据序列并点击 FETCH
+        <translation>设置 FRED_API_KEY 环境变量，然后选择数据序列并点击 获取
 获取免费密钥：fred.stlouisfed.org/docs/api/api_key.html</translation>
     </message>
     <message>
@@ -16374,6 +21623,14 @@ fred.stlouisfed.org/docs/api/api_key.html</translation>
     <message>
         <source>FRED request timed out — check your network and retry.</source>
         <translation>FRED 请求超时 — 请检查网络后重试。</translation>
+    </message>
+    <message>
+        <source>FRED API key not configured.
+Add it in Settings &gt; Credentials (FRED_API_KEY).
+Free key at: fred.stlouisfed.org/docs/api/api_key.html</source>
+        <translation>未配置 FRED API 密钥。
+请在“设置 &gt; 凭据”中添加 FRED_API_KEY。
+免费申请：fred.stlouisfed.org/docs/api/api_key.html</translation>
     </message>
 </context>
 <context>
@@ -16552,7 +21809,7 @@ API 中的总数：%3</translation>
         <source>Select a central bank and series, then click FETCH
 Sources: BOE, RBA, Bank of Canada, Riksbank, SNB, Norges Bank
 No API key required for any source</source>
-        <translation>选择一家中央银行和数据序列，然后点击 FETCH
+        <translation>选择一家中央银行和数据序列，然后点击 获取
 数据源：BOE、RBA、Bank of Canada、Riksbank、SNB、Norges Bank
 任何数据源均无需 API 密钥</translation>
     </message>
@@ -16571,6 +21828,133 @@ No API key required for any source</source>
     <message>
         <source>No data returned</source>
         <translation>未返回数据</translation>
+    </message>
+    <message>
+        <source>DAYS</source>
+        <translation>天数</translation>
+    </message>
+    <message>
+        <source>CCY</source>
+        <translation>币种</translation>
+    </message>
+    <message>
+        <source>ISO currency code for the single-currency series (e.g. USD, EUR, GBP)</source>
+        <translation>单币种序列的 ISO 货币代码（如 USD、EUR、GBP）</translation>
+    </message>
+    <message>
+        <source>Currency code</source>
+        <translation>货币代码</translation>
+    </message>
+    <message>
+        <source>Look-back window for date-range series</source>
+        <translation>日期区间序列的回溯范围</translation>
+    </message>
+    <message>
+        <source>Look-back days</source>
+        <translation>回溯天数</translation>
+    </message>
+    <message>
+        <source>Enter a 3-letter currency code (e.g. USD)</source>
+        <translation>请输入三位字母货币代码（如 USD）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::GovData</name>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; CREDENTIALS</source>
+        <translation>打开设置 &gt; 凭据</translation>
+    </message>
+    <message>
+        <source>Check the inputs</source>
+        <translation>请检查输入</translation>
+    </message>
+    <message>
+        <source>Not available from %1</source>
+        <translation>%1 不提供该数据</translation>
+    </message>
+    <message>
+        <source>%1 B</source>
+        <translation>%1 B</translation>
+    </message>
+    <message>
+        <source>%1 KB</source>
+        <translation>%1 KB</translation>
+    </message>
+    <message>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <source>The portal</source>
+        <translation>该门户</translation>
+    </message>
+    <message>
+        <source>%1 needs an API key. Add it in Settings &gt; Credentials.</source>
+        <translation>%1 需要 API 密钥。请在“设置 &gt; 凭据”中添加。</translation>
+    </message>
+    <message>
+        <source>Needs an API key</source>
+        <translation>需要 API 密钥</translation>
+    </message>
+    <message>
+        <source>%1 rejected the API key</source>
+        <translation>%1 拒绝了 API 密钥</translation>
+    </message>
+    <message>
+        <source>Check the key saved in Settings &gt; Credentials, then try again.</source>
+        <translation>请检查“设置 &gt; 凭据”中保存的密钥，然后重试。</translation>
+    </message>
+    <message>
+        <source>Check %1 in Settings &gt; Credentials, then try again.</source>
+        <translation>请检查“设置 &gt; 凭据”中的 %1，然后重试。</translation>
+    </message>
+    <message>
+        <source>%1 is limiting requests. Try again in %2 s.</source>
+        <translation>%1 已限制请求频率，请在 %2 秒后重试。</translation>
+    </message>
+    <message>
+        <source>%1 is limiting requests. Wait a minute, then try again.</source>
+        <translation>%1 已限制请求频率，请等待一分钟后重试。</translation>
+    </message>
+    <message>
+        <source>Too many requests</source>
+        <translation>请求过多</translation>
+    </message>
+    <message>
+        <source>%1 did not answer in time. Try again in a moment.</source>
+        <translation>%1 未能及时响应，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Timed out</source>
+        <translation>请求超时</translation>
+    </message>
+    <message>
+        <source>Could not reach %1. Check the internet connection and try again.</source>
+        <translation>无法连接到 %1，请检查网络后重试。</translation>
+    </message>
+    <message>
+        <source>Source unreachable</source>
+        <translation>无法连接到数据源</translation>
+    </message>
+    <message>
+        <source>The source does not offer this data.</source>
+        <translation>此数据源不提供该数据。</translation>
+    </message>
+    <message>
+        <source>The source rejected these inputs.</source>
+        <translation>数据源拒绝了这些输入参数。</translation>
+    </message>
+    <message>
+        <source>%1 returned an error.</source>
+        <translation>%1 返回错误。</translation>
+    </message>
+    <message>
+        <source>English: %1</source>
+        <translation>英文：%1</translation>
     </message>
 </context>
 <context>
@@ -16723,6 +22107,78 @@ No API key required for any source</source>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
     </message>
+    <message>
+        <source>Loading recently updated datasets from data.gov.au…</source>
+        <translation>正在从 data.gov.au 加载最近更新的数据集…</translation>
+    </message>
+    <message>
+        <source>Loading resources…</source>
+        <translation>正在加载资源…</translation>
+    </message>
+    <message>
+        <source>No agencies listed</source>
+        <translation>未列出机构</translation>
+    </message>
+    <message>
+        <source>RELOAD</source>
+        <translation>重新加载</translation>
+    </message>
+    <message>
+        <source>data.gov.au returned an empty list. Try again later.</source>
+        <translation>data.gov.au 返回空列表，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>No recently updated datasets</source>
+        <translation>没有最近更新的数据集</translation>
+    </message>
+    <message>
+        <source>SHOW AGENCIES</source>
+        <translation>查看机构</translation>
+    </message>
+    <message>
+        <source>data.gov.au lists no recent datasets right now.</source>
+        <translation>data.gov.au 暂未列出近期数据集。</translation>
+    </message>
+    <message>
+        <source>No datasets for %1</source>
+        <translation>%1 没有数据集</translation>
+    </message>
+    <message>
+        <source>BACK TO AGENCIES</source>
+        <translation>返回机构列表</translation>
+    </message>
+    <message>
+        <source>This agency has nothing on data.gov.au.</source>
+        <translation>此机构尚未在 data.gov.au 发布数据。</translation>
+    </message>
+    <message>
+        <source>No datasets match "%1"</source>
+        <translation>未找到与“%1”匹配的数据集</translation>
+    </message>
+    <message>
+        <source>SHOW RECENT DATASETS</source>
+        <translation>查看近期数据集</translation>
+    </message>
+    <message>
+        <source>Try a shorter or a different term.</source>
+        <translation>请缩短或更换搜索词。</translation>
+    </message>
+    <message>
+        <source>No files in this dataset</source>
+        <translation>此数据集没有文件</translation>
+    </message>
+    <message>
+        <source>BACK</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <source>The dataset lists no downloadable resources.</source>
+        <translation>此数据集未列出可下载的资源。</translation>
+    </message>
+    <message>
+        <source>Search Results  ›  "%1"</source>
+        <translation>搜索结果  ›  “%1”</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::GovDataCongressPanel</name>
@@ -16816,7 +22272,7 @@ No API key required for any source</source>
     </message>
     <message>
         <source>Select BILLS or SUMMARY and click FETCH</source>
-        <translation>选择 BILLS 或 SUMMARY 并点击 FETCH</translation>
+        <translation>选择“法案”或“概览”，然后点击“获取”</translation>
     </message>
     <message>
         <source>Loading Congress summary…</source>
@@ -16845,6 +22301,46 @@ No API key required for any source</source>
     <message>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>RELOAD</source>
+        <translation>重新加载</translation>
+    </message>
+    <message>
+        <source>Loading bills from Congress.gov…</source>
+        <translation>正在从 Congress.gov 加载法案…</translation>
+    </message>
+    <message>
+        <source>Counting bills by type…</source>
+        <translation>正在按类型统计法案数量…</translation>
+    </message>
+    <message>
+        <source>Loading the bill…</source>
+        <translation>正在加载法案…</translation>
+    </message>
+    <message>
+        <source>No bills for Congress %1</source>
+        <translation>第 %1 届国会没有法案</translation>
+    </message>
+    <message>
+        <source>No bill of this type has been introduced yet.</source>
+        <translation>尚未提出此类法案。</translation>
+    </message>
+    <message>
+        <source>Congress.gov listed nothing for this Congress.</source>
+        <translation>Congress.gov 未列出本届国会的法案。</translation>
+    </message>
+    <message>
+        <source>ALL TYPES</source>
+        <translation>全部类型</translation>
+    </message>
+    <message>
+        <source>%1 bills</source>
+        <translation>%1 项法案</translation>
+    </message>
+    <message>
+        <source>Double-click a bill for its detail</source>
+        <translation>双击法案查看详情</translation>
     </message>
 </context>
 <context>
@@ -16959,7 +22455,7 @@ No API key required for any source</source>
     </message>
     <message>
         <source>Enter a search term above and click FETCH to find datasets.</source>
-        <translation>在上方输入搜索词并点击 FETCH 以查找数据集。</translation>
+        <translation>在上方输入搜索词并点击 获取 以查找数据集。</translation>
     </message>
     <message>
         <source>%1 datasets</source>
@@ -16971,7 +22467,7 @@ No API key required for any source</source>
     </message>
     <message>
         <source>Enter a municipality name above and click FETCH to search.</source>
-        <translation>在上方输入市镇名称并点击 FETCH 进行搜索。</translation>
+        <translation>在上方输入市镇名称并点击 获取 进行搜索。</translation>
     </message>
     <message>
         <source>%1 municipalities</source>
@@ -17020,6 +22516,90 @@ No API key required for any source</source>
     <message>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>RELOAD</source>
+        <translation>重新加载</translation>
+    </message>
+    <message>
+        <source>No datasets match "%1"</source>
+        <translation>未找到与“%1”匹配的数据集</translation>
+    </message>
+    <message>
+        <source>BACK</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <source>COLUMN</source>
+        <translation>列</translation>
+    </message>
+    <message>
+        <source>Loading datasets from data.gouv.fr…</source>
+        <translation>正在从 data.gouv.fr 加载数据集…</translation>
+    </message>
+    <message>
+        <source>Loading the column schema…</source>
+        <translation>正在加载列结构…</translation>
+    </message>
+    <message>
+        <source>No data services listed</source>
+        <translation>未列出数据服务</translation>
+    </message>
+    <message>
+        <source>data.gouv.fr returned an empty list. Try again later.</source>
+        <translation>data.gouv.fr 返回空列表，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>No datasets listed</source>
+        <translation>未列出数据集</translation>
+    </message>
+    <message>
+        <source>data.gouv.fr returned an empty list.</source>
+        <translation>data.gouv.fr 返回空列表。</translation>
+    </message>
+    <message>
+        <source>Try a shorter term, or French words (« budget », « population »).</source>
+        <translation>请缩短搜索词或使用法语词汇（如 budget、population）。</translation>
+    </message>
+    <message>
+        <source>SHOW ALL DATASETS</source>
+        <translation>查看全部数据集</translation>
+    </message>
+    <message>
+        <source>No municipality named "%1"</source>
+        <translation>没有名为“%1”的市镇</translation>
+    </message>
+    <message>
+        <source>SEARCH PARIS</source>
+        <translation>搜索巴黎</translation>
+    </message>
+    <message>
+        <source>Search by name or by postal code (75001).</source>
+        <translation>请按名称或邮政编码（如 75001）搜索。</translation>
+    </message>
+    <message>
+        <source>No column schema for this dataset</source>
+        <translation>此数据集没有列结构</translation>
+    </message>
+    <message>
+        <source>data.gouv.fr has no tabular profile of its files.</source>
+        <translation>data.gouv.fr 未提供这些文件的表格结构。</translation>
+    </message>
+    <message>
+        <source>Municipality or postal code…</source>
+        <translation>市镇或邮政编码…</translation>
+    </message>
+    <message>
+        <source>Search datasets… (empty = all)</source>
+        <translation>搜索数据集（留空查看全部）…</translation>
+    </message>
+    <message>
+        <source>Datasets  ›  all</source>
+        <translation>数据集  ›  全部</translation>
+    </message>
+    <message>
+        <source>Datasets  ›  Column Schema  ›  %1</source>
+        <translation>数据集  ›  列结构  ›  %1</translation>
     </message>
 </context>
 <context>
@@ -17086,7 +22666,7 @@ No API key required for any source</source>
     </message>
     <message>
         <source>Double-click a category to load datasets, or type a filter term above and click FETCH.</source>
-        <translation>双击某个类别以加载数据集，或在上方输入筛选词并点击 FETCH。</translation>
+        <translation>双击某个类别以加载数据集，或在上方输入筛选词并点击 获取。</translation>
     </message>
     <message>
         <source>%1 datasets</source>
@@ -17142,7 +22722,7 @@ Try searching by name using the search box above.</source>
     </message>
     <message>
         <source>Dataset list loaded. Type a search term and click FETCH.</source>
-        <translation>数据集列表已加载。输入搜索词并点击 FETCH。</translation>
+        <translation>数据集列表已加载。输入搜索词并点击 获取。</translation>
     </message>
     <message>
         <source>Datasets  ›  Resources</source>
@@ -17159,6 +22739,82 @@ Try searching by name using the search box above.</source>
     <message>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>RELOAD</source>
+        <translation>重新加载</translation>
+    </message>
+    <message>
+        <source>No files in this dataset</source>
+        <translation>此数据集没有文件</translation>
+    </message>
+    <message>
+        <source>BACK</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <source>The dataset lists no downloadable resources.</source>
+        <translation>此数据集未列出可下载的资源。</translation>
+    </message>
+    <message>
+        <source>No datasets listed</source>
+        <translation>未列出数据集</translation>
+    </message>
+    <message>
+        <source>SHOW ALL DATASETS</source>
+        <translation>查看全部数据集</translation>
+    </message>
+    <message>
+        <source>Datasets  ›  all</source>
+        <translation>数据集  ›  全部</translation>
+    </message>
+    <message>
+        <source>Filter datasets by name…</source>
+        <translation>按名称筛选数据集…</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Loading the data.gov.hk dataset list…</source>
+        <translation>正在加载 data.gov.hk 数据集列表…</translation>
+    </message>
+    <message>
+        <source>Matching dataset names against "%1"…</source>
+        <translation>正在按“%1”匹配数据集名称…</translation>
+    </message>
+    <message>
+        <source>No categories listed</source>
+        <translation>未列出类别</translation>
+    </message>
+    <message>
+        <source>data.gov.hk returned an empty list. Try again later.</source>
+        <translation>data.gov.hk 返回空列表，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>No datasets in "%1"</source>
+        <translation>“%1”下没有数据集</translation>
+    </message>
+    <message>
+        <source>data.gov.hk lists few datasets under some categories.</source>
+        <translation>data.gov.hk 在部分类别下列出的数据集较少。</translation>
+    </message>
+    <message>
+        <source>data.gov.hk returned an empty list.</source>
+        <translation>data.gov.hk 返回空列表。</translation>
+    </message>
+    <message>
+        <source>No dataset name contains "%1"</source>
+        <translation>没有名称含“%1”的数据集</translation>
+    </message>
+    <message>
+        <source>The filter matches dataset names (English, lower case).</source>
+        <translation>筛选依据为数据集的英文名称（小写）。</translation>
+    </message>
+    <message>
+        <source>Datasets  ›  Resources  ›  %1</source>
+        <translation>数据集  ›  资源  ›  %1</translation>
     </message>
 </context>
 <context>
@@ -17213,7 +22869,7 @@ Try searching by name using the search box above.</source>
     </message>
     <message>
         <source>FETCH</source>
-        <translation>FETCH</translation>
+        <translation>获取</translation>
     </message>
     <message>
         <source>CSV</source>
@@ -17327,6 +22983,130 @@ Try searching by name using the search box above.</source>
         <source>✓ SAVED</source>
         <translation>✓ 已保存</translation>
     </message>
+    <message>
+        <source>RELOAD</source>
+        <translation>重新加载</translation>
+    </message>
+    <message>
+        <source>No recently updated datasets</source>
+        <translation>没有最近更新的数据集</translation>
+    </message>
+    <message>
+        <source>No datasets for %1</source>
+        <translation>%1 没有数据集</translation>
+    </message>
+    <message>
+        <source>No datasets match "%1"</source>
+        <translation>未找到与“%1”匹配的数据集</translation>
+    </message>
+    <message>
+        <source>SHOW RECENT DATASETS</source>
+        <translation>查看近期数据集</translation>
+    </message>
+    <message>
+        <source>Try a shorter or a different term.</source>
+        <translation>请缩短或更换搜索词。</translation>
+    </message>
+    <message>
+        <source>No files in this dataset</source>
+        <translation>此数据集没有文件</translation>
+    </message>
+    <message>
+        <source>BACK</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <source>The dataset lists no downloadable resources.</source>
+        <translation>此数据集未列出可下载的资源。</translation>
+    </message>
+    <message>
+        <source>CKAN portal</source>
+        <translation>CKAN 门户</translation>
+    </message>
+    <message>
+        <source>Search datasets</source>
+        <translation>搜索数据集</translation>
+    </message>
+    <message>
+        <source>Fetch</source>
+        <translation>获取</translation>
+    </message>
+    <message>
+        <source>Export current view as CSV</source>
+        <translation>将当前视图导出为 CSV</translation>
+    </message>
+    <message>
+        <source>Recently updated</source>
+        <translation>最近更新</translation>
+    </message>
+    <message>
+        <source>Search: "%1"</source>
+        <translation>搜索：“%1”</translation>
+    </message>
+    <message>
+        <source>Loading the portal list…</source>
+        <translation>正在加载门户列表…</translation>
+    </message>
+    <message>
+        <source>Loading recently updated datasets…</source>
+        <translation>正在加载最近更新的数据集…</translation>
+    </message>
+    <message>
+        <source>Double-click a publisher or search to list datasets</source>
+        <translation>双击发布机构或搜索以查看数据集</translation>
+    </message>
+    <message>
+        <source>This portal has no list of recently updated datasets.</source>
+        <translation>此门户没有最近更新的数据集列表。</translation>
+    </message>
+    <message>
+        <source>Choose a portal first.</source>
+        <translation>请先选择门户。</translation>
+    </message>
+    <message>
+        <source>No portals</source>
+        <translation>暂无门户</translation>
+    </message>
+    <message>
+        <source>The script listed no CKAN portals.</source>
+        <translation>脚本未列出 CKAN 门户。</translation>
+    </message>
+    <message>
+        <source>No %1 listed</source>
+        <translation>未列出%1</translation>
+    </message>
+    <message>
+        <source>The portal returned an empty list. Try again later.</source>
+        <translation>门户返回空列表，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>The portal lists no recent datasets right now. Browse the %1 instead.</source>
+        <translation>门户暂未列出近期数据集，请浏览%1。</translation>
+    </message>
+    <message>
+        <source>SHOW %1</source>
+        <translation>查看%1</translation>
+    </message>
+    <message>
+        <source>Nothing is published under this name on the portal.</source>
+        <translation>此门户上该名称下没有已发布的内容。</translation>
+    </message>
+    <message>
+        <source>BACK TO %1</source>
+        <translation>返回%1</translation>
+    </message>
+    <message>
+        <source>Resources · %1</source>
+        <translation>资源 · %1</translation>
+    </message>
+    <message>
+        <source>Export failed</source>
+        <translation>导出失败</translation>
+    </message>
+    <message>
+        <source>Unable to open file for writing.</source>
+        <translation>无法打开文件进行写入。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::GovDataScreen</name>
@@ -17342,7 +23122,7 @@ The selector shows all CKAN portals covered by the universal provider.</source>
     </message>
     <message>
         <source>Open government portals · %1 sovereign sources</source>
-        <translation>开放政府门户 · %1 个主权数据源</translation>
+        <translation>政府开放数据门户 · %1 个数据源</translation>
     </message>
     <message>
         <source>%1 PORTALS</source>
@@ -17350,7 +23130,7 @@ The selector shows all CKAN portals covered by the universal provider.</source>
     </message>
     <message>
         <source>SOVEREIGN PORTALS</source>
-        <translation>主权门户</translation>
+        <translation>政府数据门户</translation>
     </message>
     <message>
         <source>GOVT</source>
@@ -17368,12 +23148,60 @@ The selector shows all CKAN portals covered by the universal provider.</source>
         <source>READY</source>
         <translation>就绪</translation>
     </message>
+    <message>
+        <source>Sovereign open-data portals</source>
+        <translation>各国开放数据门户</translation>
+    </message>
+    <message>
+        <source>Government Data</source>
+        <translation>政府数据</translation>
+    </message>
+    <message>
+        <source>US Treasury</source>
+        <translation>美国财政部</translation>
+    </message>
+    <message>
+        <source>US Congress</source>
+        <translation>美国国会</translation>
+    </message>
+    <message>
+        <source>Canada open data</source>
+        <translation>加拿大开放数据</translation>
+    </message>
+    <message>
+        <source>Swiss open data</source>
+        <translation>瑞士开放数据</translation>
+    </message>
+    <message>
+        <source>France open data</source>
+        <translation>法国开放数据</translation>
+    </message>
+    <message>
+        <source>Hong Kong open data</source>
+        <translation>中国香港开放数据</translation>
+    </message>
+    <message>
+        <source>openAFRICA</source>
+        <translation>openAFRICA</translation>
+    </message>
+    <message>
+        <source>CKAN portals</source>
+        <translation>CKAN 门户</translation>
+    </message>
+    <message>
+        <source>Australia open data</source>
+        <translation>澳大利亚开放数据</translation>
+    </message>
+    <message>
+        <source>UK open data</source>
+        <translation>英国开放数据</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::GovDataTreasuryPanel</name>
     <message>
         <source>Select PRICES, AUCTIONS or SUMMARY then click FETCH</source>
-        <translation>选择 PRICES、AUCTIONS 或 SUMMARY，然后点击 FETCH</translation>
+        <translation>选择“价格”“拍卖”或“摘要”，然后点击“获取”</translation>
     </message>
     <message>
         <source>PRICES</source>
@@ -17389,7 +23217,7 @@ The selector shows all CKAN portals covered by the universal provider.</source>
     </message>
     <message>
         <source>FETCH</source>
-        <translation>FETCH</translation>
+        <translation>获取</translation>
     </message>
     <message>
         <source>CSV</source>
@@ -17417,7 +23245,7 @@ The selector shows all CKAN portals covered by the universal provider.</source>
     </message>
     <message>
         <source>Notes</source>
-        <translation>笔记</translation>
+        <translation>中期国债</translation>
     </message>
     <message>
         <source>Bonds</source>
@@ -17473,7 +23301,7 @@ The selector shows all CKAN portals covered by the universal provider.</source>
     </message>
     <message>
         <source>BID/COVER</source>
-        <translation>认购倍数</translation>
+        <translation>投标倍数</translation>
     </message>
     <message>
         <source>OFFERING</source>
@@ -17531,6 +23359,82 @@ The selector shows all CKAN portals covered by the universal provider.</source>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
     </message>
+    <message>
+        <source>SHOW %1</source>
+        <translation>查看%1</translation>
+    </message>
+    <message>
+        <source>COUPON</source>
+        <translation>票面利率</translation>
+    </message>
+    <message>
+        <source>MIN COUPON</source>
+        <translation>最低票面利率</translation>
+    </message>
+    <message>
+        <source>MAX COUPON</source>
+        <translation>最高票面利率</translation>
+    </message>
+    <message>
+        <source>AVG COUPON</source>
+        <translation>平均票面利率</translation>
+    </message>
+    <message>
+        <source>coupon, excl. bills</source>
+        <translation>票面利率，不含短期国库券</translation>
+    </message>
+    <message>
+        <source>per 100 face value</source>
+        <translation>每 100 面值</translation>
+    </message>
+    <message>
+        <source>Loading end-of-day Treasury prices from FedInvest…</source>
+        <translation>正在从 FedInvest 加载美国国债收盘价…</translation>
+    </message>
+    <message>
+        <source>Loading Treasury auction results…</source>
+        <translation>正在加载美国国债拍卖结果…</translation>
+    </message>
+    <message>
+        <source>Summarising Treasury prices…</source>
+        <translation>正在汇总美国国债价格…</translation>
+    </message>
+    <message>
+        <source>TreasuryDirect</source>
+        <translation>TreasuryDirect</translation>
+    </message>
+    <message>
+        <source>%1 securities · prices of %2</source>
+        <translation>%1 只证券 · %2 的价格</translation>
+    </message>
+    <message>
+        <source>%1 auctions · %2 – %3</source>
+        <translation>%1 场拍卖 · %2 – %3</translation>
+    </message>
+    <message>
+        <source>Prices of %1</source>
+        <translation>%1 的价格</translation>
+    </message>
+    <message>
+        <source>No auctions in this date range</source>
+        <translation>此日期范围内没有拍卖</translation>
+    </message>
+    <message>
+        <source>No Treasury auction closed between %1 and %2.</source>
+        <translation>%1 至 %2 期间没有结束的美国国债拍卖。</translation>
+    </message>
+    <message>
+        <source>WIDEN TO 3 MONTHS</source>
+        <translation>扩大至 3 个月</translation>
+    </message>
+    <message>
+        <source>No prices for %1</source>
+        <translation>%1 没有价格数据</translation>
+    </message>
+    <message>
+        <source>FedInvest publishes end-of-day prices on business days only, after the market close.</source>
+        <translation>FedInvest 仅在交易日收盘后公布当日收盘价。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::GovDataUKPanel</name>
@@ -17552,7 +23456,7 @@ The selector shows all CKAN portals covered by the universal provider.</source>
     </message>
     <message>
         <source>FETCH</source>
-        <translation>FETCH</translation>
+        <translation>获取</translation>
     </message>
     <message>
         <source>CSV</source>
@@ -17665,6 +23569,86 @@ The selector shows all CKAN portals covered by the universal provider.</source>
     <message>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>RELOAD</source>
+        <translation>重新加载</translation>
+    </message>
+    <message>
+        <source>No recently updated datasets</source>
+        <translation>没有最近更新的数据集</translation>
+    </message>
+    <message>
+        <source>No datasets for %1</source>
+        <translation>%1 没有数据集</translation>
+    </message>
+    <message>
+        <source>No datasets match "%1"</source>
+        <translation>未找到与“%1”匹配的数据集</translation>
+    </message>
+    <message>
+        <source>SHOW RECENT DATASETS</source>
+        <translation>查看近期数据集</translation>
+    </message>
+    <message>
+        <source>Try a shorter or a different term.</source>
+        <translation>请缩短或更换搜索词。</translation>
+    </message>
+    <message>
+        <source>No files in this dataset</source>
+        <translation>此数据集没有文件</translation>
+    </message>
+    <message>
+        <source>BACK</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <source>The dataset lists no downloadable resources.</source>
+        <translation>此数据集未列出可下载的资源。</translation>
+    </message>
+    <message>
+        <source>Search Results  ›  "%1"</source>
+        <translation>搜索结果  ›  “%1”</translation>
+    </message>
+    <message>
+        <source>Loading recently updated datasets from data.gov.uk…</source>
+        <translation>正在从 data.gov.uk 加载最近更新的数据集…</translation>
+    </message>
+    <message>
+        <source>No publishers listed</source>
+        <translation>未列出发布机构</translation>
+    </message>
+    <message>
+        <source>data.gov.uk returned an empty list. Try again later.</source>
+        <translation>data.gov.uk 返回空列表，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>data.gov.uk lists no recent datasets right now.</source>
+        <translation>data.gov.uk 暂未列出近期数据集。</translation>
+    </message>
+    <message>
+        <source>SHOW PUBLISHERS</source>
+        <translation>查看发布机构</translation>
+    </message>
+    <message>
+        <source>This publisher has nothing on data.gov.uk.</source>
+        <translation>此机构尚未在 data.gov.uk 发布数据。</translation>
+    </message>
+    <message>
+        <source>BACK TO PUBLISHERS</source>
+        <translation>返回发布机构列表</translation>
+    </message>
+    <message>
+        <source>All Publishers  ›  Popular</source>
+        <translation>全部发布机构  ›  热门</translation>
+    </message>
+    <message>
+        <source>Datasets  ›  Recently updated</source>
+        <translation>数据集  ›  最近更新</translation>
+    </message>
+    <message>
+        <source>Datasets  ›  %1  ›  Resources</source>
+        <translation>数据集  ›  %1  ›  资源</translation>
     </message>
 </context>
 <context>
@@ -18277,8 +24261,8 @@ PHASE 5   BUYBACK &amp; BURN          UPCOMING       terminal revenue auto-buys 
         <source>Select a series, enter a country code, then click FETCH
 Source: ILO ILOSTAT SDMX REST API (sdmx.ilo.org) — no API key required
 Country codes: USA, GBR, DEU, FRA, IND, CHN, JPN, BRA, ZAF, G7=CAN+USA+GBR+DEU+FRA+ITA+JPN</source>
-        <translation>选择一个系列，输入国家代码，然后点击 FETCH
-来源：ILO ILOSTAT SDMX REST API (sdmx.ilo.org)——无需 API key
+        <translation>选择一个系列，输入国家代码，然后点击 获取
+来源：ILO ILOSTAT SDMX REST API (sdmx.ilo.org)——无需 API 密钥
 国家代码：USA、GBR、DEU、FRA、IND、CHN、JPN、BRA、ZAF、G7=CAN+USA+GBR+DEU+FRA+ITA+JPN</translation>
     </message>
     <message>
@@ -18321,6 +24305,34 @@ All countries: ALL</source>
         <source>No data returned — try a different country code or year range</source>
         <translation>未返回数据——请尝试其他国家代码或年份范围</translation>
     </message>
+    <message>
+        <source>Annual</source>
+        <translation>年度</translation>
+    </message>
+    <message>
+        <source>ISO-3 code…</source>
+        <translation>ISO-3 代码…</translation>
+    </message>
+    <message>
+        <source>ISO-3 country code, e.g. USA, GBR, DEU
+Multiple: CAN+USA+GBR
+All countries: ALL</source>
+        <translation>ISO-3 国家代码，如 USA、GBR、DEU
+多个国家：CAN+USA+GBR
+全部国家：ALL</translation>
+    </message>
+    <message>
+        <source>ILOSTAT country code</source>
+        <translation>ILOSTAT 国家代码</translation>
+    </message>
+    <message>
+        <source>Percent</source>
+        <translation>百分比</translation>
+    </message>
+    <message>
+        <source>ILO modelled estimates, both sexes, age 15+</source>
+        <translation>国际劳工组织模型估计值，男女合计，15 岁及以上</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::ImfPanel</name>
@@ -18334,7 +24346,7 @@ All countries: ALL</source>
     </message>
     <message>
         <source>Select an indicator and country, then click FETCH</source>
-        <translation>选择一个指标和国家，然后点击 FETCH</translation>
+        <translation>选择一个指标和国家，然后点击 获取</translation>
     </message>
     <message>
         <source>COUNTRY</source>
@@ -18355,6 +24367,26 @@ All countries: ALL</source>
     <message>
         <source> — All Countries</source>
         <translation> — 所有国家</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>年度</translation>
+    </message>
+    <message>
+        <source>Years from %1 on are IMF WEO projections</source>
+        <translation>从 %1 年起为 IMF《世界经济展望》预测值</translation>
+    </message>
+    <message>
+        <source>%1 (proj.)</source>
+        <translation>%1（预测）</translation>
+    </message>
+    <message>
+        <source>Actual / estimate</source>
+        <translation>实际值 / 估计值</translation>
+    </message>
+    <message>
+        <source>IMF projection</source>
+        <translation>IMF 预测</translation>
     </message>
 </context>
 <context>
@@ -21121,6 +27153,917 @@ to reset your PIN and regain access.</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::MarketModelsPanel</name>
+    <message>
+        <source>Equity risk premium</source>
+        <translation>股权风险溢价</translation>
+    </message>
+    <message>
+        <source>Yield curve analytics</source>
+        <translation>收益率曲线分析</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>VIEW</source>
+        <translation>视图</translation>
+    </message>
+    <message>
+        <source>MATURITY</source>
+        <translation>期限</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>3M T-BILL</source>
+        <translation>3 个月期美债</translation>
+    </message>
+    <message>
+        <source>10Y TREASURY</source>
+        <translation>10 年期美债</translation>
+    </message>
+    <message>
+        <source>30Y TREASURY</source>
+        <translation>30 年期美债</translation>
+    </message>
+    <message>
+        <source>10Y − 3M SPREAD</source>
+        <translation>10Y − 3M 利差</translation>
+    </message>
+    <message>
+        <source>30Y − 10Y SPREAD</source>
+        <translation>30Y − 10Y 利差</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500</source>
+        <translation>标普 500</translation>
+    </message>
+    <message>
+        <source>VIX</source>
+        <translation>VIX</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 YTD</source>
+        <translation>标普 500 年初至今</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 1Y</source>
+        <translation>标普 500 近一年</translation>
+    </message>
+    <message>
+        <source>52-WEEK RANGE</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>50D / 200D AVERAGE</source>
+        <translation>50 日 / 200 日均线</translation>
+    </message>
+    <message>
+        <source>GOLD</source>
+        <translation>黄金</translation>
+    </message>
+    <message>
+        <source>WTI CRUDE</source>
+        <translation>WTI 原油</translation>
+    </message>
+    <message>
+        <source>DOLLAR INDEX</source>
+        <translation>美元指数</translation>
+    </message>
+    <message>
+        <source>GOLD / OIL</source>
+        <translation>金油比</translation>
+    </message>
+    <message>
+        <source>CONSENSUS ERP</source>
+        <translation>综合 ERP</translation>
+    </message>
+    <message>
+        <source>ERP RANGE</source>
+        <translation>ERP 区间</translation>
+    </message>
+    <message>
+        <source>10Y RISK-FREE</source>
+        <translation>10 年期无风险利率</translation>
+    </message>
+    <message>
+        <source>REAL 10Y RATE</source>
+        <translation>10 年期实际利率</translation>
+    </message>
+    <message>
+        <source>EXPECTED INFLATION</source>
+        <translation>预期通胀率</translation>
+    </message>
+    <message>
+        <source>SHAPE</source>
+        <translation>形态</translation>
+    </message>
+    <message>
+        <source>SLOPE</source>
+        <translation>斜率</translation>
+    </message>
+    <message>
+        <source>2s10s</source>
+        <translation>2s10s</translation>
+    </message>
+    <message>
+        <source>3M10Y</source>
+        <translation>3M10Y</translation>
+    </message>
+    <message>
+        <source>BUTTERFLY</source>
+        <translation>蝶式利差</translation>
+    </message>
+    <message>
+        <source>SIGNAL</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>RISK-FREE 10Y (%)</source>
+        <translation>10 年期无风险利率（%）</translation>
+    </message>
+    <message>
+        <source>auto: ^TNX</source>
+        <translation>自动：^TNX</translation>
+    </message>
+    <message>
+        <source>Nominal 10-year Treasury yield in percent. Blank = the latest ^TNX close (Yahoo Finance).</source>
+        <translation>10 年期美国国债名义收益率，单位为百分比。留空使用 Yahoo Finance 的 ^TNX 最新收盘值。</translation>
+    </message>
+    <message>
+        <source>EXPECTED INFLATION (%)</source>
+        <translation>预期通胀率（%）</translation>
+    </message>
+    <message>
+        <source>auto: breakeven or 2</source>
+        <translation>自动：盈亏平衡通胀率或 2</translation>
+    </message>
+    <message>
+        <source>Expected annual inflation in percent. Blank = the FRED 10-year breakeven (T10YIE) when FRED_API_KEY is set, otherwise the Federal Reserve's 2 % goal, labelled as an assumption.</source>
+        <translation>预期年通胀率，单位为百分比。留空且已配置 FRED_API_KEY 时使用 FRED 的 10 年期盈亏平衡通胀率（T10YIE），否则采用美联储 2% 的目标并标为假设值。</translation>
+    </message>
+    <message>
+        <source>P/E</source>
+        <translation>市盈率（P/E）</translation>
+    </message>
+    <message>
+        <source>auto: SPY</source>
+        <translation>自动：SPY</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 price / earnings multiple for the earnings-yield method. Blank = SPY trailing P/E.</source>
+        <translation>盈利收益率法使用的标普 500 市盈率。留空使用 SPY 的滚动市盈率。</translation>
+    </message>
+    <message>
+        <source>DIVIDEND YIELD (%)</source>
+        <translation>股息率（%）</translation>
+    </message>
+    <message>
+        <source>auto: SPY 12m</source>
+        <translation>自动：SPY 过去 12 个月</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 dividend yield in percent. Blank = SPY distributions of the last 12 months over the last SPY close.</source>
+        <translation>标普 500 股息率，单位为百分比。留空使用 SPY 过去 12 个月的分红总额除以最新收盘价。</translation>
+    </message>
+    <message>
+        <source>BUYBACK YIELD (%)</source>
+        <translation>回购收益率（%）</translation>
+    </message>
+    <message>
+        <source>needed for supply side</source>
+        <translation>供给侧模型必填</translation>
+    </message>
+    <message>
+        <source>Net buyback yield of the S&amp;P 500 in percent. There is no free source for it, so the supply-side ERP is computed only when you enter it together with real earnings growth.</source>
+        <translation>标普 500 净回购收益率，单位为百分比。暂无免费数据源，需同时输入此项和实际盈利增长率才能估算供给侧 ERP。</translation>
+    </message>
+    <message>
+        <source>REAL EARNINGS GROWTH (%)</source>
+        <translation>实际盈利增长率（%）</translation>
+    </message>
+    <message>
+        <source>Long-run real earnings growth in percent (about real GDP growth). Needed, with the buyback yield, for the supply-side ERP.</source>
+        <translation>长期实际盈利增长率，单位为百分比（约等于实际 GDP 增长率）。供给侧 ERP 还需回购收益率。</translation>
+    </message>
+    <message>
+        <source>MATURITY (YRS)</source>
+        <translation>期限（年）</translation>
+    </message>
+    <message>
+        <source>Years to maturity: 0.25 = 3 months. Pasted tenors such as 3M or 10Y are converted.</source>
+        <translation>到期期限以年计，0.25 表示 3 个月。粘贴 3M 或 10Y 等期限时会自动换算。</translation>
+    </message>
+    <message>
+        <source>YIELD (%)</source>
+        <translation>收益率（%）</translation>
+    </message>
+    <message>
+        <source>Par yield in percent: 4.25 means 4.25 %.</source>
+        <translation>平价收益率以百分比表示，4.25 表示 4.25%。</translation>
+    </message>
+    <message>
+        <source>Business cycle</source>
+        <translation>经济周期</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500, VIX, Treasuries, gold, oil and the dollar index with curve spreads and S&amp;P 500 trend statistics (Yahoo Finance, no key)</source>
+        <translation>标普 500、VIX、美债、黄金、石油、美元指数、期限利差和标普 500 趋势统计（Yahoo Finance，无需密钥）</translation>
+    </message>
+    <message>
+        <source>Equity risk premium of the S&amp;P 500 over the 10Y Treasury: realised, implied from the earnings yield and supply side</source>
+        <translation>标普 500 相对 10 年期美债的股权风险溢价：历史实现值、盈利收益率隐含值和供给侧估算值</translation>
+    </message>
+    <message>
+        <source>Shape, spreads, bootstrapped zero curve, forwards and a Nelson–Siegel fit of a par curve — the latest US Treasury curve or one you enter</source>
+        <translation>使用最新美债或自定义平价收益率曲线，分析形态、利差、自举法零息曲线、远期利率及 Nelson–Siegel 拟合</translation>
+    </message>
+    <message>
+        <source>Market model view</source>
+        <translation>市场模型视图</translation>
+    </message>
+    <message>
+        <source>Download fresh market data for this view instead of reusing an answer from the last 10 minutes (a custom curve is simply analysed again)</source>
+        <translation>下载此视图的最新市场数据，跳过过去 10 分钟的缓存（自定义曲线只重新分析）</translation>
+    </message>
+    <message>
+        <source>RATES &amp; CURVE</source>
+        <translation>利率与曲线</translation>
+    </message>
+    <message>
+        <source>EQUITIES</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>COMMODITIES &amp; DOLLAR</source>
+        <translation>大宗商品与美元</translation>
+    </message>
+    <message>
+        <source>INPUTS — LEAVE BLANK TO USE THE FETCHED DEFAULT</source>
+        <translation>输入参数 — 留空使用获取的默认值</translation>
+    </message>
+    <message>
+        <source>WINDOWS (YEARS)</source>
+        <translation>窗口（年）</translation>
+    </message>
+    <message>
+        <source>Historical windows in whole years (1–30), separated by commas. The longest one enters the consensus.</source>
+        <translation>历史窗口取 1 至 30 的整数年，以逗号分隔。最长窗口参与综合估算。</translation>
+    </message>
+    <message>
+        <source>Historical windows in years</source>
+        <translation>历史窗口（年）</translation>
+    </message>
+    <message>
+        <source>ESTIMATE</source>
+        <translation>估算</translation>
+    </message>
+    <message>
+        <source>Estimate the equity risk premium with these inputs (Enter in any field)</source>
+        <translation>用当前输入估算股权风险溢价（可在任一输入框按回车）</translation>
+    </message>
+    <message>
+        <source>CLEAR</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Clear every override and use the fetched defaults</source>
+        <translation>清除全部手动设置并使用获取的默认值</translation>
+    </message>
+    <message>
+        <source>ESTIMATES BY METHOD</source>
+        <translation>各方法估算结果</translation>
+    </message>
+    <message>
+        <source>INPUTS USED — VALUE, DATE AND SOURCE</source>
+        <translation>实际使用的输入值、日期和来源</translation>
+    </message>
+    <message>
+        <source>AS OF</source>
+        <translation>截至</translation>
+    </message>
+    <message>
+        <source>INPUT</source>
+        <translation>输入项</translation>
+    </message>
+    <message>
+        <source>SOURCE</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Equity risk premium inputs and their sources</source>
+        <translation>股权风险溢价的输入参数及来源</translation>
+    </message>
+    <message>
+        <source>No estimate yet — adjust the inputs and press ESTIMATE (or Enter).</source>
+        <translation>暂无估算结果，请调整输入后点击“估算”或按回车。</translation>
+    </message>
+    <message>
+        <source>INPUT CURVE</source>
+        <translation>输入曲线</translation>
+    </message>
+    <message>
+        <source>paste two columns: maturity (years, or 3M / 10Y) and yield (%)</source>
+        <translation>粘贴两列：期限（年，或 3M / 10Y）与收益率（%）</translation>
+    </message>
+    <message>
+        <source>Input curve: maturity in years and par yield in percent</source>
+        <translation>输入曲线：期限以年计，平价收益率以百分比计</translation>
+    </message>
+    <message>
+        <source>COUPONS</source>
+        <translation>付息频率</translation>
+    </message>
+    <message>
+        <source>Semiannual (2 a year)</source>
+        <translation>每半年（每年 2 次）</translation>
+    </message>
+    <message>
+        <source>Annual (1 a year)</source>
+        <translation>每年（每年 1 次）</translation>
+    </message>
+    <message>
+        <source>Quarterly (4 a year)</source>
+        <translation>每季度（每年 4 次）</translation>
+    </message>
+    <message>
+        <source>None — zero-coupon rates</source>
+        <translation>无付息，使用零息利率</translation>
+    </message>
+    <message>
+        <source>Coupon frequency of the par bonds behind the curve, used by the bootstrap: US Treasuries and gilts pay twice a year, Bunds and OATs once.</source>
+        <translation>自举法使用的平价债券付息频率。美国和英国国债每年付息两次，德国和法国国债每年一次。</translation>
+    </message>
+    <message>
+        <source>LOAD US TREASURY</source>
+        <translation>加载美债曲线</translation>
+    </message>
+    <message>
+        <source>Replace the input with the latest US Treasury par yield curve (Federal Reserve H.15, no API key) and analyse it</source>
+        <translation>用最新的美国国债平价收益率曲线替换输入并分析（美联储 H.15，无需 API 密钥）</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Analyse the input curve: shape, spreads, zero and forward curves, Nelson–Siegel fit</source>
+        <translation>分析输入曲线的形态、利差、零息与远期曲线及 Nelson–Siegel 拟合</translation>
+    </message>
+    <message>
+        <source>Yield curve chart: par, zero, forward and fitted curves</source>
+        <translation>收益率曲线图：平价、零息、远期与拟合曲线</translation>
+    </message>
+    <message>
+        <source>Yield curve by maturity</source>
+        <translation>各期限收益率曲线</translation>
+    </message>
+    <message>
+        <source>Enter or paste a curve on the right — maturity in years, yield in percent — then press RUN, or LOAD US TREASURY.</source>
+        <translation>在右侧输入或粘贴曲线（期限以年计，收益率以百分比计），然后点击“运行”，或直接点击“加载美债曲线”。</translation>
+    </message>
+    <message>
+        <source>EDIT INPUTS</source>
+        <translation>编辑输入</translation>
+    </message>
+    <message>
+        <source>Last run failed: %1</source>
+        <translation>上次运行失败：%1</translation>
+    </message>
+    <message>
+        <source>EDIT CURVE</source>
+        <translation>编辑曲线</translation>
+    </message>
+    <message>
+        <source>ENTER CURVE</source>
+        <translation>输入曲线</translation>
+    </message>
+    <message>
+        <source>The script failed without a message.</source>
+        <translation>脚本运行失败，未返回错误信息。</translation>
+    </message>
+    <message>
+        <source>Loading business-cycle indicators — S&amp;P 500, VIX, Treasuries, gold, oil and the dollar (Yahoo Finance)…</source>
+        <translation>正在加载经济周期指标：标普 500、VIX、美债、黄金、石油及美元（Yahoo Finance）…</translation>
+    </message>
+    <message>
+        <source>Unit: %1</source>
+        <translation>单位：%1</translation>
+    </message>
+    <message>
+        <source>As of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>Unavailable: %1</source>
+        <translation>不可用：%1</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>bond-equivalent · discount %1</source>
+        <translation>债券等价收益率 · 贴现率 %1</translation>
+    </message>
+    <message>
+        <source>bond-equivalent yield</source>
+        <translation>债券等价收益率</translation>
+    </message>
+    <message>
+        <source>INVERTED — 10Y below 3M</source>
+        <translation>倒挂：10Y 低于 3M</translation>
+    </message>
+    <message>
+        <source>not inverted</source>
+        <translation>未倒挂</translation>
+    </message>
+    <message>
+        <source>10-year yield minus the 3-month bill yield: %1 percentage points</source>
+        <translation>10 年期收益率减 3 个月期国库券收益率：%1 个百分点</translation>
+    </message>
+    <message>
+        <source>Needs both the 10-year and the 3-month yield</source>
+        <translation>需要 10 年期和 3 个月期收益率</translation>
+    </message>
+    <message>
+        <source>long-end term spread</source>
+        <translation>长端期限利差</translation>
+    </message>
+    <message>
+        <source>30-year yield minus the 10-year yield: %1 percentage points</source>
+        <translation>30 年期收益率减 10 年期收益率：%1 个百分点</translation>
+    </message>
+    <message>
+        <source>Needs both the 30-year and the 10-year yield</source>
+        <translation>需要 30 年期和 10 年期收益率</translation>
+    </message>
+    <message>
+        <source>Sentiment from the VIX level: below 15, 15–20, 20–30, 30 and above</source>
+        <translation>根据 VIX 水平判断市场情绪：低于 15、15–20、20–30、30 及以上</translation>
+    </message>
+    <message>
+        <source>since the %1 close</source>
+        <translation>自 %1 收盘以来</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 price return since the last close of the previous year</source>
+        <translation>标普 500 自上年末最后一个收盘日以来的价格收益率</translation>
+    </message>
+    <message>
+        <source>since %1</source>
+        <translation>自 %1 起</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 price return over the last year (from the first close of the window)</source>
+        <translation>标普 500 近一年价格收益率（从窗口首个收盘价算起）</translation>
+    </message>
+    <message>
+        <source>now at %1 of the range</source>
+        <translation>当前位于区间的 %1 处</translation>
+    </message>
+    <message>
+        <source>Lowest and highest daily close of the last year</source>
+        <translation>过去一年最低和最高日收盘价</translation>
+    </message>
+    <message>
+        <source>%1 → %2, %3 closes</source>
+        <translation>%1 → %2，共 %3 个收盘价</translation>
+    </message>
+    <message>
+        <source>index above its 200-day average</source>
+        <translation>指数高于 200 日均线</translation>
+    </message>
+    <message>
+        <source>index below its 200-day average</source>
+        <translation>指数低于 200 日均线</translation>
+    </message>
+    <message>
+        <source>Simple moving averages of the S&amp;P 500's daily closes</source>
+        <translation>标普 500 日收盘价的简单移动平均线</translation>
+    </message>
+    <message>
+        <source>barrels of WTI per ounce of gold</source>
+        <translation>每盎司黄金可换的 WTI 原油桶数</translation>
+    </message>
+    <message>
+        <source>Gold (USD per ounce) divided by WTI crude (USD per barrel)</source>
+        <translation>金价（USD/盎司）除以 WTI 原油价格（USD/桶）</translation>
+    </message>
+    <message>
+        <source>Market sentiment: %1</source>
+        <translation>市场情绪：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n series unavailable — %1</source>
+        <translation>
+            <numerusform>%n 个序列不可用：%1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Business cycle indicators — %1</source>
+        <translation>经济周期指标 — %1</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance via yfinance (business_cycle.py)</source>
+        <translation>Yahoo Finance，经 yfinance 获取（business_cycle.py）</translation>
+    </message>
+    <message>
+        <source>Latest daily closes; changes are against the previous close</source>
+        <translation>最新日收盘值，变动相对前一交易日收盘值计算</translation>
+    </message>
+    <message>
+        <source>%1: “%2” is not a number.</source>
+        <translation>%1：“%2”不是数字。</translation>
+    </message>
+    <message>
+        <source>%1 must be between %2 and %3 (percent: 4.5 means 4.5 %).</source>
+        <translation>%1 必须介于 %2 与 %3 之间（百分比：4.5 表示 4.5%）。</translation>
+    </message>
+    <message>
+        <source>%1 must be above 0 and at most %2.</source>
+        <translation>%1 必须大于 0 且不超过 %2。</translation>
+    </message>
+    <message>
+        <source>WINDOWS takes whole years from 1 to 30, separated by commas (for example 5, 10, 20).</source>
+        <translation>窗口年数须为 1 到 30 的整数，以逗号分隔（如 5, 10, 20）。</translation>
+    </message>
+    <message>
+        <source>Estimating the equity risk premium — S&amp;P 500 total return, 10Y Treasury, SPY P/E and dividends…</source>
+        <translation>正在估算股权风险溢价：标普 500 总回报、10 年期美债、SPY 市盈率及分红…</translation>
+    </message>
+    <message>
+        <source>HISTORICAL · %1-YEAR REALISED</source>
+        <translation>历史法 · %1 年实现值</translation>
+    </message>
+    <message>
+        <source>IMPLIED · EARNINGS YIELD</source>
+        <translation>隐含法 · 盈利收益率</translation>
+    </message>
+    <message>
+        <source>SUPPLY SIDE · GRINOLD–KRONER</source>
+        <translation>供给侧 · Grinold–Kroner</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500 total return (ann.)</source>
+        <translation>标普 500 年化总回报率</translation>
+    </message>
+    <message>
+        <source>10Y Treasury total return (ann.)</source>
+        <translation>10 年期美债年化总回报率</translation>
+    </message>
+    <message>
+        <source>Earnings yield</source>
+        <translation>盈利收益率</translation>
+    </message>
+    <message>
+        <source>Real 10Y rate</source>
+        <translation>10 年期实际利率</translation>
+    </message>
+    <message>
+        <source>10Y Treasury yield</source>
+        <translation>10 年期美债收益率</translation>
+    </message>
+    <message>
+        <source>Dividend yield</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>Buyback yield</source>
+        <translation>回购收益率</translation>
+    </message>
+    <message>
+        <source>Real earnings growth</source>
+        <translation>实际盈利增长率</translation>
+    </message>
+    <message>
+        <source>Expected inflation</source>
+        <translation>预期通胀率</translation>
+    </message>
+    <message>
+        <source>Expected equity return</source>
+        <translation>预期股票收益率</translation>
+    </message>
+    <message>
+        <source>Window %1 → %2</source>
+        <translation>窗口 %1 → %2</translation>
+    </message>
+    <message>
+        <source>Not computed — %1</source>
+        <translation>未计算：%1</translation>
+    </message>
+    <message>
+        <source>no reason given</source>
+        <translation>未提供原因</translation>
+    </message>
+    <message>
+        <source>Supply-side ERP = dividend yield + buyback yield + real earnings growth + expected inflation − risk-free rate. Enter BUYBACK YIELD and REAL EARNINGS GROWTH in the inputs above (for example 2 and 1.8), then press ESTIMATE.</source>
+        <translation>供给侧 ERP = 股息率 + 回购收益率 + 实际盈利增长率 + 预期通胀率 − 无风险利率。在上方输入回购收益率和实际盈利增长率（如 2 和 1.8），然后点击“估算”。</translation>
+    </message>
+    <message>
+        <source>ENTER BUYBACK &amp;&amp; GROWTH</source>
+        <translation>填写回购收益率与增长率</translation>
+    </message>
+    <message>
+        <source>your input</source>
+        <translation>手动输入</translation>
+    </message>
+    <message>
+        <source>mean of the core estimates</source>
+        <translation>核心估算值的均值</translation>
+    </message>
+    <message>
+        <source>lowest to highest method</source>
+        <translation>各方法的最低至最高估算值</translation>
+    </message>
+    <message>
+        <source>(1 + rf) / (1 + inflation) − 1</source>
+        <translation>（1 + rf）/（1 + 通胀率）− 1</translation>
+    </message>
+    <message>
+        <source>ASSUMPTION — the Fed's 2 % goal</source>
+        <translation>假设值：美联储 2% 的目标</translation>
+    </message>
+    <message>
+        <source>Consensus = %1.</source>
+        <translation>综合估算值 = %1。</translation>
+    </message>
+    <message>
+        <source>Expected inflation is an assumption (the Federal Reserve's 2 % goal) because no FRED key is set — set FRED_API_KEY for the 10-year breakeven, or enter EXPECTED INFLATION above.</source>
+        <translation>未配置 FRED 密钥，预期通胀率暂用美联储 2% 的目标作为假设值。配置 FRED_API_KEY 后可获取 10 年期盈亏平衡通胀率，也可在上方输入预期通胀率。</translation>
+    </message>
+    <message>
+        <source>Notes: %1</source>
+        <translation>说明：%1</translation>
+    </message>
+    <message>
+        <source>Equity risk premium — S&amp;P 500 over the 10Y Treasury, %1</source>
+        <translation>股权风险溢价 — 标普 500 相对 10 年期美债，%1</translation>
+    </message>
+    <message>
+        <source>Yahoo Finance (^SP500TR, ^TNX, SPY); FRED T10YIE when FRED_API_KEY is set</source>
+        <translation>Yahoo Finance（^SP500TR、^TNX、SPY），配置 FRED_API_KEY 后同时使用 FRED T10YIE</translation>
+    </message>
+    <message>
+        <source>Generated %1</source>
+        <translation>生成时间：%1</translation>
+    </message>
+    <message>
+        <source>The estimate below is from the previous run.</source>
+        <translation>下方显示上次运行的估算结果。</translation>
+    </message>
+    <message>
+        <source>Loading the latest US Treasury par yield curve (Federal Reserve H.15)…</source>
+        <translation>正在加载最新美国国债平价收益率曲线（美联储 H.15）…</translation>
+    </message>
+    <message>
+        <source>the Federal Reserve answer held no usable curve points</source>
+        <translation>美联储返回的数据中没有可用曲线点</translation>
+    </message>
+    <message>
+        <source>Could not load the US Treasury curve: %1</source>
+        <translation>无法加载美国国债曲线：%1</translation>
+    </message>
+    <message>
+        <source>US Treasury par yields · Federal Reserve H.15 · %1</source>
+        <translation>美国国债平价收益率 · 美联储 H.15 · %1</translation>
+    </message>
+    <message>
+        <source>Custom curve — press RUN to analyse it</source>
+        <translation>自定义曲线，点击“运行”进行分析</translation>
+    </message>
+    <message>
+        <source>No curve loaded — type or paste points, or LOAD US TREASURY</source>
+        <translation>尚未加载曲线，请输入或粘贴数据点，或点击“加载美债曲线”</translation>
+    </message>
+    <message>
+        <source>Enter at least two curve points — maturity in years (3M or 10Y also work when pasting) and yield in percent.</source>
+        <translation>请至少输入两个曲线点，期限以年计（粘贴时也支持 3M、10Y 等格式），收益率以百分比计。</translation>
+    </message>
+    <message>
+        <source>Maturity %1 is out of range — enter years between 0 and 100 (0.25 = 3 months).</source>
+        <translation>期限 %1 超出范围，请输入 0 至 100 年之间的值（0.25 表示 3 个月）。</translation>
+    </message>
+    <message>
+        <source>Yield %1 is out of range — enter yields in percent (4.25 means 4.25 %).</source>
+        <translation>收益率 %1 超出范围，请用百分比输入收益率（4.25 表示 4.25%）。</translation>
+    </message>
+    <message>
+        <source>Maturity %1 appears twice.</source>
+        <translation>期限 %1 重复出现。</translation>
+    </message>
+    <message>
+        <source>Every yield is below 0.25 % — the YIELD column is in percent (4.25 means 4.25 %), not a decimal.</source>
+        <translation>所有收益率均低于 0.25%。收益率列应填百分数（4.25 表示 4.25%），请检查是否填成了小数。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s) with problems were left out (see the line under the table).</source>
+        <translation>
+            <numerusform>已排除 %n 行有问题的数据（详见表格下方提示）。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>needs at least 4 curve points</source>
+        <translation>至少需要 4 个曲线点</translation>
+    </message>
+    <message>
+        <source>Running curve analytics — shape, bootstrap, forwards, Nelson–Siegel…</source>
+        <translation>正在分析曲线形态、执行自举法、计算远期利率和拟合 Nelson–Siegel 模型…</translation>
+    </message>
+    <message>
+        <source>needs at least two zero rates</source>
+        <translation>至少需要两个零息利率</translation>
+    </message>
+    <message>
+        <source>Curve analytics failed: %1</source>
+        <translation>曲线分析失败：%1</translation>
+    </message>
+    <message>
+        <source>no result</source>
+        <translation>无结果</translation>
+    </message>
+    <message>
+        <source>slope: %1</source>
+        <translation>斜率：%1</translation>
+    </message>
+    <message>
+        <source>%1
+Slope regime: %2</source>
+        <translation>%1
+斜率类型：%2</translation>
+    </message>
+    <message>
+        <source>Longest yield %1 minus shortest yield %2</source>
+        <translation>最长期限收益率 %1 减最短期限收益率 %2</translation>
+    </message>
+    <message>
+        <source>10Y − 2Y</source>
+        <translation>10Y − 2Y</translation>
+    </message>
+    <message>
+        <source>needs 2Y and 10Y within the curve</source>
+        <translation>曲线需覆盖 2 年期和 10 年期</translation>
+    </message>
+    <message>
+        <source>10Y − 3M</source>
+        <translation>10Y − 3M</translation>
+    </message>
+    <message>
+        <source>needs 3M and 10Y within the curve</source>
+        <translation>曲线需覆盖 3 个月期和 10 年期</translation>
+    </message>
+    <message>
+        <source>needs at least 3 points</source>
+        <translation>至少需要 3 个点</translation>
+    </message>
+    <message>
+        <source>Curvature: twice the belly yield minus the short and long yields</source>
+        <translation>曲率：中端收益率的两倍减去短端和长端收益率</translation>
+    </message>
+    <message>
+        <source>Signal: %1</source>
+        <translation>信号：%1</translation>
+    </message>
+    <message>
+        <source>Shape: %1</source>
+        <translation>形态：%1</translation>
+    </message>
+    <message>
+        <source>Nelson–Siegel: β0 %1 · β1 %2 · β2 %3 · τ %4 · RMSE %5 · R² %6 · largest miss %7</source>
+        <translation>Nelson–Siegel：β0 %1 · β1 %2 · β2 %3 · τ %4 · RMSE %5 · R² %6 · 最大偏差 %7</translation>
+    </message>
+    <message>
+        <source>Nelson–Siegel: %1</source>
+        <translation>Nelson–Siegel：%1</translation>
+    </message>
+    <message>
+        <source>Bootstrap failed: %1</source>
+        <translation>自举法计算失败：%1</translation>
+    </message>
+    <message>
+        <source>Forward curve: %1</source>
+        <translation>远期曲线：%1</translation>
+    </message>
+    <message>
+        <source>Shape analysis failed: %1</source>
+        <translation>形态分析失败：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Par yields are bond-equivalent with %n coupon(s) a year; zero and forward rates are annually compounded.</source>
+        <translation>
+            <numerusform>平价收益率采用每年付息 %n 次的债券等价收益率，零息与远期利率按年复利。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Inputs are zero-coupon rates; zero and forward rates are annually compounded.</source>
+        <translation>输入为零息利率，零息与远期利率按年复利。</translation>
+    </message>
+    <message>
+        <source>Par yield (input)</source>
+        <translation>平价收益率（输入）</translation>
+    </message>
+    <message>
+        <source>Zero rate</source>
+        <translation>零息利率</translation>
+    </message>
+    <message>
+        <source>Forward rate</source>
+        <translation>远期利率</translation>
+    </message>
+    <message>
+        <source>Nelson–Siegel fit</source>
+        <translation>Nelson–Siegel 拟合</translation>
+    </message>
+    <message>
+        <source>CUSTOM CURVE</source>
+        <translation>自定义曲线</translation>
+    </message>
+    <message>
+        <source>US TREASURY PAR CURVE · %1</source>
+        <translation>美国国债平价收益率曲线 · %1</translation>
+    </message>
+    <message>
+        <source>Nothing to plot</source>
+        <translation>暂无可绘制的数据</translation>
+    </message>
+    <message>
+        <source>PAR YIELD</source>
+        <translation>平价收益率</translation>
+    </message>
+    <message>
+        <source>ZERO (BOND BASIS)</source>
+        <translation>零息利率（债券口径）</translation>
+    </message>
+    <message>
+        <source>DISCOUNT FACTOR</source>
+        <translation>贴现因子</translation>
+    </message>
+    <message>
+        <source>FORWARD (PREV → T)</source>
+        <translation>远期利率（上期 → T）</translation>
+    </message>
+    <message>
+        <source>ZERO (ANNUAL)</source>
+        <translation>零息利率（年复利）</translation>
+    </message>
+    <message>
+        <source>FIT ERROR</source>
+        <translation>拟合误差</translation>
+    </message>
+    <message>
+        <source>NELSON–SIEGEL</source>
+        <translation>Nelson–Siegel</translation>
+    </message>
+    <message numerus="yes">
+        <source>Zero rate compounded %n time(s) a year, like the par yields</source>
+        <translation>
+            <numerusform>与平价收益率一致，零息利率每年复利 %n 次</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Forward rate from the previous maturity to this one (annual compounding)</source>
+        <translation>从上一个期限至当前期限的远期利率（年复利）</translation>
+    </message>
+    <message>
+        <source>%1 years</source>
+        <translation>%1 年</translation>
+    </message>
+    <message>
+        <source>Yield curve analytics — US Treasury par curve, %1</source>
+        <translation>收益率曲线分析 — 美国国债平价收益率曲线，%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Yield curve analytics — custom curve, %n point(s)</source>
+        <translation>
+            <numerusform>收益率曲线分析 — 自定义曲线，%n 个点</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Percent; zero and forward rates annually compounded</source>
+        <translation>单位为百分比，零息与远期利率按年复利</translation>
+    </message>
+    <message>
+        <source>Federal Reserve H.15 Treasury constant-maturity (par) yields; analytics: fixedIncome/cli.py</source>
+        <translation>美联储 H.15 固定期限美债平价收益率，分析脚本：fixedIncome/cli.py</translation>
+    </message>
+    <message>
+        <source>Curve entered by the user; analytics: fixedIncome/cli.py</source>
+        <translation>用户输入曲线，分析脚本：fixedIncome/cli.py</translation>
+    </message>
+    <message>
+        <source>The results shown are from the previous run.</source>
+        <translation>当前显示上次运行的结果。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::screens::MarketPanel</name>
     <message>
         <source>[COLS]</source>
@@ -23737,7 +30680,7 @@ Matched to the feed topic "%1"</source>
     <name>fincept::screens::OecdPanel</name>
     <message>
         <source>Select a dataset and country, then click FETCH</source>
-        <translation>选择数据集和国家，然后点击 FETCH</translation>
+        <translation>选择数据集和国家，然后点击 获取</translation>
     </message>
     <message>
         <source>Annual</source>
@@ -23881,8 +30824,8 @@ Matched to the feed topic "%1"</source>
         <source>Select a series and click FETCH
 Source: UK Office for National Statistics (no API key required)
 Data via api.beta.ons.gov.uk — GDP, CPI, labour market, housing</source>
-        <translation>选择一个序列并点击 FETCH
-来源：UK Office for National Statistics（无需 API key）
+        <translation>选择一个序列并点击 获取
+来源：UK Office for National Statistics（无需 API 密钥）
 数据来自 api.beta.ons.gov.uk —— GDP、CPI、劳动力市场、住房</translation>
     </message>
     <message>
@@ -23897,6 +30840,10 @@ Data via api.beta.ons.gov.uk — GDP, CPI, labour market, housing</source>
         <source>No data returned</source>
         <translation>未返回数据</translation>
     </message>
+    <message>
+        <source>Seasonally adjusted</source>
+        <translation>经季节调整</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::OwIdPanel</name>
@@ -23904,8 +30851,8 @@ Data via api.beta.ons.gov.uk — GDP, CPI, labour market, housing</source>
         <source>Select a series, enter a country and year range, then click FETCH
 Source: Our World in Data (ourworldindata.org) — no API key required
 Country examples: United States, China, Germany, India, Japan, World</source>
-        <translation>选择一个序列，输入国家和年份范围，然后点击 FETCH
-来源：Our World in Data (ourworldindata.org) —— 无需 API key
+        <translation>选择一个序列，输入国家和年份范围，然后点击 获取
+来源：Our World in Data (ourworldindata.org) —— 无需 API 密钥
 国家示例：United States、China、Germany、India、Japan、World</translation>
     </message>
     <message>
@@ -37229,7 +44176,7 @@ Market data, charts and analytics stay unavailable until Python is set up. Start
         <source>Select a series and click FETCH
 Source: Statistics Canada WDS API (www150.statcan.gc.ca)
 No API key required — data via vector IDs for reliability</source>
-        <translation>选择一个序列并点击 FETCH
+        <translation>选择一个序列并点击 获取
 来源：Statistics Canada WDS API (www150.statcan.gc.ca)
 无需 API 密钥 — 为保证可靠性，通过 vector ID 获取数据</translation>
     </message>
@@ -39642,7 +46589,7 @@ Create a real ticket and our team will respond within 24 hours.</source>
     <message>
         <source>Set TRADING_ECONOMICS_API_KEY environment variable, then select a dataset and click FETCH
 Get a key at: tradingeconomics.com/api</source>
-        <translation>设置 TRADING_ECONOMICS_API_KEY 环境变量，然后选择数据集并点击 FETCH
+        <translation>设置 TRADING_ECONOMICS_API_KEY 环境变量，然后选择数据集并点击 获取
 获取密钥：tradingeconomics.com/api</translation>
     </message>
     <message>
@@ -39673,13 +46620,37 @@ Get a key at: tradingeconomics.com/api</source>
         <source>No data returned — API key may be required</source>
         <translation>未返回数据 — 可能需要 API 密钥</translation>
     </message>
+    <message>
+        <source>Trading Economics</source>
+        <translation>Trading Economics</translation>
+    </message>
+    <message>
+        <source>FETCH</source>
+        <translation>获取</translation>
+    </message>
+    <message>
+        <source>Credit ratings, indicators and forecasts from your Trading Economics plan.</source>
+        <translation>Trading Economics 套餐提供的信用评级、指标和预测。</translation>
+    </message>
+    <message>
+        <source>Counts against your Trading Economics plan's request quota</source>
+        <translation>消耗 Trading Economics 套餐请求额度</translation>
+    </message>
+    <message>
+        <source>Trading Economics API key not configured.
+Add it in Settings &gt; Credentials (TRADING_ECONOMICS_API_KEY).
+Get a key at: tradingeconomics.com/api</source>
+        <translation>未配置 Trading Economics API 密钥。
+请在“设置 &gt; 凭据”中添加 TRADING_ECONOMICS_API_KEY。
+申请地址：tradingeconomics.com/api</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::UnComtradePanel</name>
     <message>
         <source>Select reporter, flow, and period, then click FETCH
 (Free tier: up to 250 records per request)</source>
-        <translation>选择报告国、流向和时期，然后点击 FETCH
+        <translation>选择报告国、流向和时期，然后点击 获取
 （免费层级：每次请求最多 250 条记录）</translation>
     </message>
     <message>
@@ -39722,6 +46693,28 @@ Get a key at: tradingeconomics.com/api</source>
         <source>Fetching UN Comtrade data…</source>
         <translation>正在获取 UN Comtrade 数据…</translation>
     </message>
+    <message>
+        <source>Total (all commodities)</source>
+        <translation>总计（所有商品）</translation>
+    </message>
+    <message>
+        <source>HS 2-digit chapters</source>
+        <translation>HS 两位数章目</translation>
+    </message>
+    <message>
+        <source>COMMODITY</source>
+        <translation>商品</translation>
+    </message>
+    <message>
+        <source>Fetching UN Comtrade: %1 %2 %3…</source>
+        <translation>正在获取 UN Comtrade 数据：%1 %2 %3…</translation>
+    </message>
+    <message>
+        <source>No trade records returned for this reporter/flow/year.
+Free tier is capped at 500 records — set UN_COMTRADE_API_KEY for full access.</source>
+        <translation>所选报告方、贸易流向和年份没有返回贸易记录。
+免费版最多返回 500 条记录，配置 UN_COMTRADE_API_KEY 可获取完整数据。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::UnescoPanel</name>
@@ -39749,7 +46742,7 @@ Get a key at: tradingeconomics.com/api</source>
         <source>Select a theme, indicator and country code, then click FETCH
 UNESCO UIS data is free — no API key required
 Use 3-letter ISO country codes: USA, GBR, IND, CHN, BRA, DEU</source>
-        <translation>选择主题、指标和国家代码，然后点击 FETCH
+        <translation>选择主题、指标和国家代码，然后点击 获取
 UNESCO UIS 数据免费 — 无需 API 密钥
 使用 3 位 ISO 国家代码：USA、GBR、IND、CHN、BRA、DEU</translation>
     </message>
@@ -39798,6 +46791,10 @@ Try a different country code or check the indicator is available</source>
     <message>
         <source>Indicator</source>
         <translation>指标</translation>
+    </message>
+    <message>
+        <source>Enter a START period to use END</source>
+        <translation>请先输入起始期，再设置结束期</translation>
     </message>
 </context>
 <context>
@@ -40640,7 +47637,7 @@ Try a different country code or check the indicator is available</source>
     <message>
         <source>Select an indicator and country, then click FETCH
 Source: World Bank — Health &amp; Development indicators</source>
-        <translation>选择一个指标和国家，然后点击 FETCH
+        <translation>选择一个指标和国家，然后点击 获取
 来源：World Bank — 健康与发展指标</translation>
     </message>
     <message>
@@ -40716,7 +47713,11 @@ Source: World Bank — Health &amp; Development indicators</source>
     </message>
     <message>
         <source>Select a country and indicator, then click FETCH</source>
-        <translation>选择一个国家和指标，然后点击 FETCH</translation>
+        <translation>选择一个国家和指标，然后点击 获取</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>年度</translation>
     </message>
 </context>
 <context>
@@ -40725,13 +47726,13 @@ Source: World Bank — Health &amp; Development indicators</source>
         <source>Select a section and click FETCH
 QR Members &amp; Notifications are free — no API key needed
 Trade Statistics requires WTO_API_KEY (Ocp-Apim-Subscription-Key)</source>
-        <translation>选择一个栏目并点击 FETCH
-QR Members 和 Notifications 免费 — 无需 API key
+        <translation>选择一个栏目并点击 获取
+数量限制（QR）成员与通知可免费访问 — 无需 API 密钥
 Trade Statistics 需要 WTO_API_KEY（Ocp-Apim-Subscription-Key）</translation>
     </message>
     <message>
         <source>Trade Statistics (API key)</source>
-        <translation>Trade Statistics（API key）</translation>
+        <translation>贸易统计（API 密钥）</translation>
     </message>
     <message>
         <source>QR Members (free)</source>
@@ -40771,7 +47772,7 @@ Trade Statistics 需要 WTO_API_KEY（Ocp-Apim-Subscription-Key）</translation>
     </message>
     <message>
         <source>Free — no API key</source>
-        <translation>免费 — 无需 API key</translation>
+        <translation>免费 — 无需 API 密钥</translation>
     </message>
     <message>
         <source>Member code (e.g. US, CN)</source>
@@ -40795,13 +47796,13 @@ Trade Statistics 需要 WTO_API_KEY（Ocp-Apim-Subscription-Key）</translation>
     </message>
     <message>
         <source>Fetching WTO QR Notifications for %1…</source>
-        <translation>正在获取 %1 的 WTO QR Notifications…</translation>
+        <translation>正在获取 %1 的 WTO 数量限制（QR）通知…</translation>
     </message>
     <message>
         <source>WTO API key not configured.
 Set WTO_API_KEY environment variable
 (Ocp-Apim-Subscription-Key from developer.wto.org)</source>
-        <translation>WTO API key 未配置。
+        <translation>WTO API 密钥 未配置。
 请设置 WTO_API_KEY 环境变量
 （来自 developer.wto.org 的 Ocp-Apim-Subscription-Key）</translation>
     </message>
@@ -40825,7 +47826,35 @@ Also verify WTO_API_KEY is set correctly</source>
     </message>
     <message>
         <source>WTO QR Notifications — %1</source>
-        <translation>WTO QR Notifications — %1</translation>
+        <translation>WTO 数量限制（QR）通知 — %1</translation>
+    </message>
+    <message>
+        <source>The WTO API did not accept the subscription key%1.
+Add it in Settings &gt; Credentials (WTO_API_KEY).
+(Ocp-Apim-Subscription-Key from developer.wto.org).</source>
+        <translation>WTO API 拒绝了订阅密钥%1。
+请在“设置 &gt; 凭据”中添加 WTO_API_KEY。
+（使用 developer.wto.org 的 Ocp-Apim-Subscription-Key）。</translation>
+    </message>
+    <message>
+        <source>WTO API error (HTTP %1): %2</source>
+        <translation>WTO API 错误（HTTP %1）：%2</translation>
+    </message>
+    <message>
+        <source>Trade Statistics</source>
+        <translation>贸易统计</translation>
+    </message>
+    <message>
+        <source>QR Members</source>
+        <translation>数量限制（QR）成员</translation>
+    </message>
+    <message>
+        <source>QR Notifications</source>
+        <translation>数量限制（QR）通知</translation>
+    </message>
+    <message>
+        <source>WTO Trade Statistics: %1</source>
+        <translation>WTO 贸易统计：%1</translation>
     </message>
 </context>
 <context>
@@ -50134,6 +57163,41 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>TreasuryType</name>
+    <message>
+        <source>Bill</source>
+        <translation>短期国库券</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>中期国债</translation>
+    </message>
+    <message>
+        <source>Bond</source>
+        <translation>长期国债</translation>
+    </message>
+    <message>
+        <source>Bills</source>
+        <translation>短期国库券</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>中期国债</translation>
+    </message>
+    <message>
+        <source>Bonds</source>
+        <translation>长期国债</translation>
+    </message>
+    <message>
+        <source>Floating Rate Note</source>
+        <translation>浮动利率国债</translation>
+    </message>
+    <message>
+        <source>Inflation-Protected Securities</source>
+        <translation>通胀保值国债</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ActionRegistry</name>
     <message>
         <source>Unknown action: %1</source>
@@ -50514,6 +57578,13 @@ X-API-Key: xyz</translation>
     <message>
         <source>Main Toolbar</source>
         <translation>主工具栏</translation>
+    </message>
+</context>
+<context>
+    <name>DBnomicsDecode</name>
+    <message>
+        <source>No data returned for series</source>
+        <translation>该序列未返回数据</translation>
     </message>
 </context>
 <context>
@@ -54186,6 +61257,71 @@ Type KILL to confirm.</source>
     </message>
 </context>
 <context>
+    <name>fincept::services::DBnomicsService</name>
+    <message>
+        <source>Malformed response from DBnomics</source>
+        <translation>DBnomics 返回的数据格式错误</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::FinceptMacroService</name>
+    <message>
+        <source>This macro dataset is hidden.</source>
+        <translation>此宏观数据集已隐藏。</translation>
+    </message>
+    <message>
+        <source>Macro data request failed</source>
+        <translation>宏观数据请求失败</translation>
+    </message>
+    <message>
+        <source>The server reported a failure</source>
+        <translation>服务器报告请求失败</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::MacroCalendarService</name>
+    <message>
+        <source>The calendar data source changed.</source>
+        <translation>日历数据源已更改。</translation>
+    </message>
+    <message>
+        <source>Calendar request failed</source>
+        <translation>日历请求失败</translation>
+    </message>
+    <message>
+        <source>Out of Fincept credits: the economic calendar needs %1 credit(s) per update. Top up or upgrade in Plans &amp; Pricing, then press ⟳ — it stays paused until then.</source>
+        <translation>Fincept 积分不足：每次更新经济日历需要 %1 积分。请在“套餐与定价”中充值或升级，然后点击 ⟳，在此之前更新将保持暂停。</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept to see the economic calendar.</source>
+        <translation>请登录 Fincept 查看经济日历。</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept to load the economic calendar.</source>
+        <translation>请登录 Fincept 加载经济日历。</translation>
+    </message>
+    <message>
+        <source>Fincept API refused (IP block)</source>
+        <translation>Fincept API 拒绝请求（IP 已被封锁）</translation>
+    </message>
+    <message>
+        <source>This account cannot load the economic calendar (HTTP 403).</source>
+        <translation>此账户无法加载经济日历（HTTP 403）。</translation>
+    </message>
+    <message>
+        <source>Fincept API unreachable — %1</source>
+        <translation>无法连接到 Fincept API：%1</translation>
+    </message>
+    <message>
+        <source>Fincept API error (HTTP %1)</source>
+        <translation>Fincept API 错误（HTTP %1）</translation>
+    </message>
+    <message>
+        <source>The Fincept API is temporarily refusing this network — the calendar resumes when the block lifts.</source>
+        <translation>Fincept API 暂时拒绝此网络的访问，解除限制后日历将自动恢复。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::services::equity::AlpacaIexFeed</name>
     <message>
         <source>Alpaca broker market data is active with this key. Close the broker connection to resume IEX.</source>
@@ -55889,6 +63025,29 @@ Type KILL to confirm.</source>
     </message>
 </context>
 <context>
+    <name>CalendarStatus</name>
+    <message>
+        <source>Expected</source>
+        <translation>预计发行</translation>
+    </message>
+    <message>
+        <source>Priced</source>
+        <translation>已定价</translation>
+    </message>
+    <message>
+        <source>Filed</source>
+        <translation>已申报</translation>
+    </message>
+    <message>
+        <source>Amended</source>
+        <translation>已修订</translation>
+    </message>
+    <message>
+        <source>Withdrawn</source>
+        <translation>已撤回</translation>
+    </message>
+</context>
+<context>
     <name>ChinaEquityFeed</name>
     <message>
         <source>Eastmoney · Split trades · Polls every 5 s · Size in lots</source>
@@ -56040,6 +63199,29 @@ Type KILL to confirm.</source>
     <message>
         <source> — the feed has no items</source>
         <translation> — 订阅源暂无内容</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NberPanel</name>
+    <message>
+        <source>DATASET</source>
+        <translation>数据集</translation>
+    </message>
+    <message>
+        <source>NBER dataset</source>
+        <translation>NBER 数据集</translation>
+    </message>
+    <message>
+        <source>Fetching NBER: %1…</source>
+        <translation>正在获取 NBER 数据：%1…</translation>
+    </message>
+    <message>
+        <source>No data returned</source>
+        <translation>未返回数据</translation>
+    </message>
+    <message>
+        <source> (last trough %1)</source>
+        <translation>（最近一次谷底为 %1）</translation>
     </message>
 </context>
 <context>

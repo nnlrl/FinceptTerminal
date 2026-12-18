@@ -48,6 +48,7 @@ class GovDataScreen : public QWidget, public IStatefulScreen, public ISectionLin
     /// Called lazily on first activation — see P2 in CLAUDE.md.
     QWidget* make_panel(int index);
     void activate_provider(int index);
+    void update_provider_labels();
     void retranslateUi();
 
     QListWidget* provider_list_ = nullptr;

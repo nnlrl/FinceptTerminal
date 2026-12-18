@@ -40,7 +40,7 @@ void FredPanel::build_controls(QHBoxLayout* thl) {
 
     preset_combo_ = new QComboBox;
     for (const auto& p : fred_presets())
-        preset_combo_->addItem(p.label, p.series_id);
+        add_preset(preset_combo_, p.label, p.series_id);
     preset_combo_->setMinimumHeight(26);
     preset_combo_->setMinimumWidth(200);
     connect(preset_combo_, &QComboBox::currentIndexChanged, this, [this](int idx) {
@@ -91,23 +91,23 @@ void FredPanel::on_result(const QString& request_id, const services::EconomicsRe
         // EconomicsService prefixes errors with "[CODE] " when the script
         // returns a structured error_code. Branch on those for friendly UX.
         if (result.error.startsWith("[MISSING_API_KEY]")) {
-            show_error(tr("FRED API key not configured.\n"
-                          "Add it in Settings > Credentials (FRED_API_KEY).\n"
-                          "Free key at: fred.stlouisfed.org/docs/api/api_key.html"));
+            show_error(QStringLiteral("[missing_key] ") + tr("FRED API key not configured.\n"
+                                                             "Add it in Settings > Credentials (FRED_API_KEY).\n"
+                                                             "Free key at: fred.stlouisfed.org/docs/api/api_key.html"));
         } else if (result.error.startsWith("[INVALID_API_KEY]")) {
-            show_error(tr("FRED rejected your API key.\n"
-                          "Check FRED_API_KEY — re-issue one at:\n"
-                          "fred.stlouisfed.org/docs/api/api_key.html"));
+            show_error(QStringLiteral("[auth_failed] ") + tr("FRED rejected your API key.\n"
+                                                             "Check FRED_API_KEY — re-issue one at:\n"
+                                                             "fred.stlouisfed.org/docs/api/api_key.html"));
         } else if (result.error.startsWith("[RATE_LIMITED]")) {
-            show_error(tr("FRED rate-limit hit. Try again in a moment.\n") +
+            show_error(QStringLiteral("[rate_limited] ") + tr("FRED rate-limit hit. Try again in a moment.\n") +
                        result.error.mid(QStringLiteral("[RATE_LIMITED] ").size()));
         } else if (result.error.startsWith("[TIMEOUT]")) {
-            show_error(tr("FRED request timed out — check your network and retry."));
+            show_error(QStringLiteral("[timeout] ") + tr("FRED request timed out — check your network and retry."));
         } else if (result.error.contains("API key") || result.error.contains("api_key")) {
             // Legacy un-coded message fallback
-            show_error(tr("FRED API key not configured.\n"
-                          "Add it in Settings > Credentials (FRED_API_KEY).\n"
-                          "Free key at: fred.stlouisfed.org/docs/api/api_key.html"));
+            show_error(QStringLiteral("[missing_key] ") + tr("FRED API key not configured.\n"
+                                                             "Add it in Settings > Credentials (FRED_API_KEY).\n"
+                                                             "Free key at: fred.stlouisfed.org/docs/api/api_key.html"));
         } else {
             show_error(result.error);
         }

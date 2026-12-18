@@ -9,6 +9,7 @@
 #include "storage/cache/CacheManager.h"
 #include "ui/theme/Theme.h"
 
+#include <QCoreApplication>
 #include <QFuture>
 #include <QJsonArray>
 #include <QJsonObject>
@@ -277,7 +278,9 @@ void DBnomicsService::fetch_series(const QString& provider_code, const QString& 
                             if (!a.value.ok) {
                                 LOG_ERROR("DBnomicsService",
                                           QString("series fetch: malformed response for %1").arg(cache_key));
-                                emit error_occurred("series", QStringLiteral("Malformed response from DBnomics"));
+                                emit error_occurred("series",
+                                                    QCoreApplication::translate("fincept::services::DBnomicsService",
+                                                                                "Malformed response from DBnomics"));
                                 return;
                             }
                             LOG_DEBUG("DBnomicsService", QString("Loaded %1 series (total=%2)")

@@ -13,8 +13,26 @@
 namespace fincept::services::macro {
 namespace {
 
-QString tr(const char* text) {
-    return QCoreApplication::translate("PublicMacro", text);
+// Match the public_macro.py adapter's own failures, never reinterpret upstream diagnostics.
+QString public_macro_failure(const QString& error) {
+    static const char* const messages[] = {
+        QT_TRANSLATE_NOOP("PublicMacro", "World Bank returned unreadable indicator data."),
+        QT_TRANSLATE_NOOP("PublicMacro", "Install the AKShare data package to load China macro indicators."),
+        QT_TRANSLATE_NOOP("PublicMacro", "The selected macro source does not cover this country."),
+        QT_TRANSLATE_NOOP("PublicMacro", "The macro year range is invalid."),
+        QT_TRANSLATE_NOOP("PublicMacro", "BIS returned unreadable policy-rate data."),
+        QT_TRANSLATE_NOOP("PublicMacro", "BIS returned no usable policy-rate observations."),
+        QT_TRANSLATE_NOOP("PublicMacro", "Invalid macro data request."),
+        QT_TRANSLATE_NOOP("PublicMacro", "Unknown macro data request."),
+        QT_TRANSLATE_NOOP("PublicMacro", "The public macro data script could not complete. Try again."),
+        QT_TRANSLATE_NOOP("PublicMacro", "AKShare could not load GDP Growth (Year to Date) from Eastmoney."),
+        QT_TRANSLATE_NOOP("PublicMacro", "AKShare could not load Consumer Price Inflation from Eastmoney."),
+        QT_TRANSLATE_NOOP("PublicMacro", "AKShare could not load Manufacturing PMI from Eastmoney."),
+    };
+    for (const char* message : messages)
+        if (error == QLatin1String(message))
+            return QCoreApplication::translate("PublicMacro", message);
+    return error;
 }
 
 struct Market {
@@ -23,11 +41,13 @@ struct Market {
     QString name;
 };
 
-const QList<Market>& markets() {
-    static const QList<Market> entries{{QStringLiteral("us"), QStringLiteral("united-states"), tr("United States")},
-                                       {QStringLiteral("cn"), QStringLiteral("china"), tr("China")},
-                                       {QStringLiteral("eu"), QStringLiteral("euro-area"), tr("Euro Area")}};
-    return entries;
+QList<Market> markets() {
+    return {
+        {QStringLiteral("us"), QStringLiteral("united-states"),
+         QCoreApplication::translate("PublicMacro", "United States")},
+        {QStringLiteral("cn"), QStringLiteral("china"), QCoreApplication::translate("PublicMacro", "China")},
+        {QStringLiteral("eu"), QStringLiteral("euro-area"), QCoreApplication::translate("PublicMacro", "Euro Area")},
+    };
 }
 
 QString market_id(QString country) {
@@ -92,7 +112,7 @@ void fetch_markets(const QString& dataset, const QUrl& url, const QList<Market>&
                     }
                 } else {
                     const auto error = result.value(QStringLiteral("message")).toString();
-                    errors.append(tr("%1: %2").arg(market.name, error));
+                    errors.append(QCoreApplication::translate("PublicMacro", "%1: %2").arg(market.name, error));
                     QJsonObject row{{QStringLiteral("source_error"), error}};
                     if (row_key == QLatin1String("inverted_yields")) {
                         row.insert(QStringLiteral("country"), market.name);
@@ -153,9 +173,12 @@ placeholder::LiveFn public_macro_provider(const QString& provider) {
                 }
                 const QString error = root.value(QStringLiteral("error")).toString(
                     root.value(QStringLiteral("message")).toString());
-                const QString fallback = result.success ? tr("The macro source returned unreadable data.")
-                                                        : tr("The public macro data script could not complete. Try again.");
-                reply(placeholder::request_error(error.isEmpty() ? fallback : error));
+                const QString fallback =
+                    result.success
+                        ? QCoreApplication::translate("PublicMacro", "The macro source returned unreadable data.")
+                        : QCoreApplication::translate("PublicMacro",
+                                                      "The public macro data script could not complete. Try again.");
+                reply(placeholder::request_error(error.isEmpty() ? fallback : public_macro_failure(error)));
             });
     };
 }

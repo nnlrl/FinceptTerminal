@@ -986,7 +986,12 @@ void DBnomicsScreen::on_service_error(const QString& context, const QString& mes
         return; // handled per series by on_observations_failed()
     // The service has logged the failure already (and the hub, for refreshes).
     LOG_DEBUG("DBnomicsScreen", QString("[%1] %2").arg(context, message));
-    set_status(tr("ERROR [%1]: %2").arg(context, message));
+    const QString label = context == QLatin1String("providers")  ? tr("Providers")
+                          : context == QLatin1String("datasets") ? tr("Datasets")
+                          : context == QLatin1String("series")   ? tr("Series")
+                          : context == QLatin1String("search")   ? tr("Search")
+                                                                 : context;
+    set_status(tr("ERROR [%1]: %2").arg(label, message));
     // Stop any active loading state so it doesn't hang on error
     selection_panel_->set_providers_loading(false);
     selection_panel_->set_datasets_loading(false);

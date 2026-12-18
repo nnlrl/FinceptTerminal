@@ -67,39 +67,39 @@ static const struct {
     const char* label;
     const char* color;
 } kSources[] = {
-    {"worldbank", "World Bank", "#2563EB"},
-    {"imf", "IMF", "#1B5E20"},
-    {"fred", "FRED", "#B22222"},
-    {"fred_analytics", "FRED Analytics", "#C0392B"},
-    {"market_models", "Market Models", "#14B8A6"},
-    {"oecd", "OECD", "#00518A"},
-    {"ecb", "ECB", "#003F8C"},
-    {"eurostat", "Eurostat", "#003399"},
-    {"bls", "BLS", "#1565C0"},
-    {"census", "US Census", "#4527A0"},
-    {"econdb", "EconDB", "#00695C"},
-    {"trading_economics", "Trading Econ", "#FF6F00"},
-    {"econ_calendar", "Econ Calendar", "#E65100"},
-    {"bcb", "BCB Brazil", "#1B5E20"},
-    {"akshare_cn", "AkShare China", "#C62828"},
-    {"ons", "ONS UK", "#0277BD"},
-    {"global_cb", "Central Banks", "#4A148C"},
-    {"federal_reserve", "Federal Reserve", "#1A237E"},
-    {"fiscal_data", "Fiscal Data", "#006064"},
-    {"nber", "NBER Cycles", "#7C3AED"},
-    {"owid", "Our World In Data", "#6D28D9"},
-    {"statcan", "StatCan", "#B71C1C"},
-    {"ilostat", "ILO", "#0D47A1"},
-    {"un_comtrade", "UN Comtrade", "#1565C0"},
-    {"wb_health", "WB Health", "#0288D1"},
-    {"bis", "BIS", "#9D4EDD"},
-    {"adb", "ADB", "#0072BC"},
+    {"worldbank", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "World Bank"), "#2563EB"},
+    {"imf", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "IMF"), "#1B5E20"},
+    {"fred", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "FRED"), "#B22222"},
+    {"fred_analytics", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "FRED Analytics"), "#C0392B"},
+    {"market_models", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "Market Models"), "#14B8A6"},
+    {"oecd", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "OECD"), "#00518A"},
+    {"ecb", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "ECB"), "#003F8C"},
+    {"eurostat", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "Eurostat"), "#003399"},
+    {"bls", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "BLS"), "#1565C0"},
+    {"census", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "US Census"), "#4527A0"},
+    {"econdb", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "EconDB"), "#00695C"},
+    {"trading_economics", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "Trading Econ"), "#FF6F00"},
+    {"econ_calendar", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "Econ Calendar"), "#E65100"},
+    {"bcb", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "BCB Brazil"), "#1B5E20"},
+    {"akshare_cn", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "AkShare China"), "#C62828"},
+    {"ons", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "ONS UK"), "#0277BD"},
+    {"global_cb", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "Central Banks"), "#4A148C"},
+    {"federal_reserve", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "Federal Reserve"), "#1A237E"},
+    {"fiscal_data", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "Fiscal Data"), "#006064"},
+    {"nber", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "NBER Cycles"), "#7C3AED"},
+    {"owid", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "Our World In Data"), "#6D28D9"},
+    {"statcan", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "StatCan"), "#B71C1C"},
+    {"ilostat", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "ILO"), "#0D47A1"},
+    {"un_comtrade", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "UN Comtrade"), "#1565C0"},
+    {"wb_health", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "WB Health"), "#0288D1"},
+    {"bis", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "BIS"), "#9D4EDD"},
+    {"adb", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "ADB"), "#0072BC"},
     {"cftc", "CFTC", "#FF5722"},
     {"eia", "EIA", "#4CAF50"},
-    {"wto", "WTO", "#E91E63"},
-    {"unesco", "UNESCO", "#00ACC1"},
-    {"bea", "BEA", "#E65100"},
-    {"fincept", "Fincept Macro", "#d97706"},
+    {"wto", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "WTO"), "#E91E63"},
+    {"unesco", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "UNESCO"), "#00ACC1"},
+    {"bea", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "BEA"), "#E65100"},
+    {"fincept", QT_TRANSLATE_NOOP("fincept::screens::EconomicsScreen", "Fincept Macro"), "#d97706"},
 };
 
 // ── Panel factory ─────────────────────────────────────────────────────────────
@@ -179,6 +179,7 @@ EconomicsScreen::EconomicsScreen(QWidget* parent) : QWidget(parent) {
     setObjectName("econScreen");
     setStyleSheet(screen_style()); // once, before the children exist
     build_ui();
+    retranslateUi();
     fit_to_font();
     // Sizes that follow the font are re-fitted once an appearance change has settled (never inside
     // theme_changed); colours follow through ThemeManager's re-style pass.
@@ -239,11 +240,9 @@ void EconomicsScreen::build_ui() {
         entry.label = src.label;
         entry.color = src.color;
 
-        auto* btn = new QPushButton(src.label);
+        auto* btn = new QPushButton;
         btn->setObjectName(QStringLiteral("econBadge_") + src.id); // styled by the badge bar's stylesheet
         btn->setCheckable(true);
-        btn->setAccessibleName(tr("Data source: %1").arg(QString::fromUtf8(src.label)));
-        btn->setToolTip(tr("Switch to the %1 data source").arg(QString::fromUtf8(src.label)));
 
         const QString sid = src.id;
         connect(btn, &QPushButton::clicked, this, [this, sid]() { switch_to(sid); });
@@ -323,7 +322,13 @@ void EconomicsScreen::retranslateUi() {
     if (subtitle_)
         subtitle_->setText(
             tr("%1 global data sources · 1000+ indicators").arg(static_cast<int>(std::size(kSources))));
-    // Source badge labels are brand/source names (data) and are not translated.
+    scroll_->setAccessibleName(tr("Economics data source selector"));
+    for (const auto& entry : std::as_const(sources_)) {
+        const auto label = tr(entry.label.toUtf8().constData());
+        entry.badge->setText(label);
+        entry.badge->setAccessibleName(tr("Data source: %1").arg(label));
+        entry.badge->setToolTip(tr("Switch to the %1 data source").arg(label));
+    }
 }
 
 // ── Panel switching ───────────────────────────────────────────────────────────
@@ -361,7 +366,7 @@ void EconomicsScreen::switch_to(const QString& source_id) {
 
     for (auto& entry : sources_) {
         if (entry.badge)
-            static_cast<QPushButton*>(entry.badge)->setChecked(entry.id == source_id);
+            entry.badge->setChecked(entry.id == source_id);
 
         if (entry.id == source_id) {
             if (entry.badge && scroll_)

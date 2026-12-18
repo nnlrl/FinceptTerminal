@@ -18,14 +18,27 @@ static constexpr const char* kOecdSourceId = "oecd";
 static constexpr const char* kOecdColor = "#F59E0B"; // amber
 
 static const QList<QPair<QString, QString>> kOecdDatasets = {
-    {"GDP (Real)", "gdp_real"},       {"CPI / Inflation", "cpi"},           {"GDP Forecast", "gdp_forecast"},
-    {"Unemployment", "unemployment"}, {"Interest Rates", "interest_rates"}, {"Trade Balance", "trade_balance"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP (Real)"), "gdp_real"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CPI / Inflation"), "cpi"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP Forecast"), "gdp_forecast"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Unemployment"), "unemployment"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Interest Rates"), "interest_rates"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Trade Balance"), "trade_balance"},
 };
 
 static const QList<QPair<QString, QString>> kOecdCountries = {
-    {"United States", "US"},  {"Germany", "DE"}, {"Japan", "JP"},     {"France", "FR"},
-    {"United Kingdom", "GB"}, {"Canada", "CA"},  {"Australia", "AU"}, {"South Korea", "KR"},
-    {"Italy", "IT"},          {"Spain", "ES"},   {"G7", "G-7"},       {"OECD Total", "OECD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "United States"), "US"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Germany"), "DE"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Japan"), "JP"},
+    {QT_TRANSLATE_NOOP("EconPreset", "France"), "FR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "United Kingdom"), "GB"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Canada"), "CA"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Australia"), "AU"},
+    {QT_TRANSLATE_NOOP("EconPreset", "South Korea"), "KR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Italy"), "IT"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Spain"), "ES"},
+    {"G7", "G-7"},
+    {QT_TRANSLATE_NOOP("EconPreset", "OECD Total"), "OECD"},
 };
 
 } // namespace
@@ -49,12 +62,12 @@ void OecdPanel::build_controls(QHBoxLayout* thl) {
 
     dataset_combo_ = new QComboBox;
     for (const auto& p : kOecdDatasets)
-        dataset_combo_->addItem(p.first, p.second);
+        add_preset(dataset_combo_, p.first, p.second);
     dataset_combo_->setMinimumHeight(26);
 
     country_combo_ = new QComboBox;
     for (const auto& p : kOecdCountries)
-        country_combo_->addItem(p.first, p.second);
+        add_preset(country_combo_, p.first, p.second);
     country_combo_->setMinimumHeight(26);
 
     frequency_combo_ = new QComboBox;

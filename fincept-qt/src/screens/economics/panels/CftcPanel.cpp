@@ -36,62 +36,62 @@ static constexpr const char* kCftcColor = "#FF5722"; // deep orange
 
 static const QList<QPair<QString, QString>> kMarkets = {
     // Metals
-    {"Gold", "gold"},
-    {"Silver", "silver"},
-    {"Copper", "copper"},
-    {"Platinum", "platinum"},
-    {"Palladium", "palladium"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gold"), "gold"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Silver"), "silver"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Copper"), "copper"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Platinum"), "platinum"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Palladium"), "palladium"},
     // Energy
-    {"Crude Oil (WTI)", "crude_oil"},
-    {"Natural Gas", "natural_gas"},
-    {"Gasoline", "gasoline"},
-    {"Heating Oil", "heating_oil"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Crude Oil (WTI)"), "crude_oil"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Natural Gas"), "natural_gas"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gasoline"), "gasoline"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Heating Oil"), "heating_oil"},
     // Agricultural
-    {"Corn", "corn"},
-    {"Wheat", "wheat"},
-    {"Soybeans", "soybeans"},
-    {"Cotton", "cotton"},
-    {"Coffee", "coffee"},
-    {"Sugar", "sugar"},
-    {"Cocoa", "cocoa"},
-    {"Live Cattle", "live_cattle"},
-    {"Lean Hogs", "lean_hogs"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Corn"), "corn"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Wheat"), "wheat"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Soybeans"), "soybeans"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Cotton"), "cotton"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Coffee"), "coffee"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Sugar"), "sugar"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Cocoa"), "cocoa"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Live Cattle"), "live_cattle"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Lean Hogs"), "lean_hogs"},
     // FX
-    {"Euro (EUR/USD)", "euro"},
-    {"Japanese Yen", "jpy"},
-    {"British Pound", "british_pound"},
-    {"Swiss Franc", "swiss_franc"},
-    {"Canadian Dollar", "canadian_dollar"},
-    {"Australian Dollar", "australian_dollar"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Euro (EUR/USD)"), "euro"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Japanese Yen"), "jpy"},
+    {QT_TRANSLATE_NOOP("EconPreset", "British Pound"), "british_pound"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Swiss Franc"), "swiss_franc"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Canadian Dollar"), "canadian_dollar"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Australian Dollar"), "australian_dollar"},
     // Indices
-    {"S&P 500", "s&p_500"},
-    {"Nasdaq 100", "nasdaq_100"},
-    {"Dow Jones", "dow_jones"},
-    {"Nikkei 225", "nikkei"},
+    {QT_TRANSLATE_NOOP("EconPreset", "S&P 500"), "s&p_500"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Nasdaq 100"), "nasdaq_100"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Dow Jones"), "dow_jones"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Nikkei 225"), "nikkei"},
     {"VIX", "vix"},
     // Rates
-    {"T-Bonds (30Y)", "treasury_bonds"},
-    {"T-Notes (10Y)", "treasury_notes_10y"},
-    {"T-Notes (5Y)", "treasury_notes_5y"},
-    {"T-Notes (2Y)", "treasury_notes_2y"},
-    {"Fed Funds", "fed_funds"},
+    {QT_TRANSLATE_NOOP("EconPreset", "T-Bonds (30Y)"), "treasury_bonds"},
+    {QT_TRANSLATE_NOOP("EconPreset", "T-Notes (10Y)"), "treasury_notes_10y"},
+    {QT_TRANSLATE_NOOP("EconPreset", "T-Notes (5Y)"), "treasury_notes_5y"},
+    {QT_TRANSLATE_NOOP("EconPreset", "T-Notes (2Y)"), "treasury_notes_2y"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Fed Funds"), "fed_funds"},
     // Crypto
-    {"Bitcoin", "bitcoin"},
-    {"Ethereum", "ether"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Bitcoin"), "bitcoin"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Ethereum"), "ether"},
     // FX
-    {"US Dollar Index", "us_dollar_index"},
+    {QT_TRANSLATE_NOOP("EconPreset", "US Dollar Index"), "us_dollar_index"},
 };
 
 static const QList<QPair<QString, QString>> kReportTypes = {
-    {"Legacy", "legacy"},
-    {"Disaggregated", "disaggregated"},
-    {"Financial (TFF)", "financial"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Legacy"), "legacy"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Disaggregated"), "disaggregated"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Financial (TFF)"), "financial"},
 };
 
 static const QList<QPair<QString, QString>> kViews = {
-    {"COT Table", "cot"},
-    {"Market Sentiment", "sentiment"},
-    {"Historical Trend", "trend"},
+    {QT_TRANSLATE_NOOP("EconPreset", "COT Table"), "cot"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Market Sentiment"), "sentiment"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Historical Trend"), "trend"},
 };
 
 // Which report carries which market: Legacy covers every market, Disaggregated only physical
@@ -174,7 +174,7 @@ void CftcPanel::build_controls(QHBoxLayout* thl) {
 
     market_combo_ = new QComboBox;
     for (const auto& m : kMarkets)
-        market_combo_->addItem(m.first, m.second);
+        add_preset(market_combo_, m.first, m.second);
     market_combo_->setMinimumHeight(26);
     market_combo_->setMinimumWidth(160);
 
@@ -182,13 +182,13 @@ void CftcPanel::build_controls(QHBoxLayout* thl) {
     // only the code is meaningful as item data here.
     report_type_combo_ = new QComboBox;
     for (const auto& r : kReportTypes)
-        report_type_combo_->addItem(r.first, r.second);
+        add_preset(report_type_combo_, r.first, r.second);
     report_type_combo_->setMinimumHeight(26);
     report_type_combo_->setMinimumWidth(130);
 
     view_combo_ = new QComboBox;
     for (const auto& v : kViews)
-        view_combo_->addItem(v.first, v.second);
+        add_preset(view_combo_, v.first, v.second);
     view_combo_->setMinimumHeight(26);
     view_combo_->setMinimumWidth(145);
 
@@ -379,7 +379,7 @@ void CftcPanel::on_result(const QString& request_id, const services::EconomicsRe
     if (request_id.startsWith("cftc_sent_")) {
         const QJsonObject sentiment = result.data["data"].toObject();
         if (sentiment.isEmpty()) {
-            show_error(tr("No sentiment data returned"));
+            show_empty(tr("No sentiment data returned"));
             return;
         }
         show_sentiment(sentiment);
@@ -443,8 +443,8 @@ void CftcPanel::on_result(const QString& request_id, const services::EconomicsRe
             clean.append(row);
         }
         SeriesMeta meta;
-        meta.units = tr("Contracts");
-        meta.frequency = tr("Weekly");
+        meta.units = QStringLiteral("Contracts");
+        meta.frequency = QStringLiteral("Weekly");
         meta.percent = 0;
         meta.value_column = QStringLiteral("noncomm_net");
         meta.note = tr("Positions as of Tuesday, published Friday · net = non-commercial long − short");
@@ -456,11 +456,11 @@ void CftcPanel::on_result(const QString& request_id, const services::EconomicsRe
     } else {
         // Historical trend — rows already have clean keys
         SeriesMeta meta;
-        meta.units = tr("Contracts");
-        meta.frequency = tr("Weekly");
+        meta.units = QStringLiteral("Contracts");
+        meta.frequency = QStringLiteral("Weekly");
         meta.percent = 0;
         set_series_meta(meta);
-        display(rows, "CFTC Historical Trend: " + market_combo_->currentText());
+        display(rows, tr("CFTC Historical Trend: %1").arg(market_combo_->currentText()));
     }
 
     LOG_DEBUG("CftcPanel", QString("Displayed %1 rows for %2").arg(rows.size()).arg(request_id));
@@ -480,19 +480,19 @@ void CftcPanel::show_sentiment(const QJsonObject& s) {
     sent_oi_lbl_->setText(oi > 0 ? ui::formatting::number(oi, 0) : QStringLiteral("—"));
 
     const QString oi_trend = s["overall_sentiment"].toObject()["oi_trend"].toString();
-    sent_oi_trend_->setText(oi_trend.isEmpty() ? "—" : oi_trend.toUpper());
+    sent_oi_trend_->setText(oi_trend.isEmpty() ? "—" : econ_labels::market(oi_trend).toUpper());
     sent_oi_trend_->setObjectName(oi_trend == "increasing" ? "econStatPos" : "econStatNeg");
     sent_oi_trend_->style()->unpolish(sent_oi_trend_);
     sent_oi_trend_->style()->polish(sent_oi_trend_);
 
     const QString comm_bias = s["overall_sentiment"].toObject()["commercial_bias"].toString();
-    sent_comm_bias_->setText(comm_bias.isEmpty() ? "—" : comm_bias.toUpper());
+    sent_comm_bias_->setText(comm_bias.isEmpty() ? "—" : econ_labels::market(comm_bias).toUpper());
     sent_comm_bias_->setObjectName(comm_bias == "bullish" ? "econStatPos" : "econStatNeg");
     sent_comm_bias_->style()->unpolish(sent_comm_bias_);
     sent_comm_bias_->style()->polish(sent_comm_bias_);
 
     const QString noncomm_bias = s["overall_sentiment"].toObject()["non_commercial_bias"].toString();
-    sent_noncomm_bias_->setText(noncomm_bias.isEmpty() ? "—" : noncomm_bias.toUpper());
+    sent_noncomm_bias_->setText(noncomm_bias.isEmpty() ? "—" : econ_labels::market(noncomm_bias).toUpper());
     sent_noncomm_bias_->setObjectName(noncomm_bias == "bullish" ? "econStatPos" : "econStatNeg");
     sent_noncomm_bias_->style()->unpolish(sent_noncomm_bias_);
     sent_noncomm_bias_->style()->polish(sent_noncomm_bias_);
@@ -524,7 +524,7 @@ void CftcPanel::show_sentiment(const QJsonObject& s) {
     rows.append(row);
     // A one-row snapshot has no meaningful LATEST/CHANGE/MIN/MAX/AVG.
     set_stats_visible(false);
-    display(rows, "CFTC Sentiment: " + s["market_name"].toString(market_combo_->currentText()));
+    display(rows, tr("CFTC Sentiment: %1").arg(s["market_name"].toString(market_combo_->currentText())));
     show_content_page(sentiment_page_);
 
     LOG_DEBUG("CftcPanel", "Displayed sentiment for " + market_combo_->currentText());

@@ -45,26 +45,29 @@ static constexpr int kEiaDefaultWeeks = 52;
 
 // ── WPSR categories (no API key needed, downloads public XLS)
 static const QList<QPair<QString, QString>> kWpsrCategories = {
-    {"Balance Sheet", "balance_sheet"},
-    {"Inputs & Production", "inputs_and_production"},
-    {"Crude Petroleum Stocks", "crude_petroleum_stocks"},
-    {"Gasoline & Fuel Stocks", "gasoline_fuel_stocks"},
-    {"Gasoline by Sub-PADD", "total_gasoline_by_sub_padd"},
-    {"Distillate Fuel Oil Stocks", "distillate_fuel_oil_stocks"},
-    {"Imports", "imports"},
-    {"Imports by Country", "imports_by_country"},
-    {"Weekly Estimates", "weekly_estimates"},
-    {"Spot Prices (Crude/Gas/Heating Oil)", "spot_prices_crude_gas_heating"},
-    {"Spot Prices (Diesel/Jet/Propane)", "spot_prices_diesel_jet_fuel_propane"},
-    {"Retail Prices", "retail_prices"},
-    {"Refiner/Blender Net Production", "refiner_blender_net_production"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Balance Sheet"), "balance_sheet"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Inputs & Production"), "inputs_and_production"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Crude Petroleum Stocks"), "crude_petroleum_stocks"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gasoline & Fuel Stocks"), "gasoline_fuel_stocks"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gasoline by Sub-PADD"), "total_gasoline_by_sub_padd"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Distillate Fuel Oil Stocks"), "distillate_fuel_oil_stocks"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Imports"), "imports"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Imports by Country"), "imports_by_country"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Weekly Estimates"), "weekly_estimates"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Spot Prices (Crude/Gas/Heating Oil)"), "spot_prices_crude_gas_heating"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Spot Prices (Diesel/Jet/Propane)"), "spot_prices_diesel_jet_fuel_propane"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Retail Prices"), "retail_prices"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Refiner/Blender Net Production"), "refiner_blender_net_production"},
 };
 
 // ── STEO tables (requires EIA_API_KEY)
 static const QList<QPair<QString, QString>> kSteoTables = {
-    {"01 — US Energy Markets Summary", "01"},          {"02 — Nominal Energy Prices", "02"},
-    {"04a — Petroleum & Liquid Fuels", "04a"},         {"05a — Natural Gas Supply & Consumption", "05a"},
-    {"07a — US Electricity Industry Overview", "07a"}, {"09a — Macroeconomic Indicators & CO2", "09a"},
+    {QT_TRANSLATE_NOOP("EconPreset", "01 — US Energy Markets Summary"), "01"},
+    {QT_TRANSLATE_NOOP("EconPreset", "02 — Nominal Energy Prices"), "02"},
+    {QT_TRANSLATE_NOOP("EconPreset", "04a — Petroleum & Liquid Fuels"), "04a"},
+    {QT_TRANSLATE_NOOP("EconPreset", "05a — Natural Gas Supply & Consumption"), "05a"},
+    {QT_TRANSLATE_NOOP("EconPreset", "07a — US Electricity Industry Overview"), "07a"},
+    {QT_TRANSLATE_NOOP("EconPreset", "09a — Macroeconomic Indicators & CO2"), "09a"},
 };
 
 // ── Constructor ───────────────────────────────────────────────────────────────
@@ -108,7 +111,7 @@ void EiaPanel::build_controls(QHBoxLayout* thl) {
 
     // Populate with WPSR categories initially
     for (const auto& c : kWpsrCategories)
-        category_combo_->addItem(c.first, c.second);
+        add_preset(category_combo_, c.first, c.second);
 
     apikey_notice_ = new QLabel(tr("No API key needed"));
     set_label_tone(apikey_notice_, "ok");
@@ -146,13 +149,13 @@ void EiaPanel::on_source_changed(int index) {
     if (index == 0) {
         // WPSR
         for (const auto& c : kWpsrCategories)
-            category_combo_->addItem(c.first, c.second);
+            add_preset(category_combo_, c.first, c.second);
         apikey_notice_->setText(tr("No API key needed"));
         set_label_tone(apikey_notice_, "ok");
     } else {
         // STEO
         for (const auto& t : kSteoTables)
-            category_combo_->addItem(t.first, t.second);
+            add_preset(category_combo_, t.first, t.second);
         apikey_notice_->setText(tr("Requires EIA_API_KEY"));
         set_label_tone(apikey_notice_, "warn");
     }
@@ -202,9 +205,9 @@ void EiaPanel::on_result(const QString& request_id, const services::EconomicsRes
         if (!result.error_code.isEmpty()) {
             show_error(result.error); // named by the script ("[missing_key] …", "[bad_args] …"): its own page
         } else if (result.error.contains("API key") || result.error.contains("api_key")) {
-            show_error(tr("EIA API key not configured.\n"
-                          "Add it in Settings > Credentials (EIA_API_KEY).\n"
-                          "Free key at: www.eia.gov/opendata/register.php"));
+            show_error(QStringLiteral("[missing_key] ") + tr("EIA API key not configured.\n"
+                                                             "Add it in Settings > Credentials (EIA_API_KEY).\n"
+                                                             "Free key at: www.eia.gov/opendata/register.php"));
         } else {
             show_error(result.error);
         }
@@ -230,10 +233,10 @@ void EiaPanel::on_result(const QString& request_id, const services::EconomicsRes
     QString label = category;
     for (const auto& c : kWpsrCategories)
         if (c.second == category)
-            label = c.first;
+            label = econ_labels::preset(c.first);
     for (const auto& t : kSteoTables)
         if (t.second == category)
-            label = t.first;
+            label = econ_labels::preset(t.first);
 
     // Splitting the rows per series walks every row (~23,500 for five years of the balance sheet):
     // on a worker. The Short-Term Energy Outlook is a forecast — months after the current one are
@@ -321,7 +324,7 @@ void EiaPanel::show_selected_series() {
         meta.stats_cutoff = QDate(QDate::currentDate().year(), QDate::currentDate().month(), 1).addMonths(1).addDays(-1);
     } else {
         meta.source = tr("U.S. EIA — Weekly Petroleum Status Report");
-        meta.frequency = tr("Weekly");
+        meta.frequency = QStringLiteral("Weekly");
         meta.note = result_is_full_ ? tr("Last five years") : tr("Latest %n report week(s)", "", kEiaDefaultWeeks);
     }
     meta.units = units;

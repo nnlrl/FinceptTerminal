@@ -878,7 +878,7 @@ void DBnomicsSelectionPanel::update_slot_series(int slot_index, const QVector<se
         // series onward the sidebar legend named the wrong colour for the
         // wrong line in the chart.
         // Rich-text colour: no stylesheet parse per row (size/background come from the slot sheet).
-        auto* dot = new QLabel(QStringLiteral("<span style='color:%1'>\u25CF</span>").arg(dp.color.name()));
+        auto* dot = new QLabel(QStringLiteral("<span style='color:%1'>●</span>").arg(dp.color.name()));
         dot->setObjectName("dbnSlotSeriesDot");
         dot->setTextFormat(Qt::RichText);
         dot->setMinimumWidth(12);
@@ -896,7 +896,7 @@ void DBnomicsSelectionPanel::update_slot_series(int slot_index, const QVector<se
 
         // Remove button
         const QString series_id = dp.series_id;
-        auto* remove_btn = new QPushButton("\u00D7");
+        auto* remove_btn = new QPushButton("×");
         remove_btn->setMinimumSize(14, 14); // grows with the font
         remove_btn->setAccessibleName(tr("Remove %1 from this slot").arg(dp.series_name));
         remove_btn->setToolTip(tr("Remove %1").arg(dp.series_name));

@@ -45,18 +45,41 @@ struct FredAnalDataset {
 // "M3 Money Supply" was removed: the Fed discontinued M3 in March 2006, FRED has no current M3
 // series, and the request ("m3") always failed.
 static const QList<FredAnalDataset> kFredAnalDatasets = {
-    {"Yield Curve (Treasury Rates)", "yield_curve", {}, "", "", ""},
-    {"M1 Money Supply (M1SL)", "money_supply", {"m1"}, "Billions of Dollars", "Monthly", "Seasonally Adjusted"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Yield Curve (Treasury Rates)"), "yield_curve", {}, "", "", ""},
+    {QT_TRANSLATE_NOOP("EconPreset", "M1 Money Supply (M1SL)"),
+     "money_supply",
+     {"m1"},
+     "Billions of Dollars",
+     "Monthly",
+     "Seasonally Adjusted"},
     {"M2 Money Supply (M2SL)", "money_supply", {"m2"}, "Billions of Dollars", "Monthly", "Seasonally Adjusted"},
-    {"Monetary Base (BOGMBASE)", "money_supply", {"monetary_base"}, "Millions of Dollars", "Monthly",
+    {QT_TRANSLATE_NOOP("EconPreset", "Monetary Base (BOGMBASE)"),
+     "money_supply",
+     {"monetary_base"},
+     "Millions of Dollars",
+     "Monthly",
      "Not Seasonally Adjusted"},
-    {"M2 Velocity (M2V)", "money_supply", {"m2_velocity"}, "Ratio", "Quarterly", "Seasonally Adjusted"},
-    {"Fed Funds Rate, effective (FEDFUNDS)", "credit", {"fed_funds_rate"}, "Percent", "Monthly",
+    {QT_TRANSLATE_NOOP("EconPreset", "M2 Velocity (M2V)"),
+     "money_supply",
+     {"m2_velocity"},
+     "Ratio",
+     "Quarterly",
+     "Seasonally Adjusted"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Fed Funds Rate, effective (FEDFUNDS)"),
+     "credit",
+     {"fed_funds_rate"},
+     "Percent",
+     "Monthly",
      "Not Seasonally Adjusted"},
-    {"Bank Prime Loan Rate (DPRIME)", "credit", {"prime_rate"}, "Percent", "Daily", "Not Seasonally Adjusted"},
-    {"Financial Stress Index", "stress", {}, "", "", ""},
-    {"Consumer Sentiment", "sentiment", {}, "", "", ""},
-    {"PCE Price Index", "pce", {}, "", "", ""},
+    {QT_TRANSLATE_NOOP("EconPreset", "Bank Prime Loan Rate (DPRIME)"),
+     "credit",
+     {"prime_rate"},
+     "Percent",
+     "Daily",
+     "Not Seasonally Adjusted"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Financial Stress Index"), "stress", {}, "", "", ""},
+    {QT_TRANSLATE_NOOP("EconPreset", "Consumer Sentiment"), "sentiment", {}, "", "", ""},
+    {QT_TRANSLATE_NOOP("EconPreset", "PCE Price Index"), "pce", {}, "", "", ""},
 };
 
 FredAnalyticsPanel::FredAnalyticsPanel(QWidget* parent)
@@ -81,7 +104,7 @@ void FredAnalyticsPanel::build_controls(QHBoxLayout* thl) {
 
     dataset_combo_ = new QComboBox;
     for (const auto& d : kFredAnalDatasets)
-        dataset_combo_->addItem(d.label, d.command);
+        add_preset(dataset_combo_, d.label, d.command);
     dataset_combo_->setMinimumHeight(26);
     dataset_combo_->setMinimumWidth(240);
 
@@ -93,7 +116,7 @@ void FredAnalyticsPanel::on_fetch() {
     const int idx = dataset_combo_->currentIndex();
     const auto& dataset = kFredAnalDatasets[idx];
 
-    show_loading(tr("Fetching FRED Analytics: %1…").arg(dataset.label));
+    show_loading(tr("Fetching FRED Analytics: %1…").arg(econ_labels::preset(dataset.label)));
 
     // EconomicsService::execute() prepends `command` to the argv. Repeating it
     // here shifted the parameters by one: `money_supply money_supply m1` was
@@ -180,9 +203,9 @@ void FredAnalyticsPanel::on_result(const QString& request_id, const services::Ec
     if (!result.success) {
         const QString msg = result.error;
         if (msg.contains("FRED_API_KEY") || msg.contains("api_key") || msg.contains("API key")) {
-            show_error(tr("FRED API key not configured.\n"
-                          "Add it in Settings > Credentials (FRED_API_KEY).\n"
-                          "Free key at: fred.stlouisfed.org/docs/api/api_key.html"));
+            show_error(QStringLiteral("[missing_key] ") + tr("FRED API key not configured.\n"
+                                                             "Add it in Settings > Credentials (FRED_API_KEY).\n"
+                                                             "Free key at: fred.stlouisfed.org/docs/api/api_key.html"));
         } else {
             show_error(msg);
         }
@@ -193,9 +216,9 @@ void FredAnalyticsPanel::on_result(const QString& request_id, const services::Ec
     const QString inline_err = result.data["error"].toString();
     if (!inline_err.isEmpty()) {
         if (inline_err.contains("FRED_API_KEY") || inline_err.contains("not set")) {
-            show_error(tr("FRED API key not configured.\n"
-                          "Add it in Settings > Credentials (FRED_API_KEY).\n"
-                          "Free key at: fred.stlouisfed.org/docs/api/api_key.html"));
+            show_error(QStringLiteral("[missing_key] ") + tr("FRED API key not configured.\n"
+                                                             "Add it in Settings > Credentials (FRED_API_KEY).\n"
+                                                             "Free key at: fred.stlouisfed.org/docs/api/api_key.html"));
         } else {
             show_error(inline_err);
         }
@@ -219,7 +242,7 @@ void FredAnalyticsPanel::on_result(const QString& request_id, const services::Ec
     }
 
     if (rows.isEmpty()) {
-        show_error(tr("No data returned — check FRED_API_KEY is set"));
+        show_empty(tr("No data returned — check FRED_API_KEY is set"));
         return;
     }
 
@@ -231,7 +254,7 @@ void FredAnalyticsPanel::on_result(const QString& request_id, const services::Ec
             break;
         }
     }
-    const QString title = "FRED Analytics: " + (ds ? ds->label : request_id.mid(7));
+    const QString title = "FRED Analytics: " + (ds ? econ_labels::preset(ds->label) : request_id.mid(7));
 
     // A flattened table mixes series on different scales, so LATEST/CHANGE/MIN/MAX/AVG would
     // be meaningless (same call as ImfPanel's cross-section view). Single series get them back.

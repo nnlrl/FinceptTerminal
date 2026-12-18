@@ -21,9 +21,13 @@ static constexpr const char* kUnComtradeColor = "#0891B2"; // cyan
 
 // ISO numeric reporter codes for major economies
 static const QList<QPair<QString, QString>> kReporters = {
-    {"United States", "842"}, {"China", "156"},  {"Germany", "276"}, {"Japan", "392"},  {"United Kingdom", "826"},
-    {"France", "251"},        {"India", "699"},  {"Brazil", "76"},   {"Canada", "124"}, {"South Korea", "410"},
-    {"Australia", "36"},      {"Russia", "643"}, {"Mexico", "484"},  {"World", "0"},
+    {QT_TRANSLATE_NOOP("EconPreset", "United States"), "842"},  {QT_TRANSLATE_NOOP("EconPreset", "China"), "156"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Germany"), "276"},        {QT_TRANSLATE_NOOP("EconPreset", "Japan"), "392"},
+    {QT_TRANSLATE_NOOP("EconPreset", "United Kingdom"), "826"}, {QT_TRANSLATE_NOOP("EconPreset", "France"), "251"},
+    {QT_TRANSLATE_NOOP("EconPreset", "India"), "699"},          {QT_TRANSLATE_NOOP("EconPreset", "Brazil"), "76"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Canada"), "124"},         {QT_TRANSLATE_NOOP("EconPreset", "South Korea"), "410"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Australia"), "36"},       {QT_TRANSLATE_NOOP("EconPreset", "Russia"), "643"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Mexico"), "484"},         {QT_TRANSLATE_NOOP("EconPreset", "World"), "0"},
 };
 
 UnComtradePanel::UnComtradePanel(QWidget* parent) : EconPanelBase(kUnComtradeSourceId, kUnComtradeColor, parent) {
@@ -52,7 +56,7 @@ void UnComtradePanel::build_controls(QHBoxLayout* thl) {
 
     reporter_combo_ = new QComboBox;
     for (const auto& p : kReporters)
-        reporter_combo_->addItem(p.first, p.second);
+        add_preset(reporter_combo_, p.first, p.second);
     reporter_combo_->setMinimumHeight(26);
 
     flow_combo_ = new QComboBox;

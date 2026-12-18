@@ -29,9 +29,11 @@ struct IloSeries {
 };
 
 static const QList<IloSeries> kIlostatSeries = {
-    {"Unemployment Rate", "unemployment", "UNE_DEAP_SEX_AGE_RT — annual, total, 15+"},
-    {"Labour Force Participation Rate", "lfpr", "EAP_DWAP_SEX_AGE_RT — annual, total, 15+"},
-    {"Employment-to-Population Ratio", "emp_to_pop", "EMP_DWAP_SEX_AGE_RT — annual, total, 15+"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Unemployment Rate"), "unemployment", "UNE_DEAP_SEX_AGE_RT — annual, total, 15+"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Labour Force Participation Rate"), "lfpr",
+     "EAP_DWAP_SEX_AGE_RT — annual, total, 15+"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Employment-to-Population Ratio"), "emp_to_pop",
+     "EMP_DWAP_SEX_AGE_RT — annual, total, 15+"},
 };
 
 IlostatPanel::IlostatPanel(QWidget* parent) : EconPanelBase(kIlostatSourceId, kIlostatColor, parent) {
@@ -53,7 +55,7 @@ void IlostatPanel::build_controls(QHBoxLayout* thl) {
 
     series_combo_ = new QComboBox;
     for (const auto& s : kIlostatSeries)
-        series_combo_->addItem(s.label, s.command);
+        add_preset(series_combo_, s.label, s.command);
     series_combo_->setMinimumHeight(26);
     series_combo_->setMinimumWidth(220);
 
@@ -105,7 +107,7 @@ void IlostatPanel::on_fetch() {
         return;
     }
 
-    show_loading(tr("Fetching ILO: %1 — %2…").arg(series.label, country));
+    show_loading(tr("Fetching ILO: %1 — %2…").arg(econ_labels::preset(series.label), country));
 
     execute_query(kIlostatSourceId, kIlostatScript, series.command,
                   {country, "A", "SEX_T", "AGE_YTHADULT_YGE15", start, end},
@@ -132,7 +134,7 @@ void IlostatPanel::on_result(const QString& request_id, const services::Economic
     QJsonArray rows = result.data["data"].toArray();
 
     if (rows.isEmpty()) {
-        show_error(tr("No data returned — try a different country code or year range"));
+        show_empty(tr("No data returned — try a different country code or year range"));
         return;
     }
 
@@ -141,7 +143,7 @@ void IlostatPanel::on_result(const QString& request_id, const services::Economic
     QString label;
     for (const auto& s : kIlostatSeries) {
         if (s.command == cmd) {
-            label = s.label;
+            label = econ_labels::preset(s.label);
             break;
         }
     }
@@ -150,8 +152,8 @@ void IlostatPanel::on_result(const QString& request_id, const services::Economic
 
     // All three ILOSTAT series are annual, both sexes, age 15+, modelled estimates in percent.
     SeriesMeta meta;
-    meta.units = tr("Percent");
-    meta.frequency = tr("Annual");
+    meta.units = QStringLiteral("Percent");
+    meta.frequency = QStringLiteral("Annual");
     meta.note = tr("ILO modelled estimates, both sexes, age 15+");
     set_series_meta(meta);
     display(rows, title);

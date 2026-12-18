@@ -27,12 +27,15 @@ struct StatCanSeries {
 };
 
 static const QList<StatCanSeries> kStatCanSeries = {
-    {"Real GDP (Chained 2017 $, SA)", "gdp", "Table 36-10-0434-01, v65201210, monthly"},
-    {"CPI All-Items, Canada", "cpi", "Table 18-10-0004-01, v41690973, monthly"},
-    {"Unemployment Rate", "unemployment", "Table 14-10-0287-01, v2062815, monthly"},
-    {"Employment Rate", "employment", "Table 14-10-0287-01, v2062817, monthly"},
-    {"Population Estimate (Canada)", "population", "Table 17-10-0005-01, v466668, annual (July 1)"},
-    {"Housing Starts (SA, SAAR)", "housing", "Table 34-10-0158-01, v52300157, monthly"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Real GDP (Chained 2017 $, SA)"), "gdp",
+     "Table 36-10-0434-01, v65201210, monthly"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CPI All-Items, Canada"), "cpi", "Table 18-10-0004-01, v41690973, monthly"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Unemployment Rate"), "unemployment", "Table 14-10-0287-01, v2062815, monthly"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Employment Rate"), "employment", "Table 14-10-0287-01, v2062817, monthly"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Population Estimate (Canada)"), "population",
+     "Table 17-10-0005-01, v466668, annual (July 1)"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Housing Starts (SA, SAAR)"), "housing",
+     "Table 34-10-0158-01, v52300157, monthly"},
 };
 
 } // namespace
@@ -53,7 +56,7 @@ void StatCanPanel::build_controls(QHBoxLayout* thl) {
 
     series_combo_ = new QComboBox;
     for (const auto& s : kStatCanSeries)
-        series_combo_->addItem(s.label, s.command);
+        add_preset(series_combo_, s.label, s.command);
     series_combo_->setMinimumHeight(26);
     series_combo_->setMinimumWidth(240);
 
@@ -69,7 +72,7 @@ void StatCanPanel::on_fetch() {
     const int idx = series_combo_->currentIndex();
     const auto& series = kStatCanSeries[idx];
 
-    show_loading(tr("Fetching StatCan: %1…").arg(series.label));
+    show_loading(tr("Fetching StatCan: %1…").arg(econ_labels::preset(series.label)));
     execute_query(kStatCanSourceId, kStatCanScript, series.command, {},
                   "statcan_" + series.command);
 }
@@ -94,7 +97,7 @@ void StatCanPanel::on_result(const QString& request_id, const services::Economic
     QJsonArray rows = result.data["data"].toArray();
 
     if (rows.isEmpty()) {
-        show_error(tr("No data returned"));
+        show_empty(tr("No data returned"));
         return;
     }
 
@@ -105,7 +108,7 @@ void StatCanPanel::on_result(const QString& request_id, const services::Economic
         // Find display label from kStatCanSeries
         for (const auto& s : kStatCanSeries) {
             if (s.command == series_key) {
-                label = s.label;
+                label = econ_labels::preset(s.label);
                 break;
             }
         }

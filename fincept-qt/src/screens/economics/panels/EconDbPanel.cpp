@@ -25,44 +25,56 @@ static constexpr const char* kEconDbColor = "#059669"; // green
 } // namespace
 
 static const QList<QPair<QString, QString>> kEconDbIndicators = {
-    {"GDP (Nominal)", "gdp"},
-    {"Real GDP", "rgdp"},
-    {"CPI Inflation", "cpi"},
-    {"PPI Inflation", "ppi"},
-    {"Core Inflation", "core"},
-    {"Unemployment Rate", "urate"},
-    {"Employment", "emp"},
-    {"Industrial Production", "ip"},
-    {"Retail Sales", "reta"},
-    {"Consumer Confidence", "conf"},
-    {"Policy Interest Rate", "polir"},
-    {"10-Year Yield", "y10yd"},
-    {"3-Month Yield", "m3yd"},
-    {"Government Debt (% GDP)", "gdebt"},
-    {"Current Account (% GDP)", "ca"},
-    {"Trade Balance", "tb"},
-    {"Population", "pop"},
-    {"Consumer Prices", "prc"},
-    {"Gross Fixed Capital Fmn", "gfcf"},
-    {"Exports", "exp"},
-    {"Imports", "imp"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP (Nominal)"), "gdp"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Real GDP"), "rgdp"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CPI Inflation"), "cpi"},
+    {QT_TRANSLATE_NOOP("EconPreset", "PPI Inflation"), "ppi"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Core Inflation"), "core"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Unemployment Rate"), "urate"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Employment"), "emp"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Industrial Production"), "ip"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Retail Sales"), "reta"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Consumer Confidence"), "conf"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Policy Interest Rate"), "polir"},
+    {QT_TRANSLATE_NOOP("EconPreset", "10-Year Yield"), "y10yd"},
+    {QT_TRANSLATE_NOOP("EconPreset", "3-Month Yield"), "m3yd"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Government Debt (% GDP)"), "gdebt"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Current Account (% GDP)"), "ca"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Trade Balance"), "tb"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Population"), "pop"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Consumer Prices"), "prc"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Gross Fixed Capital Fmn"), "gfcf"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Exports"), "exp"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Imports"), "imp"},
 };
 
 // 49 countries available in EconDB (ISO2 codes)
 static const QList<QPair<QString, QString>> kEconDbCountries = {
-    {"United States", "US"},  {"China", "CN"},        {"Germany", "DE"},        {"Japan", "JP"},
-    {"United Kingdom", "GB"}, {"France", "FR"},       {"India", "IN"},          {"Brazil", "BR"},
-    {"Canada", "CA"},         {"South Korea", "KR"},  {"Australia", "AU"},      {"Russia", "RU"},
-    {"Mexico", "MX"},         {"Spain", "ES"},        {"Italy", "IT"},          {"Netherlands", "NL"},
-    {"Switzerland", "CH"},    {"Turkey", "TR"},       {"Poland", "PL"},         {"Sweden", "SE"},
-    {"Belgium", "BE"},        {"Argentina", "AR"},    {"Austria", "AT"},        {"Bangladesh", "BD"},
-    {"Chile", "CL"},          {"Colombia", "CO"},     {"Czech Republic", "CZ"}, {"Denmark", "DK"},
-    {"Egypt", "EG"},          {"Finland", "FI"},      {"Greece", "GR"},         {"Hong Kong", "HK"},
-    {"Hungary", "HU"},        {"Indonesia", "ID"},    {"Israel", "IL"},         {"Malaysia", "MY"},
-    {"Nigeria", "NG"},        {"Norway", "NO"},       {"Pakistan", "PK"},       {"Peru", "PE"},
-    {"Philippines", "PH"},    {"Portugal", "PT"},     {"Romania", "RO"},        {"Saudi Arabia", "SA"},
-    {"Singapore", "SG"},      {"South Africa", "ZA"}, {"Taiwan", "TW"},         {"Thailand", "TH"},
-    {"Ukraine", "UA"},        {"Vietnam", "VN"},
+    {QT_TRANSLATE_NOOP("EconPreset", "United States"), "US"},  {QT_TRANSLATE_NOOP("EconPreset", "China"), "CN"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Germany"), "DE"},        {QT_TRANSLATE_NOOP("EconPreset", "Japan"), "JP"},
+    {QT_TRANSLATE_NOOP("EconPreset", "United Kingdom"), "GB"}, {QT_TRANSLATE_NOOP("EconPreset", "France"), "FR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "India"), "IN"},          {QT_TRANSLATE_NOOP("EconPreset", "Brazil"), "BR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Canada"), "CA"},         {QT_TRANSLATE_NOOP("EconPreset", "South Korea"), "KR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Australia"), "AU"},      {QT_TRANSLATE_NOOP("EconPreset", "Russia"), "RU"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Mexico"), "MX"},         {QT_TRANSLATE_NOOP("EconPreset", "Spain"), "ES"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Italy"), "IT"},          {QT_TRANSLATE_NOOP("EconPreset", "Netherlands"), "NL"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Switzerland"), "CH"},    {QT_TRANSLATE_NOOP("EconPreset", "Turkey"), "TR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Poland"), "PL"},         {QT_TRANSLATE_NOOP("EconPreset", "Sweden"), "SE"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Belgium"), "BE"},        {QT_TRANSLATE_NOOP("EconPreset", "Argentina"), "AR"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Austria"), "AT"},        {QT_TRANSLATE_NOOP("EconPreset", "Bangladesh"), "BD"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Chile"), "CL"},          {QT_TRANSLATE_NOOP("EconPreset", "Colombia"), "CO"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Czech Republic"), "CZ"}, {QT_TRANSLATE_NOOP("EconPreset", "Denmark"), "DK"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Egypt"), "EG"},          {QT_TRANSLATE_NOOP("EconPreset", "Finland"), "FI"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Greece"), "GR"},         {QT_TRANSLATE_NOOP("EconPreset", "Hong Kong"), "HK"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Hungary"), "HU"},        {QT_TRANSLATE_NOOP("EconPreset", "Indonesia"), "ID"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Israel"), "IL"},         {QT_TRANSLATE_NOOP("EconPreset", "Malaysia"), "MY"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Nigeria"), "NG"},        {QT_TRANSLATE_NOOP("EconPreset", "Norway"), "NO"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Pakistan"), "PK"},       {QT_TRANSLATE_NOOP("EconPreset", "Peru"), "PE"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Philippines"), "PH"},    {QT_TRANSLATE_NOOP("EconPreset", "Portugal"), "PT"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Romania"), "RO"},        {QT_TRANSLATE_NOOP("EconPreset", "Saudi Arabia"), "SA"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Singapore"), "SG"},      {QT_TRANSLATE_NOOP("EconPreset", "South Africa"), "ZA"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Taiwan"), "TW"},         {QT_TRANSLATE_NOOP("EconPreset", "Thailand"), "TH"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Ukraine"), "UA"},        {QT_TRANSLATE_NOOP("EconPreset", "Vietnam"), "VN"},
 };
 
 EconDbPanel::EconDbPanel(QWidget* parent) : EconPanelBase(kEconDbSourceId, kEconDbColor, parent) {
@@ -105,13 +117,13 @@ void EconDbPanel::build_controls(QHBoxLayout* thl) {
 
     indicator_combo_ = new QComboBox;
     for (const auto& p : kEconDbIndicators)
-        indicator_combo_->addItem(p.first, p.second);
+        add_preset(indicator_combo_, p.first, p.second);
     indicator_combo_->setMinimumHeight(26);
     indicator_combo_->setMinimumWidth(180);
 
     country_combo_ = new QComboBox;
     for (const auto& c : kEconDbCountries)
-        country_combo_->addItem(c.first, c.second);
+        add_preset(country_combo_, c.first, c.second);
     country_combo_->setMinimumHeight(26);
     country_combo_->setMinimumWidth(130);
 
@@ -157,7 +169,7 @@ void EconDbPanel::on_result(const QString& request_id, const services::Economics
         obs = result.data["data"].toArray();
 
     if (obs.isEmpty()) {
-        show_error(tr("No observations returned"));
+        show_empty(tr("No observations returned"));
         return;
     }
 

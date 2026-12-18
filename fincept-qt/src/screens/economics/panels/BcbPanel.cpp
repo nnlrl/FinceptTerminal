@@ -32,12 +32,12 @@ struct BcbSeries {
 };
 
 static const QList<BcbSeries> kBcbSeries = {
-    {"Selic Target Rate", "selic", "selic_target", "% p.a."},
-    {"IPCA Inflation", "ipca", "ipca", "% monthly"},
-    {"GDP Growth Rate", "gdp", "gdp_growth", "% annual"},
-    {"Unemployment Rate", "unemployment", "unemployment", "%"},
-    {"Total Credit (BRL M)", "credit", "credit_total", "BRL M"},
-    {"International Reserves", "reserves", "reserves", "USD M"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Selic Target Rate"), "selic", "selic_target", "% p.a."},
+    {QT_TRANSLATE_NOOP("EconPreset", "IPCA Inflation"), "ipca", "ipca", "% monthly"},
+    {QT_TRANSLATE_NOOP("EconPreset", "GDP Growth Rate"), "gdp", "gdp_growth", "% annual"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Unemployment Rate"), "unemployment", "unemployment", "%"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Total Credit (BRL M)"), "credit", "credit_total", "BRL M"},
+    {QT_TRANSLATE_NOOP("EconPreset", "International Reserves"), "reserves", "reserves", "USD M"},
 };
 
 // Convert BCB date "DD/MM/YYYY" to ISO "YYYY-MM-DD"
@@ -65,7 +65,7 @@ void BcbPanel::build_controls(QHBoxLayout* thl) {
 
     series_combo_ = new QComboBox;
     for (const auto& s : kBcbSeries)
-        series_combo_->addItem(s.label + " (" + s.unit + ")", s.command);
+        add_preset(series_combo_, s.label, s.command, " (" + s.unit + ")");
     series_combo_->setMinimumHeight(26);
     series_combo_->setMinimumWidth(260);
 
@@ -77,7 +77,7 @@ void BcbPanel::on_fetch() {
     const int idx = series_combo_->currentIndex();
     const auto& series = kBcbSeries[idx];
 
-    show_loading(tr("Fetching BCB: %1…").arg(series.label));
+    show_loading(tr("Fetching BCB: %1…").arg(econ_labels::preset(series.label)));
     execute_query(kBcbSourceId, kBcbScript, series.command, {},
                   "bcb_" + series.command);
 }
@@ -105,7 +105,7 @@ void BcbPanel::on_result(const QString& request_id, const services::EconomicsRes
     QJsonArray raw = result.data["data"].toArray();
 
     if (raw.isEmpty()) {
-        show_error(tr("No data returned for this series"));
+        show_empty(tr("No data returned for this series"));
         return;
     }
 
@@ -132,8 +132,9 @@ void BcbPanel::on_result(const QString& request_id, const services::EconomicsRes
 
     // Unit / label from the series this result belongs to — the combo may have moved on since.
     const QString unit = result.data["unit"].toString(series_ptr ? series_ptr->unit : QString());
-    const QString title = "BCB: " + result.data["name"].toString(series_ptr ? series_ptr->label : cmd) +
-                          (unit.isEmpty() ? QString() : " (" + unit + ")");
+    const QString title =
+        "BCB: " + result.data["name"].toString(series_ptr ? econ_labels::preset(series_ptr->label) : cmd) +
+        (unit.isEmpty() ? QString() : " (" + unit + ")");
 
     SeriesMeta meta;
     meta.units = unit;

@@ -4,6 +4,7 @@
 #include "core/events/EventBus.h"
 #include "no_auth/Config.h"
 #include "no_auth/placeholder/PlaceholderData.h"
+#include "screens/economics/panels/EconLabels.h"
 #include "screens/equity_research/EquityResearchFormat.h"
 #include "services/billing/PlanAccess.h"
 #include "services/fincept_data/FinceptDataParse.h"
@@ -28,8 +29,8 @@
 #include <QSignalBlocker>
 #include <QStackedWidget>
 #include <QStyle>
-#include <QTimer>
 #include <QTimeZone>
+#include <QTimer>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -1125,7 +1126,7 @@ void CalendarPanel::populate() {
             table_->setItem(r, 5, number_item(e.offer_price, fd::has(e.offer_price) ? num(e.offer_price) + ccy
                                                                                      : equity_fmt::dash()));
             table_->setItem(r, 6, number_item(e.shares, fd::has(e.shares) ? equity_fmt::large(e.shares) : equity_fmt::dash()));
-            table_->setItem(r, 7, text_item(e.deal_type));
+            table_->setItem(r, 7, text_item(econ_labels::ipo_status(e.deal_type)));
             table_->setItem(r, 8, when_item(e.filing_date, false));
             table_->setItem(r, 9, when_item(e.amended_date, false));
             break;
@@ -1154,7 +1155,8 @@ void CalendarPanel::populate() {
                 if (!e.when.isValid() && day.isValid()) {
                     auto* when = when_item(day.startOfDay(QTimeZone::UTC), false);
                     if (!e.time_note.isEmpty())
-                        when->setText(e.release_date + QLatin1Char(' ') + e.time_note);
+                        when->setText(e.release_date + QLatin1Char(' ') +
+                                      (e.time_note == QLatin1String("All Day") ? tr("All Day") : e.time_note));
                     table_->setItem(r, 0, when);
                 } else {
                     table_->setItem(r, 0, when_item(e.when, true));
@@ -1162,7 +1164,7 @@ void CalendarPanel::populate() {
             } else {
                 table_->setItem(r, 0, when_item(e.when, true));
             }
-            table_->setItem(r, 1, text_item(e.region));
+            table_->setItem(r, 1, text_item(econ_labels::region(e.region)));
             table_->setItem(r, 2, text_item(e.event));
             table_->setItem(r, 3, text_item(e.period));
             const auto shown = [](double value, const QString& text) {

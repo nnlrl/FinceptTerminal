@@ -36,19 +36,22 @@ struct BlsPreset {
 // The CPI / PPI presets are the NOT seasonally adjusted indexes (CUUR…, WPU…): read them year over
 // year (the YoY card) — their month-over-month change includes seasonality.
 static const QList<BlsPreset> kBlsPresets = {
-    {"-- Select a series --", "", "", ""},
-    {"Total Nonfarm Employment (SA)", "get_series", "CES0000000001", "Thousands of persons"},
-    {"Unemployment Rate U-3 (SA)", "get_series", "LNS14000000", "Percent"},
-    {"CPI-U All Items (NSA index)", "get_series", "CUUR0000SA0", "Index 1982-84=100"},
-    {"CPI-U Less Food & Energy (NSA index)", "get_series", "CUUR0000SA0L1E", "Index 1982-84=100"},
-    {"PPI Final Demand (NSA index)", "get_series", "WPUFD4", "Index Nov 2009=100"},
-    {"Average Hourly Earnings, Private (SA)", "get_series", "CES0500000003", "Dollars per hour"},
-    {"Labor Force Participation Rate (SA)", "get_series", "LNS11300000", "Percent"},
-    {"Job Openings, JOLTS (SA)", "get_series", "JTS000000000000000JOL", "Thousands"},
-    {"Labor Market Overview", "get_labor_overview", "", ""},
-    {"Inflation Overview", "get_inflation_overview", "", ""},
-    {"Employment Cost Index", "get_employment_cost_index", "", ""},
-    {"Productivity & Costs", "get_productivity_costs", "", ""},
+    {QT_TRANSLATE_NOOP("EconPreset", "-- Select a series --"), "", "", ""},
+    {QT_TRANSLATE_NOOP("EconPreset", "Total Nonfarm Employment (SA)"), "get_series", "CES0000000001",
+     "Thousands of persons"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Unemployment Rate U-3 (SA)"), "get_series", "LNS14000000", "Percent"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CPI-U All Items (NSA index)"), "get_series", "CUUR0000SA0", "Index 1982-84=100"},
+    {QT_TRANSLATE_NOOP("EconPreset", "CPI-U Less Food & Energy (NSA index)"), "get_series", "CUUR0000SA0L1E",
+     "Index 1982-84=100"},
+    {QT_TRANSLATE_NOOP("EconPreset", "PPI Final Demand (NSA index)"), "get_series", "WPUFD4", "Index Nov 2009=100"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Average Hourly Earnings, Private (SA)"), "get_series", "CES0500000003",
+     "Dollars per hour"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Labor Force Participation Rate (SA)"), "get_series", "LNS11300000", "Percent"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Job Openings, JOLTS (SA)"), "get_series", "JTS000000000000000JOL", "Thousands"},
+    {QT_TRANSLATE_NOOP("EconPreset", "Labor Market Overview"), "get_labor_overview", "", ""},
+    {QT_TRANSLATE_NOOP("EconPreset", "Inflation Overview"), "get_inflation_overview", "", ""},
+    {QT_TRANSLATE_NOOP("EconPreset", "Employment Cost Index"), "get_employment_cost_index", "", ""},
+    {QT_TRANSLATE_NOOP("EconPreset", "Productivity & Costs"), "get_productivity_costs", "", ""},
 };
 
 /// BLS series ids carry the seasonal-adjustment code as their third character for the main surveys
@@ -92,7 +95,7 @@ void BlsPanel::build_controls(QHBoxLayout* thl) {
 
     preset_combo_ = new QComboBox;
     for (const auto& p : kBlsPresets)
-        preset_combo_->addItem(p.label, p.command + "|" + p.series_id);
+        add_preset(preset_combo_, p.label, p.command + "|" + p.series_id);
     preset_combo_->setMinimumHeight(26);
     preset_combo_->setMinimumWidth(240);
 
@@ -139,7 +142,7 @@ void BlsPanel::on_fetch() {
     }
 
     const auto& preset = kBlsPresets[idx];
-    show_loading(tr("Fetching BLS: %1…").arg(preset.label));
+    show_loading(tr("Fetching BLS: %1…").arg(econ_labels::preset(preset.label)));
 
     if (preset.command == "get_series") {
         const QString sid = series_input_->text().trimmed().toUpper();
@@ -227,9 +230,9 @@ void BlsPanel::on_result(const QString& request_id, const services::EconomicsRes
             // limit): the base shows that kind's own page.
             show_error(msg);
         } else if (msg.contains("API key") || msg.contains("api_key") || msg.contains("BLS_API_KEY")) {
-            show_error(tr("BLS API key not configured.\n"
-                          "Add it in Settings > Credentials (BLS_API_KEY).\n"
-                          "Free key at: data.bls.gov/registrationEngine/"));
+            show_error(QStringLiteral("[missing_key] ") + tr("BLS API key not configured.\n"
+                                                             "Add it in Settings > Credentials (BLS_API_KEY).\n"
+                                                             "Free key at: data.bls.gov/registrationEngine/"));
         } else {
             show_error(msg);
         }
@@ -240,9 +243,9 @@ void BlsPanel::on_result(const QString& request_id, const services::EconomicsRes
     if (result.data["error"].toBool()) {
         const QString msg = result.data["message"].toString(result.data["error"].toString());
         if (msg.contains("API key") || msg.contains("BLS_API_KEY")) {
-            show_error(tr("BLS API key not configured.\n"
-                          "Add it in Settings > Credentials (BLS_API_KEY).\n"
-                          "Free key at: data.bls.gov/registrationEngine/"));
+            show_error(QStringLiteral("[missing_key] ") + tr("BLS API key not configured.\n"
+                                                             "Add it in Settings > Credentials (BLS_API_KEY).\n"
+                                                             "Free key at: data.bls.gov/registrationEngine/"));
         } else {
             show_error(msg);
         }
@@ -251,7 +254,7 @@ void BlsPanel::on_result(const QString& request_id, const services::EconomicsRes
 
     const QJsonArray rows = extract_bls_rows(result.data);
     if (rows.isEmpty()) {
-        show_error(tr("No data returned"));
+        show_empty(tr("No data returned"));
         return;
     }
 
@@ -264,7 +267,7 @@ void BlsPanel::on_result(const QString& request_id, const services::EconomicsRes
         title = "BLS: " + sid;
         for (const auto& p : kBlsPresets) {
             if (p.series_id == sid) {
-                title = "BLS: " + p.label + " — " + sid;
+                title = "BLS: " + econ_labels::preset(p.label) + " — " + sid;
                 meta.units = p.units;
                 break;
             }
@@ -279,7 +282,7 @@ void BlsPanel::on_result(const QString& request_id, const services::EconomicsRes
     } else {
         for (const auto& p : kBlsPresets)
             if (!p.command.isEmpty() && request_id == "bls_" + p.command)
-                title = "BLS: " + p.label;
+                title = "BLS: " + econ_labels::preset(p.label);
     }
     set_series_meta(meta);
     display(rows, title);

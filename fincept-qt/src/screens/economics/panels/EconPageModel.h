@@ -9,6 +9,7 @@
 //
 // Header-only and without Q_OBJECT (no signals of its own): no build-list entry needed.
 
+#include "screens/economics/panels/EconLabels.h"
 #include "screens/economics/panels/EconTableAnalysis.h"
 
 #include <QAbstractTableModel>
@@ -83,6 +84,8 @@ class EconPageModel : public QAbstractTableModel {
 
     /// Drop the formatted text (the number locale changed); colours need set_colors().
     void reformat() {
+        if (!columns_.isEmpty())
+            emit headerDataChanged(Qt::Horizontal, 0, columnCount() - 1);
         if (count_ == 0)
             return;
         cells_.clear();
@@ -147,7 +150,7 @@ class EconPageModel : public QAbstractTableModel {
 
     QVariant headerData(int section, Qt::Orientation orientation, int role) const override {
         if (orientation == Qt::Horizontal && role == Qt::DisplayRole && section >= 0 && section < columns_.size())
-            return columns_[section];
+            return econ_labels::field(columns_[section]);
         return QAbstractTableModel::headerData(section, orientation, role);
     }
 
@@ -193,6 +196,19 @@ class EconPageModel : public QAbstractTableModel {
             cell.text = cell.tip.size() > 120 ? cell.tip.left(117) + QStringLiteral("…") : cell.tip;
         } else {
             cell.text = jv.toString();
+            const auto& key = columns_[c];
+            if (key == QLatin1String("impact_label"))
+                cell.text = econ_labels::impact(cell.text);
+            else if (key == QLatin1String("country") || key == QLatin1String("Country"))
+                cell.text = econ_labels::region(cell.text);
+            else if (key == QLatin1String("comm_bias") || key == QLatin1String("noncomm_bias") ||
+                     key == QLatin1String("oi_trend"))
+                cell.text = econ_labels::market(cell.text);
+            else if (key == QLatin1String("Indicator") || key == QLatin1String("Category"))
+                cell.text = econ_labels::indicator(cell.text);
+            else if (key == QLatin1String("frequency") || key == QLatin1String("Frequency") ||
+                     key == QLatin1String("unit") || key == QLatin1String("Unit") || key == QLatin1String("units"))
+                cell.text = econ_labels::metadata(cell.text);
             // Strings that are purely numeric (FRED / BLS send values as strings) still belong in a
             // right-aligned column, formatted like numbers when they are plain decimals.
             bool ok = false;
@@ -231,7 +247,7 @@ inline void fit_page_columns(QTableView* view, const EconPageModel* model, int c
     const int pad = cell_fm.horizontalAdvance(QLatin1Char('M')) * 2 + 4;
     const int min_w = cell_fm.horizontalAdvance(QStringLiteral("0000")) + pad;
     for (int c = 0; c < model->columnCount(); ++c) {
-        int w = head_fm.horizontalAdvance(model->columns().value(c)) + pad;
+        int w = head_fm.horizontalAdvance(model->headerData(c, Qt::Horizontal, Qt::DisplayRole).toString()) + pad;
         for (int r = 0; r < rows; ++r)
             w = std::max(w, cell_fm.horizontalAdvance(model->text(r, c)) + pad);
         h->resizeSection(c, std::clamp(w, min_w, std::max(min_w, cap_px)));
