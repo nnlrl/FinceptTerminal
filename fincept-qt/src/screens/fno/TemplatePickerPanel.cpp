@@ -154,14 +154,22 @@ void TemplatePickerPanel::on_category_changed(int index) {
     rebuild_list_for_category(active_category_);
 }
 
+static void update_template_item(QListWidgetItem* item, const StrategyTemplate& t) {
+    const auto label = [](const QString& text) {
+        return QCoreApplication::translate("OptionTemplate", text.toUtf8().constData());
+    };
+    item->setText(label(t.name) + "  —  " + label(t.outlook));
+    item->setToolTip(label(t.description));
+}
+
 void TemplatePickerPanel::rebuild_list_for_category(StrategyCategory cat) {
     list_->clear();
     for (const auto& t : catalog()) {
         if (t.category != cat)
             continue;
-        auto* item = new QListWidgetItem(t.name + "  —  " + t.outlook);
+        auto* item = new QListWidgetItem;
         item->setData(Qt::UserRole, t.id);
-        item->setToolTip(t.description);
+        update_template_item(item, t);
         list_->addItem(item);
     }
     selected_ = nullptr;
@@ -209,6 +217,11 @@ void TemplatePickerPanel::changeEvent(QEvent* event) {
 }
 
 void TemplatePickerPanel::retranslateUi() {
+    for (int i = 0; i < list_->count(); ++i) {
+        auto* item = list_->item(i);
+        if (const auto* t = fincept::services::options::find(item->data(Qt::UserRole).toString()))
+            update_template_item(item, *t);
+    }
     for (int i = 0; i < category_btns_.size() && i < 5; ++i)
         if (category_btns_.at(i))
             category_btns_.at(i)->setText(cat_label(i));

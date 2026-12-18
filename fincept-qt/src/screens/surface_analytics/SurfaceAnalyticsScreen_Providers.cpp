@@ -366,7 +366,7 @@ void SurfaceAnalyticsScreen::apply_risk_surfaces(const fincept::DatabentoOhlcvRe
         drawdown_data_.z.push_back(std::move(row));
     }
     real_data_charts_.insert(static_cast<int>(ChartType::Drawdown));
-    computed << QStringLiteral("Drawdown");
+    computed << tr("Drawdown");
 
     // ── Beta vs SPY over each trailing horizon ───────────────────────────────
     size_t spy = n;
@@ -384,7 +384,7 @@ void SurfaceAnalyticsScreen::apply_risk_surfaces(const fincept::DatabentoOhlcvRe
             beta_data_.z.push_back(std::move(row));
         }
         real_data_charts_.insert(static_cast<int>(ChartType::BetaSurface));
-        computed << QStringLiteral("Beta");
+        computed << tr("Beta");
     }
 
     // ── VaR of the equal-weight basket (historical simulation, % loss) ───────
@@ -425,7 +425,7 @@ void SurfaceAnalyticsScreen::apply_risk_surfaces(const fincept::DatabentoOhlcvRe
             var_data_.z.push_back(std::move(row));
         }
         real_data_charts_.insert(static_cast<int>(ChartType::VaR));
-        computed << QStringLiteral("VaR");
+        computed << tr("VaR");
     }
 
     // ── Correlation + PCA (need at least two assets) ─────────────────────────
@@ -446,7 +446,7 @@ void SurfaceAnalyticsScreen::apply_risk_surfaces(const fincept::DatabentoOhlcvRe
                 flat.push_back(float(corr[i][j]));
         corr_data_.z.push_back(std::move(flat)); // one slice: the whole fetched window
         real_data_charts_.insert(static_cast<int>(ChartType::Correlation));
-        computed << QStringLiteral("Correlation");
+        computed << tr("Correlation");
 
         std::vector<double> evals;
         std::vector<std::vector<double>> evecs;
@@ -475,7 +475,7 @@ void SurfaceAnalyticsScreen::apply_risk_surfaces(const fincept::DatabentoOhlcvRe
             pca_data_.z.push_back(std::move(row));
         }
         real_data_charts_.insert(static_cast<int>(ChartType::PCA));
-        computed << QStringLiteral("PCA");
+        computed << tr("PCA");
     }
 
     sync_synthetic_badge();

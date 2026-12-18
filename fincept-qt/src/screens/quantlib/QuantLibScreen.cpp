@@ -380,6 +380,13 @@ const QHash<QString, QStringList>& module_endpoints();
 // catalog lists 46), so the sidebar was quoting figures the screen could not
 // deliver.
 
+// Panel names are also filter and persistence keys. Localize only their visible labels.
+static QString ql_module_label(const QString& name) {
+    if (name.isEmpty())
+        return {};
+    return QCoreApplication::translate("QuantLibModule", name.toUtf8().constData());
+}
+
 static QList<QuantModule> build_modules() {
     QList<QuantModule> mods = {
         {"core",
@@ -685,14 +692,14 @@ QWidget* QuantLibScreen::create_sidebar() {
     for (int i = 0; i < modules_.size(); ++i) {
         const auto& m = modules_[i];
         auto* module_item = new QTreeWidgetItem(module_tree_);
-        module_item->setText(0, m.name.toUpper() + " (" + QString::number(m.endpoint_count) + ")");
+        module_item->setText(0, ql_module_label(m.name).toUpper() + " (" + QString::number(m.endpoint_count) + ")");
         module_item->setData(0, Qt::UserRole, i);
         module_item->setTextAlignment(1, Qt::AlignRight | Qt::AlignVCenter);
         module_item->setExpanded(i == 0);
 
         for (const auto& panel_name : m.panels) {
             auto* panel_item = new QTreeWidgetItem(module_item);
-            panel_item->setText(0, panel_name);
+            panel_item->setText(0, ql_module_label(panel_name));
             panel_item->setData(0, Qt::UserRole + 1, panel_name);
             panel_item->setTextAlignment(1, Qt::AlignRight | Qt::AlignVCenter);
         }
@@ -728,8 +735,8 @@ void QuantLibScreen::on_tree_item_clicked(QTreeWidgetItem* item) {
         // endpoint list never narrowed.
         active_panel_ = item->data(0, Qt::UserRole + 1).toString();
         on_module_changed(mod_idx);
-        status_panel_->setText(active_panel_);
-        center_title_->setText(modules_[mod_idx].name.toUpper() + " / " + active_panel_.toUpper());
+        status_panel_->setText(ql_module_label(active_panel_));
+        center_title_->setText(ql_module_label(modules_[mod_idx].name).toUpper() + " / " + ql_module_label(active_panel_).toUpper());
     }
 }
 
@@ -799,7 +806,7 @@ QWidget* QuantLibScreen::create_center_panel() {
     vl->setContentsMargins(16, 16, 16, 16);
     vl->setSpacing(12);
 
-    center_title_ = new QLabel(QStringLiteral("CORE"));
+    center_title_ = new QLabel(ql_module_label(QStringLiteral("Core")).toUpper());
     center_title_->setObjectName("qlCenterTitle");
     vl->addWidget(center_title_);
 
@@ -903,7 +910,7 @@ QWidget* QuantLibScreen::create_status_bar() {
     hl->addWidget(status_left_);
     hl->addStretch(1);
 
-    status_module_ = new QLabel(tr("MODULE: %1").arg(QStringLiteral("CORE")));
+    status_module_ = new QLabel(tr("MODULE: %1").arg(ql_module_label(QStringLiteral("Core")).toUpper()));
     status_module_->setObjectName("qlStatusText");
     hl->addWidget(status_module_);
 
@@ -929,8 +936,7 @@ void QuantLibScreen::changeEvent(QEvent* event) {
 }
 
 void QuantLibScreen::retranslateUi() {
-    // Fixed chrome. Module/panel/endpoint names are API-catalog data and are
-    // intentionally not translated.
+    // Keep endpoint paths and panel filter keys intact while refreshing their labels.
     if (header_title_)
         header_title_->setText(tr("QUANTLIB SUITE"));
     if (header_sub_) {
@@ -969,9 +975,19 @@ void QuantLibScreen::retranslateUi() {
         populate_panels(active_module_);
     refresh_plan_ui();
 
-    // Status module prefix (module name itself is data)
-    if (status_module_ && active_module_ >= 0 && active_module_ < modules_.size())
-        status_module_->setText(tr("MODULE: %1").arg(modules_[active_module_].name.toUpper()));
+    for (int i = 0; module_tree_ && i < module_tree_->topLevelItemCount(); ++i) {
+        auto* item = module_tree_->topLevelItem(i);
+        const auto& module = modules_.at(i);
+        item->setText(0, ql_module_label(module.name).toUpper() + " (" + QString::number(module.endpoint_count) + ")");
+        for (int j = 0; j < item->childCount(); ++j)
+            item->child(j)->setText(0, ql_module_label(module.panels.at(j)));
+    }
+    if (status_module_ && active_module_ >= 0 && active_module_ < modules_.size()) {
+        const auto name = ql_module_label(modules_[active_module_].name).toUpper();
+        status_module_->setText(tr("MODULE: %1").arg(name));
+        status_panel_->setText(ql_module_label(active_panel_));
+        center_title_->setText(active_panel_.isEmpty() ? name : name + " / " + ql_module_label(active_panel_).toUpper());
+    }
 }
 
 // ── Plan / access chrome ─────────────────────────────────────────────────────
@@ -1158,8 +1174,8 @@ void QuantLibScreen::on_module_changed(int index) {
     active_module_ = index;
 
     const auto& m = modules_[index];
-    status_module_->setText(tr("MODULE: %1").arg(m.name.toUpper()));
-    center_title_->setText(m.name.toUpper());
+    status_module_->setText(tr("MODULE: %1").arg(ql_module_label(m.name).toUpper()));
+    center_title_->setText(ql_module_label(m.name).toUpper());
 
     populate_panels(index);
     LOG_DEBUG("QuantLib", "Module: " + m.name);
@@ -1182,8 +1198,8 @@ void QuantLibScreen::on_endpoint_changed(int index) {
                 active_module_ = i;
                 active_panel_.clear();
                 status_panel_->clear();
-                status_module_->setText(tr("MODULE: %1").arg(modules_[i].name.toUpper()));
-                center_title_->setText(modules_[i].name.toUpper());
+                status_module_->setText(tr("MODULE: %1").arg(ql_module_label(modules_[i].name).toUpper()));
+                center_title_->setText(ql_module_label(modules_[i].name).toUpper());
                 break;
             }
         }
@@ -1297,7 +1313,7 @@ void QuantLibScreen::populate_panels(int module_index) {
             const QStringList eps = module_endpoints().value(m.id);
             total += int(eps.size());
             for (const auto& ep : eps) {
-                if (ep.contains(search, Qt::CaseInsensitive))
+                if (ep.contains(search, Qt::CaseInsensitive) || ql_endpoint_title(ep).contains(search, Qt::CaseInsensitive))
                     shown << ep;
             }
         }
@@ -1309,7 +1325,7 @@ void QuantLibScreen::populate_panels(int module_index) {
         bool filtered = false;
         shown = endpoints_for(module_index, active_panel_, &filtered);
         const int all = int(endpoints_for(module_index, QString()).size());
-        title = filtered ? tr("ENDPOINT — %1 (%2 of %3)").arg(active_panel_.toUpper()).arg(shown.size()).arg(all)
+        title = filtered ? tr("ENDPOINT — %1 (%2 of %3)").arg(ql_module_label(active_panel_).toUpper()).arg(shown.size()).arg(all)
                          : tr("ENDPOINT (%1)").arg(all);
     }
 
@@ -1801,13 +1817,13 @@ void QuantLibScreen::restore_state(const QVariantMap& state) {
             if (mod_item->data(0, Qt::UserRole).toInt() != active_module_)
                 continue;
             for (int c = 0; c < mod_item->childCount(); ++c) {
-                if (mod_item->child(c)->text(0) != panel)
+                if (mod_item->child(c)->data(0, Qt::UserRole + 1).toString() != panel)
                     continue;
                 mod_item->setExpanded(true);
                 module_tree_->setCurrentItem(mod_item->child(c));
                 active_panel_ = panel;
-                status_panel_->setText(active_panel_);
-                center_title_->setText(modules_[active_module_].name.toUpper() + " / " + active_panel_.toUpper());
+                status_panel_->setText(ql_module_label(active_panel_));
+                center_title_->setText(ql_module_label(modules_[active_module_].name).toUpper() + " / " + ql_module_label(active_panel_).toUpper());
                 // Re-apply the endpoint filter for the restored panel.
                 populate_panels(active_module_);
                 break;

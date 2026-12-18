@@ -23,6 +23,7 @@
 #include "services/options/DerivMarketData.h"
 #include "ui/theme/Theme.h"
 
+#include <QCoreApplication>
 #include <QFileDialog>
 #include <QFrame>
 #include <QHBoxLayout>
@@ -41,6 +42,12 @@
 namespace fincept::surface {
 
 using namespace fincept::ui;
+
+// Only labels from the bundled sample are localized. CSV and provider
+// labels (including contract names) always keep their original spelling.
+static QString surface_series_label(const std::string& label, bool sample) {
+    return sample ? QCoreApplication::translate("SurfaceSample", label.c_str()) : QString::fromStdString(label);
+}
 
 void SurfaceAnalyticsScreen::refresh_surface_bar() {
     auto* main_layout = qobject_cast<QVBoxLayout*>(layout());
@@ -342,6 +349,17 @@ void SurfaceAnalyticsScreen::update_chart() {
         }
 
         if (zptr && !zptr->empty()) {
+            if (!real_data_charts_.contains(static_cast<int>(active_chart_))) {
+                auto localize = [](auto& labels) {
+                    for (auto& label : labels)
+                        label = surface_series_label(label, true).toStdString();
+                };
+                if (active_chart_ == ChartType::CDSSpread || active_chart_ == ChartType::StressTestPnL ||
+                    active_chart_ == ChartType::CommodityForward || active_chart_ == ChartType::ContangoBackwardation)
+                    localize(r_labels);
+                if (active_chart_ == ChartType::StressTestPnL || active_chart_ == ChartType::FactorExposure)
+                    localize(c_labels);
+            }
             minmax(*zptr, mn, mx);
             surface_table_->show_generic_matrix(r_labels, c_labels, *zptr, mn, mx, div);
         }
@@ -355,31 +373,31 @@ void SurfaceAnalyticsScreen::update_chart() {
         case ChartType::Volatility: {
             minmax(vol_data_.z, mn, mx);
             auto sl = fmt_strikes(vol_data_.strikes), dl = fmt_dtes(vol_data_.expirations);
-            surface_3d_->set_surface(vol_data_.z, "STRIKE", "IV %", "DTE", mn, mx, false, &sl, &dl);
+            surface_3d_->set_surface(vol_data_.z, tr("STRIKE"), tr("IV %"), tr("DTE"), mn, mx, false, &sl, &dl);
             break;
         }
         case ChartType::DeltaSurface: {
             minmax(delta_data_.z, mn, mx);
             auto sl = fmt_strikes(delta_data_.strikes), dl = fmt_dtes(delta_data_.expirations);
-            surface_3d_->set_surface(delta_data_.z, "STRIKE", "DELTA", "DTE", mn, mx, false, &sl, &dl);
+            surface_3d_->set_surface(delta_data_.z, tr("STRIKE"), tr("DELTA"), tr("DTE"), mn, mx, false, &sl, &dl);
             break;
         }
         case ChartType::GammaSurface: {
             minmax(gamma_data_.z, mn, mx);
             auto sl = fmt_strikes(gamma_data_.strikes), dl = fmt_dtes(gamma_data_.expirations);
-            surface_3d_->set_surface(gamma_data_.z, "STRIKE", "GAMMA", "DTE", mn, mx, false, &sl, &dl);
+            surface_3d_->set_surface(gamma_data_.z, tr("STRIKE"), tr("GAMMA"), tr("DTE"), mn, mx, false, &sl, &dl);
             break;
         }
         case ChartType::VegaSurface: {
             minmax(vega_data_.z, mn, mx);
             auto sl = fmt_strikes(vega_data_.strikes), dl = fmt_dtes(vega_data_.expirations);
-            surface_3d_->set_surface(vega_data_.z, "STRIKE", "VEGA", "DTE", mn, mx, false, &sl, &dl);
+            surface_3d_->set_surface(vega_data_.z, tr("STRIKE"), tr("VEGA"), tr("DTE"), mn, mx, false, &sl, &dl);
             break;
         }
         case ChartType::ThetaSurface: {
             minmax(theta_data_.z, mn, mx);
             auto sl = fmt_strikes(theta_data_.strikes), dl = fmt_dtes(theta_data_.expirations);
-            surface_3d_->set_surface(theta_data_.z, "STRIKE", "THETA", "DTE", mn, mx, true, &sl, &dl);
+            surface_3d_->set_surface(theta_data_.z, tr("STRIKE"), tr("THETA"), tr("DTE"), mn, mx, true, &sl, &dl);
             break;
         }
         case ChartType::SkewSurface: {
@@ -395,13 +413,13 @@ void SurfaceAnalyticsScreen::update_chart() {
                 std::snprintf(b, 16, "%dD", e);
                 sl.push_back(b);
             }
-            surface_3d_->set_surface(skew_data_.z, "DELTA", "SKEW %", "DTE", mn, mx, true, &dl, &sl);
+            surface_3d_->set_surface(skew_data_.z, tr("DELTA"), tr("SKEW %"), tr("DTE"), mn, mx, true, &dl, &sl);
             break;
         }
         case ChartType::LocalVolSurface: {
             minmax(local_vol_data_.z, mn, mx);
             auto sl = fmt_strikes(local_vol_data_.strikes), dl = fmt_dtes(local_vol_data_.expirations);
-            surface_3d_->set_surface(local_vol_data_.z, "STRIKE", "LV %", "DTE", mn, mx, false, &sl, &dl);
+            surface_3d_->set_surface(local_vol_data_.z, tr("STRIKE"), tr("LV %"), tr("DTE"), mn, mx, false, &sl, &dl);
             break;
         }
         case ChartType::YieldCurve: {
@@ -414,47 +432,47 @@ void SurfaceAnalyticsScreen::update_chart() {
             }
             // Fetched data labels its rows with settlement dates; the sample has none.
             const bool dated = yield_data_.time_labels.size() == yield_data_.z.size();
-            surface_3d_->set_surface(yield_data_.z, "MATURITY", "YIELD %", dated ? "DATE" : "TIME", mn, mx, false,
+            surface_3d_->set_surface(yield_data_.z, tr("MATURITY"), tr("YIELD %"), dated ? tr("DATE") : tr("TIME"), mn, mx, false,
                                      &ml, dated ? &yield_data_.time_labels : nullptr);
             break;
         }
         case ChartType::SwaptionVol: {
             minmax(swaption_data_.z, mn, mx);
             auto tl = fmt_months(swaption_data_.swap_tenors), el = fmt_months(swaption_data_.option_expiries);
-            surface_3d_->set_surface(swaption_data_.z, "TENOR", "VOL bp", "EXPIRY", mn, mx, false, &tl, &el);
+            surface_3d_->set_surface(swaption_data_.z, tr("TENOR"), tr("VOL bp"), tr("EXPIRY"), mn, mx, false, &tl, &el);
             break;
         }
         case ChartType::CapFloorVol: {
             minmax(capfloor_data_.z, mn, mx);
             auto tl = fmt_months(capfloor_data_.maturities);
             auto sl = fmt_strikes(capfloor_data_.strikes);
-            surface_3d_->set_surface(capfloor_data_.z, "MATURITY", "VOL bp", "STRIKE", mn, mx, false, &tl, &sl);
+            surface_3d_->set_surface(capfloor_data_.z, tr("MATURITY"), tr("VOL bp"), tr("STRIKE"), mn, mx, false, &tl, &sl);
             break;
         }
         case ChartType::BondSpread: {
             minmax(bond_spread_data_.z, mn, mx);
             auto ml = fmt_months(bond_spread_data_.maturities);
-            surface_3d_->set_surface(bond_spread_data_.z, "MATURITY", "SPREAD bp", "RATING", mn, mx, false, &ml,
+            surface_3d_->set_surface(bond_spread_data_.z, tr("MATURITY"), tr("SPREAD bp"), tr("RATING"), mn, mx, false, &ml,
                                      nullptr);
             break;
         }
         case ChartType::OISBasis: {
             minmax(ois_data_.z, mn, mx);
             auto tl = fmt_months(ois_data_.tenors);
-            surface_3d_->set_surface(ois_data_.z, "TENOR", "BASIS bp", "TIME", mn, mx, true, &tl, nullptr);
+            surface_3d_->set_surface(ois_data_.z, tr("TENOR"), tr("BASIS bp"), tr("TIME"), mn, mx, true, &tl, nullptr);
             break;
         }
         case ChartType::RealYield: {
             minmax(real_yield_data_.z, mn, mx);
             auto ml = fmt_months(real_yield_data_.maturities);
-            surface_3d_->set_surface(real_yield_data_.z, "MATURITY", "REAL YLD %", "TIME", mn, mx, true, &ml, nullptr);
+            surface_3d_->set_surface(real_yield_data_.z, tr("MATURITY"), tr("REAL YLD %"), tr("TIME"), mn, mx, true, &ml, nullptr);
             break;
         }
         case ChartType::ForwardRate: {
             minmax(fwd_rate_data_.z, mn, mx);
             auto tl = fmt_months(fwd_rate_data_.start_tenors);
             auto fl = fmt_months(fwd_rate_data_.forward_periods);
-            surface_3d_->set_surface(fwd_rate_data_.z, "START TENOR", "FWD RATE %", "FWD PERIOD", mn, mx, false, &tl,
+            surface_3d_->set_surface(fwd_rate_data_.z, tr("START TENOR"), tr("FWD RATE %"), tr("FWD PERIOD"), mn, mx, false, &tl,
                                      &fl);
             break;
         }
@@ -471,7 +489,7 @@ void SurfaceAnalyticsScreen::update_chart() {
                 std::snprintf(b, 16, "%dD", t);
                 tl.push_back(b);
             }
-            surface_3d_->set_surface(fx_vol_data_.z, "TENOR", "VOL %", "DELTA", mn, mx, false, &dl, &tl);
+            surface_3d_->set_surface(fx_vol_data_.z, tr("TENOR"), tr("VOL %"), tr("DELTA"), mn, mx, false, &dl, &tl);
             break;
         }
         case ChartType::FXForwardPoints: {
@@ -480,30 +498,30 @@ void SurfaceAnalyticsScreen::update_chart() {
             const bool contracts = fx_fwd_data_.tenor_labels.size() == fx_fwd_data_.tenors.size() &&
                                    !fx_fwd_data_.tenor_labels.empty();
             auto tl = contracts ? fx_fwd_data_.tenor_labels : fmt_months(fx_fwd_data_.tenors);
-            surface_3d_->set_surface(fx_fwd_data_.z, contracts ? "CONTRACT" : "TENOR", "FWD PTS", "PAIR", mn, mx, true,
+            surface_3d_->set_surface(fx_fwd_data_.z, contracts ? tr("CONTRACT") : tr("TENOR"), tr("FWD PTS"), tr("PAIR"), mn, mx, true,
                                      &tl, &fx_fwd_data_.pairs);
             break;
         }
         case ChartType::CrossCurrencyBasis: {
             minmax(xccy_data_.z, mn, mx);
             auto tl = fmt_months(xccy_data_.tenors);
-            surface_3d_->set_surface(xccy_data_.z, "TENOR", "BASIS bp", "PAIR", mn, mx, true, &tl, nullptr);
+            surface_3d_->set_surface(xccy_data_.z, tr("TENOR"), tr("BASIS bp"), tr("PAIR"), mn, mx, true, &tl, nullptr);
             break;
         }
         case ChartType::CDSSpread: {
             minmax(cds_data_.z, mn, mx);
             auto tl = fmt_months(cds_data_.tenors);
-            surface_3d_->set_surface(cds_data_.z, "TENOR", "SPREAD bp", "ENTITY", mn, mx, false, &tl, nullptr);
+            surface_3d_->set_surface(cds_data_.z, tr("TENOR"), tr("SPREAD bp"), tr("ENTITY"), mn, mx, false, &tl, nullptr);
             break;
         }
         case ChartType::CreditTransition: {
             minmax(credit_trans_data_.z, mn, mx);
-            surface_3d_->set_surface(credit_trans_data_.z, "TO RATING", "PROB %", "FROM RATING", mn, mx, false);
+            surface_3d_->set_surface(credit_trans_data_.z, tr("TO RATING"), tr("PROB %"), tr("FROM RATING"), mn, mx, false);
             break;
         }
         case ChartType::RecoveryRate: {
             minmax(recovery_data_.z, mn, mx);
-            surface_3d_->set_surface(recovery_data_.z, "SECTOR", "RECOVERY %", "SENIORITY", mn, mx, false);
+            surface_3d_->set_surface(recovery_data_.z, tr("SECTOR"), tr("RECOVERY %"), tr("SENIORITY"), mn, mx, false);
             break;
         }
         case ChartType::CommodityForward: {
@@ -514,14 +532,14 @@ void SurfaceAnalyticsScreen::update_chart() {
                 std::snprintf(b, 8, "M%d", m);
                 ml.push_back(b);
             }
-            surface_3d_->set_surface(cmdty_fwd_data_.z, "CONTRACT", "PRICE", "COMMODITY", mn, mx, false, &ml, nullptr);
+            surface_3d_->set_surface(cmdty_fwd_data_.z, tr("CONTRACT"), tr("PRICE"), tr("COMMODITY"), mn, mx, false, &ml, nullptr);
             break;
         }
         case ChartType::CommodityVol: {
             minmax(cmdty_vol_data_.z, mn, mx);
             auto sl = fmt_strikes(cmdty_vol_data_.strikes);
             auto el = fmt_dtes(cmdty_vol_data_.expirations);
-            surface_3d_->set_surface(cmdty_vol_data_.z, "STRIKE", "VOL %", "EXPIRY", mn, mx, false, &sl, &el);
+            surface_3d_->set_surface(cmdty_vol_data_.z, tr("STRIKE"), tr("VOL %"), tr("EXPIRY"), mn, mx, false, &sl, &el);
             break;
         }
         case ChartType::CrackSpread: {
@@ -532,7 +550,7 @@ void SurfaceAnalyticsScreen::update_chart() {
                 std::snprintf(b, 8, "M%d", m);
                 ml.push_back(b);
             }
-            surface_3d_->set_surface(crack_data_.z, "CONTRACT", "SPREAD $/bbl", "PRODUCT", mn, mx, true, &ml, nullptr);
+            surface_3d_->set_surface(crack_data_.z, tr("CONTRACT"), tr("SPREAD $/bbl"), tr("PRODUCT"), mn, mx, true, &ml, nullptr);
             break;
         }
         case ChartType::ContangoBackwardation: {
@@ -543,7 +561,7 @@ void SurfaceAnalyticsScreen::update_chart() {
                 std::snprintf(b, 8, "M%d", m);
                 ml.push_back(b);
             }
-            surface_3d_->set_surface(contango_data_.z, "CONTRACT", "ROLL %", "COMMODITY", mn, mx, true, &ml, nullptr);
+            surface_3d_->set_surface(contango_data_.z, tr("CONTRACT"), tr("ROLL %"), tr("COMMODITY"), mn, mx, true, &ml, nullptr);
             break;
         }
         case ChartType::Correlation: {
@@ -564,32 +582,32 @@ void SurfaceAnalyticsScreen::update_chart() {
             for (int r = 0; r < n; r++)
                 for (int c = 0; c < n; c++)
                     slice[r][c] = last[r * n + c];
-            surface_3d_->set_surface(slice, "ASSET", "CORR", "ASSET", -1.f, 1.f, true);
+            surface_3d_->set_surface(slice, tr("ASSET"), tr("CORR"), tr("ASSET"), -1.f, 1.f, true);
             break;
         }
         case ChartType::PCA: {
             minmax(pca_data_.z, mn, mx);
-            surface_3d_->set_surface(pca_data_.z, "ASSET", "LOADING", "PC", mn, mx, true);
+            surface_3d_->set_surface(pca_data_.z, tr("ASSET"), tr("LOADING"), tr("PC"), mn, mx, true);
             break;
         }
         case ChartType::VaR: {
             minmax(var_data_.z, mn, mx);
-            surface_3d_->set_surface(var_data_.z, "HORIZON", "VaR %", "CONFIDENCE", mn, mx, false);
+            surface_3d_->set_surface(var_data_.z, tr("HORIZON"), tr("VaR %"), tr("CONFIDENCE"), mn, mx, false);
             break;
         }
         case ChartType::StressTestPnL: {
             minmax(stress_data_.z, mn, mx);
-            surface_3d_->set_surface(stress_data_.z, "PORTFOLIO", "P&L %", "SCENARIO", mn, mx, true);
+            surface_3d_->set_surface(stress_data_.z, tr("PORTFOLIO"), tr("P&L %"), tr("SCENARIO"), mn, mx, true);
             break;
         }
         case ChartType::FactorExposure: {
             minmax(factor_data_.z, mn, mx);
-            surface_3d_->set_surface(factor_data_.z, "FACTOR", "EXPOSURE", "ASSET", mn, mx, true);
+            surface_3d_->set_surface(factor_data_.z, tr("FACTOR"), tr("EXPOSURE"), tr("ASSET"), mn, mx, true);
             break;
         }
         case ChartType::LiquidityHeatmap: {
             minmax(liquidity_data_.z, mn, mx);
-            surface_3d_->set_surface(liquidity_data_.z, "TIME", "BID-ASK bp", "STRIKE", mn, mx, false);
+            surface_3d_->set_surface(liquidity_data_.z, tr("TIME"), tr("BID-ASK bp"), tr("STRIKE"), mn, mx, false);
             break;
         }
         case ChartType::Drawdown: {
@@ -600,7 +618,7 @@ void SurfaceAnalyticsScreen::update_chart() {
                 std::snprintf(b, 8, "%dD", w);
                 wl.push_back(b);
             }
-            surface_3d_->set_surface(drawdown_data_.z, "WINDOW", "DRAWDOWN %", "ASSET", mn, mx, false, &wl, nullptr);
+            surface_3d_->set_surface(drawdown_data_.z, tr("WINDOW"), tr("DRAWDOWN %"), tr("ASSET"), mn, mx, false, &wl, nullptr);
             break;
         }
         case ChartType::BetaSurface: {
@@ -611,13 +629,13 @@ void SurfaceAnalyticsScreen::update_chart() {
                 std::snprintf(b, 8, "%dD", h);
                 hl2.push_back(b);
             }
-            surface_3d_->set_surface(beta_data_.z, "HORIZON", "BETA", "ASSET", mn, mx, true, &hl2, nullptr);
+            surface_3d_->set_surface(beta_data_.z, tr("HORIZON"), tr("BETA"), tr("ASSET"), mn, mx, true, &hl2, nullptr);
             break;
         }
         case ChartType::ImpliedDividend: {
             minmax(impl_div_data_.z, mn, mx);
             auto el = fmt_dtes(impl_div_data_.expirations);
-            surface_3d_->set_surface(impl_div_data_.z, "EXPIRY", "DIV $", "SERIES", mn, mx, false, &el, nullptr);
+            surface_3d_->set_surface(impl_div_data_.z, tr("EXPIRY"), tr("DIV $"), tr("SERIES"), mn, mx, false, &el, nullptr);
             break;
         }
         case ChartType::InflationExpectations: {
@@ -628,7 +646,7 @@ void SurfaceAnalyticsScreen::update_chart() {
                 std::snprintf(b, 8, "%dY", h);
                 hl.push_back(b);
             }
-            surface_3d_->set_surface(inflation_data_.z, "HORIZON", "BREAKEVEN %", "TIME", mn, mx, false, &hl, nullptr);
+            surface_3d_->set_surface(inflation_data_.z, tr("HORIZON"), tr("BREAKEVEN %"), tr("TIME"), mn, mx, false, &hl, nullptr);
             break;
         }
         case ChartType::MonetaryPolicyPath: {
@@ -646,8 +664,8 @@ void SurfaceAnalyticsScreen::update_chart() {
                     ml.push_back(b);
                 }
             }
-            surface_3d_->set_surface(monetary_data_.z, monthly ? "MONTH" : "MEETING", "RATE %",
-                                     monthly ? "SERIES" : "CENTRAL BANK", mn, mx, false, &ml,
+            surface_3d_->set_surface(monetary_data_.z, monthly ? tr("MONTH") : tr("MEETING"), tr("RATE %"),
+                                     monthly ? tr("SERIES") : tr("CENTRAL BANK"), mn, mx, false, &ml,
                                      &monetary_data_.central_banks);
             break;
         }
@@ -856,53 +874,56 @@ void SurfaceAnalyticsScreen::update_line_view() {
             }
             // Fetched data: row 0 is the newest settlement date — name it.
             const QString title = yield_data_.time_labels.empty()
-                                      ? QStringLiteral("YIELD CURVE")
-                                      : QStringLiteral("YIELD CURVE  %1")
+                                      ? tr("YIELD CURVE")
+                                      : tr("YIELD CURVE  %1")
                                             .arg(QString::fromStdString(yield_data_.time_labels.front()));
-            surface_line_->set_curve(title, xs, ys, fmt_months_str(yield_data_.maturities), "Maturity (months)",
-                                     "Yield %");
+            surface_line_->set_curve(title, xs, ys, fmt_months_str(yield_data_.maturities), tr("Maturity (months)"),
+                                     tr("Yield %"));
             return;
         }
         case ChartType::ContangoBackwardation: {
             std::vector<SurfaceLineWidget::Series> series;
             for (size_t i = 0; i < contango_data_.commodities.size() && i < contango_data_.z.size(); ++i) {
                 SurfaceLineWidget::Series s;
-                s.name = QString::fromStdString(contango_data_.commodities[i]);
+                s.name = surface_series_label(contango_data_.commodities[i],
+                                             !real_data_charts_.contains(static_cast<int>(active_chart_)));
                 for (size_t k = 0; k < contango_data_.contract_months.size(); ++k)
                     s.x_values.push_back((float)contango_data_.contract_months[k]);
                 s.y_values.assign(contango_data_.z[i].begin(), contango_data_.z[i].end());
                 s.slot = static_cast<int>(i); // categorical chart colour, resolved at paint time
                 series.push_back(s);
             }
-            surface_line_->set_series("CONTANGO / BACKWARDATION", series, "Contract month", "Roll %");
+            surface_line_->set_series(tr("CONTANGO / BACKWARDATION"), series, tr("Contract month"), tr("Roll %"));
             return;
         }
         case ChartType::CommodityForward: {
             std::vector<SurfaceLineWidget::Series> series;
             for (size_t i = 0; i < cmdty_fwd_data_.commodities.size() && i < cmdty_fwd_data_.z.size(); ++i) {
                 SurfaceLineWidget::Series s;
-                s.name = QString::fromStdString(cmdty_fwd_data_.commodities[i]);
+                s.name = surface_series_label(cmdty_fwd_data_.commodities[i],
+                                             !real_data_charts_.contains(static_cast<int>(active_chart_)));
                 for (size_t k = 0; k < cmdty_fwd_data_.contract_months.size(); ++k)
                     s.x_values.push_back((float)cmdty_fwd_data_.contract_months[k]);
                 s.y_values.assign(cmdty_fwd_data_.z[i].begin(), cmdty_fwd_data_.z[i].end());
                 s.slot = static_cast<int>(i); // categorical chart colour, resolved at paint time
                 series.push_back(s);
             }
-            surface_line_->set_series("FUTURES TERM STRUCTURE", series, "Contract month", "Price");
+            surface_line_->set_series(tr("FUTURES TERM STRUCTURE"), series, tr("Contract month"), tr("Price"));
             return;
         }
         case ChartType::CrackSpread: {
             std::vector<SurfaceLineWidget::Series> series;
             for (size_t i = 0; i < crack_data_.spread_types.size() && i < crack_data_.z.size(); ++i) {
                 SurfaceLineWidget::Series s;
-                s.name = QString::fromStdString(crack_data_.spread_types[i]);
+                s.name = surface_series_label(crack_data_.spread_types[i],
+                                             !real_data_charts_.contains(static_cast<int>(active_chart_)));
                 for (size_t k = 0; k < crack_data_.contract_months.size(); ++k)
                     s.x_values.push_back((float)crack_data_.contract_months[k]);
                 s.y_values.assign(crack_data_.z[i].begin(), crack_data_.z[i].end());
                 s.slot = static_cast<int>(i); // categorical chart colour, resolved at paint time
                 series.push_back(s);
             }
-            surface_line_->set_series("CRACK / CRUSH SPREAD", series, "Contract month", "Spread $/bbl");
+            surface_line_->set_series(tr("CRACK / CRUSH SPREAD"), series, tr("Contract month"), tr("Spread $/bbl"));
             return;
         }
         case ChartType::FXForwardPoints: {
@@ -916,10 +937,10 @@ void SurfaceAnalyticsScreen::update_line_view() {
                 s.slot = static_cast<int>(i); // categorical chart colour, resolved at paint time
                 series.push_back(s);
             }
-            surface_line_->set_series("FX FORWARD POINTS", series,
-                                      fx_fwd_data_.tenor_labels.empty() ? "Tenor (months)"
-                                                                        : "Deferred contract (C+n, expiry order)",
-                                      "Fwd points");
+            surface_line_->set_series(tr("FX FORWARD POINTS"), series,
+                                      fx_fwd_data_.tenor_labels.empty() ? tr("Tenor (months)")
+                                                                        : tr("Deferred contract (C+n, expiry order)"),
+                                      tr("Fwd points"));
             return;
         }
         case ChartType::InflationExpectations: {
@@ -933,7 +954,7 @@ void SurfaceAnalyticsScreen::update_line_view() {
             QStringList xl;
             for (int h : inflation_data_.horizons)
                 xl << QString("%1Y").arg(h);
-            surface_line_->set_curve("INFLATION EXPECTATIONS", xs, ys, xl, "Horizon (years)", "Breakeven %",
+            surface_line_->set_curve(tr("INFLATION EXPECTATIONS"), xs, ys, xl, tr("Horizon (years)"), tr("Breakeven %"),
                                      QColor());
             return;
         }
@@ -948,10 +969,10 @@ void SurfaceAnalyticsScreen::update_line_view() {
                 s.slot = static_cast<int>(i); // categorical chart colour, resolved at paint time
                 series.push_back(s);
             }
-            surface_line_->set_series("RATE PATH", series,
-                                      monetary_data_.step_labels.empty() ? "Meetings ahead"
-                                                                         : "Contract months ahead (0 = current month)",
-                                      "Rate %");
+            surface_line_->set_series(tr("RATE PATH"), series,
+                                      monetary_data_.step_labels.empty() ? tr("Meetings ahead")
+                                                                         : tr("Contract months ahead (0 = current month)"),
+                                      tr("Rate %"));
             return;
         }
         default:

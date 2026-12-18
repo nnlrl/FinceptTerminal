@@ -268,14 +268,14 @@ void ScreenerSubTab::setup_ui() {
 
     ce_oi_min_ = new QSpinBox(header);
     ce_oi_min_->setRange(0, 1000);
-    ce_oi_min_->setSuffix(" L");
+    ce_oi_min_->setSuffix(tr(" L"));
     ce_oi_min_->setSingleStep(1);
     ce_oi_min_->setValue(0);
     add_kv(tr("CE OI ≥"), ce_oi_label_, ce_oi_min_);
 
     pe_oi_min_ = new QSpinBox(header);
     pe_oi_min_->setRange(0, 1000);
-    pe_oi_min_->setSuffix(" L");
+    pe_oi_min_->setSuffix(tr(" L"));
     pe_oi_min_->setSingleStep(1);
     pe_oi_min_->setValue(0);
     add_kv(tr("PE OI ≥"), pe_oi_label_, pe_oi_min_);
@@ -414,7 +414,7 @@ void ScreenerSubTab::label_oi_unit() {
         return;
     // US listed options are counted in contracts (a lakh — 100,000 — would filter out
     // nearly every US strike); NSE / BSE OI reads in lakhs of contracts.
-    const QString suffix = oi_us_ ? QStringLiteral(" ") + tr("contracts") : QStringLiteral(" L");
+    const QString suffix = oi_us_ ? QStringLiteral(" ") + tr("contracts") : tr(" L");
     const QString tip = oi_us_ ? tr("Open-interest floor in contracts (US listed options).")
                                : tr("Open-interest floor in lakhs of contracts (1 L = 100,000).");
     for (QSpinBox* box : {ce_oi_min_, pe_oi_min_}) {
