@@ -704,34 +704,7 @@ static void alt_enter_runs(QWidget* w, AltInvestmentsScreen* screen, void (AltIn
 // Cash-flow grid: date | type | amount | note. Pasted two-column data (date, signed amount) gets its
 // type from the sign; three columns may be (date, type, amount) or (date, amount, note).
 static QString alt_flow_type(const QString& raw) {
-    const QString v = raw.trimmed().toLower();
-    static const QHash<QString, QString> kTypes = {
-        {"call", "call"},
-        {"capital call", "call"},
-        {"contribution", "call"},
-        {"drawdown", "call"},
-        {"paid-in", "call"},
-        {"paid in", "call"},
-        {"investment", "call"},
-        {"distribution", "distribution"},
-        {"dist", "distribution"},
-        {"dist.", "distribution"},
-        {"return of capital", "distribution"},
-        {"proceeds", "distribution"},
-        {"nav", "nav"},
-        {"net asset value", "nav"},
-        {"valuation", "nav"},
-        {"value", "nav"},
-        {"residual value", "nav"},
-        {"fair value", "nav"},
-    };
-    if (v == alt_tr("Call").toLower())
-        return QStringLiteral("call");
-    if (v == alt_tr("Distribution").toLower())
-        return QStringLiteral("distribution");
-    if (v == alt_tr("NAV").toLower())
-        return QStringLiteral("nav");
-    return kTypes.value(v);
+    return alt::cash_flow_kind(raw, false);
 }
 
 static ui::DataGridEditor* alt_make_flow_grid(QWidget* parent) {
