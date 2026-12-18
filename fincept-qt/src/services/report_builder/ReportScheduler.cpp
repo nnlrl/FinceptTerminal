@@ -27,9 +27,6 @@ constexpr const char* kRsTag = "Research"; // the log tag of report_builder (log
 constexpr int kRsCheckMs = 60'000;
 constexpr int kRsMaxRuns = 60;
 
-QString rs_tr(const char* text, int n = -1) {
-    return QCoreApplication::translate("fincept::services::ReportScheduler", text, nullptr, n);
-}
 
 } // namespace
 
@@ -248,15 +245,15 @@ void ReportScheduler::pump() {
         while (runs_.size() > kRsMaxRuns)
             runs_.removeLast();
         save();
-        const QString title = r.title.isEmpty() ? rs_tr("Report") : r.title;
+        const QString title = r.title.isEmpty() ? tr("Report") : r.title;
         if (r.ok)
             ui::ToastService::instance().post(
                 r.warnings.isEmpty() ? ui::ToastService::Severity::Success : ui::ToastService::Severity::Warning,
-                rs_tr("Scheduled report “%1” written: %n file(s)", static_cast<int>(r.files.size())).arg(title),
+                tr("Scheduled report “%1” written: %n file(s)", nullptr, static_cast<int>(r.files.size())).arg(title),
                 QStringLiteral("report_builder"));
         else
             ui::ToastService::instance().post(ui::ToastService::Severity::Error,
-                                              rs_tr("Scheduled report “%1” failed: %2").arg(title, r.error),
+                                              tr("Scheduled report “%1” failed: %2").arg(title, r.error),
                                               QStringLiteral("report_builder"));
         emit run_finished(r);
         emit changed();

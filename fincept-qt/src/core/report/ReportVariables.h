@@ -20,6 +20,7 @@
 #include "core/report/ReportDocument.h"
 #include "core/report/ReportTableCodec.h"
 
+#include <QCoreApplication>
 #include <QHash>
 #include <QJsonArray>
 #include <QJsonObject>
@@ -97,7 +98,7 @@ inline QMap<QString, QString> context(const ReportMetadata& m) {
 /// The report's title as printed and listed ("{{symbol}} — Earnings preview" -> "AAPL — …").
 inline QString display_title(const ReportMetadata& m) {
     const QString t = substitute_once(m.title, m.variables).trimmed();
-    return t.isEmpty() ? QStringLiteral("Untitled Report") : t;
+    return t.isEmpty() ? QCoreApplication::translate("ReportLibrary", "Untitled Report") : t;
 }
 
 /// Every {{name}} in `text` (normalised, in order, without repeats).

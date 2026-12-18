@@ -1,3 +1,4 @@
+#include "screens/report_builder/ComponentToolbar.h"
 #include "screens/report_builder/PropertiesPanel.h"
 
 #include "core/config/AppPaths.h"
@@ -90,41 +91,40 @@ struct PpSource {
 };
 
 QVector<PpSource> pp_sources_for(const QString& type) {
-    auto T = [](const char* s) { return PropertiesPanel::tr(s); };
-    const PpSource none{QString(), T("None — typed by hand")};
+    const PpSource none{QString(), PropertiesPanel::tr("None — typed by hand")};
     if (type == QLatin1String("market_data"))
-        return {{QStringLiteral("quote"), T("Quote")}};
+        return {{QStringLiteral("quote"), PropertiesPanel::tr("Quote")}};
     if (type == QLatin1String("stats_block"))
         return {none,
-                {QStringLiteral("info"), T("Key statistics")},
-                {QStringLiteral("quote"), T("Quote")},
-                {QStringLiteral("quotes"), T("Quotes list")},
-                {QStringLiteral("watchlist"), T("Watchlist quotes")},
-                {QStringLiteral("portfolio:summary"), T("Portfolio performance")}};
+                {QStringLiteral("info"), PropertiesPanel::tr("Key statistics")},
+                {QStringLiteral("quote"), PropertiesPanel::tr("Quote")},
+                {QStringLiteral("quotes"), PropertiesPanel::tr("Quotes list")},
+                {QStringLiteral("watchlist"), PropertiesPanel::tr("Watchlist quotes")},
+                {QStringLiteral("portfolio:summary"), PropertiesPanel::tr("Portfolio performance")}};
     if (type == QLatin1String("table"))
         return {none,
-                {QStringLiteral("financials"), T("Financial statement")},
-                {QStringLiteral("peers"), T("Peer comparison")},
-                {QStringLiteral("news"), T("News for a symbol")},
-                {QStringLiteral("quotes"), T("Quotes list")},
-                {QStringLiteral("watchlist"), T("Watchlist quotes")},
-                {QStringLiteral("econ_calendar"), T("Economic calendar")},
-                {QStringLiteral("info"), T("Key statistics")},
-                {QStringLiteral("portfolio:holdings"), T("Portfolio holdings")}};
+                {QStringLiteral("financials"), PropertiesPanel::tr("Financial statement")},
+                {QStringLiteral("peers"), PropertiesPanel::tr("Peer comparison")},
+                {QStringLiteral("news"), PropertiesPanel::tr("News for a symbol")},
+                {QStringLiteral("quotes"), PropertiesPanel::tr("Quotes list")},
+                {QStringLiteral("watchlist"), PropertiesPanel::tr("Watchlist quotes")},
+                {QStringLiteral("econ_calendar"), PropertiesPanel::tr("Economic calendar")},
+                {QStringLiteral("info"), PropertiesPanel::tr("Key statistics")},
+                {QStringLiteral("portfolio:holdings"), PropertiesPanel::tr("Portfolio holdings")}};
     if (type == QLatin1String("chart"))
         return {none,
-                {QStringLiteral("history"), T("Price history")},
-                {QStringLiteral("financials"), T("Financial statement items (bars)")},
-                {QStringLiteral("portfolio:allocation"), T("Portfolio allocation")}};
+                {QStringLiteral("history"), PropertiesPanel::tr("Price history")},
+                {QStringLiteral("financials"), PropertiesPanel::tr("Financial statement items (bars)")},
+                {QStringLiteral("portfolio:allocation"), PropertiesPanel::tr("Portfolio allocation")}};
     if (type == QLatin1String("sparkline"))
-        return {none, {QStringLiteral("history"), T("Price history")}, {QStringLiteral("quote"), T("Quote")}};
+        return {none, {QStringLiteral("history"), PropertiesPanel::tr("Price history")}, {QStringLiteral("quote"), PropertiesPanel::tr("Quote")}};
     if (type == QLatin1String("list"))
         return {none,
-                {QStringLiteral("headlines"), T("Market headlines")},
-                {QStringLiteral("news"), T("News for a symbol")},
-                {QStringLiteral("quotes"), T("Quotes list")},
-                {QStringLiteral("watchlist"), T("Watchlist quotes")},
-                {QStringLiteral("econ_calendar"), T("Economic calendar")}};
+                {QStringLiteral("headlines"), PropertiesPanel::tr("Market headlines")},
+                {QStringLiteral("news"), PropertiesPanel::tr("News for a symbol")},
+                {QStringLiteral("quotes"), PropertiesPanel::tr("Quotes list")},
+                {QStringLiteral("watchlist"), PropertiesPanel::tr("Watchlist quotes")},
+                {QStringLiteral("econ_calendar"), PropertiesPanel::tr("Economic calendar")}};
     return {};
 }
 
@@ -372,7 +372,7 @@ void PropertiesPanel::show_document(const report::ReportMetadata& meta, const re
         {tr("Company"), meta.company.isEmpty() ? QStringLiteral("—") : meta.company},
         {tr("Date"), meta.date.isEmpty() ? QStringLiteral("—") : meta.date},
         {tr("Paper"), QStringLiteral("%1 %2").arg(meta.page_size, meta.landscape ? tr("landscape") : tr("portrait"))},
-        {tr("Theme"), theme.name},
+        {tr("Theme"), ComponentToolbar::theme_label(theme.name)},
         {tr("Blocks / pages"), QStringLiteral("%1 / %2").arg(blocks).arg(pages)},
         {tr("Variables"), [&meta]() {
              QStringList parts;
@@ -414,7 +414,7 @@ void PropertiesPanel::show_component(const ReportComponent& component) {
 
 void PropertiesPanel::build_editor(const ReportComponent& c) {
     const int id = c.id;
-    QString type_label = c.type;
+    QString type_label = ComponentToolbar::type_label(c.type);
     type_label.replace(QLatin1Char('_'), QLatin1Char(' '));
     auto* title = add_label(QStringLiteral("— %1 —").arg(type_label.toUpper()), "title");
     title->setAlignment(Qt::AlignCenter);
@@ -657,9 +657,7 @@ void PropertiesPanel::build_editor(const ReportComponent& c) {
         build_table_formats(c);
     } else if (type == QLatin1String("chart")) {
         add_label(tr("Chart type"));
-        QVector<QPair<QString, QString>> kinds;
-        for (const auto& k : rep::chart::kind_choices())
-            kinds.append({k.first, tr(k.second.toUtf8().constData())});
+        const auto kinds = rep::chart::kind_choices();
         QString kind = c.config.value(QStringLiteral("chart_type"), QStringLiteral("line"));
         if (kind == QLatin1String("pie") || kind == QLatin1String("donut") || kind == QLatin1String("candle") ||
             rep::chart::kind_name(rep::chart::kind_from_name(kind)) == kind) {
@@ -669,7 +667,7 @@ void PropertiesPanel::build_editor(const ReportComponent& c) {
         }
         combo_row(QStringLiteral("chart_type"), kinds, kind);
         add_label(tr("Title"));
-        line_editor(QStringLiteral("title"), c.config.value(QStringLiteral("title"), QStringLiteral("Chart")));
+        line_editor(QStringLiteral("title"), c.config.value(QStringLiteral("title"), tr("Chart")));
         if (!bound) {
             add_label(tr("Series — one per line: Name: 1, 2, 3   (add [right] for the right axis, [bar] / [line] / "
                          "[area] to mix kinds)"));
@@ -697,7 +695,7 @@ void PropertiesPanel::build_editor(const ReportComponent& c) {
             se->setAcceptRichText(false);
             se->setPlainText(series_text);
             se->setMaximumHeight(110);
-            se->setPlaceholderText(QStringLiteral("Revenue: 10, 12, 15\nMargin %: 21, 22, 24 [right] [line]"));
+            se->setPlaceholderText(tr("Revenue: 10, 12, 15\nMargin %: 21, 22, 24 [right] [line]"));
             editor_layout_->addWidget(se);
             if (!first_editor_)
                 first_editor_ = se;
@@ -745,7 +743,7 @@ void PropertiesPanel::build_editor(const ReportComponent& c) {
                 queue_edit(QStringLiteral("sample"), QString());
             });
             add_label(tr("Labels (comma separated)"));
-            line_editor(QStringLiteral("labels"), c.config.value(QStringLiteral("labels")), QStringLiteral("Jan,Feb,Mar,Apr"));
+            line_editor(QStringLiteral("labels"), c.config.value(QStringLiteral("labels")), tr("Jan,Feb,Mar,Apr"));
         }
         build_chart_options(c, bound);
         add_label(tr("Caption (optional)"));
@@ -754,11 +752,11 @@ void PropertiesPanel::build_editor(const ReportComponent& c) {
         spin_row(QStringLiteral("width"), 200, 760, c.config.value(QStringLiteral("width"), QStringLiteral("640")).toInt(), 20);
     } else if (type == QLatin1String("stats_block")) {
         add_label(tr("Block title"));
-        line_editor(QStringLiteral("title"), c.config.value(QStringLiteral("title"), QStringLiteral("Key Statistics")));
+        line_editor(QStringLiteral("title"), c.config.value(QStringLiteral("title"), tr("Key Statistics")));
         if (!bound) {
             add_label(tr("Figures (one per line, Label: Value)"));
             config_text(QStringLiteral("data"), c.config.value(QStringLiteral("data")), 200,
-                        QStringLiteral("P/E Ratio: 28.4\nDividend Yield: 0.51%"));
+                        tr("P/E Ratio: 28.4\nDividend Yield: 0.51%"));
         }
     } else if (type == QLatin1String("sparkline")) {
         add_label(tr("Label"));
@@ -1616,7 +1614,7 @@ void PropertiesPanel::build_chart_options(const ReportComponent& c, bool bound) 
     ev->setAcceptRichText(false);
     ev->setPlainText(lines.join(QLatin1Char('\n')));
     ev->setMaximumHeight(70);
-    ev->setPlaceholderText(QStringLiteral("2026-10-30 | Q3 results"));
+    ev->setPlaceholderText(tr("2026-10-30 | Q3 results"));
     connect(ev, &QTextEdit::textChanged, this, [this, ev]() {
         QJsonArray arr;
         for (const QString& line : ev->toPlainText().split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {

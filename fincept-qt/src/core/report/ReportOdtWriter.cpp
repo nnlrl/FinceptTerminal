@@ -16,6 +16,7 @@
 #include "core/report/ReportVariables.h"
 #include "core/report/ReportZipWriter.h"
 
+#include <QCoreApplication>
 #include <QHash>
 #include <QMap>
 #include <QPair>
@@ -946,7 +947,7 @@ void odt_chart(OdtCtx& x, const ReportComponent& c) {
     const auto it = x.assets->charts.constFind(c.id);
     if (it == x.assets->charts.cend())
         return;
-    const QString title = c.config.value(QStringLiteral("title"), QStringLiteral("Chart"));
+    const QString title = c.config.value(QStringLiteral("title"), QCoreApplication::translate("ReportRenderer", "Chart"));
     odt_start_p(x, {QStringLiteral("Report_20_Figure"), {}, {}});
     odt_frame(x, QStringLiteral("Chart"), c.id, *it, odt_display_px(c, *it, 640, 160, x.content_px(), 0.5), x.content_mm,
               title, false);
@@ -960,7 +961,7 @@ void odt_chart(OdtCtx& x, const ReportComponent& c) {
                  {QStringLiteral("Standard"),
                   {{QStringLiteral("fo:text-align"), QStringLiteral("center")}},
                   odt_font(x.pt(9), QString::fromLatin1(kOdtRed), true)},
-                 QStringLiteral("SAMPLE DATA — placeholder values from the template, replace before publishing"));
+                 QCoreApplication::translate("ReportRenderer", "SAMPLE DATA — placeholder values from the template, replace before publishing"));
 }
 
 void odt_sparkline(OdtCtx& x, const ReportComponent& c) {
@@ -1013,7 +1014,7 @@ void odt_image(OdtCtx& x, const ReportComponent& c) {
 void odt_stats(OdtCtx& x, const ReportComponent& c) {
     QXmlStreamWriter& w = *x.w;
     odt_para(x, {QStringLiteral("Report_20_Block_20_Title"), {}, {}},
-             c.config.value(QStringLiteral("title"), QStringLiteral("Key Statistics")));
+             c.config.value(QStringLiteral("title"), QCoreApplication::translate("ReportRenderer", "Key Statistics")));
     const QStringList lines = c.config.value(QStringLiteral("data")).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
     const QStringList tones = c.config.value(QStringLiteral("tones")).split(QLatin1Char(','));
     const QString border = QStringLiteral("0.45pt solid ") + odt_color(x.th().divider_color, "#cccccc");
@@ -1095,7 +1096,7 @@ void odt_market(OdtCtx& x, const ReportComponent& c) {
         return;
     QString detail;
     if (!high.isEmpty() && !low.isEmpty())
-        detail += QStringLiteral("H: ") + high + QStringLiteral("  L: ") + low + QStringLiteral("  ");
+        detail += QCoreApplication::translate("ReportRenderer", "H: ") + high + QCoreApplication::translate("ReportRenderer", "  L: ") + low + QStringLiteral("  ");
     if (!volume.isEmpty()) {
         bool ok = false;
         const double vol = QString(volume).remove(QLatin1Char(',')).toDouble(&ok);
@@ -1108,7 +1109,7 @@ void odt_market(OdtCtx& x, const ReportComponent& c) {
             else if (vol >= 1e3)
                 vs = QString::number(vol / 1e3, 'f', 1) + QLatin1Char('K');
         }
-        detail += QStringLiteral("Vol: ") + vs;
+        detail += QCoreApplication::translate("ReportRenderer", "Vol: ") + vs;
     }
     odt_start_p(x, p);
     odt_span(x, detail, odt_font(x.pt(10), x.meta_ink()));
@@ -1205,10 +1206,10 @@ void odt_list(OdtCtx& x, const ReportComponent& c) {
 }
 
 void odt_toc(OdtCtx& x) {
-    odt_para(x, {QStringLiteral("Contents_20_Heading"), {}, {}}, QStringLiteral("Table of Contents"));
+    odt_para(x, {QStringLiteral("Contents_20_Heading"), {}, {}}, QCoreApplication::translate("ReportRenderer", "Table of Contents"));
     if (x.headings.isEmpty()) {
         odt_para(x, {QStringLiteral("Standard"), {}, odt_font(x.pt(11), x.meta_ink(), false, true)},
-                 QStringLiteral("  (No headings found in document)"));
+                 QCoreApplication::translate("ReportRenderer", "  (No headings found in document)"));
         return;
     }
     for (int i = 0; i < x.headings.size(); ++i) {

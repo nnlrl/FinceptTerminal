@@ -23,9 +23,6 @@ namespace {
 
 constexpr const char* kRgTag = "Research"; // the log tag of report_builder (logging policy)
 
-QString rg_tr(const char* text, int n = -1) {
-    return QCoreApplication::translate("fincept::services::ReportRegenerator", text, nullptr, n);
-}
 
 } // namespace
 
@@ -85,7 +82,7 @@ void ReportRegenerator::use_open_report() {
     connect(&binder, &ReportDataBinder::batch_finished, once, [this, once](int, int failed) {
         once->deleteLater();
         if (failed > 0)
-            record_.warnings << rg_tr("%n data block(s) could not be refreshed and kept their last data.", failed);
+            record_.warnings << tr("%n data block(s) could not be refreshed and kept their last data.", nullptr, failed);
         doc_ = ReportBuilderService::instance().snapshot();
         export_next();
     });
@@ -138,17 +135,17 @@ void ReportRegenerator::apply_fetch(int component_id, const BindFetchResult& r, 
 
 void ReportRegenerator::save_copy_then_export() {
     if (failed_fetches_ > 0)
-        record_.warnings << rg_tr("%n data block(s) could not be refreshed and kept their last data.",
+        record_.warnings << tr("%n data block(s) could not be refreshed and kept their last data.", nullptr,
                                   failed_fetches_);
     const QString title = rep::vars::display_title(doc_.metadata);
     ReportLibrary::instance().save_checked(
         req_.report_id, title, doc_.to_json(false), doc_.revision, /*force=*/false, this,
         [this](const LibrarySaveOutcome& out) {
             if (out.conflict)
-                record_.warnings << rg_tr("The refreshed numbers were not saved into the library: the report was "
+                record_.warnings << tr("The refreshed numbers were not saved into the library: the report was "
                                           "changed on another computer meanwhile. The exported files have them.");
             else if (!out.ok)
-                record_.warnings << rg_tr("The refreshed numbers could not be saved into the library: %1").arg(out.error);
+                record_.warnings << tr("The refreshed numbers could not be saved into the library: %1").arg(out.error);
             else
                 doc_.revision = out.revision;
             export_next();
@@ -162,23 +159,23 @@ void ReportRegenerator::export_next() {
             QStringList refs;
             for (const QString& n : unresolved)
                 refs << QStringLiteral("{{%1}}").arg(n);
-            record_.warnings << rg_tr("Variables without a value were printed as typed: %1").arg(refs.join(QStringLiteral(", ")));
+            record_.warnings << tr("Variables without a value were printed as typed: %1").arg(refs.join(QStringLiteral(", ")));
         }
         if (req_.explicit_path.isEmpty() && !req_.folder.isEmpty() && !QDir().mkpath(req_.folder)) {
-            complete(false, rg_tr("The folder %1 cannot be created.").arg(req_.folder));
+            complete(false, tr("The folder %1 cannot be created.").arg(req_.folder));
             return;
         }
     }
     if (export_index_ >= req_.formats.size()) {
         complete(!record_.files.isEmpty() || req_.formats.isEmpty(), record_.files.isEmpty() && !req_.formats.isEmpty()
-                                                                         ? rg_tr("No file could be written.")
+                                                                         ? tr("No file could be written.")
                                                                          : QString());
         return;
     }
     const QString fmt_name = req_.formats[export_index_++];
     ExportJob::Format format;
     if (!ExportJob::format_from_name(fmt_name, &format)) {
-        record_.warnings << rg_tr("Unknown format “%1” skipped.").arg(fmt_name);
+        record_.warnings << tr("Unknown format “%1” skipped.").arg(fmt_name);
         export_next();
         return;
     }
@@ -190,7 +187,7 @@ void ReportRegenerator::export_next() {
         if (ok)
             record_.files << out;
         else if (!cancelled)
-            record_.warnings << rg_tr("%1 export failed: %2").arg(fmt_name.toUpper(), error);
+            record_.warnings << tr("%1 export failed: %2").arg(fmt_name.toUpper(), error);
         export_next();
     });
 }

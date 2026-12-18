@@ -198,7 +198,7 @@ inline Request request_of(const report::Binding& b, const QDate& today) {
     const QString date_text = b.param("date");
     r.anchor = parse_day(date_text, today);
     if (!r.anchor.isValid()) {
-        r.error = ec_tr("“%1” is not a date the economic calendar understands — use 2026-11-17 or 17 Nov 2026, "
+        r.error = QCoreApplication::translate("fincept::services::ReportDataBinder", "“%1” is not a date the economic calendar understands — use 2026-11-17 or 17 Nov 2026, "
                         "or leave it empty for today")
                       .arg(date_text.trimmed());
         return r;
@@ -223,7 +223,7 @@ inline Request request_of(const report::Binding& b, const QDate& today) {
     for (const QDate& d : r.days)
         reachable = reachable || std::abs(d.daysTo(today)) <= kReachDays;
     if (!reachable) {
-        r.error = ec_tr("the free economic calendar (Forex Factory) lists the current week only; this block asks "
+        r.error = QCoreApplication::translate("fincept::services::ReportDataBinder", "the free economic calendar (Forex Factory) lists the current week only; this block asks "
                         "for %1 — set its date to a day of this week, or leave it empty for today")
                       .arg(range_label(r));
         return r;

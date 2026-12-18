@@ -24,9 +24,21 @@ namespace {
 
 constexpr int kCtIdRole = Qt::UserRole + 1;
 
+} // namespace
+
+QString ComponentToolbar::theme_label(const QString& name) {
+    if (name == "Light Professional")
+        return tr("Light Professional");
+    if (name == "Dark Corporate")
+        return tr("Dark Corporate");
+    if (name == "Midnight Blue")
+        return tr("Midnight Blue");
+    return name;
+}
+
 // Translatable display label for a component type id. The id is the stable data key
 // emitted via add_component(); only the label is localized.
-QString ct_type_label(const QString& type) {
+QString ComponentToolbar::type_label(const QString& type) {
     if (type == "heading")
         return ComponentToolbar::tr("Heading");
     if (type == "text")
@@ -61,8 +73,6 @@ QString ct_type_label(const QString& type) {
         return ComponentToolbar::tr("Cover Page");
     return type;
 }
-
-} // namespace
 
 ComponentToolbar::ComponentToolbar(QWidget* parent) : QWidget(parent) {
     setObjectName(QStringLiteral("rbComponents"));
@@ -271,7 +281,7 @@ QPushButton* ComponentToolbar::make_action(QVBoxLayout* vl, const QString& text)
 }
 
 void ComponentToolbar::add_type_button(QVBoxLayout* layout, const QString& type) {
-    auto* btn = new QPushButton(ct_type_label(type), layout->parentWidget());
+    auto* btn = new QPushButton(type_label(type), layout->parentWidget());
     btn->setProperty("rbRole", QStringLiteral("add"));
     btn->setCursor(Qt::PointingHandCursor);
     connect(btn, &QPushButton::clicked, this, [this, type]() { emit add_component(type); });
@@ -373,7 +383,7 @@ void ComponentToolbar::retranslateUi() {
     font_size_->setToolTip(tr("Report body size (pt) — headings and tables scale with it"));
     set_component_style(bold_btn_->isEnabled(), bold_btn_->isChecked(), italic_btn_->isChecked());
     for (auto it = type_buttons_.constBegin(); it != type_buttons_.constEnd(); ++it)
-        it.value()->setText(ct_type_label(it.key()));
+        it.value()->setText(type_label(it.key()));
 }
 
 } // namespace fincept::screens

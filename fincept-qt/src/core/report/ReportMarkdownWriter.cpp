@@ -6,6 +6,7 @@
 #include "core/report/ReportTableFormat.h"
 #include "core/report/ReportVariables.h"
 
+#include <QCoreApplication>
 #include <QHash>
 #include <QMap>
 #include <QRegularExpression>
@@ -284,7 +285,7 @@ QString rmd_table_block(RmdCtx& x, const ReportComponent& c) {
 
 QString rmd_stats(const ReportComponent& c) {
     QStringList lines;
-    lines << QStringLiteral("**") + rmd_escape(c.config.value(QStringLiteral("title"), QStringLiteral("Key Statistics"))) +
+    lines << QStringLiteral("**") + rmd_escape(c.config.value(QStringLiteral("title"), QCoreApplication::translate("ReportRenderer", "Key Statistics"))) +
                  QStringLiteral("**");
     lines << QString();
     lines << QStringLiteral("| Metric | Value |") << QStringLiteral("| :--- | ---: |");
@@ -380,9 +381,9 @@ QString rmd_list(const ReportComponent& c) {
 
 QString rmd_toc(const RmdCtx& x) {
     QStringList lines;
-    lines << QStringLiteral("**Table of Contents**") << QString();
+    lines << QCoreApplication::translate("ReportRenderer", "**Table of Contents**") << QString();
     if (x.headings.isEmpty()) {
-        lines << QStringLiteral("*(No headings found in document)*");
+        lines << QCoreApplication::translate("ReportRenderer", "*(No headings found in document)*");
         return lines.join(QLatin1Char('\n'));
     }
     for (const outline::Heading& h : x.headings)
@@ -442,13 +443,13 @@ QString rmd_block(RmdCtx& x, const ReportComponent& c) {
         const auto it = x.assets->charts.constFind(c.id);
         if (it == x.assets->charts.cend())
             return {};
-        const QString title = c.config.value(QStringLiteral("title"), QStringLiteral("Chart")).trimmed();
+        const QString title = c.config.value(QStringLiteral("title"), QCoreApplication::translate("ReportRenderer", "Chart")).trimmed();
         const QString caption = c.config.value(QStringLiteral("caption")).trimmed();
         parts << rmd_image(x, QStringLiteral("chart"), c.id, *it, caption.isEmpty() ? title : caption);
         if (!caption.isEmpty())
             parts << rmd_italic(caption);
         if (c.config.value(QStringLiteral("sample")) == QLatin1String("1"))
-            parts << QStringLiteral("**SAMPLE DATA — placeholder values from the template, replace before publishing**");
+            parts << QCoreApplication::translate("ReportRenderer", "**SAMPLE DATA — placeholder values from the template, replace before publishing**");
     } else if (t == QLatin1String("sparkline")) {
         QStringList bits;
         const QString title = c.config.value(QStringLiteral("title")).trimmed();

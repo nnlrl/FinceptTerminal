@@ -722,6 +722,7 @@ void NotesDetailPane::retranslate() {
     // Empty
     QString title;
     if (empty_notebook_) {
+        empty_->setToolTip(QString());
         empty_->set_content(QStringLiteral("☰"), tr("Your research board"),
                             tr("Trade ideas, earnings prep and a daily journal as cards in a workflow. Link tickers "
                                "with $AAPL, set review dates, drag cards between lanes — everything saves as you type."),
@@ -731,8 +732,8 @@ void NotesDetailPane::retranslate() {
         QString t = empty_last_title_.trimmed();
         if (t.isEmpty())
             t = tr("Untitled note");
-        if (t.size() > 36)
-            t = t.left(35) + QChar(0x2026);
+        empty_->setToolTip(empty_last_id_ > 0 ? t : QString());
+        t = fontMetrics().elidedText(t, Qt::ElideRight, std::max(90, width() - 120));
         empty_->set_content(QStringLiteral("☰"), tr("No card selected"),
                             tr("Pick a card on the board, continue where you left off, or start a new one."),
                             empty_last_id_ > 0 ? tr("CONTINUE “%1”").arg(t) : tr("NEW NOTE"));
@@ -743,7 +744,7 @@ void NotesDetailPane::retranslate() {
         const QString id = b->property("template_id").toString();
         for (const auto& t : builtin_templates())
             if (t.id == id)
-                b->setText(ndp_escape(QCoreApplication::translate("NotesBoard", t.name.toUtf8().constData())));
+                b->setText(ndp_escape(t.name));
     }
     empty_keys_->setText(tr("N new card · Enter open · Space peek · Shift+arrows move · P pin · / search · "
                             "Del delete (with undo)"));

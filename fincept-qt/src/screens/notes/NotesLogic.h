@@ -20,6 +20,7 @@
 
 #include "storage/repositories/NoteBoardTypes.h"
 
+#include <QCoreApplication>
 #include <QDate>
 #include <QDateTime>
 #include <QHash>
@@ -745,36 +746,36 @@ struct TemplateDef {
 
 inline QVector<TemplateDef> builtin_templates() {
     QVector<TemplateDef> t = {
-        {QStringLiteral("trade_idea"), QStringLiteral("Trade idea"), QStringLiteral("TRADE_IDEA"),
+        {QStringLiteral("trade_idea"), QCoreApplication::translate("NotesBoard", "Trade idea"), QStringLiteral("TRADE_IDEA"),
          QStringLiteral("HIGH"), QStringLiteral("NEUTRAL"), QStringLiteral("trade idea"),
-         QStringLiteral("Trade idea: {{ticker}}"),
-         QStringLiteral("## Thesis\n{{cashtag}} — why this trade, and why now?\n\n"
+         QCoreApplication::translate("NotesBoard", "Trade idea: {{ticker}}"),
+         QCoreApplication::translate("NotesBoard", "## Thesis\n{{cashtag}} — why this trade, and why now?\n\n"
                         "## Setup\n- Timeframe: \n- Catalyst: \n\n"
                         "## Entry\n- Trigger / price: \n- Size: \n\n"
                         "## Stop\n- Invalidation level: \n- Why there: \n\n"
                         "## Target\n- Target 1: \n- Target 2: \n\n"
                         "## Risk\n- Risk per trade (R): \n- Reward / risk: \n- What would prove me wrong: \n")},
-        {QStringLiteral("earnings_prep"), QStringLiteral("Earnings prep"), QStringLiteral("EARNINGS"),
+        {QStringLiteral("earnings_prep"), QCoreApplication::translate("NotesBoard", "Earnings prep"), QStringLiteral("EARNINGS"),
          QStringLiteral("MEDIUM"), QStringLiteral("NEUTRAL"), QStringLiteral("earnings"),
-         QStringLiteral("Earnings prep: {{ticker}}"),
-         QStringLiteral("## Company\n{{cashtag}} — report date: \n\n"
+         QCoreApplication::translate("NotesBoard", "Earnings prep: {{ticker}}"),
+         QCoreApplication::translate("NotesBoard", "## Company\n{{cashtag}} — report date: \n\n"
                         "## Consensus\n| Metric | Consensus | My estimate |\n|---|---|---|\n| EPS |  |  |\n"
                         "| Revenue |  |  |\n| Guidance |  |  |\n\n"
                         "## What matters this quarter\n1. \n2. \n3. \n\n"
                         "## Implied move & positioning\n- Options implied move: \n- Positioning / sentiment: \n\n"
                         "## Plan\n- If it beats: \n- If it misses: \n")},
-        {QStringLiteral("daily_journal"), QStringLiteral("Daily journal"), QStringLiteral("GENERAL"),
+        {QStringLiteral("daily_journal"), QCoreApplication::translate("NotesBoard", "Daily journal"), QStringLiteral("GENERAL"),
          QStringLiteral("LOW"), QStringLiteral("NEUTRAL"), QStringLiteral("journal"),
-         QStringLiteral("Journal {{date}}"),
-         QStringLiteral("## Pre-market\n- Market tone: \n- Key levels: \n- Events today: \n\n"
+         QCoreApplication::translate("NotesBoard", "Journal {{date}}"),
+         QCoreApplication::translate("NotesBoard", "## Pre-market\n- Market tone: \n- Key levels: \n- Events today: \n\n"
                         "## Plan\n- [ ] Watchlist reviewed\n- [ ] Risk per trade set\n- [ ] Max daily loss: \n\n"
                         "## Trades\n| Ticker | Side | Entry | Exit | R | Notes |\n|---|---|---|---|---|---|\n"
                         "|  |  |  |  |  |  |\n\n"
                         "## Review\n- What went well: \n- What to improve: \n- Rule breaks: \n")},
-        {QStringLiteral("post_trade_review"), QStringLiteral("Post-trade review"), QStringLiteral("TRADE_IDEA"),
+        {QStringLiteral("post_trade_review"), QCoreApplication::translate("NotesBoard", "Post-trade review"), QStringLiteral("TRADE_IDEA"),
          QStringLiteral("MEDIUM"), QStringLiteral("NEUTRAL"), QStringLiteral("review"),
-         QStringLiteral("Review: {{ticker}}"),
-         QStringLiteral("## Trade\n{{cashtag}} — side:  · entry:  · exit:  · size: \n\n"
+         QCoreApplication::translate("NotesBoard", "Review: {{ticker}}"),
+         QCoreApplication::translate("NotesBoard", "## Trade\n{{cashtag}} — side:  · entry:  · exit:  · size: \n\n"
                         "## Result\n- P&L: \n- R multiple: \n\n"
                         "## Plan vs. execution\n- Did I follow the entry plan? \n- Did I respect the stop? \n"
                         "- Exit reason: \n\n"
@@ -795,7 +796,7 @@ inline QString fill_template(QString text, const QDate& date, const QString& tic
     const QString t = normalize_ticker(ticker);
     text.replace(QStringLiteral("{{date}}"), d);
     text.replace(QStringLiteral("{{ticker}}"), t.isEmpty() ? d : t);
-    text.replace(QStringLiteral("{{cashtag}}"), t.isEmpty() ? QStringLiteral("**Ticker:** ") : QLatin1Char('$') + t);
+    text.replace(QStringLiteral("{{cashtag}}"), t.isEmpty() ? QCoreApplication::translate("NotesBoard", "**Ticker:** ") : QLatin1Char('$') + t);
     return text;
 }
 

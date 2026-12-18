@@ -5841,6 +5841,338 @@ Yahoo 原始科目“%2” · %3</translation>
     </message>
 </context>
 <context>
+    <name>NotesBoard</name>
+    <message>
+        <source>Untitled note</source>
+        <translation>无标题笔记</translation>
+    </message>
+    <message>
+        <source>IDEA</source>
+        <translation>构想</translation>
+    </message>
+    <message>
+        <source>RESEARCHING</source>
+        <translation>研究中</translation>
+    </message>
+    <message>
+        <source>ACTIVE / IN POSITION</source>
+        <translation>进行中 / 持仓中</translation>
+    </message>
+    <message>
+        <source>REVIEW</source>
+        <translation>复盘</translation>
+    </message>
+    <message>
+        <source>CLOSED</source>
+        <translation>已结束</translation>
+    </message>
+    <message>
+        <source>ARCHIVED</source>
+        <translation>已归档</translation>
+    </message>
+    <message>
+        <source>CRITICAL</source>
+        <translation>紧急</translation>
+    </message>
+    <message>
+        <source>HIGH</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>MEDIUM</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>LOW</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>NO PRIORITY</source>
+        <translation>无优先级</translation>
+    </message>
+    <message>
+        <source>No text</source>
+        <translation>暂无正文</translation>
+    </message>
+    <message>
+        <source>BULL</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>BEAR</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>CHAT</source>
+        <translation>对话</translation>
+    </message>
+    <message>
+        <source>OVERDUE</source>
+        <translation>已逾期</translation>
+    </message>
+    <message>
+        <source>DUE</source>
+        <translation>已到期</translation>
+    </message>
+    <message>
+        <source>UNTITLED GROUP</source>
+        <translation>未命名分组</translation>
+    </message>
+    <message>
+        <source>Rename group…</source>
+        <translation>重命名分组…</translation>
+    </message>
+    <message>
+        <source>Remove group (cards stay)</source>
+        <translation>移除分组（保留卡片）</translation>
+    </message>
+    <message>
+        <source>Trade idea</source>
+        <translation>交易构想</translation>
+    </message>
+    <message>
+        <source>Trade idea: {{ticker}}</source>
+        <translation>交易构想：{{ticker}}</translation>
+    </message>
+    <message>
+        <source>## Thesis
+{{cashtag}} — why this trade, and why now?
+
+## Setup
+- Timeframe:&#32;
+- Catalyst:&#32;
+
+## Entry
+- Trigger / price:&#32;
+- Size:&#32;
+
+## Stop
+- Invalidation level:&#32;
+- Why there:&#32;
+
+## Target
+- Target 1:&#32;
+- Target 2:&#32;
+
+## Risk
+- Risk per trade (R):&#32;
+- Reward / risk:&#32;
+- What would prove me wrong:&#32;
+</source>
+        <translation>## 交易逻辑
+{{cashtag}} — 为什么要做这笔交易？为什么是现在？
+
+## 交易条件
+- 时间周期：
+- 催化因素：
+
+## 入场
+- 触发条件 / 价格：
+- 仓位：
+
+## 止损
+- 逻辑失效价位：
+- 选择此价位的原因：
+
+## 目标
+- 目标一：
+- 目标二：
+
+## 风险
+- 单笔风险（R）：
+- 盈亏比：
+- 哪些迹象能证明我判断有误：
+</translation>
+    </message>
+    <message>
+        <source>Earnings prep</source>
+        <translation>财报前瞻</translation>
+    </message>
+    <message>
+        <source>Earnings prep: {{ticker}}</source>
+        <translation>财报前瞻：{{ticker}}</translation>
+    </message>
+    <message>
+        <source>## Company
+{{cashtag}} — report date:&#32;
+
+## Consensus
+| Metric | Consensus | My estimate |
+|---|---|---|
+| EPS |  |  |
+| Revenue |  |  |
+| Guidance |  |  |
+
+## What matters this quarter
+1.&#32;
+2.&#32;
+3.&#32;
+
+## Implied move &amp; positioning
+- Options implied move:&#32;
+- Positioning / sentiment:&#32;
+
+## Plan
+- If it beats:&#32;
+- If it misses:&#32;
+</source>
+        <translation>## 公司
+{{cashtag}} — 财报发布日期：
+
+## 一致预期
+| 指标 | 一致预期 | 我的估计 |
+|---|---|---|
+| EPS |  |  |
+| 营收 |  |  |
+| 业绩指引 |  |  |
+
+## 本季度关注点
+1.&#32;
+2.&#32;
+3.&#32;
+
+## 隐含波动幅度与持仓
+- 期权隐含波动幅度：
+- 持仓 / 情绪：
+
+## 计划
+- 超预期时：
+- 低于预期时：
+</translation>
+    </message>
+    <message>
+        <source>Daily journal</source>
+        <translation>每日日志</translation>
+    </message>
+    <message>
+        <source>Journal {{date}}</source>
+        <translation>日志 {{date}}</translation>
+    </message>
+    <message>
+        <source>## Pre-market
+- Market tone:&#32;
+- Key levels:&#32;
+- Events today:&#32;
+
+## Plan
+- [ ] Watchlist reviewed
+- [ ] Risk per trade set
+- [ ] Max daily loss:&#32;
+
+## Trades
+| Ticker | Side | Entry | Exit | R | Notes |
+|---|---|---|---|---|---|
+|  |  |  |  |  |  |
+
+## Review
+- What went well:&#32;
+- What to improve:&#32;
+- Rule breaks:&#32;
+</source>
+        <translation>## 盘前
+- 市场基调：
+- 关键价位：
+- 今日事件：
+
+## 计划
+- [ ] 已查看自选股
+- [ ] 已设定单笔风险
+- [ ] 每日最大亏损：
+
+## 交易
+| 证券代码 | 方向 | 入场 | 离场 | R | 备注 |
+|---|---|---|---|---|---|
+|  |  |  |  |  |  |
+
+## 复盘
+- 做得好的地方：
+- 需要改进的地方：
+- 违反的规则：
+</translation>
+    </message>
+    <message>
+        <source>Post-trade review</source>
+        <translation>交易复盘</translation>
+    </message>
+    <message>
+        <source>Review: {{ticker}}</source>
+        <translation>复盘：{{ticker}}</translation>
+    </message>
+    <message>
+        <source>## Trade
+{{cashtag}} — side:  · entry:  · exit:  · size:&#32;
+
+## Result
+- P&amp;L:&#32;
+- R multiple:&#32;
+
+## Plan vs. execution
+- Did I follow the entry plan?&#32;
+- Did I respect the stop?&#32;
+- Exit reason:&#32;
+
+## What I learned
+-&#32;
+
+## Grade (A–F)
+- Setup:  · Execution:  · Management:&#32;
+</source>
+        <translation>## 交易
+{{cashtag}} — 方向：  · 入场：  · 离场：  · 仓位：
+
+## 结果
+- 盈亏：
+- R 倍数：
+
+## 计划与执行
+- 是否按计划入场？
+- 是否遵守止损规则？
+- 离场原因：
+
+## 经验教训
+-&#32;
+
+## 评级（A–F）
+- 交易条件：  · 执行：  · 管理：
+</translation>
+    </message>
+    <message>
+        <source>**Ticker:** </source>
+        <translation>**证券代码：** </translation>
+    </message>
+</context>
+<context>
+    <name>NotesEditor</name>
+    <message>
+        <source>Trade ideas</source>
+        <translation>交易构想</translation>
+    </message>
+    <message>
+        <source>Research</source>
+        <translation>研究</translation>
+    </message>
+    <message>
+        <source>Market analysis</source>
+        <translation>市场分析</translation>
+    </message>
+    <message>
+        <source>Earnings</source>
+        <translation>财报</translation>
+    </message>
+    <message>
+        <source>Economic</source>
+        <translation>经济</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>常规</translation>
+    </message>
+</context>
+<context>
     <name>NotesScreen</name>
     <message>
         <source>ALL NOTES</source>
@@ -23504,6 +23836,146 @@ It will be available in a future update.</source>
         <source>Del</source>
         <translation>删除</translation>
     </message>
+    <message>
+        <source>Save as template…</source>
+        <translation>另存为模板…</translation>
+    </message>
+    <message>
+        <source>Cover Page</source>
+        <translation>封面</translation>
+    </message>
+    <message>
+        <source>REPORT</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>New report</source>
+        <translation>新建报告</translation>
+    </message>
+    <message>
+        <source>Report library…</source>
+        <translation>报告库…</translation>
+    </message>
+    <message>
+        <source>Open file…</source>
+        <translation>打开文件…</translation>
+    </message>
+    <message>
+        <source>Recent files…</source>
+        <translation>最近的文件…</translation>
+    </message>
+    <message>
+        <source>Document info…</source>
+        <translation>文档信息…</translation>
+    </message>
+    <message>
+        <source>Page setup…</source>
+        <translation>页面设置…</translation>
+    </message>
+    <message>
+        <source>Templates…</source>
+        <translation>模板…</translation>
+    </message>
+    <message>
+        <source>Theme…</source>
+        <translation>主题…</translation>
+    </message>
+    <message>
+        <source>Variables…</source>
+        <translation>变量…</translation>
+    </message>
+    <message>
+        <source>Schedule…</source>
+        <translation>定时任务…</translation>
+    </message>
+    <message>
+        <source>AI DRAFTING</source>
+        <translation>AI 起草</translation>
+    </message>
+    <message>
+        <source>Executive summary…</source>
+        <translation>起草摘要…</translation>
+    </message>
+    <message>
+        <source>Suggest a title…</source>
+        <translation>推荐标题…</translation>
+    </message>
+    <message>
+        <source>ADD BLOCK</source>
+        <translation>添加内容块</translation>
+    </message>
+    <message>
+        <source>REPORT FONT</source>
+        <translation>报告字体</translation>
+    </message>
+    <message>
+        <source>Report typeface</source>
+        <translation>报告字体</translation>
+    </message>
+    <message>
+        <source>Report body size (pt) — headings and tables scale with it</source>
+        <translation>报告正文字号（磅），标题和表格会随之缩放</translation>
+    </message>
+    <message>
+        <source>Down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Live data block — out of date, Refresh Data updates it</source>
+        <translation>实时数据块已过期，点击“刷新数据”即可更新</translation>
+    </message>
+    <message>
+        <source>Live data block</source>
+        <translation>实时数据块</translation>
+    </message>
+    <message>
+        <source>Select a text block to make it bold or italic</source>
+        <translation>选择文本块后可设置粗体或斜体</translation>
+    </message>
+    <message>
+        <source>Bold — the selected block</source>
+        <translation>将所选内容块设为粗体</translation>
+    </message>
+    <message>
+        <source>Italic — the selected block</source>
+        <translation>将所选内容块设为斜体</translation>
+    </message>
+    <message>
+        <source>{{symbol}}, {{period}} and your own values, usable in any text</source>
+        <translation>可在任意文本中使用 {{symbol}}、{{period}} 和自定义变量</translation>
+    </message>
+    <message>
+        <source>Refresh and export this report automatically while the terminal is open</source>
+        <translation>终端打开时自动刷新并导出此报告</translation>
+    </message>
+    <message>
+        <source>Draft an executive summary from the report (you review it before it is added)</source>
+        <translation>根据报告起草摘要（经你确认后才会添加）</translation>
+    </message>
+    <message>
+        <source>Three title ideas from the report's content (nothing changes until you pick one)</source>
+        <translation>根据报告内容推荐三个标题（选定后才会修改）</translation>
+    </message>
+    <message>
+        <source>Light Professional</source>
+        <translation>浅色专业</translation>
+    </message>
+    <message>
+        <source>Dark Corporate</source>
+        <translation>深色商务</translation>
+    </message>
+    <message>
+        <source>Midnight Blue</source>
+        <translation>午夜蓝</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::ConfirmDeleteDialog</name>
@@ -34189,6 +34661,51 @@ HELP — About, Help Center, Contact Us, Terms of Service, Privacy Policy, Trade
 导航：按类别浏览页面，打开文档
 视图：全屏、专注模式、浮动面板、刷新页面和截屏
 帮助：关于、帮助中心、联系我们、服务条款、隐私政策、商标和检查更新</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::DocumentCanvas</name>
+    <message>
+        <source>This report is empty.
+Add blocks from the left panel, or open the Library to start from a template — the live-data templates fill themselves.</source>
+        <translation>报告暂无内容。
+从左侧面板添加内容块，或打开报告库选择模板。实时数据模板会自动填充。</translation>
+    </message>
+    <message>
+        <source>Fit width</source>
+        <translation>适应宽度</translation>
+    </message>
+    <message>
+        <source>Zoom out  (Ctrl+wheel)</source>
+        <translation>缩小（Ctrl+滚轮）</translation>
+    </message>
+    <message>
+        <source>Zoom in  (Ctrl+wheel)</source>
+        <translation>放大（Ctrl+滚轮）</translation>
+    </message>
+    <message>
+        <source>Fit the page to the width of the view</source>
+        <translation>调整页面以适应视图宽度</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>第 %1 页，共 %2 页</translation>
+    </message>
+    <message>
+        <source>landscape</source>
+        <translation>横向</translation>
+    </message>
+    <message>
+        <source>portrait</source>
+        <translation>纵向</translation>
+    </message>
+    <message>
+        <source>laying out pages…</source>
+        <translation>正在排版…</translation>
+    </message>
+    <message>
+        <source>print view</source>
+        <translation>打印预览</translation>
     </message>
 </context>
 <context>
@@ -55150,6 +55667,1042 @@ Matched to the feed topic "%1"</source>
         <source>TICKERS: %1</source>
         <translation>代码：%1</translation>
     </message>
+    <message>
+        <source>Untitled note</source>
+        <translation>无标题笔记</translation>
+    </message>
+    <message>
+        <source>ARCHIVED</source>
+        <translation>已归档</translation>
+    </message>
+    <message>
+        <source>No text</source>
+        <translation>暂无正文</translation>
+    </message>
+    <message>
+        <source>DUE</source>
+        <translation>已到期</translation>
+    </message>
+    <message>
+        <source>Tomorrow</source>
+        <translation>明天</translation>
+    </message>
+    <message>
+        <source>Next week</source>
+        <translation>下周</translation>
+    </message>
+    <message>
+        <source>Next month</source>
+        <translation>下月</translation>
+    </message>
+    <message>
+        <source>No review date</source>
+        <translation>无复盘日期</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Backtest %1</source>
+        <translation>回测 %1</translation>
+    </message>
+    <message>
+        <source>News for %1</source>
+        <translation>%1 相关新闻</translation>
+    </message>
+    <message>
+        <source>Trade ideas</source>
+        <translation>交易构想</translation>
+    </message>
+    <message>
+        <source>Earnings</source>
+        <translation>财报</translation>
+    </message>
+    <message>
+        <source>Export to folder…</source>
+        <translation>导出到文件夹…</translation>
+    </message>
+    <message>
+        <source>Archive</source>
+        <translation>归档</translation>
+    </message>
+    <message>
+        <source>Unarchive</source>
+        <translation>取消归档</translation>
+    </message>
+    <message>
+        <source>CATEGORY</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>PRIORITY</source>
+        <translation>优先级</translation>
+    </message>
+    <message>
+        <source>TICKERS</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Add tag</source>
+        <translation>添加标签</translation>
+    </message>
+    <message>
+        <source>EDITED</source>
+        <translation>编辑时间</translation>
+    </message>
+    <message>
+        <source>Group title</source>
+        <translation>分组标题</translation>
+    </message>
+    <message>
+        <source>Title of this group on the wall:</source>
+        <translation>笔记墙上此分组的标题：</translation>
+    </message>
+    <message>
+        <source>Search or command   $TICKER  #tag   new trade idea AAPL   group by ticker   ? help</source>
+        <translation>搜索或输入命令   $TICKER  #tag   new trade idea AAPL   group by ticker   ? 帮助</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>New card in the focused lane (N on the board, Ctrl+N anywhere)</source>
+        <translation>在当前列新建卡片（看板上按 N，任意位置按 Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>TEMPLATE</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>New card from a template (T on the board)</source>
+        <translation>从模板新建卡片（看板上按 T）</translation>
+    </message>
+    <message>
+        <source>BOARD</source>
+        <translation>看板</translation>
+    </message>
+    <message>
+        <source>Cards in lanes (Alt+1)</source>
+        <translation>分列显示卡片（Alt+1）</translation>
+    </message>
+    <message>
+        <source>WALL</source>
+        <translation>笔记墙</translation>
+    </message>
+    <message>
+        <source>Free-form wall: place, group and zoom (Alt+2)</source>
+        <translation>自由排列、分组和缩放（Alt+2）</translation>
+    </message>
+    <message>
+        <source>LIST</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Sortable table (Alt+3)</source>
+        <translation>可排序的表格（Alt+3）</translation>
+    </message>
+    <message>
+        <source>Lanes by status, category, ticker, priority, tag or date (G on the board)</source>
+        <translation>按状态、类别、证券代码、优先级、标签或日期分列（看板上按 G）</translation>
+    </message>
+    <message>
+        <source>IMPORT</source>
+        <translation>导入</translation>
+    </message>
+    <message>
+        <source>Import Markdown / text files as notes</source>
+        <translation>将 Markdown 或文本文件导入为笔记</translation>
+    </message>
+    <message>
+        <source>Export the selection or the board as Markdown</source>
+        <translation>将所选笔记或整个看板导出为 Markdown</translation>
+    </message>
+    <message>
+        <source>DETAIL</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Show the detail pane (Ctrl+Shift+D)</source>
+        <translation>显示详情窗格（Ctrl+Shift+D）</translation>
+    </message>
+    <message>
+        <source>FILTER</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <source>PINNED</source>
+        <translation>已置顶</translation>
+    </message>
+    <message>
+        <source>Only pinned notes (the dashboard's favourites)</source>
+        <translation>仅显示置顶笔记（仪表盘收藏）</translation>
+    </message>
+    <message>
+        <source>HAS TICKER</source>
+        <translation>有关联代码</translation>
+    </message>
+    <message>
+        <source>Only notes that link a ticker</source>
+        <translation>仅显示关联了证券代码的笔记</translation>
+    </message>
+    <message>
+        <source>Only notes whose review date has come</source>
+        <translation>仅显示已到复盘日期的笔记</translation>
+    </message>
+    <message>
+        <source>FROM CHAT</source>
+        <translation>来自对话</translation>
+    </message>
+    <message>
+        <source>Only notes saved from a Chat Mode run</source>
+        <translation>仅显示从 Chat Mode 运行记录保存的笔记</translation>
+    </message>
+    <message>
+        <source>Show archived notes (an ARCHIVED lane when grouped by status)</source>
+        <translation>显示已归档笔记（按状态分组时单列为“已归档”）</translation>
+    </message>
+    <message>
+        <source>CLEAR</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Clear the search and every filter of this board</source>
+        <translation>清除此看板的搜索和全部筛选条件</translation>
+    </message>
+    <message>
+        <source>NOTES</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>Notes in the notebook (archived ones not counted). Click: clear the filters.</source>
+        <translation>笔记本中的笔记（不含已归档笔记）。点击清除筛选。</translation>
+    </message>
+    <message>
+        <source>ACTIVE IDEAS</source>
+        <translation>活跃构想</translation>
+    </message>
+    <message>
+        <source>Open notes in IDEA, RESEARCHING or ACTIVE. Click: show only those.</source>
+        <translation>处于构想、研究中或进行中状态的笔记。点击仅显示这些笔记。</translation>
+    </message>
+    <message>
+        <source>DUE FOR REVIEW</source>
+        <translation>待复盘</translation>
+    </message>
+    <message>
+        <source>Open notes whose review date is today or past. Click: show only those.</source>
+        <translation>今天到期或已逾期的未结束笔记。点击仅显示这些笔记。</translation>
+    </message>
+    <message>
+        <source>Pinned notes (the dashboard's favourites). Click: show only those.</source>
+        <translation>置顶笔记（仪表盘收藏）。点击仅显示这些笔记。</translation>
+    </message>
+    <message>
+        <source>Distinct tickers linked by notes, with how many are up / down today among those with a quote. Click: notes with a ticker, by ticker.</source>
+        <translation>笔记关联的证券数量（去重），以及其中有行情的证券今日上涨和下跌的数量。点击按代码显示关联笔记。</translation>
+    </message>
+    <message>
+        <source>EDITED THIS WEEK</source>
+        <translation>本周编辑</translation>
+    </message>
+    <message>
+        <source>Notes edited in the last 7 days. Click: show only those.</source>
+        <translation>过去 7 天编辑过的笔记。点击仅显示这些笔记。</translation>
+    </message>
+    <message>
+        <source>OLDEST UNREVIEWED</source>
+        <translation>最长未复盘</translation>
+    </message>
+    <message>
+        <source>Days since the open note you looked at longest ago (edited or marked reviewed). Click: open notes untouched for 30 days or more.</source>
+        <translation>未结束笔记中，距离上次编辑或复盘最久的天数。点击查看至少 30 天未处理的笔记。</translation>
+    </message>
+    <message>
+        <source>Notes board</source>
+        <translation>笔记看板</translation>
+    </message>
+    <message>
+        <source>+ Add card</source>
+        <translation>+ 添加卡片</translation>
+    </message>
+    <message>
+        <source>+ New card</source>
+        <translation>+ 新建卡片</translation>
+    </message>
+    <message>
+        <source>N or double-click adds a card to this lane. Drag cards here to move them.</source>
+        <translation>按 N 或双击可在此列添加卡片。将卡片拖到此处即可移动。</translation>
+    </message>
+    <message>
+        <source>Notes wall</source>
+        <translation>笔记墙</translation>
+    </message>
+    <message>
+        <source>FIT</source>
+        <translation>适应窗口</translation>
+    </message>
+    <message>
+        <source>SNAP</source>
+        <translation>吸附</translation>
+    </message>
+    <message>
+        <source>DRAW GROUP</source>
+        <translation>框选分组</translation>
+    </message>
+    <message>
+        <source>Zoom in (Ctrl+=)</source>
+        <translation>放大（Ctrl+=）</translation>
+    </message>
+    <message>
+        <source>Zoom out (Ctrl+-)</source>
+        <translation>缩小（Ctrl+-）</translation>
+    </message>
+    <message>
+        <source>Actual size (Ctrl+0)</source>
+        <translation>实际大小（Ctrl+0）</translation>
+    </message>
+    <message>
+        <source>Fit every card (F)</source>
+        <translation>显示全部卡片（F）</translation>
+    </message>
+    <message>
+        <source>Drag a box on empty space to make a titled group</source>
+        <translation>在空白处拖出矩形，创建带标题的分组</translation>
+    </message>
+    <message>
+        <source>Snap cards to the grid</source>
+        <translation>将卡片吸附到网格</translation>
+    </message>
+    <message>
+        <source>Drag cards anywhere · Ctrl+wheel zoom · Space+drag or middle button pan · arrows nudge · double-click empty space for a new card</source>
+        <translation>拖动卡片 · Ctrl+滚轮缩放 · 空格+拖动或中键平移 · 方向键微调 · 双击空白处新建卡片</translation>
+    </message>
+    <message>
+        <source>Notes list</source>
+        <translation>笔记列表</translation>
+    </message>
+    <message>
+        <source>Loading notes…</source>
+        <translation>正在加载笔记…</translation>
+    </message>
+    <message>
+        <source>Boards</source>
+        <translation>看板</translation>
+    </message>
+    <message>
+        <source>New board…</source>
+        <translation>新建看板…</translation>
+    </message>
+    <message>
+        <source>Duplicate this board…</source>
+        <translation>复制此看板…</translation>
+    </message>
+    <message>
+        <source>Rename this board…</source>
+        <translation>重命名此看板…</translation>
+    </message>
+    <message>
+        <source>Move this board up</source>
+        <translation>上移此看板</translation>
+    </message>
+    <message>
+        <source>Move this board down</source>
+        <translation>下移此看板</translation>
+    </message>
+    <message>
+        <source>Delete this board…</source>
+        <translation>删除此看板…</translation>
+    </message>
+    <message>
+        <source>Boards cannot be saved: the database is older than this build</source>
+        <translation>数据库版本过旧，无法保存看板</translation>
+    </message>
+    <message>
+        <source>Templates</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>My templates</source>
+        <translation>我的模板</translation>
+    </message>
+    <message>
+        <source>Save the open note as a template…</source>
+        <translation>将当前笔记另存为模板…</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Status (workflow)</source>
+        <translation>状态（工作流）</translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation>优先级</translation>
+    </message>
+    <message>
+        <source>Ticker</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Date edited</source>
+        <translation>编辑日期</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Expand every lane</source>
+        <translation>展开所有列</translation>
+    </message>
+    <message>
+        <source>Reset lane order</source>
+        <translation>重置列顺序</translation>
+    </message>
+    <message>
+        <source>Selected notes (%1) to the File Manager</source>
+        <translation>将所选笔记（%1 篇）导出到文件管理器</translation>
+    </message>
+    <message>
+        <source>Selected notes (%1) to a folder…</source>
+        <translation>将所选笔记（%1 篇）导出到文件夹…</translation>
+    </message>
+    <message>
+        <source>This board (%1 notes) to the File Manager</source>
+        <translation>将此看板（%1 篇笔记）导出到文件管理器</translation>
+    </message>
+    <message>
+        <source>This board (%1 notes) to a folder…</source>
+        <translation>将此看板（%1 篇笔记）导出到文件夹…</translation>
+    </message>
+    <message>
+        <source>Any priority</source>
+        <translation>不限优先级</translation>
+    </message>
+    <message>
+        <source>Any tag</source>
+        <translation>不限标签</translation>
+    </message>
+    <message>
+        <source>Any time</source>
+        <translation>不限时间</translation>
+    </message>
+    <message>
+        <source>Edited today</source>
+        <translation>今天编辑过</translation>
+    </message>
+    <message>
+        <source>Edited in the last 7 days</source>
+        <translation>近 7 天编辑过</translation>
+    </message>
+    <message>
+        <source>Edited in the last 30 days</source>
+        <translation>近 30 天编辑过</translation>
+    </message>
+    <message>
+        <source>Edited in the last 90 days</source>
+        <translation>近 90 天编辑过</translation>
+    </message>
+    <message>
+        <source>UNSAVED</source>
+        <translation>未保存</translation>
+    </message>
+    <message>
+        <source>SAVING…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>Not saved — the local database refused the write</source>
+        <translation>未保存，本地数据库拒绝写入</translation>
+    </message>
+    <message>
+        <source>NOT SAVED</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>A note could not be saved to the local database. Its text is kept in the editor.</source>
+        <translation>无法将笔记保存到本地数据库。正文仍保留在编辑器中。</translation>
+    </message>
+    <message>
+        <source>SAVED %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>Some changes could not be written to the local database.</source>
+        <translation>部分更改无法写入本地数据库。</translation>
+    </message>
+    <message>
+        <source>UNDO</source>
+        <translation>撤销</translation>
+    </message>
+    <message numerus="yes">
+        <source>Archived %n note(s) — turn on ARCHIVED to see them.</source>
+        <translation>
+            <numerusform>已归档 %n 篇笔记。启用“已归档”即可查看。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Restored %n note(s) from the archive.</source>
+        <translation>
+            <numerusform>已从归档恢复 %n 篇笔记。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n card(s) moved to %1</source>
+        <translation>
+            <numerusform>已将 %n 张卡片移至%1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Marked reviewed.</source>
+        <translation>已标记为已复盘。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Tag for %n note(s) (comma-separate several):</source>
+        <translation>
+            <numerusform>为 %n 篇笔记添加标签（多个标签用英文逗号分隔）：</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>$%1 is already linked to “%2”.</source>
+        <translation>“%2”已关联 $%1。</translation>
+    </message>
+    <message>
+        <source>Linked $%1 to “%2”.</source>
+        <translation>已将 $%1 关联到“%2”。</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>The note could not be duplicated.</source>
+        <translation>无法创建笔记副本。</translation>
+    </message>
+    <message>
+        <source>Delete notes</source>
+        <translation>删除笔记</translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete %n notes? You can undo this for a few seconds.</source>
+        <translation>
+            <numerusform>要删除 %n 篇笔记吗？几秒内可撤销。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Deleted “%1”</source>
+        <translation>已删除“%1”</translation>
+    </message>
+    <message numerus="yes">
+        <source>Deleted %n note(s)</source>
+        <translation>
+            <numerusform>已删除 %n 篇笔记</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Some notes could not be deleted from the local database.</source>
+        <translation>部分笔记无法从本地数据库删除。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Export %n note(s) to folder</source>
+        <translation>
+            <numerusform>将 %n 篇笔记导出到文件夹</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Exported %n note(s) to the File Manager.</source>
+        <translation>
+            <numerusform>已将 %n 篇笔记导出到文件管理器。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Exported %n note(s) to %1</source>
+        <translation>
+            <numerusform>已将 %n 篇笔记导出到 %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be written.</source>
+        <translation>
+            <numerusform>有 %n 篇笔记写入失败。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Import notes</source>
+        <translation>导入笔记</translation>
+    </message>
+    <message>
+        <source>Markdown and text (*.md *.markdown *.txt);;All files (*)</source>
+        <translation>Markdown 和文本文件 (*.md *.markdown *.txt);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Nothing was imported — the files could not be read.</source>
+        <translation>无法读取文件，未导入任何笔记。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Imported %n note(s).</source>
+        <translation>
+            <numerusform>已导入 %n 篇笔记。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) skipped.</source>
+        <translation>
+            <numerusform>已跳过 %n 个文件。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save as template</source>
+        <translation>另存为模板</translation>
+    </message>
+    <message>
+        <source>Template name:</source>
+        <translation>模板名称：</translation>
+    </message>
+    <message>
+        <source>Template “%1” saved — find it under TEMPLATE.</source>
+        <translation>已保存模板“%1”，可在“模板”中找到。</translation>
+    </message>
+    <message>
+        <source>The template could not be saved.</source>
+        <translation>无法保存模板。</translation>
+    </message>
+    <message>
+        <source>Revert note</source>
+        <translation>还原笔记</translation>
+    </message>
+    <message>
+        <source>Put this note back the way it was when you opened it?
+Everything changed since then is discarded.</source>
+        <translation>要将笔记还原到打开时的版本吗？
+此后的所有更改都将丢失。</translation>
+    </message>
+    <message>
+        <source>Write something first — an empty note has nothing to export.</source>
+        <translation>请先输入内容，空笔记无法导出。</translation>
+    </message>
+    <message>
+        <source>Open in Equity Research</source>
+        <translation>在个股研究中打开</translation>
+    </message>
+    <message>
+        <source>Open chart / order ticket (Equity Trading)</source>
+        <translation>打开图表 / 下单面板（股票交易）</translation>
+    </message>
+    <message>
+        <source>Open in Watchlist</source>
+        <translation>在自选股中打开</translation>
+    </message>
+    <message>
+        <source>Send to link group %1 (%2)</source>
+        <translation>发送到联动组 %1（%2）</translation>
+    </message>
+    <message>
+        <source>Show notes linked to $%1</source>
+        <translation>显示关联 $%1 的笔记</translation>
+    </message>
+    <message>
+        <source>Copy ticker</source>
+        <translation>复制证券代码</translation>
+    </message>
+    <message>
+        <source>Open	Enter</source>
+        <translation>打开	Enter</translation>
+    </message>
+    <message>
+        <source>Quick peek	Space</source>
+        <translation>速览	Space</translation>
+    </message>
+    <message>
+        <source>Duplicate	Ctrl+D</source>
+        <translation>创建副本	Ctrl+D</translation>
+    </message>
+    <message>
+        <source>Pin	P</source>
+        <translation>置顶	P</translation>
+    </message>
+    <message>
+        <source>Unpin	P</source>
+        <translation>取消置顶	P</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Review on</source>
+        <translation>复盘日期</translation>
+    </message>
+    <message>
+        <source>Add tag…</source>
+        <translation>添加标签…</translation>
+    </message>
+    <message>
+        <source>Export to File Manager</source>
+        <translation>导出到文件管理器</translation>
+    </message>
+    <message>
+        <source>Delete	Del</source>
+        <translation>删除	Del</translation>
+    </message>
+    <message>
+        <source>New card here	N</source>
+        <translation>在此新建卡片	N</translation>
+    </message>
+    <message>
+        <source>New from template</source>
+        <translation>从模板新建</translation>
+    </message>
+    <message>
+        <source>Collapse lane</source>
+        <translation>折叠此列</translation>
+    </message>
+    <message>
+        <source>Expand lane</source>
+        <translation>展开此列</translation>
+    </message>
+    <message>
+        <source>Set soft limit…</source>
+        <translation>设置提醒上限…</translation>
+    </message>
+    <message>
+        <source>Move lane left</source>
+        <translation>左移此列</translation>
+    </message>
+    <message>
+        <source>Move lane right</source>
+        <translation>右移此列</translation>
+    </message>
+    <message>
+        <source>Date lanes follow the last edit — cards can only be reordered inside a lane.</source>
+        <translation>日期列由上次编辑时间决定，只能在同一列内调整卡片顺序。</translation>
+    </message>
+    <message>
+        <source>“%1” mentions $%2 in its text, so it stays in a ticker lane. Remove $%2 from the text first.</source>
+        <translation>“%1”正文中提到了 $%2，因此会保留在证券代码列。请先从正文中移除 $%2。</translation>
+    </message>
+    <message>
+        <source>Pick a priority lane — every note has a priority.</source>
+        <translation>请选择优先级列，每篇笔记都需要优先级。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Moved %n card(s) to %1</source>
+        <translation>
+            <numerusform>已将 %n 张卡片移至%1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>ENTER  new card%1</source>
+        <translation>Enter  新建卡片%1</translation>
+    </message>
+    <message>
+        <source>ENTER  new card “%1”</source>
+        <translation>Enter  新建卡片“%1”</translation>
+    </message>
+    <message>
+        <source>ENTER  new %1%2</source>
+        <translation>Enter  新建%1%2</translation>
+    </message>
+    <message>
+        <source>ENTER  group lanes by %1</source>
+        <translation>Enter  按%1分列</translation>
+    </message>
+    <message>
+        <source>ENTER  switch to the %1 view</source>
+        <translation>Enter  切换到%1视图</translation>
+    </message>
+    <message>
+        <source>ENTER  open the note titled “%1”</source>
+        <translation>Enter  打开笔记“%1”</translation>
+    </message>
+    <message>
+        <source>ENTER  switch to the board “%1”</source>
+        <translation>Enter  切换到看板“%1”</translation>
+    </message>
+    <message>
+        <source>ENTER  toggle the %1 filter</source>
+        <translation>Enter  切换%1筛选</translation>
+    </message>
+    <message>
+        <source>ENTER  clear the search and filters</source>
+        <translation>Enter  清除搜索和筛选</translation>
+    </message>
+    <message>
+        <source>ENTER  list the commands</source>
+        <translation>Enter  列出命令</translation>
+    </message>
+    <message>
+        <source>No note titled “%1”.</source>
+        <translation>找不到标题为“%1”的笔记。</translation>
+    </message>
+    <message>
+        <source>No board named “%1”. Make one from the BOARD menu.</source>
+        <translation>找不到名为“%1”的看板。可从“看板”菜单新建。</translation>
+    </message>
+    <message>
+        <source>Notes commands</source>
+        <translation>笔记命令</translation>
+    </message>
+    <message>
+        <source>Type in the command field (/ focuses it) and press Enter:
+
+  words, $AAPL, #macro      search (live while typing; quotes force a search)
+  new                       a blank card in the focused lane
+  new &lt;title&gt; / new $NVDA   a card with that title / ticker
+  new trade idea AAPL       trade idea, earnings prep, journal, post-trade review
+  group by ticker           status, category, ticker, priority, tag, date
+  view wall / board / list  switch the view (Alt+1 / 2 / 3)
+  open &lt;title&gt;              open a note by its title
+  board &lt;name&gt;              switch to a named board
+  filter pinned             pinned, ticker, due, linked, archived, high, week, stale …
+  clear                     clear the search and filters
+
+On the board: arrows move, Shift+arrows move the card, Enter opens, N new card, Space peek, P pin, Del delete (Ctrl+Z undoes), T template, G group, Ctrl+Enter full editor.</source>
+        <translation>在命令栏输入（按 / 聚焦），然后按 Enter：
+
+  关键词、$AAPL、#macro      实时搜索（加引号强制搜索）
+  new                       在当前列新建空白卡片
+  new &lt;标题&gt; / new $NVDA     按标题或证券代码新建卡片
+  new trade idea AAPL       可用模板：trade idea、earnings prep、journal、post-trade review
+  group by ticker           分组依据：status、category、ticker、priority、tag、date
+  view wall / board / list  切换视图（Alt+1 / 2 / 3）
+  open &lt;标题&gt;               按标题打开笔记
+  board &lt;名称&gt;              切换到指定看板
+  filter pinned             筛选：pinned、ticker、due、linked、archived、high、week、stale 等
+  clear                     清除搜索和筛选
+
+看板快捷键：方向键移动焦点，Shift+方向键移动卡片，Enter 打开，N 新建，空格速览，P 置顶，Del 删除（Ctrl+Z 撤销），T 模板，G 分组，Ctrl+Enter 完整编辑器。</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>Could not load notes from the local database: %1</source>
+        <translation>无法从本地数据库加载笔记：%1</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>NO TICKER</source>
+        <translation>无关联代码</translation>
+    </message>
+    <message>
+        <source>UNTAGGED</source>
+        <translation>无标签</translation>
+    </message>
+    <message>
+        <source>TODAY</source>
+        <translation>今天</translation>
+    </message>
+    <message>
+        <source>THIS WEEK</source>
+        <translation>本周</translation>
+    </message>
+    <message>
+        <source>EARLIER</source>
+        <translation>更早</translation>
+    </message>
+    <message>
+        <source>%1 archived</source>
+        <translation>已归档 %1 篇</translation>
+    </message>
+    <message>
+        <source>%1 in position</source>
+        <translation>持仓中 %1 篇</translation>
+    </message>
+    <message>
+        <source>%1 overdue</source>
+        <translation>已逾期 %1 篇</translation>
+    </message>
+    <message>
+        <source>none overdue</source>
+        <translation>无逾期</translation>
+    </message>
+    <message>
+        <source>dashboard favourites</source>
+        <translation>仪表盘收藏</translation>
+    </message>
+    <message>
+        <source>today</source>
+        <translation>今天</translation>
+    </message>
+    <message>
+        <source>no quotes yet</source>
+        <translation>暂无行情</translation>
+    </message>
+    <message>
+        <source>last 7 days</source>
+        <translation>近 7 天</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>All notes</source>
+        <translation>全部笔记</translation>
+    </message>
+    <message>
+        <source>Journal</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>Untitled board</source>
+        <translation>无标题看板</translation>
+    </message>
+    <message>
+        <source>%1 / %2 NOTES</source>
+        <translation>%1 / %2 篇笔记</translation>
+    </message>
+    <message>
+        <source>LOADING…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>%1 SELECTED</source>
+        <translation>已选 %1 篇</translation>
+    </message>
+    <message>
+        <source>BY STATUS</source>
+        <translation>按状态</translation>
+    </message>
+    <message>
+        <source>BY CATEGORY</source>
+        <translation>按类别</translation>
+    </message>
+    <message>
+        <source>BY TICKER</source>
+        <translation>按证券代码</translation>
+    </message>
+    <message>
+        <source>BY PRIORITY</source>
+        <translation>按优先级</translation>
+    </message>
+    <message>
+        <source>BY TAG</source>
+        <translation>按标签</translation>
+    </message>
+    <message>
+        <source>BY DATE</source>
+        <translation>按日期</translation>
+    </message>
+    <message>
+        <source>NO LIVE QUOTES</source>
+        <translation>暂无实时行情</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n LIVE QUOTE(S)</source>
+        <translation>
+            <numerusform>%n 条实时行情</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Quotes are subscribed only for cards on screen (up to 40) and the open note, and only while this tab is visible.</source>
+        <translation>仅在此标签页可见时，订阅屏幕内的卡片（最多 40 张）和当前打开笔记的行情。</translation>
+    </message>
+    <message>
+        <source>SAVED</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>BOARD: %1</source>
+        <translation>看板：%1</translation>
+    </message>
+    <message>
+        <source>Named boards: each keeps its filters, grouping, lane order and wall layout</source>
+        <translation>每个命名看板独立保留筛选、分组、列顺序和笔记墙布局</translation>
+    </message>
+    <message>
+        <source>TICKER</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>TAG</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>DATE</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>GROUP: %1</source>
+        <translation>分组：%1</translation>
+    </message>
+    <message>
+        <source>PRIORITY: %1</source>
+        <translation>优先级：%1</translation>
+    </message>
+    <message>
+        <source>TAG: #%1</source>
+        <translation>标签：#%1</translation>
+    </message>
+    <message>
+        <source>EDITED: %1D</source>
+        <translation>编辑：近 %1 天</translation>
+    </message>
+    <message>
+        <source>Click to start one here. N adds a blank card.</source>
+        <translation>点击在此新建，按 N 添加空白卡片。</translation>
+    </message>
+    <message>
+        <source>BOARD NOT SAVED</source>
+        <translation>看板未保存</translation>
+    </message>
+    <message>
+        <source>Board changes (status, order, review dates) could not be written to the local database.</source>
+        <translation>看板更改（状态、顺序、复盘日期）无法写入本地数据库。</translation>
+    </message>
+    <message>
+        <source>Name of the new board:</source>
+        <translation>新看板名称：</translation>
+    </message>
+    <message>
+        <source>New board</source>
+        <translation>新建看板</translation>
+    </message>
+    <message>
+        <source>Duplicate board</source>
+        <translation>复制看板</translation>
+    </message>
+    <message>
+        <source>Name of the copy:</source>
+        <translation>副本名称：</translation>
+    </message>
+    <message>
+        <source>Board name:</source>
+        <translation>看板名称：</translation>
+    </message>
+    <message>
+        <source>Rename board</source>
+        <translation>重命名看板</translation>
+    </message>
+    <message>
+        <source>Delete board</source>
+        <translation>删除看板</translation>
+    </message>
+    <message>
+        <source>Delete the board “%1”? Its filters, lane order and wall layout are removed; the notes stay in the notebook.</source>
+        <translation>要删除看板“%1”吗？其筛选条件、列顺序和笔记墙布局将移除，笔记仍保留在笔记本中。</translation>
+    </message>
+    <message>
+        <source>Soft limit</source>
+        <translation>提醒上限</translation>
+    </message>
+    <message>
+        <source>Mark the lane “%1” when it holds more cards than (0 = no limit):</source>
+        <translation>当“%1”列中的卡片数超过以下数量时标记该列（0 表示不限）：</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::NotificationsSection</name>
@@ -62178,6 +63731,1126 @@ Heading components.</source>
     <message>
         <source>Delete</source>
         <translation>删除</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>Variables…</source>
+        <translation>变量…</translation>
+    </message>
+    <message>
+        <source>landscape</source>
+        <translation>横向</translation>
+    </message>
+    <message>
+        <source>portrait</source>
+        <translation>纵向</translation>
+    </message>
+    <message>
+        <source>Report theme…</source>
+        <translation>报告主题…</translation>
+    </message>
+    <message>
+        <source>{{symbol}}, {{period}} and your own: values that every text of the report can use</source>
+        <translation>可在报告的任意文本中使用 {{symbol}}、{{period}} 和自定义变量</translation>
+    </message>
+    <message>
+        <source>Document</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Click a block on the page to edit it, or change the report's settings here.</source>
+        <translation>单击页面上的内容块进行编辑，或在此修改报告设置。</translation>
+    </message>
+    <message>
+        <source>Add blocks from the left panel, or start from a template.</source>
+        <translation>从左侧面板添加内容块，或从模板开始。</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>作者</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Paper</source>
+        <translation>纸张</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>主题</translation>
+    </message>
+    <message>
+        <source>Blocks / pages</source>
+        <translation>内容块 / 页数</translation>
+    </message>
+    <message>
+        <source>Variables</source>
+        <translation>变量</translation>
+    </message>
+    <message>
+        <source>Library</source>
+        <translation>报告库</translation>
+    </message>
+    <message>
+        <source>Library + %1</source>
+        <translation>报告库 + %1</translation>
+    </message>
+    <message>
+        <source>Stored</source>
+        <translation>保存位置</translation>
+    </message>
+    <message>
+        <source>not saved yet</source>
+        <translation>尚未保存</translation>
+    </message>
+    <message>
+        <source>THIS REPORT</source>
+        <translation>当前报告</translation>
+    </message>
+    <message>
+        <source>EDIT DOCUMENT INFO</source>
+        <translation>编辑文档信息</translation>
+    </message>
+    <message>
+        <source>PAGE SETUP</source>
+        <translation>页面设置</translation>
+    </message>
+    <message>
+        <source>Heading text</source>
+        <translation>标题文字</translation>
+    </message>
+    <message>
+        <source>Section title</source>
+        <translation>章节标题</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>级别</translation>
+    </message>
+    <message>
+        <source>1 — section</source>
+        <translation>1 — 章</translation>
+    </message>
+    <message>
+        <source>2 — subsection</source>
+        <translation>2 — 节</translation>
+    </message>
+    <message>
+        <source>3 — minor</source>
+        <translation>3 — 小节</translation>
+    </message>
+    <message>
+        <source>Text (Markdown: **bold**, *italic*, - lists, # headings)</source>
+        <translation>文本（Markdown：**粗体**、*斜体*、- 列表、# 标题）</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>样式</translation>
+    </message>
+    <message>
+        <source>Body text</source>
+        <translation>正文</translation>
+    </message>
+    <message>
+        <source>Small print / caption</source>
+        <translation>小字 / 图注</translation>
+    </message>
+    <message>
+        <source>Content</source>
+        <translation>内容</translation>
+    </message>
+    <message>
+        <source>Items (filled by the data source)</source>
+        <translation>条目（由数据源填充）</translation>
+    </message>
+    <message>
+        <source>Items (one per line)</source>
+        <translation>条目（每行一项）</translation>
+    </message>
+    <message>
+        <source>Danger</source>
+        <translation>危险</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Heading (optional)</source>
+        <translation>标题（可选）</translation>
+    </message>
+    <message>
+        <source>e.g. Key risk</source>
+        <translation>例如：主要风险</translation>
+    </message>
+    <message>
+        <source>Table title (optional)</source>
+        <translation>表格标题（可选）</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>行数</translation>
+    </message>
+    <message>
+        <source>Cols</source>
+        <translation>列数</translation>
+    </message>
+    <message>
+        <source>Cells (first row = header)</source>
+        <translation>单元格（首行为表头）</translation>
+    </message>
+    <message>
+        <source>Header %1</source>
+        <translation>表头 %1</translation>
+    </message>
+    <message>
+        <source>Paste table from clipboard</source>
+        <translation>从剪贴板粘贴表格</translation>
+    </message>
+    <message>
+        <source>Paste cells copied from Excel or a web page (tab or comma separated)</source>
+        <translation>粘贴从 Excel 或网页复制的单元格（用制表符或英文逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Import CSV file…</source>
+        <translation>导入 CSV 文件…</translation>
+    </message>
+    <message>
+        <source>Read a .csv or .tsv file into this table (first 200 rows)</source>
+        <translation>将 .csv 或 .tsv 文件读入此表（前 200 行）</translation>
+    </message>
+    <message>
+        <source>Import CSV</source>
+        <translation>导入 CSV</translation>
+    </message>
+    <message>
+        <source>CSV / TSV (*.csv *.tsv *.txt)</source>
+        <translation>CSV / TSV 文件 (*.csv *.tsv *.txt)</translation>
+    </message>
+    <message>
+        <source>Showing the first %1 of %2 rows.</source>
+        <translation>共 %2 行，显示前 %1 行。</translation>
+    </message>
+    <message>
+        <source>The cells are filled by the data source below. Unbind to edit them by hand.</source>
+        <translation>单元格由下方的数据源填充。解除绑定后可手动编辑。</translation>
+    </message>
+    <message>
+        <source>Note under the table (optional)</source>
+        <translation>表下注释（可选）</translation>
+    </message>
+    <message>
+        <source>e.g. USD millions</source>
+        <translation>例如：百万美元</translation>
+    </message>
+    <message>
+        <source>Chart type</source>
+        <translation>图表类型</translation>
+    </message>
+    <message>
+        <source>Series — one per line: Name: 1, 2, 3   (add [right] for the right axis, [bar] / [line] / [area] to mix kinds)</source>
+        <translation>数据系列（每行一个）：名称: 1, 2, 3   （加 [right] 使用右轴，加 [bar] / [line] / [area] 混合图表类型）</translation>
+    </message>
+    <message>
+        <source>Labels (comma separated)</source>
+        <translation>标签（用英文逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Caption (optional)</source>
+        <translation>图注（可选）</translation>
+    </message>
+    <message>
+        <source>Width (px)</source>
+        <translation>宽度（像素）</translation>
+    </message>
+    <message>
+        <source>Block title</source>
+        <translation>内容块标题</translation>
+    </message>
+    <message>
+        <source>Figures (one per line, Label: Value)</source>
+        <translation>数据（每行一项，格式为 标签: 值）</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Current value</source>
+        <translation>当前值</translation>
+    </message>
+    <message>
+        <source>Change %</source>
+        <translation>涨跌幅（%）</translation>
+    </message>
+    <message>
+        <source>e.g. +2.34</source>
+        <translation>例如：+2.34</translation>
+    </message>
+    <message>
+        <source>Series (comma separated)</source>
+        <translation>数据系列（用英文逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Image file</source>
+        <translation>图片文件</translation>
+    </message>
+    <message>
+        <source>Alignment</source>
+        <translation>对齐方式</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>居中</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>左对齐</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>右对齐</translation>
+    </message>
+    <message>
+        <source>e.g. Figure 1: Revenue</source>
+        <translation>例如：图 1 营收</translation>
+    </message>
+    <message>
+        <source>Starts a new page here — on screen and in the PDF.</source>
+        <translation>在此处另起一页，屏幕和 PDF 均生效。</translation>
+    </message>
+    <message>
+        <source>Lists every heading with its page number (numbers follow the page layout).</source>
+        <translation>列出所有标题和相应页码（页码随排版更新）。</translation>
+    </message>
+    <message>
+        <source>A thin rule across the page.</source>
+        <translation>横贯页面的细分隔线。</translation>
+    </message>
+    <message>
+        <source>A live quote: pick the symbol below.</source>
+        <translation>实时行情：请在下方选择证券。</translation>
+    </message>
+    <message>
+        <source>DATA SOURCE</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>Pick a source to fill this block from live data; it keeps the last numbers when offline.</source>
+        <translation>选择数据源，自动填充实时数据。离线时保留最近一次的数据。</translation>
+    </message>
+    <message>
+        <source>Which symbols</source>
+        <translation>证券范围</translation>
+    </message>
+    <message>
+        <source>My list (below)</source>
+        <translation>我的列表（见下方）</translation>
+    </message>
+    <message>
+        <source>Major indices</source>
+        <translation>主要指数</translation>
+    </message>
+    <message>
+        <source>Rates, FX and commodities</source>
+        <translation>利率、外汇和大宗商品</translation>
+    </message>
+    <message>
+        <source>Active US stocks (movers)</source>
+        <translation>活跃美股（异动股）</translation>
+    </message>
+    <message>
+        <source>Crypto</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>Order</source>
+        <translation>排序</translation>
+    </message>
+    <message>
+        <source>As listed</source>
+        <translation>按列表顺序</translation>
+    </message>
+    <message>
+        <source>Best performers first</source>
+        <translation>涨幅从高到低</translation>
+    </message>
+    <message>
+        <source>Worst performers first</source>
+        <translation>跌幅从大到小</translation>
+    </message>
+    <message>
+        <source>Biggest moves first</source>
+        <translation>按涨跌幅绝对值降序</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>My default watchlist</source>
+        <translation>默认自选股列表</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Symbols (up to 6)</source>
+        <translation>证券代码（最多 6 个）</translation>
+    </message>
+    <message>
+        <source>Add a symbol: ticker, name or ISIN</source>
+        <translation>添加证券：代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>Ticker, name or ISIN</source>
+        <translation>证券代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>(none yet)</source>
+        <translation>（暂无）</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>时间范围</translation>
+    </message>
+    <message>
+        <source>1 month</source>
+        <translation>1 个月</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 个月</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>Year to date</source>
+        <translation>年初至今</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>2 years</source>
+        <translation>2 年</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>Maximum</source>
+        <translation>全部历史</translation>
+    </message>
+    <message>
+        <source>Bar size</source>
+        <translation>K 线周期</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>日线</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>小时线</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>月线</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>周线</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>% change</source>
+        <translation>变化率（%）</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Rebased to 100 (compare)</source>
+        <translation>基准设为 100（比较）</translation>
+    </message>
+    <message>
+        <source>Chart style</source>
+        <translation>图表样式</translation>
+    </message>
+    <message>
+        <source>As chosen above</source>
+        <translation>沿用上方选择</translation>
+    </message>
+    <message>
+        <source>Bars</source>
+        <translation>柱状图</translation>
+    </message>
+    <message>
+        <source>Candles (one symbol)</source>
+        <translation>蜡烛图（单个证券）</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>折线图</translation>
+    </message>
+    <message>
+        <source>Statement</source>
+        <translation>财务报表</translation>
+    </message>
+    <message>
+        <source>Balance sheet</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>Cash flow</source>
+        <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>Income statement</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>Annual</source>
+        <translation>年度</translation>
+    </message>
+    <message>
+        <source>Periods</source>
+        <translation>报告期</translation>
+    </message>
+    <message>
+        <source>Quarterly</source>
+        <translation>季度</translation>
+    </message>
+    <message>
+        <source>How many periods</source>
+        <translation>期数</translation>
+    </message>
+    <message>
+        <source>Line items (comma separated, as the statement names them)</source>
+        <translation>报表项目（按报表中的原名填写，用英文逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Show at most (0 = all)</source>
+        <translation>最多显示条数（0 表示全部）</translation>
+    </message>
+    <message>
+        <source>Day (empty = the day of each refresh; {{date}} = the report's date)</source>
+        <translation>日期（留空表示刷新当天，{{date}} 表示报告日期）</translation>
+    </message>
+    <message>
+        <source>{{date}}, 2026-11-17 or empty</source>
+        <translation>{{date}}、2026-11-17 或留空</translation>
+    </message>
+    <message>
+        <source>Days shown</source>
+        <translation>显示日期范围</translation>
+    </message>
+    <message>
+        <source>That day only</source>
+        <translation>仅当天</translation>
+    </message>
+    <message>
+        <source>Its week, Monday to Sunday</source>
+        <translation>当周周一至周日</translation>
+    </message>
+    <message>
+        <source>From that day to Sunday</source>
+        <translation>当天至周日</translation>
+    </message>
+    <message>
+        <source>Impact</source>
+        <translation>影响程度</translation>
+    </message>
+    <message>
+        <source>High only</source>
+        <translation>仅高影响</translation>
+    </message>
+    <message>
+        <source>Medium and high</source>
+        <translation>中高影响</translation>
+    </message>
+    <message>
+        <source>Low to high (no holidays)</source>
+        <translation>低至高影响（不含假日）</translation>
+    </message>
+    <message>
+        <source>All, including holidays</source>
+        <translation>全部，包括假日</translation>
+    </message>
+    <message>
+        <source>Currencies (comma separated; empty = all)</source>
+        <translation>货币（用英文逗号分隔，留空表示全部）</translation>
+    </message>
+    <message>
+        <source>USD, EUR, GBP</source>
+        <translation>例如：USD, EUR, GBP</translation>
+    </message>
+    <message>
+        <source>Free source: Forex Factory's public weekly export — the current week only, forecast and previous values (no actual figures), times in this computer's time zone.</source>
+        <translation>免费数据来自 Forex Factory 公开周历，仅含本周的预测值和前值，不含实际值。时间按本机时区显示。</translation>
+    </message>
+    <message>
+        <source>How many peers</source>
+        <translation>同行公司数量</translation>
+    </message>
+    <message>
+        <source>How many articles</source>
+        <translation>文章数量</translation>
+    </message>
+    <message>
+        <source>My first portfolio</source>
+        <translation>我的首个投资组合</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Unbind (keep numbers)</source>
+        <translation>解除绑定（保留数据）</translation>
+    </message>
+    <message>
+        <source>Stop refreshing this block; its current numbers stay and become editable</source>
+        <translation>停止刷新此内容块，保留当前数据并允许编辑</translation>
+    </message>
+    <message>
+        <source>AI draft ▾</source>
+        <translation>AI 起草 ▾</translation>
+    </message>
+    <message>
+        <source>Draft or rewrite this text with your AI model. You see what is sent and review the proposal before anything changes.</source>
+        <translation>使用你的 AI 模型起草或改写文本。发送前可查看要发送的内容，确认建议后才会修改。</translation>
+    </message>
+    <message>
+        <source>Draft from the report's data</source>
+        <translation>根据报告数据起草</translation>
+    </message>
+    <message>
+        <source>Rewrite</source>
+        <translation>改写</translation>
+    </message>
+    <message>
+        <source>Shorten</source>
+        <translation>精简</translation>
+    </message>
+    <message>
+        <source>Expand</source>
+        <translation>扩写</translation>
+    </message>
+    <message>
+        <source>Fix grammar and spelling</source>
+        <translation>纠正语法和拼写</translation>
+    </message>
+    <message>
+        <source>Change tone</source>
+        <translation>调整语气</translation>
+    </message>
+    <message>
+        <source>Formal</source>
+        <translation>正式</translation>
+    </message>
+    <message>
+        <source>Plain English</source>
+        <translation>通俗英语</translation>
+    </message>
+    <message>
+        <source>Confident</source>
+        <translation>自信</translation>
+    </message>
+    <message>
+        <source>works on the selection, or the whole text</source>
+        <translation>适用于所选内容或全文</translation>
+    </message>
+    <message>
+        <source>Browse file…</source>
+        <translation>浏览文件…</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>粘贴</translation>
+    </message>
+    <message>
+        <source>Paste an image from the clipboard</source>
+        <translation>从剪贴板粘贴图片</translation>
+    </message>
+    <message>
+        <source>Select image</source>
+        <translation>选择图片</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.bmp *.svg *.gif *.webp)</source>
+        <translation>图片 (*.png *.jpg *.jpeg *.bmp *.svg *.gif *.webp)</translation>
+    </message>
+    <message>
+        <source>(no image in the clipboard)</source>
+        <translation>（剪贴板中没有图片）</translation>
+    </message>
+    <message>
+        <source>(the clipboard image could not be saved)</source>
+        <translation>（无法保存剪贴板中的图片）</translation>
+    </message>
+    <message>
+        <source>(the clipboard image could not be stored in the app's files)</source>
+        <translation>（无法将剪贴板中的图片存入应用文件）</translation>
+    </message>
+    <message>
+        <source>A title page of its own; the report starts on the next page. Empty fields use the document info (title, author, company, date). {{variables}} work here.</source>
+        <translation>封面单独占一页，报告从下一页开始。留空的字段使用文档信息（标题、作者、公司、日期）。可使用 {{variables}}。</translation>
+    </message>
+    <message>
+        <source>The report title</source>
+        <translation>报告标题</translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation>副标题</translation>
+    </message>
+    <message>
+        <source>e.g. Q3 2026 results: what to expect</source>
+        <translation>例如：2026 年第三季度业绩前瞻</translation>
+    </message>
+    <message>
+        <source>Author · company</source>
+        <translation>作者 · 公司</translation>
+    </message>
+    <message>
+        <source>Byline</source>
+        <translation>署名</translation>
+    </message>
+    <message>
+        <source>The document date</source>
+        <translation>文档日期</translation>
+    </message>
+    <message>
+        <source>Logo (optional)</source>
+        <translation>徽标（可选）</translation>
+    </message>
+    <message>
+        <source>Disclaimer at the foot of the page (optional)</source>
+        <translation>页底免责声明（可选）</translation>
+    </message>
+    <message>
+        <source>FORMAT</source>
+        <translation>格式</translation>
+    </message>
+    <message>
+        <source>Zebra: auto</source>
+        <translation>隔行底色：自动</translation>
+    </message>
+    <message>
+        <source>Zebra: off</source>
+        <translation>隔行底色：关闭</translation>
+    </message>
+    <message>
+        <source>Zebra: on</source>
+        <translation>隔行底色：开启</translation>
+    </message>
+    <message>
+        <source>Add a totals row</source>
+        <translation>添加合计行</translation>
+    </message>
+    <message>
+        <source>No totals row</source>
+        <translation>无合计行</translation>
+    </message>
+    <message>
+        <source>Last row is a total</source>
+        <translation>末行为合计行</translation>
+    </message>
+    <message>
+        <source>Repeat header on each page</source>
+        <translation>每页重复表头</translation>
+    </message>
+    <message>
+        <source>Currency (USD)</source>
+        <translation>货币（USD）</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>列</translation>
+    </message>
+    <message>
+        <source>Column %1</source>
+        <translation>第 %1 列</translation>
+    </message>
+    <message>
+        <source>As typed</source>
+        <translation>保留原样</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>数字</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>Percent</source>
+        <translation>百分比</translation>
+    </message>
+    <message>
+        <source>Auto decimals</source>
+        <translation>自动设置小数位数</translation>
+    </message>
+    <message>
+        <source>Decimals: </source>
+        <translation>小数位数：</translation>
+    </message>
+    <message>
+        <source>Negatives: (1,234)</source>
+        <translation>负数：(1,234)</translation>
+    </message>
+    <message>
+        <source>Negatives: -1,234</source>
+        <translation>负数：-1,234</translation>
+    </message>
+    <message>
+        <source>In thousands</source>
+        <translation>以千为单位</translation>
+    </message>
+    <message>
+        <source>Units as typed</source>
+        <translation>使用原单位</translation>
+    </message>
+    <message>
+        <source>In billions</source>
+        <translation>以十亿为单位</translation>
+    </message>
+    <message>
+        <source>In millions</source>
+        <translation>以百万为单位</translation>
+    </message>
+    <message>
+        <source>Align: auto</source>
+        <translation>对齐：自动</translation>
+    </message>
+    <message>
+        <source>Align: left</source>
+        <translation>对齐：左</translation>
+    </message>
+    <message>
+        <source>Align: centre</source>
+        <translation>对齐：居中</translation>
+    </message>
+    <message>
+        <source>Align: right</source>
+        <translation>对齐：右</translation>
+    </message>
+    <message>
+        <source>Auto width</source>
+        <translation>自动列宽</translation>
+    </message>
+    <message>
+        <source>Colour: high green, low red</source>
+        <translation>色阶：高绿低红</translation>
+    </message>
+    <message>
+        <source>No colour scale</source>
+        <translation>无色阶</translation>
+    </message>
+    <message>
+        <source>Colour: high red, low green</source>
+        <translation>色阶：高红低绿</translation>
+    </message>
+    <message>
+        <source>Colour: shades of blue</source>
+        <translation>色阶：蓝色渐变</translation>
+    </message>
+    <message>
+        <source>Currency (table's)</source>
+        <translation>货币（沿用表格）</translation>
+    </message>
+    <message>
+        <source>"As typed" keeps each cell's text; the other types reformat the numbers (the cells keep their values).</source>
+        <translation>“保留原样”会保留单元格中的文本，其他类型会重新设置数字格式。单元格的原值不变。</translation>
+    </message>
+    <message>
+        <source>Linear scale</source>
+        <translation>线性刻度</translation>
+    </message>
+    <message>
+        <source>Log scale</source>
+        <translation>对数刻度</translation>
+    </message>
+    <message>
+        <source>Legend: auto</source>
+        <translation>图例：自动</translation>
+    </message>
+    <message>
+        <source>Legend: bottom</source>
+        <translation>图例：底部</translation>
+    </message>
+    <message>
+        <source>Legend: top</source>
+        <translation>图例：顶部</translation>
+    </message>
+    <message>
+        <source>Legend: right</source>
+        <translation>图例：右侧</translation>
+    </message>
+    <message>
+        <source>No legend</source>
+        <translation>隐藏图例</translation>
+    </message>
+    <message>
+        <source>Show the values</source>
+        <translation>显示数值</translation>
+    </message>
+    <message>
+        <source>As entered</source>
+        <translation>按原值显示</translation>
+    </message>
+    <message>
+        <source>Rebased to 100</source>
+        <translation>基准设为 100</translation>
+    </message>
+    <message>
+        <source>% change from the first value</source>
+        <translation>相对首个值的变化率（%）</translation>
+    </message>
+    <message>
+        <source>Last value</source>
+        <translation>最新值</translation>
+    </message>
+    <message>
+        <source>High / low</source>
+        <translation>最高 / 最低</translation>
+    </message>
+    <message>
+        <source>Prefix ($)</source>
+        <translation>前缀（$）</translation>
+    </message>
+    <message>
+        <source>Suffix (%)</source>
+        <translation>后缀（%）</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Decimals on the value axis</source>
+        <translation>数值轴小数位数</translation>
+    </message>
+    <message>
+        <source>Value axis: prefix, suffix, decimals</source>
+        <translation>数值轴：前缀、后缀、小数位数</translation>
+    </message>
+    <message>
+        <source>Abbreviate large numbers (1.2M)</source>
+        <translation>缩写大数（1.2M）</translation>
+    </message>
+    <message>
+        <source>Bins (0 = automatic)</source>
+        <translation>分箱数（0 表示自动）</translation>
+    </message>
+    <message>
+        <source>Event markers — one per line: label or date | text</source>
+        <translation>事件标记（每行一项）：标签或日期 | 文本</translation>
+    </message>
+    <message>
+        <source>Waiting for a free connection…</source>
+        <translation>正在等待可用连接…</translation>
+    </message>
+    <message>
+        <source>Refreshing…</source>
+        <translation>正在刷新…</translation>
+    </message>
+    <message>
+        <source>Could not load: %1 — showing data as of %2</source>
+        <translation>加载失败：%1。当前显示截至 %2 的数据</translation>
+    </message>
+    <message>
+        <source>Could not load: %1</source>
+        <translation>加载失败：%1</translation>
+    </message>
+    <message>
+        <source>Not fetched yet — press REFRESH.</source>
+        <translation>尚未获取数据，请点击“刷新”。</translation>
+    </message>
+    <message>
+        <source>Out of date — data as of %1</source>
+        <translation>数据已过期，截至 %1</translation>
+    </message>
+    <message>
+        <source>Updated %1</source>
+        <translation>更新于 %1</translation>
+    </message>
+    <message>
+        <source>Market headlines</source>
+        <translation>市场要闻</translation>
+    </message>
+    <message>
+        <source>Portfolio allocation</source>
+        <translation>投资组合配置</translation>
+    </message>
+    <message>
+        <source>Portfolio holdings</source>
+        <translation>投资组合持仓</translation>
+    </message>
+    <message>
+        <source>Watchlist quotes</source>
+        <translation>自选股行情</translation>
+    </message>
+    <message>
+        <source>Area</source>
+        <translation>面积图</translation>
+    </message>
+    <message>
+        <source>Stacked area</source>
+        <translation>堆叠面积图</translation>
+    </message>
+    <message>
+        <source>Bars (grouped)</source>
+        <translation>分组柱状图</translation>
+    </message>
+    <message>
+        <source>Bars (stacked)</source>
+        <translation>堆叠柱状图</translation>
+    </message>
+    <message>
+        <source>Horizontal bars</source>
+        <translation>水平条形图</translation>
+    </message>
+    <message>
+        <source>Candles + volume</source>
+        <translation>蜡烛图与成交量</translation>
+    </message>
+    <message>
+        <source>Donut</source>
+        <translation>环形图</translation>
+    </message>
+    <message>
+        <source>Pie</source>
+        <translation>饼图</translation>
+    </message>
+    <message>
+        <source>Scatter</source>
+        <translation>散点图</translation>
+    </message>
+    <message>
+        <source>Histogram</source>
+        <translation>直方图</translation>
+    </message>
+    <message>
+        <source>Key Statistics</source>
+        <translation>关键统计数据</translation>
+    </message>
+    <message>
+        <source>Chart</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>None — typed by hand</source>
+        <translation>无，手动输入</translation>
+    </message>
+    <message>
+        <source>Quote</source>
+        <translation>行情</translation>
+    </message>
+    <message>
+        <source>Key statistics</source>
+        <translation>关键统计数据</translation>
+    </message>
+    <message>
+        <source>Quotes list</source>
+        <translation>行情列表</translation>
+    </message>
+    <message>
+        <source>Portfolio performance</source>
+        <translation>投资组合绩效</translation>
+    </message>
+    <message>
+        <source>Financial statement</source>
+        <translation>财务报表</translation>
+    </message>
+    <message>
+        <source>Peer comparison</source>
+        <translation>同行比较</translation>
+    </message>
+    <message>
+        <source>News for a symbol</source>
+        <translation>个股新闻</translation>
+    </message>
+    <message>
+        <source>Economic calendar</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>Price history</source>
+        <translation>历史行情</translation>
+    </message>
+    <message>
+        <source>Financial statement items (bars)</source>
+        <translation>报表项目（柱状图）</translation>
+    </message>
+    <message>
+        <source>Revenue: 10, 12, 15
+Margin %: 21, 22, 24 [right] [line]</source>
+        <translation>营收: 10, 12, 15
+利润率 %: 21, 22, 24 [right] [line]</translation>
+    </message>
+    <message>
+        <source>Jan,Feb,Mar,Apr</source>
+        <translation>1月,2月,3月,4月</translation>
+    </message>
+    <message>
+        <source>P/E Ratio: 28.4
+Dividend Yield: 0.51%</source>
+        <translation>市盈率: 28.4
+股息率: 0.51%</translation>
+    </message>
+    <message>
+        <source>2026-10-30 | Q3 results</source>
+        <translation>2026-10-30 | 第三季度业绩</translation>
     </message>
 </context>
 <context>
@@ -75274,6 +77947,257 @@ Account: %2</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::ReportAiPanel</name>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Rewrite</source>
+        <translation>改写</translation>
+    </message>
+    <message>
+        <source>Shorten</source>
+        <translation>精简</translation>
+    </message>
+    <message>
+        <source>Expand</source>
+        <translation>扩写</translation>
+    </message>
+    <message>
+        <source>Change tone</source>
+        <translation>调整语气</translation>
+    </message>
+    <message>
+        <source>AI drafting</source>
+        <translation>AI 起草</translation>
+    </message>
+    <message>
+        <source>Close — nothing in the report changes</source>
+        <translation>关闭，报告不会更改</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Nothing is sent until you click Send. The answer comes back as a proposal: the report changes only when you accept it.</source>
+        <translation>点击“发送”后才会发送内容。模型的回复将作为建议展示，接受后才会修改报告。</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>发送</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Waiting for the first words…</source>
+        <translation>正在等待模型开始回复…</translation>
+    </message>
+    <message>
+        <source>This is a draft: the report does not change until you accept it.</source>
+        <translation>这是草稿，接受后才会修改报告。</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>The model suggests no changes.</source>
+        <translation>模型未建议任何更改。</translation>
+    </message>
+    <message>
+        <source>Changes to keep:</source>
+        <translation>要保留的更改：</translation>
+    </message>
+    <message>
+        <source>Accept all</source>
+        <translation>全部接受</translation>
+    </message>
+    <message>
+        <source>Accept selected</source>
+        <translation>接受所选更改</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>放弃</translation>
+    </message>
+    <message>
+        <source>Pick a title for the report:</source>
+        <translation>为报告选择标题：</translation>
+    </message>
+    <message>
+        <source>Use title</source>
+        <translation>使用此标题</translation>
+    </message>
+    <message>
+        <source>AI · %1</source>
+        <translation>AI 起草 · %1</translation>
+    </message>
+    <message>
+        <source>Draft from data</source>
+        <translation>根据数据起草</translation>
+    </message>
+    <message>
+        <source>Fix grammar</source>
+        <translation>纠正语法</translation>
+    </message>
+    <message>
+        <source>Change tone: %1</source>
+        <translation>调整语气：%1</translation>
+    </message>
+    <message>
+        <source>Executive summary</source>
+        <translation>摘要</translation>
+    </message>
+    <message>
+        <source>Suggest a title</source>
+        <translation>推荐标题</translation>
+    </message>
+    <message>
+        <source>the report's title, headings and text excerpts (%1 characters)</source>
+        <translation>报告标题、章节标题和正文摘录（%1 个字符）</translation>
+    </message>
+    <message>
+        <source>the selected passage (%1 characters)</source>
+        <translation>所选段落（%1 个字符）</translation>
+    </message>
+    <message>
+        <source>this block's text (%1 characters)</source>
+        <translation>此内容块的文本（%1 个字符）</translation>
+    </message>
+    <message>
+        <source>, its section heading</source>
+        <translation>及其章节标题</translation>
+    </message>
+    <message>
+        <source>no figures</source>
+        <translation>无数据</translation>
+    </message>
+    <message>
+        <source>1 figure</source>
+        <translation>1 项数据</translation>
+    </message>
+    <message>
+        <source>%1 figures</source>
+        <translation>%1 项数据</translation>
+    </message>
+    <message>
+        <source>the model</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Sent to %1: %2 and %3 from this report's data blocks — nothing else (no credentials, no other reports).</source>
+        <translation>仅向 %1 发送%2和本报告数据块中的%3，不含凭据或其他报告。</translation>
+    </message>
+    <message>
+        <source>Hide the figures</source>
+        <translation>隐藏数据</translation>
+    </message>
+    <message>
+        <source>No figures would be sent</source>
+        <translation>不会发送数据</translation>
+    </message>
+    <message>
+        <source>Show the figure that would be sent</source>
+        <translation>显示将发送的 1 项数据</translation>
+    </message>
+    <message>
+        <source>Show the %1 figures that would be sent</source>
+        <translation>显示将发送的 %1 项数据</translation>
+    </message>
+    <message>
+        <source>Sends the text and figures above to %1</source>
+        <translation>将以上文本和数据发送给 %1</translation>
+    </message>
+    <message>
+        <source>Writing with %1 · %2 s</source>
+        <translation>正在使用 %1 起草 · %2 秒</translation>
+    </message>
+    <message>
+        <source>Proposal from %1 — the report changes only when you accept.</source>
+        <translation>%1 提出的建议，接受后才会修改报告。</translation>
+    </message>
+    <message>
+        <source>%1. Replace “%2” with “%3”</source>
+        <translation>%1. 将“%2”替换为“%3”</translation>
+    </message>
+    <message>
+        <source>%1. Add “%2”</source>
+        <translation>%1. 添加“%2”</translation>
+    </message>
+    <message>
+        <source>%1. Remove “%2”</source>
+        <translation>%1. 移除“%2”</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>接受</translation>
+    </message>
+    <message>
+        <source>Insert summary</source>
+        <translation>插入摘要</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>（空）</translation>
+    </message>
+    <message>
+        <source>1 number is not in the report's data: %1. Check it before you accept.</source>
+        <translation>报告数据中找不到以下数字：%1。请核实后再接受。</translation>
+    </message>
+    <message>
+        <source>%1 numbers are not in the report's data: %2. Check them before you accept.</source>
+        <translation>报告数据中找不到以下 %1 个数字：%2。请核实后再接受。</translation>
+    </message>
+    <message>
+        <source>Pick an AI action for a text block, or summarise the report or suggest its title. Nothing is sent until you click Send.</source>
+        <translation>选择文本块的 AI 操作，或为报告生成摘要、推荐标题。点击“发送”后才会发送内容。</translation>
+    </message>
+    <message>
+        <source>Choose a model first</source>
+        <translation>请先选择模型</translation>
+    </message>
+    <message>
+        <source>Set up a model in Settings › LLM Configuration.</source>
+        <translation>请在“设置 › LLM 配置”中设置模型。</translation>
+    </message>
+    <message>
+        <source>Nothing has been sent.</source>
+        <translation>尚未发送任何内容。</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS</source>
+        <translation>打开设置</translation>
+    </message>
+    <message>
+        <source>CLOSE</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>No draft</source>
+        <translation>暂无草稿</translation>
+    </message>
+    <message>
+        <source>Stopped</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>SEND AGAIN</source>
+        <translation>重新发送</translation>
+    </message>
+    <message>
+        <source>Accept %1 of %2</source>
+        <translation>接受 %2 项中的 %1 项</translation>
+    </message>
+</context>
+<context>
     <name>fincept::screens::ReportBuilderScreen</name>
     <message>
         <source>Collapse components panel  (Ctrl+B)</source>
@@ -75597,7 +78521,7 @@ Account: %2</source>
     </message>
     <message>
         <source>PDF (*.pdf)</source>
-        <translation>PDF (*.pdf)</translation>
+        <translation>PDF 文件 (*.pdf)</translation>
     </message>
     <message>
         <source>Report exported successfully to:
@@ -75608,6 +78532,2783 @@ Account: %2</source>
     <message>
         <source>Failed to start PDF painter.</source>
         <translation>无法启动 PDF 绘制器。</translation>
+    </message>
+    <message>
+        <source>SHOW</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Save as template…</source>
+        <translation>另存为模板…</translation>
+    </message>
+    <message>
+        <source>Save as template</source>
+        <translation>另存为模板</translation>
+    </message>
+    <message>
+        <source>New report</source>
+        <translation>新建报告</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>作者</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Paper</source>
+        <translation>纸张</translation>
+    </message>
+    <message>
+        <source>Variables</source>
+        <translation>变量</translation>
+    </message>
+    <message>
+        <source>Library</source>
+        <translation>报告库</translation>
+    </message>
+    <message>
+        <source>not saved yet</source>
+        <translation>尚未保存</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>居中</translation>
+    </message>
+    <message>
+        <source>AI drafting</source>
+        <translation>AI 起草</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Save As…  (Ctrl+Shift+S)</source>
+        <translation>另存为…（Ctrl+Shift+S）</translation>
+    </message>
+    <message>
+        <source>Refresh Data</source>
+        <translation>刷新数据</translation>
+    </message>
+    <message>
+        <source>Print view</source>
+        <translation>打印预览</translation>
+    </message>
+    <message>
+        <source>Export Word document (.odt — opens in Word and LibreOffice)…</source>
+        <translation>导出 Word 文档（.odt，可用 Word 和 LibreOffice 打开）…</translation>
+    </message>
+    <message>
+        <source>Export Markdown (.md + pictures folder)…</source>
+        <translation>导出 Markdown（.md 和图片文件夹）…</translation>
+    </message>
+    <message>
+        <source>Export HTML (self-contained web page)…</source>
+        <translation>导出 HTML（独立网页）…</translation>
+    </message>
+    <message>
+        <source>Schedule regeneration…</source>
+        <translation>设置定时重新生成…</translation>
+    </message>
+    <message>
+        <source>All your reports and templates</source>
+        <translation>所有报告和模板</translation>
+    </message>
+    <message>
+        <source>Undo  (Ctrl+Z)</source>
+        <translation>撤销（Ctrl+Z）</translation>
+    </message>
+    <message>
+        <source>Redo  (Ctrl+Y)</source>
+        <translation>重做（Ctrl+Y）</translation>
+    </message>
+    <message>
+        <source>Open a .fincept file  (Ctrl+O)</source>
+        <translation>打开 .fincept 文件（Ctrl+O）</translation>
+    </message>
+    <message>
+        <source>Save to the library — and to its file when it has one  (Ctrl+S)</source>
+        <translation>保存到报告库，如有关联文件则同时保存到文件（Ctrl+S）</translation>
+    </message>
+    <message>
+        <source>Show the pages exactly as they export: no hints, no selection  (Ctrl+P)</source>
+        <translation>按导出效果预览页面，隐藏提示和选中标记（Ctrl+P）</translation>
+    </message>
+    <message>
+        <source>Export a PDF (arrow: Word .odt, Markdown, HTML, schedule)</source>
+        <translation>导出 PDF（箭头菜单：Word .odt、Markdown、HTML、定时任务）</translation>
+    </message>
+    <message>
+        <source>Hide the blocks panel  (Ctrl+B)</source>
+        <translation>隐藏内容块面板（Ctrl+B）</translation>
+    </message>
+    <message>
+        <source>Show the blocks panel  (Ctrl+B)</source>
+        <translation>显示内容块面板（Ctrl+B）</translation>
+    </message>
+    <message>
+        <source>Show the properties panel  (Ctrl+Shift+B)</source>
+        <translation>显示属性面板（Ctrl+Shift+B）</translation>
+    </message>
+    <message>
+        <source>Hide the properties panel  (Ctrl+Shift+B)</source>
+        <translation>隐藏属性面板（Ctrl+Shift+B）</translation>
+    </message>
+    <message>
+        <source>saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>saved in the library</source>
+        <translation>已保存到报告库</translation>
+    </message>
+    <message>
+        <source>new</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>Text style</source>
+        <translation>文本样式</translation>
+    </message>
+    <message>
+        <source>Could not save to the report library: %1. Your work is kept in the recovery copy; Save As writes a file.</source>
+        <translation>无法保存到报告库：%1。内容已保留在恢复副本中，可用“另存为”写入文件。</translation>
+    </message>
+    <message>
+        <source>%1 of %2 data blocks could not be refreshed — they keep their last data; each one says why.</source>
+        <translation>共 %2 个数据块，其中 %1 个刷新失败。已保留上次数据，原因见各数据块。</translation>
+    </message>
+    <message>
+        <source>Unbind data</source>
+        <translation>解除数据绑定</translation>
+    </message>
+    <message>
+        <source>Change data source</source>
+        <translation>更改数据源</translation>
+    </message>
+    <message>
+        <source>This report has no live data blocks yet. Select a table, chart, stats or market-data block and pick a data source in the Properties panel.</source>
+        <translation>此报告尚无实时数据块。请选择表格、图表、统计或行情内容块，在属性面板中选择数据源。</translation>
+    </message>
+    <message>
+        <source>Refreshing %1/%2…</source>
+        <translation>正在刷新 %1/%2…</translation>
+    </message>
+    <message>
+        <source>Fetch fresh data for every live block (quotes, statistics, charts, statements, news, portfolio)  (F5)</source>
+        <translation>为全部实时数据块获取最新数据（行情、统计、图表、报表、新闻、投资组合）（F5）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new block(s) were added to this report.</source>
+        <translation>
+            <numerusform>已向此报告添加 %n 个内容块。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new block(s) added from %1.</source>
+        <translation>
+            <numerusform>已从 %1 添加 %n 个内容块。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n live data block(s) are out of date — the oldest data is from %1.</source>
+        <translation>
+            <numerusform>%n 个实时数据块已过期，最早的数据来自 %1。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n live data block(s) have not been fetched yet.</source>
+        <translation>
+            <numerusform>有 %n 个实时数据块尚未获取数据。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>REFRESH DATA</source>
+        <translation>刷新数据</translation>
+    </message>
+    <message>
+        <source>Recent report files</source>
+        <translation>最近的报告文件</translation>
+    </message>
+    <message>
+        <source>Remove missing</source>
+        <translation>移除失效记录</translation>
+    </message>
+    <message>
+        <source>%1   (file not found)</source>
+        <translation>%1   （未找到文件）</translation>
+    </message>
+    <message>
+        <source>No report files opened or saved yet. Reports are also kept in the library.</source>
+        <translation>尚未打开或保存过报告文件。报告也会保存在报告库中。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) no longer exist.</source>
+        <translation>
+            <numerusform>有 %n 个文件已不存在。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Report theme</source>
+        <translation>报告主题</translation>
+    </message>
+    <message>
+        <source>The report's paper and ink — what is printed and exported. It does not change with the terminal's theme.</source>
+        <translation>设置打印和导出时的纸张与文字颜色，不随终端主题变化。</translation>
+    </message>
+    <message>
+        <source>Document info</source>
+        <translation>文档信息</translation>
+    </message>
+    <message>
+        <source>Your company (optional)</source>
+        <translation>公司（可选）</translation>
+    </message>
+    <message>
+        <source>{{variables}} work here, e.g. “{{symbol}} — Earnings preview”</source>
+        <translation>可使用 {{variables}}，例如“{{symbol}} — 财报前瞻”</translation>
+    </message>
+    <message>
+        <source>Use this author and company for new reports</source>
+        <translation>新报告沿用此作者和公司</translation>
+    </message>
+    <message>
+        <source>Number the headings (1, 1.1, 1.1.1) — page, contents and exports</source>
+        <translation>为标题编号（1、1.1、1.1.1），应用于页面、目录和导出文件</translation>
+    </message>
+    <message>
+        <source>RUNNING HEADER / FOOTER</source>
+        <translation>页眉 / 页脚</translation>
+    </message>
+    <message>
+        <source>Placeholders: {page} {total} {title} {date} {author} {company}, and any {{variable}}</source>
+        <translation>占位符：{page} {total} {title} {date} {author} {company} 及任意 {{variable}}</translation>
+    </message>
+    <message>
+        <source>Header</source>
+        <translation>页眉</translation>
+    </message>
+    <message>
+        <source>Footer</source>
+        <translation>页脚</translation>
+    </message>
+    <message>
+        <source>Page numbers when the footer is empty (“3 / 12”)</source>
+        <translation>页脚为空时显示页码（“3 / 12”）</translation>
+    </message>
+    <message>
+        <source>Page setup</source>
+        <translation>页面设置</translation>
+    </message>
+    <message>
+        <source>A4 (210 × 297 mm)</source>
+        <translation>A4 纸（210 × 297 mm）</translation>
+    </message>
+    <message>
+        <source>Letter (8.5 × 11 in)</source>
+        <translation>美式信纸（8.5 × 11 英寸）</translation>
+    </message>
+    <message>
+        <source>Legal (8.5 × 14 in)</source>
+        <translation>美式法律用纸（8.5 × 14 英寸）</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>纵向</translation>
+    </message>
+    <message>
+        <source>Landscape</source>
+        <translation>横向</translation>
+    </message>
+    <message>
+        <source>Orientation</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Margin left</source>
+        <translation>左边距</translation>
+    </message>
+    <message>
+        <source>Margin right</source>
+        <translation>右边距</translation>
+    </message>
+    <message>
+        <source>Margin top</source>
+        <translation>上边距</translation>
+    </message>
+    <message>
+        <source>Margin bottom</source>
+        <translation>下边距</translation>
+    </message>
+    <message>
+        <source>Page numbers when the footer is empty</source>
+        <translation>页脚为空时显示页码</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>e.g. Confidential — for internal use only</source>
+        <translation>例如：机密，仅供内部使用</translation>
+    </message>
+    <message>
+        <source>Watermark</source>
+        <translation>水印</translation>
+    </message>
+    <message>
+        <source>Confidentiality line</source>
+        <translation>保密声明</translation>
+    </message>
+    <message>
+        <source>The pages on screen, the print view and the PDF all use this setup. The watermark is drawn across every page of the PDF; the .odt puts it in the header.</source>
+        <translation>屏幕页面、打印预览和 PDF 均采用此设置。PDF 的每页都会显示跨页水印，.odt 的水印位于页眉。</translation>
+    </message>
+    <message>
+        <source>What it is for (optional)</source>
+        <translation>用途（可选）</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>The whole report is kept as a starting point — live data blocks keep their recipes and refresh in every report made from it. Templates appear on the library page under “My Templates”.</source>
+        <translation>将整份报告保存为模板，保留实时数据块的配置。每份从此模板生成的报告都可刷新数据。模板位于报告库的“我的模板”下。</translation>
+    </message>
+    <message>
+        <source>Saved as the template “%1”.</source>
+        <translation>已另存为模板“%1”。</translation>
+    </message>
+    <message>
+        <source>Could not save the template: %1</source>
+        <translation>无法保存模板：%1</translation>
+    </message>
+    <message>
+        <source>Save the changes to “%1”?
+
+The report library keeps them either way; this only decides whether the file is updated too.</source>
+        <translation>要保存对“%1”的更改吗？
+
+无论如何，报告库都会保留更改。此选择仅决定是否同步更新文件。</translation>
+    </message>
+    <message>
+        <source>Could not save %1: %2</source>
+        <translation>无法保存 %1：%2</translation>
+    </message>
+    <message>
+        <source>Open report</source>
+        <translation>打开报告</translation>
+    </message>
+    <message>
+        <source>Could not open %1: %2</source>
+        <translation>无法打开 %1：%2</translation>
+    </message>
+    <message>
+        <source>Could not save to %1: %2</source>
+        <translation>无法保存到 %1：%2</translation>
+    </message>
+    <message>
+        <source>Saved to the report library. Save As also writes a .fincept file.</source>
+        <translation>已保存到报告库。“另存为”还会写入 .fincept 文件。</translation>
+    </message>
+    <message>
+        <source>Save report as</source>
+        <translation>报告另存为</translation>
+    </message>
+    <message>
+        <source>New report from template</source>
+        <translation>从模板新建报告</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n empty block(s) will be left out of the export: %1</source>
+        <translation>
+            <numerusform>以下 %n 个空内容块不会导出：%1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Another export is still running.</source>
+        <translation>另一个导出任务仍在运行。</translation>
+    </message>
+    <message>
+        <source>Exporting %1…</source>
+        <translation>正在导出 %1…</translation>
+    </message>
+    <message>
+        <source>Exporting %1 — %2</source>
+        <translation>正在导出 %1 — %2</translation>
+    </message>
+    <message>
+        <source>%1 saved: %2</source>
+        <translation>已保存 %1：%2</translation>
+    </message>
+    <message>
+        <source>(pictures in the folder %1_files next to it)</source>
+        <translation>（图片位于同目录下的 %1_files 文件夹内）</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>导出失败：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n variable(s) have no value and would print as typed: %1</source>
+        <translation>
+            <numerusform>以下 %n 个变量尚未赋值，将按原样打印：%1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Set variables…</source>
+        <translation>设置变量…</translation>
+    </message>
+    <message>
+        <source>Export anyway</source>
+        <translation>仍然导出</translation>
+    </message>
+    <message>
+        <source>Export %1</source>
+        <translation>导出 %1</translation>
+    </message>
+    <message>
+        <source>Web page (*.html)</source>
+        <translation>网页 (*.html)</translation>
+    </message>
+    <message>
+        <source>OpenDocument text — opens in Word and LibreOffice (*.odt)</source>
+        <translation>OpenDocument 文本，可用 Word 和 LibreOffice 打开 (*.odt)</translation>
+    </message>
+    <message>
+        <source>Markdown (*.md)</source>
+        <translation>Markdown 文件 (*.md)</translation>
+    </message>
+    <message>
+        <source>Write {{name}} in any text, heading, table cell, chart title, the cover, header or footer: it prints the value set here. Data blocks bound to {{symbol}} follow it after a refresh.</source>
+        <translation>在正文、标题、表格单元格、图表标题、封面、页眉或页脚中写入 {{name}}，打印时会替换成此处设定的值。刷新后，绑定到 {{symbol}} 的数据块也会更新。</translation>
+    </message>
+    <message>
+        <source>Used</source>
+        <translation>已使用</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Variable</source>
+        <translation>变量</translation>
+    </message>
+    <message>
+        <source>Set in Document info</source>
+        <translation>在文档信息中设置</translation>
+    </message>
+    <message>
+        <source>Every variable the report uses has a value.</source>
+        <translation>报告使用的所有变量均已赋值。</translation>
+    </message>
+    <message>
+        <source>No value yet (marked on the page, exports ask first): %1</source>
+        <translation>尚未赋值（页面已标记，导出前会询问）：%1</translation>
+    </message>
+    <message>
+        <source>Add variable</source>
+        <translation>添加变量</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>“%1” is not a usable name: a letter first, then letters, digits or _ (and not title, author, company or date).</source>
+        <translation>“%1”不是有效的变量名。请以字母开头，后续只能用字母、数字或下划线，且不能使用 title、author、company 或 date。</translation>
+    </message>
+    <message>
+        <source>{{symbol}} is now %1 — the data blocks that follow it still show the old numbers.</source>
+        <translation>{{symbol}} 已改为 %1，关联的数据块仍显示原有数据。</translation>
+    </message>
+    <message>
+        <source>Schedule — %1</source>
+        <translation>定时任务 — %1</translation>
+    </message>
+    <message>
+        <source>A report is scheduled from the library. This one is not saved there yet — it is saved a few seconds after an edit, or now:</source>
+        <translation>只有报告库中的报告才能设置定时任务。此报告尚未入库，编辑几秒后将自动保存，也可立即保存：</translation>
+    </message>
+    <message>
+        <source>Save to the library</source>
+        <translation>保存到报告库</translation>
+    </message>
+    <message>
+        <source>Refresh this report's data and export it to a folder on a schedule. Runs only while Fincept Terminal is open; a time missed while it was closed runs once when it next opens. Runs never overlap. AI drafting is never run automatically.</source>
+        <translation>按计划刷新报告数据并导出到文件夹。仅在 Fincept Terminal 打开时运行。关闭期间错过的任务会在下次启动时补跑一次。任务不会重叠运行，也不会自动使用 AI 起草。</translation>
+    </message>
+    <message>
+        <source>Regenerate this report automatically</source>
+        <translation>自动重新生成此报告</translation>
+    </message>
+    <message>
+        <source>Every day</source>
+        <translation>每天</translation>
+    </message>
+    <message>
+        <source>Every week</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>When the terminal starts (at most every 12 hours)</source>
+        <translation>终端启动时（每 12 小时最多一次）</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>浏览…</translation>
+    </message>
+    <message>
+        <source>Word (.odt)</source>
+        <translation>Word 文档 (.odt)</translation>
+    </message>
+    <message>
+        <source>Refresh the live data first</source>
+        <translation>先刷新实时数据</translation>
+    </message>
+    <message>
+        <source>How often</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>星期</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>文件夹</translation>
+    </message>
+    <message>
+        <source>Formats</source>
+        <translation>格式</translation>
+    </message>
+    <message>
+        <source>Export folder</source>
+        <translation>导出文件夹</translation>
+    </message>
+    <message>
+        <source>Save schedule</source>
+        <translation>保存计划</translation>
+    </message>
+    <message>
+        <source>Run now</source>
+        <translation>立即运行</translation>
+    </message>
+    <message>
+        <source>Remove schedule</source>
+        <translation>移除计划</translation>
+    </message>
+    <message>
+        <source>RESULTS</source>
+        <translation>运行结果</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n 个文件</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>failed: %1</source>
+        <translation>失败：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n warning(s)</source>
+        <translation>
+            <numerusform>%n 条警告</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No runs yet.</source>
+        <translation>暂无运行记录。</translation>
+    </message>
+    <message>
+        <source>Running now…</source>
+        <translation>正在运行…</translation>
+    </message>
+    <message>
+        <source>Next run: %1</source>
+        <translation>下次运行：%1</translation>
+    </message>
+    <message>
+        <source>Next run: when the terminal next starts</source>
+        <translation>下次运行：终端下次启动时</translation>
+    </message>
+    <message>
+        <source>Not scheduled.</source>
+        <translation>未安排定时任务。</translation>
+    </message>
+    <message>
+        <source>Pick at least one format.</source>
+        <translation>请至少选择一种格式。</translation>
+    </message>
+    <message>
+        <source>Choose a folder for the files.</source>
+        <translation>请选择文件保存目录。</translation>
+    </message>
+    <message>
+        <source>The folder cannot be created: %1</source>
+        <translation>无法创建文件夹：%1</translation>
+    </message>
+    <message>
+        <source>Report changed elsewhere</source>
+        <translation>报告已在其他位置更改</translation>
+    </message>
+    <message>
+        <source>“%1” was saved on another computer (%2) after you opened it here. Your edits are kept safe meanwhile — choose which version the library keeps.</source>
+        <translation>你在此处打开“%1”后，另一台电脑于 %2 保存了此报告。你的编辑已妥善保留，请选择报告库应保留的版本。</translation>
+    </message>
+    <message>
+        <source>recently</source>
+        <translation>最近</translation>
+    </message>
+    <message>
+        <source>Keep mine: your version replaces theirs.
+Take theirs: open their version (your edits since then are dropped).
+Keep both: yours becomes a separate report “… (my copy)”.</source>
+        <translation>保留我的版本：用你的版本覆盖对方的版本。
+采用对方版本：打开对方的版本，放弃你之后的更改。
+都保留：你的版本将另存为“…（我的副本）”。</translation>
+    </message>
+    <message>
+        <source>Keep mine</source>
+        <translation>保留我的版本</translation>
+    </message>
+    <message>
+        <source>Take theirs</source>
+        <translation>采用对方版本</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>都保留</translation>
+    </message>
+    <message>
+        <source>The block was deleted meanwhile — nothing was changed.</source>
+        <translation>该内容块已被删除，未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The block's text changed after the proposal was made — nothing was applied. Retry to draft from the current text.</source>
+        <translation>生成建议后，该内容块的文本已更改，未应用任何建议。请重试以根据当前文本起草。</translation>
+    </message>
+    <message>
+        <source>AI: edit text</source>
+        <translation>AI：编辑文本</translation>
+    </message>
+    <message>
+        <source>Live Data</source>
+        <translation>实时数据</translation>
+    </message>
+    <message>
+        <source>Key statistics</source>
+        <translation>关键统计数据</translation>
+    </message>
+    <message>
+        <source>Peer comparison</source>
+        <translation>同行比较</translation>
+    </message>
+    <message>
+        <source>Economic calendar</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Danger</source>
+        <translation>危险</translation>
+    </message>
+    <message>
+        <source>Success</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>CONFIDENTIAL</source>
+        <translation>机密</translation>
+    </message>
+    <message>
+        <source>DRAFT</source>
+        <translation>草稿</translation>
+    </message>
+    <message>
+        <source>INTERNAL</source>
+        <translation>内部使用</translation>
+    </message>
+    <message>
+        <source>SAMPLE</source>
+        <translation>样本</translation>
+    </message>
+    <message>
+        <source>Equity Research Note</source>
+        <translation>个股研究笔记</translation>
+    </message>
+    <message>
+        <source> — Equity Research Note</source>
+        <translation> — 个股研究笔记</translation>
+    </message>
+    <message>
+        <source>Snapshot</source>
+        <translation>行情快照</translation>
+    </message>
+    <message>
+        <source>Price performance</source>
+        <translation>股价表现</translation>
+    </message>
+    <message>
+        <source> — 1 year</source>
+        <translation> — 1 年</translation>
+    </message>
+    <message>
+        <source>Price, 1 year</source>
+        <translation>近 1 年股价</translation>
+    </message>
+    <message>
+        <source>What moved the stock this year: results, guidance, sector moves.</source>
+        <translation>分析今年影响股价的因素，如业绩、指引及板块走势。</translation>
+    </message>
+    <message>
+        <source>Financials</source>
+        <translation>财务报表</translation>
+    </message>
+    <message>
+        <source>Income statement (annual)</source>
+        <translation>利润表（年度）</translation>
+    </message>
+    <message>
+        <source>Cash flow (annual)</source>
+        <translation>现金流量表（年度）</translation>
+    </message>
+    <message>
+        <source>Peers</source>
+        <translation>同行公司</translation>
+    </message>
+    <message>
+        <source>Recent news</source>
+        <translation>近期新闻</translation>
+    </message>
+    <message>
+        <source>Headlines</source>
+        <translation>新闻标题</translation>
+    </message>
+    <message>
+        <source>Investment thesis</source>
+        <translation>投资逻辑</translation>
+    </message>
+    <message>
+        <source>Your thesis: what the market is missing, and what would prove you right.</source>
+        <translation>阐述你的判断、市场忽略的因素，以及哪些证据能支持你的判断。</translation>
+    </message>
+    <message>
+        <source>Valuation</source>
+        <translation>估值</translation>
+    </message>
+    <message>
+        <source>Method, key assumptions and the resulting value range.</source>
+        <translation>说明估值方法、关键假设及估值区间。</translation>
+    </message>
+    <message>
+        <source>Risks</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>What would make the thesis wrong — and how you would notice.</source>
+        <translation>哪些情况会推翻投资逻辑？如何及时识别？</translation>
+    </message>
+    <message>
+        <source>For research purposes only; not investment advice. Market data from Yahoo Finance via Fincept; each block shows when its data was taken.</source>
+        <translation>仅供研究，不构成投资建议。行情由 Fincept 从 Yahoo Finance 获取，各内容块均标明数据获取时间。</translation>
+    </message>
+    <message>
+        <source>Portfolio Review</source>
+        <translation>投资组合回顾</translation>
+    </message>
+    <message>
+        <source>Summary</source>
+        <translation>摘要</translation>
+    </message>
+    <message>
+        <source>Performance</source>
+        <translation>业绩表现</translation>
+    </message>
+    <message>
+        <source>How the period went in two sentences: return, what drove it.</source>
+        <translation>用两句话概述本期收益及驱动因素。</translation>
+    </message>
+    <message>
+        <source>Allocation</source>
+        <translation>资产配置</translation>
+    </message>
+    <message>
+        <source>Allocation by holding</source>
+        <translation>按持仓分配</translation>
+    </message>
+    <message>
+        <source>Holdings</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Commentary</source>
+        <translation>点评</translation>
+    </message>
+    <message>
+        <source>Contributors and detractors, risk, changes made in the period.</source>
+        <translation>分析收益贡献与拖累因素、风险和本期调整。</translation>
+    </message>
+    <message>
+        <source>Next steps</source>
+        <translation>后续计划</translation>
+    </message>
+    <message>
+        <source>Planned trades, rebalancing and what you are watching.</source>
+        <translation>列出计划交易、再平衡安排和关注事项。</translation>
+    </message>
+    <message>
+        <source>Values in the portfolio's base currency; holdings priced from the latest quotes. Each block shows when its data was taken.</source>
+        <translation>以投资组合基准货币计价，持仓按最新行情估值。各内容块均标明数据获取时间。</translation>
+    </message>
+    <message>
+        <source>Weekly Market Wrap — week of %1</source>
+        <translation>市场周报 — %1 当周</translation>
+    </message>
+    <message>
+        <source>Major indices</source>
+        <translation>主要指数</translation>
+    </message>
+    <message>
+        <source>Indices</source>
+        <translation>指数</translation>
+    </message>
+    <message>
+        <source>S&amp;P 500, Nasdaq, Euro Stoxx 50 — 1 month, rebased to 100</source>
+        <translation>标普 500、纳斯达克、欧洲斯托克 50 — 近 1 个月，基准设为 100</translation>
+    </message>
+    <message>
+        <source>Rates, currencies and commodities</source>
+        <translation>利率、汇率和大宗商品</translation>
+    </message>
+    <message>
+        <source>Cross-asset</source>
+        <translation>跨资产行情</translation>
+    </message>
+    <message>
+        <source>Movers</source>
+        <translation>异动股</translation>
+    </message>
+    <message>
+        <source>Largest moves today</source>
+        <translation>今日涨跌幅绝对值最大</translation>
+    </message>
+    <message>
+        <source>Your watchlist</source>
+        <translation>我的自选股</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>This week's high-impact releases</source>
+        <translation>本周重要数据发布</translation>
+    </message>
+    <message>
+        <source>What to watch next week</source>
+        <translation>下周关注事项</translation>
+    </message>
+    <message>
+        <source>Data releases, central-bank meetings, earnings you are watching.</source>
+        <translation>列出关注的数据发布、央行会议和财报。</translation>
+    </message>
+    <message>
+        <source>Market data from Yahoo Finance via Fincept; headlines from the News tab's feeds; economic calendar from Forex Factory's free weekly export (forecast and previous values, no actuals). Each block shows when its data was taken.</source>
+        <translation>行情由 Fincept 从 Yahoo Finance 获取，标题来自新闻页订阅源，财经日历来自 Forex Factory 免费周历（含预测值和前值，无实际值）。各内容块均标明数据获取时间。</translation>
+    </message>
+    <message>
+        <source>{{symbol}} — Earnings preview</source>
+        <translation>{{symbol}} — 财报前瞻</translation>
+    </message>
+    <message>
+        <source>{{symbol}} — Earnings review</source>
+        <translation>{{symbol}} — 财报点评</translation>
+    </message>
+    <message>
+        <source>{{period}} results: what happened</source>
+        <translation>{{period}} 业绩回顾</translation>
+    </message>
+    <message>
+        <source>{{period}} results: what to expect</source>
+        <translation>{{period}} 业绩前瞻</translation>
+    </message>
+    <message>
+        <source>For research purposes only; not investment advice. Market data from Yahoo Finance via Fincept, each block dated.</source>
+        <translation>仅供研究，不构成投资建议。行情由 Fincept 从 Yahoo Finance 获取，各内容块均标注日期。</translation>
+    </message>
+    <message>
+        <source>Key statistics (incl. next earnings date)</source>
+        <translation>关键统计数据（含下次财报日期）</translation>
+    </message>
+    <message>
+        <source>Results vs expectations</source>
+        <translation>业绩与预期对比</translation>
+    </message>
+    <message>
+        <source>Revenue, margin and EPS against what the market expected; the one number that mattered.</source>
+        <translation>对比营收、利润率和 EPS 与市场预期，指出最关键的数据。</translation>
+    </message>
+    <message>
+        <source>Guidance and management commentary</source>
+        <translation>业绩指引与管理层点评</translation>
+    </message>
+    <message>
+        <source>What changed in the outlook, and how credible it is.</source>
+        <translation>前景发生了哪些变化？可信度如何？</translation>
+    </message>
+    <message>
+        <source>Price reaction</source>
+        <translation>股价反应</translation>
+    </message>
+    <message>
+        <source>{{symbol}} — 1 month around the print</source>
+        <translation>{{symbol}} — 财报发布前后 1 个月</translation>
+    </message>
+    <message>
+        <source>Price into the print</source>
+        <translation>财报发布前的股价走势</translation>
+    </message>
+    <message>
+        <source>{{symbol}} — 3 months, daily</source>
+        <translation>{{symbol}} — 近 3 个月日线</translation>
+    </message>
+    <message>
+        <source>Last eight quarters</source>
+        <translation>最近八个季度</translation>
+    </message>
+    <message>
+        <source>Income statement (quarterly)</source>
+        <translation>利润表（季度）</translation>
+    </message>
+    <message>
+        <source>Revenue and net income by quarter</source>
+        <translation>各季度营收与净利润</translation>
+    </message>
+    <message>
+        <source>Diluted EPS by quarter</source>
+        <translation>各季度稀释每股收益（EPS）</translation>
+    </message>
+    <message>
+        <source>What changes in the thesis</source>
+        <translation>投资逻辑的变化</translation>
+    </message>
+    <message>
+        <source>What to watch</source>
+        <translation>关注要点</translation>
+    </message>
+    <message>
+        <source>What the quarter proved or disproved, and what you do now.</source>
+        <translation>本季度验证或推翻了哪些判断？下一步如何行动？</translation>
+    </message>
+    <message>
+        <source>The three numbers or remarks that will move the stock, and where you stand against consensus.</source>
+        <translation>列出可能影响股价的三个数字或表态，并对比你的看法与市场一致预期。</translation>
+    </message>
+    <message>
+        <source>Consensus estimates are not included: no free source provides them. Each data block shows when its data was taken.</source>
+        <translation>免费数据源不提供一致预期，故未列示。各数据块均标明数据获取时间。</translation>
+    </message>
+    <message>
+        <source>{{symbol}} — Transaction teaser</source>
+        <translation>{{symbol}} — 交易推介简报</translation>
+    </message>
+    <message>
+        <source>Strictly private and confidential — not for distribution</source>
+        <translation>严格保密，禁止分发</translation>
+    </message>
+    <message>
+        <source>Strictly private and confidential</source>
+        <translation>严格保密</translation>
+    </message>
+    <message>
+        <source>This document is for discussion only and is not an offer. Market data from Yahoo Finance via Fincept, each block dated.</source>
+        <translation>本文档仅供讨论，不构成要约。行情由 Fincept 从 Yahoo Finance 获取，各内容块均标注日期。</translation>
+    </message>
+    <message>
+        <source>Opportunity</source>
+        <translation>投资机会</translation>
+    </message>
+    <message>
+        <source>The transaction in three sentences: what, why now, for whom.</source>
+        <translation>用三句话概述交易内容、当前时机和目标对象。</translation>
+    </message>
+    <message>
+        <source>Target snapshot</source>
+        <translation>标的概况</translation>
+    </message>
+    <message>
+        <source>Financial summary</source>
+        <translation>财务摘要</translation>
+    </message>
+    <message>
+        <source>Revenue and EBITDA</source>
+        <translation>营收与 EBITDA</translation>
+    </message>
+    <message>
+        <source>Trading comparables</source>
+        <translation>可比公司估值</translation>
+    </message>
+    <message>
+        <source>Comparable companies</source>
+        <translation>可比公司</translation>
+    </message>
+    <message>
+        <source>From M&amp;A Analytics</source>
+        <translation>来自并购分析</translation>
+    </message>
+    <message>
+        <source>Open M&amp;A Analytics on this target and use its Add to Report button on the football field and the valuation summary — they arrive here as dated snapshots. Delete this note afterwards.</source>
+        <translation>在“并购分析”中打开此标的，在估值区间图和估值摘要上点击“添加到报告”，即可在此插入带日期的快照。完成后请删除本条提示。</translation>
+    </message>
+    <message>
+        <source>Investment highlights</source>
+        <translation>投资亮点</translation>
+    </message>
+    <message>
+        <source>Four or five reasons a buyer should care, each backed by a number above.</source>
+        <translation>列出四至五个吸引买家的理由，每个理由都要有上方数据支持。</translation>
+    </message>
+    <message>
+        <source>Process and next steps</source>
+        <translation>流程与后续计划</translation>
+    </message>
+    <message>
+        <source>Timetable, information available, contacts.</source>
+        <translation>列出时间表、可用资料和联系人。</translation>
+    </message>
+    <message>
+        <source>Quote, key statistics, 1-year chart, income and cash-flow statements, peers and news for one symbol — filled from live data, with slots for your thesis.</source>
+        <translation>自动填入单只证券的实时行情、关键统计数据、1 年走势图、利润表、现金流量表、同行和新闻，留出撰写投资逻辑的空间。</translation>
+    </message>
+    <message>
+        <source>Portfolio Review (Live)</source>
+        <translation>投资组合回顾（实时）</translation>
+    </message>
+    <message>
+        <source>Performance KPIs, allocation donut and holdings table of one of your portfolios — filled from the Portfolio tab's data.</source>
+        <translation>用投资组合页的数据自动填充绩效指标、配置环形图和持仓表。</translation>
+    </message>
+    <message>
+        <source>Weekly Market Wrap</source>
+        <translation>市场周报</translation>
+    </message>
+    <message>
+        <source>Indices, rates / FX / commodities, the day's movers, your watchlist, a 1-month index chart, headlines and this week's economic calendar — filled from live data.</source>
+        <translation>用实时数据自动填充指数、利率、外汇、大宗商品、当日异动股、自选股、近 1 个月指数图、新闻标题和本周财经日历。</translation>
+    </message>
+    <message>
+        <source>Earnings Preview</source>
+        <translation>财报前瞻</translation>
+    </message>
+    <message>
+        <source>Cover, snapshot, 3-month candles, eight quarters of revenue / net income / EPS (table and bars), peers and news for one symbol, with slots for what to watch.</source>
+        <translation>含封面、行情快照、3 个月蜡烛图、八个季度的营收、净利润和 EPS 表格及柱状图、同行和新闻，留出关注要点栏。</translation>
+    </message>
+    <message>
+        <source>Earnings Review</source>
+        <translation>财报点评</translation>
+    </message>
+    <message>
+        <source>Cover, snapshot, results and guidance slots, the price reaction, eight quarters of financials, peers and news for one symbol.</source>
+        <translation>含封面、行情快照、业绩与指引栏、股价反应、八个季度的财务数据、同行和新闻。</translation>
+    </message>
+    <message>
+        <source>M&amp;A Teaser</source>
+        <translation>并购推介简报</translation>
+    </message>
+    <message>
+        <source>Confidential teaser for a target: snapshot, financial summary, trading comparables; the valuation comes from M&amp;A Analytics with its Add to Report button.</source>
+        <translation>标的保密推介材料，含概况、财务摘要和可比公司估值。可在并购分析页点击“添加到报告”导入估值。</translation>
+    </message>
+    <message>
+        <source>Blank Report</source>
+        <translation>空白报告</translation>
+    </message>
+    <message>
+        <source>Meeting Notes</source>
+        <translation>会议纪要</translation>
+    </message>
+    <message>
+        <source>Investment Memo</source>
+        <translation>投资备忘录</translation>
+    </message>
+    <message>
+        <source>Stock Research</source>
+        <translation>股票研究</translation>
+    </message>
+    <message>
+        <source>Watchlist Report</source>
+        <translation>自选股报告</translation>
+    </message>
+    <message>
+        <source>Dividend Income Report</source>
+        <translation>股息收入报告</translation>
+    </message>
+    <message>
+        <source>Daily Market Brief</source>
+        <translation>每日市场简报</translation>
+    </message>
+    <message>
+        <source>Trade Journal</source>
+        <translation>交易日志</translation>
+    </message>
+    <message>
+        <source>Technical Analysis</source>
+        <translation>技术分析</translation>
+    </message>
+    <message>
+        <source>Pre-Market Checklist</source>
+        <translation>盘前检查清单</translation>
+    </message>
+    <message>
+        <source>Equity Research Report</source>
+        <translation>股票研究报告</translation>
+    </message>
+    <message>
+        <source>M&amp;A Deal Summary</source>
+        <translation>并购交易摘要</translation>
+    </message>
+    <message>
+        <source>Sector Deep Dive</source>
+        <translation>板块深度研究</translation>
+    </message>
+    <message>
+        <source>Macro Economic Summary</source>
+        <translation>宏观经济摘要</translation>
+    </message>
+    <message>
+        <source>Country Risk Report</source>
+        <translation>国家风险报告</translation>
+    </message>
+    <message>
+        <source>Central Bank Monitor</source>
+        <translation>央行动态跟踪</translation>
+    </message>
+    <message>
+        <source>Crypto Research Report</source>
+        <translation>加密资产研究报告</translation>
+    </message>
+    <message>
+        <source>DeFi Protocol Analysis</source>
+        <translation>DeFi 协议分析</translation>
+    </message>
+    <message>
+        <source>Crypto Portfolio Review</source>
+        <translation>加密资产组合回顾</translation>
+    </message>
+    <message>
+        <source>Bond Research Report</source>
+        <translation>债券研究报告</translation>
+    </message>
+    <message>
+        <source>Yield Curve Analysis</source>
+        <translation>收益率曲线分析</translation>
+    </message>
+    <message>
+        <source>Quant Strategy Report</source>
+        <translation>量化策略报告</translation>
+    </message>
+    <message>
+        <source>Risk Management Report</source>
+        <translation>风险管理报告</translation>
+    </message>
+    <message>
+        <source>Business Performance</source>
+        <translation>经营业绩</translation>
+    </message>
+    <message>
+        <source>Project Status Report</source>
+        <translation>项目进展报告</translation>
+    </message>
+    <message>
+        <source>Financial Statement</source>
+        <translation>财务报表</translation>
+    </message>
+    <message>
+        <source>Untitled Report</source>
+        <translation>无标题报告</translation>
+    </message>
+    <message>
+        <source>Start writing here...</source>
+        <translation>在此开始撰写…</translation>
+    </message>
+    <message>
+        <source>Meeting Details</source>
+        <translation>会议详情</translation>
+    </message>
+    <message>
+        <source>Attendees</source>
+        <translation>与会人员</translation>
+    </message>
+    <message>
+        <source>Name — Role
+Name — Role
+Name — Role</source>
+        <translation>姓名 — 职务
+姓名 — 职务
+姓名 — 职务</translation>
+    </message>
+    <message>
+        <source>Agenda</source>
+        <translation>议程</translation>
+    </message>
+    <message>
+        <source>Item 1
+Item 2
+Item 3</source>
+        <translation>事项 1
+事项 2
+事项 3</translation>
+    </message>
+    <message>
+        <source>Discussion Points</source>
+        <translation>讨论要点</translation>
+    </message>
+    <message>
+        <source>Summarise key discussion points here.</source>
+        <translation>在此概述讨论要点。</translation>
+    </message>
+    <message>
+        <source>Decisions Made</source>
+        <translation>会议决议</translation>
+    </message>
+    <message>
+        <source>Decision 1
+Decision 2</source>
+        <translation>决议 1
+决议 2</translation>
+    </message>
+    <message>
+        <source>Action Items</source>
+        <translation>待办事项</translation>
+    </message>
+    <message>
+        <source>Next Meeting</source>
+        <translation>下次会议</translation>
+    </message>
+    <message>
+        <source>Date / time / agenda for next meeting.</source>
+        <translation>下次会议的日期、时间和议程。</translation>
+    </message>
+    <message>
+        <source>Executive Summary</source>
+        <translation>摘要</translation>
+    </message>
+    <message>
+        <source>One-paragraph summary of the investment opportunity and recommendation.</source>
+        <translation>用一段话概述投资机会和建议。</translation>
+    </message>
+    <message>
+        <source>Describe the investment opportunity, market context, and why now.</source>
+        <translation>说明投资机会、市场背景和选择当前时机的理由。</translation>
+    </message>
+    <message>
+        <source>Investment Thesis</source>
+        <translation>投资逻辑</translation>
+    </message>
+    <message>
+        <source>Thesis point 1
+Thesis point 2
+Thesis point 3</source>
+        <translation>论点 1
+论点 2
+论点 3</translation>
+    </message>
+    <message>
+        <source>Financial Snapshot</source>
+        <translation>财务概况</translation>
+    </message>
+    <message>
+        <source>Valuation Scenarios</source>
+        <translation>估值情景</translation>
+    </message>
+    <message>
+        <source>Key Risks</source>
+        <translation>主要风险</translation>
+    </message>
+    <message>
+        <source>Risk 1
+Risk 2
+Risk 3</source>
+        <translation>风险 1
+风险 2
+风险 3</translation>
+    </message>
+    <message>
+        <source>Recommendation</source>
+        <translation>建议</translation>
+    </message>
+    <message>
+        <source>State your recommendation and conviction level.</source>
+        <translation>说明建议及信心水平。</translation>
+    </message>
+    <message>
+        <source>This memo is for internal use only. Not investment advice.</source>
+        <translation>本备忘录仅供内部使用，不构成投资建议。</translation>
+    </message>
+    <message>
+        <source>Company Overview</source>
+        <translation>公司概况</translation>
+    </message>
+    <message>
+        <source>Describe the company, its business model, products/services, and competitive position.</source>
+        <translation>介绍公司、商业模式、产品或服务及竞争地位。</translation>
+    </message>
+    <message>
+        <source>Financial Highlights</source>
+        <translation>财务亮点</translation>
+    </message>
+    <message>
+        <source>Earnings History</source>
+        <translation>历史业绩</translation>
+    </message>
+    <message>
+        <source>Revenue vs Net Income</source>
+        <translation>营收与净利润</translation>
+    </message>
+    <message>
+        <source>Valuation Metrics</source>
+        <translation>估值指标</translation>
+    </message>
+    <message>
+        <source>Why you are considering this stock.</source>
+        <translation>说明关注这只股票的理由。</translation>
+    </message>
+    <message>
+        <source>Regulatory
+Competition
+Macro headwinds
+Execution risk</source>
+        <translation>监管
+竞争
+宏观不利因素
+执行风险</translation>
+    </message>
+    <message>
+        <source>Price Target</source>
+        <translation>目标价</translation>
+    </message>
+    <message>
+        <source>Your price target and timeline.</source>
+        <translation>说明目标价及预期时间。</translation>
+    </message>
+    <message>
+        <source>For personal research purposes only. Not financial advice.</source>
+        <translation>仅供个人研究，不构成财务建议。</translation>
+    </message>
+    <message>
+        <source>Holdings Summary</source>
+        <translation>持仓摘要</translation>
+    </message>
+    <message>
+        <source>Portfolio Performance</source>
+        <translation>投资组合绩效</translation>
+    </message>
+    <message>
+        <source>Portfolio Value</source>
+        <translation>投资组合价值</translation>
+    </message>
+    <message>
+        <source>Asset Allocation</source>
+        <translation>资产配置</translation>
+    </message>
+    <message>
+        <source>Top Performers</source>
+        <translation>表现最佳的持仓</translation>
+    </message>
+    <message>
+        <source>Underperformers</source>
+        <translation>表现落后的持仓</translation>
+    </message>
+    <message>
+        <source>Risk Metrics</source>
+        <translation>风险指标</translation>
+    </message>
+    <message>
+        <source>Notes &amp; Next Steps</source>
+        <translation>备注与后续计划</translation>
+    </message>
+    <message>
+        <source>Commentary on portfolio health and planned changes.</source>
+        <translation>评价投资组合状况并说明计划调整。</translation>
+    </message>
+    <message>
+        <source>Watchlist Snapshot</source>
+        <translation>自选股快照</translation>
+    </message>
+    <message>
+        <source>Watchlist Detail</source>
+        <translation>自选股明细</translation>
+    </message>
+    <message>
+        <source>Observations</source>
+        <translation>观察记录</translation>
+    </message>
+    <message>
+        <source>Key observations and setup notes for tracked names.</source>
+        <translation>记录所跟踪证券的主要观察和交易条件。</translation>
+    </message>
+    <message>
+        <source>Dividend Holdings</source>
+        <translation>股息类持仓</translation>
+    </message>
+    <message>
+        <source>Annual Income Projection</source>
+        <translation>年度收入预测</translation>
+    </message>
+    <message>
+        <source>Monthly Dividend Income</source>
+        <translation>每月股息收入</translation>
+    </message>
+    <message>
+        <source>Yield by Holding</source>
+        <translation>各持仓收益率</translation>
+    </message>
+    <message>
+        <source>Income Contribution</source>
+        <translation>收入贡献</translation>
+    </message>
+    <message>
+        <source>Dividend Calendar</source>
+        <translation>股息日历</translation>
+    </message>
+    <message>
+        <source>Growth Targets</source>
+        <translation>增长目标</translation>
+    </message>
+    <message>
+        <source>Target yield, DRIP strategy, and reinvestment notes.</source>
+        <translation>说明目标收益率、股息再投资计划（DRIP）策略和再投资安排。</translation>
+    </message>
+    <message>
+        <source>Market Overview</source>
+        <translation>市场概览</translation>
+    </message>
+    <message>
+        <source>Sector Performance</source>
+        <translation>板块表现</translation>
+    </message>
+    <message>
+        <source>Sector Returns Today</source>
+        <translation>今日板块收益率</translation>
+    </message>
+    <message>
+        <source>Top Movers</source>
+        <translation>异动榜</translation>
+    </message>
+    <message>
+        <source>Key Events &amp; News</source>
+        <translation>重要事件与新闻</translation>
+    </message>
+    <message>
+        <source>Enter today's key market events, earnings, and macro news.</source>
+        <translation>输入今日重要市场事件、财报和宏观新闻。</translation>
+    </message>
+    <message>
+        <source>Watchlist Levels</source>
+        <translation>自选股关键价位</translation>
+    </message>
+    <message>
+        <source>Market tone, breadth observations, and outlook.</source>
+        <translation>说明市场基调、市场宽度和前景。</translation>
+    </message>
+    <message>
+        <source>Trade Log</source>
+        <translation>交易记录</translation>
+    </message>
+    <message>
+        <source>P&amp;L Summary</source>
+        <translation>盈亏摘要</translation>
+    </message>
+    <message>
+        <source>Cumulative P&amp;L</source>
+        <translation>累计盈亏</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>统计数据</translation>
+    </message>
+    <message>
+        <source>Win/Loss Breakdown</source>
+        <translation>盈利与亏损明细</translation>
+    </message>
+    <message>
+        <source>Win vs Loss</source>
+        <translation>盈亏对比</translation>
+    </message>
+    <message>
+        <source>Best Trades</source>
+        <translation>最佳交易</translation>
+    </message>
+    <message>
+        <source>Worst Trades</source>
+        <translation>最差交易</translation>
+    </message>
+    <message>
+        <source>Lessons Learned</source>
+        <translation>经验教训</translation>
+    </message>
+    <message>
+        <source>What worked, what didn't, and adjustments for next session.</source>
+        <translation>总结有效和无效的做法，以及下一交易时段的调整。</translation>
+    </message>
+    <message>
+        <source>Rules Checklist</source>
+        <translation>规则检查清单</translation>
+    </message>
+    <message>
+        <source>Followed entry rules
+Respected stop loss
+Did not revenge trade
+Positioned sized correctly
+Logged all trades</source>
+        <translation>遵守入场规则
+执行止损
+没有报复性交易
+仓位大小合理
+记录所有交易</translation>
+    </message>
+    <message>
+        <source>Instrument</source>
+        <translation>交易标的</translation>
+    </message>
+    <message>
+        <source>Price Chart</source>
+        <translation>价格图表</translation>
+    </message>
+    <message>
+        <source>Daily chart — add screenshot here</source>
+        <translation>日线图 — 在此添加截图</translation>
+    </message>
+    <message>
+        <source>Key Levels</source>
+        <translation>关键价位</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Pattern / Setup</source>
+        <translation>形态与交易条件</translation>
+    </message>
+    <message>
+        <source>Describe the chart pattern or setup and the rationale.</source>
+        <translation>描述图表形态或交易条件，并说明理由。</translation>
+    </message>
+    <message>
+        <source>Trade Plan</source>
+        <translation>交易计划</translation>
+    </message>
+    <message>
+        <source>Bias</source>
+        <translation>方向判断</translation>
+    </message>
+    <message>
+        <source>Bullish / Bearish / Neutral — state your directional bias and timeframe.</source>
+        <translation>看涨 / 看跌 / 中性 — 说明方向判断和时间周期。</translation>
+    </message>
+    <message>
+        <source>Overnight Summary</source>
+        <translation>隔夜市场摘要</translation>
+    </message>
+    <message>
+        <source>Economic Calendar</source>
+        <translation>财经日历</translation>
+    </message>
+    <message>
+        <source>Earnings Today</source>
+        <translation>今日财报</translation>
+    </message>
+    <message>
+        <source>Key Levels to Watch</source>
+        <translation>需关注的关键价位</translation>
+    </message>
+    <message>
+        <source>Planned Trades</source>
+        <translation>计划交易</translation>
+    </message>
+    <message>
+        <source>Risk Parameters</source>
+        <translation>风险参数</translation>
+    </message>
+    <message>
+        <source>Mental Checklist</source>
+        <translation>心态检查清单</translation>
+    </message>
+    <message>
+        <source>Business description, history, products/services, and competitive moat.</source>
+        <translation>介绍业务、发展历程、产品或服务及竞争优势。</translation>
+    </message>
+    <message>
+        <source>Industry &amp; Market</source>
+        <translation>行业与市场</translation>
+    </message>
+    <message>
+        <source>Industry dynamics, total addressable market, and competitive landscape.</source>
+        <translation>分析行业动态、潜在市场总规模及竞争格局。</translation>
+    </message>
+    <message>
+        <source>Financial Analysis</source>
+        <translation>财务分析</translation>
+    </message>
+    <message>
+        <source>Revenue &amp; EPS Growth</source>
+        <translation>营收与 EPS 增长</translation>
+    </message>
+    <message>
+        <source>Valuation vs Peers</source>
+        <translation>与同行估值对比</translation>
+    </message>
+    <message>
+        <source>Catalyst 1
+Catalyst 2
+Catalyst 3</source>
+        <translation>催化因素 1
+催化因素 2
+催化因素 3</translation>
+    </message>
+    <message>
+        <source>Regulatory risk
+Competitive pressure
+Macro sensitivity
+Execution risk</source>
+        <translation>监管风险
+竞争压力
+宏观敏感性
+执行风险</translation>
+    </message>
+    <message>
+        <source>Rating &amp; Price Target</source>
+        <translation>评级与目标价</translation>
+    </message>
+    <message>
+        <source>This report is for informational purposes only. Not investment advice.</source>
+        <translation>本报告仅供参考，不构成投资建议。</translation>
+    </message>
+    <message>
+        <source>Results vs Estimates</source>
+        <translation>业绩与预估对比</translation>
+    </message>
+    <message>
+        <source>Revenue Breakdown</source>
+        <translation>营收明细</translation>
+    </message>
+    <message>
+        <source>Revenue by Segment</source>
+        <translation>各业务板块营收</translation>
+    </message>
+    <message>
+        <source>Margin Analysis</source>
+        <translation>利润率分析</translation>
+    </message>
+    <message>
+        <source>Guidance</source>
+        <translation>业绩指引</translation>
+    </message>
+    <message>
+        <source>Management Commentary</source>
+        <translation>管理层点评</translation>
+    </message>
+    <message>
+        <source>Key quotes and commentary from the earnings call.</source>
+        <translation>摘录财报电话会议的重要原话和评论。</translation>
+    </message>
+    <message>
+        <source>Our Take</source>
+        <translation>我们的看法</translation>
+    </message>
+    <message>
+        <source>Analysis of results relative to expectations and impact on thesis.</source>
+        <translation>分析业绩与预期的差异及其对投资逻辑的影响。</translation>
+    </message>
+    <message>
+        <source>Revised Estimates</source>
+        <translation>修订后预测</translation>
+    </message>
+    <message>
+        <source>Deal Overview</source>
+        <translation>交易概况</translation>
+    </message>
+    <message>
+        <source>Strategic Rationale</source>
+        <translation>战略动因</translation>
+    </message>
+    <message>
+        <source>Strategic fit
+Market expansion
+Synergy opportunity
+Defensive rationale</source>
+        <translation>战略契合度
+市场扩张
+协同机会
+防御性动因</translation>
+    </message>
+    <message>
+        <source>Comparable Transactions</source>
+        <translation>可比交易</translation>
+    </message>
+    <message>
+        <source>Synergy Analysis</source>
+        <translation>协同效应分析</translation>
+    </message>
+    <message>
+        <source>Synergy Build-Up ($M)</source>
+        <translation>协同效应构成（百万美元）</translation>
+    </message>
+    <message>
+        <source>Valuation Bridge</source>
+        <translation>估值变动分解</translation>
+    </message>
+    <message>
+        <source>Integration risk
+Regulatory clearance
+Culture clash
+Premium paid
+Financing risk</source>
+        <translation>整合风险
+监管审批
+文化冲突
+支付溢价
+融资风险</translation>
+    </message>
+    <message>
+        <source>Timeline</source>
+        <translation>时间表</translation>
+    </message>
+    <message>
+        <source>Deal subject to regulatory approval and shareholder vote.</source>
+        <translation>本交易尚需监管批准及股东表决通过。</translation>
+    </message>
+    <message>
+        <source>Sector Overview</source>
+        <translation>板块概况</translation>
+    </message>
+    <message>
+        <source>Define the sector, key sub-industries, and economic significance.</source>
+        <translation>界定板块、主要细分行业及其经济意义。</translation>
+    </message>
+    <message>
+        <source>Market Size &amp; Growth</source>
+        <translation>市场规模与增长</translation>
+    </message>
+    <message>
+        <source>Market Size ($B)</source>
+        <translation>市场规模（十亿美元）</translation>
+    </message>
+    <message>
+        <source>Key Players</source>
+        <translation>主要参与者</translation>
+    </message>
+    <message>
+        <source>Competitive Dynamics</source>
+        <translation>竞争格局</translation>
+    </message>
+    <message>
+        <source>Porter's five forces or similar competitive analysis framework.</source>
+        <translation>使用波特五力模型或类似框架分析竞争。</translation>
+    </message>
+    <message>
+        <source>Structural Trends</source>
+        <translation>结构性趋势</translation>
+    </message>
+    <message>
+        <source>Trend 1
+Trend 2
+Trend 3
+Trend 4</source>
+        <translation>趋势 1
+趋势 2
+趋势 3
+趋势 4</translation>
+    </message>
+    <message>
+        <source>Valuation Comparison</source>
+        <translation>估值比较</translation>
+    </message>
+    <message>
+        <source>P/E Ratio by Company</source>
+        <translation>各公司市盈率</translation>
+    </message>
+    <message>
+        <source>Risks &amp; Headwinds</source>
+        <translation>风险与不利因素</translation>
+    </message>
+    <message>
+        <source>Regulatory pressure
+Technology disruption
+Cyclicality
+Geopolitical exposure</source>
+        <translation>监管压力
+技术冲击
+周期性
+地缘政治敞口</translation>
+    </message>
+    <message>
+        <source>Investment Opportunities</source>
+        <translation>投资机会</translation>
+    </message>
+    <message>
+        <source>Best positioned names and sub-themes to play.</source>
+        <translation>列出最具优势的标的和可参与的细分主题。</translation>
+    </message>
+    <message>
+        <source>Global Snapshot</source>
+        <translation>全球概况</translation>
+    </message>
+    <message>
+        <source>GDP Growth</source>
+        <translation>GDP 增长</translation>
+    </message>
+    <message>
+        <source>GDP Growth Rate (%)</source>
+        <translation>GDP 增长率（%）</translation>
+    </message>
+    <message>
+        <source>Inflation</source>
+        <translation>通胀</translation>
+    </message>
+    <message>
+        <source>CPI YoY (%)</source>
+        <translation>CPI 同比（%）</translation>
+    </message>
+    <message>
+        <source>Labour Market</source>
+        <translation>劳动力市场</translation>
+    </message>
+    <message>
+        <source>Central Bank Policy</source>
+        <translation>央行政策</translation>
+    </message>
+    <message>
+        <source>Key Risks to Outlook</source>
+        <translation>影响前景的主要风险</translation>
+    </message>
+    <message>
+        <source>Outlook</source>
+        <translation>展望</translation>
+    </message>
+    <message>
+        <source>Macro outlook summary and base-case scenario for the next 6–12 months.</source>
+        <translation>概述未来 6 至 12 个月的宏观前景及基准情景。</translation>
+    </message>
+    <message>
+        <source>Country Overview</source>
+        <translation>国家概况</translation>
+    </message>
+    <message>
+        <source>Political Risk</source>
+        <translation>政治风险</translation>
+    </message>
+    <message>
+        <source>Government stability, rule of law, corruption index, and geopolitical exposure.</source>
+        <translation>政府稳定性、法治、腐败指数及地缘政治敞口。</translation>
+    </message>
+    <message>
+        <source>Economic Risk</source>
+        <translation>经济风险</translation>
+    </message>
+    <message>
+        <source>GDP Growth vs Inflation</source>
+        <translation>GDP 增长与通胀</translation>
+    </message>
+    <message>
+        <source>Financial Risk</source>
+        <translation>金融风险</translation>
+    </message>
+    <message>
+        <source>Market Risk</source>
+        <translation>市场风险</translation>
+    </message>
+    <message>
+        <source>Overall Risk Rating</source>
+        <translation>总体风险评级</translation>
+    </message>
+    <message>
+        <source>Summary of country risk outlook and key watchpoints.</source>
+        <translation>概述国家风险前景及关注要点。</translation>
+    </message>
+    <message>
+        <source>Rate Decisions</source>
+        <translation>利率决议</translation>
+    </message>
+    <message>
+        <source>Rate Path</source>
+        <translation>利率路径</translation>
+    </message>
+    <message>
+        <source>Policy Rate (%)</source>
+        <translation>政策利率（%）</translation>
+    </message>
+    <message>
+        <source>Forward Guidance Summary</source>
+        <translation>前瞻指引摘要</translation>
+    </message>
+    <message>
+        <source>Summarise the forward guidance from major central banks.</source>
+        <translation>概述主要央行的前瞻指引。</translation>
+    </message>
+    <message>
+        <source>Balance Sheet</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>Balance Sheet Size ($T)</source>
+        <translation>资产负债表规模（万亿美元）</translation>
+    </message>
+    <message>
+        <source>Market Implications</source>
+        <translation>市场影响</translation>
+    </message>
+    <message>
+        <source>Impact on equities, bonds, FX, and commodities.</source>
+        <translation>对股票、债券、外汇和大宗商品的影响。</translation>
+    </message>
+    <message>
+        <source>Key Upcoming Events</source>
+        <translation>即将发生的重要事件</translation>
+    </message>
+    <message>
+        <source>Project Overview</source>
+        <translation>项目概况</translation>
+    </message>
+    <message>
+        <source>Describe the project, its purpose, technology, and value proposition.</source>
+        <translation>说明项目、目标、技术及价值主张。</translation>
+    </message>
+    <message>
+        <source>Tokenomics</source>
+        <translation>代币经济模型</translation>
+    </message>
+    <message>
+        <source>Token Distribution</source>
+        <translation>代币分配</translation>
+    </message>
+    <message>
+        <source>On-Chain Metrics</source>
+        <translation>链上指标</translation>
+    </message>
+    <message>
+        <source>Price History</source>
+        <translation>历史价格</translation>
+    </message>
+    <message>
+        <source>Price (USD)</source>
+        <translation>价格（USD）</translation>
+    </message>
+    <message>
+        <source>Competitive Landscape</source>
+        <translation>竞争格局</translation>
+    </message>
+    <message>
+        <source>Key competitors and differentiation.</source>
+        <translation>主要竞争者及差异化优势。</translation>
+    </message>
+    <message>
+        <source>Thesis, catalysts, and price targets.</source>
+        <translation>投资逻辑、催化因素和目标价。</translation>
+    </message>
+    <message>
+        <source>Crypto assets are highly volatile. This is not financial advice.</source>
+        <translation>加密资产波动很大，本文不构成财务建议。</translation>
+    </message>
+    <message>
+        <source>Protocol Overview</source>
+        <translation>协议概况</translation>
+    </message>
+    <message>
+        <source>What the protocol does, how it works, and what problem it solves.</source>
+        <translation>协议功能、运作方式及解决的问题。</translation>
+    </message>
+    <message>
+        <source>Key Metrics</source>
+        <translation>关键指标</translation>
+    </message>
+    <message>
+        <source>TVL History</source>
+        <translation>锁仓总价值（TVL）历史</translation>
+    </message>
+    <message>
+        <source>Total Value Locked ($M)</source>
+        <translation>锁仓总价值（百万美元）</translation>
+    </message>
+    <message>
+        <source>Revenue &amp; Fees</source>
+        <translation>收入与费用</translation>
+    </message>
+    <message>
+        <source>Monthly Protocol Revenue ($K)</source>
+        <translation>协议月收入（千美元）</translation>
+    </message>
+    <message>
+        <source>Governance &amp; Token</source>
+        <translation>治理与代币</translation>
+    </message>
+    <message>
+        <source>Token utility, governance rights, staking mechanics, and emission schedule.</source>
+        <translation>代币用途、治理权、质押机制和发行计划。</translation>
+    </message>
+    <message>
+        <source>Smart contract exploit
+Oracle manipulation
+Regulatory action
+Liquidity fragmentation
+Fork/governance risk</source>
+        <translation>智能合约漏洞利用
+预言机操纵
+监管行动
+流动性分散
+分叉与治理风险</translation>
+    </message>
+    <message>
+        <source>P/S, P/TVL, or other relevant DeFi valuation metrics and comparables.</source>
+        <translation>市销率（P/S）、市值与锁仓总价值之比（P/TVL）或其他相关 DeFi 估值指标及可比项目。</translation>
+    </message>
+    <message>
+        <source>Current Prices</source>
+        <translation>当前价格</translation>
+    </message>
+    <message>
+        <source>Portfolio Allocation</source>
+        <translation>投资组合配置</translation>
+    </message>
+    <message>
+        <source>Portfolio Value (USD)</source>
+        <translation>投资组合价值（USD）</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Rebalancing notes, conviction levels, and next moves.</source>
+        <translation>再平衡记录、信心水平及后续行动。</translation>
+    </message>
+    <message>
+        <source>Issuer Overview</source>
+        <translation>发行人概况</translation>
+    </message>
+    <message>
+        <source>Issuer description, business profile, and credit history.</source>
+        <translation>介绍发行人、业务情况和信用历史。</translation>
+    </message>
+    <message>
+        <source>Bond Details</source>
+        <translation>债券详情</translation>
+    </message>
+    <message>
+        <source>Credit Profile</source>
+        <translation>信用状况</translation>
+    </message>
+    <message>
+        <source>Yield Analysis</source>
+        <translation>收益率分析</translation>
+    </message>
+    <message>
+        <source>Yield vs Benchmark</source>
+        <translation>收益率与基准对比</translation>
+    </message>
+    <message>
+        <source>Duration &amp; Convexity</source>
+        <translation>久期与凸性</translation>
+    </message>
+    <message>
+        <source>Comparable Bonds</source>
+        <translation>可比债券</translation>
+    </message>
+    <message>
+        <source>Buy / Hold / Sell with rationale and target spread.</source>
+        <translation>说明买入、持有或卖出的理由和目标利差。</translation>
+    </message>
+    <message>
+        <source>Yield Curve Shape</source>
+        <translation>收益率曲线形态</translation>
+    </message>
+    <message>
+        <source>US Treasury Yield Curve</source>
+        <translation>美国国债收益率曲线</translation>
+    </message>
+    <message>
+        <source>Key Spreads</source>
+        <translation>主要利差</translation>
+    </message>
+    <message>
+        <source>Historical Comparison</source>
+        <translation>历史比较</translation>
+    </message>
+    <message>
+        <source>10Y-2Y Spread (bps)</source>
+        <translation>10 年期与 2 年期利差（基点）</translation>
+    </message>
+    <message>
+        <source>Macro Drivers</source>
+        <translation>宏观驱动因素</translation>
+    </message>
+    <message>
+        <source>Explain the key macro factors driving current curve shape.</source>
+        <translation>解释影响当前曲线形态的主要宏观因素。</translation>
+    </message>
+    <message>
+        <source>Implications</source>
+        <translation>影响</translation>
+    </message>
+    <message>
+        <source>Strategy Description</source>
+        <translation>策略说明</translation>
+    </message>
+    <message>
+        <source>Describe the strategy, signal generation logic, universe, and execution rules.</source>
+        <translation>介绍策略、信号生成逻辑、标的范围和执行规则。</translation>
+    </message>
+    <message>
+        <source>Backtest Parameters</source>
+        <translation>回测参数</translation>
+    </message>
+    <message>
+        <source>Performance Summary</source>
+        <translation>绩效摘要</translation>
+    </message>
+    <message>
+        <source>Equity Curve</source>
+        <translation>权益曲线</translation>
+    </message>
+    <message>
+        <source>Strategy vs Benchmark</source>
+        <translation>策略与基准对比</translation>
+    </message>
+    <message>
+        <source>Drawdown Analysis</source>
+        <translation>回撤分析</translation>
+    </message>
+    <message>
+        <source>Monthly Drawdowns (%)</source>
+        <translation>月度回撤（%）</translation>
+    </message>
+    <message>
+        <source>Factor Exposure</source>
+        <translation>因子敞口</translation>
+    </message>
+    <message>
+        <source>Stress Tests</source>
+        <translation>压力测试</translation>
+    </message>
+    <message>
+        <source>Limitations &amp; Risks</source>
+        <translation>局限与风险</translation>
+    </message>
+    <message>
+        <source>Portfolio Risk Summary</source>
+        <translation>投资组合风险摘要</translation>
+    </message>
+    <message>
+        <source>VaR Analysis</source>
+        <translation>VaR 分析</translation>
+    </message>
+    <message>
+        <source>VaR by Confidence Level</source>
+        <translation>不同置信水平下的 VaR</translation>
+    </message>
+    <message>
+        <source>Stress Test Results</source>
+        <translation>压力测试结果</translation>
+    </message>
+    <message>
+        <source>Correlation Matrix</source>
+        <translation>相关系数矩阵</translation>
+    </message>
+    <message>
+        <source>Paste or describe key pairwise correlations between holdings.</source>
+        <translation>粘贴或描述持仓之间的主要两两相关性。</translation>
+    </message>
+    <message>
+        <source>Concentration Risk</source>
+        <translation>集中度风险</translation>
+    </message>
+    <message>
+        <source>Position Concentration</source>
+        <translation>持仓集中度</translation>
+    </message>
+    <message>
+        <source>Liquidity Risk</source>
+        <translation>流动性风险</translation>
+    </message>
+    <message>
+        <source>Recommendations</source>
+        <translation>建议</translation>
+    </message>
+    <message>
+        <source>Reduce concentration in top 3 positions
+Add hedges for macro exposure
+Review stop-loss levels
+Rebalance sector exposure</source>
+        <translation>降低前三大持仓集中度
+对冲宏观敞口
+复查止损位
+对板块敞口进行再平衡</translation>
+    </message>
+    <message>
+        <source>Business Performance Report</source>
+        <translation>经营业绩报告</translation>
+    </message>
+    <message>
+        <source>One-paragraph summary of business performance this period.</source>
+        <translation>用一段话概述本期经营业绩。</translation>
+    </message>
+    <message>
+        <source>Key Performance Indicators</source>
+        <translation>关键绩效指标</translation>
+    </message>
+    <message>
+        <source>Revenue</source>
+        <translation>营收</translation>
+    </message>
+    <message>
+        <source>Revenue ($M)</source>
+        <translation>营收（百万美元）</translation>
+    </message>
+    <message>
+        <source>Cost Breakdown</source>
+        <translation>成本明细</translation>
+    </message>
+    <message>
+        <source>Cost Structure</source>
+        <translation>成本结构</translation>
+    </message>
+    <message>
+        <source>Department Performance</source>
+        <translation>部门表现</translation>
+    </message>
+    <message>
+        <source>Targets vs Actuals</source>
+        <translation>目标与实际对比</translation>
+    </message>
+    <message>
+        <source>Target vs Actual</source>
+        <translation>目标与实际对比</translation>
+    </message>
+    <message>
+        <source>Issues &amp; Risks</source>
+        <translation>问题与风险</translation>
+    </message>
+    <message>
+        <source>Issue 1
+Issue 2
+Issue 3</source>
+        <translation>问题 1
+问题 2
+问题 3</translation>
+    </message>
+    <message>
+        <source>Next Period Targets</source>
+        <translation>下期目标</translation>
+    </message>
+    <message>
+        <source>Overall Status</source>
+        <translation>总体状态</translation>
+    </message>
+    <message>
+        <source>Milestones</source>
+        <translation>里程碑</translation>
+    </message>
+    <message>
+        <source>Progress This Period</source>
+        <translation>本期进展</translation>
+    </message>
+    <message>
+        <source>Summarise completed work and progress against plan.</source>
+        <translation>概述已完成的工作，并对照计划说明进展。</translation>
+    </message>
+    <message>
+        <source>Issues &amp; Blockers</source>
+        <translation>问题与阻碍</translation>
+    </message>
+    <message>
+        <source>Next Steps</source>
+        <translation>后续计划</translation>
+    </message>
+    <message>
+        <source>Action 1 — Owner — Due date
+Action 2 — Owner — Due date
+Action 3 — Owner — Due date</source>
+        <translation>行动 1 — 负责人 — 截止日期
+行动 2 — 负责人 — 截止日期
+行动 3 — 负责人 — 截止日期</translation>
+    </message>
+    <message>
+        <source>Income Statement</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>Revenue &amp; Net Income</source>
+        <translation>营收与净利润</translation>
+    </message>
+    <message>
+        <source>Cash Flow Statement</source>
+        <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>Key Ratios</source>
+        <translation>关键比率</translation>
+    </message>
+    <message>
+        <source>Prepared in accordance with applicable accounting standards.</source>
+        <translation>按照适用的会计准则编制。</translation>
+    </message>
+    <message>
+        <source>Page {page}</source>
+        <translation>第 {page} 页</translation>
+    </message>
+    <message>
+        <source>Bear,Base,Bull</source>
+        <translation>悲观,基准,乐观</translation>
+    </message>
+    <message>
+        <source>Equities,Fixed Income,Crypto,Cash</source>
+        <translation>股票,固定收益,加密资产,现金</translation>
+    </message>
+    <message>
+        <source>Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec</source>
+        <translation>1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月</translation>
+    </message>
+    <message>
+        <source>Wins,Losses</source>
+        <translation>盈利,亏损</translation>
+    </message>
+    <message>
+        <source>Reviewed overnight news
+Identified key levels
+Set max daily loss
+No FOMO trades
+Log every trade</source>
+        <translation>已阅读隔夜新闻
+已确定关键价位
+已设置每日最大亏损
+不因害怕错过而交易
+记录每笔交易</translation>
+    </message>
+    <message>
+        <source>iPhone,Services,Mac,iPad,Wearables</source>
+        <translation>iPhone,服务,Mac,iPad,可穿戴设备</translation>
+    </message>
+    <message>
+        <source>Yr1,Yr2,Yr3,Yr4</source>
+        <translation>第1年,第2年,第3年,第4年</translation>
+    </message>
+    <message>
+        <source>Co1,Co2,Co3,Co4,Co5</source>
+        <translation>公司1,公司2,公司3,公司4,公司5</translation>
+    </message>
+    <message>
+        <source>Geopolitical escalation
+Credit tightening
+China slowdown
+Energy price shock
+Election uncertainty</source>
+        <translation>地缘政治局势升级
+信贷收紧
+中国经济增速放缓
+能源价格冲击
+选举不确定性</translation>
+    </message>
+    <message>
+        <source>Jan22,Mar22,Jun22,Sep22,Dec22,Mar23,Jun23,Sep23,Dec23</source>
+        <translation>2022年1月,2022年3月,2022年6月,2022年9月,2022年12月,2023年3月,2023年6月,2023年9月,2023年12月</translation>
+    </message>
+    <message>
+        <source>Team,Investors,Community,Treasury,Public</source>
+        <translation>团队,投资者,社区,金库,公众</translation>
+    </message>
+    <message>
+        <source>Regulatory risk
+Smart contract bugs
+Competitor displacement
+Liquidity risk
+Team/execution risk</source>
+        <translation>监管风险
+智能合约缺陷
+被竞争对手取代
+流动性风险
+团队与执行风险</translation>
+    </message>
+    <message>
+        <source>BTC,ETH,SOL,Other</source>
+        <translation>BTC,ETH,SOL,其他</translation>
+    </message>
+    <message>
+        <source>Jan,Feb,Mar,Apr,May,Jun,Jul</source>
+        <translation>1月,2月,3月,4月,5月,6月,7月</translation>
+    </message>
+    <message>
+        <source>Oct23,Nov23,Dec23,Jan24,Feb24,Mar24,Apr24</source>
+        <translation>2023年10月,2023年11月,2023年12月,2024年1月,2024年2月,2024年3月,2024年4月</translation>
+    </message>
+    <message>
+        <source>Recession signal interpretation
+Fed policy implications
+Sector rotation impact
+Currency effects</source>
+        <translation>解读衰退信号
+对美联储政策的影响
+对板块轮动的影响
+汇率影响</translation>
+    </message>
+    <message>
+        <source>Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep</source>
+        <translation>1月,2月,3月,4月,5月,6月,7月,8月,9月</translation>
+    </message>
+    <message>
+        <source>Overfitting risk
+Transaction cost sensitivity
+Regime change
+Capacity constraints
+Data snooping bias</source>
+        <translation>过拟合风险
+交易成本敏感性
+市场状态变化
+容量限制
+数据窥探偏差</translation>
+    </message>
+    <message>
+        <source>Pos1,Pos2,Pos3,Pos4,Pos5,Other</source>
+        <translation>持仓1,持仓2,持仓3,持仓4,持仓5,其他</translation>
+    </message>
+    <message>
+        <source>Jan,Feb,Mar,Apr,May,Jun</source>
+        <translation>1月,2月,3月,4月,5月,6月</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::ReportChartObject</name>
+    <message>
+        <source>Chart</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>%1
+Drawing chart…</source>
+        <translation>%1
+正在绘制图表…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::ReportExportJob</name>
+    <message>
+        <source>Word (.odt)</source>
+        <translation>Word 文档 (.odt)</translation>
+    </message>
+    <message>
+        <source>Web page</source>
+        <translation>网页</translation>
+    </message>
+    <message>
+        <source>Preparing the report…</source>
+        <translation>正在准备报告…</translation>
+    </message>
+    <message>
+        <source>Export cancelled.</source>
+        <translation>已取消导出。</translation>
+    </message>
+    <message>
+        <source>Could not write to %1.</source>
+        <translation>无法写入 %1。</translation>
+    </message>
+    <message>
+        <source>Preparing block %1 of %2…</source>
+        <translation>正在准备内容块 %1/%2…</translation>
+    </message>
+    <message>
+        <source>Laying out pages…</source>
+        <translation>正在排版…</translation>
+    </message>
+    <message>
+        <source>Writing page %1 of %2…</source>
+        <translation>正在写入第 %1 页，共 %2 页…</translation>
+    </message>
+    <message>
+        <source>The PDF could not be written to %1.</source>
+        <translation>无法将 PDF 写入 %1。</translation>
+    </message>
+    <message>
+        <source>Could not replace %1 (is it open in another program?).</source>
+        <translation>无法替换 %1，请检查其他程序是否正在使用该文件。</translation>
+    </message>
+    <message>
+        <source>Writing the web page…</source>
+        <translation>正在写入网页…</translation>
+    </message>
+    <message>
+        <source>Could not write %1.</source>
+        <translation>无法写入 %1。</translation>
+    </message>
+    <message>
+        <source>Drawing chart %1 of %2…</source>
+        <translation>正在绘制图表 %1/%2…</translation>
+    </message>
+    <message>
+        <source>Writing the document…</source>
+        <translation>正在写入文档…</translation>
+    </message>
+    <message>
+        <source>The document could not be built.</source>
+        <translation>无法生成文档。</translation>
+    </message>
+    <message>
+        <source>Could not write %1: %2</source>
+        <translation>无法写入 %1：%2</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>完成</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::ReportLibraryPage</name>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>UNDO</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>New report</source>
+        <translation>新建报告</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Ticker, name or ISIN</source>
+        <translation>证券代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation>实时</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>Blocks</source>
+        <translation>内容块</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>更新时间</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>大小</translation>
+    </message>
+    <message numerus="yes">
+        <source>  ★ %n new</source>
+        <translation>
+            <numerusform>  ★ %n 项新增</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>REPORTS</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>Continue editing</source>
+        <translation>继续编辑</translation>
+    </message>
+    <message>
+        <source>Import .fincept…</source>
+        <translation>导入 .fincept…</translation>
+    </message>
+    <message>
+        <source>START FROM A TEMPLATE</source>
+        <translation>从模板开始</translation>
+    </message>
+    <message>
+        <source>Pick a template to see what it contains.</source>
+        <translation>选择模板以查看内容。</translation>
+    </message>
+    <message>
+        <source>Create report</source>
+        <translation>创建报告</translation>
+    </message>
+    <message>
+        <source>No portfolio yet</source>
+        <translation>暂无投资组合</translation>
+    </message>
+    <message>
+        <source>YOUR REPORTS</source>
+        <translation>我的报告</translation>
+    </message>
+    <message>
+        <source>Search titles and contents</source>
+        <translation>搜索标题和正文</translation>
+    </message>
+    <message>
+        <source>No saved reports yet</source>
+        <translation>暂无已保存的报告</translation>
+    </message>
+    <message>
+        <source>Reports you create, open from a file or receive from other tabs are kept here — and synced when Settings &gt; Cloud Sync &gt; Reports is on.</source>
+        <translation>此处保存你创建、从文件打开或从其他标签页接收的报告。启用“设置 &gt; 云同步 &gt; 报告”后还会同步。</translation>
+    </message>
+    <message>
+        <source>NEW REPORT</source>
+        <translation>新建报告</translation>
+    </message>
+    <message>
+        <source>Title — press Enter to rename</source>
+        <translation>标题（按 Enter 重命名）</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>创建副本</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>导出…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Open now: %1 · %n block(s)</source>
+        <translation>
+            <numerusform>当前打开：%1 · %n 个内容块</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not read the library</source>
+        <translation>无法读取报告库</translation>
+    </message>
+    <message>
+        <source>Nothing matches “%1”</source>
+        <translation>没有与“%1”匹配的结果</translation>
+    </message>
+    <message>
+        <source>Search looks in titles and in the text of every report.</source>
+        <translation>搜索范围包括所有报告的标题和正文。</translation>
+    </message>
+    <message>
+        <source>All templates</source>
+        <translation>全部模板</translation>
+    </message>
+    <message>
+        <source>Fills itself from live data when created; Refresh Data updates it later.</source>
+        <translation>创建时自动填充实时数据，之后可点击“刷新数据”更新。</translation>
+    </message>
+    <message>
+        <source>Pick a symbol first</source>
+        <translation>请先选择证券</translation>
+    </message>
+    <message>
+        <source>Select a report to preview it.</source>
+        <translation>选择报告以预览。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n block(s)</source>
+        <translation>
+            <numerusform>%n 个内容块</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sections: %1</source>
+        <translation>章节：%1</translation>
+    </message>
+    <message>
+        <source>Updated %1 · created %2</source>
+        <translation>更新于 %1 · 创建于 %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n block(s) added from other tabs, not opened yet</source>
+        <translation>
+            <numerusform>从其他标签页新增了 %n 个内容块，尚未查看</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Has live data blocks (Refresh Data updates them)</source>
+        <translation>包含实时数据块（点击“刷新数据”即可更新）</translation>
+    </message>
+    <message>
+        <source>This is the report open in the editor.</source>
+        <translation>此报告已在编辑器中打开。</translation>
+    </message>
+    <message>
+        <source>“%1” deleted.</source>
+        <translation>已删除“%1”。</translation>
+    </message>
+    <message>
+        <source>Export report</source>
+        <translation>导出报告</translation>
+    </message>
+    <message>
+        <source>Fincept Report (*.fincept)</source>
+        <translation>Fincept 报告 (*.fincept)</translation>
+    </message>
+    <message>
+        <source>Exported to %1</source>
+        <translation>已导出到 %1</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>无法写入 %1</translation>
     </message>
 </context>
 <context>
@@ -92588,6 +98289,659 @@ Target P/L: %3</source>
     </message>
 </context>
 <context>
+    <name>fincept::screens::notes::NotesBoardModel</name>
+    <message numerus="yes">
+        <source>%1, %n card(s)</source>
+        <translation>
+            <numerusform>%1，%n 张卡片</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Untitled note</source>
+        <translation>无标题笔记</translation>
+    </message>
+    <message>
+        <source>Saved from a Chat Mode run</source>
+        <translation>保存自 Chat Mode 运行记录</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::notes::NotesBoardView</name>
+    <message>
+        <source>%1 lane, card %2 of %3: %4</source>
+        <translation>%1 列，第 %2 张卡片，共 %3 张：%4</translation>
+    </message>
+    <message>
+        <source>%1 lane, empty</source>
+        <translation>%1 列为空</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::notes::NotesDetailPane</name>
+    <message>
+        <source>Untitled note</source>
+        <translation>无标题笔记</translation>
+    </message>
+    <message>
+        <source>REVIEW</source>
+        <translation>复盘</translation>
+    </message>
+    <message>
+        <source>Tomorrow</source>
+        <translation>明天</translation>
+    </message>
+    <message>
+        <source>In 3 days</source>
+        <translation>3 天后</translation>
+    </message>
+    <message>
+        <source>Next week</source>
+        <translation>下周</translation>
+    </message>
+    <message>
+        <source>In 2 weeks</source>
+        <translation>两周后</translation>
+    </message>
+    <message>
+        <source>Next month</source>
+        <translation>下月</translation>
+    </message>
+    <message>
+        <source>After next quarter's earnings (90 days)</source>
+        <translation>下一季度财报发布后（90 天）</translation>
+    </message>
+    <message>
+        <source>No review date</source>
+        <translation>无复盘日期</translation>
+    </message>
+    <message>
+        <source>SELECTION</source>
+        <translation>已选内容</translation>
+    </message>
+    <message>
+        <source>NOTE</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>NOTE · %1</source>
+        <translation>笔记 · %1</translation>
+    </message>
+    <message>
+        <source>NOTE · ARCHIVED</source>
+        <translation>笔记 · 已归档</translation>
+    </message>
+    <message>
+        <source>NEW NOTE · %1</source>
+        <translation>新笔记 · %1</translation>
+    </message>
+    <message>
+        <source>⇄ Saved from a Chat Mode run</source>
+        <translation>⇄ 保存自 Chat Mode 运行记录</translation>
+    </message>
+    <message>
+        <source>⇄ Saved from Chat Mode run %1</source>
+        <translation>⇄ 保存自 Chat Mode 运行 %1</translation>
+    </message>
+    <message>
+        <source>Last edited</source>
+        <translation>上次编辑</translation>
+    </message>
+    <message>
+        <source>Status %1 → %2</source>
+        <translation>状态 %1 → %2</translation>
+    </message>
+    <message>
+        <source>Review date cleared</source>
+        <translation>已清除复盘日期</translation>
+    </message>
+    <message>
+        <source>Review set for %1</source>
+        <translation>已安排在 %1 复盘</translation>
+    </message>
+    <message>
+        <source>Marked reviewed</source>
+        <translation>已标记为已复盘</translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation>已归档</translation>
+    </message>
+    <message>
+        <source>Restored from the archive</source>
+        <translation>已从归档恢复</translation>
+    </message>
+    <message>
+        <source>Created</source>
+        <translation>已创建</translation>
+    </message>
+    <message>
+        <source>$%1 is now $%2 (renamed listing). Replace the ticker on this note? Text that mentions $%1 stays as written.</source>
+        <translation>$%1 已更名为 $%2。要替换这篇笔记关联的证券代码吗？正文中提到的 $%1 将保留原样。</translation>
+    </message>
+    <message>
+        <source>REPLACE WITH $%1</source>
+        <translation>替换为 $%1</translation>
+    </message>
+    <message>
+        <source>KEEP $%1</source>
+        <translation>保留 $%1</translation>
+    </message>
+    <message>
+        <source>◂ BOARD</source>
+        <translation>◂ 看板</translation>
+    </message>
+    <message>
+        <source>⤢ FULL</source>
+        <translation>⤢ 全屏</translation>
+    </message>
+    <message>
+        <source>Back to the board (Ctrl+Enter)</source>
+        <translation>返回看板（Ctrl+Enter）</translation>
+    </message>
+    <message>
+        <source>Open the full editor (Ctrl+Enter, or Enter on a card)</source>
+        <translation>打开完整编辑器（Ctrl+Enter，或在卡片上按 Enter）</translation>
+    </message>
+    <message>
+        <source>Hide the detail pane (Ctrl+Shift+D)</source>
+        <translation>隐藏详情窗格（Ctrl+Shift+D）</translation>
+    </message>
+    <message>
+        <source>Hide the detail pane</source>
+        <translation>隐藏详情窗格</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Note status</source>
+        <translation>笔记状态</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Review date</source>
+        <translation>复盘日期</translation>
+    </message>
+    <message>
+        <source>When to look at this note again. Due notes are marked on the board and counted in the ribbon.</source>
+        <translation>设置下次复盘时间。到期笔记会在看板上标记，顶部统计栏会显示数量。</translation>
+    </message>
+    <message>
+        <source>Quick review dates</source>
+        <translation>快捷设置复盘日期</translation>
+    </message>
+    <message>
+        <source>MARK REVIEWED</source>
+        <translation>标为已复盘</translation>
+    </message>
+    <message>
+        <source>Record that you reviewed this note today (clears a due review date)</source>
+        <translation>记录今天已复盘这篇笔记，并清除已到期的复盘日期</translation>
+    </message>
+    <message>
+        <source>OPEN CHAT MODE</source>
+        <translation>打开 Chat Mode</translation>
+    </message>
+    <message>
+        <source>Open the Chat Mode run that produced this note</source>
+        <translation>打开生成此笔记的 Chat Mode 运行记录</translation>
+    </message>
+    <message>
+        <source>BACKTEST</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>NEWS</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>RESEARCH</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>TRADE</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>WATCHLIST</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>Chart / order ticket for %1 (Equity Trading)</source>
+        <translation>查看 %1 的图表或下单面板（股票交易）</translation>
+    </message>
+    <message>
+        <source>Open %1 in Equity Research</source>
+        <translation>在个股研究中打开 %1</translation>
+    </message>
+    <message>
+        <source>Backtest %1</source>
+        <translation>回测 %1</translation>
+    </message>
+    <message>
+        <source>News for %1</source>
+        <translation>%1 相关新闻</translation>
+    </message>
+    <message>
+        <source>Open %1 in Watchlist</source>
+        <translation>在自选股中打开 %1</translation>
+    </message>
+    <message>
+        <source>Link a ticker to this note first</source>
+        <translation>请先为这篇笔记关联证券代码</translation>
+    </message>
+    <message>
+        <source>No ticker linked — add one below or type $AAPL in the note</source>
+        <translation>尚未关联证券代码，请在下方添加或在笔记中输入 $AAPL</translation>
+    </message>
+    <message>
+        <source>HISTORY</source>
+        <translation>历史记录</translation>
+    </message>
+    <message>
+        <source>HIDE</source>
+        <translation>隐藏</translation>
+    </message>
+    <message>
+        <source>SHOW</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Hide history</source>
+        <translation>隐藏历史记录</translation>
+    </message>
+    <message>
+        <source>Show history</source>
+        <translation>显示历史记录</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n note(s) selected</source>
+        <translation>
+            <numerusform>已选 %n 篇笔记</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>ADD TAG…</source>
+        <translation>添加标签…</translation>
+    </message>
+    <message>
+        <source>PIN</source>
+        <translation>置顶</translation>
+    </message>
+    <message>
+        <source>UNPIN</source>
+        <translation>取消置顶</translation>
+    </message>
+    <message>
+        <source>ARCHIVE</source>
+        <translation>归档</translation>
+    </message>
+    <message>
+        <source>EXPORT TO FILE MANAGER</source>
+        <translation>导出到文件管理器</translation>
+    </message>
+    <message>
+        <source>EXPORT TO FOLDER…</source>
+        <translation>导出到文件夹…</translation>
+    </message>
+    <message>
+        <source>UNARCHIVE</source>
+        <translation>取消归档</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Drag the selection to another lane to move it. Ctrl- or Shift-click cards (or drag a box on empty space) to change the selection. Delete can be undone.</source>
+        <translation>将所选卡片拖到另一列即可移动。按住 Ctrl 或 Shift 单击卡片，或在空白处框选，可更改选择。删除操作可撤销。</translation>
+    </message>
+    <message>
+        <source>Your research board</source>
+        <translation>研究看板</translation>
+    </message>
+    <message>
+        <source>Trade ideas, earnings prep and a daily journal as cards in a workflow. Link tickers with $AAPL, set review dates, drag cards between lanes — everything saves as you type.</source>
+        <translation>用卡片记录交易构想、财报准备和每日日志。输入 $AAPL 关联证券代码，设置复盘日期，在各列之间拖动卡片。编辑时自动保存。</translation>
+    </message>
+    <message>
+        <source>NEW NOTE</source>
+        <translation>新建笔记</translation>
+    </message>
+    <message>
+        <source>IMPORT MARKDOWN…</source>
+        <translation>导入 Markdown…</translation>
+    </message>
+    <message>
+        <source>No card selected</source>
+        <translation>未选择卡片</translation>
+    </message>
+    <message>
+        <source>Pick a card on the board, continue where you left off, or start a new one.</source>
+        <translation>请在看板上选择一张卡片，继续上次的内容，或新建一张卡片。</translation>
+    </message>
+    <message>
+        <source>CONTINUE “%1”</source>
+        <translation>继续编辑“%1”</translation>
+    </message>
+    <message>
+        <source>Start from a template</source>
+        <translation>从模板开始</translation>
+    </message>
+    <message>
+        <source>N new card · Enter open · Space peek · Shift+arrows move · P pin · / search · Del delete (with undo)</source>
+        <translation>N 新建 · Enter 打开 · 空格速览 · Shift+方向键移动 · P 置顶 · / 搜索 · Del 删除（可撤销）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::notes::NotesEditor</name>
+    <message>
+        <source>Untitled note</source>
+        <translation>无标题笔记</translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation>紧急</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>Bullish</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>Bearish</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>WRITE</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>SPLIT</source>
+        <translation>分栏</translation>
+    </message>
+    <message>
+        <source>READ</source>
+        <translation>阅读</translation>
+    </message>
+    <message>
+        <source>Edit the Markdown source (Ctrl+E switches mode)</source>
+        <translation>编辑 Markdown 源码（Ctrl+E 切换模式）</translation>
+    </message>
+    <message>
+        <source>Source and rendered note side by side</source>
+        <translation>并排显示源码和预览</translation>
+    </message>
+    <message>
+        <source>Rendered note only</source>
+        <translation>仅显示笔记预览</translation>
+    </message>
+    <message>
+        <source>MORE</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>Duplicate note	Ctrl+D</source>
+        <translation>创建笔记副本	Ctrl+D</translation>
+    </message>
+    <message>
+        <source>Export to File Manager (Markdown)</source>
+        <translation>导出到文件管理器（Markdown）</translation>
+    </message>
+    <message>
+        <source>Export to folder…</source>
+        <translation>导出到文件夹…</translation>
+    </message>
+    <message>
+        <source>Save as template…</source>
+        <translation>另存为模板…</translation>
+    </message>
+    <message>
+        <source>Revert to the version you opened</source>
+        <translation>还原到打开时的版本</translation>
+    </message>
+    <message>
+        <source>Archive</source>
+        <translation>归档</translation>
+    </message>
+    <message>
+        <source>Unarchive</source>
+        <translation>取消归档</translation>
+    </message>
+    <message>
+        <source>Delete note	Del</source>
+        <translation>删除笔记	Del</translation>
+    </message>
+    <message>
+        <source>Note title</source>
+        <translation>笔记标题</translation>
+    </message>
+    <message>
+        <source>CATEGORY</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>PRIORITY</source>
+        <translation>优先级</translation>
+    </message>
+    <message>
+        <source>SENTIMENT</source>
+        <translation>情绪</translation>
+    </message>
+    <message>
+        <source>TICKERS</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>TAGS</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Note category</source>
+        <translation>笔记类别</translation>
+    </message>
+    <message>
+        <source>Note priority</source>
+        <translation>笔记优先级</translation>
+    </message>
+    <message>
+        <source>Note sentiment</source>
+        <translation>笔记情绪</translation>
+    </message>
+    <message>
+        <source>+ ticker</source>
+        <translation>+ 代码</translation>
+    </message>
+    <message>
+        <source>Add a ticker: type a symbol, name or ISIN and pick it. Typing $AAPL in the note links it too. A symbol dragged from another panel onto the card adds it.</source>
+        <translation>输入代码、名称或 ISIN 并选择证券。在笔记中输入 $AAPL 或将其他面板的证券拖到卡片上也能关联。</translation>
+    </message>
+    <message>
+        <source>Add ticker</source>
+        <translation>添加证券代码</translation>
+    </message>
+    <message>
+        <source>+ tag</source>
+        <translation>+ 标签</translation>
+    </message>
+    <message>
+        <source>Add a tag (Enter or comma)</source>
+        <translation>添加标签（按 Enter 或输入逗号）</translation>
+    </message>
+    <message>
+        <source>Add tag</source>
+        <translation>添加标签</translation>
+    </message>
+    <message>
+        <source>Write in Markdown — # heading, **bold**, - list, - [ ] task, | table |.
+Type $AAPL to link a ticker.</source>
+        <translation>使用 Markdown 编写：# 标题、**粗体**、- 列表、- [ ] 任务、| 表格 |。
+输入 $AAPL 关联证券代码。</translation>
+    </message>
+    <message>
+        <source>Note text (Markdown)</source>
+        <translation>笔记正文（Markdown）</translation>
+    </message>
+    <message>
+        <source>Rendered note</source>
+        <translation>笔记预览</translation>
+    </message>
+    <message>
+        <source>Nothing to preview yet.</source>
+        <translation>暂无可预览的内容。</translation>
+    </message>
+    <message>
+        <source>★ PINNED</source>
+        <translation>★ 已置顶</translation>
+    </message>
+    <message>
+        <source>☆ PIN</source>
+        <translation>☆ 置顶</translation>
+    </message>
+    <message>
+        <source>Pin this note to the top (shown as a favourite on the dashboard)</source>
+        <translation>置顶这篇笔记（在仪表盘显示为收藏）</translation>
+    </message>
+    <message>
+        <source>Unpin this note</source>
+        <translation>取消置顶这篇笔记</translation>
+    </message>
+    <message>
+        <source>New note — saved as you type</source>
+        <translation>新笔记，编辑时自动保存</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>更改尚未保存</translation>
+    </message>
+    <message>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>Saved</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>Saved %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>Not saved — retrying</source>
+        <translation>尚未保存，正在重试</translation>
+    </message>
+    <message>
+        <source>Created %1</source>
+        <translation>创建于 %1</translation>
+    </message>
+    <message>
+        <source>Edited %1</source>
+        <translation>编辑于 %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n word(s)</source>
+        <translation>
+            <numerusform>%n 个词</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n character(s)</source>
+        <translation>
+            <numerusform>%n 个字符</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove tag %1</source>
+        <translation>移除标签 %1</translation>
+    </message>
+    <message>
+        <source>Unlink %1</source>
+        <translation>取消关联 %1</translation>
+    </message>
+    <message>
+        <source>Linked by $%1 in the note text.</source>
+        <translation>通过笔记正文中的 $%1 关联。</translation>
+    </message>
+    <message>
+        <source>Click: open %1 in another screen or send it to a link group</source>
+        <translation>点击可在其他页面打开 %1 或将其发送到联动组</translation>
+    </message>
+    <message>
+        <source>Tag %1</source>
+        <translation>标签 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::notes::NotesTableModel</name>
+    <message>
+        <source>Untitled note</source>
+        <translation>无标题笔记</translation>
+    </message>
+    <message>
+        <source>Saved from a Chat Mode run</source>
+        <translation>保存自 Chat Mode 运行记录</translation>
+    </message>
+    <message>
+        <source>REVIEW</source>
+        <translation>复盘</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>CATEGORY</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>PRIORITY</source>
+        <translation>优先级</translation>
+    </message>
+    <message>
+        <source>TICKERS</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>TAGS</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>TITLE</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>LAST / CHG</source>
+        <translation>最新价 / 涨跌幅</translation>
+    </message>
+    <message>
+        <source>EDITED</source>
+        <translation>编辑时间</translation>
+    </message>
+    <message>
+        <source>CREATED</source>
+        <translation>创建时间</translation>
+    </message>
+</context>
+<context>
     <name>fincept::screens::panels::ActiveLocksPanel</name>
     <message>
         <source>No active locks. Lock $FNCPT above to start earning yield.</source>
@@ -103345,6 +109699,63 @@ Click to cycle • Right-click for menu</source>
     <message>
         <source>Use count: %1</source>
         <translation>使用次数：%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::AddToReportButton</name>
+    <message>
+        <source>New report</source>
+        <translation>新建报告</translation>
+    </message>
+    <message numerus="yes">
+        <source>Added %n block(s) to “%1”</source>
+        <translation>
+            <numerusform>已向“%1”添加 %n 个内容块</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not add to the report: %1</source>
+        <translation>无法添加到报告：%1</translation>
+    </message>
+    <message>
+        <source>ADD TO REPORT</source>
+        <translation>添加到报告</translation>
+    </message>
+    <message>
+        <source>Add this result to the report open in the Report Builder (arrow: choose another report)</source>
+        <translation>将此结果添加到报告生成器中打开的报告（点击箭头可选择其他报告）</translation>
+    </message>
+    <message>
+        <source>Loading reports…</source>
+        <translation>正在加载报告…</translation>
+    </message>
+    <message>
+        <source>Open report: %1</source>
+        <translation>当前报告：%1</translation>
+    </message>
+    <message>
+        <source>nothing to add here yet</source>
+        <translation>此处暂无可添加的内容</translation>
+    </message>
+    <message>
+        <source>there is no result to add yet — run it first</source>
+        <translation>暂无可添加的结果，请先运行</translation>
+    </message>
+    <message>
+        <source>Added to “%1” · &lt;a href="open:%2:%3" style="color:%4;"&gt;Open&lt;/a&gt;</source>
+        <translation>已添加到“%1” · &lt;a href="open:%2:%3" style="color:%4;"&gt;打开&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Not added: %1</source>
+        <translation>未添加：%1</translation>
+    </message>
+    <message>
+        <source>Add to report</source>
+        <translation>添加到报告</translation>
+    </message>
+    <message>
+        <source>Add to a new report</source>
+        <translation>添加到新报告</translation>
     </message>
 </context>
 <context>
@@ -118717,6 +125128,822 @@ Next 7 days: %2</source>
     <message>
         <source>The server does not offer this endpoint (HTTP 404).</source>
         <translation>服务器不提供此接口（HTTP 404）。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::ReportAiSession</name>
+    <message>
+        <source>Executive summary</source>
+        <translation>摘要</translation>
+    </message>
+    <message>
+        <source>The model did not answer — nothing was changed.</source>
+        <translation>模型未回复，未做任何更改。</translation>
+    </message>
+    <message>
+        <source>This block is too long to send (%1 characters; the limit is %2). Select a passage and try again — nothing was sent.</source>
+        <translation>此内容块太长，无法发送（共 %1 个字符，上限为 %2 个）。请选择部分内容后重试。未发送任何内容。</translation>
+    </message>
+    <message>
+        <source>Stopped — nothing was changed.</source>
+        <translation>已停止，未做任何更改。</translation>
+    </message>
+    <message>
+        <source>AI: executive summary</source>
+        <translation>AI：报告摘要</translation>
+    </message>
+    <message>
+        <source>AI: draft from data</source>
+        <translation>AI：根据数据起草</translation>
+    </message>
+    <message>
+        <source>AI: rewrite</source>
+        <translation>AI：改写</translation>
+    </message>
+    <message>
+        <source>AI: shorten</source>
+        <translation>AI：精简</translation>
+    </message>
+    <message>
+        <source>AI: expand</source>
+        <translation>AI：扩写</translation>
+    </message>
+    <message>
+        <source>AI: fix grammar</source>
+        <translation>AI：纠正语法</translation>
+    </message>
+    <message>
+        <source>AI: change tone</source>
+        <translation>AI：调整语气</translation>
+    </message>
+    <message numerus="yes">
+        <source>AI: accept %n change(s)</source>
+        <translation>
+            <numerusform>AI：接受 %n 项更改</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>AI: report title</source>
+        <translation>AI：报告标题</translation>
+    </message>
+    <message>
+        <source>No answer within 1 minute — nothing was changed.</source>
+        <translation>1 分钟内未收到回复，未做任何更改。</translation>
+    </message>
+    <message>
+        <source>No answer within %1 minutes — nothing was changed.</source>
+        <translation>%1 分钟内未收到回复，未做任何更改。</translation>
+    </message>
+    <message>
+        <source>No answer within 1 second — nothing was changed.</source>
+        <translation>1 秒内未收到回复，未做任何更改。</translation>
+    </message>
+    <message>
+        <source>No answer within %1 seconds — nothing was changed.</source>
+        <translation>%1 秒内未收到回复，未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The model returned an empty answer — nothing was changed.</source>
+        <translation>模型返回空回复，未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The model's answer held no usable title — nothing was changed.</source>
+        <translation>模型回复中没有可用的标题，未做任何更改。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::ReportBuilderService</name>
+    <message>
+        <source>%1 (my copy)</source>
+        <translation>%1（我的副本）</translation>
+    </message>
+    <message>
+        <source>Add blocks</source>
+        <translation>添加内容块</translation>
+    </message>
+    <message>
+        <source>Add from %1</source>
+        <translation>从 %1 添加</translation>
+    </message>
+    <message>
+        <source>%1 (unsynced copy)</source>
+        <translation>%1（未同步副本）</translation>
+    </message>
+    <message>
+        <source>Untitled Report</source>
+        <translation>无标题报告</translation>
+    </message>
+    <message>
+        <source>Page {page}</source>
+        <translation>第 {page} 页</translation>
+    </message>
+    <message>
+        <source>Analyst</source>
+        <translation>分析师</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::ReportDataBinder</name>
+    <message>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Change %</source>
+        <translation>涨跌幅（%）</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>Impact</source>
+        <translation>影响程度</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>涨跌额</translation>
+    </message>
+    <message>
+        <source>Last</source>
+        <translation>最新价</translation>
+    </message>
+    <message>
+        <source>Day range</source>
+        <translation>日内区间</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>52W range</source>
+        <translation>52 周区间</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>交易时段</translation>
+    </message>
+    <message>
+        <source> quote</source>
+        <translation> 行情</translation>
+    </message>
+    <message>
+        <source>No quote for: %1</source>
+        <translation>以下证券暂无行情：%1</translation>
+    </message>
+    <message>
+        <source>no quotes returned for %1</source>
+        <translation>未返回 %1 的行情</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>板块</translation>
+    </message>
+    <message>
+        <source>Industry</source>
+        <translation>行业</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>国家或地区</translation>
+    </message>
+    <message>
+        <source>Market cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Enterprise value</source>
+        <translation>企业价值</translation>
+    </message>
+    <message>
+        <source>P/E (trailing)</source>
+        <translation>滚动市盈率（P/E）</translation>
+    </message>
+    <message>
+        <source>P/E (forward)</source>
+        <translation>预期市盈率（P/E）</translation>
+    </message>
+    <message>
+        <source>EPS (trailing)</source>
+        <translation>滚动每股收益（EPS）</translation>
+    </message>
+    <message>
+        <source>EV/EBITDA</source>
+        <translation>企业价值倍数（EV/EBITDA）</translation>
+    </message>
+    <message>
+        <source>Price/Book</source>
+        <translation>市净率</translation>
+    </message>
+    <message>
+        <source>Dividend yield</source>
+        <translation>股息率</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>贝塔系数（β）</translation>
+    </message>
+    <message>
+        <source>52W high</source>
+        <translation>52 周最高价</translation>
+    </message>
+    <message>
+        <source>52W low</source>
+        <translation>52 周最低价</translation>
+    </message>
+    <message>
+        <source>Avg volume</source>
+        <translation>平均成交量</translation>
+    </message>
+    <message>
+        <source>Gross margin</source>
+        <translation>毛利率</translation>
+    </message>
+    <message>
+        <source>Operating margin</source>
+        <translation>营业利润率</translation>
+    </message>
+    <message>
+        <source>Profit margin</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>ROE</source>
+        <translation>净资产收益率（ROE）</translation>
+    </message>
+    <message>
+        <source>Revenue growth (YoY)</source>
+        <translation>营收同比增长率</translation>
+    </message>
+    <message>
+        <source>Debt/Equity</source>
+        <translation>负债权益比</translation>
+    </message>
+    <message>
+        <source>Analyst target</source>
+        <translation>分析师目标价</translation>
+    </message>
+    <message>
+        <source>Next earnings</source>
+        <translation>下次财报</translation>
+    </message>
+    <message>
+        <source>no key statistics returned for %1</source>
+        <translation>未返回 %1 的关键统计数据</translation>
+    </message>
+    <message>
+        <source>Metric</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source> — key statistics</source>
+        <translation> — 关键统计数据</translation>
+    </message>
+    <message>
+        <source>no price history returned</source>
+        <translation>未返回历史价格</translation>
+    </message>
+    <message>
+        <source>no price history for %1</source>
+        <translation>未返回 %1 的历史价格</translation>
+    </message>
+    <message>
+        <source>No price history for: %1</source>
+        <translation>以下证券暂无历史价格：%1</translation>
+    </message>
+    <message>
+        <source> — rebased to 100 (%1)</source>
+        <translation> — 基准设为 100（%1）</translation>
+    </message>
+    <message>
+        <source> — % change (%1)</source>
+        <translation> — 变化率（%1）</translation>
+    </message>
+    <message>
+        <source>no quarterly statements for %1 (it may report half-yearly)</source>
+        <translation>%1 无季度报表（可能每半年披露一次）</translation>
+    </message>
+    <message>
+        <source>no statement data for %1</source>
+        <translation>%1 无报表数据</translation>
+    </message>
+    <message>
+        <source>units</source>
+        <translation>原单位</translation>
+    </message>
+    <message>
+        <source>millions</source>
+        <translation>百万</translation>
+    </message>
+    <message>
+        <source>thousands</source>
+        <translation>千</translation>
+    </message>
+    <message>
+        <source>Line item</source>
+        <translation>报表项目</translation>
+    </message>
+    <message>
+        <source>none of %1 is reported for %2</source>
+        <translation>%2 未披露以下任何项目：%1</translation>
+    </message>
+    <message>
+        <source>Values in %1 of the reporting currency; per-share figures unscaled.</source>
+        <translation>以报告货币的%1计，每股数据不缩放。</translation>
+    </message>
+    <message>
+        <source>annual</source>
+        <translation>年度</translation>
+    </message>
+    <message>
+        <source>quarterly</source>
+        <translation>季度</translation>
+    </message>
+    <message>
+        <source>Values in %1 of the reporting currency; negatives in brackets; per-share figures unscaled.</source>
+        <translation>以报告货币的%1计，负数用括号表示，每股数据不缩放。</translation>
+    </message>
+    <message>
+        <source>Showing the first %1 of %2 line items.</source>
+        <translation>共 %2 个报表项目，显示前 %1 个。</translation>
+    </message>
+    <message>
+        <source>Cached copy — the latest refresh failed.</source>
+        <translation>当前显示缓存副本，上次刷新失败。</translation>
+    </message>
+    <message>
+        <source>balance sheet</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>cash flow</source>
+        <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>income statement</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>Mkt cap</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>P/E</source>
+        <translation>市盈率（P/E）</translation>
+    </message>
+    <message>
+        <source>Fwd P/E</source>
+        <translation>预期市盈率</translation>
+    </message>
+    <message>
+        <source>Net margin</source>
+        <translation>净利率</translation>
+    </message>
+    <message>
+        <source>P/B</source>
+        <translation>市净率（P/B）</translation>
+    </message>
+    <message>
+        <source>Rev growth</source>
+        <translation>营收增长率</translation>
+    </message>
+    <message>
+        <source>no peer data returned for %1</source>
+        <translation>未返回 %1 的同行数据</translation>
+    </message>
+    <message>
+        <source>Market caps in each listing's own currency.</source>
+        <translation>市值以各证券上市地的货币计价。</translation>
+    </message>
+    <message>
+        <source> — peer comparison</source>
+        <translation> — 同行比较</translation>
+    </message>
+    <message>
+        <source>no articles returned</source>
+        <translation>未返回文章</translation>
+    </message>
+    <message>
+        <source>Headline</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Totals cover %1 of %2 holdings; not priced: %3.</source>
+        <translation>合计覆盖 %2 项持仓中的 %1 项，未定价：%3。</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>the portfolio has no priced holdings yet</source>
+        <translation>投资组合中暂无已定价持仓</translation>
+    </message>
+    <message>
+        <source>%1 — allocation by market value (%2)</source>
+        <translation>%1 — 按市值分配（%2）</translation>
+    </message>
+    <message>
+        <source>Market value</source>
+        <translation>市值</translation>
+    </message>
+    <message>
+        <source>Cost basis</source>
+        <translation>成本基础</translation>
+    </message>
+    <message>
+        <source>Unrealized P&amp;L</source>
+        <translation>未实现盈亏</translation>
+    </message>
+    <message>
+        <source>Day change</source>
+        <translation>当日变动</translation>
+    </message>
+    <message>
+        <source>Realized P&amp;L</source>
+        <translation>已实现盈亏</translation>
+    </message>
+    <message>
+        <source>Dividends</source>
+        <translation>股息</translation>
+    </message>
+    <message>
+        <source>%1 (%2 up, %3 down)</source>
+        <translation>%1（%2 上涨，%3 下跌）</translation>
+    </message>
+    <message>
+        <source>Positions</source>
+        <translation>持仓数</translation>
+    </message>
+    <message>
+        <source>Prices as of</source>
+        <translation>价格截至</translation>
+    </message>
+    <message>
+        <source> — performance</source>
+        <translation> — 业绩表现</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>P&amp;L %</source>
+        <translation>盈亏率（%）</translation>
+    </message>
+    <message>
+        <source>Value (%1)</source>
+        <translation>市值（%1）</translation>
+    </message>
+    <message>
+        <source>Weight</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>the portfolio has no holdings yet</source>
+        <translation>投资组合暂无持仓</translation>
+    </message>
+    <message>
+        <source> — holdings</source>
+        <translation> — 持仓</translation>
+    </message>
+    <message>
+        <source>No symbol set — pick one in the Properties panel.</source>
+        <translation>尚未设置证券代码，请在属性面板中选择。</translation>
+    </message>
+    <message>
+        <source>no answer from the data source within %1 s</source>
+        <translation>数据源在 %1 秒内未响应</translation>
+    </message>
+    <message>
+        <source>unknown data source "%1"</source>
+        <translation>未知数据源“%1”</translation>
+    </message>
+    <message>
+        <source>cancelled</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>Refresh %1</source>
+        <translation>刷新 %1</translation>
+    </message>
+    <message>
+        <source>no price in the quote for %1</source>
+        <translation>%1 的行情中没有价格</translation>
+    </message>
+    <message>
+        <source>no symbols to quote</source>
+        <translation>没有可查询行情的证券代码</translation>
+    </message>
+    <message>
+        <source>no quotes returned</source>
+        <translation>未返回行情</translation>
+    </message>
+    <message>
+        <source>you have no watchlist yet — create one in the Watchlist tab</source>
+        <translation>尚无自选股列表，请先在“自选股”标签页创建</translation>
+    </message>
+    <message>
+        <source>that watchlist no longer exists</source>
+        <translation>该自选股列表已不存在</translation>
+    </message>
+    <message>
+        <source>the watchlist “%1” is empty</source>
+        <translation>自选股列表“%1”为空</translation>
+    </message>
+    <message>
+        <source>Watchlist — %1</source>
+        <translation>自选股 — %1</translation>
+    </message>
+    <message>
+        <source>no symbol set for the chart</source>
+        <translation>尚未为图表设置证券代码</translation>
+    </message>
+    <message>
+        <source>no peers found for %1</source>
+        <translation>未找到 %1 的同行公司</translation>
+    </message>
+    <message>
+        <source> — news</source>
+        <translation> — 新闻</translation>
+    </message>
+    <message>
+        <source>no news returned for %1</source>
+        <translation>未返回 %1 的新闻</translation>
+    </message>
+    <message>
+        <source>the news feeds could not be read</source>
+        <translation>无法读取新闻订阅源</translation>
+    </message>
+    <message>
+        <source>Headlines</source>
+        <translation>新闻标题</translation>
+    </message>
+    <message>
+        <source>News feeds</source>
+        <translation>新闻订阅源</translation>
+    </message>
+    <message>
+        <source>no portfolio yet — create one in the Portfolio tab</source>
+        <translation>尚无投资组合，请先在“投资组合”标签页创建</translation>
+    </message>
+    <message>
+        <source>the economic calendar connector is missing from this installation's data catalogue</source>
+        <translation>当前安装版本的数据目录缺少财经日历连接器</translation>
+    </message>
+    <message>
+        <source>no economic calendar request could be built for %1</source>
+        <translation>无法为 %1 构建财经日历请求</translation>
+    </message>
+    <message>
+        <source>week of %1</source>
+        <translation>%1 所在周</translation>
+    </message>
+    <message>
+        <source>on %1</source>
+        <translation>%1 当天</translation>
+    </message>
+    <message>
+        <source>in the week of %1</source>
+        <translation>%1 所在周</translation>
+    </message>
+    <message>
+        <source>from %1 to %2</source>
+        <translation>从 %1 至 %2</translation>
+    </message>
+    <message>
+        <source>unknown period “%1” — use day, week or rest_of_week</source>
+        <translation>未知时段“%1”，请使用 day、week 或 rest_of_week</translation>
+    </message>
+    <message>
+        <source>unknown impact level “%1” — use high, medium, low or all</source>
+        <translation>未知影响级别“%1”，请使用 high、medium、low 或 all</translation>
+    </message>
+    <message>
+        <source>“%1” is not a currency code — use codes such as USD, EUR, JPY</source>
+        <translation>“%1”不是货币代码，请使用 USD、EUR、JPY 等代码</translation>
+    </message>
+    <message>
+        <source>Holiday</source>
+        <translation>假日</translation>
+    </message>
+    <message>
+        <source>high-impact </source>
+        <translation>高影响</translation>
+    </message>
+    <message>
+        <source>medium- or high-impact </source>
+        <translation>中高影响</translation>
+    </message>
+    <message>
+        <source> for %1</source>
+        <translation>（%1）</translation>
+    </message>
+    <message>
+        <source>no %1economic events%2 %3</source>
+        <translation>%3 没有%1经济事件%2</translation>
+    </message>
+    <message>
+        <source>not loaded: %1 (%2)</source>
+        <translation>未加载：%1（%2）</translation>
+    </message>
+    <message>
+        <source>no reason given</source>
+        <translation>未提供原因</translation>
+    </message>
+    <message>
+        <source>the economic calendar returned nothing</source>
+        <translation>财经日历未返回任何内容</translation>
+    </message>
+    <message>
+        <source>Economic calendar — %1</source>
+        <translation>财经日历 — %1</translation>
+    </message>
+    <message>
+        <source>forecast %1, previous %2</source>
+        <translation>预测值 %1，前值 %2</translation>
+    </message>
+    <message>
+        <source>Event</source>
+        <translation>事件</translation>
+    </message>
+    <message>
+        <source>Forecast</source>
+        <translation>预测值</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前值</translation>
+    </message>
+    <message>
+        <source>Times in this computer's time zone (%1).</source>
+        <translation>时间按本机时区显示（%1）。</translation>
+    </message>
+    <message>
+        <source>Forecast and previous values only — the free feed has no actual figures.</source>
+        <translation>仅提供预测值和前值，免费订阅源不含实际值。</translation>
+    </message>
+    <message>
+        <source>High-impact events only.</source>
+        <translation>仅高影响事件。</translation>
+    </message>
+    <message>
+        <source>Medium- and high-impact events.</source>
+        <translation>中高影响事件。</translation>
+    </message>
+    <message>
+        <source>Low- to high-impact events (holidays left out).</source>
+        <translation>低至高影响事件（不含假日）。</translation>
+    </message>
+    <message>
+        <source>Currencies: %1.</source>
+        <translation>货币：%1。</translation>
+    </message>
+    <message>
+        <source>Showing the first %1 of %2 events.</source>
+        <translation>共 %2 个事件，显示前 %1 个。</translation>
+    </message>
+    <message>
+        <source>Converted to %1 at stale exchange rates for %2 (oldest rate %3) — totals are approximate.</source>
+        <translation>%2 使用过期汇率换算为 %1（最早汇率时间为 %3），合计值仅供参考。</translation>
+    </message>
+    <message>
+        <source>“%1” is not a date the economic calendar understands — use 2026-11-17 or 17 Nov 2026, or leave it empty for today</source>
+        <translation>财经日历无法识别日期“%1”。请使用 2026-11-17 或 17 Nov 2026 格式，留空表示今天</translation>
+    </message>
+    <message>
+        <source>the free economic calendar (Forex Factory) lists the current week only; this block asks for %1 — set its date to a day of this week, or leave it empty for today</source>
+        <translation>免费财经日历（Forex Factory）仅列出本周事件，此内容块请求的是 %1。请将日期设为本周某天，或留空表示今天</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::ReportInbox</name>
+    <message>
+        <source>There is nothing to add: the result is empty.</source>
+        <translation>结果为空，没有可添加的内容。</translation>
+    </message>
+    <message>
+        <source>The blocks could not be added.</source>
+        <translation>无法添加内容块。</translation>
+    </message>
+    <message>
+        <source>[An image sent to this report could not be read.]</source>
+        <translation>[无法读取发送到此报告的图片。]</translation>
+    </message>
+    <message>
+        <source>saved %1</source>
+        <translation>保存于 %1</translation>
+    </message>
+    <message>
+        <source>Untitled Report</source>
+        <translation>无标题报告</translation>
+    </message>
+    <message>
+        <source>Page {page}</source>
+        <translation>第 {page} 页</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::ReportRegenerator</name>
+    <message numerus="yes">
+        <source>%n data block(s) could not be refreshed and kept their last data.</source>
+        <translation>
+            <numerusform>有 %n 个数据块刷新失败，已保留上次数据。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The refreshed numbers were not saved into the library: the report was changed on another computer meanwhile. The exported files have them.</source>
+        <translation>报告已在其他电脑上更改，因此刷新后的数据未保存到报告库。导出文件包含最新数据。</translation>
+    </message>
+    <message>
+        <source>The refreshed numbers could not be saved into the library: %1</source>
+        <translation>刷新后的数据无法保存到报告库：%1</translation>
+    </message>
+    <message>
+        <source>Variables without a value were printed as typed: %1</source>
+        <translation>以下变量尚未赋值，已按原样打印：%1</translation>
+    </message>
+    <message>
+        <source>The folder %1 cannot be created.</source>
+        <translation>无法创建文件夹 %1。</translation>
+    </message>
+    <message>
+        <source>No file could be written.</source>
+        <translation>未能写入任何文件。</translation>
+    </message>
+    <message>
+        <source>Unknown format “%1” skipped.</source>
+        <translation>已跳过未知格式“%1”。</translation>
+    </message>
+    <message>
+        <source>%1 export failed: %2</source>
+        <translation>%1 导出失败：%2</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::ReportScheduler</name>
+    <message>
+        <source>Report</source>
+        <translation>报告</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scheduled report “%1” written: %n file(s)</source>
+        <translation>
+            <numerusform>定时报告“%1”已写入 %n 个文件</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scheduled report “%1” failed: %2</source>
+        <translation>定时报告“%1”运行失败：%2</translation>
     </message>
 </context>
 <context>
@@ -166367,6 +173594,314 @@ It stops monitoring immediately. Its alert history is kept.</source>
     <message>
         <source>Create and edit reports.</source>
         <translation>创建和编辑报告。</translation>
+    </message>
+</context>
+<context>
+    <name>ReportAiLlmBackend</name>
+    <message>
+        <source>Fincept LLM — uses your Fincept credits</source>
+        <translation>Fincept LLM，使用你的 Fincept 积分</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept, or set up your own model in Settings › LLM Configuration.</source>
+        <translation>请登录 Fincept，或在“设置 › LLM 配置”中设置自己的模型。</translation>
+    </message>
+    <message>
+        <source>The model did not answer — nothing was changed.</source>
+        <translation>模型未回复，未做任何更改。</translation>
+    </message>
+    <message>
+        <source>No AI model is set up. Choose one in Settings › LLM Configuration — nothing was changed.</source>
+        <translation>尚未设置 AI 模型。请在“设置 › LLM 配置”中选择模型。未做任何更改。</translation>
+    </message>
+</context>
+<context>
+    <name>ReportBinding</name>
+    <message>
+        <source> quote</source>
+        <translation> 行情</translation>
+    </message>
+    <message>
+        <source>Quotes: </source>
+        <translation>行情：</translation>
+    </message>
+    <message>
+        <source> key statistics</source>
+        <translation> 关键统计数据</translation>
+    </message>
+    <message>
+        <source> price history (%1, %2)</source>
+        <translation> 历史行情（%1，%2）</translation>
+    </message>
+    <message>
+        <source>balance sheet</source>
+        <translation>资产负债表</translation>
+    </message>
+    <message>
+        <source>cash flow</source>
+        <translation>现金流量表</translation>
+    </message>
+    <message>
+        <source>income statement</source>
+        <translation>利润表</translation>
+    </message>
+    <message>
+        <source>annual</source>
+        <translation>年度</translation>
+    </message>
+    <message>
+        <source>quarterly</source>
+        <translation>季度</translation>
+    </message>
+    <message>
+        <source> peer comparison</source>
+        <translation> 同行比较</translation>
+    </message>
+    <message>
+        <source> news</source>
+        <translation> 新闻</translation>
+    </message>
+    <message>
+        <source>Market headlines</source>
+        <translation>市场要闻</translation>
+    </message>
+    <message>
+        <source>Portfolio summary</source>
+        <translation>投资组合摘要</translation>
+    </message>
+    <message>
+        <source>Portfolio allocation</source>
+        <translation>投资组合配置</translation>
+    </message>
+    <message>
+        <source>Portfolio holdings</source>
+        <translation>投资组合持仓</translation>
+    </message>
+    <message>
+        <source>Portfolio </source>
+        <translation>投资组合 </translation>
+    </message>
+    <message>
+        <source>Watchlist quotes</source>
+        <translation>自选股行情</translation>
+    </message>
+    <message>
+        <source>Watchlist “%1”</source>
+        <translation>自选股“%1”</translation>
+    </message>
+    <message>
+        <source>Economic calendar (one day)</source>
+        <translation>财经日历（单日）</translation>
+    </message>
+    <message>
+        <source>Economic calendar (rest of the week)</source>
+        <translation>财经日历（本周余下时间）</translation>
+    </message>
+    <message>
+        <source>Economic calendar (week)</source>
+        <translation>财经日历（周）</translation>
+    </message>
+    <message>
+        <source>Snapshot from </source>
+        <translation>快照来源：</translation>
+    </message>
+    <message>
+        <source>another tab</source>
+        <translation>其他标签页</translation>
+    </message>
+</context>
+<context>
+    <name>ReportLibrary</name>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>The saved report could not be read: %1</source>
+        <translation>无法读取已保存的报告：%1</translation>
+    </message>
+    <message>
+        <source>The report is no longer in the library.</source>
+        <translation>该报告已不在报告库中。</translation>
+    </message>
+    <message>
+        <source>My Templates</source>
+        <translation>我的模板</translation>
+    </message>
+    <message>
+        <source>The template no longer exists.</source>
+        <translation>该模板已不存在。</translation>
+    </message>
+    <message>
+        <source>Untitled Report</source>
+        <translation>无标题报告</translation>
+    </message>
+</context>
+<context>
+    <name>ReportRenderer</name>
+    <message>
+        <source>Header %1</source>
+        <translation>表头 %1</translation>
+    </message>
+    <message>
+        <source>Table truncated: showing %1 of %2 rows and %3 of %4 columns.</source>
+        <translation>表格已截断，显示 %2 行中的 %1 行、%4 列中的 %3 列。</translation>
+    </message>
+    <message>
+        <source>Source: </source>
+        <translation>来源：</translation>
+    </message>
+    <message>
+        <source> · as of </source>
+        <translation> · 截至 </translation>
+    </message>
+    <message>
+        <source>As of </source>
+        <translation>截至 </translation>
+    </message>
+    <message>
+        <source>Key Statistics</source>
+        <translation>关键统计数据</translation>
+    </message>
+    <message>
+        <source>**Table of Contents**</source>
+        <translation>**目录**</translation>
+    </message>
+    <message>
+        <source>*(No headings found in document)*</source>
+        <translation>*（文档中没有标题）*</translation>
+    </message>
+    <message>
+        <source>Chart</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>**SAMPLE DATA — placeholder values from the template, replace before publishing**</source>
+        <translation>**示例数据，来自模板的占位值，请在发布前替换**</translation>
+    </message>
+    <message>
+        <source>SAMPLE DATA — placeholder values from the template, replace before publishing</source>
+        <translation>示例数据，来自模板的占位值，请在发布前替换</translation>
+    </message>
+    <message>
+        <source>  L: </source>
+        <translation>  最低：</translation>
+    </message>
+    <message>
+        <source>H: </source>
+        <translation>最高：</translation>
+    </message>
+    <message>
+        <source>Vol: </source>
+        <translation>成交量：</translation>
+    </message>
+    <message>
+        <source>Table of Contents</source>
+        <translation>目录</translation>
+    </message>
+    <message>
+        <source>  (No headings found in document)</source>
+        <translation>  （文档中没有标题）</translation>
+    </message>
+    <message>
+        <source>Heading</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>合计</translation>
+    </message>
+    <message>
+        <source> · out of date — Refresh Data updates it</source>
+        <translation> · 数据已过期，点击“刷新数据”可更新</translation>
+    </message>
+    <message>
+        <source>  Refresh failed: %1%2</source>
+        <translation>  刷新失败：%1%2</translation>
+    </message>
+    <message>
+        <source> — showing the data above</source>
+        <translation> — 仍显示上方数据</translation>
+    </message>
+    <message>
+        <source>Enter text here...</source>
+        <translation>在此输入文字…</translation>
+    </message>
+    <message>
+        <source>[%1 — no data yet: press Refresh Data]</source>
+        <translation>[%1 — 暂无数据，请点击“刷新数据”]</translation>
+    </message>
+    <message>
+        <source>Block quote...</source>
+        <translation>引用内容…</translation>
+    </message>
+    <message>
+        <source>Item 1 / Item 2 — one item per line in the Properties panel</source>
+        <translation>条目 1 / 条目 2 — 在属性面板中每行输入一项</translation>
+    </message>
+    <message>
+        <source>[%1 — enter data in the Properties panel]</source>
+        <translation>[%1 — 请在属性面板中输入数据]</translation>
+    </message>
+    <message>
+        <source>[Chart could not be drawn]</source>
+        <translation>[无法绘制图表]</translation>
+    </message>
+    <message>
+        <source>the picture</source>
+        <translation>该图片</translation>
+    </message>
+    <message>
+        <source>[Image not synced: %1 is stored on the computer it was added on (too large to travel with the report) — add it again here]</source>
+        <translation>[图片未同步：%1 文件过大，无法随报告同步，仅保存在添加它的电脑上。请在此重新添加]</translation>
+    </message>
+    <message>
+        <source>[Image — browse or paste in the Properties panel]</source>
+        <translation>[图片 — 请在属性面板中浏览或粘贴]</translation>
+    </message>
+    <message>
+        <source>[Market data — pick a symbol in the Properties panel]</source>
+        <translation>[行情 — 请在属性面板中选择证券]</translation>
+    </message>
+    <message>
+        <source>[%1 — no quote yet: press Refresh Data]</source>
+        <translation>[%1 — 暂无行情，请点击“刷新数据”]</translation>
+    </message>
+    <message>
+        <source>(Enter Label: Value pairs in the Properties panel)</source>
+        <translation>（请在属性面板中按“标签: 值”的格式输入）</translation>
+    </message>
+    <message>
+        <source>Enter callout text...</source>
+        <translation>输入标注文字…</translation>
+    </message>
+    <message>
+        <source>[Sparkline — enter values in the Properties panel]</source>
+        <translation>[迷你图 — 请在属性面板中输入数值]</translation>
+    </message>
+    <message>
+        <source>%1 has no value — set it in Variables (left panel). It will print as typed.</source>
+        <translation>%1 尚未赋值，请在左侧面板的“变量”中设置。否则将按原样打印。</translation>
+    </message>
+    <message>
+        <source>Series %1</source>
+        <translation>系列 %1</translation>
+    </message>
+    <message>
+        <source>Item %1</source>
+        <translation>项目 %1</translation>
+    </message>
+    <message>
+        <source>Up</source>
+        <translation>上涨</translation>
+    </message>
+    <message>
+        <source>Down</source>
+        <translation>下跌</translation>
+    </message>
+    <message>
+        <source>No data</source>
+        <translation>暂无数据</translation>
     </message>
 </context>
 <context>

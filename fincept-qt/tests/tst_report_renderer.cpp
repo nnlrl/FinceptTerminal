@@ -16,6 +16,7 @@
 #include <QTextBlock>
 #include <QTextCursor>
 #include <QTextDocument>
+#include <QTranslator>
 #include <QtTest>
 
 #include <memory>
@@ -85,6 +86,34 @@ class TestReportRenderer : public QObject {
     Q_OBJECT
 
   private slots:
+    void chinese_preview_and_print_preserve_original_titles() {
+        QTranslator zh;
+        QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+        QVERIFY(qApp->installTranslator(&zh));
+        report::ReportMetadata meta;
+        meta.title = QStringLiteral("中文标题 · Meeting Notes — AAPL +3.500%");
+        const auto source = QStringLiteral("Source: https://example.org/TEST -1.020%");
+        const QVector<ReportComponent> blocks = {mk(1, "text"), mk(2, "text", source)};
+        for (int size : {12, 18}) {
+            meta.font_size = size;
+            for (bool print : {false, true}) {
+                auto ctx = rb::make_context(blocks, meta, report::themes::light_professional(), print);
+                // Print jobs skip unfilled blocks before passing them to the renderer.
+                std::unique_ptr<QTextDocument> doc(build(print ? blocks.mid(1) : blocks, ctx, nullptr));
+                QVERIFY(doc->toPlainText().contains(meta.title));
+                QVERIFY(doc->toPlainText().contains(source));
+                QCOMPARE(doc->toPlainText().contains(QStringLiteral("在此输入文字…")), !print);
+                QVERIFY(doc->pageCount() >= 1);
+                const QTextBlock title = doc->find(meta.title).block();
+                QVERIFY(title.isValid());
+                QVERIFY(title.layout()->lineCount() > 0);
+                for (int i = 0; i < title.layout()->lineCount(); ++i)
+                    QVERIFY(title.layout()->lineAt(i).naturalTextWidth() <= ctx.content_width + 1);
+            }
+        }
+        QVERIFY(qApp->removeTranslator(&zh));
+    }
+
     void replace_equals_full_rebuild_data() {
         QTest::addColumn<int>("index");
         for (int i = 0; i < 7; ++i)

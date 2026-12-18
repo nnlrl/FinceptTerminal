@@ -252,7 +252,7 @@ void ReportLibrary::list(const QString& query, int limit, QObject* ctx, ListDone
                 const auto doc = report::ReportDocument::from_json(row.content_json);
                 LibraryEntry e = doc.is_ok() ? summarise(row.id, row.title, doc.value()) : LibraryEntry{};
                 e.id = row.id;
-                e.title = row.title.isEmpty() ? QStringLiteral("Untitled Report") : row.title;
+                e.title = row.title.isEmpty() ? QCoreApplication::translate("ReportLibrary", "Untitled Report") : row.title;
                 e.created_at = row.created_at;
                 e.updated_at = row.updated_at;
                 e.bytes = static_cast<int>(row.content_json.size());
@@ -506,7 +506,7 @@ QVector<TemplateEntry> ReportLibrary::builtin_templates() {
     for (const auto& t : report_templates::catalogue()) {
         TemplateEntry e;
         e.id = t.name;
-        e.name = t.name;
+        e.name = QCoreApplication::translate("fincept::screens::ReportBuilderScreen", t.name.toUtf8().constData());
         e.description = t.description;
         e.category = t.category;
         e.needs = t.needs;

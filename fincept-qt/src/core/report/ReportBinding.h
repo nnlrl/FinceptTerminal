@@ -17,6 +17,7 @@
 
 #include "core/report/ReportDocument.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -345,40 +346,53 @@ inline QString describe(const Binding& b) {
     const QString sym = b.symbols().join(QStringLiteral(", "));
     const QString& s = b.source;
     if (s == QLatin1String(source::kQuote))
-        return sym + QStringLiteral(" quote");
+        return sym + QCoreApplication::translate("ReportBinding", " quote");
     if (s == QLatin1String(source::kQuotes))
-        return QStringLiteral("Quotes: ") + sym;
+        return QCoreApplication::translate("ReportBinding", "Quotes: ") + sym;
     if (s == QLatin1String(source::kInfo))
-        return sym + QStringLiteral(" key statistics");
+        return sym + QCoreApplication::translate("ReportBinding", " key statistics");
     if (s == QLatin1String(source::kHistory))
-        return sym + QStringLiteral(" price history (%1, %2)")
+        return sym + QCoreApplication::translate("ReportBinding", " price history (%1, %2)")
                          .arg(b.param("range", QStringLiteral("6mo")), b.param("interval", QStringLiteral("1d")));
     if (s == QLatin1String(source::kFinancials)) {
         const QString st = b.param("statement", QStringLiteral("income"));
-        const QString name = st == QLatin1String("balance")    ? QStringLiteral("balance sheet")
-                             : st == QLatin1String("cashflow") ? QStringLiteral("cash flow")
-                                                               : QStringLiteral("income statement");
-        return QStringLiteral("%1 %2 (%3)").arg(sym, name, b.param("period", QStringLiteral("annual")));
+        const QString name = st == QLatin1String("balance")    ? QCoreApplication::translate("ReportBinding", "balance sheet")
+                             : st == QLatin1String("cashflow") ? QCoreApplication::translate("ReportBinding", "cash flow")
+                                                               : QCoreApplication::translate("ReportBinding", "income statement");
+        QString period = b.param("period", QStringLiteral("annual"));
+        if (period == "annual")
+            period = QCoreApplication::translate("ReportBinding", "annual");
+        else if (period == "quarterly")
+            period = QCoreApplication::translate("ReportBinding", "quarterly");
+        return QStringLiteral("%1 %2 (%3)").arg(sym, name, period);
     }
     if (s == QLatin1String(source::kPeers))
-        return sym + QStringLiteral(" peer comparison");
+        return sym + QCoreApplication::translate("ReportBinding", " peer comparison");
     if (s == QLatin1String(source::kNews))
-        return sym + QStringLiteral(" news");
+        return sym + QCoreApplication::translate("ReportBinding", " news");
     if (s == QLatin1String(source::kHeadlines))
-        return QStringLiteral("Market headlines");
-    if (s == QLatin1String(source::kPortfolio))
-        return QStringLiteral("Portfolio ") + b.param("what", QStringLiteral("holdings"));
+        return QCoreApplication::translate("ReportBinding", "Market headlines");
+    if (s == QLatin1String(source::kPortfolio)) {
+        const QString what = b.param("what", QStringLiteral("holdings"));
+        if (what == "summary")
+            return QCoreApplication::translate("ReportBinding", "Portfolio summary");
+        if (what == "allocation")
+            return QCoreApplication::translate("ReportBinding", "Portfolio allocation");
+        if (what == "holdings")
+            return QCoreApplication::translate("ReportBinding", "Portfolio holdings");
+        return QCoreApplication::translate("ReportBinding", "Portfolio ") + what;
+    }
     if (s == QLatin1String(source::kWatchlist))
-        return b.param("watchlist_name").isEmpty() ? QStringLiteral("Watchlist quotes")
-                                                    : QStringLiteral("Watchlist “%1”").arg(b.param("watchlist_name"));
+        return b.param("watchlist_name").isEmpty() ? QCoreApplication::translate("ReportBinding", "Watchlist quotes")
+                                                    : QCoreApplication::translate("ReportBinding", "Watchlist “%1”").arg(b.param("watchlist_name"));
     if (s == QLatin1String(source::kEconCalendar)) {
         const QString p = b.param("period", QStringLiteral("week"));
-        return p == QLatin1String("day")            ? QStringLiteral("Economic calendar (one day)")
-               : p == QLatin1String("rest_of_week") ? QStringLiteral("Economic calendar (rest of the week)")
-                                                    : QStringLiteral("Economic calendar (week)");
+        return p == QLatin1String("day")            ? QCoreApplication::translate("ReportBinding", "Economic calendar (one day)")
+               : p == QLatin1String("rest_of_week") ? QCoreApplication::translate("ReportBinding", "Economic calendar (rest of the week)")
+                                                    : QCoreApplication::translate("ReportBinding", "Economic calendar (week)");
     }
     if (s == QLatin1String(source::kStatic))
-        return QStringLiteral("Snapshot from ") + b.param("origin", QStringLiteral("another tab"));
+        return QCoreApplication::translate("ReportBinding", "Snapshot from ") + b.param("origin", QCoreApplication::translate("ReportBinding", "another tab"));
     return s;
 }
 

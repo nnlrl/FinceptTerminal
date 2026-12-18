@@ -384,8 +384,9 @@ void ReportBuilderScreen::update_title() {
         state = tr("not saved yet");
     if (!file.isEmpty())
         state += QStringLiteral(" · ") + QFileInfo(file).fileName() + (svc.file_dirty() ? QStringLiteral(" *") : QString());
-    doc_title_->setText(QStringLiteral("%1   ·  %2").arg(text, state));
-    doc_title_->setToolTip(file.isEmpty() ? text : text + QLatin1Char('\n') + file);
+    const QString full = QStringLiteral("%1   ·  %2").arg(text, state);
+    doc_title_->setText(doc_title_->fontMetrics().elidedText(full, Qt::ElideRight, doc_title_->contentsRect().width()));
+    doc_title_->setToolTip(file.isEmpty() ? full : full + QLatin1Char('\n') + file);
 }
 
 // ── Pages ───────────────────────────────────────────────────────────────────
@@ -457,6 +458,7 @@ void ReportBuilderScreen::refit_panels() {
     if (!right_collapsed_)
         right_split_->setMaximumWidth(properties_->preferred_width());
     fit_toolbar();
+    update_title();
 }
 
 void ReportBuilderScreen::fit_toolbar() {
@@ -474,6 +476,7 @@ void ReportBuilderScreen::fit_toolbar() {
 void ReportBuilderScreen::resizeEvent(QResizeEvent* e) {
     QWidget::resizeEvent(e);
     fit_toolbar();
+    update_title();
 }
 
 // ── Lifecycle ───────────────────────────────────────────────────────────────

@@ -374,7 +374,7 @@ void ReportBuilderScreen::refresh_structure() {
     QVector<ComponentToolbar::StructureItem> items;
     items.reserve(comps.size());
     for (const auto& c : comps) {
-        QString label = c.type.toUpper();
+        QString label = ComponentToolbar::type_label(c.type).toUpper();
         label.replace(QLatin1Char('_'), QLatin1Char(' '));
         if (!c.content.isEmpty())
             label += QStringLiteral(": ") + c.content.left(28).replace(QLatin1Char('\n'), QLatin1Char(' '));
@@ -382,8 +382,12 @@ void ReportBuilderScreen::refresh_structure() {
             label += QStringLiteral(": ") + c.config.value(QStringLiteral("symbol"), QStringLiteral("?"));
         else if (!c.config.value(QStringLiteral("title")).isEmpty())
             label += QStringLiteral(": ") + c.config.value(QStringLiteral("title")).left(28);
-        else if (c.type == QLatin1String("callout"))
-            label += QStringLiteral(" [") + c.config.value(QStringLiteral("style"), QStringLiteral("info")) + QLatin1Char(']');
+        else if (c.type == QLatin1String("callout")) {
+            const QString style = c.config.value(QStringLiteral("style"), QStringLiteral("info"));
+            const QString name = style == "info" ? tr("Info") : style == "warning" ? tr("Warning")
+                                 : style == "success" ? tr("Success") : style == "danger" ? tr("Danger") : style;
+            label += QStringLiteral(" [") + name + QLatin1Char(']');
+        }
         const bool bound = rep::is_bound(c);
         items.append({c.id, label, bound, bound && rep::is_stale(c, now), unseen.contains(c.id)});
     }

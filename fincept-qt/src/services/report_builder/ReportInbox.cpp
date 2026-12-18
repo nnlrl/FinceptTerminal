@@ -223,7 +223,8 @@ void ReportInbox::run_append(quint64 id, const ReportTarget& target, const rep::
         auto create = [this, id, target, options, ctx, has_ctx, done, blocks](rep::ReportDocument doc) {
             const QString label = options.source_label;
             doc.metadata.date = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd"));
-            ReportBuilderService::apply_identity_defaults(doc.metadata);
+            if (!target.template_name.startsWith(QLatin1String("user:")))
+                ReportBuilderService::apply_identity_defaults(doc.metadata);
             if (!target.title.trimmed().isEmpty())
                 doc.metadata.title = target.title.trimmed();
             QVector<int> ids;
@@ -269,6 +270,8 @@ void ReportInbox::run_append(quint64 id, const ReportTarget& target, const rep::
             return;
         }
         rep::ReportDocument doc;
+        doc.metadata.title = tr("Untitled Report");
+        doc.metadata.footer_center = tr("Page {page}");
         doc.theme = theme;
         if (target.kind == ReportTarget::Kind::NewFromTemplate && report_templates::is_builtin(target.template_name))
             doc = report_templates::build(target.template_name, theme, {});

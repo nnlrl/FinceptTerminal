@@ -31,6 +31,7 @@
 #include "core/report/ReportDocument.h"
 #include "core/report/ReportTableCodec.h"
 
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QJsonArray>
@@ -104,17 +105,17 @@ inline QString kind_name(Kind k) {
 
 /// Every kind, with the label the properties panel shows.
 inline QVector<QPair<QString, QString>> kind_choices() {
-    return {{QStringLiteral("line"), QStringLiteral("Line")},
-            {QStringLiteral("area"), QStringLiteral("Area")},
-            {QStringLiteral("stacked_area"), QStringLiteral("Stacked area")},
-            {QStringLiteral("bar"), QStringLiteral("Bars (grouped)")},
-            {QStringLiteral("stacked_bar"), QStringLiteral("Bars (stacked)")},
-            {QStringLiteral("hbar"), QStringLiteral("Horizontal bars")},
-            {QStringLiteral("candle"), QStringLiteral("Candles + volume")},
-            {QStringLiteral("donut"), QStringLiteral("Donut")},
-            {QStringLiteral("pie"), QStringLiteral("Pie")},
-            {QStringLiteral("scatter"), QStringLiteral("Scatter")},
-            {QStringLiteral("histogram"), QStringLiteral("Histogram")}};
+    return {{QStringLiteral("line"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Line")},
+            {QStringLiteral("area"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Area")},
+            {QStringLiteral("stacked_area"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Stacked area")},
+            {QStringLiteral("bar"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Bars (grouped)")},
+            {QStringLiteral("stacked_bar"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Bars (stacked)")},
+            {QStringLiteral("hbar"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Horizontal bars")},
+            {QStringLiteral("candle"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Candles + volume")},
+            {QStringLiteral("donut"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Donut")},
+            {QStringLiteral("pie"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Pie")},
+            {QStringLiteral("scatter"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Scatter")},
+            {QStringLiteral("histogram"), QCoreApplication::translate("fincept::screens::PropertiesPanel", "Histogram")}};
 }
 
 struct Series {

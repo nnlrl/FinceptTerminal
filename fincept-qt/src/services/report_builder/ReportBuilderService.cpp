@@ -375,6 +375,8 @@ ReportBuilderService& ReportBuilderService::instance() {
 }
 
 ReportBuilderService::ReportBuilderService() {
+    doc_.metadata.title = tr("Untitled Report");
+    doc_.metadata.footer_center = tr("Page {page}");
     doc_.metadata.date = QDateTime::currentDateTime().toString("yyyy-MM-dd");
     apply_identity_defaults(doc_.metadata);
     undo_stack_ = new QUndoStack(this);
@@ -471,7 +473,7 @@ QString ReportBuilderService::default_company() {
 
 QString ReportBuilderService::default_author() {
     const QString a = rbs_settings().value(kDefaultAuthorKey).toString();
-    return a.isEmpty() ? QStringLiteral("Analyst") : a;
+    return a.isEmpty() ? tr("Analyst") : a;
 }
 
 void ReportBuilderService::set_identity_defaults(const QString& author, const QString& company) {
@@ -738,6 +740,8 @@ void ReportBuilderService::set_theme(const rep::ReportTheme& th) {
 void ReportBuilderService::clear_document() {
     // "New report": the report that was open stays in the library; a blank one opens.
     rep::ReportDocument fresh;
+    fresh.metadata.title = tr("Untitled Report");
+    fresh.metadata.footer_center = tr("Page {page}");
     fresh.metadata.date = QDateTime::currentDateTime().toString("yyyy-MM-dd");
     apply_identity_defaults(fresh.metadata);
     fresh.theme = theme(); // the look the user picked carries over
@@ -1022,7 +1026,7 @@ void ReportBuilderService::trigger_autosave() {
         QMutexLocker lock(&mutex_);
         // Skip writing an empty doc — avoids clobbering a useful autosave
         // with nothing if the user just bumped the timer with no content.
-        if (doc_.components.isEmpty() && doc_.metadata.title == "Untitled Report")
+        if (doc_.components.isEmpty() && doc_.metadata.title == tr("Untitled Report"))
             return;
         json = doc_.to_json();
     }
@@ -1061,7 +1065,7 @@ void ReportBuilderService::save_recent() const {
 bool ReportBuilderService::worth_saving_locked() const {
     // An existing row is always kept current; a new one is only created for a report
     // with something in it (not for every blank "New Report").
-    return library_id_ > 0 || !doc_.components.isEmpty() || doc_.metadata.title != QLatin1String("Untitled Report");
+    return library_id_ > 0 || !doc_.components.isEmpty() || doc_.metadata.title != tr("Untitled Report");
 }
 
 void ReportBuilderService::set_library_id(qint64 id) {

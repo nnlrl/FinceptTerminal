@@ -548,7 +548,7 @@ void NotesScreen::update_ghosts() {
         for (const auto& t : notes::builtin_templates()) {
             notes::NotesBoardView::GhostTemplate g;
             g.template_id = t.id;
-            g.title = QStringLiteral("+ ") + QCoreApplication::translate("NotesBoard", t.name.toUtf8().constData());
+            g.title = QStringLiteral("+ ") + t.name;
             g.hint = tr("Click to start one here. N adds a blank card.");
             ghosts.insert(t.status, g);
         }
