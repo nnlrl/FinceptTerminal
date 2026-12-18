@@ -824,7 +824,7 @@ void HttpClient::get_raw(const QString& url, BytesCallback callback, const QObje
 }
 
 void HttpClient::post_form(const QString& url, const QMap<QString, QString>& fields, JsonCallback callback,
-                           const QObject* context, const Headers& extra_headers) {
+                           const QObject* context, const Headers& extra_headers, FormMode mode) {
     if (const char* rejection = http_url_rejection("POST", url, base_url_)) {
         http_reject_bad_url(context ? context : this, std::move(callback), rejection);
         return;
@@ -839,6 +839,19 @@ void HttpClient::post_form(const QString& url, const QMap<QString, QString>& fie
         if (!encoded.isEmpty())
             encoded += '&';
         encoded += QUrl::toPercentEncoding(it.key()) + '=' + QUrl::toPercentEncoding(it.value());
+    }
+
+    if (mode == FormMode::Anonymous) {
+        QNetworkRequest req{http_request_url(url, base_url_)};
+        req.setHeader(QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
+        if (extra_headers.contains("User-Agent"))
+            req.setRawHeader("User-Agent", extra_headers.value("User-Agent"));
+        req.setAttribute(QNetworkRequest::CookieLoadControlAttribute, QNetworkRequest::Manual);
+        req.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);
+        req.setAttribute(QNetworkRequest::AuthenticationReuseAttribute, QNetworkRequest::Manual);
+        req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+        handle_reply(nam_->post(req, encoded), std::move(callback), context, {});
+        return;
     }
 
     const bool caller_content_type = extra_headers.contains("Content-Type");

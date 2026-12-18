@@ -1,6 +1,7 @@
 #include "screens/news/NewsFeedDelegate.h"
 
 #include "screens/news/NewsFeedModel.h"
+#include "services/news/NewsHeadlineService.h"
 #include "services/news/NewsService.h"
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
@@ -101,7 +102,7 @@ QSize NewsFeedDelegate::sizeHint(const QStyleOptionViewItem& option, const QMode
                          also_lines * std::max(16, tiny_fm_.height() + 4) + 6;
         return QSize(0, std::max(also_lines > 0 ? 62 : 46, body));
     }
-    return QSize(0, std::max(26, data_fm_.height() + 10));
+    return QSize(0, 2 * std::max(data_fm_.height(), bold_fm_.height()) + 10);
 }
 
 void NewsFeedDelegate::paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const {
@@ -311,9 +312,17 @@ void NewsFeedDelegate::paint_wire_row(QPainter* painter, const QRect& rect, cons
     const int headline_width = right - x;
     if (headline_width > 0) {
         QFontMetrics& fm = is_hot ? bold_fm_ : data_fm_;
-        const QString elided = fm.elidedText(article.headline, Qt::ElideRight, headline_width);
-        painter->drawText(QRect(x, rect.top(), headline_width, rect.height()), Qt::AlignVCenter | Qt::AlignLeft,
-                          elided);
+        // Only painted rows request translation. Sizing, filtering and accessible
+        // display text use read-only lookups and never submit a whole feed.
+        const auto lines = services::NewsHeadlineService::instance().request(article).lines();
+        const int line_h = lines.size() == 1 ? rect.height() : rect.height() / 2;
+        int top = rect.top();
+        for (const auto& line : lines) {
+            painter->drawText(QRect(x, top, headline_width, line_h),
+                              Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine,
+                              fm.elidedText(line, Qt::ElideRight, headline_width));
+            top += line_h;
+        }
     }
 
     // Bottom border

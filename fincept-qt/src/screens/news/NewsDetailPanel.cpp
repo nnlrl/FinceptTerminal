@@ -7,6 +7,7 @@
 #include "no_auth/Hidden.h"
 #include "screens/news/NewsFeedPanel.h"
 #include "services/file_manager/FileManagerService.h"
+#include "services/news/NewsHeadlineService.h"
 #include "storage/repositories/NewsArticleRepository.h"
 #include "ui/charts/Gauge.h"
 #include "ui/formatting/DateFormat.h"
@@ -243,6 +244,13 @@ QWidget* NewsDetailPanel::build_content_view() {
     headline_label_->setWordWrap(true);
     headline_label_->setTextFormat(Qt::PlainText);
     layout->addWidget(headline_label_);
+    connect(&services::NewsHeadlineService::instance(), &services::NewsHeadlineService::updated, this,
+            [this](const QString& feed_id, const QString& headline) {
+                if (!has_article_ || current_article_.feed_id != feed_id || current_article_.headline != headline)
+                    return;
+                const auto title = services::NewsHeadlineService::instance().lookup(current_article_);
+                headline_label_->setText(title.lines(true).join(QLatin1Char('\n')));
+            });
 
     // Badge row
     auto* badge_row = new QWidget(content);
@@ -739,7 +747,8 @@ void NewsDetailPanel::show_article(const services::NewsArticle& article) {
     stack_->setCurrentIndex(1);
     open_panel();
 
-    headline_label_->setText(article.headline);
+    const auto title = services::NewsHeadlineService::instance().request(article);
+    headline_label_->setText(title.lines(true).join(QLatin1Char('\n')));
 
     // Priority badge
     QString pstr = services::priority_string(article.priority);
