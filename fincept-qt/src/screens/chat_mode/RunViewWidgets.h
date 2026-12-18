@@ -134,11 +134,11 @@ inline bool executor_available(const QString& executor_id, QString* why = nullpt
     }
     if (!ok && why) {
         if (executor_id == QLatin1String(agent_tasks::kExecutorCloudPlan))
-            *why = rv_tr("Multi-step cloud runs are not available in this build yet.");
+            *why = RunView::tr("Multi-step cloud runs are not available in this build yet.");
         else if (executor_id == QLatin1String(agent_tasks::kExecutorLocal))
-            *why = rv_tr("Local agent runs are not available in this build yet.");
+            *why = RunView::tr("Local agent runs are not available in this build yet.");
         else
-            *why = rv_tr("This engine is not available in this build.");
+            *why = RunView::tr("This engine is not available in this build.");
     }
     return ok;
 }

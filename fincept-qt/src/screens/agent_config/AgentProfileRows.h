@@ -39,7 +39,7 @@ inline QString harness_row_text(const QString& profile_name) {
 inline QString harness_row_tooltip(const QString& feature_key) {
     QString why;
     if (const auto* spec = fincept::ai_chat::feature_spec(feature_key); spec && spec->not_routed_reason)
-        why = QString::fromUtf8(spec->not_routed_reason);
+        why = QCoreApplication::translate("fincept::screens::LlmConfigSection", spec->not_routed_reason);
     if (why.isEmpty())
         why = QCoreApplication::translate("AgentProfileRows",
                                           "Tool-using agents run on the Python agent runtime: not available for "

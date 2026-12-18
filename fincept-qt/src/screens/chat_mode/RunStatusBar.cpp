@@ -141,7 +141,7 @@ QString rsb_engine_text(const agt::TaskRun& r) {
     }
     const QString base = r.executor_id() == QLatin1String(agt::kExecutorCloudPlan) ? RunStatusBar::tr("CLOUD TASK")
                                                                                     : RunStatusBar::tr("CLOUD");
-    return r.mode.isEmpty() ? base : base + QStringLiteral(" · ") + r.mode.toUpper();
+    return r.mode.isEmpty() ? base : base + QStringLiteral(" · ") + rv::run_mode_label(r.mode);
 }
 
 } // namespace run_status_bar_detail

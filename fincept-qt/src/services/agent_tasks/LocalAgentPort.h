@@ -119,41 +119,52 @@ inline LocalStepResult local_agent_step_result(const QJsonObject& result) {
 
 /// Plain-language reason of a budget_stop {breach, budget}.
 inline QString local_agent_budget_text(const QString& breach, const QJsonObject& budget) {
-    const auto tr = [](const char* s) { return QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor", s); };
     QString what;
     if (breach == QLatin1String("tokens"))
-        what = tr("its token limit (%1 of %2 tokens)")
+        what = QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor",
+                                           "its token limit (%1 of %2 tokens)")
                    .arg(static_cast<qint64>(budget.value(QStringLiteral("tokens_used")).toDouble()))
                    .arg(static_cast<qint64>(budget.value(QStringLiteral("max_tokens")).toDouble()));
     else if (breach == QLatin1String("cost"))
-        what = tr("its cost limit ($%1 of $%2)")
+        what = QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor", "its cost limit ($%1 of $%2)")
                    .arg(QString::number(budget.value(QStringLiteral("cost_used")).toDouble(), 'f', 2),
                         QString::number(budget.value(QStringLiteral("max_cost_usd")).toDouble(), 'f', 2));
     else if (breach == QLatin1String("wall_clock"))
-        what = tr("its time limit (%1 of %2 s)")
+        what = QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor", "its time limit (%1 of %2 s)")
                    .arg(budget.value(QStringLiteral("wall_s")).toInt())
                    .arg(budget.value(QStringLiteral("max_wall_s")).toInt());
     else if (breach == QLatin1String("steps"))
-        what = tr("its step limit (%1 of %2 steps)")
-                   .arg(budget.value(QStringLiteral("steps_used")).toInt())
-                   .arg(budget.value(QStringLiteral("max_steps")).toInt());
+        what =
+            QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor", "its step limit (%1 of %2 steps)")
+                .arg(budget.value(QStringLiteral("steps_used")).toInt())
+                .arg(budget.value(QStringLiteral("max_steps")).toInt());
     else
-        what = breach.isEmpty() ? tr("its budget") : breach;
-    return tr("The local agent stopped at %1. The finished steps' results are kept.").arg(what);
+        what = breach.isEmpty()
+                   ? QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor", "its budget")
+                   : breach;
+    return QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor",
+                                       "The local agent stopped at %1. The finished steps' results are kept.")
+        .arg(what);
 }
 
 /// Plain-language text of an "error" event's message.
 inline QString local_agent_error_text(const QString& error) {
-    const auto tr = [](const char* s) { return QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor", s); };
     const QString e = error.trimmed();
     if (e.isEmpty() || e == QLatin1String("Subprocess exited without terminal event"))
-        return tr("The local agent stopped unexpectedly: its process ended without a result.");
+        return QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor",
+                                           "The local agent stopped unexpectedly: its process ended without a result.");
     if (e.compare(QLatin1String("Python not available"), Qt::CaseInsensitive) == 0)
-        return tr("The local agent needs the terminal's Python environment, which is not set up. Finish the setup in "
-                  "Settings › Python Env, then try again.");
+        return QCoreApplication::translate(
+            "fincept::agent_tasks::LocalAgenticExecutor",
+            "The local agent needs the terminal's Python environment, which is not set up. Finish the setup in "
+            "Settings › Python Env, then try again.");
     if (e.startsWith(QLatin1String("Process error:")))
-        return tr("The local agent could not be started (%1).").arg(e.mid(14).trimmed());
-    return tr("The local agent stopped with an error: %1").arg(e.left(1500));
+        return QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor",
+                                           "The local agent could not be started (%1).")
+            .arg(e.mid(14).trimmed());
+    return QCoreApplication::translate("fincept::agent_tasks::LocalAgenticExecutor",
+                                       "The local agent stopped with an error: %1")
+        .arg(e.left(1500));
 }
 
 /// The machine-readable code of an "error" event's message.

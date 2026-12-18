@@ -4,10 +4,13 @@
 // lines, the ACTIVITY timeline's pairing and collapsing, and the composer's
 // prompt with its context and attachment.
 
+#include "screens/ai_chat/AiChatTypes.h"
+#include "screens/chat_mode/ChatModeTypes.h"
 #include "screens/chat_mode/RunViewLogic.h"
 #include "services/agent_tasks/TaskRunTypes.h"
 
 #include <QSet>
+#include <QTranslator>
 #include <QtTest>
 
 #include <algorithm>
@@ -63,6 +66,10 @@ class TestChatRunViews : public QObject {
     // ── Tones and pills ──────────────────────────────────────────────────────
     void tones_follow_state();
     void pills_are_distinct();
+    void localized_run_keeps_the_original_prompt();
+    void localized_session_preserves_the_server_title();
+    void copying_an_event_keeps_the_original_log();
+    void copying_a_turn_keeps_the_original_markdown();
 
     // ── RUNS list ────────────────────────────────────────────────────────────
     void filter_partitions_runs();
@@ -149,6 +156,78 @@ void TestChatRunViews::pills_are_distinct() {
         seen.insert(pill);
     }
     QCOMPARE(step_status_pill(StepStatus::Done), QStringLiteral("DONE"));
+}
+
+void TestChatRunViews::localized_run_keeps_the_original_prompt() {
+    ComposerContextData context;
+    context.symbols = {QStringLiteral("AAPL")};
+    context.attachment_name = QStringLiteral("test.py");
+    context.attachment_text = QStringLiteral("print('FAILED')\n");
+    const QString user = QStringLiteral("  Retry 你好 RUNNING  ");
+    const QString stored = compose_run_prompt(user, context).text;
+
+    QTranslator zh;
+    QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+    QVERIFY(QCoreApplication::installTranslator(&zh));
+    QCOMPARE(run_status_pill(RunStatus::Running), QStringLiteral("运行中"));
+    QCOMPARE(run_mode_label(QStringLiteral("deep")), QStringLiteral("深度"));
+    QCOMPARE(run_mode_label(QStringLiteral("lite")), QStringLiteral("轻量"));
+    QCOMPARE(run_mode_label(QStringLiteral("Vendor-Mode")), QStringLiteral("Vendor-Mode"));
+    QCOMPARE(zh.translate("fincept::screens::aichat::AicComposer", "XHIGH"), QStringLiteral("极高"));
+    QCOMPARE(run_status_pill(RunStatus::Paused), QStringLiteral("已暂停"));
+    QCOMPARE(run_status_pill(RunStatus::Failed), QStringLiteral("失败"));
+    QCOMPARE(run_status_pill(RunStatus::Cancelled), QStringLiteral("已取消"));
+    QCOMPARE(compose_run_prompt(user, context).text, stored);
+    QVERIFY(QCoreApplication::removeTranslator(&zh));
+    QCOMPARE(run_status_pill(RunStatus::Running), QStringLiteral("RUNNING"));
+}
+
+void TestChatRunViews::localized_session_preserves_the_server_title() {
+    using namespace fincept::chat_mode;
+    QTranslator zh;
+    QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+    QVERIFY(QCoreApplication::installTranslator(&zh));
+    const QString title = QString::fromLatin1(kChatDefaultSessionTitle);
+    QCOMPARE(title, QStringLiteral("New Conversation"));
+    QCOMPARE(chat_display_session_title(title), QStringLiteral("新会话"));
+    QCOMPARE(chat_display_session_title(QStringLiteral("RUNNING 你好")), QStringLiteral("RUNNING 你好"));
+    QCOMPARE(zh.translate("fincept::screens::aichat::AicTranscriptView", "Copy code"), QStringLiteral("复制代码"));
+    QCOMPARE(zh.translate("fincept::screens::aichat::AicComposer", "STOP"), QStringLiteral("停止"));
+    QCOMPARE(zh.translate("fincept::chat_mode::ChatMessagePanel", "RETRY"), QStringLiteral("重试"));
+    QVERIFY(QCoreApplication::removeTranslator(&zh));
+    QCOMPARE(chat_display_session_title(title), title);
+}
+
+void TestChatRunViews::copying_an_event_keeps_the_original_log() {
+    ActivityRow row;
+    row.ev = make_event(1, RunEventKind::ToolCall, QStringLiteral("get_quote"));
+    row.ev.body = QStringLiteral("print('Failed')\n");
+    row.has_end = true;
+    row.end = make_event(2, RunEventKind::ToolResult, QStringLiteral("Finished"));
+    row.end.body = QStringLiteral("Retry AAPL 你好 189.50");
+    row.duration_ms = 1100;
+    const QString text = ActivityLog::row_text(row);
+    QVERIFY(text.contains(row.ev.body));
+    QVERIFY(text.contains(row.end.body));
+
+    QTranslator zh;
+    QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+    QVERIFY(QCoreApplication::installTranslator(&zh));
+    QCOMPARE(ActivityLog::format_duration_precise(row.duration_ms), QStringLiteral("1.1 秒"));
+    QCOMPARE(ActivityLog::row_text(row), text);
+}
+
+void TestChatRunViews::copying_a_turn_keeps_the_original_markdown() {
+    using namespace fincept::screens::aichat;
+    QTranslator zh;
+    QVERIFY(zh.load(QStringLiteral(FINCEPT_ZH_QM)));
+    QVERIFY(QCoreApplication::installTranslator(&zh));
+    Turn turn;
+    turn.text = QStringLiteral("  你好 Retry RUNNING  \n```python\nprint('Failed')\n```\n");
+    QCOMPARE(turn_markdown(turn), turn.text);
+    turn.role = TurnRole::Assistant;
+    QCOMPARE(turn_markdown(turn), turn.text);
+    QVERIFY(QCoreApplication::removeTranslator(&zh));
 }
 
 void TestChatRunViews::filter_partitions_runs() {

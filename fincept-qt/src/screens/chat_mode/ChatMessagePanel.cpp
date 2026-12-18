@@ -54,10 +54,6 @@ namespace tr_ = fincept::chat_mode::transcript;
 
 namespace chat_message_panel_detail {
 
-QString cmp_tr(const char* text, const char* disambiguation = nullptr, int n = -1) {
-    return QCoreApplication::translate("fincept::chat_mode::ChatMessagePanel", text, disambiguation, n);
-}
-
 /// A server timestamp (ISO 8601, UTC when it has no offset) as a QDateTime.
 QDateTime cmp_parse_time(const QString& iso) {
     const QString s = iso.trimmed();
@@ -136,39 +132,44 @@ CmpProposalRoute cmp_proposal_route() {
 
 QString cmp_proposal_status_label(const QString& status) {
     if (status == QLatin1String("executed"))
-        return cmp_tr("EXECUTED");
+        return ChatMessagePanel::tr("EXECUTED");
     if (status == QLatin1String("rejected"))
-        return cmp_tr("REJECTED");
+        return ChatMessagePanel::tr("REJECTED");
     if (status == QLatin1String("failed"))
-        return cmp_tr("NOT EXECUTED (FAILED)");
+        return ChatMessagePanel::tr("NOT EXECUTED (FAILED)");
     if (status == QLatin1String("expired"))
-        return cmp_tr("EXPIRED — NOT DECIDED");
+        return ChatMessagePanel::tr("EXPIRED — NOT DECIDED");
     if (status == QLatin1String("unavailable"))
-        return cmp_tr("NO LONGER AVAILABLE");
+        return ChatMessagePanel::tr("NO LONGER AVAILABLE");
     return status.toUpper();
 }
 
 QString cmp_proposal_status_text(const QString& status) {
     if (status == QLatin1String("expired"))
-        return cmp_tr("This proposal expired before it was decided. Ask the agent again if you still want this trade.");
+        return ChatMessagePanel::tr(
+            "This proposal expired before it was decided. Ask the agent again if you still want this trade.");
     if (status == QLatin1String("unavailable"))
-        return cmp_tr("This proposal is no longer available (the agent service no longer knows it). Ask the agent again "
-                      "if you still want this trade.");
-    return cmp_tr("Decision: %1").arg(cmp_proposal_status_label(status));
+        return ChatMessagePanel::tr(
+            "This proposal is no longer available (the agent service no longer knows it). Ask the agent again "
+            "if you still want this trade.");
+    return ChatMessagePanel::tr("Decision: %1").arg(cmp_proposal_status_label(status));
 }
 
 QString cmp_proposal_cost_hint(CmpProposalRoute route) {
     switch (route) {
         case CmpProposalRoute::Available:
-            return cmp_tr("Your decision is applied directly: no agent turn, no credits. Proposals expire after an hour.");
+            return ChatMessagePanel::tr(
+                "Your decision is applied directly: no agent turn, no credits. Proposals expire after an hour.");
         case CmpProposalRoute::Missing:
-            return cmp_tr("Your decision is sent to the agent as your next message (one agent turn). Proposals expire "
-                          "after an hour.");
+            return ChatMessagePanel::tr(
+                "Your decision is sent to the agent as your next message (one agent turn). Proposals expire "
+                "after an hour.");
         case CmpProposalRoute::Unknown:
             break;
     }
-    return cmp_tr("Your decision is applied directly (free). Where the server cannot do that yet, it is sent to the agent "
-                  "as your next message instead (one agent turn). Proposals expire after an hour.");
+    return ChatMessagePanel::tr(
+        "Your decision is applied directly (free). Where the server cannot do that yet, it is sent to the agent "
+        "as your next message instead (one agent turn). Proposals expire after an hour.");
 }
 
 /// The protocol text of the fallback (servers without the proposals route) — matches
@@ -201,8 +202,10 @@ tr_::ItemPtr cmp_proposal_item(const QJsonObject& proposal, const QString& statu
     if (it->ref.isEmpty() || proposal.value(QStringLiteral("action")).toString().trimmed().isEmpty() ||
         proposal.value(QStringLiteral("symbol")).toString().trimmed().isEmpty()) {
         it->state = static_cast<int>(tr_::ApprovalState::Invalid);
-        it->status = cmp_tr("This proposal is incomplete and cannot be approved here. Ask the agent to propose the "
-                            "trade again.");
+        it->status = QCoreApplication::translate(
+            "fincept::chat_mode::ChatMessagePanel",
+            "This proposal is incomplete and cannot be approved here. Ask the agent to propose the "
+            "trade again.");
         return it;
     }
     it->state = static_cast<int>(tr_::ApprovalState::Pending);
@@ -210,7 +213,8 @@ tr_::ItemPtr cmp_proposal_item(const QJsonObject& proposal, const QString& statu
     const QDateTime expires = QDateTime::fromString(proposal.value(QStringLiteral("expires_at")).toString(), Qt::ISODateWithMs);
     if (expires.isValid())
         hint += QLatin1Char(' ') +
-                cmp_tr("This one expires at %1.").arg(QLocale().toString(expires.toLocalTime().time(), QLocale::ShortFormat));
+                QCoreApplication::translate("fincept::chat_mode::ChatMessagePanel", "This one expires at %1.")
+                    .arg(QLocale().toString(expires.toLocalTime().time(), QLocale::ShortFormat));
     it->status = hint;
     return it;
 }
@@ -260,7 +264,7 @@ CmpHistory cmp_build_history(const QVector<ChatMessage>& messages, const md::Par
                     rpp::parse_plan_reply(m.content, prev.goal, rpp::kPlanHardMaxSteps, &why, &proposed);
                 if (why.isEmpty() && !steps.isEmpty()) {
                     const int t = new_turn(QStringLiteral("assistant"), QString());
-                    h.turns[t].label = cmp_tr("PLAN");
+                    h.turns[t].label = ChatMessagePanel::tr("PLAN");
                     h.turns[t].run_id = current_run;
                     QJsonArray arr;
                     QStringList plain;
@@ -272,7 +276,7 @@ CmpHistory cmp_build_history(const QVector<ChatMessage>& messages, const md::Par
                     }
                     h.turns[t].text = plain.join(QLatin1Char('\n'));
                     auto plan = cmp_item(tr_::ItemKind::Plan, t);
-                    plan->data.insert(QStringLiteral("title"), cmp_tr("Plan"));
+                    plan->data.insert(QStringLiteral("title"), ChatMessagePanel::tr("Plan"));
                     plan->data.insert(QStringLiteral("steps"), arr);
                     plan->expanded = true;
                     h.items.append(plan);
@@ -287,14 +291,16 @@ CmpHistory cmp_build_history(const QVector<ChatMessage>& messages, const md::Par
                 current_run = prompt_runs.value(key);
             if (info.kind == rpp::RequestKind::Step) {
                 auto note = cmp_item(tr_::ItemKind::Note, -1);
-                note->text = info.title.isEmpty() ? cmp_tr("Step %1 of %2").arg(info.step).arg(info.steps)
-                                                  : cmp_tr("Step %1 of %2: %3").arg(info.step).arg(info.steps).arg(info.title);
+                note->text =
+                    info.title.isEmpty()
+                        ? ChatMessagePanel::tr("Step %1 of %2").arg(info.step).arg(info.steps)
+                        : ChatMessagePanel::tr("Step %1 of %2: %3").arg(info.step).arg(info.steps).arg(info.title);
                 h.items.append(note);
                 continue;
             }
             if (info.kind == rpp::RequestKind::Synthesis) {
                 auto note = cmp_item(tr_::ItemKind::Note, -1);
-                note->text = cmp_tr("Final report");
+                note->text = ChatMessagePanel::tr("Final report");
                 h.items.append(note);
                 continue;
             }
@@ -307,8 +313,9 @@ CmpHistory cmp_build_history(const QVector<ChatMessage>& messages, const md::Par
             h.items.append(it);
             if (info.kind == rpp::RequestKind::Plan) {
                 auto note = cmp_item(tr_::ItemKind::Note, -1);
-                note->text = cmp_tr("Planned task: the agent writes a plan, carries out each step and then writes the "
-                                    "final report.");
+                note->text = ChatMessagePanel::tr(
+                    "Planned task: the agent writes a plan, carries out each step and then writes the "
+                    "final report.");
                 h.items.append(note);
             }
             continue;
@@ -336,7 +343,7 @@ CmpHistory cmp_build_history(const QVector<ChatMessage>& messages, const md::Par
                 h.items.append(cmp_sources_item(doc.links, t));
         } else if (question.isEmpty() && proposals.isEmpty()) {
             auto note = cmp_item(tr_::ItemKind::Note, t);
-            note->text = cmp_tr("(empty reply)");
+            note->text = ChatMessagePanel::tr("(empty reply)");
             h.items.append(note);
         }
         for (const QJsonValue& p : proposals)
@@ -344,8 +351,8 @@ CmpHistory cmp_build_history(const QVector<ChatMessage>& messages, const md::Par
         if (!question.isEmpty()) {
             auto q = cmp_item(tr_::ItemKind::Question, t);
             q->text = question;
-            q->text2 = latest ? cmp_tr("Your next message answers this question.")
-                              : cmp_tr("The agent asked this earlier in the conversation.");
+            q->text2 = latest ? ChatMessagePanel::tr("Your next message answers this question.")
+                              : ChatMessagePanel::tr("The agent asked this earlier in the conversation.");
             h.items.append(q);
             if (latest)
                 h.latest_question = question;

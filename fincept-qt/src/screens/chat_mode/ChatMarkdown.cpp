@@ -17,10 +17,6 @@ namespace fincept::chat_mode::md {
 
 namespace chat_markdown_detail {
 
-QString cmd_tr(const char* text) {
-    return QCoreApplication::translate("fincept::chat_mode::ChatMarkdown", text);
-}
-
 /// The few named entities model output uses; numeric ones in full. Unknown: as written.
 QString cmd_decode_entity(const QString& e) {
     if (e.size() < 3 || !e.startsWith(QLatin1Char('&')) || !e.endsWith(QLatin1Char(';')))
@@ -546,7 +542,10 @@ struct CmdBuilder {
                     link_text.removeLast();
                 const QString url = link_url.isEmpty() ? QString() : link_url.takeLast();
                 const QString alt = img_alt.simplified();
-                const QString label = QStringLiteral("[%1]").arg(alt.isEmpty() ? cmd_tr("image") : cmd_tr("image: %1").arg(alt));
+                const QString label = QStringLiteral("[%1]").arg(
+                    alt.isEmpty()
+                        ? QCoreApplication::translate("fincept::chat_mode::ChatMarkdown", "image")
+                        : QCoreApplication::translate("fincept::chat_mode::ChatMarkdown", "image: %1").arg(alt));
                 if (img_depth == 0) {
                     plain(label);
                     if (!url.isEmpty()) {

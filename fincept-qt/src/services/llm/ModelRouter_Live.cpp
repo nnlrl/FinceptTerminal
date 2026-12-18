@@ -368,7 +368,7 @@ bool ModelRouter::set_choice(const QString& feature, const QString& context_id, 
                              QString* error) {
     if (no_auth::kNoAuth && choice.is_fincept()) {
         if (error)
-            *error = QStringLiteral("Fincept LLM is disabled in this build");
+            *error = QCoreApplication::translate("ModelRouter", "Fincept LLM is disabled in this build");
         return false;
     }
     QString pid = choice.profile_id;

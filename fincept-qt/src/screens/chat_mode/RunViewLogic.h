@@ -33,9 +33,9 @@ namespace fincept::chat_mode::run_view {
 /// (agent_tasks::kEngineHarness / kExecutorHarness, "harness").
 inline constexpr const char* kHarnessEngineId = "harness";
 
-inline QString rv_tr(const char* text, const char* disambiguation = nullptr, int n = -1) {
-    return QCoreApplication::translate("fincept::chat_mode::RunView", text, disambiguation, n);
-}
+struct RunView {
+    Q_DECLARE_TR_FUNCTIONS(fincept::chat_mode::RunView)
+};
 
 // ── Tones ────────────────────────────────────────────────────────────────────
 
@@ -87,29 +87,39 @@ inline QString run_status_pill(agent_tasks::RunStatus s) {
     using S = agent_tasks::RunStatus;
     switch (s) {
         case S::Queued:
-            return rv_tr("QUEUED");
+            return RunView::tr("QUEUED");
         case S::Planning:
-            return rv_tr("PLANNING");
+            return RunView::tr("PLANNING");
         case S::Running:
-            return rv_tr("RUNNING");
+            return RunView::tr("RUNNING");
         case S::WaitingInput:
-            return rv_tr("NEEDS INPUT");
+            return RunView::tr("NEEDS INPUT");
         case S::WaitingApproval:
-            return rv_tr("NEEDS APPROVAL");
+            return RunView::tr("NEEDS APPROVAL");
         case S::Paused:
-            return rv_tr("PAUSED");
+            return RunView::tr("PAUSED");
         case S::Completed:
-            return rv_tr("COMPLETED");
+            return RunView::tr("COMPLETED");
         case S::Failed:
-            return rv_tr("FAILED");
+            return RunView::tr("FAILED");
         case S::Cancelled:
-            return rv_tr("CANCELLED");
+            return RunView::tr("CANCELLED");
         case S::BudgetStopped:
-            return rv_tr("BUDGET STOP");
+            return RunView::tr("BUDGET STOP");
         case S::Interrupted:
-            return rv_tr("INTERRUPTED");
+            return RunView::tr("INTERRUPTED");
     }
-    return rv_tr("FAILED");
+    return RunView::tr("FAILED");
+}
+
+// Stream mode identifiers on the wire stay unchanged even when the buttons
+// and the current run use localized labels.
+inline QString run_mode_label(const QString& mode) {
+    if (mode.compare(QLatin1String("lite"), Qt::CaseInsensitive) == 0)
+        return RunView::tr("LITE");
+    if (mode.compare(QLatin1String("deep"), Qt::CaseInsensitive) == 0)
+        return RunView::tr("DEEP");
+    return mode;
 }
 
 inline QString step_status_pill(agent_tasks::StepStatus s) {
@@ -118,16 +128,29 @@ inline QString step_status_pill(agent_tasks::StepStatus s) {
 
 // ── Numbers and times ────────────────────────────────────────────────────────
 
+// The clipboard carries the original event log, including its time units.
+enum class DurationText { Display, Log };
+
+inline QString duration_pattern(const char* pattern, DurationText target) {
+    return target == DurationText::Log ? QString::fromLatin1(pattern) : RunView::tr(pattern);
+}
+
 /// "42s", "3m 05s", "2h 07m", "3d 04h".
-inline QString format_duration(qint64 ms) {
+inline QString format_duration(qint64 ms, DurationText target = DurationText::Display) {
     const qint64 s = std::max<qint64>(0, ms) / 1000;
     if (s < 60)
-        return rv_tr("%1s").arg(s);
+        return duration_pattern(QT_TRANSLATE_NOOP("fincept::chat_mode::RunView", "%1s"), target).arg(s);
     if (s < 3600)
-        return rv_tr("%1m %2s").arg(s / 60).arg(s % 60, 2, 10, QLatin1Char('0'));
+        return duration_pattern(QT_TRANSLATE_NOOP("fincept::chat_mode::RunView", "%1m %2s"), target)
+            .arg(s / 60)
+            .arg(s % 60, 2, 10, QLatin1Char('0'));
     if (s < 86400)
-        return rv_tr("%1h %2m").arg(s / 3600).arg((s % 3600) / 60, 2, 10, QLatin1Char('0'));
-    return rv_tr("%1d %2h").arg(s / 86400).arg((s % 86400) / 3600, 2, 10, QLatin1Char('0'));
+        return duration_pattern(QT_TRANSLATE_NOOP("fincept::chat_mode::RunView", "%1h %2m"), target)
+            .arg(s / 3600)
+            .arg((s % 3600) / 60, 2, 10, QLatin1Char('0'));
+    return duration_pattern(QT_TRANSLATE_NOOP("fincept::chat_mode::RunView", "%1d %2h"), target)
+        .arg(s / 86400)
+        .arg((s % 86400) / 3600, 2, 10, QLatin1Char('0'));
 }
 
 /// Credits with up to two decimals, trailing zeros trimmed, thousands grouped
@@ -293,37 +316,37 @@ inline RunActions run_actions(const agent_tasks::TaskRun& r, bool executor_can_p
         a.pause.enabled = executor_can_pause;
         if (!executor_can_pause)
             a.pause.reason = r.executor_id() == QLatin1String(agent_tasks::kExecutorCloudTurn)
-                                 ? rv_tr("A single reply cannot pause half-way. Cancel stops following it.")
+                                 ? RunView::tr("A single reply cannot pause half-way. Cancel stops following it.")
                              : r.engine == QLatin1String(kHarnessEngineId)
-                                 ? rv_tr("A harness run (Claude Code, Codex) cannot pause. Cancel stops it.")
-                                 : rv_tr("This engine cannot pause the run right now.");
+                                 ? RunView::tr("A harness run (Claude Code, Codex) cannot pause. Cancel stops it.")
+                                 : RunView::tr("This engine cannot pause the run right now.");
     } else if (r.status == S::Paused) {
-        a.pause.reason = rv_tr("The run is already paused.");
+        a.pause.reason = RunView::tr("The run is already paused.");
     } else if (ended) {
-        a.pause.reason = rv_tr("The run has ended.");
+        a.pause.reason = RunView::tr("The run has ended.");
     } else {
-        a.pause.reason = rv_tr("The run is waiting for you: answer it or cancel it.");
+        a.pause.reason = RunView::tr("The run is waiting for you: answer it or cancel it.");
     }
 
     a.resume.enabled = agent_tasks::can_resume(r.status);
     if (!a.resume.enabled)
-        a.resume.reason = rv_tr("Only a paused or interrupted run can be resumed.");
+        a.resume.reason = RunView::tr("Only a paused or interrupted run can be resumed.");
 
     a.cancel.enabled = !ended;
     if (!a.cancel.enabled)
-        a.cancel.reason = rv_tr("The run has already ended.");
+        a.cancel.reason = RunView::tr("The run has already ended.");
 
     a.retry.enabled = !agent_tasks::is_active(r.status);
     if (!a.retry.enabled)
-        a.retry.reason = rv_tr("Pause or cancel the run before retrying it.");
+        a.retry.reason = RunView::tr("Pause or cancel the run before retrying it.");
 
     a.open.enabled = !r.session_uuid.isEmpty();
     if (!a.open.enabled)
-        a.open.reason = rv_tr("The run has no conversation yet.");
+        a.open.reason = RunView::tr("The run has no conversation yet.");
 
     a.remove.enabled = ended;
     if (!a.remove.enabled)
-        a.remove.reason = rv_tr("Only an ended run can be deleted. Cancel it first.");
+        a.remove.reason = RunView::tr("Only an ended run can be deleted. Cancel it first.");
     return a;
 }
 
@@ -408,7 +431,7 @@ inline QString step_progress_text(const agent_tasks::TaskRun& r, const QVector<a
         return {};
     const StepProgress p = step_progress(steps);
     const int shown = p.current >= 0 ? p.current + 1 : p.done + p.failed;
-    return rv_tr("step %1/%2").arg(shown).arg(p.total);
+    return RunView::tr("step %1/%2").arg(shown).arg(p.total);
 }
 
 /// Steps that have run or are running (TaskRunService counts the step budget so).
@@ -433,8 +456,8 @@ inline QString credits_text(const agent_tasks::TaskRun& r, const QString& base) 
     if (r.credits_unreported <= 0 || !run_uses_credits(r))
         return base;
     if (r.credits_spent <= 0 && r.budget.max_credits <= 0)
-        return rv_tr("credits not reported");
-    return rv_tr("%1 + %n turn(s) not reported", nullptr, r.credits_unreported).arg(base);
+        return RunView::tr("credits not reported");
+    return RunView::tr("%1 + %n turn(s) not reported", nullptr, r.credits_unreported).arg(base);
 }
 
 /// What the start button of a budget editor says and whether it must ask first
@@ -451,27 +474,26 @@ inline BudgetConfirmation budget_confirmation(const QString& executor_id, const 
     const agent_tasks::RunCostEstimate e = agent_tasks::estimate_run_cost(executor_id, budget, hard_max_steps);
     if (!e.uses_credits) {
         c.summary = executor_id == QLatin1String(kHarnessEngineId)
-                        ? rv_tr("up to %1 steps · no Fincept credits").arg(e.steps)
-                        : rv_tr("up to %1 steps · your own model, no credits").arg(e.steps);
+                        ? RunView::tr("up to %1 steps · no Fincept credits").arg(e.steps)
+                        : RunView::tr("up to %1 steps · your own model, no credits").arg(e.steps);
         if (budget.max_minutes > 0)
-            c.summary += rv_tr(" · %1 min").arg(budget.max_minutes);
+            c.summary += RunView::tr(" · %1 min").arg(budget.max_minutes);
         return c;
     }
     if (executor_id == QLatin1String(agent_tasks::kExecutorCloudTurn))
-        c.summary = rv_tr("one reply · about %1 credits").arg(format_credits(e.credits));
+        c.summary = RunView::tr("one reply · about %1 credits").arg(format_credits(e.credits));
     else
-        c.summary = rv_tr("up to %1 steps · est. up to %2 credits").arg(e.steps).arg(format_credits(e.credits));
+        c.summary = RunView::tr("up to %1 steps · est. up to %2 credits").arg(e.steps).arg(format_credits(e.credits));
     if (budget.max_minutes > 0)
-        c.summary += rv_tr(" · %1 min").arg(budget.max_minutes);
+        c.summary += RunView::tr(" · %1 min").arg(budget.max_minutes);
     c.ask = e.needs_confirmation;
     if (c.ask) {
-        c.question = e.unlimited
-                         ? rv_tr("This run has no credit limit and may cost about %1 credits or more.")
-                               .arg(format_credits(e.credits))
-                         : rv_tr("This run may cost up to %1 credits.").arg(format_credits(e.credits));
+        c.question = e.unlimited ? RunView::tr("This run has no credit limit and may cost about %1 credits or more.")
+                                       .arg(format_credits(e.credits))
+                                 : RunView::tr("This run may cost up to %1 credits.").arg(format_credits(e.credits));
         if (balance >= 0)
-            c.question += QLatin1Char(' ') + rv_tr("Your balance is %1 credits.").arg(format_credits(balance));
-        c.question += QLatin1Char(' ') + rv_tr("Start it?");
+            c.question += QLatin1Char(' ') + RunView::tr("Your balance is %1 credits.").arg(format_credits(balance));
+        c.question += QLatin1Char(' ') + RunView::tr("Start it?");
     }
     return c;
 }
@@ -515,14 +537,15 @@ inline HarnessEngineOption harness_engine_option(bool has_executor, const ai_cha
         parts << s.what + QStringLiteral(": ") + s.reason;
         if (o.state.isEmpty()) {
             const qsizetype dash = s.reason.indexOf(QStringLiteral(" — "));
-            o.state = dash > 0 ? s.reason.left(dash) : rv_tr("not allowed for tasks yet");
+            o.state = dash > 0 ? s.reason.left(dash) : RunView::tr("not allowed for tasks yet");
         }
     }
     if (parts.isEmpty()) {
-        o.state = rv_tr("not set up");
-        o.reason = rv_tr("No agent harness (Claude Code, Codex) may run Chat Mode tasks yet. Connect one with an API "
-                         "key in the Agent Workbench, then allow it for Chat Mode tasks in Settings › LLM "
-                         "Configuration › Terminal AI.");
+        o.state = RunView::tr("not set up");
+        o.reason =
+            RunView::tr("No agent harness (Claude Code, Codex) may run Chat Mode tasks yet. Connect one with an API "
+                        "key in the Agent Workbench, then allow it for Chat Mode tasks in Settings › LLM "
+                        "Configuration › Terminal AI.");
     } else {
         o.reason = parts.join(QLatin1Char('\n'));
     }
@@ -544,19 +567,20 @@ inline BudgetLine budget_line(const agent_tasks::TaskRun& r, const QVector<agent
     b.limited = max.max_credits > 0 || max.max_steps > 0 || max.max_minutes > 0;
     b.stopped = r.status == agent_tasks::RunStatus::BudgetStopped;
     if (max.max_credits > 0) {
-        b.credits = rv_tr("%1 / %2 credits").arg(format_credits(r.credits_spent), format_credits(max.max_credits));
+        b.credits =
+            RunView::tr("%1 / %2 credits").arg(format_credits(r.credits_spent), format_credits(max.max_credits));
         b.credits_fraction = r.credits_spent / max.max_credits;
     } else {
-        b.credits = rv_tr("%1 credits").arg(format_credits(r.credits_spent));
+        b.credits = RunView::tr("%1 credits").arg(format_credits(r.credits_spent));
     }
     b.credits = credits_text(r, b.credits);
     if (!is_single_reply(r, steps)) {
         const int started = steps_started(steps);
-        b.steps = max.max_steps > 0 ? rv_tr("%1 / %2 steps").arg(started).arg(max.max_steps)
-                                    : rv_tr("%n step(s)", nullptr, started);
+        b.steps = max.max_steps > 0 ? RunView::tr("%1 / %2 steps").arg(started).arg(max.max_steps)
+                                    : RunView::tr("%n step(s)", nullptr, started);
     }
     if (max.max_minutes > 0)
-        b.time = rv_tr("%1 / %2 min").arg(format_duration(run_elapsed_ms(r, now_ms))).arg(max.max_minutes);
+        b.time = RunView::tr("%1 / %2 min").arg(format_duration(run_elapsed_ms(r, now_ms))).arg(max.max_minutes);
     return b;
 }
 
@@ -751,9 +775,9 @@ class ActivityLog {
         if (!r.ev.body.isEmpty())
             out += QLatin1Char('\n') + r.ev.body;
         if (r.has_end) {
-            QString head = activity_row_failed(r) ? rv_tr("Failed") : rv_tr("Finished");
+            QString head = activity_row_failed(r) ? QStringLiteral("Failed") : QStringLiteral("Finished");
             if (r.duration_ms >= 0)
-                head += QStringLiteral(" (%1)").arg(format_duration_precise(r.duration_ms));
+                head += QStringLiteral(" (%1)").arg(format_duration_precise(r.duration_ms, DurationText::Log));
             out += QStringLiteral("\n→ ") + head;
             if (!r.end.title.isEmpty() && r.end.title != r.ev.title)
                 out += QStringLiteral(": ") + r.end.title;
@@ -764,16 +788,17 @@ class ActivityLog {
     }
 
     /// "850 ms", "1.2 s", "14 s", then format_duration().
-    static QString format_duration_precise(qint64 ms) {
+    static QString format_duration_precise(qint64 ms, DurationText target = DurationText::Display) {
         if (ms < 0)
             return {};
         if (ms < 1000)
-            return rv_tr("%1 ms").arg(ms);
+            return duration_pattern(QT_TRANSLATE_NOOP("fincept::chat_mode::RunView", "%1 ms"), target).arg(ms);
         if (ms < 10000)
-            return rv_tr("%1 s").arg(QString::number(ms / 1000.0, 'f', 1));
+            return duration_pattern(QT_TRANSLATE_NOOP("fincept::chat_mode::RunView", "%1 s"), target)
+                .arg(QString::number(ms / 1000.0, 'f', 1));
         if (ms < 60000)
-            return rv_tr("%1 s").arg(ms / 1000);
-        return format_duration(ms);
+            return duration_pattern(QT_TRANSLATE_NOOP("fincept::chat_mode::RunView", "%1 s"), target).arg(ms / 1000);
+        return format_duration(ms, target);
     }
 
   private:
@@ -837,31 +862,35 @@ struct ComposedPrompt {
 /// what keeps the whole prompt within `max_total_chars` (TaskRunService refuses
 /// longer prompts); a cut attachment ends with a note saying how much is missing.
 /// Without context the text is returned unchanged.
+/// Persisted context delimiters are part of the prompt format. They must
+/// round-trip across language changes without changing what the model sees.
 inline ComposedPrompt compose_run_prompt(const QString& user_text, const ComposerContextData& c,
                                          int max_attachment_chars = 32000,
                                          int max_total_chars = agent_tasks::kRunPromptMaxChars) {
     ComposedPrompt out;
     QStringList lines;
     if (!c.symbols.isEmpty())
-        lines << rv_tr("Symbols: %1").arg(c.symbols.join(QStringLiteral(", ")));
+        lines << QStringLiteral("Symbols: %1").arg(c.symbols.join(QStringLiteral(", ")));
     if (!c.portfolio_name.isEmpty() || !c.portfolio_id.isEmpty())
-        lines << rv_tr("Portfolio: %1").arg(c.portfolio_name.isEmpty() ? c.portfolio_id : c.portfolio_name);
+        lines << QStringLiteral("Portfolio: %1").arg(c.portfolio_name.isEmpty() ? c.portfolio_id : c.portfolio_name);
     if (!c.profile_name.isEmpty())
-        lines << rv_tr("Investment profile: %1").arg(c.profile_name);
+        lines << QStringLiteral("Investment profile: %1").arg(c.profile_name);
     if (lines.isEmpty() && c.attachment_text.isEmpty()) {
         out.text = user_text;
         return out;
     }
     QString text = user_text.trimmed();
     if (!lines.isEmpty())
-        text += QStringLiteral("\n\n") + rv_tr("Context from the terminal:") + QStringLiteral("\n- ") +
+        text += QStringLiteral("\n\n") + QStringLiteral("Context from the terminal:") + QStringLiteral("\n- ") +
                 lines.join(QStringLiteral("\n- "));
     if (c.attachment_text.isEmpty()) {
         out.text = text;
         return out;
     }
-    const QString name = c.attachment_name.trimmed().isEmpty() ? rv_tr("attachment") : c.attachment_name.trimmed();
-    const QString open = QStringLiteral("\n\n") + rv_tr("Attached text \"%1\":").arg(name) + QStringLiteral("\n<<<\n");
+    const QString name =
+        c.attachment_name.trimmed().isEmpty() ? QStringLiteral("attachment") : c.attachment_name.trimmed();
+    const QString open =
+        QStringLiteral("\n\n") + QStringLiteral("Attached text \"%1\":").arg(name) + QStringLiteral("\n<<<\n");
     const QString close = QStringLiteral("\n>>>");
     const int attachment_size = static_cast<int>(c.attachment_text.size());
     const int room = max_total_chars - static_cast<int>(text.size() + open.size() + close.size());
@@ -876,7 +905,7 @@ inline ComposedPrompt compose_run_prompt(const QString& user_text, const Compose
         if (cap > 0 && c.attachment_text.at(cap - 1).isHighSurrogate())
             --cap; // never split a surrogate pair
         body = c.attachment_text.left(cap) + QLatin1Char('\n') +
-               rv_tr("[… %1 more characters of the attachment were not included]")
+               QStringLiteral("[… %1 more characters of the attachment were not included]")
                    .arg(QLocale(QLocale::English).toString(attachment_size - cap));
         out.attachment_truncated = true;
         out.attachment_chars_sent = cap;
@@ -899,8 +928,9 @@ struct SplitPrompt {
 inline SplitPrompt split_composed_prompt(const QString& stored) {
     SplitPrompt out;
     out.text = stored;
-    const QString ctx_mark = QStringLiteral("\n\n") + rv_tr("Context from the terminal:") + QStringLiteral("\n- ");
-    QString att_head = rv_tr("Attached text \"%1\":");
+    const QString ctx_mark =
+        QStringLiteral("\n\n") + QStringLiteral("Context from the terminal:") + QStringLiteral("\n- ");
+    QString att_head = QStringLiteral("Attached text \"%1\":");
     const int arg_at = static_cast<int>(att_head.indexOf(QStringLiteral("%1")));
     if (arg_at > 0)
         att_head = att_head.left(arg_at);

@@ -6,6 +6,7 @@
 
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
+#include "mcp/McpDisplayText.h"
 #include "mcp/McpManager.h"
 #include "mcp/McpMarketplace.h"
 #include "mcp/McpProvider.h"
@@ -214,10 +215,11 @@ void McpServersScreen::on_install_server(int index) {
         form->addRow(env_note);
     }
 
-    // Combo items stay as API keys (saved to McpServerConfig.category).
     auto* cat_combo = new QComboBox;
-    cat_combo->addItems({"utilities", "developer", "database"});
-    cat_combo->setCurrentText(e.category);
+    cat_combo->addItem(tr("UTILITIES"), "utilities");
+    cat_combo->addItem(tr("DEVELOPER"), "developer");
+    cat_combo->addItem(tr("DATABASE"), "database");
+    cat_combo->setCurrentIndex(qMax(0, cat_combo->findData(e.category)));
     form->addRow(tr("Category"), cat_combo);
 
     auto* autostart_check = new QCheckBox(tr("Auto-start on launch"));
@@ -268,7 +270,7 @@ void McpServersScreen::on_install_server(int index) {
     cfg.description = desc_edit->text().trimmed();
     cfg.command = cmd_edit->text().trimmed();
     cfg.args = split_args(args_edit->text().trimmed());
-    cfg.category = cat_combo->currentText();
+    cfg.category = cat_combo->currentData().toString();
     cfg.enabled = true;
     cfg.auto_start = autostart_check->isChecked();
     for (const auto& [key, field] : env_fields) {
@@ -379,7 +381,9 @@ void McpServersScreen::on_add_server() {
     form->addRow("", env_reveal);
 
     auto* cat_combo = new QComboBox;
-    cat_combo->addItems({"utilities", "developer", "database"});
+    cat_combo->addItem(tr("UTILITIES"), "utilities");
+    cat_combo->addItem(tr("DEVELOPER"), "developer");
+    cat_combo->addItem(tr("DATABASE"), "database");
     form->addRow(tr("Category"), cat_combo);
 
     auto* autostart_check = new QCheckBox(tr("Auto-start on launch"));
@@ -437,7 +441,7 @@ void McpServersScreen::on_add_server() {
     cfg.description = desc_edit->text().trimmed();
     cfg.command = cmd_edit->text().trimmed();
     cfg.args = split_args(args_edit->text().trimmed());
-    cfg.category = cat_combo->currentText();
+    cfg.category = cat_combo->currentData().toString();
     cfg.enabled = true;
     cfg.auto_start = autostart_check->isChecked();
 
@@ -589,7 +593,10 @@ void McpServersScreen::refresh_tools() {
         si->setForeground(QColor(colors::AMBER()));
         tools_table_->setItem(row, 2, si);
         tools_table_->setItem(row, 3, new QTableWidgetItem(tr("internal")));
-        tools_table_->setItem(row, 4, new QTableWidgetItem(t.description));
+        const auto summary = mcp::tool_summary(t.name);
+        auto* description = new QTableWidgetItem(summary.isEmpty() ? t.description : summary);
+        description->setToolTip(t.description);
+        tools_table_->setItem(row, 4, description);
         tools_table_->setRowHeight(row, row_h);
         ++row;
     }
