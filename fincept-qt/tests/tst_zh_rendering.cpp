@@ -2,6 +2,8 @@
 // In the terminal also open Alternative Investments, switch to English and back,
 // then load an equity symbol in Pricer. Verify the current counts and a single IV
 // suffix after both quotes arrive, including when the chain was already cached.
+#include "services/geopolitics/GeopoliticsTypes.h"
+
 #include <QApplication>
 #include <QFontDatabase>
 #include <QLabel>
@@ -35,6 +37,47 @@ class TestZhRendering : public QObject {
         QVERIFY(text.contains("25.12%"));
         QVERIFY(text.contains("2027-06-18"));
         QVERIFY(text.contains("Cboe"));
+    }
+
+    // In the signed-in UI, use offline fixtures at 1440x960 and 1024x768 with default and larger text.
+    // Sort place and port results before selecting a row. Verify the map still shows its original
+    // coordinates. Filter by event category, toggle the legend, switch language and verify selection,
+    // missing-coordinate messages and offline imagery fallback. Both pages stay hidden in no-auth.
+    void map_labels_preserve_geographical_names_and_counts() {
+        const auto port = QCoreApplication::translate("fincept::ui::WorldMapWidget", "Port: %1");
+        QCOMPARE(port.arg("Port Klang"), QStringLiteral("港口：Port Klang"));
+        QCOMPARE(QCoreApplication::translate("fincept::ui::WorldMapWidget", "%n item(s) here — click to zoom in",
+                                              "", 12),
+                 QStringLiteral("此处有 12 项，点击放大"));
+        QCOMPARE(QCoreApplication::translate("fincept::ui::WorldMapWidget", "NIGHT LIGHTS"),
+                 QStringLiteral("夜间灯光"));
+    }
+
+    void vessel_details_preserve_name_imo_coordinates_and_failure_reason() {
+        const auto context = "fincept::screens::MaritimeScreen";
+        QCOMPARE(QCoreApplication::translate(context, "HISTORY: %1 · IMO %2 (%3 positions)")
+                     .arg("Ocean Star", "9344745", "52"),
+                 QStringLiteral("航迹：Ocean Star · IMO 9344745（52 个定位点）"));
+        QCOMPARE(QCoreApplication::translate(context, "Position: %1, %2  ·  %3").arg("-35.01", "18.02", "UTC"),
+                 QStringLiteral("位置：-35.01, 18.02  ·  UTC"));
+        QCOMPARE(QCoreApplication::translate(context, "Vessel search failed: %1").arg("HTTP 429"),
+                 QStringLiteral("船舶搜索失败：HTTP 429"));
+    }
+
+    void event_legend_and_filter_keep_category_identity() {
+        const QString id = QStringLiteral("armed_conflict_unclassified");
+        const auto color = fincept::services::geo::category_color(id);
+        QCOMPARE(fincept::services::geo::pretty_category(id), QStringLiteral("武装冲突（未分类）"));
+        QCOMPARE(fincept::services::geo::pretty_category("new_api_id"), QStringLiteral("New Api Id"));
+        QVERIFY(qApp->removeTranslator(&zh_));
+        QCOMPARE(fincept::services::geo::pretty_category(id), QStringLiteral("Armed Conflict (Unclassified)"));
+        QCOMPARE(fincept::services::geo::category_color(id), color);
+        QVERIFY(qApp->installTranslator(&zh_));
+    }
+
+    void trade_report_distinguishes_creation_and_diversion() {
+        QCOMPARE(QCoreApplication::translate("GeoTradeField", "Trade creation"), QStringLiteral("贸易创造"));
+        QCOMPARE(QCoreApplication::translate("GeoTradeField", "Trade diversion"), QStringLiteral("贸易转移"));
     }
 
     void mixed_script_label_uses_fallback_glyphs() {

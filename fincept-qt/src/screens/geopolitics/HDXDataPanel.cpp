@@ -9,6 +9,7 @@
 #include "ui/widgets/EmptyState.h"
 #include "ui/widgets/LoadingSkeleton.h"
 
+#include <QCoreApplication>
 #include <QDate>
 #include <QDateTime>
 #include <QDesktopServices>
@@ -23,6 +24,16 @@
 #include <QUrl>
 
 namespace fincept::screens {
+
+static constexpr const char* hdx_topics[] = {
+    QT_TRANSLATE_NOOP("HdxTopic", "conflict"),
+    QT_TRANSLATE_NOOP("HdxTopic", "humanitarian"),
+    QT_TRANSLATE_NOOP("HdxTopic", "displacement"),
+    QT_TRANSLATE_NOOP("HdxTopic", "food security"),
+    QT_TRANSLATE_NOOP("HdxTopic", "health"),
+    QT_TRANSLATE_NOOP("HdxTopic", "education"),
+    QT_TRANSLATE_NOOP("HdxTopic", "refugees"),
+};
 
 using namespace fincept::services::geo;
 
@@ -359,9 +370,9 @@ void HDXDataPanel::build_ui() {
     ehl->addWidget(topic_lbl_);
     topic_combo_ = new QComboBox(explorer_bar_);
     topic_combo_->setStyleSheet(combo_style);
-    // Topic values are search query keys passed to the HDX service — not UI labels.
-    topic_combo_->addItems(
-        {"conflict", "humanitarian", "displacement", "food security", "health", "education", "refugees"});
+    // The service and cache use the original query, irrespective of the display language.
+    for (const auto& topic : hdx_topics)
+        topic_combo_->addItem(QCoreApplication::translate("HdxTopic", topic), QString::fromLatin1(topic));
     ehl->addWidget(topic_combo_);
 
     explore_btn_ = new QPushButton(tr("SEARCH"), explorer_bar_);
@@ -382,7 +393,7 @@ void HDXDataPanel::build_ui() {
         } else {
             // The topic combo always holds a topic (it is not editable).
             explorer_ctx_ = QStringLiteral("topic");
-            explorer_query_ = topic_combo_->currentText().trimmed();
+            explorer_query_ = topic_combo_->currentData().toString();
         }
         limits_[explorer_ctx_] = kHdxLoadStep;
         search_now();
@@ -504,7 +515,7 @@ void HDXDataPanel::explore_topic(const QString& topic) {
         return;
     set_active_view(2);
     country_combo_->setCurrentText(QString()); // topic search runs only with no country
-    const int idx = topic_combo_->findText(topic.trimmed(), Qt::MatchFixedString);
+    const int idx = topic_combo_->findData(topic.trimmed(), Qt::UserRole, Qt::MatchFixedString);
     if (idx >= 0)
         topic_combo_->setCurrentIndex(idx);
     explorer_ctx_ = QStringLiteral("topic");
@@ -698,6 +709,11 @@ void HDXDataPanel::retranslateUi() {
     // Explorer filter bar
     if (country_lbl_)
         country_lbl_->setText(tr("COUNTRY:"));
+    if (topic_combo_) {
+        int index = 0;
+        for (const auto& topic : hdx_topics)
+            topic_combo_->setItemText(index++, QCoreApplication::translate("HdxTopic", topic));
+    }
     if (topic_lbl_)
         topic_lbl_->setText(tr("TOPIC:"));
     if (country_combo_ && country_combo_->lineEdit())

@@ -1,6 +1,7 @@
 // src/services/geopolitics/GeopoliticsTypes.h
 #pragma once
 #include <QColor>
+#include <QCoreApplication>
 #include <QJsonObject>
 #include <QString>
 #include <QVector>
@@ -33,13 +34,46 @@ inline QString pretty_category(const QString& cat) {
         base.chop(13);
         unclassified = true;
     }
-    QStringList parts = base.split(QLatin1Char('_'), Qt::SkipEmptyParts);
-    for (auto& p : parts)
-        if (!p.isEmpty())
-            p[0] = p[0].toUpper();
-    QString out = parts.join(QLatin1Char(' '));
+    // Match only known categories. API keys are kept on the items for requests and colours.
+    static constexpr struct {
+        const char* id;
+        const char* label;
+    } categories[] = {
+        {"armed_conflict", QT_TRANSLATE_NOOP("GeoEventCategory", "Armed Conflict")},
+        {"terrorism", QT_TRANSLATE_NOOP("GeoEventCategory", "Terrorism")},
+        {"protests", QT_TRANSLATE_NOOP("GeoEventCategory", "Protests")},
+        {"civilian_violence", QT_TRANSLATE_NOOP("GeoEventCategory", "Civilian Violence")},
+        {"riots", QT_TRANSLATE_NOOP("GeoEventCategory", "Riots")},
+        {"political_violence", QT_TRANSLATE_NOOP("GeoEventCategory", "Political Violence")},
+        {"crisis", QT_TRANSLATE_NOOP("GeoEventCategory", "Crisis")},
+        {"explosions", QT_TRANSLATE_NOOP("GeoEventCategory", "Explosions")},
+        {"strategic", QT_TRANSLATE_NOOP("GeoEventCategory", "Strategic")},
+        {"diplomacy", QT_TRANSLATE_NOOP("GeoEventCategory", "Diplomacy")},
+        {"diplomatic", QT_TRANSLATE_NOOP("GeoEventCategory", "Diplomatic")},
+        {"maritime", QT_TRANSLATE_NOOP("GeoEventCategory", "Maritime")},
+        {"elections", QT_TRANSLATE_NOOP("GeoEventCategory", "Elections")},
+        {"sanctions", QT_TRANSLATE_NOOP("GeoEventCategory", "Sanctions")},
+        {"nuclear", QT_TRANSLATE_NOOP("GeoEventCategory", "Nuclear")},
+        {"cyber", QT_TRANSLATE_NOOP("GeoEventCategory", "Cyber")},
+        {"not_geopol", QT_TRANSLATE_NOOP("GeoEventCategory", "Not Geopol")},
+        {"food_security", QT_TRANSLATE_NOOP("GeoEventCategory", "Food Security")},
+    };
+    QString out;
+    for (const auto& entry : categories) {
+        if (base == QLatin1String(entry.id)) {
+            out = QCoreApplication::translate("GeoEventCategory", entry.label);
+            break;
+        }
+    }
+    if (out.isEmpty()) {
+        QStringList parts = base.split(QLatin1Char('_'), Qt::SkipEmptyParts);
+        for (auto& p : parts)
+            if (!p.isEmpty())
+                p[0] = p[0].toUpper();
+        out = parts.join(QLatin1Char(' '));
+    }
     if (unclassified)
-        out += QStringLiteral(" (Unclassified)");
+        out = QCoreApplication::translate("GeoEventCategory", "%1 (Unclassified)").arg(out);
     return out;
 }
 

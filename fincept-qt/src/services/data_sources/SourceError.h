@@ -24,6 +24,8 @@ enum class ErrorCode { None, MissingKey, AuthFailed, RateLimited, UpstreamDown, 
 
 /// "missing_key" … "unknown"; "" for None.
 QString error_code_name(ErrorCode code);
+/// Human-readable title for a saved error code, preserving unknown codes verbatim.
+QString error_code_label(const QString& name);
 /// Inverse of error_code_name(); unrecognised text → Unknown, empty → None.
 ErrorCode error_code_from_name(const QString& name);
 

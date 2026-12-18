@@ -177,35 +177,35 @@ static constexpr int kAkShareRemovedSourceIndex = 21;
 
 static QList<AkShareSource> build_sources() {
     return {
-        {"stocks_realtime", "Stocks: Realtime", "akshare_stocks_realtime.py", "A"},
-        {"stocks_historical", "Stocks: Historical", "akshare_stocks_historical.py", "H"},
-        {"stocks_financial", "Stocks: Financial", "akshare_stocks_financial.py", "F"},
-        {"stocks_holders", "Stocks: Shareholders", "akshare_stocks_holders.py", "S"},
-        {"stocks_funds", "Stocks: Fund Flows", "akshare_stocks_funds.py", "$"},
-        {"stocks_board", "Stocks: Boards", "akshare_stocks_board.py", "B"},
-        {"stocks_margin", "Stocks: Margin", "akshare_stocks_margin.py", "M"},
-        {"stocks_hot", "Stocks: Hot & News", "akshare_stocks_hot.py", "N"},
-        {"index", "Index Data", "akshare_index.py", "I"},
-        {"futures", "Futures", "akshare_futures.py", "Ft"},
-        {"bonds", "Bonds", "akshare_bonds.py", "Bd"},
-        {"currency", "Currency / Forex", "akshare_currency.py", "FX"},
-        {"energy", "Energy", "akshare_energy.py", "En"},
-        {"crypto", "Crypto", "akshare_crypto.py", "Cr"},
-        {"news", "News", "akshare_news.py", "Nw"},
-        {"reits", "REITs", "akshare_reits.py", "RE"},
-        {"data", "Market Data", "akshare_data.py", "Mk"},
-        {"alternative", "Alternative Data", "akshare_alternative.py", "Alt"},
-        {"analysis", "Market Analysis", "akshare_analysis.py", "An"},
-        {"derivatives", "Derivatives", "akshare_derivatives.py", "Dv"},
-        {"economics_china", "China Economics", "akshare_economics_china.py", "CN"},
+        {"stocks_realtime", AkShareScreen::tr("Stocks: Realtime"), "akshare_stocks_realtime.py", "A"},
+        {"stocks_historical", AkShareScreen::tr("Stocks: Historical"), "akshare_stocks_historical.py", "H"},
+        {"stocks_financial", AkShareScreen::tr("Stocks: Financial"), "akshare_stocks_financial.py", "F"},
+        {"stocks_holders", AkShareScreen::tr("Stocks: Shareholders"), "akshare_stocks_holders.py", "S"},
+        {"stocks_funds", AkShareScreen::tr("Stocks: Fund Flows"), "akshare_stocks_funds.py", "$"},
+        {"stocks_board", AkShareScreen::tr("Stocks: Boards"), "akshare_stocks_board.py", "B"},
+        {"stocks_margin", AkShareScreen::tr("Stocks: Margin"), "akshare_stocks_margin.py", "M"},
+        {"stocks_hot", AkShareScreen::tr("Stocks: Hot & News"), "akshare_stocks_hot.py", "N"},
+        {"index", AkShareScreen::tr("Index Data"), "akshare_index.py", "I"},
+        {"futures", AkShareScreen::tr("Futures"), "akshare_futures.py", "Ft"},
+        {"bonds", AkShareScreen::tr("Bonds"), "akshare_bonds.py", "Bd"},
+        {"currency", AkShareScreen::tr("Currency / Forex"), "akshare_currency.py", "FX"},
+        {"energy", AkShareScreen::tr("Energy"), "akshare_energy.py", "En"},
+        {"crypto", AkShareScreen::tr("Crypto"), "akshare_crypto.py", "Cr"},
+        {"news", AkShareScreen::tr("News"), "akshare_news.py", "Nw"},
+        {"reits", AkShareScreen::tr("REITs"), "akshare_reits.py", "RE"},
+        {"data", AkShareScreen::tr("Market Data"), "akshare_data.py", "Mk"},
+        {"alternative", AkShareScreen::tr("Alternative Data"), "akshare_alternative.py", "Alt"},
+        {"analysis", AkShareScreen::tr("Market Analysis"), "akshare_analysis.py", "An"},
+        {"derivatives", AkShareScreen::tr("Derivatives"), "akshare_derivatives.py", "Dv"},
+        {"economics_china", AkShareScreen::tr("China Economics"), "akshare_economics_china.py", "CN"},
         // "Global Economics" (akshare_economics_global.py) was removed: the script was a stub that
         // always exited with an error, and the global-macro endpoints it meant to wrap are served by
         // "Macro Global" (akshare_macro.py) below. kAkShareRemovedSourceIndex keeps old saved states
         // (which stored the source by list position) pointing at the right source.
-        {"funds_expanded", "Funds Expanded", "akshare_funds_expanded.py", "Fd"},
-        {"company_info", "Company Info", "akshare_company_info.py", "Co"},
-        {"macro", "Macro Global", "akshare_macro.py", "Mc"},
-        {"misc", "Miscellaneous", "akshare_misc.py", ".."},
+        {"funds_expanded", AkShareScreen::tr("Funds Expanded"), "akshare_funds_expanded.py", "Fd"},
+        {"company_info", AkShareScreen::tr("Company Info"), "akshare_company_info.py", "Co"},
+        {"macro", AkShareScreen::tr("Macro Global"), "akshare_macro.py", "Mc"},
+        {"misc", AkShareScreen::tr("Miscellaneous"), "akshare_misc.py", ".."},
     };
 }
 
@@ -280,6 +280,12 @@ void AkShareScreen::changeEvent(QEvent* event) {
 }
 
 void AkShareScreen::retranslateUi() {
+    sources_ = build_sources();
+    for (int i = 0; i < source_btns_.size(); ++i) {
+        const auto& src = sources_.at(i);
+        source_btns_[i]->setText(src.icon + " " + QString(src.name).replace('&', "&&"));
+    }
+    reflow_sources();
     // Header
     if (header_title_)
         header_title_->setText(tr("AKSHARE DATA EXPLORER"));
@@ -306,6 +312,9 @@ void AkShareScreen::retranslateUi() {
         param_symbol_->setPlaceholderText(tr("e.g. 000001"));
     if (param_period_) {
         param_period_->setItemText(0, tr("Default"));
+        param_period_->setItemText(1, tr("daily"));
+        param_period_->setItemText(2, tr("weekly"));
+        param_period_->setItemText(3, tr("monthly"));
         param_period_->setToolTip(tr("Bar size for endpoints that take a daily / weekly / monthly period"));
     }
     if (exec_btn_)
@@ -320,8 +329,9 @@ void AkShareScreen::retranslateUi() {
     // Status bar
     if (status_left_)
         status_left_->setText(tr("AKSHARE DATA"));
-    if (status_source_ && active_source_ < 0)
-        status_source_->setText(tr("SOURCE: --"));
+    if (status_source_)
+        status_source_->setText(active_source_ < 0 ? tr("SOURCE: --")
+                                                   : tr("SOURCE: %1").arg(sources_[active_source_].name.toUpper()));
 }
 
 void AkShareScreen::apply_appearance() {
@@ -563,9 +573,9 @@ QWidget* AkShareScreen::create_params_panel() {
     // Item data is the value sent as period=<value>; the first entry sends nothing (endpoint default).
     // The scripts apply it only to endpoints whose `period` is a daily/weekly/monthly bar size.
     param_period_->addItem(tr("Default"), QString());
-    param_period_->addItem(QStringLiteral("daily"), QStringLiteral("daily"));
-    param_period_->addItem(QStringLiteral("weekly"), QStringLiteral("weekly"));
-    param_period_->addItem(QStringLiteral("monthly"), QStringLiteral("monthly"));
+    param_period_->addItem(tr("daily"), QStringLiteral("daily"));
+    param_period_->addItem(tr("weekly"), QStringLiteral("weekly"));
+    param_period_->addItem(tr("monthly"), QStringLiteral("monthly"));
     param_period_->setToolTip(tr("Bar size for endpoints that take a daily / weekly / monthly period"));
 
     // Execute button
@@ -771,7 +781,7 @@ void AkShareScreen::select_source(int index, const QString& endpoint) {
         const QSignalBlocker block(search_input_);
         search_input_->clear();
     }
-    LOG_DEBUG("AkShare", "Source selected: " + src.name);
+    LOG_DEBUG("AkShare", "Source selected: " + src.id);
 
     // The endpoint to open: the one asked for, else the one last opened in this source, else the
     // source's default (keyless, quick — asia_links::default_endpoint). Known before the list
@@ -1025,7 +1035,7 @@ void AkShareScreen::populate_endpoint_list(const QJsonObject& result) {
         QSet<QString> placed;
         auto categories = data_obj["categories"].toObject();
         for (auto it = categories.begin(); it != categories.end(); ++it) {
-            add_header(it.key());
+            add_header(QCoreApplication::translate("AkShareCategory", it.key().toUtf8().constData()));
 
             // Add endpoints under this category
             if (it.value().isArray()) {

@@ -1,5 +1,6 @@
 #include "no_auth/data_sources/providers/CoinGeckoOverview.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QJsonArray>
 #include <QJsonObject>
@@ -16,7 +17,8 @@ QJsonDocument global_envelope(const QJsonDocument& response) {
     const auto dominance = data.value("market_cap_percentage").toObject();
     if (!market_cap.isDouble() || !volume.isDouble() || !change.isDouble() ||
         !dominance.value("btc").isDouble() || !dominance.value("eth").isDouble())
-        return placeholder::request_error(QStringLiteral("CoinGecko returned an incomplete global market overview."));
+        return placeholder::request_error(
+            QCoreApplication::translate("DataSources", "CoinGecko returned an incomplete global market overview."));
 
     QJsonObject meta;
     const auto updated_at = data.value("updated_at").toInteger();
@@ -35,7 +37,8 @@ QJsonDocument global_envelope(const QJsonDocument& response) {
 QJsonDocument trending_envelope(const QJsonDocument& response) {
     const auto raw_coins = response.object().value("coins");
     if (!raw_coins.isArray())
-        return placeholder::request_error(QStringLiteral("CoinGecko returned an invalid trending coins list."));
+        return placeholder::request_error(
+            QCoreApplication::translate("DataSources", "CoinGecko returned an invalid trending coins list."));
 
     const auto entries = raw_coins.toArray();
     QJsonArray coins;
@@ -50,7 +53,8 @@ QJsonDocument trending_envelope(const QJsonDocument& response) {
                                  {"market_cap_rank", rank.isDouble() ? rank : QJsonValue(QJsonValue::Null)}});
     }
     if (!entries.isEmpty() && coins.isEmpty())
-        return placeholder::request_error(QStringLiteral("CoinGecko returned no readable trending coins."));
+        return placeholder::request_error(
+            QCoreApplication::translate("DataSources", "CoinGecko returned no readable trending coins."));
 
     return QJsonDocument(QJsonObject{{"success", true}, {"data", QJsonObject{{"coins", coins}}}, {"meta", QJsonObject{}}});
 }

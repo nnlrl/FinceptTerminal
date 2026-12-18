@@ -2,6 +2,7 @@
 
 #include "network/http/HttpClient.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QElapsedTimer>
 #include <QSharedPointer>
@@ -41,8 +42,9 @@ Result<EconomicCalendarFeed> parse_or_error(const Result<QJsonDocument>& respons
                                             const QString& provider, const ParseReply& parse) {
     if (response.is_ok())
         return parse(response.value());
-    return Result<EconomicCalendarFeed>::err(
-        QStringLiteral("%1 request failed: %2").arg(provider, QString::fromStdString(response.error())).toStdString());
+    return Result<EconomicCalendarFeed>::err(QCoreApplication::translate("DataSources", "%1 request failed: %2")
+                                                 .arg(provider, QString::fromStdString(response.error()))
+                                                 .toStdString());
 }
 
 struct ForexCache {
@@ -75,7 +77,8 @@ struct CalendarRequest {
 };
 
 QJsonDocument bad_window() {
-    return placeholder::request_error(QStringLiteral("Choose a valid range of at most 60 days between start and end."));
+    return placeholder::request_error(
+        QCoreApplication::translate("DataSources", "Choose a valid range of at most 60 days between start and end."));
 }
 
 } // namespace

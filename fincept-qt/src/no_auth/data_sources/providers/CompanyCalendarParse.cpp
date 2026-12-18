@@ -1,5 +1,6 @@
 #include "no_auth/data_sources/providers/CompanyCalendar.h"
 
+#include <QCoreApplication>
 #include <QLocale>
 #include <QRegularExpression>
 #include <QSet>
@@ -76,7 +77,8 @@ Result<QJsonArray> parse_nasdaq_earnings(const QJsonDocument& document) {
     const auto day = QLocale::c().toDate(company_text(payload, "asOf"), QStringLiteral("ddd, MMM d, yyyy"));
     const auto feed = payload.value("rows");
     if (!day.isValid() || !company_rows_valid(feed))
-        return CompanyRows::err("Unexpected Nasdaq earnings response.");
+        return CompanyRows::err(
+            QCoreApplication::translate("DataSources", "Unexpected Nasdaq earnings response.").toStdString());
     QJsonArray rows;
     for (const auto& entry : feed.toArray()) {
         const auto item = entry.toObject();
@@ -99,7 +101,8 @@ Result<QJsonArray> parse_nasdaq_earnings(const QJsonDocument& document) {
 Result<QJsonArray> parse_finnhub_earnings(const QJsonDocument& document) {
     const auto feed = document.object().value("earningsCalendar");
     if (!feed.isArray())
-        return CompanyRows::err("Unexpected Finnhub earnings response.");
+        return CompanyRows::err(
+            QCoreApplication::translate("DataSources", "Unexpected Finnhub earnings response.").toStdString());
     QJsonArray rows;
     for (const auto& entry : feed.toArray()) {
         const auto item = entry.toObject();
@@ -129,7 +132,9 @@ Result<QJsonArray> parse_china_earnings(const QJsonDocument& document) {
         return CompanyRows::ok({});
     const auto feed = root.value("result").toObject().value("data");
     if (!root.value("success").toBool() || !feed.isArray())
-        return CompanyRows::err("Unexpected Eastmoney earnings disclosure response.");
+        return CompanyRows::err(
+            QCoreApplication::translate("DataSources", "Unexpected Eastmoney earnings disclosure response.")
+                .toStdString());
     QJsonArray rows;
     for (const auto& entry : feed.toArray()) {
         const auto item = entry.toObject();
@@ -171,7 +176,8 @@ Result<QJsonArray> parse_nasdaq_ipos(const QJsonDocument& document) {
             branch = branch.value("upcomingTable").toObject();
         const auto feed = branch.value("rows");
         if (!company_rows_valid(feed))
-            return CompanyRows::err("Unexpected Nasdaq IPO response.");
+            return CompanyRows::err(
+                QCoreApplication::translate("DataSources", "Unexpected Nasdaq IPO response.").toStdString());
         for (const auto& entry : feed.toArray()) {
             const auto item = entry.toObject();
             const auto day = company_iso_date(company_text(item, stage.date));
@@ -214,7 +220,8 @@ Result<QJsonArray> parse_nasdaq_ipos(const QJsonDocument& document) {
 Result<QJsonArray> parse_nasdaq_splits(const QJsonDocument& document) {
     const auto feed = document.object().value("data").toObject().value("rows");
     if (!company_rows_valid(feed))
-        return CompanyRows::err("Unexpected Nasdaq splits response.");
+        return CompanyRows::err(
+            QCoreApplication::translate("DataSources", "Unexpected Nasdaq splits response.").toStdString());
     QJsonArray rows;
     for (const auto& entry : feed.toArray()) {
         const auto item = entry.toObject();

@@ -85,18 +85,18 @@ void ConflictMonitorPanel::build_ui() {
     map_accent->setStyleSheet(QString("background:%1; border-radius:1px;").arg(ui::colors::AMBER()));
     mt_hl->addWidget(map_accent);
 
-    auto* map_title = new QLabel(tr("CONFLICT MAP"), map_toolbar);
-    map_title->setStyleSheet(QString("color:%1; background:transparent; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700; font-family:%2; letter-spacing:1px;")
+    map_title_ = new QLabel(tr("CONFLICT MAP"), map_toolbar);
+    map_title_->setStyleSheet(QString("color:%1; background:transparent; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700; font-family:%2; letter-spacing:1px;")
                                  .arg(ui::colors::AMBER())
                                  .arg(ui::fonts::DATA_FAMILY));
-    mt_hl->addWidget(map_title);
+    mt_hl->addWidget(map_title_);
     mt_hl->addStretch();
 
-    auto* basemap_cap = new QLabel(tr("BASEMAP"), map_toolbar);
-    basemap_cap->setStyleSheet(QString("color:%1; background:transparent; font-size:" + fincept::ui::fonts::px(-6) + "px; font-weight:700; font-family:%2; letter-spacing:1px;")
+    basemap_cap_ = new QLabel(tr("BASEMAP"), map_toolbar);
+    basemap_cap_->setStyleSheet(QString("color:%1; background:transparent; font-size:" + fincept::ui::fonts::px(-6) + "px; font-weight:700; font-family:%2; letter-spacing:1px;")
                                    .arg(ui::colors::TEXT_SECONDARY())
                                    .arg(ui::fonts::DATA_FAMILY));
-    mt_hl->addWidget(basemap_cap);
+    mt_hl->addWidget(basemap_cap_);
 
     map_type_combo_ = new QComboBox(map_toolbar);
     map_type_combo_->setCursor(Qt::PointingHandCursor);
@@ -995,6 +995,27 @@ void ConflictMonitorPanel::changeEvent(QEvent* event) {
 }
 
 void ConflictMonitorPanel::retranslateUi() {
+    if (map_title_)
+        map_title_->setText(tr("CONFLICT MAP"));
+    if (basemap_cap_)
+        basemap_cap_->setText(tr("BASEMAP"));
+    if (!events_.isEmpty() && events_table_) {
+        // Keep the selected event, not its visual row, when translated categories sort differently.
+        const auto* selected = events_table_->item(events_table_->currentRow(), 0);
+        const int id = selected ? selected->data(Qt::UserRole + 1).toInt() : -1;
+        set_events(events_, false);
+        for (int row = 0; id >= 0 && row < events_table_->rowCount(); ++row) {
+            if (events_table_->item(row, 0)->data(Qt::UserRole + 1).toInt() == id) {
+                events_table_->setCurrentCell(row, 0);
+                break;
+            }
+        }
+    }
+    if (map_type_combo_) {
+        const auto labels = ui::WorldMapWidget::basemap_labels();
+        for (int i = 0; i < labels.size(); ++i)
+            map_type_combo_->setItemText(i, labels[i]);
+    }
     // Table headers
     if (events_table_)
         events_table_->setHorizontalHeaderLabels(

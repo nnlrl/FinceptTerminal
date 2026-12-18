@@ -6,6 +6,7 @@
 #include "ui/theme/Theme.h"
 
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QLineEdit>
 
 namespace fincept::screens::datamapping {
@@ -192,6 +193,28 @@ int FieldGridModel::columnCount(const QModelIndex& parent) const {
     return parent.isValid() ? 0 : ColCount;
 }
 
+static QString type_label(dmap::TargetType type) {
+    switch (type) {
+        case dmap::TargetType::String:
+            return QCoreApplication::translate("FieldGridModel", "string");
+        case dmap::TargetType::Integer:
+            return QCoreApplication::translate("FieldGridModel", "integer");
+        case dmap::TargetType::Number:
+            return QCoreApplication::translate("FieldGridModel", "number");
+        case dmap::TargetType::Bool:
+            return QCoreApplication::translate("FieldGridModel", "bool");
+        case dmap::TargetType::Date:
+            return QCoreApplication::translate("FieldGridModel", "date");
+        case dmap::TargetType::DateTime:
+            return QCoreApplication::translate("FieldGridModel", "datetime");
+        case dmap::TargetType::Period:
+            return QCoreApplication::translate("FieldGridModel", "period");
+        case dmap::TargetType::Json:
+            return QStringLiteral("JSON");
+    }
+    return dmap::target_type_name(type);
+}
+
 QVariant FieldGridModel::data(const QModelIndex& index, int role) const {
     if (index.row() < 0 || index.row() >= fields_.size())
         return {};
@@ -205,11 +228,14 @@ QVariant FieldGridModel::data(const QModelIndex& index, int role) const {
             case ColTarget:
                 return f.target;
             case ColType:
-                return dmap::target_type_name(f.type);
+                return role == Qt::EditRole ? dmap::target_type_name(f.type) : type_label(f.type);
             case ColSource:
                 if (role == Qt::EditRole)
                     return f.source;
-                return f.source.isEmpty() ? (f.default_value.isEmpty() ? tr("(none)") : tr("(constant)")) : f.source;
+                return f.source.isEmpty()
+                           ? (f.default_value.isEmpty() ? QCoreApplication::translate("FieldGridModel", "(none)")
+                                                        : QCoreApplication::translate("FieldGridModel", "(constant)"))
+                           : f.source;
             case ColFormat:
                 return f.format.isEmpty() && role == Qt::DisplayRole &&
                                (f.type == dmap::TargetType::Date || f.type == dmap::TargetType::DateTime)
@@ -225,10 +251,10 @@ QVariant FieldGridModel::data(const QModelIndex& index, int role) const {
                 if (!has_stats)
                     return QString();
                 if (st.errors > 0)
-                    return tr("%1 failed").arg(st.errors);
+                    return QCoreApplication::translate("FieldGridModel", "%1 failed").arg(st.errors);
                 if (st.empty > 0)
-                    return tr("ok · %1 empty").arg(st.empty);
-                return tr("ok");
+                    return QCoreApplication::translate("FieldGridModel", "ok · %1 empty").arg(st.empty);
+                return QCoreApplication::translate("FieldGridModel", "ok");
             default:
                 return {};
         }
@@ -250,18 +276,24 @@ QVariant FieldGridModel::data(const QModelIndex& index, int role) const {
     }
     if (role == Qt::ToolTipRole) {
         if (index.column() == ColCheck && has_stats)
-            return st.first_error.isEmpty() ? tr("%1 cells ok, %2 empty").arg(st.ok).arg(st.empty) : st.first_error;
+            return st.first_error.isEmpty()
+                       ? QCoreApplication::translate("FieldGridModel", "%1 cells ok, %2 empty").arg(st.ok).arg(st.empty)
+                       : st.first_error;
         if (index.column() == ColSource && !f.source.isEmpty() && !source_columns_.isEmpty() &&
             !source_columns_.contains(f.source))
-            return tr("The source has no column \"%1\"").arg(f.source);
+            return QCoreApplication::translate("FieldGridModel", "The source has no column \"%1\"").arg(f.source);
         if (index.column() == ColFormat)
-            return tr("Dates: auto (ISO; a day/month order that cannot be decided is flagged, never guessed), iso, a "
-                      "pattern like dd.MM.yyyy or MM/dd/yyyy, epoch_s, epoch_ms, year, quarter, month. Periods: start, "
-                      "end or code.");
+            return QCoreApplication::translate(
+                "FieldGridModel",
+                "Dates: auto (ISO; a day/month order that cannot be decided is flagged, never guessed), iso, a "
+                "pattern like dd.MM.yyyy or MM/dd/yyyy, epoch_s, epoch_ms, year, quarter, month. Periods: start, "
+                "end or code.");
         if (index.column() == ColScale)
-            return tr("Multiply numbers: 0.01 turns cents into units, 1000 turns thousands into units");
+            return QCoreApplication::translate(
+                "FieldGridModel", "Multiply numbers: 0.01 turns cents into units, 1000 turns thousands into units");
         if (index.column() == ColDefault)
-            return tr("Used when the cell is empty — or as a constant when no source column is set");
+            return QCoreApplication::translate(
+                "FieldGridModel", "Used when the cell is empty — or as a constant when no source column is set");
         return {};
     }
     return {};
@@ -342,28 +374,29 @@ QVariant FieldGridModel::headerData(int section, Qt::Orientation orientation, in
     if (orientation != Qt::Horizontal)
         return {};
     if (role == Qt::ToolTipRole && section == ColRequired)
-        return tr("Required: an empty cell (after the default) is reported as a problem");
+        return QCoreApplication::translate("FieldGridModel",
+                                           "Required: an empty cell (after the default) is reported as a problem");
     if (role != Qt::DisplayRole)
         return {};
     switch (section) {
         case ColTarget:
-            return tr("TARGET FIELD");
+            return QCoreApplication::translate("FieldGridModel", "TARGET FIELD");
         case ColType:
-            return tr("TYPE");
+            return QCoreApplication::translate("FieldGridModel", "TYPE");
         case ColSource:
-            return tr("SOURCE COLUMN");
+            return QCoreApplication::translate("FieldGridModel", "SOURCE COLUMN");
         case ColFormat:
-            return tr("FORMAT");
+            return QCoreApplication::translate("FieldGridModel", "FORMAT");
         case ColScale:
-            return tr("SCALE");
+            return QCoreApplication::translate("FieldGridModel", "SCALE");
         case ColDefault:
-            return tr("DEFAULT");
+            return QCoreApplication::translate("FieldGridModel", "DEFAULT");
         case ColRequired:
-            return tr("REQ");
+            return QCoreApplication::translate("FieldGridModel", "REQ");
         case ColSample:
-            return tr("FIRST VALUE");
+            return QCoreApplication::translate("FieldGridModel", "FIRST VALUE");
         case ColCheck:
-            return tr("CHECK");
+            return QCoreApplication::translate("FieldGridModel", "CHECK");
         default:
             return {};
     }
@@ -397,7 +430,7 @@ QWidget* FieldGridDelegate::createEditor(QWidget* parent, const QStyleOptionView
             for (auto t : {dmap::TargetType::String, dmap::TargetType::Integer, dmap::TargetType::Number,
                            dmap::TargetType::Bool, dmap::TargetType::Date, dmap::TargetType::DateTime,
                            dmap::TargetType::Period, dmap::TargetType::Json})
-                combo->addItem(dmap::target_type_name(t));
+                combo->addItem(type_label(t), dmap::target_type_name(t));
             return combo;
         }
         case FieldGridModel::ColSource: {
@@ -423,7 +456,7 @@ QWidget* FieldGridDelegate::createEditor(QWidget* parent, const QStyleOptionView
 void FieldGridDelegate::setEditorData(QWidget* editor, const QModelIndex& index) const {
     if (auto* combo = qobject_cast<QComboBox*>(editor)) {
         const QString v = index.data(Qt::EditRole).toString();
-        const int i = combo->findText(v);
+        const int i = index.column() == FieldGridModel::ColType ? combo->findData(v) : combo->findText(v);
         if (i >= 0)
             combo->setCurrentIndex(i);
         else if (combo->isEditable())
@@ -435,7 +468,9 @@ void FieldGridDelegate::setEditorData(QWidget* editor, const QModelIndex& index)
 
 void FieldGridDelegate::setModelData(QWidget* editor, QAbstractItemModel* model, const QModelIndex& index) const {
     if (auto* combo = qobject_cast<QComboBox*>(editor)) {
-        model->setData(index, combo->currentText(), Qt::EditRole);
+        const QString value =
+            index.column() == FieldGridModel::ColType ? combo->currentData().toString() : combo->currentText();
+        model->setData(index, value, Qt::EditRole);
         return;
     }
     QStyledItemDelegate::setModelData(editor, model, index);

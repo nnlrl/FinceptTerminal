@@ -3,6 +3,7 @@
 #include "screens/data_sources/CatalogConnectorView.h"
 
 #include "screens/data_sources/ConnectorParamForm.h"
+#include "screens/data_sources/DataSourceTypes.h"
 #include "services/connectors/ConnectorCatalog.h"
 #include "ui/widgets/AutoLoadGate.h"
 #include "ui/widgets/EmptyState.h"
@@ -10,6 +11,7 @@
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QGridLayout>
 #include <QHBoxLayout>
@@ -239,9 +241,10 @@ void CatalogConnectorView::show_connector(const QString& name) {
     title_->setText(c->title);
     // agents: a run of a connector that needs an API key can spend a paid / metered quota
     run_btn_->setProperty("fincept_agent_risk", c->key_required ? QVariant(QStringLiteral("spend")) : QVariant());
-    meta_->setText(QStringLiteral("%1 · %2 · %3").arg(c->category, c->region, c->script));
-    desc_->setText(c->description.isEmpty() ? tr("No description.") : c->description);
-    broken_->setText(c->broken.isEmpty() ? QString() : tr("Upstream problem when last checked: %1").arg(c->broken));
+    meta_->setText(QStringLiteral("%1 · %2 · %3").arg(source_label(c->category), source_label(c->region), c->script));
+    desc_->setText(c->description.isEmpty() ? tr("No description.") : source_label(c->description));
+    broken_->setText(c->broken.isEmpty() ? QString()
+                                         : tr("Upstream problem when last checked: %1").arg(source_label(c->broken)));
     broken_->setVisible(!c->broken.isEmpty());
     {
         const QSignalBlocker block(command_box_);
@@ -295,7 +298,7 @@ void CatalogConnectorView::show_broken_page() {
     spec.glyph = QStringLiteral("×");
     spec.glyph_tone = fincept::ui::EmptyState::Tone::Neutral;
     spec.title = tr("Not working upstream");
-    spec.message = c->broken;
+    spec.message = source_label(c->broken);
     spec.note = tr("Checked when the catalogue was built — RUN still tries, in case it works again.");
     spec.note_tone = fincept::ui::EmptyState::Tone::Info;
     spec.secondary = tr("RUN ANYWAY");
@@ -393,8 +396,11 @@ void CatalogConnectorView::update_key_line() {
             look = "warn";
             break;
     }
-    if (!c->key_note.isEmpty())
-        text += QStringLiteral(" — ") + c->key_note;
+    // Other states already include the note in key_requirement_text().
+    if (!c->key_note.isEmpty() &&
+        (state == conn::KeyState::Ready || state == conn::KeyState::Unreadable || state == conn::KeyState::NotNeeded))
+        text +=
+            QStringLiteral(" — ") + QCoreApplication::translate("ConnectorCatalog", c->key_note.toUtf8().constData());
     key_line_->setText(text);
     set_look(key_line_, look);
     add_key_btn_->setVisible(!c->env_keys.isEmpty());
@@ -638,10 +644,12 @@ void CatalogConnectorView::show_idle() {
         secondary_ = ErrorAction::None;
     } else {
         spec = fincept::ui::EmptyState::preview_spec(
-            tr("Run %1").arg(command_), c->description.isEmpty() ? tr("Fetches rows from %1.").arg(c->title) : c->description,
+            tr("Run %1").arg(command_),
+            c->description.isEmpty() ? tr("Fetches rows from %1.").arg(c->title) : source_label(c->description),
             tr("RUN"),
-            c->env_keys.isEmpty() ? tr("Runs %1 on this computer · results are cached").arg(c->script)
-                                  : tr("Uses your %1 key · results are cached").arg(c->env_keys.join(QStringLiteral(", "))),
+            c->env_keys.isEmpty()
+                ? tr("Runs %1 on this computer · results are cached").arg(c->script)
+                : tr("Uses your %1 key · results are cached").arg(c->env_keys.join(QStringLiteral(", "))),
             fincept::ui::EmptyState::Tone::Info, fincept::ui::LoadingSkeleton::Shape::Table);
         primary_ = ErrorAction::Retry;
         secondary_ = ErrorAction::None;
