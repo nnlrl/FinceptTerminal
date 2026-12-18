@@ -5219,6 +5219,285 @@ Yahoo 原始科目“%2” · %3</translation>
     </message>
 </context>
 <context>
+    <name>FormulaEngine</name>
+    <message>
+        <source>The result is not a finite number</source>
+        <translation>结果不是有限数</translation>
+    </message>
+    <message>
+        <source>Typed error value</source>
+        <translation>手动输入的错误值</translation>
+    </message>
+    <message>
+        <source>Invalid reference after sheet name '%1'</source>
+        <translation>工作表名称“%1”后的引用无效</translation>
+    </message>
+    <message>
+        <source>Unterminated text literal</source>
+        <translation>文本缺少结束引号</translation>
+    </message>
+    <message>
+        <source>Unknown error value</source>
+        <translation>未知错误值</translation>
+    </message>
+    <message>
+        <source>Invalid number</source>
+        <translation>数字无效</translation>
+    </message>
+    <message>
+        <source>Invalid sheet reference</source>
+        <translation>工作表引用无效</translation>
+    </message>
+    <message>
+        <source>Invalid reference '%1'</source>
+        <translation>引用“%1”无效</translation>
+    </message>
+    <message>
+        <source>Unexpected character '%1'</source>
+        <translation>意外字符“%1”</translation>
+    </message>
+    <message>
+        <source>Unexpected '%1'</source>
+        <translation>此处不应出现“%1”</translation>
+    </message>
+    <message>
+        <source>end of formula</source>
+        <translation>公式末尾</translation>
+    </message>
+    <message>
+        <source>Formula is nested too deeply</source>
+        <translation>公式嵌套层数过多</translation>
+    </message>
+    <message>
+        <source>A row reference needs a range, e.g. 1:3</source>
+        <translation>行引用需要指定范围，例如 1:3</translation>
+    </message>
+    <message>
+        <source>Invalid range</source>
+        <translation>范围无效</translation>
+    </message>
+    <message>
+        <source>A column reference needs a range, e.g. A:C</source>
+        <translation>列引用需要指定范围，例如 A:C</translation>
+    </message>
+    <message>
+        <source>Expected ',' or ')' in %1(...)</source>
+        <translation>%1(...) 中应有逗号“,”或右括号“)”</translation>
+    </message>
+    <message>
+        <source>Missing ')'</source>
+        <translation>缺少右括号“)”</translation>
+    </message>
+    <message>
+        <source>Empty formula</source>
+        <translation>公式为空</translation>
+    </message>
+    <message>
+        <source>Invalid formula</source>
+        <translation>公式无效</translation>
+    </message>
+    <message>
+        <source>"%1" is not a number</source>
+        <translation>“%1”不是数字</translation>
+    </message>
+    <message>
+        <source>"%1" is not TRUE/FALSE</source>
+        <translation>“%1”不是 TRUE 或 FALSE</translation>
+    </message>
+    <message>
+        <source>Unknown name: %1</source>
+        <translation>未知名称：%1</translation>
+    </message>
+    <message>
+        <source>A range can't be used as a single value here</source>
+        <translation>此处不能将区域用作单个值</translation>
+    </message>
+    <message>
+        <source>Unknown sheet: %1</source>
+        <translation>未知工作表：%1</translation>
+    </message>
+    <message>
+        <source>Range is too large</source>
+        <translation>区域过大</translation>
+    </message>
+    <message>
+        <source>Division by zero</source>
+        <translation>除数为零</translation>
+    </message>
+    <message>
+        <source>Zero raised to a negative power</source>
+        <translation>零的指数不能为负数</translation>
+    </message>
+    <message>
+        <source>Negative number raised to a fractional power</source>
+        <translation>负数的指数不能为分数</translation>
+    </message>
+    <message>
+        <source>Unknown function: %1</source>
+        <translation>未知函数：%1</translation>
+    </message>
+    <message>
+        <source>%1 takes %2 argument(s), got %3</source>
+        <translation>%1 需要 %2 个参数，实际传入 %3 个</translation>
+    </message>
+    <message>
+        <source>at least %1</source>
+        <translation>至少 %1</translation>
+    </message>
+    <message>
+        <source>Not enough numbers</source>
+        <translation>数值不足</translation>
+    </message>
+    <message>
+        <source>The lookup table must be a range</source>
+        <translation>查找表必须是单元格区域</translation>
+    </message>
+    <message>
+        <source>Index must be at least 1</source>
+        <translation>索引必须至少为 1</translation>
+    </message>
+    <message>
+        <source>Index is outside the lookup table</source>
+        <translation>索引超出查找表范围</translation>
+    </message>
+    <message>
+        <source>No match for %1</source>
+        <translation>找不到与 %1 匹配的值</translation>
+    </message>
+    <message>
+        <source>The criteria range must be a range</source>
+        <translation>条件区域必须是单元格区域</translation>
+    </message>
+    <message>
+        <source>The sum range must be a range</source>
+        <translation>求和区域必须是单元格区域</translation>
+    </message>
+    <message>
+        <source>No cells matched the criteria</source>
+        <translation>没有符合条件的单元格</translation>
+    </message>
+    <message>
+        <source>Values and dates must be the same size</source>
+        <translation>数值和日期数量必须相同</translation>
+    </message>
+    <message>
+        <source>"%1" is not a date</source>
+        <translation>“%1”不是日期</translation>
+    </message>
+    <message>
+        <source>No cash flows</source>
+        <translation>没有现金流</translation>
+    </message>
+    <message>
+        <source>A date precedes the first date</source>
+        <translation>存在早于首个日期的日期</translation>
+    </message>
+    <message>
+        <source>No numbers to average</source>
+        <translation>没有可求平均值的数值</translation>
+    </message>
+    <message>
+        <source>No numbers</source>
+        <translation>没有数值</translation>
+    </message>
+    <message>
+        <source>k is out of range</source>
+        <translation>k 超出范围</translation>
+    </message>
+    <message>
+        <source>Ranges must be the same size</source>
+        <translation>区域大小必须相同</translation>
+    </message>
+    <message>
+        <source>Not enough paired numbers</source>
+        <translation>配对数值不足</translation>
+    </message>
+    <message>
+        <source>A series has zero variance</source>
+        <translation>某个序列的方差为零</translation>
+    </message>
+    <message>
+        <source>Square root of a negative number</source>
+        <translation>负数不能开平方</translation>
+    </message>
+    <message>
+        <source>Logarithm of a non-positive number</source>
+        <translation>非正数不能取对数</translation>
+    </message>
+    <message>
+        <source>Invalid logarithm argument</source>
+        <translation>对数参数无效</translation>
+    </message>
+    <message>
+        <source>MOD by zero</source>
+        <translation>MOD 的除数为零</translation>
+    </message>
+    <message>
+        <source>No logical values</source>
+        <translation>没有逻辑值</translation>
+    </message>
+    <message>
+        <source>MATCH needs a single row or column</source>
+        <translation>MATCH 需要单行或单列</translation>
+    </message>
+    <message>
+        <source>Index is outside the range</source>
+        <translation>索引超出区域范围</translation>
+    </message>
+    <message>
+        <source>Rate of -100%</source>
+        <translation>利率为 -100%</translation>
+    </message>
+    <message>
+        <source>IRR needs both positive and negative cash flows</source>
+        <translation>IRR 需要同时包含正现金流和负现金流</translation>
+    </message>
+    <message>
+        <source>IRR did not converge</source>
+        <translation>IRR 未收敛</translation>
+    </message>
+    <message>
+        <source>Rate must be greater than -100%</source>
+        <translation>利率必须大于 -100%</translation>
+    </message>
+    <message>
+        <source>XIRR needs both positive and negative cash flows</source>
+        <translation>XIRR 需要同时包含正现金流和负现金流</translation>
+    </message>
+    <message>
+        <source>XIRR did not converge</source>
+        <translation>XIRR 未收敛</translation>
+    </message>
+    <message>
+        <source>Number of periods is zero</source>
+        <translation>期数为零</translation>
+    </message>
+    <message>
+        <source>Payment is zero</source>
+        <translation>每期付款额为零</translation>
+    </message>
+    <message>
+        <source>No number of periods solves these inputs</source>
+        <translation>找不到满足这些条件的期数</translation>
+    </message>
+    <message>
+        <source>RATE did not converge</source>
+        <translation>RATE 未收敛</translation>
+    </message>
+    <message>
+        <source>Length can't be negative</source>
+        <translation>长度不能为负数</translation>
+    </message>
+    <message>
+        <source>Invalid start or length</source>
+        <translation>起始位置或长度无效</translation>
+    </message>
+    <message>
+        <source>Circular reference</source>
+        <translation>循环引用</translation>
+    </message>
+</context>
+<context>
     <name>ForumFeedPanel</name>
     <message>
         <source>%1s ago</source>
@@ -5849,6 +6128,279 @@ Yahoo 原始科目“%2” · %3</translation>
     </message>
 </context>
 <context>
+    <name>NotebookDocument</name>
+    <message>
+        <source>not a JSON object</source>
+        <translation>不是 JSON 对象</translation>
+    </message>
+    <message>
+        <source>no "cells" array</source>
+        <translation>缺少“cells”数组</translation>
+    </message>
+</context>
+<context>
+    <name>NotebookStatusBar</name>
+    <message>
+        <source>Ln %1, Col %2</source>
+        <translation>第 %1 行，第 %2 列</translation>
+    </message>
+</context>
+<context>
+    <name>NotebookTemplates</name>
+    <message>
+        <source>Time Value of Money</source>
+        <translation>货币时间价值</translation>
+    </message>
+    <message>
+        <source>Present value, future value, NPV and IRR from first principles — the math behind every valuation, using only the Python standard library.</source>
+        <translation>仅用 Python 标准库，从基本原理推导现值、终值、净现值（NPV）和内部收益率（IRR），理解估值的数学基础。</translation>
+    </message>
+    <message>
+        <source>Financial Statement Ratios</source>
+        <translation>财务报表比率</translation>
+    </message>
+    <message>
+        <source>Turn an income statement and balance sheet into liquidity, profitability and leverage ratios with a tidy pandas DataFrame.</source>
+        <translation>使用 pandas DataFrame 整理利润表和资产负债表，计算流动性、盈利能力和杠杆比率。</translation>
+    </message>
+    <message>
+        <source>Inflation &amp; Real Returns</source>
+        <translation>通胀与实际收益率</translation>
+    </message>
+    <message>
+        <source>Read a CPI series, compute inflation, and learn why nominal returns lie — real vs nominal and the Rule of 72.</source>
+        <translation>读取 CPI 序列并计算通胀率，比较名义收益率与实际收益率，了解 72 法则。</translation>
+    </message>
+    <message>
+        <source>Yield Curve &amp; Recession Signal</source>
+        <translation>收益率曲线与衰退信号</translation>
+    </message>
+    <message>
+        <source>Build a Treasury yield curve, interpolate missing tenors with numpy, and detect the 10y-2y inversion that precedes recessions.</source>
+        <translation>构建美国国债收益率曲线，用 numpy 对缺失期限插值，识别经济衰退前可能出现的 10 年期与 2 年期收益率倒挂。</translation>
+    </message>
+    <message>
+        <source>Your First Watchlist &amp; Returns</source>
+        <translation>创建自选股并计算收益率</translation>
+    </message>
+    <message>
+        <source>Build a watchlist, compute daily returns and volatility, and rank winners and losers — pure standard library.</source>
+        <translation>仅用标准库创建自选股列表，计算日收益率和波动率，并按涨跌幅排序。</translation>
+    </message>
+    <message>
+        <source>Moving Average Crossover Backtest</source>
+        <translation>双均线交叉策略回测</translation>
+    </message>
+    <message>
+        <source>Backtest a fast/slow SMA crossover strategy on a price series, build the equity curve, and measure return, drawdown and Sharpe.</source>
+        <translation>用价格序列回测快慢简单移动平均线（SMA）交叉策略，绘制净值曲线，计算收益率、回撤和夏普比率。</translation>
+    </message>
+    <message>
+        <source>Dollar-Cost Averaging Simulator</source>
+        <translation>定投模拟器</translation>
+    </message>
+    <message>
+        <source>Simulate dollar-cost averaging vs a lump-sum investment over a volatile market and see which wins and why.</source>
+        <translation>在波动市场中模拟定期定额投资和一次性投资，比较表现并分析原因。</translation>
+    </message>
+    <message>
+        <source>Dividend Growth &amp; DRIP Compounding</source>
+        <translation>股息增长与股息再投资复利</translation>
+    </message>
+    <message>
+        <source>Model a dividend reinvestment plan (DRIP) with growing dividends and watch compounding snowball over decades with pandas.</source>
+        <translation>用 pandas 模拟股息增长下的股息再投资计划（DRIP），观察几十年的复利效应。</translation>
+    </message>
+    <message>
+        <source>Portfolio Weights &amp; Returns</source>
+        <translation>投资组合权重与收益率</translation>
+    </message>
+    <message>
+        <source>Allocate weights across assets, compute the weighted portfolio return, and see how drift forces rebalancing.</source>
+        <translation>分配资产权重，计算投资组合的加权收益率，了解权重漂移为何会产生再平衡需求。</translation>
+    </message>
+    <message>
+        <source>Mean-Variance Optimization</source>
+        <translation>均值方差优化</translation>
+    </message>
+    <message>
+        <source>Build the efficient frontier: covariance, thousands of simulated portfolios with numpy, and the max-Sharpe and min-volatility picks.</source>
+        <translation>计算协方差，用 numpy 模拟数千个投资组合并构建有效前沿，选出夏普比率最高和波动率最低的组合。</translation>
+    </message>
+    <message>
+        <source>Monte Carlo Price Simulation</source>
+        <translation>蒙特卡洛价格模拟</translation>
+    </message>
+    <message>
+        <source>Simulate thousands of Geometric Brownian Motion price paths with numpy, build a percentile cone, and estimate Value at Risk.</source>
+        <translation>用 numpy 模拟数千条几何布朗运动价格路径，绘制分位数锥形图，估算风险价值（VaR）。</translation>
+    </message>
+    <message>
+        <source>Pairs Trading: Spread Z-Score</source>
+        <translation>配对交易：价差 Z 分数</translation>
+    </message>
+    <message>
+        <source>Estimate a hedge ratio by least squares, build the spread z-score, and generate mean-reversion entry/exit signals with a simple P&amp;L.</source>
+        <translation>用最小二乘法估算对冲比率，计算价差 Z 分数，生成均值回归的进出场信号并估算盈亏。</translation>
+    </message>
+    <message>
+        <source>Prices, Returns &amp; Drawdowns</source>
+        <translation>价格、收益率与回撤</translation>
+    </message>
+    <message>
+        <source>Download real daily prices for any symbol, chart them with 50/200-day moving averages, study the return distribution and drawdowns, and summarise CAGR, volatility, Sharpe and max drawdown.</source>
+        <translation>下载任一标的的真实日线价格，绘制 50 日和 200 日均线，分析收益率分布和回撤，汇总复合年增长率、波动率、夏普比率和最大回撤。</translation>
+    </message>
+    <message>
+        <source>Portfolio Returns &amp; Risk vs a Benchmark</source>
+        <translation>投资组合与基准的收益和风险比较</translation>
+    </message>
+    <message>
+        <source>Weight a basket of real tickers, grow $10,000 against SPY, and measure return, volatility, Sharpe, beta, max drawdown, tracking error, correlations and rolling volatility.</source>
+        <translation>为一篮子真实标的分配权重，以 10,000 美元初始资金与 SPY 对比，计算收益率、波动率、夏普比率、贝塔系数、最大回撤、跟踪误差、相关性和滚动波动率。</translation>
+    </message>
+    <message>
+        <source>Factor Regression with ETF Proxies</source>
+        <translation>使用 ETF 代理变量进行因子回归</translation>
+    </message>
+    <message>
+        <source>Explain a stock's returns with market, size, value and momentum factors built from ETFs, using OLS with Newey-West errors, plus a rolling 126-day market beta.</source>
+        <translation>用 ETF 构建市场、规模、价值和动量因子，以普通最小二乘法（OLS）和 Newey-West 标准误解释个股收益率，计算 126 日滚动市场贝塔系数。</translation>
+    </message>
+    <message>
+        <source>Trend-Following Backtest on Real Prices</source>
+        <translation>基于真实价格的趋势跟踪回测</translation>
+    </message>
+    <message>
+        <source>Backtest a 50/200-day moving-average crossover on real prices with next-day execution and per-trade costs, compare it with buy &amp; hold, and list every trade.</source>
+        <translation>使用真实价格回测 50 日和 200 日均线交叉策略，按次日成交并计入每笔交易成本，与买入并持有策略对比，列出所有交易。</translation>
+    </message>
+    <message>
+        <source>Data Connectors from a Notebook</source>
+        <translation>从笔记本调用数据连接器</translation>
+    </message>
+    <message>
+        <source>Call the terminal's data connectors from Python: live quotes and price history from Yahoo, FX rates and crypto from keyless sources, error handling, and the connector catalogue.</source>
+        <translation>用 Python 调用终端数据连接器，从 Yahoo 获取实时报价和历史价格，从免密钥数据源获取汇率和加密货币行情，了解错误处理与连接器目录。</translation>
+    </message>
+    <message>
+        <source>Finance</source>
+        <translation>金融</translation>
+    </message>
+    <message>
+        <source>Economics</source>
+        <translation>经济</translation>
+    </message>
+    <message>
+        <source>Trading</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>Investing</source>
+        <translation>投资</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Quant</source>
+        <translation>量化</translation>
+    </message>
+    <message>
+        <source>Markets</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Beginner</source>
+        <translation>入门</translation>
+    </message>
+    <message>
+        <source>Intermediate</source>
+        <translation>进阶</translation>
+    </message>
+    <message>
+        <source>Hard</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>prices</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>returns</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>risk</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>correlation</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>factors</source>
+        <translation>因子</translation>
+    </message>
+    <message>
+        <source>regression</source>
+        <translation>回归</translation>
+    </message>
+    <message>
+        <source>backtest</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>trend</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <source>costs</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>connectors</source>
+        <translation>连接器</translation>
+    </message>
+    <message>
+        <source>quotes</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>fx</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>crypto</source>
+        <translation>加密货币</translation>
+    </message>
+    <message>
+        <source>moving-average</source>
+        <translation>移动平均线</translation>
+    </message>
+</context>
+<context>
     <name>NotesScreen</name>
     <message>
         <source>ALL NOTES</source>
@@ -6036,13 +6588,6 @@ Yahoo 原始科目“%2” · %3</translation>
     </message>
 </context>
 <context>
-    <name>Placeholder</name>
-    <message>
-        <source>PLACEHOLDER DATA — sample, not real</source>
-        <translation>占位数据 — 仅为示例，非真实数据</translation>
-    </message>
-</context>
-<context>
     <name>PolymarketActivityFeed</name>
     <message>
         <source>TRADE</source>
@@ -6121,21 +6666,6 @@ Yahoo 原始科目“%2” · %3</translation>
     <message>
         <source>AKShare could not load Manufacturing PMI from Eastmoney.</source>
         <translation>AKShare 无法从东方财富加载制造业 PMI。</translation>
-    </message>
-</context>
-<context>
-    <name>PublicYieldCurves</name>
-    <message>
-        <source>The yield curve date range is invalid.</source>
-        <translation>收益率曲线的日期范围无效。</translation>
-    </message>
-    <message>
-        <source>The yield curve source returned an unreadable response.</source>
-        <translation>无法解析收益率曲线数据源返回的内容。</translation>
-    </message>
-    <message>
-        <source>The yield curve data script could not complete. Try again.</source>
-        <translation>收益率曲线数据脚本未能执行完毕。请重试。</translation>
     </message>
 </context>
 <context>
@@ -7363,6 +7893,10 @@ Technical details are in the log file:
         <translation>无法读写基金台账。</translation>
     </message>
     <message>
+        <source>base case</source>
+        <translation>基准情景</translation>
+    </message>
+    <message>
         <source>SHOW</source>
         <translation>显示</translation>
     </message>
@@ -7370,9 +7904,888 @@ Technical details are in the log file:
         <source>HIDE</source>
         <translation>隐藏</translation>
     </message>
+</context>
+<context>
+    <name>QuantLabLabels</name>
     <message>
-        <source>base case</source>
-        <translation>基准情景</translation>
+        <source>sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>pearson</source>
+        <translation>皮尔逊</translation>
+    </message>
+    <message>
+        <source>spearman</source>
+        <translation>斯皮尔曼</translation>
+    </message>
+    <message>
+        <source>both</source>
+        <translation>两者</translation>
+    </message>
+    <message>
+        <source>ic_weight</source>
+        <translation>IC 加权</translation>
+    </message>
+    <message>
+        <source>max_ic</source>
+        <translation>最大 IC</translation>
+    </message>
+    <message>
+        <source>custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>equal_weight</source>
+        <translation>等权</translation>
+    </message>
+    <message>
+        <source>monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>linear</source>
+        <translation>线性</translation>
+    </message>
+    <message>
+        <source>log_linear</source>
+        <translation>对数线性</translation>
+    </message>
+    <message>
+        <source>1mo</source>
+        <translation>1 个月</translation>
+    </message>
+    <message>
+        <source>3mo</source>
+        <translation>3 个月</translation>
+    </message>
+    <message>
+        <source>6mo</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>1y</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>2y</source>
+        <translation>2 年</translation>
+    </message>
+    <message>
+        <source>3y</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5y</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>10y</source>
+        <translation>10 年</translation>
+    </message>
+    <message>
+        <source>max</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>1d</source>
+        <translation>1 日</translation>
+    </message>
+    <message>
+        <source>1wk</source>
+        <translation>1 周</translation>
+    </message>
+    <message>
+        <source>adf</source>
+        <translation>ADF</translation>
+    </message>
+    <message>
+        <source>kpss</source>
+        <translation>KPSS</translation>
+    </message>
+    <message>
+        <source>simple_exponential</source>
+        <translation>简单指数平滑</translation>
+    </message>
+    <message>
+        <source>holt</source>
+        <translation>Holt 双指数平滑</translation>
+    </message>
+    <message>
+        <source>holt_winters</source>
+        <translation>Holt-Winters 三指数平滑</translation>
+    </message>
+    <message>
+        <source>arima</source>
+        <translation>ARIMA</translation>
+    </message>
+    <message>
+        <source>naive</source>
+        <translation>朴素预测</translation>
+    </message>
+    <message>
+        <source>drift</source>
+        <translation>漂移法</translation>
+    </message>
+    <message>
+        <source>linear_trend</source>
+        <translation>线性趋势</translation>
+    </message>
+    <message>
+        <source>moving_average</source>
+        <translation>移动平均</translation>
+    </message>
+    <message>
+        <source>classification</source>
+        <translation>分类</translation>
+    </message>
+    <message>
+        <source>regression</source>
+        <translation>回归</translation>
+    </message>
+    <message>
+        <source>random_forest</source>
+        <translation>随机森林</translation>
+    </message>
+    <message>
+        <source>ridge</source>
+        <translation>岭回归</translation>
+    </message>
+    <message>
+        <source>lasso</source>
+        <translation>Lasso 回归</translation>
+    </message>
+    <message>
+        <source>svr</source>
+        <translation>支持向量回归</translation>
+    </message>
+    <message>
+        <source>knn</source>
+        <translation>K 近邻</translation>
+    </message>
+    <message>
+        <source>decision_tree</source>
+        <translation>决策树</translation>
+    </message>
+    <message>
+        <source>exponential</source>
+        <translation>指数分布</translation>
+    </message>
+    <message>
+        <source>uniform</source>
+        <translation>均匀分布</translation>
+    </message>
+    <message>
+        <source>normal</source>
+        <translation>正态分布</translation>
+    </message>
+    <message>
+        <source>poisson</source>
+        <translation>泊松分布</translation>
+    </message>
+    <message>
+        <source>binomial</source>
+        <translation>二项分布</translation>
+    </message>
+    <message>
+        <source>general</source>
+        <translation>通用</translation>
+    </message>
+    <message>
+        <source>returns</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>prices</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>rates</source>
+        <translation>利率</translation>
+    </message>
+    <message>
+        <source>rsi</source>
+        <translation>RSI</translation>
+    </message>
+    <message>
+        <source>macd</source>
+        <translation>MACD</translation>
+    </message>
+    <message>
+        <source>bollinger_bands</source>
+        <translation>布林带</translation>
+    </message>
+    <message>
+        <source>momentum</source>
+        <translation>动量</translation>
+    </message>
+    <message>
+        <source>volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>log_returns</source>
+        <translation>对数收益率</translation>
+    </message>
+    <message>
+        <source>drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>atr</source>
+        <translation>ATR</translation>
+    </message>
+    <message>
+        <source>stochastic_oscillator</source>
+        <translation>随机指标</translation>
+    </message>
+    <message>
+        <source>obv</source>
+        <translation>OBV</translation>
+    </message>
+    <message>
+        <source>vwap</source>
+        <translation>VWAP</translation>
+    </message>
+    <message>
+        <source>buy_and_hold</source>
+        <translation>买入并持有</translation>
+    </message>
+    <message>
+        <source>mean_reversion</source>
+        <translation>均值回归</translation>
+    </message>
+    <message>
+        <source>rebalancing</source>
+        <translation>再平衡</translation>
+    </message>
+    <message>
+        <source>pending</source>
+        <translation>待处理</translation>
+    </message>
+    <message>
+        <source>starting</source>
+        <translation>正在启动</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>stopped</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>failed</source>
+        <translation>已失败</translation>
+    </message>
+    <message>
+        <source>completed</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买压</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖压</translation>
+    </message>
+    <message>
+        <source>NEUTRAL</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>WIDEN</source>
+        <translation>扩大价差</translation>
+    </message>
+    <message>
+        <source>TIGHTEN</source>
+        <translation>收窄价差</translation>
+    </message>
+    <message>
+        <source>MAINTAIN</source>
+        <translation>维持报价</translation>
+    </message>
+    <message>
+        <source>WIDEN_SPREADS</source>
+        <translation>扩大价差</translation>
+    </message>
+    <message>
+        <source>STEP_BACK</source>
+        <translation>减少报价</translation>
+    </message>
+    <message>
+        <source>NORMAL</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>HIGH_RISK</source>
+        <translation>高风险</translation>
+    </message>
+    <message>
+        <source>ELEVATED</source>
+        <translation>风险偏高</translation>
+    </message>
+    <message>
+        <source>CLEAN</source>
+        <translation>低风险</translation>
+    </message>
+    <message>
+        <source>UPWARD</source>
+        <translation>上升</translation>
+    </message>
+    <message>
+        <source>DOWNWARD</source>
+        <translation>下降</translation>
+    </message>
+    <message>
+        <source>FLAT</source>
+        <translation>持平</translation>
+    </message>
+    <message>
+        <source>risk_metrics</source>
+        <translation>风险指标</translation>
+    </message>
+    <message>
+        <source>portfolio_analytics</source>
+        <translation>投资组合分析</translation>
+    </message>
+    <message>
+        <source>greeks</source>
+        <translation>希腊值</translation>
+    </message>
+    <message>
+        <source>var_analysis</source>
+        <translation>VaR 分析</translation>
+    </message>
+    <message>
+        <source>stress_test</source>
+        <translation>压力测试</translation>
+    </message>
+    <message>
+        <source>backtest</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>statistics</source>
+        <translation>描述性统计</translation>
+    </message>
+    <message>
+        <source>component_var</source>
+        <translation>成分 VaR</translation>
+    </message>
+    <message>
+        <source>ic_analysis</source>
+        <translation>IC 分析</translation>
+    </message>
+    <message>
+        <source>cumulative_returns</source>
+        <translation>累计收益率</translation>
+    </message>
+    <message>
+        <source>risk_report</source>
+        <translation>风险报告</translation>
+    </message>
+    <message>
+        <source>model_performance</source>
+        <translation>模型表现</translation>
+    </message>
+    <message>
+        <source>factor_quantiles</source>
+        <translation>因子分位组</translation>
+    </message>
+    <message>
+        <source>get_data</source>
+        <translation>行情数据</translation>
+    </message>
+    <message>
+        <source>get_instruments</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>get_calendar</source>
+        <translation>交易日历</translation>
+    </message>
+    <message>
+        <source>get_factor_library</source>
+        <translation>因子库</translation>
+    </message>
+    <message>
+        <source>list_models</source>
+        <translation>模型列表</translation>
+    </message>
+    <message>
+        <source>check_status</source>
+        <translation>运行环境</translation>
+    </message>
+    <message>
+        <source>download_data</source>
+        <translation>下载数据</translation>
+    </message>
+    <message>
+        <source>train_model</source>
+        <translation>训练模型</translation>
+    </message>
+    <message>
+        <source>run_backtest</source>
+        <translation>模型回测</translation>
+    </message>
+    <message>
+        <source>get_factor_analysis</source>
+        <translation>因子分析</translation>
+    </message>
+    <message>
+        <source>predict</source>
+        <translation>预测</translation>
+    </message>
+    <message>
+        <source>get_feature_importance</source>
+        <translation>特征重要性</translation>
+    </message>
+    <message>
+        <source>trend_analysis</source>
+        <translation>趋势分析</translation>
+    </message>
+    <message>
+        <source>stationarity_test</source>
+        <translation>平稳性检验</translation>
+    </message>
+    <message>
+        <source>arima_model</source>
+        <translation>ARIMA 模型</translation>
+    </message>
+    <message>
+        <source>forecasting</source>
+        <translation>预测</translation>
+    </message>
+    <message>
+        <source>supervised_learning</source>
+        <translation>监督学习</translation>
+    </message>
+    <message>
+        <source>unsupervised_learning</source>
+        <translation>无监督学习</translation>
+    </message>
+    <message>
+        <source>model_evaluation</source>
+        <translation>模型评估</translation>
+    </message>
+    <message>
+        <source>resampling_methods</source>
+        <translation>重采样方法</translation>
+    </message>
+    <message>
+        <source>sampling_techniques</source>
+        <translation>抽样方法</translation>
+    </message>
+    <message>
+        <source>central_limit_theorem</source>
+        <translation>中心极限定理</translation>
+    </message>
+    <message>
+        <source>sampling_error_analysis</source>
+        <translation>抽样误差分析</translation>
+    </message>
+    <message>
+        <source>validate_data</source>
+        <translation>数据校验</translation>
+    </message>
+    <message>
+        <source>list_processors</source>
+        <translation>数据处理器列表</translation>
+    </message>
+    <message>
+        <source>create_pipeline</source>
+        <translation>创建流水线</translation>
+    </message>
+    <message>
+        <source>process_data</source>
+        <translation>处理数据</translation>
+    </message>
+    <message>
+        <source>simple</source>
+        <translation>简单随机抽样</translation>
+    </message>
+    <message>
+        <source>stratified</source>
+        <translation>分层抽样</translation>
+    </message>
+    <message>
+        <source>systematic</source>
+        <translation>系统抽样</translation>
+    </message>
+    <message>
+        <source>bootstrap</source>
+        <translation>自助法</translation>
+    </message>
+    <message>
+        <source>jackknife</source>
+        <translation>刀切法</translation>
+    </message>
+    <message>
+        <source>status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>message</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <source>success</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>model_id</source>
+        <translation>模型 ID</translation>
+    </message>
+    <message>
+        <source>model_type</source>
+        <translation>模型类型</translation>
+    </message>
+    <message>
+        <source>task_id</source>
+        <translation>任务 ID</translation>
+    </message>
+    <message>
+        <source>window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>start_date</source>
+        <translation>开始日期</translation>
+    </message>
+    <message>
+        <source>end_date</source>
+        <translation>结束日期</translation>
+    </message>
+    <message>
+        <source>total_return</source>
+        <translation>累计收益率</translation>
+    </message>
+    <message>
+        <source>annual_return</source>
+        <translation>年化收益率</translation>
+    </message>
+    <message>
+        <source>max_drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>sharpe_ratio</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>accuracy</source>
+        <translation>准确率</translation>
+    </message>
+    <message>
+        <source>precision</source>
+        <translation>精确率</translation>
+    </message>
+    <message>
+        <source>recall</source>
+        <translation>召回率</translation>
+    </message>
+    <message>
+        <source>description</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>count</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>std</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>factor</source>
+        <translation>因子</translation>
+    </message>
+    <message>
+        <source>signal</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>score</source>
+        <translation>评分</translation>
+    </message>
+    <message>
+        <source>weight</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>ticker</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>rank</source>
+        <translation>排名</translation>
+    </message>
+    <message>
+        <source>time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>period</source>
+        <translation>期间</translation>
+    </message>
+    <message>
+        <source>data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>results</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>metrics</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>parameters</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>features</source>
+        <translation>特征</translation>
+    </message>
+    <message>
+        <source>predictions</source>
+        <translation>预测值</translation>
+    </message>
+    <message>
+        <source>training_time</source>
+        <translation>训练耗时</translation>
+    </message>
+    <message>
+        <source>error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>STRONG</source>
+        <translation>强</translation>
+    </message>
+    <message>
+        <source>MODERATE</source>
+        <translation>中等</translation>
+    </message>
+    <message>
+        <source>WEAK</source>
+        <translation>弱</translation>
+    </message>
+    <message>
+        <source>VERY WEAK</source>
+        <translation>很弱</translation>
+    </message>
+    <message>
+        <source>NO SIGNAL</source>
+        <translation>无信号</translation>
+    </message>
+    <message>
+        <source>STRONG ALPHA</source>
+        <translation>强 Alpha</translation>
+    </message>
+    <message>
+        <source>MODERATE ALPHA</source>
+        <translation>中等 Alpha</translation>
+    </message>
+    <message>
+        <source>WEAK ALPHA</source>
+        <translation>弱 Alpha</translation>
+    </message>
+    <message>
+        <source>MARGINAL SIGNAL</source>
+        <translation>信号微弱</translation>
+    </message>
+    <message>
+        <source>NO ALPHA</source>
+        <translation>无 Alpha</translation>
+    </message>
+    <message>
+        <source>STRONG MONOTONE</source>
+        <translation>强单调性</translation>
+    </message>
+    <message>
+        <source>MONOTONE — WEAK SPREAD</source>
+        <translation>单调，多空收益差小</translation>
+    </message>
+    <message>
+        <source>STRONG SPREAD — NON-MONOTONE</source>
+        <translation>多空收益差大，非单调</translation>
+    </message>
+    <message>
+        <source>INVERTED</source>
+        <translation>反向</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>日线</translation>
+    </message>
+    <message>
+        <source>US large caps</source>
+        <translation>美股大盘股</translation>
+    </message>
+    <message>
+        <source>Starter</source>
+        <translation>入门样本</translation>
+    </message>
+    <message>
+        <source>Custom tickers</source>
+        <translation>自定义代码</translation>
+    </message>
+    <message>
+        <source>Liquid US large caps across all sectors (mostly S&amp;P 500 members)</source>
+        <translation>各行业流动性较好的美股大盘股（主要为标普 500 成分股）</translation>
+    </message>
+    <message>
+        <source>30 of the largest US stocks: a fast first build</source>
+        <translation>30 只大市值美股，适合快速完成首次构建</translation>
+    </message>
+    <message>
+        <source>Your own comma-separated Yahoo symbols</source>
+        <translation>用逗号分隔您指定的 Yahoo 代码</translation>
+    </message>
+    <message>
+        <source>Min-Max normalization [0, 1]</source>
+        <translation>极差归一化到 [0, 1]</translation>
+    </message>
+    <message>
+        <source>Z-Score normalization (mean=0, std=1)</source>
+        <translation>Z 分数标准化（均值为 0，标准差为 1）</translation>
+    </message>
+    <message>
+        <source>Robust Z-Score using median and MAD</source>
+        <translation>用中位数和绝对中位差（MAD）计算稳健 Z 分数</translation>
+    </message>
+    <message>
+        <source>Cross-sectional Z-Score normalization</source>
+        <translation>横截面 Z 分数标准化</translation>
+    </message>
+    <message>
+        <source>Cross-sectional rank normalization</source>
+        <translation>横截面排名归一化</translation>
+    </message>
+    <message>
+        <source>Drop rows/columns with NaN</source>
+        <translation>删除含 NaN 的行或列</translation>
+    </message>
+    <message>
+        <source>Fill NaN values</source>
+        <translation>填补 NaN 值</translation>
+    </message>
+    <message>
+        <source>Handle infinity values</source>
+        <translation>处理无穷值</translation>
+    </message>
+    <message>
+        <source>Tanh-based outlier processing</source>
+        <translation>用双曲正切函数处理异常值</translation>
+    </message>
+    <message>
+        <source>Cap extreme values at percentiles</source>
+        <translation>按百分位数缩尾</translation>
+    </message>
+    <message>
+        <source>Momentum-weighted top-K (positive momentum only)</source>
+        <translation>动量加权 Top-K（仅正动量）</translation>
+    </message>
+    <message>
+        <source>Top-K dropout (20-day momentum)</source>
+        <translation>Top-K 轮换（20 日动量）</translation>
+    </message>
+    <message>
+        <source>Equal weight (all names)</source>
+        <translation>等权（全部标的）</translation>
+    </message>
+    <message>
+        <source>topk_dropout</source>
+        <translation>Top-K 轮换</translation>
+    </message>
+    <message>
+        <source>weight_based</source>
+        <translation>动量加权</translation>
+    </message>
+    <message>
+        <source>enhanced_indexing</source>
+        <translation>全体等权</translation>
+    </message>
+    <message>
+        <source>factor_mining</source>
+        <translation>因子挖掘</translation>
+    </message>
+    <message>
+        <source>model_optimization</source>
+        <translation>模型优化</translation>
+    </message>
+    <message>
+        <source>quant_research</source>
+        <translation>量化研究</translation>
+    </message>
+    <message>
+        <source>tree_based</source>
+        <translation>树模型</translation>
+    </message>
+    <message>
+        <source>neural_network</source>
+        <translation>神经网络</translation>
+    </message>
+    <message>
+        <source>ensemble</source>
+        <translation>集成模型</translation>
+    </message>
+    <message>
+        <source>Scores are the model's prediction of each instrument's next-period return label; they rank instruments against each other on the same date (higher = more attractive).</source>
+        <translation>评分为模型对各标的下一期收益率标签的预测值。仅在同一日期内比较，分数越高，排名越靠前。</translation>
     </message>
 </context>
 <context>
@@ -7458,6 +8871,301 @@ Technical details are in the log file:
         <translation>
             <numerusform>%n 个字段</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>QuantModule</name>
+    <message>
+        <source>Statsmodels</source>
+        <translation>Statsmodels</translation>
+    </message>
+    <message>
+        <source>FACTOR</source>
+        <translation>因子</translation>
+    </message>
+    <message>
+        <source>Factor Discovery</source>
+        <translation>因子挖掘</translation>
+    </message>
+    <message>
+        <source>CORE</source>
+        <translation>核心</translation>
+    </message>
+    <message>
+        <source>Discover alpha factors using Qlib framework</source>
+        <translation>用 Qlib 框架挖掘 Alpha 因子</translation>
+    </message>
+    <message>
+        <source>MODEL</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Model Library</source>
+        <translation>模型库</translation>
+    </message>
+    <message>
+        <source>30+ ML models: LightGBM, XGBoost, LSTM, Transformer</source>
+        <translation>30 多种机器学习模型，包括 LightGBM、XGBoost、LSTM 和 Transformer</translation>
+    </message>
+    <message>
+        <source>BTEST</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>Backtesting</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>Multi-strategy backtesting with portfolio optimization</source>
+        <translation>多策略回测与投资组合优化</translation>
+    </message>
+    <message>
+        <source>Live Signals</source>
+        <translation>实时信号</translation>
+    </message>
+    <message>
+        <source>SIGNAL</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>Real-time trading signal generation</source>
+        <translation>生成实时交易信号</translation>
+    </message>
+    <message>
+        <source>DAGENT</source>
+        <translation>智能体</translation>
+    </message>
+    <message>
+        <source>Deep Agent</source>
+        <translation>深度研究智能体</translation>
+    </message>
+    <message>
+        <source>AI_ML</source>
+        <translation>AI/ML</translation>
+    </message>
+    <message>
+        <source>Autonomous AI research agent (RD-Agent)</source>
+        <translation>自主 AI 研究智能体（RD-Agent）</translation>
+    </message>
+    <message>
+        <source>RL</source>
+        <translation>强化学习</translation>
+    </message>
+    <message>
+        <source>RL Trading</source>
+        <translation>强化学习交易</translation>
+    </message>
+    <message>
+        <source>Reinforcement learning: PPO, DQN, A2C, SAC, TD3</source>
+        <translation>强化学习算法包括 PPO、DQN、A2C、SAC 和 TD3</translation>
+    </message>
+    <message>
+        <source>ONLINE</source>
+        <translation>在线</translation>
+    </message>
+    <message>
+        <source>Online Learning</source>
+        <translation>在线学习</translation>
+    </message>
+    <message>
+        <source>Incremental learning with concept drift detection</source>
+        <translation>带概念漂移检测的增量学习</translation>
+    </message>
+    <message>
+        <source>META</source>
+        <translation>元学习</translation>
+    </message>
+    <message>
+        <source>Meta Learning</source>
+        <translation>元学习</translation>
+    </message>
+    <message>
+        <source>Few-shot learning, model selection, AutoML</source>
+        <translation>小样本学习、模型选择和 AutoML</translation>
+    </message>
+    <message>
+        <source>HFT</source>
+        <translation>高频</translation>
+    </message>
+    <message>
+        <source>High Frequency Trading</source>
+        <translation>高频交易</translation>
+    </message>
+    <message>
+        <source>ADVANCED</source>
+        <translation>高级分析</translation>
+    </message>
+    <message>
+        <source>Order book dynamics, market making, latency optimization</source>
+        <translation>订单簿动态、做市和延迟优化</translation>
+    </message>
+    <message>
+        <source>ROLL</source>
+        <translation>再训练</translation>
+    </message>
+    <message>
+        <source>Rolling Retraining</source>
+        <translation>滚动再训练</translation>
+    </message>
+    <message>
+        <source>Automated model retraining with rolling windows</source>
+        <translation>滚动窗口自动再训练模型</translation>
+    </message>
+    <message>
+        <source>ADV</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>Advanced Models</source>
+        <translation>高级模型</translation>
+    </message>
+    <message>
+        <source>LSTM, GRU and Transformer sequence models (PyTorch)</source>
+        <translation>LSTM、GRU 和 Transformer 序列模型（PyTorch）</translation>
+    </message>
+    <message>
+        <source>FEAT</source>
+        <translation>特征</translation>
+    </message>
+    <message>
+        <source>Feature Engineering</source>
+        <translation>特征工程</translation>
+    </message>
+    <message>
+        <source>Technical indicators, factor selection, expression engine</source>
+        <translation>技术指标、因子筛选和表达式引擎</translation>
+    </message>
+    <message>
+        <source>PORTOPT</source>
+        <translation>组合</translation>
+    </message>
+    <message>
+        <source>Portfolio Optimization</source>
+        <translation>投资组合优化</translation>
+    </message>
+    <message>
+        <source>Black-Litterman, HRP, Min-Variance, Max-Sharpe, EF</source>
+        <translation>Black-Litterman、HRP、最小方差、最大夏普比率和有效前沿</translation>
+    </message>
+    <message>
+        <source>EVAL</source>
+        <translation>评估</translation>
+    </message>
+    <message>
+        <source>Factor Evaluation</source>
+        <translation>因子评估</translation>
+    </message>
+    <message>
+        <source>IC metrics, factor returns, risk metrics, factor scoring</source>
+        <translation>IC 指标、因子收益率、风险指标和因子评分</translation>
+    </message>
+    <message>
+        <source>STRAT</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Strategy Builder</source>
+        <translation>策略构建器</translation>
+    </message>
+    <message>
+        <source>TopK-Dropout, Enhanced Indexing, Risk Parity, Mean-Variance</source>
+        <translation>TopK-Dropout、指数增强、风险平价和均值方差</translation>
+    </message>
+    <message>
+        <source>Data Processors</source>
+        <translation>数据处理器</translation>
+    </message>
+    <message>
+        <source>PROC</source>
+        <translation>处理</translation>
+    </message>
+    <message>
+        <source>10 normalizers: zscore, winsorize, cs_rank, tanh, fillna</source>
+        <translation>10 种数据处理方法，包括 zscore、winsorize、cs_rank、tanh 和 fillna</translation>
+    </message>
+    <message>
+        <source>Quant Reporting</source>
+        <translation>量化报告</translation>
+    </message>
+    <message>
+        <source>REPORT</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>ANALYTICS</source>
+        <translation>专业分析</translation>
+    </message>
+    <message>
+        <source>IC reports, cumulative returns, risk analysis, model performance</source>
+        <translation>IC 报告、累计收益率、风险分析和模型表现</translation>
+    </message>
+    <message>
+        <source>CFA</source>
+        <translation>CFA</translation>
+    </message>
+    <message>
+        <source>CFA Quant</source>
+        <translation>CFA 量化分析</translation>
+    </message>
+    <message>
+        <source>Trend, ARIMA, ML prediction, PCA, bootstrap</source>
+        <translation>趋势、ARIMA、机器学习预测、PCA 和自助法</translation>
+    </message>
+    <message>
+        <source>GS</source>
+        <translation>GS</translation>
+    </message>
+    <message>
+        <source>GS Quant</source>
+        <translation>GS Quant</translation>
+    </message>
+    <message>
+        <source>Risk metrics, portfolio analytics, options Greeks, VaR, component VaR</source>
+        <translation>风险指标、投资组合分析、期权希腊值、VaR 和成分 VaR</translation>
+    </message>
+    <message>
+        <source>STATS</source>
+        <translation>统计</translation>
+    </message>
+    <message>
+        <source>OLS, ARIMA, stationarity, ACF/PACF, Granger, cointegration, rolling beta, regimes, PCA, STL</source>
+        <translation>OLS、ARIMA、平稳性、ACF/PACF、格兰杰因果、协整、滚动贝塔、状态识别、PCA 和 STL</translation>
+    </message>
+    <message>
+        <source>FUNC</source>
+        <translation>Functime</translation>
+    </message>
+    <message>
+        <source>Functime</source>
+        <translation>Functime</translation>
+    </message>
+    <message>
+        <source>Forecasting, anomaly detection, seasonality, intervals, stationarity</source>
+        <translation>预测、异常检测、季节性、区间和平稳性</translation>
+    </message>
+    <message>
+        <source>FORT</source>
+        <translation>Fortitudo</translation>
+    </message>
+    <message>
+        <source>Fortitudo</source>
+        <translation>Fortitudo</translation>
+    </message>
+    <message>
+        <source>Portfolio metrics, MV/CVaR optimization, efficient frontier, exp-decay weights</source>
+        <translation>投资组合指标、均值方差与 CVaR 优化、有效前沿和指数衰减权重</translation>
+    </message>
+    <message>
+        <source>GLUON</source>
+        <translation>GluonTS</translation>
+    </message>
+    <message>
+        <source>GluonTS</source>
+        <translation>GluonTS</translation>
+    </message>
+    <message>
+        <source>Probabilistic + quantile forecasts, distribution fits, forecast evaluation, baselines</source>
+        <translation>概率与分位数预测、分布拟合、预测评估和基准</translation>
     </message>
 </context>
 <context>
@@ -8183,17 +9891,6 @@ For long-form chats use the AI Chat tab.</source>
     </message>
 </context>
 <context>
-    <name>fincept::DatabentoService</name>
-    <message>
-        <source>Could not read the stored Databento API key: %1. Nothing was sent; try again in a moment.</source>
-        <translation>无法读取已保存的 Databento API 密钥：%1。未发送任何数据，请稍后重试。</translation>
-    </message>
-    <message>
-        <source>Choose a dataset, schema, symbol and a valid date range first.</source>
-        <translation>请先选择数据集、数据模式、标的代码和有效的日期范围。</translation>
-    </message>
-</context>
-<context>
     <name>fincept::DockScreenRouter</name>
     <message>
         <source>Dashboard</source>
@@ -8518,23 +10215,6 @@ For long-form chats use the AI Chat tab.</source>
     <message>
         <source>This panel doesn't support symbol groups</source>
         <translation>此面板不支持证券代码联动组</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::HttpClient</name>
-    <message>
-        <source>The Fincept server has temporarily blocked your IP address.</source>
-        <translation>Fincept 服务器已暂时封锁你的 IP 地址。</translation>
-    </message>
-    <message numerus="yes">
-        <source>This is a temporary network block, not a problem with your account: it lifts in about %n minute(s).</source>
-        <translation>
-            <numerusform>此临时网络限制与账户无关，约 %n 分钟后解除。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>This is a temporary network block, not a problem with your account: it usually lifts within 30 minutes (up to 24 hours if it repeats).</source>
-        <translation>此临时网络限制与账户无关，通常会在 30 分钟内解除（反复触发时最长 24 小时）。</translation>
     </message>
 </context>
 <context>
@@ -9769,679 +11449,6 @@ Result:
     </message>
 </context>
 <context>
-    <name>fincept::chat_mode::ChatComposer</name>
-    <message>
-        <source>SEND</source>
-        <translation>发送</translation>
-    </message>
-    <message>
-        <source>Send message</source>
-        <translation>发送消息</translation>
-    </message>
-    <message>
-        <source>STOP</source>
-        <translation>停止</translation>
-    </message>
-    <message>
-        <source>Symbol to mention</source>
-        <translation>要引用的标的</translation>
-    </message>
-    <message>
-        <source>THE AGENT IS WAITING FOR YOUR ANSWER</source>
-        <translation>智能体正在等待你回答</translation>
-    </message>
-    <message>
-        <source>Your next message answers this question, and the agent continues where it stopped (one agent turn).</source>
-        <translation>下一条消息将作为对该问题的回答，智能体会从上次停止的位置继续（计一轮交互）。</translation>
-    </message>
-    <message>
-        <source>ASK SOMETHING ELSE</source>
-        <translation>改问其他问题</translation>
-    </message>
-    <message>
-        <source>Stop answering: your next message starts a new request instead</source>
-        <translation>停止回答，下一条消息将作为新请求发送</translation>
-    </message>
-    <message>
-        <source>Ask something else instead of answering</source>
-        <translation>跳过回答，改问其他问题</translation>
-    </message>
-    <message>
-        <source>@ MENTION</source>
-        <translation>@ 引用</translation>
-    </message>
-    <message>
-        <source>Symbol: ticker, name or ISIN</source>
-        <translation>标的：代码、名称或 ISIN</translation>
-    </message>
-    <message>
-        <source>Pick a symbol (Enter): it goes into your message and into the context chips. Esc closes.</source>
-        <translation>按 Enter 选择标的并添加到消息和上下文中。按 Esc 关闭。</translation>
-    </message>
-    <message>
-        <source>ATTACH A TEXT FILE…</source>
-        <translation>添加文本文件…</translation>
-    </message>
-    <message>
-        <source>Inline a text file into your next message</source>
-        <translation>将文本文件内容插入下一条消息</translation>
-    </message>
-    <message>
-        <source>Attach a text file</source>
-        <translation>添加文本文件</translation>
-    </message>
-    <message>
-        <source>Close (Esc)</source>
-        <translation>关闭（Esc）</translation>
-    </message>
-    <message>
-        <source>Close the mention bar</source>
-        <translation>关闭引用栏</translation>
-    </message>
-    <message>
-        <source>Message the Fincept agent</source>
-        <translation>给 Fincept 智能体发消息</translation>
-    </message>
-    <message>
-        <source>Enter or Ctrl+Enter sends, Shift+Enter inserts a new line. Type / at the start of a line for task templates, @ to mention a symbol or attach a file. Esc stops a running reply.</source>
-        <translation>Enter 或 Ctrl+Enter 发送，Shift+Enter 换行。在行首输入 / 选择任务模板，输入 @ 引用标的或添加文件。Esc 停止生成。</translation>
-    </message>
-    <message>
-        <source>Lite: faster, shorter replies</source>
-        <translation>Lite：回复更快、更简短</translation>
-    </message>
-    <message>
-        <source>Lite mode</source>
-        <translation>轻量模式（Lite）</translation>
-    </message>
-    <message>
-        <source>Deep: more thorough analysis (slower)</source>
-        <translation>Deep：分析更深入，速度较慢</translation>
-    </message>
-    <message>
-        <source>Deep mode</source>
-        <translation>深度模式（Deep）</translation>
-    </message>
-    <message>
-        <source>Investment profile the agent takes into account</source>
-        <translation>智能体会参考的投资偏好</translation>
-    </message>
-    <message>
-        <source>Investment profile</source>
-        <translation>投资偏好</translation>
-    </message>
-    <message>
-        <source>No profile</source>
-        <translation>未选择投资偏好</translation>
-    </message>
-    <message>
-        <source>OPTIMIZE</source>
-        <translation>优化</translation>
-    </message>
-    <message>
-        <source>OPTIMIZING…</source>
-        <translation>正在优化…</translation>
-    </message>
-    <message>
-        <source>Rewrite the prompt with AI (one request to the Fincept server)</source>
-        <translation>使用 AI 改写提示词（向 Fincept 服务器发送一次请求）</translation>
-    </message>
-    <message>
-        <source>Optimize the prompt</source>
-        <translation>优化提示词</translation>
-    </message>
-    <message>
-        <source>Message length and budget</source>
-        <translation>消息长度和预算</translation>
-    </message>
-    <message>
-        <source>Stop this run</source>
-        <translation>停止此次运行</translation>
-    </message>
-    <message>
-        <source>Stop the run</source>
-        <translation>停止运行</translation>
-    </message>
-    <message>
-        <source>SENDING…</source>
-        <translation>正在发送…</translation>
-    </message>
-    <message>
-        <source>ANSWER</source>
-        <translation>回答</translation>
-    </message>
-    <message>
-        <source>Your message is on its way</source>
-        <translation>消息正在发送</translation>
-    </message>
-    <message>
-        <source>Type a message first</source>
-        <translation>请先输入消息</translation>
-    </message>
-    <message>
-        <source>Too long to send: shorten the message to %1 characters.</source>
-        <translation>消息过长，请缩短至 %1 个字符以内。</translation>
-    </message>
-    <message>
-        <source>Send your answer to the agent (Enter)</source>
-        <translation>向智能体发送回答（Enter）</translation>
-    </message>
-    <message>
-        <source>Send the message (Enter)</source>
-        <translation>发送消息（Enter）</translation>
-    </message>
-    <message>
-        <source>Send your answer to the agent</source>
-        <translation>向智能体发送回答</translation>
-    </message>
-    <message>
-        <source>MAY: your model · terminal tools · no credits</source>
-        <translation>权限：自有模型 · 终端工具 · 不消耗积分</translation>
-    </message>
-    <message>
-        <source>The terminal's own agentic engine runs the task with your LLM profile and the terminal's tools. It spends no Fincept credits and never places an order.</source>
-        <translation>终端内置的智能体引擎使用你的 LLM 配置和终端工具执行任务，不消耗 Fincept 积分，也不会下单。</translation>
-    </message>
-    <message>
-        <source>MAY: read-only · paper only · your API key</source>
-        <translation>权限：只读 · 仅模拟交易 · 使用你的 API 密钥</translation>
-    </message>
-    <message>
-        <source>Your agent harness (Claude Code or Codex) works read-only with the terminal's tools and paper only: it never touches a real order. It is billed to your own API key. Chat Mode has no full-access mode.</source>
-        <translation>你的 Harness（Claude Code 或 Codex）只读访问终端工具，仅限模拟交易，不会操作实盘订单。费用计入你的 API 密钥。对话模式不提供完全访问权限。</translation>
-    </message>
-    <message>
-        <source>MAY: read data · terminal tools · trades need your APPROVE</source>
-        <translation>权限：读取数据 · 终端工具 · 交易须你批准</translation>
-    </message>
-    <message>
-        <source>The Fincept cloud agent reads market and portfolio data and may call the terminal's tools. It never trades on its own: a proposed trade waits for your APPROVE in the transcript. Runs are paper-only in this version.</source>
-        <translation>Fincept 云端智能体可读取市场和投资组合数据，并可调用终端工具。智能体不会自主交易，须由你在会话记录中批准交易提议。当前版本仅支持模拟交易。</translation>
-    </message>
-    <message>
-        <source>%1 of at most %2 characters.</source>
-        <translation>已输入 %1 个字符，最多 %2 个。</translation>
-    </message>
-    <message>
-        <source>Next message: %1 (%2).</source>
-        <translation>下一条消息：%1（%2）。</translation>
-    </message>
-    <message>
-        <source>Balance: %1 credits.</source>
-        <translation>余额：%1 积分。</translation>
-    </message>
-    <message>
-        <source>working…</source>
-        <translation>正在处理…</translation>
-    </message>
-    <message>
-        <source>The agent is still working in this conversation: STOP it or wait for the reply.</source>
-        <translation>智能体仍在处理此会话，请点击“停止”或等待回复。</translation>
-    </message>
-    <message>
-        <source>This message is %1 characters long; at most %2 can be sent. Shorten it, or attach long text as context.</source>
-        <translation>此消息有 %1 个字符，最多可发送 %2 个。请缩短消息，或将长文本作为上下文附加。</translation>
-    </message>
-    <message>
-        <source>Prompt templates</source>
-        <translation>提示词模板</translation>
-    </message>
-    <message>
-        <source>Mine</source>
-        <translation>我的</translation>
-    </message>
-    <message>
-        <source>Loading…</source>
-        <translation>加载中…</translation>
-    </message>
-    <message>
-        <source>No templates</source>
-        <translation>暂无模板</translation>
-    </message>
-    <message>
-        <source>All templates…</source>
-        <translation>全部模板…</translation>
-    </message>
-    <message>
-        <source>Open NEW RUN: templates with their parameters, engine and budget</source>
-        <translation>打开“新建运行”，设置模板参数、引擎和预算</translation>
-    </message>
-    <message>
-        <source>One file is attached at a time: %1. Attach the others with later messages.</source>
-        <translation>一次只能附加一个文件，已添加 %1。请在后续消息中添加其他文件。</translation>
-    </message>
-    <message>
-        <source>Optimize failed: %1</source>
-        <translation>优化失败：%1</translation>
-    </message>
-    <message>
-        <source>Type your answer to the agent... (Enter to send)</source>
-        <translation>输入给智能体的回答…（Enter 发送）</translation>
-    </message>
-    <message>
-        <source>Ask anything... (Enter to send, Shift+Enter for new line)</source>
-        <translation>输入问题…（Enter 发送，Shift+Enter 换行）</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::ChatContextPage</name>
-    <message>
-        <source>Finished</source>
-        <translation>已结束</translation>
-    </message>
-    <message>
-        <source>%1 credits</source>
-        <translation>%1 积分</translation>
-    </message>
-    <message>
-        <source>off</source>
-        <translation>关</translation>
-    </message>
-    <message>
-        <source>REPORT</source>
-        <translation>报告</translation>
-    </message>
-    <message>
-        <source>REFRESH</source>
-        <translation>刷新</translation>
-    </message>
-    <message>
-        <source>MCP servers</source>
-        <translation>MCP 服务器</translation>
-    </message>
-    <message>
-        <source> (shared)</source>
-        <translation>（共享）</translation>
-    </message>
-    <message>
-        <source>Attach a text file</source>
-        <translation>添加文本文件</translation>
-    </message>
-    <message>
-        <source>Local agent</source>
-        <translation>本地智能体</translation>
-    </message>
-    <message>
-        <source>Harness · %1</source>
-        <translation>Harness · %1</translation>
-    </message>
-    <message>
-        <source>Harness (Claude Code / Codex)</source>
-        <translation>Harness（Claude Code / Codex）</translation>
-    </message>
-    <message>
-        <source>Cloud · multi-step task</source>
-        <translation>云端 · 多步任务</translation>
-    </message>
-    <message>
-        <source>Cloud · one reply</source>
-        <translation>云端 · 单次回复</translation>
-    </message>
-    <message>
-        <source>The terminal's tools are not offered to the cloud agent right now. They are registered while Chat Mode is open or a cloud run is going.</source>
-        <translation>当前未向云端智能体提供终端工具。打开对话模式或执行云端运行时会注册工具。</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n ready</source>
-        <translation>
-            <numerusform>%n 个就绪</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>The cloud agent can call %n terminal tool(s).</source>
-        <translation>
-            <numerusform>云端智能体可调用 %n 个终端工具。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>unconfirmed</source>
-        <translation>未确认</translation>
-    </message>
-    <message>
-        <source>The tools were offered, but the server cannot say whether the agent sees them.</source>
-        <translation>工具已提供，但服务器无法确认智能体是否看得到。</translation>
-    </message>
-    <message>
-        <source>agent offline</source>
-        <translation>智能体离线</translation>
-    </message>
-    <message>
-        <source>The tools are registered, but the cloud agent service is not running right now.</source>
-        <translation>工具已注册，但云端智能体服务当前未运行。</translation>
-    </message>
-    <message>
-        <source>not registered</source>
-        <translation>未注册</translation>
-    </message>
-    <message>
-        <source>The tools are not registered with the cloud agent; the terminal retries on its own.</source>
-        <translation>工具尚未向云端智能体注册，终端将自动重试。</translation>
-    </message>
-    <message>
-        <source>unavailable</source>
-        <translation>不可用</translation>
-    </message>
-    <message>
-        <source>The server's tool bridge is temporarily unavailable.</source>
-        <translation>服务器的工具桥接服务暂不可用。</translation>
-    </message>
-    <message>
-        <source>... and %1 more</source>
-        <translation>…另有 %1 项</translation>
-    </message>
-    <message>
-        <source>Not accepted by the server:</source>
-        <translation>服务器未接受以下工具：</translation>
-    </message>
-    <message>
-        <source>TABLE</source>
-        <translation>表格</translation>
-    </message>
-    <message>
-        <source>SERIES</source>
-        <translation>序列</translation>
-    </message>
-    <message>
-        <source>JSON</source>
-        <translation>JSON</translation>
-    </message>
-    <message>
-        <source>TEXT</source>
-        <translation>文本</translation>
-    </message>
-    <message>
-        <source>IMAGE</source>
-        <translation>图片</translation>
-    </message>
-    <message>
-        <source>FILE</source>
-        <translation>文件</translation>
-    </message>
-    <message>
-        <source>Context</source>
-        <translation>上下文</translation>
-    </message>
-    <message>
-        <source>+ SYMBOL</source>
-        <translation>+ 标的</translation>
-    </message>
-    <message>
-        <source>Add a symbol the agent should focus on (the composer's picker)</source>
-        <translation>通过输入框的选择器添加需智能体关注的标的</translation>
-    </message>
-    <message>
-        <source>Attach a symbol</source>
-        <translation>添加标的</translation>
-    </message>
-    <message>
-        <source>+ FILE</source>
-        <translation>+ 文件</translation>
-    </message>
-    <message>
-        <source>Attach a text file to your next message</source>
-        <translation>为下一条消息添加文本文件</translation>
-    </message>
-    <message>
-        <source>+ MORE</source>
-        <translation>+ 更多</translation>
-    </message>
-    <message>
-        <source>Portfolio, investment profile, clipboard text…</source>
-        <translation>投资组合、投资偏好、剪贴板文本…</translation>
-    </message>
-    <message>
-        <source>More context to attach</source>
-        <translation>添加更多上下文</translation>
-    </message>
-    <message>
-        <source>SENT WITH THIS RUN</source>
-        <translation>此次运行随附的内容</translation>
-    </message>
-    <message>
-        <source>Tools</source>
-        <translation>工具</translation>
-    </message>
-    <message>
-        <source>Read the cloud agent's MCP servers again</source>
-        <translation>重新读取云端智能体的 MCP 服务器</translation>
-    </message>
-    <message>
-        <source>Refresh the MCP servers</source>
-        <translation>刷新 MCP 服务器</translation>
-    </message>
-    <message>
-        <source>Terminal tools</source>
-        <translation>终端工具</translation>
-    </message>
-    <message>
-        <source>Files</source>
-        <translation>文件</translation>
-    </message>
-    <message>
-        <source>Budget &amp; limits</source>
-        <translation>预算与限制</translation>
-    </message>
-    <message>
-        <source>Paper only: a run never places a live or broker order. Trades the agent proposes stay approval cards for the Fincept portfolio ledger, and scheduled runs refuse money actions outright.</source>
-        <translation>仅限模拟交易。运行不会提交实盘或券商订单。智能体提出的交易只会生成 Fincept 投资组合账本的审批卡片，定时运行会直接拒绝涉及资金的操作。</translation>
-    </message>
-    <message>
-        <source>Run stats</source>
-        <translation>运行统计</translation>
-    </message>
-    <message>
-        <source>State</source>
-        <translation>状态</translation>
-    </message>
-    <message>
-        <source>Engine</source>
-        <translation>引擎</translation>
-    </message>
-    <message>
-        <source>Turns</source>
-        <translation>轮次</translation>
-    </message>
-    <message>
-        <source>Tokens</source>
-        <translation>词元</translation>
-    </message>
-    <message>
-        <source>The input / output split is not reported by the service.</source>
-        <translation>服务未分别报告输入和输出用量。</translation>
-    </message>
-    <message>
-        <source>Credits</source>
-        <translation>积分</translation>
-    </message>
-    <message>
-        <source>Working time</source>
-        <translation>执行时间</translation>
-    </message>
-    <message>
-        <source>Pauses, questions to you and the queue do not count.</source>
-        <translation>不计入暂停、等待你回答和排队的时间。</translation>
-    </message>
-    <message>
-        <source>Started</source>
-        <translation>开始时间</translation>
-    </message>
-    <message>
-        <source>Steps</source>
-        <translation>步数</translation>
-    </message>
-    <message>
-        <source>Detach: no longer sent with your messages</source>
-        <translation>移除后不再随消息发送</translation>
-    </message>
-    <message>
-        <source>Detach %1</source>
-        <translation>移除 %1</translation>
-    </message>
-    <message>
-        <source>Symbol %1 goes with every message</source>
-        <translation>每条消息都会附上标的 %1</translation>
-    </message>
-    <message>
-        <source>Portfolio: %1</source>
-        <translation>投资组合：%1</translation>
-    </message>
-    <message>
-        <source>The portfolio's name goes with every message</source>
-        <translation>每条消息都会附上投资组合名称</translation>
-    </message>
-    <message>
-        <source>Profile: %1</source>
-        <translation>投资偏好：%1</translation>
-    </message>
-    <message>
-        <source>The investment profile's name goes with every message</source>
-        <translation>每条消息都会附上投资偏好名称</translation>
-    </message>
-    <message>
-        <source>Attached: %1 · %2 chars</source>
-        <translation>已附加：%1 · %2 个字符</translation>
-    </message>
-    <message>
-        <source>Inlined into your next message only</source>
-        <translation>仅插入下一条消息</translation>
-    </message>
-    <message>
-        <source>The composer is not available.</source>
-        <translation>输入框不可用。</translation>
-    </message>
-    <message>
-        <source>Nothing attached: the agent sees only what you type, the conversation and the terminal tools below.</source>
-        <translation>未附加内容。智能体只能看到你输入的内容、会话记录和下方的终端工具。</translation>
-    </message>
-    <message>
-        <source>Goes with every message until detached; an attached text goes with the next message only.</source>
-        <translation>移除前随每条消息发送，附加文本仅随下一条消息发送。</translation>
-    </message>
-    <message>
-        <source>This run was started with %1</source>
-        <translation>启动此次运行时使用了 %1</translation>
-    </message>
-    <message>
-        <source>The attachment was cut to fit the message.</source>
-        <translation>为符合消息长度限制，附件已截断。</translation>
-    </message>
-    <message>
-        <source>Terminal tools: %1</source>
-        <translation>终端工具：%1</translation>
-    </message>
-    <message>
-        <source>Reading the servers…</source>
-        <translation>正在读取服务器信息…</translation>
-    </message>
-    <message>
-        <source>not available</source>
-        <translation>不可用</translation>
-    </message>
-    <message>
-        <source>The server did not answer.</source>
-        <translation>服务器未响应。</translation>
-    </message>
-    <message>
-        <source>none connected</source>
-        <translation>尚未连接</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 of %2 connected · %n tool(s)</source>
-        <translation>
-            <numerusform>已连接 %1/%2 · %n 个工具</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 · %2 · %n tool(s)</source>
-        <translation>
-            <numerusform>%1 · %2 · %n 个工具</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%n more in the MCP section of the left rail</source>
-        <translation>
-            <numerusform>左侧栏 MCP 区域另有 %n 项</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Reports, tables and files a run produces show here.</source>
-        <translation>运行生成的报告、表格和文件将显示在这里。</translation>
-    </message>
-    <message>
-        <source>This run has produced no files yet.</source>
-        <translation>此次运行尚未生成文件。</translation>
-    </message>
-    <message>
-        <source>Open in FILES: preview, save, add to a report or send to Notes</source>
-        <translation>在“文件”中打开，可预览、保存、添加到报告或发送至笔记</translation>
-    </message>
-    <message>
-        <source>File %1, %2</source>
-        <translation>文件 %1，%2</translation>
-    </message>
-    <message numerus="yes">
-        <source>+ %n more in FILES</source>
-        <translation>
-            <numerusform>“文件”中另有 %n 项</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>No run selected.</source>
-        <translation>未选择运行。</translation>
-    </message>
-    <message>
-        <source>Next message: %1 · %2</source>
-        <translation>下一条消息：%1 · %2</translation>
-    </message>
-    <message>
-        <source>Your own model: no Fincept credits</source>
-        <translation>自有模型：不消耗 Fincept 积分</translation>
-    </message>
-    <message>
-        <source>Billed to your own API key: no Fincept credits</source>
-        <translation>使用你的 API 密钥计费，不消耗 Fincept 积分</translation>
-    </message>
-    <message>
-        <source>No time limit</source>
-        <translation>不限时</translation>
-    </message>
-    <message>
-        <source>The run stopped at its budget.</source>
-        <translation>已达到预算上限，运行已停止。</translation>
-    </message>
-    <message>
-        <source>No run selected. Send a message or pick a run in RUNS: its numbers show here.</source>
-        <translation>未选择运行。发送消息或在“运行”中选择一项，即可在此查看统计数据。</translation>
-    </message>
-    <message>
-        <source>This run was deleted.</source>
-        <translation>此次运行已删除。</translation>
-    </message>
-    <message>
-        <source>none (not billed in Fincept credits)</source>
-        <translation>无（不使用 Fincept 积分计费）</translation>
-    </message>
-    <message>
-        <source>%1 / %2 done · %3 failed</source>
-        <translation>已完成 %1 / %2 · 失败 %3</translation>
-    </message>
-    <message>
-        <source>%1 / %2 done</source>
-        <translation>已完成 %1 / %2</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::ChatMarkdown</name>
-    <message>
-        <source>image</source>
-        <translation>图片</translation>
-    </message>
-    <message>
-        <source>image: %1</source>
-        <translation>图片：%1</translation>
-    </message>
-</context>
-<context>
     <name>fincept::chat_mode::ChatMessagePanel</name>
     <message>
         <source>New Conversation</source>
@@ -10884,71 +11891,6 @@ Markets, equities, portfolio, macro insights.</source>
     <message>
         <source>Insufficient credits — this request was not run.</source>
         <translation>积分不足，未执行此请求。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::ChatModeLeftRail</name>
-    <message>
-        <source>MEMORY</source>
-        <translation>记忆</translation>
-    </message>
-    <message>
-        <source>What the cloud agent remembers about you</source>
-        <translation>云端智能体记住的个人信息</translation>
-    </message>
-    <message>
-        <source>Remote MCP tool servers of the cloud agent</source>
-        <translation>云端智能体的远程 MCP 工具服务器</translation>
-    </message>
-    <message>
-        <source>MCP servers</source>
-        <translation>MCP 服务器</translation>
-    </message>
-    <message>
-        <source>Every run: messages, tasks, scheduled runs (Alt+1)</source>
-        <translation>全部运行：消息、任务和定时运行（Alt+1）</translation>
-    </message>
-    <message>
-        <source>Your cloud conversations</source>
-        <translation>你的云端会话</translation>
-    </message>
-    <message>
-        <source>Conversations</source>
-        <translation>会话</translation>
-    </message>
-    <message>
-        <source>Runs</source>
-        <translation>运行</translation>
-    </message>
-    <message>
-        <source>Agent memory</source>
-        <translation>智能体记忆</translation>
-    </message>
-    <message>
-        <source>CHATS</source>
-        <translation>会话</translation>
-    </message>
-    <message>
-        <source>MCP</source>
-        <translation>MCP</translation>
-    </message>
-    <message>
-        <source>Left and Right arrows move between the sections</source>
-        <translation>用左右方向键切换分区</translation>
-    </message>
-    <message>
-        <source>RUNS</source>
-        <translation>运行</translation>
-    </message>
-    <message>
-        <source>RUNS · %1</source>
-        <translation>运行 · %1</translation>
-    </message>
-    <message numerus="yes">
-        <source>Runs, %n waiting for you</source>
-        <translation>
-            <numerusform>运行，%n 项等待你处理</numerusform>
-        </translation>
     </message>
 </context>
 <context>
@@ -11413,3390 +12355,10 @@ Markets, equities, portfolio, macro insights.</source>
     </message>
 </context>
 <context>
-    <name>fincept::chat_mode::ChatStartPage</name>
-    <message>
-        <source>Macro brief</source>
-        <translation>宏观简报</translation>
-    </message>
-    <message>
-        <source>CHAT MODE</source>
-        <translation>对话模式</translation>
-    </message>
-    <message>
-        <source>EQUITIES</source>
-        <translation>股票</translation>
-    </message>
-    <message>
-        <source>Earnings prep</source>
-        <translation>财报前瞻</translation>
-    </message>
-    <message>
-        <source>Consensus, guidance and what to watch before the next print.</source>
-        <translation>下次财报发布前的一致预期、业绩指引和关注重点。</translation>
-    </message>
-    <message>
-        <source>Prepare me for the next earnings report of AAPL: consensus EPS and revenue, last quarter's guidance, the key metrics to watch, recent news, and how the stock moved after the last four reports. End with a one-paragraph view.</source>
-        <translation>请为我整理 AAPL 下一期财报的看点，包括每股收益和营收的一致预期、上季度业绩指引、关键指标、近期新闻和过去四次财报发布后的股价表现。最后用一段话总结观点。</translation>
-    </message>
-    <message>
-        <source>PORTFOLIO</source>
-        <translation>投资组合</translation>
-    </message>
-    <message>
-        <source>Portfolio review</source>
-        <translation>投资组合回顾</translation>
-    </message>
-    <message>
-        <source>Allocation, concentration, winners and losers, rebalancing ideas.</source>
-        <translation>资产配置、集中度、盈亏表现与再平衡思路。</translation>
-    </message>
-    <message>
-        <source>Review my portfolio: allocation by sector and asset class, concentration in single names, the biggest winners and losers, key risk figures, and three concrete rebalancing ideas with their trade-offs.</source>
-        <translation>请回顾我的投资组合，包括行业及资产类别配置、单只标的集中度、盈亏最大的持仓和关键风险指标。提出三项具体的再平衡建议并说明各自的利弊。</translation>
-    </message>
-    <message>
-        <source>MARKETS</source>
-        <translation>市场</translation>
-    </message>
-    <message>
-        <source>Sector screen</source>
-        <translation>行业筛选</translation>
-    </message>
-    <message>
-        <source>Rank a sector's largest names on valuation, growth and momentum.</source>
-        <translation>按估值、增长和动量对行业内市值最大的公司排序。</translation>
-    </message>
-    <message>
-        <source>Screen the US semiconductor sector: compare the ten largest names on P/E, EV/EBITDA, revenue growth, operating margin and 3-month performance in one table, then rank them and explain the top three.</source>
-        <translation>请筛选美国半导体行业市值最大的十家公司，用一张表比较 P/E、EV/EBITDA、营收增速、营业利润率和近三个月表现，给出排名并说明前三名的理由。</translation>
-    </message>
-    <message>
-        <source>Backtest idea</source>
-        <translation>回测思路</translation>
-    </message>
-    <message>
-        <source>STRATEGY</source>
-        <translation>策略</translation>
-    </message>
-    <message>
-        <source>Turn an idea into rules, data, benchmark and metrics to test.</source>
-        <translation>将想法转化为可检验的规则、数据、基准和指标。</translation>
-    </message>
-    <message>
-        <source>Design a simple momentum strategy for large-cap US equities: state the entry and exit rules, position sizing, the data and period to use, the benchmark, and the metrics that would show it works. Point out the main risks of overfitting.</source>
-        <translation>请为美国大盘股设计一套简单的动量策略，说明入场和离场规则、仓位大小、所用数据和时段、比较基准，以及判断策略是否有效的指标。指出主要的过拟合风险。</translation>
-    </message>
-    <message>
-        <source>MACRO</source>
-        <translation>宏观</translation>
-    </message>
-    <message>
-        <source>Rates, inflation, central banks, FX and commodities this week.</source>
-        <translation>本周利率、通胀、央行、外汇和大宗商品动态。</translation>
-    </message>
-    <message>
-        <source>Write a macro brief for this week: rates and the yield curve, inflation data, the central bank calendar, FX and commodities, and what each means for equities. Keep it to one page with a short table of the key numbers.</source>
-        <translation>请撰写本周宏观简报，涵盖利率和收益率曲线、通胀数据、央行日程、外汇及大宗商品，并说明各项对股市的影响。限一页，附关键数据简表。</translation>
-    </message>
-    <message>
-        <source>RISK</source>
-        <translation>风险</translation>
-    </message>
-    <message>
-        <source>Risk check</source>
-        <translation>风险检查</translation>
-    </message>
-    <message>
-        <source>Volatility, beta, drawdown, VaR and what drives the risk.</source>
-        <translation>波动率、贝塔系数、回撤、VaR 和主要风险来源。</translation>
-    </message>
-    <message>
-        <source>Run a risk check on my portfolio: volatility, beta to the market, maximum drawdown, 1-day Value at Risk, and the positions that drive most of the risk. Suggest how to cut the largest risk without changing the overall exposure much.</source>
-        <translation>请检查我的投资组合风险，包括波动率、相对市场的贝塔系数、最大回撤、单日在险价值（VaR）和主要风险来源持仓。说明如何在大致维持整体敞口的同时降低最大的风险。</translation>
-    </message>
-    <message>
-        <source>LOCAL</source>
-        <translation>本地</translation>
-    </message>
-    <message>
-        <source>HARNESS</source>
-        <translation>Harness</translation>
-    </message>
-    <message>
-        <source>CLOUD</source>
-        <translation>云端</translation>
-    </message>
-    <message>
-        <source>Fills the message box; nothing is sent.</source>
-        <translation>仅填入输入框，不会发送。</translation>
-    </message>
-    <message>
-        <source>USE ▸</source>
-        <translation>使用 ▸</translation>
-    </message>
-    <message>
-        <source>Untitled run</source>
-        <translation>未命名运行</translation>
-    </message>
-    <message>
-        <source>FINCEPT AGENT</source>
-        <translation>Fincept 智能体</translation>
-    </message>
-    <message>
-        <source>Long-running finance tasks with an agent: it plans, uses the terminal's tools, asks before it acts, and keeps going while you work elsewhere. Pick an example or type below.</source>
-        <translation>智能体可持续处理金融任务，制定计划、使用终端工具、在行动前征求你的许可，并在你处理其他工作时继续运行。选择示例或在下方输入内容。</translation>
-    </message>
-    <message>
-        <source>Start with an example</source>
-        <translation>从示例开始</translation>
-    </message>
-    <message>
-        <source>FILLS THE MESSAGE BOX — NOTHING IS SENT</source>
-        <translation>仅填入输入框，不会发送</translation>
-    </message>
-    <message>
-        <source>Recent runs</source>
-        <translation>最近运行</translation>
-    </message>
-    <message>
-        <source>BROWSE TEMPLATES</source>
-        <translation>浏览模板</translation>
-    </message>
-    <message>
-        <source>Task templates with parameters, engine and budget (NEW RUN)</source>
-        <translation>任务模板、参数、引擎和预算（新建运行）</translation>
-    </message>
-    <message>
-        <source>Browse task templates</source>
-        <translation>浏览任务模板</translation>
-    </message>
-    <message>
-        <source>Set up</source>
-        <translation>配置</translation>
-    </message>
-    <message>
-        <source>Loading runs…</source>
-        <translation>正在加载运行记录…</translation>
-    </message>
-    <message>
-        <source>No runs yet. Every message you send is a run: it keeps going while you work elsewhere, and you can follow, pause or retry it from the RUNS list.</source>
-        <translation>暂无运行记录。每条消息都会启动一次运行。处理其他工作时，运行仍会继续。你可在“运行”列表中查看进度、暂停或重试。</translation>
-    </message>
-    <message>
-        <source>%1 RUNS · %2 NEED YOU</source>
-        <translation>%1 次运行 · %2 项待处理</translation>
-    </message>
-    <message>
-        <source>%1 RUNS</source>
-        <translation>%1 次运行</translation>
-    </message>
-    <message>
-        <source>Checking sign-in…</source>
-        <translation>正在检查登录状态…</translation>
-    </message>
-    <message>
-        <source>Cloud runs start once your sign-in is confirmed.</source>
-        <translation>确认登录后即可启动云端运行。</translation>
-    </message>
-    <message>
-        <source>Sign in for the cloud agent</source>
-        <translation>登录以使用云端智能体</translation>
-    </message>
-    <message>
-        <source>SIGN IN</source>
-        <translation>登录</translation>
-    </message>
-    <message>
-        <source>Set up a model (optional, for the local agent)</source>
-        <translation>配置模型（可选，供本地智能体使用）</translation>
-    </message>
-    <message>
-        <source>The local agent runs on your own LLM profile; none is configured.</source>
-        <translation>本地智能体需要使用你的 LLM 配置，目前尚未配置。</translation>
-    </message>
-    <message>
-        <source>OPEN SETTINGS &gt; LLM CONFIGURATION</source>
-        <translation>打开设置 › LLM 配置</translation>
-    </message>
-    <message>
-        <source>Connect a coding agent (optional)</source>
-        <translation>连接编程助手（可选）</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n ITEM(S)</source>
-        <translation>
-            <numerusform>%n 项</numerusform>
-        </translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::ComposerContextBar</name>
-    <message>
-        <source>No portfolios yet</source>
-        <translation>暂无投资组合</translation>
-    </message>
-    <message>
-        <source>Remove %1</source>
-        <translation>移除 %1</translation>
-    </message>
-    <message>
-        <source>Symbol…</source>
-        <translation>标的代码…</translation>
-    </message>
-    <message>
-        <source>Portfolio</source>
-        <translation>投资组合</translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>取消</translation>
-    </message>
-    <message>
-        <source>Symbol: ticker, name or ISIN</source>
-        <translation>标的：代码、名称或 ISIN</translation>
-    </message>
-    <message>
-        <source>Attach a text file</source>
-        <translation>添加文本文件</translation>
-    </message>
-    <message>
-        <source>Investment profile</source>
-        <translation>投资偏好</translation>
-    </message>
-    <message>
-        <source>Loading…</source>
-        <translation>加载中…</translation>
-    </message>
-    <message>
-        <source>Local agent</source>
-        <translation>本地智能体</translation>
-    </message>
-    <message>
-        <source>Harness · %1</source>
-        <translation>Harness · %1</translation>
-    </message>
-    <message>
-        <source>Cloud · multi-step task</source>
-        <translation>云端 · 多步任务</translation>
-    </message>
-    <message>
-        <source>Cloud · one reply</source>
-        <translation>云端 · 单次回复</translation>
-    </message>
-    <message>
-        <source>Symbol %1 goes with every message</source>
-        <translation>每条消息都会附上标的 %1</translation>
-    </message>
-    <message>
-        <source>Portfolio: %1</source>
-        <translation>投资组合：%1</translation>
-    </message>
-    <message>
-        <source>The portfolio's name goes with every message</source>
-        <translation>每条消息都会附上投资组合名称</translation>
-    </message>
-    <message>
-        <source>Profile: %1</source>
-        <translation>投资偏好：%1</translation>
-    </message>
-    <message>
-        <source>Attached: %1 · %2 chars</source>
-        <translation>已附加：%1 · %2 个字符</translation>
-    </message>
-    <message>
-        <source>The server did not answer.</source>
-        <translation>服务器未响应。</translation>
-    </message>
-    <message>
-        <source>Harness</source>
-        <translation>Harness</translation>
-    </message>
-    <message>
-        <source>The cloud agent plans the task, works through it one step (one agent turn) at a time and writes a final synthesis. Stops at its budget.</source>
-        <translation>云端智能体会制定计划，每次执行一步（计一轮交互），最后撰写总结。达到预算上限时停止。</translation>
-    </message>
-    <message>
-        <source>The terminal's own agentic engine with your LLM profile: no Fincept credits, steps without tool details.</source>
-        <translation>终端内置智能体引擎使用你的 LLM 配置，不消耗 Fincept 积分，步骤中不显示工具详情。</translation>
-    </message>
-    <message>
-        <source>Your agent harness (Claude Code or Codex) works through the task in its own loop with the terminal's tools, read-only and paper only. No Fincept credits: it is billed to your own API key. It cannot pause; cancel stops it.</source>
-        <translation>你的 Harness（Claude Code 或 Codex）使用终端工具自主分步执行任务，只读访问且仅限模拟交易。使用你的 API 密钥计费，不消耗 Fincept 积分。无法暂停，取消即可停止。</translation>
-    </message>
-    <message>
-        <source>One reply of the Fincept cloud agent (one agent turn, about 5 credits).</source>
-        <translation>Fincept 云端智能体的单次回复（计一轮交互，约 5 积分）。</translation>
-    </message>
-    <message>
-        <source>The file could not be opened: %1</source>
-        <translation>无法打开文件：%1</translation>
-    </message>
-    <message>
-        <source>This is not a text file. Attach plain text (.txt, .md, .csv, .json …).</source>
-        <translation>该文件不是文本文件。请添加纯文本文件（.txt、.md、.csv、.json 等）。</translation>
-    </message>
-    <message>
-        <source>Symbol to add as context</source>
-        <translation>添加到上下文的标的</translation>
-    </message>
-    <message>
-        <source>Pick a symbol from the list (Enter); Esc closes</source>
-        <translation>从列表选择标的（Enter），按 Esc 关闭</translation>
-    </message>
-    <message>
-        <source>The attached text was sent with your message.</source>
-        <translation>附加文本已随消息发送。</translation>
-    </message>
-    <message>
-        <source>+ CONTEXT</source>
-        <translation>+ 上下文</translation>
-    </message>
-    <message>
-        <source>Add a symbol, portfolio, investment profile or a text file to your messages. Chips go with every message until removed; an attached text goes with the next message only.</source>
-        <translation>在消息中添加标的、投资组合、投资偏好或文本文件。移除标签前，每条消息都会附上对应内容。附加文本仅随下一条消息发送。</translation>
-    </message>
-    <message>
-        <source>Add context to the message</source>
-        <translation>为消息添加上下文</translation>
-    </message>
-    <message>
-        <source>Engine for the next message</source>
-        <translation>下一条消息使用的引擎</translation>
-    </message>
-    <message>
-        <source>RUN AS TASK</source>
-        <translation>作为任务运行</translation>
-    </message>
-    <message>
-        <source>Run the next message as a multi-step task</source>
-        <translation>将下一条消息作为多步任务运行</translation>
-    </message>
-    <message>
-        <source>Max credits</source>
-        <translation>积分上限</translation>
-    </message>
-    <message>
-        <source>Max steps</source>
-        <translation>步数上限</translation>
-    </message>
-    <message>
-        <source>Max minutes</source>
-        <translation>分钟上限</translation>
-    </message>
-    <message>
-        <source>no limit</source>
-        <translation>不限</translation>
-    </message>
-    <message>
-        <source>The run stops before a turn that would go over this many credits</source>
-        <translation>若下一轮会超出积分上限，运行将在该轮开始前停止</translation>
-    </message>
-    <message>
-        <source>auto</source>
-        <translation>自动</translation>
-    </message>
-    <message>
-        <source>The most steps the plan may have (auto: up to %1)</source>
-        <translation>计划允许的最多步数（自动：最多 %1 步）</translation>
-    </message>
-    <message>
-        <source>Working time; pauses and questions to you do not count</source>
-        <translation>实际执行时间，不计入暂停和等待你回答的时间</translation>
-    </message>
-    <message>
-        <source>DEFAULT</source>
-        <translation>默认</translation>
-    </message>
-    <message>
-        <source>%1 credits, %2 steps, no time limit</source>
-        <translation>%1 积分，%2 步，不限时</translation>
-    </message>
-    <message>
-        <source>START</source>
-        <translation>开始</translation>
-    </message>
-    <message>
-        <source>CHANGE BUDGET</source>
-        <translation>修改预算</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>移除</translation>
-    </message>
-    <message>
-        <source>The investment profile's name goes with every message. The profile the agent applies is the one picked in the header.</source>
-        <translation>每条消息都会附上投资偏好名称。智能体实际采用的是顶部栏中选择的投资偏好。</translation>
-    </message>
-    <message>
-        <source>Inlined into your next message (at most %1 characters).</source>
-        <translation>插入下一条消息（最多 %1 个字符）。</translation>
-    </message>
-    <message>
-        <source> (cut)</source>
-        <translation>（已截断）</translation>
-    </message>
-    <message>
-        <source>The file has about %1 characters: only the first %2 are sent.</source>
-        <translation>文件约有 %1 个字符，仅发送前 %2 个。</translation>
-    </message>
-    <message>
-        <source>Harness — %1</source>
-        <translation>Harness — %1</translation>
-    </message>
-    <message>
-        <source>%1 — not available yet</source>
-        <translation>%1 — 暂不可用</translation>
-    </message>
-    <message>
-        <source>Harness unavailable: %1</source>
-        <translation>Harness 不可用：%1</translation>
-    </message>
-    <message>
-        <source>A local agent run is always a multi-step task.</source>
-        <translation>本地智能体始终执行多步任务。</translation>
-    </message>
-    <message>
-        <source>A harness run is always a task.</source>
-        <translation>Harness 始终以任务方式运行。</translation>
-    </message>
-    <message>
-        <source>Send the next message as a planned multi-step task instead of one reply. It keeps going while you work elsewhere; follow it in PLAN and ACTIVITY.</source>
-        <translation>将下一条消息作为有计划的多步任务运行。处理其他工作时，任务仍会继续。可在“计划”和“活动”中查看进度。</translation>
-    </message>
-    <message>
-        <source>BUDGET · %1 ▾</source>
-        <translation>预算 · %1 ▾</translation>
-    </message>
-    <message>
-        <source>The run stops after its steps (your own model, no credits). Click to change the budget.</source>
-        <translation>步骤完成后运行停止（自有模型，不消耗积分）。点击修改预算。</translation>
-    </message>
-    <message>
-        <source>The harness stops at the time limit (no Fincept credits; your API key is billed). Click to change the budget.</source>
-        <translation>达到时限时 Harness 停止（使用你的 API 密钥计费，不消耗 Fincept 积分）。点击修改预算。</translation>
-    </message>
-    <message>
-        <source>A multi-step run costs about (steps + 2) × %1 credits: a plan turn, one turn per step and a synthesis. It stops at whichever budget limit comes first. Click to change the budget.</source>
-        <translation>多步运行约消耗（步数 + 2）× %1 积分，含规划一轮、每步一轮及总结一轮。达到任一预算上限即停止。点击修改预算。</translation>
-    </message>
-    <message>
-        <source>Type a ticker the agent should focus on</source>
-        <translation>输入希望智能体关注的标的代码</translation>
-    </message>
-    <message>
-        <source>Reading the file…</source>
-        <translation>正在读取文件…</translation>
-    </message>
-    <message>
-        <source>Attach a text file…</source>
-        <translation>添加文本文件…</translation>
-    </message>
-    <message>
-        <source>Plain text up to %1 characters, inlined into your next message</source>
-        <translation>最多 %1 个字符的纯文本，将插入下一条消息</translation>
-    </message>
-    <message>
-        <source>Attach the clipboard text</source>
-        <translation>附加剪贴板文本</translation>
-    </message>
-    <message>
-        <source>Inline the copied text into your next message</source>
-        <translation>将复制的文本插入下一条消息</translation>
-    </message>
-    <message>
-        <source>The clipboard holds no text</source>
-        <translation>剪贴板中没有文本</translation>
-    </message>
-    <message>
-        <source>The clipboard holds no text.</source>
-        <translation>剪贴板中没有文本。</translation>
-    </message>
-    <message>
-        <source>clipboard</source>
-        <translation>剪贴板</translation>
-    </message>
-    <message>
-        <source>Remove all context</source>
-        <translation>移除全部上下文</translation>
-    </message>
-    <message>
-        <source>No context added</source>
-        <translation>未添加上下文</translation>
-    </message>
-    <message>
-        <source>Portfolios could not be loaded</source>
-        <translation>无法加载投资组合</translation>
-    </message>
-    <message>
-        <source>Try again</source>
-        <translation>重试</translation>
-    </message>
-    <message>
-        <source>Create one in the Portfolio screen</source>
-        <translation>请在“投资组合”页面创建</translation>
-    </message>
-    <message>
-        <source>Profiles could not be loaded</source>
-        <translation>无法加载投资偏好</translation>
-    </message>
-    <message>
-        <source>No investment profiles</source>
-        <translation>暂无投资偏好</translation>
-    </message>
-    <message>
-        <source>Create profiles on the Fincept website</source>
-        <translation>请在 Fincept 网站创建投资偏好</translation>
-    </message>
-    <message>
-        <source>%1 (default)</source>
-        <translation>%1（默认）</translation>
-    </message>
-    <message>
-        <source>Text files (*.txt *.md *.csv *.tsv *.json *.log *.xml *.yaml *.yml)</source>
-        <translation>文本文件 (*.txt *.md *.csv *.tsv *.json *.log *.xml *.yaml *.yml)</translation>
-    </message>
-    <message>
-        <source>All files (*)</source>
-        <translation>所有文件 (*)</translation>
-    </message>
-    <message>
-        <source>Still reading the previous file…</source>
-        <translation>仍在读取上一个文件…</translation>
-    </message>
-    <message>
-        <source>The file is empty.</source>
-        <translation>文件为空。</translation>
-    </message>
-    <message>
-        <source>Only the first %1 characters are attached.</source>
-        <translation>仅附加前 %1 个字符。</translation>
-    </message>
-    <message>
-        <source>pasted text</source>
-        <translation>粘贴的文本</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::NewRunDialog</name>
-    <message>
-        <source>DELETE</source>
-        <translation>删除</translation>
-    </message>
-    <message>
-        <source>SAVE</source>
-        <translation>保存</translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>取消</translation>
-    </message>
-    <message>
-        <source>KEEP</source>
-        <translation>保留</translation>
-    </message>
-    <message>
-        <source>TEMPLATES</source>
-        <translation>模板</translation>
-    </message>
-    <message>
-        <source>CHANGE BUDGET</source>
-        <translation>修改预算</translation>
-    </message>
-    <message>
-        <source>%1 (mine)</source>
-        <translation>%1（我的）</translation>
-    </message>
-    <message>
-        <source>My task</source>
-        <translation>我的任务</translation>
-    </message>
-    <message>
-        <source>Delete your template “%1”? Schedules that use it keep their last task text.</source>
-        <translation>删除你的模板“%1”吗？使用该模板的定时任务会保留上次的任务文本。</translation>
-    </message>
-    <message>
-        <source>New run</source>
-        <translation>新建运行</translation>
-    </message>
-    <message>
-        <source>SAVE AS TEMPLATE</source>
-        <translation>另存为模板</translation>
-    </message>
-    <message>
-        <source>Keep this task (text, parameters, engine and budget) as your own template</source>
-        <translation>将此任务的文本、参数、引擎和预算保存为个人模板</translation>
-    </message>
-    <message>
-        <source>Template name</source>
-        <translation>模板名称</translation>
-    </message>
-    <message>
-        <source>START ANYWAY</source>
-        <translation>仍要启动</translation>
-    </message>
-    <message>
-        <source>SCHEDULE…</source>
-        <translation>定时运行…</translation>
-    </message>
-    <message>
-        <source>Run this task on a schedule instead (daily, weekly, every few hours)</source>
-        <translation>按设定的时间运行此任务（每天、每周或每隔几小时）</translation>
-    </message>
-    <message>
-        <source>START NOW</source>
-        <translation>立即启动</translation>
-    </message>
-    <message>
-        <source>Task templates</source>
-        <translation>任务模板</translation>
-    </message>
-    <message>
-        <source>Start from scratch</source>
-        <translation>从头开始</translation>
-    </message>
-    <message>
-        <source>Custom task</source>
-        <translation>自定义任务</translation>
-    </message>
-    <message>
-        <source>Describe a task in your own words</source>
-        <translation>用自己的话描述任务</translation>
-    </message>
-    <message>
-        <source>My templates</source>
-        <translation>我的模板</translation>
-    </message>
-    <message>
-        <source>Start the run now; follow it in RUNS, PLAN and ACTIVITY</source>
-        <translation>立即启动运行，可在“运行”“计划”和“活动”中查看进度</translation>
-    </message>
-    <message>
-        <source>Fix what is listed above first</source>
-        <translation>请先解决上方列出的问题</translation>
-    </message>
-    <message>
-        <source>Preparing the task…</source>
-        <translation>正在准备任务…</translation>
-    </message>
-    <message>
-        <source>Your own task.</source>
-        <translation>你的自定义任务。</translation>
-    </message>
-    <message>
-        <source>Template saved.</source>
-        <translation>模板已保存。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::RunActivityView</name>
-    <message>
-        <source>FAILED</source>
-        <translation>失败</translation>
-    </message>
-    <message>
-        <source>PLAN</source>
-        <translation>计划</translation>
-    </message>
-    <message>
-        <source>ANSWER</source>
-        <translation>回答</translation>
-    </message>
-    <message>
-        <source>FILE</source>
-        <translation>文件</translation>
-    </message>
-    <message>
-        <source>This run was deleted.</source>
-        <translation>此次运行已删除。</translation>
-    </message>
-    <message>
-        <source>WINDOW</source>
-        <translation>窗口</translation>
-    </message>
-    <message>
-        <source>STEP</source>
-        <translation>步骤</translation>
-    </message>
-    <message>
-        <source>DONE</source>
-        <translation>已完成</translation>
-    </message>
-    <message>
-        <source>SKIPPED</source>
-        <translation>已跳过</translation>
-    </message>
-    <message>
-        <source>THINK</source>
-        <translation>思考</translation>
-    </message>
-    <message>
-        <source>TOOL</source>
-        <translation>工具</translation>
-    </message>
-    <message>
-        <source>OUTPUT</source>
-        <translation>输出</translation>
-    </message>
-    <message>
-        <source>AGENTS</source>
-        <translation>智能体</translation>
-    </message>
-    <message>
-        <source>ASKS</source>
-        <translation>提问</translation>
-    </message>
-    <message>
-        <source>APPROVAL</source>
-        <translation>审批</translation>
-    </message>
-    <message>
-        <source>DECIDED</source>
-        <translation>已决定</translation>
-    </message>
-    <message>
-        <source>USAGE</source>
-        <translation>用量</translation>
-    </message>
-    <message>
-        <source>NOTE</source>
-        <translation>备注</translation>
-    </message>
-    <message>
-        <source>ERROR</source>
-        <translation>错误</translation>
-    </message>
-    <message>
-        <source>RESULT</source>
-        <translation>结果</translation>
-    </message>
-    <message>
-        <source>STATUS</source>
-        <translation>状态</translation>
-    </message>
-    <message>
-        <source>no result</source>
-        <translation>无结果</translation>
-    </message>
-    <message>
-        <source>running…</source>
-        <translation>正在运行…</translation>
-    </message>
-    <message>
-        <source>answered</source>
-        <translation>已回答</translation>
-    </message>
-    <message>
-        <source>decided</source>
-        <translation>已决定</translation>
-    </message>
-    <message>
-        <source>Several runs were going: this terminal tool call may belong to another of them.</source>
-        <translation>当时有多次运行同时进行，此终端工具调用可能属于另一次运行。</translation>
-    </message>
-    <message>
-        <source>… %1 more characters: copy the event to get all of it</source>
-        <translation>…还有 %1 个字符，复制事件可获取完整内容</translation>
-    </message>
-    <message>
-        <source>DETAILS</source>
-        <translation>详情</translation>
-    </message>
-    <message>
-        <source>Show detail rows (model calls, token updates, connection notes), collapsed to one line</source>
-        <translation>显示详情行（模型调用、词元用量更新、连接说明），每项折叠为一行</translation>
-    </message>
-    <message>
-        <source>Keep the newest event in view (End). Scrolling up turns it off.</source>
-        <translation>跟踪最新事件（End）。向上滚动可关闭。</translation>
-    </message>
-    <message>
-        <source>COPY ALL</source>
-        <translation>全部复制</translation>
-    </message>
-    <message>
-        <source>Copy every shown event as text</source>
-        <translation>将当前显示的所有事件复制为文本</translation>
-    </message>
-    <message>
-        <source>Run activity</source>
-        <translation>运行活动</translation>
-    </message>
-    <message>
-        <source>Space or Enter expands an event, Ctrl+C copies the selected events, End follows the newest one.</source>
-        <translation>空格或 Enter 展开事件，Ctrl+C 复制选中事件，End 跟踪最新事件。</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n event(s)</source>
-        <translation>
-            <numerusform>%n 个事件</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>FOLLOW</source>
-        <translation>跟踪</translation>
-    </message>
-    <message>
-        <source>FOLLOW · %1 NEW</source>
-        <translation>跟踪 · %1 条新事件</translation>
-    </message>
-    <message>
-        <source>Loading activity…</source>
-        <translation>正在加载活动…</translation>
-    </message>
-    <message>
-        <source>No activity was recorded for this run.</source>
-        <translation>此次运行没有活动记录。</translation>
-    </message>
-    <message>
-        <source>No activity yet: events appear here as the run works.</source>
-        <translation>暂无活动。运行过程中会在这里显示事件。</translation>
-    </message>
-    <message>
-        <source>Show result / save as artefact</source>
-        <translation>显示结果 / 保存为产物</translation>
-    </message>
-    <message>
-        <source>Copy event</source>
-        <translation>复制事件</translation>
-    </message>
-    <message>
-        <source>Copy selected events</source>
-        <translation>复制选中事件</translation>
-    </message>
-    <message>
-        <source>Copy all</source>
-        <translation>全部复制</translation>
-    </message>
-    <message>
-        <source>Expand all</source>
-        <translation>全部展开</translation>
-    </message>
-    <message>
-        <source>Collapse all</source>
-        <translation>全部折叠</translation>
-    </message>
-    <message>
-        <source>No run selected.
-
-The ACTIVITY of a run lists every step, tool call, question and result as it happens.</source>
-        <translation>未选择运行。
-
-“活动”会实时列出每个步骤、工具调用、问题和结果。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::RunArtefactsPanel</name>
-    <message>
-        <source>PIN</source>
-        <translation>置顶</translation>
-    </message>
-    <message>
-        <source>UNPIN</source>
-        <translation>取消置顶</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>删除</translation>
-    </message>
-    <message>
-        <source>COPY</source>
-        <translation>复制</translation>
-    </message>
-    <message>
-        <source>PINNED</source>
-        <translation>已置顶</translation>
-    </message>
-    <message>
-        <source>KEEP</source>
-        <translation>保留</translation>
-    </message>
-    <message>
-        <source>Saving…</source>
-        <translation>正在保存…</translation>
-    </message>
-    <message>
-        <source>Loading…</source>
-        <translation>加载中…</translation>
-    </message>
-    <message>
-        <source>All files (*)</source>
-        <translation>所有文件 (*)</translation>
-    </message>
-    <message>
-        <source>deleted run</source>
-        <translation>已删除的运行</translation>
-    </message>
-    <message>
-        <source>final</source>
-        <translation>最终结果</translation>
-    </message>
-    <message>
-        <source>step %1</source>
-        <translation>第 %1 步</translation>
-    </message>
-    <message>
-        <source>tool %1</source>
-        <translation>工具 %1</translation>
-    </message>
-    <message>
-        <source>Not enough points to draw.</source>
-        <translation>数据点不足，无法绘图。</translation>
-    </message>
-    <message>
-        <source>No numeric column to draw.</source>
-        <translation>没有可绘图的数值列。</translation>
-    </message>
-    <message>
-        <source>No application could open %1.</source>
-        <translation>没有应用可打开 %1。</translation>
-    </message>
-    <message>
-        <source>THIS RUN</source>
-        <translation>此次运行</translation>
-    </message>
-    <message>
-        <source>Reports, tables and results of the selected run</source>
-        <translation>所选运行的报告、表格和结果</translation>
-    </message>
-    <message>
-        <source>PINNED · %1</source>
-        <translation>已置顶 · %1</translation>
-    </message>
-    <message>
-        <source>Pinned artefacts of every run — kept when their run is deleted</source>
-        <translation>所有运行中已置顶的产物，删除运行后仍保留</translation>
-    </message>
-    <message>
-        <source>OPEN</source>
-        <translation>打开</translation>
-    </message>
-    <message>
-        <source>SAVE AS…</source>
-        <translation>另存为…</translation>
-    </message>
-    <message>
-        <source>SEND TO NOTES</source>
-        <translation>发送至笔记</translation>
-    </message>
-    <message>
-        <source>Run artefacts</source>
-        <translation>运行产物</translation>
-    </message>
-    <message>
-        <source>Artefact preview</source>
-        <translation>产物预览</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n artefact(s)</source>
-        <translation>
-            <numerusform>%n 项产物</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>No pinned artefacts</source>
-        <translation>暂无置顶产物</translation>
-    </message>
-    <message>
-        <source>Pin a report or table to keep it when its run is deleted. Pinned artefacts of every run are listed here.</source>
-        <translation>置顶报告或表格后，删除运行时仍会保留。所有运行中已置顶的产物都会列在这里。</translation>
-    </message>
-    <message>
-        <source>NEW RUN</source>
-        <translation>新建运行</translation>
-    </message>
-    <message>
-        <source>Artefacts</source>
-        <translation>产物</translation>
-    </message>
-    <message>
-        <source>Reports, tables and results a run produces are kept here — select a run in RUNS, or start a task.</source>
-        <translation>运行生成的报告、表格和结果保存在这里。请从“运行”中选择一项，或启动任务。</translation>
-    </message>
-    <message>
-        <source>SHOW PINNED (%1)</source>
-        <translation>显示已置顶项（%1）</translation>
-    </message>
-    <message>
-        <source>Nothing yet</source>
-        <translation>暂无内容</translation>
-    </message>
-    <message>
-        <source>Each step's deliverable and its tables appear here as the step finishes; the final report when the run ends.</source>
-        <translation>每步完成后，这里会显示相应的结果及表格。运行结束后会显示最终报告。</translation>
-    </message>
-    <message>
-        <source>When the reply is complete you can keep it here as a report.</source>
-        <translation>回复完成后，可在这里将它保存为报告。</translation>
-    </message>
-    <message>
-        <source>No artefacts</source>
-        <translation>暂无产物</translation>
-    </message>
-    <message>
-        <source>This reply's answer is in the conversation. Keep it as a Markdown report to export it, add it to a report or send it to Notes.</source>
-        <translation>本次回复在会话中。保存为 Markdown 报告后，即可导出、添加到报告或发送至笔记。</translation>
-    </message>
-    <message>
-        <source>SAVE REPLY AS ARTEFACT</source>
-        <translation>将回复保存为产物</translation>
-    </message>
-    <message>
-        <source>This run ended without a result to keep.</source>
-        <translation>此次运行已结束，没有可保存的结果。</translation>
-    </message>
-    <message>
-        <source>This artefact cannot be shown.</source>
-        <translation>无法显示此产物。</translation>
-    </message>
-    <message>
-        <source>%1 rows × %2 columns — click a column to sort</source>
-        <translation>%1 行 × %2 列，点击列标题排序</translation>
-    </message>
-    <message>
-        <source>The preview shows the beginning; open or save the file for all of it.</source>
-        <translation>预览仅显示开头部分。请打开或保存文件查看全文。</translation>
-    </message>
-    <message>
-        <source>Nothing to preview.</source>
-        <translation>没有可预览的内容。</translation>
-    </message>
-    <message>
-        <source>No preview for this file type — OPEN shows it in its application.</source>
-        <translation>此类文件不支持预览，点击“打开”可在相应应用中查看。</translation>
-    </message>
-    <message>
-        <source>This artefact has no file of its own</source>
-        <translation>此产物没有独立文件</translation>
-    </message>
-    <message>
-        <source>Open %1 in its application</source>
-        <translation>在相应应用中打开 %1</translation>
-    </message>
-    <message>
-        <source>Save a copy (tables as CSV or Excel, reports as Markdown)</source>
-        <translation>保存副本（表格保存为 CSV 或 Excel，报告保存为 Markdown）</translation>
-    </message>
-    <message>
-        <source>Copy to the clipboard (tables tab-separated, for spreadsheets)</source>
-        <translation>复制到剪贴板（表格以制表符分隔，适用于电子表格）</translation>
-    </message>
-    <message>
-        <source>Wait for the preview to load</source>
-        <translation>请等待预览加载完成</translation>
-    </message>
-    <message>
-        <source>This file cannot go into a report — OPEN or SAVE AS… instead</source>
-        <translation>此文件无法添加到报告，请使用“打开”或“另存为…”</translation>
-    </message>
-    <message>
-        <source>Add it to the report open in the Report Builder; the arrow picks another report or a new one</source>
-        <translation>添加到报告生成器中当前打开的报告。点击箭头可选择其他报告或新建报告</translation>
-    </message>
-    <message>
-        <source>Images cannot be sent to Notes</source>
-        <translation>图片无法发送至笔记</translation>
-    </message>
-    <message>
-        <source>Create a note with this content and a link back to the run</source>
-        <translation>使用此内容创建笔记并附上返回此次运行的链接</translation>
-    </message>
-    <message>
-        <source>Unpinned, it is deleted with its run</source>
-        <translation>取消置顶后，将随运行一起删除</translation>
-    </message>
-    <message>
-        <source>Keep it when its run is deleted and when old artefacts are cleaned up</source>
-        <translation>删除运行或清理旧产物时保留此项</translation>
-    </message>
-    <message>
-        <source>Delete this artefact and its file (Del)</source>
-        <translation>删除此产物及其文件（Del）</translation>
-    </message>
-    <message>
-        <source>CSV (*.csv)</source>
-        <translation>CSV 文件 (*.csv)</translation>
-    </message>
-    <message>
-        <source>Excel workbook (*.xlsx)</source>
-        <translation>Excel 工作簿 (*.xlsx)</translation>
-    </message>
-    <message>
-        <source>JSON (*.json)</source>
-        <translation>JSON 文件 (*.json)</translation>
-    </message>
-    <message>
-        <source>Markdown table (*.md)</source>
-        <translation>Markdown 表格 (*.md)</translation>
-    </message>
-    <message>
-        <source>Markdown (*.md)</source>
-        <translation>Markdown 文件 (*.md)</translation>
-    </message>
-    <message>
-        <source>Text (*.txt)</source>
-        <translation>文本文件 (*.txt)</translation>
-    </message>
-    <message>
-        <source>Save artefact</source>
-        <translation>保存产物</translation>
-    </message>
-    <message>
-        <source>Saved to %1</source>
-        <translation>已保存至 %1</translation>
-    </message>
-    <message>
-        <source>Copied to the clipboard.</source>
-        <translation>已复制到剪贴板。</translation>
-    </message>
-    <message>
-        <source>Saved as a note (tag agent-run).</source>
-        <translation>已保存为笔记（标签 agent-run）。</translation>
-    </message>
-    <message>
-        <source>OPEN NOTES</source>
-        <translation>打开笔记</translation>
-    </message>
-    <message>
-        <source>Delete the pinned artefact “%1” and its file? This cannot be undone.</source>
-        <translation>删除置顶产物“%1”及其文件吗？此操作无法撤销。</translation>
-    </message>
-    <message>
-        <source>Delete “%1” and its file? This cannot be undone.</source>
-        <translation>删除“%1”及其文件吗？此操作无法撤销。</translation>
-    </message>
-    <message>
-        <source>Artefact deleted.</source>
-        <translation>已删除产物。</translation>
-    </message>
-    <message>
-        <source>CHART</source>
-        <translation>图表</translation>
-    </message>
-    <message>
-        <source>IMG</source>
-        <translation>图片</translation>
-    </message>
-    <message>
-        <source>FILE</source>
-        <translation>文件</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::RunListPanel</name>
-    <message>
-        <source>FAILED</source>
-        <translation>失败</translation>
-    </message>
-    <message>
-        <source>QUEUED</source>
-        <translation>排队中</translation>
-    </message>
-    <message>
-        <source>PAUSED</source>
-        <translation>已暂停</translation>
-    </message>
-    <message>
-        <source>INTERRUPTED</source>
-        <translation>已中断</translation>
-    </message>
-    <message>
-        <source>BUDGET STOP</source>
-        <translation>已达预算上限</translation>
-    </message>
-    <message>
-        <source>CANCELLED</source>
-        <translation>已取消</translation>
-    </message>
-    <message>
-        <source>COMPLETED</source>
-        <translation>已完成</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>删除</translation>
-    </message>
-    <message>
-        <source>Unpin</source>
-        <translation>取消置顶</translation>
-    </message>
-    <message>
-        <source>Retry</source>
-        <translation>重试</translation>
-    </message>
-    <message>
-        <source>PINNED</source>
-        <translation>已置顶</translation>
-    </message>
-    <message>
-        <source>TODAY</source>
-        <translation>今天</translation>
-    </message>
-    <message>
-        <source>YESTERDAY</source>
-        <translation>昨天</translation>
-    </message>
-    <message>
-        <source>THIS WEEK</source>
-        <translation>本周</translation>
-    </message>
-    <message>
-        <source>OLDER</source>
-        <translation>更早</translation>
-    </message>
-    <message>
-        <source>KEEP</source>
-        <translation>保留</translation>
-    </message>
-    <message>
-        <source>Cloud · multi-step task</source>
-        <translation>云端 · 多步任务</translation>
-    </message>
-    <message>
-        <source>Cloud · one reply</source>
-        <translation>云端 · 单次回复</translation>
-    </message>
-    <message>
-        <source>queued</source>
-        <translation>排队中</translation>
-    </message>
-    <message>
-        <source>The run could not be retried.</source>
-        <translation>无法重试此次运行。</translation>
-    </message>
-    <message>
-        <source>Runs</source>
-        <translation>运行</translation>
-    </message>
-    <message>
-        <source>LOCAL</source>
-        <translation>本地</translation>
-    </message>
-    <message>
-        <source>HARNESS</source>
-        <translation>Harness</translation>
-    </message>
-    <message>
-        <source>CLOUD</source>
-        <translation>云端</translation>
-    </message>
-    <message>
-        <source>Loading runs…</source>
-        <translation>正在加载运行记录…</translation>
-    </message>
-    <message>
-        <source>Harness</source>
-        <translation>Harness</translation>
-    </message>
-    <message>
-        <source>New run</source>
-        <translation>新建运行</translation>
-    </message>
-    <message>
-        <source>NEW RUN</source>
-        <translation>新建运行</translation>
-    </message>
-    <message>
-        <source>TASK</source>
-        <translation>任务</translation>
-    </message>
-    <message>
-        <source>Agent harness (your own API key)</source>
-        <translation>Harness（使用你的 API 密钥）</translation>
-    </message>
-    <message>
-        <source>Local agent (your own model)</source>
-        <translation>本地智能体（使用你的模型）</translation>
-    </message>
-    <message>
-        <source>NEEDS YOU</source>
-        <translation>待你处理</translation>
-    </message>
-    <message>
-        <source>WORKING</source>
-        <translation>执行中</translation>
-    </message>
-    <message>
-        <source>OTHER</source>
-        <translation>其他</translation>
-    </message>
-    <message>
-        <source>queued #%1</source>
-        <translation>排队第 %1 位</translation>
-    </message>
-    <message>
-        <source>%1 cr</source>
-        <translation>%1 积分</translation>
-    </message>
-    <message>
-        <source>Started %1</source>
-        <translation>开始于 %1</translation>
-    </message>
-    <message>
-        <source>%1 credits · %2 tokens</source>
-        <translation>%1 积分 · %2 个词元</translation>
-    </message>
-    <message>
-        <source>Scheduled run (paper only)</source>
-        <translation>定时运行（仅限模拟交易）</translation>
-    </message>
-    <message>
-        <source>(untitled run)</source>
-        <translation>（未命名运行）</translation>
-    </message>
-    <message>
-        <source>Only ended runs can be deleted. Cancel a run before deleting it.</source>
-        <translation>只能删除已结束的运行。请先取消运行再删除。</translation>
-    </message>
-    <message>
-        <source>Start a long-running task (template, context, engine and budget)</source>
-        <translation>启动长时间任务（模板、上下文、引擎和预算）</translation>
-    </message>
-    <message>
-        <source>SCHEDULES</source>
-        <translation>定时任务</translation>
-    </message>
-    <message>
-        <source>Runs that start on their own, daily or at an interval</source>
-        <translation>每天或按间隔自动启动的运行</translation>
-    </message>
-    <message>
-        <source>Schedules</source>
-        <translation>定时任务</translation>
-    </message>
-    <message>
-        <source>More actions (delete finished runs)</source>
-        <translation>更多操作（删除已结束的运行）</translation>
-    </message>
-    <message>
-        <source>More run actions</source>
-        <translation>更多运行操作</translation>
-    </message>
-    <message>
-        <source>Search runs…</source>
-        <translation>搜索运行…</translation>
-    </message>
-    <message>
-        <source>Search runs by title or task</source>
-        <translation>按标题或任务搜索运行</translation>
-    </message>
-    <message>
-        <source>Newest</source>
-        <translation>最新优先</translation>
-    </message>
-    <message>
-        <source>By status</source>
-        <translation>按状态</translation>
-    </message>
-    <message>
-        <source>Order of the list. Pinned runs come first, then the runs that need you.</source>
-        <translation>先列出已置顶的运行，再列出待你处理的运行。</translation>
-    </message>
-    <message>
-        <source>Sort runs</source>
-        <translation>运行排序</translation>
-    </message>
-    <message>
-        <source>All engines</source>
-        <translation>全部引擎</translation>
-    </message>
-    <message>
-        <source>Cloud · reply</source>
-        <translation>云端 · 回复</translation>
-    </message>
-    <message>
-        <source>Cloud · task</source>
-        <translation>云端 · 任务</translation>
-    </message>
-    <message>
-        <source>Local</source>
-        <translation>本地</translation>
-    </message>
-    <message>
-        <source>Show the runs of one engine only</source>
-        <translation>仅显示一个引擎的运行</translation>
-    </message>
-    <message>
-        <source>Filter runs by engine</source>
-        <translation>按引擎筛选运行</translation>
-    </message>
-    <message>
-        <source>Grouped by pinned, needs you and date. Enter opens the run's conversation, Delete deletes ended runs, the context menu has every action.</source>
-        <translation>按置顶、待你处理和日期分组。Enter 打开对应会话，Delete 删除已结束的运行，右键查看全部操作。</translation>
-    </message>
-    <message>
-        <source>ACTIVE %1</source>
-        <translation>未结束 %1</translation>
-    </message>
-    <message>
-        <source>ALL %1</source>
-        <translation>全部 %1</translation>
-    </message>
-    <message>
-        <source>FINISHED %1</source>
-        <translation>已结束 %1</translation>
-    </message>
-    <message>
-        <source>NEEDS YOU %1</source>
-        <translation>待处理 %1</translation>
-    </message>
-    <message>
-        <source>Every run</source>
-        <translation>全部运行</translation>
-    </message>
-    <message>
-        <source>Runs that have not ended: queued, running, waiting or paused</source>
-        <translation>尚未结束的运行：排队中、运行中、等待中或已暂停</translation>
-    </message>
-    <message>
-        <source>Runs waiting for your answer or approval</source>
-        <translation>等待你回答或批准的运行</translation>
-    </message>
-    <message>
-        <source>Completed, failed, cancelled, budget-stopped and interrupted runs</source>
-        <translation>已完成、失败、已取消、达到预算上限或已中断的运行</translation>
-    </message>
-    <message>
-        <source>No runs yet</source>
-        <translation>暂无运行记录</translation>
-    </message>
-    <message>
-        <source>Every message you send in a conversation is a run. Start a longer task with NEW RUN: it keeps going while you work elsewhere, and you can follow, pause or retry it here.</source>
-        <translation>会话中发送的每条消息都会启动一次运行。点击“新建运行”可启动长时间任务。你处理其他工作时，任务仍会继续。可在这里查看进度、暂停或重试。</translation>
-    </message>
-    <message>
-        <source>Start a long-running task</source>
-        <translation>启动长时间任务</translation>
-    </message>
-    <message>
-        <source>Nothing to show</source>
-        <translation>暂无内容</translation>
-    </message>
-    <message>
-        <source>No run matches “%1”.</source>
-        <translation>没有匹配“%1”的运行。</translation>
-    </message>
-    <message>
-        <source>No run of this engine matches the filter.</source>
-        <translation>此引擎没有符合筛选条件的运行。</translation>
-    </message>
-    <message>
-        <source>No run is waiting for you.</source>
-        <translation>没有等待你处理的运行。</translation>
-    </message>
-    <message>
-        <source>No run is in progress.</source>
-        <translation>目前没有正在执行的运行。</translation>
-    </message>
-    <message>
-        <source>No run has ended yet.</source>
-        <translation>暂无已结束的运行。</translation>
-    </message>
-    <message>
-        <source>SHOW ALL</source>
-        <translation>显示全部</translation>
-    </message>
-    <message>
-        <source>Clear the filters and the search</source>
-        <translation>清除筛选和搜索条件</translation>
-    </message>
-    <message>
-        <source>Delete the run “%1” with its activity and files? This cannot be undone. Its conversation is kept.</source>
-        <translation>删除运行“%1”及其活动记录和文件吗？此操作无法撤销，会话将保留。</translation>
-    </message>
-    <message numerus="yes">
-        <source>Delete %n ended run(s) with their activity and files? This cannot be undone. Their conversations are kept.</source>
-        <translation>
-            <numerusform>删除 %n 次已结束的运行及其活动记录和文件吗？此操作无法撤销，会话将保留。</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%n run(s) could not be deleted: they are still going.</source>
-        <translation>
-            <numerusform>有 %n 次运行尚未结束，无法删除。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Cancel “%1”? The server cannot be stopped: it finishes this reply and charges it; the terminal stops following it and picks the stored answer up.</source>
-        <translation>取消“%1”吗？服务器无法停止，仍会完成此次回复并计费。终端会停止跟踪，稍后再读取保存的回复。</translation>
-    </message>
-    <message>
-        <source>Cancel “%1”? Finished steps are kept; you can retry it later from any step.</source>
-        <translation>取消“%1”吗？已完成的步骤会保留，稍后可从任意步骤重试。</translation>
-    </message>
-    <message>
-        <source>CANCEL RUN</source>
-        <translation>取消运行</translation>
-    </message>
-    <message>
-        <source>The run could not be cancelled: it has already ended.</source>
-        <translation>运行已结束，无法取消。</translation>
-    </message>
-    <message>
-        <source>Delete selected ended runs (%1)</source>
-        <translation>删除选中的已结束运行（%1）</translation>
-    </message>
-    <message>
-        <source>Select ended runs first (Ctrl+click / Shift+click)</source>
-        <translation>请先选择已结束的运行（按住 Ctrl 或 Shift 点击）</translation>
-    </message>
-    <message>
-        <source>Delete all ended runs (%1)</source>
-        <translation>删除全部已结束的运行（%1）</translation>
-    </message>
-    <message>
-        <source>No run has ended yet</source>
-        <translation>暂无已结束的运行</translation>
-    </message>
-    <message>
-        <source>Open conversation</source>
-        <translation>打开会话</translation>
-    </message>
-    <message>
-        <source>Pin to the top</source>
-        <translation>置顶</translation>
-    </message>
-    <message>
-        <source>Back to its date group</source>
-        <translation>移回日期分组</translation>
-    </message>
-    <message>
-        <source>Keep this run at the top of the list</source>
-        <translation>将此次运行置于列表顶部</translation>
-    </message>
-    <message>
-        <source>Pause</source>
-        <translation>暂停</translation>
-    </message>
-    <message>
-        <source>The run could not be paused: it is not running, or its engine cannot pause it.</source>
-        <translation>无法暂停，当前未在运行或引擎不支持暂停。</translation>
-    </message>
-    <message>
-        <source>Resume</source>
-        <translation>恢复</translation>
-    </message>
-    <message>
-        <source>The run could not be resumed.</source>
-        <translation>无法恢复此次运行。</translation>
-    </message>
-    <message>
-        <source>Cancel…</source>
-        <translation>取消…</translation>
-    </message>
-    <message>
-        <source>Retry from step</source>
-        <translation>从指定步骤重试</translation>
-    </message>
-    <message>
-        <source>Step %1</source>
-        <translation>第 %1 步</translation>
-    </message>
-    <message>
-        <source>Delete…</source>
-        <translation>删除…</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::RunPlanPanel</name>
-    <message>
-        <source>FAILED</source>
-        <translation>失败</translation>
-    </message>
-    <message>
-        <source>INTERRUPTED</source>
-        <translation>已中断</translation>
-    </message>
-    <message>
-        <source>CANCELLED</source>
-        <translation>已取消</translation>
-    </message>
-    <message>
-        <source>The run has no conversation yet.</source>
-        <translation>此次运行尚无会话。</translation>
-    </message>
-    <message>
-        <source>RETRY</source>
-        <translation>重试</translation>
-    </message>
-    <message>
-        <source>PLAN</source>
-        <translation>计划</translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>取消</translation>
-    </message>
-    <message>
-        <source>KEEP</source>
-        <translation>保留</translation>
-    </message>
-    <message>
-        <source>Stop the run</source>
-        <translation>停止运行</translation>
-    </message>
-    <message>
-        <source>Local agent</source>
-        <translation>本地智能体</translation>
-    </message>
-    <message>
-        <source>Cloud · one reply</source>
-        <translation>云端 · 单次回复</translation>
-    </message>
-    <message>
-        <source>This run was deleted.</source>
-        <translation>此次运行已删除。</translation>
-    </message>
-    <message>
-        <source>The agent needs more information to continue.</source>
-        <translation>智能体需要更多信息才能继续。</translation>
-    </message>
-    <message>
-        <source>queued</source>
-        <translation>排队中</translation>
-    </message>
-    <message>
-        <source>The run could not be retried.</source>
-        <translation>无法重试此次运行。</translation>
-    </message>
-    <message>
-        <source>USAGE</source>
-        <translation>用量</translation>
-    </message>
-    <message>
-        <source>RESULT</source>
-        <translation>结果</translation>
-    </message>
-    <message>
-        <source>queued #%1</source>
-        <translation>排队第 %1 位</translation>
-    </message>
-    <message>
-        <source>%1 cr</source>
-        <translation>%1 积分</translation>
-    </message>
-    <message>
-        <source>CANCEL RUN</source>
-        <translation>取消运行</translation>
-    </message>
-    <message>
-        <source>The run could not be cancelled: it has already ended.</source>
-        <translation>运行已结束，无法取消。</translation>
-    </message>
-    <message>
-        <source>The run could not be paused: it is not running, or its engine cannot pause it.</source>
-        <translation>无法暂停，当前未在运行或引擎不支持暂停。</translation>
-    </message>
-    <message>
-        <source>The run could not be resumed.</source>
-        <translation>无法恢复此次运行。</translation>
-    </message>
-    <message>
-        <source>Step %1</source>
-        <translation>第 %1 步</translation>
-    </message>
-    <message>
-        <source>Cloud · multi-step</source>
-        <translation>云端 · 多步</translation>
-    </message>
-    <message>
-        <source> · deep</source>
-        <translation> · 深度</translation>
-    </message>
-    <message>
-        <source> · scheduled</source>
-        <translation> · 定时</translation>
-    </message>
-    <message>
-        <source>Step %1: %2</source>
-        <translation>第 %1 步：%2</translation>
-    </message>
-    <message>
-        <source>Step %1, %2, %3</source>
-        <translation>第 %1 步，%2，%3</translation>
-    </message>
-    <message>
-        <source>attempt %1</source>
-        <translation>第 %1 次尝试</translation>
-    </message>
-    <message>
-        <source>not started</source>
-        <translation>未开始</translation>
-    </message>
-    <message>
-        <source>Retry from this step</source>
-        <translation>从此步骤重试</translation>
-    </message>
-    <message>
-        <source>Copy step result</source>
-        <translation>复制步骤结果</translation>
-    </message>
-    <message>
-        <source>BUDGET</source>
-        <translation>预算</translation>
-    </message>
-    <message>
-        <source>PAUSE</source>
-        <translation>暂停</translation>
-    </message>
-    <message>
-        <source>RESUME</source>
-        <translation>恢复</translation>
-    </message>
-    <message>
-        <source>Pause the run</source>
-        <translation>暂停运行</translation>
-    </message>
-    <message>
-        <source>Resume the run</source>
-        <translation>恢复运行</translation>
-    </message>
-    <message>
-        <source>Cancel the run</source>
-        <translation>取消运行</translation>
-    </message>
-    <message>
-        <source>Retry the run from the selected step</source>
-        <translation>从所选步骤重试运行</translation>
-    </message>
-    <message>
-        <source>Steps of the run</source>
-        <translation>运行步骤</translation>
-    </message>
-    <message>
-        <source>SINGLE REPLY</source>
-        <translation>单次回复</translation>
-    </message>
-    <message>
-        <source>No run selected.
-
-Send a message, start a task with NEW RUN, or pick a run in RUNS to follow its plan here.</source>
-        <translation>未选择运行。
-
-发送消息、点击“新建运行”启动任务，或在“运行”中选择一项，即可在此查看计划。</translation>
-    </message>
-    <message>
-        <source>Loading the run…</source>
-        <translation>正在加载运行…</translation>
-    </message>
-    <message>
-        <source>THE AGENT ASKS</source>
-        <translation>智能体提问</translation>
-    </message>
-    <message>
-        <source>ANSWER IN THE CONVERSATION</source>
-        <translation>在会话中回答</translation>
-    </message>
-    <message>
-        <source>Opens the run's conversation: your next message answers the question and the run continues.</source>
-        <translation>打开此次运行的会话。下一条消息将作为回答，随后运行继续。</translation>
-    </message>
-    <message>
-        <source>APPROVAL NEEDED</source>
-        <translation>需要审批</translation>
-    </message>
-    <message>
-        <source>An action of the agent waits for your decision.</source>
-        <translation>智能体的一项操作正在等待你决定。</translation>
-    </message>
-    <message>
-        <source>REVIEW IN THE CONVERSATION</source>
-        <translation>在会话中审核</translation>
-    </message>
-    <message>
-        <source>Opens the run's conversation, where the approval card is.</source>
-        <translation>打开此次运行的会话，查看审批卡片。</translation>
-    </message>
-    <message>
-        <source>STOPPED AT ITS BUDGET</source>
-        <translation>已达预算上限，运行停止</translation>
-    </message>
-    <message>
-        <source>RESUME continues where it stopped; RETRY starts a new run from the step you pick.</source>
-        <translation>点击“恢复”可从停止处继续。点击“重试”会从所选步骤启动一次新运行。</translation>
-    </message>
-    <message>
-        <source>Finished steps are kept. RETRY FROM STEP starts a new run with a fresh budget.</source>
-        <translation>已完成的步骤会保留。点击“从指定步骤重试”将使用新预算启动一次新运行。</translation>
-    </message>
-    <message>
-        <source>%1 tokens</source>
-        <translation>%1 个词元</translation>
-    </message>
-    <message>
-        <source>your own model — no credits</source>
-        <translation>自有模型 · 不消耗积分</translation>
-    </message>
-    <message>
-        <source>harness on your own API key — no credits</source>
-        <translation>Harness 使用你的 API 密钥 · 不消耗积分</translation>
-    </message>
-    <message>
-        <source>One agent turn in the conversation. Its reply streams into the transcript; the ACTIVITY tab shows every tool call.</source>
-        <translation>会话中与智能体交互一轮。回复逐步显示在会话记录中，每次工具调用都列在“活动”标签页中。</translation>
-    </message>
-    <message>
-        <source>No reply text.</source>
-        <translation>没有回复文本。</translation>
-    </message>
-    <message>
-        <source>The agent is writing the plan…</source>
-        <translation>智能体正在制定计划…</translation>
-    </message>
-    <message>
-        <source>No plan was recorded for this run.</source>
-        <translation>此次运行没有计划记录。</translation>
-    </message>
-    <message>
-        <source>PLAN · %1 OF %2 DONE</source>
-        <translation>计划 · 已完成 %1/%2 步</translation>
-    </message>
-    <message>
-        <source>Hold the run back before it starts</source>
-        <translation>在运行开始前暂停</translation>
-    </message>
-    <message>
-        <source>Pause after the current step</source>
-        <translation>当前步骤完成后暂停</translation>
-    </message>
-    <message>
-        <source>Continue the interrupted run where it stopped</source>
-        <translation>从中断处继续运行</translation>
-    </message>
-    <message>
-        <source>Continue the paused run</source>
-        <translation>继续已暂停的运行</translation>
-    </message>
-    <message>
-        <source>Send the same request again as a new run</source>
-        <translation>重新发送相同请求，启动一次新运行</translation>
-    </message>
-    <message>
-        <source>RETRY FROM STEP %1</source>
-        <translation>从第 %1 步重试</translation>
-    </message>
-    <message>
-        <source>Start a new run that keeps steps 1–%1 and runs again from step %2</source>
-        <translation>启动新运行，保留第 1 至 %1 步，从第 %2 步重新执行</translation>
-    </message>
-    <message>
-        <source>Select a step to retry from it; without one the whole plan runs again</source>
-        <translation>选择从哪一步重试，未选择时将重新执行整个计划</translation>
-    </message>
-    <message>
-        <source>Cancel this run? The server cannot be stopped: it finishes the reply and charges it; the terminal stops following it and picks the stored answer up.</source>
-        <translation>取消此次运行吗？服务器无法停止，仍会完成回复并计费。终端会停止跟踪，稍后再读取保存的回复。</translation>
-    </message>
-    <message>
-        <source>Cancel this run? Finished steps are kept and you can retry from any step later.</source>
-        <translation>取消此次运行吗？已完成的步骤会保留，稍后可从任意步骤重试。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::RunRequestForm</name>
-    <message>
-        <source>Remove %1</source>
-        <translation>移除 %1</translation>
-    </message>
-    <message>
-        <source>Loading…</source>
-        <translation>加载中…</translation>
-    </message>
-    <message>
-        <source>Harness · %1</source>
-        <translation>Harness · %1</translation>
-    </message>
-    <message>
-        <source>Cloud · multi-step task</source>
-        <translation>云端 · 多步任务</translation>
-    </message>
-    <message>
-        <source>Cloud · one reply</source>
-        <translation>云端 · 单次回复</translation>
-    </message>
-    <message>
-        <source>ENGINE</source>
-        <translation>引擎</translation>
-    </message>
-    <message>
-        <source>Max credits</source>
-        <translation>积分上限</translation>
-    </message>
-    <message>
-        <source>Max steps</source>
-        <translation>步数上限</translation>
-    </message>
-    <message>
-        <source>Max minutes</source>
-        <translation>分钟上限</translation>
-    </message>
-    <message>
-        <source>no limit</source>
-        <translation>不限</translation>
-    </message>
-    <message>
-        <source>auto</source>
-        <translation>自动</translation>
-    </message>
-    <message>
-        <source>The most steps the plan may have (auto: up to %1)</source>
-        <translation>计划允许的最多步数（自动：最多 %1 步）</translation>
-    </message>
-    <message>
-        <source>Harness — %1</source>
-        <translation>Harness — %1</translation>
-    </message>
-    <message>
-        <source>Custom task</source>
-        <translation>自定义任务</translation>
-    </message>
-    <message>
-        <source>BUDGET</source>
-        <translation>预算</translation>
-    </message>
-    <message>
-        <source>WHAT THE AGENT IS ASKED</source>
-        <translation>交给智能体的任务</translation>
-    </message>
-    <message>
-        <source>EDIT TEXT</source>
-        <translation>编辑文本</translation>
-    </message>
-    <message>
-        <source>Change the task text yourself (it then no longer follows the parameters)</source>
-        <translation>手动修改任务文本（之后不再随参数变化）</translation>
-    </message>
-    <message>
-        <source>Working time: pauses and questions to you do not count</source>
-        <translation>执行时间：不计入暂停和等待你回答的时间</translation>
-    </message>
-    <message>
-        <source>Local agent · your own model</source>
-        <translation>本地智能体 · 自有模型</translation>
-    </message>
-    <message>
-        <source>%1 — not available</source>
-        <translation>%1 — 不可用</translation>
-    </message>
-    <message>
-        <source>Lite</source>
-        <translation>轻量（Lite）</translation>
-    </message>
-    <message>
-        <source>Deep</source>
-        <translation>深度（Deep）</translation>
-    </message>
-    <message>
-        <source>Deep works longer per turn (several work windows); both cost one turn</source>
-        <translation>深度模式每轮工作时间更长（跨多个工作窗口），两种模式均按一轮计费</translation>
-    </message>
-    <message>
-        <source>%1 (optional)</source>
-        <translation>%1（可选）</translation>
-    </message>
-    <message>
-        <source>Ticker, name or ISIN</source>
-        <translation>代码、名称或 ISIN</translation>
-    </message>
-    <message>
-        <source>No portfolios — create one in Portfolio</source>
-        <translation>暂无投资组合，请在“投资组合”中创建</translation>
-    </message>
-    <message>
-        <source>No watchlists — create one in Watchlist</source>
-        <translation>暂无自选股列表，请在“自选股”中创建</translation>
-    </message>
-    <message>
-        <source>Choose…</source>
-        <translation>请选择…</translation>
-    </message>
-    <message>
-        <source>Say what to research, which figures and tables you need and what the final report should answer. A multi-step task is planned first.</source>
-        <translation>说明研究主题、需要的数据和表格，以及最终报告应回答的问题。多步任务会先制定计划。</translation>
-    </message>
-    <message>
-        <source>Your own text is sent as it is: the parameters above no longer change it.</source>
-        <translation>你编辑的文本将原样发送，上方参数不再改变文本。</translation>
-    </message>
-    <message>
-        <source>+ the holdings of “%1” as they are when the run starts</source>
-        <translation>+ 运行开始时“%1”的持仓</translation>
-    </message>
-    <message>
-        <source>+ the symbols of the watchlist “%1”</source>
-        <translation>+ 自选股列表“%1”中的标的代码</translation>
-    </message>
-    <message>
-        <source>Periods such as “last 7 days” are counted from the day each scheduled run starts.</source>
-        <translation>“过去 7 天”等时段以每次定时运行的启动日期为基准。</translation>
-    </message>
-    <message>
-        <source>This is the text the agent gets. EDIT TEXT to change it.</source>
-        <translation>这是智能体将收到的文本。点击“编辑文本”可修改。</translation>
-    </message>
-    <message>
-        <source>Your agent harness works through the task in its own loop with the terminal's tools, read-only and paper only. No Fincept credits: billed to your own API key. It cannot pause.</source>
-        <translation>你的 Harness 会使用终端工具自主分步执行任务，只读访问且仅限模拟交易。使用你的 API 密钥计费，不消耗 Fincept 积分。无法暂停。</translation>
-    </message>
-    <message>
-        <source>Not available: %1</source>
-        <translation>不可用：%1</translation>
-    </message>
-    <message>
-        <source>Local runs use your own model: no Fincept credits</source>
-        <translation>本地运行使用你的模型，不消耗 Fincept 积分</translation>
-    </message>
-    <message>
-        <source>Harness runs are billed to your own API key: no Fincept credits</source>
-        <translation>Harness 运行使用你的 API 密钥计费，不消耗 Fincept 积分</translation>
-    </message>
-    <message>
-        <source>The run stops before a turn that would go over this</source>
-        <translation>若下一轮会超出此上限，运行将在该轮开始前停止</translation>
-    </message>
-    <message>
-        <source>One reply has no steps</source>
-        <translation>单次回复不分步骤</translation>
-    </message>
-    <message>
-        <source>Estimate: %1</source>
-        <translation>预计：%1</translation>
-    </message>
-    <message>
-        <source>balance %1</source>
-        <translation>余额 %1</translation>
-    </message>
-    <message>
-        <source>asks before it starts</source>
-        <translation>启动前需确认</translation>
-    </message>
-    <message>
-        <source>Produces: %1</source>
-        <translation>产出：%1</translation>
-    </message>
-    <message>
-        <source>Describe a task in your own words. As a multi-step task the agent plans it, works through the steps and writes a final report.</source>
-        <translation>用自己的话描述任务。执行多步任务时，智能体会制定计划、逐步执行并撰写最终报告。</translation>
-    </message>
-    <message>
-        <source>e.g. Compare the last four quarters of NVDA and AMD data-centre revenue, margins and guidance; end with which one has more upside and why.</source>
-        <translation>例如，比较 NVDA 与 AMD 过去四个季度的数据中心业务收入、利润率和业绩指引，最后说明哪家上涨空间更大及原因。</translation>
-    </message>
-    <message>
-        <source>No agent harness may run this task now: %1</source>
-        <translation>目前没有可运行此任务的 Harness：%1</translation>
-    </message>
-    <message>
-        <source>Write the task the agent should do.</source>
-        <translation>请填写希望智能体执行的任务。</translation>
-    </message>
-    <message>
-        <source>The task text is %1 characters long; at most %2.</source>
-        <translation>任务文本有 %1 个字符，最多 %2 个。</translation>
-    </message>
-    <message>
-        <source>A multi-step task needs at least %1 credits (a plan, one step and the report). Raise the credit limit or choose one reply.</source>
-        <translation>多步任务至少需要 %1 积分（制定计划、执行一步并生成报告）。请提高积分上限或选择单次回复。</translation>
-    </message>
-    <message>
-        <source>One reply costs about %1 credits: raise the credit limit.</source>
-        <translation>单次回复约需 %1 积分，请提高积分上限。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::RunSchedulesDialog</name>
-    <message>
-        <source>%1 credits</source>
-        <translation>%1 积分</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>删除</translation>
-    </message>
-    <message>
-        <source>KEEP</source>
-        <translation>保留</translation>
-    </message>
-    <message>
-        <source>%1 (mine)</source>
-        <translation>%1（我的）</translation>
-    </message>
-    <message>
-        <source>Custom task</source>
-        <translation>自定义任务</translation>
-    </message>
-    <message>
-        <source>NEEDS YOU</source>
-        <translation>待你处理</translation>
-    </message>
-    <message>
-        <source>RESUME</source>
-        <translation>恢复</translation>
-    </message>
-    <message>
-        <source>today</source>
-        <translation>今天</translation>
-    </message>
-    <message>
-        <source>tomorrow</source>
-        <translation>明天</translation>
-    </message>
-    <message>
-        <source>in %1</source>
-        <translation>%1 后</translation>
-    </message>
-    <message>
-        <source>PAUSED FOR REVIEW</source>
-        <translation>已暂停，待检查</translation>
-    </message>
-    <message>
-        <source>not run yet</source>
-        <translation>尚未运行</translation>
-    </message>
-    <message>
-        <source>started</source>
-        <translation>已启动</translation>
-    </message>
-    <message>
-        <source>skipped: previous still going</source>
-        <translation>已跳过：上次运行尚未结束</translation>
-    </message>
-    <message>
-        <source>skipped: daily credit cap</source>
-        <translation>已跳过：达到每日积分上限</translation>
-    </message>
-    <message>
-        <source>missed (terminal closed)</source>
-        <translation>已错过（终端已关闭）</translation>
-    </message>
-    <message>
-        <source>could not start</source>
-        <translation>无法启动</translation>
-    </message>
-    <message>
-        <source>waiting for sign-in</source>
-        <translation>等待登录</translation>
-    </message>
-    <message>
-        <source>Starting…</source>
-        <translation>正在启动…</translation>
-    </message>
-    <message>
-        <source>Started — follow it in RUNS.</source>
-        <translation>已启动，可在“运行”中查看进度。</translation>
-    </message>
-    <message>
-        <source>Delete the schedule “%1”? Runs it already started are kept.</source>
-        <translation>删除定时任务“%1”吗？已启动的运行会保留。</translation>
-    </message>
-    <message>
-        <source>My scheduled task</source>
-        <translation>我的定时任务</translation>
-    </message>
-    <message>
-        <source>Scheduled runs</source>
-        <translation>定时运行</translation>
-    </message>
-    <message>
-        <source>Schedules run only while the terminal is open. A run missed while it was closed runs once when it opens again, if it is less late than the schedule's catch-up window; older ones are skipped. A schedule never overlaps its own previous run. Scheduled runs are unattended: trading tools are paper-only, and a run that needs you waits ("needs you") and notifies. This computer's time zone: %1.</source>
-        <translation>定时任务仅在终端开启时执行。关闭期间错过的任务，若重新打开时仍在补跑时限内，将补跑一次，否则跳过。同一任务的两次运行不会重叠。定时运行无人值守，交易工具仅限模拟交易。需要你处理时，运行将进入“待你处理”状态并发出通知。本机时区：%1。</translation>
-    </message>
-    <message>
-        <source>Daily credit cap of scheduled runs</source>
-        <translation>定时运行的每日积分上限</translation>
-    </message>
-    <message>
-        <source>no cap</source>
-        <translation>无上限</translation>
-    </message>
-    <message>
-        <source>All scheduled cloud runs of one day together spend at most this; a run that would go over is skipped and you are told</source>
-        <translation>所有云端定时运行每天合计最多消耗此数量的积分。若执行后会超限，将跳过该次运行并通知你</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation>名称</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation>启用</translation>
-    </message>
-    <message>
-        <source>Next run</source>
-        <translation>下次运行</translation>
-    </message>
-    <message>
-        <source>When</source>
-        <translation>运行时间</translation>
-    </message>
-    <message>
-        <source>Last result</source>
-        <translation>上次结果</translation>
-    </message>
-    <message>
-        <source>NEW SCHEDULE</source>
-        <translation>新建定时任务</translation>
-    </message>
-    <message>
-        <source>RUN NOW</source>
-        <translation>立即运行</translation>
-    </message>
-    <message>
-        <source>A run of this schedule failed or hit its budget, so it stopped: let it run again</source>
-        <translation>此定时任务的一次运行失败或达到预算上限，任务已停止。点击允许再次运行</translation>
-    </message>
-    <message>
-        <source>Daily (on chosen days)</source>
-        <translation>每日（指定日期）</translation>
-    </message>
-    <message>
-        <source>Weekly</source>
-        <translation>每周</translation>
-    </message>
-    <message>
-        <source>Every N hours</source>
-        <translation>每隔 N 小时</translation>
-    </message>
-    <message>
-        <source>Once</source>
-        <translation>单次</translation>
-    </message>
-    <message>
-        <source>This computer (%1)</source>
-        <translation>本机（%1）</translation>
-    </message>
-    <message>
-        <source>never catch up</source>
-        <translation>从不补跑</translation>
-    </message>
-    <message>
-        <source> min</source>
-        <translation> 分钟</translation>
-    </message>
-    <message>
-        <source> h</source>
-        <translation> 小时</translation>
-    </message>
-    <message>
-        <source>Enabled</source>
-        <translation>已启用</translation>
-    </message>
-    <message>
-        <source>Task</source>
-        <translation>任务</translation>
-    </message>
-    <message>
-        <source>Repeat</source>
-        <translation>重复</translation>
-    </message>
-    <message>
-        <source>At</source>
-        <translation>时间</translation>
-    </message>
-    <message>
-        <source>Every</source>
-        <translation>间隔</translation>
-    </message>
-    <message>
-        <source>Days</source>
-        <translation>日期</translation>
-    </message>
-    <message>
-        <source>Time zone</source>
-        <translation>时区</translation>
-    </message>
-    <message>
-        <source>Catch up within</source>
-        <translation>补跑时限</translation>
-    </message>
-    <message>
-        <source>WHEN</source>
-        <translation>运行时间</translation>
-    </message>
-    <message>
-        <source>An occurrence missed while the terminal was closed runs once at start when it is at most this late</source>
-        <translation>终端关闭期间错过的运行，若延迟未超过此时限，将在启动时补跑一次</translation>
-    </message>
-    <message>
-        <source>SAVE SCHEDULE</source>
-        <translation>保存定时任务</translation>
-    </message>
-    <message>
-        <source>DISCARD CHANGES</source>
-        <translation>放弃更改</translation>
-    </message>
-    <message>
-        <source>RUNS OF THIS SCHEDULE (double-click to open)</source>
-        <translation>此定时任务的运行记录（双击打开）</translation>
-    </message>
-    <message>
-        <source>CLOSE</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
-        <source>Runs on its schedule</source>
-        <translation>按计划运行</translation>
-    </message>
-    <message>
-        <source>Last run %1</source>
-        <translation>上次运行于 %1</translation>
-    </message>
-    <message>
-        <source>today: %1 credits spent or reserved</source>
-        <translation>今日已使用或预留 %1 积分</translation>
-    </message>
-    <message>
-        <source>Select a schedule</source>
-        <translation>选择定时任务</translation>
-    </message>
-    <message>
-        <source>This is a test run of the terminal: nothing starts</source>
-        <translation>终端处于测试模式，不会启动任务</translation>
-    </message>
-    <message>
-        <source>Start its run now (the next scheduled one stays)</source>
-        <translation>立即运行一次（下次定时运行不变）</translation>
-    </message>
-    <message>
-        <source>No schedules yet</source>
-        <translation>暂无定时任务</translation>
-    </message>
-    <message>
-        <source>Run a task on its own — a market wrap every weekday at 07:30 New York time, a risk check of your portfolio every Monday, a news digest every 4 hours.</source>
-        <translation>让任务自动运行，例如纽约时间每个工作日 07:30 生成市场综述、每周一检查投资组合风险或每 4 小时汇总一次新闻。</translation>
-    </message>
-    <message>
-        <source>Only while the terminal is open</source>
-        <translation>仅在终端开启时运行</translation>
-    </message>
-    <message>
-        <source>EDIT SCHEDULE</source>
-        <translation>编辑定时任务</translation>
-    </message>
-    <message>
-        <source>Times are %1 — it is %2 there now.</source>
-        <translation>时间按 %1 显示，当地当前时间为 %2。</translation>
-    </message>
-    <message>
-        <source>Save; it runs from its next occurrence</source>
-        <translation>保存后将从下一次计划时间开始运行</translation>
-    </message>
-    <message>
-        <source>Fix what is listed first</source>
-        <translation>请先解决列出的问题</translation>
-    </message>
-    <message>
-        <source>No future run.</source>
-        <translation>没有后续运行。</translation>
-    </message>
-    <message>
-        <source>Next runs: %1</source>
-        <translation>接下来的运行时间：%1</translation>
-    </message>
-    <message>
-        <source>Each run: %1. The daily cap of scheduled runs still applies.</source>
-        <translation>每次运行：%1。定时运行的每日上限仍然适用。</translation>
-    </message>
-    <message>
-        <source>Schedule saved.</source>
-        <translation>定时任务已保存。</translation>
-    </message>
-    <message>
-        <source>No runs yet — RUN NOW starts one.</source>
-        <translation>暂无运行记录。点击“立即运行”启动一次。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::RunStatusBar</name>
-    <message>
-        <source>off</source>
-        <translation>关</translation>
-    </message>
-    <message>
-        <source>TOK %1</source>
-        <translation>词元 %1</translation>
-    </message>
-    <message>
-        <source>LAST %1</source>
-        <translation>上次耗时 %1</translation>
-    </message>
-    <message>
-        <source>The terminal's tools are not offered to the cloud agent right now. They are registered while Chat Mode is open or a cloud run is going.</source>
-        <translation>当前未向云端智能体提供终端工具。打开对话模式或执行云端运行时会注册工具。</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n ready</source>
-        <translation>
-            <numerusform>%n 个就绪</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>The cloud agent can call %n terminal tool(s).</source>
-        <translation>
-            <numerusform>云端智能体可调用 %n 个终端工具。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>unconfirmed</source>
-        <translation>未确认</translation>
-    </message>
-    <message>
-        <source>The tools were offered, but the server cannot say whether the agent sees them.</source>
-        <translation>工具已提供，但服务器无法确认智能体是否看得到。</translation>
-    </message>
-    <message>
-        <source>agent offline</source>
-        <translation>智能体离线</translation>
-    </message>
-    <message>
-        <source>The tools are registered, but the cloud agent service is not running right now.</source>
-        <translation>工具已注册，但云端智能体服务当前未运行。</translation>
-    </message>
-    <message>
-        <source>not registered</source>
-        <translation>未注册</translation>
-    </message>
-    <message>
-        <source>The tools are not registered with the cloud agent; the terminal retries on its own.</source>
-        <translation>工具尚未向云端智能体注册，终端将自动重试。</translation>
-    </message>
-    <message>
-        <source>unavailable</source>
-        <translation>不可用</translation>
-    </message>
-    <message>
-        <source>The server's tool bridge is temporarily unavailable.</source>
-        <translation>服务器的工具桥接服务暂不可用。</translation>
-    </message>
-    <message>
-        <source>Engine</source>
-        <translation>引擎</translation>
-    </message>
-    <message>
-        <source>This run was deleted.</source>
-        <translation>此次运行已删除。</translation>
-    </message>
-    <message>
-        <source>LOCAL</source>
-        <translation>本地</translation>
-    </message>
-    <message>
-        <source>HARNESS</source>
-        <translation>Harness</translation>
-    </message>
-    <message>
-        <source>CLOUD</source>
-        <translation>云端</translation>
-    </message>
-    <message>
-        <source>HARNESS · %1</source>
-        <translation>Harness · %1</translation>
-    </message>
-    <message>
-        <source>CLOUD TASK</source>
-        <translation>云端任务</translation>
-    </message>
-    <message>
-        <source>PAPER</source>
-        <translation>模拟交易</translation>
-    </message>
-    <message>
-        <source>Agent runs are paper-only in this version: a run never places a live or broker order. Trades the agent proposes stay approval cards for the Fincept portfolio ledger, and scheduled runs refuse money actions outright.</source>
-        <translation>当前版本的智能体仅限模拟交易，不会提交实盘或券商订单。智能体提出的交易只会生成 Fincept 投资组合账本的审批卡片，定时运行会直接拒绝涉及资金的操作。</translation>
-    </message>
-    <message>
-        <source>Trading mode: paper</source>
-        <translation>交易模式：模拟交易</translation>
-    </message>
-    <message>
-        <source>Elapsed time of the run</source>
-        <translation>运行已用时间</translation>
-    </message>
-    <message>
-        <source>Credits the run spent, against its budget</source>
-        <translation>运行已用积分与预算的对比</translation>
-    </message>
-    <message>
-        <source>Account credit balance</source>
-        <translation>账户积分余额</translation>
-    </message>
-    <message>
-        <source>Terminal tools offered to the cloud agent</source>
-        <translation>向云端智能体提供的终端工具</translation>
-    </message>
-    <message>
-        <source>Tokens the run used</source>
-        <translation>运行使用的词元数</translation>
-    </message>
-    <message>
-        <source>BAL %1</source>
-        <translation>余额 %1</translation>
-    </message>
-    <message>
-        <source>Your account balance: %1 credits</source>
-        <translation>你的账户余额：%1 积分</translation>
-    </message>
-    <message>
-        <source>Sign in to see your credit balance</source>
-        <translation>登录后查看积分余额</translation>
-    </message>
-    <message>
-        <source>TOOLS %1</source>
-        <translation>工具 %1</translation>
-    </message>
-    <message>
-        <source>MCP %1/%2</source>
-        <translation>MCP %1/%2</translation>
-    </message>
-    <message>
-        <source>The cloud agent has no remote MCP servers.</source>
-        <translation>云端智能体没有远程 MCP 服务器。</translation>
-    </message>
-    <message>
-        <source>Remote MCP servers of the cloud agent: %1 of %2 connected</source>
-        <translation>云端智能体的远程 MCP 服务器：已连接 %1/%2</translation>
-    </message>
-    <message>
-        <source>What your next message runs on</source>
-        <translation>下一条消息使用的引擎</translation>
-    </message>
-    <message>
-        <source>NO RUN</source>
-        <translation>未运行</translation>
-    </message>
-    <message>
-        <source>No run</source>
-        <translation>未运行</translation>
-    </message>
-    <message>
-        <source>Send a message or start a task: its progress shows here.</source>
-        <translation>发送消息或启动任务后，进度将显示在这里。</translation>
-    </message>
-    <message>
-        <source>CREDITS —</source>
-        <translation>积分 —</translation>
-    </message>
-    <message>
-        <source>TIME —</source>
-        <translation>用时 —</translation>
-    </message>
-    <message>
-        <source>The engine this run runs on</source>
-        <translation>此次运行使用的引擎</translation>
-    </message>
-    <message>
-        <source>Run state: %1</source>
-        <translation>运行状态：%1</translation>
-    </message>
-    <message>
-        <source>STEPS %1/%2</source>
-        <translation>步骤 %1/%2</translation>
-    </message>
-    <message>
-        <source>%1 of %2 steps done, %3 failed</source>
-        <translation>共 %2 步，已完成 %1 步，失败 %3 步</translation>
-    </message>
-    <message>
-        <source>%1 of %2 steps done</source>
-        <translation>共 %2 步，已完成 %1 步</translation>
-    </message>
-    <message>
-        <source>#%1 in the queue · %2</source>
-        <translation>排队第 %1 位 · %2</translation>
-    </message>
-    <message>
-        <source>Tokens the run used. The input / output split is not reported by the service.</source>
-        <translation>运行使用的词元数。服务未分别报告输入和输出用量。</translation>
-    </message>
-    <message>
-        <source>local</source>
-        <translation>本地</translation>
-    </message>
-    <message>
-        <source>Local runs use your own model: no Fincept credits.</source>
-        <translation>本地运行使用你的模型，不消耗 Fincept 积分。</translation>
-    </message>
-    <message>
-        <source>0 cr</source>
-        <translation>0 积分</translation>
-    </message>
-    <message>
-        <source>Harness runs (Claude Code, Codex) are billed to your own API key: no Fincept credits. Its tokens are in ACTIVITY.</source>
-        <translation>Harness（Claude Code、Codex）运行使用你的 API 密钥计费，不消耗 Fincept 积分。词元用量见“活动”。</translation>
-    </message>
-    <message>
-        <source>The run stopped at its credit budget.</source>
-        <translation>已达到积分预算，运行已停止。</translation>
-    </message>
-    <message>
-        <source>Credits spent / the run's budget</source>
-        <translation>已用积分 / 运行预算</translation>
-    </message>
-    <message>
-        <source>Credits this run spent (no budget limit)</source>
-        <translation>此次运行已用积分（无预算上限）</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n turn(s) recovered from the conversation: the server charged them but did not report the credits.</source>
-        <translation>
-            <numerusform>已从会话恢复 %n 轮交互，服务器已计费但未报告积分用量。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>CREDITS %1</source>
-        <translation>积分 %1</translation>
-    </message>
-    <message>
-        <source>TIME %1</source>
-        <translation>用时 %1</translation>
-    </message>
-    <message>
-        <source>Working time since %1 (pauses and questions to you do not count)</source>
-        <translation>自 %1 起的执行时间（不计入暂停和等待你回答的时间）</translation>
-    </message>
-    <message>
-        <source>Not started yet</source>
-        <translation>尚未开始</translation>
-    </message>
-    <message>
-        <source>How long the last answer took</source>
-        <translation>上次回复耗时</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::RunView</name>
-    <message>
-        <source>FAILED</source>
-        <translation>失败</translation>
-    </message>
-    <message>
-        <source>%1 credits</source>
-        <translation>%1 积分</translation>
-    </message>
-    <message>
-        <source>QUEUED</source>
-        <translation>排队中</translation>
-    </message>
-    <message>
-        <source>PAUSED</source>
-        <translation>已暂停</translation>
-    </message>
-    <message>
-        <source>INTERRUPTED</source>
-        <translation>已中断</translation>
-    </message>
-    <message>
-        <source>BUDGET STOP</source>
-        <translation>已达预算上限</translation>
-    </message>
-    <message>
-        <source>CANCELLED</source>
-        <translation>已取消</translation>
-    </message>
-    <message>
-        <source>COMPLETED</source>
-        <translation>已完成</translation>
-    </message>
-    <message>
-        <source>The run has no conversation yet.</source>
-        <translation>此次运行尚无会话。</translation>
-    </message>
-    <message>
-        <source>PLANNING</source>
-        <translation>规划中</translation>
-    </message>
-    <message>
-        <source>RUNNING</source>
-        <translation>运行中</translation>
-    </message>
-    <message>
-        <source>NEEDS INPUT</source>
-        <translation>等待输入</translation>
-    </message>
-    <message>
-        <source>NEEDS APPROVAL</source>
-        <translation>等待审批</translation>
-    </message>
-    <message>
-        <source>%1s</source>
-        <translation>%1 秒</translation>
-    </message>
-    <message>
-        <source>%1m %2s</source>
-        <translation>%1 分 %2 秒</translation>
-    </message>
-    <message>
-        <source>%1h %2m</source>
-        <translation>%1 小时 %2 分</translation>
-    </message>
-    <message>
-        <source>%1d %2h</source>
-        <translation>%1 天 %2 小时</translation>
-    </message>
-    <message>
-        <source>A single reply cannot pause half-way. Cancel stops following it.</source>
-        <translation>单次回复无法中途暂停。取消后将停止接收回复。</translation>
-    </message>
-    <message>
-        <source>A harness run (Claude Code, Codex) cannot pause. Cancel stops it.</source>
-        <translation>Harness（Claude Code、Codex）运行无法暂停。取消即可停止。</translation>
-    </message>
-    <message>
-        <source>This engine cannot pause the run right now.</source>
-        <translation>此引擎目前无法暂停运行。</translation>
-    </message>
-    <message>
-        <source>The run is already paused.</source>
-        <translation>运行已暂停。</translation>
-    </message>
-    <message>
-        <source>The run has ended.</source>
-        <translation>运行已结束。</translation>
-    </message>
-    <message>
-        <source>The run is waiting for you: answer it or cancel it.</source>
-        <translation>正在等待你回复，请回答或取消运行。</translation>
-    </message>
-    <message>
-        <source>Only a paused or interrupted run can be resumed.</source>
-        <translation>只能恢复已暂停或已中断的运行。</translation>
-    </message>
-    <message>
-        <source>The run has already ended.</source>
-        <translation>运行已结束。</translation>
-    </message>
-    <message>
-        <source>Pause or cancel the run before retrying it.</source>
-        <translation>请先暂停或取消运行，再重试。</translation>
-    </message>
-    <message>
-        <source>Only an ended run can be deleted. Cancel it first.</source>
-        <translation>只能删除已结束的运行，请先取消。</translation>
-    </message>
-    <message>
-        <source>step %1/%2</source>
-        <translation>第 %1/%2 步</translation>
-    </message>
-    <message>
-        <source>credits not reported</source>
-        <translation>未报告积分用量</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 + %n turn(s) not reported</source>
-        <translation>
-            <numerusform>%1，另有 %n 轮未报告用量</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>up to %1 steps · no Fincept credits</source>
-        <translation>最多 %1 步 · 不消耗 Fincept 积分</translation>
-    </message>
-    <message>
-        <source>up to %1 steps · your own model, no credits</source>
-        <translation>最多 %1 步 · 使用自己的模型，不消耗积分</translation>
-    </message>
-    <message>
-        <source> · %1 min</source>
-        <translation> · %1 分钟</translation>
-    </message>
-    <message>
-        <source>one reply · about %1 credits</source>
-        <translation>单次回复 · 约 %1 积分</translation>
-    </message>
-    <message>
-        <source>up to %1 steps · est. up to %2 credits</source>
-        <translation>最多 %1 步 · 预计最多消耗 %2 积分</translation>
-    </message>
-    <message>
-        <source>This run has no credit limit and may cost about %1 credits or more.</source>
-        <translation>此次运行未设积分上限，可能消耗约 %1 积分或更多。</translation>
-    </message>
-    <message>
-        <source>This run may cost up to %1 credits.</source>
-        <translation>此次运行最多可能消耗 %1 积分。</translation>
-    </message>
-    <message>
-        <source>Your balance is %1 credits.</source>
-        <translation>你的余额为 %1 积分。</translation>
-    </message>
-    <message>
-        <source>Start it?</source>
-        <translation>开始运行吗？</translation>
-    </message>
-    <message>
-        <source>not allowed for tasks yet</source>
-        <translation>尚未获准执行任务</translation>
-    </message>
-    <message>
-        <source>not set up</source>
-        <translation>未配置</translation>
-    </message>
-    <message>
-        <source>No agent harness (Claude Code, Codex) may run Chat Mode tasks yet. Connect one with an API key in the Agent Workbench, then allow it for Chat Mode tasks in Settings › LLM Configuration › Terminal AI.</source>
-        <translation>尚无可执行对话模式任务的 Harness（Claude Code、Codex）。请在智能体工作台中使用 API 密钥连接，然后在“设置 › LLM 配置 › 终端 AI”中允许其执行对话模式任务。</translation>
-    </message>
-    <message>
-        <source>%1 / %2 credits</source>
-        <translation>%1 / %2 积分</translation>
-    </message>
-    <message>
-        <source>%1 / %2 steps</source>
-        <translation>%1 / %2 步</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n step(s)</source>
-        <translation>
-            <numerusform>%n 步</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>%1 / %2 min</source>
-        <translation>%1 / %2 分钟</translation>
-    </message>
-    <message>
-        <source>%1 ms</source>
-        <translation>%1 毫秒</translation>
-    </message>
-    <message>
-        <source>%1 s</source>
-        <translation>%1 秒</translation>
-    </message>
-    <message>
-        <source>Multi-step cloud runs are not available in this build yet.</source>
-        <translation>当前版本暂不支持云端多步运行。</translation>
-    </message>
-    <message>
-        <source>Local agent runs are not available in this build yet.</source>
-        <translation>当前版本暂不支持本地智能体运行。</translation>
-    </message>
-    <message>
-        <source>This engine is not available in this build.</source>
-        <translation>当前版本不支持此引擎。</translation>
-    </message>
-    <message>
-        <source>LITE</source>
-        <translation>轻量</translation>
-    </message>
-    <message>
-        <source>DEEP</source>
-        <translation>深度</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::TerminalToolBridge</name>
-    <message>
-        <source>The server no longer holds the registration; registering again.</source>
-        <translation>服务器已无注册记录，正在重新注册。</translation>
-    </message>
-    <message>
-        <source>The server accepted none of the tools.</source>
-        <translation>服务器未接受任何工具。</translation>
-    </message>
-    <message>
-        <source>The terminal's tools could not be registered with the cloud agent: %1</source>
-        <translation>无法向云端智能体注册终端工具：%1</translation>
-    </message>
-    <message>
-        <source>Refused: the cloud agent may not run this tool (real funds, local code, stored credentials or driving the screen).</source>
-        <translation>已拒绝：云端智能体无权运行此工具（涉及真实资金、本地代码、已保存的凭据或界面控制）。</translation>
-    </message>
-    <message>
-        <source>Blocked unsafe remote tool call: %1</source>
-        <translation>已阻止不安全的远程工具调用：%1</translation>
-    </message>
-    <message>
-        <source>Terminal tool: %1</source>
-        <translation>终端工具：%1</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::ToolResultCard</name>
-    <message>
-        <source>FAILED</source>
-        <translation>失败</translation>
-    </message>
-    <message>
-        <source>RUNNING</source>
-        <translation>运行中</translation>
-    </message>
-    <message>
-        <source>Tool</source>
-        <translation>工具</translation>
-    </message>
-    <message>
-        <source>DONE</source>
-        <translation>已完成</translation>
-    </message>
-    <message>
-        <source>RESULT</source>
-        <translation>结果</translation>
-    </message>
-    <message>
-        <source>Show or hide what the tool returned</source>
-        <translation>显示或隐藏工具返回的内容</translation>
-    </message>
-    <message>
-        <source>The tool is still running</source>
-        <translation>工具仍在运行</translation>
-    </message>
-    <message>
-        <source>SAVE AS ARTEFACT</source>
-        <translation>保存为产物</translation>
-    </message>
-    <message>
-        <source>SAVED</source>
-        <translation>已保存</translation>
-    </message>
-    <message>
-        <source>Kept in the run's ARTEFACTS</source>
-        <translation>已保存在运行产物中</translation>
-    </message>
-    <message>
-        <source>Available when the tool has finished</source>
-        <translation>工具运行结束后可用</translation>
-    </message>
-    <message>
-        <source>A failed call has no result to keep</source>
-        <translation>调用失败，没有可保存的结果</translation>
-    </message>
-    <message>
-        <source>Keep this result in the run's ARTEFACTS (table, JSON or text)</source>
-        <translation>将此结果保存为运行产物（表格、JSON 或文本）</translation>
-    </message>
-    <message>
-        <source>Tool %1: %2</source>
-        <translation>工具 %1：%2</translation>
-    </message>
-    <message>
-        <source>showing %1 of %2 rows — Save as artefact keeps them all</source>
-        <translation>显示 %1 行，共 %2 行。保存为产物可保留全部行</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n row(s) — click a column to sort</source>
-        <translation>
-            <numerusform>%n 行，点击列标题排序</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>from the server's shortened preview</source>
-        <translation>来自服务器的简略预览</translation>
-    </message>
-    <message>
-        <source>%1 more fields — Save as artefact keeps them all</source>
-        <translation>另有 %1 个字段。保存为产物可保留全部字段</translation>
-    </message>
-    <message>
-        <source>The server sends a shortened preview of the tool's output.</source>
-        <translation>服务器仅发送工具输出的简略预览。</translation>
-    </message>
-    <message>
-        <source>The tool returned no output.</source>
-        <translation>工具未返回内容。</translation>
-    </message>
-    <message>
-        <source>SAVING…</source>
-        <translation>正在保存…</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::chat_mode::TranscriptView</name>
-    <message>
-        <source>See Enterprise ↗</source>
-        <translation>查看企业版 ↗</translation>
-    </message>
-    <message>
-        <source>You</source>
-        <translation>你</translation>
-    </message>
-    <message>
-        <source>RETRY</source>
-        <translation>重试</translation>
-    </message>
-    <message>
-        <source>COPY</source>
-        <translation>复制</translation>
-    </message>
-    <message>
-        <source>QUOTE</source>
-        <translation>引用</translation>
-    </message>
-    <message>
-        <source>YOU</source>
-        <translation>你</translation>
-    </message>
-    <message>
-        <source>FAILED</source>
-        <translation>失败</translation>
-    </message>
-    <message>
-        <source>Code</source>
-        <translation>代码</translation>
-    </message>
-    <message>
-        <source>CODE</source>
-        <translation>代码</translation>
-    </message>
-    <message>
-        <source>OPEN IN CODE TAB</source>
-        <translation>在代码页打开</translation>
-    </message>
-    <message>
-        <source>Open this Python code in the Code tab (nothing runs by itself)</source>
-        <translation>在代码标签页中打开此 Python 代码（不会自动运行）</translation>
-    </message>
-    <message>
-        <source>PLAN</source>
-        <translation>计划</translation>
-    </message>
-    <message>
-        <source>Portfolio: %1</source>
-        <translation>投资组合：%1</translation>
-    </message>
-    <message>
-        <source>The agent needs more information to continue.</source>
-        <translation>智能体需要更多信息才能继续。</translation>
-    </message>
-    <message>
-        <source>DONE</source>
-        <translation>已完成</translation>
-    </message>
-    <message>
-        <source>RESULT</source>
-        <translation>结果</translation>
-    </message>
-    <message>
-        <source>DETAILS</source>
-        <translation>详情</translation>
-    </message>
-    <message>
-        <source>SAVE AS ARTEFACT</source>
-        <translation>保存为产物</translation>
-    </message>
-    <message>
-        <source>SAVED</source>
-        <translation>已保存</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n row(s) — click a column to sort</source>
-        <translation>
-            <numerusform>%n 行，点击列标题排序</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>The server sends a shortened preview of the tool's output.</source>
-        <translation>服务器仅发送工具输出的简略预览。</translation>
-    </message>
-    <message>
-        <source>The tool returned no output.</source>
-        <translation>工具未返回内容。</translation>
-    </message>
-    <message>
-        <source>Open %1 — click for the symbol actions</source>
-        <translation>打开 %1，点击查看标的操作</translation>
-    </message>
-    <message>
-        <source>COPIED</source>
-        <translation>已复制</translation>
-    </message>
-    <message>
-        <source>Copy this message</source>
-        <translation>复制这条消息</translation>
-    </message>
-    <message>
-        <source>Quote it in the message box</source>
-        <translation>在输入框中引用此消息</translation>
-    </message>
-    <message>
-        <source>Put this message back in the message box (nothing is sent)</source>
-        <translation>将此消息重新放入输入框（不会发送）</translation>
-    </message>
-    <message>
-        <source>USE AGAIN</source>
-        <translation>再次使用</translation>
-    </message>
-    <message>
-        <source>NOTES</source>
-        <translation>笔记</translation>
-    </message>
-    <message>
-        <source>Send this reply to Notes (kept with a link to its run)</source>
-        <translation>将此回复发送至笔记（保留对应运行的链接）</translation>
-    </message>
-    <message>
-        <source>RETRY STEP</source>
-        <translation>重试步骤</translation>
-    </message>
-    <message>
-        <source>Run this step again (a new run from this step)</source>
-        <translation>重新执行此步骤（从此步骤启动新运行）</translation>
-    </message>
-    <message>
-        <source>AGENT</source>
-        <translation>智能体</translation>
-    </message>
-    <message>
-        <source>%1 TOK</source>
-        <translation>%1 个词元</translation>
-    </message>
-    <message>
-        <source>%1 CR</source>
-        <translation>%1 积分</translation>
-    </message>
-    <message>
-        <source>WRITING…</source>
-        <translation>正在撰写…</translation>
-    </message>
-    <message>
-        <source>Sent with: %1</source>
-        <translation>随附内容：%1</translation>
-    </message>
-    <message>
-        <source>Copy the code</source>
-        <translation>复制代码</translation>
-    </message>
-    <message>
-        <source>SHOW ALL %1 LINES</source>
-        <translation>显示全部 %1 行</translation>
-    </message>
-    <message>
-        <source>SHOW LESS</source>
-        <translation>收起</translation>
-    </message>
-    <message>
-        <source>COPY AS CSV</source>
-        <translation>复制为 CSV</translation>
-    </message>
-    <message>
-        <source>Copy every row as CSV (spreadsheet-safe)</source>
-        <translation>将全部行复制为 CSV（适用于电子表格）</translation>
-    </message>
-    <message>
-        <source>TABLE  ·  %1 ROWS  ·  %2 COLUMNS</source>
-        <translation>表格 · %1 行 · %2 列</translation>
-    </message>
-    <message>
-        <source>SHOW ALL %1 ROWS</source>
-        <translation>显示全部 %1 行</translation>
-    </message>
-    <message>
-        <source>The first %1 rows are drawn here; COPY AS CSV has every row.</source>
-        <translation>此处仅显示前 %1 行。“复制为 CSV”包含全部行。</translation>
-    </message>
-    <message>
-        <source>Table, %1 rows, %2 columns: %3</source>
-        <translation>表格，%1 行，%2 列：%3</translation>
-    </message>
-    <message>
-        <source>RUNNING</source>
-        <translation>运行中</translation>
-    </message>
-    <message>
-        <source>Hide the details</source>
-        <translation>隐藏详情</translation>
-    </message>
-    <message>
-        <source>Show the arguments and the result</source>
-        <translation>显示参数和结果</translation>
-    </message>
-    <message>
-        <source>ARGUMENTS</source>
-        <translation>参数</translation>
-    </message>
-    <message>
-        <source>Copy the arguments</source>
-        <translation>复制参数</translation>
-    </message>
-    <message>
-        <source>The tool is still running…</source>
-        <translation>工具仍在运行…</translation>
-    </message>
-    <message>
-        <source>Reading the result…</source>
-        <translation>正在读取结果…</translation>
-    </message>
-    <message>
-        <source>Copy the result (tables as CSV)</source>
-        <translation>复制结果（表格复制为 CSV）</translation>
-    </message>
-    <message>
-        <source>Keep this result in the run's FILES (table, JSON or text)</source>
-        <translation>将此结果保存在运行的“文件”中（表格、JSON 或文本）</translation>
-    </message>
-    <message>
-        <source>SHOW MORE</source>
-        <translation>显示更多</translation>
-    </message>
-    <message>
-        <source>Showing %1 of %2 rows — COPY or SAVE AS ARTEFACT keeps them all.</source>
-        <translation>显示 %1 行，共 %2 行。点击“复制”或“保存为产物”可保留全部行。</translation>
-    </message>
-    <message>
-        <source>REASONING  ·  %1 CHARACTERS</source>
-        <translation>推理过程 · %1 个字符</translation>
-    </message>
-    <message>
-        <source>Hide the model's reasoning</source>
-        <translation>隐藏模型推理过程</translation>
-    </message>
-    <message>
-        <source>Show the model's reasoning</source>
-        <translation>显示模型推理过程</translation>
-    </message>
-    <message>
-        <source>Fold the activity rows</source>
-        <translation>折叠活动记录</translation>
-    </message>
-    <message>
-        <source>Show every activity row</source>
-        <translation>显示所有活动记录</translation>
-    </message>
-    <message>
-        <source>%1 / %2 STEPS</source>
-        <translation>%1 / %2 步</translation>
-    </message>
-    <message>
-        <source>Hide the steps</source>
-        <translation>隐藏步骤</translation>
-    </message>
-    <message>
-        <source>Show the steps</source>
-        <translation>显示步骤</translation>
-    </message>
-    <message>
-        <source>THE AGENT IS WAITING FOR YOUR INPUT</source>
-        <translation>智能体正在等待你输入</translation>
-    </message>
-    <message>
-        <source>APPROVE</source>
-        <translation>批准</translation>
-    </message>
-    <message>
-        <source>DENY</source>
-        <translation>拒绝</translation>
-    </message>
-    <message>
-        <source>TRADE APPROVAL REQUIRED</source>
-        <translation>交易需要审批</translation>
-    </message>
-    <message>
-        <source>TRADE PROPOSAL</source>
-        <translation>交易提议</translation>
-    </message>
-    <message>
-        <source>Notes: %1</source>
-        <translation>备注：%1</translation>
-    </message>
-    <message>
-        <source>Available when the agent's turn has ended</source>
-        <translation>智能体完成本轮回复后可用</translation>
-    </message>
-    <message>
-        <source>Execute this trade on the portfolio</source>
-        <translation>在投资组合中执行此交易</translation>
-    </message>
-    <message>
-        <source>Do not execute this trade</source>
-        <translation>不执行此交易</translation>
-    </message>
-    <message>
-        <source>%1 %2 %3 at %4 (total %5)</source>
-        <translation>%1 %2 %3，价格 %4（合计 %5）</translation>
-    </message>
-    <message>
-        <source>Approve: %1</source>
-        <translation>批准：%1</translation>
-    </message>
-    <message>
-        <source>Deny: %1</source>
-        <translation>拒绝：%1</translation>
-    </message>
-    <message>
-        <source>OUT OF CREDITS</source>
-        <translation>积分不足</translation>
-    </message>
-    <message>
-        <source>Pro adds a monthly credit allowance, higher limits and priority support.</source>
-        <translation>升级 Pro 可获得每月积分额度、更高的使用上限和优先支持。</translation>
-    </message>
-    <message>
-        <source>GET PRO — %1/MO</source>
-        <translation>升级 Pro · %1/月</translation>
-    </message>
-    <message>
-        <source>Teams and firms: Fincept Terminal Enterprise includes AI credits.</source>
-        <translation>面向团队和企业的 Fincept Terminal 企业版包含 AI 积分。</translation>
-    </message>
-    <message>
-        <source>FOLLOW UP</source>
-        <translation>追问</translation>
-    </message>
-    <message>
-        <source>Put this question in the message box (nothing is sent): %1</source>
-        <translation>将此问题放入输入框（不会发送）：%1</translation>
-    </message>
-    <message>
-        <source>SOURCES  ·  %1</source>
-        <translation>来源 · %1</translation>
-    </message>
-    <message>
-        <source>SHOW ALL %1</source>
-        <translation>显示全部 %1 项</translation>
-    </message>
-    <message>
-        <source>Conversation</source>
-        <translation>会话</translation>
-    </message>
-    <message>
-        <source>The conversation as a document. Up / Down / Page Up / Page Down scroll, End jumps to the newest message; Tab reaches the actions of the messages on screen.</source>
-        <translation>以文档方式显示会话。按 ↑、↓、Page Up、Page Down 滚动，按 End 跳至最新消息，按 Tab 访问屏幕上消息的操作。</translation>
-    </message>
-    <message>
-        <source>↓ NEW</source>
-        <translation>↓ 最新</translation>
-    </message>
-    <message>
-        <source>New output below — jump to the newest and follow it</source>
-        <translation>下方有新内容，点击跳至最新输出并跟踪</translation>
-    </message>
-    <message>
-        <source>Jump to the newest output</source>
-        <translation>跳到最新输出</translation>
-    </message>
-    <message>
-        <source>Agent</source>
-        <translation>智能体</translation>
-    </message>
-</context>
-<context>
     <name>fincept::notifications::NotificationService</name>
     <message>
         <source>Provider '%1' not found</source>
         <translation>找不到通知服务“%1”</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::placeholder::PlaceholderBadge</name>
-    <message>
-        <source>PLACEHOLDER</source>
-        <translation>占位数据</translation>
-    </message>
-    <message>
-        <source>Example data for display only.</source>
-        <translation>示例数据，仅供展示。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::python::PythonRunner</name>
-    <message>
-        <source>Analytics libraries are still installing (%1%). This feature will work when setup finishes.</source>
-        <translation>分析库仍在安装中（%1%），安装完成后即可使用此功能。</translation>
-    </message>
-    <message>
-        <source>Python is not set up yet — click PYTHON ENV · SET UP in the status bar, or open Settings → Python Env.</source>
-        <translation>尚未配置 Python。请点击状态栏中的“Python 环境 · 设置”，或打开“设置 → Python 环境”。</translation>
     </message>
 </context>
 <context>
@@ -24416,6 +21978,21 @@ What this notebook is for, and where its data comes from.</source>
     <message>
         <source>Opens this notebook in the Code Editor; nothing runs</source>
         <translation>在代码编辑器中打开此笔记本，不会运行代码</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::CodeTextEdit</name>
+    <message>
+        <source>Cell source</source>
+        <translation>单元格源码</translation>
+    </message>
+    <message>
+        <source>Python source. Ctrl+Enter runs the cell, Shift+Enter runs it and moves to the next, Esc leaves the editor.</source>
+        <translation>Python 源码。按 Ctrl+Enter 运行，按 Shift+Enter 运行后移至下一格，按 Esc 退出编辑。</translation>
+    </message>
+    <message>
+        <source>Markdown source</source>
+        <translation>Markdown 源码</translation>
     </message>
 </context>
 <context>
@@ -56538,6 +54115,804 @@ Matched to the feed topic "%1"</source>
     <message>
         <source>Show fewer</source>
         <translation>收起</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookCommandBar</name>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>未保存的更改</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>Run selected cell	Ctrl+Enter</source>
+        <translation>运行所选单元格	Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run all cells	Ctrl+Shift+Enter</source>
+        <translation>运行所有单元格	Ctrl+Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Run all above the selected cell</source>
+        <translation>运行所选单元格上方的所有单元格</translation>
+    </message>
+    <message>
+        <source>Run the selected cell and all below</source>
+        <translation>运行所选单元格及其下方所有单元格</translation>
+    </message>
+    <message>
+        <source>Restart the kernel and run all</source>
+        <translation>重启内核并全部运行</translation>
+    </message>
+    <message>
+        <source>NO NOTEBOOK OPEN</source>
+        <translation>未打开笔记本</translation>
+    </message>
+    <message>
+        <source>Kernel: %1</source>
+        <translation>内核：%1</translation>
+    </message>
+    <message>
+        <source>Save as…	Ctrl+Shift+S</source>
+        <translation>另存为…	Ctrl+Shift+S</translation>
+    </message>
+    <message>
+        <source>Export as Python script (.py)…</source>
+        <translation>导出为 Python 脚本 (.py)…</translation>
+    </message>
+    <message>
+        <source>Export as HTML page (with outputs)…</source>
+        <translation>导出为 HTML 页面（含输出）…</translation>
+    </message>
+    <message>
+        <source>Close notebook</source>
+        <translation>关闭笔记本</translation>
+    </message>
+    <message>
+        <source>Code cell below	B</source>
+        <translation>在下方插入代码单元格	B</translation>
+    </message>
+    <message>
+        <source>Text (markdown) cell below</source>
+        <translation>在下方插入文本单元格（Markdown）</translation>
+    </message>
+    <message>
+        <source>Data snippets</source>
+        <translation>数据代码片段</translation>
+    </message>
+    <message>
+        <source>Load prices for a symbol…</source>
+        <translation>加载标的价格…</translation>
+    </message>
+    <message>
+        <source>Plot the price series</source>
+        <translation>绘制价格序列</translation>
+    </message>
+    <message>
+        <source>Returns &amp; risk summary table</source>
+        <translation>收益与风险汇总表</translation>
+    </message>
+    <message>
+        <source>Call a data connector</source>
+        <translation>调用数据连接器</translation>
+    </message>
+    <message>
+        <source>Read a CSV file</source>
+        <translation>读取 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Python environment</source>
+        <translation>Python 环境</translation>
+    </message>
+    <message>
+        <source>NUMPY2  ·  pandas, numpy 2, scipy, statsmodels, yfinance</source>
+        <translation>NUMPY2  ·  pandas、numpy 2、scipy、statsmodels、yfinance</translation>
+    </message>
+    <message>
+        <source>NUMPY1  ·  vectorbt, backtesting.py, bt, ffn, PyPortfolioOpt</source>
+        <translation>NUMPY1  ·  vectorbt、backtesting.py、bt、ffn、PyPortfolioOpt</translation>
+    </message>
+    <message>
+        <source>Time limit per cell (%1)</source>
+        <translation>单元格运行时限（%1）</translation>
+    </message>
+    <message>
+        <source>Interrupt the running cell	I, I</source>
+        <translation>中断正在运行的单元格	I, I</translation>
+    </message>
+    <message>
+        <source>Restart the kernel (clears variables)	0, 0</source>
+        <translation>重启内核（清空变量）	0, 0</translation>
+    </message>
+    <message>
+        <source>Restart and run all</source>
+        <translation>重启并全部运行</translation>
+    </message>
+    <message>
+        <source>Shut the kernel down</source>
+        <translation>关闭内核</translation>
+    </message>
+    <message>
+        <source>Clear all outputs</source>
+        <translation>清空所有输出</translation>
+    </message>
+    <message>
+        <source>Line numbers	L</source>
+        <translation>行号	L</translation>
+    </message>
+    <message>
+        <source>Autosave every minute</source>
+        <translation>每分钟自动保存</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>New notebook (Ctrl+N)</source>
+        <translation>新建笔记本（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>Open a notebook file (Ctrl+O)</source>
+        <translation>打开笔记本文件（Ctrl+O）</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Save (Ctrl+S)</source>
+        <translation>保存（Ctrl+S）</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Run the selected cell (Ctrl+Enter; Shift+Enter runs and moves on)</source>
+        <translation>运行所选单元格（Ctrl+Enter，按 Shift+Enter 可在运行后移至下一格）</translation>
+    </message>
+    <message>
+        <source>RUN ALL</source>
+        <translation>全部运行</translation>
+    </message>
+    <message>
+        <source>Run every code cell, top to bottom, stopping at the first error (Ctrl+Shift+Enter)</source>
+        <translation>从上到下运行所有代码单元格，遇到第一个错误时停止（Ctrl+Shift+Enter）</translation>
+    </message>
+    <message>
+        <source>Interrupt the running cell and cancel the queued ones (I, I)</source>
+        <translation>中断当前单元格并取消排队中的单元格（I, I）</translation>
+    </message>
+    <message>
+        <source>STOP</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>RESTART</source>
+        <translation>重启</translation>
+    </message>
+    <message>
+        <source>Restart the kernel: a fresh Python session, variables cleared (0, 0)</source>
+        <translation>重启内核，开启新的 Python 会话并清空变量（0, 0）</translation>
+    </message>
+    <message>
+        <source>INSERT</source>
+        <translation>插入</translation>
+    </message>
+    <message>
+        <source>Insert a code or text cell, or a ready-made data snippet</source>
+        <translation>插入代码单元格、文本单元格或预设的数据代码片段</translation>
+    </message>
+    <message>
+        <source>EXPORT</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Save as, export as a Python script or an HTML page, close</source>
+        <translation>另存为、导出为 Python 脚本或 HTML 页面、关闭</translation>
+    </message>
+    <message>
+        <source>More ways to run: above, below, restart and run all</source>
+        <translation>更多运行方式：运行上方或下方单元格、重启并全部运行</translation>
+    </message>
+    <message>
+        <source>Show or hide the library / outline / variables rail (Ctrl+B)</source>
+        <translation>显示或隐藏笔记本库、大纲和变量侧栏（Ctrl+B）</translation>
+    </message>
+    <message>
+        <source>Show or hide the inspector: help, large output view, run history (Ctrl+Shift+I)</source>
+        <translation>显示或隐藏检查器，查看帮助、放大输出和运行历史（Ctrl+Shift+I）</translation>
+    </message>
+    <message>
+        <source>More: clear outputs, line numbers, autosave, keyboard shortcuts</source>
+        <translation>更多：清空输出、行号、自动保存、键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Find in notebook  (Ctrl+F)</source>
+        <translation>在笔记本中查找（Ctrl+F）</translation>
+    </message>
+    <message>
+        <source>Find in notebook</source>
+        <translation>在笔记本中查找</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookInspector</name>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Hide the inspector (Ctrl+Shift+I)</source>
+        <translation>隐藏检查器（Ctrl+Shift+I）</translation>
+    </message>
+    <message>
+        <source>Help for the name under the cursor</source>
+        <translation>查看光标处名称的帮助</translation>
+    </message>
+    <message>
+        <source>KEYBOARD</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Put the cursor on a name and press Ctrl+I for its help — it comes from the live kernel, so run the cell that imports it first.</source>
+        <translation>将光标置于名称上，按 Ctrl+I 查看帮助。帮助由当前内核提供，请先运行导入该名称的单元格。</translation>
+    </message>
+    <message>
+        <source>Ctrl+Enter</source>
+        <translation>Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run the cell</source>
+        <translation>运行单元格</translation>
+    </message>
+    <message>
+        <source>Run and select the next cell</source>
+        <translation>运行并选择下一格</translation>
+    </message>
+    <message>
+        <source>Shift+Enter</source>
+        <translation>Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Alt+Enter</source>
+        <translation>Alt+Enter</translation>
+    </message>
+    <message>
+        <source>Run and insert a cell below</source>
+        <translation>运行并在下方插入单元格</translation>
+    </message>
+    <message>
+        <source>Ctrl+Shift+Enter</source>
+        <translation>Ctrl+Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Run all</source>
+        <translation>全部运行</translation>
+    </message>
+    <message>
+        <source>Command mode / edit the selected cell</source>
+        <translation>进入命令模式 / 编辑所选单元格</translation>
+    </message>
+    <message>
+        <source>Esc / Enter</source>
+        <translation>Esc / Enter</translation>
+    </message>
+    <message>
+        <source>Select the cell above / below (command mode)</source>
+        <translation>选择上方 / 下方单元格（命令模式）</translation>
+    </message>
+    <message>
+        <source>Up / Down, K / J</source>
+        <translation>↑ / ↓、K / J</translation>
+    </message>
+    <message>
+        <source>A / B</source>
+        <translation>A / B</translation>
+    </message>
+    <message>
+        <source>Insert a cell above / below</source>
+        <translation>在上方 / 下方插入单元格</translation>
+    </message>
+    <message>
+        <source>D, D</source>
+        <translation>D, D</translation>
+    </message>
+    <message>
+        <source>Delete the cell (Z or UNDO brings it back)</source>
+        <translation>删除单元格（按 Z 或点击“撤销”可恢复）</translation>
+    </message>
+    <message>
+        <source>Cut / copy / paste cells</source>
+        <translation>剪切 / 复制 / 粘贴单元格</translation>
+    </message>
+    <message>
+        <source>X / C / V</source>
+        <translation>X / C / V</translation>
+    </message>
+    <message>
+        <source>M / Y</source>
+        <translation>M / Y</translation>
+    </message>
+    <message>
+        <source>Make the cell text (markdown) / code</source>
+        <translation>转为文本（Markdown）/ 代码单元格</translation>
+    </message>
+    <message>
+        <source>Hide or show the cell's output</source>
+        <translation>隐藏或显示单元格输出</translation>
+    </message>
+    <message>
+        <source>O</source>
+        <translation>O</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>Line numbers on / off</source>
+        <translation>显示 / 隐藏行号</translation>
+    </message>
+    <message>
+        <source>Alt+Up / Alt+Down</source>
+        <translation>Alt+Up / Alt+Down</translation>
+    </message>
+    <message>
+        <source>Move the cell</source>
+        <translation>移动单元格</translation>
+    </message>
+    <message>
+        <source>I, I</source>
+        <translation>I, I</translation>
+    </message>
+    <message>
+        <source>Interrupt the kernel</source>
+        <translation>中断内核</translation>
+    </message>
+    <message>
+        <source>Restart the kernel</source>
+        <translation>重启内核</translation>
+    </message>
+    <message>
+        <source>F2</source>
+        <translation>F2</translation>
+    </message>
+    <message>
+        <source>Rename the cell</source>
+        <translation>重命名单元格</translation>
+    </message>
+    <message>
+        <source>Complete a name, indent / dedent</source>
+        <translation>补全名称、增加 / 减少缩进</translation>
+    </message>
+    <message>
+        <source>Tab / Shift+Tab</source>
+        <translation>Tab / Shift+Tab</translation>
+    </message>
+    <message>
+        <source>Complete the name before the cursor</source>
+        <translation>补全光标前的名称</translation>
+    </message>
+    <message>
+        <source>Ctrl+Space</source>
+        <translation>Ctrl+Space</translation>
+    </message>
+    <message>
+        <source>Comment / uncomment lines</source>
+        <translation>注释 / 取消注释</translation>
+    </message>
+    <message>
+        <source>Ctrl+/</source>
+        <translation>Ctrl+/</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Ctrl+F, Enter, Shift+Enter</source>
+        <translation>Ctrl+F, Enter, Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Find in the notebook, next, previous</source>
+        <translation>在笔记本中查找、下一处、上一处</translation>
+    </message>
+    <message>
+        <source>Ctrl+S / Ctrl+Shift+S</source>
+        <translation>Ctrl+S / Ctrl+Shift+S</translation>
+    </message>
+    <message>
+        <source>Save / save as</source>
+        <translation>保存 / 另存为</translation>
+    </message>
+    <message>
+        <source>Ctrl+B / Ctrl+Shift+I</source>
+        <translation>Ctrl+B / Ctrl+Shift+I</translation>
+    </message>
+    <message>
+        <source>Rail / inspector</source>
+        <translation>侧栏 / 检查器</translation>
+    </message>
+    <message>
+        <source>Asking the kernel…</source>
+        <translation>正在查询内核…</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Not defined in the kernel. Run the cell that defines or imports it, then ask again.</source>
+        <translation>内核中尚未定义该名称。请先运行定义或导入它的单元格，再重新查询。</translation>
+    </message>
+    <message>
+        <source>shape %1</source>
+        <translation>形状 %1</translation>
+    </message>
+    <message>
+        <source>No documentation.</source>
+        <translation>暂无文档。</translation>
+    </message>
+    <message>
+        <source>%1 is not defined</source>
+        <translation>尚未定义 %1</translation>
+    </message>
+    <message>
+        <source>The kernel no longer has this variable.</source>
+        <translation>内核中已不存在此变量。</translation>
+    </message>
+    <message>
+        <source>Variable  %1</source>
+        <translation>变量  %1</translation>
+    </message>
+    <message>
+        <source>✓ done</source>
+        <translation>✓ 完成</translation>
+    </message>
+    <message>
+        <source>✕ error</source>
+        <translation>✕ 错误</translation>
+    </message>
+    <message>
+        <source>■ time limit</source>
+        <translation>■ 超时</translation>
+    </message>
+    <message>
+        <source>■ stopped</source>
+        <translation>■ 已停止</translation>
+    </message>
+    <message>
+        <source>HELP</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>OUTPUT</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>HISTORY</source>
+        <translation>历史</translation>
+    </message>
+    <message>
+        <source>Help for the name under the cursor (Ctrl+I) and the keyboard reference</source>
+        <translation>光标处名称的帮助（Ctrl+I）和快捷键说明</translation>
+    </message>
+    <message>
+        <source>A table, figure or value shown large</source>
+        <translation>放大显示表格、图形或变量值</translation>
+    </message>
+    <message>
+        <source>Every run of this session</source>
+        <translation>本次会话的所有运行记录</translation>
+    </message>
+    <message>
+        <source>CELL</source>
+        <translation>单元格</translation>
+    </message>
+    <message>
+        <source>RESULT</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>TOOK</source>
+        <translation>耗时</translation>
+    </message>
+    <message>
+        <source>Nothing shown large yet</source>
+        <translation>暂无放大显示的内容</translation>
+    </message>
+    <message>
+        <source>Click EXPAND on a table or figure, or double-click a variable in VARIABLES.</source>
+        <translation>点击表格或图形上的“展开”，或在“变量”中双击变量。</translation>
+    </message>
+    <message>
+        <source>No runs yet</source>
+        <translation>暂无运行记录</translation>
+    </message>
+    <message>
+        <source>Every cell you run in this session is listed here with its time and outcome.</source>
+        <translation>此处会列出本次会话中运行过的所有单元格及其运行时间和结果。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookLibraryPanel</name>
+    <message>
+        <source>Notebook library</source>
+        <translation>笔记本库</translation>
+    </message>
+    <message>
+        <source>~%1 MIN</source>
+        <translation>约 %1 分钟</translation>
+    </message>
+    <message>
+        <source>downloads market data</source>
+        <translation>会下载行情数据</translation>
+    </message>
+    <message>
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>%1 分钟前</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>%1 小时前</translation>
+    </message>
+    <message>
+        <source>yesterday</source>
+        <translation>昨天</translation>
+    </message>
+    <message>
+        <source>RECENT</source>
+        <translation>最近打开</translation>
+    </message>
+    <message>
+        <source>FEATURED</source>
+        <translation>精选</translation>
+    </message>
+    <message>
+        <source>TEMPLATES · %1</source>
+        <translation>模板 · %1</translation>
+    </message>
+    <message>
+        <source>MY NOTEBOOKS</source>
+        <translation>我的笔记本</translation>
+    </message>
+    <message>
+        <source>%1 (your copy)</source>
+        <translation>%1（个人副本）</translation>
+    </message>
+    <message>
+        <source>TEMPLATES</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>The template library is missing from this installation.</source>
+        <translation>当前安装缺少模板库。</translation>
+    </message>
+    <message>
+        <source>Tags: %1</source>
+        <translation>标签：%1</translation>
+    </message>
+    <message>
+        <source>Sections: %1</source>
+        <translation>章节：%1</translation>
+    </message>
+    <message>
+        <source>OPEN A COPY</source>
+        <translation>打开副本</translation>
+    </message>
+    <message>
+        <source>Opens your own copy; the template stays as shipped. Nothing runs until you run it.</source>
+        <translation>打开个人副本，内置模板保持不变。代码需手动运行。</translation>
+    </message>
+    <message>
+        <source>%1  ·  modified %2</source>
+        <translation>%1  ·  修改于 %2</translation>
+    </message>
+    <message>
+        <source>No headings.</source>
+        <translation>没有标题。</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Opens the notebook with its saved outputs. Nothing runs until you run it.</source>
+        <translation>打开笔记本及已保存的输出，代码需手动运行。</translation>
+    </message>
+    <message>
+        <source>Filter notebooks and templates…</source>
+        <translation>筛选笔记本和模板…</translation>
+    </message>
+    <message>
+        <source>Filter the library</source>
+        <translation>筛选笔记本库</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookOutlinePanel</name>
+    <message>
+        <source>Notebook outline</source>
+        <translation>笔记本大纲</translation>
+    </message>
+    <message>
+        <source>Rename cell…	F2</source>
+        <translation>重命名单元格…	F2</translation>
+    </message>
+    <message>
+        <source>No outline yet</source>
+        <translation>暂无大纲</translation>
+    </message>
+    <message>
+        <source>Headings of text cells and every code cell are listed here once a notebook is open.</source>
+        <translation>打开笔记本后，此处将列出文本单元格中的标题及所有代码单元格。</translation>
+    </message>
+    <message>
+        <source>(empty cell)</source>
+        <translation>（空单元格）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookStartView</name>
+    <message>
+        <source>RECENT</source>
+        <translation>最近打开</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Open your own copy of "%1". Nothing runs until you run it.</source>
+        <translation>打开“%1”的个人副本，代码需手动运行。</translation>
+    </message>
+    <message>
+        <source>LIVE DATA</source>
+        <translation>实时数据</translation>
+    </message>
+    <message>
+        <source>~%1 min</source>
+        <translation>约 %1 分钟</translation>
+    </message>
+    <message>
+        <source>FINCEPT NOTEBOOK</source>
+        <translation>Fincept 笔记本</translation>
+    </message>
+    <message>
+        <source>Python research notebooks for market data. A live kernel keeps your variables between cells; DataFrames show as sortable tables and matplotlib charts appear inline.</source>
+        <translation>用于行情研究的 Python 笔记本。内核会在单元格之间保留变量，DataFrame 显示为可排序的表格，matplotlib 图表直接显示在单元格中。</translation>
+    </message>
+    <message>
+        <source>NEW NOTEBOOK</source>
+        <translation>新建笔记本</translation>
+    </message>
+    <message>
+        <source>Start an empty notebook (Ctrl+N)</source>
+        <translation>新建空白笔记本（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>OPEN…</source>
+        <translation>打开…</translation>
+    </message>
+    <message>
+        <source>Open an .ipynb file (Ctrl+O)</source>
+        <translation>打开 .ipynb 文件（Ctrl+O）</translation>
+    </message>
+    <message>
+        <source>A notebook you had not saved was kept when the terminal closed (%1).</source>
+        <translation>终端关闭时保留了一份未保存的笔记本（%1）。</translation>
+    </message>
+    <message>
+        <source>RESTORE</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>START FROM A TEMPLATE</source>
+        <translation>从模板开始</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n template(s) · opening one makes your own copy</source>
+        <translation>
+            <numerusform>共 %n 个模板 · 打开时创建个人副本</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The template library is missing from this installation</source>
+        <translation>当前安装缺少模板库</translation>
+    </message>
+    <message>
+        <source>Keys:  Ctrl+Enter run  ·  Shift+Enter run and move on  ·  Alt+Enter run and insert  ·  Esc command mode  ·  A / B insert above / below  ·  D, D delete  ·  M / Y text / code  ·  I, I interrupt  ·  0, 0 restart  ·  Ctrl+F find  ·  Ctrl+I help for the name under the cursor</source>
+        <translation>快捷键：Ctrl+Enter 运行  ·  Shift+Enter 运行并移至下一格  ·  Alt+Enter 运行并插入  ·  Esc 命令模式  ·  A / B 在上方或下方插入  ·  D, D 删除  ·  M / Y 文本或代码  ·  I, I 中断  ·  0, 0 重启  ·  Ctrl+F 查找  ·  Ctrl+I 查看光标处名称的帮助</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookVariablesPanel</name>
+    <message>
+        <source>Double-click to see the value in the inspector</source>
+        <translation>双击可在检查器中查看值</translation>
+    </message>
+    <message>
+        <source>No variables yet</source>
+        <translation>暂无变量</translation>
+    </message>
+    <message>
+        <source>Variables appear here after you run a cell. The kernel keeps them until it is restarted or another notebook is opened.</source>
+        <translation>运行单元格后，变量会显示在此处。内核将保留变量，直至重启或打开其他笔记本。</translation>
+    </message>
+    <message>
+        <source>The kernel has no variables</source>
+        <translation>内核中没有变量</translation>
+    </message>
+    <message>
+        <source>Assign something in a cell — prices = …, df = … — and run it.</source>
+        <translation>请在单元格中为变量赋值（例如 prices = …、df = …）并运行。</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 variables</source>
+        <translation>已显示 %1 个变量，共 %2 个</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n variable(s) in the kernel</source>
+        <translation>
+            <numerusform>内核中有 %n 个变量</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>SHAPE</source>
+        <translation>形状</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Filter variables…</source>
+        <translation>筛选变量…</translation>
+    </message>
+    <message>
+        <source>Filter variables</source>
+        <translation>筛选变量</translation>
+    </message>
+    <message>
+        <source>Kernel variables</source>
+        <translation>内核变量</translation>
     </message>
 </context>
 <context>
@@ -90244,141 +88619,6 @@ Parse error: %3</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::common::PaperBlotterPanel</name>
-    <message>
-        <source>No open paper positions</source>
-        <translation>模拟账户暂无持仓</translation>
-    </message>
-    <message>
-        <source>Paper trading summary</source>
-        <translation>模拟交易概览</translation>
-    </message>
-    <message>
-        <source>SQUARE OFF ALL</source>
-        <translation>全部平仓</translation>
-    </message>
-    <message>
-        <source>Square off all open paper positions</source>
-        <translation>平掉模拟账户中的全部持仓</translation>
-    </message>
-    <message>
-        <source>Account</source>
-        <translation>账户</translation>
-    </message>
-    <message>
-        <source>Avg</source>
-        <translation>均价</translation>
-    </message>
-    <message>
-        <source>LTP</source>
-        <translation>最新价</translation>
-    </message>
-    <message>
-        <source>Product</source>
-        <translation>产品</translation>
-    </message>
-    <message>
-        <source>Qty</source>
-        <translation>数量</translation>
-    </message>
-    <message>
-        <source>Side</source>
-        <translation>方向</translation>
-    </message>
-    <message>
-        <source>Symbol</source>
-        <translation>标的代码</translation>
-    </message>
-    <message>
-        <source>P&amp;L</source>
-        <translation>盈亏</translation>
-    </message>
-    <message>
-        <source>P&amp;L %</source>
-        <translation>盈亏率（%）</translation>
-    </message>
-    <message>
-        <source>Price</source>
-        <translation>价格</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation>类型</translation>
-    </message>
-    <message>
-        <source>Status</source>
-        <translation>状态</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation>时间</translation>
-    </message>
-    <message>
-        <source>Open paper positions</source>
-        <translation>模拟持仓</translation>
-    </message>
-    <message>
-        <source>Working paper orders</source>
-        <translation>模拟盘未成交委托</translation>
-    </message>
-    <message>
-        <source>Executed paper trades</source>
-        <translation>模拟盘成交明细</translation>
-    </message>
-    <message>
-        <source>Positions</source>
-        <translation>持仓</translation>
-    </message>
-    <message>
-        <source>Orders</source>
-        <translation>委托</translation>
-    </message>
-    <message>
-        <source>Trades</source>
-        <translation>成交明细</translation>
-    </message>
-    <message>
-        <source>Exit</source>
-        <translation>平仓</translation>
-    </message>
-    <message>
-        <source>Exit %1 position</source>
-        <translation>平掉 %1 的持仓</translation>
-    </message>
-    <message>
-        <source>Close %1 at market</source>
-        <translation>按市价平掉 %1 的持仓</translation>
-    </message>
-    <message>
-        <source>MKT</source>
-        <translation>市价</translation>
-    </message>
-    <message>
-        <source>%1 open · unrealized %2</source>
-        <translation>持仓 %1 笔 · 未实现盈亏 %2</translation>
-    </message>
-    <message>
-        <source>Exit %1 failed: %2</source>
-        <translation>%1 平仓失败：%2</translation>
-    </message>
-    <message>
-        <source>no reason given</source>
-        <translation>未提供原因</translation>
-    </message>
-    <message>
-        <source>Square off all</source>
-        <translation>全部平仓</translation>
-    </message>
-    <message>
-        <source>Close all %1 open paper position(s) at market?</source>
-        <translation>确认按市价平掉模拟账户中的全部 %1 笔持仓吗？</translation>
-    </message>
-    <message>
-        <source>Closed %1 of %2 — %3</source>
-        <translation>共 %2 笔，已平仓 %1 笔 — %3</translation>
-    </message>
-</context>
-<context>
     <name>fincept::screens::crypto::CryptoBottomPanel</name>
     <message>
         <source>T&amp;S</source>
@@ -101651,255 +99891,6 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
-    <name>fincept::services::updater::FlatpakInstaller</name>
-    <message>
-        <source>Opening your system's software installer…</source>
-        <translation>正在打开系统的软件安装程序…</translation>
-    </message>
-    <message>
-        <source>Your system's software installer has been opened to finish the update to version %1. When it is done, close Fincept Terminal and open it again.</source>
-        <translation>已打开系统的软件安装程序，请在其中完成到 %1 版的更新。完成后请关闭并重新打开 Fincept Terminal。</translation>
-    </message>
-    <message>
-        <source>Your system's software installer could not be opened. Install the update from a terminal with:
-flatpak install --user %1</source>
-        <translation>无法打开系统的软件安装程序。请在终端中运行以下命令安装更新：
-flatpak install --user %1</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::updater::MacBundleInstaller</name>
-    <message>
-        <source>The downloaded update could not be found:
-%1</source>
-        <translation>找不到已下载的更新包：
-%1</translation>
-    </message>
-    <message>
-        <source>The update was not installed because the password prompt was closed. Nothing has been changed.</source>
-        <translation>密码提示窗口已关闭，未安装更新。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>Restarting Fincept Terminal…</source>
-        <translation>正在重启 Fincept Terminal…</translation>
-    </message>
-    <message>
-        <source>The installed Fincept Terminal could not be found, so it cannot be replaced. Nothing has been changed.</source>
-        <translation>找不到已安装的 Fincept Terminal，无法替换。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>No temporary folder could be created for the update. Nothing has been changed.</source>
-        <translation>无法为更新创建临时文件夹。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>Opening the downloaded update…</source>
-        <translation>正在打开已下载的更新包…</translation>
-    </message>
-    <message>
-        <source>The downloaded update could not be opened. Nothing has been changed.</source>
-        <translation>无法打开已下载的更新包。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>The downloaded update does not contain the Fincept Terminal app. Nothing has been changed.</source>
-        <translation>下载的更新包中没有 Fincept Terminal 应用。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>The downloaded update is not this edition of Fincept Terminal, so it was not installed. Nothing has been changed.</source>
-        <translation>下载的更新包与当前 Fincept Terminal 版本类型不符，未安装。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>Checking the update's signature…</source>
-        <translation>正在验证更新包的签名…</translation>
-    </message>
-    <message>
-        <source>The downloaded update does not carry a valid signature, so it was not installed. Nothing has been changed.</source>
-        <translation>下载的更新包没有有效签名，未安装。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>The downloaded update was not signed by the publisher of this Fincept Terminal, so it was not installed. Nothing has been changed.</source>
-        <translation>下载的更新包与当前 Fincept Terminal 的签名发布者不一致，未安装。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>Copying the new version…</source>
-        <translation>正在拷贝新版本…</translation>
-    </message>
-    <message>
-        <source>The new version could not be copied (%1). Nothing has been changed.</source>
-        <translation>无法拷贝新版本（%1）。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>Copying the new version. macOS will ask for an administrator password…</source>
-        <translation>正在拷贝新版本。macOS 将提示你输入管理员密码…</translation>
-    </message>
-    <message>
-        <source>Fincept Terminal %1 will be installed when you close Fincept Terminal. Open it again afterwards.</source>
-        <translation>关闭 Fincept Terminal 时将安装 Fincept Terminal %1。安装完成后请重新打开。</translation>
-    </message>
-    <message>
-        <source>The update could not be handed over (%1). Nothing has been changed.</source>
-        <translation>无法将更新交给安装程序（%1）。未做任何更改。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::updater::PackageInstaller</name>
-    <message>
-        <source>The downloaded update could not be found:
-%1</source>
-        <translation>找不到已下载的更新包：
-%1</translation>
-    </message>
-    <message>
-        <source>This system has no way to ask for the administrator password that installing the update needs. Install %1 with your system's package manager instead.</source>
-        <translation>安装更新需要管理员密码，但系统无法显示密码提示。请使用系统的软件包管理器安装 %1。</translation>
-    </message>
-    <message>
-        <source>No package manager was found to install %1.</source>
-        <translation>未找到可安装 %1 的软件包管理器。</translation>
-    </message>
-    <message>
-        <source>Installing the update. Your system will ask for your password.</source>
-        <translation>正在安装更新。系统将提示你输入密码。</translation>
-    </message>
-    <message>
-        <source>The package manager could not be started (%1). Nothing has been changed.</source>
-        <translation>无法启动软件包管理器（%1）。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>The package manager stopped unexpectedly. Your system may report details:
-%1</source>
-        <translation>软件包管理器意外停止。系统可能提供了详细信息：
-%1</translation>
-    </message>
-    <message>
-        <source>The update was not installed because the password prompt was closed. Nothing has been changed.</source>
-        <translation>密码提示窗口已关闭，未安装更新。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>The update was not installed because the system did not allow it (wrong password or no administrator rights). Nothing has been changed.</source>
-        <translation>系统拒绝安装更新（密码错误或没有管理员权限）。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>The package manager could not install the update (exit code %1):
-%2</source>
-        <translation>软件包管理器无法安装更新（退出代码 %1）：
-%2</translation>
-    </message>
-    <message>
-        <source>Fincept Terminal %1 is installed. Close Fincept Terminal and open it again to use the new version.</source>
-        <translation>已安装 Fincept Terminal %1。请关闭并重新打开 Fincept Terminal 以使用新版本。</translation>
-    </message>
-    <message>
-        <source>Restarting Fincept Terminal…</source>
-        <translation>正在重启 Fincept Terminal…</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::updater::UpdateDownloader</name>
-    <message>
-        <source>This update cannot be checked for integrity, so it was not downloaded.</source>
-        <translation>无法验证此更新包的完整性，已取消下载。</translation>
-    </message>
-    <message>
-        <source>The update could not be saved in %1.
-%2</source>
-        <translation>无法将更新包保存到 %1。
-%2</translation>
-    </message>
-    <message>
-        <source>The downloaded file is larger than expected, so it was discarded. Please try again.</source>
-        <translation>下载的文件大于预期，已丢弃。请重试。</translation>
-    </message>
-    <message>
-        <source>The disk is full, so the update could not be saved. Free up some disk space and try again.</source>
-        <translation>磁盘已满，无法保存更新包。请释放磁盘空间后重试。</translation>
-    </message>
-    <message>
-        <source>The update could not be saved to disk.
-%1</source>
-        <translation>无法将更新包写入磁盘。
-%1</translation>
-    </message>
-    <message>
-        <source>The download stopped because no data arrived for a minute. Check your internet connection and try again.</source>
-        <translation>已连续一分钟未收到数据，下载已停止。请检查网络连接后重试。</translation>
-    </message>
-    <message>
-        <source>The update file could not be fetched from the server (error %1). Please try again later.</source>
-        <translation>无法从服务器获取更新文件（错误 %1）。请稍后重试。</translation>
-    </message>
-    <message>
-        <source>The update could not be downloaded. Check your internet connection and try again.
-%1</source>
-        <translation>无法下载更新包。请检查网络连接后重试。
-%1</translation>
-    </message>
-    <message>
-        <source>The download was incomplete, so it was discarded. Please try again.</source>
-        <translation>下载不完整，已丢弃该文件。请重试。</translation>
-    </message>
-    <message>
-        <source>Received %1 of %2 bytes.</source>
-        <translation>已接收 %1 字节，共 %2 字节。</translation>
-    </message>
-    <message>
-        <source>The downloaded file failed its integrity check, so it was deleted. It may have been damaged on the way. Please try again.</source>
-        <translation>下载的文件未通过完整性校验，已删除。文件可能在传输过程中损坏。请重试。</translation>
-    </message>
-    <message>
-        <source>The update could not be saved, because an older download in the same place could not be replaced:
-%1</source>
-        <translation>无法替换同一位置的旧文件，未能保存更新包：
-%1</translation>
-    </message>
-    <message>
-        <source>The update could not be saved:
-%1</source>
-        <translation>无法保存更新包：
-%1</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::updater::WindowsIfwInstaller</name>
-    <message>
-        <source>The downloaded installer could not be found:
-%1</source>
-        <translation>找不到已下载的安装程序：
-%1</translation>
-    </message>
-    <message>
-        <source>The installation folder of Fincept Terminal could not be found, so the update cannot be applied. Nothing has been changed.</source>
-        <translation>找不到 Fincept Terminal 安装文件夹，无法更新。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>Checking the installer's signature…</source>
-        <translation>正在验证安装程序的签名…</translation>
-    </message>
-    <message>
-        <source>The downloaded installer does not carry a valid Fincept signature, so it was not started. Nothing has been changed.</source>
-        <translation>下载的安装程序没有有效的 Fincept 签名，未启动。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>The downloaded installer is signed by "%1", not by the publisher of this Fincept Terminal, so it was not started. Nothing has been changed.</source>
-        <translation>下载的安装程序由“%1”签名，与当前 Fincept Terminal 的发布者不符，未启动。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>Starting the installer…</source>
-        <translation>正在启动安装程序…</translation>
-    </message>
-    <message>
-        <source>The installer could not be started (Windows error %1). Nothing has been changed.</source>
-        <translation>无法启动安装程序（Windows 错误 %1）。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>The installer closed right after it started (exit code %1). Nothing has been changed.</source>
-        <translation>安装程序启动后立即退出（退出代码 %1）。未做任何更改。</translation>
-    </message>
-    <message>
-        <source>The installer is updating Fincept Terminal to version %1. Fincept Terminal closes now and opens again when the update is done.</source>
-        <translation>安装程序正在将 Fincept Terminal 更新至 %1 版。Fincept Terminal 即将关闭，更新完成后将重新打开。</translation>
-    </message>
-</context>
-<context>
     <name>fincept::surface::Surface3DWidget</name>
     <message>
         <source>3D NOT APPLICABLE</source>
@@ -103224,33 +101215,6 @@ flatpak install --user %1</translation>
     <message>
         <source>No data</source>
         <translation>无数据</translation>
-    </message>
-</context>
-<context>
-    <name>CloudSyncEngine</name>
-    <message>
-        <source>Fincept Cloud Sync is not available on the server yet (the cloud API answered HTTP %1). Nothing was changed; your data stays on this device.</source>
-        <translation>服务器暂不支持 Fincept 云同步（云端 API 返回 HTTP %1）。未做任何更改，数据仍保存在此设备上。</translation>
-    </message>
-    <message>
-        <source>Cloud sync is paused: the server does not offer Fincept Cloud Sync (HTTP %1). Local saves are unaffected. It is checked again at the next start or with Refresh now.</source>
-        <translation>服务器不支持 Fincept 云同步（HTTP %1），已暂停同步。本地保存不受影响。下次启动时会再次检查，也可点击“立即刷新”。</translation>
-    </message>
-    <message>
-        <source>The Fincept Cloud service did not accept your sign-in (HTTP %1). Nothing was changed. Sign in again, then retry.</source>
-        <translation>Fincept 云服务未接受登录请求（HTTP %1）。未做任何更改。请重新登录后再试。</translation>
-    </message>
-    <message>
-        <source>Cloud sync is paused: the cloud service did not accept your sign-in (HTTP %1). Local saves are unaffected. Sign in again, or press Refresh now.</source>
-        <translation>云服务未接受登录请求（HTTP %1），已暂停同步。本地保存不受影响。请重新登录或点击“立即刷新”。</translation>
-    </message>
-    <message>
-        <source>Could not reach the Fincept Cloud service. Nothing was changed. Check your connection and try again.</source>
-        <translation>无法连接 Fincept 云服务。未做任何更改。请检查网络连接后重试。</translation>
-    </message>
-    <message>
-        <source>The Fincept Cloud service is not answering normally (HTTP %1). Nothing was changed. Try again later.</source>
-        <translation>Fincept 云服务响应异常（HTTP %1）。未做任何更改。请稍后重试。</translation>
     </message>
 </context>
 <context>
@@ -105954,6 +103918,57 @@ flatpak install --user %1</translation>
     </message>
 </context>
 <context>
+    <name>fincept::ui::pro</name>
+    <message>
+        <source>Options positioning</source>
+        <translation>期权持仓分布</translation>
+    </message>
+    <message>
+        <source>Technical rating</source>
+        <translation>技术评级</translation>
+    </message>
+    <message>
+        <source>Portfolio risk</source>
+        <translation>投资组合风险</translation>
+    </message>
+    <message>
+        <source>Market pulse</source>
+        <translation>市场脉搏</translation>
+    </message>
+    <message>
+        <source>Open the Pro analytics report: %1</source>
+        <translation>打开 Pro 分析报告：%1</translation>
+    </message>
+    <message>
+        <source>%1 — included with your Pro plan.
+%2</source>
+        <translation>%1 已包含在您的 Pro 套餐中。
+%2</translation>
+    </message>
+    <message>
+        <source>%1 — a Pro analytics report: included with Pro, %2 on Free.
+%3</source>
+        <translation>%1 是 Pro 分析报告，Pro 套餐已包含，免费套餐需 %2。
+%3</translation>
+    </message>
+    <message>
+        <source>How the options market is positioned in a symbol: put/call ratios, max pain, the call and put walls, the expected move, implied volatility and skew, dealer gamma by strike and unusual activity, for the nearest expirations.</source>
+        <translation>查看近期到期的期权持仓分布，包括看跌与看涨比率、最大痛点、看涨和看跌期权持仓集中价位、预期波幅、隐含波动率与偏斜、各行权价的做市商 Gamma 及异常交易。</translation>
+    </message>
+    <message>
+        <source>A buy / sell rating from 10 moving averages and 6 oscillators, with the trend state, performance, 52-week range, volatility, volume and relative strength against the S&amp;P 500.</source>
+        <translation>根据 10 条移动平均线和 6 个震荡指标给出买卖评级，同时展示趋势、表现、52 周价格区间、波动率、成交量和相对标普 500 的强弱。</translation>
+    </message>
+    <message>
+        <source>The risk of a set of holdings: volatility, drawdown, value at risk, beta and alpha against the S&amp;P 500, the correlation matrix, how well the holdings diversify each other and which one carries the most risk.</source>
+        <translation>评估各项持仓的波动率、回撤、风险价值（VaR）、相对标普 500 的贝塔和 Alpha，并展示相关性矩阵、分散化效果和风险贡献最大的持仓。</translation>
+    </message>
+    <message>
+        <source>The market regime in one view: seven risk-appetite signals, sector breadth and leadership, and performance of equities, sectors, bonds, commodities, the dollar and bitcoin from one day to one year.</source>
+        <translation>综合 7 项风险偏好信号、板块广度和领涨情况，展示股票、板块、债券、商品、美元与比特币在一天至一年各期间的表现。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::search::SearchField</name>
     <message>
         <source>Search</source>
@@ -106680,32 +104695,174 @@ flatpak install --user %1</translation>
     </message>
 </context>
 <context>
-    <name>fincept::ui::DebugOverlay</name>
+    <name>fincept::ui::DataGridEditor</name>
     <message>
-        <source>frame %1  panels:%2  active:%3</source>
-        <translation>窗口 %1  面板：%2  活动中：%3</translation>
+        <source>%1 is not a number</source>
+        <translation>%1不是数字</translation>
     </message>
     <message>
-        <source>no</source>
-        <translation>否</translation>
+        <source>%1 missing</source>
+        <translation>缺少%1</translation>
     </message>
     <message>
-        <source>yes</source>
-        <translation>是</translation>
+        <source>%1 not recognised</source>
+        <translation>无法识别%1</translation>
     </message>
     <message>
-        <source>frame ?</source>
-        <translation>窗口未知</translation>
+        <source>%1 must be %2</source>
+        <translation>%1必须为 %2</translation>
     </message>
     <message>
-        <source>hub topics:%1  rate:%2/s</source>
-        <translation>数据中心主题：%1  速率：%2 条/秒</translation>
+        <source>Ignored: %1</source>
+        <translation>已忽略：%1</translation>
     </message>
     <message>
-        <source>%1
-all panels:%2  %3</source>
-        <translation>%1
-面板总数：%2  %3</translation>
+        <source>Could not open the file: %1</source>
+        <translation>无法打开文件：%1</translation>
+    </message>
+    <message>
+        <source>The file is larger than 20 MB - split it or paste the rows you need.</source>
+        <translation>文件大于 20 MB，请拆分文件或粘贴所需的行。</translation>
+    </message>
+    <message>
+        <source>The file has no rows.</source>
+        <translation>文件中没有数据行。</translation>
+    </message>
+    <message>
+        <source>+ ROW</source>
+        <translation>+ 添加行</translation>
+    </message>
+    <message>
+        <source>Add a row (Insert)</source>
+        <translation>添加一行（Insert）</translation>
+    </message>
+    <message>
+        <source>- ROW</source>
+        <translation>- 删除行</translation>
+    </message>
+    <message>
+        <source>Remove the selected rows (Ctrl+Delete)</source>
+        <translation>删除选中的行（Ctrl+Delete）</translation>
+    </message>
+    <message>
+        <source>PASTE</source>
+        <translation>粘贴</translation>
+    </message>
+    <message>
+        <source>Replace the rows with the table on the clipboard - copy the cells in Excel / Sheets first. Ctrl+V inside the grid pastes at the selected row.</source>
+        <translation>用剪贴板中的表格替换所有行。请先在 Excel 或 Sheets 中复制单元格。在表格内按 Ctrl+V 可从所选行开始粘贴。</translation>
+    </message>
+    <message>
+        <source>IMPORT CSV</source>
+        <translation>导入 CSV</translation>
+    </message>
+    <message>
+        <source>Replace the rows with a CSV / TSV file</source>
+        <translation>用 CSV / TSV 文件中的数据替换所有行</translation>
+    </message>
+    <message>
+        <source>Add row</source>
+        <translation>添加行</translation>
+    </message>
+    <message>
+        <source>Remove selected rows</source>
+        <translation>删除所选行</translation>
+    </message>
+    <message>
+        <source>Paste rows from the clipboard</source>
+        <translation>从剪贴板粘贴行</translation>
+    </message>
+    <message>
+        <source>Import rows from a CSV file</source>
+        <translation>从 CSV 文件导入行</translation>
+    </message>
+    <message>
+        <source>Data grid</source>
+        <translation>数据表格</translation>
+    </message>
+    <message>
+        <source>Clear selected cells</source>
+        <translation>清空所选单元格</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Paste at this row</source>
+        <translation>从此行开始粘贴</translation>
+    </message>
+    <message>
+        <source>Paste, replacing every row</source>
+        <translation>粘贴并替换所有行</translation>
+    </message>
+    <message>
+        <source>Import CSV...</source>
+        <translation>导入 CSV…</translation>
+    </message>
+    <message>
+        <source>Clear all rows</source>
+        <translation>清空所有行</translation>
+    </message>
+    <message>
+        <source>row</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>rows</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>%1 rows ignored: %2</source>
+        <translation>已忽略 %1 行：%2</translation>
+    </message>
+    <message>
+        <source>1 row ignored: %1</source>
+        <translation>已忽略 1 行：%1</translation>
+    </message>
+    <message>
+        <source>%1 rows</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>1 row</source>
+        <translation>1 行</translation>
+    </message>
+    <message>
+        <source>No rows yet.</source>
+        <translation>暂无数据行。</translation>
+    </message>
+    <message>
+        <source>only the first %1 rows were kept</source>
+        <translation>仅保留前 %1 行</translation>
+    </message>
+    <message>
+        <source>the clipboard has no text - copy the cells in your spreadsheet first</source>
+        <translation>剪贴板中没有文本，请先在电子表格中复制单元格</translation>
+    </message>
+    <message>
+        <source>nothing usable on the clipboard</source>
+        <translation>剪贴板中没有可用内容</translation>
+    </message>
+    <message>
+        <source>Import rows</source>
+        <translation>导入行</translation>
+    </message>
+    <message>
+        <source>Delimited text (*.csv *.tsv *.txt);;All files (*)</source>
+        <translation>分隔文本文件 (*.csv *.tsv *.txt);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>READING...</source>
+        <translation>正在读取…</translation>
+    </message>
+    <message>
+        <source>%1 rows imported from %2</source>
+        <translation>已从 %2 导入 %1 行</translation>
+    </message>
+    <message>
+        <source>1 row imported from %1</source>
+        <translation>已从 %1 导入 1 行</translation>
     </message>
 </context>
 <context>
@@ -108215,6 +106372,160 @@ Free: %2. Pro ($10/month): %3. Click to see Plans &amp; Pricing.</source>
     </message>
 </context>
 <context>
+    <name>fincept::ui::ProAnalyticsDialog</name>
+    <message>
+        <source>Pro analytics — %1</source>
+        <translation>Pro 分析 · %1</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>US stock, ETF or index root — SPY</source>
+        <translation>美股、ETF 或指数根代码，例如 SPY</translation>
+    </message>
+    <message>
+        <source>Any symbol — MSFT</source>
+        <translation>任意代码，例如 MSFT</translation>
+    </message>
+    <message>
+        <source>Symbol for the report</source>
+        <translation>报告使用的证券代码</translation>
+    </message>
+    <message>
+        <source>HOLDINGS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Comma-separated symbols, up to %1 — AAPL, MSFT, KO</source>
+        <translation>代码用逗号分隔，最多 %1 个，例如 AAPL, MSFT, KO</translation>
+    </message>
+    <message>
+        <source>Holdings for the report, comma-separated</source>
+        <translation>报告中的持仓代码，用逗号分隔</translation>
+    </message>
+    <message>
+        <source>WEIGHTS</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Optional, same order — 50, 30, 20 (blank = equal)</source>
+        <translation>可选，按相同顺序输入，例如 50, 30, 20（留空为等权）</translation>
+    </message>
+    <message>
+        <source>Weights of the holdings, comma-separated, optional</source>
+        <translation>持仓权重，用逗号分隔，可选</translation>
+    </message>
+    <message>
+        <source>MARKET PULSE — ALL ASSET CLASSES</source>
+        <translation>市场脉搏 · 全资产类别</translation>
+    </message>
+    <message>
+        <source>RUN / REFRESH</source>
+        <translation>运行 / 刷新</translation>
+    </message>
+    <message>
+        <source>Run or refresh the report for the inputs above</source>
+        <translation>按上方输入生成或刷新报告</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ProAnalyticsPanel</name>
+    <message>
+        <source>Computing the report on the Fincept server…</source>
+        <translation>正在 Fincept 服务器上计算报告…</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Run the report again</source>
+        <translation>重新生成报告</translation>
+    </message>
+    <message>
+        <source>VIEW PLANS</source>
+        <translation>查看套餐</translation>
+    </message>
+    <message>
+        <source>Open Plans and Pricing</source>
+        <translation>打开套餐与定价</translation>
+    </message>
+    <message>
+        <source>Run the report</source>
+        <translation>生成报告</translation>
+    </message>
+    <message>
+        <source>Enter a symbol above, then run the report.</source>
+        <translation>请在上方输入证券代码，再生成报告。</translation>
+    </message>
+    <message>
+        <source>Enter the holdings above (comma-separated symbols), then run the report.</source>
+        <translation>请在上方输入持仓代码（逗号分隔），再生成报告。</translation>
+    </message>
+    <message>
+        <source>The report covers up to %1 holdings — remove some, then run it.</source>
+        <translation>报告最多覆盖 %1 项持仓，请减少持仓数量后再试。</translation>
+    </message>
+    <message>
+        <source>Included with your Pro plan — no credits used.</source>
+        <translation>已包含在 Pro 套餐中，不消耗积分。</translation>
+    </message>
+    <message>
+        <source>A Pro analytics report: %1 on Free, included with Pro. Computed on the Fincept server; a failed run is not charged.</source>
+        <translation>此 Pro 分析报告在免费套餐下需 %1，Pro 套餐已包含。由 Fincept 服务器计算，失败不扣费。</translation>
+    </message>
+    <message>
+        <source>Computed on the Fincept server.</source>
+        <translation>由 Fincept 服务器计算。</translation>
+    </message>
+    <message>
+        <source>RUN REPORT</source>
+        <translation>生成报告</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept to run this report.</source>
+        <translation>请登录 Fincept 后生成报告。</translation>
+    </message>
+    <message>
+        <source>Not enough Fincept credits for this report. Nothing was charged.</source>
+        <translation>Fincept 积分不足，未扣费。</translation>
+    </message>
+    <message>
+        <source>%1 Nothing was charged.</source>
+        <translation>%1 未扣费。</translation>
+    </message>
+    <message>
+        <source>The server has no data for this request.</source>
+        <translation>服务器没有符合请求的数据。</translation>
+    </message>
+    <message>
+        <source>The report could not be loaded (network or timeout).</source>
+        <translation>网络异常或超时，无法加载报告。</translation>
+    </message>
+    <message>
+        <source>The report could not be computed (HTTP %1).</source>
+        <translation>无法生成报告（HTTP %1）。</translation>
+    </message>
+    <message>
+        <source>The server answered without a report.</source>
+        <translation>服务器已响应，但未返回报告。</translation>
+    </message>
+    <message>
+        <source>Data as of %1</source>
+        <translation>数据截至 %1</translation>
+    </message>
+    <message>
+        <source>%1-minute delayed</source>
+        <translation>延迟 %1 分钟</translation>
+    </message>
+    <message>
+        <source>source unavailable — showing the last good data</source>
+        <translation>数据源不可用，显示上次有效数据</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::PushpinBar</name>
     <message>
         <source>Drag any symbol here to pin</source>
@@ -108436,6 +106747,170 @@ It downloads several GB and runs in the background, so you can keep using the te
     <message>
         <source>Published %1 to group A · %2</source>
         <translation>已将 %1 发布至 A 组 · %2</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ResultView</name>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n 行</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Metric</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Min</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>Max</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>RAW</source>
+        <translation>原始数据</translation>
+    </message>
+    <message>
+        <source>Show the raw JSON response</source>
+        <translation>显示原始 JSON 响应</translation>
+    </message>
+    <message>
+        <source>COMPUTING…</source>
+        <translation>计算中…</translation>
+    </message>
+    <message>
+        <source>truncated: %1 of %2 bytes shown</source>
+        <translation>已截断，显示 %1 字节，共 %2 字节</translation>
+    </message>
+    <message>
+        <source>The calculation returned no data.</source>
+        <translation>计算未返回数据。</translation>
+    </message>
+    <message>
+        <source>not a finite number (±∞ or NaN) for these inputs</source>
+        <translation>按当前输入计算所得结果为非有限值（±∞ 或 NaN）</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>showing %1 of %2 rows</source>
+        <translation>显示 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>rows: %1 · columns: %2</source>
+        <translation>行数：%1 · 列数：%2</translation>
+    </message>
+    <message>
+        <source>vs %1</source>
+        <translation>相对 %1</translation>
+    </message>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>Show the numbers behind this chart</source>
+        <translation>显示图表的底层数值</translation>
+    </message>
+    <message>
+        <source>Random</source>
+        <translation>随机</translation>
+    </message>
+    <message>
+        <source>SAMPLES</source>
+        <translation>样本数</translation>
+    </message>
+    <message>
+        <source>MEAN</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>STD DEV</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>PATHS</source>
+        <translation>路径数</translation>
+    </message>
+    <message>
+        <source>TERMINAL MEAN</source>
+        <translation>期末均值</translation>
+    </message>
+    <message>
+        <source>TERMINAL STD</source>
+        <translation>期末标准差</translation>
+    </message>
+    <message>
+        <source>TERMINAL P5</source>
+        <translation>期末第 5 百分位数</translation>
+    </message>
+    <message>
+        <source>TERMINAL P95</source>
+        <translation>期末第 95 百分位数</translation>
+    </message>
+    <message>
+        <source>Samples</source>
+        <translation>样本数</translation>
+    </message>
+    <message>
+        <source>Std dev</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>Statistic</source>
+        <translation>统计量</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ScenarioGrid</name>
+    <message>
+        <source>SCENARIO</source>
+        <translation>情景</translation>
+    </message>
+    <message>
+        <source>Scenario %1</source>
+        <translation>情景 %1</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>ADD</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Add a scenario row</source>
+        <translation>添加情景行</translation>
+    </message>
+    <message>
+        <source>DUPLICATE</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the selected scenario</source>
+        <translation>复制选中情景</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Remove the selected scenario (the base row stays)</source>
+        <translation>删除选中情景（保留基准行）</translation>
     </message>
 </context>
 <context>
@@ -112011,21 +110486,6 @@ Type KILL to confirm.</source>
     </message>
 </context>
 <context>
-    <name>fincept::ui::PaintedChart</name>
-    <message>
-        <source>Loading...</source>
-        <translation>正在加载…</translation>
-    </message>
-    <message>
-        <source>Could not load data</source>
-        <translation>无法加载数据</translation>
-    </message>
-    <message>
-        <source>No data</source>
-        <translation>暂无数据</translation>
-    </message>
-</context>
-<context>
     <name>fincept::ui::PhoneCodeComboBox</name>
     <message>
         <source>Search country…</source>
@@ -112037,27 +110497,6 @@ Type KILL to confirm.</source>
     <message>
         <source>Malformed response from DBnomics</source>
         <translation>DBnomics 返回的数据格式错误</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::DataNormalizationService</name>
-    <message>
-        <source>Base URL must start with http:// or https:// (got "%1")</source>
-        <translation>基础网址必须以 http:// 或 https:// 开头（当前为“%1”）</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::DeepgramSttProvider</name>
-    <message>
-        <source>Could not read the stored Deepgram API key: %1. Voice input was not started — try again in a moment.</source>
-        <translation>无法读取已保存的 Deepgram API 密钥：%1。未启动语音输入，请稍后重试。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::DeepgramTtsProvider</name>
-    <message>
-        <source>Could not read the stored Deepgram API key: %1. The reply was not spoken — try again in a moment.</source>
-        <translation>无法读取已保存的 Deepgram API 密钥：%1。未朗读回复，请稍后重试。</translation>
     </message>
 </context>
 <context>
@@ -114100,6 +112539,129 @@ Type KILL to confirm.</source>
     </message>
 </context>
 <context>
+    <name>ResultView</name>
+    <message>
+        <source>Average</source>
+        <translation>平均值</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Altman Z-Score</source>
+        <translation>Altman Z 评分</translation>
+    </message>
+    <message>
+        <source>Distress</source>
+        <translation>困境区</translation>
+    </message>
+    <message>
+        <source>Grey zone</source>
+        <translation>灰色地带</translation>
+    </message>
+    <message>
+        <source>Safe</source>
+        <translation>安全区</translation>
+    </message>
+    <message>
+        <source>Piotroski F-Score</source>
+        <translation>Piotroski F 评分</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>强</translation>
+    </message>
+    <message>
+        <source>Weak</source>
+        <translation>弱</translation>
+    </message>
+    <message>
+        <source>Beneish M-Score</source>
+        <translation>Beneish M 评分</translation>
+    </message>
+    <message>
+        <source>Unlikely manipulator</source>
+        <translation>操纵利润的可能性低</translation>
+    </message>
+    <message>
+        <source>Likely manipulator</source>
+        <translation>疑似操纵利润</translation>
+    </message>
+    <message>
+        <source>Fair</source>
+        <translation>一般</translation>
+    </message>
+    <message>
+        <source>Index</source>
+        <translation>索引</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>期间</translation>
+    </message>
+    <message>
+        <source>Metric</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Step</source>
+        <translation>步数</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Inputs</source>
+        <translation>输入参数</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Min</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>Max</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>%1 values</source>
+        <translation>%1 个值</translation>
+    </message>
+    <message>
+        <source>%1 fields</source>
+        <translation>%1 个字段</translation>
+    </message>
+    <message>
+        <source>not finite</source>
+        <translation>非有限值</translation>
+    </message>
+</context>
+<context>
     <name>RssFeedProbeService</name>
     <message numerus="yes">
         <source>%n min ago</source>
@@ -114164,6 +112726,157 @@ Type KILL to confirm.</source>
     <message>
         <source> — the feed has no items</source>
         <translation> — 订阅源暂无内容</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbErrorOutput</name>
+    <message>
+        <source>Failed at line %1 of this cell</source>
+        <translation>此单元格第 %1 行运行失败</translation>
+    </message>
+    <message>
+        <source>GO TO LINE</source>
+        <translation>跳转到该行</translation>
+    </message>
+    <message>
+        <source>Traceback</source>
+        <translation>异常回溯</translation>
+    </message>
+    <message>
+        <source>HIDE TRACEBACK</source>
+        <translation>隐藏回溯</translation>
+    </message>
+    <message>
+        <source>SHOW TRACEBACK (%1 lines)</source>
+        <translation>显示回溯（%1 行）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbImageOutput</name>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>EXPAND</source>
+        <translation>展开</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>图形</translation>
+    </message>
+    <message>
+        <source>Click to view in the inspector</source>
+        <translation>点击可在检查器中查看</translation>
+    </message>
+    <message>
+        <source>FIGURE  ·  %1 × %2 px</source>
+        <translation>图形  ·  %1 × %2 px</translation>
+    </message>
+    <message>
+        <source>Show the figure at its actual size</source>
+        <translation>按原始大小显示图形</translation>
+    </message>
+    <message>
+        <source>FIT</source>
+        <translation>适应窗口</translation>
+    </message>
+    <message>
+        <source>Copy the figure</source>
+        <translation>复制图形</translation>
+    </message>
+    <message>
+        <source>SAVE PNG</source>
+        <translation>保存 PNG</translation>
+    </message>
+    <message>
+        <source>Save the figure as PNG</source>
+        <translation>将图形另存为 PNG</translation>
+    </message>
+    <message>
+        <source>Show this figure in the inspector</source>
+        <translation>在检查器中查看此图形</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbOutputView</name>
+    <message>
+        <source>[%1 output — not shown here]</source>
+        <translation>[%1 输出 — 此处不显示]</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbTableOutput</name>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the rows shown (tab-separated)</source>
+        <translation>复制已显示的行（以制表符分隔）</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Save the rows shown as CSV</source>
+        <translation>将已显示的行另存为 CSV</translation>
+    </message>
+    <message>
+        <source>EXPAND</source>
+        <translation>展开</translation>
+    </message>
+    <message>
+        <source>Show this table in the inspector</source>
+        <translation>在检查器中查看此表格</translation>
+    </message>
+    <message>
+        <source>Table output</source>
+        <translation>表格输出</translation>
+    </message>
+    <message>
+        <source>%1 rows × %2 columns</source>
+        <translation>%1 行 × %2 列</translation>
+    </message>
+    <message>
+        <source>showing the first %1 rows × %2 columns</source>
+        <translation>正在显示前 %1 行 × %2 列</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbTextOutput</name>
+    <message>
+        <source>STDERR</source>
+        <translation>标准错误</translation>
+    </message>
+    <message>
+        <source>Written to the error stream (warnings, logging, tracebacks of caught errors)</source>
+        <translation>写入标准错误流的内容（警告、日志、已捕获异常的回溯）</translation>
+    </message>
+    <message>
+        <source>Cell error stream</source>
+        <translation>单元格错误输出流</translation>
+    </message>
+    <message>
+        <source>Cell output</source>
+        <translation>单元格输出</translation>
+    </message>
+    <message>
+        <source>Show less  ·  only the last %1 of %2 lines are kept on screen</source>
+        <translation>收起  ·  屏幕仅保留最后 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>Show more  ·  last %1 of %2 lines</source>
+        <translation>显示更多  ·  最后 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>Show all %1 lines</source>
+        <translation>显示全部 %1 行</translation>
+    </message>
+    <message>
+        <source>Show less</source>
+        <translation>收起</translation>
     </message>
 </context>
 <context>
@@ -115187,33 +113900,6 @@ Next 7 days: %2</source>
     <message>
         <source>agriculture</source>
         <translation>农业</translation>
-    </message>
-</context>
-<context>
-    <name>InstallContext</name>
-    <message>
-        <source>This copy of Fincept Terminal was not installed from a release package, so it cannot update itself.</source>
-        <translation>当前的 Fincept Terminal 并非通过正式发布的安装包安装，无法自动更新。</translation>
-    </message>
-    <message>
-        <source>Updates are not published for this kind of computer, so Fincept Terminal cannot update itself.</source>
-        <translation>Fincept Terminal 未提供适用于此类计算机的更新，无法自动更新。</translation>
-    </message>
-    <message>
-        <source>Fincept Terminal is running from a temporary or read-only location, so it cannot update itself. Move Fincept Terminal to your Applications folder, then open it again.</source>
-        <translation>Fincept Terminal 正从临时位置或只读位置运行，无法自动更新。请将 Fincept Terminal 移至“应用程序”文件夹，再重新打开。</translation>
-    </message>
-    <message>
-        <source>Fincept Terminal is no longer published as an AppImage, so this copy cannot update itself. Install the Flatpak (recommended) or, on Ubuntu and Debian, the .deb package from %1, then delete this AppImage.</source>
-        <translation>Fincept Terminal 已停止发布 AppImage 版本，当前版本无法自动更新。请从 %1 安装 Flatpak 版（推荐），或在 Ubuntu 和 Debian 上安装 .deb 包，然后删除此 AppImage。</translation>
-    </message>
-    <message>
-        <source>Fincept Terminal is no longer published as an .rpm package, so this copy cannot update itself. Install the Flatpak from %1, then remove the %2 package with your package manager.</source>
-        <translation>Fincept Terminal 已停止发布 .rpm 包，当前版本无法自动更新。请从 %1 安装 Flatpak 版，然后用系统的软件包管理器移除 %2 软件包。</translation>
-    </message>
-    <message>
-        <source>This system has no way to ask for the administrator password that installing the update needs. Install the new version with your system's package manager instead.</source>
-        <translation>安装更新需要管理员密码，但系统无法显示密码提示。请使用系统的软件包管理器安装新版本。</translation>
     </message>
 </context>
 <context>
@@ -120679,151 +119365,6 @@ Next 7 days: %2</source>
     </message>
 </context>
 <context>
-    <name>fincept::services::fincept_data::FinceptDataService</name>
-    <message>
-        <source>This data needs a newer Fincept server — it will appear here once the server is upgraded.</source>
-        <translation>此数据需要更高版本的 Fincept 服务器，服务器升级后即可显示。</translation>
-    </message>
-    <message>
-        <source>&lt;1 min</source>
-        <translation>不足 1 分钟</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n min</source>
-        <translation>
-            <numerusform>%n 分钟</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%n h</source>
-        <translation>
-            <numerusform>%n 小时</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%n d</source>
-        <translation>
-            <numerusform>%n 天</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>This dataset is not available on this Fincept server: its data source is not configured there.</source>
-        <translation>此 Fincept 服务器尚未配置相应数据源，无法提供此数据集。</translation>
-    </message>
-    <message>
-        <source>This Fincept server does not offer this dataset yet — it will appear here once the server is upgraded.</source>
-        <translation>此 Fincept 服务器暂不提供该数据集，服务器升级后即可显示。</translation>
-    </message>
-    <message>
-        <source>Sign in to Fincept to load this data.</source>
-        <translation>请登录 Fincept 加载此数据。</translation>
-    </message>
-    <message>
-        <source>Not enough Fincept credits for this request. Nothing was charged.</source>
-        <translation>Fincept 点数不足，无法完成此次请求。未扣费。</translation>
-    </message>
-    <message>
-        <source>%1 Nothing was charged.</source>
-        <translation>%1 未扣费。</translation>
-    </message>
-    <message>
-        <source>The Fincept server refused this request (HTTP 403).</source>
-        <translation>Fincept 服务器拒绝了此请求（HTTP 403）。</translation>
-    </message>
-    <message>
-        <source>No data found for this request.</source>
-        <translation>未找到符合请求条件的数据。</translation>
-    </message>
-    <message>
-        <source>The server did not accept this request.</source>
-        <translation>服务器未接受此请求。</translation>
-    </message>
-    <message>
-        <source>The server did not accept this request: %1</source>
-        <translation>服务器未接受此请求：%1</translation>
-    </message>
-    <message>
-        <source>Your plan's request limit was reached.</source>
-        <translation>已达到当前套餐的请求次数上限。</translation>
-    </message>
-    <message>
-        <source>Try again after %1.</source>
-        <translation>请在 %1 后重试。</translation>
-    </message>
-    <message>
-        <source>The data source is at its request limit on this server. Try again after %1.</source>
-        <translation>此服务器上的数据源已达到请求次数上限。请在 %1 后重试。</translation>
-    </message>
-    <message>
-        <source>The data source is rate-limiting requests. Try again after %1.</source>
-        <translation>数据源正在限制请求频率。请在 %1 后重试。</translation>
-    </message>
-    <message>
-        <source>This data source is not configured on this Fincept server.</source>
-        <translation>此 Fincept 服务器尚未配置该数据源。</translation>
-    </message>
-    <message>
-        <source>%1 — try again later.</source>
-        <translation>%1 — 请稍后重试。</translation>
-    </message>
-    <message>
-        <source>The data source is not answering</source>
-        <translation>数据源无响应</translation>
-    </message>
-    <message>
-        <source>The data source did not answer in time — try again in a moment.</source>
-        <translation>数据源响应超时，请稍后重试。</translation>
-    </message>
-    <message>
-        <source>Could not reach the Fincept server.</source>
-        <translation>无法连接 Fincept 服务器。</translation>
-    </message>
-    <message>
-        <source>Could not reach the Fincept server: %1</source>
-        <translation>无法连接 Fincept 服务器：%1</translation>
-    </message>
-    <message>
-        <source>The Fincept server sent an unexpected answer.</source>
-        <translation>Fincept 服务器响应异常。</translation>
-    </message>
-    <message>
-        <source>The Fincept server answered HTTP %1.</source>
-        <translation>Fincept 服务器返回 HTTP %1。</translation>
-    </message>
-    <message>
-        <source>The Fincept server answered HTTP %1: %2</source>
-        <translation>Fincept 服务器返回 HTTP %1：%2</translation>
-    </message>
-    <message>
-        <source>as of %1</source>
-        <translation>截至 %1</translation>
-    </message>
-    <message>
-        <source>%1 old</source>
-        <translation>距今 %1</translation>
-    </message>
-    <message>
-        <source>%1-min delayed</source>
-        <translation>延迟 %1 分钟</translation>
-    </message>
-    <message>
-        <source>the source is rate-limiting</source>
-        <translation>数据源限流</translation>
-    </message>
-    <message>
-        <source>the source timed out</source>
-        <translation>数据源响应超时</translation>
-    </message>
-    <message>
-        <source>the source is not answering</source>
-        <translation>数据源无响应</translation>
-    </message>
-    <message>
-        <source>STALE (%1) — %2</source>
-        <translation>数据已过期（%1）— %2</translation>
-    </message>
-</context>
-<context>
     <name>fincept::services::geo::GeopoliticsService</name>
     <message>
         <source>Sign in to Fincept to load geopolitics events.</source>
@@ -120854,31 +119395,6 @@ Next 7 days: %2</source>
     <message>
         <source>Invalid bbox</source>
         <translation>边界框无效</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::SymbolChip</name>
-    <message>
-        <source>%1
-Left-click: broadcast to Group A
-Drag: send to any panel
-Right-click: menu</source>
-        <translation>%1
-左键单击：广播至 A 组
-拖动：发送至任意面板
-右键单击：打开菜单</translation>
-    </message>
-    <message>
-        <source>Copy Ticker</source>
-        <translation>复制标的代码</translation>
-    </message>
-    <message>
-        <source>Remove Pin</source>
-        <translation>取消固定</translation>
-    </message>
-    <message>
-        <source>Broadcast to %1  (%2)</source>
-        <translation>广播至 %1（%2）</translation>
     </message>
 </context>
 <context>
@@ -123185,97 +121701,6 @@ Score = 50 + 25 × average z (0 = deep risk-off, 100 = strong risk-on), from dai
 • 风险货币 — AUD/JPY 的 20 日收益率
 • 铜金比 — 铜金比的 20 日变动率
 按每日收盘价计算，得分 = 50 + 25 × 平均 Z 分数（0 表示极度避险，100 表示强烈偏好风险）。五项数据齐全才显示得分。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::UpdateService</name>
-    <message>
-        <source>Restarting Fincept Terminal…</source>
-        <translation>正在重启 Fincept Terminal…</translation>
-    </message>
-    <message>
-        <source>The update server sent an unexpected answer. Please try again later.</source>
-        <translation>更新服务器响应异常。请稍后重试。</translation>
-    </message>
-    <message>
-        <source>Could not reach the update server. Check your internet connection and try again.</source>
-        <translation>无法连接更新服务器。请检查网络连接后重试。</translation>
-    </message>
-    <message>
-        <source>No update information is available right now. New versions are also listed on the download page.</source>
-        <translation>暂时没有可用的更新信息。也可以在下载页面查看最新版本。</translation>
-    </message>
-    <message>
-        <source>The update server is not answering correctly right now. Please try again later.</source>
-        <translation>更新服务器当前响应异常。请稍后重试。</translation>
-    </message>
-    <message>
-        <source>Server response: %1</source>
-        <translation>服务器响应：%1</translation>
-    </message>
-    <message>
-        <source>Fincept Terminal %1 is available (you have %2).</source>
-        <translation>Fincept Terminal %1 已发布（当前版本为 %2）。</translation>
-    </message>
-    <message>
-        <source>This is a development build of Fincept Terminal (%1), so it cannot check for updates. Released versions are published on the releases page.</source>
-        <translation>当前为 Fincept Terminal 开发版（%1），无法检查更新。可在发布页面查看正式版本。</translation>
-    </message>
-    <message>
-        <source>Checking for updates…</source>
-        <translation>正在检查更新…</translation>
-    </message>
-    <message>
-        <source>The update server sent an empty answer. Please try again later.</source>
-        <translation>更新服务器返回了空响应。请稍后重试。</translation>
-    </message>
-    <message>
-        <source>The update information did not pass the authenticity check, so it was ignored. Nothing was downloaded.</source>
-        <translation>更新信息未通过真实性验证，已忽略。未下载任何文件。</translation>
-    </message>
-    <message>
-        <source>The update information could not be read. Please try again later.</source>
-        <translation>无法读取更新信息。请稍后重试。</translation>
-    </message>
-    <message>
-        <source>Fincept Terminal is up to date (version %1).</source>
-        <translation>Fincept Terminal 已是最新版本（%1）。</translation>
-    </message>
-    <message>
-        <source>This release has no package for this kind of installation, so it cannot be installed automatically. Download it from the releases page instead.</source>
-        <translation>此次发布没有适用于当前安装方式的更新包，无法自动安装。请前往发布页面下载。</translation>
-    </message>
-    <message>
-        <source>This installation of Fincept Terminal cannot be updated automatically. Download the new version from the releases page instead.</source>
-        <translation>当前安装的 Fincept Terminal 无法自动更新。请前往发布页面下载新版本。</translation>
-    </message>
-    <message>
-        <source>The update could not be saved, because the folder %1 could not be created.</source>
-        <translation>无法创建文件夹 %1，未能保存更新包。</translation>
-    </message>
-    <message>
-        <source>There is not enough free disk space for the update: it needs %1, but only %2 is free. Free up some disk space and try again.</source>
-        <translation>更新需要 %1 磁盘空间，目前仅剩 %2。请释放磁盘空间后重试。</translation>
-    </message>
-    <message>
-        <source>Verifying the download…</source>
-        <translation>正在验证下载的文件…</translation>
-    </message>
-    <message>
-        <source>Downloading Fincept Terminal %1…</source>
-        <translation>正在下载 Fincept Terminal %1…</translation>
-    </message>
-    <message>
-        <source>Installing Fincept Terminal %1…</source>
-        <translation>正在安装 Fincept Terminal %1…</translation>
-    </message>
-    <message>
-        <source>Could not check for updates.</source>
-        <translation>无法检查更新。</translation>
-    </message>
-    <message>
-        <source>The update did not complete.</source>
-        <translation>更新未完成。</translation>
     </message>
 </context>
 <context>
@@ -125822,6 +124247,157 @@ Install Qt WebEngine to enable KLineChart.</source>
     </message>
 </context>
 <context>
+    <name>fincept::ui::ModelBadge</name>
+    <message>
+        <source>your choice for this feature</source>
+        <translation>您为此功能选择的模型</translation>
+    </message>
+    <message>
+        <source>your connected harness (Auto)</source>
+        <translation>已连接的智能体工具（自动）</translation>
+    </message>
+    <message>
+        <source>your default profile (Auto)</source>
+        <translation>默认配置（自动）</translation>
+    </message>
+    <message>
+        <source>your active API provider (Auto)</source>
+        <translation>当前 API 提供商（自动）</translation>
+    </message>
+    <message>
+        <source>nothing else is configured (Auto)</source>
+        <translation>未配置其他选项（自动）</translation>
+    </message>
+    <message>
+        <source>No AI model configured</source>
+        <translation>尚未配置 AI 模型</translation>
+    </message>
+    <message>
+        <source>Fincept LLM</source>
+        <translation>Fincept LLM</translation>
+    </message>
+    <message>
+        <source>%1 is answered by %2 — %3.</source>
+        <translation>%1 由 %2 回答，%3。</translation>
+    </message>
+    <message>
+        <source>Fincept LLM uses your Fincept credits.</source>
+        <translation>Fincept LLM 会消耗 Fincept 积分。</translation>
+    </message>
+    <message>
+        <source>Not used: %1</source>
+        <translation>未使用：%1</translation>
+    </message>
+    <message>
+        <source>Click to choose the model for this feature.</source>
+        <translation>点击为此功能选择模型。</translation>
+    </message>
+    <message>
+        <source>Model: %1</source>
+        <translation>模型：%1</translation>
+    </message>
+    <message>
+        <source>Auto — %1</source>
+        <translation>自动 · %1</translation>
+    </message>
+    <message>
+        <source>The terminal's rule: your choice → your selected harness → your API provider.</source>
+        <translation>终端优先顺序：您的选择 → 所选智能体工具 → API 提供商。</translation>
+    </message>
+    <message>
+        <source>The terminal's rule: your choice → your connected harness → your API provider → Fincept LLM.</source>
+        <translation>终端优先顺序：您的选择 → 已连接的智能体工具 → API 提供商 → Fincept LLM。</translation>
+    </message>
+    <message>
+        <source>Agent harnesses</source>
+        <translation>智能体工具</translation>
+    </message>
+    <message>
+        <source>%1 — not available for this feature</source>
+        <translation>%1 不适用于此功能</translation>
+    </message>
+    <message>
+        <source>CLI default</source>
+        <translation>命令行默认值</translation>
+    </message>
+    <message>
+        <source>default effort</source>
+        <translation>默认推理强度</translation>
+    </message>
+    <message>
+        <source>%1 — needs your OK…</source>
+        <translation>%1 需要您确认…</translation>
+    </message>
+    <message>
+        <source>    Use an API key with %1…</source>
+        <translation>    为 %1 使用 API 密钥…</translation>
+    </message>
+    <message>
+        <source>No harness installed (Claude Code, Codex)</source>
+        <translation>尚未安装智能体工具（Claude Code、Codex）</translation>
+    </message>
+    <message>
+        <source>API providers</source>
+        <translation>API 提供商</translation>
+    </message>
+    <message>
+        <source>This profile has no API key.</source>
+        <translation>此配置未设置 API 密钥。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 (active provider)</source>
+        <translation>%1 · %2（当前提供商）</translation>
+    </message>
+    <message>
+        <source>default model</source>
+        <translation>默认模型</translation>
+    </message>
+    <message>
+        <source>The active provider has no API key.</source>
+        <translation>当前提供商未设置 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Fincept LLM (uses credits)</source>
+        <translation>Fincept LLM（消耗积分）</translation>
+    </message>
+    <message>
+        <source>Model settings…</source>
+        <translation>模型设置…</translation>
+    </message>
+    <message>
+        <source>Use %1 for terminal AI?</source>
+        <translation>要让 %1 回答终端 AI 请求吗？</translation>
+    </message>
+    <message>
+        <source>Terminal AI answered by %1 sends your data to %2.</source>
+        <translation>使用 %1 回答终端 AI 请求会将你的数据发送给 %2。</translation>
+    </message>
+    <message>
+        <source>Allow — send to %1</source>
+        <translation>允许发送给 %1</translation>
+    </message>
+    <message>
+        <source>Your conversation and data the agent reads through terminal tools, such as watchlists, portfolio and order details, go to %1. The agent uses your configured subscription or API sign-in and launch policy. API use may be billed by %1.
+
+You can withdraw this any time in Settings › LLM Configuration › Terminal AI.</source>
+        <translation>你的会话以及智能体通过终端工具读取的数据（如自选股、投资组合和订单详情）会发送给 %1。智能体将按你的配置使用订阅或 API 登录，并遵循启动策略。%1 可能对 API 使用收费。
+
+你可以随时在“设置 › LLM 配置 › 终端 AI”中撤销授权。</translation>
+    </message>
+    <message>
+        <source>Your messages, the conversation so far and whatever %1 reads through the terminal's tools — the screens, tables, watchlists, portfolio and order details you have open — go to %2 and are billed to your %2 API key. Fincept does not receive them.
+
+Terminal AI uses %1 only while it signs in with an API key, never with a personal subscription. Features that send your financial data (Chat Mode tasks, Alpha Arena) still need their own switch.
+
+You can withdraw this any time in Settings › LLM Configuration › Terminal AI.</source>
+        <translation>你的消息、此前的会话内容以及 %1 通过终端工具读取的所有内容（包括已打开的页面、表格、自选股、投资组合和订单详情）都会发送给 %2，费用计入你的 %2 API 密钥。Fincept 不会收到这些数据。
+
+终端 AI 仅在 %1 使用 API 密钥登录时才会调用它，绝不会使用个人订阅。涉及发送财务数据的功能（Chat Mode 任务、Alpha Arena）仍需单独开启。
+
+你可以随时在“设置 › LLM 配置 › 终端 AI”中撤销授权。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::MonthlyReturnsHeatmap</name>
     <message>
         <source>n/a</source>
@@ -125842,6 +124418,53 @@ Install Qt WebEngine to enable KLineChart.</source>
     <message>
         <source>Return</source>
         <translation>收益率</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::SensitivityTable</name>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>MAP</source>
+        <translation>热力图</translation>
+    </message>
+    <message>
+        <source>Exact values; the outlined cell is the base case</source>
+        <translation>精确数值，带边框的单元格为基准情景</translation>
+    </message>
+    <message>
+        <source>Colour map of the same values</source>
+        <translation>同一组数值的热力图</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the grid as tab-separated text (pastes into a spreadsheet)</source>
+        <translation>以制表符分隔复制网格，可粘贴到电子表格中</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Save the grid as a CSV file</source>
+        <translation>将网格保存为 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Rows: %1</source>
+        <translation>行：%1</translation>
+    </message>
+    <message>
+        <source>Columns: %1</source>
+        <translation>列：%1</translation>
+    </message>
+    <message>
+        <source>outlined cell = base case</source>
+        <translation>带边框的单元格为基准情景</translation>
     </message>
 </context>
 <context>
@@ -127996,269 +126619,6 @@ Install Qt WebEngine to enable KLineChart.</source>
     <message>
         <source>Choose a data file</source>
         <translation>选择数据文件</translation>
-    </message>
-</context>
-<context>
-    <name>AiChat</name>
-    <message>
-        <source>Portfolio</source>
-        <translation>投资组合</translation>
-    </message>
-    <message>
-        <source>You</source>
-        <translation>你</translation>
-    </message>
-    <message>
-        <source>AI</source>
-        <translation>AI</translation>
-    </message>
-    <message>
-        <source>no reason given</source>
-        <translation>未提供原因</translation>
-    </message>
-    <message>
-        <source>image</source>
-        <translation>图片</translation>
-    </message>
-    <message>
-        <source>Notice</source>
-        <translation>提示</translation>
-    </message>
-    <message>
-        <source>Fincept LLM</source>
-        <translation>Fincept LLM</translation>
-    </message>
-    <message>
-        <source>Error:</source>
-        <translation>错误：</translation>
-    </message>
-    <message>
-        <source>PINNED</source>
-        <translation>已置顶</translation>
-    </message>
-    <message>
-        <source>TODAY</source>
-        <translation>今天</translation>
-    </message>
-    <message>
-        <source>YESTERDAY</source>
-        <translation>昨天</translation>
-    </message>
-    <message>
-        <source>THIS WEEK</source>
-        <translation>本周</translation>
-    </message>
-    <message>
-        <source>OLDER</source>
-        <translation>更早</translation>
-    </message>
-    <message>
-        <source>Research</source>
-        <translation>研究</translation>
-    </message>
-    <message>
-        <source>Summarise filings</source>
-        <translation>概述财报</translation>
-    </message>
-    <message>
-        <source>Summarise the latest annual and quarterly filings of {SYMBOL}: revenue and margin trends, guidance, risk factors that changed, and anything unusual in the notes. Put the key figures in a table.</source>
-        <translation>请总结 {SYMBOL} 最新的年报和季报，说明营收和利润率趋势、业绩指引、风险因素变化及附注中的异常事项，并用表格列出关键数据。</translation>
-    </message>
-    <message>
-        <source>Compare peers</source>
-        <translation>同业比较</translation>
-    </message>
-    <message>
-        <source>Compare {SYMBOL} with its closest peers on growth, margins, valuation (P/E, EV/EBITDA) and balance-sheet strength. One table with the figures, then a short verdict.</source>
-        <translation>请比较 {SYMBOL} 与最接近的同行在增长、利润率、估值（P/E、EV/EBITDA）和资产负债表稳健性方面的表现。用一张表列出数据，再简述结论。</translation>
-    </message>
-    <message>
-        <source>Earnings preview</source>
-        <translation>财报前瞻</translation>
-    </message>
-    <message>
-        <source>Preview the next earnings of {SYMBOL}: consensus estimates, what the last quarter showed, the metrics to watch and the market's expectations.</source>
-        <translation>请分析 {SYMBOL} 下一期财报的看点，涵盖一致预期、上季度表现、关键指标和市场预期。</translation>
-    </message>
-    <message>
-        <source>Explain a move</source>
-        <translation>解读行情波动</translation>
-    </message>
-    <message>
-        <source>Markets</source>
-        <translation>市场</translation>
-    </message>
-    <message>
-        <source>Explain the latest move in {SYMBOL}: what happened, the news or data behind it, how it compares with its sector and the index, and what to watch next.</source>
-        <translation>请解读 {SYMBOL} 的最新走势，说明发生了什么、相关消息或数据、相对行业与指数的表现，以及接下来值得关注的事项。</translation>
-    </message>
-    <message>
-        <source>Screen for ideas</source>
-        <translation>筛选投资机会</translation>
-    </message>
-    <message>
-        <source>Find five large-cap stocks with rising earnings estimates and valuations below their sector. A table with the figures and one line of rationale each.</source>
-        <translation>请找出五只盈利预期上调且估值低于行业水平的大盘股。用表格列出数据，并为每只股票写一句入选理由。</translation>
-    </message>
-    <message>
-        <source>Portfolio risk review</source>
-        <translation>投资组合风险评估</translation>
-    </message>
-    <message>
-        <source>Review the risk of my portfolio: concentration by holding and sector, volatility and drawdown, correlation between the largest positions, and the three changes that would reduce risk the most.</source>
-        <translation>请评估我的投资组合风险，包括个股和行业集中度、波动率与回撤、主要持仓之间的相关性，并给出最能降低风险的三项调整建议。</translation>
-    </message>
-    <message>
-        <source>Macro</source>
-        <translation>宏观</translation>
-    </message>
-    <message>
-        <source>Macro brief</source>
-        <translation>宏观简报</translation>
-    </message>
-    <message>
-        <source>Give me a macro brief: rates, inflation, FX, commodities and this week's data calendar, with what each means for equities.</source>
-        <translation>请提供一份宏观简报，涵盖利率、通胀、外汇、大宗商品和本周数据发布日程，并说明各项对股市的影响。</translation>
-    </message>
-    <message>
-        <source>Draft a note</source>
-        <translation>起草研究简报</translation>
-    </message>
-    <message>
-        <source>Writing</source>
-        <translation>写作</translation>
-    </message>
-    <message>
-        <source>Draft a one-page research note on {SYMBOL}: the thesis in three bullets, a key-figures table, catalysts, risks and a conclusion. Keep it factual and cite sources.</source>
-        <translation>请起草一页关于 {SYMBOL} 的研究简报，分三点概括投资逻辑，再列出关键数据表、催化因素、风险和结论。以事实为依据并注明来源。</translation>
-    </message>
-    <message>
-        <source>Top movers</source>
-        <translation>异动榜</translation>
-    </message>
-    <message>
-        <source>Show me today's top market movers across the major US indices and explain the three biggest moves.</source>
-        <translation>请列出今天美国主要股指中涨跌幅居前的个股，并说明波动最大的三只股票的异动原因。</translation>
-    </message>
-    <message>
-        <source>Sector rotation</source>
-        <translation>板块轮动</translation>
-    </message>
-    <message>
-        <source>Which sectors outperformed over the last month, and what is driving the rotation?</source>
-        <translation>过去一个月哪些板块跑赢大盘？推动板块轮动的因素有哪些？</translation>
-    </message>
-    <message>
-        <source>Volatility check</source>
-        <translation>波动率分析</translation>
-    </message>
-    <message>
-        <source>How does current market volatility compare with its one-year range? Include the VIX and realised volatility.</source>
-        <translation>当前市场波动率处于过去一年的什么水平？请纳入 VIX 和已实现波动率。</translation>
-    </message>
-    <message>
-        <source>Company research</source>
-        <translation>公司研究</translation>
-    </message>
-    <message>
-        <source>Valuation snapshot</source>
-        <translation>估值概览</translation>
-    </message>
-    <message>
-        <source>Calculate a valuation snapshot for AAPL: P/E, EV/EBITDA and FCF yield versus its five-year average and its peers.</source>
-        <translation>请计算 AAPL 的 P/E、EV/EBITDA 和自由现金流收益率，并与其五年均值及同行比较。</translation>
-    </message>
-    <message>
-        <source>Compare MSFT, GOOGL and AMZN on revenue growth, operating margin and cloud segment performance.</source>
-        <translation>请比较 MSFT、GOOGL 和 AMZN 的营收增速、营业利润率及云业务表现。</translation>
-    </message>
-    <message>
-        <source>Earnings recap</source>
-        <translation>财报回顾</translation>
-    </message>
-    <message>
-        <source>Summarise NVDA's latest earnings: results versus consensus, guidance and the market reaction.</source>
-        <translation>请概述 NVDA 最新财报，包括业绩与一致预期的差异、业绩指引和市场反应。</translation>
-    </message>
-    <message>
-        <source>Performance review</source>
-        <translation>业绩回顾</translation>
-    </message>
-    <message>
-        <source>Analyse my portfolio's performance this year and attribute it to the largest contributors and detractors.</source>
-        <translation>请分析我的投资组合今年以来的表现，指出对收益贡献最大和拖累最大的持仓。</translation>
-    </message>
-    <message>
-        <source>Risk review</source>
-        <translation>风险评估</translation>
-    </message>
-    <message>
-        <source>Review my portfolio's concentration, volatility and correlation risk, and suggest three ways to reduce it.</source>
-        <translation>请评估我的投资组合的集中度、波动率和相关性风险，并提出三种降低风险的方法。</translation>
-    </message>
-    <message>
-        <source>Rebalancing</source>
-        <translation>再平衡</translation>
-    </message>
-    <message>
-        <source>Suggest how to rebalance my portfolio toward a 60/40 allocation and list the trades it implies.</source>
-        <translation>请建议如何将我的投资组合调整至 60/40 的配置比例，并列出所需交易。</translation>
-    </message>
-    <message>
-        <source>Growth and inflation</source>
-        <translation>增长与通胀</translation>
-    </message>
-    <message>
-        <source>Summarise the latest GDP and inflation data for the US, the euro area and India.</source>
-        <translation>请概述美国、欧元区和印度最新的 GDP 和通胀数据。</translation>
-    </message>
-    <message>
-        <source>Rates outlook</source>
-        <translation>利率展望</translation>
-    </message>
-    <message>
-        <source>What is the market pricing for the Fed's next three meetings, and how has that changed this month?</source>
-        <translation>市场对美联储未来三次会议的利率决策有何定价？本月以来有何变化？</translation>
-    </message>
-    <message>
-        <source>Dollar drivers</source>
-        <translation>美元走势驱动因素</translation>
-    </message>
-    <message>
-        <source>Explain the main drivers of the US dollar index this quarter.</source>
-        <translation>请解释本季度美元指数走势的主要驱动因素。</translation>
-    </message>
-    <message>
-        <source>Code / data</source>
-        <translation>代码 / 数据</translation>
-    </message>
-    <message>
-        <source>Python backtest</source>
-        <translation>Python 回测</translation>
-    </message>
-    <message>
-        <source>Write a Python script that backtests a 50/200-day moving-average crossover on SPY with pandas, and explain what it prints.</source>
-        <translation>请用 pandas 编写 Python 脚本，回测 SPY 的 50 日与 200 日均线交叉策略，并解释输出结果。</translation>
-    </message>
-    <message>
-        <source>Yield history</source>
-        <translation>历史收益率</translation>
-    </message>
-    <message>
-        <source>Show the 10-year Treasury yield for the last five years as a table by quarter.</source>
-        <translation>请按季度列出过去五年的美国 10 年期国债收益率，制成表格。</translation>
-    </message>
-    <message>
-        <source>Excel formula</source>
-        <translation>Excel 公式</translation>
-    </message>
-    <message>
-        <source>Write an Excel formula that computes the CAGR between two cells and explain it.</source>
-        <translation>请写一个 Excel 公式，计算两个单元格数值之间的年复合增长率（CAGR），并解释该公式。</translation>
-    </message>
-    <message>
-        <source>Saved</source>
-        <translation>已保存</translation>
     </message>
 </context>
 <context>
@@ -133600,17 +131960,6 @@ Install Qt WebEngine to enable KLineChart.</source>
     <message>
         <source>Not reported by this engine</source>
         <translation>此引擎未提供该项数据</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::cloud::CloudSyncEngine</name>
-    <message>
-        <source>Sign in to enable cloud sync.</source>
-        <translation>登录以启用云同步。</translation>
-    </message>
-    <message>
-        <source>Cloud sync is on, but the safety copy of your local data could not be made. %1</source>
-        <translation>已开启云同步，但无法备份本地数据。%1</translation>
     </message>
 </context>
 <context>
@@ -139370,6 +137719,57 @@ This is paper trading — no real money.</source>
     </message>
 </context>
 <context>
+    <name>fincept::python::PythonWorker</name>
+    <message>
+        <source>no handshake within %1 s</source>
+        <translation>%1 秒内未完成握手</translation>
+    </message>
+    <message>
+        <source> (Python setup is still running)</source>
+        <translation>（Python 仍在安装中）</translation>
+    </message>
+    <message>
+        <source>Market data daemon is not running</source>
+        <translation>行情数据守护进程未运行</translation>
+    </message>
+    <message>
+        <source>Market data daemon gave up after %1 restarts: %2</source>
+        <translation>行情数据守护进程重启 %1 次后已停止重试：%2</translation>
+    </message>
+    <message>
+        <source>crashed (exit code %1)</source>
+        <translation>进程崩溃（退出码 %1）</translation>
+    </message>
+    <message>
+        <source>exit code %1</source>
+        <translation>退出码 %1</translation>
+    </message>
+    <message>
+        <source>could not run the Python interpreter: %1</source>
+        <translation>无法运行 Python 解释器：%1</translation>
+    </message>
+    <message>
+        <source>Market data daemon exited: %1</source>
+        <translation>行情数据守护进程已退出：%1</translation>
+    </message>
+    <message>
+        <source>Market data daemon failed to start: %1</source>
+        <translation>行情数据守护进程启动失败：%1</translation>
+    </message>
+    <message>
+        <source>restarted after a request hung for over %1 s</source>
+        <translation>请求卡住超过 %1 秒后已重启</translation>
+    </message>
+    <message>
+        <source>Market data request timed out after %1 s</source>
+        <translation>行情数据请求在 %1 秒后超时</translation>
+    </message>
+    <message>
+        <source>sent a corrupt frame (%1 bytes)</source>
+        <translation>发送了损坏的数据帧（%1 字节）</translation>
+    </message>
+</context>
+<context>
     <name>fincept::relmap::RelInsiderActivityChart</name>
     <message>
         <source>No open-market insider buys or sells in the last 12 months</source>
@@ -143547,6 +141947,60 @@ This is paper trading — no real money.</source>
     <message>
         <source>SAVE</source>
         <translation>保存</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::NotebookKernel</name>
+    <message>
+        <source>The cell did not stop; the kernel was restarted and its variables were cleared.</source>
+        <translation>单元格未能停止，内核已重启，变量已清空。</translation>
+    </message>
+    <message>
+        <source>The notebook runner (notebook_cell_runner.py) is missing from this installation. Reinstall the terminal to restore it.</source>
+        <translation>当前安装缺少笔记本运行程序（notebook_cell_runner.py）。请重新安装终端以恢复该文件。</translation>
+    </message>
+    <message>
+        <source>Python could not be started: %1</source>
+        <translation>无法启动 Python：%1</translation>
+    </message>
+    <message>
+        <source>The kernel crashed.</source>
+        <translation>内核已崩溃。</translation>
+    </message>
+    <message>
+        <source>The kernel exited (code %1).</source>
+        <translation>内核已退出（退出码 %1）。</translation>
+    </message>
+    <message>
+        <source>Its variables were cleared.</source>
+        <translation>内核变量已清空。</translation>
+    </message>
+    <message>
+        <source>The kernel stopped; its variables were cleared.</source>
+        <translation>内核已停止，变量已清空。</translation>
+    </message>
+    <message>
+        <source>The kernel was shut down; the cell was stopped.</source>
+        <translation>内核已关闭，单元格已停止。</translation>
+    </message>
+    <message>
+        <source>Another cell is still running.</source>
+        <translation>另一个单元格仍在运行。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::NotebookLibraryService</name>
+    <message>
+        <source>The numpy1 environment (venv-numpy1) is not installed. Run the Python setup from Settings → Python Env, or switch the kernel back to NUMPY2.</source>
+        <translation>尚未安装 numpy1 环境（venv-numpy1）。请在“设置 → Python 环境”中安装 Python，或将内核切回 NUMPY2。</translation>
+    </message>
+    <message>
+        <source>Cancelled before it started</source>
+        <translation>启动前已取消</translation>
+    </message>
+    <message>
+        <source>The cell process exited with code %1</source>
+        <translation>单元格进程已退出，退出码为 %1</translation>
     </message>
 </context>
 <context>
@@ -150773,1353 +149227,6 @@ It stops monitoring immediately. Its alert history is kept.</source>
     </message>
 </context>
 <context>
-    <name>fincept::screens::aichat::AicComposer</name>
-    <message>
-        <source>SEND</source>
-        <translation>发送</translation>
-    </message>
-    <message>
-        <source>Send message</source>
-        <translation>发送消息</translation>
-    </message>
-    <message>
-        <source>STOP</source>
-        <translation>停止</translation>
-    </message>
-    <message>
-        <source>%1 B</source>
-        <translation>%1 B</translation>
-    </message>
-    <message>
-        <source>%1 KB</source>
-        <translation>%1 KB</translation>
-    </message>
-    <message>
-        <source>%1 MB</source>
-        <translation>%1 MB</translation>
-    </message>
-    <message>
-        <source>Could not read the portfolios</source>
-        <translation>无法读取投资组合</translation>
-    </message>
-    <message>
-        <source>No portfolios yet</source>
-        <translation>暂无投资组合</translation>
-    </message>
-    <message>
-        <source>Could not read the watchlists</source>
-        <translation>无法读取自选股</translation>
-    </message>
-    <message>
-        <source>No watchlists yet</source>
-        <translation>暂无自选股</translation>
-    </message>
-    <message>
-        <source>pasted image</source>
-        <translation>粘贴的图片</translation>
-    </message>
-    <message>
-        <source>Ask about markets, a company, your portfolio or macro data…</source>
-        <translation>询问市场、公司、投资组合或宏观数据…</translation>
-    </message>
-    <message>
-        <source>Message Fincept AI</source>
-        <translation>给 Fincept AI 发消息</translation>
-    </message>
-    <message>
-        <source>Enter sends · Shift+Enter starts a new line · / opens saved prompts and research templates · @ mentions a symbol, a portfolio, a watchlist or a file · Esc stops a streaming answer · Ctrl+R regenerates the last answer</source>
-        <translation>Enter 发送 · Shift+Enter 换行 · / 打开已保存的提示词和研究模板 · @ 引用标的、投资组合、自选股或文件 · Esc 停止生成 · Ctrl+R 重新生成上次回复</translation>
-    </message>
-    <message>
-        <source>ATTACH</source>
-        <translation>添加附件</translation>
-    </message>
-    <message>
-        <source>Attach files to this message — their contents are read only when you send</source>
-        <translation>给这条消息添加文件，发送时才会读取内容</translation>
-    </message>
-    <message>
-        <source>Attach file</source>
-        <translation>添加文件</translation>
-    </message>
-    <message>
-        <source>EFFORT: %1</source>
-        <translation>推理强度：%1</translation>
-    </message>
-    <message>
-        <source>Reasoning effort: %1. The model thinks longer before it answers.</source>
-        <translation>推理强度：%1。模型会在回答前思考更久。</translation>
-    </message>
-    <message>
-        <source>Reasoning effort: %1. Raise it for hard, multi-step questions.</source>
-        <translation>推理强度：%1。复杂的多步问题可调高强度。</translation>
-    </message>
-    <message>
-        <source>Reasoning effort: %1. The model thinks longer before it answers. On the Fincept model each step of an answer costs extra credits at this level.</source>
-        <translation>推理强度：%1。模型会思考更久。使用 Fincept 模型时，此档位的每一步都会额外消耗积分。</translation>
-    </message>
-    <message>
-        <source>Reasoning effort: %1. Raise it for hard, multi-step questions (HIGH and above cost extra credits on the Fincept model).</source>
-        <translation>推理强度：%1。复杂的多步问题可调高强度（Fincept 模型从高档起额外消耗积分）。</translation>
-    </message>
-    <message>
-        <source>Reasoning effort</source>
-        <translation>推理强度</translation>
-    </message>
-    <message>
-        <source>LOW  ·  fastest, short answers</source>
-        <translation>低 · 最快，回复简短</translation>
-    </message>
-    <message>
-        <source>MEDIUM  ·  default</source>
-        <translation>中 · 默认</translation>
-    </message>
-    <message>
-        <source>HIGH  ·  deeper analysis</source>
-        <translation>高 · 深入分析</translation>
-    </message>
-    <message>
-        <source>HIGH  ·  deeper analysis  ·  extra credits</source>
-        <translation>高 · 深入分析 · 额外消耗积分</translation>
-    </message>
-    <message>
-        <source>XHIGH  ·  long multi-step work</source>
-        <translation>极高 · 长时间多步任务</translation>
-    </message>
-    <message>
-        <source>XHIGH  ·  long multi-step work  ·  extra credits</source>
-        <translation>极高 · 长时间多步任务 · 额外消耗积分</translation>
-    </message>
-    <message>
-        <source>MAX  ·  hardest problems, slowest</source>
-        <translation>最高 · 解决最难的问题，速度最慢</translation>
-    </message>
-    <message>
-        <source>MAX  ·  hardest problems, slowest  ·  extra credits</source>
-        <translation>最高 · 解决最难的问题，速度最慢 · 额外消耗积分</translation>
-    </message>
-    <message>
-        <source>STOPPING…</source>
-        <translation>正在停止…</translation>
-    </message>
-    <message>
-        <source>No AI model is set up — Settings &gt; LLM Config</source>
-        <translation>未配置 AI 模型，请前往“设置 &gt; LLM 配置”</translation>
-    </message>
-    <message>
-        <source>ENTER send · SHIFT+ENTER new line · / prompts · @ symbol or file · ESC stop</source>
-        <translation>Enter 发送 · Shift+Enter 换行 · / 提示词 · @ 标的或文件 · Esc 停止</translation>
-    </message>
-    <message>
-        <source>Enter sends · Shift+Enter starts a new line · / opens prompts · @ mentions a symbol, portfolio, watchlist or file · Esc stops a streaming answer · Ctrl+R regenerates</source>
-        <translation>Enter 发送 · Shift+Enter 换行 · / 打开提示词 · @ 引用标的、投资组合、自选股或文件 · Esc 停止生成 · Ctrl+R 重新生成</translation>
-    </message>
-    <message>
-        <source>≈ %1 tok</source>
-        <translation>约 %1 个词元</translation>
-    </message>
-    <message>
-        <source>About %1 tokens: your text (about 4 characters per token) and the attached files</source>
-        <translation>约 %1 个词元，包含输入文本（按每个词元约 4 个字符估算）和附件</translation>
-    </message>
-    <message>
-        <source>reply ≤ %1</source>
-        <translation>回复 ≤ %1</translation>
-    </message>
-    <message>
-        <source>The answer is limited to %1 tokens</source>
-        <translation>回复最多 %1 个词元</translation>
-    </message>
-    <message>
-        <source>Stop the answer (Esc)</source>
-        <translation>停止生成（Esc）</translation>
-    </message>
-    <message>
-        <source>Stopping the answer…</source>
-        <translation>正在停止生成…</translation>
-    </message>
-    <message>
-        <source>Stop the answer</source>
-        <translation>停止生成</translation>
-    </message>
-    <message>
-        <source>Send (Enter)</source>
-        <translation>发送（Enter）</translation>
-    </message>
-    <message>
-        <source>Set up an AI model first — Settings &gt; LLM Config</source>
-        <translation>请先在“设置 &gt; LLM 配置”中配置 AI 模型</translation>
-    </message>
-    <message>
-        <source>%1 — attached; its contents are read when you send. Click to remove it.</source>
-        <translation>已添加 %1，发送时才会读取内容。点击移除。</translation>
-    </message>
-    <message>
-        <source>linked</source>
-        <translation>已联动</translation>
-    </message>
-    <message>
-        <source>%1 — the linked symbol, sent as context with your next message. Click to stop sending it.</source>
-        <translation>联动标的 %1 将随下一条消息一起发送。点击取消发送。</translation>
-    </message>
-    <message>
-        <source>%1 — sent as context with your next message. Click to remove it.</source>
-        <translation>%1 将作为上下文随下一条消息一起发送。点击移除。</translation>
-    </message>
-    <message>
-        <source>Remove %1 from the next message</source>
-        <translation>从下一条消息中移除 %1</translation>
-    </message>
-    <message>
-        <source>Prompts</source>
-        <translation>提示词</translation>
-    </message>
-    <message>
-        <source>SAVED PROMPTS</source>
-        <translation>已保存的提示词</translation>
-    </message>
-    <message>
-        <source>Mention</source>
-        <translation>引用</translation>
-    </message>
-    <message>
-        <source>Pick a symbol, a portfolio, a watchlist or a file for your next message</source>
-        <translation>为下一条消息选择标的、投资组合、自选股或文件</translation>
-    </message>
-    <message>
-        <source>MENTION</source>
-        <translation>引用</translation>
-    </message>
-    <message>
-        <source>ESC closes</source>
-        <translation>Esc 关闭</translation>
-    </message>
-    <message>
-        <source>Symbol, company or ISIN</source>
-        <translation>标的代码、公司或 ISIN</translation>
-    </message>
-    <message>
-        <source>Symbol to mention</source>
-        <translation>要引用的标的</translation>
-    </message>
-    <message>
-        <source>Mention one of your portfolios — the model looks it up with its tools</source>
-        <translation>引用你的投资组合，模型会通过工具查询</translation>
-    </message>
-    <message>
-        <source>PORTFOLIO ▸</source>
-        <translation>投资组合 ▸</translation>
-    </message>
-    <message>
-        <source>Mention a portfolio</source>
-        <translation>引用投资组合</translation>
-    </message>
-    <message>
-        <source>Mention one of your watchlists — the model looks it up with its tools</source>
-        <translation>引用你的自选股列表，模型会通过工具查询</translation>
-    </message>
-    <message>
-        <source>WATCHLIST ▸</source>
-        <translation>自选股 ▸</translation>
-    </message>
-    <message>
-        <source>Mention a watchlist</source>
-        <translation>引用自选股</translation>
-    </message>
-    <message>
-        <source>ATTACH FILE…</source>
-        <translation>添加文件…</translation>
-    </message>
-    <message>
-        <source>Attach a file to this message</source>
-        <translation>为此消息添加文件</translation>
-    </message>
-    <message>
-        <source>LOW</source>
-        <translation>低</translation>
-    </message>
-    <message>
-        <source>MEDIUM</source>
-        <translation>中</translation>
-    </message>
-    <message>
-        <source>HIGH</source>
-        <translation>高</translation>
-    </message>
-    <message>
-        <source>XHIGH</source>
-        <translation>极高</translation>
-    </message>
-    <message>
-        <source>MAX</source>
-        <translation>最高</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::aichat::AicContextRail</name>
-    <message>
-        <source>%1 B</source>
-        <translation>%1 B</translation>
-    </message>
-    <message>
-        <source>%1 KB</source>
-        <translation>%1 KB</translation>
-    </message>
-    <message>
-        <source>%1 MB</source>
-        <translation>%1 MB</translation>
-    </message>
-    <message>
-        <source>Could not read the portfolios</source>
-        <translation>无法读取投资组合</translation>
-    </message>
-    <message>
-        <source>No portfolios yet</source>
-        <translation>暂无投资组合</translation>
-    </message>
-    <message>
-        <source>Could not read the watchlists</source>
-        <translation>无法读取自选股</translation>
-    </message>
-    <message>
-        <source>No watchlists yet</source>
-        <translation>暂无自选股</translation>
-    </message>
-    <message>
-        <source>ATTACH</source>
-        <translation>添加附件</translation>
-    </message>
-    <message>
-        <source>≈ %1 tok</source>
-        <translation>约 %1 个词元</translation>
-    </message>
-    <message>
-        <source>Remove %1 from the next message</source>
-        <translation>从下一条消息中移除 %1</translation>
-    </message>
-    <message>
-        <source>SAVED PROMPTS</source>
-        <translation>已保存的提示词</translation>
-    </message>
-    <message>
-        <source>mentioned</source>
-        <translation>已引用</translation>
-    </message>
-    <message>
-        <source>portfolio · a reference the model looks up</source>
-        <translation>投资组合 · 供模型查询的引用</translation>
-    </message>
-    <message>
-        <source>watchlist · a reference the model looks up</source>
-        <translation>自选股 · 供模型查询的引用</translation>
-    </message>
-    <message>
-        <source>image · not sent (text-only chat)</source>
-        <translation>图片 · 未发送（仅支持文本）</translation>
-    </message>
-    <message>
-        <source>file · read when you send</source>
-        <translation>文件 · 发送时读取</translation>
-    </message>
-    <message>
-        <source>first %1 characters sent</source>
-        <translation>已发送前 %1 个字符</translation>
-    </message>
-    <message>
-        <source>CONTEXT</source>
-        <translation>上下文</translation>
-    </message>
-    <message>
-        <source>TOOLS</source>
-        <translation>工具</translation>
-    </message>
-    <message>
-        <source>SESSION</source>
-        <translation>会话</translation>
-    </message>
-    <message>
-        <source>Context, tools and session</source>
-        <translation>上下文、工具和会话</translation>
-    </message>
-    <message>
-        <source>Context rail</source>
-        <translation>上下文侧栏</translation>
-    </message>
-    <message>
-        <source>+ ADD ▾</source>
-        <translation>+ 添加 ▾</translation>
-    </message>
-    <message>
-        <source>Attach a symbol, a portfolio, a watchlist or a file to your next message</source>
-        <translation>在下一条消息中附上标的、投资组合、自选股或文件</translation>
-    </message>
-    <message>
-        <source>Add context</source>
-        <translation>添加上下文</translation>
-    </message>
-    <message>
-        <source>LINKED</source>
-        <translation>已联动</translation>
-    </message>
-    <message>
-        <source>The symbol of this tab's symbol group</source>
-        <translation>此标签页所在联动组的标的</translation>
-    </message>
-    <message>
-        <source>Nothing attached — the model sees only the conversation.</source>
-        <translation>未添加附件，模型只能看到会话内容。</translation>
-    </message>
-    <message>
-        <source>SENT AS</source>
-        <translation>发送内容</translation>
-    </message>
-    <message>
-        <source>The exact lines your next message starts with (attached files follow their headers when you send)</source>
-        <translation>下一条消息开头的实际内容（发送时会在文件标题后附上文件内容）</translation>
-    </message>
-    <message>
-        <source>What the context adds to your next message</source>
-        <translation>下一条消息将附带的上下文</translation>
-    </message>
-    <message>
-        <source>MANAGE ›</source>
-        <translation>管理 ›</translation>
-    </message>
-    <message>
-        <source>Open MCP Servers to turn single tools on or off</source>
-        <translation>打开“MCP 服务器”逐个启用或停用工具</translation>
-    </message>
-    <message>
-        <source>Manage tools</source>
-        <translation>管理工具</translation>
-    </message>
-    <message>
-        <source>Per-tool on / off lives in MCP Servers.</source>
-        <translation>可在“MCP 服务器”中单独开关工具。</translation>
-    </message>
-    <message>
-        <source>COST</source>
-        <translation>费用</translation>
-    </message>
-    <message>
-        <source>MESSAGES</source>
-        <translation>消息</translation>
-    </message>
-    <message>
-        <source>TOKENS</source>
-        <translation>词元</translation>
-    </message>
-    <message>
-        <source>AS OF</source>
-        <translation>截至</translation>
-    </message>
-    <message>
-        <source>LAST ANSWER</source>
-        <translation>上次回复</translation>
-    </message>
-    <message>
-        <source>MODELS</source>
-        <translation>模型</translation>
-    </message>
-    <message>
-        <source>+ SAVE DRAFT</source>
-        <translation>+ 保存草稿</translation>
-    </message>
-    <message>
-        <source>Save the composer's text as a prompt</source>
-        <translation>将输入框中的文字保存为提示词</translation>
-    </message>
-    <message>
-        <source>Save the draft as a prompt</source>
-        <translation>将草稿保存为提示词</translation>
-    </message>
-    <message>
-        <source>No saved prompts — save the composer's text with SAVE DRAFT.</source>
-        <translation>暂无已保存的提示词。点击“保存草稿”即可保存输入框中的文字。</translation>
-    </message>
-    <message>
-        <source>Remove %1</source>
-        <translation>移除 %1</translation>
-    </message>
-    <message>
-        <source>ATTACHED</source>
-        <translation>已添加</translation>
-    </message>
-    <message>
-        <source>The linked symbol is sent with your next message — click to stop sending it</source>
-        <translation>联动标的将随下一条消息一起发送，点击取消发送</translation>
-    </message>
-    <message>
-        <source>Send the linked symbol with your next message</source>
-        <translation>随下一条消息发送联动标的</translation>
-    </message>
-    <message>
-        <source>Send the linked symbol</source>
-        <translation>发送联动标的</translation>
-    </message>
-    <message>
-        <source>attached</source>
-        <translation>已添加</translation>
-    </message>
-    <message>
-        <source>not attached</source>
-        <translation>未添加</translation>
-    </message>
-    <message>
-        <source>TOOLS OFF</source>
-        <translation>工具已关闭</translation>
-    </message>
-    <message>
-        <source>TOOLS ON</source>
-        <translation>工具已开启</translation>
-    </message>
-    <message>
-        <source>The model may call the terminal's tools (quotes, news, portfolios …) in this chat — click to turn them off</source>
-        <translation>模型可在此会话中调用终端工具（行情、新闻、投资组合等），点击关闭</translation>
-    </message>
-    <message>
-        <source>Tools are off: the model answers from the conversation only — click to turn them on</source>
-        <translation>工具已关闭，模型仅根据会话内容回答。点击开启</translation>
-    </message>
-    <message>
-        <source>Tools in this chat</source>
-        <translation>本次会话的工具</translation>
-    </message>
-    <message>
-        <source>off</source>
-        <translation>关</translation>
-    </message>
-    <message>
-        <source>on</source>
-        <translation>开</translation>
-    </message>
-    <message>
-        <source>NAV</source>
-        <translation>导航</translation>
-    </message>
-    <message>
-        <source>Turn tools on first — switching tabs is a tool</source>
-        <translation>请先开启工具，切换标签页也需要调用工具</translation>
-    </message>
-    <message>
-        <source>The model may also switch the terminal's tabs — click to keep it in place</source>
-        <translation>模型也可以切换终端标签页，点击禁止切换</translation>
-    </message>
-    <message>
-        <source>The model cannot switch tabs — click to allow it</source>
-        <translation>模型无法切换标签页，点击允许切换</translation>
-    </message>
-    <message>
-        <source>Navigation tools</source>
-        <translation>导航工具</translation>
-    </message>
-    <message>
-        <source>external</source>
-        <translation>外部</translation>
-    </message>
-    <message>
-        <source>%1 tools: %2</source>
-        <translation>%1 个工具：%2</translation>
-    </message>
-    <message>
-        <source>collapsed</source>
-        <translation>已折叠</translation>
-    </message>
-    <message>
-        <source>expanded</source>
-        <translation>已展开</translation>
-    </message>
-    <message>
-        <source>Hide the tool names</source>
-        <translation>隐藏工具名称</translation>
-    </message>
-    <message>
-        <source>Show the tool names</source>
-        <translation>显示工具名称</translation>
-    </message>
-    <message>
-        <source>No tools are available right now.</source>
-        <translation>目前没有可用工具。</translation>
-    </message>
-    <message>
-        <source>loading the tool catalogue…</source>
-        <translation>正在加载工具目录…</translation>
-    </message>
-    <message>
-        <source>Messages in this session</source>
-        <translation>本次会话的消息数</translation>
-    </message>
-    <message>
-        <source>%1 tokens in this session, as the services reported them</source>
-        <translation>根据服务商报告，本次会话使用了 %1 个词元</translation>
-    </message>
-    <message>
-        <source>in %1 / out %2 this run</source>
-        <translation>本次运行输入 %1 / 输出 %2</translation>
-    </message>
-    <message>
-        <source>The sum of the costs the services reported</source>
-        <translation>服务商报告的费用总和</translation>
-    </message>
-    <message>
-        <source>From sending to the final answer</source>
-        <translation>从发送到收到最终回复的时间</translation>
-    </message>
-    <message>
-        <source>Models that answered</source>
-        <translation>参与回复的模型</translation>
-    </message>
-    <message>
-        <source>Use the saved prompt %1</source>
-        <translation>使用已保存的提示词 %1</translation>
-    </message>
-    <message>
-        <source>Puts the prompt in the composer — nothing is sent</source>
-        <translation>将提示词填入输入框，不会发送</translation>
-    </message>
-    <message>
-        <source>Delete this saved prompt</source>
-        <translation>删除这条已保存的提示词</translation>
-    </message>
-    <message>
-        <source>Delete the saved prompt %1</source>
-        <translation>删除已保存的提示词 %1</translation>
-    </message>
-    <message>
-        <source>OFF</source>
-        <translation>关闭</translation>
-    </message>
-    <message numerus="yes">
-        <source>Context — %n item(s) sent with your next message</source>
-        <translation>
-            <numerusform>上下文 · 下一条消息将附带 %n 项</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Context — nothing attached</source>
-        <translation>上下文 · 未添加内容</translation>
-    </message>
-    <message numerus="yes">
-        <source>Tools — %n tool(s) the model may call</source>
-        <translation>
-            <numerusform>工具 · 模型可调用 %n 个工具</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Tools — off in this chat</source>
-        <translation>工具 · 本次会话已关闭工具</translation>
-    </message>
-    <message numerus="yes">
-        <source>Session — %n message(s)</source>
-        <translation>
-            <numerusform>会话 · %n 条消息</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Saved prompts — %n saved</source>
-        <translation>
-            <numerusform>提示词 · 已保存 %n 条</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Show the context section</source>
-        <translation>显示上下文</translation>
-    </message>
-    <message>
-        <source>Show the tools section</source>
-        <translation>显示工具</translation>
-    </message>
-    <message>
-        <source>Show the saved prompts</source>
-        <translation>显示已保存的提示词</translation>
-    </message>
-    <message>
-        <source>Show the session figures</source>
-        <translation>显示会话统计</translation>
-    </message>
-    <message>
-        <source>Symbol…</source>
-        <translation>标的代码…</translation>
-    </message>
-    <message>
-        <source>Portfolio</source>
-        <translation>投资组合</translation>
-    </message>
-    <message>
-        <source>Watchlist</source>
-        <translation>自选股</translation>
-    </message>
-    <message>
-        <source>File…</source>
-        <translation>文件…</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::aichat::AicSessionRail</name>
-    <message>
-        <source>SESSIONS</source>
-        <translation>会话</translation>
-    </message>
-    <message>
-        <source>Save as Markdown…</source>
-        <translation>另存为 Markdown…</translation>
-    </message>
-    <message>
-        <source>Copy as Markdown</source>
-        <translation>复制为 Markdown</translation>
-    </message>
-    <message>
-        <source>EXPORT</source>
-        <translation>导出</translation>
-    </message>
-    <message>
-        <source>Pin session</source>
-        <translation>置顶会话</translation>
-    </message>
-    <message>
-        <source>Unpin session</source>
-        <translation>取消置顶</translation>
-    </message>
-    <message>
-        <source>Wait for the answer to finish (or stop it) to switch sessions</source>
-        <translation>请等待回复完成或停止生成后再切换会话</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n message(s)</source>
-        <translation>
-            <numerusform>%n 条消息</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>answering</source>
-        <translation>正在回复</translation>
-    </message>
-    <message>
-        <source>new answer</source>
-        <translation>新回复</translation>
-    </message>
-    <message>
-        <source>pinned</source>
-        <translation>已置顶</translation>
-    </message>
-    <message>
-        <source>No conversations yet</source>
-        <translation>暂无会话</translation>
-    </message>
-    <message>
-        <source>No session matches the search</source>
-        <translation>没有匹配的会话</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n msg</source>
-        <translation>
-            <numerusform>%n 条消息</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>New chat (Ctrl+N)</source>
-        <translation>新建会话（Ctrl+N）</translation>
-    </message>
-    <message>
-        <source>New chat</source>
-        <translation>新建会话</translation>
-    </message>
-    <message>
-        <source>Search sessions</source>
-        <translation>搜索会话</translation>
-    </message>
-    <message>
-        <source>Every word must appear in the title or the last message · Down moves into the list · Enter opens the first match</source>
-        <translation>每个关键词都须出现在标题或最后一条消息中 · ↓ 进入列表 · Enter 打开首个匹配项</translation>
-    </message>
-    <message>
-        <source>Sessions</source>
-        <translation>会话</translation>
-    </message>
-    <message>
-        <source>Enter opens the session · F2 renames · Del deletes · the context menu has more</source>
-        <translation>Enter 打开会话 · F2 重命名 · Del 删除 · 右键查看更多操作</translation>
-    </message>
-    <message>
-        <source>RENAME</source>
-        <translation>重命名</translation>
-    </message>
-    <message>
-        <source>PIN</source>
-        <translation>置顶</translation>
-    </message>
-    <message>
-        <source>UNPIN</source>
-        <translation>取消置顶</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>删除</translation>
-    </message>
-    <message>
-        <source>Rename session</source>
-        <translation>重命名会话</translation>
-    </message>
-    <message>
-        <source>Export session</source>
-        <translation>导出会话</translation>
-    </message>
-    <message>
-        <source>Delete session</source>
-        <translation>删除会话</translation>
-    </message>
-    <message>
-        <source>Select a session first</source>
-        <translation>请先选择会话</translation>
-    </message>
-    <message>
-        <source>Rename this session (F2)</source>
-        <translation>重命名此会话（F2）</translation>
-    </message>
-    <message>
-        <source>Keep this session at the top of the list</source>
-        <translation>将此会话置于列表顶部</translation>
-    </message>
-    <message>
-        <source>Unpin this session</source>
-        <translation>取消置顶此会话</translation>
-    </message>
-    <message>
-        <source>Save or copy this session as Markdown</source>
-        <translation>将此会话保存或复制为 Markdown</translation>
-    </message>
-    <message>
-        <source>Delete this session and all of its messages (Del) — you are asked first</source>
-        <translation>删除此会话及其全部消息（Del），删除前会要求确认</translation>
-    </message>
-    <message>
-        <source>Rename…  (F2)</source>
-        <translation>重命名…（F2）</translation>
-    </message>
-    <message>
-        <source>Pin</source>
-        <translation>置顶</translation>
-    </message>
-    <message>
-        <source>Unpin</source>
-        <translation>取消置顶</translation>
-    </message>
-    <message>
-        <source>Export as Markdown…</source>
-        <translation>导出为 Markdown…</translation>
-    </message>
-    <message>
-        <source>Delete…  (Del)</source>
-        <translation>删除…（Del）</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::aichat::AicStartPage</name>
-    <message>
-        <source>Choose a provider and a model in Settings &gt; LLM Config. AI Chat sends what you type to that model — nothing is sent until you press Send.</source>
-        <translation>请在“设置 &gt; LLM 配置”中选择服务商和模型。点击“发送”后，AI 对话才会将输入内容发送给该模型。</translation>
-    </message>
-    <message>
-        <source>Choose a local agent or set up a provider.</source>
-        <translation>请选择本机 Harness 或配置服务商。</translation>
-    </message>
-    <message>
-        <source>Choose local agent</source>
-        <translation>选择本机 Harness</translation>
-    </message>
-    <message>
-        <source>AI RESEARCH DESK</source>
-        <translation>AI 研究台</translation>
-    </message>
-    <message>
-        <source>Ask about markets, companies, your portfolio or macro data. Answers can use the terminal's tools; nothing is sent until you press Send.</source>
-        <translation>询问市场、公司、投资组合或宏观数据。AI 可调用终端工具作答，点击“发送”后才会发送内容。</translation>
-    </message>
-    <message>
-        <source>RECENT SESSIONS</source>
-        <translation>最近会话</translation>
-    </message>
-    <message>
-        <source>Fincept Terminal Enterprise — multi-agent research for firms, AI credits included:</source>
-        <translation>Fincept Terminal 企业版 · 面向机构的多智能体研究，含 AI 积分：</translation>
-    </message>
-    <message>
-        <source>Discuss custom requirements ↗</source>
-        <translation>洽谈定制需求 ↗</translation>
-    </message>
-    <message>
-        <source>Opens a page to arrange a meeting with the Fincept team about custom requirements or a partnership</source>
-        <translation>打开预约页面，与 Fincept 团队讨论定制需求或合作</translation>
-    </message>
-    <message>
-        <source>AI Chat start page</source>
-        <translation>AI 对话首页</translation>
-    </message>
-    <message>
-        <source>Puts this prompt in the composer — nothing is sent until you press Send</source>
-        <translation>将此提示词填入输入框，点击“发送”后才会发送</translation>
-    </message>
-    <message>
-        <source>Open this session</source>
-        <translation>打开此会话</translation>
-    </message>
-    <message>
-        <source>Open this session · last change %1</source>
-        <translation>打开此会话 · 最后更新于 %1</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::aichat::AicTranscriptView</name>
-    <message>
-        <source>TOOLS</source>
-        <translation>工具</translation>
-    </message>
-    <message>
-        <source>AI Chat</source>
-        <translation>AI 对话</translation>
-    </message>
-    <message>
-        <source>RETRY</source>
-        <translation>重试</translation>
-    </message>
-    <message>
-        <source>LLM SETTINGS</source>
-        <translation>LLM 设置</translation>
-    </message>
-    <message>
-        <source>MODEL SETTINGS</source>
-        <translation>模型设置</translation>
-    </message>
-    <message>
-        <source>VIEW PLANS</source>
-        <translation>查看套餐</translation>
-    </message>
-    <message>
-        <source>ANOTHER MODEL</source>
-        <translation>其他模型</translation>
-    </message>
-    <message>
-        <source>ANSWER WITH %1</source>
-        <translation>使用 %1 回复</translation>
-    </message>
-    <message>
-        <source>OPEN SETTINGS</source>
-        <translation>打开设置</translation>
-    </message>
-    <message>
-        <source>Streaming</source>
-        <translation>正在生成</translation>
-    </message>
-    <message>
-        <source>Tool calls</source>
-        <translation>工具调用</translation>
-    </message>
-    <message>
-        <source>no reason given</source>
-        <translation>未提供原因</translation>
-    </message>
-    <message>
-        <source>%1 of %2 failed: %3</source>
-        <translation>共 %2 项，%1 项失败：%3</translation>
-    </message>
-    <message>
-        <source>failed: %1</source>
-        <translation>失败：%1</translation>
-    </message>
-    <message>
-        <source>background job %1</source>
-        <translation>后台任务 %1</translation>
-    </message>
-    <message>
-        <source>NEW</source>
-        <translation>最新</translation>
-    </message>
-    <message>
-        <source>Jump to the newest content</source>
-        <translation>跳到最新内容</translation>
-    </message>
-    <message>
-        <source>New content below. Click or press End to jump to it.</source>
-        <translation>下方有新内容。点击或按 End 跳转。</translation>
-    </message>
-    <message>
-        <source>Copied %1 characters</source>
-        <translation>已复制 %1 个字符</translation>
-    </message>
-    <message>
-        <source>AI Chat answer</source>
-        <translation>AI 对话回复</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>复制</translation>
-    </message>
-    <message>
-        <source>Regenerate</source>
-        <translation>重新生成</translation>
-    </message>
-    <message>
-        <source>Retry</source>
-        <translation>重试</translation>
-    </message>
-    <message>
-        <source>Edit &amp;&amp; resend</source>
-        <translation>编辑并重发</translation>
-    </message>
-    <message>
-        <source>Quote</source>
-        <translation>引用</translation>
-    </message>
-    <message>
-        <source>Add to report</source>
-        <translation>添加到报告</translation>
-    </message>
-    <message>
-        <source>Hide reasoning</source>
-        <translation>隐藏推理过程</translation>
-    </message>
-    <message>
-        <source>Show reasoning</source>
-        <translation>显示推理过程</translation>
-    </message>
-    <message>
-        <source>Show or hide tool calls</source>
-        <translation>显示或隐藏工具调用</translation>
-    </message>
-    <message>
-        <source>Links</source>
-        <translation>链接</translation>
-    </message>
-    <message>
-        <source>Research %1</source>
-        <translation>研究 %1</translation>
-    </message>
-    <message>
-        <source>COPY</source>
-        <translation>复制</translation>
-    </message>
-    <message>
-        <source>Copy this turn</source>
-        <translation>复制本轮内容</translation>
-    </message>
-    <message>
-        <source>Copy this turn as Markdown (Ctrl+C)</source>
-        <translation>将本轮内容复制为 Markdown（Ctrl+C）</translation>
-    </message>
-    <message>
-        <source>REGENERATE</source>
-        <translation>重新生成</translation>
-    </message>
-    <message>
-        <source>Regenerate the answer</source>
-        <translation>重新生成回复</translation>
-    </message>
-    <message>
-        <source>Ask again for a new answer (Ctrl+R). Uses the model again.</source>
-        <translation>再次调用模型获取新回复（Ctrl+R）。</translation>
-    </message>
-    <message>
-        <source>Retry the request</source>
-        <translation>重试请求</translation>
-    </message>
-    <message>
-        <source>Send the request again (Ctrl+R). Uses the model again.</source>
-        <translation>重新发送请求（Ctrl+R），将再次调用模型。</translation>
-    </message>
-    <message>
-        <source>EDIT &amp;&amp; RESEND</source>
-        <translation>编辑并重发</translation>
-    </message>
-    <message>
-        <source>Edit and resend</source>
-        <translation>编辑并重发</translation>
-    </message>
-    <message>
-        <source>Put this message into the composer to edit it (nothing is sent)</source>
-        <translation>将消息放入输入框编辑（不会发送）</translation>
-    </message>
-    <message>
-        <source>REPORT</source>
-        <translation>报告</translation>
-    </message>
-    <message>
-        <source>Add this answer to a report</source>
-        <translation>将此回复添加到报告</translation>
-    </message>
-    <message>
-        <source>QUOTE</source>
-        <translation>引用</translation>
-    </message>
-    <message>
-        <source>Quote in the composer</source>
-        <translation>在输入框中引用</translation>
-    </message>
-    <message>
-        <source>Quote this turn in the composer</source>
-        <translation>在输入框中引用本轮内容</translation>
-    </message>
-    <message>
-        <source>YOU</source>
-        <translation>你</translation>
-    </message>
-    <message>
-        <source>NOTICE</source>
-        <translation>提示</translation>
-    </message>
-    <message>
-        <source>SYSTEM</source>
-        <translation>系统</translation>
-    </message>
-    <message>
-        <source>%1 tok</source>
-        <translation>%1 个词元</translation>
-    </message>
-    <message>
-        <source>%1 in · %2 out</source>
-        <translation>输入 %1 · 输出 %2</translation>
-    </message>
-    <message>
-        <source>STREAMING</source>
-        <translation>正在生成</translation>
-    </message>
-    <message>
-        <source>STOPPED</source>
-        <translation>已停止</translation>
-    </message>
-    <message>
-        <source>FAILED</source>
-        <translation>失败</translation>
-    </message>
-    <message>
-        <source>SUPERSEDED — REGENERATED BELOW</source>
-        <translation>已替换 · 重新生成的回复见下方</translation>
-    </message>
-    <message>
-        <source>REASONING · %1 chars</source>
-        <translation>推理过程 · %1 个字符</translation>
-    </message>
-    <message>
-        <source>THINKING</source>
-        <translation>思考中</translation>
-    </message>
-    <message>
-        <source>The model's reasoning before the answer</source>
-        <translation>模型在作答前的推理过程</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n call(s)</source>
-        <translation>
-            <numerusform>调用 %n 次</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%n failed</source>
-        <translation>
-            <numerusform>%n 项失败</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%n in background</source>
-        <translation>
-            <numerusform>%n 项在后台运行</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>running</source>
-        <translation>运行中</translation>
-    </message>
-    <message>
-        <source>Hide tool calls</source>
-        <translation>隐藏工具调用</translation>
-    </message>
-    <message>
-        <source>Show tool calls</source>
-        <translation>显示工具调用</translation>
-    </message>
-    <message>
-        <source>Tools the model called for this answer</source>
-        <translation>模型本次回复调用的工具</translation>
-    </message>
-    <message>
-        <source>truncated</source>
-        <translation>已截断</translation>
-    </message>
-    <message>
-        <source>Attached file</source>
-        <translation>附件</translation>
-    </message>
-    <message>
-        <source>Attached file (cut to the first part when sent)</source>
-        <translation>附件（发送时仅保留开头部分）</translation>
-    </message>
-    <message>
-        <source>Linked symbol</source>
-        <translation>联动标的</translation>
-    </message>
-    <message>
-        <source>Symbol</source>
-        <translation>标的代码</translation>
-    </message>
-    <message>
-        <source>Portfolio · %1</source>
-        <translation>投资组合 · %1</translation>
-    </message>
-    <message>
-        <source>Watchlist · %1</source>
-        <translation>自选股 · %1</translation>
-    </message>
-    <message>
-        <source>Open %1 in Equity Research</source>
-        <translation>在个股研究中打开 %1</translation>
-    </message>
-    <message>
-        <source>rendering…</source>
-        <translation>正在渲染…</translation>
-    </message>
-    <message>
-        <source>Stopped before any answer.</source>
-        <translation>已停止，尚未收到回复。</translation>
-    </message>
-    <message>
-        <source>Empty response — the model returned no content.</source>
-        <translation>回复为空，模型没有返回内容。</translation>
-    </message>
-    <message>
-        <source>Send the request again. Uses the model again.</source>
-        <translation>重新发送请求，将再次调用模型。</translation>
-    </message>
-    <message>
-        <source>Uses the model again</source>
-        <translation>将再次调用模型</translation>
-    </message>
-    <message>
-        <source>SOURCES</source>
-        <translation>来源</translation>
-    </message>
-    <message>
-        <source>Open source %1: %2</source>
-        <translation>打开来源 %1：%2</translation>
-    </message>
-    <message>
-        <source>Conversation transcript</source>
-        <translation>会话记录</translation>
-    </message>
-    <message>
-        <source>Link not opened: only web and mail links open from answers.</source>
-        <translation>未打开链接。回复中只允许打开网页和邮件链接。</translation>
-    </message>
-    <message>
-        <source>Copy symbol</source>
-        <translation>复制标的代码</translation>
-    </message>
-    <message>
-        <source>Open link</source>
-        <translation>打开链接</translation>
-    </message>
-    <message>
-        <source>Copy link address</source>
-        <translation>复制链接地址</translation>
-    </message>
-    <message>
-        <source>Copy selection</source>
-        <translation>复制选中内容</translation>
-    </message>
-    <message>
-        <source>Copy turn</source>
-        <translation>复制本轮内容</translation>
-    </message>
-    <message>
-        <source>Nothing to regenerate right now.</source>
-        <translation>目前没有可重新生成的回复。</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <translation>数值</translation>
-    </message>
-    <message>
-        <source>Code</source>
-        <translation>代码</translation>
-    </message>
-    <message>
-        <source>CODE</source>
-        <translation>代码</translation>
-    </message>
-    <message>
-        <source>Copy code</source>
-        <translation>复制代码</translation>
-    </message>
-    <message>
-        <source>Copy this code block</source>
-        <translation>复制此代码块</translation>
-    </message>
-    <message>
-        <source>OPEN IN CODE TAB</source>
-        <translation>在代码页打开</translation>
-    </message>
-    <message>
-        <source>Open in the Code tab</source>
-        <translation>在代码标签页中打开</translation>
-    </message>
-    <message>
-        <source>Open this Python code in the Code tab (nothing runs by itself)</source>
-        <translation>在代码标签页中打开此 Python 代码（不会自动运行）</translation>
-    </message>
-    <message>
-        <source>Scroll the table sideways</source>
-        <translation>横向滚动表格</translation>
-    </message>
-    <message>
-        <source>Table</source>
-        <translation>表格</translation>
-    </message>
-    <message>
-        <source>COPY CSV</source>
-        <translation>复制 CSV</translation>
-    </message>
-    <message>
-        <source>Copy the table as CSV</source>
-        <translation>将表格复制为 CSV</translation>
-    </message>
-    <message>
-        <source>Copy this table to the clipboard as CSV</source>
-        <translation>将此表格以 CSV 格式复制到剪贴板</translation>
-    </message>
-    <message>
-        <source>HIDE CHART</source>
-        <translation>隐藏图表</translation>
-    </message>
-    <message>
-        <source>Hide the chart</source>
-        <translation>隐藏图表</translation>
-    </message>
-    <message>
-        <source>CHART</source>
-        <translation>图表</translation>
-    </message>
-    <message>
-        <source>Chart these figures</source>
-        <translation>将这些数据绘制成图表</translation>
-    </message>
-    <message>
-        <source>Chart the figures of this block (local data only)</source>
-        <translation>将此处数据绘制成图表（仅用本地数据）</translation>
-    </message>
-    <message numerus="yes">
-        <source>Copied the table as CSV (%n row(s))</source>
-        <translation>
-            <numerusform>已将表格复制为 CSV（%n 行）</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Nothing in this block to chart.</source>
-        <translation>此处没有可绘图的数据。</translation>
-    </message>
-    <message>
-        <source>Chart of this block</source>
-        <translation>本段图表</translation>
-    </message>
-</context>
-<context>
     <name>fincept::screens::algo_kit</name>
     <message>
         <source>RUNNING</source>
@@ -156972,45 +154079,6 @@ It stops monitoring immediately. Its alert history is kept.</source>
     <message>
         <source>rejected</source>
         <translation>已拒绝</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::WebScrapeService</name>
-    <message>
-        <source>Invalid URL</source>
-        <translation>网址无效</translation>
-    </message>
-    <message>
-        <source>Only http:// and https:// URLs are supported</source>
-        <translation>仅支持以 http:// 或 https:// 开头的网址</translation>
-    </message>
-    <message>
-        <source>URL has no host</source>
-        <translation>网址缺少主机名</translation>
-    </message>
-    <message>
-        <source>Put credentials in the request headers, not in the URL</source>
-        <translation>请将凭据放在请求头中，避免写入网址</translation>
-    </message>
-    <message>
-        <source>Response is larger than the %1 MB limit</source>
-        <translation>响应大小超过 %1 MB 的限制</translation>
-    </message>
-    <message>
-        <source>Timed out after %1 s</source>
-        <translation>等待 %1 秒后超时</translation>
-    </message>
-    <message>
-        <source>No data for %1 s — timed out</source>
-        <translation>已连续 %1 秒未收到数据，请求超时</translation>
-    </message>
-    <message>
-        <source>HTTP %1 %2</source>
-        <translation>HTTP %1 %2</translation>
-    </message>
-    <message>
-        <source>Empty response</source>
-        <translation>响应为空</translation>
     </message>
 </context>
 <context>
@@ -170818,6 +167886,5712 @@ It stops monitoring immediately. Its alert history is kept.</source>
     </message>
 </context>
 <context>
+    <name>fincept::chat_mode::ChatComposer</name>
+    <message>
+        <source>SEND</source>
+        <translation>发送</translation>
+    </message>
+    <message>
+        <source>Send message</source>
+        <translation>发送消息</translation>
+    </message>
+    <message>
+        <source>STOP</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Symbol to mention</source>
+        <translation>要引用的标的</translation>
+    </message>
+    <message>
+        <source>THE AGENT IS WAITING FOR YOUR ANSWER</source>
+        <translation>智能体正在等待你回答</translation>
+    </message>
+    <message>
+        <source>Your next message answers this question, and the agent continues where it stopped (one agent turn).</source>
+        <translation>下一条消息将作为对该问题的回答，智能体会从上次停止的位置继续（计一轮交互）。</translation>
+    </message>
+    <message>
+        <source>ASK SOMETHING ELSE</source>
+        <translation>改问其他问题</translation>
+    </message>
+    <message>
+        <source>Stop answering: your next message starts a new request instead</source>
+        <translation>停止回答，下一条消息将作为新请求发送</translation>
+    </message>
+    <message>
+        <source>Ask something else instead of answering</source>
+        <translation>跳过回答，改问其他问题</translation>
+    </message>
+    <message>
+        <source>@ MENTION</source>
+        <translation>@ 引用</translation>
+    </message>
+    <message>
+        <source>Symbol: ticker, name or ISIN</source>
+        <translation>标的：代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>Pick a symbol (Enter): it goes into your message and into the context chips. Esc closes.</source>
+        <translation>按 Enter 选择标的并添加到消息和上下文中。按 Esc 关闭。</translation>
+    </message>
+    <message>
+        <source>ATTACH A TEXT FILE…</source>
+        <translation>添加文本文件…</translation>
+    </message>
+    <message>
+        <source>Inline a text file into your next message</source>
+        <translation>将文本文件内容插入下一条消息</translation>
+    </message>
+    <message>
+        <source>Attach a text file</source>
+        <translation>添加文本文件</translation>
+    </message>
+    <message>
+        <source>Close (Esc)</source>
+        <translation>关闭（Esc）</translation>
+    </message>
+    <message>
+        <source>Close the mention bar</source>
+        <translation>关闭引用栏</translation>
+    </message>
+    <message>
+        <source>Message the Fincept agent</source>
+        <translation>给 Fincept 智能体发消息</translation>
+    </message>
+    <message>
+        <source>Enter or Ctrl+Enter sends, Shift+Enter inserts a new line. Type / at the start of a line for task templates, @ to mention a symbol or attach a file. Esc stops a running reply.</source>
+        <translation>Enter 或 Ctrl+Enter 发送，Shift+Enter 换行。在行首输入 / 选择任务模板，输入 @ 引用标的或添加文件。Esc 停止生成。</translation>
+    </message>
+    <message>
+        <source>Lite: faster, shorter replies</source>
+        <translation>Lite：回复更快、更简短</translation>
+    </message>
+    <message>
+        <source>Lite mode</source>
+        <translation>轻量模式（Lite）</translation>
+    </message>
+    <message>
+        <source>Deep: more thorough analysis (slower)</source>
+        <translation>Deep：分析更深入，速度较慢</translation>
+    </message>
+    <message>
+        <source>Deep mode</source>
+        <translation>深度模式（Deep）</translation>
+    </message>
+    <message>
+        <source>Investment profile the agent takes into account</source>
+        <translation>智能体会参考的投资偏好</translation>
+    </message>
+    <message>
+        <source>Investment profile</source>
+        <translation>投资偏好</translation>
+    </message>
+    <message>
+        <source>No profile</source>
+        <translation>未选择投资偏好</translation>
+    </message>
+    <message>
+        <source>OPTIMIZE</source>
+        <translation>优化</translation>
+    </message>
+    <message>
+        <source>OPTIMIZING…</source>
+        <translation>正在优化…</translation>
+    </message>
+    <message>
+        <source>Rewrite the prompt with AI (one request to the Fincept server)</source>
+        <translation>使用 AI 改写提示词（向 Fincept 服务器发送一次请求）</translation>
+    </message>
+    <message>
+        <source>Optimize the prompt</source>
+        <translation>优化提示词</translation>
+    </message>
+    <message>
+        <source>Message length and budget</source>
+        <translation>消息长度和预算</translation>
+    </message>
+    <message>
+        <source>Stop this run</source>
+        <translation>停止此次运行</translation>
+    </message>
+    <message>
+        <source>Stop the run</source>
+        <translation>停止运行</translation>
+    </message>
+    <message>
+        <source>SENDING…</source>
+        <translation>正在发送…</translation>
+    </message>
+    <message>
+        <source>ANSWER</source>
+        <translation>回答</translation>
+    </message>
+    <message>
+        <source>Your message is on its way</source>
+        <translation>消息正在发送</translation>
+    </message>
+    <message>
+        <source>Type a message first</source>
+        <translation>请先输入消息</translation>
+    </message>
+    <message>
+        <source>Too long to send: shorten the message to %1 characters.</source>
+        <translation>消息过长，请缩短至 %1 个字符以内。</translation>
+    </message>
+    <message>
+        <source>Send your answer to the agent (Enter)</source>
+        <translation>向智能体发送回答（Enter）</translation>
+    </message>
+    <message>
+        <source>Send the message (Enter)</source>
+        <translation>发送消息（Enter）</translation>
+    </message>
+    <message>
+        <source>Send your answer to the agent</source>
+        <translation>向智能体发送回答</translation>
+    </message>
+    <message>
+        <source>MAY: your model · terminal tools · no credits</source>
+        <translation>权限：自有模型 · 终端工具 · 不消耗积分</translation>
+    </message>
+    <message>
+        <source>The terminal's own agentic engine runs the task with your LLM profile and the terminal's tools. It spends no Fincept credits and never places an order.</source>
+        <translation>终端内置的智能体引擎使用你的 LLM 配置和终端工具执行任务，不消耗 Fincept 积分，也不会下单。</translation>
+    </message>
+    <message>
+        <source>MAY: read-only · paper only · your API key</source>
+        <translation>权限：只读 · 仅模拟交易 · 使用你的 API 密钥</translation>
+    </message>
+    <message>
+        <source>Your agent harness (Claude Code or Codex) works read-only with the terminal's tools and paper only: it never touches a real order. It is billed to your own API key. Chat Mode has no full-access mode.</source>
+        <translation>你的 Harness（Claude Code 或 Codex）只读访问终端工具，仅限模拟交易，不会操作实盘订单。费用计入你的 API 密钥。对话模式不提供完全访问权限。</translation>
+    </message>
+    <message>
+        <source>MAY: read data · terminal tools · trades need your APPROVE</source>
+        <translation>权限：读取数据 · 终端工具 · 交易须你批准</translation>
+    </message>
+    <message>
+        <source>The Fincept cloud agent reads market and portfolio data and may call the terminal's tools. It never trades on its own: a proposed trade waits for your APPROVE in the transcript. Runs are paper-only in this version.</source>
+        <translation>Fincept 云端智能体可读取市场和投资组合数据，并可调用终端工具。智能体不会自主交易，须由你在会话记录中批准交易提议。当前版本仅支持模拟交易。</translation>
+    </message>
+    <message>
+        <source>%1 of at most %2 characters.</source>
+        <translation>已输入 %1 个字符，最多 %2 个。</translation>
+    </message>
+    <message>
+        <source>Next message: %1 (%2).</source>
+        <translation>下一条消息：%1（%2）。</translation>
+    </message>
+    <message>
+        <source>Balance: %1 credits.</source>
+        <translation>余额：%1 积分。</translation>
+    </message>
+    <message>
+        <source>working…</source>
+        <translation>正在处理…</translation>
+    </message>
+    <message>
+        <source>The agent is still working in this conversation: STOP it or wait for the reply.</source>
+        <translation>智能体仍在处理此会话，请点击“停止”或等待回复。</translation>
+    </message>
+    <message>
+        <source>This message is %1 characters long; at most %2 can be sent. Shorten it, or attach long text as context.</source>
+        <translation>此消息有 %1 个字符，最多可发送 %2 个。请缩短消息，或将长文本作为上下文附加。</translation>
+    </message>
+    <message>
+        <source>Prompt templates</source>
+        <translation>提示词模板</translation>
+    </message>
+    <message>
+        <source>Mine</source>
+        <translation>我的</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>加载中…</translation>
+    </message>
+    <message>
+        <source>No templates</source>
+        <translation>暂无模板</translation>
+    </message>
+    <message>
+        <source>All templates…</source>
+        <translation>全部模板…</translation>
+    </message>
+    <message>
+        <source>Open NEW RUN: templates with their parameters, engine and budget</source>
+        <translation>打开“新建运行”，设置模板参数、引擎和预算</translation>
+    </message>
+    <message>
+        <source>One file is attached at a time: %1. Attach the others with later messages.</source>
+        <translation>一次只能附加一个文件，已添加 %1。请在后续消息中添加其他文件。</translation>
+    </message>
+    <message>
+        <source>Optimize failed: %1</source>
+        <translation>优化失败：%1</translation>
+    </message>
+    <message>
+        <source>Type your answer to the agent... (Enter to send)</source>
+        <translation>输入给智能体的回答…（Enter 发送）</translation>
+    </message>
+    <message>
+        <source>Ask anything... (Enter to send, Shift+Enter for new line)</source>
+        <translation>输入问题…（Enter 发送，Shift+Enter 换行）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::ChatContextPage</name>
+    <message>
+        <source>Finished</source>
+        <translation>已结束</translation>
+    </message>
+    <message>
+        <source>%1 credits</source>
+        <translation>%1 积分</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>关</translation>
+    </message>
+    <message>
+        <source>REPORT</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>REFRESH</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>MCP servers</source>
+        <translation>MCP 服务器</translation>
+    </message>
+    <message>
+        <source> (shared)</source>
+        <translation>（共享）</translation>
+    </message>
+    <message>
+        <source>Attach a text file</source>
+        <translation>添加文本文件</translation>
+    </message>
+    <message>
+        <source>Local agent</source>
+        <translation>本地智能体</translation>
+    </message>
+    <message>
+        <source>Harness · %1</source>
+        <translation>Harness · %1</translation>
+    </message>
+    <message>
+        <source>Harness (Claude Code / Codex)</source>
+        <translation>Harness（Claude Code / Codex）</translation>
+    </message>
+    <message>
+        <source>Cloud · multi-step task</source>
+        <translation>云端 · 多步任务</translation>
+    </message>
+    <message>
+        <source>Cloud · one reply</source>
+        <translation>云端 · 单次回复</translation>
+    </message>
+    <message>
+        <source>The terminal's tools are not offered to the cloud agent right now. They are registered while Chat Mode is open or a cloud run is going.</source>
+        <translation>当前未向云端智能体提供终端工具。打开对话模式或执行云端运行时会注册工具。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ready</source>
+        <translation>
+            <numerusform>%n 个就绪</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The cloud agent can call %n terminal tool(s).</source>
+        <translation>
+            <numerusform>云端智能体可调用 %n 个终端工具。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>unconfirmed</source>
+        <translation>未确认</translation>
+    </message>
+    <message>
+        <source>The tools were offered, but the server cannot say whether the agent sees them.</source>
+        <translation>工具已提供，但服务器无法确认智能体是否看得到。</translation>
+    </message>
+    <message>
+        <source>agent offline</source>
+        <translation>智能体离线</translation>
+    </message>
+    <message>
+        <source>The tools are registered, but the cloud agent service is not running right now.</source>
+        <translation>工具已注册，但云端智能体服务当前未运行。</translation>
+    </message>
+    <message>
+        <source>not registered</source>
+        <translation>未注册</translation>
+    </message>
+    <message>
+        <source>The tools are not registered with the cloud agent; the terminal retries on its own.</source>
+        <translation>工具尚未向云端智能体注册，终端将自动重试。</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>The server's tool bridge is temporarily unavailable.</source>
+        <translation>服务器的工具桥接服务暂不可用。</translation>
+    </message>
+    <message>
+        <source>... and %1 more</source>
+        <translation>…另有 %1 项</translation>
+    </message>
+    <message>
+        <source>Not accepted by the server:</source>
+        <translation>服务器未接受以下工具：</translation>
+    </message>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>SERIES</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>JSON</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>TEXT</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>IMAGE</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>FILE</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>上下文</translation>
+    </message>
+    <message>
+        <source>+ SYMBOL</source>
+        <translation>+ 标的</translation>
+    </message>
+    <message>
+        <source>Add a symbol the agent should focus on (the composer's picker)</source>
+        <translation>通过输入框的选择器添加需智能体关注的标的</translation>
+    </message>
+    <message>
+        <source>Attach a symbol</source>
+        <translation>添加标的</translation>
+    </message>
+    <message>
+        <source>+ FILE</source>
+        <translation>+ 文件</translation>
+    </message>
+    <message>
+        <source>Attach a text file to your next message</source>
+        <translation>为下一条消息添加文本文件</translation>
+    </message>
+    <message>
+        <source>+ MORE</source>
+        <translation>+ 更多</translation>
+    </message>
+    <message>
+        <source>Portfolio, investment profile, clipboard text…</source>
+        <translation>投资组合、投资偏好、剪贴板文本…</translation>
+    </message>
+    <message>
+        <source>More context to attach</source>
+        <translation>添加更多上下文</translation>
+    </message>
+    <message>
+        <source>SENT WITH THIS RUN</source>
+        <translation>此次运行随附的内容</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>Read the cloud agent's MCP servers again</source>
+        <translation>重新读取云端智能体的 MCP 服务器</translation>
+    </message>
+    <message>
+        <source>Refresh the MCP servers</source>
+        <translation>刷新 MCP 服务器</translation>
+    </message>
+    <message>
+        <source>Terminal tools</source>
+        <translation>终端工具</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Budget &amp; limits</source>
+        <translation>预算与限制</translation>
+    </message>
+    <message>
+        <source>Paper only: a run never places a live or broker order. Trades the agent proposes stay approval cards for the Fincept portfolio ledger, and scheduled runs refuse money actions outright.</source>
+        <translation>仅限模拟交易。运行不会提交实盘或券商订单。智能体提出的交易只会生成 Fincept 投资组合账本的审批卡片，定时运行会直接拒绝涉及资金的操作。</translation>
+    </message>
+    <message>
+        <source>Run stats</source>
+        <translation>运行统计</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Engine</source>
+        <translation>引擎</translation>
+    </message>
+    <message>
+        <source>Turns</source>
+        <translation>轮次</translation>
+    </message>
+    <message>
+        <source>Tokens</source>
+        <translation>词元</translation>
+    </message>
+    <message>
+        <source>The input / output split is not reported by the service.</source>
+        <translation>服务未分别报告输入和输出用量。</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>积分</translation>
+    </message>
+    <message>
+        <source>Working time</source>
+        <translation>执行时间</translation>
+    </message>
+    <message>
+        <source>Pauses, questions to you and the queue do not count.</source>
+        <translation>不计入暂停、等待你回答和排队的时间。</translation>
+    </message>
+    <message>
+        <source>Started</source>
+        <translation>开始时间</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation>步数</translation>
+    </message>
+    <message>
+        <source>Detach: no longer sent with your messages</source>
+        <translation>移除后不再随消息发送</translation>
+    </message>
+    <message>
+        <source>Detach %1</source>
+        <translation>移除 %1</translation>
+    </message>
+    <message>
+        <source>Symbol %1 goes with every message</source>
+        <translation>每条消息都会附上标的 %1</translation>
+    </message>
+    <message>
+        <source>Portfolio: %1</source>
+        <translation>投资组合：%1</translation>
+    </message>
+    <message>
+        <source>The portfolio's name goes with every message</source>
+        <translation>每条消息都会附上投资组合名称</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>投资偏好：%1</translation>
+    </message>
+    <message>
+        <source>The investment profile's name goes with every message</source>
+        <translation>每条消息都会附上投资偏好名称</translation>
+    </message>
+    <message>
+        <source>Attached: %1 · %2 chars</source>
+        <translation>已附加：%1 · %2 个字符</translation>
+    </message>
+    <message>
+        <source>Inlined into your next message only</source>
+        <translation>仅插入下一条消息</translation>
+    </message>
+    <message>
+        <source>The composer is not available.</source>
+        <translation>输入框不可用。</translation>
+    </message>
+    <message>
+        <source>Nothing attached: the agent sees only what you type, the conversation and the terminal tools below.</source>
+        <translation>未附加内容。智能体只能看到你输入的内容、会话记录和下方的终端工具。</translation>
+    </message>
+    <message>
+        <source>Goes with every message until detached; an attached text goes with the next message only.</source>
+        <translation>移除前随每条消息发送，附加文本仅随下一条消息发送。</translation>
+    </message>
+    <message>
+        <source>This run was started with %1</source>
+        <translation>启动此次运行时使用了 %1</translation>
+    </message>
+    <message>
+        <source>The attachment was cut to fit the message.</source>
+        <translation>为符合消息长度限制，附件已截断。</translation>
+    </message>
+    <message>
+        <source>Terminal tools: %1</source>
+        <translation>终端工具：%1</translation>
+    </message>
+    <message>
+        <source>Reading the servers…</source>
+        <translation>正在读取服务器信息…</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>The server did not answer.</source>
+        <translation>服务器未响应。</translation>
+    </message>
+    <message>
+        <source>none connected</source>
+        <translation>尚未连接</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 of %2 connected · %n tool(s)</source>
+        <translation>
+            <numerusform>已连接 %1/%2 · %n 个工具</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 · %2 · %n tool(s)</source>
+        <translation>
+            <numerusform>%1 · %2 · %n 个工具</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n more in the MCP section of the left rail</source>
+        <translation>
+            <numerusform>左侧栏 MCP 区域另有 %n 项</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Reports, tables and files a run produces show here.</source>
+        <translation>运行生成的报告、表格和文件将显示在这里。</translation>
+    </message>
+    <message>
+        <source>This run has produced no files yet.</source>
+        <translation>此次运行尚未生成文件。</translation>
+    </message>
+    <message>
+        <source>Open in FILES: preview, save, add to a report or send to Notes</source>
+        <translation>在“文件”中打开，可预览、保存、添加到报告或发送至笔记</translation>
+    </message>
+    <message>
+        <source>File %1, %2</source>
+        <translation>文件 %1，%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>+ %n more in FILES</source>
+        <translation>
+            <numerusform>“文件”中另有 %n 项</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No run selected.</source>
+        <translation>未选择运行。</translation>
+    </message>
+    <message>
+        <source>Next message: %1 · %2</source>
+        <translation>下一条消息：%1 · %2</translation>
+    </message>
+    <message>
+        <source>Your own model: no Fincept credits</source>
+        <translation>自有模型：不消耗 Fincept 积分</translation>
+    </message>
+    <message>
+        <source>Billed to your own API key: no Fincept credits</source>
+        <translation>使用你的 API 密钥计费，不消耗 Fincept 积分</translation>
+    </message>
+    <message>
+        <source>No time limit</source>
+        <translation>不限时</translation>
+    </message>
+    <message>
+        <source>The run stopped at its budget.</source>
+        <translation>已达到预算上限，运行已停止。</translation>
+    </message>
+    <message>
+        <source>No run selected. Send a message or pick a run in RUNS: its numbers show here.</source>
+        <translation>未选择运行。发送消息或在“运行”中选择一项，即可在此查看统计数据。</translation>
+    </message>
+    <message>
+        <source>This run was deleted.</source>
+        <translation>此次运行已删除。</translation>
+    </message>
+    <message>
+        <source>none (not billed in Fincept credits)</source>
+        <translation>无（不使用 Fincept 积分计费）</translation>
+    </message>
+    <message>
+        <source>%1 / %2 done · %3 failed</source>
+        <translation>已完成 %1 / %2 · 失败 %3</translation>
+    </message>
+    <message>
+        <source>%1 / %2 done</source>
+        <translation>已完成 %1 / %2</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::ChatMarkdown</name>
+    <message>
+        <source>image</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>image: %1</source>
+        <translation>图片：%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::ChatModeLeftRail</name>
+    <message>
+        <source>MEMORY</source>
+        <translation>记忆</translation>
+    </message>
+    <message>
+        <source>What the cloud agent remembers about you</source>
+        <translation>云端智能体记住的个人信息</translation>
+    </message>
+    <message>
+        <source>Remote MCP tool servers of the cloud agent</source>
+        <translation>云端智能体的远程 MCP 工具服务器</translation>
+    </message>
+    <message>
+        <source>MCP servers</source>
+        <translation>MCP 服务器</translation>
+    </message>
+    <message>
+        <source>Every run: messages, tasks, scheduled runs (Alt+1)</source>
+        <translation>全部运行：消息、任务和定时运行（Alt+1）</translation>
+    </message>
+    <message>
+        <source>Your cloud conversations</source>
+        <translation>你的云端会话</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>会话</translation>
+    </message>
+    <message>
+        <source>Runs</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Agent memory</source>
+        <translation>智能体记忆</translation>
+    </message>
+    <message>
+        <source>CHATS</source>
+        <translation>会话</translation>
+    </message>
+    <message>
+        <source>MCP</source>
+        <translation>MCP</translation>
+    </message>
+    <message>
+        <source>Left and Right arrows move between the sections</source>
+        <translation>用左右方向键切换分区</translation>
+    </message>
+    <message>
+        <source>RUNS</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>RUNS · %1</source>
+        <translation>运行 · %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Runs, %n waiting for you</source>
+        <translation>
+            <numerusform>运行，%n 项等待你处理</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::ChatStartPage</name>
+    <message>
+        <source>Macro brief</source>
+        <translation>宏观简报</translation>
+    </message>
+    <message>
+        <source>CHAT MODE</source>
+        <translation>对话模式</translation>
+    </message>
+    <message>
+        <source>EQUITIES</source>
+        <translation>股票</translation>
+    </message>
+    <message>
+        <source>Earnings prep</source>
+        <translation>财报前瞻</translation>
+    </message>
+    <message>
+        <source>Consensus, guidance and what to watch before the next print.</source>
+        <translation>下次财报发布前的一致预期、业绩指引和关注重点。</translation>
+    </message>
+    <message>
+        <source>Prepare me for the next earnings report of AAPL: consensus EPS and revenue, last quarter's guidance, the key metrics to watch, recent news, and how the stock moved after the last four reports. End with a one-paragraph view.</source>
+        <translation>请为我整理 AAPL 下一期财报的看点，包括每股收益和营收的一致预期、上季度业绩指引、关键指标、近期新闻和过去四次财报发布后的股价表现。最后用一段话总结观点。</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Portfolio review</source>
+        <translation>投资组合回顾</translation>
+    </message>
+    <message>
+        <source>Allocation, concentration, winners and losers, rebalancing ideas.</source>
+        <translation>资产配置、集中度、盈亏表现与再平衡思路。</translation>
+    </message>
+    <message>
+        <source>Review my portfolio: allocation by sector and asset class, concentration in single names, the biggest winners and losers, key risk figures, and three concrete rebalancing ideas with their trade-offs.</source>
+        <translation>请回顾我的投资组合，包括行业及资产类别配置、单只标的集中度、盈亏最大的持仓和关键风险指标。提出三项具体的再平衡建议并说明各自的利弊。</translation>
+    </message>
+    <message>
+        <source>MARKETS</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Sector screen</source>
+        <translation>行业筛选</translation>
+    </message>
+    <message>
+        <source>Rank a sector's largest names on valuation, growth and momentum.</source>
+        <translation>按估值、增长和动量对行业内市值最大的公司排序。</translation>
+    </message>
+    <message>
+        <source>Screen the US semiconductor sector: compare the ten largest names on P/E, EV/EBITDA, revenue growth, operating margin and 3-month performance in one table, then rank them and explain the top three.</source>
+        <translation>请筛选美国半导体行业市值最大的十家公司，用一张表比较 P/E、EV/EBITDA、营收增速、营业利润率和近三个月表现，给出排名并说明前三名的理由。</translation>
+    </message>
+    <message>
+        <source>Backtest idea</source>
+        <translation>回测思路</translation>
+    </message>
+    <message>
+        <source>STRATEGY</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Turn an idea into rules, data, benchmark and metrics to test.</source>
+        <translation>将想法转化为可检验的规则、数据、基准和指标。</translation>
+    </message>
+    <message>
+        <source>Design a simple momentum strategy for large-cap US equities: state the entry and exit rules, position sizing, the data and period to use, the benchmark, and the metrics that would show it works. Point out the main risks of overfitting.</source>
+        <translation>请为美国大盘股设计一套简单的动量策略，说明入场和离场规则、仓位大小、所用数据和时段、比较基准，以及判断策略是否有效的指标。指出主要的过拟合风险。</translation>
+    </message>
+    <message>
+        <source>MACRO</source>
+        <translation>宏观</translation>
+    </message>
+    <message>
+        <source>Rates, inflation, central banks, FX and commodities this week.</source>
+        <translation>本周利率、通胀、央行、外汇和大宗商品动态。</translation>
+    </message>
+    <message>
+        <source>Write a macro brief for this week: rates and the yield curve, inflation data, the central bank calendar, FX and commodities, and what each means for equities. Keep it to one page with a short table of the key numbers.</source>
+        <translation>请撰写本周宏观简报，涵盖利率和收益率曲线、通胀数据、央行日程、外汇及大宗商品，并说明各项对股市的影响。限一页，附关键数据简表。</translation>
+    </message>
+    <message>
+        <source>RISK</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>Risk check</source>
+        <translation>风险检查</translation>
+    </message>
+    <message>
+        <source>Volatility, beta, drawdown, VaR and what drives the risk.</source>
+        <translation>波动率、贝塔系数、回撤、VaR 和主要风险来源。</translation>
+    </message>
+    <message>
+        <source>Run a risk check on my portfolio: volatility, beta to the market, maximum drawdown, 1-day Value at Risk, and the positions that drive most of the risk. Suggest how to cut the largest risk without changing the overall exposure much.</source>
+        <translation>请检查我的投资组合风险，包括波动率、相对市场的贝塔系数、最大回撤、单日在险价值（VaR）和主要风险来源持仓。说明如何在大致维持整体敞口的同时降低最大的风险。</translation>
+    </message>
+    <message>
+        <source>LOCAL</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>HARNESS</source>
+        <translation>Harness</translation>
+    </message>
+    <message>
+        <source>CLOUD</source>
+        <translation>云端</translation>
+    </message>
+    <message>
+        <source>Fills the message box; nothing is sent.</source>
+        <translation>仅填入输入框，不会发送。</translation>
+    </message>
+    <message>
+        <source>USE ▸</source>
+        <translation>使用 ▸</translation>
+    </message>
+    <message>
+        <source>Untitled run</source>
+        <translation>未命名运行</translation>
+    </message>
+    <message>
+        <source>FINCEPT AGENT</source>
+        <translation>Fincept 智能体</translation>
+    </message>
+    <message>
+        <source>Long-running finance tasks with an agent: it plans, uses the terminal's tools, asks before it acts, and keeps going while you work elsewhere. Pick an example or type below.</source>
+        <translation>智能体可持续处理金融任务，制定计划、使用终端工具、在行动前征求你的许可，并在你处理其他工作时继续运行。选择示例或在下方输入内容。</translation>
+    </message>
+    <message>
+        <source>Start with an example</source>
+        <translation>从示例开始</translation>
+    </message>
+    <message>
+        <source>FILLS THE MESSAGE BOX — NOTHING IS SENT</source>
+        <translation>仅填入输入框，不会发送</translation>
+    </message>
+    <message>
+        <source>Recent runs</source>
+        <translation>最近运行</translation>
+    </message>
+    <message>
+        <source>BROWSE TEMPLATES</source>
+        <translation>浏览模板</translation>
+    </message>
+    <message>
+        <source>Task templates with parameters, engine and budget (NEW RUN)</source>
+        <translation>任务模板、参数、引擎和预算（新建运行）</translation>
+    </message>
+    <message>
+        <source>Browse task templates</source>
+        <translation>浏览任务模板</translation>
+    </message>
+    <message>
+        <source>Set up</source>
+        <translation>配置</translation>
+    </message>
+    <message>
+        <source>Loading runs…</source>
+        <translation>正在加载运行记录…</translation>
+    </message>
+    <message>
+        <source>No runs yet. Every message you send is a run: it keeps going while you work elsewhere, and you can follow, pause or retry it from the RUNS list.</source>
+        <translation>暂无运行记录。每条消息都会启动一次运行。处理其他工作时，运行仍会继续。你可在“运行”列表中查看进度、暂停或重试。</translation>
+    </message>
+    <message>
+        <source>%1 RUNS · %2 NEED YOU</source>
+        <translation>%1 次运行 · %2 项待处理</translation>
+    </message>
+    <message>
+        <source>%1 RUNS</source>
+        <translation>%1 次运行</translation>
+    </message>
+    <message>
+        <source>Checking sign-in…</source>
+        <translation>正在检查登录状态…</translation>
+    </message>
+    <message>
+        <source>Cloud runs start once your sign-in is confirmed.</source>
+        <translation>确认登录后即可启动云端运行。</translation>
+    </message>
+    <message>
+        <source>Sign in for the cloud agent</source>
+        <translation>登录以使用云端智能体</translation>
+    </message>
+    <message>
+        <source>SIGN IN</source>
+        <translation>登录</translation>
+    </message>
+    <message>
+        <source>Set up a model (optional, for the local agent)</source>
+        <translation>配置模型（可选，供本地智能体使用）</translation>
+    </message>
+    <message>
+        <source>The local agent runs on your own LLM profile; none is configured.</source>
+        <translation>本地智能体需要使用你的 LLM 配置，目前尚未配置。</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS &gt; LLM CONFIGURATION</source>
+        <translation>打开设置 › LLM 配置</translation>
+    </message>
+    <message>
+        <source>Connect a coding agent (optional)</source>
+        <translation>连接编程助手（可选）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ITEM(S)</source>
+        <translation>
+            <numerusform>%n 项</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::ComposerContextBar</name>
+    <message>
+        <source>No portfolios yet</source>
+        <translation>暂无投资组合</translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation>移除 %1</translation>
+    </message>
+    <message>
+        <source>Symbol…</source>
+        <translation>标的代码…</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Symbol: ticker, name or ISIN</source>
+        <translation>标的：代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>Attach a text file</source>
+        <translation>添加文本文件</translation>
+    </message>
+    <message>
+        <source>Investment profile</source>
+        <translation>投资偏好</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>加载中…</translation>
+    </message>
+    <message>
+        <source>Local agent</source>
+        <translation>本地智能体</translation>
+    </message>
+    <message>
+        <source>Harness · %1</source>
+        <translation>Harness · %1</translation>
+    </message>
+    <message>
+        <source>Cloud · multi-step task</source>
+        <translation>云端 · 多步任务</translation>
+    </message>
+    <message>
+        <source>Cloud · one reply</source>
+        <translation>云端 · 单次回复</translation>
+    </message>
+    <message>
+        <source>Symbol %1 goes with every message</source>
+        <translation>每条消息都会附上标的 %1</translation>
+    </message>
+    <message>
+        <source>Portfolio: %1</source>
+        <translation>投资组合：%1</translation>
+    </message>
+    <message>
+        <source>The portfolio's name goes with every message</source>
+        <translation>每条消息都会附上投资组合名称</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>投资偏好：%1</translation>
+    </message>
+    <message>
+        <source>Attached: %1 · %2 chars</source>
+        <translation>已附加：%1 · %2 个字符</translation>
+    </message>
+    <message>
+        <source>The server did not answer.</source>
+        <translation>服务器未响应。</translation>
+    </message>
+    <message>
+        <source>Harness</source>
+        <translation>Harness</translation>
+    </message>
+    <message>
+        <source>The cloud agent plans the task, works through it one step (one agent turn) at a time and writes a final synthesis. Stops at its budget.</source>
+        <translation>云端智能体会制定计划，每次执行一步（计一轮交互），最后撰写总结。达到预算上限时停止。</translation>
+    </message>
+    <message>
+        <source>The terminal's own agentic engine with your LLM profile: no Fincept credits, steps without tool details.</source>
+        <translation>终端内置智能体引擎使用你的 LLM 配置，不消耗 Fincept 积分，步骤中不显示工具详情。</translation>
+    </message>
+    <message>
+        <source>Your agent harness (Claude Code or Codex) works through the task in its own loop with the terminal's tools, read-only and paper only. No Fincept credits: it is billed to your own API key. It cannot pause; cancel stops it.</source>
+        <translation>你的 Harness（Claude Code 或 Codex）使用终端工具自主分步执行任务，只读访问且仅限模拟交易。使用你的 API 密钥计费，不消耗 Fincept 积分。无法暂停，取消即可停止。</translation>
+    </message>
+    <message>
+        <source>One reply of the Fincept cloud agent (one agent turn, about 5 credits).</source>
+        <translation>Fincept 云端智能体的单次回复（计一轮交互，约 5 积分）。</translation>
+    </message>
+    <message>
+        <source>The file could not be opened: %1</source>
+        <translation>无法打开文件：%1</translation>
+    </message>
+    <message>
+        <source>This is not a text file. Attach plain text (.txt, .md, .csv, .json …).</source>
+        <translation>该文件不是文本文件。请添加纯文本文件（.txt、.md、.csv、.json 等）。</translation>
+    </message>
+    <message>
+        <source>Symbol to add as context</source>
+        <translation>添加到上下文的标的</translation>
+    </message>
+    <message>
+        <source>Pick a symbol from the list (Enter); Esc closes</source>
+        <translation>从列表选择标的（Enter），按 Esc 关闭</translation>
+    </message>
+    <message>
+        <source>The attached text was sent with your message.</source>
+        <translation>附加文本已随消息发送。</translation>
+    </message>
+    <message>
+        <source>+ CONTEXT</source>
+        <translation>+ 上下文</translation>
+    </message>
+    <message>
+        <source>Add a symbol, portfolio, investment profile or a text file to your messages. Chips go with every message until removed; an attached text goes with the next message only.</source>
+        <translation>在消息中添加标的、投资组合、投资偏好或文本文件。移除标签前，每条消息都会附上对应内容。附加文本仅随下一条消息发送。</translation>
+    </message>
+    <message>
+        <source>Add context to the message</source>
+        <translation>为消息添加上下文</translation>
+    </message>
+    <message>
+        <source>Engine for the next message</source>
+        <translation>下一条消息使用的引擎</translation>
+    </message>
+    <message>
+        <source>RUN AS TASK</source>
+        <translation>作为任务运行</translation>
+    </message>
+    <message>
+        <source>Run the next message as a multi-step task</source>
+        <translation>将下一条消息作为多步任务运行</translation>
+    </message>
+    <message>
+        <source>Max credits</source>
+        <translation>积分上限</translation>
+    </message>
+    <message>
+        <source>Max steps</source>
+        <translation>步数上限</translation>
+    </message>
+    <message>
+        <source>Max minutes</source>
+        <translation>分钟上限</translation>
+    </message>
+    <message>
+        <source>no limit</source>
+        <translation>不限</translation>
+    </message>
+    <message>
+        <source>The run stops before a turn that would go over this many credits</source>
+        <translation>若下一轮会超出积分上限，运行将在该轮开始前停止</translation>
+    </message>
+    <message>
+        <source>auto</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>The most steps the plan may have (auto: up to %1)</source>
+        <translation>计划允许的最多步数（自动：最多 %1 步）</translation>
+    </message>
+    <message>
+        <source>Working time; pauses and questions to you do not count</source>
+        <translation>实际执行时间，不计入暂停和等待你回答的时间</translation>
+    </message>
+    <message>
+        <source>DEFAULT</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>%1 credits, %2 steps, no time limit</source>
+        <translation>%1 积分，%2 步，不限时</translation>
+    </message>
+    <message>
+        <source>START</source>
+        <translation>开始</translation>
+    </message>
+    <message>
+        <source>CHANGE BUDGET</source>
+        <translation>修改预算</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>The investment profile's name goes with every message. The profile the agent applies is the one picked in the header.</source>
+        <translation>每条消息都会附上投资偏好名称。智能体实际采用的是顶部栏中选择的投资偏好。</translation>
+    </message>
+    <message>
+        <source>Inlined into your next message (at most %1 characters).</source>
+        <translation>插入下一条消息（最多 %1 个字符）。</translation>
+    </message>
+    <message>
+        <source> (cut)</source>
+        <translation>（已截断）</translation>
+    </message>
+    <message>
+        <source>The file has about %1 characters: only the first %2 are sent.</source>
+        <translation>文件约有 %1 个字符，仅发送前 %2 个。</translation>
+    </message>
+    <message>
+        <source>Harness — %1</source>
+        <translation>Harness — %1</translation>
+    </message>
+    <message>
+        <source>%1 — not available yet</source>
+        <translation>%1 — 暂不可用</translation>
+    </message>
+    <message>
+        <source>Harness unavailable: %1</source>
+        <translation>Harness 不可用：%1</translation>
+    </message>
+    <message>
+        <source>A local agent run is always a multi-step task.</source>
+        <translation>本地智能体始终执行多步任务。</translation>
+    </message>
+    <message>
+        <source>A harness run is always a task.</source>
+        <translation>Harness 始终以任务方式运行。</translation>
+    </message>
+    <message>
+        <source>Send the next message as a planned multi-step task instead of one reply. It keeps going while you work elsewhere; follow it in PLAN and ACTIVITY.</source>
+        <translation>将下一条消息作为有计划的多步任务运行。处理其他工作时，任务仍会继续。可在“计划”和“活动”中查看进度。</translation>
+    </message>
+    <message>
+        <source>BUDGET · %1 ▾</source>
+        <translation>预算 · %1 ▾</translation>
+    </message>
+    <message>
+        <source>The run stops after its steps (your own model, no credits). Click to change the budget.</source>
+        <translation>步骤完成后运行停止（自有模型，不消耗积分）。点击修改预算。</translation>
+    </message>
+    <message>
+        <source>The harness stops at the time limit (no Fincept credits; your API key is billed). Click to change the budget.</source>
+        <translation>达到时限时 Harness 停止（使用你的 API 密钥计费，不消耗 Fincept 积分）。点击修改预算。</translation>
+    </message>
+    <message>
+        <source>A multi-step run costs about (steps + 2) × %1 credits: a plan turn, one turn per step and a synthesis. It stops at whichever budget limit comes first. Click to change the budget.</source>
+        <translation>多步运行约消耗（步数 + 2）× %1 积分，含规划一轮、每步一轮及总结一轮。达到任一预算上限即停止。点击修改预算。</translation>
+    </message>
+    <message>
+        <source>Type a ticker the agent should focus on</source>
+        <translation>输入希望智能体关注的标的代码</translation>
+    </message>
+    <message>
+        <source>Reading the file…</source>
+        <translation>正在读取文件…</translation>
+    </message>
+    <message>
+        <source>Attach a text file…</source>
+        <translation>添加文本文件…</translation>
+    </message>
+    <message>
+        <source>Plain text up to %1 characters, inlined into your next message</source>
+        <translation>最多 %1 个字符的纯文本，将插入下一条消息</translation>
+    </message>
+    <message>
+        <source>Attach the clipboard text</source>
+        <translation>附加剪贴板文本</translation>
+    </message>
+    <message>
+        <source>Inline the copied text into your next message</source>
+        <translation>将复制的文本插入下一条消息</translation>
+    </message>
+    <message>
+        <source>The clipboard holds no text</source>
+        <translation>剪贴板中没有文本</translation>
+    </message>
+    <message>
+        <source>The clipboard holds no text.</source>
+        <translation>剪贴板中没有文本。</translation>
+    </message>
+    <message>
+        <source>clipboard</source>
+        <translation>剪贴板</translation>
+    </message>
+    <message>
+        <source>Remove all context</source>
+        <translation>移除全部上下文</translation>
+    </message>
+    <message>
+        <source>No context added</source>
+        <translation>未添加上下文</translation>
+    </message>
+    <message>
+        <source>Portfolios could not be loaded</source>
+        <translation>无法加载投资组合</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Create one in the Portfolio screen</source>
+        <translation>请在“投资组合”页面创建</translation>
+    </message>
+    <message>
+        <source>Profiles could not be loaded</source>
+        <translation>无法加载投资偏好</translation>
+    </message>
+    <message>
+        <source>No investment profiles</source>
+        <translation>暂无投资偏好</translation>
+    </message>
+    <message>
+        <source>Create profiles on the Fincept website</source>
+        <translation>请在 Fincept 网站创建投资偏好</translation>
+    </message>
+    <message>
+        <source>%1 (default)</source>
+        <translation>%1（默认）</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt *.md *.csv *.tsv *.json *.log *.xml *.yaml *.yml)</source>
+        <translation>文本文件 (*.txt *.md *.csv *.tsv *.json *.log *.xml *.yaml *.yml)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Still reading the previous file…</source>
+        <translation>仍在读取上一个文件…</translation>
+    </message>
+    <message>
+        <source>The file is empty.</source>
+        <translation>文件为空。</translation>
+    </message>
+    <message>
+        <source>Only the first %1 characters are attached.</source>
+        <translation>仅附加前 %1 个字符。</translation>
+    </message>
+    <message>
+        <source>pasted text</source>
+        <translation>粘贴的文本</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::NewRunDialog</name>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>KEEP</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <source>TEMPLATES</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>CHANGE BUDGET</source>
+        <translation>修改预算</translation>
+    </message>
+    <message>
+        <source>%1 (mine)</source>
+        <translation>%1（我的）</translation>
+    </message>
+    <message>
+        <source>My task</source>
+        <translation>我的任务</translation>
+    </message>
+    <message>
+        <source>Delete your template “%1”? Schedules that use it keep their last task text.</source>
+        <translation>删除你的模板“%1”吗？使用该模板的定时任务会保留上次的任务文本。</translation>
+    </message>
+    <message>
+        <source>New run</source>
+        <translation>新建运行</translation>
+    </message>
+    <message>
+        <source>SAVE AS TEMPLATE</source>
+        <translation>另存为模板</translation>
+    </message>
+    <message>
+        <source>Keep this task (text, parameters, engine and budget) as your own template</source>
+        <translation>将此任务的文本、参数、引擎和预算保存为个人模板</translation>
+    </message>
+    <message>
+        <source>Template name</source>
+        <translation>模板名称</translation>
+    </message>
+    <message>
+        <source>START ANYWAY</source>
+        <translation>仍要启动</translation>
+    </message>
+    <message>
+        <source>SCHEDULE…</source>
+        <translation>定时运行…</translation>
+    </message>
+    <message>
+        <source>Run this task on a schedule instead (daily, weekly, every few hours)</source>
+        <translation>按设定的时间运行此任务（每天、每周或每隔几小时）</translation>
+    </message>
+    <message>
+        <source>START NOW</source>
+        <translation>立即启动</translation>
+    </message>
+    <message>
+        <source>Task templates</source>
+        <translation>任务模板</translation>
+    </message>
+    <message>
+        <source>Start from scratch</source>
+        <translation>从头开始</translation>
+    </message>
+    <message>
+        <source>Custom task</source>
+        <translation>自定义任务</translation>
+    </message>
+    <message>
+        <source>Describe a task in your own words</source>
+        <translation>用自己的话描述任务</translation>
+    </message>
+    <message>
+        <source>My templates</source>
+        <translation>我的模板</translation>
+    </message>
+    <message>
+        <source>Start the run now; follow it in RUNS, PLAN and ACTIVITY</source>
+        <translation>立即启动运行，可在“运行”“计划”和“活动”中查看进度</translation>
+    </message>
+    <message>
+        <source>Fix what is listed above first</source>
+        <translation>请先解决上方列出的问题</translation>
+    </message>
+    <message>
+        <source>Preparing the task…</source>
+        <translation>正在准备任务…</translation>
+    </message>
+    <message>
+        <source>Your own task.</source>
+        <translation>你的自定义任务。</translation>
+    </message>
+    <message>
+        <source>Template saved.</source>
+        <translation>模板已保存。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::RunActivityView</name>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>PLAN</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>ANSWER</source>
+        <translation>回答</translation>
+    </message>
+    <message>
+        <source>FILE</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>This run was deleted.</source>
+        <translation>此次运行已删除。</translation>
+    </message>
+    <message>
+        <source>WINDOW</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>STEP</source>
+        <translation>步骤</translation>
+    </message>
+    <message>
+        <source>DONE</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>已跳过</translation>
+    </message>
+    <message>
+        <source>THINK</source>
+        <translation>思考</translation>
+    </message>
+    <message>
+        <source>TOOL</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>OUTPUT</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>AGENTS</source>
+        <translation>智能体</translation>
+    </message>
+    <message>
+        <source>ASKS</source>
+        <translation>提问</translation>
+    </message>
+    <message>
+        <source>APPROVAL</source>
+        <translation>审批</translation>
+    </message>
+    <message>
+        <source>DECIDED</source>
+        <translation>已决定</translation>
+    </message>
+    <message>
+        <source>USAGE</source>
+        <translation>用量</translation>
+    </message>
+    <message>
+        <source>NOTE</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>ERROR</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>RESULT</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>no result</source>
+        <translation>无结果</translation>
+    </message>
+    <message>
+        <source>running…</source>
+        <translation>正在运行…</translation>
+    </message>
+    <message>
+        <source>answered</source>
+        <translation>已回答</translation>
+    </message>
+    <message>
+        <source>decided</source>
+        <translation>已决定</translation>
+    </message>
+    <message>
+        <source>Several runs were going: this terminal tool call may belong to another of them.</source>
+        <translation>当时有多次运行同时进行，此终端工具调用可能属于另一次运行。</translation>
+    </message>
+    <message>
+        <source>… %1 more characters: copy the event to get all of it</source>
+        <translation>…还有 %1 个字符，复制事件可获取完整内容</translation>
+    </message>
+    <message>
+        <source>DETAILS</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Show detail rows (model calls, token updates, connection notes), collapsed to one line</source>
+        <translation>显示详情行（模型调用、词元用量更新、连接说明），每项折叠为一行</translation>
+    </message>
+    <message>
+        <source>Keep the newest event in view (End). Scrolling up turns it off.</source>
+        <translation>跟踪最新事件（End）。向上滚动可关闭。</translation>
+    </message>
+    <message>
+        <source>COPY ALL</source>
+        <translation>全部复制</translation>
+    </message>
+    <message>
+        <source>Copy every shown event as text</source>
+        <translation>将当前显示的所有事件复制为文本</translation>
+    </message>
+    <message>
+        <source>Run activity</source>
+        <translation>运行活动</translation>
+    </message>
+    <message>
+        <source>Space or Enter expands an event, Ctrl+C copies the selected events, End follows the newest one.</source>
+        <translation>空格或 Enter 展开事件，Ctrl+C 复制选中事件，End 跟踪最新事件。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n event(s)</source>
+        <translation>
+            <numerusform>%n 个事件</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>FOLLOW</source>
+        <translation>跟踪</translation>
+    </message>
+    <message>
+        <source>FOLLOW · %1 NEW</source>
+        <translation>跟踪 · %1 条新事件</translation>
+    </message>
+    <message>
+        <source>Loading activity…</source>
+        <translation>正在加载活动…</translation>
+    </message>
+    <message>
+        <source>No activity was recorded for this run.</source>
+        <translation>此次运行没有活动记录。</translation>
+    </message>
+    <message>
+        <source>No activity yet: events appear here as the run works.</source>
+        <translation>暂无活动。运行过程中会在这里显示事件。</translation>
+    </message>
+    <message>
+        <source>Show result / save as artefact</source>
+        <translation>显示结果 / 保存为产物</translation>
+    </message>
+    <message>
+        <source>Copy event</source>
+        <translation>复制事件</translation>
+    </message>
+    <message>
+        <source>Copy selected events</source>
+        <translation>复制选中事件</translation>
+    </message>
+    <message>
+        <source>Copy all</source>
+        <translation>全部复制</translation>
+    </message>
+    <message>
+        <source>Expand all</source>
+        <translation>全部展开</translation>
+    </message>
+    <message>
+        <source>Collapse all</source>
+        <translation>全部折叠</translation>
+    </message>
+    <message>
+        <source>No run selected.
+
+The ACTIVITY of a run lists every step, tool call, question and result as it happens.</source>
+        <translation>未选择运行。
+
+“活动”会实时列出每个步骤、工具调用、问题和结果。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::RunArtefactsPanel</name>
+    <message>
+        <source>PIN</source>
+        <translation>置顶</translation>
+    </message>
+    <message>
+        <source>UNPIN</source>
+        <translation>取消置顶</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>PINNED</source>
+        <translation>已置顶</translation>
+    </message>
+    <message>
+        <source>KEEP</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>加载中…</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>deleted run</source>
+        <translation>已删除的运行</translation>
+    </message>
+    <message>
+        <source>final</source>
+        <translation>最终结果</translation>
+    </message>
+    <message>
+        <source>step %1</source>
+        <translation>第 %1 步</translation>
+    </message>
+    <message>
+        <source>tool %1</source>
+        <translation>工具 %1</translation>
+    </message>
+    <message>
+        <source>Not enough points to draw.</source>
+        <translation>数据点不足，无法绘图。</translation>
+    </message>
+    <message>
+        <source>No numeric column to draw.</source>
+        <translation>没有可绘图的数值列。</translation>
+    </message>
+    <message>
+        <source>No application could open %1.</source>
+        <translation>没有应用可打开 %1。</translation>
+    </message>
+    <message>
+        <source>THIS RUN</source>
+        <translation>此次运行</translation>
+    </message>
+    <message>
+        <source>Reports, tables and results of the selected run</source>
+        <translation>所选运行的报告、表格和结果</translation>
+    </message>
+    <message>
+        <source>PINNED · %1</source>
+        <translation>已置顶 · %1</translation>
+    </message>
+    <message>
+        <source>Pinned artefacts of every run — kept when their run is deleted</source>
+        <translation>所有运行中已置顶的产物，删除运行后仍保留</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>SAVE AS…</source>
+        <translation>另存为…</translation>
+    </message>
+    <message>
+        <source>SEND TO NOTES</source>
+        <translation>发送至笔记</translation>
+    </message>
+    <message>
+        <source>Run artefacts</source>
+        <translation>运行产物</translation>
+    </message>
+    <message>
+        <source>Artefact preview</source>
+        <translation>产物预览</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n artefact(s)</source>
+        <translation>
+            <numerusform>%n 项产物</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No pinned artefacts</source>
+        <translation>暂无置顶产物</translation>
+    </message>
+    <message>
+        <source>Pin a report or table to keep it when its run is deleted. Pinned artefacts of every run are listed here.</source>
+        <translation>置顶报告或表格后，删除运行时仍会保留。所有运行中已置顶的产物都会列在这里。</translation>
+    </message>
+    <message>
+        <source>NEW RUN</source>
+        <translation>新建运行</translation>
+    </message>
+    <message>
+        <source>Artefacts</source>
+        <translation>产物</translation>
+    </message>
+    <message>
+        <source>Reports, tables and results a run produces are kept here — select a run in RUNS, or start a task.</source>
+        <translation>运行生成的报告、表格和结果保存在这里。请从“运行”中选择一项，或启动任务。</translation>
+    </message>
+    <message>
+        <source>SHOW PINNED (%1)</source>
+        <translation>显示已置顶项（%1）</translation>
+    </message>
+    <message>
+        <source>Nothing yet</source>
+        <translation>暂无内容</translation>
+    </message>
+    <message>
+        <source>Each step's deliverable and its tables appear here as the step finishes; the final report when the run ends.</source>
+        <translation>每步完成后，这里会显示相应的结果及表格。运行结束后会显示最终报告。</translation>
+    </message>
+    <message>
+        <source>When the reply is complete you can keep it here as a report.</source>
+        <translation>回复完成后，可在这里将它保存为报告。</translation>
+    </message>
+    <message>
+        <source>No artefacts</source>
+        <translation>暂无产物</translation>
+    </message>
+    <message>
+        <source>This reply's answer is in the conversation. Keep it as a Markdown report to export it, add it to a report or send it to Notes.</source>
+        <translation>本次回复在会话中。保存为 Markdown 报告后，即可导出、添加到报告或发送至笔记。</translation>
+    </message>
+    <message>
+        <source>SAVE REPLY AS ARTEFACT</source>
+        <translation>将回复保存为产物</translation>
+    </message>
+    <message>
+        <source>This run ended without a result to keep.</source>
+        <translation>此次运行已结束，没有可保存的结果。</translation>
+    </message>
+    <message>
+        <source>This artefact cannot be shown.</source>
+        <translation>无法显示此产物。</translation>
+    </message>
+    <message>
+        <source>%1 rows × %2 columns — click a column to sort</source>
+        <translation>%1 行 × %2 列，点击列标题排序</translation>
+    </message>
+    <message>
+        <source>The preview shows the beginning; open or save the file for all of it.</source>
+        <translation>预览仅显示开头部分。请打开或保存文件查看全文。</translation>
+    </message>
+    <message>
+        <source>Nothing to preview.</source>
+        <translation>没有可预览的内容。</translation>
+    </message>
+    <message>
+        <source>No preview for this file type — OPEN shows it in its application.</source>
+        <translation>此类文件不支持预览，点击“打开”可在相应应用中查看。</translation>
+    </message>
+    <message>
+        <source>This artefact has no file of its own</source>
+        <translation>此产物没有独立文件</translation>
+    </message>
+    <message>
+        <source>Open %1 in its application</source>
+        <translation>在相应应用中打开 %1</translation>
+    </message>
+    <message>
+        <source>Save a copy (tables as CSV or Excel, reports as Markdown)</source>
+        <translation>保存副本（表格保存为 CSV 或 Excel，报告保存为 Markdown）</translation>
+    </message>
+    <message>
+        <source>Copy to the clipboard (tables tab-separated, for spreadsheets)</source>
+        <translation>复制到剪贴板（表格以制表符分隔，适用于电子表格）</translation>
+    </message>
+    <message>
+        <source>Wait for the preview to load</source>
+        <translation>请等待预览加载完成</translation>
+    </message>
+    <message>
+        <source>This file cannot go into a report — OPEN or SAVE AS… instead</source>
+        <translation>此文件无法添加到报告，请使用“打开”或“另存为…”</translation>
+    </message>
+    <message>
+        <source>Add it to the report open in the Report Builder; the arrow picks another report or a new one</source>
+        <translation>添加到报告生成器中当前打开的报告。点击箭头可选择其他报告或新建报告</translation>
+    </message>
+    <message>
+        <source>Images cannot be sent to Notes</source>
+        <translation>图片无法发送至笔记</translation>
+    </message>
+    <message>
+        <source>Create a note with this content and a link back to the run</source>
+        <translation>使用此内容创建笔记并附上返回此次运行的链接</translation>
+    </message>
+    <message>
+        <source>Unpinned, it is deleted with its run</source>
+        <translation>取消置顶后，将随运行一起删除</translation>
+    </message>
+    <message>
+        <source>Keep it when its run is deleted and when old artefacts are cleaned up</source>
+        <translation>删除运行或清理旧产物时保留此项</translation>
+    </message>
+    <message>
+        <source>Delete this artefact and its file (Del)</source>
+        <translation>删除此产物及其文件（Del）</translation>
+    </message>
+    <message>
+        <source>CSV (*.csv)</source>
+        <translation>CSV 文件 (*.csv)</translation>
+    </message>
+    <message>
+        <source>Excel workbook (*.xlsx)</source>
+        <translation>Excel 工作簿 (*.xlsx)</translation>
+    </message>
+    <message>
+        <source>JSON (*.json)</source>
+        <translation>JSON 文件 (*.json)</translation>
+    </message>
+    <message>
+        <source>Markdown table (*.md)</source>
+        <translation>Markdown 表格 (*.md)</translation>
+    </message>
+    <message>
+        <source>Markdown (*.md)</source>
+        <translation>Markdown 文件 (*.md)</translation>
+    </message>
+    <message>
+        <source>Text (*.txt)</source>
+        <translation>文本文件 (*.txt)</translation>
+    </message>
+    <message>
+        <source>Save artefact</source>
+        <translation>保存产物</translation>
+    </message>
+    <message>
+        <source>Saved to %1</source>
+        <translation>已保存至 %1</translation>
+    </message>
+    <message>
+        <source>Copied to the clipboard.</source>
+        <translation>已复制到剪贴板。</translation>
+    </message>
+    <message>
+        <source>Saved as a note (tag agent-run).</source>
+        <translation>已保存为笔记（标签 agent-run）。</translation>
+    </message>
+    <message>
+        <source>OPEN NOTES</source>
+        <translation>打开笔记</translation>
+    </message>
+    <message>
+        <source>Delete the pinned artefact “%1” and its file? This cannot be undone.</source>
+        <translation>删除置顶产物“%1”及其文件吗？此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>Delete “%1” and its file? This cannot be undone.</source>
+        <translation>删除“%1”及其文件吗？此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>Artefact deleted.</source>
+        <translation>已删除产物。</translation>
+    </message>
+    <message>
+        <source>CHART</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>IMG</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>FILE</source>
+        <translation>文件</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::RunListPanel</name>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>QUEUED</source>
+        <translation>排队中</translation>
+    </message>
+    <message>
+        <source>PAUSED</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <source>INTERRUPTED</source>
+        <translation>已中断</translation>
+    </message>
+    <message>
+        <source>BUDGET STOP</source>
+        <translation>已达预算上限</translation>
+    </message>
+    <message>
+        <source>CANCELLED</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>COMPLETED</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Unpin</source>
+        <translation>取消置顶</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>PINNED</source>
+        <translation>已置顶</translation>
+    </message>
+    <message>
+        <source>TODAY</source>
+        <translation>今天</translation>
+    </message>
+    <message>
+        <source>YESTERDAY</source>
+        <translation>昨天</translation>
+    </message>
+    <message>
+        <source>THIS WEEK</source>
+        <translation>本周</translation>
+    </message>
+    <message>
+        <source>OLDER</source>
+        <translation>更早</translation>
+    </message>
+    <message>
+        <source>KEEP</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <source>Cloud · multi-step task</source>
+        <translation>云端 · 多步任务</translation>
+    </message>
+    <message>
+        <source>Cloud · one reply</source>
+        <translation>云端 · 单次回复</translation>
+    </message>
+    <message>
+        <source>queued</source>
+        <translation>排队中</translation>
+    </message>
+    <message>
+        <source>The run could not be retried.</source>
+        <translation>无法重试此次运行。</translation>
+    </message>
+    <message>
+        <source>Runs</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>LOCAL</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>HARNESS</source>
+        <translation>Harness</translation>
+    </message>
+    <message>
+        <source>CLOUD</source>
+        <translation>云端</translation>
+    </message>
+    <message>
+        <source>Loading runs…</source>
+        <translation>正在加载运行记录…</translation>
+    </message>
+    <message>
+        <source>Harness</source>
+        <translation>Harness</translation>
+    </message>
+    <message>
+        <source>New run</source>
+        <translation>新建运行</translation>
+    </message>
+    <message>
+        <source>NEW RUN</source>
+        <translation>新建运行</translation>
+    </message>
+    <message>
+        <source>TASK</source>
+        <translation>任务</translation>
+    </message>
+    <message>
+        <source>Agent harness (your own API key)</source>
+        <translation>Harness（使用你的 API 密钥）</translation>
+    </message>
+    <message>
+        <source>Local agent (your own model)</source>
+        <translation>本地智能体（使用你的模型）</translation>
+    </message>
+    <message>
+        <source>NEEDS YOU</source>
+        <translation>待你处理</translation>
+    </message>
+    <message>
+        <source>WORKING</source>
+        <translation>执行中</translation>
+    </message>
+    <message>
+        <source>OTHER</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>queued #%1</source>
+        <translation>排队第 %1 位</translation>
+    </message>
+    <message>
+        <source>%1 cr</source>
+        <translation>%1 积分</translation>
+    </message>
+    <message>
+        <source>Started %1</source>
+        <translation>开始于 %1</translation>
+    </message>
+    <message>
+        <source>%1 credits · %2 tokens</source>
+        <translation>%1 积分 · %2 个词元</translation>
+    </message>
+    <message>
+        <source>Scheduled run (paper only)</source>
+        <translation>定时运行（仅限模拟交易）</translation>
+    </message>
+    <message>
+        <source>(untitled run)</source>
+        <translation>（未命名运行）</translation>
+    </message>
+    <message>
+        <source>Only ended runs can be deleted. Cancel a run before deleting it.</source>
+        <translation>只能删除已结束的运行。请先取消运行再删除。</translation>
+    </message>
+    <message>
+        <source>Start a long-running task (template, context, engine and budget)</source>
+        <translation>启动长时间任务（模板、上下文、引擎和预算）</translation>
+    </message>
+    <message>
+        <source>SCHEDULES</source>
+        <translation>定时任务</translation>
+    </message>
+    <message>
+        <source>Runs that start on their own, daily or at an interval</source>
+        <translation>每天或按间隔自动启动的运行</translation>
+    </message>
+    <message>
+        <source>Schedules</source>
+        <translation>定时任务</translation>
+    </message>
+    <message>
+        <source>More actions (delete finished runs)</source>
+        <translation>更多操作（删除已结束的运行）</translation>
+    </message>
+    <message>
+        <source>More run actions</source>
+        <translation>更多运行操作</translation>
+    </message>
+    <message>
+        <source>Search runs…</source>
+        <translation>搜索运行…</translation>
+    </message>
+    <message>
+        <source>Search runs by title or task</source>
+        <translation>按标题或任务搜索运行</translation>
+    </message>
+    <message>
+        <source>Newest</source>
+        <translation>最新优先</translation>
+    </message>
+    <message>
+        <source>By status</source>
+        <translation>按状态</translation>
+    </message>
+    <message>
+        <source>Order of the list. Pinned runs come first, then the runs that need you.</source>
+        <translation>先列出已置顶的运行，再列出待你处理的运行。</translation>
+    </message>
+    <message>
+        <source>Sort runs</source>
+        <translation>运行排序</translation>
+    </message>
+    <message>
+        <source>All engines</source>
+        <translation>全部引擎</translation>
+    </message>
+    <message>
+        <source>Cloud · reply</source>
+        <translation>云端 · 回复</translation>
+    </message>
+    <message>
+        <source>Cloud · task</source>
+        <translation>云端 · 任务</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>Show the runs of one engine only</source>
+        <translation>仅显示一个引擎的运行</translation>
+    </message>
+    <message>
+        <source>Filter runs by engine</source>
+        <translation>按引擎筛选运行</translation>
+    </message>
+    <message>
+        <source>Grouped by pinned, needs you and date. Enter opens the run's conversation, Delete deletes ended runs, the context menu has every action.</source>
+        <translation>按置顶、待你处理和日期分组。Enter 打开对应会话，Delete 删除已结束的运行，右键查看全部操作。</translation>
+    </message>
+    <message>
+        <source>ACTIVE %1</source>
+        <translation>未结束 %1</translation>
+    </message>
+    <message>
+        <source>ALL %1</source>
+        <translation>全部 %1</translation>
+    </message>
+    <message>
+        <source>FINISHED %1</source>
+        <translation>已结束 %1</translation>
+    </message>
+    <message>
+        <source>NEEDS YOU %1</source>
+        <translation>待处理 %1</translation>
+    </message>
+    <message>
+        <source>Every run</source>
+        <translation>全部运行</translation>
+    </message>
+    <message>
+        <source>Runs that have not ended: queued, running, waiting or paused</source>
+        <translation>尚未结束的运行：排队中、运行中、等待中或已暂停</translation>
+    </message>
+    <message>
+        <source>Runs waiting for your answer or approval</source>
+        <translation>等待你回答或批准的运行</translation>
+    </message>
+    <message>
+        <source>Completed, failed, cancelled, budget-stopped and interrupted runs</source>
+        <translation>已完成、失败、已取消、达到预算上限或已中断的运行</translation>
+    </message>
+    <message>
+        <source>No runs yet</source>
+        <translation>暂无运行记录</translation>
+    </message>
+    <message>
+        <source>Every message you send in a conversation is a run. Start a longer task with NEW RUN: it keeps going while you work elsewhere, and you can follow, pause or retry it here.</source>
+        <translation>会话中发送的每条消息都会启动一次运行。点击“新建运行”可启动长时间任务。你处理其他工作时，任务仍会继续。可在这里查看进度、暂停或重试。</translation>
+    </message>
+    <message>
+        <source>Start a long-running task</source>
+        <translation>启动长时间任务</translation>
+    </message>
+    <message>
+        <source>Nothing to show</source>
+        <translation>暂无内容</translation>
+    </message>
+    <message>
+        <source>No run matches “%1”.</source>
+        <translation>没有匹配“%1”的运行。</translation>
+    </message>
+    <message>
+        <source>No run of this engine matches the filter.</source>
+        <translation>此引擎没有符合筛选条件的运行。</translation>
+    </message>
+    <message>
+        <source>No run is waiting for you.</source>
+        <translation>没有等待你处理的运行。</translation>
+    </message>
+    <message>
+        <source>No run is in progress.</source>
+        <translation>目前没有正在执行的运行。</translation>
+    </message>
+    <message>
+        <source>No run has ended yet.</source>
+        <translation>暂无已结束的运行。</translation>
+    </message>
+    <message>
+        <source>SHOW ALL</source>
+        <translation>显示全部</translation>
+    </message>
+    <message>
+        <source>Clear the filters and the search</source>
+        <translation>清除筛选和搜索条件</translation>
+    </message>
+    <message>
+        <source>Delete the run “%1” with its activity and files? This cannot be undone. Its conversation is kept.</source>
+        <translation>删除运行“%1”及其活动记录和文件吗？此操作无法撤销，会话将保留。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete %n ended run(s) with their activity and files? This cannot be undone. Their conversations are kept.</source>
+        <translation>
+            <numerusform>删除 %n 次已结束的运行及其活动记录和文件吗？此操作无法撤销，会话将保留。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n run(s) could not be deleted: they are still going.</source>
+        <translation>
+            <numerusform>有 %n 次运行尚未结束，无法删除。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cancel “%1”? The server cannot be stopped: it finishes this reply and charges it; the terminal stops following it and picks the stored answer up.</source>
+        <translation>取消“%1”吗？服务器无法停止，仍会完成此次回复并计费。终端会停止跟踪，稍后再读取保存的回复。</translation>
+    </message>
+    <message>
+        <source>Cancel “%1”? Finished steps are kept; you can retry it later from any step.</source>
+        <translation>取消“%1”吗？已完成的步骤会保留，稍后可从任意步骤重试。</translation>
+    </message>
+    <message>
+        <source>CANCEL RUN</source>
+        <translation>取消运行</translation>
+    </message>
+    <message>
+        <source>The run could not be cancelled: it has already ended.</source>
+        <translation>运行已结束，无法取消。</translation>
+    </message>
+    <message>
+        <source>Delete selected ended runs (%1)</source>
+        <translation>删除选中的已结束运行（%1）</translation>
+    </message>
+    <message>
+        <source>Select ended runs first (Ctrl+click / Shift+click)</source>
+        <translation>请先选择已结束的运行（按住 Ctrl 或 Shift 点击）</translation>
+    </message>
+    <message>
+        <source>Delete all ended runs (%1)</source>
+        <translation>删除全部已结束的运行（%1）</translation>
+    </message>
+    <message>
+        <source>No run has ended yet</source>
+        <translation>暂无已结束的运行</translation>
+    </message>
+    <message>
+        <source>Open conversation</source>
+        <translation>打开会话</translation>
+    </message>
+    <message>
+        <source>Pin to the top</source>
+        <translation>置顶</translation>
+    </message>
+    <message>
+        <source>Back to its date group</source>
+        <translation>移回日期分组</translation>
+    </message>
+    <message>
+        <source>Keep this run at the top of the list</source>
+        <translation>将此次运行置于列表顶部</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <source>The run could not be paused: it is not running, or its engine cannot pause it.</source>
+        <translation>无法暂停，当前未在运行或引擎不支持暂停。</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>The run could not be resumed.</source>
+        <translation>无法恢复此次运行。</translation>
+    </message>
+    <message>
+        <source>Cancel…</source>
+        <translation>取消…</translation>
+    </message>
+    <message>
+        <source>Retry from step</source>
+        <translation>从指定步骤重试</translation>
+    </message>
+    <message>
+        <source>Step %1</source>
+        <translation>第 %1 步</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>删除…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::RunPlanPanel</name>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>INTERRUPTED</source>
+        <translation>已中断</translation>
+    </message>
+    <message>
+        <source>CANCELLED</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>The run has no conversation yet.</source>
+        <translation>此次运行尚无会话。</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>PLAN</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>CANCEL</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>KEEP</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <source>Stop the run</source>
+        <translation>停止运行</translation>
+    </message>
+    <message>
+        <source>Local agent</source>
+        <translation>本地智能体</translation>
+    </message>
+    <message>
+        <source>Cloud · one reply</source>
+        <translation>云端 · 单次回复</translation>
+    </message>
+    <message>
+        <source>This run was deleted.</source>
+        <translation>此次运行已删除。</translation>
+    </message>
+    <message>
+        <source>The agent needs more information to continue.</source>
+        <translation>智能体需要更多信息才能继续。</translation>
+    </message>
+    <message>
+        <source>queued</source>
+        <translation>排队中</translation>
+    </message>
+    <message>
+        <source>The run could not be retried.</source>
+        <translation>无法重试此次运行。</translation>
+    </message>
+    <message>
+        <source>USAGE</source>
+        <translation>用量</translation>
+    </message>
+    <message>
+        <source>RESULT</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>queued #%1</source>
+        <translation>排队第 %1 位</translation>
+    </message>
+    <message>
+        <source>%1 cr</source>
+        <translation>%1 积分</translation>
+    </message>
+    <message>
+        <source>CANCEL RUN</source>
+        <translation>取消运行</translation>
+    </message>
+    <message>
+        <source>The run could not be cancelled: it has already ended.</source>
+        <translation>运行已结束，无法取消。</translation>
+    </message>
+    <message>
+        <source>The run could not be paused: it is not running, or its engine cannot pause it.</source>
+        <translation>无法暂停，当前未在运行或引擎不支持暂停。</translation>
+    </message>
+    <message>
+        <source>The run could not be resumed.</source>
+        <translation>无法恢复此次运行。</translation>
+    </message>
+    <message>
+        <source>Step %1</source>
+        <translation>第 %1 步</translation>
+    </message>
+    <message>
+        <source>Cloud · multi-step</source>
+        <translation>云端 · 多步</translation>
+    </message>
+    <message>
+        <source> · deep</source>
+        <translation> · 深度</translation>
+    </message>
+    <message>
+        <source> · scheduled</source>
+        <translation> · 定时</translation>
+    </message>
+    <message>
+        <source>Step %1: %2</source>
+        <translation>第 %1 步：%2</translation>
+    </message>
+    <message>
+        <source>Step %1, %2, %3</source>
+        <translation>第 %1 步，%2，%3</translation>
+    </message>
+    <message>
+        <source>attempt %1</source>
+        <translation>第 %1 次尝试</translation>
+    </message>
+    <message>
+        <source>not started</source>
+        <translation>未开始</translation>
+    </message>
+    <message>
+        <source>Retry from this step</source>
+        <translation>从此步骤重试</translation>
+    </message>
+    <message>
+        <source>Copy step result</source>
+        <translation>复制步骤结果</translation>
+    </message>
+    <message>
+        <source>BUDGET</source>
+        <translation>预算</translation>
+    </message>
+    <message>
+        <source>PAUSE</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <source>RESUME</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>Pause the run</source>
+        <translation>暂停运行</translation>
+    </message>
+    <message>
+        <source>Resume the run</source>
+        <translation>恢复运行</translation>
+    </message>
+    <message>
+        <source>Cancel the run</source>
+        <translation>取消运行</translation>
+    </message>
+    <message>
+        <source>Retry the run from the selected step</source>
+        <translation>从所选步骤重试运行</translation>
+    </message>
+    <message>
+        <source>Steps of the run</source>
+        <translation>运行步骤</translation>
+    </message>
+    <message>
+        <source>SINGLE REPLY</source>
+        <translation>单次回复</translation>
+    </message>
+    <message>
+        <source>No run selected.
+
+Send a message, start a task with NEW RUN, or pick a run in RUNS to follow its plan here.</source>
+        <translation>未选择运行。
+
+发送消息、点击“新建运行”启动任务，或在“运行”中选择一项，即可在此查看计划。</translation>
+    </message>
+    <message>
+        <source>Loading the run…</source>
+        <translation>正在加载运行…</translation>
+    </message>
+    <message>
+        <source>THE AGENT ASKS</source>
+        <translation>智能体提问</translation>
+    </message>
+    <message>
+        <source>ANSWER IN THE CONVERSATION</source>
+        <translation>在会话中回答</translation>
+    </message>
+    <message>
+        <source>Opens the run's conversation: your next message answers the question and the run continues.</source>
+        <translation>打开此次运行的会话。下一条消息将作为回答，随后运行继续。</translation>
+    </message>
+    <message>
+        <source>APPROVAL NEEDED</source>
+        <translation>需要审批</translation>
+    </message>
+    <message>
+        <source>An action of the agent waits for your decision.</source>
+        <translation>智能体的一项操作正在等待你决定。</translation>
+    </message>
+    <message>
+        <source>REVIEW IN THE CONVERSATION</source>
+        <translation>在会话中审核</translation>
+    </message>
+    <message>
+        <source>Opens the run's conversation, where the approval card is.</source>
+        <translation>打开此次运行的会话，查看审批卡片。</translation>
+    </message>
+    <message>
+        <source>STOPPED AT ITS BUDGET</source>
+        <translation>已达预算上限，运行停止</translation>
+    </message>
+    <message>
+        <source>RESUME continues where it stopped; RETRY starts a new run from the step you pick.</source>
+        <translation>点击“恢复”可从停止处继续。点击“重试”会从所选步骤启动一次新运行。</translation>
+    </message>
+    <message>
+        <source>Finished steps are kept. RETRY FROM STEP starts a new run with a fresh budget.</source>
+        <translation>已完成的步骤会保留。点击“从指定步骤重试”将使用新预算启动一次新运行。</translation>
+    </message>
+    <message>
+        <source>%1 tokens</source>
+        <translation>%1 个词元</translation>
+    </message>
+    <message>
+        <source>your own model — no credits</source>
+        <translation>自有模型 · 不消耗积分</translation>
+    </message>
+    <message>
+        <source>harness on your own API key — no credits</source>
+        <translation>Harness 使用你的 API 密钥 · 不消耗积分</translation>
+    </message>
+    <message>
+        <source>One agent turn in the conversation. Its reply streams into the transcript; the ACTIVITY tab shows every tool call.</source>
+        <translation>会话中与智能体交互一轮。回复逐步显示在会话记录中，每次工具调用都列在“活动”标签页中。</translation>
+    </message>
+    <message>
+        <source>No reply text.</source>
+        <translation>没有回复文本。</translation>
+    </message>
+    <message>
+        <source>The agent is writing the plan…</source>
+        <translation>智能体正在制定计划…</translation>
+    </message>
+    <message>
+        <source>No plan was recorded for this run.</source>
+        <translation>此次运行没有计划记录。</translation>
+    </message>
+    <message>
+        <source>PLAN · %1 OF %2 DONE</source>
+        <translation>计划 · 已完成 %1/%2 步</translation>
+    </message>
+    <message>
+        <source>Hold the run back before it starts</source>
+        <translation>在运行开始前暂停</translation>
+    </message>
+    <message>
+        <source>Pause after the current step</source>
+        <translation>当前步骤完成后暂停</translation>
+    </message>
+    <message>
+        <source>Continue the interrupted run where it stopped</source>
+        <translation>从中断处继续运行</translation>
+    </message>
+    <message>
+        <source>Continue the paused run</source>
+        <translation>继续已暂停的运行</translation>
+    </message>
+    <message>
+        <source>Send the same request again as a new run</source>
+        <translation>重新发送相同请求，启动一次新运行</translation>
+    </message>
+    <message>
+        <source>RETRY FROM STEP %1</source>
+        <translation>从第 %1 步重试</translation>
+    </message>
+    <message>
+        <source>Start a new run that keeps steps 1–%1 and runs again from step %2</source>
+        <translation>启动新运行，保留第 1 至 %1 步，从第 %2 步重新执行</translation>
+    </message>
+    <message>
+        <source>Select a step to retry from it; without one the whole plan runs again</source>
+        <translation>选择从哪一步重试，未选择时将重新执行整个计划</translation>
+    </message>
+    <message>
+        <source>Cancel this run? The server cannot be stopped: it finishes the reply and charges it; the terminal stops following it and picks the stored answer up.</source>
+        <translation>取消此次运行吗？服务器无法停止，仍会完成回复并计费。终端会停止跟踪，稍后再读取保存的回复。</translation>
+    </message>
+    <message>
+        <source>Cancel this run? Finished steps are kept and you can retry from any step later.</source>
+        <translation>取消此次运行吗？已完成的步骤会保留，稍后可从任意步骤重试。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::RunRequestForm</name>
+    <message>
+        <source>Remove %1</source>
+        <translation>移除 %1</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>加载中…</translation>
+    </message>
+    <message>
+        <source>Harness · %1</source>
+        <translation>Harness · %1</translation>
+    </message>
+    <message>
+        <source>Cloud · multi-step task</source>
+        <translation>云端 · 多步任务</translation>
+    </message>
+    <message>
+        <source>Cloud · one reply</source>
+        <translation>云端 · 单次回复</translation>
+    </message>
+    <message>
+        <source>ENGINE</source>
+        <translation>引擎</translation>
+    </message>
+    <message>
+        <source>Max credits</source>
+        <translation>积分上限</translation>
+    </message>
+    <message>
+        <source>Max steps</source>
+        <translation>步数上限</translation>
+    </message>
+    <message>
+        <source>Max minutes</source>
+        <translation>分钟上限</translation>
+    </message>
+    <message>
+        <source>no limit</source>
+        <translation>不限</translation>
+    </message>
+    <message>
+        <source>auto</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>The most steps the plan may have (auto: up to %1)</source>
+        <translation>计划允许的最多步数（自动：最多 %1 步）</translation>
+    </message>
+    <message>
+        <source>Harness — %1</source>
+        <translation>Harness — %1</translation>
+    </message>
+    <message>
+        <source>Custom task</source>
+        <translation>自定义任务</translation>
+    </message>
+    <message>
+        <source>BUDGET</source>
+        <translation>预算</translation>
+    </message>
+    <message>
+        <source>WHAT THE AGENT IS ASKED</source>
+        <translation>交给智能体的任务</translation>
+    </message>
+    <message>
+        <source>EDIT TEXT</source>
+        <translation>编辑文本</translation>
+    </message>
+    <message>
+        <source>Change the task text yourself (it then no longer follows the parameters)</source>
+        <translation>手动修改任务文本（之后不再随参数变化）</translation>
+    </message>
+    <message>
+        <source>Working time: pauses and questions to you do not count</source>
+        <translation>执行时间：不计入暂停和等待你回答的时间</translation>
+    </message>
+    <message>
+        <source>Local agent · your own model</source>
+        <translation>本地智能体 · 自有模型</translation>
+    </message>
+    <message>
+        <source>%1 — not available</source>
+        <translation>%1 — 不可用</translation>
+    </message>
+    <message>
+        <source>Lite</source>
+        <translation>轻量（Lite）</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>深度（Deep）</translation>
+    </message>
+    <message>
+        <source>Deep works longer per turn (several work windows); both cost one turn</source>
+        <translation>深度模式每轮工作时间更长（跨多个工作窗口），两种模式均按一轮计费</translation>
+    </message>
+    <message>
+        <source>%1 (optional)</source>
+        <translation>%1（可选）</translation>
+    </message>
+    <message>
+        <source>Ticker, name or ISIN</source>
+        <translation>代码、名称或 ISIN</translation>
+    </message>
+    <message>
+        <source>No portfolios — create one in Portfolio</source>
+        <translation>暂无投资组合，请在“投资组合”中创建</translation>
+    </message>
+    <message>
+        <source>No watchlists — create one in Watchlist</source>
+        <translation>暂无自选股列表，请在“自选股”中创建</translation>
+    </message>
+    <message>
+        <source>Choose…</source>
+        <translation>请选择…</translation>
+    </message>
+    <message>
+        <source>Say what to research, which figures and tables you need and what the final report should answer. A multi-step task is planned first.</source>
+        <translation>说明研究主题、需要的数据和表格，以及最终报告应回答的问题。多步任务会先制定计划。</translation>
+    </message>
+    <message>
+        <source>Your own text is sent as it is: the parameters above no longer change it.</source>
+        <translation>你编辑的文本将原样发送，上方参数不再改变文本。</translation>
+    </message>
+    <message>
+        <source>+ the holdings of “%1” as they are when the run starts</source>
+        <translation>+ 运行开始时“%1”的持仓</translation>
+    </message>
+    <message>
+        <source>+ the symbols of the watchlist “%1”</source>
+        <translation>+ 自选股列表“%1”中的标的代码</translation>
+    </message>
+    <message>
+        <source>Periods such as “last 7 days” are counted from the day each scheduled run starts.</source>
+        <translation>“过去 7 天”等时段以每次定时运行的启动日期为基准。</translation>
+    </message>
+    <message>
+        <source>This is the text the agent gets. EDIT TEXT to change it.</source>
+        <translation>这是智能体将收到的文本。点击“编辑文本”可修改。</translation>
+    </message>
+    <message>
+        <source>Your agent harness works through the task in its own loop with the terminal's tools, read-only and paper only. No Fincept credits: billed to your own API key. It cannot pause.</source>
+        <translation>你的 Harness 会使用终端工具自主分步执行任务，只读访问且仅限模拟交易。使用你的 API 密钥计费，不消耗 Fincept 积分。无法暂停。</translation>
+    </message>
+    <message>
+        <source>Not available: %1</source>
+        <translation>不可用：%1</translation>
+    </message>
+    <message>
+        <source>Local runs use your own model: no Fincept credits</source>
+        <translation>本地运行使用你的模型，不消耗 Fincept 积分</translation>
+    </message>
+    <message>
+        <source>Harness runs are billed to your own API key: no Fincept credits</source>
+        <translation>Harness 运行使用你的 API 密钥计费，不消耗 Fincept 积分</translation>
+    </message>
+    <message>
+        <source>The run stops before a turn that would go over this</source>
+        <translation>若下一轮会超出此上限，运行将在该轮开始前停止</translation>
+    </message>
+    <message>
+        <source>One reply has no steps</source>
+        <translation>单次回复不分步骤</translation>
+    </message>
+    <message>
+        <source>Estimate: %1</source>
+        <translation>预计：%1</translation>
+    </message>
+    <message>
+        <source>balance %1</source>
+        <translation>余额 %1</translation>
+    </message>
+    <message>
+        <source>asks before it starts</source>
+        <translation>启动前需确认</translation>
+    </message>
+    <message>
+        <source>Produces: %1</source>
+        <translation>产出：%1</translation>
+    </message>
+    <message>
+        <source>Describe a task in your own words. As a multi-step task the agent plans it, works through the steps and writes a final report.</source>
+        <translation>用自己的话描述任务。执行多步任务时，智能体会制定计划、逐步执行并撰写最终报告。</translation>
+    </message>
+    <message>
+        <source>e.g. Compare the last four quarters of NVDA and AMD data-centre revenue, margins and guidance; end with which one has more upside and why.</source>
+        <translation>例如，比较 NVDA 与 AMD 过去四个季度的数据中心业务收入、利润率和业绩指引，最后说明哪家上涨空间更大及原因。</translation>
+    </message>
+    <message>
+        <source>No agent harness may run this task now: %1</source>
+        <translation>目前没有可运行此任务的 Harness：%1</translation>
+    </message>
+    <message>
+        <source>Write the task the agent should do.</source>
+        <translation>请填写希望智能体执行的任务。</translation>
+    </message>
+    <message>
+        <source>The task text is %1 characters long; at most %2.</source>
+        <translation>任务文本有 %1 个字符，最多 %2 个。</translation>
+    </message>
+    <message>
+        <source>A multi-step task needs at least %1 credits (a plan, one step and the report). Raise the credit limit or choose one reply.</source>
+        <translation>多步任务至少需要 %1 积分（制定计划、执行一步并生成报告）。请提高积分上限或选择单次回复。</translation>
+    </message>
+    <message>
+        <source>One reply costs about %1 credits: raise the credit limit.</source>
+        <translation>单次回复约需 %1 积分，请提高积分上限。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::RunSchedulesDialog</name>
+    <message>
+        <source>%1 credits</source>
+        <translation>%1 积分</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>KEEP</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <source>%1 (mine)</source>
+        <translation>%1（我的）</translation>
+    </message>
+    <message>
+        <source>Custom task</source>
+        <translation>自定义任务</translation>
+    </message>
+    <message>
+        <source>NEEDS YOU</source>
+        <translation>待你处理</translation>
+    </message>
+    <message>
+        <source>RESUME</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>today</source>
+        <translation>今天</translation>
+    </message>
+    <message>
+        <source>tomorrow</source>
+        <translation>明天</translation>
+    </message>
+    <message>
+        <source>in %1</source>
+        <translation>%1 后</translation>
+    </message>
+    <message>
+        <source>PAUSED FOR REVIEW</source>
+        <translation>已暂停，待检查</translation>
+    </message>
+    <message>
+        <source>not run yet</source>
+        <translation>尚未运行</translation>
+    </message>
+    <message>
+        <source>started</source>
+        <translation>已启动</translation>
+    </message>
+    <message>
+        <source>skipped: previous still going</source>
+        <translation>已跳过：上次运行尚未结束</translation>
+    </message>
+    <message>
+        <source>skipped: daily credit cap</source>
+        <translation>已跳过：达到每日积分上限</translation>
+    </message>
+    <message>
+        <source>missed (terminal closed)</source>
+        <translation>已错过（终端已关闭）</translation>
+    </message>
+    <message>
+        <source>could not start</source>
+        <translation>无法启动</translation>
+    </message>
+    <message>
+        <source>waiting for sign-in</source>
+        <translation>等待登录</translation>
+    </message>
+    <message>
+        <source>Starting…</source>
+        <translation>正在启动…</translation>
+    </message>
+    <message>
+        <source>Started — follow it in RUNS.</source>
+        <translation>已启动，可在“运行”中查看进度。</translation>
+    </message>
+    <message>
+        <source>Delete the schedule “%1”? Runs it already started are kept.</source>
+        <translation>删除定时任务“%1”吗？已启动的运行会保留。</translation>
+    </message>
+    <message>
+        <source>My scheduled task</source>
+        <translation>我的定时任务</translation>
+    </message>
+    <message>
+        <source>Scheduled runs</source>
+        <translation>定时运行</translation>
+    </message>
+    <message>
+        <source>Schedules run only while the terminal is open. A run missed while it was closed runs once when it opens again, if it is less late than the schedule's catch-up window; older ones are skipped. A schedule never overlaps its own previous run. Scheduled runs are unattended: trading tools are paper-only, and a run that needs you waits ("needs you") and notifies. This computer's time zone: %1.</source>
+        <translation>定时任务仅在终端开启时执行。关闭期间错过的任务，若重新打开时仍在补跑时限内，将补跑一次，否则跳过。同一任务的两次运行不会重叠。定时运行无人值守，交易工具仅限模拟交易。需要你处理时，运行将进入“待你处理”状态并发出通知。本机时区：%1。</translation>
+    </message>
+    <message>
+        <source>Daily credit cap of scheduled runs</source>
+        <translation>定时运行的每日积分上限</translation>
+    </message>
+    <message>
+        <source>no cap</source>
+        <translation>无上限</translation>
+    </message>
+    <message>
+        <source>All scheduled cloud runs of one day together spend at most this; a run that would go over is skipped and you are told</source>
+        <translation>所有云端定时运行每天合计最多消耗此数量的积分。若执行后会超限，将跳过该次运行并通知你</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>Next run</source>
+        <translation>下次运行</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>运行时间</translation>
+    </message>
+    <message>
+        <source>Last result</source>
+        <translation>上次结果</translation>
+    </message>
+    <message>
+        <source>NEW SCHEDULE</source>
+        <translation>新建定时任务</translation>
+    </message>
+    <message>
+        <source>RUN NOW</source>
+        <translation>立即运行</translation>
+    </message>
+    <message>
+        <source>A run of this schedule failed or hit its budget, so it stopped: let it run again</source>
+        <translation>此定时任务的一次运行失败或达到预算上限，任务已停止。点击允许再次运行</translation>
+    </message>
+    <message>
+        <source>Daily (on chosen days)</source>
+        <translation>每日（指定日期）</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>Every N hours</source>
+        <translation>每隔 N 小时</translation>
+    </message>
+    <message>
+        <source>Once</source>
+        <translation>单次</translation>
+    </message>
+    <message>
+        <source>This computer (%1)</source>
+        <translation>本机（%1）</translation>
+    </message>
+    <message>
+        <source>never catch up</source>
+        <translation>从不补跑</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> 分钟</translation>
+    </message>
+    <message>
+        <source> h</source>
+        <translation> 小时</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Task</source>
+        <translation>任务</translation>
+    </message>
+    <message>
+        <source>Repeat</source>
+        <translation>重复</translation>
+    </message>
+    <message>
+        <source>At</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Every</source>
+        <translation>间隔</translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Time zone</source>
+        <translation>时区</translation>
+    </message>
+    <message>
+        <source>Catch up within</source>
+        <translation>补跑时限</translation>
+    </message>
+    <message>
+        <source>WHEN</source>
+        <translation>运行时间</translation>
+    </message>
+    <message>
+        <source>An occurrence missed while the terminal was closed runs once at start when it is at most this late</source>
+        <translation>终端关闭期间错过的运行，若延迟未超过此时限，将在启动时补跑一次</translation>
+    </message>
+    <message>
+        <source>SAVE SCHEDULE</source>
+        <translation>保存定时任务</translation>
+    </message>
+    <message>
+        <source>DISCARD CHANGES</source>
+        <translation>放弃更改</translation>
+    </message>
+    <message>
+        <source>RUNS OF THIS SCHEDULE (double-click to open)</source>
+        <translation>此定时任务的运行记录（双击打开）</translation>
+    </message>
+    <message>
+        <source>CLOSE</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Runs on its schedule</source>
+        <translation>按计划运行</translation>
+    </message>
+    <message>
+        <source>Last run %1</source>
+        <translation>上次运行于 %1</translation>
+    </message>
+    <message>
+        <source>today: %1 credits spent or reserved</source>
+        <translation>今日已使用或预留 %1 积分</translation>
+    </message>
+    <message>
+        <source>Select a schedule</source>
+        <translation>选择定时任务</translation>
+    </message>
+    <message>
+        <source>This is a test run of the terminal: nothing starts</source>
+        <translation>终端处于测试模式，不会启动任务</translation>
+    </message>
+    <message>
+        <source>Start its run now (the next scheduled one stays)</source>
+        <translation>立即运行一次（下次定时运行不变）</translation>
+    </message>
+    <message>
+        <source>No schedules yet</source>
+        <translation>暂无定时任务</translation>
+    </message>
+    <message>
+        <source>Run a task on its own — a market wrap every weekday at 07:30 New York time, a risk check of your portfolio every Monday, a news digest every 4 hours.</source>
+        <translation>让任务自动运行，例如纽约时间每个工作日 07:30 生成市场综述、每周一检查投资组合风险或每 4 小时汇总一次新闻。</translation>
+    </message>
+    <message>
+        <source>Only while the terminal is open</source>
+        <translation>仅在终端开启时运行</translation>
+    </message>
+    <message>
+        <source>EDIT SCHEDULE</source>
+        <translation>编辑定时任务</translation>
+    </message>
+    <message>
+        <source>Times are %1 — it is %2 there now.</source>
+        <translation>时间按 %1 显示，当地当前时间为 %2。</translation>
+    </message>
+    <message>
+        <source>Save; it runs from its next occurrence</source>
+        <translation>保存后将从下一次计划时间开始运行</translation>
+    </message>
+    <message>
+        <source>Fix what is listed first</source>
+        <translation>请先解决列出的问题</translation>
+    </message>
+    <message>
+        <source>No future run.</source>
+        <translation>没有后续运行。</translation>
+    </message>
+    <message>
+        <source>Next runs: %1</source>
+        <translation>接下来的运行时间：%1</translation>
+    </message>
+    <message>
+        <source>Each run: %1. The daily cap of scheduled runs still applies.</source>
+        <translation>每次运行：%1。定时运行的每日上限仍然适用。</translation>
+    </message>
+    <message>
+        <source>Schedule saved.</source>
+        <translation>定时任务已保存。</translation>
+    </message>
+    <message>
+        <source>No runs yet — RUN NOW starts one.</source>
+        <translation>暂无运行记录。点击“立即运行”启动一次。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::RunStatusBar</name>
+    <message>
+        <source>off</source>
+        <translation>关</translation>
+    </message>
+    <message>
+        <source>TOK %1</source>
+        <translation>词元 %1</translation>
+    </message>
+    <message>
+        <source>LAST %1</source>
+        <translation>上次耗时 %1</translation>
+    </message>
+    <message>
+        <source>The terminal's tools are not offered to the cloud agent right now. They are registered while Chat Mode is open or a cloud run is going.</source>
+        <translation>当前未向云端智能体提供终端工具。打开对话模式或执行云端运行时会注册工具。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ready</source>
+        <translation>
+            <numerusform>%n 个就绪</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The cloud agent can call %n terminal tool(s).</source>
+        <translation>
+            <numerusform>云端智能体可调用 %n 个终端工具。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>unconfirmed</source>
+        <translation>未确认</translation>
+    </message>
+    <message>
+        <source>The tools were offered, but the server cannot say whether the agent sees them.</source>
+        <translation>工具已提供，但服务器无法确认智能体是否看得到。</translation>
+    </message>
+    <message>
+        <source>agent offline</source>
+        <translation>智能体离线</translation>
+    </message>
+    <message>
+        <source>The tools are registered, but the cloud agent service is not running right now.</source>
+        <translation>工具已注册，但云端智能体服务当前未运行。</translation>
+    </message>
+    <message>
+        <source>not registered</source>
+        <translation>未注册</translation>
+    </message>
+    <message>
+        <source>The tools are not registered with the cloud agent; the terminal retries on its own.</source>
+        <translation>工具尚未向云端智能体注册，终端将自动重试。</translation>
+    </message>
+    <message>
+        <source>unavailable</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>The server's tool bridge is temporarily unavailable.</source>
+        <translation>服务器的工具桥接服务暂不可用。</translation>
+    </message>
+    <message>
+        <source>Engine</source>
+        <translation>引擎</translation>
+    </message>
+    <message>
+        <source>This run was deleted.</source>
+        <translation>此次运行已删除。</translation>
+    </message>
+    <message>
+        <source>LOCAL</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>HARNESS</source>
+        <translation>Harness</translation>
+    </message>
+    <message>
+        <source>CLOUD</source>
+        <translation>云端</translation>
+    </message>
+    <message>
+        <source>HARNESS · %1</source>
+        <translation>Harness · %1</translation>
+    </message>
+    <message>
+        <source>CLOUD TASK</source>
+        <translation>云端任务</translation>
+    </message>
+    <message>
+        <source>PAPER</source>
+        <translation>模拟交易</translation>
+    </message>
+    <message>
+        <source>Agent runs are paper-only in this version: a run never places a live or broker order. Trades the agent proposes stay approval cards for the Fincept portfolio ledger, and scheduled runs refuse money actions outright.</source>
+        <translation>当前版本的智能体仅限模拟交易，不会提交实盘或券商订单。智能体提出的交易只会生成 Fincept 投资组合账本的审批卡片，定时运行会直接拒绝涉及资金的操作。</translation>
+    </message>
+    <message>
+        <source>Trading mode: paper</source>
+        <translation>交易模式：模拟交易</translation>
+    </message>
+    <message>
+        <source>Elapsed time of the run</source>
+        <translation>运行已用时间</translation>
+    </message>
+    <message>
+        <source>Credits the run spent, against its budget</source>
+        <translation>运行已用积分与预算的对比</translation>
+    </message>
+    <message>
+        <source>Account credit balance</source>
+        <translation>账户积分余额</translation>
+    </message>
+    <message>
+        <source>Terminal tools offered to the cloud agent</source>
+        <translation>向云端智能体提供的终端工具</translation>
+    </message>
+    <message>
+        <source>Tokens the run used</source>
+        <translation>运行使用的词元数</translation>
+    </message>
+    <message>
+        <source>BAL %1</source>
+        <translation>余额 %1</translation>
+    </message>
+    <message>
+        <source>Your account balance: %1 credits</source>
+        <translation>你的账户余额：%1 积分</translation>
+    </message>
+    <message>
+        <source>Sign in to see your credit balance</source>
+        <translation>登录后查看积分余额</translation>
+    </message>
+    <message>
+        <source>TOOLS %1</source>
+        <translation>工具 %1</translation>
+    </message>
+    <message>
+        <source>MCP %1/%2</source>
+        <translation>MCP %1/%2</translation>
+    </message>
+    <message>
+        <source>The cloud agent has no remote MCP servers.</source>
+        <translation>云端智能体没有远程 MCP 服务器。</translation>
+    </message>
+    <message>
+        <source>Remote MCP servers of the cloud agent: %1 of %2 connected</source>
+        <translation>云端智能体的远程 MCP 服务器：已连接 %1/%2</translation>
+    </message>
+    <message>
+        <source>What your next message runs on</source>
+        <translation>下一条消息使用的引擎</translation>
+    </message>
+    <message>
+        <source>NO RUN</source>
+        <translation>未运行</translation>
+    </message>
+    <message>
+        <source>No run</source>
+        <translation>未运行</translation>
+    </message>
+    <message>
+        <source>Send a message or start a task: its progress shows here.</source>
+        <translation>发送消息或启动任务后，进度将显示在这里。</translation>
+    </message>
+    <message>
+        <source>CREDITS —</source>
+        <translation>积分 —</translation>
+    </message>
+    <message>
+        <source>TIME —</source>
+        <translation>用时 —</translation>
+    </message>
+    <message>
+        <source>The engine this run runs on</source>
+        <translation>此次运行使用的引擎</translation>
+    </message>
+    <message>
+        <source>Run state: %1</source>
+        <translation>运行状态：%1</translation>
+    </message>
+    <message>
+        <source>STEPS %1/%2</source>
+        <translation>步骤 %1/%2</translation>
+    </message>
+    <message>
+        <source>%1 of %2 steps done, %3 failed</source>
+        <translation>共 %2 步，已完成 %1 步，失败 %3 步</translation>
+    </message>
+    <message>
+        <source>%1 of %2 steps done</source>
+        <translation>共 %2 步，已完成 %1 步</translation>
+    </message>
+    <message>
+        <source>#%1 in the queue · %2</source>
+        <translation>排队第 %1 位 · %2</translation>
+    </message>
+    <message>
+        <source>Tokens the run used. The input / output split is not reported by the service.</source>
+        <translation>运行使用的词元数。服务未分别报告输入和输出用量。</translation>
+    </message>
+    <message>
+        <source>local</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>Local runs use your own model: no Fincept credits.</source>
+        <translation>本地运行使用你的模型，不消耗 Fincept 积分。</translation>
+    </message>
+    <message>
+        <source>0 cr</source>
+        <translation>0 积分</translation>
+    </message>
+    <message>
+        <source>Harness runs (Claude Code, Codex) are billed to your own API key: no Fincept credits. Its tokens are in ACTIVITY.</source>
+        <translation>Harness（Claude Code、Codex）运行使用你的 API 密钥计费，不消耗 Fincept 积分。词元用量见“活动”。</translation>
+    </message>
+    <message>
+        <source>The run stopped at its credit budget.</source>
+        <translation>已达到积分预算，运行已停止。</translation>
+    </message>
+    <message>
+        <source>Credits spent / the run's budget</source>
+        <translation>已用积分 / 运行预算</translation>
+    </message>
+    <message>
+        <source>Credits this run spent (no budget limit)</source>
+        <translation>此次运行已用积分（无预算上限）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n turn(s) recovered from the conversation: the server charged them but did not report the credits.</source>
+        <translation>
+            <numerusform>已从会话恢复 %n 轮交互，服务器已计费但未报告积分用量。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>CREDITS %1</source>
+        <translation>积分 %1</translation>
+    </message>
+    <message>
+        <source>TIME %1</source>
+        <translation>用时 %1</translation>
+    </message>
+    <message>
+        <source>Working time since %1 (pauses and questions to you do not count)</source>
+        <translation>自 %1 起的执行时间（不计入暂停和等待你回答的时间）</translation>
+    </message>
+    <message>
+        <source>Not started yet</source>
+        <translation>尚未开始</translation>
+    </message>
+    <message>
+        <source>How long the last answer took</source>
+        <translation>上次回复耗时</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::RunView</name>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>%1 credits</source>
+        <translation>%1 积分</translation>
+    </message>
+    <message>
+        <source>QUEUED</source>
+        <translation>排队中</translation>
+    </message>
+    <message>
+        <source>PAUSED</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <source>INTERRUPTED</source>
+        <translation>已中断</translation>
+    </message>
+    <message>
+        <source>BUDGET STOP</source>
+        <translation>已达预算上限</translation>
+    </message>
+    <message>
+        <source>CANCELLED</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>COMPLETED</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>The run has no conversation yet.</source>
+        <translation>此次运行尚无会话。</translation>
+    </message>
+    <message>
+        <source>PLANNING</source>
+        <translation>规划中</translation>
+    </message>
+    <message>
+        <source>RUNNING</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>NEEDS INPUT</source>
+        <translation>等待输入</translation>
+    </message>
+    <message>
+        <source>NEEDS APPROVAL</source>
+        <translation>等待审批</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1m %2s</source>
+        <translation>%1 分 %2 秒</translation>
+    </message>
+    <message>
+        <source>%1h %2m</source>
+        <translation>%1 小时 %2 分</translation>
+    </message>
+    <message>
+        <source>%1d %2h</source>
+        <translation>%1 天 %2 小时</translation>
+    </message>
+    <message>
+        <source>A single reply cannot pause half-way. Cancel stops following it.</source>
+        <translation>单次回复无法中途暂停。取消后将停止接收回复。</translation>
+    </message>
+    <message>
+        <source>A harness run (Claude Code, Codex) cannot pause. Cancel stops it.</source>
+        <translation>Harness（Claude Code、Codex）运行无法暂停。取消即可停止。</translation>
+    </message>
+    <message>
+        <source>This engine cannot pause the run right now.</source>
+        <translation>此引擎目前无法暂停运行。</translation>
+    </message>
+    <message>
+        <source>The run is already paused.</source>
+        <translation>运行已暂停。</translation>
+    </message>
+    <message>
+        <source>The run has ended.</source>
+        <translation>运行已结束。</translation>
+    </message>
+    <message>
+        <source>The run is waiting for you: answer it or cancel it.</source>
+        <translation>正在等待你回复，请回答或取消运行。</translation>
+    </message>
+    <message>
+        <source>Only a paused or interrupted run can be resumed.</source>
+        <translation>只能恢复已暂停或已中断的运行。</translation>
+    </message>
+    <message>
+        <source>The run has already ended.</source>
+        <translation>运行已结束。</translation>
+    </message>
+    <message>
+        <source>Pause or cancel the run before retrying it.</source>
+        <translation>请先暂停或取消运行，再重试。</translation>
+    </message>
+    <message>
+        <source>Only an ended run can be deleted. Cancel it first.</source>
+        <translation>只能删除已结束的运行，请先取消。</translation>
+    </message>
+    <message>
+        <source>step %1/%2</source>
+        <translation>第 %1/%2 步</translation>
+    </message>
+    <message>
+        <source>credits not reported</source>
+        <translation>未报告积分用量</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 + %n turn(s) not reported</source>
+        <translation>
+            <numerusform>%1，另有 %n 轮未报告用量</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>up to %1 steps · no Fincept credits</source>
+        <translation>最多 %1 步 · 不消耗 Fincept 积分</translation>
+    </message>
+    <message>
+        <source>up to %1 steps · your own model, no credits</source>
+        <translation>最多 %1 步 · 使用自己的模型，不消耗积分</translation>
+    </message>
+    <message>
+        <source> · %1 min</source>
+        <translation> · %1 分钟</translation>
+    </message>
+    <message>
+        <source>one reply · about %1 credits</source>
+        <translation>单次回复 · 约 %1 积分</translation>
+    </message>
+    <message>
+        <source>up to %1 steps · est. up to %2 credits</source>
+        <translation>最多 %1 步 · 预计最多消耗 %2 积分</translation>
+    </message>
+    <message>
+        <source>This run has no credit limit and may cost about %1 credits or more.</source>
+        <translation>此次运行未设积分上限，可能消耗约 %1 积分或更多。</translation>
+    </message>
+    <message>
+        <source>This run may cost up to %1 credits.</source>
+        <translation>此次运行最多可能消耗 %1 积分。</translation>
+    </message>
+    <message>
+        <source>Your balance is %1 credits.</source>
+        <translation>你的余额为 %1 积分。</translation>
+    </message>
+    <message>
+        <source>Start it?</source>
+        <translation>开始运行吗？</translation>
+    </message>
+    <message>
+        <source>not allowed for tasks yet</source>
+        <translation>尚未获准执行任务</translation>
+    </message>
+    <message>
+        <source>not set up</source>
+        <translation>未配置</translation>
+    </message>
+    <message>
+        <source>No agent harness (Claude Code, Codex) may run Chat Mode tasks yet. Connect one with an API key in the Agent Workbench, then allow it for Chat Mode tasks in Settings › LLM Configuration › Terminal AI.</source>
+        <translation>尚无可执行对话模式任务的 Harness（Claude Code、Codex）。请在智能体工作台中使用 API 密钥连接，然后在“设置 › LLM 配置 › 终端 AI”中允许其执行对话模式任务。</translation>
+    </message>
+    <message>
+        <source>%1 / %2 credits</source>
+        <translation>%1 / %2 积分</translation>
+    </message>
+    <message>
+        <source>%1 / %2 steps</source>
+        <translation>%1 / %2 步</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n step(s)</source>
+        <translation>
+            <numerusform>%n 步</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 / %2 min</source>
+        <translation>%1 / %2 分钟</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>Multi-step cloud runs are not available in this build yet.</source>
+        <translation>当前版本暂不支持云端多步运行。</translation>
+    </message>
+    <message>
+        <source>Local agent runs are not available in this build yet.</source>
+        <translation>当前版本暂不支持本地智能体运行。</translation>
+    </message>
+    <message>
+        <source>This engine is not available in this build.</source>
+        <translation>当前版本不支持此引擎。</translation>
+    </message>
+    <message>
+        <source>LITE</source>
+        <translation>轻量</translation>
+    </message>
+    <message>
+        <source>DEEP</source>
+        <translation>深度</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::TerminalToolBridge</name>
+    <message>
+        <source>The server no longer holds the registration; registering again.</source>
+        <translation>服务器已无注册记录，正在重新注册。</translation>
+    </message>
+    <message>
+        <source>The server accepted none of the tools.</source>
+        <translation>服务器未接受任何工具。</translation>
+    </message>
+    <message>
+        <source>The terminal's tools could not be registered with the cloud agent: %1</source>
+        <translation>无法向云端智能体注册终端工具：%1</translation>
+    </message>
+    <message>
+        <source>Refused: the cloud agent may not run this tool (real funds, local code, stored credentials or driving the screen).</source>
+        <translation>已拒绝：云端智能体无权运行此工具（涉及真实资金、本地代码、已保存的凭据或界面控制）。</translation>
+    </message>
+    <message>
+        <source>Blocked unsafe remote tool call: %1</source>
+        <translation>已阻止不安全的远程工具调用：%1</translation>
+    </message>
+    <message>
+        <source>Terminal tool: %1</source>
+        <translation>终端工具：%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::ToolResultCard</name>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>RUNNING</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>Tool</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>DONE</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>RESULT</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Show or hide what the tool returned</source>
+        <translation>显示或隐藏工具返回的内容</translation>
+    </message>
+    <message>
+        <source>The tool is still running</source>
+        <translation>工具仍在运行</translation>
+    </message>
+    <message>
+        <source>SAVE AS ARTEFACT</source>
+        <translation>保存为产物</translation>
+    </message>
+    <message>
+        <source>SAVED</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>Kept in the run's ARTEFACTS</source>
+        <translation>已保存在运行产物中</translation>
+    </message>
+    <message>
+        <source>Available when the tool has finished</source>
+        <translation>工具运行结束后可用</translation>
+    </message>
+    <message>
+        <source>A failed call has no result to keep</source>
+        <translation>调用失败，没有可保存的结果</translation>
+    </message>
+    <message>
+        <source>Keep this result in the run's ARTEFACTS (table, JSON or text)</source>
+        <translation>将此结果保存为运行产物（表格、JSON 或文本）</translation>
+    </message>
+    <message>
+        <source>Tool %1: %2</source>
+        <translation>工具 %1：%2</translation>
+    </message>
+    <message>
+        <source>showing %1 of %2 rows — Save as artefact keeps them all</source>
+        <translation>显示 %1 行，共 %2 行。保存为产物可保留全部行</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s) — click a column to sort</source>
+        <translation>
+            <numerusform>%n 行，点击列标题排序</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>from the server's shortened preview</source>
+        <translation>来自服务器的简略预览</translation>
+    </message>
+    <message>
+        <source>%1 more fields — Save as artefact keeps them all</source>
+        <translation>另有 %1 个字段。保存为产物可保留全部字段</translation>
+    </message>
+    <message>
+        <source>The server sends a shortened preview of the tool's output.</source>
+        <translation>服务器仅发送工具输出的简略预览。</translation>
+    </message>
+    <message>
+        <source>The tool returned no output.</source>
+        <translation>工具未返回内容。</translation>
+    </message>
+    <message>
+        <source>SAVING…</source>
+        <translation>正在保存…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::chat_mode::TranscriptView</name>
+    <message>
+        <source>See Enterprise ↗</source>
+        <translation>查看企业版 ↗</translation>
+    </message>
+    <message>
+        <source>You</source>
+        <translation>你</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>QUOTE</source>
+        <translation>引用</translation>
+    </message>
+    <message>
+        <source>YOU</source>
+        <translation>你</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>CODE</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>OPEN IN CODE TAB</source>
+        <translation>在代码页打开</translation>
+    </message>
+    <message>
+        <source>Open this Python code in the Code tab (nothing runs by itself)</source>
+        <translation>在代码标签页中打开此 Python 代码（不会自动运行）</translation>
+    </message>
+    <message>
+        <source>PLAN</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>Portfolio: %1</source>
+        <translation>投资组合：%1</translation>
+    </message>
+    <message>
+        <source>The agent needs more information to continue.</source>
+        <translation>智能体需要更多信息才能继续。</translation>
+    </message>
+    <message>
+        <source>DONE</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>RESULT</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>DETAILS</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>SAVE AS ARTEFACT</source>
+        <translation>保存为产物</translation>
+    </message>
+    <message>
+        <source>SAVED</source>
+        <translation>已保存</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s) — click a column to sort</source>
+        <translation>
+            <numerusform>%n 行，点击列标题排序</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The server sends a shortened preview of the tool's output.</source>
+        <translation>服务器仅发送工具输出的简略预览。</translation>
+    </message>
+    <message>
+        <source>The tool returned no output.</source>
+        <translation>工具未返回内容。</translation>
+    </message>
+    <message>
+        <source>Open %1 — click for the symbol actions</source>
+        <translation>打开 %1，点击查看标的操作</translation>
+    </message>
+    <message>
+        <source>COPIED</source>
+        <translation>已复制</translation>
+    </message>
+    <message>
+        <source>Copy this message</source>
+        <translation>复制这条消息</translation>
+    </message>
+    <message>
+        <source>Quote it in the message box</source>
+        <translation>在输入框中引用此消息</translation>
+    </message>
+    <message>
+        <source>Put this message back in the message box (nothing is sent)</source>
+        <translation>将此消息重新放入输入框（不会发送）</translation>
+    </message>
+    <message>
+        <source>USE AGAIN</source>
+        <translation>再次使用</translation>
+    </message>
+    <message>
+        <source>NOTES</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>Send this reply to Notes (kept with a link to its run)</source>
+        <translation>将此回复发送至笔记（保留对应运行的链接）</translation>
+    </message>
+    <message>
+        <source>RETRY STEP</source>
+        <translation>重试步骤</translation>
+    </message>
+    <message>
+        <source>Run this step again (a new run from this step)</source>
+        <translation>重新执行此步骤（从此步骤启动新运行）</translation>
+    </message>
+    <message>
+        <source>AGENT</source>
+        <translation>智能体</translation>
+    </message>
+    <message>
+        <source>%1 TOK</source>
+        <translation>%1 个词元</translation>
+    </message>
+    <message>
+        <source>%1 CR</source>
+        <translation>%1 积分</translation>
+    </message>
+    <message>
+        <source>WRITING…</source>
+        <translation>正在撰写…</translation>
+    </message>
+    <message>
+        <source>Sent with: %1</source>
+        <translation>随附内容：%1</translation>
+    </message>
+    <message>
+        <source>Copy the code</source>
+        <translation>复制代码</translation>
+    </message>
+    <message>
+        <source>SHOW ALL %1 LINES</source>
+        <translation>显示全部 %1 行</translation>
+    </message>
+    <message>
+        <source>SHOW LESS</source>
+        <translation>收起</translation>
+    </message>
+    <message>
+        <source>COPY AS CSV</source>
+        <translation>复制为 CSV</translation>
+    </message>
+    <message>
+        <source>Copy every row as CSV (spreadsheet-safe)</source>
+        <translation>将全部行复制为 CSV（适用于电子表格）</translation>
+    </message>
+    <message>
+        <source>TABLE  ·  %1 ROWS  ·  %2 COLUMNS</source>
+        <translation>表格 · %1 行 · %2 列</translation>
+    </message>
+    <message>
+        <source>SHOW ALL %1 ROWS</source>
+        <translation>显示全部 %1 行</translation>
+    </message>
+    <message>
+        <source>The first %1 rows are drawn here; COPY AS CSV has every row.</source>
+        <translation>此处仅显示前 %1 行。“复制为 CSV”包含全部行。</translation>
+    </message>
+    <message>
+        <source>Table, %1 rows, %2 columns: %3</source>
+        <translation>表格，%1 行，%2 列：%3</translation>
+    </message>
+    <message>
+        <source>RUNNING</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>Hide the details</source>
+        <translation>隐藏详情</translation>
+    </message>
+    <message>
+        <source>Show the arguments and the result</source>
+        <translation>显示参数和结果</translation>
+    </message>
+    <message>
+        <source>ARGUMENTS</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>Copy the arguments</source>
+        <translation>复制参数</translation>
+    </message>
+    <message>
+        <source>The tool is still running…</source>
+        <translation>工具仍在运行…</translation>
+    </message>
+    <message>
+        <source>Reading the result…</source>
+        <translation>正在读取结果…</translation>
+    </message>
+    <message>
+        <source>Copy the result (tables as CSV)</source>
+        <translation>复制结果（表格复制为 CSV）</translation>
+    </message>
+    <message>
+        <source>Keep this result in the run's FILES (table, JSON or text)</source>
+        <translation>将此结果保存在运行的“文件”中（表格、JSON 或文本）</translation>
+    </message>
+    <message>
+        <source>SHOW MORE</source>
+        <translation>显示更多</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 rows — COPY or SAVE AS ARTEFACT keeps them all.</source>
+        <translation>显示 %1 行，共 %2 行。点击“复制”或“保存为产物”可保留全部行。</translation>
+    </message>
+    <message>
+        <source>REASONING  ·  %1 CHARACTERS</source>
+        <translation>推理过程 · %1 个字符</translation>
+    </message>
+    <message>
+        <source>Hide the model's reasoning</source>
+        <translation>隐藏模型推理过程</translation>
+    </message>
+    <message>
+        <source>Show the model's reasoning</source>
+        <translation>显示模型推理过程</translation>
+    </message>
+    <message>
+        <source>Fold the activity rows</source>
+        <translation>折叠活动记录</translation>
+    </message>
+    <message>
+        <source>Show every activity row</source>
+        <translation>显示所有活动记录</translation>
+    </message>
+    <message>
+        <source>%1 / %2 STEPS</source>
+        <translation>%1 / %2 步</translation>
+    </message>
+    <message>
+        <source>Hide the steps</source>
+        <translation>隐藏步骤</translation>
+    </message>
+    <message>
+        <source>Show the steps</source>
+        <translation>显示步骤</translation>
+    </message>
+    <message>
+        <source>THE AGENT IS WAITING FOR YOUR INPUT</source>
+        <translation>智能体正在等待你输入</translation>
+    </message>
+    <message>
+        <source>APPROVE</source>
+        <translation>批准</translation>
+    </message>
+    <message>
+        <source>DENY</source>
+        <translation>拒绝</translation>
+    </message>
+    <message>
+        <source>TRADE APPROVAL REQUIRED</source>
+        <translation>交易需要审批</translation>
+    </message>
+    <message>
+        <source>TRADE PROPOSAL</source>
+        <translation>交易提议</translation>
+    </message>
+    <message>
+        <source>Notes: %1</source>
+        <translation>备注：%1</translation>
+    </message>
+    <message>
+        <source>Available when the agent's turn has ended</source>
+        <translation>智能体完成本轮回复后可用</translation>
+    </message>
+    <message>
+        <source>Execute this trade on the portfolio</source>
+        <translation>在投资组合中执行此交易</translation>
+    </message>
+    <message>
+        <source>Do not execute this trade</source>
+        <translation>不执行此交易</translation>
+    </message>
+    <message>
+        <source>%1 %2 %3 at %4 (total %5)</source>
+        <translation>%1 %2 %3，价格 %4（合计 %5）</translation>
+    </message>
+    <message>
+        <source>Approve: %1</source>
+        <translation>批准：%1</translation>
+    </message>
+    <message>
+        <source>Deny: %1</source>
+        <translation>拒绝：%1</translation>
+    </message>
+    <message>
+        <source>OUT OF CREDITS</source>
+        <translation>积分不足</translation>
+    </message>
+    <message>
+        <source>Pro adds a monthly credit allowance, higher limits and priority support.</source>
+        <translation>升级 Pro 可获得每月积分额度、更高的使用上限和优先支持。</translation>
+    </message>
+    <message>
+        <source>GET PRO — %1/MO</source>
+        <translation>升级 Pro · %1/月</translation>
+    </message>
+    <message>
+        <source>Teams and firms: Fincept Terminal Enterprise includes AI credits.</source>
+        <translation>面向团队和企业的 Fincept Terminal 企业版包含 AI 积分。</translation>
+    </message>
+    <message>
+        <source>FOLLOW UP</source>
+        <translation>追问</translation>
+    </message>
+    <message>
+        <source>Put this question in the message box (nothing is sent): %1</source>
+        <translation>将此问题放入输入框（不会发送）：%1</translation>
+    </message>
+    <message>
+        <source>SOURCES  ·  %1</source>
+        <translation>来源 · %1</translation>
+    </message>
+    <message>
+        <source>SHOW ALL %1</source>
+        <translation>显示全部 %1 项</translation>
+    </message>
+    <message>
+        <source>Conversation</source>
+        <translation>会话</translation>
+    </message>
+    <message>
+        <source>The conversation as a document. Up / Down / Page Up / Page Down scroll, End jumps to the newest message; Tab reaches the actions of the messages on screen.</source>
+        <translation>以文档方式显示会话。按 ↑、↓、Page Up、Page Down 滚动，按 End 跳至最新消息，按 Tab 访问屏幕上消息的操作。</translation>
+    </message>
+    <message>
+        <source>↓ NEW</source>
+        <translation>↓ 最新</translation>
+    </message>
+    <message>
+        <source>New output below — jump to the newest and follow it</source>
+        <translation>下方有新内容，点击跳至最新输出并跟踪</translation>
+    </message>
+    <message>
+        <source>Jump to the newest output</source>
+        <translation>跳到最新输出</translation>
+    </message>
+    <message>
+        <source>Agent</source>
+        <translation>智能体</translation>
+    </message>
+</context>
+<context>
+    <name>AiChat</name>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>You</source>
+        <translation>你</translation>
+    </message>
+    <message>
+        <source>AI</source>
+        <translation>AI</translation>
+    </message>
+    <message>
+        <source>no reason given</source>
+        <translation>未提供原因</translation>
+    </message>
+    <message>
+        <source>image</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>Fincept LLM</source>
+        <translation>Fincept LLM</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>错误：</translation>
+    </message>
+    <message>
+        <source>PINNED</source>
+        <translation>已置顶</translation>
+    </message>
+    <message>
+        <source>TODAY</source>
+        <translation>今天</translation>
+    </message>
+    <message>
+        <source>YESTERDAY</source>
+        <translation>昨天</translation>
+    </message>
+    <message>
+        <source>THIS WEEK</source>
+        <translation>本周</translation>
+    </message>
+    <message>
+        <source>OLDER</source>
+        <translation>更早</translation>
+    </message>
+    <message>
+        <source>Research</source>
+        <translation>研究</translation>
+    </message>
+    <message>
+        <source>Summarise filings</source>
+        <translation>概述财报</translation>
+    </message>
+    <message>
+        <source>Summarise the latest annual and quarterly filings of {SYMBOL}: revenue and margin trends, guidance, risk factors that changed, and anything unusual in the notes. Put the key figures in a table.</source>
+        <translation>请总结 {SYMBOL} 最新的年报和季报，说明营收和利润率趋势、业绩指引、风险因素变化及附注中的异常事项，并用表格列出关键数据。</translation>
+    </message>
+    <message>
+        <source>Compare peers</source>
+        <translation>同业比较</translation>
+    </message>
+    <message>
+        <source>Compare {SYMBOL} with its closest peers on growth, margins, valuation (P/E, EV/EBITDA) and balance-sheet strength. One table with the figures, then a short verdict.</source>
+        <translation>请比较 {SYMBOL} 与最接近的同行在增长、利润率、估值（P/E、EV/EBITDA）和资产负债表稳健性方面的表现。用一张表列出数据，再简述结论。</translation>
+    </message>
+    <message>
+        <source>Earnings preview</source>
+        <translation>财报前瞻</translation>
+    </message>
+    <message>
+        <source>Preview the next earnings of {SYMBOL}: consensus estimates, what the last quarter showed, the metrics to watch and the market's expectations.</source>
+        <translation>请分析 {SYMBOL} 下一期财报的看点，涵盖一致预期、上季度表现、关键指标和市场预期。</translation>
+    </message>
+    <message>
+        <source>Explain a move</source>
+        <translation>解读行情波动</translation>
+    </message>
+    <message>
+        <source>Markets</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Explain the latest move in {SYMBOL}: what happened, the news or data behind it, how it compares with its sector and the index, and what to watch next.</source>
+        <translation>请解读 {SYMBOL} 的最新走势，说明发生了什么、相关消息或数据、相对行业与指数的表现，以及接下来值得关注的事项。</translation>
+    </message>
+    <message>
+        <source>Screen for ideas</source>
+        <translation>筛选投资机会</translation>
+    </message>
+    <message>
+        <source>Find five large-cap stocks with rising earnings estimates and valuations below their sector. A table with the figures and one line of rationale each.</source>
+        <translation>请找出五只盈利预期上调且估值低于行业水平的大盘股。用表格列出数据，并为每只股票写一句入选理由。</translation>
+    </message>
+    <message>
+        <source>Portfolio risk review</source>
+        <translation>投资组合风险评估</translation>
+    </message>
+    <message>
+        <source>Review the risk of my portfolio: concentration by holding and sector, volatility and drawdown, correlation between the largest positions, and the three changes that would reduce risk the most.</source>
+        <translation>请评估我的投资组合风险，包括个股和行业集中度、波动率与回撤、主要持仓之间的相关性，并给出最能降低风险的三项调整建议。</translation>
+    </message>
+    <message>
+        <source>Macro</source>
+        <translation>宏观</translation>
+    </message>
+    <message>
+        <source>Macro brief</source>
+        <translation>宏观简报</translation>
+    </message>
+    <message>
+        <source>Give me a macro brief: rates, inflation, FX, commodities and this week's data calendar, with what each means for equities.</source>
+        <translation>请提供一份宏观简报，涵盖利率、通胀、外汇、大宗商品和本周数据发布日程，并说明各项对股市的影响。</translation>
+    </message>
+    <message>
+        <source>Draft a note</source>
+        <translation>起草研究简报</translation>
+    </message>
+    <message>
+        <source>Writing</source>
+        <translation>写作</translation>
+    </message>
+    <message>
+        <source>Draft a one-page research note on {SYMBOL}: the thesis in three bullets, a key-figures table, catalysts, risks and a conclusion. Keep it factual and cite sources.</source>
+        <translation>请起草一页关于 {SYMBOL} 的研究简报，分三点概括投资逻辑，再列出关键数据表、催化因素、风险和结论。以事实为依据并注明来源。</translation>
+    </message>
+    <message>
+        <source>Top movers</source>
+        <translation>异动榜</translation>
+    </message>
+    <message>
+        <source>Show me today's top market movers across the major US indices and explain the three biggest moves.</source>
+        <translation>请列出今天美国主要股指中涨跌幅居前的个股，并说明波动最大的三只股票的异动原因。</translation>
+    </message>
+    <message>
+        <source>Sector rotation</source>
+        <translation>板块轮动</translation>
+    </message>
+    <message>
+        <source>Which sectors outperformed over the last month, and what is driving the rotation?</source>
+        <translation>过去一个月哪些板块跑赢大盘？推动板块轮动的因素有哪些？</translation>
+    </message>
+    <message>
+        <source>Volatility check</source>
+        <translation>波动率分析</translation>
+    </message>
+    <message>
+        <source>How does current market volatility compare with its one-year range? Include the VIX and realised volatility.</source>
+        <translation>当前市场波动率处于过去一年的什么水平？请纳入 VIX 和已实现波动率。</translation>
+    </message>
+    <message>
+        <source>Company research</source>
+        <translation>公司研究</translation>
+    </message>
+    <message>
+        <source>Valuation snapshot</source>
+        <translation>估值概览</translation>
+    </message>
+    <message>
+        <source>Calculate a valuation snapshot for AAPL: P/E, EV/EBITDA and FCF yield versus its five-year average and its peers.</source>
+        <translation>请计算 AAPL 的 P/E、EV/EBITDA 和自由现金流收益率，并与其五年均值及同行比较。</translation>
+    </message>
+    <message>
+        <source>Compare MSFT, GOOGL and AMZN on revenue growth, operating margin and cloud segment performance.</source>
+        <translation>请比较 MSFT、GOOGL 和 AMZN 的营收增速、营业利润率及云业务表现。</translation>
+    </message>
+    <message>
+        <source>Earnings recap</source>
+        <translation>财报回顾</translation>
+    </message>
+    <message>
+        <source>Summarise NVDA's latest earnings: results versus consensus, guidance and the market reaction.</source>
+        <translation>请概述 NVDA 最新财报，包括业绩与一致预期的差异、业绩指引和市场反应。</translation>
+    </message>
+    <message>
+        <source>Performance review</source>
+        <translation>业绩回顾</translation>
+    </message>
+    <message>
+        <source>Analyse my portfolio's performance this year and attribute it to the largest contributors and detractors.</source>
+        <translation>请分析我的投资组合今年以来的表现，指出对收益贡献最大和拖累最大的持仓。</translation>
+    </message>
+    <message>
+        <source>Risk review</source>
+        <translation>风险评估</translation>
+    </message>
+    <message>
+        <source>Review my portfolio's concentration, volatility and correlation risk, and suggest three ways to reduce it.</source>
+        <translation>请评估我的投资组合的集中度、波动率和相关性风险，并提出三种降低风险的方法。</translation>
+    </message>
+    <message>
+        <source>Rebalancing</source>
+        <translation>再平衡</translation>
+    </message>
+    <message>
+        <source>Suggest how to rebalance my portfolio toward a 60/40 allocation and list the trades it implies.</source>
+        <translation>请建议如何将我的投资组合调整至 60/40 的配置比例，并列出所需交易。</translation>
+    </message>
+    <message>
+        <source>Growth and inflation</source>
+        <translation>增长与通胀</translation>
+    </message>
+    <message>
+        <source>Summarise the latest GDP and inflation data for the US, the euro area and India.</source>
+        <translation>请概述美国、欧元区和印度最新的 GDP 和通胀数据。</translation>
+    </message>
+    <message>
+        <source>Rates outlook</source>
+        <translation>利率展望</translation>
+    </message>
+    <message>
+        <source>What is the market pricing for the Fed's next three meetings, and how has that changed this month?</source>
+        <translation>市场对美联储未来三次会议的利率决策有何定价？本月以来有何变化？</translation>
+    </message>
+    <message>
+        <source>Dollar drivers</source>
+        <translation>美元走势驱动因素</translation>
+    </message>
+    <message>
+        <source>Explain the main drivers of the US dollar index this quarter.</source>
+        <translation>请解释本季度美元指数走势的主要驱动因素。</translation>
+    </message>
+    <message>
+        <source>Code / data</source>
+        <translation>代码 / 数据</translation>
+    </message>
+    <message>
+        <source>Python backtest</source>
+        <translation>Python 回测</translation>
+    </message>
+    <message>
+        <source>Write a Python script that backtests a 50/200-day moving-average crossover on SPY with pandas, and explain what it prints.</source>
+        <translation>请用 pandas 编写 Python 脚本，回测 SPY 的 50 日与 200 日均线交叉策略，并解释输出结果。</translation>
+    </message>
+    <message>
+        <source>Yield history</source>
+        <translation>历史收益率</translation>
+    </message>
+    <message>
+        <source>Show the 10-year Treasury yield for the last five years as a table by quarter.</source>
+        <translation>请按季度列出过去五年的美国 10 年期国债收益率，制成表格。</translation>
+    </message>
+    <message>
+        <source>Excel formula</source>
+        <translation>Excel 公式</translation>
+    </message>
+    <message>
+        <source>Write an Excel formula that computes the CAGR between two cells and explain it.</source>
+        <translation>请写一个 Excel 公式，计算两个单元格数值之间的年复合增长率（CAGR），并解释该公式。</translation>
+    </message>
+    <message>
+        <source>Saved</source>
+        <translation>已保存</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::aichat::AicComposer</name>
+    <message>
+        <source>SEND</source>
+        <translation>发送</translation>
+    </message>
+    <message>
+        <source>Send message</source>
+        <translation>发送消息</translation>
+    </message>
+    <message>
+        <source>STOP</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>%1 B</source>
+        <translation>%1 B</translation>
+    </message>
+    <message>
+        <source>%1 KB</source>
+        <translation>%1 KB</translation>
+    </message>
+    <message>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <source>Could not read the portfolios</source>
+        <translation>无法读取投资组合</translation>
+    </message>
+    <message>
+        <source>No portfolios yet</source>
+        <translation>暂无投资组合</translation>
+    </message>
+    <message>
+        <source>Could not read the watchlists</source>
+        <translation>无法读取自选股</translation>
+    </message>
+    <message>
+        <source>No watchlists yet</source>
+        <translation>暂无自选股</translation>
+    </message>
+    <message>
+        <source>pasted image</source>
+        <translation>粘贴的图片</translation>
+    </message>
+    <message>
+        <source>Ask about markets, a company, your portfolio or macro data…</source>
+        <translation>询问市场、公司、投资组合或宏观数据…</translation>
+    </message>
+    <message>
+        <source>Message Fincept AI</source>
+        <translation>给 Fincept AI 发消息</translation>
+    </message>
+    <message>
+        <source>Enter sends · Shift+Enter starts a new line · / opens saved prompts and research templates · @ mentions a symbol, a portfolio, a watchlist or a file · Esc stops a streaming answer · Ctrl+R regenerates the last answer</source>
+        <translation>Enter 发送 · Shift+Enter 换行 · / 打开已保存的提示词和研究模板 · @ 引用标的、投资组合、自选股或文件 · Esc 停止生成 · Ctrl+R 重新生成上次回复</translation>
+    </message>
+    <message>
+        <source>ATTACH</source>
+        <translation>添加附件</translation>
+    </message>
+    <message>
+        <source>Attach files to this message — their contents are read only when you send</source>
+        <translation>给这条消息添加文件，发送时才会读取内容</translation>
+    </message>
+    <message>
+        <source>Attach file</source>
+        <translation>添加文件</translation>
+    </message>
+    <message>
+        <source>EFFORT: %1</source>
+        <translation>推理强度：%1</translation>
+    </message>
+    <message>
+        <source>Reasoning effort: %1. The model thinks longer before it answers.</source>
+        <translation>推理强度：%1。模型会在回答前思考更久。</translation>
+    </message>
+    <message>
+        <source>Reasoning effort: %1. Raise it for hard, multi-step questions.</source>
+        <translation>推理强度：%1。复杂的多步问题可调高强度。</translation>
+    </message>
+    <message>
+        <source>Reasoning effort: %1. The model thinks longer before it answers. On the Fincept model each step of an answer costs extra credits at this level.</source>
+        <translation>推理强度：%1。模型会思考更久。使用 Fincept 模型时，此档位的每一步都会额外消耗积分。</translation>
+    </message>
+    <message>
+        <source>Reasoning effort: %1. Raise it for hard, multi-step questions (HIGH and above cost extra credits on the Fincept model).</source>
+        <translation>推理强度：%1。复杂的多步问题可调高强度（Fincept 模型从高档起额外消耗积分）。</translation>
+    </message>
+    <message>
+        <source>Reasoning effort</source>
+        <translation>推理强度</translation>
+    </message>
+    <message>
+        <source>LOW  ·  fastest, short answers</source>
+        <translation>低 · 最快，回复简短</translation>
+    </message>
+    <message>
+        <source>MEDIUM  ·  default</source>
+        <translation>中 · 默认</translation>
+    </message>
+    <message>
+        <source>HIGH  ·  deeper analysis</source>
+        <translation>高 · 深入分析</translation>
+    </message>
+    <message>
+        <source>HIGH  ·  deeper analysis  ·  extra credits</source>
+        <translation>高 · 深入分析 · 额外消耗积分</translation>
+    </message>
+    <message>
+        <source>XHIGH  ·  long multi-step work</source>
+        <translation>极高 · 长时间多步任务</translation>
+    </message>
+    <message>
+        <source>XHIGH  ·  long multi-step work  ·  extra credits</source>
+        <translation>极高 · 长时间多步任务 · 额外消耗积分</translation>
+    </message>
+    <message>
+        <source>MAX  ·  hardest problems, slowest</source>
+        <translation>最高 · 解决最难的问题，速度最慢</translation>
+    </message>
+    <message>
+        <source>MAX  ·  hardest problems, slowest  ·  extra credits</source>
+        <translation>最高 · 解决最难的问题，速度最慢 · 额外消耗积分</translation>
+    </message>
+    <message>
+        <source>STOPPING…</source>
+        <translation>正在停止…</translation>
+    </message>
+    <message>
+        <source>No AI model is set up — Settings &gt; LLM Config</source>
+        <translation>未配置 AI 模型，请前往“设置 &gt; LLM 配置”</translation>
+    </message>
+    <message>
+        <source>ENTER send · SHIFT+ENTER new line · / prompts · @ symbol or file · ESC stop</source>
+        <translation>Enter 发送 · Shift+Enter 换行 · / 提示词 · @ 标的或文件 · Esc 停止</translation>
+    </message>
+    <message>
+        <source>Enter sends · Shift+Enter starts a new line · / opens prompts · @ mentions a symbol, portfolio, watchlist or file · Esc stops a streaming answer · Ctrl+R regenerates</source>
+        <translation>Enter 发送 · Shift+Enter 换行 · / 打开提示词 · @ 引用标的、投资组合、自选股或文件 · Esc 停止生成 · Ctrl+R 重新生成</translation>
+    </message>
+    <message>
+        <source>≈ %1 tok</source>
+        <translation>约 %1 个词元</translation>
+    </message>
+    <message>
+        <source>About %1 tokens: your text (about 4 characters per token) and the attached files</source>
+        <translation>约 %1 个词元，包含输入文本（按每个词元约 4 个字符估算）和附件</translation>
+    </message>
+    <message>
+        <source>reply ≤ %1</source>
+        <translation>回复 ≤ %1</translation>
+    </message>
+    <message>
+        <source>The answer is limited to %1 tokens</source>
+        <translation>回复最多 %1 个词元</translation>
+    </message>
+    <message>
+        <source>Stop the answer (Esc)</source>
+        <translation>停止生成（Esc）</translation>
+    </message>
+    <message>
+        <source>Stopping the answer…</source>
+        <translation>正在停止生成…</translation>
+    </message>
+    <message>
+        <source>Stop the answer</source>
+        <translation>停止生成</translation>
+    </message>
+    <message>
+        <source>Send (Enter)</source>
+        <translation>发送（Enter）</translation>
+    </message>
+    <message>
+        <source>Set up an AI model first — Settings &gt; LLM Config</source>
+        <translation>请先在“设置 &gt; LLM 配置”中配置 AI 模型</translation>
+    </message>
+    <message>
+        <source>%1 — attached; its contents are read when you send. Click to remove it.</source>
+        <translation>已添加 %1，发送时才会读取内容。点击移除。</translation>
+    </message>
+    <message>
+        <source>linked</source>
+        <translation>已联动</translation>
+    </message>
+    <message>
+        <source>%1 — the linked symbol, sent as context with your next message. Click to stop sending it.</source>
+        <translation>联动标的 %1 将随下一条消息一起发送。点击取消发送。</translation>
+    </message>
+    <message>
+        <source>%1 — sent as context with your next message. Click to remove it.</source>
+        <translation>%1 将作为上下文随下一条消息一起发送。点击移除。</translation>
+    </message>
+    <message>
+        <source>Remove %1 from the next message</source>
+        <translation>从下一条消息中移除 %1</translation>
+    </message>
+    <message>
+        <source>Prompts</source>
+        <translation>提示词</translation>
+    </message>
+    <message>
+        <source>SAVED PROMPTS</source>
+        <translation>已保存的提示词</translation>
+    </message>
+    <message>
+        <source>Mention</source>
+        <translation>引用</translation>
+    </message>
+    <message>
+        <source>Pick a symbol, a portfolio, a watchlist or a file for your next message</source>
+        <translation>为下一条消息选择标的、投资组合、自选股或文件</translation>
+    </message>
+    <message>
+        <source>MENTION</source>
+        <translation>引用</translation>
+    </message>
+    <message>
+        <source>ESC closes</source>
+        <translation>Esc 关闭</translation>
+    </message>
+    <message>
+        <source>Symbol, company or ISIN</source>
+        <translation>标的代码、公司或 ISIN</translation>
+    </message>
+    <message>
+        <source>Symbol to mention</source>
+        <translation>要引用的标的</translation>
+    </message>
+    <message>
+        <source>Mention one of your portfolios — the model looks it up with its tools</source>
+        <translation>引用你的投资组合，模型会通过工具查询</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO ▸</source>
+        <translation>投资组合 ▸</translation>
+    </message>
+    <message>
+        <source>Mention a portfolio</source>
+        <translation>引用投资组合</translation>
+    </message>
+    <message>
+        <source>Mention one of your watchlists — the model looks it up with its tools</source>
+        <translation>引用你的自选股列表，模型会通过工具查询</translation>
+    </message>
+    <message>
+        <source>WATCHLIST ▸</source>
+        <translation>自选股 ▸</translation>
+    </message>
+    <message>
+        <source>Mention a watchlist</source>
+        <translation>引用自选股</translation>
+    </message>
+    <message>
+        <source>ATTACH FILE…</source>
+        <translation>添加文件…</translation>
+    </message>
+    <message>
+        <source>Attach a file to this message</source>
+        <translation>为此消息添加文件</translation>
+    </message>
+    <message>
+        <source>LOW</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>MEDIUM</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>HIGH</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>XHIGH</source>
+        <translation>极高</translation>
+    </message>
+    <message>
+        <source>MAX</source>
+        <translation>最高</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::aichat::AicContextRail</name>
+    <message>
+        <source>%1 B</source>
+        <translation>%1 B</translation>
+    </message>
+    <message>
+        <source>%1 KB</source>
+        <translation>%1 KB</translation>
+    </message>
+    <message>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <source>Could not read the portfolios</source>
+        <translation>无法读取投资组合</translation>
+    </message>
+    <message>
+        <source>No portfolios yet</source>
+        <translation>暂无投资组合</translation>
+    </message>
+    <message>
+        <source>Could not read the watchlists</source>
+        <translation>无法读取自选股</translation>
+    </message>
+    <message>
+        <source>No watchlists yet</source>
+        <translation>暂无自选股</translation>
+    </message>
+    <message>
+        <source>ATTACH</source>
+        <translation>添加附件</translation>
+    </message>
+    <message>
+        <source>≈ %1 tok</source>
+        <translation>约 %1 个词元</translation>
+    </message>
+    <message>
+        <source>Remove %1 from the next message</source>
+        <translation>从下一条消息中移除 %1</translation>
+    </message>
+    <message>
+        <source>SAVED PROMPTS</source>
+        <translation>已保存的提示词</translation>
+    </message>
+    <message>
+        <source>mentioned</source>
+        <translation>已引用</translation>
+    </message>
+    <message>
+        <source>portfolio · a reference the model looks up</source>
+        <translation>投资组合 · 供模型查询的引用</translation>
+    </message>
+    <message>
+        <source>watchlist · a reference the model looks up</source>
+        <translation>自选股 · 供模型查询的引用</translation>
+    </message>
+    <message>
+        <source>image · not sent (text-only chat)</source>
+        <translation>图片 · 未发送（仅支持文本）</translation>
+    </message>
+    <message>
+        <source>file · read when you send</source>
+        <translation>文件 · 发送时读取</translation>
+    </message>
+    <message>
+        <source>first %1 characters sent</source>
+        <translation>已发送前 %1 个字符</translation>
+    </message>
+    <message>
+        <source>CONTEXT</source>
+        <translation>上下文</translation>
+    </message>
+    <message>
+        <source>TOOLS</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>SESSION</source>
+        <translation>会话</translation>
+    </message>
+    <message>
+        <source>Context, tools and session</source>
+        <translation>上下文、工具和会话</translation>
+    </message>
+    <message>
+        <source>Context rail</source>
+        <translation>上下文侧栏</translation>
+    </message>
+    <message>
+        <source>+ ADD ▾</source>
+        <translation>+ 添加 ▾</translation>
+    </message>
+    <message>
+        <source>Attach a symbol, a portfolio, a watchlist or a file to your next message</source>
+        <translation>在下一条消息中附上标的、投资组合、自选股或文件</translation>
+    </message>
+    <message>
+        <source>Add context</source>
+        <translation>添加上下文</translation>
+    </message>
+    <message>
+        <source>LINKED</source>
+        <translation>已联动</translation>
+    </message>
+    <message>
+        <source>The symbol of this tab's symbol group</source>
+        <translation>此标签页所在联动组的标的</translation>
+    </message>
+    <message>
+        <source>Nothing attached — the model sees only the conversation.</source>
+        <translation>未添加附件，模型只能看到会话内容。</translation>
+    </message>
+    <message>
+        <source>SENT AS</source>
+        <translation>发送内容</translation>
+    </message>
+    <message>
+        <source>The exact lines your next message starts with (attached files follow their headers when you send)</source>
+        <translation>下一条消息开头的实际内容（发送时会在文件标题后附上文件内容）</translation>
+    </message>
+    <message>
+        <source>What the context adds to your next message</source>
+        <translation>下一条消息将附带的上下文</translation>
+    </message>
+    <message>
+        <source>MANAGE ›</source>
+        <translation>管理 ›</translation>
+    </message>
+    <message>
+        <source>Open MCP Servers to turn single tools on or off</source>
+        <translation>打开“MCP 服务器”逐个启用或停用工具</translation>
+    </message>
+    <message>
+        <source>Manage tools</source>
+        <translation>管理工具</translation>
+    </message>
+    <message>
+        <source>Per-tool on / off lives in MCP Servers.</source>
+        <translation>可在“MCP 服务器”中单独开关工具。</translation>
+    </message>
+    <message>
+        <source>COST</source>
+        <translation>费用</translation>
+    </message>
+    <message>
+        <source>MESSAGES</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <source>TOKENS</source>
+        <translation>词元</translation>
+    </message>
+    <message>
+        <source>AS OF</source>
+        <translation>截至</translation>
+    </message>
+    <message>
+        <source>LAST ANSWER</source>
+        <translation>上次回复</translation>
+    </message>
+    <message>
+        <source>MODELS</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>+ SAVE DRAFT</source>
+        <translation>+ 保存草稿</translation>
+    </message>
+    <message>
+        <source>Save the composer's text as a prompt</source>
+        <translation>将输入框中的文字保存为提示词</translation>
+    </message>
+    <message>
+        <source>Save the draft as a prompt</source>
+        <translation>将草稿保存为提示词</translation>
+    </message>
+    <message>
+        <source>No saved prompts — save the composer's text with SAVE DRAFT.</source>
+        <translation>暂无已保存的提示词。点击“保存草稿”即可保存输入框中的文字。</translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation>移除 %1</translation>
+    </message>
+    <message>
+        <source>ATTACHED</source>
+        <translation>已添加</translation>
+    </message>
+    <message>
+        <source>The linked symbol is sent with your next message — click to stop sending it</source>
+        <translation>联动标的将随下一条消息一起发送，点击取消发送</translation>
+    </message>
+    <message>
+        <source>Send the linked symbol with your next message</source>
+        <translation>随下一条消息发送联动标的</translation>
+    </message>
+    <message>
+        <source>Send the linked symbol</source>
+        <translation>发送联动标的</translation>
+    </message>
+    <message>
+        <source>attached</source>
+        <translation>已添加</translation>
+    </message>
+    <message>
+        <source>not attached</source>
+        <translation>未添加</translation>
+    </message>
+    <message>
+        <source>TOOLS OFF</source>
+        <translation>工具已关闭</translation>
+    </message>
+    <message>
+        <source>TOOLS ON</source>
+        <translation>工具已开启</translation>
+    </message>
+    <message>
+        <source>The model may call the terminal's tools (quotes, news, portfolios …) in this chat — click to turn them off</source>
+        <translation>模型可在此会话中调用终端工具（行情、新闻、投资组合等），点击关闭</translation>
+    </message>
+    <message>
+        <source>Tools are off: the model answers from the conversation only — click to turn them on</source>
+        <translation>工具已关闭，模型仅根据会话内容回答。点击开启</translation>
+    </message>
+    <message>
+        <source>Tools in this chat</source>
+        <translation>本次会话的工具</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>关</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>开</translation>
+    </message>
+    <message>
+        <source>NAV</source>
+        <translation>导航</translation>
+    </message>
+    <message>
+        <source>Turn tools on first — switching tabs is a tool</source>
+        <translation>请先开启工具，切换标签页也需要调用工具</translation>
+    </message>
+    <message>
+        <source>The model may also switch the terminal's tabs — click to keep it in place</source>
+        <translation>模型也可以切换终端标签页，点击禁止切换</translation>
+    </message>
+    <message>
+        <source>The model cannot switch tabs — click to allow it</source>
+        <translation>模型无法切换标签页，点击允许切换</translation>
+    </message>
+    <message>
+        <source>Navigation tools</source>
+        <translation>导航工具</translation>
+    </message>
+    <message>
+        <source>external</source>
+        <translation>外部</translation>
+    </message>
+    <message>
+        <source>%1 tools: %2</source>
+        <translation>%1 个工具：%2</translation>
+    </message>
+    <message>
+        <source>collapsed</source>
+        <translation>已折叠</translation>
+    </message>
+    <message>
+        <source>expanded</source>
+        <translation>已展开</translation>
+    </message>
+    <message>
+        <source>Hide the tool names</source>
+        <translation>隐藏工具名称</translation>
+    </message>
+    <message>
+        <source>Show the tool names</source>
+        <translation>显示工具名称</translation>
+    </message>
+    <message>
+        <source>No tools are available right now.</source>
+        <translation>目前没有可用工具。</translation>
+    </message>
+    <message>
+        <source>loading the tool catalogue…</source>
+        <translation>正在加载工具目录…</translation>
+    </message>
+    <message>
+        <source>Messages in this session</source>
+        <translation>本次会话的消息数</translation>
+    </message>
+    <message>
+        <source>%1 tokens in this session, as the services reported them</source>
+        <translation>根据服务商报告，本次会话使用了 %1 个词元</translation>
+    </message>
+    <message>
+        <source>in %1 / out %2 this run</source>
+        <translation>本次运行输入 %1 / 输出 %2</translation>
+    </message>
+    <message>
+        <source>The sum of the costs the services reported</source>
+        <translation>服务商报告的费用总和</translation>
+    </message>
+    <message>
+        <source>From sending to the final answer</source>
+        <translation>从发送到收到最终回复的时间</translation>
+    </message>
+    <message>
+        <source>Models that answered</source>
+        <translation>参与回复的模型</translation>
+    </message>
+    <message>
+        <source>Use the saved prompt %1</source>
+        <translation>使用已保存的提示词 %1</translation>
+    </message>
+    <message>
+        <source>Puts the prompt in the composer — nothing is sent</source>
+        <translation>将提示词填入输入框，不会发送</translation>
+    </message>
+    <message>
+        <source>Delete this saved prompt</source>
+        <translation>删除这条已保存的提示词</translation>
+    </message>
+    <message>
+        <source>Delete the saved prompt %1</source>
+        <translation>删除已保存的提示词 %1</translation>
+    </message>
+    <message>
+        <source>OFF</source>
+        <translation>关闭</translation>
+    </message>
+    <message numerus="yes">
+        <source>Context — %n item(s) sent with your next message</source>
+        <translation>
+            <numerusform>上下文 · 下一条消息将附带 %n 项</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Context — nothing attached</source>
+        <translation>上下文 · 未添加内容</translation>
+    </message>
+    <message numerus="yes">
+        <source>Tools — %n tool(s) the model may call</source>
+        <translation>
+            <numerusform>工具 · 模型可调用 %n 个工具</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Tools — off in this chat</source>
+        <translation>工具 · 本次会话已关闭工具</translation>
+    </message>
+    <message numerus="yes">
+        <source>Session — %n message(s)</source>
+        <translation>
+            <numerusform>会话 · %n 条消息</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Saved prompts — %n saved</source>
+        <translation>
+            <numerusform>提示词 · 已保存 %n 条</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Show the context section</source>
+        <translation>显示上下文</translation>
+    </message>
+    <message>
+        <source>Show the tools section</source>
+        <translation>显示工具</translation>
+    </message>
+    <message>
+        <source>Show the saved prompts</source>
+        <translation>显示已保存的提示词</translation>
+    </message>
+    <message>
+        <source>Show the session figures</source>
+        <translation>显示会话统计</translation>
+    </message>
+    <message>
+        <source>Symbol…</source>
+        <translation>标的代码…</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Watchlist</source>
+        <translation>自选股</translation>
+    </message>
+    <message>
+        <source>File…</source>
+        <translation>文件…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::aichat::AicSessionRail</name>
+    <message>
+        <source>SESSIONS</source>
+        <translation>会话</translation>
+    </message>
+    <message>
+        <source>Save as Markdown…</source>
+        <translation>另存为 Markdown…</translation>
+    </message>
+    <message>
+        <source>Copy as Markdown</source>
+        <translation>复制为 Markdown</translation>
+    </message>
+    <message>
+        <source>EXPORT</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Pin session</source>
+        <translation>置顶会话</translation>
+    </message>
+    <message>
+        <source>Unpin session</source>
+        <translation>取消置顶</translation>
+    </message>
+    <message>
+        <source>Wait for the answer to finish (or stop it) to switch sessions</source>
+        <translation>请等待回复完成或停止生成后再切换会话</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n message(s)</source>
+        <translation>
+            <numerusform>%n 条消息</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>answering</source>
+        <translation>正在回复</translation>
+    </message>
+    <message>
+        <source>new answer</source>
+        <translation>新回复</translation>
+    </message>
+    <message>
+        <source>pinned</source>
+        <translation>已置顶</translation>
+    </message>
+    <message>
+        <source>No conversations yet</source>
+        <translation>暂无会话</translation>
+    </message>
+    <message>
+        <source>No session matches the search</source>
+        <translation>没有匹配的会话</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n msg</source>
+        <translation>
+            <numerusform>%n 条消息</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>New chat (Ctrl+N)</source>
+        <translation>新建会话（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>New chat</source>
+        <translation>新建会话</translation>
+    </message>
+    <message>
+        <source>Search sessions</source>
+        <translation>搜索会话</translation>
+    </message>
+    <message>
+        <source>Every word must appear in the title or the last message · Down moves into the list · Enter opens the first match</source>
+        <translation>每个关键词都须出现在标题或最后一条消息中 · ↓ 进入列表 · Enter 打开首个匹配项</translation>
+    </message>
+    <message>
+        <source>Sessions</source>
+        <translation>会话</translation>
+    </message>
+    <message>
+        <source>Enter opens the session · F2 renames · Del deletes · the context menu has more</source>
+        <translation>Enter 打开会话 · F2 重命名 · Del 删除 · 右键查看更多操作</translation>
+    </message>
+    <message>
+        <source>RENAME</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>PIN</source>
+        <translation>置顶</translation>
+    </message>
+    <message>
+        <source>UNPIN</source>
+        <translation>取消置顶</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Rename session</source>
+        <translation>重命名会话</translation>
+    </message>
+    <message>
+        <source>Export session</source>
+        <translation>导出会话</translation>
+    </message>
+    <message>
+        <source>Delete session</source>
+        <translation>删除会话</translation>
+    </message>
+    <message>
+        <source>Select a session first</source>
+        <translation>请先选择会话</translation>
+    </message>
+    <message>
+        <source>Rename this session (F2)</source>
+        <translation>重命名此会话（F2）</translation>
+    </message>
+    <message>
+        <source>Keep this session at the top of the list</source>
+        <translation>将此会话置于列表顶部</translation>
+    </message>
+    <message>
+        <source>Unpin this session</source>
+        <translation>取消置顶此会话</translation>
+    </message>
+    <message>
+        <source>Save or copy this session as Markdown</source>
+        <translation>将此会话保存或复制为 Markdown</translation>
+    </message>
+    <message>
+        <source>Delete this session and all of its messages (Del) — you are asked first</source>
+        <translation>删除此会话及其全部消息（Del），删除前会要求确认</translation>
+    </message>
+    <message>
+        <source>Rename…  (F2)</source>
+        <translation>重命名…（F2）</translation>
+    </message>
+    <message>
+        <source>Pin</source>
+        <translation>置顶</translation>
+    </message>
+    <message>
+        <source>Unpin</source>
+        <translation>取消置顶</translation>
+    </message>
+    <message>
+        <source>Export as Markdown…</source>
+        <translation>导出为 Markdown…</translation>
+    </message>
+    <message>
+        <source>Delete…  (Del)</source>
+        <translation>删除…（Del）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::aichat::AicStartPage</name>
+    <message>
+        <source>Choose a provider and a model in Settings &gt; LLM Config. AI Chat sends what you type to that model — nothing is sent until you press Send.</source>
+        <translation>请在“设置 &gt; LLM 配置”中选择服务商和模型。点击“发送”后，AI 对话才会将输入内容发送给该模型。</translation>
+    </message>
+    <message>
+        <source>Choose a local agent or set up a provider.</source>
+        <translation>请选择本机 Harness 或配置服务商。</translation>
+    </message>
+    <message>
+        <source>Choose local agent</source>
+        <translation>选择本机 Harness</translation>
+    </message>
+    <message>
+        <source>AI RESEARCH DESK</source>
+        <translation>AI 研究台</translation>
+    </message>
+    <message>
+        <source>Ask about markets, companies, your portfolio or macro data. Answers can use the terminal's tools; nothing is sent until you press Send.</source>
+        <translation>询问市场、公司、投资组合或宏观数据。AI 可调用终端工具作答，点击“发送”后才会发送内容。</translation>
+    </message>
+    <message>
+        <source>RECENT SESSIONS</source>
+        <translation>最近会话</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise — multi-agent research for firms, AI credits included:</source>
+        <translation>Fincept Terminal 企业版 · 面向机构的多智能体研究，含 AI 积分：</translation>
+    </message>
+    <message>
+        <source>Discuss custom requirements ↗</source>
+        <translation>洽谈定制需求 ↗</translation>
+    </message>
+    <message>
+        <source>Opens a page to arrange a meeting with the Fincept team about custom requirements or a partnership</source>
+        <translation>打开预约页面，与 Fincept 团队讨论定制需求或合作</translation>
+    </message>
+    <message>
+        <source>AI Chat start page</source>
+        <translation>AI 对话首页</translation>
+    </message>
+    <message>
+        <source>Puts this prompt in the composer — nothing is sent until you press Send</source>
+        <translation>将此提示词填入输入框，点击“发送”后才会发送</translation>
+    </message>
+    <message>
+        <source>Open this session</source>
+        <translation>打开此会话</translation>
+    </message>
+    <message>
+        <source>Open this session · last change %1</source>
+        <translation>打开此会话 · 最后更新于 %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::aichat::AicTranscriptView</name>
+    <message>
+        <source>TOOLS</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>AI Chat</source>
+        <translation>AI 对话</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>LLM SETTINGS</source>
+        <translation>LLM 设置</translation>
+    </message>
+    <message>
+        <source>MODEL SETTINGS</source>
+        <translation>模型设置</translation>
+    </message>
+    <message>
+        <source>VIEW PLANS</source>
+        <translation>查看套餐</translation>
+    </message>
+    <message>
+        <source>ANOTHER MODEL</source>
+        <translation>其他模型</translation>
+    </message>
+    <message>
+        <source>ANSWER WITH %1</source>
+        <translation>使用 %1 回复</translation>
+    </message>
+    <message>
+        <source>OPEN SETTINGS</source>
+        <translation>打开设置</translation>
+    </message>
+    <message>
+        <source>Streaming</source>
+        <translation>正在生成</translation>
+    </message>
+    <message>
+        <source>Tool calls</source>
+        <translation>工具调用</translation>
+    </message>
+    <message>
+        <source>no reason given</source>
+        <translation>未提供原因</translation>
+    </message>
+    <message>
+        <source>%1 of %2 failed: %3</source>
+        <translation>共 %2 项，%1 项失败：%3</translation>
+    </message>
+    <message>
+        <source>failed: %1</source>
+        <translation>失败：%1</translation>
+    </message>
+    <message>
+        <source>background job %1</source>
+        <translation>后台任务 %1</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>最新</translation>
+    </message>
+    <message>
+        <source>Jump to the newest content</source>
+        <translation>跳到最新内容</translation>
+    </message>
+    <message>
+        <source>New content below. Click or press End to jump to it.</source>
+        <translation>下方有新内容。点击或按 End 跳转。</translation>
+    </message>
+    <message>
+        <source>Copied %1 characters</source>
+        <translation>已复制 %1 个字符</translation>
+    </message>
+    <message>
+        <source>AI Chat answer</source>
+        <translation>AI 对话回复</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Regenerate</source>
+        <translation>重新生成</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Edit &amp;&amp; resend</source>
+        <translation>编辑并重发</translation>
+    </message>
+    <message>
+        <source>Quote</source>
+        <translation>引用</translation>
+    </message>
+    <message>
+        <source>Add to report</source>
+        <translation>添加到报告</translation>
+    </message>
+    <message>
+        <source>Hide reasoning</source>
+        <translation>隐藏推理过程</translation>
+    </message>
+    <message>
+        <source>Show reasoning</source>
+        <translation>显示推理过程</translation>
+    </message>
+    <message>
+        <source>Show or hide tool calls</source>
+        <translation>显示或隐藏工具调用</translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation>链接</translation>
+    </message>
+    <message>
+        <source>Research %1</source>
+        <translation>研究 %1</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy this turn</source>
+        <translation>复制本轮内容</translation>
+    </message>
+    <message>
+        <source>Copy this turn as Markdown (Ctrl+C)</source>
+        <translation>将本轮内容复制为 Markdown（Ctrl+C）</translation>
+    </message>
+    <message>
+        <source>REGENERATE</source>
+        <translation>重新生成</translation>
+    </message>
+    <message>
+        <source>Regenerate the answer</source>
+        <translation>重新生成回复</translation>
+    </message>
+    <message>
+        <source>Ask again for a new answer (Ctrl+R). Uses the model again.</source>
+        <translation>再次调用模型获取新回复（Ctrl+R）。</translation>
+    </message>
+    <message>
+        <source>Retry the request</source>
+        <translation>重试请求</translation>
+    </message>
+    <message>
+        <source>Send the request again (Ctrl+R). Uses the model again.</source>
+        <translation>重新发送请求（Ctrl+R），将再次调用模型。</translation>
+    </message>
+    <message>
+        <source>EDIT &amp;&amp; RESEND</source>
+        <translation>编辑并重发</translation>
+    </message>
+    <message>
+        <source>Edit and resend</source>
+        <translation>编辑并重发</translation>
+    </message>
+    <message>
+        <source>Put this message into the composer to edit it (nothing is sent)</source>
+        <translation>将消息放入输入框编辑（不会发送）</translation>
+    </message>
+    <message>
+        <source>REPORT</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>Add this answer to a report</source>
+        <translation>将此回复添加到报告</translation>
+    </message>
+    <message>
+        <source>QUOTE</source>
+        <translation>引用</translation>
+    </message>
+    <message>
+        <source>Quote in the composer</source>
+        <translation>在输入框中引用</translation>
+    </message>
+    <message>
+        <source>Quote this turn in the composer</source>
+        <translation>在输入框中引用本轮内容</translation>
+    </message>
+    <message>
+        <source>YOU</source>
+        <translation>你</translation>
+    </message>
+    <message>
+        <source>NOTICE</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>SYSTEM</source>
+        <translation>系统</translation>
+    </message>
+    <message>
+        <source>%1 tok</source>
+        <translation>%1 个词元</translation>
+    </message>
+    <message>
+        <source>%1 in · %2 out</source>
+        <translation>输入 %1 · 输出 %2</translation>
+    </message>
+    <message>
+        <source>STREAMING</source>
+        <translation>正在生成</translation>
+    </message>
+    <message>
+        <source>STOPPED</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>SUPERSEDED — REGENERATED BELOW</source>
+        <translation>已替换 · 重新生成的回复见下方</translation>
+    </message>
+    <message>
+        <source>REASONING · %1 chars</source>
+        <translation>推理过程 · %1 个字符</translation>
+    </message>
+    <message>
+        <source>THINKING</source>
+        <translation>思考中</translation>
+    </message>
+    <message>
+        <source>The model's reasoning before the answer</source>
+        <translation>模型在作答前的推理过程</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n call(s)</source>
+        <translation>
+            <numerusform>调用 %n 次</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n failed</source>
+        <translation>
+            <numerusform>%n 项失败</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n in background</source>
+        <translation>
+            <numerusform>%n 项在后台运行</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>Hide tool calls</source>
+        <translation>隐藏工具调用</translation>
+    </message>
+    <message>
+        <source>Show tool calls</source>
+        <translation>显示工具调用</translation>
+    </message>
+    <message>
+        <source>Tools the model called for this answer</source>
+        <translation>模型本次回复调用的工具</translation>
+    </message>
+    <message>
+        <source>truncated</source>
+        <translation>已截断</translation>
+    </message>
+    <message>
+        <source>Attached file</source>
+        <translation>附件</translation>
+    </message>
+    <message>
+        <source>Attached file (cut to the first part when sent)</source>
+        <translation>附件（发送时仅保留开头部分）</translation>
+    </message>
+    <message>
+        <source>Linked symbol</source>
+        <translation>联动标的</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>标的代码</translation>
+    </message>
+    <message>
+        <source>Portfolio · %1</source>
+        <translation>投资组合 · %1</translation>
+    </message>
+    <message>
+        <source>Watchlist · %1</source>
+        <translation>自选股 · %1</translation>
+    </message>
+    <message>
+        <source>Open %1 in Equity Research</source>
+        <translation>在个股研究中打开 %1</translation>
+    </message>
+    <message>
+        <source>rendering…</source>
+        <translation>正在渲染…</translation>
+    </message>
+    <message>
+        <source>Stopped before any answer.</source>
+        <translation>已停止，尚未收到回复。</translation>
+    </message>
+    <message>
+        <source>Empty response — the model returned no content.</source>
+        <translation>回复为空，模型没有返回内容。</translation>
+    </message>
+    <message>
+        <source>Send the request again. Uses the model again.</source>
+        <translation>重新发送请求，将再次调用模型。</translation>
+    </message>
+    <message>
+        <source>Uses the model again</source>
+        <translation>将再次调用模型</translation>
+    </message>
+    <message>
+        <source>SOURCES</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Open source %1: %2</source>
+        <translation>打开来源 %1：%2</translation>
+    </message>
+    <message>
+        <source>Conversation transcript</source>
+        <translation>会话记录</translation>
+    </message>
+    <message>
+        <source>Link not opened: only web and mail links open from answers.</source>
+        <translation>未打开链接。回复中只允许打开网页和邮件链接。</translation>
+    </message>
+    <message>
+        <source>Copy symbol</source>
+        <translation>复制标的代码</translation>
+    </message>
+    <message>
+        <source>Open link</source>
+        <translation>打开链接</translation>
+    </message>
+    <message>
+        <source>Copy link address</source>
+        <translation>复制链接地址</translation>
+    </message>
+    <message>
+        <source>Copy selection</source>
+        <translation>复制选中内容</translation>
+    </message>
+    <message>
+        <source>Copy turn</source>
+        <translation>复制本轮内容</translation>
+    </message>
+    <message>
+        <source>Nothing to regenerate right now.</source>
+        <translation>目前没有可重新生成的回复。</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>CODE</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Copy code</source>
+        <translation>复制代码</translation>
+    </message>
+    <message>
+        <source>Copy this code block</source>
+        <translation>复制此代码块</translation>
+    </message>
+    <message>
+        <source>OPEN IN CODE TAB</source>
+        <translation>在代码页打开</translation>
+    </message>
+    <message>
+        <source>Open in the Code tab</source>
+        <translation>在代码标签页中打开</translation>
+    </message>
+    <message>
+        <source>Open this Python code in the Code tab (nothing runs by itself)</source>
+        <translation>在代码标签页中打开此 Python 代码（不会自动运行）</translation>
+    </message>
+    <message>
+        <source>Scroll the table sideways</source>
+        <translation>横向滚动表格</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>COPY CSV</source>
+        <translation>复制 CSV</translation>
+    </message>
+    <message>
+        <source>Copy the table as CSV</source>
+        <translation>将表格复制为 CSV</translation>
+    </message>
+    <message>
+        <source>Copy this table to the clipboard as CSV</source>
+        <translation>将此表格以 CSV 格式复制到剪贴板</translation>
+    </message>
+    <message>
+        <source>HIDE CHART</source>
+        <translation>隐藏图表</translation>
+    </message>
+    <message>
+        <source>Hide the chart</source>
+        <translation>隐藏图表</translation>
+    </message>
+    <message>
+        <source>CHART</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Chart these figures</source>
+        <translation>将这些数据绘制成图表</translation>
+    </message>
+    <message>
+        <source>Chart the figures of this block (local data only)</source>
+        <translation>将此处数据绘制成图表（仅用本地数据）</translation>
+    </message>
+    <message numerus="yes">
+        <source>Copied the table as CSV (%n row(s))</source>
+        <translation>
+            <numerusform>已将表格复制为 CSV（%n 行）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing in this block to chart.</source>
+        <translation>此处没有可绘图的数据。</translation>
+    </message>
+    <message>
+        <source>Chart of this block</source>
+        <translation>本段图表</translation>
+    </message>
+</context>
+<context>
     <name>McpMarketplace</name>
     <message>
         <source>HTTP fetch and web content retrieval — lets the AI read any URL.</source>
@@ -172763,293 +175537,6 @@ Extra focus: &lt;FOCUS&gt;.</source>
     <message>
         <source>%1 events recorded — from now on only questions, approvals, errors and the result are kept. The run continues.</source>
         <translation>已记录 %1 个事件。此后仅保留问题、审批、错误和结果。运行将继续。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::feeds::FeedCardView</name>
-    <message>
-        <source>just now</source>
-        <translation>刚刚</translation>
-    </message>
-    <message>
-        <source>%1m ago</source>
-        <translation>%1 分钟前</translation>
-    </message>
-    <message>
-        <source>%1h ago</source>
-        <translation>%1 小时前</translation>
-    </message>
-    <message>
-        <source>%1d ago</source>
-        <translation>%1 天前</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::feeds::FeedConfigDialog</name>
-    <message>
-        <source>Time</source>
-        <translation>时间</translation>
-    </message>
-    <message>
-        <source>Add Feed</source>
-        <translation>添加订阅源</translation>
-    </message>
-    <message>
-        <source>Edit Feed</source>
-        <translation>编辑订阅源</translation>
-    </message>
-    <message>
-        <source> s</source>
-        <translation> 秒</translation>
-    </message>
-    <message>
-        <source>Cards</source>
-        <translation>卡片</translation>
-    </message>
-    <message>
-        <source>Table</source>
-        <translation>表格</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>自动</translation>
-    </message>
-    <message>
-        <source>Manual</source>
-        <translation>手动</translation>
-    </message>
-    <message>
-        <source>Store history (offline cache + past items)</source>
-        <translation>保存历史记录（离线缓存和过往条目）</translation>
-    </message>
-    <message>
-        <source>Keep fetched items in the local database so they show when the feed is unreachable, and can be queried later.</source>
-        <translation>将已获取的条目保存到本地数据库，以便在无法连接订阅源时查看，也方便日后查询。</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation>名称</translation>
-    </message>
-    <message>
-        <source>URL</source>
-        <translation>网址</translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <translation>刷新间隔</translation>
-    </message>
-    <message>
-        <source>Display</source>
-        <translation>显示方式</translation>
-    </message>
-    <message>
-        <source>Parse</source>
-        <translation>解析方式</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>格式</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>记录</translation>
-    </message>
-    <message>
-        <source>The repeating tag/element that marks one entry (auto-filled by Discover).</source>
-        <translation>标识单条记录的重复标签或元素。探测字段时会自动填入。</translation>
-    </message>
-    <message>
-        <source>🔍 Discover fields from feed</source>
-        <translation>🔍 探测订阅源字段</translation>
-    </message>
-    <message>
-        <source>Pick what each tag is, rename it, or remove it. Add your own with “+ Add field”.</source>
-        <translation>为各标签选择用途、重命名或移除标签。点击“+ 添加字段”可自行添加。</translation>
-    </message>
-    <message>
-        <source>+ Add field</source>
-        <translation>+ 添加字段</translation>
-    </message>
-    <message>
-        <source>Test / Preview</source>
-        <translation>测试 / 预览</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>删除</translation>
-    </message>
-    <message>
-        <source>Delete feed</source>
-        <translation>删除订阅源</translation>
-    </message>
-    <message>
-        <source>Delete this feed and its stored history? This cannot be undone.</source>
-        <translation>确认删除此订阅源及其已保存的历史记录吗？此操作无法撤销。</translation>
-    </message>
-    <message>
-        <source>Enter the address of the feed you want to add.</source>
-        <translation>请输入要添加的订阅源地址。</translation>
-    </message>
-    <message>
-        <source>URL required</source>
-        <translation>请填写网址</translation>
-    </message>
-    <message>
-        <source>Feed name</source>
-        <translation>订阅源名称</translation>
-    </message>
-    <message>
-        <source>Feed URL</source>
-        <translation>订阅源网址</translation>
-    </message>
-    <message>
-        <source>Refresh interval in seconds</source>
-        <translation>刷新间隔（秒）</translation>
-    </message>
-    <message>
-        <source>Display mode</source>
-        <translation>显示模式</translation>
-    </message>
-    <message>
-        <source>Parse mode</source>
-        <translation>解析模式</translation>
-    </message>
-    <message>
-        <source>Feed format</source>
-        <translation>订阅源格式</translation>
-    </message>
-    <message>
-        <source>Column</source>
-        <translation>表格列</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>标题</translation>
-    </message>
-    <message>
-        <source>Summary</source>
-        <translation>摘要</translation>
-    </message>
-    <message>
-        <source>Link</source>
-        <translation>链接</translation>
-    </message>
-    <message>
-        <source>Title/Summary/Link/Time feed the card view; Column shows only in the table.</source>
-        <translation>卡片显示标题、摘要、链接和时间。选择“表格列”后，该字段仅在表格中显示。</translation>
-    </message>
-    <message>
-        <source>Display name</source>
-        <translation>显示名称</translation>
-    </message>
-    <message>
-        <source>Which feed tag to read this from.</source>
-        <translation>选择要读取此字段的订阅源标签。</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>移除</translation>
-    </message>
-    <message>
-        <source>Discovering…</source>
-        <translation>正在探测…</translation>
-    </message>
-    <message>
-        <source>e.g. %1</source>
-        <translation>例如：%1</translation>
-    </message>
-    <message>
-        <source>✗ Enter a feed URL first.</source>
-        <translation>✗ 请先输入订阅源网址。</translation>
-    </message>
-    <message>
-        <source>Testing…</source>
-        <translation>正在测试…</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::feeds::FeedMonitor</name>
-    <message>
-        <source>Fetching…</source>
-        <translation>正在获取…</translation>
-    </message>
-    <message>
-        <source>Access denied / not a feed</source>
-        <translation>访问被拒绝或该地址不是订阅源</translation>
-    </message>
-    <message>
-        <source>No items parsed</source>
-        <translation>未解析出任何条目</translation>
-    </message>
-    <message>
-        <source>Updated</source>
-        <translation>已更新</translation>
-    </message>
-    <message>
-        <source>%1 items</source>
-        <translation>%1 条记录</translation>
-    </message>
-    <message>
-        <source>%1 tags found</source>
-        <translation>发现 %1 个标签</translation>
-    </message>
-    <message>
-        <source>Couldn't read the feed structure</source>
-        <translation>无法读取订阅源结构</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::feeds::FeedPanel</name>
-    <message>
-        <source>FEEDS</source>
-        <translation>订阅源</translation>
-    </message>
-    <message>
-        <source>+ Add Feed</source>
-        <translation>+ 添加订阅源</translation>
-    </message>
-    <message>
-        <source>No feeds configured.
-Click “+ Add Feed”.</source>
-        <translation>尚未配置订阅源。
-点击“+ 添加订阅源”。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::feeds::FeedTableView</name>
-    <message>
-        <source>Time</source>
-        <translation>时间</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <translation>标题</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::feeds::FeedView</name>
-    <message>
-        <source>Refresh now</source>
-        <translation>立即刷新</translation>
-    </message>
-    <message>
-        <source>Pop out</source>
-        <translation>在独立窗口中打开</translation>
-    </message>
-    <message>
-        <source>Configure</source>
-        <translation>配置</translation>
-    </message>
-    <message>
-        <source>Dock back into panel</source>
-        <translation>移回面板</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::feeds::FloatingFeedWindow</name>
-    <message>
-        <source>Feed — %1</source>
-        <translation>订阅源 — %1</translation>
     </message>
 </context>
 <context>
@@ -175344,157 +177831,6 @@ Use it only for a task you would run yourself in a terminal. Continue?</source>
     </message>
 </context>
 <context>
-    <name>fincept::ui::ModelBadge</name>
-    <message>
-        <source>Use %1 for terminal AI?</source>
-        <translation>要让 %1 回答终端 AI 请求吗？</translation>
-    </message>
-    <message>
-        <source>Terminal AI answered by %1 sends your data to %2.</source>
-        <translation>使用 %1 回答终端 AI 请求会将你的数据发送给 %2。</translation>
-    </message>
-    <message>
-        <source>Allow — send to %1</source>
-        <translation>允许发送给 %1</translation>
-    </message>
-    <message>
-        <source>Your conversation and data the agent reads through terminal tools, such as watchlists, portfolio and order details, go to %1. The agent uses your configured subscription or API sign-in and launch policy. API use may be billed by %1.
-
-You can withdraw this any time in Settings › LLM Configuration › Terminal AI.</source>
-        <translation>你的会话以及智能体通过终端工具读取的数据（如自选股、投资组合和订单详情）会发送给 %1。智能体将按你的配置使用订阅或 API 登录，并遵循启动策略。%1 可能对 API 使用收费。
-
-你可以随时在“设置 › LLM 配置 › 终端 AI”中撤销授权。</translation>
-    </message>
-    <message>
-        <source>Your messages, the conversation so far and whatever %1 reads through the terminal's tools — the screens, tables, watchlists, portfolio and order details you have open — go to %2 and are billed to your %2 API key. Fincept does not receive them.
-
-Terminal AI uses %1 only while it signs in with an API key, never with a personal subscription. Features that send your financial data (Chat Mode tasks, Alpha Arena) still need their own switch.
-
-You can withdraw this any time in Settings › LLM Configuration › Terminal AI.</source>
-        <translation>你的消息、此前的会话内容以及 %1 通过终端工具读取的所有内容（包括已打开的页面、表格、自选股、投资组合和订单详情）都会发送给 %2，费用计入你的 %2 API 密钥。Fincept 不会收到这些数据。
-
-终端 AI 仅在 %1 使用 API 密钥登录时才会调用它，绝不会使用个人订阅。涉及发送财务数据的功能（Chat Mode 任务、Alpha Arena）仍需单独开启。
-
-你可以随时在“设置 › LLM 配置 › 终端 AI”中撤销授权。</translation>
-    </message>
-    <message>
-        <source>your choice for this feature</source>
-        <translation>您为此功能选择的模型</translation>
-    </message>
-    <message>
-        <source>your connected harness (Auto)</source>
-        <translation>已连接的智能体工具（自动）</translation>
-    </message>
-    <message>
-        <source>your default profile (Auto)</source>
-        <translation>默认配置（自动）</translation>
-    </message>
-    <message>
-        <source>your active API provider (Auto)</source>
-        <translation>当前 API 提供商（自动）</translation>
-    </message>
-    <message>
-        <source>nothing else is configured (Auto)</source>
-        <translation>未配置其他选项（自动）</translation>
-    </message>
-    <message>
-        <source>No AI model configured</source>
-        <translation>尚未配置 AI 模型</translation>
-    </message>
-    <message>
-        <source>Fincept LLM</source>
-        <translation>Fincept LLM</translation>
-    </message>
-    <message>
-        <source>%1 is answered by %2 — %3.</source>
-        <translation>%1 由 %2 回答，%3。</translation>
-    </message>
-    <message>
-        <source>Fincept LLM uses your Fincept credits.</source>
-        <translation>Fincept LLM 会消耗 Fincept 积分。</translation>
-    </message>
-    <message>
-        <source>Not used: %1</source>
-        <translation>未使用：%1</translation>
-    </message>
-    <message>
-        <source>Click to choose the model for this feature.</source>
-        <translation>点击为此功能选择模型。</translation>
-    </message>
-    <message>
-        <source>Model: %1</source>
-        <translation>模型：%1</translation>
-    </message>
-    <message>
-        <source>Auto — %1</source>
-        <translation>自动 · %1</translation>
-    </message>
-    <message>
-        <source>The terminal's rule: your choice → your selected harness → your API provider.</source>
-        <translation>终端优先顺序：您的选择 → 所选智能体工具 → API 提供商。</translation>
-    </message>
-    <message>
-        <source>The terminal's rule: your choice → your connected harness → your API provider → Fincept LLM.</source>
-        <translation>终端优先顺序：您的选择 → 已连接的智能体工具 → API 提供商 → Fincept LLM。</translation>
-    </message>
-    <message>
-        <source>Agent harnesses</source>
-        <translation>智能体工具</translation>
-    </message>
-    <message>
-        <source>%1 — not available for this feature</source>
-        <translation>%1 不适用于此功能</translation>
-    </message>
-    <message>
-        <source>CLI default</source>
-        <translation>命令行默认值</translation>
-    </message>
-    <message>
-        <source>default effort</source>
-        <translation>默认推理强度</translation>
-    </message>
-    <message>
-        <source>%1 — needs your OK…</source>
-        <translation>%1 需要您确认…</translation>
-    </message>
-    <message>
-        <source>    Use an API key with %1…</source>
-        <translation>    为 %1 使用 API 密钥…</translation>
-    </message>
-    <message>
-        <source>No harness installed (Claude Code, Codex)</source>
-        <translation>尚未安装智能体工具（Claude Code、Codex）</translation>
-    </message>
-    <message>
-        <source>API providers</source>
-        <translation>API 提供商</translation>
-    </message>
-    <message>
-        <source>This profile has no API key.</source>
-        <translation>此配置未设置 API 密钥。</translation>
-    </message>
-    <message>
-        <source>%1 · %2 (active provider)</source>
-        <translation>%1 · %2（当前提供商）</translation>
-    </message>
-    <message>
-        <source>default model</source>
-        <translation>默认模型</translation>
-    </message>
-    <message>
-        <source>The active provider has no API key.</source>
-        <translation>当前提供商未设置 API 密钥。</translation>
-    </message>
-    <message>
-        <source>Fincept LLM (uses credits)</source>
-        <translation>Fincept LLM（消耗积分）</translation>
-    </message>
-    <message>
-        <source>Model settings…</source>
-        <translation>模型设置…</translation>
-    </message>
-</context>
-<context>
     <name>SystemViewPanel</name>
     <message>
         <source>Agents: %1  |  Cache entries: %2</source>
@@ -175937,3512 +178273,1176 @@ Map each relevant event (conflicts, sanctions, elections, trade measures, shippi
     </message>
 </context>
 <context>
-    <name>FormulaEngine</name>
+    <name>Placeholder</name>
     <message>
-        <source>The result is not a finite number</source>
-        <translation>结果不是有限数</translation>
-    </message>
-    <message>
-        <source>Typed error value</source>
-        <translation>手动输入的错误值</translation>
-    </message>
-    <message>
-        <source>Invalid reference after sheet name '%1'</source>
-        <translation>工作表名称“%1”后的引用无效</translation>
-    </message>
-    <message>
-        <source>Unterminated text literal</source>
-        <translation>文本缺少结束引号</translation>
-    </message>
-    <message>
-        <source>Unknown error value</source>
-        <translation>未知错误值</translation>
-    </message>
-    <message>
-        <source>Invalid number</source>
-        <translation>数字无效</translation>
-    </message>
-    <message>
-        <source>Invalid sheet reference</source>
-        <translation>工作表引用无效</translation>
-    </message>
-    <message>
-        <source>Invalid reference '%1'</source>
-        <translation>引用“%1”无效</translation>
-    </message>
-    <message>
-        <source>Unexpected character '%1'</source>
-        <translation>意外字符“%1”</translation>
-    </message>
-    <message>
-        <source>Unexpected '%1'</source>
-        <translation>此处不应出现“%1”</translation>
-    </message>
-    <message>
-        <source>end of formula</source>
-        <translation>公式末尾</translation>
-    </message>
-    <message>
-        <source>Formula is nested too deeply</source>
-        <translation>公式嵌套层数过多</translation>
-    </message>
-    <message>
-        <source>A row reference needs a range, e.g. 1:3</source>
-        <translation>行引用需要指定范围，例如 1:3</translation>
-    </message>
-    <message>
-        <source>Invalid range</source>
-        <translation>范围无效</translation>
-    </message>
-    <message>
-        <source>A column reference needs a range, e.g. A:C</source>
-        <translation>列引用需要指定范围，例如 A:C</translation>
-    </message>
-    <message>
-        <source>Expected ',' or ')' in %1(...)</source>
-        <translation>%1(...) 中应有逗号“,”或右括号“)”</translation>
-    </message>
-    <message>
-        <source>Missing ')'</source>
-        <translation>缺少右括号“)”</translation>
-    </message>
-    <message>
-        <source>Empty formula</source>
-        <translation>公式为空</translation>
-    </message>
-    <message>
-        <source>Invalid formula</source>
-        <translation>公式无效</translation>
-    </message>
-    <message>
-        <source>"%1" is not a number</source>
-        <translation>“%1”不是数字</translation>
-    </message>
-    <message>
-        <source>"%1" is not TRUE/FALSE</source>
-        <translation>“%1”不是 TRUE 或 FALSE</translation>
-    </message>
-    <message>
-        <source>Unknown name: %1</source>
-        <translation>未知名称：%1</translation>
-    </message>
-    <message>
-        <source>A range can't be used as a single value here</source>
-        <translation>此处不能将区域用作单个值</translation>
-    </message>
-    <message>
-        <source>Unknown sheet: %1</source>
-        <translation>未知工作表：%1</translation>
-    </message>
-    <message>
-        <source>Range is too large</source>
-        <translation>区域过大</translation>
-    </message>
-    <message>
-        <source>Division by zero</source>
-        <translation>除数为零</translation>
-    </message>
-    <message>
-        <source>Zero raised to a negative power</source>
-        <translation>零的指数不能为负数</translation>
-    </message>
-    <message>
-        <source>Negative number raised to a fractional power</source>
-        <translation>负数的指数不能为分数</translation>
-    </message>
-    <message>
-        <source>Unknown function: %1</source>
-        <translation>未知函数：%1</translation>
-    </message>
-    <message>
-        <source>%1 takes %2 argument(s), got %3</source>
-        <translation>%1 需要 %2 个参数，实际传入 %3 个</translation>
-    </message>
-    <message>
-        <source>at least %1</source>
-        <translation>至少 %1</translation>
-    </message>
-    <message>
-        <source>Not enough numbers</source>
-        <translation>数值不足</translation>
-    </message>
-    <message>
-        <source>The lookup table must be a range</source>
-        <translation>查找表必须是单元格区域</translation>
-    </message>
-    <message>
-        <source>Index must be at least 1</source>
-        <translation>索引必须至少为 1</translation>
-    </message>
-    <message>
-        <source>Index is outside the lookup table</source>
-        <translation>索引超出查找表范围</translation>
-    </message>
-    <message>
-        <source>No match for %1</source>
-        <translation>找不到与 %1 匹配的值</translation>
-    </message>
-    <message>
-        <source>The criteria range must be a range</source>
-        <translation>条件区域必须是单元格区域</translation>
-    </message>
-    <message>
-        <source>The sum range must be a range</source>
-        <translation>求和区域必须是单元格区域</translation>
-    </message>
-    <message>
-        <source>No cells matched the criteria</source>
-        <translation>没有符合条件的单元格</translation>
-    </message>
-    <message>
-        <source>Values and dates must be the same size</source>
-        <translation>数值和日期数量必须相同</translation>
-    </message>
-    <message>
-        <source>"%1" is not a date</source>
-        <translation>“%1”不是日期</translation>
-    </message>
-    <message>
-        <source>No cash flows</source>
-        <translation>没有现金流</translation>
-    </message>
-    <message>
-        <source>A date precedes the first date</source>
-        <translation>存在早于首个日期的日期</translation>
-    </message>
-    <message>
-        <source>No numbers to average</source>
-        <translation>没有可求平均值的数值</translation>
-    </message>
-    <message>
-        <source>No numbers</source>
-        <translation>没有数值</translation>
-    </message>
-    <message>
-        <source>k is out of range</source>
-        <translation>k 超出范围</translation>
-    </message>
-    <message>
-        <source>Ranges must be the same size</source>
-        <translation>区域大小必须相同</translation>
-    </message>
-    <message>
-        <source>Not enough paired numbers</source>
-        <translation>配对数值不足</translation>
-    </message>
-    <message>
-        <source>A series has zero variance</source>
-        <translation>某个序列的方差为零</translation>
-    </message>
-    <message>
-        <source>Square root of a negative number</source>
-        <translation>负数不能开平方</translation>
-    </message>
-    <message>
-        <source>Logarithm of a non-positive number</source>
-        <translation>非正数不能取对数</translation>
-    </message>
-    <message>
-        <source>Invalid logarithm argument</source>
-        <translation>对数参数无效</translation>
-    </message>
-    <message>
-        <source>MOD by zero</source>
-        <translation>MOD 的除数为零</translation>
-    </message>
-    <message>
-        <source>No logical values</source>
-        <translation>没有逻辑值</translation>
-    </message>
-    <message>
-        <source>MATCH needs a single row or column</source>
-        <translation>MATCH 需要单行或单列</translation>
-    </message>
-    <message>
-        <source>Index is outside the range</source>
-        <translation>索引超出区域范围</translation>
-    </message>
-    <message>
-        <source>Rate of -100%</source>
-        <translation>利率为 -100%</translation>
-    </message>
-    <message>
-        <source>IRR needs both positive and negative cash flows</source>
-        <translation>IRR 需要同时包含正现金流和负现金流</translation>
-    </message>
-    <message>
-        <source>IRR did not converge</source>
-        <translation>IRR 未收敛</translation>
-    </message>
-    <message>
-        <source>Rate must be greater than -100%</source>
-        <translation>利率必须大于 -100%</translation>
-    </message>
-    <message>
-        <source>XIRR needs both positive and negative cash flows</source>
-        <translation>XIRR 需要同时包含正现金流和负现金流</translation>
-    </message>
-    <message>
-        <source>XIRR did not converge</source>
-        <translation>XIRR 未收敛</translation>
-    </message>
-    <message>
-        <source>Number of periods is zero</source>
-        <translation>期数为零</translation>
-    </message>
-    <message>
-        <source>Payment is zero</source>
-        <translation>每期付款额为零</translation>
-    </message>
-    <message>
-        <source>No number of periods solves these inputs</source>
-        <translation>找不到满足这些条件的期数</translation>
-    </message>
-    <message>
-        <source>RATE did not converge</source>
-        <translation>RATE 未收敛</translation>
-    </message>
-    <message>
-        <source>Length can't be negative</source>
-        <translation>长度不能为负数</translation>
-    </message>
-    <message>
-        <source>Invalid start or length</source>
-        <translation>起始位置或长度无效</translation>
-    </message>
-    <message>
-        <source>Circular reference</source>
-        <translation>循环引用</translation>
+        <source>PLACEHOLDER DATA — sample, not real</source>
+        <translation>占位数据 — 仅为示例，非真实数据</translation>
     </message>
 </context>
 <context>
-    <name>NotebookDocument</name>
+    <name>PublicYieldCurves</name>
     <message>
-        <source>not a JSON object</source>
-        <translation>不是 JSON 对象</translation>
+        <source>The yield curve date range is invalid.</source>
+        <translation>收益率曲线的日期范围无效。</translation>
     </message>
     <message>
-        <source>no "cells" array</source>
-        <translation>缺少“cells”数组</translation>
+        <source>The yield curve source returned an unreadable response.</source>
+        <translation>无法解析收益率曲线数据源返回的内容。</translation>
     </message>
-</context>
-<context>
-    <name>NotebookStatusBar</name>
     <message>
-        <source>Ln %1, Col %2</source>
-        <translation>第 %1 行，第 %2 列</translation>
+        <source>The yield curve data script could not complete. Try again.</source>
+        <translation>收益率曲线数据脚本未能执行完毕。请重试。</translation>
     </message>
 </context>
 <context>
-    <name>NotebookTemplates</name>
+    <name>fincept::DatabentoService</name>
     <message>
-        <source>Time Value of Money</source>
-        <translation>货币时间价值</translation>
+        <source>Could not read the stored Databento API key: %1. Nothing was sent; try again in a moment.</source>
+        <translation>无法读取已保存的 Databento API 密钥：%1。未发送任何数据，请稍后重试。</translation>
     </message>
     <message>
-        <source>Present value, future value, NPV and IRR from first principles — the math behind every valuation, using only the Python standard library.</source>
-        <translation>仅用 Python 标准库，从基本原理推导现值、终值、净现值（NPV）和内部收益率（IRR），理解估值的数学基础。</translation>
-    </message>
-    <message>
-        <source>Financial Statement Ratios</source>
-        <translation>财务报表比率</translation>
-    </message>
-    <message>
-        <source>Turn an income statement and balance sheet into liquidity, profitability and leverage ratios with a tidy pandas DataFrame.</source>
-        <translation>使用 pandas DataFrame 整理利润表和资产负债表，计算流动性、盈利能力和杠杆比率。</translation>
-    </message>
-    <message>
-        <source>Inflation &amp; Real Returns</source>
-        <translation>通胀与实际收益率</translation>
-    </message>
-    <message>
-        <source>Read a CPI series, compute inflation, and learn why nominal returns lie — real vs nominal and the Rule of 72.</source>
-        <translation>读取 CPI 序列并计算通胀率，比较名义收益率与实际收益率，了解 72 法则。</translation>
-    </message>
-    <message>
-        <source>Yield Curve &amp; Recession Signal</source>
-        <translation>收益率曲线与衰退信号</translation>
-    </message>
-    <message>
-        <source>Build a Treasury yield curve, interpolate missing tenors with numpy, and detect the 10y-2y inversion that precedes recessions.</source>
-        <translation>构建美国国债收益率曲线，用 numpy 对缺失期限插值，识别经济衰退前可能出现的 10 年期与 2 年期收益率倒挂。</translation>
-    </message>
-    <message>
-        <source>Your First Watchlist &amp; Returns</source>
-        <translation>创建自选股并计算收益率</translation>
-    </message>
-    <message>
-        <source>Build a watchlist, compute daily returns and volatility, and rank winners and losers — pure standard library.</source>
-        <translation>仅用标准库创建自选股列表，计算日收益率和波动率，并按涨跌幅排序。</translation>
-    </message>
-    <message>
-        <source>Moving Average Crossover Backtest</source>
-        <translation>双均线交叉策略回测</translation>
-    </message>
-    <message>
-        <source>Backtest a fast/slow SMA crossover strategy on a price series, build the equity curve, and measure return, drawdown and Sharpe.</source>
-        <translation>用价格序列回测快慢简单移动平均线（SMA）交叉策略，绘制净值曲线，计算收益率、回撤和夏普比率。</translation>
-    </message>
-    <message>
-        <source>Dollar-Cost Averaging Simulator</source>
-        <translation>定投模拟器</translation>
-    </message>
-    <message>
-        <source>Simulate dollar-cost averaging vs a lump-sum investment over a volatile market and see which wins and why.</source>
-        <translation>在波动市场中模拟定期定额投资和一次性投资，比较表现并分析原因。</translation>
-    </message>
-    <message>
-        <source>Dividend Growth &amp; DRIP Compounding</source>
-        <translation>股息增长与股息再投资复利</translation>
-    </message>
-    <message>
-        <source>Model a dividend reinvestment plan (DRIP) with growing dividends and watch compounding snowball over decades with pandas.</source>
-        <translation>用 pandas 模拟股息增长下的股息再投资计划（DRIP），观察几十年的复利效应。</translation>
-    </message>
-    <message>
-        <source>Portfolio Weights &amp; Returns</source>
-        <translation>投资组合权重与收益率</translation>
-    </message>
-    <message>
-        <source>Allocate weights across assets, compute the weighted portfolio return, and see how drift forces rebalancing.</source>
-        <translation>分配资产权重，计算投资组合的加权收益率，了解权重漂移为何会产生再平衡需求。</translation>
-    </message>
-    <message>
-        <source>Mean-Variance Optimization</source>
-        <translation>均值方差优化</translation>
-    </message>
-    <message>
-        <source>Build the efficient frontier: covariance, thousands of simulated portfolios with numpy, and the max-Sharpe and min-volatility picks.</source>
-        <translation>计算协方差，用 numpy 模拟数千个投资组合并构建有效前沿，选出夏普比率最高和波动率最低的组合。</translation>
-    </message>
-    <message>
-        <source>Monte Carlo Price Simulation</source>
-        <translation>蒙特卡洛价格模拟</translation>
-    </message>
-    <message>
-        <source>Simulate thousands of Geometric Brownian Motion price paths with numpy, build a percentile cone, and estimate Value at Risk.</source>
-        <translation>用 numpy 模拟数千条几何布朗运动价格路径，绘制分位数锥形图，估算风险价值（VaR）。</translation>
-    </message>
-    <message>
-        <source>Pairs Trading: Spread Z-Score</source>
-        <translation>配对交易：价差 Z 分数</translation>
-    </message>
-    <message>
-        <source>Estimate a hedge ratio by least squares, build the spread z-score, and generate mean-reversion entry/exit signals with a simple P&amp;L.</source>
-        <translation>用最小二乘法估算对冲比率，计算价差 Z 分数，生成均值回归的进出场信号并估算盈亏。</translation>
-    </message>
-    <message>
-        <source>Prices, Returns &amp; Drawdowns</source>
-        <translation>价格、收益率与回撤</translation>
-    </message>
-    <message>
-        <source>Download real daily prices for any symbol, chart them with 50/200-day moving averages, study the return distribution and drawdowns, and summarise CAGR, volatility, Sharpe and max drawdown.</source>
-        <translation>下载任一标的的真实日线价格，绘制 50 日和 200 日均线，分析收益率分布和回撤，汇总复合年增长率、波动率、夏普比率和最大回撤。</translation>
-    </message>
-    <message>
-        <source>Portfolio Returns &amp; Risk vs a Benchmark</source>
-        <translation>投资组合与基准的收益和风险比较</translation>
-    </message>
-    <message>
-        <source>Weight a basket of real tickers, grow $10,000 against SPY, and measure return, volatility, Sharpe, beta, max drawdown, tracking error, correlations and rolling volatility.</source>
-        <translation>为一篮子真实标的分配权重，以 10,000 美元初始资金与 SPY 对比，计算收益率、波动率、夏普比率、贝塔系数、最大回撤、跟踪误差、相关性和滚动波动率。</translation>
-    </message>
-    <message>
-        <source>Factor Regression with ETF Proxies</source>
-        <translation>使用 ETF 代理变量进行因子回归</translation>
-    </message>
-    <message>
-        <source>Explain a stock's returns with market, size, value and momentum factors built from ETFs, using OLS with Newey-West errors, plus a rolling 126-day market beta.</source>
-        <translation>用 ETF 构建市场、规模、价值和动量因子，以普通最小二乘法（OLS）和 Newey-West 标准误解释个股收益率，计算 126 日滚动市场贝塔系数。</translation>
-    </message>
-    <message>
-        <source>Trend-Following Backtest on Real Prices</source>
-        <translation>基于真实价格的趋势跟踪回测</translation>
-    </message>
-    <message>
-        <source>Backtest a 50/200-day moving-average crossover on real prices with next-day execution and per-trade costs, compare it with buy &amp; hold, and list every trade.</source>
-        <translation>使用真实价格回测 50 日和 200 日均线交叉策略，按次日成交并计入每笔交易成本，与买入并持有策略对比，列出所有交易。</translation>
-    </message>
-    <message>
-        <source>Data Connectors from a Notebook</source>
-        <translation>从笔记本调用数据连接器</translation>
-    </message>
-    <message>
-        <source>Call the terminal's data connectors from Python: live quotes and price history from Yahoo, FX rates and crypto from keyless sources, error handling, and the connector catalogue.</source>
-        <translation>用 Python 调用终端数据连接器，从 Yahoo 获取实时报价和历史价格，从免密钥数据源获取汇率和加密货币行情，了解错误处理与连接器目录。</translation>
-    </message>
-    <message>
-        <source>Finance</source>
-        <translation>金融</translation>
-    </message>
-    <message>
-        <source>Economics</source>
-        <translation>经济</translation>
-    </message>
-    <message>
-        <source>Trading</source>
-        <translation>交易</translation>
-    </message>
-    <message>
-        <source>Investing</source>
-        <translation>投资</translation>
-    </message>
-    <message>
-        <source>Portfolio</source>
-        <translation>投资组合</translation>
-    </message>
-    <message>
-        <source>Quant</source>
-        <translation>量化</translation>
-    </message>
-    <message>
-        <source>Markets</source>
-        <translation>市场</translation>
-    </message>
-    <message>
-        <source>Data</source>
-        <translation>数据</translation>
-    </message>
-    <message>
-        <source>Beginner</source>
-        <translation>入门</translation>
-    </message>
-    <message>
-        <source>Intermediate</source>
-        <translation>进阶</translation>
-    </message>
-    <message>
-        <source>Hard</source>
-        <translation>高级</translation>
-    </message>
-    <message>
-        <source>prices</source>
-        <translation>价格</translation>
-    </message>
-    <message>
-        <source>returns</source>
-        <translation>收益率</translation>
-    </message>
-    <message>
-        <source>drawdown</source>
-        <translation>回撤</translation>
-    </message>
-    <message>
-        <source>portfolio</source>
-        <translation>投资组合</translation>
-    </message>
-    <message>
-        <source>risk</source>
-        <translation>风险</translation>
-    </message>
-    <message>
-        <source>beta</source>
-        <translation>贝塔系数</translation>
-    </message>
-    <message>
-        <source>correlation</source>
-        <translation>相关性</translation>
-    </message>
-    <message>
-        <source>benchmark</source>
-        <translation>基准</translation>
-    </message>
-    <message>
-        <source>factors</source>
-        <translation>因子</translation>
-    </message>
-    <message>
-        <source>regression</source>
-        <translation>回归</translation>
-    </message>
-    <message>
-        <source>backtest</source>
-        <translation>回测</translation>
-    </message>
-    <message>
-        <source>trend</source>
-        <translation>趋势</translation>
-    </message>
-    <message>
-        <source>costs</source>
-        <translation>成本</translation>
-    </message>
-    <message>
-        <source>connectors</source>
-        <translation>连接器</translation>
-    </message>
-    <message>
-        <source>quotes</source>
-        <translation>报价</translation>
-    </message>
-    <message>
-        <source>fx</source>
-        <translation>外汇</translation>
-    </message>
-    <message>
-        <source>crypto</source>
-        <translation>加密货币</translation>
-    </message>
-    <message>
-        <source>moving-average</source>
-        <translation>移动平均线</translation>
+        <source>Choose a dataset, schema, symbol and a valid date range first.</source>
+        <translation>请先选择数据集、数据模式、标的代码和有效的日期范围。</translation>
     </message>
 </context>
 <context>
-    <name>QuantLabLabels</name>
+    <name>fincept::HttpClient</name>
     <message>
-        <source>sell</source>
-        <translation>卖出</translation>
+        <source>The Fincept server has temporarily blocked your IP address.</source>
+        <translation>Fincept 服务器已暂时封锁你的 IP 地址。</translation>
     </message>
-    <message>
-        <source>buy</source>
-        <translation>买入</translation>
-    </message>
-    <message>
-        <source>put</source>
-        <translation>看跌</translation>
-    </message>
-    <message>
-        <source>call</source>
-        <translation>看涨</translation>
-    </message>
-    <message>
-        <source>pearson</source>
-        <translation>皮尔逊</translation>
-    </message>
-    <message>
-        <source>spearman</source>
-        <translation>斯皮尔曼</translation>
-    </message>
-    <message>
-        <source>both</source>
-        <translation>两者</translation>
-    </message>
-    <message>
-        <source>ic_weight</source>
-        <translation>IC 加权</translation>
-    </message>
-    <message>
-        <source>max_ic</source>
-        <translation>最大 IC</translation>
-    </message>
-    <message>
-        <source>custom</source>
-        <translation>自定义</translation>
-    </message>
-    <message>
-        <source>equal_weight</source>
-        <translation>等权</translation>
-    </message>
-    <message>
-        <source>monthly</source>
-        <translation>每月</translation>
-    </message>
-    <message>
-        <source>weekly</source>
-        <translation>每周</translation>
-    </message>
-    <message>
-        <source>daily</source>
-        <translation>每日</translation>
-    </message>
-    <message>
-        <source>quarterly</source>
-        <translation>每季度</translation>
-    </message>
-    <message>
-        <source>linear</source>
-        <translation>线性</translation>
-    </message>
-    <message>
-        <source>log_linear</source>
-        <translation>对数线性</translation>
-    </message>
-    <message>
-        <source>1mo</source>
-        <translation>1 个月</translation>
-    </message>
-    <message>
-        <source>3mo</source>
-        <translation>3 个月</translation>
-    </message>
-    <message>
-        <source>6mo</source>
-        <translation>6 个月</translation>
-    </message>
-    <message>
-        <source>1y</source>
-        <translation>1 年</translation>
-    </message>
-    <message>
-        <source>2y</source>
-        <translation>2 年</translation>
-    </message>
-    <message>
-        <source>3y</source>
-        <translation>3 年</translation>
-    </message>
-    <message>
-        <source>5y</source>
-        <translation>5 年</translation>
-    </message>
-    <message>
-        <source>10y</source>
-        <translation>10 年</translation>
-    </message>
-    <message>
-        <source>max</source>
-        <translation>全部</translation>
-    </message>
-    <message>
-        <source>1d</source>
-        <translation>1 日</translation>
-    </message>
-    <message>
-        <source>1wk</source>
-        <translation>1 周</translation>
-    </message>
-    <message>
-        <source>adf</source>
-        <translation>ADF</translation>
-    </message>
-    <message>
-        <source>kpss</source>
-        <translation>KPSS</translation>
-    </message>
-    <message>
-        <source>simple_exponential</source>
-        <translation>简单指数平滑</translation>
-    </message>
-    <message>
-        <source>holt</source>
-        <translation>Holt 双指数平滑</translation>
-    </message>
-    <message>
-        <source>holt_winters</source>
-        <translation>Holt-Winters 三指数平滑</translation>
-    </message>
-    <message>
-        <source>arima</source>
-        <translation>ARIMA</translation>
-    </message>
-    <message>
-        <source>naive</source>
-        <translation>朴素预测</translation>
-    </message>
-    <message>
-        <source>drift</source>
-        <translation>漂移法</translation>
-    </message>
-    <message>
-        <source>linear_trend</source>
-        <translation>线性趋势</translation>
-    </message>
-    <message>
-        <source>moving_average</source>
-        <translation>移动平均</translation>
-    </message>
-    <message>
-        <source>classification</source>
-        <translation>分类</translation>
-    </message>
-    <message>
-        <source>regression</source>
-        <translation>回归</translation>
-    </message>
-    <message>
-        <source>random_forest</source>
-        <translation>随机森林</translation>
-    </message>
-    <message>
-        <source>ridge</source>
-        <translation>岭回归</translation>
-    </message>
-    <message>
-        <source>lasso</source>
-        <translation>Lasso 回归</translation>
-    </message>
-    <message>
-        <source>svr</source>
-        <translation>支持向量回归</translation>
-    </message>
-    <message>
-        <source>knn</source>
-        <translation>K 近邻</translation>
-    </message>
-    <message>
-        <source>decision_tree</source>
-        <translation>决策树</translation>
-    </message>
-    <message>
-        <source>exponential</source>
-        <translation>指数分布</translation>
-    </message>
-    <message>
-        <source>uniform</source>
-        <translation>均匀分布</translation>
-    </message>
-    <message>
-        <source>normal</source>
-        <translation>正态分布</translation>
-    </message>
-    <message>
-        <source>poisson</source>
-        <translation>泊松分布</translation>
-    </message>
-    <message>
-        <source>binomial</source>
-        <translation>二项分布</translation>
-    </message>
-    <message>
-        <source>general</source>
-        <translation>通用</translation>
-    </message>
-    <message>
-        <source>returns</source>
-        <translation>收益率</translation>
-    </message>
-    <message>
-        <source>prices</source>
-        <translation>价格</translation>
-    </message>
-    <message>
-        <source>rates</source>
-        <translation>利率</translation>
-    </message>
-    <message>
-        <source>rsi</source>
-        <translation>RSI</translation>
-    </message>
-    <message>
-        <source>macd</source>
-        <translation>MACD</translation>
-    </message>
-    <message>
-        <source>bollinger_bands</source>
-        <translation>布林带</translation>
-    </message>
-    <message>
-        <source>momentum</source>
-        <translation>动量</translation>
-    </message>
-    <message>
-        <source>volatility</source>
-        <translation>波动率</translation>
-    </message>
-    <message>
-        <source>log_returns</source>
-        <translation>对数收益率</translation>
-    </message>
-    <message>
-        <source>drawdown</source>
-        <translation>回撤</translation>
-    </message>
-    <message>
-        <source>atr</source>
-        <translation>ATR</translation>
-    </message>
-    <message>
-        <source>stochastic_oscillator</source>
-        <translation>随机指标</translation>
-    </message>
-    <message>
-        <source>obv</source>
-        <translation>OBV</translation>
-    </message>
-    <message>
-        <source>vwap</source>
-        <translation>VWAP</translation>
-    </message>
-    <message>
-        <source>buy_and_hold</source>
-        <translation>买入并持有</translation>
-    </message>
-    <message>
-        <source>mean_reversion</source>
-        <translation>均值回归</translation>
-    </message>
-    <message>
-        <source>rebalancing</source>
-        <translation>再平衡</translation>
-    </message>
-    <message>
-        <source>pending</source>
-        <translation>待处理</translation>
-    </message>
-    <message>
-        <source>starting</source>
-        <translation>正在启动</translation>
-    </message>
-    <message>
-        <source>running</source>
-        <translation>运行中</translation>
-    </message>
-    <message>
-        <source>stopped</source>
-        <translation>已停止</translation>
-    </message>
-    <message>
-        <source>failed</source>
-        <translation>已失败</translation>
-    </message>
-    <message>
-        <source>completed</source>
-        <translation>已完成</translation>
-    </message>
-    <message>
-        <source>BUY</source>
-        <translation>买压</translation>
-    </message>
-    <message>
-        <source>SELL</source>
-        <translation>卖压</translation>
-    </message>
-    <message>
-        <source>NEUTRAL</source>
-        <translation>中性</translation>
-    </message>
-    <message>
-        <source>WIDEN</source>
-        <translation>扩大价差</translation>
-    </message>
-    <message>
-        <source>TIGHTEN</source>
-        <translation>收窄价差</translation>
-    </message>
-    <message>
-        <source>MAINTAIN</source>
-        <translation>维持报价</translation>
-    </message>
-    <message>
-        <source>WIDEN_SPREADS</source>
-        <translation>扩大价差</translation>
-    </message>
-    <message>
-        <source>STEP_BACK</source>
-        <translation>减少报价</translation>
-    </message>
-    <message>
-        <source>NORMAL</source>
-        <translation>正常</translation>
-    </message>
-    <message>
-        <source>HIGH_RISK</source>
-        <translation>高风险</translation>
-    </message>
-    <message>
-        <source>ELEVATED</source>
-        <translation>风险偏高</translation>
-    </message>
-    <message>
-        <source>CLEAN</source>
-        <translation>低风险</translation>
-    </message>
-    <message>
-        <source>UPWARD</source>
-        <translation>上升</translation>
-    </message>
-    <message>
-        <source>DOWNWARD</source>
-        <translation>下降</translation>
-    </message>
-    <message>
-        <source>FLAT</source>
-        <translation>持平</translation>
-    </message>
-    <message>
-        <source>risk_metrics</source>
-        <translation>风险指标</translation>
-    </message>
-    <message>
-        <source>portfolio_analytics</source>
-        <translation>投资组合分析</translation>
-    </message>
-    <message>
-        <source>greeks</source>
-        <translation>希腊值</translation>
-    </message>
-    <message>
-        <source>var_analysis</source>
-        <translation>VaR 分析</translation>
-    </message>
-    <message>
-        <source>stress_test</source>
-        <translation>压力测试</translation>
-    </message>
-    <message>
-        <source>backtest</source>
-        <translation>回测</translation>
-    </message>
-    <message>
-        <source>statistics</source>
-        <translation>描述性统计</translation>
-    </message>
-    <message>
-        <source>component_var</source>
-        <translation>成分 VaR</translation>
-    </message>
-    <message>
-        <source>ic_analysis</source>
-        <translation>IC 分析</translation>
-    </message>
-    <message>
-        <source>cumulative_returns</source>
-        <translation>累计收益率</translation>
-    </message>
-    <message>
-        <source>risk_report</source>
-        <translation>风险报告</translation>
-    </message>
-    <message>
-        <source>model_performance</source>
-        <translation>模型表现</translation>
-    </message>
-    <message>
-        <source>factor_quantiles</source>
-        <translation>因子分位组</translation>
-    </message>
-    <message>
-        <source>get_data</source>
-        <translation>行情数据</translation>
-    </message>
-    <message>
-        <source>get_instruments</source>
-        <translation>标的池</translation>
-    </message>
-    <message>
-        <source>get_calendar</source>
-        <translation>交易日历</translation>
-    </message>
-    <message>
-        <source>get_factor_library</source>
-        <translation>因子库</translation>
-    </message>
-    <message>
-        <source>list_models</source>
-        <translation>模型列表</translation>
-    </message>
-    <message>
-        <source>check_status</source>
-        <translation>运行环境</translation>
-    </message>
-    <message>
-        <source>download_data</source>
-        <translation>下载数据</translation>
-    </message>
-    <message>
-        <source>train_model</source>
-        <translation>训练模型</translation>
-    </message>
-    <message>
-        <source>run_backtest</source>
-        <translation>模型回测</translation>
-    </message>
-    <message>
-        <source>get_factor_analysis</source>
-        <translation>因子分析</translation>
-    </message>
-    <message>
-        <source>predict</source>
-        <translation>预测</translation>
-    </message>
-    <message>
-        <source>get_feature_importance</source>
-        <translation>特征重要性</translation>
-    </message>
-    <message>
-        <source>trend_analysis</source>
-        <translation>趋势分析</translation>
-    </message>
-    <message>
-        <source>stationarity_test</source>
-        <translation>平稳性检验</translation>
-    </message>
-    <message>
-        <source>arima_model</source>
-        <translation>ARIMA 模型</translation>
-    </message>
-    <message>
-        <source>forecasting</source>
-        <translation>预测</translation>
-    </message>
-    <message>
-        <source>supervised_learning</source>
-        <translation>监督学习</translation>
-    </message>
-    <message>
-        <source>unsupervised_learning</source>
-        <translation>无监督学习</translation>
-    </message>
-    <message>
-        <source>model_evaluation</source>
-        <translation>模型评估</translation>
-    </message>
-    <message>
-        <source>resampling_methods</source>
-        <translation>重采样方法</translation>
-    </message>
-    <message>
-        <source>sampling_techniques</source>
-        <translation>抽样方法</translation>
-    </message>
-    <message>
-        <source>central_limit_theorem</source>
-        <translation>中心极限定理</translation>
-    </message>
-    <message>
-        <source>sampling_error_analysis</source>
-        <translation>抽样误差分析</translation>
-    </message>
-    <message>
-        <source>validate_data</source>
-        <translation>数据校验</translation>
-    </message>
-    <message>
-        <source>list_processors</source>
-        <translation>数据处理器列表</translation>
-    </message>
-    <message>
-        <source>create_pipeline</source>
-        <translation>创建流水线</translation>
-    </message>
-    <message>
-        <source>process_data</source>
-        <translation>处理数据</translation>
-    </message>
-    <message>
-        <source>simple</source>
-        <translation>简单随机抽样</translation>
-    </message>
-    <message>
-        <source>stratified</source>
-        <translation>分层抽样</translation>
-    </message>
-    <message>
-        <source>systematic</source>
-        <translation>系统抽样</translation>
-    </message>
-    <message>
-        <source>bootstrap</source>
-        <translation>自助法</translation>
-    </message>
-    <message>
-        <source>jackknife</source>
-        <translation>刀切法</translation>
-    </message>
-    <message>
-        <source>status</source>
-        <translation>状态</translation>
-    </message>
-    <message>
-        <source>message</source>
-        <translation>消息</translation>
-    </message>
-    <message>
-        <source>success</source>
-        <translation>成功</translation>
-    </message>
-    <message>
-        <source>name</source>
-        <translation>名称</translation>
-    </message>
-    <message>
-        <source>model_id</source>
-        <translation>模型 ID</translation>
-    </message>
-    <message>
-        <source>model_type</source>
-        <translation>模型类型</translation>
-    </message>
-    <message>
-        <source>task_id</source>
-        <translation>任务 ID</translation>
-    </message>
-    <message>
-        <source>window</source>
-        <translation>窗口</translation>
+    <message numerus="yes">
+        <source>This is a temporary network block, not a problem with your account: it lifts in about %n minute(s).</source>
+        <translation>
+            <numerusform>此临时网络限制与账户无关，约 %n 分钟后解除。</numerusform>
+        </translation>
     </message>
     <message>
-        <source>start_date</source>
-        <translation>开始日期</translation>
+        <source>This is a temporary network block, not a problem with your account: it usually lifts within 30 minutes (up to 24 hours if it repeats).</source>
+        <translation>此临时网络限制与账户无关，通常会在 30 分钟内解除（反复触发时最长 24 小时）。</translation>
     </message>
+</context>
+<context>
+    <name>fincept::placeholder::PlaceholderBadge</name>
     <message>
-        <source>end_date</source>
-        <translation>结束日期</translation>
+        <source>PLACEHOLDER</source>
+        <translation>占位数据</translation>
     </message>
     <message>
-        <source>total_return</source>
-        <translation>累计收益率</translation>
+        <source>Example data for display only.</source>
+        <translation>示例数据，仅供展示。</translation>
     </message>
+</context>
+<context>
+    <name>fincept::python::PythonRunner</name>
     <message>
-        <source>annual_return</source>
-        <translation>年化收益率</translation>
+        <source>Analytics libraries are still installing (%1%). This feature will work when setup finishes.</source>
+        <translation>分析库仍在安装中（%1%），安装完成后即可使用此功能。</translation>
     </message>
     <message>
-        <source>max_drawdown</source>
-        <translation>最大回撤</translation>
+        <source>Python is not set up yet — click PYTHON ENV · SET UP in the status bar, or open Settings → Python Env.</source>
+        <translation>尚未配置 Python。请点击状态栏中的“Python 环境 · 设置”，或打开“设置 → Python 环境”。</translation>
     </message>
+</context>
+<context>
+    <name>fincept::screens::common::PaperBlotterPanel</name>
     <message>
-        <source>sharpe_ratio</source>
-        <translation>夏普比率</translation>
+        <source>No open paper positions</source>
+        <translation>模拟账户暂无持仓</translation>
     </message>
     <message>
-        <source>accuracy</source>
-        <translation>准确率</translation>
+        <source>Paper trading summary</source>
+        <translation>模拟交易概览</translation>
     </message>
     <message>
-        <source>precision</source>
-        <translation>精确率</translation>
+        <source>SQUARE OFF ALL</source>
+        <translation>全部平仓</translation>
     </message>
     <message>
-        <source>recall</source>
-        <translation>召回率</translation>
+        <source>Square off all open paper positions</source>
+        <translation>平掉模拟账户中的全部持仓</translation>
     </message>
     <message>
-        <source>description</source>
-        <translation>说明</translation>
+        <source>Account</source>
+        <translation>账户</translation>
     </message>
     <message>
-        <source>date</source>
-        <translation>日期</translation>
+        <source>Avg</source>
+        <translation>均价</translation>
     </message>
     <message>
-        <source>value</source>
-        <translation>数值</translation>
+        <source>LTP</source>
+        <translation>最新价</translation>
     </message>
     <message>
-        <source>mean</source>
-        <translation>均值</translation>
+        <source>Product</source>
+        <translation>产品</translation>
     </message>
     <message>
-        <source>count</source>
+        <source>Qty</source>
         <translation>数量</translation>
     </message>
     <message>
-        <source>std</source>
-        <translation>标准差</translation>
+        <source>Side</source>
+        <translation>方向</translation>
     </message>
     <message>
-        <source>factor</source>
-        <translation>因子</translation>
+        <source>Symbol</source>
+        <translation>标的代码</translation>
     </message>
     <message>
-        <source>signal</source>
-        <translation>信号</translation>
+        <source>P&amp;L</source>
+        <translation>盈亏</translation>
     </message>
     <message>
-        <source>score</source>
-        <translation>评分</translation>
+        <source>P&amp;L %</source>
+        <translation>盈亏率（%）</translation>
     </message>
     <message>
-        <source>weight</source>
-        <translation>权重</translation>
+        <source>Price</source>
+        <translation>价格</translation>
     </message>
     <message>
-        <source>ticker</source>
-        <translation>证券代码</translation>
-    </message>
-    <message>
-        <source>rank</source>
-        <translation>排名</translation>
-    </message>
-    <message>
-        <source>time</source>
-        <translation>时间</translation>
-    </message>
-    <message>
-        <source>benchmark</source>
-        <translation>基准</translation>
-    </message>
-    <message>
-        <source>period</source>
-        <translation>期间</translation>
-    </message>
-    <message>
-        <source>data</source>
-        <translation>数据</translation>
-    </message>
-    <message>
-        <source>result</source>
-        <translation>结果</translation>
-    </message>
-    <message>
-        <source>results</source>
-        <translation>结果</translation>
-    </message>
-    <message>
-        <source>metrics</source>
-        <translation>指标</translation>
-    </message>
-    <message>
-        <source>parameters</source>
-        <translation>参数</translation>
-    </message>
-    <message>
-        <source>features</source>
-        <translation>特征</translation>
-    </message>
-    <message>
-        <source>predictions</source>
-        <translation>预测值</translation>
-    </message>
-    <message>
-        <source>training_time</source>
-        <translation>训练耗时</translation>
-    </message>
-    <message>
-        <source>error</source>
-        <translation>错误</translation>
-    </message>
-    <message>
-        <source>STRONG</source>
-        <translation>强</translation>
-    </message>
-    <message>
-        <source>MODERATE</source>
-        <translation>中等</translation>
-    </message>
-    <message>
-        <source>WEAK</source>
-        <translation>弱</translation>
-    </message>
-    <message>
-        <source>VERY WEAK</source>
-        <translation>很弱</translation>
-    </message>
-    <message>
-        <source>NO SIGNAL</source>
-        <translation>无信号</translation>
-    </message>
-    <message>
-        <source>STRONG ALPHA</source>
-        <translation>强 Alpha</translation>
-    </message>
-    <message>
-        <source>MODERATE ALPHA</source>
-        <translation>中等 Alpha</translation>
-    </message>
-    <message>
-        <source>WEAK ALPHA</source>
-        <translation>弱 Alpha</translation>
-    </message>
-    <message>
-        <source>MARGINAL SIGNAL</source>
-        <translation>信号微弱</translation>
-    </message>
-    <message>
-        <source>NO ALPHA</source>
-        <translation>无 Alpha</translation>
-    </message>
-    <message>
-        <source>STRONG MONOTONE</source>
-        <translation>强单调性</translation>
-    </message>
-    <message>
-        <source>MONOTONE — WEAK SPREAD</source>
-        <translation>单调，多空收益差小</translation>
-    </message>
-    <message>
-        <source>STRONG SPREAD — NON-MONOTONE</source>
-        <translation>多空收益差大，非单调</translation>
-    </message>
-    <message>
-        <source>INVERTED</source>
-        <translation>反向</translation>
-    </message>
-    <message>
-        <source>day</source>
-        <translation>日线</translation>
-    </message>
-    <message>
-        <source>US large caps</source>
-        <translation>美股大盘股</translation>
-    </message>
-    <message>
-        <source>Starter</source>
-        <translation>入门样本</translation>
-    </message>
-    <message>
-        <source>Custom tickers</source>
-        <translation>自定义代码</translation>
-    </message>
-    <message>
-        <source>Liquid US large caps across all sectors (mostly S&amp;P 500 members)</source>
-        <translation>各行业流动性较好的美股大盘股（主要为标普 500 成分股）</translation>
-    </message>
-    <message>
-        <source>30 of the largest US stocks: a fast first build</source>
-        <translation>30 只大市值美股，适合快速完成首次构建</translation>
-    </message>
-    <message>
-        <source>Your own comma-separated Yahoo symbols</source>
-        <translation>用逗号分隔您指定的 Yahoo 代码</translation>
-    </message>
-    <message>
-        <source>Min-Max normalization [0, 1]</source>
-        <translation>极差归一化到 [0, 1]</translation>
-    </message>
-    <message>
-        <source>Z-Score normalization (mean=0, std=1)</source>
-        <translation>Z 分数标准化（均值为 0，标准差为 1）</translation>
-    </message>
-    <message>
-        <source>Robust Z-Score using median and MAD</source>
-        <translation>用中位数和绝对中位差（MAD）计算稳健 Z 分数</translation>
-    </message>
-    <message>
-        <source>Cross-sectional Z-Score normalization</source>
-        <translation>横截面 Z 分数标准化</translation>
-    </message>
-    <message>
-        <source>Cross-sectional rank normalization</source>
-        <translation>横截面排名归一化</translation>
-    </message>
-    <message>
-        <source>Drop rows/columns with NaN</source>
-        <translation>删除含 NaN 的行或列</translation>
-    </message>
-    <message>
-        <source>Fill NaN values</source>
-        <translation>填补 NaN 值</translation>
-    </message>
-    <message>
-        <source>Handle infinity values</source>
-        <translation>处理无穷值</translation>
-    </message>
-    <message>
-        <source>Tanh-based outlier processing</source>
-        <translation>用双曲正切函数处理异常值</translation>
-    </message>
-    <message>
-        <source>Cap extreme values at percentiles</source>
-        <translation>按百分位数缩尾</translation>
-    </message>
-    <message>
-        <source>Momentum-weighted top-K (positive momentum only)</source>
-        <translation>动量加权 Top-K（仅正动量）</translation>
-    </message>
-    <message>
-        <source>Top-K dropout (20-day momentum)</source>
-        <translation>Top-K 轮换（20 日动量）</translation>
-    </message>
-    <message>
-        <source>Equal weight (all names)</source>
-        <translation>等权（全部标的）</translation>
-    </message>
-    <message>
-        <source>topk_dropout</source>
-        <translation>Top-K 轮换</translation>
-    </message>
-    <message>
-        <source>weight_based</source>
-        <translation>动量加权</translation>
-    </message>
-    <message>
-        <source>enhanced_indexing</source>
-        <translation>全体等权</translation>
-    </message>
-    <message>
-        <source>factor_mining</source>
-        <translation>因子挖掘</translation>
-    </message>
-    <message>
-        <source>model_optimization</source>
-        <translation>模型优化</translation>
-    </message>
-    <message>
-        <source>quant_research</source>
-        <translation>量化研究</translation>
-    </message>
-    <message>
-        <source>tree_based</source>
-        <translation>树模型</translation>
-    </message>
-    <message>
-        <source>neural_network</source>
-        <translation>神经网络</translation>
-    </message>
-    <message>
-        <source>ensemble</source>
-        <translation>集成模型</translation>
-    </message>
-    <message>
-        <source>Scores are the model's prediction of each instrument's next-period return label; they rank instruments against each other on the same date (higher = more attractive).</source>
-        <translation>评分为模型对各标的下一期收益率标签的预测值。仅在同一日期内比较，分数越高，排名越靠前。</translation>
-    </message>
-</context>
-<context>
-    <name>QuantModule</name>
-    <message>
-        <source>Statsmodels</source>
-        <translation>Statsmodels</translation>
-    </message>
-    <message>
-        <source>FACTOR</source>
-        <translation>因子</translation>
-    </message>
-    <message>
-        <source>Factor Discovery</source>
-        <translation>因子挖掘</translation>
-    </message>
-    <message>
-        <source>CORE</source>
-        <translation>核心</translation>
-    </message>
-    <message>
-        <source>Discover alpha factors using Qlib framework</source>
-        <translation>用 Qlib 框架挖掘 Alpha 因子</translation>
-    </message>
-    <message>
-        <source>MODEL</source>
-        <translation>模型</translation>
-    </message>
-    <message>
-        <source>Model Library</source>
-        <translation>模型库</translation>
-    </message>
-    <message>
-        <source>30+ ML models: LightGBM, XGBoost, LSTM, Transformer</source>
-        <translation>30 多种机器学习模型，包括 LightGBM、XGBoost、LSTM 和 Transformer</translation>
-    </message>
-    <message>
-        <source>BTEST</source>
-        <translation>回测</translation>
-    </message>
-    <message>
-        <source>Backtesting</source>
-        <translation>回测</translation>
-    </message>
-    <message>
-        <source>Multi-strategy backtesting with portfolio optimization</source>
-        <translation>多策略回测与投资组合优化</translation>
-    </message>
-    <message>
-        <source>Live Signals</source>
-        <translation>实时信号</translation>
-    </message>
-    <message>
-        <source>SIGNAL</source>
-        <translation>信号</translation>
-    </message>
-    <message>
-        <source>Real-time trading signal generation</source>
-        <translation>生成实时交易信号</translation>
-    </message>
-    <message>
-        <source>DAGENT</source>
-        <translation>智能体</translation>
-    </message>
-    <message>
-        <source>Deep Agent</source>
-        <translation>深度研究智能体</translation>
-    </message>
-    <message>
-        <source>AI_ML</source>
-        <translation>AI/ML</translation>
-    </message>
-    <message>
-        <source>Autonomous AI research agent (RD-Agent)</source>
-        <translation>自主 AI 研究智能体（RD-Agent）</translation>
-    </message>
-    <message>
-        <source>RL</source>
-        <translation>强化学习</translation>
-    </message>
-    <message>
-        <source>RL Trading</source>
-        <translation>强化学习交易</translation>
-    </message>
-    <message>
-        <source>Reinforcement learning: PPO, DQN, A2C, SAC, TD3</source>
-        <translation>强化学习算法包括 PPO、DQN、A2C、SAC 和 TD3</translation>
-    </message>
-    <message>
-        <source>ONLINE</source>
-        <translation>在线</translation>
-    </message>
-    <message>
-        <source>Online Learning</source>
-        <translation>在线学习</translation>
-    </message>
-    <message>
-        <source>Incremental learning with concept drift detection</source>
-        <translation>带概念漂移检测的增量学习</translation>
-    </message>
-    <message>
-        <source>META</source>
-        <translation>元学习</translation>
-    </message>
-    <message>
-        <source>Meta Learning</source>
-        <translation>元学习</translation>
-    </message>
-    <message>
-        <source>Few-shot learning, model selection, AutoML</source>
-        <translation>小样本学习、模型选择和 AutoML</translation>
-    </message>
-    <message>
-        <source>HFT</source>
-        <translation>高频</translation>
-    </message>
-    <message>
-        <source>High Frequency Trading</source>
-        <translation>高频交易</translation>
-    </message>
-    <message>
-        <source>ADVANCED</source>
-        <translation>高级分析</translation>
-    </message>
-    <message>
-        <source>Order book dynamics, market making, latency optimization</source>
-        <translation>订单簿动态、做市和延迟优化</translation>
-    </message>
-    <message>
-        <source>ROLL</source>
-        <translation>再训练</translation>
-    </message>
-    <message>
-        <source>Rolling Retraining</source>
-        <translation>滚动再训练</translation>
-    </message>
-    <message>
-        <source>Automated model retraining with rolling windows</source>
-        <translation>滚动窗口自动再训练模型</translation>
-    </message>
-    <message>
-        <source>ADV</source>
-        <translation>高级</translation>
-    </message>
-    <message>
-        <source>Advanced Models</source>
-        <translation>高级模型</translation>
-    </message>
-    <message>
-        <source>LSTM, GRU and Transformer sequence models (PyTorch)</source>
-        <translation>LSTM、GRU 和 Transformer 序列模型（PyTorch）</translation>
-    </message>
-    <message>
-        <source>FEAT</source>
-        <translation>特征</translation>
-    </message>
-    <message>
-        <source>Feature Engineering</source>
-        <translation>特征工程</translation>
-    </message>
-    <message>
-        <source>Technical indicators, factor selection, expression engine</source>
-        <translation>技术指标、因子筛选和表达式引擎</translation>
-    </message>
-    <message>
-        <source>PORTOPT</source>
-        <translation>组合</translation>
-    </message>
-    <message>
-        <source>Portfolio Optimization</source>
-        <translation>投资组合优化</translation>
-    </message>
-    <message>
-        <source>Black-Litterman, HRP, Min-Variance, Max-Sharpe, EF</source>
-        <translation>Black-Litterman、HRP、最小方差、最大夏普比率和有效前沿</translation>
-    </message>
-    <message>
-        <source>EVAL</source>
-        <translation>评估</translation>
-    </message>
-    <message>
-        <source>Factor Evaluation</source>
-        <translation>因子评估</translation>
-    </message>
-    <message>
-        <source>IC metrics, factor returns, risk metrics, factor scoring</source>
-        <translation>IC 指标、因子收益率、风险指标和因子评分</translation>
-    </message>
-    <message>
-        <source>STRAT</source>
-        <translation>策略</translation>
-    </message>
-    <message>
-        <source>Strategy Builder</source>
-        <translation>策略构建器</translation>
-    </message>
-    <message>
-        <source>TopK-Dropout, Enhanced Indexing, Risk Parity, Mean-Variance</source>
-        <translation>TopK-Dropout、指数增强、风险平价和均值方差</translation>
-    </message>
-    <message>
-        <source>Data Processors</source>
-        <translation>数据处理器</translation>
-    </message>
-    <message>
-        <source>PROC</source>
-        <translation>处理</translation>
-    </message>
-    <message>
-        <source>10 normalizers: zscore, winsorize, cs_rank, tanh, fillna</source>
-        <translation>10 种数据处理方法，包括 zscore、winsorize、cs_rank、tanh 和 fillna</translation>
-    </message>
-    <message>
-        <source>Quant Reporting</source>
-        <translation>量化报告</translation>
-    </message>
-    <message>
-        <source>REPORT</source>
-        <translation>报告</translation>
-    </message>
-    <message>
-        <source>ANALYTICS</source>
-        <translation>专业分析</translation>
-    </message>
-    <message>
-        <source>IC reports, cumulative returns, risk analysis, model performance</source>
-        <translation>IC 报告、累计收益率、风险分析和模型表现</translation>
-    </message>
-    <message>
-        <source>CFA</source>
-        <translation>CFA</translation>
-    </message>
-    <message>
-        <source>CFA Quant</source>
-        <translation>CFA 量化分析</translation>
-    </message>
-    <message>
-        <source>Trend, ARIMA, ML prediction, PCA, bootstrap</source>
-        <translation>趋势、ARIMA、机器学习预测、PCA 和自助法</translation>
-    </message>
-    <message>
-        <source>GS</source>
-        <translation>GS</translation>
-    </message>
-    <message>
-        <source>GS Quant</source>
-        <translation>GS Quant</translation>
-    </message>
-    <message>
-        <source>Risk metrics, portfolio analytics, options Greeks, VaR, component VaR</source>
-        <translation>风险指标、投资组合分析、期权希腊值、VaR 和成分 VaR</translation>
-    </message>
-    <message>
-        <source>STATS</source>
-        <translation>统计</translation>
-    </message>
-    <message>
-        <source>OLS, ARIMA, stationarity, ACF/PACF, Granger, cointegration, rolling beta, regimes, PCA, STL</source>
-        <translation>OLS、ARIMA、平稳性、ACF/PACF、格兰杰因果、协整、滚动贝塔、状态识别、PCA 和 STL</translation>
-    </message>
-    <message>
-        <source>FUNC</source>
-        <translation>Functime</translation>
-    </message>
-    <message>
-        <source>Functime</source>
-        <translation>Functime</translation>
-    </message>
-    <message>
-        <source>Forecasting, anomaly detection, seasonality, intervals, stationarity</source>
-        <translation>预测、异常检测、季节性、区间和平稳性</translation>
-    </message>
-    <message>
-        <source>FORT</source>
-        <translation>Fortitudo</translation>
-    </message>
-    <message>
-        <source>Fortitudo</source>
-        <translation>Fortitudo</translation>
-    </message>
-    <message>
-        <source>Portfolio metrics, MV/CVaR optimization, efficient frontier, exp-decay weights</source>
-        <translation>投资组合指标、均值方差与 CVaR 优化、有效前沿和指数衰减权重</translation>
-    </message>
-    <message>
-        <source>GLUON</source>
-        <translation>GluonTS</translation>
-    </message>
-    <message>
-        <source>GluonTS</source>
-        <translation>GluonTS</translation>
-    </message>
-    <message>
-        <source>Probabilistic + quantile forecasts, distribution fits, forecast evaluation, baselines</source>
-        <translation>概率与分位数预测、分布拟合、预测评估和基准</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::CodeTextEdit</name>
-    <message>
-        <source>Cell source</source>
-        <translation>单元格源码</translation>
-    </message>
-    <message>
-        <source>Python source. Ctrl+Enter runs the cell, Shift+Enter runs it and moves to the next, Esc leaves the editor.</source>
-        <translation>Python 源码。按 Ctrl+Enter 运行，按 Shift+Enter 运行后移至下一格，按 Esc 退出编辑。</translation>
-    </message>
-    <message>
-        <source>Markdown source</source>
-        <translation>Markdown 源码</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::NotebookCommandBar</name>
-    <message>
-        <source>Unsaved changes</source>
-        <translation>未保存的更改</translation>
-    </message>
-    <message>
-        <source>OPEN</source>
-        <translation>打开</translation>
-    </message>
-    <message>
-        <source>%1 min</source>
-        <translation>%1 分钟</translation>
-    </message>
-    <message>
-        <source>Run selected cell	Ctrl+Enter</source>
-        <translation>运行所选单元格	Ctrl+Enter</translation>
-    </message>
-    <message>
-        <source>Run all cells	Ctrl+Shift+Enter</source>
-        <translation>运行所有单元格	Ctrl+Shift+Enter</translation>
-    </message>
-    <message>
-        <source>Run all above the selected cell</source>
-        <translation>运行所选单元格上方的所有单元格</translation>
-    </message>
-    <message>
-        <source>Run the selected cell and all below</source>
-        <translation>运行所选单元格及其下方所有单元格</translation>
-    </message>
-    <message>
-        <source>Restart the kernel and run all</source>
-        <translation>重启内核并全部运行</translation>
-    </message>
-    <message>
-        <source>NO NOTEBOOK OPEN</source>
-        <translation>未打开笔记本</translation>
-    </message>
-    <message>
-        <source>Kernel: %1</source>
-        <translation>内核：%1</translation>
-    </message>
-    <message>
-        <source>Save as…	Ctrl+Shift+S</source>
-        <translation>另存为…	Ctrl+Shift+S</translation>
-    </message>
-    <message>
-        <source>Export as Python script (.py)…</source>
-        <translation>导出为 Python 脚本 (.py)…</translation>
-    </message>
-    <message>
-        <source>Export as HTML page (with outputs)…</source>
-        <translation>导出为 HTML 页面（含输出）…</translation>
-    </message>
-    <message>
-        <source>Close notebook</source>
-        <translation>关闭笔记本</translation>
-    </message>
-    <message>
-        <source>Code cell below	B</source>
-        <translation>在下方插入代码单元格	B</translation>
-    </message>
-    <message>
-        <source>Text (markdown) cell below</source>
-        <translation>在下方插入文本单元格（Markdown）</translation>
-    </message>
-    <message>
-        <source>Data snippets</source>
-        <translation>数据代码片段</translation>
-    </message>
-    <message>
-        <source>Load prices for a symbol…</source>
-        <translation>加载标的价格…</translation>
-    </message>
-    <message>
-        <source>Plot the price series</source>
-        <translation>绘制价格序列</translation>
-    </message>
-    <message>
-        <source>Returns &amp; risk summary table</source>
-        <translation>收益与风险汇总表</translation>
-    </message>
-    <message>
-        <source>Call a data connector</source>
-        <translation>调用数据连接器</translation>
-    </message>
-    <message>
-        <source>Read a CSV file</source>
-        <translation>读取 CSV 文件</translation>
-    </message>
-    <message>
-        <source>Python environment</source>
-        <translation>Python 环境</translation>
-    </message>
-    <message>
-        <source>NUMPY2  ·  pandas, numpy 2, scipy, statsmodels, yfinance</source>
-        <translation>NUMPY2  ·  pandas、numpy 2、scipy、statsmodels、yfinance</translation>
-    </message>
-    <message>
-        <source>NUMPY1  ·  vectorbt, backtesting.py, bt, ffn, PyPortfolioOpt</source>
-        <translation>NUMPY1  ·  vectorbt、backtesting.py、bt、ffn、PyPortfolioOpt</translation>
-    </message>
-    <message>
-        <source>Time limit per cell (%1)</source>
-        <translation>单元格运行时限（%1）</translation>
-    </message>
-    <message>
-        <source>Interrupt the running cell	I, I</source>
-        <translation>中断正在运行的单元格	I, I</translation>
-    </message>
-    <message>
-        <source>Restart the kernel (clears variables)	0, 0</source>
-        <translation>重启内核（清空变量）	0, 0</translation>
-    </message>
-    <message>
-        <source>Restart and run all</source>
-        <translation>重启并全部运行</translation>
-    </message>
-    <message>
-        <source>Shut the kernel down</source>
-        <translation>关闭内核</translation>
-    </message>
-    <message>
-        <source>Clear all outputs</source>
-        <translation>清空所有输出</translation>
-    </message>
-    <message>
-        <source>Line numbers	L</source>
-        <translation>行号	L</translation>
-    </message>
-    <message>
-        <source>Autosave every minute</source>
-        <translation>每分钟自动保存</translation>
-    </message>
-    <message>
-        <source>Keyboard shortcuts</source>
-        <translation>键盘快捷键</translation>
-    </message>
-    <message>
-        <source>NEW</source>
-        <translation>新建</translation>
-    </message>
-    <message>
-        <source>New notebook (Ctrl+N)</source>
-        <translation>新建笔记本（Ctrl+N）</translation>
-    </message>
-    <message>
-        <source>Open a notebook file (Ctrl+O)</source>
-        <translation>打开笔记本文件（Ctrl+O）</translation>
-    </message>
-    <message>
-        <source>SAVE</source>
-        <translation>保存</translation>
-    </message>
-    <message>
-        <source>Save (Ctrl+S)</source>
-        <translation>保存（Ctrl+S）</translation>
-    </message>
-    <message>
-        <source>RUN</source>
-        <translation>运行</translation>
-    </message>
-    <message>
-        <source>Run the selected cell (Ctrl+Enter; Shift+Enter runs and moves on)</source>
-        <translation>运行所选单元格（Ctrl+Enter，按 Shift+Enter 可在运行后移至下一格）</translation>
-    </message>
-    <message>
-        <source>RUN ALL</source>
-        <translation>全部运行</translation>
-    </message>
-    <message>
-        <source>Run every code cell, top to bottom, stopping at the first error (Ctrl+Shift+Enter)</source>
-        <translation>从上到下运行所有代码单元格，遇到第一个错误时停止（Ctrl+Shift+Enter）</translation>
-    </message>
-    <message>
-        <source>Interrupt the running cell and cancel the queued ones (I, I)</source>
-        <translation>中断当前单元格并取消排队中的单元格（I, I）</translation>
-    </message>
-    <message>
-        <source>STOP</source>
-        <translation>停止</translation>
-    </message>
-    <message>
-        <source>RESTART</source>
-        <translation>重启</translation>
-    </message>
-    <message>
-        <source>Restart the kernel: a fresh Python session, variables cleared (0, 0)</source>
-        <translation>重启内核，开启新的 Python 会话并清空变量（0, 0）</translation>
-    </message>
-    <message>
-        <source>INSERT</source>
-        <translation>插入</translation>
-    </message>
-    <message>
-        <source>Insert a code or text cell, or a ready-made data snippet</source>
-        <translation>插入代码单元格、文本单元格或预设的数据代码片段</translation>
-    </message>
-    <message>
-        <source>EXPORT</source>
-        <translation>导出</translation>
-    </message>
-    <message>
-        <source>Save as, export as a Python script or an HTML page, close</source>
-        <translation>另存为、导出为 Python 脚本或 HTML 页面、关闭</translation>
-    </message>
-    <message>
-        <source>More ways to run: above, below, restart and run all</source>
-        <translation>更多运行方式：运行上方或下方单元格、重启并全部运行</translation>
-    </message>
-    <message>
-        <source>Show or hide the library / outline / variables rail (Ctrl+B)</source>
-        <translation>显示或隐藏笔记本库、大纲和变量侧栏（Ctrl+B）</translation>
-    </message>
-    <message>
-        <source>Show or hide the inspector: help, large output view, run history (Ctrl+Shift+I)</source>
-        <translation>显示或隐藏检查器，查看帮助、放大输出和运行历史（Ctrl+Shift+I）</translation>
-    </message>
-    <message>
-        <source>More: clear outputs, line numbers, autosave, keyboard shortcuts</source>
-        <translation>更多：清空输出、行号、自动保存、键盘快捷键</translation>
-    </message>
-    <message>
-        <source>Find in notebook  (Ctrl+F)</source>
-        <translation>在笔记本中查找（Ctrl+F）</translation>
-    </message>
-    <message>
-        <source>Find in notebook</source>
-        <translation>在笔记本中查找</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::NotebookInspector</name>
-    <message>
-        <source>%1 ms</source>
-        <translation>%1 毫秒</translation>
-    </message>
-    <message>
-        <source>%1 s</source>
-        <translation>%1 秒</translation>
-    </message>
-    <message>
-        <source>Keyboard shortcuts</source>
-        <translation>键盘快捷键</translation>
-    </message>
-    <message>
-        <source>Hide the inspector (Ctrl+Shift+I)</source>
-        <translation>隐藏检查器（Ctrl+Shift+I）</translation>
-    </message>
-    <message>
-        <source>Help for the name under the cursor</source>
-        <translation>查看光标处名称的帮助</translation>
-    </message>
-    <message>
-        <source>KEYBOARD</source>
-        <translation>键盘快捷键</translation>
-    </message>
-    <message>
-        <source>Put the cursor on a name and press Ctrl+I for its help — it comes from the live kernel, so run the cell that imports it first.</source>
-        <translation>将光标置于名称上，按 Ctrl+I 查看帮助。帮助由当前内核提供，请先运行导入该名称的单元格。</translation>
-    </message>
-    <message>
-        <source>Ctrl+Enter</source>
-        <translation>Ctrl+Enter</translation>
-    </message>
-    <message>
-        <source>Run the cell</source>
-        <translation>运行单元格</translation>
-    </message>
-    <message>
-        <source>Run and select the next cell</source>
-        <translation>运行并选择下一格</translation>
-    </message>
-    <message>
-        <source>Shift+Enter</source>
-        <translation>Shift+Enter</translation>
-    </message>
-    <message>
-        <source>Alt+Enter</source>
-        <translation>Alt+Enter</translation>
-    </message>
-    <message>
-        <source>Run and insert a cell below</source>
-        <translation>运行并在下方插入单元格</translation>
-    </message>
-    <message>
-        <source>Ctrl+Shift+Enter</source>
-        <translation>Ctrl+Shift+Enter</translation>
-    </message>
-    <message>
-        <source>Run all</source>
-        <translation>全部运行</translation>
-    </message>
-    <message>
-        <source>Command mode / edit the selected cell</source>
-        <translation>进入命令模式 / 编辑所选单元格</translation>
-    </message>
-    <message>
-        <source>Esc / Enter</source>
-        <translation>Esc / Enter</translation>
-    </message>
-    <message>
-        <source>Select the cell above / below (command mode)</source>
-        <translation>选择上方 / 下方单元格（命令模式）</translation>
-    </message>
-    <message>
-        <source>Up / Down, K / J</source>
-        <translation>↑ / ↓、K / J</translation>
-    </message>
-    <message>
-        <source>A / B</source>
-        <translation>A / B</translation>
-    </message>
-    <message>
-        <source>Insert a cell above / below</source>
-        <translation>在上方 / 下方插入单元格</translation>
-    </message>
-    <message>
-        <source>D, D</source>
-        <translation>D, D</translation>
-    </message>
-    <message>
-        <source>Delete the cell (Z or UNDO brings it back)</source>
-        <translation>删除单元格（按 Z 或点击“撤销”可恢复）</translation>
-    </message>
-    <message>
-        <source>Cut / copy / paste cells</source>
-        <translation>剪切 / 复制 / 粘贴单元格</translation>
-    </message>
-    <message>
-        <source>X / C / V</source>
-        <translation>X / C / V</translation>
-    </message>
-    <message>
-        <source>M / Y</source>
-        <translation>M / Y</translation>
-    </message>
-    <message>
-        <source>Make the cell text (markdown) / code</source>
-        <translation>转为文本（Markdown）/ 代码单元格</translation>
-    </message>
-    <message>
-        <source>Hide or show the cell's output</source>
-        <translation>隐藏或显示单元格输出</translation>
-    </message>
-    <message>
-        <source>O</source>
-        <translation>O</translation>
-    </message>
-    <message>
-        <source>L</source>
-        <translation>L</translation>
-    </message>
-    <message>
-        <source>Line numbers on / off</source>
-        <translation>显示 / 隐藏行号</translation>
-    </message>
-    <message>
-        <source>Alt+Up / Alt+Down</source>
-        <translation>Alt+Up / Alt+Down</translation>
-    </message>
-    <message>
-        <source>Move the cell</source>
-        <translation>移动单元格</translation>
-    </message>
-    <message>
-        <source>I, I</source>
-        <translation>I, I</translation>
-    </message>
-    <message>
-        <source>Interrupt the kernel</source>
-        <translation>中断内核</translation>
-    </message>
-    <message>
-        <source>Restart the kernel</source>
-        <translation>重启内核</translation>
-    </message>
-    <message>
-        <source>F2</source>
-        <translation>F2</translation>
-    </message>
-    <message>
-        <source>Rename the cell</source>
-        <translation>重命名单元格</translation>
-    </message>
-    <message>
-        <source>Complete a name, indent / dedent</source>
-        <translation>补全名称、增加 / 减少缩进</translation>
-    </message>
-    <message>
-        <source>Tab / Shift+Tab</source>
-        <translation>Tab / Shift+Tab</translation>
-    </message>
-    <message>
-        <source>Complete the name before the cursor</source>
-        <translation>补全光标前的名称</translation>
-    </message>
-    <message>
-        <source>Ctrl+Space</source>
-        <translation>Ctrl+Space</translation>
-    </message>
-    <message>
-        <source>Comment / uncomment lines</source>
-        <translation>注释 / 取消注释</translation>
-    </message>
-    <message>
-        <source>Ctrl+/</source>
-        <translation>Ctrl+/</translation>
-    </message>
-    <message>
-        <source>Ctrl+I</source>
-        <translation>Ctrl+I</translation>
-    </message>
-    <message>
-        <source>Ctrl+F, Enter, Shift+Enter</source>
-        <translation>Ctrl+F, Enter, Shift+Enter</translation>
-    </message>
-    <message>
-        <source>Find in the notebook, next, previous</source>
-        <translation>在笔记本中查找、下一处、上一处</translation>
-    </message>
-    <message>
-        <source>Ctrl+S / Ctrl+Shift+S</source>
-        <translation>Ctrl+S / Ctrl+Shift+S</translation>
-    </message>
-    <message>
-        <source>Save / save as</source>
-        <translation>保存 / 另存为</translation>
-    </message>
-    <message>
-        <source>Ctrl+B / Ctrl+Shift+I</source>
-        <translation>Ctrl+B / Ctrl+Shift+I</translation>
-    </message>
-    <message>
-        <source>Rail / inspector</source>
-        <translation>侧栏 / 检查器</translation>
-    </message>
-    <message>
-        <source>Asking the kernel…</source>
-        <translation>正在查询内核…</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>帮助</translation>
-    </message>
-    <message>
-        <source>Not defined in the kernel. Run the cell that defines or imports it, then ask again.</source>
-        <translation>内核中尚未定义该名称。请先运行定义或导入它的单元格，再重新查询。</translation>
-    </message>
-    <message>
-        <source>shape %1</source>
-        <translation>形状 %1</translation>
-    </message>
-    <message>
-        <source>No documentation.</source>
-        <translation>暂无文档。</translation>
-    </message>
-    <message>
-        <source>%1 is not defined</source>
-        <translation>尚未定义 %1</translation>
-    </message>
-    <message>
-        <source>The kernel no longer has this variable.</source>
-        <translation>内核中已不存在此变量。</translation>
-    </message>
-    <message>
-        <source>Variable  %1</source>
-        <translation>变量  %1</translation>
-    </message>
-    <message>
-        <source>✓ done</source>
-        <translation>✓ 完成</translation>
-    </message>
-    <message>
-        <source>✕ error</source>
-        <translation>✕ 错误</translation>
-    </message>
-    <message>
-        <source>■ time limit</source>
-        <translation>■ 超时</translation>
-    </message>
-    <message>
-        <source>■ stopped</source>
-        <translation>■ 已停止</translation>
-    </message>
-    <message>
-        <source>HELP</source>
-        <translation>帮助</translation>
-    </message>
-    <message>
-        <source>OUTPUT</source>
-        <translation>输出</translation>
-    </message>
-    <message>
-        <source>HISTORY</source>
-        <translation>历史</translation>
-    </message>
-    <message>
-        <source>Help for the name under the cursor (Ctrl+I) and the keyboard reference</source>
-        <translation>光标处名称的帮助（Ctrl+I）和快捷键说明</translation>
-    </message>
-    <message>
-        <source>A table, figure or value shown large</source>
-        <translation>放大显示表格、图形或变量值</translation>
-    </message>
-    <message>
-        <source>Every run of this session</source>
-        <translation>本次会话的所有运行记录</translation>
-    </message>
-    <message>
-        <source>CELL</source>
-        <translation>单元格</translation>
-    </message>
-    <message>
-        <source>RESULT</source>
-        <translation>结果</translation>
-    </message>
-    <message>
-        <source>TIME</source>
-        <translation>时间</translation>
-    </message>
-    <message>
-        <source>TOOK</source>
-        <translation>耗时</translation>
-    </message>
-    <message>
-        <source>Nothing shown large yet</source>
-        <translation>暂无放大显示的内容</translation>
-    </message>
-    <message>
-        <source>Click EXPAND on a table or figure, or double-click a variable in VARIABLES.</source>
-        <translation>点击表格或图形上的“展开”，或在“变量”中双击变量。</translation>
-    </message>
-    <message>
-        <source>No runs yet</source>
-        <translation>暂无运行记录</translation>
-    </message>
-    <message>
-        <source>Every cell you run in this session is listed here with its time and outcome.</source>
-        <translation>此处会列出本次会话中运行过的所有单元格及其运行时间和结果。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::NotebookLibraryPanel</name>
-    <message>
-        <source>Notebook library</source>
-        <translation>笔记本库</translation>
-    </message>
-    <message>
-        <source>~%1 MIN</source>
-        <translation>约 %1 分钟</translation>
-    </message>
-    <message>
-        <source>downloads market data</source>
-        <translation>会下载行情数据</translation>
-    </message>
-    <message>
-        <source>just now</source>
-        <translation>刚刚</translation>
-    </message>
-    <message>
-        <source>%1 min ago</source>
-        <translation>%1 分钟前</translation>
-    </message>
-    <message>
-        <source>%1 h ago</source>
-        <translation>%1 小时前</translation>
-    </message>
-    <message>
-        <source>yesterday</source>
-        <translation>昨天</translation>
-    </message>
-    <message>
-        <source>RECENT</source>
-        <translation>最近打开</translation>
-    </message>
-    <message>
-        <source>FEATURED</source>
-        <translation>精选</translation>
-    </message>
-    <message>
-        <source>TEMPLATES · %1</source>
-        <translation>模板 · %1</translation>
-    </message>
-    <message>
-        <source>MY NOTEBOOKS</source>
-        <translation>我的笔记本</translation>
-    </message>
-    <message>
-        <source>%1 (your copy)</source>
-        <translation>%1（个人副本）</translation>
-    </message>
-    <message>
-        <source>TEMPLATES</source>
-        <translation>模板</translation>
-    </message>
-    <message>
-        <source>The template library is missing from this installation.</source>
-        <translation>当前安装缺少模板库。</translation>
-    </message>
-    <message>
-        <source>Tags: %1</source>
-        <translation>标签：%1</translation>
-    </message>
-    <message>
-        <source>Sections: %1</source>
-        <translation>章节：%1</translation>
-    </message>
-    <message>
-        <source>OPEN A COPY</source>
-        <translation>打开副本</translation>
-    </message>
-    <message>
-        <source>Opens your own copy; the template stays as shipped. Nothing runs until you run it.</source>
-        <translation>打开个人副本，内置模板保持不变。代码需手动运行。</translation>
-    </message>
-    <message>
-        <source>%1  ·  modified %2</source>
-        <translation>%1  ·  修改于 %2</translation>
-    </message>
-    <message>
-        <source>No headings.</source>
-        <translation>没有标题。</translation>
-    </message>
-    <message>
-        <source>OPEN</source>
-        <translation>打开</translation>
-    </message>
-    <message>
-        <source>Opens the notebook with its saved outputs. Nothing runs until you run it.</source>
-        <translation>打开笔记本及已保存的输出，代码需手动运行。</translation>
-    </message>
-    <message>
-        <source>Filter notebooks and templates…</source>
-        <translation>筛选笔记本和模板…</translation>
-    </message>
-    <message>
-        <source>Filter the library</source>
-        <translation>筛选笔记本库</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::NotebookOutlinePanel</name>
-    <message>
-        <source>Notebook outline</source>
-        <translation>笔记本大纲</translation>
-    </message>
-    <message>
-        <source>Rename cell…	F2</source>
-        <translation>重命名单元格…	F2</translation>
-    </message>
-    <message>
-        <source>No outline yet</source>
-        <translation>暂无大纲</translation>
-    </message>
-    <message>
-        <source>Headings of text cells and every code cell are listed here once a notebook is open.</source>
-        <translation>打开笔记本后，此处将列出文本单元格中的标题及所有代码单元格。</translation>
-    </message>
-    <message>
-        <source>(empty cell)</source>
-        <translation>（空单元格）</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::NotebookStartView</name>
-    <message>
-        <source>RECENT</source>
-        <translation>最近打开</translation>
-    </message>
-    <message>
-        <source>OPEN</source>
-        <translation>打开</translation>
-    </message>
-    <message>
-        <source>Open your own copy of "%1". Nothing runs until you run it.</source>
-        <translation>打开“%1”的个人副本，代码需手动运行。</translation>
-    </message>
-    <message>
-        <source>LIVE DATA</source>
-        <translation>实时数据</translation>
-    </message>
-    <message>
-        <source>~%1 min</source>
-        <translation>约 %1 分钟</translation>
-    </message>
-    <message>
-        <source>FINCEPT NOTEBOOK</source>
-        <translation>Fincept 笔记本</translation>
-    </message>
-    <message>
-        <source>Python research notebooks for market data. A live kernel keeps your variables between cells; DataFrames show as sortable tables and matplotlib charts appear inline.</source>
-        <translation>用于行情研究的 Python 笔记本。内核会在单元格之间保留变量，DataFrame 显示为可排序的表格，matplotlib 图表直接显示在单元格中。</translation>
-    </message>
-    <message>
-        <source>NEW NOTEBOOK</source>
-        <translation>新建笔记本</translation>
-    </message>
-    <message>
-        <source>Start an empty notebook (Ctrl+N)</source>
-        <translation>新建空白笔记本（Ctrl+N）</translation>
-    </message>
-    <message>
-        <source>OPEN…</source>
-        <translation>打开…</translation>
-    </message>
-    <message>
-        <source>Open an .ipynb file (Ctrl+O)</source>
-        <translation>打开 .ipynb 文件（Ctrl+O）</translation>
-    </message>
-    <message>
-        <source>A notebook you had not saved was kept when the terminal closed (%1).</source>
-        <translation>终端关闭时保留了一份未保存的笔记本（%1）。</translation>
-    </message>
-    <message>
-        <source>RESTORE</source>
-        <translation>恢复</translation>
-    </message>
-    <message>
-        <source>START FROM A TEMPLATE</source>
-        <translation>从模板开始</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n template(s) · opening one makes your own copy</source>
-        <translation>
-            <numerusform>共 %n 个模板 · 打开时创建个人副本</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>The template library is missing from this installation</source>
-        <translation>当前安装缺少模板库</translation>
-    </message>
-    <message>
-        <source>Keys:  Ctrl+Enter run  ·  Shift+Enter run and move on  ·  Alt+Enter run and insert  ·  Esc command mode  ·  A / B insert above / below  ·  D, D delete  ·  M / Y text / code  ·  I, I interrupt  ·  0, 0 restart  ·  Ctrl+F find  ·  Ctrl+I help for the name under the cursor</source>
-        <translation>快捷键：Ctrl+Enter 运行  ·  Shift+Enter 运行并移至下一格  ·  Alt+Enter 运行并插入  ·  Esc 命令模式  ·  A / B 在上方或下方插入  ·  D, D 删除  ·  M / Y 文本或代码  ·  I, I 中断  ·  0, 0 重启  ·  Ctrl+F 查找  ·  Ctrl+I 查看光标处名称的帮助</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::NotebookVariablesPanel</name>
-    <message>
-        <source>Double-click to see the value in the inspector</source>
-        <translation>双击可在检查器中查看值</translation>
-    </message>
-    <message>
-        <source>No variables yet</source>
-        <translation>暂无变量</translation>
-    </message>
-    <message>
-        <source>Variables appear here after you run a cell. The kernel keeps them until it is restarted or another notebook is opened.</source>
-        <translation>运行单元格后，变量会显示在此处。内核将保留变量，直至重启或打开其他笔记本。</translation>
-    </message>
-    <message>
-        <source>The kernel has no variables</source>
-        <translation>内核中没有变量</translation>
-    </message>
-    <message>
-        <source>Assign something in a cell — prices = …, df = … — and run it.</source>
-        <translation>请在单元格中为变量赋值（例如 prices = …、df = …）并运行。</translation>
-    </message>
-    <message>
-        <source>Showing %1 of %2 variables</source>
-        <translation>已显示 %1 个变量，共 %2 个</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n variable(s) in the kernel</source>
-        <translation>
-            <numerusform>内核中有 %n 个变量</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>NAME</source>
-        <translation>名称</translation>
-    </message>
-    <message>
-        <source>SHAPE</source>
-        <translation>形状</translation>
-    </message>
-    <message>
-        <source>TYPE</source>
+        <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <source>VALUE</source>
-        <translation>值</translation>
+        <source>Status</source>
+        <translation>状态</translation>
     </message>
     <message>
-        <source>Filter variables…</source>
-        <translation>筛选变量…</translation>
+        <source>Time</source>
+        <translation>时间</translation>
     </message>
     <message>
-        <source>Filter variables</source>
-        <translation>筛选变量</translation>
+        <source>Open paper positions</source>
+        <translation>模拟持仓</translation>
     </message>
     <message>
-        <source>Kernel variables</source>
-        <translation>内核变量</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::pro</name>
-    <message>
-        <source>Options positioning</source>
-        <translation>期权持仓分布</translation>
+        <source>Working paper orders</source>
+        <translation>模拟盘未成交委托</translation>
     </message>
     <message>
-        <source>Technical rating</source>
-        <translation>技术评级</translation>
+        <source>Executed paper trades</source>
+        <translation>模拟盘成交明细</translation>
     </message>
     <message>
-        <source>Portfolio risk</source>
-        <translation>投资组合风险</translation>
-    </message>
-    <message>
-        <source>Market pulse</source>
-        <translation>市场脉搏</translation>
-    </message>
-    <message>
-        <source>Open the Pro analytics report: %1</source>
-        <translation>打开 Pro 分析报告：%1</translation>
-    </message>
-    <message>
-        <source>%1 — included with your Pro plan.
-%2</source>
-        <translation>%1 已包含在您的 Pro 套餐中。
-%2</translation>
-    </message>
-    <message>
-        <source>%1 — a Pro analytics report: included with Pro, %2 on Free.
-%3</source>
-        <translation>%1 是 Pro 分析报告，Pro 套餐已包含，免费套餐需 %2。
-%3</translation>
-    </message>
-    <message>
-        <source>How the options market is positioned in a symbol: put/call ratios, max pain, the call and put walls, the expected move, implied volatility and skew, dealer gamma by strike and unusual activity, for the nearest expirations.</source>
-        <translation>查看近期到期的期权持仓分布，包括看跌与看涨比率、最大痛点、看涨和看跌期权持仓集中价位、预期波幅、隐含波动率与偏斜、各行权价的做市商 Gamma 及异常交易。</translation>
-    </message>
-    <message>
-        <source>A buy / sell rating from 10 moving averages and 6 oscillators, with the trend state, performance, 52-week range, volatility, volume and relative strength against the S&amp;P 500.</source>
-        <translation>根据 10 条移动平均线和 6 个震荡指标给出买卖评级，同时展示趋势、表现、52 周价格区间、波动率、成交量和相对标普 500 的强弱。</translation>
-    </message>
-    <message>
-        <source>The risk of a set of holdings: volatility, drawdown, value at risk, beta and alpha against the S&amp;P 500, the correlation matrix, how well the holdings diversify each other and which one carries the most risk.</source>
-        <translation>评估各项持仓的波动率、回撤、风险价值（VaR）、相对标普 500 的贝塔和 Alpha，并展示相关性矩阵、分散化效果和风险贡献最大的持仓。</translation>
-    </message>
-    <message>
-        <source>The market regime in one view: seven risk-appetite signals, sector breadth and leadership, and performance of equities, sectors, bonds, commodities, the dollar and bitcoin from one day to one year.</source>
-        <translation>综合 7 项风险偏好信号、板块广度和领涨情况，展示股票、板块、债券、商品、美元与比特币在一天至一年各期间的表现。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::DataGridEditor</name>
-    <message>
-        <source>%1 is not a number</source>
-        <translation>%1不是数字</translation>
-    </message>
-    <message>
-        <source>%1 missing</source>
-        <translation>缺少%1</translation>
-    </message>
-    <message>
-        <source>%1 not recognised</source>
-        <translation>无法识别%1</translation>
-    </message>
-    <message>
-        <source>%1 must be %2</source>
-        <translation>%1必须为 %2</translation>
-    </message>
-    <message>
-        <source>Ignored: %1</source>
-        <translation>已忽略：%1</translation>
-    </message>
-    <message>
-        <source>Could not open the file: %1</source>
-        <translation>无法打开文件：%1</translation>
-    </message>
-    <message>
-        <source>The file is larger than 20 MB - split it or paste the rows you need.</source>
-        <translation>文件大于 20 MB，请拆分文件或粘贴所需的行。</translation>
-    </message>
-    <message>
-        <source>The file has no rows.</source>
-        <translation>文件中没有数据行。</translation>
-    </message>
-    <message>
-        <source>+ ROW</source>
-        <translation>+ 添加行</translation>
-    </message>
-    <message>
-        <source>Add a row (Insert)</source>
-        <translation>添加一行（Insert）</translation>
-    </message>
-    <message>
-        <source>- ROW</source>
-        <translation>- 删除行</translation>
-    </message>
-    <message>
-        <source>Remove the selected rows (Ctrl+Delete)</source>
-        <translation>删除选中的行（Ctrl+Delete）</translation>
-    </message>
-    <message>
-        <source>PASTE</source>
-        <translation>粘贴</translation>
-    </message>
-    <message>
-        <source>Replace the rows with the table on the clipboard - copy the cells in Excel / Sheets first. Ctrl+V inside the grid pastes at the selected row.</source>
-        <translation>用剪贴板中的表格替换所有行。请先在 Excel 或 Sheets 中复制单元格。在表格内按 Ctrl+V 可从所选行开始粘贴。</translation>
-    </message>
-    <message>
-        <source>IMPORT CSV</source>
-        <translation>导入 CSV</translation>
-    </message>
-    <message>
-        <source>Replace the rows with a CSV / TSV file</source>
-        <translation>用 CSV / TSV 文件中的数据替换所有行</translation>
-    </message>
-    <message>
-        <source>Add row</source>
-        <translation>添加行</translation>
-    </message>
-    <message>
-        <source>Remove selected rows</source>
-        <translation>删除所选行</translation>
-    </message>
-    <message>
-        <source>Paste rows from the clipboard</source>
-        <translation>从剪贴板粘贴行</translation>
-    </message>
-    <message>
-        <source>Import rows from a CSV file</source>
-        <translation>从 CSV 文件导入行</translation>
-    </message>
-    <message>
-        <source>Data grid</source>
-        <translation>数据表格</translation>
-    </message>
-    <message>
-        <source>Clear selected cells</source>
-        <translation>清空所选单元格</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>复制</translation>
-    </message>
-    <message>
-        <source>Paste at this row</source>
-        <translation>从此行开始粘贴</translation>
-    </message>
-    <message>
-        <source>Paste, replacing every row</source>
-        <translation>粘贴并替换所有行</translation>
-    </message>
-    <message>
-        <source>Import CSV...</source>
-        <translation>导入 CSV…</translation>
-    </message>
-    <message>
-        <source>Clear all rows</source>
-        <translation>清空所有行</translation>
-    </message>
-    <message>
-        <source>row</source>
-        <translation>行</translation>
-    </message>
-    <message>
-        <source>rows</source>
-        <translation>行</translation>
-    </message>
-    <message>
-        <source>%1 rows ignored: %2</source>
-        <translation>已忽略 %1 行：%2</translation>
-    </message>
-    <message>
-        <source>1 row ignored: %1</source>
-        <translation>已忽略 1 行：%1</translation>
-    </message>
-    <message>
-        <source>%1 rows</source>
-        <translation>%1 行</translation>
-    </message>
-    <message>
-        <source>1 row</source>
-        <translation>1 行</translation>
-    </message>
-    <message>
-        <source>No rows yet.</source>
-        <translation>暂无数据行。</translation>
-    </message>
-    <message>
-        <source>only the first %1 rows were kept</source>
-        <translation>仅保留前 %1 行</translation>
-    </message>
-    <message>
-        <source>the clipboard has no text - copy the cells in your spreadsheet first</source>
-        <translation>剪贴板中没有文本，请先在电子表格中复制单元格</translation>
-    </message>
-    <message>
-        <source>nothing usable on the clipboard</source>
-        <translation>剪贴板中没有可用内容</translation>
-    </message>
-    <message>
-        <source>Import rows</source>
-        <translation>导入行</translation>
-    </message>
-    <message>
-        <source>Delimited text (*.csv *.tsv *.txt);;All files (*)</source>
-        <translation>分隔文本文件 (*.csv *.tsv *.txt);;所有文件 (*)</translation>
-    </message>
-    <message>
-        <source>READING...</source>
-        <translation>正在读取…</translation>
-    </message>
-    <message>
-        <source>%1 rows imported from %2</source>
-        <translation>已从 %2 导入 %1 行</translation>
-    </message>
-    <message>
-        <source>1 row imported from %1</source>
-        <translation>已从 %1 导入 1 行</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::ProAnalyticsDialog</name>
-    <message>
-        <source>Pro analytics — %1</source>
-        <translation>Pro 分析 · %1</translation>
-    </message>
-    <message>
-        <source>SYMBOL</source>
-        <translation>证券代码</translation>
-    </message>
-    <message>
-        <source>US stock, ETF or index root — SPY</source>
-        <translation>美股、ETF 或指数根代码，例如 SPY</translation>
-    </message>
-    <message>
-        <source>Any symbol — MSFT</source>
-        <translation>任意代码，例如 MSFT</translation>
-    </message>
-    <message>
-        <source>Symbol for the report</source>
-        <translation>报告使用的证券代码</translation>
-    </message>
-    <message>
-        <source>HOLDINGS</source>
+        <source>Positions</source>
         <translation>持仓</translation>
     </message>
     <message>
-        <source>Comma-separated symbols, up to %1 — AAPL, MSFT, KO</source>
-        <translation>代码用逗号分隔，最多 %1 个，例如 AAPL, MSFT, KO</translation>
+        <source>Orders</source>
+        <translation>委托</translation>
     </message>
     <message>
-        <source>Holdings for the report, comma-separated</source>
-        <translation>报告中的持仓代码，用逗号分隔</translation>
+        <source>Trades</source>
+        <translation>成交明细</translation>
     </message>
     <message>
-        <source>WEIGHTS</source>
-        <translation>权重</translation>
+        <source>Exit</source>
+        <translation>平仓</translation>
     </message>
     <message>
-        <source>Optional, same order — 50, 30, 20 (blank = equal)</source>
-        <translation>可选，按相同顺序输入，例如 50, 30, 20（留空为等权）</translation>
+        <source>Exit %1 position</source>
+        <translation>平掉 %1 的持仓</translation>
     </message>
     <message>
-        <source>Weights of the holdings, comma-separated, optional</source>
-        <translation>持仓权重，用逗号分隔，可选</translation>
+        <source>Close %1 at market</source>
+        <translation>按市价平掉 %1 的持仓</translation>
     </message>
     <message>
-        <source>MARKET PULSE — ALL ASSET CLASSES</source>
-        <translation>市场脉搏 · 全资产类别</translation>
+        <source>MKT</source>
+        <translation>市价</translation>
     </message>
     <message>
-        <source>RUN / REFRESH</source>
-        <translation>运行 / 刷新</translation>
+        <source>%1 open · unrealized %2</source>
+        <translation>持仓 %1 笔 · 未实现盈亏 %2</translation>
     </message>
     <message>
-        <source>Run or refresh the report for the inputs above</source>
-        <translation>按上方输入生成或刷新报告</translation>
+        <source>Exit %1 failed: %2</source>
+        <translation>%1 平仓失败：%2</translation>
+    </message>
+    <message>
+        <source>no reason given</source>
+        <translation>未提供原因</translation>
+    </message>
+    <message>
+        <source>Square off all</source>
+        <translation>全部平仓</translation>
+    </message>
+    <message>
+        <source>Close all %1 open paper position(s) at market?</source>
+        <translation>确认按市价平掉模拟账户中的全部 %1 笔持仓吗？</translation>
+    </message>
+    <message>
+        <source>Closed %1 of %2 — %3</source>
+        <translation>共 %2 笔，已平仓 %1 笔 — %3</translation>
     </message>
 </context>
 <context>
-    <name>fincept::ui::ProAnalyticsPanel</name>
+    <name>fincept::services::updater::FlatpakInstaller</name>
     <message>
-        <source>Computing the report on the Fincept server…</source>
-        <translation>正在 Fincept 服务器上计算报告…</translation>
+        <source>Opening your system's software installer…</source>
+        <translation>正在打开系统的软件安装程序…</translation>
     </message>
     <message>
-        <source>RETRY</source>
-        <translation>重试</translation>
+        <source>Your system's software installer has been opened to finish the update to version %1. When it is done, close Fincept Terminal and open it again.</source>
+        <translation>已打开系统的软件安装程序，请在其中完成到 %1 版的更新。完成后请关闭并重新打开 Fincept Terminal。</translation>
     </message>
     <message>
-        <source>Run the report again</source>
-        <translation>重新生成报告</translation>
+        <source>Your system's software installer could not be opened. Install the update from a terminal with:
+flatpak install --user %1</source>
+        <translation>无法打开系统的软件安装程序。请在终端中运行以下命令安装更新：
+flatpak install --user %1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::updater::MacBundleInstaller</name>
+    <message>
+        <source>The downloaded update could not be found:
+%1</source>
+        <translation>找不到已下载的更新包：
+%1</translation>
     </message>
     <message>
-        <source>VIEW PLANS</source>
-        <translation>查看套餐</translation>
+        <source>The update was not installed because the password prompt was closed. Nothing has been changed.</source>
+        <translation>密码提示窗口已关闭，未安装更新。未做任何更改。</translation>
     </message>
     <message>
-        <source>Open Plans and Pricing</source>
-        <translation>打开套餐与定价</translation>
+        <source>Restarting Fincept Terminal…</source>
+        <translation>正在重启 Fincept Terminal…</translation>
     </message>
     <message>
-        <source>Run the report</source>
-        <translation>生成报告</translation>
+        <source>The installed Fincept Terminal could not be found, so it cannot be replaced. Nothing has been changed.</source>
+        <translation>找不到已安装的 Fincept Terminal，无法替换。未做任何更改。</translation>
     </message>
     <message>
-        <source>Enter a symbol above, then run the report.</source>
-        <translation>请在上方输入证券代码，再生成报告。</translation>
+        <source>No temporary folder could be created for the update. Nothing has been changed.</source>
+        <translation>无法为更新创建临时文件夹。未做任何更改。</translation>
     </message>
     <message>
-        <source>Enter the holdings above (comma-separated symbols), then run the report.</source>
-        <translation>请在上方输入持仓代码（逗号分隔），再生成报告。</translation>
+        <source>Opening the downloaded update…</source>
+        <translation>正在打开已下载的更新包…</translation>
     </message>
     <message>
-        <source>The report covers up to %1 holdings — remove some, then run it.</source>
-        <translation>报告最多覆盖 %1 项持仓，请减少持仓数量后再试。</translation>
+        <source>The downloaded update could not be opened. Nothing has been changed.</source>
+        <translation>无法打开已下载的更新包。未做任何更改。</translation>
     </message>
     <message>
-        <source>Included with your Pro plan — no credits used.</source>
-        <translation>已包含在 Pro 套餐中，不消耗积分。</translation>
+        <source>The downloaded update does not contain the Fincept Terminal app. Nothing has been changed.</source>
+        <translation>下载的更新包中没有 Fincept Terminal 应用。未做任何更改。</translation>
     </message>
     <message>
-        <source>A Pro analytics report: %1 on Free, included with Pro. Computed on the Fincept server; a failed run is not charged.</source>
-        <translation>此 Pro 分析报告在免费套餐下需 %1，Pro 套餐已包含。由 Fincept 服务器计算，失败不扣费。</translation>
+        <source>The downloaded update is not this edition of Fincept Terminal, so it was not installed. Nothing has been changed.</source>
+        <translation>下载的更新包与当前 Fincept Terminal 版本类型不符，未安装。未做任何更改。</translation>
     </message>
     <message>
-        <source>Computed on the Fincept server.</source>
-        <translation>由 Fincept 服务器计算。</translation>
+        <source>Checking the update's signature…</source>
+        <translation>正在验证更新包的签名…</translation>
     </message>
     <message>
-        <source>RUN REPORT</source>
-        <translation>生成报告</translation>
+        <source>The downloaded update does not carry a valid signature, so it was not installed. Nothing has been changed.</source>
+        <translation>下载的更新包没有有效签名，未安装。未做任何更改。</translation>
     </message>
     <message>
-        <source>Sign in to Fincept to run this report.</source>
-        <translation>请登录 Fincept 后生成报告。</translation>
+        <source>The downloaded update was not signed by the publisher of this Fincept Terminal, so it was not installed. Nothing has been changed.</source>
+        <translation>下载的更新包与当前 Fincept Terminal 的签名发布者不一致，未安装。未做任何更改。</translation>
     </message>
     <message>
-        <source>Not enough Fincept credits for this report. Nothing was charged.</source>
-        <translation>Fincept 积分不足，未扣费。</translation>
+        <source>Copying the new version…</source>
+        <translation>正在拷贝新版本…</translation>
+    </message>
+    <message>
+        <source>The new version could not be copied (%1). Nothing has been changed.</source>
+        <translation>无法拷贝新版本（%1）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Copying the new version. macOS will ask for an administrator password…</source>
+        <translation>正在拷贝新版本。macOS 将提示你输入管理员密码…</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal %1 will be installed when you close Fincept Terminal. Open it again afterwards.</source>
+        <translation>关闭 Fincept Terminal 时将安装 Fincept Terminal %1。安装完成后请重新打开。</translation>
+    </message>
+    <message>
+        <source>The update could not be handed over (%1). Nothing has been changed.</source>
+        <translation>无法将更新交给安装程序（%1）。未做任何更改。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::updater::PackageInstaller</name>
+    <message>
+        <source>The downloaded update could not be found:
+%1</source>
+        <translation>找不到已下载的更新包：
+%1</translation>
+    </message>
+    <message>
+        <source>This system has no way to ask for the administrator password that installing the update needs. Install %1 with your system's package manager instead.</source>
+        <translation>安装更新需要管理员密码，但系统无法显示密码提示。请使用系统的软件包管理器安装 %1。</translation>
+    </message>
+    <message>
+        <source>No package manager was found to install %1.</source>
+        <translation>未找到可安装 %1 的软件包管理器。</translation>
+    </message>
+    <message>
+        <source>Installing the update. Your system will ask for your password.</source>
+        <translation>正在安装更新。系统将提示你输入密码。</translation>
+    </message>
+    <message>
+        <source>The package manager could not be started (%1). Nothing has been changed.</source>
+        <translation>无法启动软件包管理器（%1）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The package manager stopped unexpectedly. Your system may report details:
+%1</source>
+        <translation>软件包管理器意外停止。系统可能提供了详细信息：
+%1</translation>
+    </message>
+    <message>
+        <source>The update was not installed because the password prompt was closed. Nothing has been changed.</source>
+        <translation>密码提示窗口已关闭，未安装更新。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The update was not installed because the system did not allow it (wrong password or no administrator rights). Nothing has been changed.</source>
+        <translation>系统拒绝安装更新（密码错误或没有管理员权限）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The package manager could not install the update (exit code %1):
+%2</source>
+        <translation>软件包管理器无法安装更新（退出代码 %1）：
+%2</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal %1 is installed. Close Fincept Terminal and open it again to use the new version.</source>
+        <translation>已安装 Fincept Terminal %1。请关闭并重新打开 Fincept Terminal 以使用新版本。</translation>
+    </message>
+    <message>
+        <source>Restarting Fincept Terminal…</source>
+        <translation>正在重启 Fincept Terminal…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::updater::UpdateDownloader</name>
+    <message>
+        <source>This update cannot be checked for integrity, so it was not downloaded.</source>
+        <translation>无法验证此更新包的完整性，已取消下载。</translation>
+    </message>
+    <message>
+        <source>The update could not be saved in %1.
+%2</source>
+        <translation>无法将更新包保存到 %1。
+%2</translation>
+    </message>
+    <message>
+        <source>The downloaded file is larger than expected, so it was discarded. Please try again.</source>
+        <translation>下载的文件大于预期，已丢弃。请重试。</translation>
+    </message>
+    <message>
+        <source>The disk is full, so the update could not be saved. Free up some disk space and try again.</source>
+        <translation>磁盘已满，无法保存更新包。请释放磁盘空间后重试。</translation>
+    </message>
+    <message>
+        <source>The update could not be saved to disk.
+%1</source>
+        <translation>无法将更新包写入磁盘。
+%1</translation>
+    </message>
+    <message>
+        <source>The download stopped because no data arrived for a minute. Check your internet connection and try again.</source>
+        <translation>已连续一分钟未收到数据，下载已停止。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>The update file could not be fetched from the server (error %1). Please try again later.</source>
+        <translation>无法从服务器获取更新文件（错误 %1）。请稍后重试。</translation>
+    </message>
+    <message>
+        <source>The update could not be downloaded. Check your internet connection and try again.
+%1</source>
+        <translation>无法下载更新包。请检查网络连接后重试。
+%1</translation>
+    </message>
+    <message>
+        <source>The download was incomplete, so it was discarded. Please try again.</source>
+        <translation>下载不完整，已丢弃该文件。请重试。</translation>
+    </message>
+    <message>
+        <source>Received %1 of %2 bytes.</source>
+        <translation>已接收 %1 字节，共 %2 字节。</translation>
+    </message>
+    <message>
+        <source>The downloaded file failed its integrity check, so it was deleted. It may have been damaged on the way. Please try again.</source>
+        <translation>下载的文件未通过完整性校验，已删除。文件可能在传输过程中损坏。请重试。</translation>
+    </message>
+    <message>
+        <source>The update could not be saved, because an older download in the same place could not be replaced:
+%1</source>
+        <translation>无法替换同一位置的旧文件，未能保存更新包：
+%1</translation>
+    </message>
+    <message>
+        <source>The update could not be saved:
+%1</source>
+        <translation>无法保存更新包：
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::updater::WindowsIfwInstaller</name>
+    <message>
+        <source>The downloaded installer could not be found:
+%1</source>
+        <translation>找不到已下载的安装程序：
+%1</translation>
+    </message>
+    <message>
+        <source>The installation folder of Fincept Terminal could not be found, so the update cannot be applied. Nothing has been changed.</source>
+        <translation>找不到 Fincept Terminal 安装文件夹，无法更新。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Checking the installer's signature…</source>
+        <translation>正在验证安装程序的签名…</translation>
+    </message>
+    <message>
+        <source>The downloaded installer does not carry a valid Fincept signature, so it was not started. Nothing has been changed.</source>
+        <translation>下载的安装程序没有有效的 Fincept 签名，未启动。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The downloaded installer is signed by "%1", not by the publisher of this Fincept Terminal, so it was not started. Nothing has been changed.</source>
+        <translation>下载的安装程序由“%1”签名，与当前 Fincept Terminal 的发布者不符，未启动。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Starting the installer…</source>
+        <translation>正在启动安装程序…</translation>
+    </message>
+    <message>
+        <source>The installer could not be started (Windows error %1). Nothing has been changed.</source>
+        <translation>无法启动安装程序（Windows 错误 %1）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The installer closed right after it started (exit code %1). Nothing has been changed.</source>
+        <translation>安装程序启动后立即退出（退出代码 %1）。未做任何更改。</translation>
+    </message>
+    <message>
+        <source>The installer is updating Fincept Terminal to version %1. Fincept Terminal closes now and opens again when the update is done.</source>
+        <translation>安装程序正在将 Fincept Terminal 更新至 %1 版。Fincept Terminal 即将关闭，更新完成后将重新打开。</translation>
+    </message>
+</context>
+<context>
+    <name>CloudSyncEngine</name>
+    <message>
+        <source>Fincept Cloud Sync is not available on the server yet (the cloud API answered HTTP %1). Nothing was changed; your data stays on this device.</source>
+        <translation>服务器暂不支持 Fincept 云同步（云端 API 返回 HTTP %1）。未做任何更改，数据仍保存在此设备上。</translation>
+    </message>
+    <message>
+        <source>Cloud sync is paused: the server does not offer Fincept Cloud Sync (HTTP %1). Local saves are unaffected. It is checked again at the next start or with Refresh now.</source>
+        <translation>服务器不支持 Fincept 云同步（HTTP %1），已暂停同步。本地保存不受影响。下次启动时会再次检查，也可点击“立即刷新”。</translation>
+    </message>
+    <message>
+        <source>The Fincept Cloud service did not accept your sign-in (HTTP %1). Nothing was changed. Sign in again, then retry.</source>
+        <translation>Fincept 云服务未接受登录请求（HTTP %1）。未做任何更改。请重新登录后再试。</translation>
+    </message>
+    <message>
+        <source>Cloud sync is paused: the cloud service did not accept your sign-in (HTTP %1). Local saves are unaffected. Sign in again, or press Refresh now.</source>
+        <translation>云服务未接受登录请求（HTTP %1），已暂停同步。本地保存不受影响。请重新登录或点击“立即刷新”。</translation>
+    </message>
+    <message>
+        <source>Could not reach the Fincept Cloud service. Nothing was changed. Check your connection and try again.</source>
+        <translation>无法连接 Fincept 云服务。未做任何更改。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>The Fincept Cloud service is not answering normally (HTTP %1). Nothing was changed. Try again later.</source>
+        <translation>Fincept 云服务响应异常（HTTP %1）。未做任何更改。请稍后重试。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::DebugOverlay</name>
+    <message>
+        <source>frame %1  panels:%2  active:%3</source>
+        <translation>窗口 %1  面板：%2  活动中：%3</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>frame ?</source>
+        <translation>窗口未知</translation>
+    </message>
+    <message>
+        <source>hub topics:%1  rate:%2/s</source>
+        <translation>数据中心主题：%1  速率：%2 条/秒</translation>
+    </message>
+    <message>
+        <source>%1
+all panels:%2  %3</source>
+        <translation>%1
+面板总数：%2  %3</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::PaintedChart</name>
+    <message>
+        <source>Loading...</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>Could not load data</source>
+        <translation>无法加载数据</translation>
+    </message>
+    <message>
+        <source>No data</source>
+        <translation>暂无数据</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::DataNormalizationService</name>
+    <message>
+        <source>Base URL must start with http:// or https:// (got "%1")</source>
+        <translation>基础网址必须以 http:// 或 https:// 开头（当前为“%1”）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::DeepgramSttProvider</name>
+    <message>
+        <source>Could not read the stored Deepgram API key: %1. Voice input was not started — try again in a moment.</source>
+        <translation>无法读取已保存的 Deepgram API 密钥：%1。未启动语音输入，请稍后重试。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::DeepgramTtsProvider</name>
+    <message>
+        <source>Could not read the stored Deepgram API key: %1. The reply was not spoken — try again in a moment.</source>
+        <translation>无法读取已保存的 Deepgram API 密钥：%1。未朗读回复，请稍后重试。</translation>
+    </message>
+</context>
+<context>
+    <name>InstallContext</name>
+    <message>
+        <source>This copy of Fincept Terminal was not installed from a release package, so it cannot update itself.</source>
+        <translation>当前的 Fincept Terminal 并非通过正式发布的安装包安装，无法自动更新。</translation>
+    </message>
+    <message>
+        <source>Updates are not published for this kind of computer, so Fincept Terminal cannot update itself.</source>
+        <translation>Fincept Terminal 未提供适用于此类计算机的更新，无法自动更新。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal is running from a temporary or read-only location, so it cannot update itself. Move Fincept Terminal to your Applications folder, then open it again.</source>
+        <translation>Fincept Terminal 正从临时位置或只读位置运行，无法自动更新。请将 Fincept Terminal 移至“应用程序”文件夹，再重新打开。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal is no longer published as an AppImage, so this copy cannot update itself. Install the Flatpak (recommended) or, on Ubuntu and Debian, the .deb package from %1, then delete this AppImage.</source>
+        <translation>Fincept Terminal 已停止发布 AppImage 版本，当前版本无法自动更新。请从 %1 安装 Flatpak 版（推荐），或在 Ubuntu 和 Debian 上安装 .deb 包，然后删除此 AppImage。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal is no longer published as an .rpm package, so this copy cannot update itself. Install the Flatpak from %1, then remove the %2 package with your package manager.</source>
+        <translation>Fincept Terminal 已停止发布 .rpm 包，当前版本无法自动更新。请从 %1 安装 Flatpak 版，然后用系统的软件包管理器移除 %2 软件包。</translation>
+    </message>
+    <message>
+        <source>This system has no way to ask for the administrator password that installing the update needs. Install the new version with your system's package manager instead.</source>
+        <translation>安装更新需要管理员密码，但系统无法显示密码提示。请使用系统的软件包管理器安装新版本。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::fincept_data::FinceptDataService</name>
+    <message>
+        <source>This data needs a newer Fincept server — it will appear here once the server is upgraded.</source>
+        <translation>此数据需要更高版本的 Fincept 服务器，服务器升级后即可显示。</translation>
+    </message>
+    <message>
+        <source>&lt;1 min</source>
+        <translation>不足 1 分钟</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n min</source>
+        <translation>
+            <numerusform>%n 分钟</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n h</source>
+        <translation>
+            <numerusform>%n 小时</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n d</source>
+        <translation>
+            <numerusform>%n 天</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>This dataset is not available on this Fincept server: its data source is not configured there.</source>
+        <translation>此 Fincept 服务器尚未配置相应数据源，无法提供此数据集。</translation>
+    </message>
+    <message>
+        <source>This Fincept server does not offer this dataset yet — it will appear here once the server is upgraded.</source>
+        <translation>此 Fincept 服务器暂不提供该数据集，服务器升级后即可显示。</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept to load this data.</source>
+        <translation>请登录 Fincept 加载此数据。</translation>
+    </message>
+    <message>
+        <source>Not enough Fincept credits for this request. Nothing was charged.</source>
+        <translation>Fincept 点数不足，无法完成此次请求。未扣费。</translation>
     </message>
     <message>
         <source>%1 Nothing was charged.</source>
         <translation>%1 未扣费。</translation>
     </message>
     <message>
-        <source>The server has no data for this request.</source>
-        <translation>服务器没有符合请求的数据。</translation>
+        <source>The Fincept server refused this request (HTTP 403).</source>
+        <translation>Fincept 服务器拒绝了此请求（HTTP 403）。</translation>
     </message>
     <message>
-        <source>The report could not be loaded (network or timeout).</source>
-        <translation>网络异常或超时，无法加载报告。</translation>
+        <source>No data found for this request.</source>
+        <translation>未找到符合请求条件的数据。</translation>
     </message>
     <message>
-        <source>The report could not be computed (HTTP %1).</source>
-        <translation>无法生成报告（HTTP %1）。</translation>
+        <source>The server did not accept this request.</source>
+        <translation>服务器未接受此请求。</translation>
     </message>
     <message>
-        <source>The server answered without a report.</source>
-        <translation>服务器已响应，但未返回报告。</translation>
+        <source>The server did not accept this request: %1</source>
+        <translation>服务器未接受此请求：%1</translation>
     </message>
     <message>
-        <source>Data as of %1</source>
-        <translation>数据截至 %1</translation>
+        <source>Your plan's request limit was reached.</source>
+        <translation>已达到当前套餐的请求次数上限。</translation>
     </message>
     <message>
-        <source>%1-minute delayed</source>
+        <source>Try again after %1.</source>
+        <translation>请在 %1 后重试。</translation>
+    </message>
+    <message>
+        <source>The data source is at its request limit on this server. Try again after %1.</source>
+        <translation>此服务器上的数据源已达到请求次数上限。请在 %1 后重试。</translation>
+    </message>
+    <message>
+        <source>The data source is rate-limiting requests. Try again after %1.</source>
+        <translation>数据源正在限制请求频率。请在 %1 后重试。</translation>
+    </message>
+    <message>
+        <source>This data source is not configured on this Fincept server.</source>
+        <translation>此 Fincept 服务器尚未配置该数据源。</translation>
+    </message>
+    <message>
+        <source>%1 — try again later.</source>
+        <translation>%1 — 请稍后重试。</translation>
+    </message>
+    <message>
+        <source>The data source is not answering</source>
+        <translation>数据源无响应</translation>
+    </message>
+    <message>
+        <source>The data source did not answer in time — try again in a moment.</source>
+        <translation>数据源响应超时，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Could not reach the Fincept server.</source>
+        <translation>无法连接 Fincept 服务器。</translation>
+    </message>
+    <message>
+        <source>Could not reach the Fincept server: %1</source>
+        <translation>无法连接 Fincept 服务器：%1</translation>
+    </message>
+    <message>
+        <source>The Fincept server sent an unexpected answer.</source>
+        <translation>Fincept 服务器响应异常。</translation>
+    </message>
+    <message>
+        <source>The Fincept server answered HTTP %1.</source>
+        <translation>Fincept 服务器返回 HTTP %1。</translation>
+    </message>
+    <message>
+        <source>The Fincept server answered HTTP %1: %2</source>
+        <translation>Fincept 服务器返回 HTTP %1：%2</translation>
+    </message>
+    <message>
+        <source>as of %1</source>
+        <translation>截至 %1</translation>
+    </message>
+    <message>
+        <source>%1 old</source>
+        <translation>距今 %1</translation>
+    </message>
+    <message>
+        <source>%1-min delayed</source>
         <translation>延迟 %1 分钟</translation>
     </message>
     <message>
-        <source>source unavailable — showing the last good data</source>
-        <translation>数据源不可用，显示上次有效数据</translation>
+        <source>the source is rate-limiting</source>
+        <translation>数据源限流</translation>
+    </message>
+    <message>
+        <source>the source timed out</source>
+        <translation>数据源响应超时</translation>
+    </message>
+    <message>
+        <source>the source is not answering</source>
+        <translation>数据源无响应</translation>
+    </message>
+    <message>
+        <source>STALE (%1) — %2</source>
+        <translation>数据已过期（%1）— %2</translation>
     </message>
 </context>
 <context>
-    <name>fincept::ui::ResultView</name>
-    <message numerus="yes">
-        <source>%n row(s)</source>
-        <translation>
-            <numerusform>%n 行</numerusform>
-        </translation>
+    <name>fincept::ui::SymbolChip</name>
+    <message>
+        <source>%1
+Left-click: broadcast to Group A
+Drag: send to any panel
+Right-click: menu</source>
+        <translation>%1
+左键单击：广播至 A 组
+拖动：发送至任意面板
+右键单击：打开菜单</translation>
     </message>
     <message>
-        <source>Metric</source>
-        <translation>指标</translation>
+        <source>Copy Ticker</source>
+        <translation>复制标的代码</translation>
     </message>
     <message>
-        <source>Mean</source>
-        <translation>均值</translation>
+        <source>Remove Pin</source>
+        <translation>取消固定</translation>
     </message>
     <message>
-        <source>Min</source>
-        <translation>最小值</translation>
+        <source>Broadcast to %1  (%2)</source>
+        <translation>广播至 %1（%2）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::UpdateService</name>
+    <message>
+        <source>Restarting Fincept Terminal…</source>
+        <translation>正在重启 Fincept Terminal…</translation>
     </message>
     <message>
-        <source>Max</source>
-        <translation>最大值</translation>
+        <source>The update server sent an unexpected answer. Please try again later.</source>
+        <translation>更新服务器响应异常。请稍后重试。</translation>
     </message>
     <message>
-        <source>RAW</source>
-        <translation>原始数据</translation>
+        <source>Could not reach the update server. Check your internet connection and try again.</source>
+        <translation>无法连接更新服务器。请检查网络连接后重试。</translation>
     </message>
     <message>
-        <source>Show the raw JSON response</source>
-        <translation>显示原始 JSON 响应</translation>
+        <source>No update information is available right now. New versions are also listed on the download page.</source>
+        <translation>暂时没有可用的更新信息。也可以在下载页面查看最新版本。</translation>
     </message>
     <message>
-        <source>COMPUTING…</source>
-        <translation>计算中…</translation>
+        <source>The update server is not answering correctly right now. Please try again later.</source>
+        <translation>更新服务器当前响应异常。请稍后重试。</translation>
     </message>
     <message>
-        <source>truncated: %1 of %2 bytes shown</source>
-        <translation>已截断，显示 %1 字节，共 %2 字节</translation>
+        <source>Server response: %1</source>
+        <translation>服务器响应：%1</translation>
     </message>
     <message>
-        <source>The calculation returned no data.</source>
-        <translation>计算未返回数据。</translation>
+        <source>Fincept Terminal %1 is available (you have %2).</source>
+        <translation>Fincept Terminal %1 已发布（当前版本为 %2）。</translation>
     </message>
     <message>
-        <source>not a finite number (±∞ or NaN) for these inputs</source>
-        <translation>按当前输入计算所得结果为非有限值（±∞ 或 NaN）</translation>
+        <source>This is a development build of Fincept Terminal (%1), so it cannot check for updates. Released versions are published on the releases page.</source>
+        <translation>当前为 Fincept Terminal 开发版（%1），无法检查更新。可在发布页面查看正式版本。</translation>
     </message>
     <message>
-        <source>Value</source>
-        <translation>数值</translation>
+        <source>Checking for updates…</source>
+        <translation>正在检查更新…</translation>
     </message>
     <message>
-        <source>showing %1 of %2 rows</source>
-        <translation>显示 %1 行，共 %2 行</translation>
+        <source>The update server sent an empty answer. Please try again later.</source>
+        <translation>更新服务器返回了空响应。请稍后重试。</translation>
     </message>
     <message>
-        <source>rows: %1 · columns: %2</source>
-        <translation>行数：%1 · 列数：%2</translation>
+        <source>The update information did not pass the authenticity check, so it was ignored. Nothing was downloaded.</source>
+        <translation>更新信息未通过真实性验证，已忽略。未下载任何文件。</translation>
     </message>
     <message>
-        <source>vs %1</source>
-        <translation>相对 %1</translation>
+        <source>The update information could not be read. Please try again later.</source>
+        <translation>无法读取更新信息。请稍后重试。</translation>
     </message>
     <message>
-        <source>TABLE</source>
+        <source>Fincept Terminal is up to date (version %1).</source>
+        <translation>Fincept Terminal 已是最新版本（%1）。</translation>
+    </message>
+    <message>
+        <source>This release has no package for this kind of installation, so it cannot be installed automatically. Download it from the releases page instead.</source>
+        <translation>此次发布没有适用于当前安装方式的更新包，无法自动安装。请前往发布页面下载。</translation>
+    </message>
+    <message>
+        <source>This installation of Fincept Terminal cannot be updated automatically. Download the new version from the releases page instead.</source>
+        <translation>当前安装的 Fincept Terminal 无法自动更新。请前往发布页面下载新版本。</translation>
+    </message>
+    <message>
+        <source>The update could not be saved, because the folder %1 could not be created.</source>
+        <translation>无法创建文件夹 %1，未能保存更新包。</translation>
+    </message>
+    <message>
+        <source>There is not enough free disk space for the update: it needs %1, but only %2 is free. Free up some disk space and try again.</source>
+        <translation>更新需要 %1 磁盘空间，目前仅剩 %2。请释放磁盘空间后重试。</translation>
+    </message>
+    <message>
+        <source>Verifying the download…</source>
+        <translation>正在验证下载的文件…</translation>
+    </message>
+    <message>
+        <source>Downloading Fincept Terminal %1…</source>
+        <translation>正在下载 Fincept Terminal %1…</translation>
+    </message>
+    <message>
+        <source>Installing Fincept Terminal %1…</source>
+        <translation>正在安装 Fincept Terminal %1…</translation>
+    </message>
+    <message>
+        <source>Could not check for updates.</source>
+        <translation>无法检查更新。</translation>
+    </message>
+    <message>
+        <source>The update did not complete.</source>
+        <translation>更新未完成。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::cloud::CloudSyncEngine</name>
+    <message>
+        <source>Sign in to enable cloud sync.</source>
+        <translation>登录以启用云同步。</translation>
+    </message>
+    <message>
+        <source>Cloud sync is on, but the safety copy of your local data could not be made. %1</source>
+        <translation>已开启云同步，但无法备份本地数据。%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::WebScrapeService</name>
+    <message>
+        <source>Invalid URL</source>
+        <translation>网址无效</translation>
+    </message>
+    <message>
+        <source>Only http:// and https:// URLs are supported</source>
+        <translation>仅支持以 http:// 或 https:// 开头的网址</translation>
+    </message>
+    <message>
+        <source>URL has no host</source>
+        <translation>网址缺少主机名</translation>
+    </message>
+    <message>
+        <source>Put credentials in the request headers, not in the URL</source>
+        <translation>请将凭据放在请求头中，避免写入网址</translation>
+    </message>
+    <message>
+        <source>Response is larger than the %1 MB limit</source>
+        <translation>响应大小超过 %1 MB 的限制</translation>
+    </message>
+    <message>
+        <source>Timed out after %1 s</source>
+        <translation>等待 %1 秒后超时</translation>
+    </message>
+    <message>
+        <source>No data for %1 s — timed out</source>
+        <translation>已连续 %1 秒未收到数据，请求超时</translation>
+    </message>
+    <message>
+        <source>HTTP %1 %2</source>
+        <translation>HTTP %1 %2</translation>
+    </message>
+    <message>
+        <source>Empty response</source>
+        <translation>响应为空</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::feeds::FeedCardView</name>
+    <message>
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1m ago</source>
+        <translation>%1 分钟前</translation>
+    </message>
+    <message>
+        <source>%1h ago</source>
+        <translation>%1 小时前</translation>
+    </message>
+    <message>
+        <source>%1d ago</source>
+        <translation>%1 天前</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::feeds::FeedConfigDialog</name>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Add Feed</source>
+        <translation>添加订阅源</translation>
+    </message>
+    <message>
+        <source>Edit Feed</source>
+        <translation>编辑订阅源</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>卡片</translation>
+    </message>
+    <message>
+        <source>Table</source>
         <translation>表格</translation>
     </message>
     <message>
-        <source>Show the numbers behind this chart</source>
-        <translation>显示图表的底层数值</translation>
+        <source>Auto</source>
+        <translation>自动</translation>
     </message>
     <message>
-        <source>Random</source>
-        <translation>随机</translation>
+        <source>Manual</source>
+        <translation>手动</translation>
     </message>
     <message>
-        <source>SAMPLES</source>
-        <translation>样本数</translation>
+        <source>Store history (offline cache + past items)</source>
+        <translation>保存历史记录（离线缓存和过往条目）</translation>
     </message>
     <message>
-        <source>MEAN</source>
-        <translation>均值</translation>
+        <source>Keep fetched items in the local database so they show when the feed is unreachable, and can be queried later.</source>
+        <translation>将已获取的条目保存到本地数据库，以便在无法连接订阅源时查看，也方便日后查询。</translation>
     </message>
     <message>
-        <source>STD DEV</source>
-        <translation>标准差</translation>
+        <source>Name</source>
+        <translation>名称</translation>
     </message>
     <message>
-        <source>PATHS</source>
-        <translation>路径数</translation>
+        <source>URL</source>
+        <translation>网址</translation>
     </message>
     <message>
-        <source>TERMINAL MEAN</source>
-        <translation>期末均值</translation>
+        <source>Refresh</source>
+        <translation>刷新间隔</translation>
     </message>
     <message>
-        <source>TERMINAL STD</source>
-        <translation>期末标准差</translation>
+        <source>Display</source>
+        <translation>显示方式</translation>
     </message>
     <message>
-        <source>TERMINAL P5</source>
-        <translation>期末第 5 百分位数</translation>
+        <source>Parse</source>
+        <translation>解析方式</translation>
     </message>
     <message>
-        <source>TERMINAL P95</source>
-        <translation>期末第 95 百分位数</translation>
+        <source>Format</source>
+        <translation>格式</translation>
     </message>
     <message>
-        <source>Samples</source>
-        <translation>样本数</translation>
+        <source>Records</source>
+        <translation>记录</translation>
     </message>
     <message>
-        <source>Std dev</source>
-        <translation>标准差</translation>
+        <source>The repeating tag/element that marks one entry (auto-filled by Discover).</source>
+        <translation>标识单条记录的重复标签或元素。探测字段时会自动填入。</translation>
     </message>
     <message>
-        <source>Median</source>
-        <translation>中位数</translation>
+        <source>🔍 Discover fields from feed</source>
+        <translation>🔍 探测订阅源字段</translation>
     </message>
     <message>
-        <source>Statistic</source>
-        <translation>统计量</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::ScenarioGrid</name>
-    <message>
-        <source>SCENARIO</source>
-        <translation>情景</translation>
+        <source>Pick what each tag is, rename it, or remove it. Add your own with “+ Add field”.</source>
+        <translation>为各标签选择用途、重命名或移除标签。点击“+ 添加字段”可自行添加。</translation>
     </message>
     <message>
-        <source>Scenario %1</source>
-        <translation>情景 %1</translation>
+        <source>+ Add field</source>
+        <translation>+ 添加字段</translation>
     </message>
     <message>
-        <source>%1 (copy)</source>
-        <translation>%1（副本）</translation>
+        <source>Test / Preview</source>
+        <translation>测试 / 预览</translation>
     </message>
     <message>
-        <source>ADD</source>
-        <translation>添加</translation>
-    </message>
-    <message>
-        <source>Add a scenario row</source>
-        <translation>添加情景行</translation>
-    </message>
-    <message>
-        <source>DUPLICATE</source>
-        <translation>复制</translation>
-    </message>
-    <message>
-        <source>Copy the selected scenario</source>
-        <translation>复制选中情景</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
+        <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <source>Remove the selected scenario (the base row stays)</source>
-        <translation>删除选中情景（保留基准行）</translation>
+        <source>Delete feed</source>
+        <translation>删除订阅源</translation>
+    </message>
+    <message>
+        <source>Delete this feed and its stored history? This cannot be undone.</source>
+        <translation>确认删除此订阅源及其已保存的历史记录吗？此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>Enter the address of the feed you want to add.</source>
+        <translation>请输入要添加的订阅源地址。</translation>
+    </message>
+    <message>
+        <source>URL required</source>
+        <translation>请填写网址</translation>
+    </message>
+    <message>
+        <source>Feed name</source>
+        <translation>订阅源名称</translation>
+    </message>
+    <message>
+        <source>Feed URL</source>
+        <translation>订阅源网址</translation>
+    </message>
+    <message>
+        <source>Refresh interval in seconds</source>
+        <translation>刷新间隔（秒）</translation>
+    </message>
+    <message>
+        <source>Display mode</source>
+        <translation>显示模式</translation>
+    </message>
+    <message>
+        <source>Parse mode</source>
+        <translation>解析模式</translation>
+    </message>
+    <message>
+        <source>Feed format</source>
+        <translation>订阅源格式</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>表格列</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Summary</source>
+        <translation>摘要</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>链接</translation>
+    </message>
+    <message>
+        <source>Title/Summary/Link/Time feed the card view; Column shows only in the table.</source>
+        <translation>卡片显示标题、摘要、链接和时间。选择“表格列”后，该字段仅在表格中显示。</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>显示名称</translation>
+    </message>
+    <message>
+        <source>Which feed tag to read this from.</source>
+        <translation>选择要读取此字段的订阅源标签。</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Discovering…</source>
+        <translation>正在探测…</translation>
+    </message>
+    <message>
+        <source>e.g. %1</source>
+        <translation>例如：%1</translation>
+    </message>
+    <message>
+        <source>✗ Enter a feed URL first.</source>
+        <translation>✗ 请先输入订阅源网址。</translation>
+    </message>
+    <message>
+        <source>Testing…</source>
+        <translation>正在测试…</translation>
     </message>
 </context>
 <context>
-    <name>ResultView</name>
+    <name>fincept::feeds::FeedMonitor</name>
     <message>
-        <source>Average</source>
-        <translation>平均值</translation>
+        <source>Fetching…</source>
+        <translation>正在获取…</translation>
     </message>
     <message>
-        <source>Count</source>
-        <translation>数量</translation>
+        <source>Access denied / not a feed</source>
+        <translation>访问被拒绝或该地址不是订阅源</translation>
     </message>
     <message>
-        <source>Altman Z-Score</source>
-        <translation>Altman Z 评分</translation>
+        <source>No items parsed</source>
+        <translation>未解析出任何条目</translation>
     </message>
     <message>
-        <source>Distress</source>
-        <translation>困境区</translation>
+        <source>Updated</source>
+        <translation>已更新</translation>
     </message>
     <message>
-        <source>Grey zone</source>
-        <translation>灰色地带</translation>
+        <source>%1 items</source>
+        <translation>%1 条记录</translation>
     </message>
     <message>
-        <source>Safe</source>
-        <translation>安全区</translation>
+        <source>%1 tags found</source>
+        <translation>发现 %1 个标签</translation>
     </message>
     <message>
-        <source>Piotroski F-Score</source>
-        <translation>Piotroski F 评分</translation>
-    </message>
-    <message>
-        <source>Strong</source>
-        <translation>强</translation>
-    </message>
-    <message>
-        <source>Weak</source>
-        <translation>弱</translation>
-    </message>
-    <message>
-        <source>Beneish M-Score</source>
-        <translation>Beneish M 评分</translation>
-    </message>
-    <message>
-        <source>Unlikely manipulator</source>
-        <translation>操纵利润的可能性低</translation>
-    </message>
-    <message>
-        <source>Likely manipulator</source>
-        <translation>疑似操纵利润</translation>
-    </message>
-    <message>
-        <source>Fair</source>
-        <translation>一般</translation>
-    </message>
-    <message>
-        <source>Index</source>
-        <translation>索引</translation>
-    </message>
-    <message>
-        <source>Item</source>
-        <translation>项目</translation>
-    </message>
-    <message>
-        <source>Period</source>
-        <translation>期间</translation>
-    </message>
-    <message>
-        <source>Metric</source>
-        <translation>指标</translation>
-    </message>
-    <message>
-        <source>Step</source>
-        <translation>步数</translation>
-    </message>
-    <message>
-        <source>Series</source>
-        <translation>序列</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>详情</translation>
-    </message>
-    <message>
-        <source>Inputs</source>
-        <translation>输入参数</translation>
-    </message>
-    <message>
-        <source>Mean</source>
-        <translation>均值</translation>
-    </message>
-    <message>
-        <source>Min</source>
-        <translation>最小值</translation>
-    </message>
-    <message>
-        <source>Max</source>
-        <translation>最大值</translation>
-    </message>
-    <message>
-        <source>Result</source>
-        <translation>结果</translation>
-    </message>
-    <message>
-        <source>No</source>
-        <translation>否</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>是</translation>
-    </message>
-    <message>
-        <source>%1 values</source>
-        <translation>%1 个值</translation>
-    </message>
-    <message>
-        <source>%1 fields</source>
-        <translation>%1 个字段</translation>
-    </message>
-    <message>
-        <source>not finite</source>
-        <translation>非有限值</translation>
+        <source>Couldn't read the feed structure</source>
+        <translation>无法读取订阅源结构</translation>
     </message>
 </context>
 <context>
-    <name>fincept::screens::NbErrorOutput</name>
+    <name>fincept::feeds::FeedPanel</name>
     <message>
-        <source>Failed at line %1 of this cell</source>
-        <translation>此单元格第 %1 行运行失败</translation>
+        <source>FEEDS</source>
+        <translation>订阅源</translation>
     </message>
     <message>
-        <source>GO TO LINE</source>
-        <translation>跳转到该行</translation>
+        <source>+ Add Feed</source>
+        <translation>+ 添加订阅源</translation>
     </message>
     <message>
-        <source>Traceback</source>
-        <translation>异常回溯</translation>
-    </message>
-    <message>
-        <source>HIDE TRACEBACK</source>
-        <translation>隐藏回溯</translation>
-    </message>
-    <message>
-        <source>SHOW TRACEBACK (%1 lines)</source>
-        <translation>显示回溯（%1 行）</translation>
+        <source>No feeds configured.
+Click “+ Add Feed”.</source>
+        <translation>尚未配置订阅源。
+点击“+ 添加订阅源”。</translation>
     </message>
 </context>
 <context>
-    <name>fincept::screens::NbImageOutput</name>
+    <name>fincept::feeds::FeedTableView</name>
     <message>
-        <source>COPY</source>
-        <translation>复制</translation>
+        <source>Time</source>
+        <translation>时间</translation>
     </message>
     <message>
-        <source>EXPAND</source>
-        <translation>展开</translation>
-    </message>
-    <message>
-        <source>Figure</source>
-        <translation>图形</translation>
-    </message>
-    <message>
-        <source>Click to view in the inspector</source>
-        <translation>点击可在检查器中查看</translation>
-    </message>
-    <message>
-        <source>FIGURE  ·  %1 × %2 px</source>
-        <translation>图形  ·  %1 × %2 px</translation>
-    </message>
-    <message>
-        <source>Show the figure at its actual size</source>
-        <translation>按原始大小显示图形</translation>
-    </message>
-    <message>
-        <source>FIT</source>
-        <translation>适应窗口</translation>
-    </message>
-    <message>
-        <source>Copy the figure</source>
-        <translation>复制图形</translation>
-    </message>
-    <message>
-        <source>SAVE PNG</source>
-        <translation>保存 PNG</translation>
-    </message>
-    <message>
-        <source>Save the figure as PNG</source>
-        <translation>将图形另存为 PNG</translation>
-    </message>
-    <message>
-        <source>Show this figure in the inspector</source>
-        <translation>在检查器中查看此图形</translation>
+        <source>Title</source>
+        <translation>标题</translation>
     </message>
 </context>
 <context>
-    <name>fincept::screens::NbOutputView</name>
+    <name>fincept::feeds::FeedView</name>
     <message>
-        <source>[%1 output — not shown here]</source>
-        <translation>[%1 输出 — 此处不显示]</translation>
+        <source>Refresh now</source>
+        <translation>立即刷新</translation>
+    </message>
+    <message>
+        <source>Pop out</source>
+        <translation>在独立窗口中打开</translation>
+    </message>
+    <message>
+        <source>Configure</source>
+        <translation>配置</translation>
+    </message>
+    <message>
+        <source>Dock back into panel</source>
+        <translation>移回面板</translation>
     </message>
 </context>
 <context>
-    <name>fincept::screens::NbTableOutput</name>
+    <name>fincept::feeds::FloatingFeedWindow</name>
     <message>
-        <source>COPY</source>
-        <translation>复制</translation>
-    </message>
-    <message>
-        <source>Copy the rows shown (tab-separated)</source>
-        <translation>复制已显示的行（以制表符分隔）</translation>
-    </message>
-    <message>
-        <source>CSV</source>
-        <translation>CSV</translation>
-    </message>
-    <message>
-        <source>Save the rows shown as CSV</source>
-        <translation>将已显示的行另存为 CSV</translation>
-    </message>
-    <message>
-        <source>EXPAND</source>
-        <translation>展开</translation>
-    </message>
-    <message>
-        <source>Show this table in the inspector</source>
-        <translation>在检查器中查看此表格</translation>
-    </message>
-    <message>
-        <source>Table output</source>
-        <translation>表格输出</translation>
-    </message>
-    <message>
-        <source>%1 rows × %2 columns</source>
-        <translation>%1 行 × %2 列</translation>
-    </message>
-    <message>
-        <source>showing the first %1 rows × %2 columns</source>
-        <translation>正在显示前 %1 行 × %2 列</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::screens::NbTextOutput</name>
-    <message>
-        <source>STDERR</source>
-        <translation>标准错误</translation>
-    </message>
-    <message>
-        <source>Written to the error stream (warnings, logging, tracebacks of caught errors)</source>
-        <translation>写入标准错误流的内容（警告、日志、已捕获异常的回溯）</translation>
-    </message>
-    <message>
-        <source>Cell error stream</source>
-        <translation>单元格错误输出流</translation>
-    </message>
-    <message>
-        <source>Cell output</source>
-        <translation>单元格输出</translation>
-    </message>
-    <message>
-        <source>Show less  ·  only the last %1 of %2 lines are kept on screen</source>
-        <translation>收起  ·  屏幕仅保留最后 %1 行，共 %2 行</translation>
-    </message>
-    <message>
-        <source>Show more  ·  last %1 of %2 lines</source>
-        <translation>显示更多  ·  最后 %1 行，共 %2 行</translation>
-    </message>
-    <message>
-        <source>Show all %1 lines</source>
-        <translation>显示全部 %1 行</translation>
-    </message>
-    <message>
-        <source>Show less</source>
-        <translation>收起</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::ui::SensitivityTable</name>
-    <message>
-        <source>TABLE</source>
-        <translation>表格</translation>
-    </message>
-    <message>
-        <source>MAP</source>
-        <translation>热力图</translation>
-    </message>
-    <message>
-        <source>Exact values; the outlined cell is the base case</source>
-        <translation>精确数值，带边框的单元格为基准情景</translation>
-    </message>
-    <message>
-        <source>Colour map of the same values</source>
-        <translation>同一组数值的热力图</translation>
-    </message>
-    <message>
-        <source>COPY</source>
-        <translation>复制</translation>
-    </message>
-    <message>
-        <source>Copy the grid as tab-separated text (pastes into a spreadsheet)</source>
-        <translation>以制表符分隔复制网格，可粘贴到电子表格中</translation>
-    </message>
-    <message>
-        <source>CSV</source>
-        <translation>CSV</translation>
-    </message>
-    <message>
-        <source>Save the grid as a CSV file</source>
-        <translation>将网格保存为 CSV 文件</translation>
-    </message>
-    <message>
-        <source>Rows: %1</source>
-        <translation>行：%1</translation>
-    </message>
-    <message>
-        <source>Columns: %1</source>
-        <translation>列：%1</translation>
-    </message>
-    <message>
-        <source>outlined cell = base case</source>
-        <translation>带边框的单元格为基准情景</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::python::PythonWorker</name>
-    <message>
-        <source>no handshake within %1 s</source>
-        <translation>%1 秒内未完成握手</translation>
-    </message>
-    <message>
-        <source> (Python setup is still running)</source>
-        <translation>（Python 仍在安装中）</translation>
-    </message>
-    <message>
-        <source>Market data daemon is not running</source>
-        <translation>行情数据守护进程未运行</translation>
-    </message>
-    <message>
-        <source>Market data daemon gave up after %1 restarts: %2</source>
-        <translation>行情数据守护进程重启 %1 次后已停止重试：%2</translation>
-    </message>
-    <message>
-        <source>crashed (exit code %1)</source>
-        <translation>进程崩溃（退出码 %1）</translation>
-    </message>
-    <message>
-        <source>exit code %1</source>
-        <translation>退出码 %1</translation>
-    </message>
-    <message>
-        <source>could not run the Python interpreter: %1</source>
-        <translation>无法运行 Python 解释器：%1</translation>
-    </message>
-    <message>
-        <source>Market data daemon exited: %1</source>
-        <translation>行情数据守护进程已退出：%1</translation>
-    </message>
-    <message>
-        <source>Market data daemon failed to start: %1</source>
-        <translation>行情数据守护进程启动失败：%1</translation>
-    </message>
-    <message>
-        <source>restarted after a request hung for over %1 s</source>
-        <translation>请求卡住超过 %1 秒后已重启</translation>
-    </message>
-    <message>
-        <source>Market data request timed out after %1 s</source>
-        <translation>行情数据请求在 %1 秒后超时</translation>
-    </message>
-    <message>
-        <source>sent a corrupt frame (%1 bytes)</source>
-        <translation>发送了损坏的数据帧（%1 字节）</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::NotebookKernel</name>
-    <message>
-        <source>The cell did not stop; the kernel was restarted and its variables were cleared.</source>
-        <translation>单元格未能停止，内核已重启，变量已清空。</translation>
-    </message>
-    <message>
-        <source>The notebook runner (notebook_cell_runner.py) is missing from this installation. Reinstall the terminal to restore it.</source>
-        <translation>当前安装缺少笔记本运行程序（notebook_cell_runner.py）。请重新安装终端以恢复该文件。</translation>
-    </message>
-    <message>
-        <source>Python could not be started: %1</source>
-        <translation>无法启动 Python：%1</translation>
-    </message>
-    <message>
-        <source>The kernel crashed.</source>
-        <translation>内核已崩溃。</translation>
-    </message>
-    <message>
-        <source>The kernel exited (code %1).</source>
-        <translation>内核已退出（退出码 %1）。</translation>
-    </message>
-    <message>
-        <source>Its variables were cleared.</source>
-        <translation>内核变量已清空。</translation>
-    </message>
-    <message>
-        <source>The kernel stopped; its variables were cleared.</source>
-        <translation>内核已停止，变量已清空。</translation>
-    </message>
-    <message>
-        <source>The kernel was shut down; the cell was stopped.</source>
-        <translation>内核已关闭，单元格已停止。</translation>
-    </message>
-    <message>
-        <source>Another cell is still running.</source>
-        <translation>另一个单元格仍在运行。</translation>
-    </message>
-</context>
-<context>
-    <name>fincept::services::NotebookLibraryService</name>
-    <message>
-        <source>The numpy1 environment (venv-numpy1) is not installed. Run the Python setup from Settings → Python Env, or switch the kernel back to NUMPY2.</source>
-        <translation>尚未安装 numpy1 环境（venv-numpy1）。请在“设置 → Python 环境”中安装 Python，或将内核切回 NUMPY2。</translation>
-    </message>
-    <message>
-        <source>Cancelled before it started</source>
-        <translation>启动前已取消</translation>
-    </message>
-    <message>
-        <source>The cell process exited with code %1</source>
-        <translation>单元格进程已退出，退出码为 %1</translation>
+        <source>Feed — %1</source>
+        <translation>订阅源 — %1</translation>
     </message>
 </context>
 </TS>
