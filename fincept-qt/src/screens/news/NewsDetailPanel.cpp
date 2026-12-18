@@ -244,6 +244,13 @@ QWidget* NewsDetailPanel::build_content_view() {
     headline_label_->setWordWrap(true);
     headline_label_->setTextFormat(Qt::PlainText);
     layout->addWidget(headline_label_);
+    connect(&services::NewsHeadlineService::instance(), &services::NewsHeadlineService::consent_changed, this,
+            [this](const QString& feed_id) {
+                if (has_article_ && current_article_.feed_id == feed_id) {
+                    const auto title = services::NewsHeadlineService::instance().request(current_article_);
+                    headline_label_->setText(title.lines(true).join(QLatin1Char('\n')));
+                }
+            });
     connect(&services::NewsHeadlineService::instance(), &services::NewsHeadlineService::updated, this,
             [this](const QString& feed_id, const QString& headline) {
                 if (!has_article_ || current_article_.feed_id != feed_id || current_article_.headline != headline)

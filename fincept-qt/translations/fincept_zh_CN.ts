@@ -30116,6 +30116,14 @@ Save the feed anyway?</source>
 <context>
     <name>fincept::screens::RssFeedManagerDialog</name>
     <message>
+        <source>Automatically send this feed’s headlines to Google Translate</source>
+        <translation>将该订阅源的新闻标题发送至 Google 自动翻译</translation>
+    </message>
+    <message>
+        <source>Could not save the headline translation setting.</source>
+        <translation>无法保存标题翻译设置。</translation>
+    </message>
+    <message>
         <source>RSS Feed Sources</source>
         <translation>RSS 订阅源</translation>
     </message>

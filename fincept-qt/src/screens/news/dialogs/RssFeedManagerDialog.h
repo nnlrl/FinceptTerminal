@@ -1,6 +1,7 @@
 #pragma once
 #include "services/news/NewsService.h"
 
+#include <QCheckBox>
 #include <QDialog>
 #include <QEvent>
 #include <QLabel>
@@ -52,6 +53,7 @@ class RssFeedManagerDialog : public QDialog {
 
     QLabel* header_label_ = nullptr;
     QTableWidget* table_ = nullptr;
+    QCheckBox* auto_translate_ = nullptr;
     QPushButton* add_btn_ = nullptr;
     QPushButton* edit_btn_ = nullptr;
     QPushButton* delete_btn_ = nullptr;
