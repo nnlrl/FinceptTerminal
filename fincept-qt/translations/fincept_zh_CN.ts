@@ -36,6 +36,21 @@
     </message>
 </context>
 <context>
+    <name>EnterprisePromo</name>
+    <message>
+        <source>Partnership enquiry</source>
+        <translation>合作咨询</translation>
+    </message>
+    <message>
+        <source>E-mail support@fincept.in about a partnership</source>
+        <translation>发邮件至 support@fincept.in 咨询合作事宜</translation>
+    </message>
+    <message>
+        <source>Partnership enquiry: e-mail support@fincept.in</source>
+        <translation>合作咨询，请发邮件至 support@fincept.in</translation>
+    </message>
+</context>
+<context>
     <name>EquitySentimentTab</name>
     <message>
         <source>ALIGNED</source>
@@ -1567,6 +1582,264 @@ Reset secure storage?</source>
     </message>
 </context>
 <context>
+    <name>fincept::auth::AuthApi</name>
+    <message>
+        <source>Bad request. Please check your input.</source>
+        <translation>请求有误，请检查输入内容。</translation>
+    </message>
+    <message>
+        <source>Incorrect email or password.</source>
+        <translation>邮箱地址或密码不正确。</translation>
+    </message>
+    <message>
+        <source>The server refused the request. Please try again later.</source>
+        <translation>服务器拒绝了请求，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Account not found. Please check your email.</source>
+        <translation>未找到账户，请检查邮箱地址。</translation>
+    </message>
+    <message>
+        <source>An account with this email or username already exists.</source>
+        <translation>该邮箱地址或用户名已被注册。</translation>
+    </message>
+    <message>
+        <source>Please check your input and try again.</source>
+        <translation>请检查输入内容后重试。</translation>
+    </message>
+    <message>
+        <source>Too many attempts. Please wait a moment and try again.</source>
+        <translation>尝试次数过多，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Server error. Please try again later.</source>
+        <translation>服务器错误，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Service unavailable. Please try again later.</source>
+        <translation>服务暂不可用，请稍后重试。</translation>
+    </message>
+    <message>
+        <source>Request failed (HTTP %1). Please try again.</source>
+        <translation>请求失败（HTTP %1），请重试。</translation>
+    </message>
+    <message>
+        <source>Network error. Check your connection.</source>
+        <translation>网络错误，请检查网络连接。</translation>
+    </message>
+    <message>
+        <source>Request failed. Please try again.</source>
+        <translation>请求失败，请重试。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::auth::AuthManager</name>
+    <message>
+        <source>Sign-in could not be completed: the server rejected the new session. Please try again.</source>
+        <translation>服务器拒绝了新会话，无法完成登录。请重试。</translation>
+    </message>
+    <message>
+        <source>Login failed</source>
+        <translation>登录失败</translation>
+    </message>
+    <message>
+        <source>You are already logged in on another device.</source>
+        <translation>你的账户已在其他设备上登录。</translation>
+    </message>
+    <message>
+        <source>No API key returned from server</source>
+        <translation>服务器未返回 API 密钥</translation>
+    </message>
+    <message>
+        <source>Google login failed</source>
+        <translation>使用 Google 登录失败</translation>
+    </message>
+    <message>
+        <source>Google sign-in cancelled.</source>
+        <translation>已取消使用 Google 登录。</translation>
+    </message>
+    <message>
+        <source>Registration failed</source>
+        <translation>注册失败</translation>
+    </message>
+    <message>
+        <source>If the account still needs verifying, a new code has been sent.</source>
+        <translation>如果账户仍需验证，新的验证码已发送。</translation>
+    </message>
+    <message>
+        <source>Could not send a new code. Please try again.</source>
+        <translation>无法发送新的验证码，请重试。</translation>
+    </message>
+    <message>
+        <source>Verification failed</source>
+        <translation>验证失败</translation>
+    </message>
+    <message>
+        <source>No API key returned</source>
+        <translation>未返回 API 密钥</translation>
+    </message>
+    <message>
+        <source>MFA verification failed</source>
+        <translation>多因素验证失败</translation>
+    </message>
+    <message>
+        <source>Failed to send reset code</source>
+        <translation>重置验证码发送失败</translation>
+    </message>
+    <message>
+        <source>Password reset failed</source>
+        <translation>密码重置失败</translation>
+    </message>
+    <message>
+        <source>You are not signed in.</source>
+        <translation>你尚未登录。</translation>
+    </message>
+    <message>
+        <source>A new API key is already being generated.</source>
+        <translation>正在生成新的 API 密钥。</translation>
+    </message>
+    <message>
+        <source>No answer from the server, so it is unknown whether your key was changed. If Fincept features stop working, sign out and sign in again.</source>
+        <translation>服务器没有响应，无法确认密钥是否已更改。如无法使用 Fincept 功能，请退出后重新登录。</translation>
+    </message>
+    <message>
+        <source>The session changed while the key was being regenerated. Please sign in again.</source>
+        <translation>重新生成密钥时会话发生变化，请重新登录。</translation>
+    </message>
+    <message>
+        <source>The server changed your API key but did not return the new one. Please sign out and sign in again.</source>
+        <translation>服务器已更改 API 密钥，但未返回新密钥。请退出后重新登录。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::auth::GoogleDesktopLogin</name>
+    <message>
+        <source>Could not start the local login listener.</source>
+        <translation>无法启动本地登录监听服务。</translation>
+    </message>
+    <message>
+        <source>Login timed out. Please try again.</source>
+        <translation>登录超时，请重试。</translation>
+    </message>
+    <message>
+        <source>Could not open the browser for Google sign-in.</source>
+        <translation>无法打开浏览器进行 Google 登录。</translation>
+    </message>
+    <message>
+        <source>Malformed request.</source>
+        <translation>请求格式有误。</translation>
+    </message>
+    <message>
+        <source>Request rejected.</source>
+        <translation>请求被拒绝。</translation>
+    </message>
+    <message>
+        <source>Waiting for sign-in to complete…</source>
+        <translation>正在等待登录完成…</translation>
+    </message>
+    <message>
+        <source>Login already completed — you can close this tab.</source>
+        <translation>已完成登录，可以关闭此标签页。</translation>
+    </message>
+    <message>
+        <source>Login complete</source>
+        <translation>登录成功</translation>
+    </message>
+    <message>
+        <source>You can close this tab and return to Fincept Terminal.</source>
+        <translation>可以关闭此标签页，返回 Fincept Terminal。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::auth::PinManager</name>
+    <message>
+        <source>PIN must be exactly 6 digits</source>
+        <translation>PIN 码必须为 6 位数字</translation>
+    </message>
+    <message>
+        <source>PIN must contain only digits</source>
+        <translation>PIN 码只能包含数字</translation>
+    </message>
+    <message>
+        <source>PIN is too simple — use unique digits</source>
+        <translation>PIN 码过于简单，请勿使用完全相同的数字</translation>
+    </message>
+    <message>
+        <source>PIN is too simple — avoid sequential digits</source>
+        <translation>PIN 码过于简单，请避免使用连续数字</translation>
+    </message>
+    <message>
+        <source>Could not read secure storage: %1. Your existing PIN was not changed.</source>
+        <translation>无法读取安全存储（%1），原 PIN 码未更改。</translation>
+    </message>
+    <message>
+        <source>No PIN is configured — use set_pin()</source>
+        <translation>尚未设置 PIN 码，请先设置</translation>
+    </message>
+    <message>
+        <source>Current PIN is incorrect</source>
+        <translation>当前 PIN 码不正确</translation>
+    </message>
+    <message>
+        <source>New PIN must differ from the current PIN</source>
+        <translation>新 PIN 码不能与当前 PIN 码相同</translation>
+    </message>
+    <message>
+        <source>PIN setup was interrupted — please try again</source>
+        <translation>PIN 码设置中断，请重试</translation>
+    </message>
+    <message>
+        <source>Failed to store PIN: %1</source>
+        <translation>无法保存 PIN 码：%1</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::auth::UserApi</name>
+    <message>
+        <source>Network error. Check your connection.</source>
+        <translation>网络错误，请检查网络连接。</translation>
+    </message>
+    <message>
+        <source>Session expired. Please log in again.</source>
+        <translation>会话已过期，请重新登录。</translation>
+    </message>
+    <message>
+        <source>Access denied.</source>
+        <translation>访问被拒绝。</translation>
+    </message>
+    <message>
+        <source>Resource not found.</source>
+        <translation>未找到资源。</translation>
+    </message>
+    <message>
+        <source>Invalid request data.</source>
+        <translation>请求数据无效。</translation>
+    </message>
+    <message>
+        <source>Server error. Please try again.</source>
+        <translation>服务器错误，请重试。</translation>
+    </message>
+    <message>
+        <source>Request failed (HTTP %1)</source>
+        <translation>请求失败（HTTP %1）</translation>
+    </message>
+    <message>
+        <source>Request failed</source>
+        <translation>请求失败</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::billing::PlanAccess</name>
+    <message>
+        <source>%1 is included with Pro ($10/month) — no credits used.</source>
+        <translation>Pro 套餐（每月 $10）包含 %1，不消耗积分。</translation>
+    </message>
+    <message>
+        <source>%1 is %2 with Pro ($10/month).</source>
+        <translation>使用 Pro 套餐（每月 $10）时，%1 的价格为 %2。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::chat_mode::ChatAgentPanel</name>
     <message>
         <source>Mem</source>
@@ -2207,6 +2480,405 @@ Markets, equities, portfolio, macro insights.</source>
     <message>
         <source>Exported %1 conversations.</source>
         <translation>已导出 %1 个对话。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::python::PythonSetupManager</name>
+    <message>
+        <source>musl libc detected — Fincept Terminal needs a glibc-based Linux. The Python 3.11 runtime is published for glibc only, and several analytics libraries (PyTorch among them) ship no musl wheels.</source>
+        <translation>检测到 musl libc。Fincept Terminal 需要基于 glibc 的 Linux。Python 3.11 运行环境仅提供 glibc 版本，PyTorch 等分析库也没有适用于 musl 的 wheel 包。</translation>
+    </message>
+    <message>
+        <source>Hint: the program could not be launched — antivirus software may have quarantined or blocked it. Allow %1 in your antivirus, then retry.</source>
+        <translation>程序无法启动，可能被杀毒软件隔离或拦截。请将 %1 加入允许列表后重试。</translation>
+    </message>
+    <message>
+        <source>Hint: a TLS certificate was rejected — a corporate proxy or antivirus is probably intercepting HTTPS. Ask IT to allow pypi.org, files.pythonhosted.org, github.com and download.pytorch.org, or to install the proxy's root certificate in the system store.</source>
+        <translation>TLS 证书被拒绝，可能是企业代理或杀毒软件拦截了 HTTPS 请求。请联系 IT 部门，允许访问 pypi.org、files.pythonhosted.org、github.com 和 download.pytorch.org，或将代理的根证书安装到系统证书库。</translation>
+    </message>
+    <message>
+        <source>Hint: the download servers could not be found (DNS). Check that this computer is online, then retry.</source>
+        <translation>无法解析下载服务器的域名（DNS），请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>Hint: a proxy refused the connection. Set HTTPS_PROXY and HTTP_PROXY for Fincept Terminal (with credentials in the URL if required), then retry.</source>
+        <translation>代理拒绝连接。请为 Fincept Terminal 设置 HTTPS_PROXY 和 HTTP_PROXY，如需身份验证，请在网址中包含凭据，然后重试。</translation>
+    </message>
+    <message>
+        <source>Hint: the disk is full. Setup needs about 6 GB free on the drive that holds %1.</source>
+        <translation>磁盘已满。安装需要在 %1 所在的磁盘上预留约 6 GB 空间。</translation>
+    </message>
+    <message>
+        <source>Hint: a file is in use. Close other Fincept Terminal windows and Python processes, then retry (antivirus scans can also hold files briefly).</source>
+        <translation>文件正被占用。请关闭其他 Fincept Terminal 窗口和 Python 进程后重试。杀毒软件扫描时也可能短暂占用文件。</translation>
+    </message>
+    <message>
+        <source>Hint: antivirus blocked a downloaded package. Allow %1 in your antivirus, then retry.</source>
+        <translation>杀毒软件拦截了下载的软件包。请将 %1 加入允许列表后重试。</translation>
+    </message>
+    <message>
+        <source>Hint: access was denied — antivirus may be blocking %1, or the folder is read-only. Allow the folder in your antivirus, then retry.</source>
+        <translation>访问被拒绝，可能是杀毒软件拦截了 %1，或文件夹为只读。请将该文件夹加入杀毒软件的允许列表后重试。</translation>
+    </message>
+    <message>
+        <source>Hint: a file path is too long for Windows. Enable long paths (LongPathsEnabled) or use a shorter user folder, then retry.</source>
+        <translation>文件路径超出 Windows 长度限制。请启用长路径（LongPathsEnabled）或改用路径较短的用户文件夹后重试。</translation>
+    </message>
+    <message>
+        <source>Hint: no compatible package versions exist for this platform. Please report this together with the log file.</source>
+        <translation>此平台没有兼容的软件包版本，请反馈此问题并附上日志文件。</translation>
+    </message>
+    <message>
+        <source>Hint: a package had to be compiled from source and the build failed. Retry; if it fails again, please report it together with the log file.</source>
+        <translation>某个软件包需要从源码编译，但构建失败。请重试，如仍失败，请反馈并附上日志文件。</translation>
+    </message>
+    <message>
+        <source>Hint: a network error interrupted the download. Retry — everything already downloaded is cached, so a retry resumes where it stopped.</source>
+        <translation>网络错误导致下载中断。已下载的内容均已缓存，重试可从中断处继续。</translation>
+    </message>
+    <message>
+        <source>Waiting for another uv process to release its lock…</source>
+        <translation>正在等待其他 uv 进程释放锁…</translation>
+    </message>
+    <message>
+        <source>Analytics libraries are still installing (%1%). This feature will work when setup finishes.</source>
+        <translation>分析库仍在安装中（%1%），安装完成后即可使用此功能。</translation>
+    </message>
+    <message>
+        <source>This feature needs the Python library "%1", part of the optional full library set. Install it from Settings → Python Env → INSTALL ALL LIBRARIES (or PYTHON LIBS in the status bar) — it installs in the background while you keep working.</source>
+        <translation>此功能需要 Python 库“%1”，该库包含在可选的完整安装中。请在“设置 → Python 环境 → 安装全部库”或状态栏的“Python 库”中安装。安装在后台进行，不影响继续使用终端。</translation>
+    </message>
+    <message>
+        <source>%1 — could not start %2 (%3).</source>
+        <translation>%1，无法启动 %2（%3）。</translation>
+    </message>
+    <message>
+        <source>%1 — no result after %2 minutes; the process was stopped.</source>
+        <translation>%1，%2 分钟后仍无结果，已停止进程。</translation>
+    </message>
+    <message>
+        <source>%1 — %2 crashed.</source>
+        <translation>%1，%2 已崩溃。</translation>
+    </message>
+    <message>
+        <source>%1 — %2 exited with code %3.</source>
+        <translation>%1，%2 已退出，退出码为 %3。</translation>
+    </message>
+    <message>
+        <source>Already installed</source>
+        <translation>已安装</translation>
+    </message>
+    <message>
+        <source>Checking uv…</source>
+        <translation>正在检查 uv…</translation>
+    </message>
+    <message>
+        <source>Waiting for the Python runtime</source>
+        <translation>正在等待 Python 运行环境</translation>
+    </message>
+    <message>
+        <source>Verifying installed core libraries</source>
+        <translation>正在验证已安装的核心库</translation>
+    </message>
+    <message>
+        <source>Starts after the analytics core</source>
+        <translation>分析核心库就绪后开始</translation>
+    </message>
+    <message>
+        <source>Installed together with the full libraries</source>
+        <translation>随完整库一起安装</translation>
+    </message>
+    <message>
+        <source>Updating the essential libraries</source>
+        <translation>正在更新基础库</translation>
+    </message>
+    <message>
+        <source>Install any time from Settings → Python Env — it runs in the background</source>
+        <translation>可随时从“设置 → Python 环境”在后台安装</translation>
+    </message>
+    <message>
+        <source>Setup was cancelled.</source>
+        <translation>已取消安装。</translation>
+    </message>
+    <message>
+        <source>Setup complete — the full analytics libraries are ready.</source>
+        <translation>安装完成，完整分析库已就绪。</translation>
+    </message>
+    <message>
+        <source>Setup complete — the essential Python libraries are ready.</source>
+        <translation>安装完成，Python 基础库已就绪。</translation>
+    </message>
+    <message>
+        <source>Repairing the Python environment after the move to the new data folder did not finish (no network?). Python-based features may not work until it does; it retries at the next start — click PYTHON ENV in the status bar for details.</source>
+        <translation>迁移到新数据文件夹后，Python 环境修复未完成，请检查网络连接。在修复完成前，依赖 Python 的功能可能无法使用。下次启动时将自动重试，点击状态栏中的“Python 环境”查看详情。</translation>
+    </message>
+    <message>
+        <source>Python environment ready — all analytics libraries are installed.</source>
+        <translation>Python 环境已就绪，所有分析库均已安装。</translation>
+    </message>
+    <message>
+        <source>Installing Python libraries failed. Click PYTHON ENV in the status bar to see why and retry.</source>
+        <translation>Python 库安装失败。点击状态栏中的“Python 环境”查看原因并重试。</translation>
+    </message>
+    <message>
+        <source>Not started — the Python runtime is missing</source>
+        <translation>未开始，缺少 Python 运行环境</translation>
+    </message>
+    <message>
+        <source>Runtime: %1</source>
+        <translation>运行环境：%1</translation>
+    </message>
+    <message>
+        <source>uv %1 ready</source>
+        <translation>uv %1 已就绪</translation>
+    </message>
+    <message>
+        <source>The downloaded uv reports "%1" instead of uv %2.</source>
+        <translation>下载的 uv 报告版本为“%1”，预期为 uv %2。</translation>
+    </message>
+    <message>
+        <source>Running the downloaded uv</source>
+        <translation>正在运行下载的 uv</translation>
+    </message>
+    <message>
+        <source>Cannot create %1 — check disk space and folder permissions.</source>
+        <translation>无法创建 %1，请检查磁盘空间和文件夹权限。</translation>
+    </message>
+    <message>
+        <source>Cannot write %1: %2</source>
+        <translation>无法写入 %1：%2</translation>
+    </message>
+    <message>
+        <source>Downloading uv %1…</source>
+        <translation>正在下载 uv %1…</translation>
+    </message>
+    <message>
+        <source>Downloading uv %1 — %2 of %3</source>
+        <translation>正在下载 uv %1（%2 / %3）</translation>
+    </message>
+    <message>
+        <source>Downloading uv %1 — %2</source>
+        <translation>正在下载 uv %1（%2）</translation>
+    </message>
+    <message>
+        <source>Writing the uv download failed (%1). Check free disk space.</source>
+        <translation>无法写入下载的 uv 文件（%1），请检查磁盘剩余空间。</translation>
+    </message>
+    <message>
+        <source>The uv download failed its SHA-256 integrity check (%1 bytes received). This usually means a captive portal or proxy returned a web page instead of the file — sign in to the network, then retry.</source>
+        <translation>下载的 uv 未通过 SHA-256 完整性校验（已接收 %1 字节）。通常是网络登录页或代理返回了网页，请先登录网络再重试。</translation>
+    </message>
+    <message>
+        <source>Cannot move the uv download into place (%1).</source>
+        <translation>无法将下载的 uv 移至目标位置（%1）。</translation>
+    </message>
+    <message>
+        <source>Direct download failed — retrying with curl…</source>
+        <translation>直接下载失败，正在改用 curl 重试…</translation>
+    </message>
+    <message>
+        <source>Could not download uv.
+Direct download: %1
+%2</source>
+        <translation>无法下载 uv。
+直接下载：%1
+%2</translation>
+    </message>
+    <message>
+        <source>curl fallback</source>
+        <translation>备用下载方式 curl</translation>
+    </message>
+    <message>
+        <source>Verifying download (SHA-256)…</source>
+        <translation>正在校验下载文件（SHA-256）…</translation>
+    </message>
+    <message>
+        <source>Extracting uv…</source>
+        <translation>正在解压 uv…</translation>
+    </message>
+    <message>
+        <source>The old uv binary at %1 is locked — another Fincept Terminal or uv process is still running, or antivirus is holding it. Close it (or restart the computer), then retry.</source>
+        <translation>%1 处的旧版 uv 可执行文件已被锁定，可能仍有其他 Fincept Terminal 或 uv 进程在运行，或杀毒软件正在占用该文件。请关闭相关进程或重启计算机后重试。</translation>
+    </message>
+    <message>
+        <source>Extracting uv</source>
+        <translation>正在解压 uv</translation>
+    </message>
+    <message>
+        <source>uv was not found after extracting the archive (%1).</source>
+        <translation>解压后未找到 uv（%1）。</translation>
+    </message>
+    <message>
+        <source>Installing Python %1…</source>
+        <translation>正在安装 Python %1…</translation>
+    </message>
+    <message>
+        <source>Installing Python %1</source>
+        <translation>正在安装 Python %1</translation>
+    </message>
+    <message>
+        <source>Python %1 was installed but its interpreter is missing under %2.</source>
+        <translation>已安装 Python %1，但在 %2 下未找到解释器。</translation>
+    </message>
+    <message>
+        <source>uv %1 · Python %2</source>
+        <translation>uv %1 · Python %2</translation>
+    </message>
+    <message>
+        <source>Installing Nautilus Python</source>
+        <translation>正在安装 Nautilus 所需的 Python</translation>
+    </message>
+    <message>
+        <source>Creating the Nautilus environment</source>
+        <translation>正在创建 Nautilus 环境</translation>
+    </message>
+    <message>
+        <source>The Nautilus requirements lock is unreadable.</source>
+        <translation>无法读取 Nautilus 的依赖锁定文件。</translation>
+    </message>
+    <message>
+        <source>The Nautilus setup marker cannot be replaced.</source>
+        <translation>无法替换 Nautilus 安装标记。</translation>
+    </message>
+    <message>
+        <source>Installing Nautilus</source>
+        <translation>正在安装 Nautilus</translation>
+    </message>
+    <message>
+        <source>The Nautilus setup marker cannot be written.</source>
+        <translation>无法写入 Nautilus 安装标记。</translation>
+    </message>
+    <message>
+        <source>Setup file missing: %1 — reinstall Fincept Terminal.</source>
+        <translation>缺少安装文件 %1，请重新安装 Fincept Terminal。</translation>
+    </message>
+    <message>
+        <source>Creating virtual environment…</source>
+        <translation>正在创建虚拟环境…</translation>
+    </message>
+    <message>
+        <source>Creating %1</source>
+        <translation>正在创建 %1</translation>
+    </message>
+    <message>
+        <source>Reading installed packages…</source>
+        <translation>正在读取已安装的软件包…</translation>
+    </message>
+    <message>
+        <source>Resolving dependencies…</source>
+        <translation>正在解析依赖关系…</translation>
+    </message>
+    <message>
+        <source>Resolved %1 packages</source>
+        <translation>已解析 %1 个软件包</translation>
+    </message>
+    <message>
+        <source>Resolving dependencies — %1 packages</source>
+        <translation>正在解析依赖关系，共 %1 个软件包</translation>
+    </message>
+    <message>
+        <source>Installing core libraries…</source>
+        <translation>正在安装核心库…</translation>
+    </message>
+    <message>
+        <source>Downloading %1 / %2 packages</source>
+        <translation>正在下载软件包（%1 / %2）</translation>
+    </message>
+    <message>
+        <source>Installing %1 packages…</source>
+        <translation>正在安装 %1 个软件包…</translation>
+    </message>
+    <message>
+        <source>Installing the analytics core</source>
+        <translation>正在安装分析核心库</translation>
+    </message>
+    <message>
+        <source>%1 core packages ready</source>
+        <translation>%1 个核心软件包已就绪</translation>
+    </message>
+    <message>
+        <source>Installing essential libraries…</source>
+        <translation>正在安装基础库…</translation>
+    </message>
+    <message>
+        <source>Resolving — %1 packages</source>
+        <translation>正在解析 %1 个软件包</translation>
+    </message>
+    <message>
+        <source>Checking %1 packages…</source>
+        <translation>正在检查 %1 个软件包…</translation>
+    </message>
+    <message>
+        <source>Installing the essential libraries</source>
+        <translation>正在安装基础库</translation>
+    </message>
+    <message>
+        <source>%1 packages installed — optimizing for faster startup…</source>
+        <translation>已安装 %1 个软件包，正在优化启动速度…</translation>
+    </message>
+    <message>
+        <source>Installed — optimizing for faster startup…</source>
+        <translation>安装完成，正在优化启动速度…</translation>
+    </message>
+    <message>
+        <source>Resolved %1 packages — queued until the analytics core is installed</source>
+        <translation>已解析 %1 个软件包，等待分析核心库安装完成</translation>
+    </message>
+    <message>
+        <source>Queued until the analytics core is installed</source>
+        <translation>正在排队等待分析核心库安装完成</translation>
+    </message>
+    <message>
+        <source>Installing together with the full analytics set…</source>
+        <translation>正在随完整分析库一起安装…</translation>
+    </message>
+    <message>
+        <source>Preparing installation…</source>
+        <translation>正在准备安装…</translation>
+    </message>
+    <message>
+        <source>Compiling bytecode…</source>
+        <translation>正在编译字节码…</translation>
+    </message>
+    <message>
+        <source>Installing the trading libraries</source>
+        <translation>正在安装交易库</translation>
+    </message>
+    <message>
+        <source>Installing the analytics libraries</source>
+        <translation>正在安装分析库</translation>
+    </message>
+    <message>
+        <source>Core libraries ready</source>
+        <translation>核心库已就绪</translation>
+    </message>
+    <message>
+        <source>%1 packages ready</source>
+        <translation>%1 个软件包已就绪</translation>
+    </message>
+    <message>
+        <source>Up to date</source>
+        <translation>已是最新版本</translation>
+    </message>
+    <message>
+        <source>Trading libraries</source>
+        <translation>交易库</translation>
+    </message>
+    <message>
+        <source>Essential libraries</source>
+        <translation>基础库</translation>
+    </message>
+    <message>
+        <source>Analytics libraries</source>
+        <translation>分析库</translation>
+    </message>
+    <message>
+        <source>Analytics core</source>
+        <translation>分析核心库</translation>
+    </message>
+    <message>
+        <source>Not started — the analytics core did not install</source>
+        <translation>未开始，分析核心库安装失败</translation>
     </message>
 </context>
 <context>
@@ -12737,6 +13409,86 @@ No API key required</source>
         <source>  CONTINUE TO LOGIN  </source>
         <translation>  前往登录  </translation>
     </message>
+    <message>
+        <source>Email is required</source>
+        <translation>请输入邮箱地址</translation>
+    </message>
+    <message>
+        <source>Invalid email format</source>
+        <translation>邮箱地址格式不正确</translation>
+    </message>
+    <message>
+        <source>Verification code re-sent to %1</source>
+        <translation>已重新发送验证码至 %1</translation>
+    </message>
+    <message>
+        <source>Email address</source>
+        <translation>邮箱地址</translation>
+    </message>
+    <message>
+        <source>Send verification code</source>
+        <translation>发送验证码</translation>
+    </message>
+    <message>
+        <source>Back to sign in</source>
+        <translation>返回登录</translation>
+    </message>
+    <message>
+        <source>Password reset error</source>
+        <translation>重置密码出错</translation>
+    </message>
+    <message>
+        <source>I have the code</source>
+        <translation>已收到验证码</translation>
+    </message>
+    <message>
+        <source>Resend the verification code</source>
+        <translation>重新发送验证码</translation>
+    </message>
+    <message>
+        <source>Verification code from email</source>
+        <translation>邮件中的验证码</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>新密码</translation>
+    </message>
+    <message>
+        <source>Confirm new password</source>
+        <translation>确认新密码</translation>
+    </message>
+    <message>
+        <source>Reset password</source>
+        <translation>重置密码</translation>
+    </message>
+    <message>
+        <source>8+ characters with upper, lower case and a digit</source>
+        <translation>至少 8 个字符，包含大写字母、小写字母和数字</translation>
+    </message>
+    <message>
+        <source>  SENDING...  </source>
+        <translation>  正在发送…  </translation>
+    </message>
+    <message>
+        <source>Enter the verification code from your email</source>
+        <translation>请输入邮件中的验证码</translation>
+    </message>
+    <message>
+        <source>Enter a new password</source>
+        <translation>请输入新密码</translation>
+    </message>
+    <message>
+        <source>Password needs 8+ characters with upper and lower case letters and a digit</source>
+        <translation>密码至少需要 8 个字符，且须包含大写字母、小写字母和数字</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>两次输入的密码不一致</translation>
+    </message>
+    <message>
+        <source>Sending a new code to %1…</source>
+        <translation>正在向 %1 发送新验证码…</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::ForumFeedPanel</name>
@@ -15588,6 +16340,74 @@ to reset your PIN and regain access.</source>
         <source>Locked for %1 — too many failed attempts</source>
         <translation>已锁定 %1 — 错误尝试次数过多</translation>
     </message>
+    <message>
+        <source>New PIN</source>
+        <translation>新 PIN 码</translation>
+    </message>
+    <message>
+        <source>Six digit PIN used to unlock the terminal</source>
+        <translation>用于解锁终端的 6 位数字 PIN 码</translation>
+    </message>
+    <message>
+        <source>Confirm new PIN</source>
+        <translation>确认新 PIN 码</translation>
+    </message>
+    <message>
+        <source>Set PIN</source>
+        <translation>设置 PIN 码</translation>
+    </message>
+    <message>
+        <source>PIN setup error</source>
+        <translation>设置 PIN 码出错</translation>
+    </message>
+    <message>
+        <source>Forgot PIN?  Sign in again</source>
+        <translation>忘记 PIN 码？重新登录</translation>
+    </message>
+    <message>
+        <source>Unlock PIN</source>
+        <translation>解锁 PIN 码</translation>
+    </message>
+    <message>
+        <source>Six digit PIN that unlocks the terminal</source>
+        <translation>用于解锁终端的 6 位数字 PIN 码</translation>
+    </message>
+    <message>
+        <source>Unlock terminal</source>
+        <translation>解锁终端</translation>
+    </message>
+    <message>
+        <source>Forgot PIN, sign in again</source>
+        <translation>忘记 PIN 码，请重新登录</translation>
+    </message>
+    <message>
+        <source>Unlock error</source>
+        <translation>解锁出错</translation>
+    </message>
+    <message>
+        <source>Lockout status</source>
+        <translation>锁定状态</translation>
+    </message>
+    <message>
+        <source>Sign in again to reset your PIN</source>
+        <translation>重新登录以重置 PIN 码</translation>
+    </message>
+    <message>
+        <source>Account locked message</source>
+        <translation>账户锁定提示</translation>
+    </message>
+    <message>
+        <source>  SAVING…  </source>
+        <translation>  正在保存…  </translation>
+    </message>
+    <message>
+        <source>  VERIFYING…  </source>
+        <translation>  正在验证…  </translation>
+    </message>
+    <message>
+        <source>PIN must be exactly 6 digits</source>
+        <translation>PIN 码必须为 6 位数字</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::LoggingSection</name>
@@ -15753,6 +16573,110 @@ to reset your PIN and regain access.</source>
     <message>
         <source>Please enter the code</source>
         <translation>请输入验证码</translation>
+    </message>
+    <message>
+        <source>Email is required</source>
+        <translation>请输入邮箱地址</translation>
+    </message>
+    <message>
+        <source>Invalid email format</source>
+        <translation>邮箱地址格式不正确</translation>
+    </message>
+    <message>
+        <source>Email address</source>
+        <translation>邮箱地址</translation>
+    </message>
+    <message>
+        <source>Back to sign in</source>
+        <translation>返回登录</translation>
+    </message>
+    <message>
+        <source>Sign-in could not be completed. Please try again.</source>
+        <translation>登录未完成，请重试。</translation>
+    </message>
+    <message>
+        <source>SIGNING IN…</source>
+        <translation>正在登录…</translation>
+    </message>
+    <message>
+        <source>The email address of your Fincept account</source>
+        <translation>您的 Fincept 账户邮箱地址</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>Show or hide password</source>
+        <translation>显示或隐藏密码</translation>
+    </message>
+    <message>
+        <source>Sign in</source>
+        <translation>登录</translation>
+    </message>
+    <message>
+        <source>Forgot password</source>
+        <translation>忘记密码</translation>
+    </message>
+    <message>
+        <source>Continue with Google</source>
+        <translation>使用 Google 继续</translation>
+    </message>
+    <message>
+        <source>Create an account</source>
+        <translation>创建账户</translation>
+    </message>
+    <message>
+        <source>Sign-in error</source>
+        <translation>登录出错</translation>
+    </message>
+    <message>
+        <source>Two-factor verification code</source>
+        <translation>双重验证码</translation>
+    </message>
+    <message>
+        <source>Verify code</source>
+        <translation>验证代码</translation>
+    </message>
+    <message>
+        <source>Verification error</source>
+        <translation>验证出错</translation>
+    </message>
+    <message>
+        <source>Log out the other session and continue</source>
+        <translation>退出其他会话并继续</translation>
+    </message>
+    <message>
+        <source>Cancel sign in</source>
+        <translation>取消登录</translation>
+    </message>
+    <message>
+        <source>Session conflict details</source>
+        <translation>会话冲突详情</translation>
+    </message>
+    <message>
+        <source>or</source>
+        <translation>或</translation>
+    </message>
+    <message>
+        <source>CANCEL GOOGLE SIGN-IN</source>
+        <translation>取消 Google 登录</translation>
+    </message>
+    <message>
+        <source>CONTINUE WITH GOOGLE</source>
+        <translation>使用 Google 继续</translation>
+    </message>
+    <message>
+        <source>Enterprise customer? Enterprise has its own sign-in and installer</source>
+        <translation>企业版用户请使用独立的登录入口和安装程序</translation>
+    </message>
+    <message>
+        <source>fincept.in/enterprise ↗</source>
+        <translation>fincept.in/enterprise ↗</translation>
+    </message>
+    <message>
+        <source>Your account is not verified yet.</source>
+        <translation>您的账户尚未验证。</translation>
     </message>
 </context>
 <context>
@@ -20854,6 +21778,178 @@ Expected format:
         <source>Continue with Free Plan</source>
         <translation>使用免费套餐继续</translation>
     </message>
+    <message>
+        <source>Credits power cloud analytics, AI and data in this terminal. Start free — move to Pro when you need more.</source>
+        <translation>终端使用积分提供云端分析、AI 和数据服务。可免费开始使用，按需升级到 Pro。</translation>
+    </message>
+    <message>
+        <source>Checkout runs securely on fincept.in and your plan updates here automatically. Fincept Terminal Enterprise is a separate product with its own accounts and billing.</source>
+        <translation>在 fincept.in 安全结账后，此处的套餐会自动更新。Fincept Terminal Enterprise 为独立产品，账户和计费单独管理。</translation>
+    </message>
+    <message>
+        <source>← BACK TO TERMINAL</source>
+        <translation>← 返回终端</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>%1  ·  %2 plan  ·  %3 credits</source>
+        <translation>%1  ·  %2 套餐  ·  %3 积分</translation>
+    </message>
+    <message>
+        <source>Loading plans…</source>
+        <translation>正在加载套餐…</translation>
+    </message>
+    <message>
+        <source>Offline — showing the plans from your last visit.</source>
+        <translation>当前离线，显示上次访问时的套餐。</translation>
+    </message>
+    <message>
+        <source>Couldn't refresh plans — showing the last known list.</source>
+        <translation>套餐刷新失败，显示上次加载的列表。</translation>
+    </message>
+    <message>
+        <source>Can't reach Fincept right now. Check your connection and retry.</source>
+        <translation>暂时无法连接到 Fincept，请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>Plans could not be loaded.</source>
+        <translation>无法加载套餐。</translation>
+    </message>
+    <message>
+        <source>No plans are available right now.</source>
+        <translation>暂无可用套餐。</translation>
+    </message>
+    <message>
+        <source>CURRENT PLAN</source>
+        <translation>当前套餐</translation>
+    </message>
+    <message>
+        <source>no card required</source>
+        <translation>无需绑定银行卡</translation>
+    </message>
+    <message>
+        <source>/ month</source>
+        <translation>/ 月</translation>
+    </message>
+    <message>
+        <source>CONTINUE WITH FREE</source>
+        <translation>继续使用免费版</translation>
+    </message>
+    <message>
+        <source>RENEW / ADD CREDITS</source>
+        <translation>续费 / 充值积分</translation>
+    </message>
+    <message>
+        <source>Renewing adds credits and extends your pass.</source>
+        <translation>续费可增加积分并延长使用期限。</translation>
+    </message>
+    <message>
+        <source>Credits valid until %1. Renewing adds credits and extends your pass.</source>
+        <translation>积分有效期至 %1。续费可增加积分并延长使用期限。</translation>
+    </message>
+    <message>
+        <source>RENEW %1</source>
+        <translation>续费 %1</translation>
+    </message>
+    <message>
+        <source>SWITCH TO %1</source>
+        <translation>切换到 %1</translation>
+    </message>
+    <message>
+        <source>UPGRADE TO %1</source>
+        <translation>升级到 %1</translation>
+    </message>
+    <message>
+        <source>Secure checkout on fincept.in — opens in your browser</source>
+        <translation>在浏览器中打开 fincept.in 安全结账</translation>
+    </message>
+    <message>
+        <source>PRIVATE EDITION</source>
+        <translation>私有版</translation>
+    </message>
+    <message>
+        <source>ENTERPRISE</source>
+        <translation>企业版</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise — the private edition for funds, family offices and research desks.</source>
+        <translation>Fincept Terminal Enterprise 是面向基金、家族办公室和研究团队的私有版。</translation>
+    </message>
+    <message>
+        <source>See plans &amp; pricing ↗</source>
+        <translation>查看套餐与价格 ↗</translation>
+    </message>
+    <message>
+        <source>Proprietary and private datasets with deeper point-in-time history</source>
+        <translation>专有及私有数据集，提供更长时间跨度的历史时点数据</translation>
+    </message>
+    <message>
+        <source>Multi-agent AI research — AI credits included, private dataroom</source>
+        <translation>多智能体 AI 研究，含 AI 积分和私有资料室</translation>
+    </message>
+    <message>
+        <source>41 modules across six research desks</source>
+        <translation>六个研究工作台，共 41 个模块</translation>
+    </message>
+    <message>
+        <source>SSO/SAML, audit logs and role-based access</source>
+        <translation>SSO/SAML、审计日志和基于角色的访问控制</translation>
+    </message>
+    <message>
+        <source>SLA-backed priority support</source>
+        <translation>享受 SLA 保障的优先支持</translation>
+    </message>
+    <message>
+        <source>SEE ENTERPRISE ↗</source>
+        <translation>查看企业版 ↗</translation>
+    </message>
+    <message>
+        <source>CUSTOM REQUIREMENTS</source>
+        <translation>定制需求</translation>
+    </message>
+    <message>
+        <source>DISCUSS CUSTOM REQUIREMENTS</source>
+        <translation>洽谈定制需求</translation>
+    </message>
+    <message>
+        <source>Book a meeting to talk through custom requirements or a partnership</source>
+        <translation>预约会议，洽谈定制需求或合作事宜</translation>
+    </message>
+    <message>
+        <source>Discuss custom requirements: book a meeting (opens in your browser)</source>
+        <translation>预约会议洽谈定制需求（在浏览器中打开）</translation>
+    </message>
+    <message>
+        <source>Separate product · separate account</source>
+        <translation>独立产品 · 独立账户</translation>
+    </message>
+    <message>
+        <source>OPENING CHECKOUT…</source>
+        <translation>正在打开结账页面…</translation>
+    </message>
+    <message>
+        <source>Could not start checkout. Please try again.</source>
+        <translation>无法开始结账，请重试。</translation>
+    </message>
+    <message>
+        <source>No checkout token received from the server. Please try again.</source>
+        <translation>服务器未返回结账令牌，请重试。</translation>
+    </message>
+    <message>
+        <source>Checkout opened in your browser. Complete the payment there — this screen updates automatically.</source>
+        <translation>已在浏览器中打开结账页面。请在浏览器中完成付款，本页面将自动更新。</translation>
+    </message>
+    <message>
+        <source>Checkout not completed yet. Your plan updates as soon as the payment clears — reopen Plans &amp; Pricing any time to check.</source>
+        <translation>尚未完成结账。付款到账后套餐将立即更新，可随时重新打开“套餐与价格”查看。</translation>
+    </message>
+    <message>
+        <source>Payment received — your %1 plan is active.</source>
+        <translation>已收到付款，您的 %1 套餐已生效。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::PrivacyScreen</name>
@@ -21154,7 +22250,7 @@ Expected format:
     </message>
     <message>
         <source>RATE LIMIT/HR</source>
-        <translation>每小时限速</translation>
+        <translation>每小时请求上限</translation>
     </message>
     <message>
         <source>USAGE SUMMARY — LAST 30 DAYS</source>
@@ -21170,15 +22266,15 @@ Expected format:
     </message>
     <message>
         <source>AVG CR/REQ</source>
-        <translation>平均积分/请求</translation>
+        <translation>每次请求平均积分</translation>
     </message>
     <message>
         <source>AVG RESP (ms)</source>
-        <translation>平均响应（毫秒）</translation>
+        <translation>平均响应时间（毫秒）</translation>
     </message>
     <message>
         <source>DAILY USAGE</source>
-        <translation>每日使用</translation>
+        <translation>每日用量</translation>
     </message>
     <message>
         <source>DATE</source>
@@ -21194,15 +22290,15 @@ Expected format:
     </message>
     <message>
         <source>TOP ENDPOINTS</source>
-        <translation>常用端点</translation>
+        <translation>常用接口</translation>
     </message>
     <message>
         <source>ENDPOINT</source>
-        <translation>端点</translation>
+        <translation>接口</translation>
     </message>
     <message>
         <source>AVG MS</source>
-        <translation>平均毫秒</translation>
+        <translation>平均耗时（毫秒）</translation>
     </message>
     <message>
         <source>API KEY</source>
@@ -21234,7 +22330,7 @@ Expected format:
     </message>
     <message>
         <source>2FA (MFA)</source>
-        <translation>双重验证 (MFA)</translation>
+        <translation>双重验证（MFA）</translation>
     </message>
     <message>
         <source>LOGIN HISTORY</source>
@@ -21399,6 +22495,406 @@ Please contact support@fincept.in</source>
         <translation>账户删除失败：%1
 
 请联系 support@fincept.in</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>新密码</translation>
+    </message>
+    <message>
+        <source>Confirm new password</source>
+        <translation>确认新密码</translation>
+    </message>
+    <message>
+        <source>Enter the verification code from your email</source>
+        <translation>请输入邮件中的验证码</translation>
+    </message>
+    <message>
+        <source>Password needs 8+ characters with upper and lower case letters and a digit</source>
+        <translation>密码至少需要 8 个字符，且须包含大写字母、小写字母和数字</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>两次输入的密码不一致</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>%1 (NOW %2)</source>
+        <translation>%1（现为 %2）</translation>
+    </message>
+    <message>
+        <source>Loading %1</source>
+        <translation>正在加载%1</translation>
+    </message>
+    <message>
+        <source>Checking your sign-in…</source>
+        <translation>正在检查登录状态…</translation>
+    </message>
+    <message>
+        <source>Your profile, usage, sign-in history and payments load from your Fincept account.</source>
+        <translation>您的个人资料、用量、登录历史和付款记录均从 Fincept 账户加载。</translation>
+    </message>
+    <message>
+        <source>MEMBER SINCE</source>
+        <translation>注册时间</translation>
+    </message>
+    <message>
+        <source>LAST LOGIN</source>
+        <translation>上次登录</translation>
+    </message>
+    <message>
+        <source>CREDITS EXPIRE</source>
+        <translation>积分到期时间</translation>
+    </message>
+    <message>
+        <source>Show or hide the API key</source>
+        <translation>显示或隐藏 API 密钥</translation>
+    </message>
+    <message>
+        <source>CLEARS 60s</source>
+        <translation>60 秒后清除</translation>
+    </message>
+    <message>
+        <source>Copy the API key to the clipboard</source>
+        <translation>复制 API 密钥到剪贴板</translation>
+    </message>
+    <message>
+        <source>Turn two-factor authentication on or off</source>
+        <translation>开启或关闭双重验证</translation>
+    </message>
+    <message>
+        <source>DEVICE</source>
+        <translation>设备</translation>
+    </message>
+    <message>
+        <source>TIME (LOCAL)</source>
+        <translation>时间（本地）</translation>
+    </message>
+    <message>
+        <source>PLAN VALUE</source>
+        <translation>套餐价值</translation>
+    </message>
+    <message>
+        <source>SAVING…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <source>DISABLE 2FA</source>
+        <translation>关闭双重验证</translation>
+    </message>
+    <message>
+        <source>ENABLE 2FA</source>
+        <translation>开启双重验证</translation>
+    </message>
+    <message>
+        <source>MANAGE PLAN</source>
+        <translation>管理套餐</translation>
+    </message>
+    <message>
+        <source>UPGRADE TO PRO</source>
+        <translation>升级到 Pro</translation>
+    </message>
+    <message>
+        <source>See plans and credits, or compare with Fincept Terminal Enterprise for teams.</source>
+        <translation>查看套餐和积分，或与面向团队的 Fincept Terminal Enterprise 比较。</translation>
+    </message>
+    <message>
+        <source>Pro — $10/month: monthly credits, higher limits, every cloud analytics module and priority support.</source>
+        <translation>Pro 每月 $10，含每月积分、更高的使用限额、全部云端分析模块和优先支持。</translation>
+    </message>
+    <message>
+        <source>Loading daily usage…</source>
+        <translation>正在加载每日用量…</translation>
+    </message>
+    <message>
+        <source>Loading endpoint activity…</source>
+        <translation>正在加载接口调用情况…</translation>
+    </message>
+    <message>
+        <source>Usage could not be loaded. Check your connection, then retry.</source>
+        <translation>无法加载用量，请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>Could not load usage</source>
+        <translation>无法加载用量</translation>
+    </message>
+    <message>
+        <source>Could not load endpoint activity</source>
+        <translation>无法加载接口调用情况</translation>
+    </message>
+    <message>
+        <source>No usage recorded in the last 30 days.</source>
+        <translation>近 30 天没有使用记录。</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>积分</translation>
+    </message>
+    <message>
+        <source>No usage in the last 30 days</source>
+        <translation>近 30 天未使用</translation>
+    </message>
+    <message>
+        <source>Calls to Fincept data and AI services appear here day by day, with their credit cost.</source>
+        <translation>此处按日显示 Fincept 数据及 AI 服务的调用情况和积分消耗。</translation>
+    </message>
+    <message>
+        <source>No endpoint activity</source>
+        <translation>暂无接口调用记录</translation>
+    </message>
+    <message>
+        <source>The services you call most appear here with their requests, credits and response time.</source>
+        <translation>此处列出您最常调用的服务及其请求次数、积分消耗和响应时间。</translation>
+    </message>
+    <message>
+        <source>Loading payment history…</source>
+        <translation>正在加载付款记录…</translation>
+    </message>
+    <message>
+        <source>Payment history could not be loaded. Check your connection, then retry.</source>
+        <translation>无法加载付款记录，请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>Could not load payments</source>
+        <translation>无法加载付款记录</translation>
+    </message>
+    <message>
+        <source>No payments yet</source>
+        <translation>暂无付款记录</translation>
+    </message>
+    <message>
+        <source>Plan and credit-pack payments appear here with their amount, credits and status.</source>
+        <translation>此处显示套餐和积分包的付款金额、积分和付款状态。</translation>
+    </message>
+    <message>
+        <source>VIEW PLANS</source>
+        <translation>查看套餐</translation>
+    </message>
+    <message>
+        <source>Showing the latest %1 of %2 payments.</source>
+        <translation>共 %2 笔付款，显示最近 %1 笔。</translation>
+    </message>
+    <message>
+        <source>Loading sign-in history…</source>
+        <translation>正在加载登录历史…</translation>
+    </message>
+    <message>
+        <source>Sign-in history could not be loaded. Check your connection, then retry.</source>
+        <translation>无法加载登录历史，请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>Could not load sign-in history</source>
+        <translation>无法加载登录历史</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>SUCCESS</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>No sign-ins recorded</source>
+        <translation>暂无登录记录</translation>
+    </message>
+    <message>
+        <source>Each sign-in to your account appears here with its time, IP address and device.</source>
+        <translation>此处显示账户每次登录的时间、IP 地址和设备。</translation>
+    </message>
+    <message>
+        <source>Phone number may contain only digits, spaces, dashes and a leading +. Start with + and the country code (e.g. +91 98765 43210); a number without + is taken as a national number in your account's country.</source>
+        <translation>电话号码只能包含数字、空格、短横线及开头的 + 号。请以 + 和国家区号开头（例如 +91 98765 43210）。未以 + 开头的号码按账户所在国家或地区的国内号码处理。</translation>
+    </message>
+    <message>
+        <source>Nothing to save — change at least one field.</source>
+        <translation>暂无可保存的更改，请至少修改一个字段。</translation>
+    </message>
+    <message>
+        <source>Update Failed</source>
+        <translation>更新失败</translation>
+    </message>
+    <message>
+        <source>Could not update your profile. Please try again.</source>
+        <translation>无法更新个人资料，请重试。</translation>
+    </message>
+    <message>
+        <source>Your current API key will be invalidated immediately. Anything using it — scripts, integrations, other machines — stops working until you paste the new key.
+
+Continue?</source>
+        <translation>当前 API 密钥将立即失效。所有使用此密钥的脚本、集成服务和其他设备都将停止工作，直至您填入新密钥。
+
+确定继续吗？</translation>
+    </message>
+    <message>
+        <source>Regeneration Failed</source>
+        <translation>重新生成失败</translation>
+    </message>
+    <message>
+        <source>Could not regenerate your API key. Your existing key is still valid.</source>
+        <translation>无法重新生成 API 密钥，现有密钥仍然有效。</translation>
+    </message>
+    <message>
+        <source>Enable Two-Factor Authentication</source>
+        <translation>开启双重验证</translation>
+    </message>
+    <message>
+        <source>Every sign-in will then also ask for a 6-digit code that Fincept emails to %1.
+
+Turn on two-factor authentication?</source>
+        <translation>开启后，每次登录还需输入 Fincept 发送至 %1 的 6 位验证码。
+
+要开启双重验证吗？</translation>
+    </message>
+    <message>
+        <source>Disable Two-Factor Authentication</source>
+        <translation>关闭双重验证</translation>
+    </message>
+    <message>
+        <source>Enter your account password to turn off two-factor authentication:</source>
+        <translation>请输入账户密码以关闭双重验证：</translation>
+    </message>
+    <message>
+        <source>Your password is required to turn off two-factor authentication.</source>
+        <translation>关闭双重验证需要输入密码。</translation>
+    </message>
+    <message>
+        <source>Disable 2FA Failed</source>
+        <translation>关闭双重验证失败</translation>
+    </message>
+    <message>
+        <source>Enable 2FA Failed</source>
+        <translation>开启双重验证失败</translation>
+    </message>
+    <message>
+        <source>Could not change two-factor authentication. Please try again.</source>
+        <translation>无法更改双重验证设置，请重试。</translation>
+    </message>
+    <message>
+        <source>Signed in with Google, or forgot your password? Email me a code</source>
+        <translation>使用 Google 登录或忘记密码？发送验证码到邮箱</translation>
+    </message>
+    <message>
+        <source>6-DIGIT CODE FROM YOUR EMAIL:</source>
+        <translation>邮件中的 6 位验证码：</translation>
+    </message>
+    <message>
+        <source>Verification code</source>
+        <translation>验证码</translation>
+    </message>
+    <message>
+        <source>NEW PASSWORD (8+ CHARACTERS WITH UPPER, LOWER CASE AND A DIGIT):</source>
+        <translation>新密码（至少 8 个字符，含大写字母、小写字母和数字）：</translation>
+    </message>
+    <message>
+        <source>SET PASSWORD</source>
+        <translation>设置密码</translation>
+    </message>
+    <message>
+        <source>Re-send code</source>
+        <translation>重新发送验证码</translation>
+    </message>
+    <message>
+        <source>Sending a verification code to %1 ...</source>
+        <translation>正在向 %1 发送验证码…</translation>
+    </message>
+    <message>
+        <source>Code sent to %1. Enter it above with a new password.</source>
+        <translation>验证码已发送至 %1。请在上方输入验证码和新密码。</translation>
+    </message>
+    <message>
+        <source>Could not send code: %1</source>
+        <translation>无法发送验证码：%1</translation>
+    </message>
+    <message>
+        <source>Setting password ...</source>
+        <translation>正在设置密码…</translation>
+    </message>
+    <message>
+        <source>Password set. You can now delete your account.</source>
+        <translation>密码已设置，现在可以删除账户。</translation>
+    </message>
+    <message>
+        <source>Could not set password: %1</source>
+        <translation>无法设置密码：%1</translation>
+    </message>
+    <message>
+        <source>Account deletion failed: %1
+
+Check what you entered and try again.</source>
+        <translation>账户删除失败：%1
+
+请检查输入内容后重试。</translation>
+    </message>
+    <message>
+        <source>the confirmation was not accepted.</source>
+        <translation>确认信息未通过验证。</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>个人资料</translation>
+    </message>
+    <message>
+        <source>Account overview</source>
+        <translation>账户概览</translation>
+    </message>
+    <message>
+        <source>Usage &amp; credits</source>
+        <translation>用量与积分</translation>
+    </message>
+    <message>
+        <source>Account security</source>
+        <translation>账户安全</translation>
+    </message>
+    <message>
+        <source>Billing</source>
+        <translation>账单</translation>
+    </message>
+    <message>
+        <source>Account support</source>
+        <translation>账户支持</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>待处理</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>已取消</translation>
+    </message>
+    <message>
+        <source>Paid</source>
+        <translation>已付款</translation>
+    </message>
+    <message>
+        <source>Refunded</source>
+        <translation>已退款</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>已过期</translation>
+    </message>
+    <message>
+        <source>OVERVIEW</source>
+        <translation>概览</translation>
+    </message>
+    <message>
+        <source>USAGE</source>
+        <translation>用量</translation>
+    </message>
+    <message>
+        <source>BILLING</source>
+        <translation>账单</translation>
+    </message>
+    <message>
+        <source>SUPPORT</source>
+        <translation>支持</translation>
     </message>
 </context>
 <context>
@@ -29079,6 +30575,100 @@ distributions of future returns, drawdowns, and terminal wealth.</source>
         <source>Enter the verification code</source>
         <translation>请输入验证码</translation>
     </message>
+    <message>
+        <source>Email is required</source>
+        <translation>请输入邮箱地址</translation>
+    </message>
+    <message>
+        <source>Invalid email format</source>
+        <translation>邮箱地址格式不正确</translation>
+    </message>
+    <message>
+        <source>Email address</source>
+        <translation>邮箱地址</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>Verification error</source>
+        <translation>验证出错</translation>
+    </message>
+    <message>
+        <source>A verification code was sent to %1. Enter it below to activate your account.</source>
+        <translation>验证码已发送至 %1。请在下方输入验证码以激活账户。</translation>
+    </message>
+    <message>
+        <source>%1
+Account: %2</source>
+        <translation>%1
+账户：%2</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>Country calling code</source>
+        <translation>国际电话区号</translation>
+    </message>
+    <message>
+        <source>Phone number</source>
+        <translation>电话号码</translation>
+    </message>
+    <message>
+        <source>Confirm password</source>
+        <translation>确认密码</translation>
+    </message>
+    <message>
+        <source>Create account</source>
+        <translation>创建账户</translation>
+    </message>
+    <message>
+        <source>Go to sign in</source>
+        <translation>前往登录</translation>
+    </message>
+    <message>
+        <source>Registration error</source>
+        <translation>注册出错</translation>
+    </message>
+    <message>
+        <source>Email verification code</source>
+        <translation>邮箱验证码</translation>
+    </message>
+    <message>
+        <source>Verify email</source>
+        <translation>验证邮箱</translation>
+    </message>
+    <message>
+        <source>Resend verification code</source>
+        <translation>重新发送验证码</translation>
+    </message>
+    <message>
+        <source>Back to the registration form</source>
+        <translation>返回注册表单</translation>
+    </message>
+    <message>
+        <source>USERNAME</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>3-50 chars, letters/numbers/_</source>
+        <translation>3 至 50 个字符，限字母、数字和下划线</translation>
+    </message>
+    <message>
+        <source>RESEND IN %1s</source>
+        <translation>%1 秒后可重发</translation>
+    </message>
+    <message>
+        <source>Username may only contain letters, numbers, and underscores</source>
+        <translation>用户名只能包含字母、数字和下划线</translation>
+    </message>
+    <message>
+        <source>%1 is not verified yet. Requesting a new verification code — enter the code from your email below to finish signing in.</source>
+        <translation>%1 尚未通过验证。正在请求新的验证码，请在下方输入邮件中的验证码以完成登录。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::RelationshipMapScreen</name>
@@ -30900,6 +32490,222 @@ You can wait or skip and continue with limited functionality.</source>
         <source>Everything is installed and ready to go.</source>
         <translation>所有组件均已安装就绪。</translation>
     </message>
+    <message>
+        <source>Fincept Terminal — First-Time Setup</source>
+        <translation>Fincept Terminal 首次设置</translation>
+    </message>
+    <message>
+        <source>FINCEPT TERMINAL — FIRST-TIME SETUP</source>
+        <translation>Fincept Terminal 首次设置</translation>
+    </message>
+    <message>
+        <source>QUIT</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>NOT NOW — LAUNCH TERMINAL</source>
+        <translation>暂不安装，启动终端</translation>
+    </message>
+    <message>
+        <source>ESSENTIAL LIBRARIES</source>
+        <translation>基础库</translation>
+    </message>
+    <message>
+        <source>PYTHON RUNTIME</source>
+        <translation>Python 运行环境</translation>
+    </message>
+    <message>
+        <source>TRADING LIBRARIES</source>
+        <translation>交易库</translation>
+    </message>
+    <message>
+        <source>FULL ANALYTICS LIBRARIES</source>
+        <translation>完整分析库</translation>
+    </message>
+    <message>
+        <source>uv package manager + Python 3.11</source>
+        <translation>uv 包管理器 + Python 3.11</translation>
+    </message>
+    <message>
+        <source>Backtesting and portfolio tools (NumPy 1.x) — optional</source>
+        <translation>回测与投资组合工具（NumPy 1.x，可选）</translation>
+    </message>
+    <message>
+        <source>yfinance market data with pandas and NumPy — opens the terminal</source>
+        <translation>使用 pandas 和 NumPy 的 yfinance 行情数据，安装后即可启动终端</translation>
+    </message>
+    <message>
+        <source>AI agents, machine learning and quant libraries — optional</source>
+        <translation>AI 智能体、机器学习和量化分析库（可选）</translation>
+    </message>
+    <message>
+        <source>WAITING</source>
+        <translation>等待中</translation>
+    </message>
+    <message>
+        <source>RUNNING</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>INSTALLED</source>
+        <translation>已安装</translation>
+    </message>
+    <message>
+        <source>OPTIONAL</source>
+        <translation>可选</translation>
+    </message>
+    <message>
+        <source>ELAPSED %1</source>
+        <translation>已用时 %1</translation>
+    </message>
+    <message>
+        <source>Part of the Python environment is already in place — only the missing pieces are installed.</source>
+        <translation>已检测到部分 Python 环境，仅安装缺失的组件。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal installs its own Python runtime and all of its analytics libraries.</source>
+        <translation>Fincept Terminal 将安装独立的 Python 运行环境和全部分析库。</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal installs its own Python runtime and the essential market-data libraries — about a minute. AI, machine-learning and backtesting libraries are optional: install them later from Settings → Python Env while you keep working.</source>
+        <translation>Fincept Terminal 将安装独立的 Python 运行环境和基础行情库，约需一分钟。AI、机器学习和回测库为可选项，可稍后从“设置 → Python 环境”在后台安装。</translation>
+    </message>
+    <message>
+        <source>Needs an internet connection. You can open the terminal as soon as the essentials are installed; the remaining libraries finish in the background.</source>
+        <translation>安装需要联网。基础库装好后即可打开终端，其余库将在后台继续安装。</translation>
+    </message>
+    <message>
+        <source>Needs an internet connection (about 100 MB). Once the essentials are installed you choose whether to complete the full setup or open the terminal.</source>
+        <translation>安装需要联网（约 100 MB）。基础库装好后，可选择继续完整安装或直接打开终端。</translation>
+    </message>
+    <message>
+        <source>COMPLETE FULL SETUP</source>
+        <translation>完成全部安装</translation>
+    </message>
+    <message>
+        <source>The essentials are installed. Complete the setup now, or open the terminal and do it later?</source>
+        <translation>基础库已安装。现在完成全部安装，还是先打开终端，稍后再安装？</translation>
+    </message>
+    <message>
+        <source>Complete Full Setup also installs the AI, machine-learning, backtesting and trading libraries — a larger download; you can open the terminal while it runs. Not Now opens the terminal with the essentials; install the rest any time from Settings → Python Env.</source>
+        <translation>选择“完成全部安装”还会下载并安装 AI、机器学习、回测和交易库。下载量较大，安装期间可打开终端。选择“暂不安装”可先使用基础库，稍后从“设置 → Python 环境”安装其他库。</translation>
+    </message>
+    <message>
+        <source>LAUNCH TERMINAL</source>
+        <translation>启动终端</translation>
+    </message>
+    <message>
+        <source>Installing the full libraries — the essentials are ready, so the terminal can be opened now.</source>
+        <translation>正在安装完整库。基础库已就绪，现在即可打开终端。</translation>
+    </message>
+    <message>
+        <source>The essentials are ready.</source>
+        <translation>基础库已就绪。</translation>
+    </message>
+    <message>
+        <source>Launch Terminal opens it now; the remaining libraries keep installing in the background. Or wait here — it opens by itself when everything is installed.</source>
+        <translation>点击“启动终端”即可打开，其余库将在后台继续安装。也可在此等待，安装完成后终端将自动打开。</translation>
+    </message>
+    <message>
+        <source>Final optimizations finish in the background.</source>
+        <translation>最后的优化将在后台完成。</translation>
+    </message>
+    <message>
+        <source>INSTALLING…</source>
+        <translation>正在安装…</translation>
+    </message>
+    <message>
+        <source>Installing the Python runtime and the essential libraries…</source>
+        <translation>正在安装 Python 运行环境和基础库…</translation>
+    </message>
+    <message>
+        <source>Once the essentials are installed you choose whether to complete the full setup or open the terminal.</source>
+        <translation>基础库装好后，可选择继续完整安装或直接打开终端。</translation>
+    </message>
+    <message>
+        <source>Everything is installed.</source>
+        <translation>全部安装完成。</translation>
+    </message>
+    <message>
+        <source>The essential libraries are installed.</source>
+        <translation>基础库已安装。</translation>
+    </message>
+    <message>
+        <source>Launching Fincept Terminal…</source>
+        <translation>正在启动 Fincept Terminal…</translation>
+    </message>
+    <message>
+        <source>Some libraries could not be installed — the terminal can still launch.</source>
+        <translation>部分库安装失败，仍可启动终端。</translation>
+    </message>
+    <message>
+        <source>Retry now, or later from the PYTHON ENV indicator in the status bar.</source>
+        <translation>请立即重试，或稍后点击状态栏中的“Python 环境”重试。</translation>
+    </message>
+    <message>
+        <source>Setup did not finish — the details are below.</source>
+        <translation>安装未完成，详情见下方。</translation>
+    </message>
+    <message>
+        <source>A retry resumes where it stopped: everything already downloaded is cached.</source>
+        <translation>所有已下载的内容均已缓存，重试将从中断处继续。</translation>
+    </message>
+    <message>
+        <source>Retry failed steps</source>
+        <translation>重试失败的步骤</translation>
+    </message>
+    <message>
+        <source>Continue without Python (limited)</source>
+        <translation>不使用 Python 继续（功能受限）</translation>
+    </message>
+    <message>
+        <source>Skip for now</source>
+        <translation>暂时跳过</translation>
+    </message>
+    <message>
+        <source>Open the terminal now — finish in the background</source>
+        <translation>立即打开终端，在后台完成安装</translation>
+    </message>
+    <message>
+        <source>NETWORK ↓ %1</source>
+        <translation>网络 ↓ %1</translation>
+    </message>
+    <message>
+        <source>Skip Python setup</source>
+        <translation>跳过 Python 安装</translation>
+    </message>
+    <message>
+        <source>Open the terminal without Python?
+
+Market data, charts and analytics stay unavailable until Python is set up. Start it any time from PYTHON ENV in the status bar or Settings → Python Env; this screen also comes back at the next start.</source>
+        <translation>要在未安装 Python 的情况下打开终端吗？
+
+安装 Python 前，行情数据、图表和分析功能将不可用。可随时从状态栏的“Python 环境”或“设置 → Python 环境”开始安装。下次启动时也会再次显示此页面。</translation>
+    </message>
+    <message>
+        <source>OPENING THE TERMINAL…</source>
+        <translation>正在打开终端…</translation>
+    </message>
+    <message>
+        <source>Quit Fincept Terminal</source>
+        <translation>退出 Fincept Terminal</translation>
+    </message>
+    <message>
+        <source>Setup is still running. Quit Fincept Terminal?</source>
+        <translation>安装仍在进行，确定要退出 Fincept Terminal 吗？</translation>
+    </message>
+    <message>
+        <source>Already installed</source>
+        <translation>已安装</translation>
+    </message>
+    <message>
+        <source>Installed together with the full libraries</source>
+        <translation>随完整库一起安装</translation>
+    </message>
+    <message>
+        <source>Install any time from Settings → Python Env — it runs in the background</source>
+        <translation>可随时从“设置 → Python 环境”在后台安装</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::SpreadsheetWidget</name>
@@ -31644,7 +33450,7 @@ Are you absolutely sure?</source>
     </message>
     <message>
         <source>%1  ·  %2  ·  Opened %3</source>
-        <translation>%1  ·  %2  ·  开立于 %3</translation>
+        <translation>%1  ·  %2  ·  创建于 %3</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -31682,7 +33488,7 @@ Create a real ticket and our team will respond within 24 hours.</source>
     </message>
     <message>
         <source>OPEN</source>
-        <translation>进行中</translation>
+        <translation>未处理</translation>
     </message>
     <message>
         <source>IN PROGRESS</source>
@@ -31694,7 +33500,7 @@ Create a real ticket and our team will respond within 24 hours.</source>
     </message>
     <message>
         <source>CLOSED</source>
-        <translation>休市</translation>
+        <translation>已关闭</translation>
     </message>
     <message>
         <source>PENDING</source>
@@ -31751,6 +33557,252 @@ Create a real ticket and our team will respond within 24 hours.</source>
     <message>
         <source>Done</source>
         <translation>已完成</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Checking your sign-in…</source>
+        <translation>正在检查登录状态…</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>一般问题</translation>
+    </message>
+    <message>
+        <source>Checking sign-in…</source>
+        <translation>正在检查登录状态…</translation>
+    </message>
+    <message>
+        <source>Support tickets belong to your Fincept account. Without an account you can e-mail support@fincept.in.</source>
+        <translation>支持工单与您的 Fincept 账户关联。若没有账户，可发邮件至 support@fincept.in。</translation>
+    </message>
+    <message>
+        <source>E-MAIL SUPPORT</source>
+        <translation>邮件联系支持团队</translation>
+    </message>
+    <message>
+        <source>Signed out</source>
+        <translation>已退出登录</translation>
+    </message>
+    <message>
+        <source>Search tickets…</source>
+        <translation>搜索工单…</translation>
+    </message>
+    <message>
+        <source>New support ticket</source>
+        <translation>新建支持工单</translation>
+    </message>
+    <message>
+        <source>My support tickets</source>
+        <translation>我的支持工单</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>离线</translation>
+    </message>
+    <message>
+        <source>Offline — showing last loaded</source>
+        <translation>当前离线，显示上次加载的内容</translation>
+    </message>
+    <message>
+        <source>Loading your tickets…</source>
+        <translation>正在加载您的工单…</translation>
+    </message>
+    <message>
+        <source>Check your connection, then retry.</source>
+        <translation>请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>Could not load tickets</source>
+        <translation>无法加载工单</translation>
+    </message>
+    <message>
+        <source>No matching tickets</source>
+        <translation>没有匹配的工单</translation>
+    </message>
+    <message>
+        <source>Nothing matches this search or status filter.</source>
+        <translation>没有符合搜索条件或状态筛选条件的工单。</translation>
+    </message>
+    <message>
+        <source>CLEAR FILTERS</source>
+        <translation>清除筛选条件</translation>
+    </message>
+    <message>
+        <source>Use New Ticket above to contact the Fincept team.</source>
+        <translation>点击上方的“新建工单”联系 Fincept 团队。</translation>
+    </message>
+    <message>
+        <source>Loading the conversation…</source>
+        <translation>正在加载对话…</translation>
+    </message>
+    <message>
+        <source>The conversation could not be loaded. Check your connection, then retry.</source>
+        <translation>无法加载对话，请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>Could not load this conversation</source>
+        <translation>无法加载此对话</translation>
+    </message>
+    <message>
+        <source>Description unavailable.</source>
+        <translation>暂无描述。</translation>
+    </message>
+    <message>
+        <source>No replies yet</source>
+        <translation>暂无回复</translation>
+    </message>
+    <message>
+        <source>The support team answers here; you will also get an e-mail.</source>
+        <translation>支持团队将在此回复，您也会收到电子邮件。</translation>
+    </message>
+    <message>
+        <source>Please enter a short subject for your ticket.</source>
+        <translation>请为工单填写简短的主题。</translation>
+    </message>
+    <message>
+        <source>Subject required</source>
+        <translation>请填写主题</translation>
+    </message>
+    <message>
+        <source>Description required</source>
+        <translation>请填写描述</translation>
+    </message>
+    <message>
+        <source>Please describe the issue you are reporting.</source>
+        <translation>请描述您遇到的问题。</translation>
+    </message>
+    <message>
+        <source>Description too long</source>
+        <translation>描述过长</translation>
+    </message>
+    <message>
+        <source>Descriptions are limited to 2000 characters (currently %1).</source>
+        <translation>描述不能超过 2000 个字符（当前为 %1 个）。</translation>
+    </message>
+    <message>
+        <source>Created %1</source>
+        <translation>已创建工单 %1</translation>
+    </message>
+    <message>
+        <source>Could not create ticket</source>
+        <translation>无法创建工单</translation>
+    </message>
+    <message>
+        <source>The ticket could not be submitted. Please check your connection and try again — your text has been kept.</source>
+        <translation>工单提交失败，已保留填写内容。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>The ticket could not be submitted:
+%1</source>
+        <translation>工单提交失败：
+%1</translation>
+    </message>
+    <message>
+        <source>Reply not sent</source>
+        <translation>回复未发送</translation>
+    </message>
+    <message>
+        <source>Your reply could not be sent. It has been kept in the box so you can try again.</source>
+        <translation>回复发送失败，内容已保留在输入框中，您可以重试。</translation>
+    </message>
+    <message>
+        <source>Your reply could not be sent:
+%1</source>
+        <translation>回复发送失败：
+%1</translation>
+    </message>
+    <message>
+        <source>Close this ticket? You can reopen it later.</source>
+        <translation>确定关闭此工单吗？稍后可以重新打开。</translation>
+    </message>
+    <message>
+        <source>Close ticket</source>
+        <translation>关闭工单</translation>
+    </message>
+    <message>
+        <source>Could not close ticket</source>
+        <translation>无法关闭工单</translation>
+    </message>
+    <message>
+        <source>The ticket status could not be updated.</source>
+        <translation>无法更新工单状态。</translation>
+    </message>
+    <message>
+        <source>The ticket status could not be updated:
+%1</source>
+        <translation>无法更新工单状态：
+%1</translation>
+    </message>
+    <message>
+        <source>Could not reopen ticket</source>
+        <translation>无法重新打开工单</translation>
+    </message>
+    <message>
+        <source>Search tickets</source>
+        <translation>搜索工单</translation>
+    </message>
+    <message>
+        <source>Filter tickets by status</source>
+        <translation>按状态筛选工单</translation>
+    </message>
+    <message>
+        <source>Your tickets could not be loaded. Check your connection, then retry — or e-mail support@fincept.in.</source>
+        <translation>无法加载您的工单。请检查网络连接后重试，或发邮件至 support@fincept.in。</translation>
+    </message>
+    <message>
+        <source>Could not load your tickets</source>
+        <translation>无法加载您的工单</translation>
+    </message>
+    <message>
+        <source>No support tickets</source>
+        <translation>暂无支持工单</translation>
+    </message>
+    <message>
+        <source>Questions, bugs or billing issues — open a ticket and the Fincept team answers here. You also get an e-mail when they reply.</source>
+        <translation>如有疑问、软件故障或账单问题，请提交工单。Fincept 团队将在此回复，您也会收到电子邮件。</translation>
+    </message>
+    <message>
+        <source>CREATE NEW TICKET</source>
+        <translation>新建工单</translation>
+    </message>
+    <message>
+        <source>Your support tickets</source>
+        <translation>您的支持工单</translation>
+    </message>
+    <message>
+        <source>Pick a ticket on the left to read its conversation, or open a new one.</source>
+        <translation>请从左侧选择工单查看对话，或新建工单。</translation>
+    </message>
+    <message>
+        <source>Ticket subject</source>
+        <translation>工单主题</translation>
+    </message>
+    <message>
+        <source>Urgent</source>
+        <translation>紧急</translation>
+    </message>
+    <message>
+        <source>Ticket description</source>
+        <translation>工单描述</translation>
+    </message>
+    <message>
+        <source>✓  Include your OS, version, and any error messages (About → Diagnostics → Copy System Info)</source>
+        <translation>✓  请附上操作系统、版本和错误信息（关于 → 诊断 → 复制系统信息）</translation>
+    </message>
+    <message>
+        <source>✓  Attach the crash-dump path from About → Diagnostics if the app crashed</source>
+        <translation>✓  如果应用崩溃，请附上“关于 → 诊断”中的崩溃转储文件路径</translation>
+    </message>
+    <message>
+        <source>Reply message</source>
+        <translation>回复内容</translation>
+    </message>
+    <message>
+        <source>Send reply</source>
+        <translation>发送回复</translation>
     </message>
 </context>
 <context>
@@ -43018,6 +45070,45 @@ X-API-Key: xyz</translation>
     </message>
 </context>
 <context>
+    <name>AuthTypes</name>
+    <message>
+        <source>%1 (EXPIRED)</source>
+        <translation>%1（已过期）</translation>
+    </message>
+    <message>
+        <source>Email is required</source>
+        <translation>请输入邮箱地址</translation>
+    </message>
+    <message>
+        <source>Invalid email format</source>
+        <translation>邮箱地址格式不正确</translation>
+    </message>
+    <message>
+        <source>Community</source>
+        <translation>社区</translation>
+    </message>
+    <message>
+        <source>Basic</source>
+        <translation>基础</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>标准</translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation>优先</translation>
+    </message>
+    <message>
+        <source>Email</source>
+        <translation>邮件</translation>
+    </message>
+    <message>
+        <source>Dedicated</source>
+        <translation>专属</translation>
+    </message>
+</context>
+<context>
     <name>BuiltinActions</name>
     <message>
         <source>Toggle Chat Mode</source>
@@ -43380,6 +45471,188 @@ X-API-Key: xyz</translation>
     <message>
         <source>A storage error occurred in %1. The details are in the log.</source>
         <translation>%1发生存储错误，详情请查看日志。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::EnterpriseLockPromo</name>
+    <message>
+        <source>PRIVATE EDITION</source>
+        <translation>私有版</translation>
+    </message>
+    <message>
+        <source>ENTERPRISE</source>
+        <translation>企业版</translation>
+    </message>
+    <message>
+        <source>Proprietary and private datasets with deeper point-in-time history</source>
+        <translation>专有及私有数据集，提供更长时间跨度的历史时点数据</translation>
+    </message>
+    <message>
+        <source>41 modules across six research desks</source>
+        <translation>六个研究工作台，共 41 个模块</translation>
+    </message>
+    <message>
+        <source>SLA-backed priority support</source>
+        <translation>享受 SLA 保障的优先支持</translation>
+    </message>
+    <message>
+        <source>SEE ENTERPRISE ↗</source>
+        <translation>查看企业版 ↗</translation>
+    </message>
+    <message>
+        <source>DISCUSS CUSTOM REQUIREMENTS</source>
+        <translation>洽谈定制需求</translation>
+    </message>
+    <message>
+        <source>Book a meeting to talk through custom requirements or a partnership</source>
+        <translation>预约会议，洽谈定制需求或合作事宜</translation>
+    </message>
+    <message>
+        <source>Discuss custom requirements: book a meeting (opens in your browser)</source>
+        <translation>预约会议洽谈定制需求（在浏览器中打开）</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise</source>
+        <translation>Fincept Terminal 企业版</translation>
+    </message>
+    <message>
+        <source>Multi-agent AI research with AI credits included, plus a private dataroom</source>
+        <translation>多智能体 AI 研究，含 AI 积分和私有资料室</translation>
+    </message>
+    <message>
+        <source>SSO/SAML, audit logs and role-based access control</source>
+        <translation>SSO/SAML、审计日志和基于角色的访问控制</translation>
+    </message>
+    <message>
+        <source>Proprietary and private datasets</source>
+        <translation>专有及私有数据集</translation>
+    </message>
+    <message>
+        <source>Agents that plan, delegate and cite</source>
+        <translation>能规划任务、分配工作并引用来源的智能体</translation>
+    </message>
+    <message>
+        <source>41 modules across six desks</source>
+        <translation>六个工作台，共 41 个模块</translation>
+    </message>
+    <message>
+        <source>SSO, audit logs and an SLA</source>
+        <translation>单点登录、审计日志和服务等级协议</translation>
+    </message>
+    <message>
+        <source>The private edition, developed daily</source>
+        <translation>持续开发的私有版</translation>
+    </message>
+    <message>
+        <source>Separate product · separate account. This open-source edition stays free under AGPL-3.0.</source>
+        <translation>独立产品，独立账户。开源版遵循 AGPL-3.0 许可，持续免费。</translation>
+    </message>
+    <message>
+        <source>Open fincept.in/enterprise in your browser</source>
+        <translation>在浏览器中打开 fincept.in/enterprise</translation>
+    </message>
+    <message>
+        <source>See Fincept Terminal Enterprise (opens in your browser)</source>
+        <translation>查看 Fincept Terminal 企业版（在浏览器中打开）</translation>
+    </message>
+    <message>
+        <source>The private, closed-source edition — built for funds, family offices and research desks.</source>
+        <translation>面向基金、家族办公室和研究团队的闭源私有版。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::EnterpriseShowcase</name>
+    <message>
+        <source>SEE ENTERPRISE ↗</source>
+        <translation>查看企业版 ↗</translation>
+    </message>
+    <message>
+        <source>CUSTOM REQUIREMENTS</source>
+        <translation>定制需求</translation>
+    </message>
+    <message>
+        <source>DISCUSS CUSTOM REQUIREMENTS</source>
+        <translation>洽谈定制需求</translation>
+    </message>
+    <message>
+        <source>Book a meeting to talk through custom requirements or a partnership</source>
+        <translation>预约会议，洽谈定制需求或合作事宜</translation>
+    </message>
+    <message>
+        <source>Discuss custom requirements: book a meeting (opens in your browser)</source>
+        <translation>预约会议洽谈定制需求（在浏览器中打开）</translation>
+    </message>
+    <message>
+        <source>DATA</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Proprietary and private datasets</source>
+        <translation>专有及私有数据集</translation>
+    </message>
+    <message>
+        <source>Deeper point-in-time history and data you won't find in public feeds — research you can defend.</source>
+        <translation>提供跨度更长的历史时点数据和公开数据源未收录的数据，让研究更有据可查。</translation>
+    </message>
+    <message>
+        <source>Agents that plan, delegate and cite</source>
+        <translation>能规划任务、分配工作并引用来源的智能体</translation>
+    </message>
+    <message>
+        <source>MULTI-AGENT RESEARCH</source>
+        <translation>多智能体研究</translation>
+    </message>
+    <message>
+        <source>Multi-agent AI research with AI credits included, plus a private dataroom for your own documents.</source>
+        <translation>多智能体 AI 研究，含 AI 积分和用于存放自有文档的私有资料室。</translation>
+    </message>
+    <message>
+        <source>41 modules across six desks</source>
+        <translation>六个工作台，共 41 个模块</translation>
+    </message>
+    <message>
+        <source>RESEARCH DESKS</source>
+        <translation>研究工作台</translation>
+    </message>
+    <message>
+        <source>Research, quant, portfolio, markets and macro workflows, organised the way a firm actually works.</source>
+        <translation>按机构实际分工组织研究、量化、投资组合、市场和宏观分析工作。</translation>
+    </message>
+    <message>
+        <source>CONTROLS</source>
+        <translation>访问控制</translation>
+    </message>
+    <message>
+        <source>SSO, audit logs and an SLA</source>
+        <translation>单点登录、审计日志和服务等级协议</translation>
+    </message>
+    <message>
+        <source>SSO/SAML, role-based access and full audit trails, backed by SLA priority support.</source>
+        <translation>支持 SSO/SAML、基于角色的访问控制和完整审计追踪，提供 SLA 保障的优先支持。</translation>
+    </message>
+    <message>
+        <source>BUILT FOR FIRMS</source>
+        <translation>面向机构</translation>
+    </message>
+    <message>
+        <source>The private edition, developed daily</source>
+        <translation>持续开发的私有版</translation>
+    </message>
+    <message>
+        <source>Closed-source and built for funds, family offices and research desks — a separate product with its own accounts.</source>
+        <translation>面向基金、家族办公室和研究团队的闭源产品，使用独立账户。</translation>
+    </message>
+    <message>
+        <source>Show slide %1: %2</source>
+        <translation>显示第 %1 页：%2</translation>
+    </message>
+    <message>
+        <source>FINCEPT TERMINAL ENTERPRISE · PRIVATE EDITION</source>
+        <translation>Fincept Terminal 企业版 · 私有版</translation>
+    </message>
+    <message>
+        <source>Separate product · separate account. This open-source edition stays free under AGPL-3.0.</source>
+        <translation>独立产品，独立账户。开源版遵循 AGPL-3.0 许可，持续免费。</translation>
     </message>
 </context>
 <context>
@@ -44297,6 +46570,180 @@ Click to cycle • Right-click for menu</source>
     </message>
 </context>
 <context>
+    <name>fincept::ui::PythonSetupBanner</name>
+    <message>
+        <source>Python setup notice</source>
+        <translation>Python 安装提示</translation>
+    </message>
+    <message>
+        <source>Hide this notice until the next start</source>
+        <translation>下次启动前隐藏此提示</translation>
+    </message>
+    <message>
+        <source>Dismiss Python setup notice</source>
+        <translation>关闭 Python 安装提示</translation>
+    </message>
+    <message>
+        <source>INSTALLING PYTHON ESSENTIALS %1%</source>
+        <translation>正在安装 Python 基础库 %1%</translation>
+    </message>
+    <message>
+        <source>Market data, charts and analytics start loading as soon as this finishes — keep working meanwhile.</source>
+        <translation>安装完成后即开始加载行情数据、图表和分析功能，期间可继续使用终端。</translation>
+    </message>
+    <message>
+        <source>PYTHON SETUP FAILED</source>
+        <translation>Python 安装失败</translation>
+    </message>
+    <message>
+        <source>Market data, charts and analytics stay unavailable until the essential Python libraries are installed. Retry — finished downloads are cached.</source>
+        <translation>安装 Python 基础库前，行情数据、图表和分析功能不可用。请重试，已下载的内容均已缓存。</translation>
+    </message>
+    <message>
+        <source>PYTHON NOT SET UP</source>
+        <translation>尚未设置 Python</translation>
+    </message>
+    <message>
+        <source>Market data, charts and analytics won't load until the essential Python libraries are installed — about 100 MB, usually a minute. It runs in the background.</source>
+        <translation>安装 Python 基础库后才能加载行情数据、图表和分析功能。后台安装约需一分钟，下载量约 100 MB。</translation>
+    </message>
+    <message>
+        <source>INSTALL ESSENTIALS</source>
+        <translation>安装基础库</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::PythonSetupChip</name>
+    <message>
+        <source>ESSENTIAL LIBRARIES</source>
+        <translation>基础库</translation>
+    </message>
+    <message>
+        <source>TRADING LIBRARIES</source>
+        <translation>交易库</translation>
+    </message>
+    <message>
+        <source>PYTHON ENV %1%</source>
+        <translation>Python 环境 %1%</translation>
+    </message>
+    <message>
+        <source>RUNTIME</source>
+        <translation>运行环境</translation>
+    </message>
+    <message>
+        <source>FULL LIBRARIES</source>
+        <translation>完整库</translation>
+    </message>
+    <message>
+        <source>Python environment setup — %1%</source>
+        <translation>正在设置 Python 环境（%1%）</translation>
+    </message>
+    <message>
+        <source>waiting</source>
+        <translation>等待中</translation>
+    </message>
+    <message>
+        <source>running %1</source>
+        <translation>运行中 %1</translation>
+    </message>
+    <message>
+        <source>done</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>failed</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>installed</source>
+        <translation>已安装</translation>
+    </message>
+    <message>
+        <source>optional, not installed</source>
+        <translation>可选，未安装</translation>
+    </message>
+    <message>
+        <source>Libraries install in the background. Features that need one that is not installed yet start working when setup finishes.</source>
+        <translation>正在后台安装库。安装完成后即可使用相关功能。</translation>
+    </message>
+    <message>
+        <source>The essential libraries install in the background. Install the full set any time from Settings → Python Env.</source>
+        <translation>正在后台安装基础库。可随时从“设置 → Python 环境”安装完整库。</translation>
+    </message>
+    <message>
+        <source>PYTHON ENV FAILED · RETRY</source>
+        <translation>Python 环境安装失败 · 重试</translation>
+    </message>
+    <message>
+        <source>Installing the Python environment failed — click to retry. Only the failed parts run again; downloaded packages are cached.
+
+%1</source>
+        <translation>Python 环境安装失败，点击重试。只会重新执行失败的步骤，已下载的软件包均已缓存。
+
+%1</translation>
+    </message>
+    <message>
+        <source>PYTHON ENV READY</source>
+        <translation>Python 环境已就绪</translation>
+    </message>
+    <message>
+        <source>All Python environments are installed and ready.</source>
+        <translation>所有 Python 环境均已安装并可使用。</translation>
+    </message>
+    <message>
+        <source>The essential Python libraries are installed. Install the full set any time from Settings → Python Env.</source>
+        <translation>Python 基础库已安装，可随时从“设置 → Python 环境”安装完整库。</translation>
+    </message>
+    <message>
+        <source>PYTHON ENV · SET UP</source>
+        <translation>Python 环境 · 设置</translation>
+    </message>
+    <message>
+        <source>Python is not set up yet — market data, charts and analytics need it.
+Click to install the essentials in the background (about a minute).</source>
+        <translation>尚未设置 Python，行情数据、图表和分析功能需要此环境。
+点击即可在后台安装基础库，约需一分钟。</translation>
+    </message>
+    <message>
+        <source>PYTHON LIBS · INSTALL</source>
+        <translation>Python 库 · 安装</translation>
+    </message>
+    <message>
+        <source>A feature needs a Python library that is not installed yet (%1).
+Click to install the full library set in the background — you can keep working.</source>
+        <translation>某项功能需要尚未安装的 Python 库（%1）。
+点击即可在后台安装完整库，期间可继续使用终端。</translation>
+    </message>
+    <message>
+        <source>Set up Python</source>
+        <translation>设置 Python</translation>
+    </message>
+    <message>
+        <source>Install Python and the essential market-data libraries now?
+
+About 100 MB, usually done in about a minute. It runs in the background — keep working meanwhile.</source>
+        <translation>现在安装 Python 和基础行情库吗？
+
+下载量约 100 MB，通常约需一分钟。安装在后台进行，期间可继续使用终端。</translation>
+    </message>
+    <message>
+        <source>Install all Python libraries</source>
+        <translation>安装全部 Python 库</translation>
+    </message>
+    <message>
+        <source>Install the full Python library set — AI agents, machine learning, quant and backtesting libraries?
+
+It downloads several GB and runs in the background, so you can keep using the terminal. Progress shows in the status bar.</source>
+        <translation>要安装完整的 Python 库吗？其中包括 AI 智能体、机器学习、量化和回测库。
+
+需要下载数 GB 的数据。安装在后台进行，期间可继续使用终端，并可在状态栏查看进度。</translation>
+    </message>
+</context>
+<context>
     <name>fincept::ui::QuickCommandBar</name>
     <message>
         <source>Type a command (e.g. 'layout switch "Morning"', AAPL, ?). Esc to dismiss.</source>
@@ -44885,6 +47332,69 @@ Click to cycle • Right-click for menu</source>
     <message>
         <source>Plans &amp;&amp; Pricing…</source>
         <translation>套餐与价格…</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::UpgradeDialog</name>
+    <message>
+        <source>PRIVATE EDITION</source>
+        <translation>私有版</translation>
+    </message>
+    <message>
+        <source>See plans &amp; pricing ↗</source>
+        <translation>查看套餐与价格 ↗</translation>
+    </message>
+    <message>
+        <source>Proprietary and private datasets with deeper point-in-time history</source>
+        <translation>专有及私有数据集，提供更长时间跨度的历史时点数据</translation>
+    </message>
+    <message>
+        <source>41 modules across six research desks</source>
+        <translation>六个研究工作台，共 41 个模块</translation>
+    </message>
+    <message>
+        <source>SLA-backed priority support</source>
+        <translation>享受 SLA 保障的优先支持</translation>
+    </message>
+    <message>
+        <source>Fincept Terminal Enterprise</source>
+        <translation>Fincept Terminal 企业版</translation>
+    </message>
+    <message>
+        <source>You are running the free, open-source edition. Enterprise is the private, closed-source edition the team develops daily — built for funds, family offices and research desks.</source>
+        <translation>您正在使用免费的开源版。企业版是团队持续开发的闭源私有版本，面向基金、家族办公室和研究团队。</translation>
+    </message>
+    <message>
+        <source>Multi-agent AI research with AI credits included, plus a private dataroom</source>
+        <translation>多智能体 AI 研究，含 AI 积分和私有资料室</translation>
+    </message>
+    <message>
+        <source>SSO/SAML, audit logs and role-based access control</source>
+        <translation>SSO/SAML、审计日志和基于角色的访问控制</translation>
+    </message>
+    <message>
+        <source>Plans for individuals and teams are published on fincept.in.</source>
+        <translation>个人和团队套餐均已在 fincept.in 公布。</translation>
+    </message>
+    <message>
+        <source>This open-source edition stays free under AGPL-3.0. Enterprise is a separate product with its own account — a Fincept login from this terminal does not sign in to it.</source>
+        <translation>开源版遵循 AGPL-3.0 许可，持续免费。企业版为独立产品，需使用专属账户，无法使用本终端的 Fincept 账户登录。</translation>
+    </message>
+    <message>
+        <source>Don't remind me until the next release</source>
+        <translation>下个版本发布前不再提醒</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>暂不查看</translation>
+    </message>
+    <message>
+        <source>Compare editions</source>
+        <translation>比较版本</translation>
+    </message>
+    <message>
+        <source>See Enterprise ↗</source>
+        <translation>查看企业版 ↗</translation>
     </message>
 </context>
 <context>

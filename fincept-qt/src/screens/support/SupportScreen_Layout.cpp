@@ -326,7 +326,7 @@ QWidget* SupportScreen::build_create_page() {
         // a stable English key (e.g. "feature_request") regardless of UI locale.
         // on_create_ticket() reads currentData() instead of currentText().
         auto make_combo_field = [&](const QString& label_text, QComboBox*& ref,
-                                    const QList<QPair<QString, QString>>& items, int def = 0) {
+                                    const QStringList& keys, QString (*label)(const QString&), int def = 0) {
             auto* fw = new QWidget(this);
             fw->setStyleSheet("background:transparent;");
             auto* fvl = new QVBoxLayout(fw);
@@ -334,25 +334,21 @@ QWidget* SupportScreen::build_create_page() {
             fvl->setSpacing(6);
             fvl->addWidget(lbl(label_text, ui::colors::TEXT_SECONDARY(), 11, true));
             ref = new QComboBox;
-            for (const auto& [disp, key] : items)
-                ref->addItem(disp, key);
+            for (const auto& key : keys)
+                ref->addItem(label(key), key);
             ref->setCurrentIndex(def);
             ref->setMinimumHeight(38);
             ref->setStyleSheet(SS_INPUT());
             fvl->addWidget(ref);
-            rl->addLayout(fvl);
+            rl->addWidget(fw);
         };
 
         // Fallback until GET /support/categories answers — exactly the set the
         // API accepts. The old list also offered feature_request / account /
         // other, which the server rejects (422), losing the user's ticket.
-        make_combo_field(tr("Category"), category_combo_,
-                         {{tr("Technical"), "technical"},
-                          {tr("Billing"), "billing"},
-                          {tr("General"), "general"},
-                          {tr("Bug Report"), "bug_report"}});
-        make_combo_field(tr("Priority"), priority_combo_,
-                         {{tr("Low"), "low"}, {tr("Medium"), "medium"}, {tr("High"), "high"}, {tr("Urgent"), "urgent"}},
+        make_combo_field(tr("Category"), category_combo_, {"technical", "billing", "general", "bug_report"},
+                         category_label);
+        make_combo_field(tr("Priority"), priority_combo_, {"low", "medium", "high", "urgent"}, priority_label,
                          /*def=*/1);
 
         cl->addWidget(row_w);

@@ -1147,6 +1147,8 @@ fincept_add_test(tst_pin_manager_storage
     "${PROJECT_SOURCE_DIR}/src/auth/PinManager.cpp"
     "${PROJECT_SOURCE_DIR}/src/storage/secure/SecureStorage.cpp"
     "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+add_dependencies(tst_pin_manager_storage FinceptTerminal_lrelease)
+target_compile_definitions(tst_pin_manager_storage PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 target_link_libraries(tst_pin_manager_storage PRIVATE Qt6::Concurrent Qt6::Network OpenSSL::Crypto)
 
 # src/core/process/ProcessTree — a real child tree (the test re-runs itself as
@@ -1164,6 +1166,10 @@ fincept_add_test(tst_python_stream_lines
     tst_python_stream_lines.cpp)
 
 # Real .qm lookups and mixed-script fallback with the bundled UI font.
+fincept_add_test(tst_account_language tst_account_language.cpp)
+add_dependencies(tst_account_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_account_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 fincept_add_test(tst_zh_rendering tst_zh_rendering.cpp)
 target_link_libraries(tst_zh_rendering PRIVATE Qt6::Widgets)
 add_dependencies(tst_zh_rendering FinceptTerminal_lrelease)
