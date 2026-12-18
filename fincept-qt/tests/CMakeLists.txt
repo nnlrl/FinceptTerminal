@@ -562,6 +562,8 @@ fincept_add_test(tst_agent_task_executors
 fincept_add_test(tst_chat_run_views
     tst_chat_run_views.cpp
     "${PROJECT_SOURCE_DIR}/src/services/agent_tasks/TaskRunTypes.cpp")
+add_dependencies(tst_chat_run_views FinceptTerminal_lrelease)
+target_compile_definitions(tst_chat_run_views PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 
 # src/services/agent_tasks/ArtefactLogic.{h,cpp} (+ ReportHandoff.h's pure half) —
 # run artefacts: markdown tables, CSV / Markdown / JSON forms, atomic writes,
