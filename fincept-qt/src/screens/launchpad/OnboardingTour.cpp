@@ -1,6 +1,7 @@
 #include "screens/launchpad/OnboardingTour.h"
 
 #include "core/logging/Logger.h"
+#include "no_auth/Hidden.h"
 #include "storage/repositories/SettingsRepository.h"
 #include "ui/theme/Theme.h"
 
@@ -74,11 +75,12 @@ void OnboardingTour::build_ui() {
     heading_->setStyleSheet("font-size:" + ui::fonts::px(6) + "px; font-weight:700;");
     root->addWidget(heading_);
 
-    // Build the five steps with empty labels — retranslateUi() fills in the
+    // Build the available steps with empty labels — retranslateUi() fills in the
     // text so language switches re-apply it. build_step() caches the labels
     // into step_labels_ in declared order.
     steps_ = new QStackedWidget(this);
-    for (int i = 0; i < 5; ++i)
+    const int steps = no_auth::is_hidden(u"billing.plans") ? 4 : 5;
+    for (int i = 0; i < steps; ++i)
         steps_->addWidget(build_step({}, {}, {}));
     step_count_ = steps_->count();
     root->addWidget(steps_, /*stretch=*/1);
@@ -115,10 +117,12 @@ QWidget* OnboardingTour::build_step(const QString& title, const QString& body, c
 
     auto* b = new QLabel(body, w);
     b->setWordWrap(true);
+    b->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     l->addWidget(b);
 
     auto* t = new QLabel(tip, w);
     t->setWordWrap(true);
+    t->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     QFont tf = t->font();
     tf.setItalic(true);
     t->setFont(tf);

@@ -8,6 +8,7 @@
 #include <QPainter>
 #include <QPropertyAnimation>
 #include <QShowEvent>
+#include <QTextDocument>
 #include <QVBoxLayout>
 
 namespace fincept::ui {
@@ -88,9 +89,15 @@ void NotifToast::show_notification(const NotificationRecord& record) {
 
     level_dot_->setStyleSheet(QString("color: %1; background: transparent; font-size: " + fincept::ui::fonts::px(-4) + "px;").arg(dot_color));
 
-    title_lbl_->setText(record.request.title.left(50));
-    msg_lbl_->setText(record.request.message.left(80));
     time_lbl_->setText(record.request.timestamp.toString("hh:mm:ss"));
+    const int room = width() - 44 - level_dot_->width() - time_lbl_->sizeHint().width();
+    const auto set_line = [room](QLabel* label, const QString& text) {
+        label->setTextFormat(Qt::PlainText);
+        label->setText(label->fontMetrics().elidedText(text.simplified(), Qt::ElideRight, qMax(1, room)));
+        label->setToolTip(Qt::convertFromPlainText(text));
+    };
+    set_line(title_lbl_, record.request.title);
+    set_line(msg_lbl_, record.request.message);
 
     reposition();
     show();

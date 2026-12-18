@@ -21,7 +21,11 @@ class PaginationBar : public QWidget {
   signals:
     void page_changed(int offset, int limit);
 
+  protected:
+    void changeEvent(QEvent* event) override;
+
   private:
+    QLabel* rows_label_ = nullptr;
     void update_controls();
 
     QPushButton* btn_first_ = nullptr;

@@ -1,6 +1,7 @@
 #include "screens/news/NewsSidePanel.h"
 
 #include "screens/news/NewsCompactHeadline.h"
+#include "screens/news/NewsLabels.h"
 #include "ui/formatting/DateFormat.h"
 #include "ui/tables/BarCellDelegate.h"
 #include "ui/tables/DataTable.h"
@@ -200,8 +201,13 @@ void NewsSidePanel::retranslateUi() {
         holdings_title_->setText(tr("YOUR HOLDINGS IN THE NEWS"));
     if (trending_title_)
         trending_title_->setText(tr("TRENDING TICKERS"));
-    if (categories_title_)
+    if (categories_title_) {
         categories_title_->setText(tr("CATEGORIES"));
+        for (auto* btn : findChildren<QPushButton*>("newsCategoryBtn")) {
+            btn->setText(news_labels::category(btn->property("category").toString()));
+            btn->setToolTip(tr("Filter the feed to %1").arg(btn->text()));
+        }
+    }
     if (monitors_title_)
         monitors_title_->setText(tr("KEYWORD MONITORS"));
     if (deviations_title_)
@@ -440,10 +446,11 @@ void NewsSidePanel::update_categories(const QMap<QString, int>& counts) {
         auto* hl = new QHBoxLayout(row);
         hl->setContentsMargins(0, 0, 0, 0);
         hl->setSpacing(4);
-        auto* btn = new QPushButton(it.key(), row);
+        auto* btn = new QPushButton(news_labels::category(it.key()), row);
         btn->setObjectName("newsCategoryBtn");
+        btn->setProperty("category", it.key());
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setToolTip(tr("Filter the feed to %1").arg(it.key()));
+        btn->setToolTip(tr("Filter the feed to %1").arg(btn->text()));
         const QString cat = it.key();
         connect(btn, &QPushButton::clicked, this, [this, cat]() { emit category_clicked(cat); });
         hl->addWidget(btn, 1);
@@ -535,7 +542,7 @@ void NewsSidePanel::update_deviations(const QVector<QPair<QString, double>>& dev
         hl->setContentsMargins(0, 0, 0, 0);
         hl->setSpacing(4);
 
-        auto* cat_label = new QLabel(category, this);
+        auto* cat_label = new QLabel(news_labels::category(category), this);
         cat_label->setObjectName("newsDeviationCategory");
         hl->addWidget(cat_label);
 
@@ -634,7 +641,7 @@ void NewsSidePanel::update_signals(const QVector<services::CorrelationSignal>& s
         // "critical" is red, everything else amber (rules in the screen's sheet).
         auto* lbl = new NewsElidedLabel(sig.detail, this);
         lbl->setObjectName(sig.severity == QLatin1String("critical") ? "newsSignalCritical" : "newsSignalWarn");
-        lbl->setToolTip(QString("[%1] %2").arg(sig.severity.toUpper(), sig.detail));
+        lbl->setToolTip(QString("[%1] %2").arg(news_labels::level(sig.severity.toUpper()), sig.detail));
         signals_layout_->addWidget(lbl);
     }
 }

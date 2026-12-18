@@ -53,6 +53,12 @@ void PendingOrdersBadge::refresh_count() {
     setVisible(true);
 }
 
+void PendingOrdersBadge::changeEvent(QEvent* event) {
+    QLabel::changeEvent(event);
+    if (event->type() == QEvent::LanguageChange)
+        refresh_count();
+}
+
 void PendingOrdersBadge::mousePressEvent(QMouseEvent*) {
     if (!panel_)
         panel_ = new PendingOrdersPanel(window());

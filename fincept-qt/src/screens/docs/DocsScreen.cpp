@@ -29,6 +29,7 @@
 #include <QSet>
 #include <QShortcut>
 #include <QSplitter>
+#include <QTextDocument>
 #include <QTimer>
 #include <QTreeWidgetItemIterator>
 
@@ -47,7 +48,7 @@ static QString SIDEBAR_SS() {
     return QString("QTreeWidget { background: %1; color: %2; border: none;"
                    "  font-size: " + fincept::ui::fonts::px(-2) + "px;"
                    "  outline: none; }"
-                   "QTreeWidget::item { height: 26px; padding-left: 6px; border: none; }"
+                   "QTreeWidget::item { min-height: 26px; padding-left: 6px; border: none; }"
                    "QTreeWidget::item:hover { background: %3; color: %4; }"
                    "QTreeWidget::item:selected { background: %5; color: %6; }"
                    "QTreeWidget::branch { background: %1; }"
@@ -135,6 +136,7 @@ QWidget* DocsScreen::make_section_panel(const QString& icon, const QString& titl
     hdr->setStyleSheet(QString("color: %1; font-size: " + fincept::ui::fonts::px(-3) + "px; font-weight: bold; letter-spacing: 0.5px;"
                                " background: %2; padding: 8px 12px; border-bottom: 1px solid %3;")
                            .arg(accent_color, ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
+    hdr->setWordWrap(true);
     vl->addWidget(hdr);
 
     // Body
@@ -142,6 +144,9 @@ QWidget* DocsScreen::make_section_panel(const QString& icon, const QString& titl
     content->setStyleSheet(QString("color: %1; font-size: " + fincept::ui::fonts::px(-2) + "px; background: transparent; padding: 10px 12px;"
                                    " line-height: 1.6;")
                                .arg(ui::colors::TEXT_PRIMARY()));
+    // Keep commands and formula examples selectable, including literal '<' and '&'.
+    content->setTextFormat(Qt::PlainText);
+    content->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     content->setWordWrap(true);
     vl->addWidget(content);
 
@@ -161,6 +166,7 @@ QWidget* DocsScreen::make_skill_panel(const QString& beginner, const QString& in
     hdr->setStyleSheet(QString("color: %1; font-size: " + fincept::ui::fonts::px(-3) + "px; font-weight: bold; letter-spacing: 0.5px;"
                                " background: %2; padding: 8px 12px; border-bottom: 1px solid %3;")
                            .arg(ui::colors::AMBER(), ui::colors::BG_RAISED(), ui::colors::BORDER_DIM()));
+    hdr->setWordWrap(true);
     vl->addWidget(hdr);
 
     struct Level {
@@ -247,7 +253,7 @@ QWidget* DocsScreen::make_page(const QString& title, const QString& subtitle,
 
 void DocsScreen::build_sidebar() {
     sidebar_ = new QTreeWidget;
-    search_empty_ = nullptr; // the old one belongs to the old sidebar
+    empty_scroll_ = nullptr; // the old one belongs to the old sidebar
     sidebar_->viewport()->installEventFilter(this); // keeps the no-match state sized to the list
     sidebar_->setHeaderHidden(true);
     sidebar_->setStyleSheet(SIDEBAR_SS());
@@ -259,12 +265,14 @@ void DocsScreen::build_sidebar() {
         if (no_auth::is_hidden(id))
             return;
         auto* item = new QTreeWidgetItem(parent, {label});
+        item->setToolTip(0, label);
         item->setData(0, Qt::UserRole, id);
     };
 
     auto add_category = [&](const QString& label) {
         auto* cat = new QTreeWidgetItem(sidebar_, {label});
         cat->setFlags(cat->flags() & ~Qt::ItemIsSelectable);
+        cat->setToolTip(0, label);
         docs_style_category(cat);
         cat->setExpanded(true);
         return cat;
@@ -520,7 +528,9 @@ void DocsScreen::update_topic_count() {
     for (QTreeWidgetItemIterator it(sidebar_); *it; ++it)
         if (!(*it)->data(0, Qt::UserRole).toString().isEmpty())
             ++topics;
-    cmd_count_->setText(tr("%1 TOPICS  |  %2 CATEGORIES").arg(topics).arg(categories));
+    cmd_count_->setToolTip(tr("%1 TOPICS  |  %2 CATEGORIES").arg(topics).arg(categories));
+    cmd_count_->setText(
+        cmd_count_->fontMetrics().elidedText(cmd_count_->toolTip(), Qt::ElideRight, cmd_count_->width()));
 }
 
 void DocsScreen::index_page_text() {
@@ -556,14 +566,21 @@ void DocsScreen::index_next_page() {
             apply_search(search_input_->text());
         return;
     }
-    ensure_page(page_builders_.constBegin().key());
+    // ensure_page erases the builder before indexing, invalidating a reference into this hash.
+    const QString next_topic = page_builders_.constBegin().key();
+    ensure_page(next_topic);
     apply_search(search_input_->text());
     QTimer::singleShot(0, this, &DocsScreen::index_next_page);
 }
 
 bool DocsScreen::eventFilter(QObject* watched, QEvent* event) {
-    if (sidebar_ && watched == sidebar_->viewport() && event->type() == QEvent::Resize && search_empty_)
-        search_empty_->setGeometry(sidebar_->viewport()->rect());
+    if (sidebar_ && watched == sidebar_->viewport() && event->type() == QEvent::Resize && empty_scroll_)
+        empty_scroll_->setGeometry(sidebar_->viewport()->rect());
+    if ((watched == breadcrumb_ || watched == cmd_count_) &&
+        (event->type() == QEvent::Resize || event->type() == QEvent::FontChange)) {
+        auto* label = static_cast<QLabel*>(watched);
+        label->setText(label->fontMetrics().elidedText(label->toolTip(), Qt::ElideRight, label->width()));
+    }
     if (watched == search_input_ && event->type() == QEvent::KeyPress) {
         const int key = static_cast<QKeyEvent*>(event)->key();
         auto first_visible = [this]() -> QTreeWidgetItem* {
@@ -640,17 +657,23 @@ void DocsScreen::apply_search(const QString& text) {
 
 void DocsScreen::update_search_empty(bool show, const QString& needle) {
     if (!show) {
-        if (search_empty_)
-            search_empty_->hide();
+        if (empty_scroll_)
+            empty_scroll_->hide();
         return;
     }
-    if (!search_empty_) {
-        search_empty_ = new ui::EmptyState(sidebar_->viewport());
-        search_empty_->set_compact(true);
-        search_empty_->set_alignment(Qt::AlignTop);
-        connect(search_empty_, &ui::EmptyState::primary_clicked, this, [this]() { search_input_->clear(); });
+    if (!empty_scroll_) {
+        // The sidebar may be narrower than one long query, especially at large font sizes.
+        empty_scroll_ = new QScrollArea(sidebar_->viewport());
+        empty_scroll_->setFrameShape(QFrame::NoFrame);
+        empty_scroll_->setWidgetResizable(true);
+        auto* search_empty = new ui::EmptyState;
+        search_empty->set_auto_fit(false);
+        search_empty->set_compact(true);
+        empty_scroll_->setWidget(search_empty);
+        search_empty->set_alignment(Qt::AlignTop);
+        connect(search_empty, &ui::EmptyState::primary_clicked, this, [this]() { search_input_->clear(); });
         // The suggestions are the three starting topics, in this order.
-        connect(search_empty_, &ui::EmptyState::suggestion_clicked, this, [this](int index) {
+        connect(search_empty, &ui::EmptyState::suggestion_clicked, this, [this](int index) {
             static const char* const kStartTopics[] = {"welcome", "getting_started", "shortcuts"};
             if (index < 0 || index >= 3)
                 return;
@@ -663,20 +686,23 @@ void DocsScreen::update_search_empty(bool show, const QString& needle) {
                 }
         });
     }
+    const int query_width = qMax(40, sidebar_->viewport()->width() - 90);
+    const QString query = QFontMetrics(ui::fonts::font(-1)).elidedText(needle, Qt::ElideMiddle, query_width);
+    empty_scroll_->setToolTip(query == needle ? QString() : Qt::convertFromPlainText(needle));
     ui::EmptyState::Spec spec = ui::EmptyState::no_data_spec(
         tr("No topics match"),
-        indexing_ ? tr("Still reading the pages not opened yet for \"%1\"…").arg(needle)
-                  : tr("No topic title or page text contains \"%1\".").arg(needle),
+        indexing_ ? tr("Still reading the pages not opened yet for \"%1\"…").arg(query)
+                  : tr("No topic title or page text contains \"%1\".").arg(query),
         tr("CLEAR SEARCH"));
     spec.glyph = QStringLiteral("⌕");
     spec.suggestions = {{tr("Welcome"), QString(), QString()},
                         {tr("First Steps"), QString(), QString()},
                         {tr("Keyboard Shortcuts"), QString(), QString()}};
     spec.suggestions_heading = tr("OR START WITH");
-    search_empty_->apply(spec);
-    search_empty_->setGeometry(sidebar_->viewport()->rect());
-    search_empty_->show();
-    search_empty_->raise();
+    static_cast<ui::EmptyState*>(empty_scroll_->widget())->apply(spec);
+    empty_scroll_->setGeometry(sidebar_->viewport()->rect());
+    empty_scroll_->show();
+    empty_scroll_->raise();
 }
 
 // ============================================================================
@@ -726,13 +752,17 @@ DocsScreen::DocsScreen(QWidget* parent) : QWidget(parent) {
     breadcrumb_->setStyleSheet(QString("color: %1; font-size: " + fincept::ui::fonts::px(-3) + "px; font-weight: bold;"
                                        " background: transparent; letter-spacing: 0.5px;")
                                    .arg(ui::colors::TEXT_SECONDARY()));
-    cmd_hl->addWidget(breadcrumb_);
+    breadcrumb_->setToolTip(breadcrumb_->text());
+    breadcrumb_->installEventFilter(this);
+    breadcrumb_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    cmd_hl->addWidget(breadcrumb_, 1);
 
     // ── Search ────────────────────────────────────────────────────────────────
     // 38 topics with no way to search them. Filters the sidebar tree live;
     // Ctrl+F focuses it.
     search_input_ = new QLineEdit;
-    search_input_->setFixedWidth(220);
+    search_input_->setMinimumWidth(110);
+    search_input_->setMaximumWidth(320);
     search_input_->setClearButtonEnabled(true);
     search_input_->setPlaceholderText(tr("Search topics…  (Ctrl+F)"));
     search_input_->setAccessibleName(tr("Search documentation topics"));
@@ -746,9 +776,7 @@ DocsScreen::DocsScreen(QWidget* parent) : QWidget(parent) {
                                  "into the list, Esc clears."));
     search_input_->installEventFilter(this);
     connect(search_input_, &QLineEdit::textChanged, this, &DocsScreen::apply_search);
-    cmd_hl->addWidget(search_input_);
-
-    cmd_hl->addStretch();
+    cmd_hl->addWidget(search_input_, 2);
 
     // Jump from a documentation topic to the screen it describes. Hidden for
     // topics that are not a screen (Welcome, First Steps, Shortcuts).
@@ -770,7 +798,10 @@ DocsScreen::DocsScreen(QWidget* parent) : QWidget(parent) {
     cmd_count_ = new QLabel;
     cmd_count_->setStyleSheet(QString("color: %1; font-size: " + fincept::ui::fonts::px(-3) + "px; background: transparent;")
                                   .arg(ui::colors::TEXT_TERTIARY()));
-    cmd_hl->addWidget(cmd_count_);
+    cmd_count_->installEventFilter(this);
+    cmd_count_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    cmd_count_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    cmd_hl->addWidget(cmd_count_, 1);
 
     root->addWidget(cmd);
 
@@ -827,8 +858,12 @@ void DocsScreen::retranslateUi() {
     // Command bar
     if (cmd_title_)
         cmd_title_->setText(tr("DOCUMENTATION"));
-    if (search_input_)
+    if (search_input_) {
         search_input_->setPlaceholderText(tr("Search topics…  (Ctrl+F)"));
+        search_input_->setAccessibleName(tr("Search documentation topics"));
+        search_input_->setToolTip(tr("Matches topic titles and page text. Enter opens the first match, Down moves "
+                                     "into the list, Esc clears."));
+    }
     if (open_btn_) {
         open_btn_->setText(tr("OPEN SCREEN"));
         open_btn_->setToolTip(tr("Open the screen this topic describes"));

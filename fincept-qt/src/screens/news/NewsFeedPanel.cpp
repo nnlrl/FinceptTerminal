@@ -244,7 +244,9 @@ void NewsFeedPanel::show_banner_item(int index) {
     const auto& lead = banner_items_[banner_index_];
     banner_tag_->setText(lead.priority == services::Priority::FLASH ? tr("FLASH") : tr("BREAKING"));
     banner_headline_->set_article(lead, lead.source);
-    banner_source_->setText(lead.source.toUpper());
+    banner_source_->setToolTip(lead.source);
+    banner_source_->setText(
+        banner_source_->fontMetrics().elidedText(lead.source, Qt::ElideRight, banner_source_->width() - 6));
     banner_article_ = lead;
     const bool several = n > 1;
     banner_prev_->setVisible(several);
@@ -816,8 +818,10 @@ void NewsFeedPanel::retranslateUi() {
     apply_loading_texts();
     if (context_bar_ && context_bar_->isVisible())
         apply_context_texts();
-    // banner_tag_ reflects the live FLASH/BREAKING priority of the current
-    // banner and refreshes on the next show_breaking() — not forced here.
+    if (!banner_items_.isEmpty())
+        banner_tag_->setText(banner_article_.priority == services::Priority::FLASH ? tr("FLASH") : tr("BREAKING"));
+    if (model_)
+        model_->refresh_labels();
 }
 
 } // namespace fincept::screens

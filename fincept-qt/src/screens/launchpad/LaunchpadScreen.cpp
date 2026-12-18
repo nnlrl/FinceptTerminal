@@ -196,14 +196,17 @@ LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
         for (int i = 0; i < recent_layouts_->count(); ++i) {
             if (!recent_layouts_->item(i)->isHidden()) {
                 recent_layouts_->setCurrentRow(i);
-                break;
+                recent_label_->setText(tr("Recent Layouts"));
+                return;
             }
         }
+        recent_label_->setText(tr("No matching layouts"));
     });
     vl->addWidget(filter_edit_);
 
     recent_layouts_ = new QListWidget;
     recent_layouts_->setStyleSheet(lp_list_ss());
+    recent_layouts_->setWordWrap(true);
     recent_layouts_->setAccessibleName(tr("Recent layouts"));
     // Double-clicking a row opens it, like the "Open Saved Layout…" button / Enter
     // (a double-click only moved the selection before — it was never wired).
@@ -232,11 +235,9 @@ LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
     for (int i = 0; i < personas.size(); ++i) {
         const auto& p = personas[i];
         auto* card = new QPushButton;
-        card->setText(QString("%1\n\n%2").arg(p.display_name, p.description));
+        card->setObjectName(QStringLiteral("template_") + p.id);
         card->setMinimumHeight(80);
         card->setStyleSheet(lp_card_ss());
-        card->setAccessibleName(p.display_name);
-        card->setAccessibleDescription(p.description);
         const QString persona_id = p.id;
         connect(card, &QPushButton::clicked, this, [this, persona_id]() { on_template_picked(persona_id); });
         grid->addWidget(card, i / 2, i % 2);
@@ -326,6 +327,18 @@ void LaunchpadScreen::retranslateUi() {
         filter_edit_->setPlaceholderText(tr("Type to filter layouts…"));
     if (template_picker_label_)
         template_picker_label_->setText(tr("Pick a starting template:"));
+    // Translate only built-in template metadata. Saved names and template ids are user data and keys.
+    for (const auto& p : layout::LayoutTemplates::personas()) {
+        auto* card = template_picker_->findChild<QPushButton*>(QStringLiteral("template_") + p.id);
+        if (!card)
+            continue;
+        const auto name = QCoreApplication::translate("LaunchpadTemplates", p.display_name.toUtf8().constData());
+        const auto description = QCoreApplication::translate("LaunchpadTemplates", p.description.toUtf8().constData());
+        card->setText(name + QStringLiteral("\n\n") + description);
+        card->setAccessibleName(name);
+        card->setAccessibleDescription(description);
+        card->setToolTip(description);
+    }
     if (auto* ent_link = findChild<QPushButton*>(QStringLiteral("launchpadEnterpriseLink")))
         ent_link->setText(tr("Fincept Terminal Enterprise — the private edition for firms ↗"));
 }
@@ -559,7 +572,12 @@ void LaunchpadScreen::refresh_recent_layouts() {
     recent_layouts_->setIconSize(QSize(64, 36));
     const QString layouts_dir = ProfilePaths::layouts_dir();
     for (const auto& e : r.value()) {
-        auto* item = new QListWidgetItem(QString("%1  (%2)").arg(e.name, e.kind));
+        const QString kind = e.kind == "user"      ? tr("User")
+                             : e.kind == "builtin" ? tr("Built-in")
+                             : e.kind == "auto"    ? tr("Automatic")
+                                                   : e.kind;
+        auto* item = new QListWidgetItem(QString("%1  (%2)").arg(e.name, kind));
+        item->setToolTip(item->text());
         item->setData(Qt::UserRole, e.id.to_string());
         if (!e.thumbnail_path.isEmpty()) {
             const QString abs = layouts_dir + "/" + e.thumbnail_path;
