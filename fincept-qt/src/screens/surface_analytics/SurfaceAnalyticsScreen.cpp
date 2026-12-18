@@ -243,8 +243,14 @@ void SurfaceAnalyticsScreen::changeEvent(QEvent* e) {
 }
 
 void SurfaceAnalyticsScreen::retranslateUi() {
-    // Fixed-label toolbar buttons. Category/surface chips carry data-domain
-    // names (chart_type_name / category name) and are not translated.
+    const auto categories = get_surface_categories();
+    for (auto* button : category_bar_->findChildren<QPushButton*>()) {
+        const QVariant index = button->property("cat_index");
+        if (index.isValid() && index.toUInt() < categories.size())
+            button->setText(tr(categories[index.toUInt()].name));
+    }
+    refresh_surface_bar();
+    update_chart();
     if (import_btn_)
         import_btn_->setText(tr("IMPORT CSV"));
     if (refresh_btn_)

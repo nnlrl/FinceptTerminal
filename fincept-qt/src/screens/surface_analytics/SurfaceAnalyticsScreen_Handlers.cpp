@@ -269,7 +269,7 @@ void SurfaceAnalyticsScreen::on_fetch_requested() {
     p.spot_override = spot_for(p.symbol);
 
     if (data_inspector_)
-        data_inspector_->set_status(tr("Fetching %1 …").arg(QString::fromUtf8(chart_type_name(active_chart_))), true);
+        data_inspector_->set_status(tr("Fetching %1 …").arg(tr(chart_type_name(active_chart_))), true);
     svc.fetch_with_params(p);
 }
 

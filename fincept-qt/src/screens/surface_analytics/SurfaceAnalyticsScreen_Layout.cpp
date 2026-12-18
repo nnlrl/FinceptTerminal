@@ -202,13 +202,13 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
     const auto categories = get_surface_categories();
     for (int i = 0; i < (int)categories.size(); i++) {
         bool active = (i == active_category_);
-        auto* btn = new QPushButton(categories[i].name, bar);
+        auto* btn = new QPushButton(tr(categories[i].name), bar);
         btn->setMinimumHeight(32);
 
         if (active) {
             btn->setStyleSheet(QString("QPushButton { background:%4; color:%1;"
                                        " border:none; border-bottom:2px solid %2;"
-                                       " padding:0 14px; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:bold;"
+                                       " padding:0 7px; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:bold;"
                                        " font-family:%3; }"
                                        "QPushButton:hover { background:%4; }")
                                    .arg(colors::TEXT_ON_ACCENT())
@@ -217,7 +217,7 @@ QWidget* SurfaceAnalyticsScreen::build_category_bar() {
                                    .arg(colors::AMBER()));
         } else {
             btn->setStyleSheet(QString("QPushButton { background:transparent; color:%1;"
-                                       " border:none; padding:0 14px; font-size:" + fincept::ui::fonts::px(-3) + "px;"
+                                       " border:none; padding:0 7px; font-size:" + fincept::ui::fonts::px(-3) + "px;"
                                        " font-family:%2; }"
                                        "QPushButton:hover { background:%3; color:%4; }")
                                    .arg(colors::TEXT_SECONDARY())
@@ -300,7 +300,7 @@ QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
     const QString acol = cat_hex(active_category_);
 
     // Category label prefix
-    auto* cat_lbl = new QLabel(QString("■ %1").arg(categories[active_category_].name), bar);
+    auto* cat_lbl = new QLabel(QString("■ %1").arg(tr(categories[active_category_].name)), bar);
     cat_lbl->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:bold; background:transparent;"
                                    " font-family:%2;")
                                .arg(acol)
@@ -312,12 +312,12 @@ QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
         bool active = (cat.types[i] == active_chart_);
         const char* name = chart_type_name(cat.types[i]);
 
-        auto* btn = new QPushButton(name, bar);
+        auto* btn = new QPushButton(tr(name), bar);
         btn->setMinimumHeight(18);
 
         if (active) {
             btn->setStyleSheet(QString("QPushButton { background:%5; border:1px solid %1; color:%2;"
-                                       " font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:bold; font-family:%3; padding:0 8px; }"
+                                       " font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:bold; font-family:%3; padding:0 5px; }"
                                        "QPushButton:hover { background:%2; color:%4; }")
                                    .arg(colors::AMBER_DIM())
                                    .arg(colors::AMBER())
@@ -326,7 +326,7 @@ QWidget* SurfaceAnalyticsScreen::build_surface_bar() {
                                    .arg(colors::alpha(colors::AMBER, 0.12)));
         } else {
             btn->setStyleSheet(QString("QPushButton { background:transparent; border:none; color:%1;"
-                                       " font-size:" + fincept::ui::fonts::px(-3) + "px; font-family:%2; padding:0 8px; }"
+                                       " font-size:" + fincept::ui::fonts::px(-3) + "px; font-family:%2; padding:0 5px; }"
                                        "QPushButton:hover { color:%3; border-bottom:1px solid %4; }")
                                    .arg(colors::TEXT_SECONDARY())
                                    .arg(fonts::DATA_FAMILY())

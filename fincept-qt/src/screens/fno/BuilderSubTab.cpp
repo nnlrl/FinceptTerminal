@@ -281,7 +281,7 @@ void BuilderSubTab::setup_ui() {
     days_to_target_spin_ = new QSpinBox(footer);
     days_to_target_spin_->setRange(0, 365);
     days_to_target_spin_->setValue(0);
-    days_to_target_spin_->setSuffix(" d");
+    days_to_target_spin_->setSuffix(tr(" d"));
     days_to_target_spin_->setToolTip(tr("Days from today for the dashed target-day P/L curve. 0 = T+0."));
     days_to_target_spin_->setStyleSheet(
         QString("QSpinBox { background:%1; color:%2; border:1px solid %3; padding:2px 4px; "
@@ -502,6 +502,8 @@ void BuilderSubTab::changeEvent(QEvent* event) {
 }
 
 void BuilderSubTab::retranslateUi() {
+    if (days_to_target_spin_)
+        days_to_target_spin_->setSuffix(tr(" d"));
     if (save_btn_)
         save_btn_->setText(tr("SAVE"));
     if (load_btn_)

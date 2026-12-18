@@ -306,7 +306,7 @@ QGroupBox* SurfaceControlPanel::build_asset_section() {
     dataset_combo_->setAccessibleName(tr("Databento dataset"));
     spot_label_->setAccessibleName(tr("Spot price"));
 
-    tier_badge_ = new QLabel("DEMO", gb);
+    tier_badge_ = new QLabel(tr("DEMO"), gb);
     tier_badge_->setAccessibleName(tr("Data tier"));
     tier_badge_->setAlignment(Qt::AlignCenter);
     tier_badge_->setStyleSheet(QString("background:%1; color:%2; font-size:" + fincept::ui::fonts::px(-5) + "px; font-weight:bold; "
@@ -508,7 +508,9 @@ QGroupBox* SurfaceControlPanel::build_options_section() {
     iv_method_lbl_->setMinimumWidth(110);
     iv_row->addWidget(iv_method_lbl_);
     iv_method_combo_ = new QComboBox(gb);
-    iv_method_combo_->addItems({"Brent", "Bisection", "Newton-Raphson"});
+    iv_method_combo_->addItem(tr("Brent"), QStringLiteral("Brent"));
+    iv_method_combo_->addItem(tr("Bisection"), QStringLiteral("Bisection"));
+    iv_method_combo_->addItem(tr("Newton-Raphson"), QStringLiteral("Newton-Raphson"));
     iv_method_combo_->setStyleSheet(combo_qss());
     connect(iv_method_combo_, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
             &SurfaceControlPanel::on_iv_method_changed);
@@ -655,7 +657,7 @@ void SurfaceControlPanel::set_capability(ChartType type) {
     // rand() sample data reads as live/COMPUTED market data.
     const SurfaceTier shown_tier = synthetic_ ? SurfaceTier::DEMO : cap.tier;
     QColor bg = tier_color(shown_tier);
-    tier_badge_->setText(tier_name(shown_tier));
+    tier_badge_->setText(tr(tier_name(shown_tier)));
     tier_badge_->setStyleSheet(QString("background:%1; color:%2; font-size:" + fincept::ui::fonts::px(-5) + "px; font-weight:bold; "
                                        "padding:2px 6px; border-radius:2px;")
                                    .arg(bg.name(), colors::TEXT_ON_ACCENT()));
@@ -683,7 +685,7 @@ void SurfaceControlPanel::set_capability(ChartType type) {
                                      : tr("No Databento source for this surface — "
                                           "viewing synthetic data"));
 
-    update_lineage(QString::fromUtf8(cap.description));
+    update_lineage(tr(cap.description));
 }
 
 void SurfaceControlPanel::apply_capability_visibility() {
@@ -779,7 +781,7 @@ void SurfaceControlPanel::apply_state(const SurfaceControlsState& s) {
     if (dte_max_spin_)
         dte_max_spin_->setValue(s.dte_max);
     if (iv_method_combo_) {
-        int idx = iv_method_combo_->findText(s.iv_method);
+        int idx = iv_method_combo_->findData(s.iv_method);
         if (idx >= 0)
             iv_method_combo_->setCurrentIndex(idx);
     }
@@ -869,7 +871,7 @@ void SurfaceControlPanel::on_dte_changed() {
 }
 
 void SurfaceControlPanel::on_iv_method_changed() {
-    state_.iv_method = iv_method_combo_->currentText();
+    state_.iv_method = iv_method_combo_->currentData().toString();
     emit controls_changed();
 }
 
@@ -1012,6 +1014,15 @@ void SurfaceControlPanel::retranslateUi() {
         dte_max_lbl_->setText(tr("DTE max (days):"));
     if (iv_method_lbl_)
         iv_method_lbl_->setText(tr("IV method:"));
+
+    if (iv_method_combo_) {
+        iv_method_combo_->setItemText(0, tr("Brent"));
+        iv_method_combo_->setItemText(1, tr("Bisection"));
+        iv_method_combo_->setItemText(2, tr("Newton-Raphson"));
+    }
+    const auto& cap = capability_for(active_type_);
+    tier_badge_->setText(tr(tier_name(synthetic_ ? SurfaceTier::DEMO : cap.tier)));
+    update_lineage(tr(cap.description));
 
     // Basket
     if (basket_input_)

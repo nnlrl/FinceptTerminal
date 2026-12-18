@@ -246,7 +246,7 @@ void SurfaceDataInspector::show_table(const QString& tab_name, const QStringList
     } else {
         snapshots_.push_back(snap);
         tab_bar_->blockSignals(true);
-        int idx = tab_bar_->addTab(tab_name);
+        int idx = tab_bar_->addTab(tab_name == "vol_surface" ? tr("Volatility surface") : tab_name);
         tab_bar_->setCurrentIndex(idx);
         tab_bar_->blockSignals(false);
         on_tab_changed(idx);
@@ -258,7 +258,13 @@ void SurfaceDataInspector::on_tab_changed(int index) {
         return;
     const auto& s = snapshots_[index];
     table_model_->clear();
-    table_model_->setHorizontalHeaderLabels(s.headers);
+    // Keep headers in the snapshot unchanged for CSV export.
+    QStringList labels = s.headers;
+    if (s.name == "vol_surface")
+        labels = {tr("Strike"), tr("Days to expiry"), tr("Implied volatility (IV)")};
+    else if (s.name == "ohlcv-1d")
+        labels = {tr("Symbol"), tr("Date"), tr("Open"), tr("High"), tr("Low"), tr("Close"), tr("Volume")};
+    table_model_->setHorizontalHeaderLabels(labels);
     for (const auto& r : s.rows) {
         QList<QStandardItem*> items;
         for (const QString& cell : r)
@@ -351,6 +357,10 @@ void SurfaceDataInspector::changeEvent(QEvent* event) {
 }
 
 void SurfaceDataInspector::retranslateUi() {
+    for (int i = 0; i < snapshots_.size(); ++i)
+        if (snapshots_[i].name == "vol_surface")
+            tab_bar_->setTabText(i, tr("Volatility surface"));
+    on_tab_changed(tab_bar_->currentIndex());
     if (col1_header_)
         col1_header_->setText(tr("RAW DATA"));
     if (col2_header_)

@@ -16,6 +16,9 @@ QString ql_endpoint_title(const QString& endpoint);
 /// One or two sentences on what the calculation returns, by endpoint group.
 QString ql_endpoint_summary(const QString& endpoint);
 
+/// Display names only. Unknown fields keep their original API keys.
+QString ql_field_label(const QString& endpoint, const QString& key);
+
 /// One character for the module ("pricing" → "Δ").
 QString ql_module_glyph(const QString& module_id);
 
