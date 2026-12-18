@@ -370,6 +370,7 @@ void NotesEditor::build_ui() {
     title_ = new QLineEdit(head);
     title_->setObjectName(QStringLiteral("notesTitle"));
     title_->setFrame(false);
+    connect(title_, &QLineEdit::textChanged, title_, &QWidget::setToolTip);
     connect(title_, &QLineEdit::textEdited, this, [this]() { mark_edited(); });
     connect(title_, &QLineEdit::returnPressed, this, [this]() { focus_body(); });
     hl->addWidget(title_);

@@ -19,6 +19,7 @@
 #include "core/report/ReportTableCodec.h"
 #include "core/report/ReportTableFormat.h"
 
+#include <QCoreApplication>
 #include <QByteArray>
 #include <QDateTime>
 #include <QHash>
@@ -169,7 +170,7 @@ inline PrintedTable printed_table(const ReportComponent& c, const ExportAssets& 
                 if (cells.contains(key))
                     cell.text = cells.value(key).toString();
                 else if (r == 0)
-                    cell.text = QStringLiteral("Header %1").arg(col + 1);
+                    cell.text = QCoreApplication::translate("ReportRenderer", "Header %1").arg(col + 1);
                 if (r < t.header_rows) {
                     cell.align = col > 0 ? QStringLiteral("right") : QStringLiteral("left");
                 } else {
@@ -184,7 +185,7 @@ inline PrintedTable printed_table(const ReportComponent& c, const ExportAssets& 
         }
     }
     if (wanted_rows > kMaxRows || wanted_cols > kMaxCols)
-        out.truncated = QStringLiteral("Table truncated: showing %1 of %2 rows and %3 of %4 columns.")
+        out.truncated = QCoreApplication::translate("ReportRenderer", "Table truncated: showing %1 of %2 rows and %3 of %4 columns.")
                             .arg(std::clamp(wanted_rows, 1, kMaxRows))
                             .arg(wanted_rows)
                             .arg(std::clamp(wanted_cols, 1, kMaxCols))
@@ -208,9 +209,9 @@ inline QString provenance_text(const ReportComponent& c) {
     const QString source = c.config.value(QLatin1String(keys::kSourceLabel)).trimmed();
     QString line;
     if (!source.isEmpty())
-        line = QStringLiteral("Source: ") + source;
+        line = QCoreApplication::translate("ReportRenderer", "Source: ") + source;
     if (as_of.isValid())
-        line += (line.isEmpty() ? QStringLiteral("As of ") : QStringLiteral(" · as of ")) +
+        line += (line.isEmpty() ? QCoreApplication::translate("ReportRenderer", "As of ") : QCoreApplication::translate("ReportRenderer", " · as of ")) +
                 as_of.toLocalTime().toString(QStringLiteral("d MMM yyyy HH:mm"));
     return line;
 }

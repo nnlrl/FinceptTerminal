@@ -23,6 +23,9 @@ class ComponentToolbar : public QWidget {
   public:
     explicit ComponentToolbar(QWidget* parent = nullptr);
 
+    static QString type_label(const QString& type);
+    static QString theme_label(const QString& name);
+
     struct StructureItem {
         int id = 0;
         QString label;

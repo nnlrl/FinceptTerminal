@@ -975,7 +975,7 @@ void NotesScreen::populate_template_menu() {
     const QString lane = board_view_->current_lane_key();
     for (const auto& t : notes::builtin_templates()) {
         const QString id = t.id;
-        template_menu_->addAction(QCoreApplication::translate("NotesBoard", t.name.toUtf8().constData()), this,
+        template_menu_->addAction(t.name, this,
                                   [this, id, lane]() { new_from_template(id, lane, QString()); });
     }
     if (!user_templates_.isEmpty()) {

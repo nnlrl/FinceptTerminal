@@ -173,7 +173,7 @@ QVariant NotesTableModel::data(const QModelIndex& index, int role) const {
         return QVariant::fromValue(col == Quote ? Qt::AlignRight | Qt::AlignVCenter : Qt::AlignLeft | Qt::AlignVCenter);
     case Qt::ToolTipRole:
         if (col == Title)
-            return e->preview.left(300);
+            return e->note.title + QLatin1Char('\n') + e->preview.left(300);
         if (col == Status && e->linked)
             return tr("Saved from a Chat Mode run");
         return {};

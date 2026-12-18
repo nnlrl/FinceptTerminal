@@ -224,7 +224,7 @@ void ReportBuilderScreen::show_variables_dialog() {
     table->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
     const QFontMetrics fm(table->font());
     table->setColumnWidth(0, fm.horizontalAdvance(QStringLiteral("variable_name_x")) + 16);
-    table->setColumnWidth(2, fm.horizontalAdvance(QStringLiteral("Used")) + 20);
+    table->setColumnWidth(2, fm.horizontalAdvance(tr("Used")) + 20);
     table->setSelectionBehavior(QAbstractItemView::SelectRows);
     table->setSelectionMode(QAbstractItemView::SingleSelection);
     table->setEditTriggers(QAbstractItemView::DoubleClicked | QAbstractItemView::EditKeyPressed |

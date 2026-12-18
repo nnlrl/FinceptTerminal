@@ -812,7 +812,7 @@ BindFetchResult rdb_shape_portfolio(const portfolio::PortfolioSummary& s, const 
         const QString when = s.fx_stale_as_of.isValid()
                                  ? s.fx_stale_as_of.toLocalTime().toString(QStringLiteral("d MMM HH:mm"))
                                  : rdb_dash();
-        const QString stale = rdb_tr("Converted to %1 at stale exchange rates for %2 (oldest rate %3) — totals are "
+        const QString stale = QCoreApplication::translate("fincept::services::ReportDataBinder", "Converted to %1 at stale exchange rates for %2 (oldest rate %3) — totals are "
                                      "approximate.")
                                   .arg(base, s.fx_stale.join(QStringLiteral(", ")), when);
         incomplete = incomplete.isEmpty() ? stale : incomplete + QLatin1Char(' ') + stale;

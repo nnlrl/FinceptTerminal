@@ -594,6 +594,13 @@ fincept_add_test(tst_run_scheduling
 fincept_add_test(tst_notes_logic
     tst_notes_logic.cpp)
 
+fincept_add_test(tst_notes_reports_language
+    tst_notes_reports_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/services/report_builder/ReportBuilderTemplates.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/report/ReportMarkdownWriter.cpp")
+add_dependencies(tst_notes_reports_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_notes_reports_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+
 # src/screens/notes/NotesBoardLogic.h (+ storage/repositories/NoteBoardTypes.h) —
 # header-only, zero app sources. Board lanes / grouping / ordering, filters,
 # manual order (ranks), drag-move rules, board JSON round trip, the v066
@@ -1230,6 +1237,8 @@ fincept_add_test(tst_report_renderer
     "${PROJECT_SOURCE_DIR}/src/ui/charts/ChartAxisTicks.cpp"
     report_stubs/AppPathsStub.cpp)
 target_link_libraries(tst_report_renderer PRIVATE Qt6::Widgets)
+add_dependencies(tst_report_renderer FinceptTerminal_lrelease)
+target_compile_definitions(tst_report_renderer PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 set_tests_properties(tst_report_renderer PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # Report Builder second stage, pure core (header-only, Qt Core): formatted tables (column

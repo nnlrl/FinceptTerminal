@@ -8,6 +8,7 @@
 
 #include "core/logging/Logger.h"
 #include "core/report/ReportBinding.h"
+#include "screens/report_builder/ComponentToolbar.h"
 #include "screens/report_builder/ReportBuilderScreen.h"
 #include "screens/report_builder/ReportExportJob.h"
 #include "screens/report_builder/ReportRenderer.h"
@@ -171,7 +172,7 @@ void ReportBuilderScreen::show_theme_dialog() {
     const QString current = Service::instance().theme().name;
     for (const QString& name : rep::themes::all_names()) {
         const rep::ReportTheme t = rep::themes::by_name(name);
-        auto* b = new QPushButton(name, dlg);
+        auto* b = new QPushButton(ComponentToolbar::theme_label(name), dlg);
         b->setCheckable(true);
         b->setChecked(name == current);
         b->setMinimumHeight(QFontMetrics(b->font()).height() * 2 + 8);
@@ -179,12 +180,12 @@ void ReportBuilderScreen::show_theme_dialog() {
         b->setStyleSheet(QStringLiteral("QPushButton { background: %1; color: %2; border: 2px solid %3; font-weight: bold; }"
                                         "QPushButton:checked { border: 3px solid %4; }")
                              .arg(t.page_bg, t.heading_color, t.divider_color, t.accent_color));
-        connect(b, &QPushButton::clicked, dlg, [name, dlg]() {
+        connect(b, &QPushButton::clicked, dlg, [name, dlg, b]() {
             if (Service::instance().theme().name != name)
                 Service::instance().set_theme(rep::themes::by_name(name));
             for (auto* other : dlg->findChildren<QPushButton*>())
                 if (other->isCheckable())
-                    other->setChecked(other->text() == name);
+                    other->setChecked(other == b);
         });
         vl->addWidget(b);
     }
@@ -263,7 +264,7 @@ void ReportBuilderScreen::show_metadata_dialog() {
     QLineEdit* f2 = foot[2];
     connect(bb, &QDialogButtonBox::accepted, dlg, [=]() {
         rep::ReportMetadata nm = Service::instance().metadata(); // keeps page setup / font
-        nm.title = title->text().trimmed().isEmpty() ? QStringLiteral("Untitled Report") : title->text().trimmed();
+        nm.title = title->text().trimmed().isEmpty() ? tr("Untitled Report") : title->text().trimmed();
         nm.author = author->text();
         nm.company = company->text();
         nm.date = date->text();
@@ -329,8 +330,7 @@ void ReportBuilderScreen::show_page_setup_dialog() {
     auto* marks = new QFormLayout();
     auto* watermark = new QComboBox(dlg);
     watermark->setEditable(true);
-    watermark->addItems({QString(), QStringLiteral("DRAFT"), QStringLiteral("CONFIDENTIAL"), QStringLiteral("INTERNAL"),
-                         QStringLiteral("SAMPLE")});
+    watermark->addItems({QString(), tr("DRAFT"), tr("CONFIDENTIAL"), tr("INTERNAL"), tr("SAMPLE")});
     watermark->setCurrentText(m.watermark);
     watermark->lineEdit()->setPlaceholderText(tr("None"));
     auto* confidential = new QLineEdit(m.confidentiality, dlg);
@@ -636,7 +636,7 @@ bool ReportBuilderScreen::confirm_unfilled(const QString& title) {
     for (const auto& c : Service::instance().components()) {
         if (!rb::is_unfilled(c))
             continue;
-        QString label = c.type;
+        QString label = ComponentToolbar::type_label(c.type);
         label.replace(QLatin1Char('_'), QLatin1Char(' '));
         if (!label.isEmpty())
             label[0] = label[0].toUpper();

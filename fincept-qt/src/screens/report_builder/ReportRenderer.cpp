@@ -13,6 +13,7 @@
 #include "services/report_builder/ReportAssets.h"
 #include "services/report_builder/ReportChartRenderer.h"
 
+#include <QCoreApplication>
 #include <QAbstractTextDocumentLayout>
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -201,9 +202,9 @@ void rr_provenance(QTextCursor& cursor, const ReportComponent& c, const RenderCo
         return;
     QString line;
     if (!source.isEmpty())
-        line = QStringLiteral("Source: ") + source;
+        line = QCoreApplication::translate("ReportRenderer", "Source: ") + source;
     if (as_of.isValid())
-        line += (line.isEmpty() ? QStringLiteral("As of ") : QStringLiteral(" · as of ")) +
+        line += (line.isEmpty() ? QCoreApplication::translate("ReportRenderer", "As of ") : QCoreApplication::translate("ReportRenderer", " · as of ")) +
                 as_of.toLocalTime().toString(QStringLiteral("d MMM yyyy HH:mm"));
     cursor.insertBlock(QTextBlockFormat(), QTextCharFormat());
     QTextBlockFormat bf;
@@ -215,12 +216,12 @@ void rr_provenance(QTextCursor& cursor, const ReportComponent& c, const RenderCo
     if (!line.isEmpty())
         cursor.insertText(line, rr_fmt(ctx, 8, ctx.theme.meta_color));
     if (stale)
-        cursor.insertText(QStringLiteral(" · out of date — Refresh Data updates it"), rr_fmt(ctx, 8, QString::fromLatin1(kRrAmber)));
+        cursor.insertText(QCoreApplication::translate("ReportRenderer", " · out of date — Refresh Data updates it"), rr_fmt(ctx, 8, QString::fromLatin1(kRrAmber)));
     if (note.kind == BlockNote::Kind::Loading)
         cursor.insertText(QStringLiteral("  Refreshing…"), rr_fmt(ctx, 8, ctx.theme.accent_color, true));
     else if (note.kind == BlockNote::Kind::Failed)
-        cursor.insertText(QStringLiteral("  Refresh failed: %1%2")
-                              .arg(note.text, as_of.isValid() ? QStringLiteral(" — showing the data above") : QString()),
+        cursor.insertText(QCoreApplication::translate("ReportRenderer", "  Refresh failed: %1%2")
+                              .arg(note.text, as_of.isValid() ? QCoreApplication::translate("ReportRenderer", " — showing the data above") : QString()),
                           rr_fmt(ctx, 8, QString::fromLatin1(kRrRed)));
 }
 
@@ -303,7 +304,7 @@ rep::tablefmt::FormattedTable formatted_table(const ReportComponent& in, const R
             for (int k = 0; k < cols; ++k) {
                 const QString key = QStringLiteral("%1_%2").arg(r).arg(k);
                 row << (cell_data.contains(key) ? cell_data.value(key).toString()
-                        : r == 0                ? QStringLiteral("Header %1").arg(k + 1)
+                        : r == 0                ? QCoreApplication::translate("ReportRenderer", "Header %1").arg(k + 1)
                                                 : QString());
             }
             grid.append(row);
@@ -422,7 +423,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         hbf.setPageBreakPolicy(QTextFormat::PageBreak_Auto);
         cursor.setBlockFormat(hbf);
         const QString number = ctx.heading_numbers.value(comp.id);
-        const QString text = comp.content.isEmpty() ? QStringLiteral("Heading") : comp.content;
+        const QString text = comp.content.isEmpty() ? QCoreApplication::translate("ReportRenderer", "Heading") : comp.content;
         cursor.insertText(number.isEmpty() ? text : number + QStringLiteral("  ") + text,
                           rr_fmt(ctx, level == 1 ? 18 : level == 2 ? 15 : 13, th.heading_color, true));
         if (level == 1) {
@@ -447,7 +448,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         cursor.setBlockFormat(bf);
         if (comp.content.trimmed().isEmpty()) {
             const QString ph = comp.config.value(QStringLiteral("placeholder"));
-            rr_hint(cursor, ctx, ph.isEmpty() ? QStringLiteral("Enter text here...") : QStringLiteral("✎ ") + ph);
+            rr_hint(cursor, ctx, ph.isEmpty() ? QCoreApplication::translate("ReportRenderer", "Enter text here...") : QStringLiteral("✎ ") + ph);
         } else if (style == QLatin1String("caption")) {
             cursor.insertText(comp.content, rr_fmt(ctx, 9, th.meta_color, false, true));
         } else {
@@ -479,7 +480,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
             cursor.insertBlock(QTextBlockFormat(), QTextCharFormat());
         }
         if (rows_data.isEmpty() && !legacy_cells && bound) {
-            rr_hint(cursor, ctx, QStringLiteral("[%1 — no data yet: press Refresh Data]").arg(rep::describe(rep::binding_of(comp))));
+            rr_hint(cursor, ctx, QCoreApplication::translate("ReportRenderer", "[%1 — no data yet: press Refresh Data]").arg(rep::describe(rep::binding_of(comp))));
         } else {
             int wanted_rows, wanted_cols;
             if (!rows_data.isEmpty()) {
@@ -560,7 +561,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
             if (!note.isEmpty())
                 notes << note;
             if (wanted_rows > 200 || wanted_cols > 20)
-                notes << QStringLiteral("Table truncated: showing %1 of %2 rows and %3 of %4 columns.")
+                notes << QCoreApplication::translate("ReportRenderer", "Table truncated: showing %1 of %2 rows and %3 of %4 columns.")
                              .arg(std::min(wanted_rows, 200))
                              .arg(wanted_rows)
                              .arg(std::min(wanted_cols, 20))
@@ -602,7 +603,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         cursor.setBlockFormat(bf);
         const QTextCharFormat fmt = rr_fmt(ctx, 12, th.meta_color, false, true);
         cursor.setCharFormat(fmt);
-        const QString body = comp.content.isEmpty() ? QStringLiteral("Block quote...") : comp.content;
+        const QString body = comp.content.isEmpty() ? QCoreApplication::translate("ReportRenderer", "Block quote...") : comp.content;
         if (body.contains(QLatin1String("**")) || body.contains(QLatin1String("__")))
             cursor.insertMarkdown(body);
         else
@@ -611,8 +612,8 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
     } else if (type == QLatin1String("list")) {
         QStringList items = comp.content.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
         if (items.isEmpty()) {
-            rr_hint(cursor, ctx, bound ? QStringLiteral("[%1 — no data yet: press Refresh Data]").arg(rep::describe(rep::binding_of(comp)))
-                                       : QStringLiteral("Item 1 / Item 2 — one item per line in the Properties panel"));
+            rr_hint(cursor, ctx, bound ? QCoreApplication::translate("ReportRenderer", "[%1 — no data yet: press Refresh Data]").arg(rep::describe(rep::binding_of(comp)))
+                                       : QCoreApplication::translate("ReportRenderer", "Item 1 / Item 2 — one item per line in the Properties panel"));
         } else {
             QTextBlockFormat outer;
             outer.setTopMargin(2);
@@ -646,15 +647,15 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         }
 
     } else if (type == QLatin1String("chart")) {
-        const QString title = comp.config.value(QStringLiteral("title"), QStringLiteral("Chart"));
+        const QString title = comp.config.value(QStringLiteral("title"), QCoreApplication::translate("ReportRenderer", "Chart"));
         QTextBlockFormat bf;
         bf.setTopMargin(6);
         bf.setBottomMargin(2);
         bf.setAlignment(Qt::AlignHCenter);
         cursor.setBlockFormat(bf);
         if (is_unfilled(comp)) {
-            rr_hint(cursor, ctx, bound ? QStringLiteral("[%1 — no data yet: press Refresh Data]").arg(rep::describe(rep::binding_of(comp)))
-                                       : QStringLiteral("[%1 — enter data in the Properties panel]").arg(title));
+            rr_hint(cursor, ctx, bound ? QCoreApplication::translate("ReportRenderer", "[%1 — no data yet: press Refresh Data]").arg(rep::describe(rep::binding_of(comp)))
+                                       : QCoreApplication::translate("ReportRenderer", "[%1 — enter data in the Properties panel]").arg(title));
         } else {
             const QSize size = chart_size(comp, ctx);
             const QString pre = ctx.chart_images.value(comp.id);
@@ -668,7 +669,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
             } else {
                 const QString img = pre.isEmpty() ? rr_chart_picture(comp, ctx, size) : pre;
                 if (img.isEmpty()) {
-                    rr_hint(cursor, ctx, QStringLiteral("[Chart could not be drawn]"));
+                    rr_hint(cursor, ctx, QCoreApplication::translate("ReportRenderer", "[Chart could not be drawn]"));
                 } else {
                     QTextImageFormat f;
                     f.setName(img);
@@ -691,7 +692,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
                 QTextBlockFormat sb;
                 sb.setAlignment(Qt::AlignHCenter);
                 cursor.setBlockFormat(sb);
-                cursor.insertText(QStringLiteral("SAMPLE DATA — placeholder values from the template, replace before publishing"),
+                cursor.insertText(QCoreApplication::translate("ReportRenderer", "SAMPLE DATA — placeholder values from the template, replace before publishing"),
                                   rr_fmt(ctx, 9, QString::fromLatin1(kRrRed), true));
             }
         }
@@ -722,12 +723,12 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         } else if (services::report_assets::picture_not_synced(comp)) {
             QString name = QFileInfo(comp.config.value(QStringLiteral("path"))).fileName();
             if (name.isEmpty())
-                name = QStringLiteral("the picture");
-            rr_hint(cursor, ctx, QStringLiteral("[Image not synced: %1 is stored on the computer it was added on (too "
+                name = QCoreApplication::translate("ReportRenderer", "the picture");
+            rr_hint(cursor, ctx, QCoreApplication::translate("ReportRenderer", "[Image not synced: %1 is stored on the computer it was added on (too "
                                                 "large to travel with the report) — add it again here]")
                                      .arg(name));
         } else {
-            rr_hint(cursor, ctx, QStringLiteral("[Image — browse or paste in the Properties panel]"));
+            rr_hint(cursor, ctx, QCoreApplication::translate("ReportRenderer", "[Image — browse or paste in the Properties panel]"));
         }
         const QString caption = comp.config.value(QStringLiteral("caption")).trimmed();
         if (!caption.isEmpty()) {
@@ -837,9 +838,9 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         bf.setBottomMargin(2);
         cursor.setBlockFormat(bf);
         if (symbol.isEmpty()) {
-            rr_hint(cursor, ctx, QStringLiteral("[Market data — pick a symbol in the Properties panel]"));
+            rr_hint(cursor, ctx, QCoreApplication::translate("ReportRenderer", "[Market data — pick a symbol in the Properties panel]"));
         } else if (price.isEmpty()) {
-            rr_hint(cursor, ctx, QStringLiteral("[%1 — no quote yet: press Refresh Data]").arg(symbol));
+            rr_hint(cursor, ctx, QCoreApplication::translate("ReportRenderer", "[%1 — no quote yet: press Refresh Data]").arg(symbol));
         } else {
             cursor.insertText(symbol + QStringLiteral("  "), rr_fmt(ctx, 13, th.accent_color, true));
             if (!name.isEmpty() && name != symbol)
@@ -857,7 +858,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
                 cursor.setBlockFormat(bf);
                 QString detail;
                 if (!high.isEmpty() && !low.isEmpty())
-                    detail += QStringLiteral("H: ") + high + QStringLiteral("  L: ") + low + QStringLiteral("  ");
+                    detail += QCoreApplication::translate("ReportRenderer", "H: ") + high + QCoreApplication::translate("ReportRenderer", "  L: ") + low + QStringLiteral("  ");
                 if (!volume.isEmpty()) {
                     bool ok = false;
                     const double vol = QString(volume).remove(QLatin1Char(',')).toDouble(&ok);
@@ -870,7 +871,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
                         else if (vol >= 1e3)
                             vs = QString::number(vol / 1e3, 'f', 1) + QLatin1Char('K');
                     }
-                    detail += QStringLiteral("Vol: ") + vs;
+                    detail += QCoreApplication::translate("ReportRenderer", "Vol: ") + vs;
                 }
                 cursor.insertText(detail, rr_fmt(ctx, 10, th.meta_color));
             }
@@ -884,10 +885,10 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         hb.setTopMargin(6);
         hb.setBottomMargin(4);
         cursor.setBlockFormat(hb);
-        cursor.insertText(QStringLiteral("Table of Contents"), rr_fmt(ctx, 14, th.heading_color, true));
+        cursor.insertText(QCoreApplication::translate("ReportRenderer", "Table of Contents"), rr_fmt(ctx, 14, th.heading_color, true));
         if (ctx.toc_headings.isEmpty()) {
             cursor.insertBlock(QTextBlockFormat(), QTextCharFormat());
-            rr_hint(cursor, ctx, QStringLiteral("  (No headings found in document)"));
+            rr_hint(cursor, ctx, QCoreApplication::translate("ReportRenderer", "  (No headings found in document)"));
         } else {
             for (int i = 0; i < ctx.toc_headings.size(); ++i) {
                 cursor.insertBlock(QTextBlockFormat(), QTextCharFormat());
@@ -913,7 +914,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         }
 
     } else if (type == QLatin1String("stats_block")) {
-        const QString title = comp.config.value(QStringLiteral("title"), QStringLiteral("Key Statistics"));
+        const QString title = comp.config.value(QStringLiteral("title"), QCoreApplication::translate("ReportRenderer", "Key Statistics"));
         QTextBlockFormat tb;
         tb.setTopMargin(4);
         tb.setBottomMargin(3);
@@ -923,8 +924,8 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         const QStringList tones = comp.config.value(QStringLiteral("tones")).split(QLatin1Char(','));
         cursor.insertBlock(QTextBlockFormat(), QTextCharFormat());
         if (lines.isEmpty()) {
-            rr_hint(cursor, ctx, bound ? QStringLiteral("[%1 — no data yet: press Refresh Data]").arg(rep::describe(rep::binding_of(comp)))
-                                       : QStringLiteral("(Enter Label: Value pairs in the Properties panel)"));
+            rr_hint(cursor, ctx, bound ? QCoreApplication::translate("ReportRenderer", "[%1 — no data yet: press Refresh Data]").arg(rep::describe(rep::binding_of(comp)))
+                                       : QCoreApplication::translate("ReportRenderer", "(Enter Label: Value pairs in the Properties panel)"));
         } else {
             QTextTableFormat tf;
             tf.setBorderBrush(QColor(th.divider_color));
@@ -1003,7 +1004,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
         }
         const QTextCharFormat body_fmt = rr_fmt(ctx, 11, th.text_color);
         cursor.setCharFormat(body_fmt);
-        const QString body = comp.content.isEmpty() ? QStringLiteral("Enter callout text...") : comp.content;
+        const QString body = comp.content.isEmpty() ? QCoreApplication::translate("ReportRenderer", "Enter callout text...") : comp.content;
         if (body.contains(QLatin1String("**")) || body.contains(QLatin1String("__")) || body.contains(QLatin1String("\n- ")))
             cursor.insertMarkdown(body);
         else
@@ -1036,7 +1037,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
                 cursor.insertImage(f);
             }
         } else {
-            rr_hint(cursor, ctx, QStringLiteral("[Sparkline — enter values in the Properties panel]"));
+            rr_hint(cursor, ctx, QCoreApplication::translate("ReportRenderer", "[Sparkline — enter values in the Properties panel]"));
         }
     }
 
@@ -1080,7 +1081,7 @@ void write_component(QTextCursor& cursor, const ReportComponent& comp_in, const 
             tint.setAlphaF(0.28f);
             QTextCharFormat f;
             f.setBackground(tint);
-            f.setToolTip(QStringLiteral("%1 has no value — set it in Variables (left panel). It will print as typed.")
+            f.setToolTip(QCoreApplication::translate("ReportRenderer", "%1 has no value — set it in Variables (left panel). It will print as typed.")
                              .arg(hit.selectedText()));
             mark.mergeCharFormat(f);
             from = hit.selectionEnd();

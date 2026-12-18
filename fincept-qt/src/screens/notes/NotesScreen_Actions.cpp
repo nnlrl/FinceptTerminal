@@ -68,7 +68,7 @@ constexpr int kUndoMs = 8000;
 QString nsa_template_name(const QString& id) {
     for (const auto& t : notes::builtin_templates())
         if (t.id == id)
-            return QCoreApplication::translate("NotesBoard", t.name.toUtf8().constData());
+            return t.name;
     return id;
 }
 

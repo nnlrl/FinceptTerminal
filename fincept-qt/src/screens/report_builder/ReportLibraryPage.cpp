@@ -185,7 +185,7 @@ class RlpTemplateDelegate : public QStyledItemDelegate {
         p->setPen(QColor(ui::colors::TEXT_PRIMARY()));
         p->setFont(opt.font);
         const QString name = idx.data(Qt::DisplayRole).toString();
-        p->drawText(tr, Qt::AlignHCenter | Qt::AlignTop | Qt::TextWordWrap,
+        p->drawText(tr, Qt::AlignHCenter | Qt::AlignTop | Qt::TextWrapAnywhere,
                     fm.elidedText(name, Qt::ElideRight, tr.width() * 2 - fm.averageCharWidth()));
         if (idx.data(kRlpLive).toBool()) {
             const QString chip = ReportLibraryPage::tr("LIVE");
@@ -265,7 +265,7 @@ class RbLibraryModel : public QAbstractTableModel {
         if (role == Qt::TextAlignmentRole && i.column() > 0)
             return static_cast<int>(Qt::AlignRight | Qt::AlignVCenter);
         if (role == Qt::ToolTipRole && i.column() == 0)
-            return e->outline.join(QStringLiteral(" · "));
+            return e->title + QLatin1Char('\n') + e->outline.join(QStringLiteral(" · "));
         return {};
     }
 
@@ -669,7 +669,7 @@ void ReportLibraryPage::reload_templates() {
             it->setData(t.live, kRlpLive);
             it->setData(t.category, kRlpCategory);
             it->setData(t.user, kRlpUser);
-            it->setToolTip(t.description);
+            it->setToolTip(t.name + QLatin1Char('\n') + t.description);
             tpl_model_->appendRow(it);
             if (t.id == keep)
                 tpl_view_->setCurrentIndex(it->index());

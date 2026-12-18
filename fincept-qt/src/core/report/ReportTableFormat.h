@@ -27,6 +27,7 @@
 // running on a worker receive tables formatted on the GUI thread when the export started.
 // Qt Core only (colours are "#rrggbb" strings), header-only.
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -534,7 +535,7 @@ inline FormattedTable format_table(const QVector<QStringList>& grid, const Table
             t.total = true;
             t.align = out.rows[body_first][c].align;
             if (c == 0) {
-                t.text = QStringLiteral("Total");
+                t.text = QCoreApplication::translate("ReportRenderer", "Total");
                 t.align = f.align == QLatin1String("auto") ? QStringLiteral("left") : f.align;
                 continue;
             }

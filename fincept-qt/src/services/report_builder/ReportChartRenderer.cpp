@@ -7,6 +7,7 @@
 
 #include "ui/charts/ChartAxisTicks.h"
 
+#include <QCoreApplication>
 #include <QBuffer>
 #include <QCryptographicHash>
 #include <QDate>
@@ -633,7 +634,7 @@ void rcr_collect_series(RcrModel& m, const rcs::ChartSpec& spec) {
             continue;
         RcrSer r;
         r.src = i;
-        r.name = s.name.trimmed().isEmpty() ? QStringLiteral("Series %1").arg(i + 1) : s.name.trimmed();
+        r.name = s.name.trimmed().isEmpty() ? QCoreApplication::translate("ReportRenderer", "Series %1").arg(i + 1) : s.name.trimmed();
         r.right = s.right_axis;
         switch (spec.kind) {
             case rcs::Kind::Line:
@@ -700,7 +701,7 @@ void rcr_collect_slices(RcrModel& m, const rcs::ChartSpec& spec) {
             if (!std::isfinite(v) || v <= 0.0)
                 continue;
             const QString label = j < spec.labels.size() ? spec.labels[j].trimmed() : QString();
-            m.slice_names.append(label.isEmpty() ? QStringLiteral("Item %1").arg(j + 1) : label);
+            m.slice_names.append(label.isEmpty() ? QCoreApplication::translate("ReportRenderer", "Item %1").arg(j + 1) : label);
             m.slice_values.append(v);
         }
     } else {
@@ -733,8 +734,8 @@ struct RcrLegendSrc {
 QVector<RcrLegendSrc> rcr_legend_entries(const RcrModel& m) {
     QVector<RcrLegendSrc> out;
     if (m.kind == rcs::Kind::Candle) {
-        out.append({QStringLiteral("Up"), QStringLiteral("up"), QStringLiteral("box")});
-        out.append({QStringLiteral("Down"), QStringLiteral("down"), QStringLiteral("box")});
+        out.append({QCoreApplication::translate("ReportRenderer", "Up"), QStringLiteral("up"), QStringLiteral("box")});
+        out.append({QCoreApplication::translate("ReportRenderer", "Down"), QStringLiteral("down"), QStringLiteral("box")});
         return out;
     }
     if (m.kind == rcs::Kind::Donut || m.kind == rcs::Kind::Pie) {
@@ -2054,7 +2055,7 @@ void paint(QPainter* p, const QRectF& rect, const rcs::ChartSpec& spec, const rc
     if (L.empty) {
         p->setFont(tx.axis);
         p->setPen(ink.muted);
-        p->drawText(L.plot, Qt::AlignCenter | Qt::TextDontClip, QStringLiteral("No data"));
+        p->drawText(L.plot, Qt::AlignCenter | Qt::TextDontClip, QCoreApplication::translate("ReportRenderer", "No data"));
     } else if (m.kind == rcs::Kind::Donut || m.kind == rcs::Kind::Pie) {
         rcr_paint_pie(p, m, ink, tx);
     } else if (m.kind == rcs::Kind::HBar) {
@@ -2108,6 +2109,8 @@ QString cache_key(const rcs::ChartSpec& spec, const rcs::ChartPalette& pal, cons
     text += QLatin1Char('|') + QString::number(scale, 'g', 10);
     text += QLatin1Char('|') + QString::number(kRendererVersion);
     text += QLatin1Char('|') + QLocale().name();
+    // The interface language and the number-format locale can differ.
+    text += QLatin1Char('|') + QCoreApplication::translate("ReportRenderer", "Series %1");
     if (!spec.dates_ms.isEmpty()) // calendar ticks follow the local zone
         text += QLatin1Char('|') + QString::fromUtf8(QTimeZone::systemTimeZoneId());
     return QString::fromLatin1(QCryptographicHash::hash(text.toUtf8(), QCryptographicHash::Sha1).toHex());
