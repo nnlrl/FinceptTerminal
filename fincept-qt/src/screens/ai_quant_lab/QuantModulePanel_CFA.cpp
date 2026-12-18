@@ -4,6 +4,7 @@
 // (build_cfa_quant_panel); the per-command result rendering lives in
 // QuantModulePanel_CFA_Display.cpp.
 #include "core/logging/Logger.h"
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -81,15 +82,15 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
 
     // Period / interval / column for ticker fetches
     auto* period = new QComboBox(w);
-    period->addItems({"1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "max"});
-    period->setCurrentText("1y");
+    quant_lab::add_options(period, {"1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "max"});
+    period->setCurrentIndex(period->findData("1y"));
     period->setStyleSheet(combo_ss());
     combo_inputs_["cfa_period"] = period;
     auto* period_row = build_input_row(tr("Period (ticker)"), period, w);
     vl->addWidget(period_row);
 
     auto* interval = new QComboBox(w);
-    interval->addItems({"1d", "1wk", "1mo"});
+    quant_lab::add_options(interval, {"1d", "1wk", "1mo"});
     interval->setStyleSheet(combo_ss());
     combo_inputs_["cfa_interval"] = interval;
     auto* interval_row = build_input_row(tr("Interval (ticker)"), interval, w);
@@ -155,7 +156,7 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
     // 0: trend_analysis — trend_type
     {
         auto* t = new QComboBox(stack);
-        t->addItems({"linear", "log_linear"});
+        quant_lab::add_options(t, {"linear", "log_linear"});
         t->setStyleSheet(combo_ss());
         combo_inputs_["cfa_trend_type"] = t;
         add_page({build_input_row(tr("Trend Type"), t, stack)});
@@ -165,7 +166,7 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
     // 1: stationarity_test — test_type
     {
         auto* t = new QComboBox(stack);
-        t->addItems({"adf", "kpss"});
+        quant_lab::add_options(t, {"adf", "kpss"});
         t->setStyleSheet(combo_ss());
         combo_inputs_["cfa_stationarity_test"] = t;
         add_page({build_input_row(tr("Test Type"), t, stack)});
@@ -206,7 +207,7 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
         int_inputs_["cfa_forecast_horizon"] = h;
         auto* m = new QComboBox(stack);
         // Exactly the names quant_modules_3042.FORECAST_METHODS accepts.
-        m->addItems({"simple_exponential", "holt", "holt_winters", "arima", "naive", "drift", "linear_trend",
+        quant_lab::add_options(m, {"simple_exponential", "holt", "holt_winters", "arima", "naive", "drift", "linear_trend",
                      "moving_average"});
         m->setStyleSheet(combo_ss());
         combo_inputs_["cfa_forecast_method"] = m;
@@ -228,7 +229,7 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
         lags->setStyleSheet(spinbox_ss());
         int_inputs_["cfa_sup_lags"] = lags;
         auto* pt = new QComboBox(stack);
-        pt->addItems({"regression", "classification"});
+        quant_lab::add_options(pt, {"regression", "classification"});
         pt->setStyleSheet(combo_ss());
         combo_inputs_["cfa_sup_problem"] = pt;
         auto* algos = new QLineEdit(stack);
@@ -249,11 +250,12 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
                                       : QStringLiteral("ridge, lasso, elastic_net, svr, knn, decision_tree, "
                                                        "random_forest");
             algos->setPlaceholderText(QuantModulePanel::tr("comma-separated: %1").arg(names));
-            algos->setToolTip(QuantModulePanel::tr("Algorithms for %1: %2").arg(problem, names));
-            algos_hint->setText(QuantModulePanel::tr("Valid for %1: %2").arg(problem, names));
+            algos->setToolTip(QuantModulePanel::tr("Algorithms for %1: %2").arg(quant_lab::label(problem), names));
+            algos_hint->setText(QuantModulePanel::tr("Valid for %1: %2").arg(quant_lab::label(problem), names));
         };
-        update_algo_hint(pt->currentText());
-        connect(pt, &QComboBox::currentTextChanged, algos, update_algo_hint);
+        update_algo_hint(pt->currentData().toString());
+        connect(pt, &QComboBox::currentIndexChanged, algos,
+                [pt, update_algo_hint] { update_algo_hint(pt->currentData().toString()); });
         add_page({
             build_input_row(tr("Lag features (n_lags)"), lags, stack),
             build_input_row(tr("Problem Type"), pt, stack),
@@ -290,7 +292,7 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
         lags->setStyleSheet(spinbox_ss());
         int_inputs_["cfa_eval_lags"] = lags;
         auto* mt = new QComboBox(stack);
-        mt->addItems({"random_forest", "ridge", "lasso", "svr", "knn", "decision_tree"});
+        quant_lab::add_options(mt, {"random_forest", "ridge", "lasso", "svr", "knn", "decision_tree"});
         mt->setStyleSheet(combo_ss());
         combo_inputs_["cfa_eval_model"] = mt;
         auto* cv = new QSpinBox(stack);
@@ -346,7 +348,7 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
     // 9: central_limit_theorem — distribution, sample_sizes, n_samples
     {
         auto* dist = new QComboBox(stack);
-        dist->addItems({"exponential", "uniform", "normal", "poisson", "binomial"});
+        quant_lab::add_options(dist, {"exponential", "uniform", "normal", "poisson", "binomial"});
         dist->setStyleSheet(combo_ss());
         combo_inputs_["cfa_clt_dist"] = dist;
         auto* sizes = new QLineEdit(stack);
@@ -396,7 +398,7 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
     // 11: validate_data — data_type, data_name
     {
         auto* dt = new QComboBox(stack);
-        dt->addItems({"general", "returns", "prices", "rates"});
+        quant_lab::add_options(dt, {"general", "returns", "prices", "rates"});
         dt->setStyleSheet(combo_ss());
         combo_inputs_["cfa_validate_type"] = dt;
         auto* dn = new QLineEdit(stack);
@@ -426,8 +428,8 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
         const QString raw = text_inputs_["cfa_symbol"]->text().trimmed();
 
         QJsonObject params;
-        params["period"] = combo_inputs_["cfa_period"]->currentText();
-        params["interval"] = combo_inputs_["cfa_interval"]->currentText();
+        params["period"] = combo_inputs_["cfa_period"]->currentData().toString();
+        params["interval"] = combo_inputs_["cfa_interval"]->currentData().toString();
 
         // Sample-error analysis is the only command that doesn't read from "data".
         // Everything else reads from "data" (or "population" for sampling_techniques).
@@ -460,9 +462,9 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
         };
 
         if (cmd == "trend_analysis") {
-            params["trend_type"] = combo_inputs_["cfa_trend_type"]->currentText();
+            params["trend_type"] = combo_inputs_["cfa_trend_type"]->currentData().toString();
         } else if (cmd == "stationarity_test") {
-            params["test_type"] = combo_inputs_["cfa_stationarity_test"]->currentText();
+            params["test_type"] = combo_inputs_["cfa_stationarity_test"]->currentData().toString();
         } else if (cmd == "arima_model") {
             QJsonArray order;
             order.append(int_inputs_["cfa_arima_p"]->value());
@@ -471,18 +473,18 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
             params["order"] = order;
         } else if (cmd == "forecasting") {
             params["horizon"] = int_inputs_["cfa_forecast_horizon"]->value();
-            params["method"] = combo_inputs_["cfa_forecast_method"]->currentText();
+            params["method"] = combo_inputs_["cfa_forecast_method"]->currentData().toString();
             params["train_size"] = double_inputs_["cfa_forecast_train_size"]->value();
         } else if (cmd == "supervised_learning") {
             params["n_lags"] = int_inputs_["cfa_sup_lags"]->value();
-            params["problem_type"] = combo_inputs_["cfa_sup_problem"]->currentText();
+            params["problem_type"] = combo_inputs_["cfa_sup_problem"]->currentData().toString();
             params["algorithms"] = split_csv(text_inputs_["cfa_sup_algorithms"]->text());
         } else if (cmd == "unsupervised_learning") {
             params["n_lags"] = int_inputs_["cfa_unsup_lags"]->value();
             params["methods"] = split_csv(text_inputs_["cfa_unsup_methods"]->text());
         } else if (cmd == "model_evaluation") {
             params["n_lags"] = int_inputs_["cfa_eval_lags"]->value();
-            params["model_type"] = combo_inputs_["cfa_eval_model"]->currentText();
+            params["model_type"] = combo_inputs_["cfa_eval_model"]->currentData().toString();
             params["cv_folds"] = int_inputs_["cfa_eval_cv"]->value();
         } else if (cmd == "resampling_methods") {
             params["methods"] = split_csv(text_inputs_["cfa_resample_methods"]->text());
@@ -491,7 +493,7 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
             params["sample_size"] = int_inputs_["cfa_sampling_size"]->value();
             params["sampling_methods"] = split_csv(text_inputs_["cfa_sampling_methods"]->text());
         } else if (cmd == "central_limit_theorem") {
-            params["population_dist"] = combo_inputs_["cfa_clt_dist"]->currentText();
+            params["population_dist"] = combo_inputs_["cfa_clt_dist"]->currentData().toString();
             params["sample_sizes"] = split_csv_int(text_inputs_["cfa_clt_sizes"]->text());
             params["n_samples"] = int_inputs_["cfa_clt_n"]->value();
         } else if (cmd == "sampling_error_analysis") {
@@ -501,7 +503,7 @@ QWidget* QuantModulePanel::build_cfa_quant_panel() {
             params["confidence_level"] = double_inputs_["cfa_serr_conf"]->value();
             params["n_simulations"] = int_inputs_["cfa_serr_sims"]->value();
         } else if (cmd == "validate_data") {
-            params["data_type"] = combo_inputs_["cfa_validate_type"]->currentText();
+            params["data_type"] = combo_inputs_["cfa_validate_type"]->currentData().toString();
             params["data_name"] = text_inputs_["cfa_validate_name"]->text();
         }
 

@@ -7,6 +7,7 @@
 // The script returns null for a value it cannot compute (an Omega ratio with no
 // losing period, a recovery that has not happened); figures go through the
 // *_safe formatters so null reads "—", never 0.
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_AdvancedHelpers.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
@@ -201,7 +202,7 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
         auto* g_strike = make_double_spin(0.01, 1e6, 100, 2, "", greeks);
         double_inputs_["gs_strike"] = g_strike;
         gvl->addWidget(build_input_row(tr("Strike Price ($)"), g_strike, greeks));
-        auto* g_expiry = make_double_spin(0.1, 120, 6, 1, " mo", greeks);
+        auto* g_expiry = make_double_spin(0.1, 120, 6, 1, tr(" mo"), greeks);
         double_inputs_["gs_expiry"] = g_expiry;
         gvl->addWidget(build_input_row(tr("Expiry (months)"), g_expiry, greeks));
         auto* g_rate = make_double_spin(0, 30, 5, 2, "%", greeks);
@@ -211,7 +212,7 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
         double_inputs_["gs_vol"] = g_vol;
         gvl->addWidget(build_input_row(tr("Volatility"), g_vol, greeks));
         auto* g_type = new QComboBox(greeks);
-        g_type->addItems({"call", "put"});
+        quant_lab::add_options(g_type, {"call", "put"});
         g_type->setStyleSheet(combo_ss());
         combo_inputs_["gs_option_type"] = g_type;
         gvl->addWidget(build_input_row(tr("Option Type"), g_type, greeks));
@@ -224,7 +225,7 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
             params["expiry"] = double_inputs_["gs_expiry"]->value() / 12.0;
             params["rate"] = double_inputs_["gs_rate"]->value() / 100.0;
             params["vol"] = double_inputs_["gs_vol"]->value() / 100.0;
-            params["option_type"] = combo_inputs_["gs_option_type"]->currentText();
+            params["option_type"] = combo_inputs_["gs_option_type"]->currentData().toString();
             AIQuantLabService::instance().gs_greeks(params);
         });
         gvl->addWidget(greeks_run);
@@ -320,7 +321,7 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
     add_view_tab(tabs, {.key = QStringLiteral("backtest"), .cost = ViewCost::Fetch, .loading = tr("Downloading prices and running the backtest…"), .shape = ui::LoadingSkeleton::Shape::Chart}, tr("Backtest"),
                  [this](QWidget* bt, QVBoxLayout* bvl) {
         auto* bt_strat = new QComboBox(bt);
-        bt_strat->addItems({"buy_and_hold", "momentum", "mean_reversion", "rebalancing"});
+        quant_lab::add_options(bt_strat, {"buy_and_hold", "momentum", "mean_reversion", "rebalancing"});
         bt_strat->setStyleSheet(combo_ss());
         combo_inputs_["gs_bt_strategy"] = bt_strat;
         bvl->addWidget(build_input_row(tr("Strategy"), bt_strat, bt));
@@ -331,8 +332,8 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
         text_inputs_["gs_bt_ticker"] = bt_ticker;
         bvl->addWidget(build_input_row(tr("Ticker"), bt_ticker, bt));
         auto* bt_period = new QComboBox(bt);
-        bt_period->addItems({"1y", "2y", "3y", "5y", "10y", "max"});
-        bt_period->setCurrentText("2y");
+        quant_lab::add_options(bt_period, {"1y", "2y", "3y", "5y", "10y", "max"});
+        bt_period->setCurrentIndex(bt_period->findData("2y"));
         bt_period->setStyleSheet(combo_ss());
         combo_inputs_["gs_bt_period"] = bt_period;
         bvl->addWidget(build_input_row(tr("History Period"), bt_period, bt));
@@ -358,9 +359,9 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
             show_loading(tr("Fetching %1 history from yfinance and running %2 backtest...")
                              .arg(tk, combo_inputs_["gs_bt_strategy"]->currentText()));
             QJsonObject params;
-            params["strategy"] = combo_inputs_["gs_bt_strategy"]->currentText();
+            params["strategy"] = combo_inputs_["gs_bt_strategy"]->currentData().toString();
             params["ticker"] = tk.toUpper();
-            params["period"] = combo_inputs_["gs_bt_period"]->currentText();
+            params["period"] = combo_inputs_["gs_bt_period"]->currentData().toString();
             params["initial_capital"] = double_inputs_["gs_bt_capital"]->value();
             params["lookback"] = int_inputs_["gs_bt_lookback"]->value();
             params["commission"] = double_inputs_["gs_bt_comm"]->value() / 100.0;
@@ -413,8 +414,8 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
         text_inputs_["gs_cv_tickers"] = cv_tickers;
         cvvl->addWidget(build_input_row(tr("Tickers"), cv_tickers, cvt));
         auto* cv_period = new QComboBox(cvt);
-        cv_period->addItems({"6mo", "1y", "2y", "3y", "5y"});
-        cv_period->setCurrentText("1y");
+        quant_lab::add_options(cv_period, {"6mo", "1y", "2y", "3y", "5y"});
+        cv_period->setCurrentIndex(cv_period->findData("1y"));
         cv_period->setStyleSheet(combo_ss());
         combo_inputs_["gs_cv_period"] = cv_period;
         cvvl->addWidget(build_input_row(tr("History Period"), cv_period, cvt));
@@ -475,7 +476,7 @@ QWidget* QuantModulePanel::build_gs_quant_panel() {
                              .arg(tickers.join(QStringLiteral(", ")))
                              .arg(conf * 100.0, 0, 'f', 1));
             params["tickers"] = tickers.join(QLatin1Char(','));
-            params["period"] = combo_inputs_["gs_cv_period"]->currentText();
+            params["period"] = combo_inputs_["gs_cv_period"]->currentData().toString();
             params["position_value"] = double_inputs_["gs_cv_position"]->value();
             params["confidence"] = conf;
             params["horizon_days"] = int_inputs_["gs_cv_horizon"]->value();
@@ -514,8 +515,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
     const QString accent = ui::colors::legible(module_.color);
 
     // Header strip — operation name + observation count when available
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_lab::heading(command);
     if (d.contains("n_observations"))
         header_text += tr("  |  %1 OBS").arg(d.value("n_observations").toInt());
     else if (d.contains("n_scenarios"))
@@ -663,13 +663,14 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
 
         // Contract summary strip
         auto* summary = new QLabel(tr("%1  |  Spot %2  →  Strike %3  |  %4 (%5)  |  Vol %6%  |  T %7y")
-                                       .arg(opt)
+                                       .arg(quant_lab::heading(opt.toLower()))
                                        .arg(spot, 0, 'f', 2)
                                        .arg(strike, 0, 'f', 2)
                                        .arg(moneyness_label)
                                        .arg(moneyness, 0, 'f', 3)
                                        .arg(d.value("vol").toDouble() * 100, 0, 'f', 1)
                                        .arg(d.value("expiry_years").toDouble(), 0, 'f', 3));
+        summary->setWordWrap(true);
         summary->setStyleSheet(
             QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
                     "padding:8px 10px; background:%2; border:1px solid %3;")
@@ -703,7 +704,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
         results_layout_->addWidget(gs_card_row(higher, this));
 
         status_label_->setText(tr("%1 %2 / %3  |  Δ=%4  Γ=%5  ν=%6")
-                                   .arg(opt)
+                                   .arg(quant_lab::heading(opt.toLower()))
                                    .arg(spot, 0, 'f', 2)
                                    .arg(strike, 0, 'f', 2)
                                    .arg(fmt_num_safe(g.value("delta"), 3), fmt_num_safe(g.value("gamma"), 4),
@@ -939,7 +940,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
         // Header strip
         auto* hdr =
             new QLabel(tr("%1  |  %2  |  %3  →  %4  |  Initial %5")
-                           .arg(strategy.toUpper().replace('_', ' '), ticker, start, end, gs_fmt_money(init_cap)));
+                           .arg(quant_lab::heading(strategy), ticker, start, end, gs_fmt_money(init_cap)));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
                                    "padding:8px 10px; background:%2; border:1px solid %3;")
                                .arg(ui::colors::TEXT_PRIMARY(), ui::colors::BG_SURFACE(), ui::colors::BORDER_DIM()));
@@ -1018,7 +1019,7 @@ void QuantModulePanel::display_gs_result(const QString& command, const QJsonObje
         }
 
         status_label_->setText(tr("%1 on %2: %3 over %4 trades  (Sharpe %5)")
-                                   .arg(strategy, ticker)
+                                   .arg(quant_lab::label(strategy), ticker)
                                    .arg(fmt_pct_safe(total_ret))
                                    .arg(trades)
                                    .arg(fmt_num_safe(sharpe, 2)));

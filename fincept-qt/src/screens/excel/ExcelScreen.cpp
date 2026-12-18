@@ -182,10 +182,11 @@ void ExcelScreen::build_ui() {
     status_hl->setSpacing(12);
 
     status_label_ = new QLabel(this);
+    status_label_->setTextFormat(Qt::PlainText);
+    status_label_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     status_label_->setStyleSheet(
         QString("color:%1; font-family:%2; font-size:" + fincept::ui::fonts::px(-5) + "px;").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
-    status_hl->addWidget(status_label_);
-    status_hl->addStretch();
+    status_hl->addWidget(status_label_, 1);
 
     root->addWidget(status_bar);
 
@@ -194,7 +195,7 @@ void ExcelScreen::build_ui() {
 
 QWidget* ExcelScreen::build_toolbar() {
     auto* bar = new QWidget(this);
-    bar->setFixedHeight(40);
+    bar->setMinimumHeight(40);
     bar->setStyleSheet(
         QString("background:%1; border-bottom:1px solid %2;").arg(colors::BG_RAISED(), colors::BORDER_MED()));
 
@@ -260,14 +261,15 @@ QWidget* ExcelScreen::build_toolbar() {
     connect(delete_btn_, &QPushButton::clicked, this, &ExcelScreen::on_delete_sheet);
     hl->addWidget(delete_btn_);
 
-    hl->addStretch();
-
     // File name label
-    auto* fname_label = new QLabel(file_name_, bar);
-    fname_label->setObjectName("excelFileName");
-    fname_label->setStyleSheet(
-        QString("color:%1; font-family:%2; font-size:" + fincept::ui::fonts::px(-4) + "px;").arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
-    hl->addWidget(fname_label);
+    file_name_label_ = new QLabel(file_name_, bar);
+    file_name_label_->setObjectName("excelFileName");
+    file_name_label_->setTextFormat(Qt::PlainText);
+    file_name_label_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    file_name_label_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    file_name_label_->setStyleSheet(QString("color:%1; font-family:%2; font-size:" + fincept::ui::fonts::px(-4) + "px;")
+                                        .arg(colors::TEXT_SECONDARY(), fonts::DATA_FAMILY));
+    hl->addWidget(file_name_label_, 1);
 
     return bar;
 }
@@ -365,8 +367,6 @@ bool ExcelScreen::import_csv(const QString& path) {
 
     file_name_ = QFileInfo(path).fileName();
     file_path_ = path;
-    if (auto* fname = findChild<QLabel*>("excelFileName"))
-        fname->setText(file_name_);
     dirty_ = false;
     update_status();
     LOG_INFO("ExcelScreen", QString("Imported %1 CSV rows from %2").arg(cells.size()).arg(file_name_));
@@ -617,9 +617,6 @@ void ExcelScreen::finish_xlsx_import(const QString& path, const ExcelImportResul
     // Update file info
     file_name_ = QFileInfo(path).fileName();
     file_path_ = path;
-    auto* fname = findChild<QLabel*>("excelFileName");
-    if (fname)
-        fname->setText(file_name_);
 
     dirty_ = false;
     update_status();
@@ -644,9 +641,10 @@ void ExcelScreen::set_busy(bool busy, const QString& message) {
     }
     if (sheet_tabs_)
         sheet_tabs_->setEnabled(!busy);
-    if (busy && status_label_)
+    if (busy && status_label_) {
         status_label_->setText(message);
-    else
+        status_label_->setToolTip(message);
+    } else
         update_status();
 }
 
@@ -949,9 +947,6 @@ void ExcelScreen::finish_xlsx_export(const QString& path, int outcome) {
     if (outcome == 0) {
         file_name_ = QFileInfo(path).fileName();
         file_path_ = path;
-        auto* fname = findChild<QLabel*>("excelFileName");
-        if (fname)
-            fname->setText(file_name_);
         dirty_ = false;
         update_status();
         LOG_INFO("ExcelScreen", QString("Exported to %1").arg(path));
@@ -1182,20 +1177,24 @@ QString ExcelScreen::generate_sheet_name() const {
 
 void ExcelScreen::update_status() {
     auto* sheet = current_sheet();
-    QString info = tr("File: %1%2  |  Sheets: %3")
-                       .arg(file_name_, dirty_ ? QStringLiteral(" *") : QString())
-                       .arg(sheet_tabs_->count());
+    QString info =
+        tr("File: %1%2  |  Sheets: %3")
+            .arg(file_name_, dirty_ ? QStringLiteral(" *") : QString(), QString::number(sheet_tabs_->count()));
     if (sheet) {
         info += tr("  |  Active: %1  |  %2 rows x %3 cols")
-                    .arg(sheet->sheet_name())
-                    .arg(sheet->row_count())
-                    .arg(sheet->col_count());
+                    .arg(sheet->sheet_name(), QString::number(sheet->row_count()), QString::number(sheet->col_count()));
         const QString summary = sheet->selection_summary();
         if (!summary.isEmpty())
             info += QStringLiteral("  |  ") + summary;
     }
-    if (status_label_)
+    if (status_label_) {
         status_label_->setText(info);
+        status_label_->setToolTip(info);
+    }
+    if (file_name_label_) {
+        file_name_label_->setText(file_name_);
+        file_name_label_->setToolTip(file_name_);
+    }
 }
 
 // ── Live language switch ─────────────────────────────────────────────────────

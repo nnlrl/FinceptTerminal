@@ -2,6 +2,7 @@
 
 #include "screens/code_editor/NotebookDocument.h"
 
+#include <QCoreApplication>
 #include <QJsonDocument>
 #include <QJsonValue>
 #include <QRegularExpression>
@@ -325,7 +326,9 @@ bool parse_ipynb(const QByteArray& bytes, NotebookDoc* out, QString* error) {
     const QJsonDocument jd = QJsonDocument::fromJson(bytes, &perr);
     if (jd.isNull() || !jd.isObject()) {
         if (error)
-            *error = perr.error != QJsonParseError::NoError ? perr.errorString() : QStringLiteral("not a JSON object");
+            *error = perr.error != QJsonParseError::NoError
+                         ? perr.errorString()
+                         : QCoreApplication::translate("NotebookDocument", "not a JSON object");
         return false;
     }
     const QJsonObject root = jd.object();
@@ -335,7 +338,7 @@ bool parse_ipynb(const QByteArray& bytes, NotebookDoc* out, QString* error) {
     } else {
         if (!root.value(QStringLiteral("cells")).isArray()) {
             if (error)
-                *error = QStringLiteral("no \"cells\" array");
+                *error = QCoreApplication::translate("NotebookDocument", "no \"cells\" array");
             return false;
         }
         doc.metadata = root.value(QStringLiteral("metadata")).toObject();

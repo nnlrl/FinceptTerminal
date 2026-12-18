@@ -14,6 +14,7 @@
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/MnemonicText.h"
 
+#include <QCoreApplication>
 #include <QAbstractButton>
 #include <QDesktopServices>
 #include <QEnterEvent>
@@ -134,7 +135,8 @@ void ModelBadge::refresh() {
         tip << label;
     else
         tip << tr("%1 is answered by %2 — %3.")
-                   .arg(spec ? QString::fromUtf8(spec->label) : feature_, label, mb_reason_text(c.reason));
+                   .arg(spec ? QCoreApplication::translate("fincept::screens::LlmConfigSection", spec->label) : feature_,
+                        label, mb_reason_text(c.reason));
     const QString billing = mb_ai::ModelRouter::billing_note(c);
     if (!billing.isEmpty())
         tip << billing;

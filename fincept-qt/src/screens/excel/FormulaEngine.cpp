@@ -3,6 +3,7 @@
 
 #include "screens/excel/FormulaEngine.h"
 
+#include <QCoreApplication>
 #include <QDate>
 #include <QDateTime>
 #include <QHash>
@@ -54,7 +55,8 @@ bool fe_nearly_equal(double a, double b) {
 
 Value fe_finite(double x) {
     if (!std::isfinite(x))
-        return Value::err(errors::num(), QStringLiteral("The result is not a finite number"));
+        return Value::err(errors::num(),
+                          QCoreApplication::translate("FormulaEngine", "The result is not a finite number"));
     if (x == 0.0)
         x = 0.0; // fold -0
     return Value::num(x);
@@ -147,7 +149,7 @@ Value literal_value(const QString& raw) {
                                            QStringLiteral("#VALUE!")};
         for (const QString& c : kCodes)
             if (t.compare(c, Qt::CaseInsensitive) == 0)
-                return Value::err(c, QStringLiteral("Typed error value"));
+                return Value::err(c, QCoreApplication::translate("FormulaEngine", "Typed error value"));
     }
     return Value::str(raw);
 }
@@ -385,7 +387,7 @@ bool fe_lex_ref_after_sheet(const QString& s, int& j, const QString& sheet, FeTo
     const QString w = s.mid(j, k - j);
     const int cls = fe_classify_ref_word(w, t);
     if (cls == 0) {
-        *error = QStringLiteral("Invalid reference after sheet name '%1'").arg(sheet);
+        *error = QCoreApplication::translate("FormulaEngine", "Invalid reference after sheet name '%1'").arg(sheet);
         return false;
     }
     t.kind = cls == 1 ? FeTok::Ref : cls == 2 ? FeTok::ColRef : FeTok::RowRef;
@@ -426,7 +428,7 @@ QVector<FeToken> fe_tokenize(const QString& s, QString* error) {
                 val += s[j++];
             }
             if (!closed) {
-                *error = QStringLiteral("Unterminated text literal");
+                *error = QCoreApplication::translate("FormulaEngine", "Unterminated text literal");
                 return {};
             }
             t.kind = FeTok::String;
@@ -455,7 +457,7 @@ QVector<FeToken> fe_tokenize(const QString& s, QString* error) {
                 }
             }
             if (!matched) {
-                *error = QStringLiteral("Unknown error value");
+                *error = QCoreApplication::translate("FormulaEngine", "Unknown error value");
                 return {};
             }
             continue;
@@ -486,7 +488,7 @@ QVector<FeToken> fe_tokenize(const QString& s, QString* error) {
             bool ok = false;
             t.number = s.mid(i, j - i).toDouble(&ok);
             if (!ok) {
-                *error = QStringLiteral("Invalid number");
+                *error = QCoreApplication::translate("FormulaEngine", "Invalid number");
                 return {};
             }
             t.kind = FeTok::Number;
@@ -516,7 +518,7 @@ QVector<FeToken> fe_tokenize(const QString& s, QString* error) {
                 name += s[j++];
             }
             if (!closed || j >= n || s[j] != QLatin1Char('!')) {
-                *error = QStringLiteral("Invalid sheet reference");
+                *error = QCoreApplication::translate("FormulaEngine", "Invalid sheet reference");
                 return {};
             }
             ++j;
@@ -567,7 +569,7 @@ QVector<FeToken> fe_tokenize(const QString& s, QString* error) {
                 out.push_back(t);
             } else {
                 if (w.contains(QLatin1Char('$')) && cls != 2) {
-                    *error = QStringLiteral("Invalid reference '%1'").arg(w);
+                    *error = QCoreApplication::translate("FormulaEngine", "Invalid reference '%1'").arg(w);
                     return {};
                 }
                 t.kind = FeTok::Ident;
@@ -606,7 +608,7 @@ QVector<FeToken> fe_tokenize(const QString& s, QString* error) {
             t.kind = FeTok::Op;
             t.text = QString(c);
         } else {
-            *error = QStringLiteral("Unexpected character '%1'").arg(c);
+            *error = QCoreApplication::translate("FormulaEngine", "Unexpected character '%1'").arg(c);
             return {};
         }
         t.len = 1;
@@ -652,7 +654,7 @@ class FeParser {
     FeNodePtr parse(QString* error) {
         FeNodePtr n = expr();
         if (n && cur().kind != FeTok::End)
-            fail(QStringLiteral("Unexpected '%1'").arg(describe(cur())));
+            fail(QCoreApplication::translate("FormulaEngine", "Unexpected '%1'").arg(describe(cur())));
         if (!err_.isEmpty()) {
             *error = err_;
             return nullptr;
@@ -671,7 +673,7 @@ class FeParser {
     static QString describe(const FeToken& t) {
         switch (t.kind) {
             case FeTok::End:
-                return QStringLiteral("end of formula");
+                return QCoreApplication::translate("FormulaEngine", "end of formula");
             case FeTok::RParen:
                 return QStringLiteral(")");
             case FeTok::LParen:
@@ -707,7 +709,7 @@ class FeParser {
     FeNodePtr expr() {
         DepthGuard g(depth_);
         if (depth_ > kFeMaxDepth) {
-            fail(QStringLiteral("Formula is nested too deeply"));
+            fail(QCoreApplication::translate("FormulaEngine", "Formula is nested too deeply"));
             return nullptr;
         }
         return compare();
@@ -790,7 +792,7 @@ class FeParser {
             ++p_;
             DepthGuard g(depth_);
             if (depth_ > kFeMaxDepth) {
-                fail(QStringLiteral("Formula is nested too deeply"));
+                fail(QCoreApplication::translate("FormulaEngine", "Formula is nested too deeply"));
                 return nullptr;
             }
             FeNodePtr inner = unary();
@@ -853,7 +855,7 @@ class FeParser {
                     return ref_node(rr, false);
                 }
                 if (t.kind == FeTok::RowRef) {
-                    fail(QStringLiteral("A row reference needs a range, e.g. 1:3"));
+                    fail(QCoreApplication::translate("FormulaEngine", "A row reference needs a range, e.g. 1:3"));
                     return nullptr;
                 }
                 ++p_;
@@ -888,7 +890,7 @@ class FeParser {
                 if (cur().kind == FeTok::Colon) {
                     const FeToken& t2 = at(1);
                     if (t2.kind != FeTok::Ref || (t2.has_sheet && t2.sheet.compare(t.sheet, Qt::CaseInsensitive) != 0)) {
-                        fail(QStringLiteral("Invalid range"));
+                        fail(QCoreApplication::translate("FormulaEngine", "Invalid range"));
                         return nullptr;
                     }
                     p_ += 2;
@@ -916,7 +918,7 @@ class FeParser {
                     return ref_node(rr, false);
                 }
                 if (t.kind == FeTok::ColRef) {
-                    fail(QStringLiteral("A column reference needs a range, e.g. A:C"));
+                    fail(QCoreApplication::translate("FormulaEngine", "A column reference needs a range, e.g. A:C"));
                     return nullptr;
                 }
                 ++p_;
@@ -945,7 +947,8 @@ class FeParser {
                             ++p_;
                             break;
                         }
-                        fail(QStringLiteral("Expected ',' or ')' in %1(...)").arg(t.text));
+                        fail(
+                            QCoreApplication::translate("FormulaEngine", "Expected ',' or ')' in %1(...)").arg(t.text));
                         return nullptr;
                     }
                     return call;
@@ -960,14 +963,14 @@ class FeParser {
                 if (!e)
                     return nullptr;
                 if (cur().kind != FeTok::RParen) {
-                    fail(QStringLiteral("Missing ')'"));
+                    fail(QCoreApplication::translate("FormulaEngine", "Missing ')'"));
                     return nullptr;
                 }
                 ++p_;
                 return e;
             }
             default:
-                fail(QStringLiteral("Unexpected '%1'").arg(describe(t)));
+                fail(QCoreApplication::translate("FormulaEngine", "Unexpected '%1'").arg(describe(t)));
                 return nullptr;
         }
     }
@@ -992,7 +995,7 @@ Compiled compile(const QString& formula) {
     Compiled out;
     const QString body = fe_body(formula);
     if (body.trimmed().isEmpty()) {
-        out.error = QStringLiteral("Empty formula");
+        out.error = QCoreApplication::translate("FormulaEngine", "Empty formula");
         return out;
     }
     QString error;
@@ -1004,7 +1007,7 @@ Compiled compile(const QString& formula) {
     FeParser parser(toks, &out.refs);
     auto root = parser.parse(&error);
     if (!root) {
-        out.error = error.isEmpty() ? QStringLiteral("Invalid formula") : error;
+        out.error = error.isEmpty() ? QCoreApplication::translate("FormulaEngine", "Invalid formula") : error;
         out.refs.clear();
         return out;
     }
@@ -1058,7 +1061,9 @@ bool fe_to_number(const Value& v, double* out, Value* err) {
             // Excel: =B2-A2 is the days between, =A2+30 a later date. It was #VALUE!.
             if (iso_text_serial(v.text, out))
                 return true;
-            *err = Value::err(errors::value(), QStringLiteral("\"%1\" is not a number").arg(v.text.left(40)));
+            *err =
+                Value::err(errors::value(),
+                           QCoreApplication::translate("FormulaEngine", "\"%1\" is not a number").arg(v.text.left(40)));
             return false;
         case Value::Type::Error:
             *err = v;
@@ -1087,7 +1092,9 @@ bool fe_to_bool(const Value& v, bool* out, Value* err) {
                 *out = false;
                 return true;
             }
-            *err = Value::err(errors::value(), QStringLiteral("\"%1\" is not TRUE/FALSE").arg(v.text.left(40)));
+            *err = Value::err(
+                errors::value(),
+                QCoreApplication::translate("FormulaEngine", "\"%1\" is not TRUE/FALSE").arg(v.text.left(40)));
             return false;
         case Value::Type::Error:
             *err = v;
@@ -1289,13 +1296,16 @@ class FeEval {
             case FeNode::K::EmptyArg:
                 return Value::empty();
             case FeNode::K::Name:
-                return Value::err(errors::name(), QStringLiteral("Unknown name: %1").arg(n.str));
+                return Value::err(errors::name(),
+                                  QCoreApplication::translate("FormulaEngine", "Unknown name: %1").arg(n.str));
             case FeNode::K::Ref:
                 return ctx_.cell(n.range.sheet, n.range.row1, n.range.col1);
             case FeNode::K::Range: {
                 // A multi-cell range has no single value (Excel's implicit
                 // intersection is not modelled).
-                return Value::err(errors::value(), QStringLiteral("A range can't be used as a single value here"));
+                return Value::err(
+                    errors::value(),
+                    QCoreApplication::translate("FormulaEngine", "A range can't be used as a single value here"));
             }
             case FeNode::K::Neg: {
                 const Value v = eval(*n.kids[0]);
@@ -1335,7 +1345,8 @@ class FeEval {
             const int rows = ctx_.row_count(r.sheet);
             if (rows < 0) {
                 a.is_ref = false;
-                a.values.push_back(Value::err(errors::ref(), QStringLiteral("Unknown sheet: %1").arg(r.sheet)));
+                a.values.push_back(Value::err(
+                    errors::ref(), QCoreApplication::translate("FormulaEngine", "Unknown sheet: %1").arg(r.sheet)));
                 return a;
             }
             r.row1 = 0;
@@ -1345,7 +1356,8 @@ class FeEval {
             const int cols = ctx_.col_count(r.sheet);
             if (cols < 0) {
                 a.is_ref = false;
-                a.values.push_back(Value::err(errors::ref(), QStringLiteral("Unknown sheet: %1").arg(r.sheet)));
+                a.values.push_back(Value::err(
+                    errors::ref(), QCoreApplication::translate("FormulaEngine", "Unknown sheet: %1").arg(r.sheet)));
                 return a;
             }
             r.col1 = 0;
@@ -1354,7 +1366,8 @@ class FeEval {
         const qint64 cells = static_cast<qint64>(r.row2 - r.row1 + 1) * (r.col2 - r.col1 + 1);
         if (cells > kFeMaxRangeCells) {
             a.is_ref = false;
-            a.values.push_back(Value::err(errors::num(), QStringLiteral("Range is too large")));
+            a.values.push_back(
+                Value::err(errors::num(), QCoreApplication::translate("FormulaEngine", "Range is too large")));
             return a;
         }
         a.rows = r.row2 - r.row1 + 1;
@@ -1464,14 +1477,16 @@ class FeEval {
             return fe_finite(a * b);
         if (op == QLatin1String("/")) {
             if (b == 0.0)
-                return Value::err(errors::div0(), QStringLiteral("Division by zero"));
+                return Value::err(errors::div0(), QCoreApplication::translate("FormulaEngine", "Division by zero"));
             return fe_finite(a / b);
         }
         if (op == QLatin1String("^")) {
             if (a == 0.0 && b < 0.0)
-                return Value::err(errors::div0(), QStringLiteral("Zero raised to a negative power"));
+                return Value::err(errors::div0(),
+                                  QCoreApplication::translate("FormulaEngine", "Zero raised to a negative power"));
             if (a < 0.0 && std::floor(b) != b)
-                return Value::err(errors::num(), QStringLiteral("Negative number raised to a fractional power"));
+                return Value::err(errors::num(), QCoreApplication::translate(
+                                                     "FormulaEngine", "Negative number raised to a fractional power"));
             return fe_finite(std::pow(a, b));
         }
         return Value::err(errors::value());
@@ -1481,17 +1496,19 @@ class FeEval {
         const auto& table = fe_functions();
         const auto it = table.constFind(n.str);
         if (it == table.constEnd())
-            return Value::err(errors::name(), QStringLiteral("Unknown function: %1").arg(n.str));
+            return Value::err(errors::name(),
+                              QCoreApplication::translate("FormulaEngine", "Unknown function: %1").arg(n.str));
         const int argc = static_cast<int>(n.kids.size());
         if (argc < it->min_args || (it->max_args >= 0 && argc > it->max_args))
-            return Value::err(errors::value(),
-                              QStringLiteral("%1 takes %2 argument(s), got %3")
-                                  .arg(n.str)
-                                  .arg(it->max_args == it->min_args ? QString::number(it->min_args)
-                                       : it->max_args < 0
-                                           ? QStringLiteral("at least %1").arg(it->min_args)
-                                           : QStringLiteral("%1-%2").arg(it->min_args).arg(it->max_args))
-                                  .arg(argc));
+            return Value::err(
+                errors::value(),
+                QCoreApplication::translate("FormulaEngine", "%1 takes %2 argument(s), got %3")
+                    .arg(n.str)
+                    .arg(it->max_args == it->min_args ? QString::number(it->min_args)
+                         : it->max_args < 0
+                             ? QCoreApplication::translate("FormulaEngine", "at least %1").arg(it->min_args)
+                             : QStringLiteral("%1-%2").arg(it->min_args).arg(it->max_args))
+                    .arg(argc));
         return it->fn(*this, n.kids);
     }
 
@@ -1513,7 +1530,7 @@ Value fe_aggregate(FeEval& ev, const FeArgs& a, const std::function<Value(const 
 Value fe_variance(const QVector<double>& xs, bool sample, bool sqrt_result) {
     const qsizetype n = xs.size();
     if (n < (sample ? 2 : 1))
-        return Value::err(errors::div0(), QStringLiteral("Not enough numbers"));
+        return Value::err(errors::div0(), QCoreApplication::translate("FormulaEngine", "Not enough numbers"));
     double mean = 0.0;
     for (double x : xs)
         mean += x;
@@ -1671,7 +1688,8 @@ Value fe_vhlookup(FeEval& ev, const FeArgs& a, bool vertical) {
     if (needle.is_error())
         return needle;
     if (a[1]->k != FeNode::K::Range && a[1]->k != FeNode::K::Ref)
-        return Value::err(errors::value(), QStringLiteral("The lookup table must be a range"));
+        return Value::err(errors::value(),
+                          QCoreApplication::translate("FormulaEngine", "The lookup table must be a range"));
     const FeArg table = ev.expand(*a[1]);
     double idx = 0.0;
     Value e;
@@ -1682,9 +1700,10 @@ Value fe_vhlookup(FeEval& ev, const FeArgs& a, bool vertical) {
         return e;
     const int k = static_cast<int>(std::trunc(idx));
     if (k < 1)
-        return Value::err(errors::value(), QStringLiteral("Index must be at least 1"));
+        return Value::err(errors::value(), QCoreApplication::translate("FormulaEngine", "Index must be at least 1"));
     if (k > (vertical ? table.cols : table.rows))
-        return Value::err(errors::ref(), QStringLiteral("Index is outside the lookup table"));
+        return Value::err(errors::ref(),
+                          QCoreApplication::translate("FormulaEngine", "Index is outside the lookup table"));
     QVector<Value> keys;
     const int n = vertical ? table.rows : table.cols;
     keys.reserve(n);
@@ -1692,13 +1711,15 @@ Value fe_vhlookup(FeEval& ev, const FeArgs& a, bool vertical) {
         keys.push_back(vertical ? table.at(i, 0) : table.at(0, i));
     const int hit = fe_match(keys, needle, approx ? 1 : 0);
     if (hit < 0)
-        return Value::err(errors::na(), QStringLiteral("No match for %1").arg(display_text(needle)));
+        return Value::err(errors::na(),
+                          QCoreApplication::translate("FormulaEngine", "No match for %1").arg(display_text(needle)));
     return fe_lookup_result(vertical ? table.at(hit, k - 1) : table.at(k - 1, hit));
 }
 
 Value fe_conditional(FeEval& ev, const FeArgs& a, int mode /*0 count,1 sum,2 avg*/) {
     if (a[0]->k != FeNode::K::Range && a[0]->k != FeNode::K::Ref)
-        return Value::err(errors::value(), QStringLiteral("The criteria range must be a range"));
+        return Value::err(errors::value(),
+                          QCoreApplication::translate("FormulaEngine", "The criteria range must be a range"));
     const FeArg range = ev.expand(*a[0]);
     const Value crit_v = ev.eval(*a[1]);
     if (crit_v.is_error())
@@ -1709,7 +1730,8 @@ Value fe_conditional(FeEval& ev, const FeArgs& a, int mode /*0 count,1 sum,2 avg
     const bool has_sum = mode != 0 && a.size() > 2 && a[2]->k != FeNode::K::EmptyArg;
     if (has_sum) {
         if (a[2]->k != FeNode::K::Range && a[2]->k != FeNode::K::Ref)
-            return Value::err(errors::value(), QStringLiteral("The sum range must be a range"));
+            return Value::err(errors::value(),
+                              QCoreApplication::translate("FormulaEngine", "The sum range must be a range"));
         // Excel: same size and shape as the criteria range, anchored at the
         // sum range's top-left cell (whole-row/column ranges are used as given).
         FeNode anchored;
@@ -1745,7 +1767,8 @@ Value fe_conditional(FeEval& ev, const FeArgs& a, int mode /*0 count,1 sum,2 avg
     if (mode == 1)
         return fe_finite(sum);
     if (count == 0)
-        return Value::err(errors::div0(), QStringLiteral("No cells matched the criteria"));
+        return Value::err(errors::div0(),
+                          QCoreApplication::translate("FormulaEngine", "No cells matched the criteria"));
     return fe_finite(sum / count);
 }
 
@@ -1754,7 +1777,8 @@ bool fe_dated_series(FeEval& ev, const FeArgs& a, size_t vi, size_t di, QVector<
     const FeArg v = ev.expand(*a[vi]);
     const FeArg d = ev.expand(*a[di]);
     if (v.values.size() != d.values.size()) {
-        *err = Value::err(errors::num(), QStringLiteral("Values and dates must be the same size"));
+        *err = Value::err(errors::num(),
+                          QCoreApplication::translate("FormulaEngine", "Values and dates must be the same size"));
         return false;
     }
     for (qsizetype i = 0; i < v.values.size(); ++i) {
@@ -1775,19 +1799,22 @@ bool fe_dated_series(FeEval& ev, const FeArgs& a, size_t vi, size_t di, QVector<
             return false;
         double serial = 0.0;
         if (!date_serial(dv, &serial)) {
-            *err = Value::err(errors::value(), QStringLiteral("\"%1\" is not a date").arg(display_text(dv)));
+            *err =
+                Value::err(errors::value(),
+                           QCoreApplication::translate("FormulaEngine", "\"%1\" is not a date").arg(display_text(dv)));
             return false;
         }
         flows.push_back(x);
         dates.push_back(serial);
     }
     if (flows.isEmpty()) {
-        *err = Value::err(errors::num(), QStringLiteral("No cash flows"));
+        *err = Value::err(errors::num(), QCoreApplication::translate("FormulaEngine", "No cash flows"));
         return false;
     }
     for (double dt : dates) {
         if (dt < dates.front()) {
-            *err = Value::err(errors::num(), QStringLiteral("A date precedes the first date"));
+            *err = Value::err(errors::num(),
+                              QCoreApplication::translate("FormulaEngine", "A date precedes the first date"));
             return false;
         }
     }
@@ -1836,7 +1863,9 @@ const QHash<QString, FeFnDef>& fe_functions() {
         const FeFnDef average{1, -1, [](FeEval& ev, const FeArgs& a) {
                                   return fe_aggregate(ev, a, [](const QVector<double>& xs) {
                                       if (xs.isEmpty())
-                                          return Value::err(errors::div0(), QStringLiteral("No numbers to average"));
+                                          return Value::err(
+                                              errors::div0(),
+                                              QCoreApplication::translate("FormulaEngine", "No numbers to average"));
                                       double s = 0.0;
                                       for (double x : xs)
                                           s += x;
@@ -1868,7 +1897,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
         t.insert(QStringLiteral("MEDIAN"), {1, -1, [](FeEval& ev, const FeArgs& a) {
                      return fe_aggregate(ev, a, [](QVector<double> xs) {
                          if (xs.isEmpty())
-                             return Value::err(errors::num(), QStringLiteral("No numbers"));
+                             return Value::err(errors::num(),
+                                               QCoreApplication::translate("FormulaEngine", "No numbers"));
                          std::sort(xs.begin(), xs.end());
                          const qsizetype n = xs.size();
                          return Value::num(n % 2 ? xs[n / 2] : 0.5 * (xs[n / 2 - 1] + xs[n / 2]));
@@ -1900,7 +1930,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                                    return e;
                                const int ki = static_cast<int>(std::ceil(k - 1e-9));
                                if (ki < 1 || ki > xs.size())
-                                   return Value::err(errors::num(), QStringLiteral("k is out of range"));
+                                   return Value::err(errors::num(),
+                                                     QCoreApplication::translate("FormulaEngine", "k is out of range"));
                                std::sort(xs.begin(), xs.end());
                                return Value::num(largest ? xs[xs.size() - ki] : xs[ki - 1]);
                            }};
@@ -1951,7 +1982,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      const qsizetype n = arrays[0].values.size();
                      for (const FeArg& arr : arrays)
                          if (arr.values.size() != n || arr.rows != arrays[0].rows)
-                             return Value::err(errors::value(), QStringLiteral("Ranges must be the same size"));
+                             return Value::err(errors::value(), QCoreApplication::translate(
+                                                                    "FormulaEngine", "Ranges must be the same size"));
                      double s = 0.0;
                      for (qsizetype i = 0; i < n; ++i) {
                          double p = 1.0;
@@ -1969,7 +2001,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      const FeArg x = ev.expand(*a[0]);
                      const FeArg y = ev.expand(*a[1]);
                      if (x.values.size() != y.values.size())
-                         return Value::err(errors::na(), QStringLiteral("Ranges must be the same size"));
+                         return Value::err(errors::na(), QCoreApplication::translate("FormulaEngine",
+                                                                                     "Ranges must be the same size"));
                      QVector<double> xs;
                      QVector<double> ys;
                      for (qsizetype i = 0; i < x.values.size(); ++i) {
@@ -1983,7 +2016,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                          }
                      }
                      if (xs.size() < 2)
-                         return Value::err(errors::div0(), QStringLiteral("Not enough paired numbers"));
+                         return Value::err(errors::div0(),
+                                           QCoreApplication::translate("FormulaEngine", "Not enough paired numbers"));
                      double mx = 0.0;
                      double my = 0.0;
                      for (qsizetype i = 0; i < xs.size(); ++i) {
@@ -2001,7 +2035,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                          syy += (ys[i] - my) * (ys[i] - my);
                      }
                      if (sxx == 0.0 || syy == 0.0)
-                         return Value::err(errors::div0(), QStringLiteral("A series has zero variance"));
+                         return Value::err(errors::div0(),
+                                           QCoreApplication::translate("FormulaEngine", "A series has zero variance"));
                      return fe_finite(sxy / std::sqrt(sxx * syy));
                  }});
 
@@ -2020,27 +2055,36 @@ const QHash<QString, FeFnDef>& fe_functions() {
         t.insert(QStringLiteral("SIGN"), {1, 1, [](FeEval& ev, const FeArgs& a) {
                      return fe_math1(ev, a, [](double x) { return Value::num(x > 0 ? 1 : x < 0 ? -1 : 0); });
                  }});
-        t.insert(QStringLiteral("SQRT"), {1, 1, [](FeEval& ev, const FeArgs& a) {
-                     return fe_math1(ev, a, [](double x) {
-                         return x < 0 ? Value::err(errors::num(), QStringLiteral("Square root of a negative number"))
-                                      : fe_finite(std::sqrt(x));
-                     });
-                 }});
+        t.insert(QStringLiteral("SQRT"),
+                 {1, 1, [](FeEval& ev, const FeArgs& a) {
+                      return fe_math1(ev, a, [](double x) {
+                          return x < 0 ? Value::err(errors::num(),
+                                                    QCoreApplication::translate("FormulaEngine",
+                                                                                "Square root of a negative number"))
+                                       : fe_finite(std::sqrt(x));
+                      });
+                  }});
         t.insert(QStringLiteral("EXP"), {1, 1, [](FeEval& ev, const FeArgs& a) {
                      return fe_math1(ev, a, [](double x) { return fe_finite(std::exp(x)); });
                  }});
-        t.insert(QStringLiteral("LN"), {1, 1, [](FeEval& ev, const FeArgs& a) {
-                     return fe_math1(ev, a, [](double x) {
-                         return x <= 0 ? Value::err(errors::num(), QStringLiteral("Logarithm of a non-positive number"))
-                                       : fe_finite(std::log(x));
-                     });
-                 }});
-        t.insert(QStringLiteral("LOG10"), {1, 1, [](FeEval& ev, const FeArgs& a) {
-                     return fe_math1(ev, a, [](double x) {
-                         return x <= 0 ? Value::err(errors::num(), QStringLiteral("Logarithm of a non-positive number"))
-                                       : fe_finite(std::log10(x));
-                     });
-                 }});
+        t.insert(QStringLiteral("LN"),
+                 {1, 1, [](FeEval& ev, const FeArgs& a) {
+                      return fe_math1(ev, a, [](double x) {
+                          return x <= 0 ? Value::err(errors::num(),
+                                                     QCoreApplication::translate("FormulaEngine",
+                                                                                 "Logarithm of a non-positive number"))
+                                        : fe_finite(std::log(x));
+                      });
+                  }});
+        t.insert(QStringLiteral("LOG10"),
+                 {1, 1, [](FeEval& ev, const FeArgs& a) {
+                      return fe_math1(ev, a, [](double x) {
+                          return x <= 0 ? Value::err(errors::num(),
+                                                     QCoreApplication::translate("FormulaEngine",
+                                                                                 "Logarithm of a non-positive number"))
+                                        : fe_finite(std::log10(x));
+                      });
+                  }});
         t.insert(QStringLiteral("LOG"), {1, 2, [](FeEval& ev, const FeArgs& a) {
                      double x = 0.0;
                      double base = 10.0;
@@ -2048,7 +2092,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      if (!ev.number_arg(*a[0], &x, &e) || !ev.optional_number(a, 1, 10.0, &base, &e))
                          return e;
                      if (x <= 0 || base <= 0 || base == 1.0)
-                         return Value::err(errors::num(), QStringLiteral("Invalid logarithm argument"));
+                         return Value::err(errors::num(),
+                                           QCoreApplication::translate("FormulaEngine", "Invalid logarithm argument"));
                      return fe_finite(std::log(x) / std::log(base));
                  }});
         t.insert(QStringLiteral("POWER"), {2, 2, [](FeEval& ev, const FeArgs& a) {
@@ -2058,9 +2103,12 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      if (!ev.number_arg(*a[0], &x, &e) || !ev.number_arg(*a[1], &y, &e))
                          return e;
                      if (x == 0.0 && y < 0.0)
-                         return Value::err(errors::div0(), QStringLiteral("Zero raised to a negative power"));
+                         return Value::err(errors::div0(), QCoreApplication::translate(
+                                                               "FormulaEngine", "Zero raised to a negative power"));
                      if (x < 0.0 && std::floor(y) != y)
-                         return Value::err(errors::num(), QStringLiteral("Negative number raised to a fractional power"));
+                         return Value::err(errors::num(),
+                                           QCoreApplication::translate("FormulaEngine",
+                                                                       "Negative number raised to a fractional power"));
                      return fe_finite(std::pow(x, y));
                  }});
         t.insert(QStringLiteral("MOD"), {2, 2, [](FeEval& ev, const FeArgs& a) {
@@ -2070,7 +2118,7 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      if (!ev.number_arg(*a[0], &n, &e) || !ev.number_arg(*a[1], &d, &e))
                          return e;
                      if (d == 0.0)
-                         return Value::err(errors::div0(), QStringLiteral("MOD by zero"));
+                         return Value::err(errors::div0(), QCoreApplication::translate("FormulaEngine", "MOD by zero"));
                      return fe_finite(n - d * std::floor(n / d)); // sign follows the divisor
                  }});
         t.insert(QStringLiteral("PI"), {0, 0, [](FeEval&, const FeArgs&) { return Value::num(3.14159265358979323846); }});
@@ -2119,7 +2167,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                                    }
                                }
                                if (!any)
-                                   return Value::err(errors::value(), QStringLiteral("No logical values"));
+                                   return Value::err(errors::value(),
+                                                     QCoreApplication::translate("FormulaEngine", "No logical values"));
                                return Value::boolean_of(acc);
                            }};
         };
@@ -2146,14 +2195,17 @@ const QHash<QString, FeFnDef>& fe_functions() {
                          return needle;
                      const FeArg range = ev.expand(*a[1]);
                      if (range.rows != 1 && range.cols != 1)
-                         return Value::err(errors::na(), QStringLiteral("MATCH needs a single row or column"));
+                         return Value::err(errors::na(), QCoreApplication::translate(
+                                                             "FormulaEngine", "MATCH needs a single row or column"));
                      double type = 1.0;
                      Value e;
                      if (!ev.optional_number(a, 2, 1.0, &type, &e))
                          return e;
                      const int hit = fe_match(range.values, needle, type > 0 ? 1 : type < 0 ? -1 : 0);
                      if (hit < 0)
-                         return Value::err(errors::na(), QStringLiteral("No match for %1").arg(display_text(needle)));
+                         return Value::err(
+                             errors::na(),
+                             QCoreApplication::translate("FormulaEngine", "No match for %1").arg(display_text(needle)));
                      return Value::num(hit + 1);
                  }});
         t.insert(QStringLiteral("INDEX"), {2, 3, [](FeEval& ev, const FeArgs& a) {
@@ -2174,7 +2226,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                          }
                      }
                      if (ri < 1 || ci < 1 || ri > range.rows || ci > range.cols)
-                         return Value::err(errors::ref(), QStringLiteral("Index is outside the range"));
+                         return Value::err(errors::ref(),
+                                           QCoreApplication::translate("FormulaEngine", "Index is outside the range"));
                      return fe_lookup_result(range.at(ri - 1, ci - 1));
                  }});
 
@@ -2188,7 +2241,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      if (!ev.numbers(a, 1, flows, &e))
                          return e;
                      if (rate == -1.0)
-                         return Value::err(errors::div0(), QStringLiteral("Rate of -100%"));
+                         return Value::err(errors::div0(),
+                                           QCoreApplication::translate("FormulaEngine", "Rate of -100%"));
                      return fe_finite(fe_npv(rate, flows, 1));
                  }});
         t.insert(QStringLiteral("IRR"), {1, 2, [](FeEval& ev, const FeArgs& a) {
@@ -2200,10 +2254,13 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      if (!ev.optional_number(a, 1, 0.1, &guess, &e))
                          return e;
                      if (!fe_has_sign_change(flows))
-                         return Value::err(errors::num(), QStringLiteral("IRR needs both positive and negative cash flows"));
+                         return Value::err(errors::num(),
+                                           QCoreApplication::translate(
+                                               "FormulaEngine", "IRR needs both positive and negative cash flows"));
                      double r = 0.0;
                      if (!fe_solve_rate([&flows](double x) { return fe_npv(x, flows, 0); }, guess, &r))
-                         return Value::err(errors::num(), QStringLiteral("IRR did not converge"));
+                         return Value::err(errors::num(),
+                                           QCoreApplication::translate("FormulaEngine", "IRR did not converge"));
                      return fe_finite(r);
                  }});
         t.insert(QStringLiteral("XNPV"), {3, 3, [](FeEval& ev, const FeArgs& a) {
@@ -2216,7 +2273,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      if (!fe_dated_series(ev, a, 1, 2, flows, dates, &e))
                          return e;
                      if (rate <= -1.0)
-                         return Value::err(errors::num(), QStringLiteral("Rate must be greater than -100%"));
+                         return Value::err(errors::num(), QCoreApplication::translate(
+                                                              "FormulaEngine", "Rate must be greater than -100%"));
                      return fe_finite(fe_xnpv(rate, flows, dates));
                  }});
         t.insert(QStringLiteral("XIRR"), {2, 3, [](FeEval& ev, const FeArgs& a) {
@@ -2229,10 +2287,13 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      if (!ev.optional_number(a, 2, 0.1, &guess, &e))
                          return e;
                      if (!fe_has_sign_change(flows))
-                         return Value::err(errors::num(), QStringLiteral("XIRR needs both positive and negative cash flows"));
+                         return Value::err(errors::num(),
+                                           QCoreApplication::translate(
+                                               "FormulaEngine", "XIRR needs both positive and negative cash flows"));
                      double r = 0.0;
                      if (!fe_solve_rate([&](double x) { return fe_xnpv(x, flows, dates); }, guess, &r))
-                         return Value::err(errors::num(), QStringLiteral("XIRR did not converge"));
+                         return Value::err(errors::num(),
+                                           QCoreApplication::translate("FormulaEngine", "XIRR did not converge"));
                      return fe_finite(r);
                  }});
         t.insert(QStringLiteral("PMT"), {3, 5, [](FeEval& ev, const FeArgs& a) {
@@ -2241,7 +2302,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      if (!fe_tvm_args(ev, a, &rate, &nper, &pv, &fv, &type, &e))
                          return e;
                      if (nper == 0.0)
-                         return Value::err(errors::num(), QStringLiteral("Number of periods is zero"));
+                         return Value::err(errors::num(),
+                                           QCoreApplication::translate("FormulaEngine", "Number of periods is zero"));
                      if (rate == 0.0)
                          return fe_finite(-(pv + fv) / nper);
                      const double f = std::pow(1.0 + rate, nper);
@@ -2274,14 +2336,17 @@ const QHash<QString, FeFnDef>& fe_functions() {
                          return e;
                      if (rate == 0.0) {
                          if (pmt == 0.0)
-                             return Value::err(errors::num(), QStringLiteral("Payment is zero"));
+                             return Value::err(errors::num(),
+                                               QCoreApplication::translate("FormulaEngine", "Payment is zero"));
                          return fe_finite(-(pv + fv) / pmt);
                      }
                      const double k = pmt * (1.0 + rate * (type != 0 ? 1 : 0));
                      const double num = k - fv * rate;
                      const double den = k + pv * rate;
                      if (num / den <= 0.0)
-                         return Value::err(errors::num(), QStringLiteral("No number of periods solves these inputs"));
+                         return Value::err(
+                             errors::num(),
+                             QCoreApplication::translate("FormulaEngine", "No number of periods solves these inputs"));
                      return fe_finite(std::log(num / den) / std::log(1.0 + rate));
                  }});
         t.insert(QStringLiteral("RATE"), {3, 6, [](FeEval& ev, const FeArgs& a) {
@@ -2299,7 +2364,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      };
                      double r = 0.0;
                      if (!fe_solve_rate(f, guess, &r))
-                         return Value::err(errors::num(), QStringLiteral("RATE did not converge"));
+                         return Value::err(errors::num(),
+                                           QCoreApplication::translate("FormulaEngine", "RATE did not converge"));
                      return fe_finite(r);
                  }});
 
@@ -2334,7 +2400,9 @@ const QHash<QString, FeFnDef>& fe_functions() {
                      double d = 0.0;
                      if (parse_number(s, &d))
                          return Value::num(d);
-                     return Value::err(errors::value(), QStringLiteral("\"%1\" is not a number").arg(s.left(40)));
+                     return Value::err(
+                         errors::value(),
+                         QCoreApplication::translate("FormulaEngine", "\"%1\" is not a number").arg(s.left(40)));
                  }));
         auto side = [](bool left) {
             return FeFnDef{1, 2, [left](FeEval& ev, const FeArgs& a) {
@@ -2344,7 +2412,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                                if (!fe_to_text(ev.eval(*a[0]), &s, &e) || !ev.optional_number(a, 1, 1.0, &n, &e))
                                    return e;
                                if (n < 0)
-                                   return Value::err(errors::value(), QStringLiteral("Length can't be negative"));
+                                   return Value::err(errors::value(), QCoreApplication::translate(
+                                                                          "FormulaEngine", "Length can't be negative"));
                                const int k = static_cast<int>(std::trunc(n));
                                return Value::str(left ? s.left(k) : s.right(k));
                            }};
@@ -2360,7 +2429,8 @@ const QHash<QString, FeFnDef>& fe_functions() {
                          !ev.number_arg(*a[2], &n, &e))
                          return e;
                      if (start < 1 || n < 0)
-                         return Value::err(errors::value(), QStringLiteral("Invalid start or length"));
+                         return Value::err(errors::value(),
+                                           QCoreApplication::translate("FormulaEngine", "Invalid start or length"));
                      return Value::str(s.mid(static_cast<int>(start) - 1, static_cast<int>(n)));
                  }});
 
@@ -2385,11 +2455,14 @@ const QHash<QString, FeFnDef>& fe_functions() {
 
 Value evaluate(const Compiled& compiled, EvalContext& ctx) {
     if (!compiled.program || !compiled.program->root)
-        return Value::err(errors::syntax(), compiled.error.isEmpty() ? QStringLiteral("Invalid formula") : compiled.error);
+        return Value::err(errors::syntax(), compiled.error.isEmpty()
+                                                ? QCoreApplication::translate("FormulaEngine", "Invalid formula")
+                                                : compiled.error);
     FeEval ev(ctx);
     Value v = ev.eval(*compiled.program->root);
     if (v.is_number() && !std::isfinite(v.number))
-        return Value::err(errors::num(), QStringLiteral("The result is not a finite number"));
+        return Value::err(errors::num(),
+                          QCoreApplication::translate("FormulaEngine", "The result is not a finite number"));
     return v;
 }
 

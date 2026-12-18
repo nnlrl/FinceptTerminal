@@ -4,6 +4,7 @@
 // risk report, model performance, factor quantiles). Mirrors GS Quant /
 // Functime / Statsmodels / Fortitudo pattern. Extracted from QuantModulePanel.cpp
 // to keep that file maintainable.
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -112,7 +113,7 @@ QWidget* QuantModulePanel::build_quant_reporting_panel() {
         }
 
         auto* ic_method = new QComboBox(ic_tab);
-        ic_method->addItems({"both", "pearson", "spearman"});
+        quant_lab::add_options(ic_method, {"both", "pearson", "spearman"});
         ic_method->setStyleSheet(combo_ss());
         combo_inputs_["rp_ic_method"] = ic_method;
         icvl->addWidget(build_input_row(tr("IC Method"), ic_method, ic_tab));
@@ -149,7 +150,7 @@ QWidget* QuantModulePanel::build_quant_reporting_panel() {
             QJsonObject params;
             params["predictions"] = preds;
             params["returns"] = rets;
-            params["method"] = combo_inputs_["rp_ic_method"]->currentText();
+            params["method"] = combo_inputs_["rp_ic_method"]->currentData().toString();
             params["window"] = int_inputs_["rp_ic_window"]->value();
             AIQuantLabService::instance().reporting_ic_analysis(params);
         });
@@ -454,8 +455,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
     const QString accent = ui::colors::legible(module_.color);
 
     // Section header
-    QString header_text = command.toUpper();
-    header_text.replace('_', ' ');
+    QString header_text = quant_lab::heading(command);
     if (d.contains("n_observations"))
         header_text += tr("  |  %1 OBS").arg(d.value("n_observations").toInt());
     results_layout_->addWidget(gs_section_header(header_text, accent));
@@ -472,7 +472,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
         const QString rank_verdict = d.value("rank_ic_verdict").toString();
 
         auto* hdr = new QLabel(tr("METHOD: %1   |   ROLLING WINDOW: %2   |   %3 ROLLING POINTS")
-                                   .arg(d.value("method").toString().toUpper())
+                                   .arg(quant_lab::heading(d.value("method").toString()))
                                    .arg(d.value("window").toInt())
                                    .arg(d.value("n_rolling_points").toInt()));
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
@@ -510,7 +510,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                          icir >= 0.5 ? ui::colors::POSITIVE()
                          : icir >= 0 ? ui::colors::WARNING()
                                      : ui::colors::NEGATIVE()),
-            gs_make_card(tr("IC VERDICT"), ic_verdict, this, verdict_color(ic_verdict)),
+            gs_make_card(tr("IC VERDICT"), quant_lab::label(ic_verdict), this, verdict_color(ic_verdict)),
         };
         results_layout_->addWidget(gs_card_row(ic_card, this));
 
@@ -522,7 +522,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                          rank_icir >= 0.5 ? ui::colors::POSITIVE()
                          : rank_icir >= 0 ? ui::colors::WARNING()
                                           : ui::colors::NEGATIVE()),
-            gs_make_card(tr("RANK VERDICT"), rank_verdict, this, verdict_color(rank_verdict)),
+            gs_make_card(tr("RANK VERDICT"), quant_lab::label(rank_verdict), this, verdict_color(rank_verdict)),
         };
         results_layout_->addWidget(gs_card_row(rank_card, this));
 
@@ -606,7 +606,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                                    .arg(pearson, 0, 'f', 3)
                                    .arg(spearman, 0, 'f', 3)
                                    .arg(icir, 0, 'f', 3)
-                                   .arg(ic_verdict));
+                                   .arg(quant_lab::label(ic_verdict)));
         return;
     }
 
@@ -903,9 +903,9 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
         const QString verdict = d.value("verdict").toString();
 
         auto* hdr = new QLabel(tr("MODEL: %1   |   %2 QUANTILES   |   %3")
-                                   .arg(model.toUpper())
+                                   .arg(model)
                                    .arg(d.value("n_quantiles").toInt())
-                                   .arg(verdict));
+                                   .arg(quant_lab::label(verdict)));
         const bool good = verdict.contains("STRONG") || verdict.contains("MODERATE");
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
@@ -988,7 +988,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
                                    .arg(model)
                                    .arg(spearman, 0, 'f', 3)
                                    .arg(ls_bps, 0, 'f', 1)
-                                   .arg(verdict));
+                                   .arg(quant_lab::label(verdict)));
         return;
     }
 
@@ -1000,7 +1000,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
         const QString verdict = d.value("verdict").toString();
         const int n_q = d.value("n_quantiles").toInt();
 
-        auto* hdr = new QLabel(tr("%1 QUANTILES   |   %2").arg(n_q).arg(verdict));
+        auto* hdr = new QLabel(tr("%1 QUANTILES   |   %2").arg(n_q).arg(quant_lab::label(verdict)));
         const bool good = verdict.contains("STRONG");
         hdr->setStyleSheet(QString("color:%1; font-size:" + fincept::ui::fonts::px(-3) + "px; font-weight:700;"
                                    "padding:8px 10px; background:%2; border-left:3px solid %3;")
@@ -1079,7 +1079,7 @@ void QuantModulePanel::display_quant_reporting_result(const QString& command, co
         }
 
         status_label_->setText(
-            tr("Spread %1 bps  Sharpe %2  → %3").arg(spread_bps, 0, 'f', 1).arg(ls_sharpe, 0, 'f', 2).arg(verdict));
+            tr("Spread %1 bps  Sharpe %2  → %3").arg(spread_bps, 0, 'f', 1).arg(ls_sharpe, 0, 'f', 2).arg(quant_lab::label(verdict)));
         return;
     }
 

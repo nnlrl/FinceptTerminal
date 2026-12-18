@@ -21,12 +21,12 @@ QString format_age(qint64 ms_since_epoch) {
         return QStringLiteral("—");
     const qint64 age = QDateTime::currentMSecsSinceEpoch() - ms_since_epoch;
     if (age < 1000)
-        return QStringLiteral("%1 ms").arg(age);
+        return DataHubInspector::tr("%1 ms").arg(age);
     if (age < 60000)
-        return QStringLiteral("%1 s").arg(age / 1000);
+        return DataHubInspector::tr("%1 s").arg(age / 1000);
     if (age < 3600000)
-        return QStringLiteral("%1 m").arg(age / 60000);
-    return QStringLiteral("%1 h").arg(age / 3600000);
+        return DataHubInspector::tr("%1 m").arg(age / 60000);
+    return DataHubInspector::tr("%1 h").arg(age / 3600000);
 }
 
 /// Sorts by a numeric key (Qt::UserRole) instead of the display text, so "10"

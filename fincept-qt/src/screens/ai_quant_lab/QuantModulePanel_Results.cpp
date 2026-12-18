@@ -10,6 +10,7 @@
 
 #include "core/agent/AgentRiskMarkers.h"
 #include "core/logging/Logger.h"
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -185,8 +186,7 @@ void QuantModulePanel::display_result(const QJsonObject& payload) {
     constexpr int kMaxRows = 200;
     constexpr int kMaxCols = 12;
     auto pretty_key = [](QString k) {
-        k.replace('_', ' ');
-        return k.toUpper();
+        return quant_lab::heading(k);
     };
     auto cell_text = [](const QJsonValue& v) -> QString {
         if (v.isObject() || v.isArray()) {
@@ -649,10 +649,10 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                 int row = rd_task_table_->rowCount();
                 rd_task_table_->insertRow(row);
                 rd_task_table_->setItem(row, 0, new QTableWidgetItem(obj["task_id"].toString()));
-                rd_task_table_->setItem(row, 1, new QTableWidgetItem(obj["type"].toString()));
+                rd_task_table_->setItem(row, 1, new QTableWidgetItem(quant_lab::label(obj["type"].toString())));
                 auto status_str = obj["status"].toString();
                 any_running = any_running || status_str == QLatin1String("running");
-                auto* status_item = new QTableWidgetItem(status_str);
+                auto* status_item = new QTableWidgetItem(quant_lab::label(status_str));
                 // A state (with its word): SUCCESS / DANGER, not the P&L direction colours.
                 if (status_str == "running")
                     status_item->setForeground(QColor(ui::colors::WARNING()));
@@ -692,7 +692,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
             }
             auto task_id = payload["task_id"].toString();
             auto progress = payload["progress"].toDouble() * 100;
-            auto step = payload["current_step"].toString();
+            const auto step = quant_lab::label(payload["current_step"].toString());
             auto ic = payload["best_ic"];
             rd_status(tr("Task %1 — %2% — %3").arg(task_id).arg(progress, 0, 'f', 0).arg(step));
             if (rd_agent_output_)
@@ -705,7 +705,7 @@ void QuantModulePanel::on_result(const QString& module_id, const QString& comman
                                                                                                          : Tone::Neutral;
                 auto* strip = new ui::KpiStrip(this);
                 rd_tile(strip, tr("TASK"), task_id);
-                rd_tile(strip, tr("STATUS"), st.toUpper(), st_tone);
+                rd_tile(strip, tr("STATUS"), quant_lab::label(st), st_tone);
                 rd_tile(strip, tr("PROGRESS"), QLocale().toString(progress, 'f', 0) + QLatin1Char('%'), Tone::Neutral);
                 rd_tile(strip, tr("STEP"), step.isEmpty() ? QString::fromUtf8("—") : step);
                 rd_tile(strip, tr("BEST IC"), rd_num(ic, 4),
@@ -1216,7 +1216,7 @@ void QuantModulePanel::render_result(const QString& command, const QJsonObject& 
             const QString pres_color = pres == "BUY"    ? QString(ui::colors::POSITIVE())
                                        : pres == "SELL" ? QString(ui::colors::NEGATIVE())
                                                         : QString(ui::colors::TEXT_PRIMARY());
-            set_card("hft_pressure_val", pres, pres_color);
+            set_card("hft_pressure_val", quant_lab::label(pres), pres_color);
             set_card("hft_wmid_val", QString::number(wmid, 'f', 4));
 
             fill_book_table("hft_bid_table", bids, true);
@@ -1249,7 +1249,7 @@ void QuantModulePanel::render_result(const QString& command, const QJsonObject& 
             const QString r_col = rec == "WIDEN"     ? QString(ui::colors::WARNING())
                                   : rec == "TIGHTEN" ? QString(ui::colors::POSITIVE())
                                                      : QString(ui::colors::TEXT_PRIMARY());
-            set_card("hft_mm_rec", rec, r_col);
+            set_card("hft_mm_rec", quant_lab::label(rec), r_col);
             status_label_->setText(tr("Bid: %1  Ask: %2  Edge: %3 bps/side")
                                        .arg(mm["bid_price"].toDouble(), 0, 'f', 4)
                                        .arg(mm["ask_price"].toDouble(), 0, 'f', 4)
@@ -1274,13 +1274,13 @@ void QuantModulePanel::render_result(const QString& command, const QJsonObject& 
             const QString cls_col = cls == "HIGH_RISK"  ? QString(ui::colors::NEGATIVE())
                                     : cls == "ELEVATED" ? QString(ui::colors::WARNING())
                                                         : QString(ui::colors::POSITIVE());
-            set_card("hft_tox_class", cls, cls_col);
+            set_card("hft_tox_class", quant_lab::label(cls), cls_col);
             const QString act_col = action == "WIDEN_SPREADS" || action == "STEP_BACK"
                                         ? QString(ui::colors::WARNING())
                                         : QString(ui::colors::POSITIVE());
-            set_card("hft_tox_action", QString(action).replace('_', ' '), act_col);
-            status_label_->setText(is_toxic ? tr("TOXIC FLOW DETECTED — score: %1 — %2").arg(score, 0, 'f', 1).arg(cls)
-                                            : tr("Flow clean — score: %1 — %2").arg(score, 0, 'f', 1).arg(cls));
+            set_card("hft_tox_action", quant_lab::label(action), act_col);
+            status_label_->setText(is_toxic ? tr("TOXIC FLOW DETECTED — score: %1 — %2").arg(score, 0, 'f', 1).arg(quant_lab::label(cls))
+                                            : tr("Flow clean — score: %1 — %2").arg(score, 0, 'f', 1).arg(quant_lab::label(cls)));
             return;
         }
 
@@ -1347,7 +1347,7 @@ void QuantModulePanel::render_result(const QString& command, const QJsonObject& 
                 const QString p_col = pres == "BUY"    ? QString(ui::colors::POSITIVE())
                                       : pres == "SELL" ? QString(ui::colors::NEGATIVE())
                                                        : QString(ui::colors::TEXT_PRIMARY());
-                set_card("hft_pressure_val", pres, p_col);
+                set_card("hft_pressure_val", quant_lab::label(pres), p_col);
                 set_card("hft_wmid_val", QString::number(bm["weighted_mid"].toDouble(), 'f', 4));
             }
             if (payload.contains("market_making") && !sub_error(payload["market_making"].toObject(), tr("Quotes"),
@@ -1360,7 +1360,7 @@ void QuantModulePanel::render_result(const QString& command, const QJsonObject& 
                          QString(ui::colors::NEGATIVE()));
                 set_card("hft_mm_qspread", QString::number(mm["quoted_spread_bps"].toDouble(), 'f', 3) + tr(" bps"));
                 set_card("hft_mm_edge", QString::number(mm["edge_per_side_bps"].toDouble(), 'f', 3) + tr(" bps"));
-                set_card("hft_mm_rec", mm["recommendation"].toString());
+                set_card("hft_mm_rec", quant_lab::label(mm["recommendation"].toString()));
             }
             if (payload.contains("toxic_flow") && !sub_error(payload["toxic_flow"].toObject(), tr("Toxic flow"),
                                                               {"hft_tox_pin", "hft_tox_vol", "hft_tox_impact",
@@ -1373,8 +1373,8 @@ void QuantModulePanel::render_result(const QString& command, const QJsonObject& 
                 set_card("hft_tox_pin", QString::number(sc, 'f', 1), col);
                 set_card("hft_tox_vol", QString::number(tf["vol_imbalance"].toDouble(), 'f', 4));
                 set_card("hft_tox_impact", QString::number(tf["price_impact_bps"].toDouble(), 'f', 2) + tr(" bps"));
-                set_card("hft_tox_class", tf["classification"].toString());
-                set_card("hft_tox_action", QString(tf["action"].toString()).replace('_', ' '));
+                set_card("hft_tox_class", quant_lab::label(tf["classification"].toString()));
+                set_card("hft_tox_action", quant_lab::label(tf["action"].toString()));
             }
             if (payload.contains("slippage")) {
                 if (sub_error(payload["slippage"].toObject(), tr("Slippage"),
@@ -1423,12 +1423,12 @@ void QuantModulePanel::render_result(const QString& command, const QJsonObject& 
             tile(tr("SPREAD"), bm.contains("spread_bps") ? tr("%1 bps").arg(bm["spread_bps"].toDouble(), 0, 'f', 3) : dash,
                  HTone::Neutral);
             const QString pres = bm["pressure"].toString();
-            tile(tr("PRESSURE"), pres.isEmpty() ? dash : pres,
+            tile(tr("PRESSURE"), pres.isEmpty() ? dash : quant_lab::label(pres),
                  pres == QLatin1String("BUY") ? HTone::Positive : pres == QLatin1String("SELL") ? HTone::Negative
                                                                                                 : HTone::Neutral);
             tile(tr("TOXICITY"),
                  tf.contains("toxicity_score") && !tf.contains("error")
-                     ? tr("%1 · %2").arg(tf["toxicity_score"].toDouble(), 0, 'f', 1).arg(tf["classification"].toString())
+                     ? tr("%1 · %2").arg(tf["toxicity_score"].toDouble(), 0, 'f', 1).arg(quant_lab::label(tf["classification"].toString()))
                      : dash,
                  tf["toxicity_score"].toDouble() > 60 ? HTone::Warning : HTone::Neutral);
             tile(tr("SLIPPAGE"),
@@ -1551,7 +1551,7 @@ void QuantModulePanel::render_result(const QString& command, const QJsonObject& 
                         const QString badge_color = (status == "completed") ? ui::colors::SUCCESS()
                                                     : (status == "failed")  ? ui::colors::DANGER()
                                                                             : ui::colors::WARNING();
-                        auto* badge = new QLabel(status.toUpper(), top);
+                        auto* badge = new QLabel(quant_lab::label(status), top);
                         badge->setStyleSheet(QString("color:%1;background:transparent;border:none;"
                                                      "font-size:" + fincept::ui::fonts::px(-4) + "px;font-weight:700;")
                                                  .arg(badge_color));

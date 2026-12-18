@@ -8,6 +8,7 @@
 #include "services/notebooks/NotebookLibraryService.h"
 #include "ui/widgets/ThemeHelpers.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QEvent>
 #include <QFile>
@@ -34,6 +35,109 @@ namespace fincept::screens {
 using services::NotebookCatalogEntry;
 using services::NotebookLibraryService;
 
+QString nb_template_label(const QString& source) {
+    // Keep the manifest and search aliases in English. Mark only built-in labels for lupdate.
+    static constexpr const char* labels[] = {
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Time Value of Money"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Present value, future value, NPV and IRR from first principles — the "
+                                               "math behind every valuation, using only the Python standard library."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Financial Statement Ratios"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Turn an income statement and balance sheet into liquidity, "
+                                               "profitability and leverage ratios with a tidy pandas DataFrame."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Inflation & Real Returns"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Read a CPI series, compute inflation, and learn why nominal returns "
+                                               "lie — real vs nominal and the Rule of 72."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Yield Curve & Recession Signal"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Build a Treasury yield curve, interpolate missing tenors with numpy, "
+                                               "and detect the 10y-2y inversion that precedes recessions."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Your First Watchlist & Returns"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Build a watchlist, compute daily returns and volatility, and rank "
+                                               "winners and losers — pure standard library."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Moving Average Crossover Backtest"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Backtest a fast/slow SMA crossover strategy on a price series, build "
+                                               "the equity curve, and measure return, drawdown and Sharpe."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Dollar-Cost Averaging Simulator"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Simulate dollar-cost averaging vs a lump-sum investment over a "
+                                               "volatile market and see which wins and why."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Dividend Growth & DRIP Compounding"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Model a dividend reinvestment plan (DRIP) with growing dividends and "
+                                               "watch compounding snowball over decades with pandas."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Portfolio Weights & Returns"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Allocate weights across assets, compute the weighted portfolio return, "
+                                               "and see how drift forces rebalancing."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Mean-Variance Optimization"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Build the efficient frontier: covariance, thousands of simulated "
+                                               "portfolios with numpy, and the max-Sharpe and min-volatility picks."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Monte Carlo Price Simulation"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Simulate thousands of Geometric Brownian Motion price paths with "
+                                               "numpy, build a percentile cone, and estimate Value at Risk."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Pairs Trading: Spread Z-Score"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Estimate a hedge ratio by least squares, build the spread z-score, and "
+                                               "generate mean-reversion entry/exit signals with a simple P&L."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Prices, Returns & Drawdowns"),
+        QT_TRANSLATE_NOOP(
+            "NotebookTemplates",
+            "Download real daily prices for any symbol, chart them with 50/200-day moving averages, study the return "
+            "distribution and drawdowns, and summarise CAGR, volatility, Sharpe and max drawdown."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Portfolio Returns & Risk vs a Benchmark"),
+        QT_TRANSLATE_NOOP("NotebookTemplates",
+                          "Weight a basket of real tickers, grow $10,000 against SPY, and measure return, volatility, "
+                          "Sharpe, beta, max drawdown, tracking error, correlations and rolling volatility."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Factor Regression with ETF Proxies"),
+        QT_TRANSLATE_NOOP("NotebookTemplates",
+                          "Explain a stock's returns with market, size, value and momentum factors built from ETFs, "
+                          "using OLS with Newey-West errors, plus a rolling 126-day market beta."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Trend-Following Backtest on Real Prices"),
+        QT_TRANSLATE_NOOP("NotebookTemplates",
+                          "Backtest a 50/200-day moving-average crossover on real prices with next-day execution and "
+                          "per-trade costs, compare it with buy & hold, and list every trade."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Data Connectors from a Notebook"),
+        QT_TRANSLATE_NOOP("NotebookTemplates",
+                          "Call the terminal's data connectors from Python: live quotes and price history from Yahoo, "
+                          "FX rates and crypto from keyless sources, error handling, and the connector catalogue."),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Finance"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Economics"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Trading"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Investing"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Portfolio"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Quant"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Markets"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Data"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Beginner"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Intermediate"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "Hard"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "prices"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "returns"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "drawdown"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "portfolio"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "risk"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "beta"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "correlation"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "benchmark"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "factors"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "regression"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "backtest"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "trend"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "costs"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "connectors"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "quotes"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "fx"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "crypto"),
+        QT_TRANSLATE_NOOP("NotebookTemplates", "moving-average"),
+    };
+    for (const auto* label : labels)
+        if (source == QString::fromUtf8(label))
+            return QCoreApplication::translate("NotebookTemplates", label);
+    return source;
+}
+
+QStringList nb_template_tags(const QStringList& tags) {
+    QStringList result;
+    for (const auto& tag : tags)
+        result << nb_template_label(tag);
+    return result;
+}
+
 namespace {
 
 constexpr int kRoleKind = Qt::UserRole + 1;  ///< "template" | "path" | "section"
@@ -56,7 +160,7 @@ QVector<int> ordered_catalog() {
 }
 
 QString template_meta(const NotebookCatalogEntry& e) {
-    QStringList parts{e.category.toUpper(), e.difficulty.toUpper(),
+    QStringList parts{nb_template_label(e.category).toUpper(), nb_template_label(e.difficulty).toUpper(),
                       NotebookLibraryPanel::tr("~%1 MIN").arg(e.est_minutes)};
     if (!e.requirements.isEmpty())
         parts << e.requirements;
@@ -194,16 +298,19 @@ void NotebookLibraryPanel::rebuild() {
     QMap<QString, QTreeWidgetItem*> by_category;
     for (const int i : ordered_catalog()) {
         const NotebookCatalogEntry& e = cat[i];
-        const QString key = e.featured ? tr("FEATURED") : e.category.toUpper();
+        const QString key = e.featured ? tr("FEATURED") : nb_template_label(e.category).toUpper();
         QTreeWidgetItem*& s = by_category[key];
         if (!s)
             s = section(tr("TEMPLATES · %1").arg(key));
-        auto* it = new QTreeWidgetItem(s, {e.title});
+        auto* it = new QTreeWidgetItem(s, {nb_template_label(e.title)});
         it->setData(0, kRoleKind, QStringLiteral("template"));
         it->setData(0, kRoleValue, i);
         it->setData(0, kRoleSearch,
-                    QStringList{e.title, e.category, e.difficulty, e.summary, e.tags.join(QLatin1Char(' '))}.join(' '));
-        it->setToolTip(0, e.summary);
+                    QStringList{e.title, e.category, e.difficulty, e.summary, e.tags.join(' '), it->text(0),
+                                nb_template_label(e.category), nb_template_label(e.difficulty),
+                                nb_template_label(e.summary), nb_template_tags(e.tags).join(' ')}
+                        .join(' '));
+        it->setToolTip(0, nb_template_label(e.summary));
     }
     const auto saved = lib.saved_notebooks();
     if (!saved.isEmpty()) {
@@ -215,7 +322,7 @@ void NotebookLibraryPanel::rebuild() {
             QString label = f.name;
             if (f.from_template)
                 if (const NotebookCatalogEntry* t = lib.template_for(f.path))
-                    label = tr("%1 (your copy)").arg(t->title);
+                    label = tr("%1 (your copy)").arg(nb_template_label(t->title));
             auto* it = new QTreeWidgetItem(s, {label});
             it->setData(0, kRoleKind, QStringLiteral("path"));
             it->setData(0, kRoleValue, f.path);
@@ -261,12 +368,12 @@ void NotebookLibraryPanel::show_preview(QTreeWidgetItem* item) {
         if (i < 0 || i >= cat.size())
             return;
         const NotebookCatalogEntry& e = cat[i];
-        preview_title_->setText(e.title);
+        preview_title_->setText(nb_template_label(e.title));
         preview_meta_->setText(template_meta(e));
         heads = headings_of(lib.asset_path(e), 6);
-        QString text = e.summary;
+        QString text = nb_template_label(e.summary);
         if (!e.tags.isEmpty())
-            text += QStringLiteral("\n") + tr("Tags: %1").arg(e.tags.join(QStringLiteral(", ")));
+            text += QStringLiteral("\n") + tr("Tags: %1").arg(nb_template_tags(e.tags).join(QStringLiteral(", ")));
         if (!heads.isEmpty())
             text += QStringLiteral("\n") + tr("Sections: %1").arg(heads.join(QStringLiteral(" · ")));
         preview_text_->setText(text);
@@ -428,7 +535,8 @@ void NotebookStartView::build_cards() {
         card->setCursor(Qt::PointingHandCursor);
         card->setProperty("catalog_index", i);
         card->installEventFilter(this);
-        card->setToolTip(tr("Open your own copy of \"%1\". Nothing runs until you run it.").arg(e.title));
+        card->setToolTip(
+            tr("Open your own copy of \"%1\". Nothing runs until you run it.").arg(nb_template_label(e.title)));
         auto* cv = new QVBoxLayout(card);
         cv->setContentsMargins(12, 10, 12, 10);
         cv->setSpacing(6);
@@ -441,8 +549,8 @@ void NotebookStartView::build_cards() {
                 l->setProperty("tone", QStringLiteral("accent"));
             chips->addWidget(l);
         };
-        chip(e.category.toUpper(), true);
-        chip(e.difficulty.toUpper(), false);
+        chip(nb_template_label(e.category).toUpper(), true);
+        chip(nb_template_label(e.difficulty).toUpper(), false);
         if (e.network)
             chip(tr("LIVE DATA"), false);
         chips->addStretch(1);
@@ -450,18 +558,20 @@ void NotebookStartView::build_cards() {
         mins->setObjectName(QStringLiteral("nbDim"));
         chips->addWidget(mins);
         cv->addLayout(chips);
-        auto* title = new QLabel(e.title, card);
+        auto* title = new QLabel(nb_template_label(e.title), card);
         title->setObjectName(QStringLiteral("nbCardTitle"));
         title->setWordWrap(true);
         cv->addWidget(title);
-        auto* summary = new QLabel(e.summary, card);
+        auto* summary = new QLabel(nb_template_label(e.summary), card);
         summary->setObjectName(QStringLiteral("nbCardText"));
         summary->setWordWrap(true);
         cv->addWidget(summary);
         cv->addStretch(1);
         auto* foot = new QHBoxLayout;
-        auto* req = new QLabel(e.tags.isEmpty() ? e.requirements : e.tags.join(QStringLiteral(" · ")), card);
+        auto* req =
+            new QLabel(e.tags.isEmpty() ? e.requirements : nb_template_tags(e.tags).join(QStringLiteral(" · ")), card);
         req->setObjectName(QStringLiteral("nbDim"));
+        req->setWordWrap(true);
         foot->addWidget(req, 1);
         auto* open = new QPushButton(tr("OPEN"), card);
         open->setObjectName(QStringLiteral("nbPrimary"));

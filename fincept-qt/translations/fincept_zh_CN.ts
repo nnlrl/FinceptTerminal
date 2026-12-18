@@ -5186,6 +5186,14 @@ Yahoo 原始科目“%2” · %3</translation>
         <source>OPEN</source>
         <translation>打开</translation>
     </message>
+    <message>
+        <source>UPLOADED</source>
+        <translation>已上传</translation>
+    </message>
+    <message>
+        <source>REPORT BUILDER</source>
+        <translation>报告生成器</translation>
+    </message>
 </context>
 <context>
     <name>FnoChainState</name>
@@ -7362,6 +7370,10 @@ Technical details are in the log file:
         <source>HIDE</source>
         <translation>隐藏</translation>
     </message>
+    <message>
+        <source>base case</source>
+        <translation>基准情景</translation>
+    </message>
 </context>
 <context>
     <name>QuantLibChoice</name>
@@ -7521,6 +7533,102 @@ Technical details are in the log file:
     <message>
         <source>%1 · Fincept's hosted model, many calls per run · %2 on your plan</source>
         <translation>%1 · 每次运行多次调用 Fincept 托管模型 · 当前套餐价格为 %2</translation>
+    </message>
+    <message>
+        <source>Efficient frontier</source>
+        <translation>有效前沿</translation>
+    </message>
+    <message>
+        <source>There is no market dataset yet. Use BUILD FROM YAHOO in the dataset bar above, or DOWNLOAD QLIB DATASET (Model Library &gt; Browse) for the public 1999-2020 data.</source>
+        <translation>暂无行情数据集。请在上方数据集栏点击“从 Yahoo 构建”，或在“模型库 → 浏览”点击“下载 Qlib 数据集”获取 1999–2020 年公开数据。</translation>
+    </message>
+    <message>
+        <source>YES</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>NO</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>With a ticker as the source, the signal is the 20-day momentum (close / close 20 days earlier − 1) and the return is the next day's return: the report scores momentum as a one-day predictor.</source>
+        <translation>使用证券行情时，以 20 日动量（收盘价 / 20 日前收盘价 − 1）为信号，以次日收益率为目标。报告评估动量对次日收益率的预测能力。</translation>
+    </message>
+    <message>
+        <source>window ending obs %1</source>
+        <translation>窗口截至第 %1 个观测值</translation>
+    </message>
+    <message>
+        <source>obs %1</source>
+        <translation>第 %1 个观测值</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>No data points in this result.</source>
+        <translation>结果中没有数据点。</translation>
+    </message>
+    <message>
+        <source>ALL %1 POINTS  ·  NEWEST FIRST</source>
+        <translation>全部 %1 个点 · 最新在前</translation>
+    </message>
+    <message>
+        <source>LATEST %1 OF %2 POINTS  ·  NEWEST FIRST  ·  FULL SERIES IN THE CHART</source>
+        <translation>共 %2 个点，显示最近 %1 个 · 最新在前 · 完整序列见图</translation>
+    </message>
+    <message>
+        <source>last</source>
+        <translation>最新值</translation>
+    </message>
+    <message>
+        <source>Last actual</source>
+        <translation>最近实际值</translation>
+    </message>
+    <message>
+        <source>Actual</source>
+        <translation>实际值</translation>
+    </message>
+    <message>
+        <source>Fitted (in-sample)</source>
+        <translation>拟合值（样本内）</translation>
+    </message>
+    <message>
+        <source>Forecast</source>
+        <translation>预测值</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>DRAWDOWN</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Max Sharpe</source>
+        <translation>最大夏普比率</translation>
+    </message>
+    <message>
+        <source>Min variance</source>
+        <translation>最小方差</translation>
+    </message>
+    <message>
+        <source>Volatility (%)</source>
+        <translation>波动率（%）</translation>
+    </message>
+    <message>
+        <source>Return (%)</source>
+        <translation>收益率（%）</translation>
+    </message>
+    <message>
+        <source>ASSETS</source>
+        <translation>资产</translation>
     </message>
 </context>
 <context>
@@ -15527,6 +15635,166 @@ Direct download: %1
         <source>READY</source>
         <translation>就绪</translation>
     </message>
+    <message>
+        <source>Statsmodels</source>
+        <translation>Statsmodels</translation>
+    </message>
+    <message>
+        <source>Quant module list</source>
+        <translation>量化模块列表</translation>
+    </message>
+    <message>
+        <source>Factor discovery</source>
+        <translation>因子挖掘</translation>
+    </message>
+    <message>
+        <source>Model library</source>
+        <translation>模型库</translation>
+    </message>
+    <message>
+        <source>Quant Lab backtesting</source>
+        <translation>量化实验室回测</translation>
+    </message>
+    <message>
+        <source>Live signals</source>
+        <translation>实时信号</translation>
+    </message>
+    <message>
+        <source>Deep research agent</source>
+        <translation>深度研究智能体</translation>
+    </message>
+    <message>
+        <source>Reinforcement learning trading</source>
+        <translation>强化学习交易</translation>
+    </message>
+    <message>
+        <source>Online learning</source>
+        <translation>在线学习</translation>
+    </message>
+    <message>
+        <source>Meta learning</source>
+        <translation>元学习</translation>
+    </message>
+    <message>
+        <source>High-frequency trading</source>
+        <translation>高频交易</translation>
+    </message>
+    <message>
+        <source>Rolling retraining</source>
+        <translation>滚动再训练</translation>
+    </message>
+    <message>
+        <source>Deep learning models</source>
+        <translation>深度学习模型</translation>
+    </message>
+    <message>
+        <source>Feature engineering</source>
+        <translation>特征工程</translation>
+    </message>
+    <message>
+        <source>Portfolio optimization</source>
+        <translation>投资组合优化</translation>
+    </message>
+    <message>
+        <source>Factor evaluation</source>
+        <translation>因子评估</translation>
+    </message>
+    <message>
+        <source>Quant strategy builder</source>
+        <translation>量化策略构建器</translation>
+    </message>
+    <message>
+        <source>Data processors</source>
+        <translation>数据处理器</translation>
+    </message>
+    <message>
+        <source>Quant reports</source>
+        <translation>量化报告</translation>
+    </message>
+    <message>
+        <source>CFA quant methods</source>
+        <translation>CFA 量化方法</translation>
+    </message>
+    <message>
+        <source>GS Quant risk</source>
+        <translation>GS Quant 风险分析</translation>
+    </message>
+    <message>
+        <source>Functime forecasting</source>
+        <translation>Functime 预测</translation>
+    </message>
+    <message>
+        <source>Fortitudo portfolio tools</source>
+        <translation>Fortitudo 投资组合工具</translation>
+    </message>
+    <message>
+        <source>GluonTS forecasting</source>
+        <translation>GluonTS 预测</translation>
+    </message>
+    <message>
+        <source>OLS regression</source>
+        <translation>OLS 回归</translation>
+    </message>
+    <message>
+        <source>ARIMA forecast</source>
+        <translation>ARIMA 预测</translation>
+    </message>
+    <message>
+        <source>Stationarity test</source>
+        <translation>平稳性检验</translation>
+    </message>
+    <message>
+        <source>Granger causality</source>
+        <translation>格兰杰因果检验</translation>
+    </message>
+    <message>
+        <source>Value at risk</source>
+        <translation>风险价值（VaR）</translation>
+    </message>
+    <message>
+        <source>Option Greeks calculator</source>
+        <translation>期权希腊值计算器</translation>
+    </message>
+    <message>
+        <source>Crisis stress test</source>
+        <translation>危机情景压力测试</translation>
+    </message>
+    <message>
+        <source>Efficient frontier</source>
+        <translation>有效前沿</translation>
+    </message>
+    <message>
+        <source>CVaR optimization</source>
+        <translation>CVaR 优化</translation>
+    </message>
+    <message>
+        <source>Black-Litterman</source>
+        <translation>Black-Litterman</translation>
+    </message>
+    <message>
+        <source>Anomaly detection</source>
+        <translation>异常检测</translation>
+    </message>
+    <message>
+        <source>Seasonality decomposition</source>
+        <translation>季节性分解</translation>
+    </message>
+    <message>
+        <source>Probabilistic forecast</source>
+        <translation>概率预测</translation>
+    </message>
+    <message>
+        <source>Technical indicator lab</source>
+        <translation>技术指标实验室</translation>
+    </message>
+    <message>
+        <source>Order book analytics</source>
+        <translation>订单簿分析</translation>
+    </message>
+    <message>
+        <source>AI Quant Lab</source>
+        <translation>AI 量化实验室</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::AboutScreen</name>
@@ -23041,6 +23309,120 @@ Free key at: data.bls.gov/registrationEngine/</source>
         <source>Empty markdown cell — click to edit</source>
         <translation>空 Markdown 单元格 — 点击编辑</translation>
     </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1m %2s</source>
+        <translation>%1 分 %2 秒</translation>
+    </message>
+    <message>
+        <source>Rendered markdown — double-click or press Enter to edit</source>
+        <translation>已渲染的 Markdown，双击或按 Enter 编辑</translation>
+    </message>
+    <message>
+        <source>Run #%1 of this kernel session</source>
+        <translation>本次内核会话中的第 %1 次运行</translation>
+    </message>
+    <message>
+        <source>Not run in this session</source>
+        <translation>本次会话中尚未运行</translation>
+    </message>
+    <message>
+        <source>Markdown cell</source>
+        <translation>Markdown 单元格</translation>
+    </message>
+    <message>
+        <source>QUEUED</source>
+        <translation>排队中</translation>
+    </message>
+    <message>
+        <source>Waiting for the cells before it to finish</source>
+        <translation>等待前面的单元格运行完毕</translation>
+    </message>
+    <message>
+        <source>Running — Esc then I, I (or the stop button) interrupts it</source>
+        <translation>正在运行，按 Esc 后连按两次 I，或点击停止按钮可中断</translation>
+    </message>
+    <message>
+        <source>Finished in %1</source>
+        <translation>已完成，耗时 %1</translation>
+    </message>
+    <message>
+        <source>✕ ERROR</source>
+        <translation>✕ 错误</translation>
+    </message>
+    <message>
+        <source>Failed after %1</source>
+        <translation>运行 %1 后失败</translation>
+    </message>
+    <message>
+        <source>■ STOPPED</source>
+        <translation>■ 已停止</translation>
+    </message>
+    <message>
+        <source>Interrupted after %1</source>
+        <translation>运行 %1 后中断</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>代码</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>▸  %1 hidden — %2</source>
+        <translation>▸  已隐藏%1 — %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>▸  Output hidden — %n item(s). Click to show.</source>
+        <translation>
+            <numerusform>▸  已隐藏 %n 项输出。点击显示。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty text cell — double-click or press Enter to write</source>
+        <translation>空文本单元格，双击或按 Enter 输入</translation>
+    </message>
+    <message>
+        <source>Render this text cell (Ctrl+Enter)</source>
+        <translation>渲染此文本单元格（Ctrl+Enter）</translation>
+    </message>
+    <message>
+        <source>Run this cell (Ctrl+Enter)</source>
+        <translation>运行此单元格（Ctrl+Enter）</translation>
+    </message>
+    <message>
+        <source>Move up (Alt+Up)</source>
+        <translation>上移（Alt+Up）</translation>
+    </message>
+    <message>
+        <source>Move down (Alt+Down)</source>
+        <translation>下移（Alt+Down）</translation>
+    </message>
+    <message>
+        <source>Turn into a code cell (Y)</source>
+        <translation>转为代码单元格（Y）</translation>
+    </message>
+    <message>
+        <source>Turn into a text (markdown) cell (M)</source>
+        <translation>转为文本单元格（Markdown，M）</translation>
+    </message>
+    <message>
+        <source>Delete this cell (D, D) — undo from the status bar</source>
+        <translation>删除此单元格（D, D），可在状态栏撤销</translation>
+    </message>
+    <message>
+        <source>More: run above / below, insert, collapse, rename, copy…</source>
+        <translation>更多：运行上方或下方单元格、插入、折叠、重命名、复制…</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::CensusPanel</name>
@@ -23432,6 +23814,608 @@ CFTC 数据免费 — 无需 API 密钥</translation>
     <message>
         <source>KERNEL: BUSY</source>
         <translation>KERNEL：忙碌</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1m %2s</source>
+        <translation>%1 分 %2 秒</translation>
+    </message>
+    <message>
+        <source>The kernel stopped: %1</source>
+        <translation>内核已停止：%1</translation>
+    </message>
+    <message>
+        <source>Notebook cells — command mode: arrows select, Enter edits</source>
+        <translation>笔记本单元格 — 命令模式下用方向键选择，按 Enter 编辑</translation>
+    </message>
+    <message>
+        <source>The kernel is busy; show %1 again when the cell finishes.</source>
+        <translation>内核正忙，请在单元格运行完毕后重新查看 %1。</translation>
+    </message>
+    <message>
+        <source>Opening another notebook</source>
+        <translation>打开其他笔记本</translation>
+    </message>
+    <message>
+        <source>Could not open a notebook from:
+%1
+
+%2</source>
+        <translation>无法从以下位置打开笔记本：
+%1
+
+%2</translation>
+    </message>
+    <message>
+        <source>The file is not a notebook (.ipynb, nbformat 3 or 4): %1</source>
+        <translation>文件不是有效的笔记本（.ipynb，nbformat 3 或 4）：%1</translation>
+    </message>
+    <message>
+        <source>Creating a new notebook</source>
+        <translation>新建笔记本</translation>
+    </message>
+    <message>
+        <source># Untitled notebook
+
+What this notebook is for, and where its data comes from.</source>
+        <translation># 未命名笔记本
+
+在此说明笔记本的用途和数据来源。</translation>
+    </message>
+    <message>
+        <source>Closing the notebook</source>
+        <translation>关闭笔记本</translation>
+    </message>
+    <message>
+        <source>Notebooks (*.ipynb);;All files (*)</source>
+        <translation>笔记本 (*.ipynb);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Opening this template</source>
+        <translation>打开此模板</translation>
+    </message>
+    <message>
+        <source>Open Template</source>
+        <translation>打开模板</translation>
+    </message>
+    <message>
+        <source>Could not open "%1".
+
+%2</source>
+        <translation>无法打开“%1”。
+
+%2</translation>
+    </message>
+    <message>
+        <source>The bundled notebook is missing from this build.</source>
+        <translation>当前版本缺少此内置笔记本。</translation>
+    </message>
+    <message>
+        <source>Opened your copy of "%1". Nothing has run — press Ctrl+Shift+Enter to run it all.</source>
+        <translation>已打开“%1”的个人副本。尚未运行任何代码，按 Ctrl+Shift+Enter 全部运行。</translation>
+    </message>
+    <message>
+        <source>Restoring the unsaved notebook</source>
+        <translation>恢复未保存的笔记本</translation>
+    </message>
+    <message>
+        <source>The unsaved notebook could not be read.</source>
+        <translation>无法读取未保存的笔记本。</translation>
+    </message>
+    <message>
+        <source>Restored the notebook you had not saved (%1). Save it to keep it.</source>
+        <translation>已恢复未保存的笔记本（%1）。请保存以保留内容。</translation>
+    </message>
+    <message>
+        <source>This notebook</source>
+        <translation>此笔记本</translation>
+    </message>
+    <message>
+        <source>Unsaved Changes</source>
+        <translation>未保存的更改</translation>
+    </message>
+    <message>
+        <source>%1 has unsaved changes.</source>
+        <translation>%1 有未保存的更改。</translation>
+    </message>
+    <message>
+        <source>%1 will discard them.</source>
+        <translation>%1 将丢弃这些更改。</translation>
+    </message>
+    <message>
+        <source>Save Notebook As</source>
+        <translation>笔记本另存为</translation>
+    </message>
+    <message>
+        <source>Notebooks (*.ipynb)</source>
+        <translation>笔记本 (*.ipynb)</translation>
+    </message>
+    <message>
+        <source>Could not write to:
+%1
+
+%2</source>
+        <translation>无法写入以下位置：
+%1
+
+%2</translation>
+    </message>
+    <message>
+        <source>Export as Python Script</source>
+        <translation>导出为 Python 脚本</translation>
+    </message>
+    <message>
+        <source>Python scripts (*.py)</source>
+        <translation>Python 脚本 (*.py)</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Exported %1</source>
+        <translation>已导出 %1</translation>
+    </message>
+    <message>
+        <source>Export as HTML</source>
+        <translation>导出为 HTML</translation>
+    </message>
+    <message>
+        <source>HTML pages (*.html)</source>
+        <translation>HTML 页面 (*.html)</translation>
+    </message>
+    <message>
+        <source>Exported %1 with its saved outputs</source>
+        <translation>已导出 %1 及其已保存的输出</translation>
+    </message>
+    <message>
+        <source>Cell %1%2  ·  output %3</source>
+        <translation>单元格 %1%2  ·  输出 %3</translation>
+    </message>
+    <message>
+        <source>This cell is running — stop it (I, I) before deleting it.</source>
+        <translation>此单元格正在运行，请先按两次 I 停止，再删除。</translation>
+    </message>
+    <message>
+        <source>Cell deleted.</source>
+        <translation>已删除单元格。</translation>
+    </message>
+    <message>
+        <source>UNDO</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Cell copied — V pastes it below the selected cell.</source>
+        <translation>已复制单元格，按 V 可粘贴到所选单元格下方。</translation>
+    </message>
+    <message>
+        <source>Name shown in the outline (empty = its first line):</source>
+        <translation>大纲中的名称（留空则使用首行）：</translation>
+    </message>
+    <message>
+        <source>Render text	Ctrl+Enter</source>
+        <translation>渲染文本	Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run cell	Ctrl+Enter</source>
+        <translation>运行单元格	Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run all above</source>
+        <translation>运行上方所有单元格</translation>
+    </message>
+    <message>
+        <source>Run this cell and all below</source>
+        <translation>运行当前及下方所有单元格</translation>
+    </message>
+    <message>
+        <source>Insert code cell above	A</source>
+        <translation>在上方插入代码单元格	A</translation>
+    </message>
+    <message>
+        <source>Insert code cell below	B</source>
+        <translation>在下方插入代码单元格	B</translation>
+    </message>
+    <message>
+        <source>Insert text cell below</source>
+        <translation>在下方插入文本单元格</translation>
+    </message>
+    <message>
+        <source>Make it a code cell	Y</source>
+        <translation>转为代码单元格	Y</translation>
+    </message>
+    <message>
+        <source>Make it a text (markdown) cell	M</source>
+        <translation>转为文本单元格（Markdown）	M</translation>
+    </message>
+    <message>
+        <source>Hide the code</source>
+        <translation>隐藏代码</translation>
+    </message>
+    <message>
+        <source>Show the code</source>
+        <translation>显示代码</translation>
+    </message>
+    <message>
+        <source>Hide the output	O</source>
+        <translation>隐藏输出	O</translation>
+    </message>
+    <message>
+        <source>Show the output	O</source>
+        <translation>显示输出	O</translation>
+    </message>
+    <message>
+        <source>Clear the output</source>
+        <translation>清空输出</translation>
+    </message>
+    <message>
+        <source>Rename…	F2</source>
+        <translation>重命名…	F2</translation>
+    </message>
+    <message>
+        <source>Copy cell	C</source>
+        <translation>复制单元格	C</translation>
+    </message>
+    <message>
+        <source>Cut cell	X</source>
+        <translation>剪切单元格	X</translation>
+    </message>
+    <message>
+        <source>Paste below	V</source>
+        <translation>在下方粘贴	V</translation>
+    </message>
+    <message>
+        <source>Move up	Alt+Up</source>
+        <translation>上移	Alt+Up</translation>
+    </message>
+    <message>
+        <source>Move down	Alt+Down</source>
+        <translation>下移	Alt+Down</translation>
+    </message>
+    <message>
+        <source>Delete cell	D, D</source>
+        <translation>删除单元格	D, D</translation>
+    </message>
+    <message>
+        <source>Load Prices for a Symbol</source>
+        <translation>加载标的价格</translation>
+    </message>
+    <message>
+        <source>Find the instrument — stocks, ETFs, indices, FX, crypto, futures:</source>
+        <translation>查找标的（股票、ETF、指数、外汇、加密货币、期货）：</translation>
+    </message>
+    <message>
+        <source>Symbol or name, e.g. AAPL, Reliance, EUR/USD, BTC</source>
+        <translation>代码或名称，例如 AAPL、Reliance、EUR/USD、BTC</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>No market data symbol is known for this instrument.</source>
+        <translation>未找到该标的对应的行情代码。</translation>
+    </message>
+    <message>
+        <source>Snippet inserted — nothing ran. Ctrl+Enter runs it.</source>
+        <translation>已插入代码片段，尚未运行。按 Ctrl+Enter 运行。</translation>
+    </message>
+    <message>
+        <source>Python is not ready</source>
+        <translation>Python 尚未就绪</translation>
+    </message>
+    <message>
+        <source>[output truncated — only the first 2 MB were kept]
+</source>
+        <translation>[输出已截断，仅保留前 2 MB]
+</translation>
+    </message>
+    <message>
+        <source>Last run %1</source>
+        <translation>上次运行耗时 %1</translation>
+    </message>
+    <message>
+        <source>Last run failed after %1</source>
+        <translation>上次运行在 %1 后失败</translation>
+    </message>
+    <message>
+        <source>Last run hit the time limit</source>
+        <translation>上次运行已超时</translation>
+    </message>
+    <message>
+        <source>Last run interrupted after %1</source>
+        <translation>上次运行在 %1 后中断</translation>
+    </message>
+    <message>
+        <source>The kernel was restarted — run the cells above again to restore their variables.</source>
+        <translation>内核已重启，请重新运行上方单元格以恢复变量。</translation>
+    </message>
+    <message>
+        <source>RUN ABOVE</source>
+        <translation>运行上方单元格</translation>
+    </message>
+    <message>
+        <source>Stopped at the first error</source>
+        <translation>遇到第一个错误后已停止</translation>
+    </message>
+    <message>
+        <source>Stopped</source>
+        <translation>已停止</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 — %n queued cell(s) not run.</source>
+        <translation>
+            <numerusform>%1 — 队列中有 %n 个单元格未运行。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Interrupting…</source>
+        <translation>正在中断…</translation>
+    </message>
+    <message>
+        <source>Restart Kernel</source>
+        <translation>重启内核</translation>
+    </message>
+    <message>
+        <source>Restart the kernel? Its variables are lost; the outputs on the page stay.</source>
+        <translation>确定重启内核吗？变量将丢失，页面上的输出会保留。</translation>
+    </message>
+    <message>
+        <source>Kernel restarted — a fresh Python session, no variables.</source>
+        <translation>内核已重启，新 Python 会话中的变量已清空。</translation>
+    </message>
+    <message>
+        <source>Switch Environment</source>
+        <translation>切换环境</translation>
+    </message>
+    <message>
+        <source>Switching to %1 restarts the kernel; its variables are lost.</source>
+        <translation>切换到 %1 将重启内核，所有变量都会丢失。</translation>
+    </message>
+    <message>
+        <source>The kernel is busy running a cell; ask again (Ctrl+I) when it finishes.</source>
+        <translation>内核正在运行单元格，请在运行完成后重新查询（Ctrl+I）。</translation>
+    </message>
+    <message>
+        <source>Help comes from the live kernel. Run a cell first — the one that imports or defines %1 — then press Ctrl+I again.</source>
+        <translation>帮助内容由当前内核提供。请先运行导入或定义 %1 的单元格，再按 Ctrl+I。</translation>
+    </message>
+    <message>
+        <source>no matches</source>
+        <translation>无匹配结果</translation>
+    </message>
+    <message>
+        <source>PY %1 · %2</source>
+        <translation>Python %1 · %2</translation>
+    </message>
+    <message>
+        <source>PY · %1</source>
+        <translation>Python · %1</translation>
+    </message>
+    <message>
+        <source>PYTHON INSTALLING</source>
+        <translation>正在安装 Python</translation>
+    </message>
+    <message>
+        <source>PYTHON NOT SET UP</source>
+        <translation>尚未配置 Python</translation>
+    </message>
+    <message>
+        <source>OFF</source>
+        <translation>未启动</translation>
+    </message>
+    <message>
+        <source>The kernel starts when you run a cell and keeps your variables until it is restarted.</source>
+        <translation>运行单元格时内核自动启动，变量将保留至内核重启。</translation>
+    </message>
+    <message>
+        <source>STARTING</source>
+        <translation>正在启动</translation>
+    </message>
+    <message>
+        <source>Starting Python…</source>
+        <translation>正在启动 Python…</translation>
+    </message>
+    <message>
+        <source>IDLE</source>
+        <translation>空闲</translation>
+    </message>
+    <message>
+        <source>Ready. Variables are kept between cells.</source>
+        <translation>已就绪。变量可在单元格之间共享。</translation>
+    </message>
+    <message>
+        <source>BUSY</source>
+        <translation>忙碌</translation>
+    </message>
+    <message>
+        <source>Running a cell — I, I or STOP interrupts it.</source>
+        <translation>正在运行单元格，连按两次 I 或点击“停止”可中断。</translation>
+    </message>
+    <message>
+        <source>INTERRUPTING</source>
+        <translation>正在中断</translation>
+    </message>
+    <message>
+        <source>Waiting for the cell to stop.</source>
+        <translation>正在等待单元格停止。</translation>
+    </message>
+    <message>
+        <source>Environment %1 — click for environment, time limit, restart.</source>
+        <translation>环境 %1 — 点击可切换环境、设置时限或重启。</translation>
+    </message>
+    <message>
+        <source>KERNEL %1</source>
+        <translation>内核 %1</translation>
+    </message>
+    <message>
+        <source>numpy 1 environment: vectorbt, backtesting.py, bt, ffn, PyPortfolioOpt</source>
+        <translation>numpy 1 环境：vectorbt、backtesting.py、bt、ffn、PyPortfolioOpt</translation>
+    </message>
+    <message>
+        <source>Default environment: pandas, numpy 2, scipy, statsmodels, yfinance</source>
+        <translation>默认环境：pandas、numpy 2、scipy、statsmodels、yfinance</translation>
+    </message>
+    <message>
+        <source>Untitled notebook</source>
+        <translation>未命名笔记本</translation>
+    </message>
+    <message>
+        <source>Not saved yet — Ctrl+S saves it</source>
+        <translation>尚未保存，按 Ctrl+S 保存</translation>
+    </message>
+    <message>
+        <source>Save failed</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>New notebook</source>
+        <translation>新建笔记本</translation>
+    </message>
+    <message>
+        <source>Not saved yet</source>
+        <translation>尚未保存</translation>
+    </message>
+    <message>
+        <source>A recovery copy was kept at %1</source>
+        <translation>恢复副本已保存在 %1</translation>
+    </message>
+    <message>
+        <source>Ctrl+S saves it</source>
+        <translation>按 Ctrl+S 保存</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>未保存的更改</translation>
+    </message>
+    <message>
+        <source>Autosave is off — Ctrl+S</source>
+        <translation>自动保存已关闭，按 Ctrl+S 保存</translation>
+    </message>
+    <message>
+        <source>Saved automatically within a minute</source>
+        <translation>将在一分钟内自动保存</translation>
+    </message>
+    <message>
+        <source>Outputs not saved</source>
+        <translation>输出尚未保存</translation>
+    </message>
+    <message>
+        <source>Ctrl+S saves them</source>
+        <translation>按 Ctrl+S 保存输出</translation>
+    </message>
+    <message>
+        <source>Autosaved %1</source>
+        <translation>已自动保存 %1</translation>
+    </message>
+    <message>
+        <source>Saved %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>Saved</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <source>No notebook open</source>
+        <translation>未打开笔记本</translation>
+    </message>
+    <message>
+        <source>Cell %1 / %2  ·  %3 code  ·  %4 text</source>
+        <translation>单元格 %1 / %2  ·  代码 %3  ·  文本 %4</translation>
+    </message>
+    <message numerus="yes">
+        <source>Running cell %1 · %n queued</source>
+        <translation>
+            <numerusform>正在运行单元格 %1 · %n 个排队中</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Running cell %1</source>
+        <translation>正在运行单元格 %1</translation>
+    </message>
+    <message>
+        <source>Not run yet</source>
+        <translation>尚未运行</translation>
+    </message>
+    <message>
+        <source>LIBRARY</source>
+        <translation>笔记本库</translation>
+    </message>
+    <message>
+        <source>OUTLINE</source>
+        <translation>大纲</translation>
+    </message>
+    <message>
+        <source>VARIABLES</source>
+        <translation>变量</translation>
+    </message>
+    <message>
+        <source>Templates, recent and saved notebooks</source>
+        <translation>模板、最近打开及已保存的笔记本</translation>
+    </message>
+    <message>
+        <source>Headings and cells — click to jump</source>
+        <translation>标题和单元格，点击跳转</translation>
+    </message>
+    <message>
+        <source>Variables in the running kernel</source>
+        <translation>当前运行内核中的变量</translation>
+    </message>
+    <message>
+        <source>+  CODE</source>
+        <translation>+  代码</translation>
+    </message>
+    <message>
+        <source>Add a code cell at the end</source>
+        <translation>在末尾添加代码单元格</translation>
+    </message>
+    <message>
+        <source>+  TEXT</source>
+        <translation>+  文本</translation>
+    </message>
+    <message>
+        <source>Add a text (markdown) cell at the end</source>
+        <translation>在末尾添加文本单元格（Markdown）</translation>
+    </message>
+    <message>
+        <source>Code Editor</source>
+        <translation>代码编辑器</translation>
+    </message>
+    <message>
+        <source>Notebook library</source>
+        <translation>笔记本库</translation>
+    </message>
+    <message>
+        <source>Notebook outline</source>
+        <translation>笔记本大纲</translation>
+    </message>
+    <message>
+        <source>Notebook variables</source>
+        <translation>笔记本变量</translation>
+    </message>
+    <message>
+        <source>Notebook template</source>
+        <translation>笔记本模板</translation>
+    </message>
+    <message>
+        <source>Opens your own copy in the Code Editor; nothing runs</source>
+        <translation>在代码编辑器中打开个人副本，不会运行代码</translation>
+    </message>
+    <message>
+        <source>Notebook</source>
+        <translation>笔记本</translation>
+    </message>
+    <message>
+        <source>Opens this notebook in the Code Editor; nothing runs</source>
+        <translation>在代码编辑器中打开此笔记本，不会运行代码</translation>
     </message>
 </context>
 <context>
@@ -41249,6 +42233,114 @@ CSV 导出仍可通过工具栏使用。</translation>
         <source>  |  Active: %1  |  %2 rows x %3 cols</source>
         <translation>  |  活动：%1  |  %2 行 x %3 列</translation>
     </message>
+    <message>
+        <source>Open failed</source>
+        <translation>打开失败</translation>
+    </message>
+    <message>
+        <source>The file no longer exists:
+%1</source>
+        <translation>文件已不存在：
+%1</translation>
+    </message>
+    <message>
+        <source>Opening another file</source>
+        <translation>打开其他文件</translation>
+    </message>
+    <message>
+        <source>Could not open file for reading:
+%1</source>
+        <translation>无法打开文件进行读取：
+%1</translation>
+    </message>
+    <message>
+        <source>Import failed</source>
+        <translation>导入失败</translation>
+    </message>
+    <message>
+        <source>Import truncated</source>
+        <translation>仅导入部分数据</translation>
+    </message>
+    <message>
+        <source>Only the first %1 rows were imported.</source>
+        <translation>仅导入了前 %1 行。</translation>
+    </message>
+    <message>
+        <source>Import a different file</source>
+        <translation>导入其他文件</translation>
+    </message>
+    <message>
+        <source>Spreadsheet Files (*.xlsx *.csv);;All Files (*)</source>
+        <translation>电子表格文件 (*.xlsx *.csv);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Legacy .xls is not supported — save it as .xlsx or .csv and import that.</source>
+        <translation>不支持旧版 .xls，请先另存为 .xlsx 或 .csv 再导入。</translation>
+    </message>
+    <message>
+        <source>Importing %1...</source>
+        <translation>正在导入 %1…</translation>
+    </message>
+    <message>
+        <source>No sheets could be read from:
+%1
+
+The file may be corrupt or in an unsupported format.</source>
+        <translation>无法从以下文件读取任何工作表：
+%1
+
+文件可能已损坏，或格式不受支持。</translation>
+    </message>
+    <message>
+        <source>This workbook is larger than the %1 × %2 import window; only that region was loaded.</source>
+        <translation>该工作簿超出 %1 × %2 的导入范围，仅加载了此范围内的数据。</translation>
+    </message>
+    <message>
+        <source>There is nothing to export.</source>
+        <translation>没有可导出的内容。</translation>
+    </message>
+    <message>
+        <source>Exporting %1...</source>
+        <translation>正在导出 %1…</translation>
+    </message>
+    <message>
+        <source>Could not build the workbook contents.</source>
+        <translation>无法生成工作簿内容。</translation>
+    </message>
+    <message>
+        <source>Could not write the workbook to:
+%1
+
+Check that the file is not open in another application and that you have write permission.</source>
+        <translation>无法将工作簿写入以下位置：
+%1
+
+请确认其他应用未打开该文件，且你有写入权限。</translation>
+    </message>
+    <message>
+        <source>"%1" has unsaved changes.
+
+%2 will discard them.</source>
+        <translation>“%1”有未保存的更改。
+
+%2 将丢弃这些更改。</translation>
+    </message>
+    <message>
+        <source>A sheet named "%1" already exists.</source>
+        <translation>名为“%1”的工作表已存在。</translation>
+    </message>
+    <message>
+        <source>File: %1%2  |  Sheets: %3</source>
+        <translation>文件：%1%2  |  工作表：%3</translation>
+    </message>
+    <message>
+        <source>Import spreadsheet</source>
+        <translation>导入电子表格</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>未保存的更改</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::FederalReservePanel</name>
@@ -41456,6 +42548,350 @@ from any screen. You can also upload files manually using the button above.</sou
     <message>
         <source>Type</source>
         <translation>类型</translation>
+    </message>
+    <message>
+        <source>Managed files</source>
+        <translation>已管理的文件</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Close preview</source>
+        <translation>关闭预览</translation>
+    </message>
+    <message>
+        <source>No files yet</source>
+        <translation>暂无文件</translation>
+    </message>
+    <message>
+        <source>Files are registered here when you export, save or generate output in a screen. UPLOAD FILES copies your own files in.</source>
+        <translation>在各页面导出、保存或生成的文件将登记在此。点击“上传文件”可将自己的文件复制到终端。</translation>
+    </message>
+    <message>
+        <source>Copy files from your computer into terminal storage</source>
+        <translation>将电脑上的文件复制到终端存储空间</translation>
+    </message>
+    <message>
+        <source>Code: notebooks you save</source>
+        <translation>代码编辑器：已保存的笔记本</translation>
+    </message>
+    <message>
+        <source>Excel: workbooks you save or export</source>
+        <translation>Excel：已保存或导出的工作簿</translation>
+    </message>
+    <message>
+        <source>Report Builder: saved reports</source>
+        <translation>报告生成器：已保存的报告</translation>
+    </message>
+    <message>
+        <source>Backtesting and Data Sources: exported results and configs</source>
+        <translation>回测和数据源：导出的结果及配置</translation>
+    </message>
+    <message>
+        <source>WHERE FILES COME FROM</source>
+        <translation>文件来源</translation>
+    </message>
+    <message>
+        <source>all sources</source>
+        <translation>所有来源</translation>
+    </message>
+    <message>
+        <source>No files match</source>
+        <translation>未找到匹配的文件</translation>
+    </message>
+    <message>
+        <source>No file from %1 is stored yet.</source>
+        <translation>尚未存储来自“%1”的文件。</translation>
+    </message>
+    <message>
+        <source>Nothing named or typed like "%1" in %2.</source>
+        <translation>在%2中未找到名称或类型与“%1”匹配的文件。</translation>
+    </message>
+    <message>
+        <source>SHOW ALL FILES</source>
+        <translation>显示所有文件</translation>
+    </message>
+    <message>
+        <source>Open in %1</source>
+        <translation>在 %1 中打开</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <source>Open with Default App</source>
+        <translation>用默认应用打开</translation>
+    </message>
+    <message>
+        <source>Show in Folder</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+    <message>
+        <source>Rename…  (F2)</source>
+        <translation>重命名…（F2）</translation>
+    </message>
+    <message>
+        <source>Save a Copy…</source>
+        <translation>保存副本…</translation>
+    </message>
+    <message>
+        <source>Delete  (Del)</source>
+        <translation>删除（Del）</translation>
+    </message>
+    <message>
+        <source>Delete %1 Files  (Del)</source>
+        <translation>删除 %1 个文件（Del）</translation>
+    </message>
+    <message>
+        <source>Upload Files</source>
+        <translation>上传文件</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) could not be copied into storage:
+%1</source>
+        <translation>
+            <numerusform>有 %n 个文件无法复制到存储空间：
+%1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>The stored file is missing from disk:
+%1
+
+Its index entry is stale — delete it and re-import.</source>
+        <translation>磁盘上找不到已存储的文件：
+%1
+
+索引记录已失效，请删除此记录并重新导入。</translation>
+    </message>
+    <message>
+        <source>Could not write to:
+%1
+
+Check that the folder exists and is writable.</source>
+        <translation>无法写入以下位置：
+%1
+
+请确认文件夹存在且有写入权限。</translation>
+    </message>
+    <message>
+        <source>Could not replace the existing file:
+%1
+
+It may be open in another program.</source>
+        <translation>无法替换已有文件：
+%1
+
+文件可能正在其他程序中打开。</translation>
+    </message>
+    <message>
+        <source>Could not finish writing:
+%1</source>
+        <translation>无法完成写入：
+%1</translation>
+    </message>
+    <message>
+        <source>Delete "%1"?</source>
+        <translation>确定删除“%1”吗？</translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete %n selected file(s)?</source>
+        <translation>
+            <numerusform>确定删除所选的 %n 个文件吗？</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>This cannot be undone.</source>
+        <translation>此操作无法撤销。</translation>
+    </message>
+    <message numerus="yes">
+        <source>
+… and %n more</source>
+        <translation>
+            <numerusform>
+…另有 %n 个文件</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) could not be deleted — they may be open in another program.</source>
+        <translation>
+            <numerusform>有 %n 个文件无法删除，可能正在其他程序中打开。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>New name:</source>
+        <translation>新名称：</translation>
+    </message>
+    <message>
+        <source>Rename File</source>
+        <translation>重命名文件</translation>
+    </message>
+    <message>
+        <source>"%1" is not a valid file name.</source>
+        <translation>“%1”不是有效的文件名。</translation>
+    </message>
+    <message>
+        <source>No application could open this file.</source>
+        <translation>没有应用可以打开此文件。</translation>
+    </message>
+    <message>
+        <source>Open File</source>
+        <translation>打开文件</translation>
+    </message>
+    <message>
+        <source>[... preview truncated at 64K characters ...]</source>
+        <translation>[…预览仅显示前 64K 个字符…]</translation>
+    </message>
+    <message>
+        <source>No text preview</source>
+        <translation>不支持文本预览</translation>
+    </message>
+    <message>
+        <source>This is a binary file (image, PDF, archive or office document). Your default app for it can open it.</source>
+        <translation>这是二进制文件（图像、PDF、压缩包或办公文档），可用默认应用打开。</translation>
+    </message>
+    <message>
+        <source>This file has no text preview here — it opens in %1.</source>
+        <translation>此处无法预览该文件的文本，可在 %1 中打开。</translation>
+    </message>
+    <message>
+        <source>OPEN IN %1</source>
+        <translation>在 %1 中打开</translation>
+    </message>
+    <message>
+        <source>OPEN WITH DEFAULT APP</source>
+        <translation>用默认应用打开</translation>
+    </message>
+    <message>
+        <source>The stored file could not be read — it may have been moved or deleted.</source>
+        <translation>无法读取已存储的文件，文件可能已移动或删除。</translation>
+    </message>
+    <message>
+        <source>Cannot preview this file</source>
+        <translation>无法预览此文件</translation>
+    </message>
+    <message>
+        <source>TRY AGAIN</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>SHOW IN FOLDER</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>空文件</translation>
+    </message>
+    <message>
+        <source>This file has no rows to show.</source>
+        <translation>此文件没有可显示的行。</translation>
+    </message>
+    <message>
+        <source>Storage used: %1 of a %2 budget</source>
+        <translation>已用空间：%1，建议上限：%2</translation>
+    </message>
+    <message>
+        <source>A guideline only — the terminal never deletes your files. Remove what you no longer need to keep backups small.</source>
+        <translation>此上限仅供参考，终端不会自动删除文件。可删除不再需要的文件以减小备份体积。</translation>
+    </message>
+    <message>
+        <source>%1 files selected</source>
+        <translation>已选中 %1 个文件</translation>
+    </message>
+    <message>
+        <source>Refresh the file list</source>
+        <translation>刷新文件列表</translation>
+    </message>
+    <message>
+        <source>Copy files into terminal storage</source>
+        <translation>将文件复制到终端存储空间</translation>
+    </message>
+    <message>
+        <source>Search files</source>
+        <translation>搜索文件</translation>
+    </message>
+    <message>
+        <source>Added</source>
+        <translation>添加时间</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Double-click or Enter opens a file · F2 renames · Del deletes · right-click for more</source>
+        <translation>双击或按 Enter 打开文件 · F2 重命名 · Del 删除 · 右键查看更多操作</translation>
+    </message>
+    <message>
+        <source>File Manager</source>
+        <translation>文件管理器</translation>
+    </message>
+    <message>
+        <source>Upload files</source>
+        <translation>上传文件</translation>
+    </message>
+    <message>
+        <source>Opens the File Manager's file picker</source>
+        <translation>打开文件管理器的文件选择窗口</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>BACKTESTING</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>NEWS</source>
+        <translation>新闻</translation>
+    </message>
+    <message>
+        <source>EQUITY RESEARCH</source>
+        <translation>个股研究</translation>
+    </message>
+    <message>
+        <source>ALGO TRADING</source>
+        <translation>算法交易</translation>
+    </message>
+    <message>
+        <source>AI QUANT LAB</source>
+        <translation>AI 量化实验室</translation>
+    </message>
+    <message>
+        <source>NOTES</source>
+        <translation>笔记</translation>
+    </message>
+    <message>
+        <source>CODE EDITOR</source>
+        <translation>代码编辑器</translation>
+    </message>
+    <message>
+        <source>REPORT BUILDER</source>
+        <translation>报告生成器</translation>
+    </message>
+    <message>
+        <source>DATA SOURCES</source>
+        <translation>数据源</translation>
+    </message>
+    <message>
+        <source>WORKFLOW NODE</source>
+        <translation>工作流节点</translation>
     </message>
 </context>
 <context>
@@ -64298,7 +65734,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>PRESSURE</source>
-        <translation>压力</translation>
+        <translation>买卖压力</translation>
     </message>
     <message>
         <source>BEST BID</source>
@@ -64598,7 +66034,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>STEP</source>
-        <translation>步长</translation>
+        <translation>当前步骤</translation>
     </message>
     <message>
         <source>NEXT RUN</source>
@@ -64830,7 +66266,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>Mean Return</source>
-        <translation>平均收益</translation>
+        <translation>平均收益率</translation>
     </message>
     <message>
         <source>Std</source>
@@ -64962,7 +66398,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>ANN. RETURN</source>
-        <translation>年化收益</translation>
+        <translation>年化收益率</translation>
     </message>
     <message>
         <source>SHARPE</source>
@@ -65184,7 +66620,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>Instruments</source>
-        <translation>金融工具</translation>
+        <translation>标的</translation>
     </message>
     <message>
         <source>Start Date</source>
@@ -65228,7 +66664,7 @@ e.g. {"ticker":"AAPL"}</source>
     </message>
     <message>
         <source>TOTAL RETURN</source>
-        <translation>总收益</translation>
+        <translation>累计收益率</translation>
     </message>
     <message>
         <source>%1 final</source>
@@ -66054,7 +67490,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>BEST SHARPE</source>
-        <translation>最佳 SHARPE</translation>
+        <translation>最佳夏普比率</translation>
     </message>
     <message>
         <source>MAX SHARPE @</source>
@@ -66326,7 +67762,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>CALCULATE GREEKS</source>
-        <translation>计算希腊字母</translation>
+        <translation>计算希腊值</translation>
     </message>
     <message>
         <source>Calculating Black-Scholes Greeks...</source>
@@ -66334,7 +67770,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>Greeks</source>
-        <translation>希腊字母</translation>
+        <translation>希腊值</translation>
     </message>
     <message>
         <source>Daily returns (decimals). Need at least 30 values for stable VaR.</source>
@@ -66494,7 +67930,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>Sharpe %1  |  MaxDD %2  |  Vol %3</source>
-        <translation>Sharpe %1  |  MaxDD %2  |  Vol %3</translation>
+        <translation>夏普比率 %1 · 最大回撤 %2 · 波动率 %3</translation>
     </message>
     <message>
         <source>HIT RATE</source>
@@ -66534,19 +67970,19 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>ITM</source>
-        <translation>ITM</translation>
+        <translation>实值</translation>
     </message>
     <message>
         <source>OTM</source>
-        <translation>OTM</translation>
+        <translation>虚值</translation>
     </message>
     <message>
         <source>ATM</source>
-        <translation>ATM</translation>
+        <translation>平值</translation>
     </message>
     <message>
         <source>%1  |  Spot %2  →  Strike %3  |  %4 (%5)  |  Vol %6%  |  T %7y</source>
-        <translation>%1  |  现价 %2  →  行权价 %3  |  %4 (%5)  |  Vol %6%  |  T %7y</translation>
+        <translation>%1 · 现价 %2 → 行权价 %3 · %4（%5） · 波动率 %6% · 期限 %7 年</translation>
     </message>
     <message>
         <source>DELTA</source>
@@ -66646,7 +68082,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>Notes</source>
-        <translation>笔记</translation>
+        <translation>说明</translation>
     </message>
     <message>
         <source>Parametric (Variance-Covariance)</source>
@@ -66666,7 +68102,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>VaR(%1%) param=%2  hist=%3  mc=%4  cvar=%5</source>
-        <translation>VaR(%1%) param=%2  hist=%3  mc=%4  cvar=%5</translation>
+        <translation>VaR（%1%）参数法 %2，历史模拟法 %3，蒙特卡洛法 %4，CVaR %5</translation>
     </message>
     <message>
         <source>Portfolio %1  |  %2</source>
@@ -66798,7 +68234,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>DEPTH</source>
-        <translation>深度</translation>
+        <translation>档数</translation>
     </message>
     <message>
         <source>LATENCY —</source>
@@ -66814,7 +68250,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>SPREAD BPS</source>
-        <translation>价差 BPS</translation>
+        <translation>价差（基点）</translation>
     </message>
     <message>
         <source>ORDER BOOK IMBALANCE</source>
@@ -66894,7 +68330,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>DETECT TOXIC FLOW</source>
-        <translation>检测毒性订单流</translation>
+        <translation>检测有毒订单流</translation>
     </message>
     <message>
         <source>Fetching trades + analyzing flow...</source>
@@ -66926,7 +68362,7 @@ e.g. "Build a quantitative equity strategy for mid-cap US stocks"</source>
     </message>
     <message>
         <source>SLIPPAGE ESTIMATOR  —  Real Order Book Walk</source>
-        <translation>滑点估算器  —  真实订单簿逐档遍历</translation>
+        <translation>滑点估算 · 逐档遍历真实订单簿</translation>
     </message>
     <message>
         <source>Walks the live order book level-by-level to compute actual fill price and slippage for a given order size.</source>
@@ -69284,11 +70720,11 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>First</source>
-        <translation>名</translation>
+        <translation>首值</translation>
     </message>
     <message>
         <source>Last</source>
-        <translation>姓</translation>
+        <translation>末值</translation>
     </message>
     <message>
         <source>FORECAST BY STEP</source>
@@ -70044,19 +71480,19 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>PEARSON IC</source>
-        <translation>PEARSON IC</translation>
+        <translation>皮尔逊 IC</translation>
     </message>
     <message>
         <source>PEARSON p</source>
-        <translation>PEARSON p</translation>
+        <translation>皮尔逊 p 值</translation>
     </message>
     <message>
         <source>SPEARMAN IC</source>
-        <translation>SPEARMAN IC</translation>
+        <translation>斯皮尔曼 IC</translation>
     </message>
     <message>
         <source>SPEARMAN p</source>
-        <translation>SPEARMAN p</translation>
+        <translation>斯皮尔曼 p 值</translation>
     </message>
     <message>
         <source>ROLLING IC MEAN</source>
@@ -70088,11 +71524,11 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>IC POSITIVE %</source>
-        <translation>IC 为正 %</translation>
+        <translation>IC 为正的比例</translation>
     </message>
     <message>
         <source>RANK IC POS %</source>
-        <translation>秩 IC 为正 %</translation>
+        <translation>秩 IC 为正的比例</translation>
     </message>
     <message>
         <source>WINDOW SIZE</source>
@@ -70108,7 +71544,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>IC: pearson=%1 spearman=%2  ICIR=%3 → %4</source>
-        <translation>IC: pearson=%1 spearman=%2  ICIR=%3 → %4</translation>
+        <translation>IC：皮尔逊 %1，斯皮尔曼 %2，ICIR %3 → %4</translation>
     </message>
     <message>
         <source>%1   |   %2 OBS</source>
@@ -70116,7 +71552,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>BENCH TOTAL</source>
-        <translation>基准总计</translation>
+        <translation>基准累计收益率</translation>
     </message>
     <message>
         <source>INFORMATION RATIO</source>
@@ -70208,7 +71644,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>LONG-SHORT SPREAD</source>
-        <translation>多空价差</translation>
+        <translation>多空收益差</translation>
     </message>
     <message>
         <source>MONOTONIC</source>
@@ -70228,7 +71664,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>Median Return</source>
-        <translation>收益中位数</translation>
+        <translation>收益率中位数</translation>
     </message>
     <message>
         <source>%1: IC=%2  Spread=%3 bps  → %4</source>
@@ -70240,11 +71676,11 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>L/S SPREAD</source>
-        <translation>多空价差</translation>
+        <translation>多空收益差</translation>
     </message>
     <message>
         <source>L/S SHARPE (ANN)</source>
-        <translation>多空夏普 (年化)</translation>
+        <translation>多空夏普比率（年化）</translation>
     </message>
     <message>
         <source>Pred Mean</source>
@@ -70484,7 +71920,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>OK</source>
-        <translation>确定</translation>
+        <translation>正常</translation>
     </message>
     <message>
         <source>Online model created</source>
@@ -70660,7 +72096,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>INSTRUMENTS</source>
-        <translation>工具</translation>
+        <translation>标的</translation>
     </message>
     <message>
         <source>FIELDS</source>
@@ -70684,7 +72120,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>Instruments (%1): %2</source>
-        <translation>工具 (%1)：%2</translation>
+        <translation>标的（%1）：%2</translation>
     </message>
     <message>
         <source> … +%1 more</source>
@@ -70704,7 +72140,7 @@ KPSS：H₀ = 平稳。p ≥ 0.05 ⇒ 平稳。
     </message>
     <message>
         <source>%1 instrument(s)  market=%2</source>
-        <translation>%1 个工具  市场=%2</translation>
+        <translation>%1 个标的 · 市场 %2</translation>
     </message>
     <message>
         <source>DATES</source>
@@ -72973,6 +74409,2030 @@ tools (market data, news, economics). The tool server is started if needed.</sou
     <message>
         <source>Enter at least one key-value pair.</source>
         <translation>请至少输入一个键值对。</translation>
+    </message>
+    <message>
+        <source>%1 → %2  ·  %3 days  ·  %4 instruments</source>
+        <translation>%1 → %2  ·  %3 天  ·  %4 个标的</translation>
+    </message>
+    <message>
+        <source>  ·  frozen snapshot</source>
+        <translation>  ·  冻结快照</translation>
+    </message>
+    <message>
+        <source>  ·  up to date</source>
+        <translation>  ·  已是最新</translation>
+    </message>
+    <message>
+        <source>  ·  newer bars available</source>
+        <translation>  ·  有更新的 K 线</translation>
+    </message>
+    <message>
+        <source>Tickers, e.g. %1</source>
+        <translation>证券代码，例如 %1</translation>
+    </message>
+    <message>
+        <source>Tickers (e.g. %1) or a pool: %2</source>
+        <translation>证券代码（例如 %1）或标的池（%2）</translation>
+    </message>
+    <message>
+        <source>Trading days (blank: %1 → %2)</source>
+        <translation>交易日（留空为 %1 → %2）</translation>
+    </message>
+    <message>
+        <source>DATASET</source>
+        <translation>数据集</translation>
+    </message>
+    <message>
+        <source>Market dataset</source>
+        <translation>行情数据集</translation>
+    </message>
+    <message>
+        <source>Reading local datasets...</source>
+        <translation>正在读取本地数据集…</translation>
+    </message>
+    <message>
+        <source>UPDATE TO TODAY</source>
+        <translation>更新至今日</translation>
+    </message>
+    <message>
+        <source>BUILD FROM YAHOO</source>
+        <translation>从 Yahoo 构建</translation>
+    </message>
+    <message>
+        <source>Build a local qlib dataset from Yahoo Finance daily bars</source>
+        <translation>用 Yahoo Finance 日 K 线构建本地 Qlib 数据集</translation>
+    </message>
+    <message>
+        <source>%1
+%2
+Updated %3</source>
+        <translation>%1
+%2
+更新于 %3</translation>
+    </message>
+    <message>
+        <source>Download the bars after %1 from Yahoo Finance (only the new days)</source>
+        <translation>从 Yahoo Finance 下载 %1 之后的 K 线（仅新增交易日）</translation>
+    </message>
+    <message>
+        <source>Universe</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>Yahoo symbols, e.g. AAPL,MSFT,BRK-B</source>
+        <translation>Yahoo 代码，例如 AAPL,MSFT,BRK-B</translation>
+    </message>
+    <message>
+        <source>Custom tickers</source>
+        <translation>自定义代码</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>起始日期</translation>
+    </message>
+    <message>
+        <source>Start date</source>
+        <translation>开始日期</translation>
+    </message>
+    <message>
+        <source>BUILD</source>
+        <translation>构建</translation>
+    </message>
+    <message>
+        <source>Daily bars adjusted for splits and dividends. Tickers already downloaded are reused; US large caps take a few minutes the first time.</source>
+        <translation>日 K 线已按拆股和分红复权。已下载的标的将直接复用。美股大盘股首次下载需要几分钟。</translation>
+    </message>
+    <message>
+        <source>Enter the Yahoo symbols of the custom universe, e.g. AAPL,MSFT,BRK-B.</source>
+        <translation>输入自定义标的池的 Yahoo 代码，例如 AAPL,MSFT,BRK-B。</translation>
+    </message>
+    <message>
+        <source>Building a dataset from Yahoo Finance: %1 from %2. Tickers already downloaded are reused; US large caps take a few minutes the first time.</source>
+        <translation>正在从 Yahoo Finance 构建 %1 数据集，起始日期为 %2。已下载的标的将直接复用。美股大盘股首次下载需要几分钟。</translation>
+    </message>
+    <message>
+        <source>No dataset yet</source>
+        <translation>暂无数据集</translation>
+    </message>
+    <message>
+        <source>No local market data</source>
+        <translation>暂无本地行情</translation>
+    </message>
+    <message>
+        <source>HIDE BUILD</source>
+        <translation>收起构建面板</translation>
+    </message>
+    <message>
+        <source>Updating %1 with the bars Yahoo Finance has after its last day (only the new days are downloaded)...</source>
+        <translation>正在用 Yahoo Finance 新增的 K 线更新 %1（仅下载新增交易日）…</translation>
+    </message>
+    <message>
+        <source>Could not read the local datasets — see the notice below.</source>
+        <translation>无法读取本地数据集，请查看下方提示。</translation>
+    </message>
+    <message>
+        <source>Run this analysis (Ctrl+Enter)</source>
+        <translation>运行此分析（Ctrl+Enter）</translation>
+    </message>
+    <message>
+        <source>LOAD SYNTHETIC SAMPLE</source>
+        <translation>加载合成样本</translation>
+    </message>
+    <message>
+        <source>%1
+Generated (synthetic) data for trying the module — not market data. Results computed on it are flagged SAMPLE INPUT.</source>
+        <translation>%1
+生成的合成数据仅供试用模块，与真实行情无关。计算结果会标注“样本输入”。</translation>
+    </message>
+    <message>
+        <source>Load synthetic sample input</source>
+        <translation>加载合成样本数据</translation>
+    </message>
+    <message>
+        <source>DISMISS</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>JSON parameters must be an object like {"ticker":"AAPL"} — %1</source>
+        <translation>JSON 参数必须是对象，例如 {"ticker":"AAPL"}。%1</translation>
+    </message>
+    <message>
+        <source>Running %1 %2...</source>
+        <translation>正在运行 %1 %2…</translation>
+    </message>
+    <message>
+        <source>Training failed — see the log below.</source>
+        <translation>训练失败，请查看下方日志。</translation>
+    </message>
+    <message>
+        <source>%1 failed with no diagnostic output.</source>
+        <translation>%1 失败，未输出诊断信息。</translation>
+    </message>
+    <message>
+        <source>%1 failed:
+
+%2</source>
+        <translation>%1 失败：
+
+%2</translation>
+    </message>
+    <message>
+        <source>Error — see output below</source>
+        <translation>发生错误，请查看下方输出</translation>
+    </message>
+    <message>
+        <source>PROCESSED DATA  |  FIRST %1 OF %2 ROWS</source>
+        <translation>处理后的数据  ·  前 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>The script ended without saying why.</source>
+        <translation>脚本已结束，未说明原因。</translation>
+    </message>
+    <message>
+        <source>The script reported a failure without a message.</source>
+        <translation>脚本报告失败，未提供具体信息。</translation>
+    </message>
+    <message>
+        <source>%1 — not on this machine any more</source>
+        <translation>%1 已不在此设备上</translation>
+    </message>
+    <message>
+        <source>Dataset: %1</source>
+        <translation>数据集：%1</translation>
+    </message>
+    <message>
+        <source>Trained %1</source>
+        <translation>已训练 %1</translation>
+    </message>
+    <message>
+        <source>Trained %1 on %2</source>
+        <translation>已用 %2 训练 %1</translation>
+    </message>
+    <message>
+        <source>Stages: %1</source>
+        <translation>阶段：%1</translation>
+    </message>
+    <message>
+        <source>Saved %1</source>
+        <translation>已保存 %1</translation>
+    </message>
+    <message>
+        <source>Running %1…</source>
+        <translation>正在运行 %1…</translation>
+    </message>
+    <message>
+        <source>Runs only when you ask: it trains a model, calls an LLM or changes saved state.</source>
+        <translation>仅在手动启动时运行。此操作会训练模型、调用大语言模型或更改已保存的状态。</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>WITH THESE INPUTS</source>
+        <translation>输入参数</translation>
+    </message>
+    <message>
+        <source>No market dataset yet</source>
+        <translation>暂无行情数据集</translation>
+    </message>
+    <message>
+        <source>This view reads a local qlib dataset. Build one from Yahoo Finance with BUILD FROM YAHOO in the dataset bar above (a few minutes the first time), or download the public 1999-2020 dataset in Model Library &gt; Browse.</source>
+        <translation>此视图读取本地 Qlib 数据集。请点击上方数据集栏的“从 Yahoo 构建”（首次需要几分钟），或在“模型库 → 浏览”下载 1999–2020 年公开数据集。</translation>
+    </message>
+    <message>
+        <source>This view has nothing to run.</source>
+        <translation>此视图没有可运行的操作。</translation>
+    </message>
+    <message>
+        <source>Reading the local market datasets…</source>
+        <translation>正在读取本地行情数据集…</translation>
+    </message>
+    <message>
+        <source>Data: your custom series (the values pasted above)</source>
+        <translation>数据来自上方粘贴的自定义序列</translation>
+    </message>
+    <message>
+        <source>Nothing was started — check the inputs above.</source>
+        <translation>未启动，请检查上方输入。</translation>
+    </message>
+    <message>
+        <source>There is no market dataset yet. Use BUILD FROM YAHOO in the dataset bar above.</source>
+        <translation>暂无行情数据集。请点击上方数据集栏的“从 Yahoo 构建”。</translation>
+    </message>
+    <message>
+        <source>The analysis did not complete</source>
+        <translation>分析未完成</translation>
+    </message>
+    <message>
+        <source>SAMPLE INPUT — computed on generated (synthetic) data from LOAD SYNTHETIC SAMPLE, not on market data. Pick a ticker as the source for a real analysis.</source>
+        <translation>样本输入。结果基于“加载合成样本”生成的模拟数据。要分析真实行情，请选择证券代码作为数据源。</translation>
+    </message>
+    <message>
+        <source>Pick a trained model, or type its ID</source>
+        <translation>选择已训练的模型，或输入模型 ID</translation>
+    </message>
+    <message>
+        <source>Pick a saved pipeline, or type its ID</source>
+        <translation>选择已保存的流水线，或输入流水线 ID</translation>
+    </message>
+    <message>
+        <source>Downloading 3 years of prices and running the backtest…</source>
+        <translation>正在下载近三年的价格并回测…</translation>
+    </message>
+    <message>
+        <source>Top-K dropout (20-day momentum)</source>
+        <translation>Top-K 轮换（20 日动量）</translation>
+    </message>
+    <message>
+        <source>Momentum-weighted top-K</source>
+        <translation>动量加权 Top-K</translation>
+    </message>
+    <message>
+        <source>Equal weight (all names)</source>
+        <translation>等权（全部标的）</translation>
+    </message>
+    <message>
+        <source>Yahoo symbols, comma-separated (e.g. AAPL,MSFT,GOOG,AMZN)</source>
+        <translation>Yahoo 代码，以逗号分隔（例如 AAPL,MSFT,GOOG,AMZN）</translation>
+    </message>
+    <message>
+        <source>N-Drop per Rebalance</source>
+        <translation>每次调仓剔除数</translation>
+    </message>
+    <message>
+        <source>Rebalance Every</source>
+        <translation>调仓间隔</translation>
+    </message>
+    <message>
+        <source>Commission + slippage charged on each rebalance's turnover, in basis points.</source>
+        <translation>每次调仓按换手金额收取的佣金和滑点，以基点计。</translation>
+    </message>
+    <message>
+        <source>Trading Cost</source>
+        <translation>交易成本</translation>
+    </message>
+    <message>
+        <source>Annual risk-free rate subtracted from returns in the Sharpe ratio.</source>
+        <translation>计算夏普比率时从收益率中减去的年化无风险利率。</translation>
+    </message>
+    <message>
+        <source>SPY (Yahoo Finance symbol; blank = SPY)</source>
+        <translation>SPY（Yahoo Finance 代码，留空为 SPY）</translation>
+    </message>
+    <message>
+        <source>Enter at least one instrument, e.g. AAPL,MSFT,GOOG.</source>
+        <translation>请至少输入一个标的，例如 AAPL,MSFT,GOOG。</translation>
+    </message>
+    <message>
+        <source>Start date (%1) must be before end date (%2).</source>
+        <translation>开始日期（%1）必须早于结束日期（%2）。</translation>
+    </message>
+    <message>
+        <source>N-Drop (%1) cannot exceed Top K (%2).</source>
+        <translation>每次剔除数（%1）不能超过 Top K（%2）。</translation>
+    </message>
+    <message>
+        <source>Backtesting %1 over %2 instrument(s), %3 → %4...</source>
+        <translation>正在对 %2 个标的回测 %1，%3 → %4…</translation>
+    </message>
+    <message>
+        <source>Enter at least one instrument before opening the Backtesting terminal.</source>
+        <translation>在打开回测终端前请至少输入一个标的。</translation>
+    </message>
+    <message>
+        <source>TOTAL RETURN (NET)</source>
+        <translation>累计净收益率</translation>
+    </message>
+    <message>
+        <source>Gross %1 · %2 final</source>
+        <translation>毛收益率 %1 · 期末资产 %2</translation>
+    </message>
+    <message>
+        <source>Vol: —</source>
+        <translation>波动率：—</translation>
+    </message>
+    <message>
+        <source>Undefined (flat returns)</source>
+        <translation>收益率恒定，无法计算</translation>
+    </message>
+    <message>
+        <source>Excellent · excess of risk-free</source>
+        <translation>优秀 · 相对无风险利率</translation>
+    </message>
+    <message>
+        <source>Good · excess of risk-free</source>
+        <translation>良好 · 相对无风险利率</translation>
+    </message>
+    <message>
+        <source>Weak · excess of risk-free</source>
+        <translation>偏弱 · 相对无风险利率</translation>
+    </message>
+    <message>
+        <source>%1 total return · capital %2</source>
+        <translation>累计收益率 %1 · 本金 %2</translation>
+    </message>
+    <message>
+        <source>No benchmark data · capital %1</source>
+        <translation>无基准数据 · 本金 %1</translation>
+    </message>
+    <message>
+        <source>EQUITY CURVE  ·  NET OF TRADING COSTS</source>
+        <translation>净值曲线 · 已扣除交易成本</translation>
+    </message>
+    <message>
+        <source>%1 bps / turnover</source>
+        <translation>每单位换手 %1 个基点</translation>
+    </message>
+    <message>
+        <source>Rate</source>
+        <translation>费率</translation>
+    </message>
+    <message>
+        <source>Rebalances</source>
+        <translation>调仓次数</translation>
+    </message>
+    <message>
+        <source>Avg Turnover</source>
+        <translation>平均换手率</translation>
+    </message>
+    <message>
+        <source>Annual Turnover</source>
+        <translation>年换手率</translation>
+    </message>
+    <message>
+        <source>Total Cost Drag</source>
+        <translation>总成本拖累</translation>
+    </message>
+    <message>
+        <source>Export failed: %1</source>
+        <translation>导出失败：%1</translation>
+    </message>
+    <message>
+        <source>Period (ticker)</source>
+        <translation>历史范围（按代码）</translation>
+    </message>
+    <message>
+        <source>Interval (ticker)</source>
+        <translation>采样间隔（按代码）</translation>
+    </message>
+    <message>
+        <source>Trend analysis</source>
+        <translation>趋势分析</translation>
+    </message>
+    <message>
+        <source>Stationarity test (ADF / KPSS)</source>
+        <translation>平稳性检验（ADF / KPSS）</translation>
+    </message>
+    <message>
+        <source>ARIMA model</source>
+        <translation>ARIMA 模型</translation>
+    </message>
+    <message>
+        <source>Forecasting</source>
+        <translation>预测</translation>
+    </message>
+    <message>
+        <source>Supervised learning</source>
+        <translation>监督学习</translation>
+    </message>
+    <message>
+        <source>Unsupervised learning (PCA, clustering)</source>
+        <translation>无监督学习（PCA、聚类）</translation>
+    </message>
+    <message>
+        <source>Model evaluation (cross-validation)</source>
+        <translation>模型评估（交叉验证）</translation>
+    </message>
+    <message>
+        <source>Resampling (bootstrap, jackknife)</source>
+        <translation>重采样（自助法、刀切法）</translation>
+    </message>
+    <message>
+        <source>Sampling techniques</source>
+        <translation>抽样方法</translation>
+    </message>
+    <message>
+        <source>Central limit theorem</source>
+        <translation>中心极限定理</translation>
+    </message>
+    <message>
+        <source>Sampling error analysis</source>
+        <translation>抽样误差分析</translation>
+    </message>
+    <message>
+        <source>Data validation</source>
+        <translation>数据校验</translation>
+    </message>
+    <message>
+        <source>Downloading prices and fitting the trend…</source>
+        <translation>正在下载价格并拟合趋势…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and testing for a unit root…</source>
+        <translation>正在下载价格并进行单位根检验…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and fitting the ARIMA model…</source>
+        <translation>正在下载价格并拟合 ARIMA 模型…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and forecasting…</source>
+        <translation>正在下载价格并预测…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and fitting the models…</source>
+        <translation>正在下载价格并拟合模型…</translation>
+    </message>
+    <message>
+        <source>comma-separated: %1</source>
+        <translation>用逗号分隔：%1</translation>
+    </message>
+    <message>
+        <source>Algorithms for %1: %2</source>
+        <translation>%1 的算法：%2</translation>
+    </message>
+    <message>
+        <source>Valid for %1: %2</source>
+        <translation>%1 的有效值：%2</translation>
+    </message>
+    <message>
+        <source>Downloading prices and clustering…</source>
+        <translation>正在下载价格并聚类…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and cross-validating…</source>
+        <translation>正在下载价格并交叉验证…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and resampling…</source>
+        <translation>正在下载价格并重采样…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and drawing the samples…</source>
+        <translation>正在下载价格并抽样…</translation>
+    </message>
+    <message>
+        <source>Simulating sample means…</source>
+        <translation>正在模拟样本均值…</translation>
+    </message>
+    <message>
+        <source>Simulating sampling errors…</source>
+        <translation>正在模拟抽样误差…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and checking the data…</source>
+        <translation>正在下载价格并检查数据…</translation>
+    </message>
+    <message>
+        <source>Running %1 on %2…</source>
+        <translation>正在对 %2 运行 %1…</translation>
+    </message>
+    <message>
+        <source>No forecast beyond the last observation: refitting %1 on the whole series failed — %2</source>
+        <translation>无法预测最后一个观测值之后的数据。用完整序列重新拟合 %1 失败，%2</translation>
+    </message>
+    <message>
+        <source>SERIES  ·  HOLD-OUT FORECAST FROM OBS %1  ·  %2-STEP FORECAST BEYOND THE LAST OBSERVATION</source>
+        <translation>序列 · 从第 %1 个观测值开始的留出集预测 · 末次观测后 %2 步预测</translation>
+    </message>
+    <message>
+        <source>SERIES + %1-STEP FORECAST FROM THE END OF TRAINING (OBS %2)</source>
+        <translation>序列及训练集末尾（第 %2 个观测值）起的 %1 步预测</translation>
+    </message>
+    <message>
+        <source>SERIES + %1-STEP FORECAST BEYOND THE LAST OBSERVATION</source>
+        <translation>序列及末次观测后 %1 步预测</translation>
+    </message>
+    <message>
+        <source>Hold-out forecast (from obs %1)</source>
+        <translation>留出集预测（从第 %1 个观测值开始）</translation>
+    </message>
+    <message>
+        <source>Forecast beyond last obs</source>
+        <translation>末次观测后的预测</translation>
+    </message>
+    <message>
+        <source>Out of sample</source>
+        <translation>样本外</translation>
+    </message>
+    <message>
+        <source>Hold-out forecast</source>
+        <translation>留出集预测</translation>
+    </message>
+    <message>
+        <source>Beyond last obs</source>
+        <translation>末次观测后</translation>
+    </message>
+    <message>
+        <source>  ·  t+%1 beyond last obs: %2</source>
+        <translation>  ·  末次观测后 t+%1：%2</translation>
+    </message>
+    <message>
+        <source>  ·  no forecast beyond the last observation</source>
+        <translation>  ·  无末次观测后的预测</translation>
+    </message>
+    <message>
+        <source>Majority-class accuracy: the accuracy of always predicting the most common class of the test window. A classifier has learned something only if its accuracy beats this.</source>
+        <translation>多数类准确率指始终预测测试窗口内最常见类别的准确率。分类器的准确率应高于该基准。</translation>
+    </message>
+    <message>
+        <source>  ·  baseline %1</source>
+        <translation>  ·  基准 %1</translation>
+    </message>
+    <message>
+        <source>ACCURACY</source>
+        <translation>准确率</translation>
+    </message>
+    <message>
+        <source>Requested: %1 — ran: %2</source>
+        <translation>请求：%1 · 实际运行：%2</translation>
+    </message>
+    <message>
+        <source>FINAL HOLD-OUT</source>
+        <translation>最终留出集</translation>
+    </message>
+    <message>
+        <source>LEARNING CURVE  |  %1  |  TRAIN PART %2 OBS, HOLD-OUT = LAST %3 OBS</source>
+        <translation>学习曲线 · %1 · 训练集 %2 个观测值，留出集为最后 %3 个观测值</translation>
+    </message>
+    <message>
+        <source>Train</source>
+        <translation>训练集</translation>
+    </message>
+    <message>
+        <source>Train size</source>
+        <translation>训练集大小</translation>
+    </message>
+    <message>
+        <source>WALK-FORWARD CV  |  %1  |  %2 FOLDS  |  MEAN %3 ± %4</source>
+        <translation>前推交叉验证 · %1 · %2 折 · 均值 %3 ± %4</translation>
+    </message>
+    <message>
+        <source>Fold</source>
+        <translation>折次</translation>
+    </message>
+    <message>
+        <source>INSTRUMENTS  |  %1</source>
+        <translation>标的 · %1</translation>
+    </message>
+    <message>
+        <source>FIRST 5 AND LAST 5 OF %1 DATES</source>
+        <translation>共 %1 个日期，显示最早和最近各 5 个</translation>
+    </message>
+    <message>
+        <source>ALL %1 DATES</source>
+        <translation>全部 %1 个日期</translation>
+    </message>
+    <message>
+        <source>REGION</source>
+        <translation>地区</translation>
+    </message>
+    <message>
+        <source>ALREADY PRESENT</source>
+        <translation>已存在</translation>
+    </message>
+    <message>
+        <source>DOWNLOADED</source>
+        <translation>已下载</translation>
+    </message>
+    <message>
+        <source>CALENDAR</source>
+        <translation>交易日历</translation>
+    </message>
+    <message>
+        <source>TRADING DAYS</source>
+        <translation>交易日</translation>
+    </message>
+    <message>
+        <source>Stored in %1</source>
+        <translation>保存在 %1</translation>
+    </message>
+    <message>
+        <source>Qlib dataset ready</source>
+        <translation>Qlib 数据集已就绪</translation>
+    </message>
+    <message>
+        <source>EXCESS ANN. RETURN</source>
+        <translation>年化超额收益率</translation>
+    </message>
+    <message>
+        <source>AVG DAILY TURNOVER</source>
+        <translation>日均换手率</translation>
+    </message>
+    <message>
+        <source>EQUITY CURVE  ·  GROWTH OF 1, AFTER COSTS</source>
+        <translation>净值曲线 · 初始净值 1，已扣费</translation>
+    </message>
+    <message>
+        <source>%1  |  top-%2, drop %3  |  %4 → %5  |  benchmark: %6  |  universe (%7): %8</source>
+        <translation>%1 · 前 %2 名，每次剔除 %3 个 · %4 → %5 · 基准：%6 · 标的池（%7）：%8</translation>
+    </message>
+    <message>
+        <source>Backtest: return %1  |  Sharpe %2</source>
+        <translation>回测收益率 %1 · 夏普比率 %2</translation>
+    </message>
+    <message>
+        <source>TOP FACTORS</source>
+        <translation>排名靠前的因子</translation>
+    </message>
+    <message>
+        <source>FACTORS TESTED</source>
+        <translation>已测试因子数</translation>
+    </message>
+    <message>
+        <source>SIGNAL DATE</source>
+        <translation>信号日期</translation>
+    </message>
+    <message>
+        <source>RANKING ON %1  |  window %2 → %3  |  %4 score(s)</source>
+        <translation>%1 排名 · 窗口 %2 → %3 · %4 个评分</translation>
+    </message>
+    <message>
+        <source>Instrument</source>
+        <translation>标的</translation>
+    </message>
+    <message>
+        <source>%1 instrument(s) ranked on %2</source>
+        <translation>已对 %1 个标的按 %2 排名</translation>
+    </message>
+    <message>
+        <source>Computing risk metrics…</source>
+        <translation>正在计算风险指标…</translation>
+    </message>
+    <message>
+        <source>Need at least 5 daily returns; you provided %1. Click LOAD SYNTHETIC SAMPLE to insert 252 synthetic values.</source>
+        <translation>至少需要 5 个日收益率，已提供 %1 个。点击“加载合成样本”填入 252 个模拟值。</translation>
+    </message>
+    <message>
+        <source>Analysing the portfolio against its benchmark…</source>
+        <translation>正在对照基准分析投资组合…</translation>
+    </message>
+    <message>
+        <source>Pricing the option and its Greeks…</source>
+        <translation>正在计算期权价格和希腊值…</translation>
+    </message>
+    <message>
+        <source>Computing VaR and CVaR…</source>
+        <translation>正在计算 VaR 和 CVaR…</translation>
+    </message>
+    <message>
+        <source>Applying 9 historical crisis scenarios…</source>
+        <translation>正在应用 9 个历史危机情景…</translation>
+    </message>
+    <message>
+        <source>Downloading prices and running the backtest…</source>
+        <translation>正在下载价格并回测…</translation>
+    </message>
+    <message>
+        <source>Computing descriptive statistics…</source>
+        <translation>正在计算描述性统计量…</translation>
+    </message>
+    <message>
+        <source>Component VaR</source>
+        <translation>成分 VaR</translation>
+    </message>
+    <message>
+        <source>Downloading prices and decomposing the VaR…</source>
+        <translation>正在下载价格并分解 VaR…</translation>
+    </message>
+    <message>
+        <source>Tickers (comma-separated, &gt;= 2) — daily closes fetched from Yahoo Finance</source>
+        <translation>证券代码（逗号分隔，至少 2 个），日收盘价来自 Yahoo Finance</translation>
+    </message>
+    <message>
+        <source>Weights in ticker order, e.g. 0.4, 0.3, 0.2, 0.1. Blank = equal weight; rescaled if they do not sum to 1.</source>
+        <translation>按代码顺序输入权重，例如 0.4, 0.3, 0.2, 0.1。留空为等权。合计不为 1 时自动归一化。</translation>
+    </message>
+    <message>
+        <source>Weights</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Parametric (delta-normal, zero-mean) VaR of the weighted portfolio, split into per-asset contributions (Euler allocation): the components add up to the portfolio VaR. A negative contribution is a hedge.</source>
+        <translation>按参数法（Delta 正态、零均值）计算加权组合的 VaR，再按欧拉分配法拆分为各资产的贡献。各项之和等于组合 VaR。贡献为负表示具有对冲作用。</translation>
+    </message>
+    <message>
+        <source>DECOMPOSE VaR</source>
+        <translation>分解 VaR</translation>
+    </message>
+    <message>
+        <source>Enter at least 2 tickers (e.g. AAPL,MSFT,GOOG) to fetch price history.</source>
+        <translation>请输入至少 2 个代码（例如 AAPL,MSFT,GOOG）以获取历史价格。</translation>
+    </message>
+    <message>
+        <source>Weights (%1) must match the number of tickers (%2), in the same order.</source>
+        <translation>权重数量（%1）须与代码数量（%2）一致，顺序也须相同。</translation>
+    </message>
+    <message>
+        <source>Fetching %1 from Yahoo Finance and decomposing the %2% VaR...</source>
+        <translation>正在从 Yahoo Finance 获取 %1 并分解置信度 %2% 的 VaR…</translation>
+    </message>
+    <message>
+        <source>LONGEST RECOVERY</source>
+        <translation>最长恢复期</translation>
+    </message>
+    <message>
+        <source>Trough → first new high, longest over the drawdowns that recovered. — when no drawdown recovered.</source>
+        <translation>已修复的回撤中，从谷底到首次创新高的最长时间。没有已修复的回撤时显示“—”。</translation>
+    </message>
+    <message>
+        <source>MAX DD LENGTH</source>
+        <translation>最长回撤期</translation>
+    </message>
+    <message>
+        <source>RECOVERED DRAWDOWNS</source>
+        <translation>已修复的回撤</translation>
+    </message>
+    <message>
+        <source>OPEN DRAWDOWN</source>
+        <translation>未修复的回撤</translation>
+    </message>
+    <message>
+        <source>%1 days since trough</source>
+        <translation>距谷底 %1 天</translation>
+    </message>
+    <message>
+        <source>none — at a high</source>
+        <translation>无，处于高点</translation>
+    </message>
+    <message>
+        <source>Alpha %1  |  IR %2  |  R² %3</source>
+        <translation>Alpha %1 · 信息比率 %2 · R² %3</translation>
+    </message>
+    <message>
+        <source>P&amp;L BY SCENARIO (% OF PORTFOLIO)</source>
+        <translation>各情景盈亏占组合市值的比例（%）</translation>
+    </message>
+    <message>
+        <source>P&amp;L %</source>
+        <translation>盈亏率（%）</translation>
+    </message>
+    <message>
+        <source>EQUITY CURVE  ·  %1</source>
+        <translation>净值曲线 · %1</translation>
+    </message>
+    <message>
+        <source>Portfolio %1  |  Confidence %2%  |  %3-day horizon  |  %4 assets  |  %5</source>
+        <translation>组合 %1 · 置信度 %2% · 期限 %3 天 · %4 项资产 · %5</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO VaR</source>
+        <translation>组合 VaR</translation>
+    </message>
+    <message>
+        <source>VaR % OF PORTFOLIO</source>
+        <translation>VaR 占组合市值比例</translation>
+    </message>
+    <message>
+        <source>DIVERSIFICATION BENEFIT</source>
+        <translation>分散化收益</translation>
+    </message>
+    <message>
+        <source>PORTFOLIO σ (PER DAY)</source>
+        <translation>组合日波动率 σ</translation>
+    </message>
+    <message>
+        <source>SUM OF STANDALONE VaR</source>
+        <translation>单项 VaR 合计</translation>
+    </message>
+    <message>
+        <source>BENEFIT % OF STANDALONE</source>
+        <translation>分散化收益占单项 VaR 合计比例</translation>
+    </message>
+    <message>
+        <source>LARGEST CONTRIBUTOR</source>
+        <translation>最大贡献项</translation>
+    </message>
+    <message>
+        <source>SHARE OF PORTFOLIO VaR BY ASSET (%)  ·  COMPONENTS SUM TO 100%</source>
+        <translation>各资产占组合 VaR 的比例（%） · 合计 100%</translation>
+    </message>
+    <message>
+        <source>% of VaR</source>
+        <translation>VaR 占比</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>头寸</translation>
+    </message>
+    <message>
+        <source>Standalone VaR</source>
+        <translation>单项 VaR</translation>
+    </message>
+    <message>
+        <source>Marginal VaR</source>
+        <translation>边际 VaR</translation>
+    </message>
+    <message>
+        <source>Change in portfolio VaR per unit of weight (∂VaR/∂w), as a share of the portfolio value.</source>
+        <translation>权重每变化一个单位，组合 VaR 的变化量（∂VaR/∂w），按组合市值占比表示。</translation>
+    </message>
+    <message>
+        <source>The asset's own VaR at its weight, ignoring diversification.</source>
+        <translation>按该资产权重计算的单项 VaR，未计入分散化效应。</translation>
+    </message>
+    <message>
+        <source>VaR %1% %2d: %3 (%4)  ·  diversification benefit %5  ·  largest %6</source>
+        <translation>VaR 置信度 %1%、期限 %2 天：%3（%4） · 分散化收益 %5 · 最大贡献项 %6</translation>
+    </message>
+    <message>
+        <source>Enter a symbol (e.g. BTC/USDT) before running.</source>
+        <translation>运行前请输入交易对，例如 BTC/USDT。</translation>
+    </message>
+    <message>
+        <source>'%1' is not a valid pair. Use BASE/QUOTE form, e.g. BTC/USDT.</source>
+        <translation>“%1”不是有效交易对。请使用基础币/计价币格式，例如 BTC/USDT。</translation>
+    </message>
+    <message>
+        <source>Fetching the live order book and trades…</source>
+        <translation>正在获取实时订单簿和成交记录…</translation>
+    </message>
+    <message>
+        <source>MARKET MAKING  —  Inventory-skewed quotes (spread × multiplier, shifted by inventory)</source>
+        <translation>做市 · 按库存调整报价（价差乘以倍数，再按库存平移）</translation>
+    </message>
+    <message>
+        <source>CALCULATE QUOTES</source>
+        <translation>计算报价</translation>
+    </message>
+    <message>
+        <source>TOXIC FLOW  —  Heuristic toxicity score (not an estimated PIN)</source>
+        <translation>有毒订单流 · 启发式毒性评分（非 PIN 估计值）</translation>
+    </message>
+    <message>
+        <source>TOXICITY SCORE (0-100)</source>
+        <translation>毒性评分（0–100）</translation>
+    </message>
+    <message>
+        <source>Walks the live order book level-by-level (the deepest snapshot the exchange returns, up to 500 levels) to compute the fill price and slippage for a given order size.</source>
+        <translation>逐档遍历交易所返回的最大深度实时盘口快照（最多 500 档），计算给定委托量的成交价和滑点。</translation>
+    </message>
+    <message>
+        <source>⚡ FULL ANALYSIS — FETCH ALL &amp;&amp; COMPUTE</source>
+        <translation>⚡ 全面分析 · 获取全部数据并计算</translation>
+    </message>
+    <message>
+        <source>Downloading the bars and training the network…</source>
+        <translation>正在下载 K 线并训练网络…</translation>
+    </message>
+    <message>
+        <source>Train a sequence model</source>
+        <translation>训练序列模型</translation>
+    </message>
+    <message>
+        <source>Trains an LSTM, GRU or Transformer on the ticker's daily bars and scores it on a held-out window against the naive mean-return forecast: loss curve, hold-out RMSE, direction hit rate and IC.</source>
+        <translation>用标的日 K 线训练 LSTM、GRU 或 Transformer，在留出窗口与简单平均收益率预测对比，展示损失曲线、留出集 RMSE、方向命中率和 IC。</translation>
+    </message>
+    <message>
+        <source>Trains a neural network · about 30 s of CPU, longer with more epochs</source>
+        <translation>训练神经网络约需 30 秒 CPU 时间，轮数越多耗时越长</translation>
+    </message>
+    <message>
+        <source>Trains on the ticker's daily bars: windows of 20 bars of 16 standardised features, target = forward return over the horizon. The last ~20% of the window is held out and compared with the naive mean-return forecast.</source>
+        <translation>用标的日 K 线训练。每个窗口含 20 根 K 线、16 个标准化特征，目标为预测期内的未来收益率。末尾约 20% 的数据留作测试，与简单平均收益率预测对比。</translation>
+    </message>
+    <message>
+        <source>CREATE &amp;&amp; TRAIN MODEL</source>
+        <translation>创建并训练模型</translation>
+    </message>
+    <message>
+        <source>Enter a ticker — the model is trained on its daily bars.</source>
+        <translation>请输入证券代码，模型将用该标的的日 K 线训练。</translation>
+    </message>
+    <message>
+        <source>For a Transformer the hidden size must be a multiple of 4 (4 attention heads).</source>
+        <translation>Transformer 使用 4 个注意力头，隐藏层维度必须是 4 的倍数。</translation>
+    </message>
+    <message>
+        <source>Training %1 on %2 (%3 epochs) — this can take a few minutes...</source>
+        <translation>正在用 %2 训练 %1（%3 轮），可能需要几分钟…</translation>
+    </message>
+    <message>
+        <source>Computing the indicator…</source>
+        <translation>正在计算指标…</translation>
+    </message>
+    <message>
+        <source>Close prices (comma-separated, e.g. 100,102,101,105,108)</source>
+        <translation>收盘价（逗号分隔，例如 100,102,101,105,108）</translation>
+    </message>
+    <message>
+        <source>High prices, one per close (comma-separated)</source>
+        <translation>最高价，与收盘价一一对应（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>最高价</translation>
+    </message>
+    <message>
+        <source>Low prices, one per close (comma-separated)</source>
+        <translation>最低价，与收盘价一一对应（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>最低价</translation>
+    </message>
+    <message>
+        <source>Volume, one per close (comma-separated)</source>
+        <translation>成交量，与收盘价一一对应（逗号分隔）</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>成交量</translation>
+    </message>
+    <message>
+        <source>%1 does not use a window.</source>
+        <translation>%1 无需设置窗口。</translation>
+    </message>
+    <message>
+        <source>Price Data: '%1' is not numeric.</source>
+        <translation>价格数据中的“%1”不是数值。</translation>
+    </message>
+    <message>
+        <source>A %1-period window needs at least %1 prices; you provided %2.</source>
+        <translation>%1 期窗口至少需要 %1 个价格，已提供 %2 个。</translation>
+    </message>
+    <message>
+        <source>Enter at least two prices.</source>
+        <translation>请输入至少两个价格。</translation>
+    </message>
+    <message>
+        <source>%1: '%2' is not numeric.</source>
+        <translation>%1 中的“%2”不是数值。</translation>
+    </message>
+    <message>
+        <source>%1 needs %2 values (one per close); you provided %3.</source>
+        <translation>%1 需要 %2 个值（与收盘价一一对应），已提供 %3 个。</translation>
+    </message>
+    <message>
+        <source>Computing %1 over %2 prices...</source>
+        <translation>正在根据 %2 个价格计算 %1…</translation>
+    </message>
+    <message>
+        <source>Ranking the features by IC…</source>
+        <translation>正在按 IC 对特征排名…</translation>
+    </message>
+    <message>
+        <source>Ticker source: momentum (20d), reversal (5d), volatility (20d), volume ratio (20d) and the day's range, scored against the next day's return.</source>
+        <translation>使用证券行情时，以次日收益率评估动量（20 日）、反转（5 日）、波动率（20 日）、量比（20 日）及当日振幅。</translation>
+    </message>
+    <message>
+        <source>Features must be a JSON object like {"rsi":[…],"macd":[…]} — %1</source>
+        <translation>特征必须为 JSON 对象，例如 {"rsi":[…],"macd":[…]}。%1</translation>
+    </message>
+    <message>
+        <source>Enter the target return series.</source>
+        <translation>请输入目标收益率序列。</translation>
+    </message>
+    <message>
+        <source>IC ranking needs at least 10 paired observations; you provided %1 returns.</source>
+        <translation>按 IC 排名至少需要 10 对观测值，已提供 %1 个收益率。</translation>
+    </message>
+    <message>
+        <source>Ranking %1 feature(s) by IC...</source>
+        <translation>正在按 IC 对 %1 个特征排名…</translation>
+    </message>
+    <message>
+        <source>Evaluating the expression…</source>
+        <translation>正在计算表达式…</translation>
+    </message>
+    <message>
+        <source>Fields: open, high, low, close, volume. Functions: Ref, Mean, Std, Sum, Max, Min, Rank, Log, Abs, Sign, Greater, Less, Delta. Operators: + - * / **.</source>
+        <translation>字段：open、high、low、close、volume。函数：Ref、Mean、Std、Sum、Max、Min、Rank、Log、Abs、Sign、Greater、Less、Delta。运算符：+ - * / **。</translation>
+    </message>
+    <message>
+        <source>OHLCV Data must be a JSON object like {"close":[…],"volume":[…]} — %1</source>
+        <translation>OHLCV 数据必须为 JSON 对象，例如 {"close":[…],"volume":[…]}。%1</translation>
+    </message>
+    <message>
+        <source>Enter an expression, e.g. Mean(close, 5) / Std(close, 20).</source>
+        <translation>请输入表达式，例如 Mean(close, 5) / Std(close, 20)。</translation>
+    </message>
+    <message>
+        <source>Evaluating %1...</source>
+        <translation>正在计算 %1…</translation>
+    </message>
+    <message>
+        <source>Annualised covariance matrix (decimals), JSON: [[0.04,0.01],[0.01,0.09]]</source>
+        <translation>年化协方差矩阵（小数），JSON 格式：[[0.04,0.01],[0.01,0.09]]</translation>
+    </message>
+    <message>
+        <source>Annual expected returns as decimals (e.g. 0.10,0.15,0.12)</source>
+        <translation>年化预期收益率，用小数表示（例如 0.10,0.15,0.12）</translation>
+    </message>
+    <message>
+        <source>Ticker source: the expected return of each symbol is its annualised mean daily return over the period — a backward-looking estimate.</source>
+        <translation>使用证券行情时，各标的的预期收益率按区间内日均收益率年化计算，属于历史估计。</translation>
+    </message>
+    <message>
+        <source>3 synthetic assets: annualised vols 20% / 15% / 8%, mild correlations.</source>
+        <translation>3 项合成资产，年化波动率为 20% / 15% / 8%，相关性较弱。</translation>
+    </message>
+    <message>
+        <source>Enter at least two asset names, e.g. AAPL,GOOG,MSFT.</source>
+        <translation>请输入至少两个资产名称，例如 AAPL,GOOG,MSFT。</translation>
+    </message>
+    <message>
+        <source>Covariance Matrix must be a JSON 2-D array like [[0.04,0.01],[0.01,0.09]] — %1</source>
+        <translation>协方差矩阵必须为 JSON 二维数组，例如 [[0.04,0.01],[0.01,0.09]]。%1</translation>
+    </message>
+    <message>
+        <source>Covariance matrix has %1 row(s) but you listed %2 assets - they must match.</source>
+        <translation>协方差矩阵有 %1 行，列出了 %2 项资产，两者须相等。</translation>
+    </message>
+    <message>
+        <source>Covariance Matrix must be square (N×N for N assets): %1</source>
+        <translation>协方差矩阵必须为方阵（N 项资产对应 N×N）：%1</translation>
+    </message>
+    <message>
+        <source>Expected Returns: '%1' is not numeric.</source>
+        <translation>预期收益率中的“%1”不是数值。</translation>
+    </message>
+    <message>
+        <source>Expected Returns has %1 entries but you listed %2 assets.</source>
+        <translation>预期收益率有 %1 项，但列出了 %2 项资产。</translation>
+    </message>
+    <message>
+        <source>Optimising %1 assets...</source>
+        <translation>正在优化 %1 项资产…</translation>
+    </message>
+    <message>
+        <source>Clustering the assets and allocating risk…</source>
+        <translation>正在对资产聚类并分配风险…</translation>
+    </message>
+    <message>
+        <source>Solving the minimum-variance portfolio…</source>
+        <translation>正在求解最小方差组合…</translation>
+    </message>
+    <message>
+        <source>Solving the maximum-Sharpe portfolio…</source>
+        <translation>正在求解最大夏普比率组合…</translation>
+    </message>
+    <message>
+        <source>Tracing the efficient frontier…</source>
+        <translation>正在绘制有效前沿…</translation>
+    </message>
+    <message>
+        <source>Blending the views into the prior…</source>
+        <translation>正在将观点融入先验分布…</translation>
+    </message>
+    <message>
+        <source>Ticker source: equal market caps (an equal-weight prior) and the covariance of the symbols' daily returns. View i is an absolute annual return for symbol i, in the order listed. Custom series: enter real caps.</source>
+        <translation>使用证券行情时，假设市值相同（等权先验），使用各标的日收益率的协方差。第 i 个观点对应列表中第 i 个标的的绝对年收益率。使用自定义序列时请输入真实市值。</translation>
+    </message>
+    <message>
+        <source>Only relative size matters — they set the equilibrium (market) weights.</source>
+        <translation>仅相对大小影响结果，用于确定均衡权重（市场权重）。</translation>
+    </message>
+    <message>
+        <source>Annual expected return per asset as decimals, in the order listed (e.g. 0.05,0.10)</source>
+        <translation>按列表顺序输入各资产的年预期收益率，用小数表示（例如 0.05,0.10）</translation>
+    </message>
+    <message>
+        <source>Confidence per view, 0–1 (e.g. 0.8,0.6)</source>
+        <translation>各观点的置信度，范围 0–1（例如 0.8,0.6）</translation>
+    </message>
+    <message>
+        <source>Enter at least two asset names.</source>
+        <translation>请输入至少两个资产名称。</translation>
+    </message>
+    <message>
+        <source>Market Caps: '%1' is not numeric.</source>
+        <translation>市值中的“%1”不是数值。</translation>
+    </message>
+    <message>
+        <source>Market Caps has %1 entries but you listed %2 assets.</source>
+        <translation>市值有 %1 项，但列出了 %2 项资产。</translation>
+    </message>
+    <message>
+        <source>Views: '%1' is not numeric.</source>
+        <translation>观点中的“%1”不是数值。</translation>
+    </message>
+    <message>
+        <source>View Confidences: '%1' is not numeric.</source>
+        <translation>观点置信度中的“%1”不是数值。</translation>
+    </message>
+    <message>
+        <source>Each view needs exactly one confidence — got %1 view(s) and %2 confidence(s).</source>
+        <translation>每个观点须对应一个置信度，已提供 %1 个观点和 %2 个置信度。</translation>
+    </message>
+    <message>
+        <source>You gave %1 view(s) but only %2 asset(s); views map to assets in order.</source>
+        <translation>已提供 %1 个观点，但只有 %2 项资产。观点与资产按顺序对应。</translation>
+    </message>
+    <message>
+        <source>Covariance Matrix must be a JSON 2-D array — %1</source>
+        <translation>协方差矩阵必须为 JSON 二维数组。%1</translation>
+    </message>
+    <message>
+        <source>Blending %1 view(s) into the equilibrium prior...</source>
+        <translation>正在将 %1 个观点融入均衡先验分布…</translation>
+    </message>
+    <message>
+        <source>Computing the information coefficient…</source>
+        <translation>正在计算信息系数…</translation>
+    </message>
+    <message>
+        <source>Ticker source: the prediction is the 20-day momentum (close / close 20 days earlier − 1), scored against the next day's return.</source>
+        <translation>使用证券行情时，以 20 日动量（收盘价 / 20 日前收盘价 − 1）作为预测值，用次日收益率评估。</translation>
+    </message>
+    <message>
+        <source>252 synthetic predictions</source>
+        <translation>252 个合成预测值</translation>
+    </message>
+    <message>
+        <source>252 synthetic realised returns (independent of the predictions, so IC ≈ 0)</source>
+        <translation>252 个合成实际收益率（独立于预测值，因此 IC ≈ 0）</translation>
+    </message>
+    <message>
+        <source>IC needs at least 3 paired observations; you provided %1.</source>
+        <translation>计算 IC 至少需要 3 对观测值，已提供 %1 对。</translation>
+    </message>
+    <message>
+        <source>Computing %1 IC over %2 observations...</source>
+        <translation>正在用 %2 个观测值计算 %1 IC…</translation>
+    </message>
+    <message>
+        <source>Scoring the factor…</source>
+        <translation>正在为因子评分…</translation>
+    </message>
+    <message>
+        <source>Ticker source: the factor is the 20-day momentum (close / close 20 days earlier − 1), scored against the next day's return.</source>
+        <translation>使用证券行情时，以 20 日动量（收盘价 / 20 日前收盘价 − 1）为因子，用次日收益率评估。</translation>
+    </message>
+    <message>
+        <source>252 synthetic realised returns</source>
+        <translation>252 个合成实际收益率</translation>
+    </message>
+    <message>
+        <source>Need at least 3 paired observations; you provided %1.</source>
+        <translation>至少需要 3 对观测值，已提供 %1 对。</translation>
+    </message>
+    <message>
+        <source>Scoring factor '%1' over %2 observations...</source>
+        <translation>正在用 %2 个观测值为因子“%1”评分…</translation>
+    </message>
+    <message>
+        <source>unnamed</source>
+        <translation>未命名</translation>
+    </message>
+    <message>
+        <source>252 synthetic daily returns (mu=0.05%, sigma=1.2%)</source>
+        <translation>252 个合成日收益率（均值 0.05%，标准差 1.2%）</translation>
+    </message>
+    <message>
+        <source>Risk metrics need at least 5 daily returns; you provided %1. Annualised figures only become meaningful past ~30 observations.</source>
+        <translation>风险指标至少需要 5 个日收益率，已提供 %1 个。超过约 30 个观测值时，年化指标才有参考意义。</translation>
+    </message>
+    <message>
+        <source>Benchmark returns: '%1' is not numeric.</source>
+        <translation>基准收益率中的“%1”不是数值。</translation>
+    </message>
+    <message>
+        <source>Benchmark (%1) must have the same length as returns (%2).</source>
+        <translation>基准收益率（%1）与收益率（%2）长度须一致。</translation>
+    </message>
+    <message>
+        <source>Computing risk metrics over %1 observations...</source>
+        <translation>正在用 %1 个观测值计算风险指标…</translation>
+    </message>
+    <message>
+        <source>Combine Factors</source>
+        <translation>因子合成</translation>
+    </message>
+    <message>
+        <source>Combining the factors…</source>
+        <translation>正在合成因子…</translation>
+    </message>
+    <message>
+        <source>Ticker source: momentum (20d), reversal (5d), volatility (20d), volume ratio (20d) and the day's range, with the next day's return.</source>
+        <translation>使用证券行情时，取动量（20 日）、反转（5 日）、波动率（20 日）、量比（20 日）、当日振幅和次日收益率。</translation>
+    </message>
+    <message>
+        <source>Factors JSON, equal lengths: {"momentum":[0.1,0.3,...],"value":[10,12,...]}</source>
+        <translation>等长因子序列，JSON 格式：{"momentum":[0.1,0.3,...],"value":[10,12,...]}</translation>
+    </message>
+    <message>
+        <source>Factors (JSON)</source>
+        <translation>因子（JSON）</translation>
+    </message>
+    <message>
+        <source>Forward returns, one per observation (required for ic_weight / max_ic)</source>
+        <translation>每个观测值对应一个未来收益率（IC 加权和最大 IC 必填）</translation>
+    </message>
+    <message>
+        <source>Returns (opt.)</source>
+        <translation>收益率（可选）</translation>
+    </message>
+    <message>
+        <source>equal_weight: 1/n each · ic_weight: weights ∝ each factor's IC · max_ic: weights that maximise the composite IC (C⁻¹·IC) · custom: your weights. ic_weight / max_ic are estimated in-sample on the returns given.</source>
+        <translation>等权：每项 1/n。IC 加权：权重与各因子 IC 成正比。最大 IC：使合成 IC 最大化（C⁻¹·IC）。自定义：自行指定权重。IC 加权和最大 IC 均根据所给收益率在样本内估计。</translation>
+    </message>
+    <message>
+        <source>Custom weights JSON, one per factor: {"momentum":0.6,"value":0.4}</source>
+        <translation>自定义权重，每个因子一个，JSON 格式：{"momentum":0.6,"value":0.4}</translation>
+    </message>
+    <message>
+        <source>Weights (custom)</source>
+        <translation>权重（自定义）</translation>
+    </message>
+    <message>
+        <source>COMBINE FACTORS</source>
+        <translation>因子合成</translation>
+    </message>
+    <message>
+        <source>Factors must be a JSON object like {"momentum":[…],"value":[…]} — %1</source>
+        <translation>因子必须为 JSON 对象，例如 {"momentum":[…],"value":[…]}。%1</translation>
+    </message>
+    <message>
+        <source>Combining needs at least two factors.</source>
+        <translation>至少需要两个因子才能合成。</translation>
+    </message>
+    <message>
+        <source>Factor '%1' must be an array of numbers.</source>
+        <translation>因子“%1”必须是数值数组。</translation>
+    </message>
+    <message>
+        <source>Factor '%1' contains a non-numeric value.</source>
+        <translation>因子“%1”包含非数值项。</translation>
+    </message>
+    <message>
+        <source>Every factor needs the same number of values ('%1' has %2, expected %3).</source>
+        <translation>各因子数值个数须相同（“%1”有 %2 个，应为 %3 个）。</translation>
+    </message>
+    <message>
+        <source>Each factor needs at least 3 observations.</source>
+        <translation>每个因子至少需要 3 个观测值。</translation>
+    </message>
+    <message>
+        <source>Returns (%1) must have one value per observation (%2).</source>
+        <translation>收益率（%1 个）须与观测值（%2 个）一一对应。</translation>
+    </message>
+    <message>
+        <source>%1 estimates the weights from the forward returns — enter the returns.</source>
+        <translation>%1 需要用未来收益率估算权重，请输入收益率。</translation>
+    </message>
+    <message>
+        <source>Custom weights must be a JSON object like {"momentum":0.6,"value":0.4} — %1</source>
+        <translation>自定义权重必须为 JSON 对象，例如 {"momentum":0.6,"value":0.4}。%1</translation>
+    </message>
+    <message>
+        <source>Combining %1 factors (%2) over %3 observations...</source>
+        <translation>正在用 %3 个观测值合成 %1 个因子（%2）…</translation>
+    </message>
+    <message>
+        <source>Ranking the names…</source>
+        <translation>正在对标的排名…</translation>
+    </message>
+    <message>
+        <source>Ticker source: the signal is each symbol's 20-day momentum; the book holds the Top-K by score, equally weighted, and N-Drop names rotate per rebalance.</source>
+        <translation>使用证券行情时，以各标的 20 日动量为信号。等权持有评分前 K 名，每次调仓轮换 N 个标的。</translation>
+    </message>
+    <message>
+        <source>Optional names, one per signal value (e.g. AAPL,MSFT,GOOG)</source>
+        <translation>可选名称，每个信号值对应一个名称（例如 AAPL,MSFT,GOOG）</translation>
+    </message>
+    <message>
+        <source>Names (opt.)</source>
+        <translation>名称（可选）</translation>
+    </message>
+    <message>
+        <source>Signal: '%1' is not numeric.</source>
+        <translation>信号中的“%1”不是数值。</translation>
+    </message>
+    <message>
+        <source>Names has %1 entries but the signal has %2 values — one name per value, or none.</source>
+        <translation>名称有 %1 个，信号值有 %2 个。请一一对应或留空。</translation>
+    </message>
+    <message>
+        <source>Enter the cross-sectional signal values.</source>
+        <translation>请输入横截面信号值。</translation>
+    </message>
+    <message>
+        <source>N-Drop (%1) must be smaller than Top-K (%2).</source>
+        <translation>每次剔除数（%1）须小于 Top-K（%2）。</translation>
+    </message>
+    <message>
+        <source>Building TopK-Dropout over %1 names...</source>
+        <translation>正在用 %1 个标的构建 TopK-Dropout 策略…</translation>
+    </message>
+    <message>
+        <source>Solving risk parity…</source>
+        <translation>正在求解风险平价组合…</translation>
+    </message>
+    <message>
+        <source>DAILY returns as decimals, one row per day, one column per asset: [[0.01,-0.02],[0.00,0.01]]</source>
+        <translation>日收益率用小数表示，每行一天，每列一项资产：[[0.01,-0.02],[0.00,0.01]]</translation>
+    </message>
+    <message>
+        <source>Optional names, one per column (e.g. SPY,TLT)</source>
+        <translation>可选名称，每列一个（例如 SPY,TLT）</translation>
+    </message>
+    <message>
+        <source>Annualised portfolio volatility the risk-parity weights are scaled to.</source>
+        <translation>按比例调整风险平价权重，使组合达到此年化波动率。</translation>
+    </message>
+    <message>
+        <source>Target Vol (ann.)</source>
+        <translation>目标年化波动率</translation>
+    </message>
+    <message>
+        <source>Returns Matrix must be a JSON 2-D array like [[0.01,-0.02],[0.00,0.01]] — %1</source>
+        <translation>收益率矩阵必须为 JSON 二维数组，例如 [[0.01,-0.02],[0.00,0.01]]。%1</translation>
+    </message>
+    <message>
+        <source>Returns Matrix must contain at least one row of per-asset returns.</source>
+        <translation>收益率矩阵须至少包含一行各资产的收益率。</translation>
+    </message>
+    <message>
+        <source>Returns Matrix: %1 Every row needs one return per asset.</source>
+        <translation>收益率矩阵：%1 每行中每项资产应有一个收益率。</translation>
+    </message>
+    <message>
+        <source>Risk parity needs at least 2 assets (columns) and 3 periods (rows); got %1 × %2.</source>
+        <translation>风险平价至少需要 2 项资产（列）和 3 期数据（行），当前为 %1 × %2。</translation>
+    </message>
+    <message>
+        <source>Names has %1 entries but the matrix has %2 columns — one name per column, or none.</source>
+        <translation>名称有 %1 个，矩阵有 %2 列。请每列对应一个名称或留空。</translation>
+    </message>
+    <message>
+        <source>Solving risk parity over %1 period(s)...</source>
+        <translation>正在用 %1 期数据求解风险平价组合…</translation>
+    </message>
+    <message>
+        <source>Computing portfolio metrics…</source>
+        <translation>正在计算投资组合指标…</translation>
+    </message>
+    <message>
+        <source>252 synthetic daily portfolio returns</source>
+        <translation>252 个合成组合日收益率</translation>
+    </message>
+    <message>
+        <source>Portfolio metrics need at least 5 daily returns; you provided %1. Annualised Sharpe/Sortino/Calmar only become meaningful past ~30 observations.</source>
+        <translation>组合指标至少需要 5 个日收益率，已提供 %1 个。超过约 30 个观测值时，年化夏普、索提诺和卡玛比率才有参考意义。</translation>
+    </message>
+    <message>
+        <source>Computing portfolio metrics over %1 observations...</source>
+        <translation>正在用 %1 个观测值计算组合指标…</translation>
+    </message>
+    <message>
+        <source>Loading the processor catalogue…</source>
+        <translation>正在加载处理器目录…</translation>
+    </message>
+    <message>
+        <source>Loading processor catalog...</source>
+        <translation>正在加载处理器目录…</translation>
+    </message>
+    <message>
+        <source>Stages run in order. Parameters: winsorize lower / upper, robust_zscore clip, fillna fill_value or method (ffill / bfill), process_inf replace_value, tanh scale, dropna axis / thresh. The catalogue below lists every type.</source>
+        <translation>各阶段依次执行。参数包括 winsorize 的 lower / upper、robust_zscore 的 clip、fillna 的 fill_value 或 method（ffill / bfill）、process_inf 的 replace_value、tanh 的 scale、dropna 的 axis / thresh。所有类型见下方目录。</translation>
+    </message>
+    <message>
+        <source>Enter a pipeline ID — you need it to run PROCESS DATA later.</source>
+        <translation>请输入流水线 ID，后续运行“处理数据”时需要此 ID。</translation>
+    </message>
+    <message>
+        <source>Processors must be a non-empty JSON array like [{"type":"zscore"}] — %1</source>
+        <translation>处理器必须为非空 JSON 数组，例如 [{"type":"zscore"}]。%1</translation>
+    </message>
+    <message>
+        <source>Creating pipeline '%1' with %2 stage(s)...</source>
+        <translation>正在创建流水线“%1”，共 %2 个阶段…</translation>
+    </message>
+    <message>
+        <source>Running the pipeline…</source>
+        <translation>正在运行流水线…</translation>
+    </message>
+    <message>
+        <source>Process data through a pipeline</source>
+        <translation>用流水线处理数据</translation>
+    </message>
+    <message>
+        <source>Fits the pipeline's stages on your data and transforms it: the processed table and the before / after statistics. Create a pipeline first — its id is filled in here.</source>
+        <translation>各阶段依次拟合并转换数据，展示处理后的表格和处理前后统计量。请先创建流水线，ID 将自动填入此处。</translation>
+    </message>
+    <message>
+        <source>Needs a pipeline from Create Pipeline</source>
+        <translation>请先在“创建流水线”中创建流水线</translation>
+    </message>
+    <message>
+        <source>Pick a pipeline you created in the Create Pipeline tab, or type its ID.</source>
+        <translation>从“创建流水线”页签选择已创建的流水线，或输入其 ID。</translation>
+    </message>
+    <message>
+        <source>Data must be a non-empty JSON object of column → values — %1</source>
+        <translation>数据须为非空 JSON 对象，以列名为键，对应值列表。%1</translation>
+    </message>
+    <message>
+        <source>Running pipeline '%1' over %2 column(s)...</source>
+        <translation>正在用流水线“%1”处理 %2 列数据…</translation>
+    </message>
+    <message>
+        <source>Loading the factor library…</source>
+        <translation>正在加载因子库…</translation>
+    </message>
+    <message>
+        <source>Loading Qlib factor library...</source>
+        <translation>正在加载 Qlib 因子库…</translation>
+    </message>
+    <message>
+        <source>Loading instrument universe...</source>
+        <translation>正在加载标的池…</translation>
+    </message>
+    <message>
+        <source>Reading the dataset — about 30 s…</source>
+        <translation>正在读取数据集，约需 30 秒…</translation>
+    </message>
+    <message>
+        <source>Prices and volumes from the local dataset</source>
+        <translation>本地数据集中的价格和成交量</translation>
+    </message>
+    <message>
+        <source>The chosen fields of the instruments over the window, read from the local qlib dataset, as a chart and a table.</source>
+        <translation>从本地 Qlib 数据集读取所选标的在指定区间内的字段，以图表和表格展示。</translation>
+    </message>
+    <message>
+        <source>Start date (%1) is after end date (%2).</source>
+        <translation>开始日期（%1）晚于结束日期（%2）。</translation>
+    </message>
+    <message>
+        <source>Reading the trading calendar…</source>
+        <translation>正在读取交易日历…</translation>
+    </message>
+    <message>
+        <source>Loading trading calendar %1 → %2...</source>
+        <translation>正在加载 %1 → %2 的交易日历…</translation>
+    </message>
+    <message>
+        <source>Loading the model catalogue…</source>
+        <translation>正在加载模型目录…</translation>
+    </message>
+    <message>
+        <source>Loading Qlib model catalog...</source>
+        <translation>正在加载 Qlib 模型目录…</translation>
+    </message>
+    <message>
+        <source>Checking Qlib runtime status...</source>
+        <translation>正在检查 Qlib 运行环境…</translation>
+    </message>
+    <message>
+        <source>DOWNLOAD QLIB DATASET (US, ~450 MB)</source>
+        <translation>下载 Qlib 数据集（美股，约 450 MB）</translation>
+    </message>
+    <message>
+        <source>Downloads the public qlib US daily dataset (Yahoo Finance–sourced) into %1. Skipped when it is already there (or in qlib's own folder %2 from an earlier release). Takes several minutes; other Python tasks queue behind it.</source>
+        <translation>将公开的 Qlib 美股日线数据集（来源为 Yahoo Finance）下载至 %1。此处或旧版 Qlib 目录 %2 中已有数据时跳过。下载需要几分钟，其他 Python 任务将排队等待。</translation>
+    </message>
+    <message>
+        <source>Downloading the qlib US dataset (~450 MB) and unpacking it — this takes several minutes...</source>
+        <translation>正在下载并解压 Qlib 美股数据集（约 450 MB），需要几分钟…</translation>
+    </message>
+    <message>
+        <source>Training the model…</source>
+        <translation>正在训练模型…</translation>
+    </message>
+    <message>
+        <source>Train a Qlib model</source>
+        <translation>训练 Qlib 模型</translation>
+    </message>
+    <message>
+        <source>Trains the model on the dataset's Alpha158 features for the instruments and split above: the model id, the predictions and the configuration. The id is filled into Backtest and Live Signals.</source>
+        <translation>按上方标的和数据划分方案，用数据集的 Alpha158 特征训练模型，返回模型 ID、预测值和配置。ID 将自动填入“回测”和“实时信号”。</translation>
+    </message>
+    <message>
+        <source>Trains a model · seconds for a few names, minutes for a pool</source>
+        <translation>模型训练耗时随标的数量而异，少量标的需几秒，整个标的池需几分钟</translation>
+    </message>
+    <message>
+        <source>Valid Start</source>
+        <translation>验证开始</translation>
+    </message>
+    <message>
+        <source>Valid End</source>
+        <translation>验证结束</translation>
+    </message>
+    <message>
+        <source>YYYY-MM-DD</source>
+        <translation>YYYY-MM-DD</translation>
+    </message>
+    <message>
+        <source>Training: %1</source>
+        <translation>训练：%1</translation>
+    </message>
+    <message>
+        <source>Validation: %1</source>
+        <translation>验证：%1</translation>
+    </message>
+    <message>
+        <source>Fill all four dates, or leave Train End and Valid Start blank for an 80/20 split of Train Start to Valid End.</source>
+        <translation>请填全四个日期，或将训练结束和验证开始留空，按 80/20 划分训练开始至验证结束的区间。</translation>
+    </message>
+    <message>
+        <source>Training (to %1) must end before validation starts (%2).</source>
+        <translation>训练结束日期（%1）须早于验证开始日期（%2）。</translation>
+    </message>
+    <message>
+        <source>Training %1 on %2 instrument(s) — this can take several minutes...</source>
+        <translation>正在用 %2 个标的训练 %1，可能需要几分钟…</translation>
+    </message>
+    <message>
+        <source>Backtesting the model…</source>
+        <translation>正在回测模型…</translation>
+    </message>
+    <message>
+        <source>Backtest a trained model</source>
+        <translation>回测已训练的模型</translation>
+    </message>
+    <message>
+        <source>Trades the model's predictions with TopK-Dropout over the period: total and annualised return, Sharpe, drawdown, turnover and the equity curve. Train a model first — its id is filled in here.</source>
+        <translation>按模型预测值执行 TopK-Dropout 策略，展示区间累计收益率、年化收益率、夏普比率、回撤、换手率和净值曲线。请先训练模型，ID 将自动填入此处。</translation>
+    </message>
+    <message>
+        <source>Reads the dataset · tens of seconds for a pool</source>
+        <translation>读取数据集，整个标的池约需几十秒</translation>
+    </message>
+    <message>
+        <source>Pick a trained model (Train Model saves one), or type its Model ID.</source>
+        <translation>选择在“训练模型”中保存的模型，或输入模型 ID。</translation>
+    </message>
+    <message>
+        <source>Backtesting %1 on %2 instrument(s)...</source>
+        <translation>正在对 %2 个标的回测 %1…</translation>
+    </message>
+    <message>
+        <source>Compounding the returns…</source>
+        <translation>正在按复利计算累计收益率…</translation>
+    </message>
+    <message>
+        <source>Computing drawdowns, VaR and volatility…</source>
+        <translation>正在计算回撤、VaR 和波动率…</translation>
+    </message>
+    <message>
+        <source>Trailing window of the rolling annualized volatility.</source>
+        <translation>滚动年化波动率的回溯窗口。</translation>
+    </message>
+    <message>
+        <source>Volatility Window</source>
+        <translation>波动率窗口</translation>
+    </message>
+    <message>
+        <source>Scoring the model's predictions…</source>
+        <translation>正在评估模型预测…</translation>
+    </message>
+    <message>
+        <source>20-day momentum</source>
+        <translation>20 日动量</translation>
+    </message>
+    <message>
+        <source>Bucketing the factor into quantiles…</source>
+        <translation>正在按分位数将因子分组…</translation>
+    </message>
+    <message>
+        <source>ROLLING IC  ·  %1-OBS WINDOW</source>
+        <translation>滚动 IC · 窗口含 %1 个观测值</translation>
+    </message>
+    <message>
+        <source>IC (Pearson)</source>
+        <translation>IC（皮尔逊）</translation>
+    </message>
+    <message>
+        <source>Rank IC (Spearman)</source>
+        <translation>秩 IC（斯皮尔曼）</translation>
+    </message>
+    <message>
+        <source>CUMULATIVE RETURN</source>
+        <translation>累计收益率</translation>
+    </message>
+    <message>
+        <source>DRAWDOWN  ·  ROLLING %1-DAY VOLATILITY</source>
+        <translation>回撤 · %1 日滚动波动率</translation>
+    </message>
+    <message>
+        <source>Drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>Rolling volatility (annualised)</source>
+        <translation>滚动波动率（年化）</translation>
+    </message>
+    <message>
+        <source>ROLLING VOLATILITY (ANNUALISED)</source>
+        <translation>滚动波动率（年化）</translation>
+    </message>
+    <message>
+        <source>Max drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>Average</source>
+        <translation>平均值</translation>
+    </message>
+    <message>
+        <source>MEAN RETURN BY PREDICTION QUANTILE</source>
+        <translation>各预测值分位组的平均收益率</translation>
+    </message>
+    <message>
+        <source>Mean return</source>
+        <translation>平均收益率</translation>
+    </message>
+    <message>
+        <source>MEAN RETURN BY FACTOR QUANTILE  (Q1 = LOW)</source>
+        <translation>各因子分位组的平均收益率（Q1 为最低组）</translation>
+    </message>
+    <message>
+        <source>DATASET BUILT  |  %1</source>
+        <translation>已构建数据集 · %1</translation>
+    </message>
+    <message>
+        <source>NAMES</source>
+        <translation>标的数</translation>
+    </message>
+    <message>
+        <source>SIZE</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <source>YAHOO REQUESTS</source>
+        <translation>Yahoo 请求次数</translation>
+    </message>
+    <message>
+        <source>FROM CACHE</source>
+        <translation>缓存命中</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>耗时</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>已跳过</translation>
+    </message>
+    <message>
+        <source>Skipped: %1</source>
+        <translation>已跳过：%1</translation>
+    </message>
+    <message>
+        <source>%1 from %2</source>
+        <translation>%1 自 %2 起</translation>
+    </message>
+    <message>
+        <source>Listed later than the start: %1</source>
+        <translation>上市晚于起始日期：%1</translation>
+    </message>
+    <message>
+        <source>DATASET UPDATE  |  %1</source>
+        <translation>数据集更新 · %1</translation>
+    </message>
+    <message>
+        <source>UP TO DATE</source>
+        <translation>已是最新</translation>
+    </message>
+    <message>
+        <source>UPDATED</source>
+        <translation>已更新</translation>
+    </message>
+    <message>
+        <source>PREVIOUS END</source>
+        <translation>原截止日期</translation>
+    </message>
+    <message>
+        <source>NEW END</source>
+        <translation>新截止日期</translation>
+    </message>
+    <message>
+        <source>NEW DAYS</source>
+        <translation>新增天数</translation>
+    </message>
+    <message>
+        <source>RE-ADJUSTED</source>
+        <translation>重新复权</translation>
+    </message>
+    <message>
+        <source>LAST SESSION</source>
+        <translation>最近交易日</translation>
+    </message>
+    <message>
+        <source>Adjusted history rescaled after a dividend or split since the last update: %1</source>
+        <translation>上次更新后发生分红或拆股，已重新调整历史复权数据：%1</translation>
+    </message>
+    <message>
+        <source>Nothing to download: the dataset already ends on the last completed US session (%1). Today's bar is added after the 17:00 New York close.</source>
+        <translation>无需下载。数据集已覆盖最近结束的美股交易日（%1）。今日 K 线将在纽约时间 17:00 收盘后添加。</translation>
+    </message>
+    <message>
+        <source>Nested fields (see raw JSON): %1</source>
+        <translation>嵌套字段（见原始 JSON）：%1</translation>
+    </message>
+    <message>
+        <source>%1  |  empty</source>
+        <translation>%1 · 空</translation>
+    </message>
+    <message>
+        <source>first %1 of %2 rows</source>
+        <translation>前 %1 行，共 %2 行</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n 行</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1  |  series of %2 values</source>
+        <translation>%1 · 序列含 %2 个值</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>数量</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1  |  %n item(s)</source>
+        <translation>
+            <numerusform>%1 · %n 项</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source> … (+%1 more)</source>
+        <translation> …（另有 %1 项）</translation>
+    </message>
+    <message>
+        <source>SHOW RAW JSON</source>
+        <translation>显示原始 JSON</translation>
+    </message>
+    <message>
+        <source>HIDE RAW JSON</source>
+        <translation>隐藏原始 JSON</translation>
+    </message>
+    <message>
+        <source>Exported to File Manager: %1</source>
+        <translation>已导出至文件管理器：%1</translation>
+    </message>
+    <message>
+        <source>The dataset command failed</source>
+        <translation>数据集命令失败</translation>
+    </message>
+    <message>
+        <source>Dataset %1 built: %2 → %3, %4 names, %5 skipped.</source>
+        <translation>已构建数据集 %1，%2 → %3，共 %4 个标的，跳过 %5 个。</translation>
+    </message>
+    <message>
+        <source>Dataset %1 is up to date (last session %2).</source>
+        <translation>数据集 %1 已是最新（最近交易日 %2）。</translation>
+    </message>
+    <message>
+        <source>Dataset %1 updated to %2 (%3 new days).</source>
+        <translation>数据集 %1 已更新至 %2（新增 %3 天）。</translation>
+    </message>
+    <message>
+        <source>%1 task(s) · auto-refreshing every 5 s</source>
+        <translation>%1 个任务 · 每 5 秒自动刷新</translation>
+    </message>
+    <message>
+        <source>Task %1 — status below.</source>
+        <translation>任务 %1 的状态见下方。</translation>
+    </message>
+    <message>
+        <source>PROGRESS</source>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <source>BEST IC</source>
+        <translation>最佳 IC</translation>
+    </message>
+    <message>
+        <source>Discovered factors: %1 — sortable table below (click a header).</source>
+        <translation>已发现 %1 个因子。点击下方表头可排序。</translation>
+    </message>
+    <message>
+        <source>&gt; 0.03 is useful</source>
+        <translation>大于 0.03 有参考价值</translation>
+    </message>
+    <message>
+        <source>Optimized models: %1 — sortable table below (click a header).</source>
+        <translation>已优化 %1 个模型。点击下方表头可排序。</translation>
+    </message>
+    <message>
+        <source>%1 optimized model(s)</source>
+        <translation>已优化 %1 个模型</translation>
+    </message>
+    <message>
+        <source>The log viewer did not report a URL.</source>
+        <translation>日志查看器未返回网址。</translation>
+    </message>
+    <message>
+        <source>MCP tool server running at %1
+
+Available tools:
+  %2
+
+Tick 'Use Fincept MCP tools' before starting a task to give
+RD-Agent loops access to these tools.</source>
+        <translation>MCP 工具服务器正在 %1 运行
+
+可用工具：
+  %2
+
+启动任务前勾选“使用 Fincept MCP 工具”，
+允许 RD-Agent 在迭代中使用这些工具。</translation>
+    </message>
+    <message>
+        <source>DEEP ANALYSIS REPORT</source>
+        <translation>深度分析报告</translation>
+    </message>
+    <message>
+        <source>DEEP ANALYSIS REPORT  |  THREAD %1</source>
+        <translation>深度分析报告 · 线程 %1</translation>
+    </message>
+    <message>
+        <source>ORDER BOOK</source>
+        <translation>订单簿</translation>
+    </message>
+    <message>
+        <source>MARKET-MAKING QUOTES</source>
+        <translation>做市报价</translation>
+    </message>
+    <message>
+        <source>%1  |  %2 — see the cards above</source>
+        <translation>%1 · %2，详见上方卡片</translation>
+    </message>
+    <message>
+        <source>Quotes</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>Toxic flow</source>
+        <translation>有毒订单流</translation>
+    </message>
+    <message>
+        <source>Slippage</source>
+        <translation>滑点</translation>
+    </message>
+    <message>
+        <source>Analysis incomplete — %1</source>
+        <translation>分析未完成 · %1</translation>
+    </message>
+    <message>
+        <source>SNAPSHOT  |  %1 ON %2</source>
+        <translation>快照 · %1（%2）</translation>
+    </message>
+    <message>
+        <source>MID</source>
+        <translation>中间价</translation>
+    </message>
+    <message>
+        <source>TOXICITY</source>
+        <translation>毒性</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>LATENCY</source>
+        <translation>延迟</translation>
+    </message>
+    <message>
+        <source>Not computed: %1</source>
+        <translation>未计算：%1</translation>
+    </message>
+    <message>
+        <source>ROLLING RETRAIN  |  %1</source>
+        <translation>滚动再训练 · %1</translation>
+    </message>
+    <message>
+        <source>No retrain configs yet</source>
+        <translation>暂无再训练配置</translation>
+    </message>
+    <message>
+        <source>A config names the model and the rolling windows it is retrained on. Create one, then run it from here.</source>
+        <translation>配置指定模型及用于再训练的滚动窗口。请先创建配置，再从这里运行。</translation>
+    </message>
+    <message>
+        <source>No retrain configs</source>
+        <translation>无再训练配置</translation>
+    </message>
+    <message numerus="yes">
+        <source>RETRAIN CONFIGS  |  %n saved</source>
+        <translation>
+            <numerusform>再训练配置 · 已保存 %n 项</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>from config</source>
+        <translation>取自配置</translation>
+    </message>
+    <message>
+        <source>%1 trading days</source>
+        <translation>%1 个交易日</translation>
+    </message>
+    <message>
+        <source>template, from %1</source>
+        <translation>模板，从 %1 开始</translation>
+    </message>
+    <message>
+        <source>template, from 2010-01-01</source>
+        <translation>模板，从 2010-01-01 开始</translation>
+    </message>
+    <message>
+        <source>Window: %1  |  Step: %2  |  Last: %3</source>
+        <translation>窗口：%1 · 步长：%2 · 上次运行：%3</translation>
+    </message>
+    <message>
+        <source>Delete retrain config</source>
+        <translation>删除再训练配置</translation>
+    </message>
+    <message>
+        <source>Delete the retrain config "%1"?
+
+Its saved settings (window, step, last run) are removed, with the YAML config this lab generated for it. Your own config files and trained models are not touched.</source>
+        <translation>删除再训练配置“%1”？
+
+将移除已保存的窗口、步长、上次运行记录和实验室生成的 YAML 配置。您的配置文件及已训练模型会保留。</translation>
+    </message>
+    <message>
+        <source>Delete config</source>
+        <translation>删除配置</translation>
+    </message>
+    <message>
+        <source>%1 trading days (training from %2)</source>
+        <translation>%1 个交易日（训练始于 %2）</translation>
+    </message>
+    <message>
+        <source>template default (training from %1)</source>
+        <translation>模板默认值（训练始于 %1）</translation>
+    </message>
+    <message>
+        <source>
+Dataset %1 (%2)  |  train %3  |  valid %4  |  test %5</source>
+        <translation>
+数据集 %1（%2） · 训练 %3 · 验证 %4 · 测试 %5</translation>
+    </message>
+    <message>
+        <source>Retrain config created: %1
+Window: %2  |  Step: %3%4%5</source>
+        <translation>已创建再训练配置：%1
+窗口：%2 · 步长：%3%4%5</translation>
+    </message>
+    <message>
+        <source>Retrain config created — switch to the Retrain Configs tab to view</source>
+        <translation>已创建再训练配置，请切换到“再训练配置”页签查看</translation>
+    </message>
+    <message>
+        <source> mo</source>
+        <translation> 个月</translation>
     </message>
 </context>
 <context>
@@ -78306,6 +81766,112 @@ Market data, charts and analytics stay unavailable until Python is set up. Start
     <message>
         <source>Clear Cell</source>
         <translation>清除单元格</translation>
+    </message>
+    <message>
+        <source>The built-in engine can't evaluate this formula (%1). Showing the value saved in the file — it will not update when its inputs change.</source>
+        <translation>内置引擎无法计算此公式（%1）。当前显示文件中保存的值，输入值变更后不会更新。</translation>
+    </message>
+    <message>
+        <source>Type a value or a formula starting with = and press Enter.
+Functions: %1</source>
+        <translation>输入数值或以 = 开头的公式，然后按 Enter。
+函数：%1</translation>
+    </message>
+    <message>
+        <source>Spreadsheet grid</source>
+        <translation>工作表网格</translation>
+    </message>
+    <message>
+        <source>Formula bar</source>
+        <translation>公式栏</translation>
+    </message>
+    <message>
+        <source>Active cell reference</source>
+        <translation>活动单元格引用</translation>
+    </message>
+    <message>
+        <source>Edit %1</source>
+        <translation>编辑 %1</translation>
+    </message>
+    <message>
+        <source>%1+ cells selected</source>
+        <translation>已选中至少 %1 个单元格</translation>
+    </message>
+    <message>
+        <source>COUNT %1</source>
+        <translation>计数 %1</translation>
+    </message>
+    <message>
+        <source>SUM %1  ·  AVG %2  ·  %3</source>
+        <translation>求和 %1  ·  平均值 %2  ·  %3</translation>
+    </message>
+    <message>
+        <source>Undo %1</source>
+        <translation>撤销 %1</translation>
+    </message>
+    <message>
+        <source>Redo %1</source>
+        <translation>重做 %1</translation>
+    </message>
+    <message>
+        <source>Paste Values</source>
+        <translation>粘贴值</translation>
+    </message>
+    <message>
+        <source>Clear Cells</source>
+        <translation>清空单元格</translation>
+    </message>
+    <message>
+        <source>Find…</source>
+        <translation>查找…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Insert %n row(s)</source>
+        <translation>
+            <numerusform>插入 %n 行</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete %n row(s)</source>
+        <translation>
+            <numerusform>删除 %n 行</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Insert %n column(s)</source>
+        <translation>
+            <numerusform>插入 %n 列</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete %n column(s)</source>
+        <translation>
+            <numerusform>删除 %n 列</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete rows</source>
+        <translation>删除行</translation>
+    </message>
+    <message>
+        <source>Delete columns</source>
+        <translation>删除列</translation>
+    </message>
+    <message>
+        <source>Paste values</source>
+        <translation>粘贴值</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>清空</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+    <message>
+        <source>Find text:</source>
+        <translation>查找内容：</translation>
     </message>
 </context>
 <context>
@@ -88670,6 +92236,64 @@ Keys are stored locally in encrypted secure storage.</source>
     <message>
         <source>idle</source>
         <translation>空闲</translation>
+    </message>
+    <message>
+        <source>Filter topics...</source>
+        <translation>筛选主题…</translation>
+    </message>
+    <message>
+        <source>Filter DataHub topics</source>
+        <translation>筛选 DataHub 主题</translation>
+    </message>
+    <message>
+        <source>Errors</source>
+        <translation>错误数</translation>
+    </message>
+    <message>
+        <source>No DataHub topics yet</source>
+        <translation>DataHub 暂无主题</translation>
+    </message>
+    <message>
+        <source>Topics appear here as screens subscribe to quotes, series and feeds. Open a market screen and come back.</source>
+        <translation>当页面订阅报价、时间序列和数据流时，主题将显示在这里。打开行情页面后再回来查看。</translation>
+    </message>
+    <message>
+        <source>No topics match “%1”</source>
+        <translation>没有与“%1”匹配的主题</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n topic(s) in the hub; none contains this text.</source>
+        <translation>
+            <numerusform>DataHub 中共有 %n 个主题，均不包含此文本。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>CLEAR FILTER</source>
+        <translation>清除筛选</translation>
+    </message>
+    <message>
+        <source>Last error (%1 ago): %2</source>
+        <translation>上次错误（%1 前）：%2</translation>
+    </message>
+    <message>
+        <source>error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>%1 h</source>
+        <translation>%1 小时</translation>
     </message>
 </context>
 <context>
@@ -171753,6 +175377,122 @@ You can withdraw this any time in Settings › LLM Configuration › Terminal AI
 
 你可以随时在“设置 › LLM 配置 › 终端 AI”中撤销授权。</translation>
     </message>
+    <message>
+        <source>your choice for this feature</source>
+        <translation>您为此功能选择的模型</translation>
+    </message>
+    <message>
+        <source>your connected harness (Auto)</source>
+        <translation>已连接的智能体工具（自动）</translation>
+    </message>
+    <message>
+        <source>your default profile (Auto)</source>
+        <translation>默认配置（自动）</translation>
+    </message>
+    <message>
+        <source>your active API provider (Auto)</source>
+        <translation>当前 API 提供商（自动）</translation>
+    </message>
+    <message>
+        <source>nothing else is configured (Auto)</source>
+        <translation>未配置其他选项（自动）</translation>
+    </message>
+    <message>
+        <source>No AI model configured</source>
+        <translation>尚未配置 AI 模型</translation>
+    </message>
+    <message>
+        <source>Fincept LLM</source>
+        <translation>Fincept LLM</translation>
+    </message>
+    <message>
+        <source>%1 is answered by %2 — %3.</source>
+        <translation>%1 由 %2 回答，%3。</translation>
+    </message>
+    <message>
+        <source>Fincept LLM uses your Fincept credits.</source>
+        <translation>Fincept LLM 会消耗 Fincept 积分。</translation>
+    </message>
+    <message>
+        <source>Not used: %1</source>
+        <translation>未使用：%1</translation>
+    </message>
+    <message>
+        <source>Click to choose the model for this feature.</source>
+        <translation>点击为此功能选择模型。</translation>
+    </message>
+    <message>
+        <source>Model: %1</source>
+        <translation>模型：%1</translation>
+    </message>
+    <message>
+        <source>Auto — %1</source>
+        <translation>自动 · %1</translation>
+    </message>
+    <message>
+        <source>The terminal's rule: your choice → your selected harness → your API provider.</source>
+        <translation>终端优先顺序：您的选择 → 所选智能体工具 → API 提供商。</translation>
+    </message>
+    <message>
+        <source>The terminal's rule: your choice → your connected harness → your API provider → Fincept LLM.</source>
+        <translation>终端优先顺序：您的选择 → 已连接的智能体工具 → API 提供商 → Fincept LLM。</translation>
+    </message>
+    <message>
+        <source>Agent harnesses</source>
+        <translation>智能体工具</translation>
+    </message>
+    <message>
+        <source>%1 — not available for this feature</source>
+        <translation>%1 不适用于此功能</translation>
+    </message>
+    <message>
+        <source>CLI default</source>
+        <translation>命令行默认值</translation>
+    </message>
+    <message>
+        <source>default effort</source>
+        <translation>默认推理强度</translation>
+    </message>
+    <message>
+        <source>%1 — needs your OK…</source>
+        <translation>%1 需要您确认…</translation>
+    </message>
+    <message>
+        <source>    Use an API key with %1…</source>
+        <translation>    为 %1 使用 API 密钥…</translation>
+    </message>
+    <message>
+        <source>No harness installed (Claude Code, Codex)</source>
+        <translation>尚未安装智能体工具（Claude Code、Codex）</translation>
+    </message>
+    <message>
+        <source>API providers</source>
+        <translation>API 提供商</translation>
+    </message>
+    <message>
+        <source>This profile has no API key.</source>
+        <translation>此配置未设置 API 密钥。</translation>
+    </message>
+    <message>
+        <source>%1 · %2 (active provider)</source>
+        <translation>%1 · %2（当前提供商）</translation>
+    </message>
+    <message>
+        <source>default model</source>
+        <translation>默认模型</translation>
+    </message>
+    <message>
+        <source>The active provider has no API key.</source>
+        <translation>当前提供商未设置 API 密钥。</translation>
+    </message>
+    <message>
+        <source>Fincept LLM (uses credits)</source>
+        <translation>Fincept LLM（消耗积分）</translation>
+    </message>
+    <message>
+        <source>Model settings…</source>
+        <translation>模型设置…</translation>
+    </message>
 </context>
 <context>
     <name>SystemViewPanel</name>
@@ -172194,6 +175934,3515 @@ Map each relevant event (conflicts, sanctions, elections, trade measures, shippi
     <message>
         <source>%1 %2.</source>
         <translation>%1 %2。</translation>
+    </message>
+</context>
+<context>
+    <name>FormulaEngine</name>
+    <message>
+        <source>The result is not a finite number</source>
+        <translation>结果不是有限数</translation>
+    </message>
+    <message>
+        <source>Typed error value</source>
+        <translation>手动输入的错误值</translation>
+    </message>
+    <message>
+        <source>Invalid reference after sheet name '%1'</source>
+        <translation>工作表名称“%1”后的引用无效</translation>
+    </message>
+    <message>
+        <source>Unterminated text literal</source>
+        <translation>文本缺少结束引号</translation>
+    </message>
+    <message>
+        <source>Unknown error value</source>
+        <translation>未知错误值</translation>
+    </message>
+    <message>
+        <source>Invalid number</source>
+        <translation>数字无效</translation>
+    </message>
+    <message>
+        <source>Invalid sheet reference</source>
+        <translation>工作表引用无效</translation>
+    </message>
+    <message>
+        <source>Invalid reference '%1'</source>
+        <translation>引用“%1”无效</translation>
+    </message>
+    <message>
+        <source>Unexpected character '%1'</source>
+        <translation>意外字符“%1”</translation>
+    </message>
+    <message>
+        <source>Unexpected '%1'</source>
+        <translation>此处不应出现“%1”</translation>
+    </message>
+    <message>
+        <source>end of formula</source>
+        <translation>公式末尾</translation>
+    </message>
+    <message>
+        <source>Formula is nested too deeply</source>
+        <translation>公式嵌套层数过多</translation>
+    </message>
+    <message>
+        <source>A row reference needs a range, e.g. 1:3</source>
+        <translation>行引用需要指定范围，例如 1:3</translation>
+    </message>
+    <message>
+        <source>Invalid range</source>
+        <translation>范围无效</translation>
+    </message>
+    <message>
+        <source>A column reference needs a range, e.g. A:C</source>
+        <translation>列引用需要指定范围，例如 A:C</translation>
+    </message>
+    <message>
+        <source>Expected ',' or ')' in %1(...)</source>
+        <translation>%1(...) 中应有逗号“,”或右括号“)”</translation>
+    </message>
+    <message>
+        <source>Missing ')'</source>
+        <translation>缺少右括号“)”</translation>
+    </message>
+    <message>
+        <source>Empty formula</source>
+        <translation>公式为空</translation>
+    </message>
+    <message>
+        <source>Invalid formula</source>
+        <translation>公式无效</translation>
+    </message>
+    <message>
+        <source>"%1" is not a number</source>
+        <translation>“%1”不是数字</translation>
+    </message>
+    <message>
+        <source>"%1" is not TRUE/FALSE</source>
+        <translation>“%1”不是 TRUE 或 FALSE</translation>
+    </message>
+    <message>
+        <source>Unknown name: %1</source>
+        <translation>未知名称：%1</translation>
+    </message>
+    <message>
+        <source>A range can't be used as a single value here</source>
+        <translation>此处不能将区域用作单个值</translation>
+    </message>
+    <message>
+        <source>Unknown sheet: %1</source>
+        <translation>未知工作表：%1</translation>
+    </message>
+    <message>
+        <source>Range is too large</source>
+        <translation>区域过大</translation>
+    </message>
+    <message>
+        <source>Division by zero</source>
+        <translation>除数为零</translation>
+    </message>
+    <message>
+        <source>Zero raised to a negative power</source>
+        <translation>零的指数不能为负数</translation>
+    </message>
+    <message>
+        <source>Negative number raised to a fractional power</source>
+        <translation>负数的指数不能为分数</translation>
+    </message>
+    <message>
+        <source>Unknown function: %1</source>
+        <translation>未知函数：%1</translation>
+    </message>
+    <message>
+        <source>%1 takes %2 argument(s), got %3</source>
+        <translation>%1 需要 %2 个参数，实际传入 %3 个</translation>
+    </message>
+    <message>
+        <source>at least %1</source>
+        <translation>至少 %1</translation>
+    </message>
+    <message>
+        <source>Not enough numbers</source>
+        <translation>数值不足</translation>
+    </message>
+    <message>
+        <source>The lookup table must be a range</source>
+        <translation>查找表必须是单元格区域</translation>
+    </message>
+    <message>
+        <source>Index must be at least 1</source>
+        <translation>索引必须至少为 1</translation>
+    </message>
+    <message>
+        <source>Index is outside the lookup table</source>
+        <translation>索引超出查找表范围</translation>
+    </message>
+    <message>
+        <source>No match for %1</source>
+        <translation>找不到与 %1 匹配的值</translation>
+    </message>
+    <message>
+        <source>The criteria range must be a range</source>
+        <translation>条件区域必须是单元格区域</translation>
+    </message>
+    <message>
+        <source>The sum range must be a range</source>
+        <translation>求和区域必须是单元格区域</translation>
+    </message>
+    <message>
+        <source>No cells matched the criteria</source>
+        <translation>没有符合条件的单元格</translation>
+    </message>
+    <message>
+        <source>Values and dates must be the same size</source>
+        <translation>数值和日期数量必须相同</translation>
+    </message>
+    <message>
+        <source>"%1" is not a date</source>
+        <translation>“%1”不是日期</translation>
+    </message>
+    <message>
+        <source>No cash flows</source>
+        <translation>没有现金流</translation>
+    </message>
+    <message>
+        <source>A date precedes the first date</source>
+        <translation>存在早于首个日期的日期</translation>
+    </message>
+    <message>
+        <source>No numbers to average</source>
+        <translation>没有可求平均值的数值</translation>
+    </message>
+    <message>
+        <source>No numbers</source>
+        <translation>没有数值</translation>
+    </message>
+    <message>
+        <source>k is out of range</source>
+        <translation>k 超出范围</translation>
+    </message>
+    <message>
+        <source>Ranges must be the same size</source>
+        <translation>区域大小必须相同</translation>
+    </message>
+    <message>
+        <source>Not enough paired numbers</source>
+        <translation>配对数值不足</translation>
+    </message>
+    <message>
+        <source>A series has zero variance</source>
+        <translation>某个序列的方差为零</translation>
+    </message>
+    <message>
+        <source>Square root of a negative number</source>
+        <translation>负数不能开平方</translation>
+    </message>
+    <message>
+        <source>Logarithm of a non-positive number</source>
+        <translation>非正数不能取对数</translation>
+    </message>
+    <message>
+        <source>Invalid logarithm argument</source>
+        <translation>对数参数无效</translation>
+    </message>
+    <message>
+        <source>MOD by zero</source>
+        <translation>MOD 的除数为零</translation>
+    </message>
+    <message>
+        <source>No logical values</source>
+        <translation>没有逻辑值</translation>
+    </message>
+    <message>
+        <source>MATCH needs a single row or column</source>
+        <translation>MATCH 需要单行或单列</translation>
+    </message>
+    <message>
+        <source>Index is outside the range</source>
+        <translation>索引超出区域范围</translation>
+    </message>
+    <message>
+        <source>Rate of -100%</source>
+        <translation>利率为 -100%</translation>
+    </message>
+    <message>
+        <source>IRR needs both positive and negative cash flows</source>
+        <translation>IRR 需要同时包含正现金流和负现金流</translation>
+    </message>
+    <message>
+        <source>IRR did not converge</source>
+        <translation>IRR 未收敛</translation>
+    </message>
+    <message>
+        <source>Rate must be greater than -100%</source>
+        <translation>利率必须大于 -100%</translation>
+    </message>
+    <message>
+        <source>XIRR needs both positive and negative cash flows</source>
+        <translation>XIRR 需要同时包含正现金流和负现金流</translation>
+    </message>
+    <message>
+        <source>XIRR did not converge</source>
+        <translation>XIRR 未收敛</translation>
+    </message>
+    <message>
+        <source>Number of periods is zero</source>
+        <translation>期数为零</translation>
+    </message>
+    <message>
+        <source>Payment is zero</source>
+        <translation>每期付款额为零</translation>
+    </message>
+    <message>
+        <source>No number of periods solves these inputs</source>
+        <translation>找不到满足这些条件的期数</translation>
+    </message>
+    <message>
+        <source>RATE did not converge</source>
+        <translation>RATE 未收敛</translation>
+    </message>
+    <message>
+        <source>Length can't be negative</source>
+        <translation>长度不能为负数</translation>
+    </message>
+    <message>
+        <source>Invalid start or length</source>
+        <translation>起始位置或长度无效</translation>
+    </message>
+    <message>
+        <source>Circular reference</source>
+        <translation>循环引用</translation>
+    </message>
+</context>
+<context>
+    <name>NotebookDocument</name>
+    <message>
+        <source>not a JSON object</source>
+        <translation>不是 JSON 对象</translation>
+    </message>
+    <message>
+        <source>no "cells" array</source>
+        <translation>缺少“cells”数组</translation>
+    </message>
+</context>
+<context>
+    <name>NotebookStatusBar</name>
+    <message>
+        <source>Ln %1, Col %2</source>
+        <translation>第 %1 行，第 %2 列</translation>
+    </message>
+</context>
+<context>
+    <name>NotebookTemplates</name>
+    <message>
+        <source>Time Value of Money</source>
+        <translation>货币时间价值</translation>
+    </message>
+    <message>
+        <source>Present value, future value, NPV and IRR from first principles — the math behind every valuation, using only the Python standard library.</source>
+        <translation>仅用 Python 标准库，从基本原理推导现值、终值、净现值（NPV）和内部收益率（IRR），理解估值的数学基础。</translation>
+    </message>
+    <message>
+        <source>Financial Statement Ratios</source>
+        <translation>财务报表比率</translation>
+    </message>
+    <message>
+        <source>Turn an income statement and balance sheet into liquidity, profitability and leverage ratios with a tidy pandas DataFrame.</source>
+        <translation>使用 pandas DataFrame 整理利润表和资产负债表，计算流动性、盈利能力和杠杆比率。</translation>
+    </message>
+    <message>
+        <source>Inflation &amp; Real Returns</source>
+        <translation>通胀与实际收益率</translation>
+    </message>
+    <message>
+        <source>Read a CPI series, compute inflation, and learn why nominal returns lie — real vs nominal and the Rule of 72.</source>
+        <translation>读取 CPI 序列并计算通胀率，比较名义收益率与实际收益率，了解 72 法则。</translation>
+    </message>
+    <message>
+        <source>Yield Curve &amp; Recession Signal</source>
+        <translation>收益率曲线与衰退信号</translation>
+    </message>
+    <message>
+        <source>Build a Treasury yield curve, interpolate missing tenors with numpy, and detect the 10y-2y inversion that precedes recessions.</source>
+        <translation>构建美国国债收益率曲线，用 numpy 对缺失期限插值，识别经济衰退前可能出现的 10 年期与 2 年期收益率倒挂。</translation>
+    </message>
+    <message>
+        <source>Your First Watchlist &amp; Returns</source>
+        <translation>创建自选股并计算收益率</translation>
+    </message>
+    <message>
+        <source>Build a watchlist, compute daily returns and volatility, and rank winners and losers — pure standard library.</source>
+        <translation>仅用标准库创建自选股列表，计算日收益率和波动率，并按涨跌幅排序。</translation>
+    </message>
+    <message>
+        <source>Moving Average Crossover Backtest</source>
+        <translation>双均线交叉策略回测</translation>
+    </message>
+    <message>
+        <source>Backtest a fast/slow SMA crossover strategy on a price series, build the equity curve, and measure return, drawdown and Sharpe.</source>
+        <translation>用价格序列回测快慢简单移动平均线（SMA）交叉策略，绘制净值曲线，计算收益率、回撤和夏普比率。</translation>
+    </message>
+    <message>
+        <source>Dollar-Cost Averaging Simulator</source>
+        <translation>定投模拟器</translation>
+    </message>
+    <message>
+        <source>Simulate dollar-cost averaging vs a lump-sum investment over a volatile market and see which wins and why.</source>
+        <translation>在波动市场中模拟定期定额投资和一次性投资，比较表现并分析原因。</translation>
+    </message>
+    <message>
+        <source>Dividend Growth &amp; DRIP Compounding</source>
+        <translation>股息增长与股息再投资复利</translation>
+    </message>
+    <message>
+        <source>Model a dividend reinvestment plan (DRIP) with growing dividends and watch compounding snowball over decades with pandas.</source>
+        <translation>用 pandas 模拟股息增长下的股息再投资计划（DRIP），观察几十年的复利效应。</translation>
+    </message>
+    <message>
+        <source>Portfolio Weights &amp; Returns</source>
+        <translation>投资组合权重与收益率</translation>
+    </message>
+    <message>
+        <source>Allocate weights across assets, compute the weighted portfolio return, and see how drift forces rebalancing.</source>
+        <translation>分配资产权重，计算投资组合的加权收益率，了解权重漂移为何会产生再平衡需求。</translation>
+    </message>
+    <message>
+        <source>Mean-Variance Optimization</source>
+        <translation>均值方差优化</translation>
+    </message>
+    <message>
+        <source>Build the efficient frontier: covariance, thousands of simulated portfolios with numpy, and the max-Sharpe and min-volatility picks.</source>
+        <translation>计算协方差，用 numpy 模拟数千个投资组合并构建有效前沿，选出夏普比率最高和波动率最低的组合。</translation>
+    </message>
+    <message>
+        <source>Monte Carlo Price Simulation</source>
+        <translation>蒙特卡洛价格模拟</translation>
+    </message>
+    <message>
+        <source>Simulate thousands of Geometric Brownian Motion price paths with numpy, build a percentile cone, and estimate Value at Risk.</source>
+        <translation>用 numpy 模拟数千条几何布朗运动价格路径，绘制分位数锥形图，估算风险价值（VaR）。</translation>
+    </message>
+    <message>
+        <source>Pairs Trading: Spread Z-Score</source>
+        <translation>配对交易：价差 Z 分数</translation>
+    </message>
+    <message>
+        <source>Estimate a hedge ratio by least squares, build the spread z-score, and generate mean-reversion entry/exit signals with a simple P&amp;L.</source>
+        <translation>用最小二乘法估算对冲比率，计算价差 Z 分数，生成均值回归的进出场信号并估算盈亏。</translation>
+    </message>
+    <message>
+        <source>Prices, Returns &amp; Drawdowns</source>
+        <translation>价格、收益率与回撤</translation>
+    </message>
+    <message>
+        <source>Download real daily prices for any symbol, chart them with 50/200-day moving averages, study the return distribution and drawdowns, and summarise CAGR, volatility, Sharpe and max drawdown.</source>
+        <translation>下载任一标的的真实日线价格，绘制 50 日和 200 日均线，分析收益率分布和回撤，汇总复合年增长率、波动率、夏普比率和最大回撤。</translation>
+    </message>
+    <message>
+        <source>Portfolio Returns &amp; Risk vs a Benchmark</source>
+        <translation>投资组合与基准的收益和风险比较</translation>
+    </message>
+    <message>
+        <source>Weight a basket of real tickers, grow $10,000 against SPY, and measure return, volatility, Sharpe, beta, max drawdown, tracking error, correlations and rolling volatility.</source>
+        <translation>为一篮子真实标的分配权重，以 10,000 美元初始资金与 SPY 对比，计算收益率、波动率、夏普比率、贝塔系数、最大回撤、跟踪误差、相关性和滚动波动率。</translation>
+    </message>
+    <message>
+        <source>Factor Regression with ETF Proxies</source>
+        <translation>使用 ETF 代理变量进行因子回归</translation>
+    </message>
+    <message>
+        <source>Explain a stock's returns with market, size, value and momentum factors built from ETFs, using OLS with Newey-West errors, plus a rolling 126-day market beta.</source>
+        <translation>用 ETF 构建市场、规模、价值和动量因子，以普通最小二乘法（OLS）和 Newey-West 标准误解释个股收益率，计算 126 日滚动市场贝塔系数。</translation>
+    </message>
+    <message>
+        <source>Trend-Following Backtest on Real Prices</source>
+        <translation>基于真实价格的趋势跟踪回测</translation>
+    </message>
+    <message>
+        <source>Backtest a 50/200-day moving-average crossover on real prices with next-day execution and per-trade costs, compare it with buy &amp; hold, and list every trade.</source>
+        <translation>使用真实价格回测 50 日和 200 日均线交叉策略，按次日成交并计入每笔交易成本，与买入并持有策略对比，列出所有交易。</translation>
+    </message>
+    <message>
+        <source>Data Connectors from a Notebook</source>
+        <translation>从笔记本调用数据连接器</translation>
+    </message>
+    <message>
+        <source>Call the terminal's data connectors from Python: live quotes and price history from Yahoo, FX rates and crypto from keyless sources, error handling, and the connector catalogue.</source>
+        <translation>用 Python 调用终端数据连接器，从 Yahoo 获取实时报价和历史价格，从免密钥数据源获取汇率和加密货币行情，了解错误处理与连接器目录。</translation>
+    </message>
+    <message>
+        <source>Finance</source>
+        <translation>金融</translation>
+    </message>
+    <message>
+        <source>Economics</source>
+        <translation>经济</translation>
+    </message>
+    <message>
+        <source>Trading</source>
+        <translation>交易</translation>
+    </message>
+    <message>
+        <source>Investing</source>
+        <translation>投资</translation>
+    </message>
+    <message>
+        <source>Portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Quant</source>
+        <translation>量化</translation>
+    </message>
+    <message>
+        <source>Markets</source>
+        <translation>市场</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>Beginner</source>
+        <translation>入门</translation>
+    </message>
+    <message>
+        <source>Intermediate</source>
+        <translation>进阶</translation>
+    </message>
+    <message>
+        <source>Hard</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>prices</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>returns</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>risk</source>
+        <translation>风险</translation>
+    </message>
+    <message>
+        <source>beta</source>
+        <translation>贝塔系数</translation>
+    </message>
+    <message>
+        <source>correlation</source>
+        <translation>相关性</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>factors</source>
+        <translation>因子</translation>
+    </message>
+    <message>
+        <source>regression</source>
+        <translation>回归</translation>
+    </message>
+    <message>
+        <source>backtest</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>trend</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <source>costs</source>
+        <translation>成本</translation>
+    </message>
+    <message>
+        <source>connectors</source>
+        <translation>连接器</translation>
+    </message>
+    <message>
+        <source>quotes</source>
+        <translation>报价</translation>
+    </message>
+    <message>
+        <source>fx</source>
+        <translation>外汇</translation>
+    </message>
+    <message>
+        <source>crypto</source>
+        <translation>加密货币</translation>
+    </message>
+    <message>
+        <source>moving-average</source>
+        <translation>移动平均线</translation>
+    </message>
+</context>
+<context>
+    <name>QuantLabLabels</name>
+    <message>
+        <source>sell</source>
+        <translation>卖出</translation>
+    </message>
+    <message>
+        <source>buy</source>
+        <translation>买入</translation>
+    </message>
+    <message>
+        <source>put</source>
+        <translation>看跌</translation>
+    </message>
+    <message>
+        <source>call</source>
+        <translation>看涨</translation>
+    </message>
+    <message>
+        <source>pearson</source>
+        <translation>皮尔逊</translation>
+    </message>
+    <message>
+        <source>spearman</source>
+        <translation>斯皮尔曼</translation>
+    </message>
+    <message>
+        <source>both</source>
+        <translation>两者</translation>
+    </message>
+    <message>
+        <source>ic_weight</source>
+        <translation>IC 加权</translation>
+    </message>
+    <message>
+        <source>max_ic</source>
+        <translation>最大 IC</translation>
+    </message>
+    <message>
+        <source>custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>equal_weight</source>
+        <translation>等权</translation>
+    </message>
+    <message>
+        <source>monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>quarterly</source>
+        <translation>每季度</translation>
+    </message>
+    <message>
+        <source>linear</source>
+        <translation>线性</translation>
+    </message>
+    <message>
+        <source>log_linear</source>
+        <translation>对数线性</translation>
+    </message>
+    <message>
+        <source>1mo</source>
+        <translation>1 个月</translation>
+    </message>
+    <message>
+        <source>3mo</source>
+        <translation>3 个月</translation>
+    </message>
+    <message>
+        <source>6mo</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>1y</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>2y</source>
+        <translation>2 年</translation>
+    </message>
+    <message>
+        <source>3y</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5y</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>10y</source>
+        <translation>10 年</translation>
+    </message>
+    <message>
+        <source>max</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>1d</source>
+        <translation>1 日</translation>
+    </message>
+    <message>
+        <source>1wk</source>
+        <translation>1 周</translation>
+    </message>
+    <message>
+        <source>adf</source>
+        <translation>ADF</translation>
+    </message>
+    <message>
+        <source>kpss</source>
+        <translation>KPSS</translation>
+    </message>
+    <message>
+        <source>simple_exponential</source>
+        <translation>简单指数平滑</translation>
+    </message>
+    <message>
+        <source>holt</source>
+        <translation>Holt 双指数平滑</translation>
+    </message>
+    <message>
+        <source>holt_winters</source>
+        <translation>Holt-Winters 三指数平滑</translation>
+    </message>
+    <message>
+        <source>arima</source>
+        <translation>ARIMA</translation>
+    </message>
+    <message>
+        <source>naive</source>
+        <translation>朴素预测</translation>
+    </message>
+    <message>
+        <source>drift</source>
+        <translation>漂移法</translation>
+    </message>
+    <message>
+        <source>linear_trend</source>
+        <translation>线性趋势</translation>
+    </message>
+    <message>
+        <source>moving_average</source>
+        <translation>移动平均</translation>
+    </message>
+    <message>
+        <source>classification</source>
+        <translation>分类</translation>
+    </message>
+    <message>
+        <source>regression</source>
+        <translation>回归</translation>
+    </message>
+    <message>
+        <source>random_forest</source>
+        <translation>随机森林</translation>
+    </message>
+    <message>
+        <source>ridge</source>
+        <translation>岭回归</translation>
+    </message>
+    <message>
+        <source>lasso</source>
+        <translation>Lasso 回归</translation>
+    </message>
+    <message>
+        <source>svr</source>
+        <translation>支持向量回归</translation>
+    </message>
+    <message>
+        <source>knn</source>
+        <translation>K 近邻</translation>
+    </message>
+    <message>
+        <source>decision_tree</source>
+        <translation>决策树</translation>
+    </message>
+    <message>
+        <source>exponential</source>
+        <translation>指数分布</translation>
+    </message>
+    <message>
+        <source>uniform</source>
+        <translation>均匀分布</translation>
+    </message>
+    <message>
+        <source>normal</source>
+        <translation>正态分布</translation>
+    </message>
+    <message>
+        <source>poisson</source>
+        <translation>泊松分布</translation>
+    </message>
+    <message>
+        <source>binomial</source>
+        <translation>二项分布</translation>
+    </message>
+    <message>
+        <source>general</source>
+        <translation>通用</translation>
+    </message>
+    <message>
+        <source>returns</source>
+        <translation>收益率</translation>
+    </message>
+    <message>
+        <source>prices</source>
+        <translation>价格</translation>
+    </message>
+    <message>
+        <source>rates</source>
+        <translation>利率</translation>
+    </message>
+    <message>
+        <source>rsi</source>
+        <translation>RSI</translation>
+    </message>
+    <message>
+        <source>macd</source>
+        <translation>MACD</translation>
+    </message>
+    <message>
+        <source>bollinger_bands</source>
+        <translation>布林带</translation>
+    </message>
+    <message>
+        <source>momentum</source>
+        <translation>动量</translation>
+    </message>
+    <message>
+        <source>volatility</source>
+        <translation>波动率</translation>
+    </message>
+    <message>
+        <source>log_returns</source>
+        <translation>对数收益率</translation>
+    </message>
+    <message>
+        <source>drawdown</source>
+        <translation>回撤</translation>
+    </message>
+    <message>
+        <source>atr</source>
+        <translation>ATR</translation>
+    </message>
+    <message>
+        <source>stochastic_oscillator</source>
+        <translation>随机指标</translation>
+    </message>
+    <message>
+        <source>obv</source>
+        <translation>OBV</translation>
+    </message>
+    <message>
+        <source>vwap</source>
+        <translation>VWAP</translation>
+    </message>
+    <message>
+        <source>buy_and_hold</source>
+        <translation>买入并持有</translation>
+    </message>
+    <message>
+        <source>mean_reversion</source>
+        <translation>均值回归</translation>
+    </message>
+    <message>
+        <source>rebalancing</source>
+        <translation>再平衡</translation>
+    </message>
+    <message>
+        <source>pending</source>
+        <translation>待处理</translation>
+    </message>
+    <message>
+        <source>starting</source>
+        <translation>正在启动</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>stopped</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>failed</source>
+        <translation>已失败</translation>
+    </message>
+    <message>
+        <source>completed</source>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>BUY</source>
+        <translation>买压</translation>
+    </message>
+    <message>
+        <source>SELL</source>
+        <translation>卖压</translation>
+    </message>
+    <message>
+        <source>NEUTRAL</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>WIDEN</source>
+        <translation>扩大价差</translation>
+    </message>
+    <message>
+        <source>TIGHTEN</source>
+        <translation>收窄价差</translation>
+    </message>
+    <message>
+        <source>MAINTAIN</source>
+        <translation>维持报价</translation>
+    </message>
+    <message>
+        <source>WIDEN_SPREADS</source>
+        <translation>扩大价差</translation>
+    </message>
+    <message>
+        <source>STEP_BACK</source>
+        <translation>减少报价</translation>
+    </message>
+    <message>
+        <source>NORMAL</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>HIGH_RISK</source>
+        <translation>高风险</translation>
+    </message>
+    <message>
+        <source>ELEVATED</source>
+        <translation>风险偏高</translation>
+    </message>
+    <message>
+        <source>CLEAN</source>
+        <translation>低风险</translation>
+    </message>
+    <message>
+        <source>UPWARD</source>
+        <translation>上升</translation>
+    </message>
+    <message>
+        <source>DOWNWARD</source>
+        <translation>下降</translation>
+    </message>
+    <message>
+        <source>FLAT</source>
+        <translation>持平</translation>
+    </message>
+    <message>
+        <source>risk_metrics</source>
+        <translation>风险指标</translation>
+    </message>
+    <message>
+        <source>portfolio_analytics</source>
+        <translation>投资组合分析</translation>
+    </message>
+    <message>
+        <source>greeks</source>
+        <translation>希腊值</translation>
+    </message>
+    <message>
+        <source>var_analysis</source>
+        <translation>VaR 分析</translation>
+    </message>
+    <message>
+        <source>stress_test</source>
+        <translation>压力测试</translation>
+    </message>
+    <message>
+        <source>backtest</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>statistics</source>
+        <translation>描述性统计</translation>
+    </message>
+    <message>
+        <source>component_var</source>
+        <translation>成分 VaR</translation>
+    </message>
+    <message>
+        <source>ic_analysis</source>
+        <translation>IC 分析</translation>
+    </message>
+    <message>
+        <source>cumulative_returns</source>
+        <translation>累计收益率</translation>
+    </message>
+    <message>
+        <source>risk_report</source>
+        <translation>风险报告</translation>
+    </message>
+    <message>
+        <source>model_performance</source>
+        <translation>模型表现</translation>
+    </message>
+    <message>
+        <source>factor_quantiles</source>
+        <translation>因子分位组</translation>
+    </message>
+    <message>
+        <source>get_data</source>
+        <translation>行情数据</translation>
+    </message>
+    <message>
+        <source>get_instruments</source>
+        <translation>标的池</translation>
+    </message>
+    <message>
+        <source>get_calendar</source>
+        <translation>交易日历</translation>
+    </message>
+    <message>
+        <source>get_factor_library</source>
+        <translation>因子库</translation>
+    </message>
+    <message>
+        <source>list_models</source>
+        <translation>模型列表</translation>
+    </message>
+    <message>
+        <source>check_status</source>
+        <translation>运行环境</translation>
+    </message>
+    <message>
+        <source>download_data</source>
+        <translation>下载数据</translation>
+    </message>
+    <message>
+        <source>train_model</source>
+        <translation>训练模型</translation>
+    </message>
+    <message>
+        <source>run_backtest</source>
+        <translation>模型回测</translation>
+    </message>
+    <message>
+        <source>get_factor_analysis</source>
+        <translation>因子分析</translation>
+    </message>
+    <message>
+        <source>predict</source>
+        <translation>预测</translation>
+    </message>
+    <message>
+        <source>get_feature_importance</source>
+        <translation>特征重要性</translation>
+    </message>
+    <message>
+        <source>trend_analysis</source>
+        <translation>趋势分析</translation>
+    </message>
+    <message>
+        <source>stationarity_test</source>
+        <translation>平稳性检验</translation>
+    </message>
+    <message>
+        <source>arima_model</source>
+        <translation>ARIMA 模型</translation>
+    </message>
+    <message>
+        <source>forecasting</source>
+        <translation>预测</translation>
+    </message>
+    <message>
+        <source>supervised_learning</source>
+        <translation>监督学习</translation>
+    </message>
+    <message>
+        <source>unsupervised_learning</source>
+        <translation>无监督学习</translation>
+    </message>
+    <message>
+        <source>model_evaluation</source>
+        <translation>模型评估</translation>
+    </message>
+    <message>
+        <source>resampling_methods</source>
+        <translation>重采样方法</translation>
+    </message>
+    <message>
+        <source>sampling_techniques</source>
+        <translation>抽样方法</translation>
+    </message>
+    <message>
+        <source>central_limit_theorem</source>
+        <translation>中心极限定理</translation>
+    </message>
+    <message>
+        <source>sampling_error_analysis</source>
+        <translation>抽样误差分析</translation>
+    </message>
+    <message>
+        <source>validate_data</source>
+        <translation>数据校验</translation>
+    </message>
+    <message>
+        <source>list_processors</source>
+        <translation>数据处理器列表</translation>
+    </message>
+    <message>
+        <source>create_pipeline</source>
+        <translation>创建流水线</translation>
+    </message>
+    <message>
+        <source>process_data</source>
+        <translation>处理数据</translation>
+    </message>
+    <message>
+        <source>simple</source>
+        <translation>简单随机抽样</translation>
+    </message>
+    <message>
+        <source>stratified</source>
+        <translation>分层抽样</translation>
+    </message>
+    <message>
+        <source>systematic</source>
+        <translation>系统抽样</translation>
+    </message>
+    <message>
+        <source>bootstrap</source>
+        <translation>自助法</translation>
+    </message>
+    <message>
+        <source>jackknife</source>
+        <translation>刀切法</translation>
+    </message>
+    <message>
+        <source>status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>message</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <source>success</source>
+        <translation>成功</translation>
+    </message>
+    <message>
+        <source>name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>model_id</source>
+        <translation>模型 ID</translation>
+    </message>
+    <message>
+        <source>model_type</source>
+        <translation>模型类型</translation>
+    </message>
+    <message>
+        <source>task_id</source>
+        <translation>任务 ID</translation>
+    </message>
+    <message>
+        <source>window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>start_date</source>
+        <translation>开始日期</translation>
+    </message>
+    <message>
+        <source>end_date</source>
+        <translation>结束日期</translation>
+    </message>
+    <message>
+        <source>total_return</source>
+        <translation>累计收益率</translation>
+    </message>
+    <message>
+        <source>annual_return</source>
+        <translation>年化收益率</translation>
+    </message>
+    <message>
+        <source>max_drawdown</source>
+        <translation>最大回撤</translation>
+    </message>
+    <message>
+        <source>sharpe_ratio</source>
+        <translation>夏普比率</translation>
+    </message>
+    <message>
+        <source>accuracy</source>
+        <translation>准确率</translation>
+    </message>
+    <message>
+        <source>precision</source>
+        <translation>精确率</translation>
+    </message>
+    <message>
+        <source>recall</source>
+        <translation>召回率</translation>
+    </message>
+    <message>
+        <source>description</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <source>date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>count</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>std</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>factor</source>
+        <translation>因子</translation>
+    </message>
+    <message>
+        <source>signal</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>score</source>
+        <translation>评分</translation>
+    </message>
+    <message>
+        <source>weight</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>ticker</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>rank</source>
+        <translation>排名</translation>
+    </message>
+    <message>
+        <source>time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>benchmark</source>
+        <translation>基准</translation>
+    </message>
+    <message>
+        <source>period</source>
+        <translation>期间</translation>
+    </message>
+    <message>
+        <source>data</source>
+        <translation>数据</translation>
+    </message>
+    <message>
+        <source>result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>results</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>metrics</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>parameters</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <source>features</source>
+        <translation>特征</translation>
+    </message>
+    <message>
+        <source>predictions</source>
+        <translation>预测值</translation>
+    </message>
+    <message>
+        <source>training_time</source>
+        <translation>训练耗时</translation>
+    </message>
+    <message>
+        <source>error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>STRONG</source>
+        <translation>强</translation>
+    </message>
+    <message>
+        <source>MODERATE</source>
+        <translation>中等</translation>
+    </message>
+    <message>
+        <source>WEAK</source>
+        <translation>弱</translation>
+    </message>
+    <message>
+        <source>VERY WEAK</source>
+        <translation>很弱</translation>
+    </message>
+    <message>
+        <source>NO SIGNAL</source>
+        <translation>无信号</translation>
+    </message>
+    <message>
+        <source>STRONG ALPHA</source>
+        <translation>强 Alpha</translation>
+    </message>
+    <message>
+        <source>MODERATE ALPHA</source>
+        <translation>中等 Alpha</translation>
+    </message>
+    <message>
+        <source>WEAK ALPHA</source>
+        <translation>弱 Alpha</translation>
+    </message>
+    <message>
+        <source>MARGINAL SIGNAL</source>
+        <translation>信号微弱</translation>
+    </message>
+    <message>
+        <source>NO ALPHA</source>
+        <translation>无 Alpha</translation>
+    </message>
+    <message>
+        <source>STRONG MONOTONE</source>
+        <translation>强单调性</translation>
+    </message>
+    <message>
+        <source>MONOTONE — WEAK SPREAD</source>
+        <translation>单调，多空收益差小</translation>
+    </message>
+    <message>
+        <source>STRONG SPREAD — NON-MONOTONE</source>
+        <translation>多空收益差大，非单调</translation>
+    </message>
+    <message>
+        <source>INVERTED</source>
+        <translation>反向</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>日线</translation>
+    </message>
+    <message>
+        <source>US large caps</source>
+        <translation>美股大盘股</translation>
+    </message>
+    <message>
+        <source>Starter</source>
+        <translation>入门样本</translation>
+    </message>
+    <message>
+        <source>Custom tickers</source>
+        <translation>自定义代码</translation>
+    </message>
+    <message>
+        <source>Liquid US large caps across all sectors (mostly S&amp;P 500 members)</source>
+        <translation>各行业流动性较好的美股大盘股（主要为标普 500 成分股）</translation>
+    </message>
+    <message>
+        <source>30 of the largest US stocks: a fast first build</source>
+        <translation>30 只大市值美股，适合快速完成首次构建</translation>
+    </message>
+    <message>
+        <source>Your own comma-separated Yahoo symbols</source>
+        <translation>用逗号分隔您指定的 Yahoo 代码</translation>
+    </message>
+    <message>
+        <source>Min-Max normalization [0, 1]</source>
+        <translation>极差归一化到 [0, 1]</translation>
+    </message>
+    <message>
+        <source>Z-Score normalization (mean=0, std=1)</source>
+        <translation>Z 分数标准化（均值为 0，标准差为 1）</translation>
+    </message>
+    <message>
+        <source>Robust Z-Score using median and MAD</source>
+        <translation>用中位数和绝对中位差（MAD）计算稳健 Z 分数</translation>
+    </message>
+    <message>
+        <source>Cross-sectional Z-Score normalization</source>
+        <translation>横截面 Z 分数标准化</translation>
+    </message>
+    <message>
+        <source>Cross-sectional rank normalization</source>
+        <translation>横截面排名归一化</translation>
+    </message>
+    <message>
+        <source>Drop rows/columns with NaN</source>
+        <translation>删除含 NaN 的行或列</translation>
+    </message>
+    <message>
+        <source>Fill NaN values</source>
+        <translation>填补 NaN 值</translation>
+    </message>
+    <message>
+        <source>Handle infinity values</source>
+        <translation>处理无穷值</translation>
+    </message>
+    <message>
+        <source>Tanh-based outlier processing</source>
+        <translation>用双曲正切函数处理异常值</translation>
+    </message>
+    <message>
+        <source>Cap extreme values at percentiles</source>
+        <translation>按百分位数缩尾</translation>
+    </message>
+    <message>
+        <source>Momentum-weighted top-K (positive momentum only)</source>
+        <translation>动量加权 Top-K（仅正动量）</translation>
+    </message>
+    <message>
+        <source>Top-K dropout (20-day momentum)</source>
+        <translation>Top-K 轮换（20 日动量）</translation>
+    </message>
+    <message>
+        <source>Equal weight (all names)</source>
+        <translation>等权（全部标的）</translation>
+    </message>
+    <message>
+        <source>topk_dropout</source>
+        <translation>Top-K 轮换</translation>
+    </message>
+    <message>
+        <source>weight_based</source>
+        <translation>动量加权</translation>
+    </message>
+    <message>
+        <source>enhanced_indexing</source>
+        <translation>全体等权</translation>
+    </message>
+    <message>
+        <source>factor_mining</source>
+        <translation>因子挖掘</translation>
+    </message>
+    <message>
+        <source>model_optimization</source>
+        <translation>模型优化</translation>
+    </message>
+    <message>
+        <source>quant_research</source>
+        <translation>量化研究</translation>
+    </message>
+    <message>
+        <source>tree_based</source>
+        <translation>树模型</translation>
+    </message>
+    <message>
+        <source>neural_network</source>
+        <translation>神经网络</translation>
+    </message>
+    <message>
+        <source>ensemble</source>
+        <translation>集成模型</translation>
+    </message>
+    <message>
+        <source>Scores are the model's prediction of each instrument's next-period return label; they rank instruments against each other on the same date (higher = more attractive).</source>
+        <translation>评分为模型对各标的下一期收益率标签的预测值。仅在同一日期内比较，分数越高，排名越靠前。</translation>
+    </message>
+</context>
+<context>
+    <name>QuantModule</name>
+    <message>
+        <source>Statsmodels</source>
+        <translation>Statsmodels</translation>
+    </message>
+    <message>
+        <source>FACTOR</source>
+        <translation>因子</translation>
+    </message>
+    <message>
+        <source>Factor Discovery</source>
+        <translation>因子挖掘</translation>
+    </message>
+    <message>
+        <source>CORE</source>
+        <translation>核心</translation>
+    </message>
+    <message>
+        <source>Discover alpha factors using Qlib framework</source>
+        <translation>用 Qlib 框架挖掘 Alpha 因子</translation>
+    </message>
+    <message>
+        <source>MODEL</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <source>Model Library</source>
+        <translation>模型库</translation>
+    </message>
+    <message>
+        <source>30+ ML models: LightGBM, XGBoost, LSTM, Transformer</source>
+        <translation>30 多种机器学习模型，包括 LightGBM、XGBoost、LSTM 和 Transformer</translation>
+    </message>
+    <message>
+        <source>BTEST</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>Backtesting</source>
+        <translation>回测</translation>
+    </message>
+    <message>
+        <source>Multi-strategy backtesting with portfolio optimization</source>
+        <translation>多策略回测与投资组合优化</translation>
+    </message>
+    <message>
+        <source>Live Signals</source>
+        <translation>实时信号</translation>
+    </message>
+    <message>
+        <source>SIGNAL</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>Real-time trading signal generation</source>
+        <translation>生成实时交易信号</translation>
+    </message>
+    <message>
+        <source>DAGENT</source>
+        <translation>智能体</translation>
+    </message>
+    <message>
+        <source>Deep Agent</source>
+        <translation>深度研究智能体</translation>
+    </message>
+    <message>
+        <source>AI_ML</source>
+        <translation>AI/ML</translation>
+    </message>
+    <message>
+        <source>Autonomous AI research agent (RD-Agent)</source>
+        <translation>自主 AI 研究智能体（RD-Agent）</translation>
+    </message>
+    <message>
+        <source>RL</source>
+        <translation>强化学习</translation>
+    </message>
+    <message>
+        <source>RL Trading</source>
+        <translation>强化学习交易</translation>
+    </message>
+    <message>
+        <source>Reinforcement learning: PPO, DQN, A2C, SAC, TD3</source>
+        <translation>强化学习算法包括 PPO、DQN、A2C、SAC 和 TD3</translation>
+    </message>
+    <message>
+        <source>ONLINE</source>
+        <translation>在线</translation>
+    </message>
+    <message>
+        <source>Online Learning</source>
+        <translation>在线学习</translation>
+    </message>
+    <message>
+        <source>Incremental learning with concept drift detection</source>
+        <translation>带概念漂移检测的增量学习</translation>
+    </message>
+    <message>
+        <source>META</source>
+        <translation>元学习</translation>
+    </message>
+    <message>
+        <source>Meta Learning</source>
+        <translation>元学习</translation>
+    </message>
+    <message>
+        <source>Few-shot learning, model selection, AutoML</source>
+        <translation>小样本学习、模型选择和 AutoML</translation>
+    </message>
+    <message>
+        <source>HFT</source>
+        <translation>高频</translation>
+    </message>
+    <message>
+        <source>High Frequency Trading</source>
+        <translation>高频交易</translation>
+    </message>
+    <message>
+        <source>ADVANCED</source>
+        <translation>高级分析</translation>
+    </message>
+    <message>
+        <source>Order book dynamics, market making, latency optimization</source>
+        <translation>订单簿动态、做市和延迟优化</translation>
+    </message>
+    <message>
+        <source>ROLL</source>
+        <translation>再训练</translation>
+    </message>
+    <message>
+        <source>Rolling Retraining</source>
+        <translation>滚动再训练</translation>
+    </message>
+    <message>
+        <source>Automated model retraining with rolling windows</source>
+        <translation>滚动窗口自动再训练模型</translation>
+    </message>
+    <message>
+        <source>ADV</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>Advanced Models</source>
+        <translation>高级模型</translation>
+    </message>
+    <message>
+        <source>LSTM, GRU and Transformer sequence models (PyTorch)</source>
+        <translation>LSTM、GRU 和 Transformer 序列模型（PyTorch）</translation>
+    </message>
+    <message>
+        <source>FEAT</source>
+        <translation>特征</translation>
+    </message>
+    <message>
+        <source>Feature Engineering</source>
+        <translation>特征工程</translation>
+    </message>
+    <message>
+        <source>Technical indicators, factor selection, expression engine</source>
+        <translation>技术指标、因子筛选和表达式引擎</translation>
+    </message>
+    <message>
+        <source>PORTOPT</source>
+        <translation>组合</translation>
+    </message>
+    <message>
+        <source>Portfolio Optimization</source>
+        <translation>投资组合优化</translation>
+    </message>
+    <message>
+        <source>Black-Litterman, HRP, Min-Variance, Max-Sharpe, EF</source>
+        <translation>Black-Litterman、HRP、最小方差、最大夏普比率和有效前沿</translation>
+    </message>
+    <message>
+        <source>EVAL</source>
+        <translation>评估</translation>
+    </message>
+    <message>
+        <source>Factor Evaluation</source>
+        <translation>因子评估</translation>
+    </message>
+    <message>
+        <source>IC metrics, factor returns, risk metrics, factor scoring</source>
+        <translation>IC 指标、因子收益率、风险指标和因子评分</translation>
+    </message>
+    <message>
+        <source>STRAT</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Strategy Builder</source>
+        <translation>策略构建器</translation>
+    </message>
+    <message>
+        <source>TopK-Dropout, Enhanced Indexing, Risk Parity, Mean-Variance</source>
+        <translation>TopK-Dropout、指数增强、风险平价和均值方差</translation>
+    </message>
+    <message>
+        <source>Data Processors</source>
+        <translation>数据处理器</translation>
+    </message>
+    <message>
+        <source>PROC</source>
+        <translation>处理</translation>
+    </message>
+    <message>
+        <source>10 normalizers: zscore, winsorize, cs_rank, tanh, fillna</source>
+        <translation>10 种数据处理方法，包括 zscore、winsorize、cs_rank、tanh 和 fillna</translation>
+    </message>
+    <message>
+        <source>Quant Reporting</source>
+        <translation>量化报告</translation>
+    </message>
+    <message>
+        <source>REPORT</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>ANALYTICS</source>
+        <translation>专业分析</translation>
+    </message>
+    <message>
+        <source>IC reports, cumulative returns, risk analysis, model performance</source>
+        <translation>IC 报告、累计收益率、风险分析和模型表现</translation>
+    </message>
+    <message>
+        <source>CFA</source>
+        <translation>CFA</translation>
+    </message>
+    <message>
+        <source>CFA Quant</source>
+        <translation>CFA 量化分析</translation>
+    </message>
+    <message>
+        <source>Trend, ARIMA, ML prediction, PCA, bootstrap</source>
+        <translation>趋势、ARIMA、机器学习预测、PCA 和自助法</translation>
+    </message>
+    <message>
+        <source>GS</source>
+        <translation>GS</translation>
+    </message>
+    <message>
+        <source>GS Quant</source>
+        <translation>GS Quant</translation>
+    </message>
+    <message>
+        <source>Risk metrics, portfolio analytics, options Greeks, VaR, component VaR</source>
+        <translation>风险指标、投资组合分析、期权希腊值、VaR 和成分 VaR</translation>
+    </message>
+    <message>
+        <source>STATS</source>
+        <translation>统计</translation>
+    </message>
+    <message>
+        <source>OLS, ARIMA, stationarity, ACF/PACF, Granger, cointegration, rolling beta, regimes, PCA, STL</source>
+        <translation>OLS、ARIMA、平稳性、ACF/PACF、格兰杰因果、协整、滚动贝塔、状态识别、PCA 和 STL</translation>
+    </message>
+    <message>
+        <source>FUNC</source>
+        <translation>Functime</translation>
+    </message>
+    <message>
+        <source>Functime</source>
+        <translation>Functime</translation>
+    </message>
+    <message>
+        <source>Forecasting, anomaly detection, seasonality, intervals, stationarity</source>
+        <translation>预测、异常检测、季节性、区间和平稳性</translation>
+    </message>
+    <message>
+        <source>FORT</source>
+        <translation>Fortitudo</translation>
+    </message>
+    <message>
+        <source>Fortitudo</source>
+        <translation>Fortitudo</translation>
+    </message>
+    <message>
+        <source>Portfolio metrics, MV/CVaR optimization, efficient frontier, exp-decay weights</source>
+        <translation>投资组合指标、均值方差与 CVaR 优化、有效前沿和指数衰减权重</translation>
+    </message>
+    <message>
+        <source>GLUON</source>
+        <translation>GluonTS</translation>
+    </message>
+    <message>
+        <source>GluonTS</source>
+        <translation>GluonTS</translation>
+    </message>
+    <message>
+        <source>Probabilistic + quantile forecasts, distribution fits, forecast evaluation, baselines</source>
+        <translation>概率与分位数预测、分布拟合、预测评估和基准</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::CodeTextEdit</name>
+    <message>
+        <source>Cell source</source>
+        <translation>单元格源码</translation>
+    </message>
+    <message>
+        <source>Python source. Ctrl+Enter runs the cell, Shift+Enter runs it and moves to the next, Esc leaves the editor.</source>
+        <translation>Python 源码。按 Ctrl+Enter 运行，按 Shift+Enter 运行后移至下一格，按 Esc 退出编辑。</translation>
+    </message>
+    <message>
+        <source>Markdown source</source>
+        <translation>Markdown 源码</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookCommandBar</name>
+    <message>
+        <source>Unsaved changes</source>
+        <translation>未保存的更改</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>Run selected cell	Ctrl+Enter</source>
+        <translation>运行所选单元格	Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run all cells	Ctrl+Shift+Enter</source>
+        <translation>运行所有单元格	Ctrl+Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Run all above the selected cell</source>
+        <translation>运行所选单元格上方的所有单元格</translation>
+    </message>
+    <message>
+        <source>Run the selected cell and all below</source>
+        <translation>运行所选单元格及其下方所有单元格</translation>
+    </message>
+    <message>
+        <source>Restart the kernel and run all</source>
+        <translation>重启内核并全部运行</translation>
+    </message>
+    <message>
+        <source>NO NOTEBOOK OPEN</source>
+        <translation>未打开笔记本</translation>
+    </message>
+    <message>
+        <source>Kernel: %1</source>
+        <translation>内核：%1</translation>
+    </message>
+    <message>
+        <source>Save as…	Ctrl+Shift+S</source>
+        <translation>另存为…	Ctrl+Shift+S</translation>
+    </message>
+    <message>
+        <source>Export as Python script (.py)…</source>
+        <translation>导出为 Python 脚本 (.py)…</translation>
+    </message>
+    <message>
+        <source>Export as HTML page (with outputs)…</source>
+        <translation>导出为 HTML 页面（含输出）…</translation>
+    </message>
+    <message>
+        <source>Close notebook</source>
+        <translation>关闭笔记本</translation>
+    </message>
+    <message>
+        <source>Code cell below	B</source>
+        <translation>在下方插入代码单元格	B</translation>
+    </message>
+    <message>
+        <source>Text (markdown) cell below</source>
+        <translation>在下方插入文本单元格（Markdown）</translation>
+    </message>
+    <message>
+        <source>Data snippets</source>
+        <translation>数据代码片段</translation>
+    </message>
+    <message>
+        <source>Load prices for a symbol…</source>
+        <translation>加载标的价格…</translation>
+    </message>
+    <message>
+        <source>Plot the price series</source>
+        <translation>绘制价格序列</translation>
+    </message>
+    <message>
+        <source>Returns &amp; risk summary table</source>
+        <translation>收益与风险汇总表</translation>
+    </message>
+    <message>
+        <source>Call a data connector</source>
+        <translation>调用数据连接器</translation>
+    </message>
+    <message>
+        <source>Read a CSV file</source>
+        <translation>读取 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Python environment</source>
+        <translation>Python 环境</translation>
+    </message>
+    <message>
+        <source>NUMPY2  ·  pandas, numpy 2, scipy, statsmodels, yfinance</source>
+        <translation>NUMPY2  ·  pandas、numpy 2、scipy、statsmodels、yfinance</translation>
+    </message>
+    <message>
+        <source>NUMPY1  ·  vectorbt, backtesting.py, bt, ffn, PyPortfolioOpt</source>
+        <translation>NUMPY1  ·  vectorbt、backtesting.py、bt、ffn、PyPortfolioOpt</translation>
+    </message>
+    <message>
+        <source>Time limit per cell (%1)</source>
+        <translation>单元格运行时限（%1）</translation>
+    </message>
+    <message>
+        <source>Interrupt the running cell	I, I</source>
+        <translation>中断正在运行的单元格	I, I</translation>
+    </message>
+    <message>
+        <source>Restart the kernel (clears variables)	0, 0</source>
+        <translation>重启内核（清空变量）	0, 0</translation>
+    </message>
+    <message>
+        <source>Restart and run all</source>
+        <translation>重启并全部运行</translation>
+    </message>
+    <message>
+        <source>Shut the kernel down</source>
+        <translation>关闭内核</translation>
+    </message>
+    <message>
+        <source>Clear all outputs</source>
+        <translation>清空所有输出</translation>
+    </message>
+    <message>
+        <source>Line numbers	L</source>
+        <translation>行号	L</translation>
+    </message>
+    <message>
+        <source>Autosave every minute</source>
+        <translation>每分钟自动保存</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>NEW</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>New notebook (Ctrl+N)</source>
+        <translation>新建笔记本（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>Open a notebook file (Ctrl+O)</source>
+        <translation>打开笔记本文件（Ctrl+O）</translation>
+    </message>
+    <message>
+        <source>SAVE</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Save (Ctrl+S)</source>
+        <translation>保存（Ctrl+S）</translation>
+    </message>
+    <message>
+        <source>RUN</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Run the selected cell (Ctrl+Enter; Shift+Enter runs and moves on)</source>
+        <translation>运行所选单元格（Ctrl+Enter，按 Shift+Enter 可在运行后移至下一格）</translation>
+    </message>
+    <message>
+        <source>RUN ALL</source>
+        <translation>全部运行</translation>
+    </message>
+    <message>
+        <source>Run every code cell, top to bottom, stopping at the first error (Ctrl+Shift+Enter)</source>
+        <translation>从上到下运行所有代码单元格，遇到第一个错误时停止（Ctrl+Shift+Enter）</translation>
+    </message>
+    <message>
+        <source>Interrupt the running cell and cancel the queued ones (I, I)</source>
+        <translation>中断当前单元格并取消排队中的单元格（I, I）</translation>
+    </message>
+    <message>
+        <source>STOP</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>RESTART</source>
+        <translation>重启</translation>
+    </message>
+    <message>
+        <source>Restart the kernel: a fresh Python session, variables cleared (0, 0)</source>
+        <translation>重启内核，开启新的 Python 会话并清空变量（0, 0）</translation>
+    </message>
+    <message>
+        <source>INSERT</source>
+        <translation>插入</translation>
+    </message>
+    <message>
+        <source>Insert a code or text cell, or a ready-made data snippet</source>
+        <translation>插入代码单元格、文本单元格或预设的数据代码片段</translation>
+    </message>
+    <message>
+        <source>EXPORT</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Save as, export as a Python script or an HTML page, close</source>
+        <translation>另存为、导出为 Python 脚本或 HTML 页面、关闭</translation>
+    </message>
+    <message>
+        <source>More ways to run: above, below, restart and run all</source>
+        <translation>更多运行方式：运行上方或下方单元格、重启并全部运行</translation>
+    </message>
+    <message>
+        <source>Show or hide the library / outline / variables rail (Ctrl+B)</source>
+        <translation>显示或隐藏笔记本库、大纲和变量侧栏（Ctrl+B）</translation>
+    </message>
+    <message>
+        <source>Show or hide the inspector: help, large output view, run history (Ctrl+Shift+I)</source>
+        <translation>显示或隐藏检查器，查看帮助、放大输出和运行历史（Ctrl+Shift+I）</translation>
+    </message>
+    <message>
+        <source>More: clear outputs, line numbers, autosave, keyboard shortcuts</source>
+        <translation>更多：清空输出、行号、自动保存、键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Find in notebook  (Ctrl+F)</source>
+        <translation>在笔记本中查找（Ctrl+F）</translation>
+    </message>
+    <message>
+        <source>Find in notebook</source>
+        <translation>在笔记本中查找</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookInspector</name>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Hide the inspector (Ctrl+Shift+I)</source>
+        <translation>隐藏检查器（Ctrl+Shift+I）</translation>
+    </message>
+    <message>
+        <source>Help for the name under the cursor</source>
+        <translation>查看光标处名称的帮助</translation>
+    </message>
+    <message>
+        <source>KEYBOARD</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Put the cursor on a name and press Ctrl+I for its help — it comes from the live kernel, so run the cell that imports it first.</source>
+        <translation>将光标置于名称上，按 Ctrl+I 查看帮助。帮助由当前内核提供，请先运行导入该名称的单元格。</translation>
+    </message>
+    <message>
+        <source>Ctrl+Enter</source>
+        <translation>Ctrl+Enter</translation>
+    </message>
+    <message>
+        <source>Run the cell</source>
+        <translation>运行单元格</translation>
+    </message>
+    <message>
+        <source>Run and select the next cell</source>
+        <translation>运行并选择下一格</translation>
+    </message>
+    <message>
+        <source>Shift+Enter</source>
+        <translation>Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Alt+Enter</source>
+        <translation>Alt+Enter</translation>
+    </message>
+    <message>
+        <source>Run and insert a cell below</source>
+        <translation>运行并在下方插入单元格</translation>
+    </message>
+    <message>
+        <source>Ctrl+Shift+Enter</source>
+        <translation>Ctrl+Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Run all</source>
+        <translation>全部运行</translation>
+    </message>
+    <message>
+        <source>Command mode / edit the selected cell</source>
+        <translation>进入命令模式 / 编辑所选单元格</translation>
+    </message>
+    <message>
+        <source>Esc / Enter</source>
+        <translation>Esc / Enter</translation>
+    </message>
+    <message>
+        <source>Select the cell above / below (command mode)</source>
+        <translation>选择上方 / 下方单元格（命令模式）</translation>
+    </message>
+    <message>
+        <source>Up / Down, K / J</source>
+        <translation>↑ / ↓、K / J</translation>
+    </message>
+    <message>
+        <source>A / B</source>
+        <translation>A / B</translation>
+    </message>
+    <message>
+        <source>Insert a cell above / below</source>
+        <translation>在上方 / 下方插入单元格</translation>
+    </message>
+    <message>
+        <source>D, D</source>
+        <translation>D, D</translation>
+    </message>
+    <message>
+        <source>Delete the cell (Z or UNDO brings it back)</source>
+        <translation>删除单元格（按 Z 或点击“撤销”可恢复）</translation>
+    </message>
+    <message>
+        <source>Cut / copy / paste cells</source>
+        <translation>剪切 / 复制 / 粘贴单元格</translation>
+    </message>
+    <message>
+        <source>X / C / V</source>
+        <translation>X / C / V</translation>
+    </message>
+    <message>
+        <source>M / Y</source>
+        <translation>M / Y</translation>
+    </message>
+    <message>
+        <source>Make the cell text (markdown) / code</source>
+        <translation>转为文本（Markdown）/ 代码单元格</translation>
+    </message>
+    <message>
+        <source>Hide or show the cell's output</source>
+        <translation>隐藏或显示单元格输出</translation>
+    </message>
+    <message>
+        <source>O</source>
+        <translation>O</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>Line numbers on / off</source>
+        <translation>显示 / 隐藏行号</translation>
+    </message>
+    <message>
+        <source>Alt+Up / Alt+Down</source>
+        <translation>Alt+Up / Alt+Down</translation>
+    </message>
+    <message>
+        <source>Move the cell</source>
+        <translation>移动单元格</translation>
+    </message>
+    <message>
+        <source>I, I</source>
+        <translation>I, I</translation>
+    </message>
+    <message>
+        <source>Interrupt the kernel</source>
+        <translation>中断内核</translation>
+    </message>
+    <message>
+        <source>Restart the kernel</source>
+        <translation>重启内核</translation>
+    </message>
+    <message>
+        <source>F2</source>
+        <translation>F2</translation>
+    </message>
+    <message>
+        <source>Rename the cell</source>
+        <translation>重命名单元格</translation>
+    </message>
+    <message>
+        <source>Complete a name, indent / dedent</source>
+        <translation>补全名称、增加 / 减少缩进</translation>
+    </message>
+    <message>
+        <source>Tab / Shift+Tab</source>
+        <translation>Tab / Shift+Tab</translation>
+    </message>
+    <message>
+        <source>Complete the name before the cursor</source>
+        <translation>补全光标前的名称</translation>
+    </message>
+    <message>
+        <source>Ctrl+Space</source>
+        <translation>Ctrl+Space</translation>
+    </message>
+    <message>
+        <source>Comment / uncomment lines</source>
+        <translation>注释 / 取消注释</translation>
+    </message>
+    <message>
+        <source>Ctrl+/</source>
+        <translation>Ctrl+/</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Ctrl+F, Enter, Shift+Enter</source>
+        <translation>Ctrl+F, Enter, Shift+Enter</translation>
+    </message>
+    <message>
+        <source>Find in the notebook, next, previous</source>
+        <translation>在笔记本中查找、下一处、上一处</translation>
+    </message>
+    <message>
+        <source>Ctrl+S / Ctrl+Shift+S</source>
+        <translation>Ctrl+S / Ctrl+Shift+S</translation>
+    </message>
+    <message>
+        <source>Save / save as</source>
+        <translation>保存 / 另存为</translation>
+    </message>
+    <message>
+        <source>Ctrl+B / Ctrl+Shift+I</source>
+        <translation>Ctrl+B / Ctrl+Shift+I</translation>
+    </message>
+    <message>
+        <source>Rail / inspector</source>
+        <translation>侧栏 / 检查器</translation>
+    </message>
+    <message>
+        <source>Asking the kernel…</source>
+        <translation>正在查询内核…</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Not defined in the kernel. Run the cell that defines or imports it, then ask again.</source>
+        <translation>内核中尚未定义该名称。请先运行定义或导入它的单元格，再重新查询。</translation>
+    </message>
+    <message>
+        <source>shape %1</source>
+        <translation>形状 %1</translation>
+    </message>
+    <message>
+        <source>No documentation.</source>
+        <translation>暂无文档。</translation>
+    </message>
+    <message>
+        <source>%1 is not defined</source>
+        <translation>尚未定义 %1</translation>
+    </message>
+    <message>
+        <source>The kernel no longer has this variable.</source>
+        <translation>内核中已不存在此变量。</translation>
+    </message>
+    <message>
+        <source>Variable  %1</source>
+        <translation>变量  %1</translation>
+    </message>
+    <message>
+        <source>✓ done</source>
+        <translation>✓ 完成</translation>
+    </message>
+    <message>
+        <source>✕ error</source>
+        <translation>✕ 错误</translation>
+    </message>
+    <message>
+        <source>■ time limit</source>
+        <translation>■ 超时</translation>
+    </message>
+    <message>
+        <source>■ stopped</source>
+        <translation>■ 已停止</translation>
+    </message>
+    <message>
+        <source>HELP</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>OUTPUT</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>HISTORY</source>
+        <translation>历史</translation>
+    </message>
+    <message>
+        <source>Help for the name under the cursor (Ctrl+I) and the keyboard reference</source>
+        <translation>光标处名称的帮助（Ctrl+I）和快捷键说明</translation>
+    </message>
+    <message>
+        <source>A table, figure or value shown large</source>
+        <translation>放大显示表格、图形或变量值</translation>
+    </message>
+    <message>
+        <source>Every run of this session</source>
+        <translation>本次会话的所有运行记录</translation>
+    </message>
+    <message>
+        <source>CELL</source>
+        <translation>单元格</translation>
+    </message>
+    <message>
+        <source>RESULT</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>TOOK</source>
+        <translation>耗时</translation>
+    </message>
+    <message>
+        <source>Nothing shown large yet</source>
+        <translation>暂无放大显示的内容</translation>
+    </message>
+    <message>
+        <source>Click EXPAND on a table or figure, or double-click a variable in VARIABLES.</source>
+        <translation>点击表格或图形上的“展开”，或在“变量”中双击变量。</translation>
+    </message>
+    <message>
+        <source>No runs yet</source>
+        <translation>暂无运行记录</translation>
+    </message>
+    <message>
+        <source>Every cell you run in this session is listed here with its time and outcome.</source>
+        <translation>此处会列出本次会话中运行过的所有单元格及其运行时间和结果。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookLibraryPanel</name>
+    <message>
+        <source>Notebook library</source>
+        <translation>笔记本库</translation>
+    </message>
+    <message>
+        <source>~%1 MIN</source>
+        <translation>约 %1 分钟</translation>
+    </message>
+    <message>
+        <source>downloads market data</source>
+        <translation>会下载行情数据</translation>
+    </message>
+    <message>
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>%1 分钟前</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>%1 小时前</translation>
+    </message>
+    <message>
+        <source>yesterday</source>
+        <translation>昨天</translation>
+    </message>
+    <message>
+        <source>RECENT</source>
+        <translation>最近打开</translation>
+    </message>
+    <message>
+        <source>FEATURED</source>
+        <translation>精选</translation>
+    </message>
+    <message>
+        <source>TEMPLATES · %1</source>
+        <translation>模板 · %1</translation>
+    </message>
+    <message>
+        <source>MY NOTEBOOKS</source>
+        <translation>我的笔记本</translation>
+    </message>
+    <message>
+        <source>%1 (your copy)</source>
+        <translation>%1（个人副本）</translation>
+    </message>
+    <message>
+        <source>TEMPLATES</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>The template library is missing from this installation.</source>
+        <translation>当前安装缺少模板库。</translation>
+    </message>
+    <message>
+        <source>Tags: %1</source>
+        <translation>标签：%1</translation>
+    </message>
+    <message>
+        <source>Sections: %1</source>
+        <translation>章节：%1</translation>
+    </message>
+    <message>
+        <source>OPEN A COPY</source>
+        <translation>打开副本</translation>
+    </message>
+    <message>
+        <source>Opens your own copy; the template stays as shipped. Nothing runs until you run it.</source>
+        <translation>打开个人副本，内置模板保持不变。代码需手动运行。</translation>
+    </message>
+    <message>
+        <source>%1  ·  modified %2</source>
+        <translation>%1  ·  修改于 %2</translation>
+    </message>
+    <message>
+        <source>No headings.</source>
+        <translation>没有标题。</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Opens the notebook with its saved outputs. Nothing runs until you run it.</source>
+        <translation>打开笔记本及已保存的输出，代码需手动运行。</translation>
+    </message>
+    <message>
+        <source>Filter notebooks and templates…</source>
+        <translation>筛选笔记本和模板…</translation>
+    </message>
+    <message>
+        <source>Filter the library</source>
+        <translation>筛选笔记本库</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookOutlinePanel</name>
+    <message>
+        <source>Notebook outline</source>
+        <translation>笔记本大纲</translation>
+    </message>
+    <message>
+        <source>Rename cell…	F2</source>
+        <translation>重命名单元格…	F2</translation>
+    </message>
+    <message>
+        <source>No outline yet</source>
+        <translation>暂无大纲</translation>
+    </message>
+    <message>
+        <source>Headings of text cells and every code cell are listed here once a notebook is open.</source>
+        <translation>打开笔记本后，此处将列出文本单元格中的标题及所有代码单元格。</translation>
+    </message>
+    <message>
+        <source>(empty cell)</source>
+        <translation>（空单元格）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookStartView</name>
+    <message>
+        <source>RECENT</source>
+        <translation>最近打开</translation>
+    </message>
+    <message>
+        <source>OPEN</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Open your own copy of "%1". Nothing runs until you run it.</source>
+        <translation>打开“%1”的个人副本，代码需手动运行。</translation>
+    </message>
+    <message>
+        <source>LIVE DATA</source>
+        <translation>实时数据</translation>
+    </message>
+    <message>
+        <source>~%1 min</source>
+        <translation>约 %1 分钟</translation>
+    </message>
+    <message>
+        <source>FINCEPT NOTEBOOK</source>
+        <translation>Fincept 笔记本</translation>
+    </message>
+    <message>
+        <source>Python research notebooks for market data. A live kernel keeps your variables between cells; DataFrames show as sortable tables and matplotlib charts appear inline.</source>
+        <translation>用于行情研究的 Python 笔记本。内核会在单元格之间保留变量，DataFrame 显示为可排序的表格，matplotlib 图表直接显示在单元格中。</translation>
+    </message>
+    <message>
+        <source>NEW NOTEBOOK</source>
+        <translation>新建笔记本</translation>
+    </message>
+    <message>
+        <source>Start an empty notebook (Ctrl+N)</source>
+        <translation>新建空白笔记本（Ctrl+N）</translation>
+    </message>
+    <message>
+        <source>OPEN…</source>
+        <translation>打开…</translation>
+    </message>
+    <message>
+        <source>Open an .ipynb file (Ctrl+O)</source>
+        <translation>打开 .ipynb 文件（Ctrl+O）</translation>
+    </message>
+    <message>
+        <source>A notebook you had not saved was kept when the terminal closed (%1).</source>
+        <translation>终端关闭时保留了一份未保存的笔记本（%1）。</translation>
+    </message>
+    <message>
+        <source>RESTORE</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>START FROM A TEMPLATE</source>
+        <translation>从模板开始</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n template(s) · opening one makes your own copy</source>
+        <translation>
+            <numerusform>共 %n 个模板 · 打开时创建个人副本</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The template library is missing from this installation</source>
+        <translation>当前安装缺少模板库</translation>
+    </message>
+    <message>
+        <source>Keys:  Ctrl+Enter run  ·  Shift+Enter run and move on  ·  Alt+Enter run and insert  ·  Esc command mode  ·  A / B insert above / below  ·  D, D delete  ·  M / Y text / code  ·  I, I interrupt  ·  0, 0 restart  ·  Ctrl+F find  ·  Ctrl+I help for the name under the cursor</source>
+        <translation>快捷键：Ctrl+Enter 运行  ·  Shift+Enter 运行并移至下一格  ·  Alt+Enter 运行并插入  ·  Esc 命令模式  ·  A / B 在上方或下方插入  ·  D, D 删除  ·  M / Y 文本或代码  ·  I, I 中断  ·  0, 0 重启  ·  Ctrl+F 查找  ·  Ctrl+I 查看光标处名称的帮助</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NotebookVariablesPanel</name>
+    <message>
+        <source>Double-click to see the value in the inspector</source>
+        <translation>双击可在检查器中查看值</translation>
+    </message>
+    <message>
+        <source>No variables yet</source>
+        <translation>暂无变量</translation>
+    </message>
+    <message>
+        <source>Variables appear here after you run a cell. The kernel keeps them until it is restarted or another notebook is opened.</source>
+        <translation>运行单元格后，变量会显示在此处。内核将保留变量，直至重启或打开其他笔记本。</translation>
+    </message>
+    <message>
+        <source>The kernel has no variables</source>
+        <translation>内核中没有变量</translation>
+    </message>
+    <message>
+        <source>Assign something in a cell — prices = …, df = … — and run it.</source>
+        <translation>请在单元格中为变量赋值（例如 prices = …、df = …）并运行。</translation>
+    </message>
+    <message>
+        <source>Showing %1 of %2 variables</source>
+        <translation>已显示 %1 个变量，共 %2 个</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n variable(s) in the kernel</source>
+        <translation>
+            <numerusform>内核中有 %n 个变量</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>NAME</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>SHAPE</source>
+        <translation>形状</translation>
+    </message>
+    <message>
+        <source>TYPE</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>VALUE</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Filter variables…</source>
+        <translation>筛选变量…</translation>
+    </message>
+    <message>
+        <source>Filter variables</source>
+        <translation>筛选变量</translation>
+    </message>
+    <message>
+        <source>Kernel variables</source>
+        <translation>内核变量</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::pro</name>
+    <message>
+        <source>Options positioning</source>
+        <translation>期权持仓分布</translation>
+    </message>
+    <message>
+        <source>Technical rating</source>
+        <translation>技术评级</translation>
+    </message>
+    <message>
+        <source>Portfolio risk</source>
+        <translation>投资组合风险</translation>
+    </message>
+    <message>
+        <source>Market pulse</source>
+        <translation>市场脉搏</translation>
+    </message>
+    <message>
+        <source>Open the Pro analytics report: %1</source>
+        <translation>打开 Pro 分析报告：%1</translation>
+    </message>
+    <message>
+        <source>%1 — included with your Pro plan.
+%2</source>
+        <translation>%1 已包含在您的 Pro 套餐中。
+%2</translation>
+    </message>
+    <message>
+        <source>%1 — a Pro analytics report: included with Pro, %2 on Free.
+%3</source>
+        <translation>%1 是 Pro 分析报告，Pro 套餐已包含，免费套餐需 %2。
+%3</translation>
+    </message>
+    <message>
+        <source>How the options market is positioned in a symbol: put/call ratios, max pain, the call and put walls, the expected move, implied volatility and skew, dealer gamma by strike and unusual activity, for the nearest expirations.</source>
+        <translation>查看近期到期的期权持仓分布，包括看跌与看涨比率、最大痛点、看涨和看跌期权持仓集中价位、预期波幅、隐含波动率与偏斜、各行权价的做市商 Gamma 及异常交易。</translation>
+    </message>
+    <message>
+        <source>A buy / sell rating from 10 moving averages and 6 oscillators, with the trend state, performance, 52-week range, volatility, volume and relative strength against the S&amp;P 500.</source>
+        <translation>根据 10 条移动平均线和 6 个震荡指标给出买卖评级，同时展示趋势、表现、52 周价格区间、波动率、成交量和相对标普 500 的强弱。</translation>
+    </message>
+    <message>
+        <source>The risk of a set of holdings: volatility, drawdown, value at risk, beta and alpha against the S&amp;P 500, the correlation matrix, how well the holdings diversify each other and which one carries the most risk.</source>
+        <translation>评估各项持仓的波动率、回撤、风险价值（VaR）、相对标普 500 的贝塔和 Alpha，并展示相关性矩阵、分散化效果和风险贡献最大的持仓。</translation>
+    </message>
+    <message>
+        <source>The market regime in one view: seven risk-appetite signals, sector breadth and leadership, and performance of equities, sectors, bonds, commodities, the dollar and bitcoin from one day to one year.</source>
+        <translation>综合 7 项风险偏好信号、板块广度和领涨情况，展示股票、板块、债券、商品、美元与比特币在一天至一年各期间的表现。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::DataGridEditor</name>
+    <message>
+        <source>%1 is not a number</source>
+        <translation>%1不是数字</translation>
+    </message>
+    <message>
+        <source>%1 missing</source>
+        <translation>缺少%1</translation>
+    </message>
+    <message>
+        <source>%1 not recognised</source>
+        <translation>无法识别%1</translation>
+    </message>
+    <message>
+        <source>%1 must be %2</source>
+        <translation>%1必须为 %2</translation>
+    </message>
+    <message>
+        <source>Ignored: %1</source>
+        <translation>已忽略：%1</translation>
+    </message>
+    <message>
+        <source>Could not open the file: %1</source>
+        <translation>无法打开文件：%1</translation>
+    </message>
+    <message>
+        <source>The file is larger than 20 MB - split it or paste the rows you need.</source>
+        <translation>文件大于 20 MB，请拆分文件或粘贴所需的行。</translation>
+    </message>
+    <message>
+        <source>The file has no rows.</source>
+        <translation>文件中没有数据行。</translation>
+    </message>
+    <message>
+        <source>+ ROW</source>
+        <translation>+ 添加行</translation>
+    </message>
+    <message>
+        <source>Add a row (Insert)</source>
+        <translation>添加一行（Insert）</translation>
+    </message>
+    <message>
+        <source>- ROW</source>
+        <translation>- 删除行</translation>
+    </message>
+    <message>
+        <source>Remove the selected rows (Ctrl+Delete)</source>
+        <translation>删除选中的行（Ctrl+Delete）</translation>
+    </message>
+    <message>
+        <source>PASTE</source>
+        <translation>粘贴</translation>
+    </message>
+    <message>
+        <source>Replace the rows with the table on the clipboard - copy the cells in Excel / Sheets first. Ctrl+V inside the grid pastes at the selected row.</source>
+        <translation>用剪贴板中的表格替换所有行。请先在 Excel 或 Sheets 中复制单元格。在表格内按 Ctrl+V 可从所选行开始粘贴。</translation>
+    </message>
+    <message>
+        <source>IMPORT CSV</source>
+        <translation>导入 CSV</translation>
+    </message>
+    <message>
+        <source>Replace the rows with a CSV / TSV file</source>
+        <translation>用 CSV / TSV 文件中的数据替换所有行</translation>
+    </message>
+    <message>
+        <source>Add row</source>
+        <translation>添加行</translation>
+    </message>
+    <message>
+        <source>Remove selected rows</source>
+        <translation>删除所选行</translation>
+    </message>
+    <message>
+        <source>Paste rows from the clipboard</source>
+        <translation>从剪贴板粘贴行</translation>
+    </message>
+    <message>
+        <source>Import rows from a CSV file</source>
+        <translation>从 CSV 文件导入行</translation>
+    </message>
+    <message>
+        <source>Data grid</source>
+        <translation>数据表格</translation>
+    </message>
+    <message>
+        <source>Clear selected cells</source>
+        <translation>清空所选单元格</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Paste at this row</source>
+        <translation>从此行开始粘贴</translation>
+    </message>
+    <message>
+        <source>Paste, replacing every row</source>
+        <translation>粘贴并替换所有行</translation>
+    </message>
+    <message>
+        <source>Import CSV...</source>
+        <translation>导入 CSV…</translation>
+    </message>
+    <message>
+        <source>Clear all rows</source>
+        <translation>清空所有行</translation>
+    </message>
+    <message>
+        <source>row</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>rows</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>%1 rows ignored: %2</source>
+        <translation>已忽略 %1 行：%2</translation>
+    </message>
+    <message>
+        <source>1 row ignored: %1</source>
+        <translation>已忽略 1 行：%1</translation>
+    </message>
+    <message>
+        <source>%1 rows</source>
+        <translation>%1 行</translation>
+    </message>
+    <message>
+        <source>1 row</source>
+        <translation>1 行</translation>
+    </message>
+    <message>
+        <source>No rows yet.</source>
+        <translation>暂无数据行。</translation>
+    </message>
+    <message>
+        <source>only the first %1 rows were kept</source>
+        <translation>仅保留前 %1 行</translation>
+    </message>
+    <message>
+        <source>the clipboard has no text - copy the cells in your spreadsheet first</source>
+        <translation>剪贴板中没有文本，请先在电子表格中复制单元格</translation>
+    </message>
+    <message>
+        <source>nothing usable on the clipboard</source>
+        <translation>剪贴板中没有可用内容</translation>
+    </message>
+    <message>
+        <source>Import rows</source>
+        <translation>导入行</translation>
+    </message>
+    <message>
+        <source>Delimited text (*.csv *.tsv *.txt);;All files (*)</source>
+        <translation>分隔文本文件 (*.csv *.tsv *.txt);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>READING...</source>
+        <translation>正在读取…</translation>
+    </message>
+    <message>
+        <source>%1 rows imported from %2</source>
+        <translation>已从 %2 导入 %1 行</translation>
+    </message>
+    <message>
+        <source>1 row imported from %1</source>
+        <translation>已从 %1 导入 1 行</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ProAnalyticsDialog</name>
+    <message>
+        <source>Pro analytics — %1</source>
+        <translation>Pro 分析 · %1</translation>
+    </message>
+    <message>
+        <source>SYMBOL</source>
+        <translation>证券代码</translation>
+    </message>
+    <message>
+        <source>US stock, ETF or index root — SPY</source>
+        <translation>美股、ETF 或指数根代码，例如 SPY</translation>
+    </message>
+    <message>
+        <source>Any symbol — MSFT</source>
+        <translation>任意代码，例如 MSFT</translation>
+    </message>
+    <message>
+        <source>Symbol for the report</source>
+        <translation>报告使用的证券代码</translation>
+    </message>
+    <message>
+        <source>HOLDINGS</source>
+        <translation>持仓</translation>
+    </message>
+    <message>
+        <source>Comma-separated symbols, up to %1 — AAPL, MSFT, KO</source>
+        <translation>代码用逗号分隔，最多 %1 个，例如 AAPL, MSFT, KO</translation>
+    </message>
+    <message>
+        <source>Holdings for the report, comma-separated</source>
+        <translation>报告中的持仓代码，用逗号分隔</translation>
+    </message>
+    <message>
+        <source>WEIGHTS</source>
+        <translation>权重</translation>
+    </message>
+    <message>
+        <source>Optional, same order — 50, 30, 20 (blank = equal)</source>
+        <translation>可选，按相同顺序输入，例如 50, 30, 20（留空为等权）</translation>
+    </message>
+    <message>
+        <source>Weights of the holdings, comma-separated, optional</source>
+        <translation>持仓权重，用逗号分隔，可选</translation>
+    </message>
+    <message>
+        <source>MARKET PULSE — ALL ASSET CLASSES</source>
+        <translation>市场脉搏 · 全资产类别</translation>
+    </message>
+    <message>
+        <source>RUN / REFRESH</source>
+        <translation>运行 / 刷新</translation>
+    </message>
+    <message>
+        <source>Run or refresh the report for the inputs above</source>
+        <translation>按上方输入生成或刷新报告</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ProAnalyticsPanel</name>
+    <message>
+        <source>Computing the report on the Fincept server…</source>
+        <translation>正在 Fincept 服务器上计算报告…</translation>
+    </message>
+    <message>
+        <source>RETRY</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <source>Run the report again</source>
+        <translation>重新生成报告</translation>
+    </message>
+    <message>
+        <source>VIEW PLANS</source>
+        <translation>查看套餐</translation>
+    </message>
+    <message>
+        <source>Open Plans and Pricing</source>
+        <translation>打开套餐与定价</translation>
+    </message>
+    <message>
+        <source>Run the report</source>
+        <translation>生成报告</translation>
+    </message>
+    <message>
+        <source>Enter a symbol above, then run the report.</source>
+        <translation>请在上方输入证券代码，再生成报告。</translation>
+    </message>
+    <message>
+        <source>Enter the holdings above (comma-separated symbols), then run the report.</source>
+        <translation>请在上方输入持仓代码（逗号分隔），再生成报告。</translation>
+    </message>
+    <message>
+        <source>The report covers up to %1 holdings — remove some, then run it.</source>
+        <translation>报告最多覆盖 %1 项持仓，请减少持仓数量后再试。</translation>
+    </message>
+    <message>
+        <source>Included with your Pro plan — no credits used.</source>
+        <translation>已包含在 Pro 套餐中，不消耗积分。</translation>
+    </message>
+    <message>
+        <source>A Pro analytics report: %1 on Free, included with Pro. Computed on the Fincept server; a failed run is not charged.</source>
+        <translation>此 Pro 分析报告在免费套餐下需 %1，Pro 套餐已包含。由 Fincept 服务器计算，失败不扣费。</translation>
+    </message>
+    <message>
+        <source>Computed on the Fincept server.</source>
+        <translation>由 Fincept 服务器计算。</translation>
+    </message>
+    <message>
+        <source>RUN REPORT</source>
+        <translation>生成报告</translation>
+    </message>
+    <message>
+        <source>Sign in to Fincept to run this report.</source>
+        <translation>请登录 Fincept 后生成报告。</translation>
+    </message>
+    <message>
+        <source>Not enough Fincept credits for this report. Nothing was charged.</source>
+        <translation>Fincept 积分不足，未扣费。</translation>
+    </message>
+    <message>
+        <source>%1 Nothing was charged.</source>
+        <translation>%1 未扣费。</translation>
+    </message>
+    <message>
+        <source>The server has no data for this request.</source>
+        <translation>服务器没有符合请求的数据。</translation>
+    </message>
+    <message>
+        <source>The report could not be loaded (network or timeout).</source>
+        <translation>网络异常或超时，无法加载报告。</translation>
+    </message>
+    <message>
+        <source>The report could not be computed (HTTP %1).</source>
+        <translation>无法生成报告（HTTP %1）。</translation>
+    </message>
+    <message>
+        <source>The server answered without a report.</source>
+        <translation>服务器已响应，但未返回报告。</translation>
+    </message>
+    <message>
+        <source>Data as of %1</source>
+        <translation>数据截至 %1</translation>
+    </message>
+    <message>
+        <source>%1-minute delayed</source>
+        <translation>延迟 %1 分钟</translation>
+    </message>
+    <message>
+        <source>source unavailable — showing the last good data</source>
+        <translation>数据源不可用，显示上次有效数据</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ResultView</name>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n 行</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Metric</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Min</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>Max</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>RAW</source>
+        <translation>原始数据</translation>
+    </message>
+    <message>
+        <source>Show the raw JSON response</source>
+        <translation>显示原始 JSON 响应</translation>
+    </message>
+    <message>
+        <source>COMPUTING…</source>
+        <translation>计算中…</translation>
+    </message>
+    <message>
+        <source>truncated: %1 of %2 bytes shown</source>
+        <translation>已截断，显示 %1 字节，共 %2 字节</translation>
+    </message>
+    <message>
+        <source>The calculation returned no data.</source>
+        <translation>计算未返回数据。</translation>
+    </message>
+    <message>
+        <source>not a finite number (±∞ or NaN) for these inputs</source>
+        <translation>按当前输入计算所得结果为非有限值（±∞ 或 NaN）</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>数值</translation>
+    </message>
+    <message>
+        <source>showing %1 of %2 rows</source>
+        <translation>显示 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>rows: %1 · columns: %2</source>
+        <translation>行数：%1 · 列数：%2</translation>
+    </message>
+    <message>
+        <source>vs %1</source>
+        <translation>相对 %1</translation>
+    </message>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>Show the numbers behind this chart</source>
+        <translation>显示图表的底层数值</translation>
+    </message>
+    <message>
+        <source>Random</source>
+        <translation>随机</translation>
+    </message>
+    <message>
+        <source>SAMPLES</source>
+        <translation>样本数</translation>
+    </message>
+    <message>
+        <source>MEAN</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>STD DEV</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>PATHS</source>
+        <translation>路径数</translation>
+    </message>
+    <message>
+        <source>TERMINAL MEAN</source>
+        <translation>期末均值</translation>
+    </message>
+    <message>
+        <source>TERMINAL STD</source>
+        <translation>期末标准差</translation>
+    </message>
+    <message>
+        <source>TERMINAL P5</source>
+        <translation>期末第 5 百分位数</translation>
+    </message>
+    <message>
+        <source>TERMINAL P95</source>
+        <translation>期末第 95 百分位数</translation>
+    </message>
+    <message>
+        <source>Samples</source>
+        <translation>样本数</translation>
+    </message>
+    <message>
+        <source>Std dev</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>中位数</translation>
+    </message>
+    <message>
+        <source>Statistic</source>
+        <translation>统计量</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::ScenarioGrid</name>
+    <message>
+        <source>SCENARIO</source>
+        <translation>情景</translation>
+    </message>
+    <message>
+        <source>Scenario %1</source>
+        <translation>情景 %1</translation>
+    </message>
+    <message>
+        <source>%1 (copy)</source>
+        <translation>%1（副本）</translation>
+    </message>
+    <message>
+        <source>ADD</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Add a scenario row</source>
+        <translation>添加情景行</translation>
+    </message>
+    <message>
+        <source>DUPLICATE</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the selected scenario</source>
+        <translation>复制选中情景</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Remove the selected scenario (the base row stays)</source>
+        <translation>删除选中情景（保留基准行）</translation>
+    </message>
+</context>
+<context>
+    <name>ResultView</name>
+    <message>
+        <source>Average</source>
+        <translation>平均值</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Altman Z-Score</source>
+        <translation>Altman Z 评分</translation>
+    </message>
+    <message>
+        <source>Distress</source>
+        <translation>困境区</translation>
+    </message>
+    <message>
+        <source>Grey zone</source>
+        <translation>灰色地带</translation>
+    </message>
+    <message>
+        <source>Safe</source>
+        <translation>安全区</translation>
+    </message>
+    <message>
+        <source>Piotroski F-Score</source>
+        <translation>Piotroski F 评分</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>强</translation>
+    </message>
+    <message>
+        <source>Weak</source>
+        <translation>弱</translation>
+    </message>
+    <message>
+        <source>Beneish M-Score</source>
+        <translation>Beneish M 评分</translation>
+    </message>
+    <message>
+        <source>Unlikely manipulator</source>
+        <translation>操纵利润的可能性低</translation>
+    </message>
+    <message>
+        <source>Likely manipulator</source>
+        <translation>疑似操纵利润</translation>
+    </message>
+    <message>
+        <source>Fair</source>
+        <translation>一般</translation>
+    </message>
+    <message>
+        <source>Index</source>
+        <translation>索引</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>期间</translation>
+    </message>
+    <message>
+        <source>Metric</source>
+        <translation>指标</translation>
+    </message>
+    <message>
+        <source>Step</source>
+        <translation>步数</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>序列</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Inputs</source>
+        <translation>输入参数</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>均值</translation>
+    </message>
+    <message>
+        <source>Min</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <source>Max</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>%1 values</source>
+        <translation>%1 个值</translation>
+    </message>
+    <message>
+        <source>%1 fields</source>
+        <translation>%1 个字段</translation>
+    </message>
+    <message>
+        <source>not finite</source>
+        <translation>非有限值</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbErrorOutput</name>
+    <message>
+        <source>Failed at line %1 of this cell</source>
+        <translation>此单元格第 %1 行运行失败</translation>
+    </message>
+    <message>
+        <source>GO TO LINE</source>
+        <translation>跳转到该行</translation>
+    </message>
+    <message>
+        <source>Traceback</source>
+        <translation>异常回溯</translation>
+    </message>
+    <message>
+        <source>HIDE TRACEBACK</source>
+        <translation>隐藏回溯</translation>
+    </message>
+    <message>
+        <source>SHOW TRACEBACK (%1 lines)</source>
+        <translation>显示回溯（%1 行）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbImageOutput</name>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>EXPAND</source>
+        <translation>展开</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>图形</translation>
+    </message>
+    <message>
+        <source>Click to view in the inspector</source>
+        <translation>点击可在检查器中查看</translation>
+    </message>
+    <message>
+        <source>FIGURE  ·  %1 × %2 px</source>
+        <translation>图形  ·  %1 × %2 px</translation>
+    </message>
+    <message>
+        <source>Show the figure at its actual size</source>
+        <translation>按原始大小显示图形</translation>
+    </message>
+    <message>
+        <source>FIT</source>
+        <translation>适应窗口</translation>
+    </message>
+    <message>
+        <source>Copy the figure</source>
+        <translation>复制图形</translation>
+    </message>
+    <message>
+        <source>SAVE PNG</source>
+        <translation>保存 PNG</translation>
+    </message>
+    <message>
+        <source>Save the figure as PNG</source>
+        <translation>将图形另存为 PNG</translation>
+    </message>
+    <message>
+        <source>Show this figure in the inspector</source>
+        <translation>在检查器中查看此图形</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbOutputView</name>
+    <message>
+        <source>[%1 output — not shown here]</source>
+        <translation>[%1 输出 — 此处不显示]</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbTableOutput</name>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the rows shown (tab-separated)</source>
+        <translation>复制已显示的行（以制表符分隔）</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Save the rows shown as CSV</source>
+        <translation>将已显示的行另存为 CSV</translation>
+    </message>
+    <message>
+        <source>EXPAND</source>
+        <translation>展开</translation>
+    </message>
+    <message>
+        <source>Show this table in the inspector</source>
+        <translation>在检查器中查看此表格</translation>
+    </message>
+    <message>
+        <source>Table output</source>
+        <translation>表格输出</translation>
+    </message>
+    <message>
+        <source>%1 rows × %2 columns</source>
+        <translation>%1 行 × %2 列</translation>
+    </message>
+    <message>
+        <source>showing the first %1 rows × %2 columns</source>
+        <translation>正在显示前 %1 行 × %2 列</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::screens::NbTextOutput</name>
+    <message>
+        <source>STDERR</source>
+        <translation>标准错误</translation>
+    </message>
+    <message>
+        <source>Written to the error stream (warnings, logging, tracebacks of caught errors)</source>
+        <translation>写入标准错误流的内容（警告、日志、已捕获异常的回溯）</translation>
+    </message>
+    <message>
+        <source>Cell error stream</source>
+        <translation>单元格错误输出流</translation>
+    </message>
+    <message>
+        <source>Cell output</source>
+        <translation>单元格输出</translation>
+    </message>
+    <message>
+        <source>Show less  ·  only the last %1 of %2 lines are kept on screen</source>
+        <translation>收起  ·  屏幕仅保留最后 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>Show more  ·  last %1 of %2 lines</source>
+        <translation>显示更多  ·  最后 %1 行，共 %2 行</translation>
+    </message>
+    <message>
+        <source>Show all %1 lines</source>
+        <translation>显示全部 %1 行</translation>
+    </message>
+    <message>
+        <source>Show less</source>
+        <translation>收起</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::ui::SensitivityTable</name>
+    <message>
+        <source>TABLE</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>MAP</source>
+        <translation>热力图</translation>
+    </message>
+    <message>
+        <source>Exact values; the outlined cell is the base case</source>
+        <translation>精确数值，带边框的单元格为基准情景</translation>
+    </message>
+    <message>
+        <source>Colour map of the same values</source>
+        <translation>同一组数值的热力图</translation>
+    </message>
+    <message>
+        <source>COPY</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the grid as tab-separated text (pastes into a spreadsheet)</source>
+        <translation>以制表符分隔复制网格，可粘贴到电子表格中</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>Save the grid as a CSV file</source>
+        <translation>将网格保存为 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Rows: %1</source>
+        <translation>行：%1</translation>
+    </message>
+    <message>
+        <source>Columns: %1</source>
+        <translation>列：%1</translation>
+    </message>
+    <message>
+        <source>outlined cell = base case</source>
+        <translation>带边框的单元格为基准情景</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::python::PythonWorker</name>
+    <message>
+        <source>no handshake within %1 s</source>
+        <translation>%1 秒内未完成握手</translation>
+    </message>
+    <message>
+        <source> (Python setup is still running)</source>
+        <translation>（Python 仍在安装中）</translation>
+    </message>
+    <message>
+        <source>Market data daemon is not running</source>
+        <translation>行情数据守护进程未运行</translation>
+    </message>
+    <message>
+        <source>Market data daemon gave up after %1 restarts: %2</source>
+        <translation>行情数据守护进程重启 %1 次后已停止重试：%2</translation>
+    </message>
+    <message>
+        <source>crashed (exit code %1)</source>
+        <translation>进程崩溃（退出码 %1）</translation>
+    </message>
+    <message>
+        <source>exit code %1</source>
+        <translation>退出码 %1</translation>
+    </message>
+    <message>
+        <source>could not run the Python interpreter: %1</source>
+        <translation>无法运行 Python 解释器：%1</translation>
+    </message>
+    <message>
+        <source>Market data daemon exited: %1</source>
+        <translation>行情数据守护进程已退出：%1</translation>
+    </message>
+    <message>
+        <source>Market data daemon failed to start: %1</source>
+        <translation>行情数据守护进程启动失败：%1</translation>
+    </message>
+    <message>
+        <source>restarted after a request hung for over %1 s</source>
+        <translation>请求卡住超过 %1 秒后已重启</translation>
+    </message>
+    <message>
+        <source>Market data request timed out after %1 s</source>
+        <translation>行情数据请求在 %1 秒后超时</translation>
+    </message>
+    <message>
+        <source>sent a corrupt frame (%1 bytes)</source>
+        <translation>发送了损坏的数据帧（%1 字节）</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::NotebookKernel</name>
+    <message>
+        <source>The cell did not stop; the kernel was restarted and its variables were cleared.</source>
+        <translation>单元格未能停止，内核已重启，变量已清空。</translation>
+    </message>
+    <message>
+        <source>The notebook runner (notebook_cell_runner.py) is missing from this installation. Reinstall the terminal to restore it.</source>
+        <translation>当前安装缺少笔记本运行程序（notebook_cell_runner.py）。请重新安装终端以恢复该文件。</translation>
+    </message>
+    <message>
+        <source>Python could not be started: %1</source>
+        <translation>无法启动 Python：%1</translation>
+    </message>
+    <message>
+        <source>The kernel crashed.</source>
+        <translation>内核已崩溃。</translation>
+    </message>
+    <message>
+        <source>The kernel exited (code %1).</source>
+        <translation>内核已退出（退出码 %1）。</translation>
+    </message>
+    <message>
+        <source>Its variables were cleared.</source>
+        <translation>内核变量已清空。</translation>
+    </message>
+    <message>
+        <source>The kernel stopped; its variables were cleared.</source>
+        <translation>内核已停止，变量已清空。</translation>
+    </message>
+    <message>
+        <source>The kernel was shut down; the cell was stopped.</source>
+        <translation>内核已关闭，单元格已停止。</translation>
+    </message>
+    <message>
+        <source>Another cell is still running.</source>
+        <translation>另一个单元格仍在运行。</translation>
+    </message>
+</context>
+<context>
+    <name>fincept::services::NotebookLibraryService</name>
+    <message>
+        <source>The numpy1 environment (venv-numpy1) is not installed. Run the Python setup from Settings → Python Env, or switch the kernel back to NUMPY2.</source>
+        <translation>尚未安装 numpy1 环境（venv-numpy1）。请在“设置 → Python 环境”中安装 Python，或将内核切回 NUMPY2。</translation>
+    </message>
+    <message>
+        <source>Cancelled before it started</source>
+        <translation>启动前已取消</translation>
+    </message>
+    <message>
+        <source>The cell process exited with code %1</source>
+        <translation>单元格进程已退出，退出码为 %1</translation>
     </message>
 </context>
 </TS>

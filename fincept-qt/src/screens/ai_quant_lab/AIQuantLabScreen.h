@@ -4,6 +4,7 @@
 #include "screens/common/IStatefulScreen.h"
 #include "services/ai_quant_lab/AIQuantLabTypes.h"
 
+#include <QHash>
 #include <QHideEvent>
 #include <QLabel>
 #include <QMap>
@@ -18,7 +19,7 @@ namespace fincept::screens {
 
 class QuantModulePanel;
 
-/// AI Quant Lab — 24-module quantitative research platform.
+/// AI Quant Lab — quantitative research platform.
 /// Left: module navigation (4 categories), Center: lazy-constructed module panel,
 /// Right: module info. Panels are built on first activation (P2 compliant).
 class AIQuantLabScreen : public QWidget, public IStatefulScreen, public ISectionLinked {
@@ -69,6 +70,7 @@ class AIQuantLabScreen : public QWidget, public IStatefulScreen, public ISection
 
     QStackedWidget* content_stack_ = nullptr;
     QVector<QPushButton*> module_buttons_;
+    QHash<QString, QLabel*> category_labels_;
 
     // Badge bar (scrollable, top bar)
     QScrollArea* badge_scroll_ = nullptr;
