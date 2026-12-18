@@ -8,6 +8,8 @@ on:
   pull_request:
     paths:
       - 'fincept-qt/src/**'
+      - 'fincept-qt/translations/fincept_zh_CN.ts'
+      - '.github/scripts/i18n/**'
       - '.github/scripts/arch_ratchet.py'
       - '.github/scripts/arch_ratchet_baseline.json'
       - '.github/workflows/arch-ratchet.yml'
@@ -51,3 +53,59 @@ jobs:
           echo "       python .github/scripts/arch_ratchet.py --root fincept-qt/src --update-baseline"
           echo "     Only ever regenerate to LOWER a baseline, never to let a new"
           echo "     violation through."
+
+  chinese-audit:
+    name: Simplified Chinese coverage
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: linux_gcc_64
+          cache: true
+      - name: Check audit fixtures
+        run: python .github/scripts/i18n/test_audit_zh.py -v
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          sparse-checkout: |
+            .github/scripts/i18n
+            fincept-qt/src
+            fincept-qt/translations
+      - name: Compare source, catalog and entry points
+        run: |
+          audit=.github/scripts/i18n/audit_zh.py
+          args=()
+          # The pre-auditor revision also predates the lupdate hang fix.
+          if test -f "baseline/$audit"; then
+            python "$audit" --root baseline/fincept-qt > before.json
+            args+=(--baseline before.json)
+          fi
+          status=0
+          python "$audit" "${args[@]}" > chinese-audit.json || status=$?
+          # An addition (e.g. a new translated screen) calls for manual review.
+          # An extractor failure must still fail this job.
+          python - <<'PY'
+          import json
+          with open("chinese-audit.json") as f:
+              report = json.load(f)
+          print("Coverage findings:", report["counts"])
+          if "new_issues" in report:
+              print("New findings:", len(report["new_issues"]), "Resolved:", len(report["resolved"]))
+              print("New entries:", report["new_entries"], "Removed entries:", report["removed_entries"])
+          PY
+          if test "$status" = 1; then
+            echo "::warning::Review additions in chinese-audit.json"
+          else
+            exit "$status"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chinese-audit
+          path: chinese-audit.json
