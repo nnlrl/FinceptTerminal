@@ -234,6 +234,7 @@ class TestHttpClientForms : public QObject {
     void initTestCase();
     void cleanup();
 
+    void anonymous_translation_form();
     void large_forms_send_what_the_plain_verbs_send();
     void large_forms_answer_like_the_plain_verbs();
     void destroyed_context_gets_no_callback();
@@ -256,6 +257,24 @@ void TestHttpClientForms::cleanup() {
     http.set_base_url(QString());
     http.set_auth_header(QString());
     http.clear_session_token();
+}
+
+void TestHttpClientForms::anonymous_translation_form() {
+    auto& http = HttpClient::instance();
+    http.set_base_url(server_.base());
+    http.set_auth_header("private-api-key");
+    http.set_session_token("private-session");
+    auto outcome = std::make_shared<JsonOutcome>();
+    http.post_form(server_.url("/echo?client=gtx&dt=t&sl=auto&tl=zh-CN"), {{"q", "Fed + 1%"}}, record(outcome),
+                   this, {{"User-Agent", "Mozilla/5.0"}}, HttpClient::FormMode::Anonymous);
+    QTRY_VERIFY_WITH_TIMEOUT(outcome->done, 10000);
+    QVERIFY(outcome->ok);
+    const auto& req = server_.seen.last();
+    QCOMPARE(req.body, "q=Fed%20%2B%201%25");
+    QVERIFY(!req.headers.contains("x-api-key"));
+    QVERIFY(!req.headers.contains("x-session-token"));
+    QVERIFY(!req.headers.contains("cookie"));
+    QVERIFY(!req.headers.contains("authorization"));
 }
 
 void TestHttpClientForms::large_forms_send_what_the_plain_verbs_send() {
