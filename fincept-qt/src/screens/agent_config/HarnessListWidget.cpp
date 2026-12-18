@@ -11,6 +11,7 @@
 #include "ui/theme/ThemeManager.h"
 #include "ui/widgets/ModelBadge.h"
 
+#include <QCoreApplication>
 #include <QAbstractItemView>
 #include <QCheckBox>
 #include <QClipboard>
@@ -699,7 +700,7 @@ void HarnessListWidget::refresh_detail() {
         notes << tr("Runs on your system (outside the sandbox): Fincept starts the copy installed on your computer, "
                     "with your own sign-in and settings.");
     if (d.beta)
-        notes << tr("BETA — %1").arg(d.beta_note.isEmpty() ? tr("not yet checked against a recorded run.") : d.beta_note);
+        notes << tr("BETA — %1").arg(d.beta_note.isEmpty() ? tr("not yet checked against a recorded run.") : QCoreApplication::translate("HarnessBeta", d.beta_note.toUtf8().constData()));
     if (!st.detect_error.isEmpty() && st.installation)
         notes << st.detect_error;
     if (!st.models_error.isEmpty())

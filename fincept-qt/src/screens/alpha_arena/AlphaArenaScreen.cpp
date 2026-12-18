@@ -1,3 +1,4 @@
+#include "ui/theme/Spacing.h"
 #include "screens/alpha_arena/AlphaArenaScreen.h"
 #include "screens/alpha_arena/ArenaLabels.h"
 #include "ui/theme/Theme.h"
@@ -112,7 +113,11 @@ QWidget* AlphaArenaScreen::build_header() {
             .arg(BG_RAISED(), BORDER_DIM(), AMBER(), BG_HOVER(), TEXT_SECONDARY(), tint(SUCCESS, 0.18), SUCCESS(),
                  DANGER(), TEXT_ON_ACCENT())
             .arg(TEXT_PRIMARY(), tint(DANGER, 0.18), TEXT_TERTIARY()));
-    auto* h = new QHBoxLayout(hdr);
+    auto* rows = new QVBoxLayout(hdr);
+    rows->setContentsMargins(0, ui::spacing::SM, 0, ui::spacing::SM);
+    rows->setSpacing(ui::spacing::XS);
+    auto* h = new QHBoxLayout;
+    rows->addLayout(h);
     h->setContentsMargins(10, 0, 10, 0);
     h->setSpacing(8);
     auto* title = new QLabel(tr("ALPHA ARENA"));
@@ -136,6 +141,10 @@ QWidget* AlphaArenaScreen::build_header() {
     connect(switcher_, &QComboBox::activated, this,
             [this](int idx) { show_competition(switcher_->itemData(idx).toString()); });
     h->addWidget(switcher_);
+    auto* controls = new QHBoxLayout;
+    rows->addLayout(controls);
+    controls->setContentsMargins(ui::spacing::MD, 0, ui::spacing::MD, 0);
+    controls->addStretch();
     pause_btn_ = new QPushButton(tr("⏸ PAUSE"));
     pause_btn_->setProperty("fincept_agent_risk", "order"); // agents: pausing / resuming stops / restarts every agent's trading
     connect(pause_btn_, &QPushButton::clicked, this, &AlphaArenaScreen::on_pause_resume);
@@ -167,7 +176,7 @@ QWidget* AlphaArenaScreen::build_header() {
         b->setEnabled(false);
     connect(new_btn, &QPushButton::clicked, this, &AlphaArenaScreen::on_new_competition);
     for (auto* b : {pause_btn_, force_btn_, kill_btn_, new_btn})
-        h->addWidget(b);
+        controls->addWidget(b);
     return hdr;
 }
 

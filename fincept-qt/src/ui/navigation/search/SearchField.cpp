@@ -205,7 +205,8 @@ void SearchField::paintEvent(QPaintEvent* e) {
     const QFontMetrics fm(f);
     const int pad = fm.averageCharWidth();
     const int w = fm.horizontalAdvance(hint_) + 2 * pad;
-    if (w * 3 > width())
+    const int leading = style()->pixelMetric(QStyle::PM_SmallIconSize, nullptr, this) + 3 * pad;
+    if (w + 2 * pad + leading + fontMetrics().horizontalAdvance(placeholderText()) > width())
         return; // too narrow: the placeholder matters more
     QRect r(width() - w - pad, (height() - fm.height() - 2) / 2, w, fm.height() + 2);
     r = QStyle::visualRect(layoutDirection(), rect(), r);

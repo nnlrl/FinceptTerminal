@@ -1,5 +1,6 @@
 // FinceptDataService.cpp — see the header for the policy (billing-aware cache,
 // in-flight sharing, Retry-After holds, capability discovery).
+#include "core/i18n/DiagnosticText.h"
 #include "services/fincept_data/FinceptDataService.h"
 
 #include "auth/AuthManager.h"
@@ -546,7 +547,7 @@ QString FinceptDataService::age_text(int seconds) {
 }
 
 QString FinceptDataService::error_text(const DataError& e) {
-    const QString server = e.message;
+    const QString server = fincept::i18n::diagnostic_text(e.message);
     const QString retry_at = e.retry_after_s > 0
                                  ? QTime::currentTime().addSecs(e.retry_after_s).toString(QStringLiteral("HH:mm:ss"))
                                  : QString();

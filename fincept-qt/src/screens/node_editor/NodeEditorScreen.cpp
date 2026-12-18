@@ -337,13 +337,16 @@ void NodeEditorScreen::build_ui() {
     // ── MiniMap (bottom-right corner of canvas) ────────────────────
     minimap_ = new MiniMap(scene_, canvas_, canvas_);
     minimap_->move(canvas_->width() - 210, canvas_->height() - 160);
-    minimap_->show();
+    minimap_->setVisible(!scene_->is_empty());
+    connect(scene_, &NodeScene::emptiness_changed, minimap_, &QWidget::setHidden);
 
     build_canvas_empty_state();
 }
 
 void NodeEditorScreen::build_canvas_empty_state() {
-    canvas_empty_ = new ui::EmptyState(canvas_->viewport());
+    // QGraphicsView scrolls the viewport's children along with the scene.
+    // Keep the onboarding overlay anchored to the view, like the minimap.
+    canvas_empty_ = new ui::EmptyState(canvas_);
     apply_canvas_empty_texts();
     connect(canvas_empty_, &ui::EmptyState::primary_clicked, this, &NodeEditorScreen::on_show_templates);
     connect(canvas_empty_, &ui::EmptyState::secondary_clicked, this, &NodeEditorScreen::on_load_workflow);

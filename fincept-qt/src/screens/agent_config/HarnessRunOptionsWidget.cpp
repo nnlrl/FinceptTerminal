@@ -11,6 +11,7 @@
 #include "ui/theme/Theme.h"
 #include "ui/theme/ThemeManager.h"
 
+#include <QCoreApplication>
 #include <QAbstractItemView>
 #include <QCheckBox>
 #include <QClipboard>
@@ -621,7 +622,7 @@ void HarnessRunOptionsWidget::refresh_status_line() {
         lines << QStringLiteral("<span style='color:%1'>%2</span> %3")
                      .arg(warn, hro_html(tr("BETA")),
                           awb_breakable_html(d.beta_note.isEmpty() ? tr("Not yet checked against a recorded run.")
-                                                                   : d.beta_note));
+                                                                   : QCoreApplication::translate("HarnessBeta", d.beta_note.toUtf8().constData())));
     if (!st.models_error.isEmpty())
         lines << awb_breakable_html(st.models_error);
     status_lbl_->setText(lines.join(QStringLiteral("<br>")));

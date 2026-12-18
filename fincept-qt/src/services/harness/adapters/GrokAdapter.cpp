@@ -55,7 +55,7 @@ GrokAdapter::GrokAdapter() {
     c.full_access = false;
     desc_.run_mcp_server_name = QString::fromLatin1(kMcpServerName); // "fincept_community" (EditionIdentity.h)
     desc_.beta = true;
-    desc_.beta_note = QStringLiteral("Written from grok --help; not yet checked against a recorded run");
+    desc_.beta_note = QString::fromUtf8(QT_TRANSLATE_NOOP("HarnessBeta", "Written from grok --help; not yet checked against a recorded run"));
 }
 
 QStringList GrokAdapter::candidate_paths(const DetectContext& ctx) const {

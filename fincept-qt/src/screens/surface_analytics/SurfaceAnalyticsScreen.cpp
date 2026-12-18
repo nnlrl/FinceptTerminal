@@ -159,7 +159,7 @@ void SurfaceAnalyticsScreen::refresh_provider_status() {
         return;
     auto& svc = DatabentoService::instance();
     control_panel_->set_provider_status("databento", svc.has_api_key() ? "configured" : "not configured",
-                                        svc.has_api_key() ? "key set" : "Settings → Credentials");
+                                        svc.has_api_key() ? tr("key set") : tr("Settings → Credentials"));
 }
 
 void SurfaceAnalyticsScreen::load_dataset_list() {
@@ -243,6 +243,7 @@ void SurfaceAnalyticsScreen::changeEvent(QEvent* e) {
 }
 
 void SurfaceAnalyticsScreen::retranslateUi() {
+    refresh_provider_status();
     const auto categories = get_surface_categories();
     for (auto* button : category_bar_->findChildren<QPushButton*>()) {
         const QVariant index = button->property("cat_index");

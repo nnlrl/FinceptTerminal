@@ -119,6 +119,7 @@ class EquityOrderEntry : public QWidget {
   private:
     void update_cost_preview();
     void retranslateUi();
+    void render_simulator_labels();
     void set_buy_side(bool is_buy);
     void set_order_type(int idx);
 
