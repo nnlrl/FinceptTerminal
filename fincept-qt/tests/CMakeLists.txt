@@ -329,6 +329,12 @@ add_dependencies(tst_quant_model_language FinceptTerminal_lrelease)
 target_compile_definitions(tst_quant_model_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
 set_tests_properties(tst_quant_model_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+fincept_add_test(tst_quant_lab_language tst_quant_lab_language.cpp)
+target_link_libraries(tst_quant_lab_language PRIVATE Qt6::Widgets)
+add_dependencies(tst_quant_lab_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_quant_lab_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_quant_lab_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 fincept_add_test(tst_algo_language
     tst_algo_language.cpp
     "${PROJECT_SOURCE_DIR}/src/algo_engine/fno/FnoLegResolver.cpp"

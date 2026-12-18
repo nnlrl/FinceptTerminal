@@ -2,6 +2,7 @@
 // Method definition split from QuantModulePanel_Misc.cpp.
 
 #include "core/logging/Logger.h"
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -305,12 +306,13 @@ QWidget* QuantModulePanel::build_hft_panel() {
         mm_vl->setSpacing(8);
 
         auto* mm_title = new QLabel(tr("MARKET MAKING  —  Inventory-skewed quotes (spread × multiplier, shifted by inventory)"), mm_section);
+        mm_title->setWordWrap(true);
         mm_title->setStyleSheet(
             QString("color:%1; font-size:" + fincept::ui::fonts::px(-4) + "px; font-weight:700; letter-spacing:0.5px; background:transparent;")
                 .arg(accent));
         mm_vl->addWidget(mm_title);
 
-        auto* mm_params = new QHBoxLayout;
+        auto* mm_params = new QVBoxLayout;
         mm_params->setSpacing(8);
         auto* inv_spin = make_double_spin(-1000, 1000, 0.0, 4, " units", mm_section);
         // NOTE: do not insert nullptr sentinels into int_inputs_ — every other read
@@ -370,6 +372,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
         tox_vl->setSpacing(8);
 
         auto* tox_title = new QLabel(tr("TOXIC FLOW  —  Heuristic toxicity score (not an estimated PIN)"), tox_section);
+        tox_title->setWordWrap(true);
         tox_title->setStyleSheet(
             QString("color:%1; font-size:" + fincept::ui::fonts::px(-4) + "px; font-weight:700; letter-spacing:0.5px; background:transparent;")
                 .arg(accent));
@@ -438,6 +441,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
         slip_vl->setSpacing(8);
 
         auto* slip_title = new QLabel(tr("SLIPPAGE ESTIMATOR  —  Real Order Book Walk"), slip_section);
+        slip_title->setWordWrap(true);
         slip_title->setStyleSheet(
             QString("color:%1; font-size:" + fincept::ui::fonts::px(-4) + "px; font-weight:700; letter-spacing:0.5px; background:transparent;")
                 .arg(accent));
@@ -451,10 +455,10 @@ QWidget* QuantModulePanel::build_hft_panel() {
             QString("color:%1; font-size:" + fincept::ui::fonts::px(-4) + "px; background:transparent;").arg(ui::colors::TEXT_SECONDARY()));
         slip_vl->addWidget(slip_desc);
 
-        auto* slip_params = new QHBoxLayout;
+        auto* slip_params = new QVBoxLayout;
         slip_params->setSpacing(8);
         auto* slip_side = new QComboBox(slip_section);
-        slip_side->addItems({"buy", "sell"});
+        quant_lab::add_options(slip_side, {"buy", "sell"});
         slip_side->setStyleSheet(combo_ss());
         combo_inputs_["hft_slip_side"] = slip_side;
         slip_params->addWidget(build_input_row(tr("Side"), slip_side, slip_section));
@@ -472,7 +476,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
             QJsonObject p;
             p["exchange"] = combo_inputs_["hft_exchange"]->currentText();
             p["symbol"] = sym;
-            p["side"] = combo_inputs_["hft_slip_side"]->currentText();
+            p["side"] = combo_inputs_["hft_slip_side"]->currentData().toString();
             p["quantity"] = double_inputs_["hft_slip_qty"]->value();
             AIQuantLabService::instance().hft_execute_order(p);
         }, /*is_default=*/false);
@@ -543,7 +547,7 @@ QWidget* QuantModulePanel::build_hft_panel() {
         p["inventory"] = double_inputs_["hft_inventory_d"]->value();
         p["spread_multiplier"] = double_inputs_["hft_spread_mult"]->value();
         p["risk_aversion"] = double_inputs_["hft_risk_aversion"]->value();
-        p["side"] = combo_inputs_["hft_slip_side"]->currentText();
+        p["side"] = combo_inputs_["hft_slip_side"]->currentData().toString();
         p["quantity"] = double_inputs_["hft_slip_qty"]->value();
         AIQuantLabService::instance().hft_snapshot(p);
     }, {QStringLiteral("orderbook"), QStringLiteral("microstructure"), QStringLiteral("slippage")});

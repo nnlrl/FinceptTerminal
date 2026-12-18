@@ -5,6 +5,7 @@
 // from QuantModulePanel.cpp to keep that file maintainable.
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
+#include "screens/ai_quant_lab/QuantLabLabels.h"
 #include "screens/ai_quant_lab/QuantModulePanel.h"
 #include "screens/ai_quant_lab/QuantModulePanel_Common.h"
 #include "screens/ai_quant_lab/QuantModulePanel_GsHelpers.h"
@@ -14,6 +15,7 @@
 #include "services/file_manager/FileManagerService.h"
 #include "ui/formatting/NumberFormat.h"
 #include "ui/theme/Theme.h"
+#include "ui/widgets/FlowLayout.h"
 
 #include <QAreaSeries>
 #include <QBrush>
@@ -283,7 +285,7 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
 
     // ── 1. Header bar ──────────────────────────────────────────────────────
     auto* header_w = new QWidget;
-    auto* header_h = new QHBoxLayout(header_w);
+    auto* header_h = new ui::FlowLayout(header_w);
     header_h->setContentsMargins(0, 0, 0, 8);
     header_h->setSpacing(8);
 
@@ -293,8 +295,6 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
                                  .arg(fs_lg)
                                  .arg(font_data));
     header_h->addWidget(title_lbl);
-
-    header_h->addSpacing(16);
 
     auto make_chip = [&](const QString& text, const QString& fg, const QString& bg_hex) -> QLabel* {
         auto* c = new QLabel(text);
@@ -306,9 +306,7 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
         return c;
     };
 
-    QString strat_display = payload["strategy_label"].toString(strategy);
-    strat_display.replace('_', ' ');
-    strat_display = strat_display.toUpper();
+    const QString strat_display = quant_lab::heading(payload["strategy_label"].toString(strategy));
     header_h->addWidget(make_chip(strat_display, accent_hex, ui::colors::tint(module_.color, 0.15)));
 
     header_h->addWidget(make_chip(start_date + "  →  " + end_date, text_s, bg_raised));
@@ -316,7 +314,6 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
     for (const auto& t : tickers)
         header_h->addWidget(make_chip(t, text_p, bg_raised));
 
-    header_h->addStretch();
     results_layout_->addWidget(header_w);
 
     // ── 2. KPI cards row ──────────────────────────────────────────────────
@@ -403,6 +400,7 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
                                .arg(font_data));
 
         auto* sub = new QLabel(k.sub);
+        sub->setWordWrap(true);
         sub->setStyleSheet(
             QString("color:%1; font-size:%2px; font-family:%3;").arg(text_t).arg(fs_sm - 1).arg(font_data));
 
@@ -530,9 +528,9 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
     auto* cost_w = new QWidget;
     cost_w->setStyleSheet(
         QString("background:%1; border:1px solid %2; border-radius:4px;").arg(bg_surface, border_dim));
-    auto* cost_h = new QHBoxLayout(cost_w);
+    auto* cost_h = new ui::FlowLayout(cost_w);
     cost_h->setContentsMargins(16, 8, 16, 8);
-    cost_h->setSpacing(24);
+    cost_h->set_spacing(24, 8);
 
     auto add_cost_item = [&](const QString& lbl, const QString& val) {
         auto* w = new QWidget;
@@ -574,7 +572,6 @@ void QuantModulePanel::display_backtest_result(const QJsonObject& payload) {
     add_cost_item(tr("Avg Turnover"), cost_pct("avg_turnover_per_rebalance_pct", 1));
     add_cost_item(tr("Annual Turnover"), cost_pct("annual_turnover_pct", 0));
     add_cost_item(tr("Total Cost Drag"), cost_pct("total_cost_drag_pct", 2));
-    cost_h->addStretch();
     results_layout_->addWidget(cost_w);
 
     // ── 5. Export button ───────────────────────────────────────────────────
