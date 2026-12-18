@@ -1,4 +1,5 @@
 #include "services/workflow/WorkflowService.h"
+#include "services/workflow/WorkflowLabels.h"
 
 #include "core/logging/Logger.h"
 #include "mcp/McpService.h"
@@ -101,11 +102,11 @@ void WorkflowService::delete_workflow(const QString& id) {
 Result<WorkflowDef> WorkflowService::import_from_json(const QString& path) {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly))
-        return Result<WorkflowDef>::err("Failed to open file: " + path.toStdString());
+        return Result<WorkflowDef>::err(tr("Failed to open file: %1").arg(path).toStdString());
 
     QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
     if (doc.isNull() || !doc.isObject())
-        return Result<WorkflowDef>::err("Invalid JSON workflow file");
+        return Result<WorkflowDef>::err(tr("Invalid JSON workflow file").toStdString());
 
     QJsonObject obj = doc.object();
     WorkflowDef wf;
@@ -194,11 +195,11 @@ Result<void> WorkflowService::export_to_json(const WorkflowDef& wf, const QStrin
 
     QFile file(path);
     if (!file.open(QIODevice::WriteOnly))
-        return Result<void>::err("Failed to write file: " + path.toStdString());
+        return Result<void>::err(tr("Failed to write file: %1").arg(path).toStdString());
 
     const QByteArray bytes = QJsonDocument(obj).toJson(QJsonDocument::Indented);
     if (file.write(bytes) != bytes.size())
-        return Result<void>::err("Failed to write file (disk full?): " + path.toStdString());
+        return Result<void>::err(tr("Failed to write file (disk full?): %1").arg(path).toStdString());
     LOG_INFO("WorkflowService", QString("Exported workflow to: %1").arg(path));
     return Result<void>::ok();
 }
@@ -426,13 +427,13 @@ QVector<WorkflowService::ValidationIssue> WorkflowService::validate(const Workfl
                 bool ok = false;
                 const double d = param_number(v, &ok);
                 if (!ok || std::isnan(d) || std::isinf(d))
-                    issues.append({nd.id, tr("'%1' needs a number.").arg(pd.label)});
+                    issues.append({nd.id, tr("'%1' needs a number.").arg(node_label(pd.label))});
                 continue;
             }
             if (v.toVariant().toString().trimmed().isEmpty()) {
                 if (kFromInput.value(nd.type) == pd.key && has_input.contains(nd.id))
                     continue;
-                issues.append({nd.id, tr("'%1' is required.").arg(pd.label)});
+                issues.append({nd.id, tr("'%1' is required.").arg(node_label(pd.label))});
             }
         }
 

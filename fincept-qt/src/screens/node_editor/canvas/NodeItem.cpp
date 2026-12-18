@@ -1,4 +1,5 @@
 #include "screens/node_editor/canvas/NodeItem.h"
+#include "services/workflow/WorkflowLabels.h"
 #include "ui/theme/Theme.h"
 
 #include "screens/node_editor/canvas/EdgeItem.h"
@@ -176,7 +177,8 @@ void NodeItem::paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget
         cp.setFont(name_font);
         cp.setPen(QColor(t.text_primary));
         QRectF name_rect(34, 0, kWidth - 44, kHeaderHeight);
-        QString elided = QFontMetrics(name_font).elidedText(def_.name, Qt::ElideRight, (int)name_rect.width());
+        const QString title = def_.name == type_def_.display_name ? node_label(type_def_.display_name) : def_.name;
+        QString elided = QFontMetrics(name_font).elidedText(title, Qt::ElideRight, (int)name_rect.width());
         cp.drawText(name_rect, Qt::AlignVCenter, elided);
 
         // ── Port labels ────────────────────────────────────────────
@@ -189,14 +191,14 @@ void NodeItem::paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget
         for (int i = 0; i < type_def_.inputs.size(); ++i) {
             qreal y = kHeaderHeight + kPortPadding + i * kPortSpacing;
             cp.drawText(QRectF(14, y - kPortSpacing / 2, label_w, kPortSpacing), Qt::AlignVCenter | Qt::AlignLeft,
-                        port_fm.elidedText(type_def_.inputs[i].label, Qt::ElideRight, (int)label_w));
+                        port_fm.elidedText(node_label(type_def_.inputs[i].label), Qt::ElideRight, (int)label_w));
         }
 
         for (int i = 0; i < type_def_.outputs.size(); ++i) {
             qreal y = kHeaderHeight + kPortPadding + i * kPortSpacing;
             cp.drawText(QRectF(kWidth / 2 + 6, y - kPortSpacing / 2, label_w, kPortSpacing),
                         Qt::AlignVCenter | Qt::AlignRight,
-                        port_fm.elidedText(type_def_.outputs[i].label, Qt::ElideRight, (int)label_w));
+                        port_fm.elidedText(node_label(type_def_.outputs[i].label), Qt::ElideRight, (int)label_w));
         }
 
         // ── Execution state indicator ──────────────────────────────

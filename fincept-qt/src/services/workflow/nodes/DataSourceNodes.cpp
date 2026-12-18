@@ -7,6 +7,7 @@
 #include "services/workflow/NodeRegistry.h"
 #include "storage/repositories/DataSourceRepository.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QProcess>
@@ -131,11 +132,13 @@ void register_datasource_nodes(NodeRegistry& registry) {
 
         QString description = c.description;
         if (live)
-            description += QStringLiteral(" Fetches live data through the %1 connector; the API key comes from "
-                                          "Settings › Credentials (saving a connection stores its key there).")
+            description += QCoreApplication::translate(
+                               "WorkflowNode", " Fetches live data through the %1 connector; the API key comes from "
+                                               "Settings › Credentials (saving a connection stores its key there).")
                                .arg(live->name);
         else
-            description += QStringLiteral(" (No live data connector behind this node yet.)");
+            description += QCoreApplication::translate(
+                "WorkflowNode", " (No live data connector behind this node yet.)");
 
         // Register the dynamic node type
         registry.register_type(
@@ -208,8 +211,9 @@ void register_datasource_nodes(NodeRegistry& registry) {
              // one still load, and the executor above reports the missing connector.
              .unavailable_reason =
                  live ? QString()
-                      : QStringLiteral("no live data connector for %1 yet. Use one of the Data Source nodes backed "
-                                       "by the Data Sources › Catalog connectors, or a Code node.")
+                      : QCoreApplication::translate(
+                            "WorkflowNode", "no live data connector for %1 yet. Use one of the Data Source nodes "
+                                            "backed by the Data Sources › Catalog connectors, or a Code node.")
                             .arg(c.name)});
     }
 }

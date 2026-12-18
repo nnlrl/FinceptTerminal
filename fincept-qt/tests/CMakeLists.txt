@@ -286,6 +286,31 @@ fincept_add_test(tst_algo_rule_logic
     "${PROJECT_SOURCE_DIR}/src/services/algo_trading/AlgoRuleLogic.cpp")
 target_link_libraries(tst_algo_rule_logic PRIVATE Qt6::Gui)
 
+fincept_add_test(tst_algo_language
+    tst_algo_language.cpp
+    "${PROJECT_SOURCE_DIR}/src/algo_engine/fno/FnoLegResolver.cpp"
+    "${PROJECT_SOURCE_DIR}/src/algo_engine/fno/FnoStrategyPreview.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/algo/FnoLegRuleEditor.cpp"
+    "${PROJECT_SOURCE_DIR}/src/algo_engine/fno/FnoAlgoTypes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/workflow/ExpressionEngine.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/workflow/Extensions.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/FormatSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/NumberFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/CurrencyTable.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/formatting/DateFormat.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/widgets/algo/RuleTableEditor.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/algo_trading/AlgoRuleLogic.cpp")
+target_link_libraries(tst_algo_language PRIVATE Qt6::Widgets Qt6::Concurrent Qt6::Network)
+target_include_directories(tst_algo_language BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/stubs")
+add_dependencies(tst_algo_language FinceptTerminal_lrelease)
+target_compile_definitions(tst_algo_language PRIVATE FINCEPT_ZH_QM="${PROJECT_BINARY_DIR}/fincept_zh_CN.qm")
+set_tests_properties(tst_algo_language PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 # src/algo_engine/BacktestEngine against an independent reference implementation of its fill
 # model on deterministic synthetic bars (trades, equity, costs, Sharpe: daily bars x sqrt(252),
 # intraday on trading-day closes). Engine leaf TUs + the logger; Qt Gui headers as above.

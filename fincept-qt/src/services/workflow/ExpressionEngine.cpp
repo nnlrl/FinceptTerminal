@@ -1,3 +1,4 @@
+#include <QCoreApplication>
 #include "services/workflow/ExpressionEngine.h"
 
 #include "services/workflow/Extensions.h"
@@ -422,7 +423,7 @@ QString ExpressionEngine::condition_syntax_error(const QString& expression) {
     // `name(` not preceded by '.', i.e. a function call rather than a helper method on a path
     // (prices.sum() is supported, abs(change) is not).
     static const QRegularExpression call_re(QStringLiteral(R"((^|[^.\w$])([A-Za-z_]\w*)\s*\()"));
-    const QString supported = QStringLiteral(
+    const QString supported = QCoreApplication::translate("WorkflowExpression",
         "supported: field comparisons (> < >= <= == !=), contains / startsWith / endsWith, && and ||");
 
     for (const QString& or_part : expr_eng_split_logic(expr, QStringLiteral("||"))) {
@@ -446,17 +447,22 @@ QString ExpressionEngine::condition_syntax_error(const QString& expression) {
             }
             QString why;
             if (masked.startsWith(QLatin1Char('!')) && !masked.startsWith(QLatin1String("!=")))
-                why = QStringLiteral("'!' (not) is not supported — write `field == false`");
+                why = QCoreApplication::translate("WorkflowExpression",
+                    "'!' (not) is not supported — write `field == false`");
             else if (masked.startsWith(QLatin1Char('(')))
-                why = QStringLiteral("parentheses are not supported — use && / || without grouping");
+                why = QCoreApplication::translate("WorkflowExpression",
+                    "parentheses are not supported — use && / || without grouping");
             else if (masked.contains(QLatin1Char('*')) || masked.contains(QLatin1Char('/')) ||
                      masked.contains(QLatin1Char('+')) || masked.contains(QLatin1String(" - ")))
-                why = QStringLiteral("arithmetic (+ - * /) is not supported — compute the value in an "
-                                     "upstream node and compare the field");
+                why = QCoreApplication::translate("WorkflowExpression",
+                    "arithmetic (+ - * /) is not supported — compute the value in an "
+                    "upstream node and compare the field");
             else if (call_re.match(masked).hasMatch())
-                why = QStringLiteral("function calls are not supported (helpers like prices.sum() are)");
+                why = QCoreApplication::translate("WorkflowExpression",
+                    "function calls are not supported (helpers like prices.sum() are)");
             if (!why.isEmpty())
-                return QString("Cannot evaluate '%1': %2; %3").arg(clause, why, supported);
+                return QCoreApplication::translate("WorkflowExpression", "Cannot evaluate '%1': %2; %3")
+                    .arg(clause, why, supported);
         }
     }
     return {};
