@@ -503,9 +503,7 @@ void EconomicCalendarWidget::hub_subscribe() {
         // this is what the panel shows until the user acts.
         // A bare HTTP reason ("Not Found") said nothing about what failed.
         const QString e = error.trimmed();
-        show_status(e.isEmpty()       ? tr("Failed to load calendar")
-                    : e.size() < 40 ? tr("Could not load the economic calendar: %1").arg(e)
-                                    : e);
+        show_status(e.isEmpty() ? tr("Failed to load calendar") : tr("Could not load the economic calendar: %1").arg(e));
     });
     hub_active_ = true;
     // Cold-cache fallback: if the producer warmed the topic earlier, paint
@@ -619,15 +617,15 @@ void EconomicCalendarWidget::populate(const QJsonArray& events) {
         QStringList tip_lines;
         tip_lines << event_name;
         if (!category.isEmpty())
-            tip_lines << QStringLiteral("Category: %1").arg(category);
+            tip_lines << tr("Category: %1").arg(category);
         if (!symbol.isEmpty())
-            tip_lines << QStringLiteral("Symbol: %1").arg(symbol);
+            tip_lines << tr("Symbol: %1").arg(symbol);
         if (!reference_period.isEmpty())
-            tip_lines << QStringLiteral("Period: %1").arg(reference_period);
+            tip_lines << tr("Period: %1").arg(reference_period);
         if (!sentiment.isEmpty())
-            tip_lines << QStringLiteral("Sentiment: %1").arg(sentiment);
+            tip_lines << tr("Sentiment: %1").arg(sentiment);
         if (!revised_from.isEmpty())
-            tip_lines << QStringLiteral("Revised from: %1").arg(revised_from);
+            tip_lines << tr("Revised from: %1").arg(revised_from);
         if (release.isValid())
             tip_lines << tr("Release: %1 %2")
                              .arg(ui::formatting::date_time(release, ui::formatting::DateStyle::Medium),
@@ -734,8 +732,13 @@ void EconomicCalendarWidget::retranslateUi() {
         market_combo_->setItemText(0, tr("US / Global"));
         market_combo_->setItemText(1, tr("China A-shares"));
     }
+    const QStringList headers{tr("EVENT"), tr("CTY"), tr("DATE"), tr("REF"), tr("ACT"),
+                              tr("FCST"), tr("CONS"), tr("PREV"), tr("IMP")};
+    for (int i = 0; i < header_labels_.size(); ++i)
+        header_labels_[i]->setText(headers.at(i));
+    fill_filters();
     if (!last_events_.isEmpty())
-        populate(last_events_); // re-renders header + row labels in the new language
+        populate(last_events_);
 }
 
 } // namespace fincept::screens::widgets

@@ -53,9 +53,8 @@ void IndicatorPicker::changeEvent(QEvent* event) {
 void IndicatorPicker::retranslateUi() {
     if (add_btn_)
         add_btn_->setText(tr("+ Indicator"));
-    // The dropdown menu (category sections + indicator names) and the chips
-    // (driven by each layer's display_name()) are rebuilt on demand, so they
-    // pick up the active translator the next time they are shown.
+    if (mgr_)
+        refresh_chips();
 }
 
 void IndicatorPicker::build_menu() {
@@ -109,20 +108,21 @@ void IndicatorPicker::refresh_chips() {
             item->widget()->deleteLater();
         delete item;
     }
-    for (auto* layer : mgr_->layers())
-        add_chip(layer->id(), layer->display_name());
+    for (auto* layer : mgr_->layers()) {
+        const QString id = layer->id();
+        add_chip(id, id == "sr_auto"      ? tr("Auto S/R")
+                     : id == "pivot_std" ? tr("Pivot Points")
+                                          : layer->display_name());
+    }
 }
 
 QVector<IndicatorDef> IndicatorPicker::available_indicators() {
-    // The id is a stable data key (never translated). name + category are
-    // user-facing labels. This is a static helper, so it uses
-    // QCoreApplication::translate with an explicit context rather than tr().
-    auto t = [](const char* s) { return QCoreApplication::translate("IndicatorPicker", s); };
+    // The id is the data key. Keep indicator codes intact across language changes.
     return {
-        {"ema_9", t("EMA (9)"), t("Trend")},     {"ema_21", t("EMA (21)"), t("Trend")},
-        {"ema_50", t("EMA (50)"), t("Trend")},   {"ema_200", t("EMA (200)"), t("Trend")},
-        {"vwap", t("VWAP"), t("Volume")},        {"bb_20_2.0", t("Bollinger (20,2)"), t("Volatility")},
-        {"sr_auto", t("Auto S/R"), t("Levels")}, {"pivot_std", t("Pivot Points"), t("Levels")},
+        {"ema_9", "EMA (9)", tr("Trend")},            {"ema_21", "EMA (21)", tr("Trend")},
+        {"ema_50", "EMA (50)", tr("Trend")},          {"ema_200", "EMA (200)", tr("Trend")},
+        {"vwap", "VWAP", tr("Volume")},               {"bb_20_2.0", tr("Bollinger (20,2)"), tr("Volatility")},
+        {"sr_auto", tr("Auto S/R"), tr("Levels")},    {"pivot_std", tr("Pivot Points"), tr("Levels")},
     };
 }
 

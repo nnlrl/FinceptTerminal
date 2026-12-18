@@ -25,12 +25,12 @@ QString geo_format_relative(const QString& iso) {
         return iso.left(10);
     const qint64 secs = dt.secsTo(QDateTime::currentDateTimeUtc());
     if (secs < 60)
-        return QStringLiteral("now");
+        return GeopoliticsEventsWidget::tr("now");
     if (secs < 3600)
-        return QString::number(secs / 60) + QStringLiteral("m");
+        return GeopoliticsEventsWidget::tr("%1m").arg(secs / 60);
     if (secs < 86400)
-        return QString::number(secs / 3600) + QStringLiteral("h");
-    return QString::number(secs / 86400) + QStringLiteral("d");
+        return GeopoliticsEventsWidget::tr("%1h").arg(secs / 3600);
+    return GeopoliticsEventsWidget::tr("%1d").arg(secs / 86400);
 }
 } // namespace
 
@@ -295,6 +295,7 @@ void GeopoliticsEventsWidget::populate(const QVariant& payload) {
         const QString age =
             !ev.created_at.isEmpty() ? geo_format_relative(ev.created_at) : geo_format_relative(ev.extracted_date);
         auto* age_lbl = new QLabel(age);
+        age_lbl->setToolTip(age);
         age_lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         age_lbl->setStyleSheet(
             QString("color:%1;font-size:" + fincept::ui::fonts::px(-5) + "px;background:transparent;").arg(ui::colors::TEXT_TERTIARY()));
@@ -358,8 +359,11 @@ void GeopoliticsEventsWidget::apply_styles() {
 void GeopoliticsEventsWidget::retranslateUi() {
     BaseWidget::retranslateUi();
     set_title(tr("GEOPOLITICS EVENTS"));
+    const QStringList headers{tr("CAT"), tr("EVENT"), tr("LOCATION"), tr("SRC"), tr("AGE")};
+    for (int i = 0; i < header_labels_.size(); ++i)
+        header_labels_[i]->setText(headers.at(i));
     if (last_payload_.isValid())
-        populate(last_payload_); // re-renders header + row labels in the new language
+        populate(last_payload_);
 }
 
 } // namespace fincept::screens::widgets
