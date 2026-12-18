@@ -41,6 +41,7 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QScreen>
+#include <QScrollArea>
 #include <QVBoxLayout>
 #include <QWidget>
 
@@ -98,9 +99,11 @@ LaunchpadScreen* LaunchpadScreen::instance() {
 LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
     setWindowTitle(tr("Fincept Launchpad"));
     setMinimumSize(480, 320);
-    resize(480, 320);
 
-    auto* central = new QWidget(this);
+    auto* scroll = new QScrollArea(this);
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    auto* central = new QWidget;
     auto* vl = new QVBoxLayout(central);
     vl->setContentsMargins(24, 24, 24, 24);
     vl->setSpacing(16);
@@ -256,14 +259,18 @@ LaunchpadScreen::LaunchpadScreen(QWidget* parent) : QMainWindow(parent) {
         vl->addWidget(ent_link, 0, Qt::AlignLeft);
     }
 
-    setCentralWidget(central);
+    scroll->setWidget(central);
+    setCentralWidget(scroll);
 
     retranslateUi();
 
-    // Centre on the primary screen at construction so the user always
-    // sees the launchpad in the middle of their main display.
+    // Size the initial window from the translated controls and the current font.
+    // A smaller display or a later resize can scroll without compressing inputs.
+    central->ensurePolished();
+    const QSize preferred = central->sizeHint().expandedTo(minimumSize());
     if (auto* primary = QGuiApplication::primaryScreen()) {
         const QRect avail = primary->availableGeometry();
+        resize(preferred.boundedTo(avail.size() * 0.9));
         move(avail.center() - QPoint(width() / 2, height() / 2));
     }
 }
@@ -699,6 +706,8 @@ void LaunchpadScreen::refresh_first_run_picker() {
         recent_layouts_->setVisible(!first_run);
     if (recent_label_)
         recent_label_->setVisible(!first_run);
+    if (filter_edit_)
+        filter_edit_->setVisible(!first_run);
 }
 
 void LaunchpadScreen::refresh_crash_banner() {
