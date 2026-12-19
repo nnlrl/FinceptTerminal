@@ -1693,6 +1693,36 @@ fincept_add_test(tst_no_auth_data_sources
 target_compile_definitions(tst_no_auth_data_sources PRIVATE FINCEPT_NO_AUTH=1)
 target_link_libraries(tst_no_auth_data_sources PRIVATE Qt6::Sql)
 
+fincept_add_test(tst_settings_providers
+    tst_settings_providers.cpp
+    "${PROJECT_SOURCE_DIR}/src/screens/settings/CredentialsSection.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/DatasetSourcesSection.cpp"
+    "${PROJECT_SOURCE_DIR}/src/services/market_data/SchwabOAuth.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeManager.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemePalettes.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/ThemeRestyle.cpp"
+    "${PROJECT_SOURCE_DIR}/src/ui/theme/Theme.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/secure/SecureStorageSqlite.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v029_secure_credentials.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/DataSources.cpp"
+    "${PROJECT_SOURCE_DIR}/src/no_auth/placeholder/PlaceholderData.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/repositories/SettingsRepository.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/secure/SecureStorage.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/Database.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/SqliteSupport.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/MigrationRunner.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v001_initial.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sqlite/migrations/v013_news_articles.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sync/CloudSyncSettings.cpp"
+    "${PROJECT_SOURCE_DIR}/src/storage/sync/SyncOutbox.cpp"
+    "${PROJECT_SOURCE_DIR}/src/core/logging/Logger.cpp")
+target_compile_definitions(tst_settings_providers PRIVATE FINCEPT_NO_AUTH=1)
+target_link_libraries(tst_settings_providers PRIVATE Qt6::Sql Qt6::Widgets Qt6::Concurrent Qt6::Network OpenSSL::Crypto)
+if(WIN32)
+    target_link_libraries(tst_settings_providers PRIVATE crypt32)
+endif()
+set_tests_properties(tst_settings_providers PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 fincept_add_test(tst_cboe_vix_settlement
     tst_cboe_vix_settlement.cpp
     "${PROJECT_SOURCE_DIR}/src/no_auth/data_sources/providers/CboeVixSettlementParse.cpp")

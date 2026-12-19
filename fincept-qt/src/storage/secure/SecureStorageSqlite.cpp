@@ -755,6 +755,28 @@ class SqliteSecretBackend final : public ISecretBackend {
         return Result<void>::ok();
     }
 
+    Result<void> update_group(const QMap<QString, QString>& writes, const QStringList& removals) override {
+        auto& db = Database::instance();
+        // First use may initialize the data key in a transaction of its own.
+        if (!db.is_open() || (!writes.isEmpty() && ss_data_key().dek.size() != kKeyLen))
+            return Result<void>::err("Credential storage unavailable");
+        auto result = db.begin_transaction();
+        if (result.is_err())
+            return result;
+        for (auto it = writes.cbegin(); it != writes.cend() && result.is_ok(); ++it)
+            result = write(it.key(), it.value());
+        for (const auto& key : removals) {
+            if (result.is_err())
+                break;
+            result = erase(key);
+        }
+        if (result.is_ok())
+            result = db.commit();
+        if (result.is_err())
+            (void)db.rollback();
+        return result;
+    }
+
     Result<void> erase_all() override {
         auto& db = Database::instance();
         if (!db.is_open())

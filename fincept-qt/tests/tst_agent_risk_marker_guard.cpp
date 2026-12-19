@@ -179,6 +179,8 @@ const Pin kPins[] = {
     {"screens/settings/AgentConnectSection.cpp", "show_token_btn_", "account", 1},
     {"screens/settings/AgentConnectSection.cpp", "start_btn_", "account", 1},
     {"screens/settings/CredentialsSection.cpp", "save_btn", "account", 1},
+    {"screens/settings/CredentialsSection.cpp", "remove_btn", "account", 1},
+    {"screens/settings/CredentialsSection.cpp", "authorize_btn", "account", 1},
     {"screens/settings/LlmConfigSection_Harness.cpp", "allow", "account", 1},
     {"screens/settings/LlmConfigSection_Harness.cpp", "use", "account", 1},
     {"screens/settings/LlmConfigSection_Providers.cpp", "delete_btn_", "account", 1},

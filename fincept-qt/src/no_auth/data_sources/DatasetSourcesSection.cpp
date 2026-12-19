@@ -1,40 +1,63 @@
 #include "no_auth/data_sources/DatasetSourcesSection.h"
 
-#include "no_auth/data_sources/DataSources.h"
-#include "screens/settings/SettingsStyles.h"
+#include "screens/settings/CompactSettingsList.h"
 
-#include <QComboBox>
-#include <QCoreApplication>
-#include <QEvent>
-#include <QFormLayout>
 #include <QFutureWatcher>
-#include <QGroupBox>
-#include <QLabel>
-#include <QMap>
-#include <QPushButton>
-#include <QScrollArea>
+#include <QMessageBox>
 #include <QSignalBlocker>
-#include <QVBoxLayout>
 #include <QtConcurrentRun>
 
 namespace fincept::screens {
 namespace {
 
 namespace sources = no_auth::data_sources;
+using sources::Status;
 
 QString catalog_text(const QString& label) {
     return QCoreApplication::translate("DatasetCatalog", label.toUtf8().constData());
 }
 
-QString status_text(sources::Status status) {
+QString description(const sources::Dataset& dataset) {
+    static const QHash<QString, const char*> notes{
+        {"rates.treasury", QT_TRANSLATE_NOOP("DatasetCatalog", "Daily Treasury yields by maturity")},
+        {"rates.euro_curve", QT_TRANSLATE_NOOP("DatasetCatalog", "AAA euro area government bond spot rates")},
+        {"rates.china_curve", QT_TRANSLATE_NOOP("DatasetCatalog", "Chinese government bond yields by maturity")},
+        {"volatility.vix_futures", QT_TRANSLATE_NOOP("DatasetCatalog", "Volatility futures settlements by expiry")},
+        {"crypto.global", QT_TRANSLATE_NOOP("DatasetCatalog", "Market cap, 24-hour volume and coin dominance")},
+        {"crypto.trending", QT_TRANSLATE_NOOP("DatasetCatalog", "Cryptocurrencies ranked by search activity")},
+        {"calendar.economic", QT_TRANSLATE_NOOP("DatasetCatalog", "Release dates and forecasts for economic data")},
+        {"macro.upcoming-events", QT_TRANSLATE_NOOP("DatasetCatalog", "Upcoming economic releases and events")},
+        {"calendar.earnings", QT_TRANSLATE_NOOP("DatasetCatalog", "Scheduled earnings announcements")},
+        {"calendar.ipos", QT_TRANSLATE_NOOP("DatasetCatalog", "IPO dates and listing progress")},
+        {"calendar.splits", QT_TRANSLATE_NOOP("DatasetCatalog", "Stock split ratios and effective dates")},
+        {"analyst.overview", QT_TRANSLATE_NOOP("DatasetCatalog", "Analyst ratings and price targets")},
+        {"options.chain", QT_TRANSLATE_NOOP("DatasetCatalog", "Option quotes by expiry and strike")},
+        {"ownership.overview", QT_TRANSLATE_NOOP("DatasetCatalog", "Institutional and major shareholder positions")},
+        {"equity.trades.us", QT_TRANSLATE_NOOP("DatasetCatalog", "Live trade prices and sizes on IEX")},
+        {"equity.trades.cn", QT_TRANSLATE_NOOP("DatasetCatalog", "Recent trades polled every five seconds")},
+        {"equity.orderbook.us", QT_TRANSLATE_NOOP("DatasetCatalog", "Best bid, offer and size on IEX")},
+        {"equity.orderbook.cn", QT_TRANSLATE_NOOP("DatasetCatalog", "Five price levels polled every three seconds")},
+        {"macro.ceic.indicators", QT_TRANSLATE_NOOP("DatasetCatalog", "Available macroeconomic indicators")},
+        {"macro.ceic.series", QT_TRANSLATE_NOOP("DatasetCatalog", "Historical values for a selected indicator")},
+        {"macro.ceic.series.countries", QT_TRANSLATE_NOOP("DatasetCatalog", "Economies with historical data")},
+        {"macro.ceic.series.indicators", QT_TRANSLATE_NOOP("DatasetCatalog", "Indicators with historical time series")},
+        {"macro.wgb.central-bank-rates", QT_TRANSLATE_NOOP("DatasetCatalog", "Compare central bank policy rates")},
+        {"macro.wgb.country-detail", QT_TRANSLATE_NOOP("DatasetCatalog", "Policy rates and government bond yields")},
+        {"macro.wgb.inverted-yields", QT_TRANSLATE_NOOP("DatasetCatalog", "Spreads between long and short maturities")},
+    };
+    const auto* note = notes.value(dataset.id + '.' + dataset.market, notes.value(dataset.id));
+    return note ? QCoreApplication::translate("DatasetCatalog", note) : dataset.id;
+}
+
+QString status_text(Status status) {
     switch (status) {
-    case sources::Status::Available:
+    case Status::Available:
         return QCoreApplication::translate("DatasetSourcesSection", "Available");
-    case sources::Status::MissingKey:
+    case Status::MissingKey:
         return QCoreApplication::translate("DatasetSourcesSection", "Missing API key");
-    case sources::Status::Unavailable:
+    case Status::Unavailable:
         return QCoreApplication::translate("DatasetSourcesSection", "Unavailable");
-    case sources::Status::CredentialReadError:
+    case Status::CredentialReadError:
         return QCoreApplication::translate("DatasetSourcesSection", "Credential read error");
     }
     return {};
@@ -43,128 +66,140 @@ QString status_text(sources::Status status) {
 } // namespace
 
 DatasetSourcesSection::DatasetSourcesSection(QWidget* parent) : QWidget(parent) {
-    auto* scroll = new QScrollArea(this);
-    scroll->setWidgetResizable(true);
-    scroll->setFrameShape(QFrame::NoFrame);
-    auto* page = new QWidget(scroll);
-    root_ = new QVBoxLayout(page);
-    root_->setContentsMargins(24, 24, 24, 24);
-    auto* heading = new QLabel(tr("DATASET SOURCES"), page);
-    heading->setStyleSheet(settings_styles::section_title_ss());
-    root_->addWidget(heading);
-    scroll->setWidget(page);
-
-    auto* outer = new QVBoxLayout(this);
-    outer->setContentsMargins(0, 0, 0, 0);
-    outer->addWidget(scroll);
+    auto* root = new QVBoxLayout(this);
+    root->setContentsMargins(18, 16, 18, 12);
+    root->setSpacing(10);
+    auto* heading = new QHBoxLayout;
+    auto* title = new QLabel(tr("DATASET SOURCES"));
+    title->setStyleSheet(settings_styles::section_title_ss());
+    heading->addWidget(title);
+    summary_ = new QLabel;
+    summary_->setWordWrap(true);
+    summary_->setStyleSheet(settings_styles::label_ss());
+    summary_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    heading->addWidget(summary_, 1);
+    root->addLayout(heading);
+    auto* info = new QLabel(tr("Changes apply to the next request. Datasets with one source are read-only."));
+    info->setWordWrap(true);
+    info->setStyleSheet(settings_styles::label_ss());
+    root->addWidget(info);
+    list_ = new CompactSettingsList(tr("Search datasets, markets or providers…"),
+        {status_text(Status::Available), status_text(Status::MissingKey), status_text(Status::Unavailable),
+         status_text(Status::CredentialReadError)}, this);
+    root->addWidget(list_, 1);
 }
 
 void DatasetSourcesSection::showEvent(QShowEvent* event) {
     QWidget::showEvent(event);
-    delete content_;
-    content_ = new QLabel(tr("Loading data sources…"), this);
-    root_->addWidget(content_);
+    summary_->setText(tr("Loading data sources…"));
+    list_->setEnabled(false);
+    list_->set_loading(true);
     const auto generation = ++load_generation_;
     auto* watcher = new QFutureWatcher<sources::CatalogState>(this);
-    connect(watcher, &QFutureWatcher<sources::CatalogState>::finished, this, [this, watcher, generation]() {
-        if (generation == load_generation_)
-            show_catalog(watcher->result());
+    connect(watcher, &QFutureWatcher<sources::CatalogState>::finished, this, [this, watcher, generation] {
         watcher->deleteLater();
+        if (generation != load_generation_)
+            return;
+        state_ = watcher->result();
+        for (int i = 0; i < state_.datasets.size(); ++i) {
+            if (i == editors_.size())
+                add_dataset(i);
+            const auto& saved = state_.datasets.at(i);
+            auto* combo = editors_.at(i).source;
+            const QSignalBlocker block(combo);
+            combo->setCurrentIndex(combo->findData(saved.selection));
+            combo->setEnabled(state_.selections_read && combo->count() > 1);
+            display_selection(i);
+        }
+        update_summary();
+        list_->setEnabled(true);
+        list_->set_loading(false);
     });
-    watcher->setFuture(QtConcurrent::run([]() { return sources::read_catalog_state(sources::catalog()); }));
+    watcher->setFuture(QtConcurrent::run([] { return sources::read_catalog_state(sources::catalog()); }));
 }
 
-bool DatasetSourcesSection::eventFilter(QObject* watched, QEvent* event) {
-    if (event->type() == QEvent::Resize || event->type() == QEvent::Show || event->type() == QEvent::FontChange) {
-        if (auto* label = qobject_cast<QLabel*>(watched); label && label->width() > 0)
-            label->setMinimumHeight(label->heightForWidth(label->width()));
+void DatasetSourcesSection::add_dataset(int index) {
+    const auto& dataset = sources::catalog().at(index);
+    const auto title = QStringLiteral("%1  ·  %2").arg(catalog_text(dataset.name), catalog_text(dataset.market_name));
+    QStringList keywords{dataset.id, dataset.name, dataset.market_name};
+    auto* combo = new SettingsSourceCombo;
+    combo->setAccessibleName(title);
+    combo->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    combo->setMinimumContentsLength(8);
+    combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    for (const auto& source : dataset.sources) {
+        keywords << source.id << source.name << catalog_text(source.name) << source.credential
+                 << source.additional_credential;
+        combo->addItem(catalog_text(source.name), source.id);
     }
-    return QWidget::eventFilter(watched, event);
+    auto& row = list_->add_row(catalog_text(dataset.group), catalog_text(dataset.name), description(dataset),
+                               keywords.join(' '), catalog_text(dataset.market_name));
+    row.editor->addWidget(combo, 1);
+    auto* credentials = new QPushButton(tr("Open Credentials"));
+    row.editor->addWidget(credentials);
+    editors_.append({combo, row.description, credentials});
+    connect(credentials, &QPushButton::clicked, this, [this, credentials] {
+        emit credentials_requested(credentials->property("credentialKey").toString());
+    });
+    connect(combo, &QComboBox::currentIndexChanged, this, [this, index, combo](int selected) {
+        if (selected < 0)
+            return;
+        auto& saved = state_.datasets[index];
+        const auto id = combo->itemData(selected).toString();
+        if (sources::select_source(sources::catalog().at(index), id).is_err()) {
+            const QSignalBlocker block(combo);
+            combo->setCurrentIndex(combo->findData(saved.selection));
+            QMessageBox::warning(this, tr("DATASET SOURCES"), tr("Could not save the source selection. Try again."));
+            return;
+        }
+        saved.selection = id;
+        display_selection(index);
+        update_summary();
+        list_->refresh();
+    });
 }
 
-void DatasetSourcesSection::show_catalog(const sources::CatalogState& state) {
-    delete content_;
-    content_ = new QWidget(this);
-    root_->addWidget(content_);
-    auto* groups = new QVBoxLayout(content_);
-    groups->setContentsMargins(0, 0, 0, 0);
-    QMap<QString, QFormLayout*> forms;
-
-    const auto& catalog = sources::catalog();
-    for (qsizetype i = 0; i < catalog.size(); ++i) {
-        const auto& dataset = catalog.at(i);
-        const auto& saved = state.datasets.at(i);
-        auto* form = forms.value(dataset.group);
-        if (!form) {
-            auto* group = new QGroupBox(catalog_text(dataset.group), content_);
-            form = new QFormLayout(group);
-            form->setRowWrapPolicy(QFormLayout::WrapLongRows);
-            forms.insert(dataset.group, form);
-            groups->addWidget(group);
-        }
-
-        auto* row = new QWidget(content_);
-        auto* column = new QVBoxLayout(row);
-        column->setContentsMargins(0, 0, 0, 0);
-        auto* combo = new QComboBox(row);
-        auto* reason = new QLabel(row);
-        reason->setTextFormat(Qt::PlainText);
-        reason->setWordWrap(true);
-        reason->installEventFilter(this);
-        auto* credentials = new QPushButton(tr("Open Credentials"), row);
-        column->addWidget(combo);
-        column->addWidget(reason);
-        column->addWidget(credentials, 0, Qt::AlignLeft);
-        form->addRow(tr("%1 (%2)").arg(catalog_text(dataset.name), catalog_text(dataset.market_name)), row);
-
-        for (qsizetype j = 0; j < dataset.sources.size(); ++j) {
-            const auto& source = dataset.sources.at(j);
-            const auto& status = saved.statuses.at(j);
-            combo->addItem(tr("%1 — %2").arg(catalog_text(source.name), status_text(status.status)), source.id);
-            combo->setItemData(combo->count() - 1, status.reason, Qt::ToolTipRole);
-        }
-        combo->setCurrentIndex(combo->findData(saved.selection));
-        const auto show_detail = [reason, credentials, candidates = &dataset.sources, statuses = saved.statuses](int index) {
-            const auto& source = candidates->at(index);
-            const auto& status = statuses.at(index);
-            reason->setText(status.reason);
-            reason->setToolTip(status.reason.toHtmlEscaped());
-            if (reason->isVisible())
-                reason->setMinimumHeight(reason->heightForWidth(reason->width()));
-            reason->setVisible(!status.reason.isEmpty());
-            credentials->setProperty("credentialKey", source.credential);
-            credentials->setVisible(!source.credential.isEmpty());
-        };
-        if (combo->currentIndex() >= 0)
-            show_detail(combo->currentIndex());
-        else {
-            reason->hide();
-            credentials->hide();
-        }
-        if (!state.selections_read) {
-            combo->setEnabled(false);
-            reason->setText(tr("Could not read the saved source selection. Reopen this page to retry."));
-            reason->show();
-        }
-        connect(credentials, &QPushButton::clicked, this, [this, credentials]() {
-            emit credentials_requested(credentials->property("credentialKey").toString());
-        });
-        connect(combo, &QComboBox::currentIndexChanged, this,
-                [combo, reason, show_detail, dataset = &dataset, committed = combo->currentIndex()](int index) mutable {
-                    if (index < 0)
-                        return;
-                    if (sources::select_source(*dataset, combo->itemData(index).toString()).is_err()) {
-                        QSignalBlocker block(combo);
-                        combo->setCurrentIndex(committed);
-                        reason->setText(tr("Could not save the source selection. Try again."));
-                        reason->show();
-                        return;
-                    }
-                    committed = index;
-                    show_detail(index);
-                });
+void DatasetSourcesSection::display_selection(int index) {
+    const auto& dataset = sources::catalog().at(index);
+    const auto& editor = editors_.at(index);
+    const auto& saved = state_.datasets.at(index);
+    const int current = editor.source->currentIndex();
+    if (current < 0)
+        return;
+    for (int i = 0; i < dataset.sources.size(); ++i) {
+        const auto& status = saved.statuses.at(i);
+        auto name = catalog_text(dataset.sources.at(i).name);
+        if (i != current)
+            name += QStringLiteral(" — ") + status_text(status.status);
+        editor.source->setItemText(i, name);
+        editor.source->setItemData(i, status.reason, Qt::ToolTipRole);
     }
-    groups->addStretch();
+    const auto& source = dataset.sources.at(current);
+    const auto& status = saved.statuses.at(current);
+    const auto color = status.status == Status::Available ? ui::colors::SUCCESS()
+                     : status.status == Status::MissingKey ? ui::colors::WARNING() : ui::colors::DANGER();
+    list_->set_status(index, static_cast<int>(status.status), color);
+    editor.source->setToolTip(catalog_text(source.name));
+    editor.note->setText(status.reason.isEmpty() ? description(dataset) : status.reason);
+    editor.credentials->setProperty("credentialKey", source.credential);
+    editor.credentials->setVisible(!source.credential.isEmpty());
+}
+
+void DatasetSourcesSection::update_summary() {
+    if (!state_.selections_read) {
+        summary_->setText(tr("Could not read the saved source selection. Reopen this page to retry."));
+        return;
+    }
+    QMap<Status, int> counts;
+    for (int i = 0; i < editors_.size(); ++i) {
+        const int selected = editors_.at(i).source->currentIndex();
+        if (selected >= 0)
+            ++counts[state_.datasets.at(i).statuses.at(selected).status];
+    }
+    QStringList parts{tr("Total %1").arg(editors_.size())};
+    for (auto it = counts.cbegin(); it != counts.cend(); ++it)
+        parts << status_text(it.key()) + ' ' + QString::number(it.value());
+    summary_->setText(parts.join(QStringLiteral("    ")));
 }
 
 } // namespace fincept::screens

@@ -53,6 +53,8 @@ class SecureStorage {
 
     Result<QString> retrieve(const QString& key);
     Result<void> remove(const QString& key);
+    /// Commit one provider's edits together. Only explicit removals delete stored fields.
+    Result<void> update_group(const QMap<QString, QString>& writes, const QStringList& removals);
 
     /// True when `r` failed because nothing is stored (as opposed to a read error).
     static bool is_not_found(const Result<QString>& r) {

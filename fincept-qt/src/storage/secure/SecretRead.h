@@ -23,7 +23,9 @@
 //                    mismatch, wrong iv/tag size).                         permanent
 //   Crypto         — the crypto library failed (out of memory, RNG).     transient
 
+#include <QMap>
 #include <QString>
+#include <QStringList>
 
 #include "core/result/Result.h"
 
@@ -117,6 +119,10 @@ class ISecretBackend {
     virtual SecretRead read(const QString& key) = 0;
     virtual Result<void> write(const QString& key, const QString& value) = 0;
     virtual Result<void> erase(const QString& key) = 0;
+    // Backends without transactions must never partially update a credential pair.
+    virtual Result<void> update_group(const QMap<QString, QString>&, const QStringList&) {
+        return Result<void>::err("Atomic credential updates are not supported");
+    }
     /// Erase EVERY row, the wrapped key included; the next write creates a new key.
     /// Only on an explicit, confirmed user action ("Reset secure storage").
     virtual Result<void> erase_all() = 0;

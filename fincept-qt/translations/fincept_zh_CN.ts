@@ -23620,6 +23620,38 @@ You will need to paste it again to restore access.</source>
         <source>Schwab authorization could not be saved to secure storage.</source>
         <translation>无法将 Schwab 授权保存到加密存储。</translation>
     </message>
+    <message>
+        <source>Search providers, uses or key names…</source>
+        <translation>搜索服务商、用途或密钥名称…</translation>
+    </message>
+    <message>
+        <source>Configured</source>
+        <translation>已配置</translation>
+    </message>
+    <message>
+        <source>Incomplete</source>
+        <translation>部分配置</translation>
+    </message>
+    <message>
+        <source>Read error</source>
+        <translation>读取失败</translation>
+    </message>
+    <message>
+        <source>Remove all saved fields for %1</source>
+        <translation>移除 %1 的全部已保存字段</translation>
+    </message>
+    <message>
+        <source>Show or hide pending input</source>
+        <translation>显示或隐藏本次输入</translation>
+    </message>
+    <message>
+        <source>Blank fields keep their saved values.</source>
+        <translation>留空的字段保留原值。</translation>
+    </message>
+    <message>
+        <source>Remove all saved fields for %1? You will need to enter them again.</source>
+        <translation>确定移除 %1 的全部已保存字段吗？恢复访问时需要重新填写。</translation>
+    </message>
 </context>
 <context>
     <name>fincept::screens::CryptoCenterScreen</name>
@@ -129866,6 +129898,106 @@ You can withdraw this any time in Settings › LLM Configuration › Terminal AI
         <source>Inverted yield curves</source>
         <translation>倒挂的收益率曲线</translation>
     </message>
+    <message>
+        <source>Daily Treasury yields by maturity</source>
+        <translation>按期限展示美国国债的每日收益率</translation>
+    </message>
+    <message>
+        <source>AAA euro area government bond spot rates</source>
+        <translation>欧元区 AAA 级政府债券即期利率</translation>
+    </message>
+    <message>
+        <source>Chinese government bond yields by maturity</source>
+        <translation>中国国债各期限的到期收益率</translation>
+    </message>
+    <message>
+        <source>Volatility futures settlements by expiry</source>
+        <translation>按到期月份查看波动率期货结算价</translation>
+    </message>
+    <message>
+        <source>Market cap, 24-hour volume and coin dominance</source>
+        <translation>总市值、24 小时成交额与主要币种占比</translation>
+    </message>
+    <message>
+        <source>Cryptocurrencies ranked by search activity</source>
+        <translation>按搜索热度排列的加密货币</translation>
+    </message>
+    <message>
+        <source>Release dates and forecasts for economic data</source>
+        <translation>经济指标的公布时间与预期值</translation>
+    </message>
+    <message>
+        <source>Upcoming economic releases and events</source>
+        <translation>即将公布的经济数据与重要事件</translation>
+    </message>
+    <message>
+        <source>Scheduled earnings announcements</source>
+        <translation>上市公司财报披露日期</translation>
+    </message>
+    <message>
+        <source>IPO dates and listing progress</source>
+        <translation>首次公开发行日期及上市进展</translation>
+    </message>
+    <message>
+        <source>Stock split ratios and effective dates</source>
+        <translation>拆股比例与生效日期</translation>
+    </message>
+    <message>
+        <source>Analyst ratings and price targets</source>
+        <translation>分析师评级和目标价</translation>
+    </message>
+    <message>
+        <source>Option quotes by expiry and strike</source>
+        <translation>按到期日和行权价查看期权报价</translation>
+    </message>
+    <message>
+        <source>Institutional and major shareholder positions</source>
+        <translation>机构和主要股东的持仓情况</translation>
+    </message>
+    <message>
+        <source>Live trade prices and sizes on IEX</source>
+        <translation>IEX 实时成交价格与成交量</translation>
+    </message>
+    <message>
+        <source>Recent trades polled every five seconds</source>
+        <translation>沪深个股近期成交明细，每 5 秒查询一次</translation>
+    </message>
+    <message>
+        <source>Best bid, offer and size on IEX</source>
+        <translation>IEX 最优买价、卖价与挂单量</translation>
+    </message>
+    <message>
+        <source>Five price levels polled every three seconds</source>
+        <translation>沪深股票买卖五档快照，每 3 秒查询一次</translation>
+    </message>
+    <message>
+        <source>Available macroeconomic indicators</source>
+        <translation>可查询的宏观经济指标</translation>
+    </message>
+    <message>
+        <source>Historical values for a selected indicator</source>
+        <translation>按时间查看指标的历史数值</translation>
+    </message>
+    <message>
+        <source>Economies with historical data</source>
+        <translation>提供历史数据的经济体</translation>
+    </message>
+    <message>
+        <source>Indicators with historical time series</source>
+        <translation>提供历史序列的经济指标</translation>
+    </message>
+    <message>
+        <source>Compare central bank policy rates</source>
+        <translation>比较主要经济体的央行政策利率</translation>
+    </message>
+    <message>
+        <source>Policy rates and government bond yields</source>
+        <translation>对照政策利率与各期限国债收益率</translation>
+    </message>
+    <message>
+        <source>Spreads between long and short maturities</source>
+        <translation>比较长短期国债利差</translation>
+    </message>
 </context>
 <context>
     <name>DatasetSourcesSection</name>
@@ -130601,6 +130733,18 @@ You can withdraw this any time in Settings › LLM Configuration › Terminal AI
     <message>
         <source>Could not save the source selection. Try again.</source>
         <translation>无法保存数据源选择，请重试。</translation>
+    </message>
+    <message>
+        <source>Search datasets, markets or providers…</source>
+        <translation>搜索数据集、市场或服务商…</translation>
+    </message>
+    <message>
+        <source>Changes apply to the next request. Datasets with one source are read-only.</source>
+        <translation>选择将在下次请求时生效。只有一个来源的数据集不可切换。</translation>
+    </message>
+    <message>
+        <source>Total %1</source>
+        <translation>全部 %1</translation>
     </message>
 </context>
 <context>
@@ -187029,6 +187173,448 @@ Type $AAPL to link a ticker.</source>
     <message>
         <source>Written from grok --help; not yet checked against a recorded run</source>
         <translation>依据 grok --help 编写，尚未对照实际运行记录验证</translation>
+    </message>
+</context>
+<context>
+    <name>CredentialCatalog</name>
+    <message>
+        <source>Approved app name</source>
+        <translation>已批准的应用名称</translation>
+    </message>
+    <message>
+        <source>Market data</source>
+        <translation>证券行情</translation>
+    </message>
+    <message>
+        <source>Stock, forex and technical indicator queries</source>
+        <translation>股票、外汇和技术指标查询</translation>
+    </message>
+    <message>
+        <source>Historical US stock, option and FX prices</source>
+        <translation>美股、期权与外汇的历史行情</translation>
+    </message>
+    <message>
+        <source>Trades, order books and historical futures prices</source>
+        <translation>逐笔成交、订单簿与期货历史行情</translation>
+    </message>
+    <message>
+        <source>Live US trades and IEX best bid and offer</source>
+        <translation>美股实时逐笔成交与 IEX 一档盘口</translation>
+    </message>
+    <message>
+        <source>US earnings calendar and company fundamentals</source>
+        <translation>美股财报日历与公司基本面数据</translation>
+    </message>
+    <message>
+        <source>Historical and adjusted stock prices</source>
+        <translation>股票历史价格与复权行情</translation>
+    </message>
+    <message>
+        <source>Nautilus backtesting</source>
+        <translation>Nautilus 回测</translation>
+    </message>
+    <message>
+        <source>Paper account history. Uses market data credentials when neither field is configured.</source>
+        <translation>模拟账户历史行情。未配置时沿用 Alpaca 行情凭据。</translation>
+    </message>
+    <message>
+        <source>Historical prices and OAuth app authorization</source>
+        <translation>历史行情与 OAuth 应用授权</translation>
+    </message>
+    <message>
+        <source>Macroeconomics</source>
+        <translation>宏观经济</translation>
+    </message>
+    <message>
+        <source>US Treasury yields, curve inversions and economic series</source>
+        <translation>美国国债收益率曲线、利率倒挂与经济时间序列</translation>
+    </message>
+    <message>
+        <source>US national accounts and GDP</source>
+        <translation>美国国民经济核算与 GDP</translation>
+    </message>
+    <message>
+        <source>US employment, wages and consumer prices</source>
+        <translation>美国就业、工资与消费者价格指数</translation>
+    </message>
+    <message>
+        <source>Economic indicators and calendars by country</source>
+        <translation>各国经济指标与经济日历</translation>
+    </message>
+    <message>
+        <source>US population, housing and economic census</source>
+        <translation>美国人口、家庭与经济普查</translation>
+    </message>
+    <message>
+        <source>US housing and rent statistics</source>
+        <translation>美国住房市场与租金统计</translation>
+    </message>
+    <message>
+        <source>Cost of living and housing prices by city</source>
+        <translation>各城市生活成本与房价对比</translation>
+    </message>
+    <message>
+        <source>Human development indices and statistics</source>
+        <translation>人类发展指数与相关统计</translation>
+    </message>
+    <message>
+        <source>Official statistics for Japan</source>
+        <translation>日本官方统计数据</translation>
+    </message>
+    <message>
+        <source>Currency rates and historical conversions</source>
+        <translation>货币汇率与历史换算</translation>
+    </message>
+    <message>
+        <source>Crypto assets</source>
+        <translation>加密资产</translation>
+    </message>
+    <message>
+        <source>Dashboard crypto market totals and trending coins</source>
+        <translation>仪表盘的全球加密资产市值和热门币种</translation>
+    </message>
+    <message>
+        <source>Professional crypto data API, separate from the Demo key</source>
+        <translation>专业版加密资产数据接口，独立于 Demo 密钥</translation>
+    </message>
+    <message>
+        <source>Binance account and authenticated exchange requests</source>
+        <translation>币安账户与交易所授权接口</translation>
+    </message>
+    <message>
+        <source>Kraken account and authenticated exchange requests</source>
+        <translation>Kraken 账户与交易所授权接口</translation>
+    </message>
+    <message>
+        <source>Wallet address</source>
+        <translation>钱包地址</translation>
+    </message>
+    <message>
+        <source>Prediction market account and order requests</source>
+        <translation>预测市场账户及订单接口</translation>
+    </message>
+    <message>
+        <source>Crypto prices, market capitalization and rankings</source>
+        <translation>加密资产价格、市值与排名</translation>
+    </message>
+    <message>
+        <source>Crypto quotes and historical prices</source>
+        <translation>加密资产报价与历史行情</translation>
+    </message>
+    <message>
+        <source>Open interest, funding rates and liquidations</source>
+        <translation>合约持仓、资金费率与清算数据</translation>
+    </message>
+    <message>
+        <source>Crypto quotes across exchanges</source>
+        <translation>加密资产跨交易所行情</translation>
+    </message>
+    <message>
+        <source>On-chain activity and address metrics</source>
+        <translation>链上活动和地址指标</translation>
+    </message>
+    <message>
+        <source>Crypto research and market metrics</source>
+        <translation>加密资产研究与市场指标</translation>
+    </message>
+    <message>
+        <source>Financial data and research</source>
+        <translation>金融数据与研究</translation>
+    </message>
+    <message>
+        <source>Financial and economic time series</source>
+        <translation>金融与经济时间序列数据集</translation>
+    </message>
+    <message>
+        <source>US commodity futures position reports</source>
+        <translation>美国商品期货交易委员会持仓报告</translation>
+    </message>
+    <message>
+        <source>Daily prices and corporate actions across exchanges</source>
+        <translation>全球交易所日线和公司行动</translation>
+    </message>
+    <message>
+        <source>Financial statements, valuations and ratios</source>
+        <translation>上市公司财报、估值及财务比率</translation>
+    </message>
+    <message>
+        <source>Company fundamentals and market data</source>
+        <translation>证券基本面与市场数据</translation>
+    </message>
+    <message>
+        <source>Exchange quotes and historical prices</source>
+        <translation>交易所股票报价与历史价格</translation>
+    </message>
+    <message>
+        <source>Precious and industrial metal prices</source>
+        <translation>贵金属和工业金属报价</translation>
+    </message>
+    <message>
+        <source>Nasdaq market data</source>
+        <translation>纳斯达克市场数据</translation>
+    </message>
+    <message>
+        <source>Financial and alternative datasets</source>
+        <translation>纳斯达克金融与另类数据集</translation>
+    </message>
+    <message>
+        <source>Investment research and market data</source>
+        <translation>投资研究和金融市场数据</translation>
+    </message>
+    <message>
+        <source>Map security identifiers to FIGIs</source>
+        <translation>证券代码与 FIGI 标识符映射</translation>
+    </message>
+    <message>
+        <source>Congressional trading and alternative market data</source>
+        <translation>国会议员交易与另类市场数据</translation>
+    </message>
+    <message>
+        <source>Company financial statements</source>
+        <translation>上市公司财务报表</translation>
+    </message>
+    <message>
+        <source>Securities, FX and technical indicators</source>
+        <translation>证券、外汇与技术指标</translation>
+    </message>
+    <message>
+        <source>News and public affairs</source>
+        <translation>新闻与公共事务</translation>
+    </message>
+    <message>
+        <source>Search news by keyword and publisher</source>
+        <translation>按关键词检索新闻标题和来源</translation>
+    </message>
+    <message>
+        <source>Email</source>
+        <translation>邮箱</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>Conflict and social events by region</source>
+        <translation>各地区冲突与社会事件记录</translation>
+    </message>
+    <message>
+        <source>US bills and legislative records</source>
+        <translation>美国国会议案与立法记录</translation>
+    </message>
+    <message>
+        <source>US government publications and documents</source>
+        <translation>美国政府出版物与官方文件</translation>
+    </message>
+    <message>
+        <source>US campaign finance and lobbying data</source>
+        <translation>美国选举资金与游说数据</translation>
+    </message>
+    <message>
+        <source>Humanitarian crises and disaster reports</source>
+        <translation>人道主义危机和灾害报告</translation>
+    </message>
+    <message>
+        <source>Parliamentary records and voting history</source>
+        <translation>议会记录与议员投票信息</translation>
+    </message>
+    <message>
+        <source>Trade and logistics</source>
+        <translation>国际贸易与物流</translation>
+    </message>
+    <message>
+        <source>Live vessel positions and movements</source>
+        <translation>实时船舶定位与航行动态</translation>
+    </message>
+    <message>
+        <source>Merchandise import and export statistics</source>
+        <translation>商品进出口统计</translation>
+    </message>
+    <message>
+        <source>Trade policy changes and interventions</source>
+        <translation>贸易政策变动与干预措施</translation>
+    </message>
+    <message>
+        <source>Vessel positions and port activity</source>
+        <translation>船舶位置与港口活动</translation>
+    </message>
+    <message>
+        <source>UN bilateral merchandise trade statistics</source>
+        <translation>联合国双边商品贸易统计</translation>
+    </message>
+    <message>
+        <source>World trade and tariff data</source>
+        <translation>世界贸易组织贸易和关税数据</translation>
+    </message>
+    <message>
+        <source>Energy and environment</source>
+        <translation>能源与环境</translation>
+    </message>
+    <message>
+        <source>Greenhouse gas emissions and climate commitments</source>
+        <translation>温室气体排放与气候承诺</translation>
+    </message>
+    <message>
+        <source>European climate and Earth observation data</source>
+        <translation>欧洲气候与地球观测数据</translation>
+    </message>
+    <message>
+        <source>US energy production, inventories and prices</source>
+        <translation>美国能源生产、库存与价格</translation>
+    </message>
+    <message>
+        <source>Power generation mix and emissions by country</source>
+        <translation>各国发电结构和电力排放</translation>
+    </message>
+    <message>
+        <source>European power demand, generation and prices</source>
+        <translation>欧洲电力负荷、发电和电价</translation>
+    </message>
+    <message>
+        <source>Global changes in forest cover</source>
+        <translation>全球森林覆盖变化</translation>
+    </message>
+    <message>
+        <source>Worldwide fishing activity at sea</source>
+        <translation>全球海上捕鱼活动</translation>
+    </message>
+    <message>
+        <source>Satellite orbits and positions</source>
+        <translation>人造卫星轨道与位置</translation>
+    </message>
+    <message>
+        <source>Historical weather station observations</source>
+        <translation>美国气象站历史观测</translation>
+    </message>
+    <message>
+        <source>Air pollutant concentrations by location</source>
+        <translation>各地空气污染物浓度</translation>
+    </message>
+    <message>
+        <source>Satellite imagery and land observations</source>
+        <translation>卫星遥感影像与地表观测</translation>
+    </message>
+    <message>
+        <source>US agricultural economics</source>
+        <translation>美国农业经济研究数据</translation>
+    </message>
+    <message>
+        <source>Global agricultural trade and supply</source>
+        <translation>全球农产品贸易和供需</translation>
+    </message>
+    <message>
+        <source>US crop production and agricultural census</source>
+        <translation>美国作物产量和农业普查</translation>
+    </message>
+    <message>
+        <source>Air quality indices by city</source>
+        <translation>全球城市空气质量指数</translation>
+    </message>
+    <message>
+        <source>Government and companies</source>
+        <translation>政府与企业数据</translation>
+    </message>
+    <message>
+        <source>African open datasets</source>
+        <translation>非洲各国开放数据</translation>
+    </message>
+    <message>
+        <source>Australian government open data</source>
+        <translation>澳大利亚政府开放数据</translation>
+    </message>
+    <message>
+        <source>Canadian government open data</source>
+        <translation>加拿大政府开放数据</translation>
+    </message>
+    <message>
+        <source>Singapore government open data</source>
+        <translation>新加坡政府开放数据</translation>
+    </message>
+    <message>
+        <source>UK government open data</source>
+        <translation>英国政府开放数据</translation>
+    </message>
+    <message>
+        <source>French company registration records</source>
+        <translation>法国企业登记信息</translation>
+    </message>
+    <message>
+        <source>German federal and regional open data</source>
+        <translation>德国联邦和地方政府开放数据</translation>
+    </message>
+    <message>
+        <source>Global company registration and corporate records</source>
+        <translation>全球企业注册与法人信息</translation>
+    </message>
+    <message>
+        <source>Swiss government open data</source>
+        <translation>瑞士政府开放数据</translation>
+    </message>
+    <message>
+        <source>Research and open data</source>
+        <translation>学术与开放数据</translation>
+    </message>
+    <message>
+        <source>Contact email for DOI and publication metadata requests</source>
+        <translation>通过联系邮箱查询 DOI 和文献元数据</translation>
+    </message>
+    <message>
+        <source>Shared datasets and projects</source>
+        <translation>共享数据集与项目查询</translation>
+    </message>
+    <message>
+        <source>Repositories and open source activity</source>
+        <translation>代码仓库和开源项目活动</translation>
+    </message>
+    <message>
+        <source>Research data from Harvard Dataverse</source>
+        <translation>哈佛数据仓库的研究数据集</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>Public datasets and competition data</source>
+        <translation>公开数据集和竞赛数据</translation>
+    </message>
+    <message>
+        <source>Research papers, authors and citations</source>
+        <translation>学术文献、作者和引用关系</translation>
+    </message>
+    <message>
+        <source>Open research outputs and datasets</source>
+        <translation>开放研究成果与数据集</translation>
+    </message>
+    <message>
+        <source>Other connectors</source>
+        <translation>其他连接器</translation>
+    </message>
+    <message>
+        <source>Data connector access</source>
+        <translation>数据连接器访问凭据</translation>
+    </message>
+</context>
+<context>
+    <name>CompactSettingsList</name>
+    <message>
+        <source>All categories</source>
+        <translation>全部分类</translation>
+    </message>
+    <message>
+        <source>All statuses</source>
+        <translation>全部状态</translation>
+    </message>
+    <message>
+        <source>No matching items.</source>
+        <translation>没有匹配的项目。</translation>
+    </message>
+    <message>
+        <source>Collapse all</source>
+        <translation>全部收起</translation>
+    </message>
+    <message>
+        <source>Expand all</source>
+        <translation>全部展开</translation>
     </message>
 </context>
 </TS>

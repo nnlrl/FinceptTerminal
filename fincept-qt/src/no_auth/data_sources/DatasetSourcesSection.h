@@ -1,15 +1,16 @@
 #pragma once
 
+#include "no_auth/data_sources/DataSources.h"
+
 #include <QWidget>
 
-class QShowEvent;
-class QVBoxLayout;
-
-namespace fincept::no_auth::data_sources {
-struct CatalogState;
-}
+class QComboBox;
+class QLabel;
+class QPushButton;
 
 namespace fincept::screens {
+
+class CompactSettingsList;
 
 class DatasetSourcesSection final : public QWidget {
     Q_OBJECT
@@ -21,15 +22,24 @@ class DatasetSourcesSection final : public QWidget {
     void credentials_requested(const QString& key);
 
   protected:
-    bool eventFilter(QObject* watched, QEvent* event) override;
     void showEvent(QShowEvent* event) override;
 
   private:
-    void show_catalog(const no_auth::data_sources::CatalogState& state);
+    struct Editor {
+        QComboBox* source;
+        QLabel* note;
+        QPushButton* credentials;
+    };
+
+    void add_dataset(int index);
+    void display_selection(int index);
+    void update_summary();
 
     quint64 load_generation_ = 0;
-    QVBoxLayout* root_ = nullptr;
-    QWidget* content_ = nullptr;
+    CompactSettingsList* list_;
+    QLabel* summary_;
+    QList<Editor> editors_;
+    no_auth::data_sources::CatalogState state_{};
 };
 
 } // namespace fincept::screens

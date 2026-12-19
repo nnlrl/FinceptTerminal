@@ -37,6 +37,9 @@ enum class ThemeGlyph {
     Menu,
     Detach,
     Check,
+    Eye,
+    Trash,
+    Lock,
 };
 
 class ThemeIconEngine : public QIconEngine {
@@ -147,6 +150,25 @@ class ThemeIconEngine : public QIconEngine {
                 break;
             case ThemeGlyph::Check:
                 p->drawPolyline(QPolygonF({QPointF(3.5, 8.5), QPointF(6.5, 11.5), QPointF(12.5, 4.5)}));
+                break;
+            case ThemeGlyph::Eye: {
+                QPainterPath outline;
+                outline.moveTo(1.5, 8);
+                outline.quadTo(8, -1, 14.5, 8);
+                outline.quadTo(8, 17, 1.5, 8);
+                p->drawPath(outline);
+                p->drawEllipse(QPointF(8, 8), 1.7, 1.7);
+                break;
+            }
+            case ThemeGlyph::Trash:
+                p->drawLine(2, 4, 14, 4);
+                p->drawLine(6, 2, 10, 2);
+                p->drawPolyline(QPolygonF({QPointF(4, 4), QPointF(5, 14), QPointF(11, 14), QPointF(12, 4)}));
+                p->drawLine(8, 7, 8, 11);
+                break;
+            case ThemeGlyph::Lock:
+                p->drawRoundedRect(QRectF(3.5, 7, 9, 7), 1, 1);
+                p->drawArc(QRectF(5, 2, 6, 10), 0, 180 * 16);
                 break;
         }
         p->restore();

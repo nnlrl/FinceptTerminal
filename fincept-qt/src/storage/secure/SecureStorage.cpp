@@ -123,6 +123,19 @@ Result<void> SecureStorage::remove(const QString& key) {
     return r;
 }
 
+Result<void> SecureStorage::update_group(const QMap<QString, QString>& writes, const QStringList& removals) {
+    if (writes.isEmpty() && removals.isEmpty())
+        return Result<void>::ok();
+    if (writes.size() == 1 && removals.isEmpty())
+        return store(writes.firstKey(), writes.first());
+    if (removals.size() == 1 && writes.isEmpty())
+        return remove(removals.first());
+    auto result = backend().update_group(writes, removals);
+    if (result.is_ok())
+        facade().generation.fetch_add(1);
+    return result;
+}
+
 Result<void> SecureStorage::reset_all() {
     auto r = backend().erase_all();
     auto& f = facade();
