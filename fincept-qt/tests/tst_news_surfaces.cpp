@@ -7,6 +7,7 @@
 #include "screens/watchlist/WatchlistHeadline.h"
 #include "services/equity/EquitySentimentService.h"
 #include "services/news/NewsHeadlineService.h"
+#include "services/news/LocalHeadlineTranslator.h"
 #include "services/portfolio/PortfolioService.h"
 #include "storage/sqlite/CacheDatabase.h"
 #include "ui/theme/ThemeManager.h"
@@ -85,6 +86,56 @@ class TestNewsSurfaces : public QObject {
     }
     void cleanupTestCase() { QDesktopServices::unsetUrlHandler("https"); }
 
+    // Set FINCEPT_TEST_NEWS_RUNTIME, FINCEPT_TEST_NEWS_PYTHON and FINCEPT_TEST_NEWS_SCRIPT
+    // to run the same visible dashboard label against a real offline installation.
+    void dashboard_headline_renders_both_languages_without_google() {
+        const auto runtime = qEnvironmentVariable("FINCEPT_TEST_NEWS_RUNTIME");
+        LocalHeadlineTranslator worker(qEnvironmentVariable("FINCEPT_TEST_NEWS_PYTHON"),
+                                       qEnvironmentVariable("FINCEPT_TEST_NEWS_SCRIPT"), runtime, nullptr);
+        auto& service = NewsHeadlineService::instance();
+        service.set_local_translator([&](const QString& title, const QString& target, auto reply) {
+            if (!runtime.isEmpty())
+                worker.translate(title, target, std::move(reply));
+            else
+                reply(true, target == "en" ? "Food trends" : "市场新闻", {});
+        });
+        auto restore = qScopeGuard([&] {
+            service.set_local_translator({});
+            datahub::DataHub::instance().publish("news:general", QVariant::fromValue(QVector<NewsArticle>{}));
+        });
+        widgets::NewsWidget tile;
+        tile.resize(1440, 330);
+        tile.show();
+        NewsArticle a;
+        a.public_feed = true;
+        a.feed_id = "test-kr";
+        a.lang = "en";
+        a.headline = "P&G Korea pivots to bet on people in AI era";
+        a.source = "Korea Times";
+        NewsArticle b = a;
+        b.feed_id = "test-es";
+        b.lang = "es";
+        b.headline = "Picante, ácido y más chocolate: las nuevas tendencias que cambian el consumo de alimentos";
+        b.source = "La Nación";
+        datahub::DataHub::instance().publish("news:general", QVariant::fromValue(QVector<NewsArticle>{a, b}));
+        QTRY_COMPARE(tile.findChildren<QLabel*>("nwHead").size(), 2);
+        tile.grab();
+        QTRY_VERIFY_WITH_TIMEOUT(!service.lookup(a).simplified.isEmpty() && !service.lookup(b).english.isEmpty() &&
+                                     !service.lookup(b).simplified.isEmpty(),
+                                 30000);
+        const QRegularExpression han(QStringLiteral("[\\x{3400}-\\x{9fff}]"));
+        for (const auto* label : tile.findChildren<QLabel*>("nwHead")) {
+            const auto lines = label->text().split('\n');
+            QCOMPARE(lines.size(), 2);
+            QVERIFY(!lines.first().contains(han));
+            QVERIFY(lines.last().contains(han));
+            QVERIFY(label->height() >= 2 * label->fontMetrics().height());
+            if (lines.first() != a.headline)
+                QVERIFY(label->toolTip().contains(b.headline));
+        }
+        QVERIFY(pending.isEmpty());
+    }
+
     void market_tile_obeys_consent_and_keeps_story_identity() {
         widgets::NewsWidget tile;
         tile.resize(430, 320);
@@ -102,14 +153,15 @@ class TestNewsSurfaces : public QObject {
         a.link = "https://example.test/1";
         a.tickers = {"PRIVATE_HOLDING"};
         datahub::DataHub::instance().publish("news:general", QVariant::fromValue(QVector<NewsArticle>{a}));
-        QTRY_VERIFY(tile.findChild<QLabel*>("nwHead"));
-        auto* title = tile.findChild<QLabel*>("nwHead");
+        // An earlier cached snapshot can be replaced while the event loop runs.
+        QTRY_VERIFY(tile.findChild<QLabel*>("nwHead") && tile.findChild<QLabel*>("nwHead")->text() == en);
         tile.grab();
-        QTRY_COMPARE(title->text(), en);
         QVERIFY(pending.isEmpty());
         QVERIFY(NewsHeadlineService::instance().set_auto_translate(feed, true));
         QTRY_COMPARE_WITH_TIMEOUT(pending.keys(), QStringList{en + "zh-CN"}, 1000);
         pending.take(en + "zh-CN")(true, zh, "en");
+        auto* title = tile.findChild<QLabel*>("nwHead");
+        QVERIFY(title);
         QCOMPARE(title->text(), en + "\n" + zh);
         QVERIFY(title->toolTip().contains(zh));
         QVERIFY(tile.findChild<QLabel*>("nwMeta")->text().contains(a.source));

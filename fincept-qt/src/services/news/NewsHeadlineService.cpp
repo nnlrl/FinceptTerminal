@@ -223,7 +223,7 @@ void NewsHeadlineService::enqueue(const Job& job, Priority priority) {
 }
 
 void NewsHeadlineService::dispatch() {
-    while (!stopping_ && !pause_.isActive() && active_.size() < 3 && !pending_.isEmpty()) {
+    while (!stopping_ && (local_ || !pause_.isActive()) && active_.size() < 3 && !pending_.isEmpty()) {
         const auto job = pending_.takeFirst();
         if (!job.first.allowed() || !entries_.contains(job.first)) {
             failures_.remove(job);
@@ -248,7 +248,25 @@ void NewsHeadlineService::dispatch() {
         };
         connect(deadline, &QTimer::timeout, this, [reply] { reply(false, {}, {}); });
         deadline->start(timeout_ms_);
-        translate_(job.first.original, job.second, reply);
+        if (!local_) {
+            translate_(job.first.original, job.second, reply);
+            continue;
+        }
+        local_(job.first.original, job.second,
+               [self = QPointer(this), job, timer = QPointer(deadline), reply](
+                   bool ok, QString text, const QString& detected) {
+                   // The user may have revoked RSS consent while inference was running.
+                   if (!self || !timer || self->active_.value(job) != timer || self->stopping_ || !job.first.allowed())
+                       return;
+                   if (ok && !text.trimmed().isEmpty() && text.trimmed() != job.first.original.trimmed()) {
+                       reply(true, std::move(text), detected);
+                   } else if (self->pause_.isActive()) {
+                       reply(false, {}, {});
+                   } else {
+                       timer->start(self->timeout_ms_);
+                       self->translate_(job.first.original, job.second, reply);
+                   }
+               });
     }
 }
 
@@ -270,7 +288,7 @@ void NewsHeadlineService::retry_later(const Job& job) {
         enqueue(job, Priority::Background);
         dispatch();
     });
-    timer->start(delay);
+    timer->start(qMax(delay, pause_.remainingTime()));
 }
 
 void NewsHeadlineService::finish(const Job& job, bool ok, QString translated, const QString& detected) {

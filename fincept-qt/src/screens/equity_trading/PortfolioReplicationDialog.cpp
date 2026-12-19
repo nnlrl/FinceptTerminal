@@ -484,7 +484,7 @@ void PortfolioReplicationDialog::fill_table() {
             QString value_text = fmt::placeholder();
             QString value_tip;
             if (po.est_value > 0 && has_target) {
-                value_text = po.fx_converted ? QStringLiteral("\xe2\x89\x88 ") + money(po.est_value_target)
+                value_text = po.fx_converted ? QStringLiteral("≈ ") + money(po.est_value_target)
                                              : money(po.est_value_target);
                 if (po.fx_converted) {
                     const fmt::ConvertedMoney c =

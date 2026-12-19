@@ -295,6 +295,60 @@ class TestNewsHeadlines : public QObject {
         QCOMPARE(requests.at(1), article.headline);
     }
 
+    void offline_headlines_survive_google_throttle_and_cache_the_pair() {
+        NewsArticle article;
+        article.feed_id = "korea-times";
+        article.public_feed = true;
+        article.lang = "en";
+        article.headline = "P&G Korea pivots to bet on people in AI era";
+        article.summary = "Not part of the automatic request";
+        int online = 0, local = 0;
+        NewsHeadlineService service([&](QString, QString, auto) { ++online; });
+        service.set_local_translator([&](QString title, QString target, auto reply) {
+            QCOMPARE(title, article.headline);
+            QCOMPARE(target, "zh-CN");
+            ++local;
+            reply(true, "宝洁韩国公司在人工智能时代转向人才投资", {});
+        });
+        service.pause_requests(60000);
+        service.request(article);
+        QCOMPARE(service.lookup(article).lines(),
+                 (QStringList{article.headline, "宝洁韩国公司在人工智能时代转向人才投资"}));
+        service.request(article);
+        QCOMPARE(local, 1);
+        QCOMPARE(online, 0);
+    }
+
+    void offline_failure_falls_back_only_with_current_consent() {
+        RSSFeed feed;
+        feed.id = "custom-local";
+        feed.url = "https://example.org/finance";
+        NewsArticle a;
+        a.feed_id = feed.article_feed_id();
+        a.headline = "Fed holds rates steady";
+        int online = 0;
+        NewsHeadlineService::Reply pending;
+        NewsHeadlineService service([&](QString, QString, auto cb) {
+            ++online;
+            cb(true, "美联储维持利率不变", "en");
+        });
+        service.set_local_translator([&](QString, QString, auto cb) { pending = cb; });
+        service.request(a);
+        QVERIFY(!pending);
+        QVERIFY(service.set_auto_translate(feed, true));
+        service.request(a);
+        QVERIFY(pending);
+        QVERIFY(service.set_auto_translate(feed, false));
+        pending(false, {}, {});
+        QCOMPARE(online, 0);
+        QVERIFY(service.set_auto_translate(feed, true));
+        service.request(a);
+        pending(false, {}, {});
+        QCOMPARE(online, 1);
+        QCOMPARE(service.lookup(a).simplified, "美联储维持利率不变");
+        QVERIFY(service.set_auto_translate(feed, false));
+    }
+
     void late_timeout_reply_cannot_replace_a_retry_or_a_revision() {
         NewsArticle article;
         article.feed_id = "wire";

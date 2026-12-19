@@ -1,5 +1,10 @@
 #include "services/news/NewsNlpService.h"
 #include "services/news/NewsHeadlineService.h"
+#include "services/news/LocalHeadlineTranslator.h"
+#include "core/config/AppPaths.h"
+#include "python/PythonRunner.h"
+
+#include <QFileInfo>
 
 #include "core/logging/Logger.h"
 #include "network/http/HttpClient.h"
@@ -71,6 +76,17 @@ NewsNlpService::NewsNlpService() {
         translate_text(title, target, std::move(reply));
     });
     headlines_->setParent(this);
+    const auto runtime = AppPaths::root() + QStringLiteral("/news-translation");
+    if (QFileInfo::exists(runtime + "/model/model.safetensors")) {
+        const auto& runner = python::PythonRunner::instance();
+        const auto script = runner.scripts_dir() + "/news_translate.py";
+        if (QFileInfo::exists(script) && QFileInfo::exists(runner.python_path())) {
+            auto* worker = new LocalHeadlineTranslator(runner.python_path(), script, runtime, headlines_);
+            headlines_->set_local_translator([worker](const QString& title, const QString& target, auto reply) {
+                worker->translate(title, target, std::move(reply));
+            });
+        }
+    }
 }
 
 size_t NewsNlpService::content_hash(const QString& headline, const QString& summary) {

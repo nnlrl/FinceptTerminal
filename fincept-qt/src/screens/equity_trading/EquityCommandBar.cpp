@@ -66,7 +66,7 @@ QSize EquityFitLabel::sizeHint() const {
 
 QSize EquityFitLabel::minimumSizeHint() const {
     ensurePolished();
-    return {text_width(QStringLiteral("\xE2\x97\x8F \xE2\x80\xA6")), QLabel::minimumSizeHint().height()};
+    return {text_width(QStringLiteral("● …")), QLabel::minimumSizeHint().height()};
 }
 
 void EquityFitLabel::resizeEvent(QResizeEvent* e) {
@@ -352,7 +352,7 @@ void EquityCommandBar::apply_reserve() {
     // Room for the reserved actions plus the "⋯" button and the bar's own margins,
     // so the leading items shrink before the trader loses BUY / SELL / More.
     const QFontMetrics fm(fincept::ui::fonts::font(-2, QFont::Bold));
-    int w = 10 + 8 + fm.horizontalAdvance(QStringLiteral("\xE2\x8B\xAF")) + 18; // row margins + overflow button
+    int w = 10 + 8 + fm.horizontalAdvance(QStringLiteral("⋯")) + 18; // row margins + overflow button
     for (const QString& id : reserved_) {
         if (QPushButton* b = actions_->action(id))
             w += b->sizeHint().width() + 6;

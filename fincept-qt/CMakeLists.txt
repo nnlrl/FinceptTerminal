@@ -1453,6 +1453,7 @@ set(SERVICE_SOURCES
     src/services/news/NewsMonitorService.cpp
     src/services/news/NewsNlpService.cpp
     src/services/news/NewsHeadlineService.cpp
+    src/services/news/LocalHeadlineTranslator.cpp
     src/services/news/NewsNlpEngine.cpp
     src/services/news/VaderSentiment.cpp
     resources/vader/vader.qrc
@@ -3403,6 +3404,7 @@ set_source_files_properties(
 # Logger::State. GCC accepts that only in a file compiled on its own: pulled into a unity
 # batch it is an included file and -Wsubobject-linkage fires (an error in CI).
 set_source_files_properties(src/core/logging/Logger.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION TRUE)
+set_source_files_properties(src/services/news/LocalHeadlineTranslator.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION TRUE)
 set_source_files_properties(src/services/news/NewsHeadlineService.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION TRUE)
 
 # Resource files are compiled by an explicit rcc rule, one source each, outside the unity

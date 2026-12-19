@@ -47,9 +47,9 @@ constexpr qint64 eqwl_kStaleMs = 5 * 60 * 1000;
 
 QString eqwl_arrow(double v) {
     if (v > 0.0)
-        return QStringLiteral("\xE2\x96\xB2 "); // ▲
+        return QStringLiteral("▲ "); // ▲
     if (v < 0.0)
-        return QStringLiteral("\xE2\x96\xBC "); // ▼
+        return QStringLiteral("▼ "); // ▼
     return QStringLiteral("  ");
 }
 } // namespace
@@ -75,7 +75,7 @@ EquityWatchlist::EquityWatchlist(QWidget* parent) : QWidget(parent) {
 
     wl_menu_btn_ = new QToolButton;
     wl_menu_btn_->setObjectName("eqWatchlistMenuBtn");
-    wl_menu_btn_->setText(QStringLiteral("\xE2\x8B\xAF")); // ⋯
+    wl_menu_btn_->setText(QStringLiteral("⋯")); // ⋯
     wl_menu_btn_->setCursor(Qt::PointingHandCursor);
     wl_menu_btn_->setAutoRaise(true);
     wl_menu_btn_->setToolTip(tr("New / Rename / Delete watchlist"));
@@ -430,7 +430,7 @@ EquityWatchlist::ColumnNeeds EquityWatchlist::column_needs(bool price_floor) con
         const QFontMetrics fm(table_->font());
         const int chrome = 12;
         n.ltp = std::max(n.ltp, chrome + fm.horizontalAdvance(QStringLiteral("00000.00")));
-        n.chg = std::max(n.chg, chrome + fm.horizontalAdvance(QStringLiteral("\xE2\x96\xB2 +00.00%")));
+        n.chg = std::max(n.chg, chrome + fm.horizontalAdvance(QStringLiteral("▲ +00.00%")));
     }
     return n;
 }
@@ -504,7 +504,7 @@ QString EquityWatchlist::symbol_text(const QString& symbol) const {
     const auto it = info_.constFind(symbol);
     if (it == info_.constEnd() || it->display.isEmpty())
         return symbol;
-    return it->venue.isEmpty() ? it->display : it->display + QStringLiteral(" \xC2\xB7 ") + it->venue;
+    return it->venue.isEmpty() ? it->display : it->display + QStringLiteral(" · ") + it->venue;
 }
 
 QString EquityWatchlist::price_text(const QString& symbol, double v) const {
@@ -650,7 +650,7 @@ void EquityWatchlist::render_row(int row, const WatchlistEntry& e) {
     QString tip;
     if (e.has_data) {
         // A price we have: shown, greyed with a clock marker when it is no longer updating.
-        ltp_item->setText(price_text(e.symbol, e.ltp) + (stale ? QStringLiteral(" \xE2\x8F\xB1") : QString()));
+        ltp_item->setText(price_text(e.symbol, e.ltp) + (stale ? QStringLiteral(" ⏱") : QString()));
         ltp_item->setForeground(QColor(stale ? c::TEXT_TERTIARY() : c::TEXT_PRIMARY()));
         chg_item->setText(eqwl_arrow(e.change_pct) + fmt::pct(e.change_pct, 2, true));
         chg_item->setForeground(QColor(stale            ? c::TEXT_TERTIARY()
@@ -673,7 +673,7 @@ void EquityWatchlist::render_row(int row, const WatchlistEntry& e) {
         tip = failed ? tr("%1: no quote. %2").arg(symbol_text(e.symbol), e.error) : info.blocked_reason;
     } else {
         // Loading: the first quote has not arrived yet.
-        ltp_item->setText(QStringLiteral("\xC2\xB7\xC2\xB7\xC2\xB7"));
+        ltp_item->setText(QStringLiteral("···"));
         ltp_item->setForeground(QColor(c::TEXT_TERTIARY()));
         chg_item->setText(QString());
         chg_item->setForeground(QColor(c::TEXT_TERTIARY()));

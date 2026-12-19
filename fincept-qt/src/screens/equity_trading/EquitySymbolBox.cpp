@@ -73,7 +73,7 @@ QString eqsb_row_text(const ci::Instrument& inst) {
         parts << cls;
     if (!inst.name.isEmpty())
         parts << inst.name;
-    return parts.join(QStringLiteral("  \xC2\xB7  "));
+    return parts.join(QStringLiteral("  ·  "));
 }
 
 [[maybe_unused]] bool eqsb_lot_rule(const QString& country, double* lot) {
@@ -404,7 +404,7 @@ void EquitySymbolBox::show_rows(const QVector<ci::Instrument>& rows) {
         row_checks_.append(check);
         QString text = eqsb_row_text(rows_[i]);
         if (!check.reason.isEmpty())
-            text += QStringLiteral("  \xE2\x80\x94  ") + check.reason;
+            text += QStringLiteral("  —  ") + check.reason;
         auto* item = new QStandardItem(text);
         item->setData(i, eqsb_kRole);
         item->setToolTip(rows_[i].symbol);

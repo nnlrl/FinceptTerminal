@@ -812,7 +812,7 @@ QString BaseWidget::broker_account_hint(const QString& account_id, const QString
         return name;
     if (!topic.isEmpty())
         note_topic_error(topic, reason);
-    return name + QStringLiteral(" \xc2\xb7 ") + tag;
+    return name + QStringLiteral(" · ") + tag;
 }
 
 void BaseWidget::schedule_render(std::function<void()> fn) {

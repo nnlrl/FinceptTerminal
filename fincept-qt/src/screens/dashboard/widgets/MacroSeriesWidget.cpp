@@ -796,7 +796,7 @@ void MacroSeriesWidget::render() {
             meta << units_;
         if (!frequency_.isEmpty())
             meta << frequency_;
-        meta_label_->setText(meta.join(QStringLiteral(" \xc2\xb7 ")));
+        meta_label_->setText(meta.join(QStringLiteral(" · ")));
         macro_set_prop(meta_label_, "state", "ok");
     }
 

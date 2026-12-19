@@ -232,7 +232,7 @@ void EquityTickerBar::update_quote(double ltp, double change, double change_pct,
 
     // Direction by sign + arrow + colour (never colour alone).
     const int sign = change_pct > 0 ? 1 : (change_pct < 0 ? -1 : 0);
-    const QString arrow = sign > 0 ? QStringLiteral("\xE2\x96\xB2 ") : (sign < 0 ? QStringLiteral("\xE2\x96\xBC ") : QString());
+    const QString arrow = sign > 0 ? QStringLiteral("▲ ") : (sign < 0 ? QStringLiteral("▼ ") : QString());
     change_label_->setText(arrow + fincept::ui::formatting::price_change(change, ltp, inst) + QStringLiteral(" (") +
                            fincept::ui::formatting::pct(change_pct, 2, true) + QStringLiteral(")"));
 

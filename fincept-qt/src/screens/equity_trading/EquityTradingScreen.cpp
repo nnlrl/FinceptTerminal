@@ -432,7 +432,7 @@ void EquityTradingScreen::setup_ui() {
         nl->addWidget(acc, 0, Qt::AlignVCenter);
         auto* close = new QToolButton(note);
         close->setObjectName("eqFirstRunClose");
-        close->setText(QStringLiteral("\xE2\x9C\x95")); // ✕
+        close->setText(QStringLiteral("✕")); // ✕
         close->setAutoRaise(true);
         close->setCursor(Qt::PointingHandCursor);
         close->setToolTip(tr("Dismiss"));

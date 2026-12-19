@@ -38,7 +38,7 @@ QString pm_default_label(const services::polymarket::Market& m) {
     QString label = m.question.simplified();
     const QString outcome = m.outcomes.isEmpty() ? QString() : m.outcomes.first().name.trimmed();
     if (!outcome.isEmpty() && outcome.compare(QLatin1String("yes"), Qt::CaseInsensitive) != 0)
-        label += QStringLiteral(" \xc2\xb7 ") + outcome;
+        label += QStringLiteral(" · ") + outcome;
     if (label.size() > kPmDefaultLabelChars)
         label = label.left(kPmDefaultLabelChars - 1).trimmed() + QChar(0x2026);
     return label;

@@ -388,6 +388,7 @@ fincept_add_test(tst_news_surfaces
     "${PROJECT_SOURCE_DIR}/src/screens/equity_research/EquitySentimentTab.cpp"
     "${PROJECT_SOURCE_DIR}/src/screens/watchlist/WatchlistHeadline.h"
     "${PROJECT_SOURCE_DIR}/src/screens/news/NewsCompactHeadline.h"
+    "${PROJECT_SOURCE_DIR}/src/services/news/LocalHeadlineTranslator.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/equity/EquityResearchService.h"
     "${PROJECT_SOURCE_DIR}/src/services/equity/EquitySentimentService.h"
     "${PROJECT_SOURCE_DIR}/src/services/news/NewsHeadlineService.cpp"

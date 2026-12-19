@@ -1404,7 +1404,7 @@ void EquityOrderEntry::render_price_label() {
         const QString delay = delay_min_ > 0 ? tr("DELAYED %1m").arg(delay_min_) : tr("DELAYED");
         QString text = tr("LTP %1 \xC2\xB7 %2").arg(fmt_px_sym(current_price_), delay);
         if (!when.isEmpty())
-            text += QStringLiteral(" \xC2\xB7 ") + when;
+            text += QStringLiteral(" · ") + when;
         if (price_is_stale_)
             text += tr("  \xe2\x9a\xa0 NOT UPDATING");
         market_price_label_->setText(text);

@@ -57,7 +57,7 @@ class eqws_Rail : public QWidget {
         p.setPen(QColor(hover ? c::AMBER() : c::TEXT_SECONDARY()));
         // Chevron at the top (unfold to the right).
         const QRect top(0, 4, width(), fm.height() + 6);
-        p.drawText(top, Qt::AlignCenter, QStringLiteral("\xE2\x80\xBA")); // ›
+        p.drawText(top, Qt::AlignCenter, QStringLiteral("›")); // ›
         // Caption, bottom-to-top.
         p.save();
         p.translate(width() / 2.0 + fm.ascent() / 2.0 - fm.descent() / 2.0, top.bottom() + 10);
@@ -225,7 +225,7 @@ EquityWorkspace::EquityWorkspace(QWidget* parent) : QWidget(parent) {
     dl->addWidget(drawer_title_, 1);
     drawer_close_ = new QToolButton(drawer_bar_);
     drawer_close_->setObjectName(QStringLiteral("eqWsDrawerClose"));
-    drawer_close_->setText(QStringLiteral("\xE2\x9C\x95")); // ✕
+    drawer_close_->setText(QStringLiteral("✕")); // ✕
     drawer_close_->setCursor(Qt::PointingHandCursor);
     drawer_close_->setToolTip(tr("Close the order ticket (Esc)"));
     drawer_close_->setAccessibleName(tr("Close the order ticket"));

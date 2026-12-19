@@ -277,7 +277,7 @@ void EquityQuoteSnapshot::set_quote(const QString& title, const services::QuoteD
                        : fmt::placeholder());
 
     // Direction by arrow AND colour (never colour alone).
-    const QString arrow = q.change > 0.0 ? QStringLiteral("\xE2\x96\xB2 ") : (q.change < 0.0 ? QStringLiteral("\xE2\x96\xBC ") : QString());
+    const QString arrow = q.change > 0.0 ? QStringLiteral("▲ ") : (q.change < 0.0 ? QStringLiteral("▼ ") : QString());
     const QString chg = std::isfinite(q.change)
                             ? arrow + fmt::price_change(q.change, q.price, inst) +
                                   QStringLiteral(" (") + fmt::pct(q.change_pct) + QStringLiteral(")")
@@ -309,11 +309,11 @@ void EquityQuoteSnapshot::set_quote(const QString& title, const services::QuoteD
         asof = tr("Last trade %1 %2").arg(t.toString(QStringLiteral("ddd HH:mm")), tz.isValid() ? tz.abbreviation(t) : QStringLiteral("UTC"));
     }
     if (q.exchange_delay_min > 0)
-        asof += (asof.isEmpty() ? QString() : QStringLiteral(" \xC2\xB7 ")) + tr("delayed %1 min").arg(q.exchange_delay_min);
+        asof += (asof.isEmpty() ? QString() : QStringLiteral(" · ")) + tr("delayed %1 min").arg(q.exchange_delay_min);
     else if (q.exchange_delay_min == 0)
-        asof += (asof.isEmpty() ? QString() : QStringLiteral(" \xC2\xB7 ")) + tr("real-time feed");
+        asof += (asof.isEmpty() ? QString() : QStringLiteral(" · ")) + tr("real-time feed");
     if (received_ms > 0)
-        asof += (asof.isEmpty() ? QString() : QStringLiteral(" \xC2\xB7 ")) +
+        asof += (asof.isEmpty() ? QString() : QStringLiteral(" · ")) +
                 tr("updated %1").arg(QDateTime::fromMSecsSinceEpoch(received_ms).toString(QStringLiteral("HH:mm:ss")));
     asof_->setText(asof);
 }

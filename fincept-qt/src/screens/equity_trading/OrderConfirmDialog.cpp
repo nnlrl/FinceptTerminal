@@ -195,7 +195,7 @@ OrderConfirmDialog::OrderConfirmDialog(QWidget* parent, const UnifiedOrder& orde
             const QString acct_ccy = fmt::major_currency(account_currency_);
             if (c.ok()) {
                 QLabel* conv = add_row(tr("Est. value in %1").arg(acct_ccy),
-                                       QStringLiteral("\xe2\x89\x88 ") + fmt::money(c.amount, c.currency));
+                                       QStringLiteral("≈ ") + fmt::money(c.amount, c.currency));
                 conv->setToolTip(tr("At the current rate; the broker converts at its own rate."));
                 const QString note = fmt::fx_note(c);
                 if (!note.isEmpty())
@@ -287,13 +287,13 @@ void OrderConfirmDialog::start_margin_fetch() {
 
     const auto creds = trading::AccountManager::instance().load_credentials(account_id_);
     if (creds.api_key.isEmpty()) {
-        margin_value_->setText(QStringLiteral("\xe2\x80\x94"));
+        margin_value_->setText(QStringLiteral("—"));
         margin_done_ = true;
         return;
     }
     auto* broker = trading::BrokerRegistry::instance().get(creds.broker_id);
     if (!broker) {
-        margin_value_->setText(QStringLiteral("\xe2\x80\x94"));
+        margin_value_->setText(QStringLiteral("—"));
         margin_done_ = true;
         return;
     }
@@ -314,7 +314,7 @@ void OrderConfirmDialog::start_margin_fetch() {
                     // BrokerMargin is in the account's currency (empty = unknown: no unit, never a guess).
                     self->margin_value_->setText(fmt::money(resp.data->total, self->account_currency_));
                 } else {
-                    self->margin_value_->setText(QStringLiteral("\xe2\x80\x94"));
+                    self->margin_value_->setText(QStringLiteral("—"));
                     self->margin_value_->setToolTip(resp.error.isEmpty() ? tr("Margin unavailable") : resp.error);
                     LOG_DEBUG("EquityConfirm", QString("order margin unavailable: %1").arg(resp.error));
                 }

@@ -605,7 +605,7 @@ QString EquityTradingScreen::display_of(const QString& symbol) const {
     const auto inst = instrument_of(symbol);
     const QString disp = canonical_mode() && !inst.display.isEmpty() ? inst.display : symbol;
     const QString venue = canonical_mode() ? inst.venue : exchange_for_symbol(symbol);
-    return venue.isEmpty() ? disp : disp + QStringLiteral(" \xC2\xB7 ") + venue;
+    return venue.isEmpty() ? disp : disp + QStringLiteral(" · ") + venue;
 }
 
 EquityPublicFeed::Target EquityTradingScreen::public_target(const QString& symbol) const {
@@ -671,7 +671,7 @@ void EquityTradingScreen::refresh_row_info() {
             tip << inst.symbol;
         if (!inst.currency.isEmpty())
             tip << inst.currency;
-        r.tooltip = tip.join(QStringLiteral(" \xC2\xB7 "));
+        r.tooltip = tip.join(QStringLiteral(" · "));
         r.currency = detail != quote_detail_.constEnd() && !detail->currency.isEmpty() ? detail->currency : inst.currency;
         r.digits = detail != quote_detail_.constEnd() ? detail->price_digits : -1;
         r.market_key = public_target(sym).yahoo;
@@ -728,7 +728,7 @@ void EquityTradingScreen::apply_selected_instrument_ui() {
     const QString ccy = !detail.currency.isEmpty() ? detail.currency : inst.currency;
     if (!ccy.isEmpty())
         parts << ccy;
-    set_instrument_line(parts.join(QStringLiteral(" \xC2\xB7 ")), venue);
+    set_instrument_line(parts.join(QStringLiteral(" · ")), venue);
     chart_->set_title(display_of(selected_symbol_)); // panel header: what the chart shows
 
     const bool public_prices = public_mode_ || canonical_mode();
@@ -899,9 +899,9 @@ void EquityTradingScreen::update_status_bar() {
     const bool live = !focused_is_builtin() && acct.trading_mode == QLatin1String("live");
     const QString ccy = have_funds_view_ ? last_funds_view_.currency : account_currency_;
     status_bar_->set_item(QStringLiteral("account"),
-                          QStringLiteral("%1 \xC2\xB7 %2%3")
+                          QStringLiteral("%1 · %2%3")
                               .arg(acct.display_name, live ? tr("LIVE") : tr("PAPER"),
-                                   ccy.isEmpty() ? QString() : QStringLiteral(" \xC2\xB7 ") + ccy),
+                                   ccy.isEmpty() ? QString() : QStringLiteral(" · ") + ccy),
                           live ? SB::Tone::Danger : SB::Tone::Ok);
     status_bar_->set_tooltip(QStringLiteral("account"),
                              live ? tr("LIVE account: orders from this screen reach the broker")
@@ -924,7 +924,7 @@ void EquityTradingScreen::update_status_bar() {
                                       fmt::money(f.total_equity, f.currency)));
     // P&L: sign + arrow in the text, direction colour as a second cue.
     const double pnl = f.unrealized_pnl;
-    const QString arrow = pnl > 0 ? QStringLiteral("\xE2\x96\xB2 ") : pnl < 0 ? QStringLiteral("\xE2\x96\xBC ") : QString();
+    const QString arrow = pnl > 0 ? QStringLiteral("▲ ") : pnl < 0 ? QStringLiteral("▼ ") : QString();
     status_bar_->set_item_visible(QStringLiteral("pnl"), true);
     status_bar_->set_item(QStringLiteral("pnl"),
                           tr("Open P&L %1%2").arg(arrow, fmt::signed_money(pnl, f.currency) + partial),
