@@ -99,6 +99,8 @@ void McpManager::initialize() {
     }
 
     LOG_DEBUG(TAG, logf("MCP server configs loaded", {{"count", static_cast<qint64>(configs_.size())}}));
+    // A restored marketplace handles this signal synchronously and calls get_servers().
+    lock.unlock();
     emit servers_changed();
 }
 
@@ -215,6 +217,7 @@ Result<void> McpManager::start_server(const QString& id) {
         if (configs_.contains(id))
             configs_[id].status = ServerStatus::Error;
         McpServerRepository::instance().set_status(id, "error");
+        lock.unlock();
         emit servers_changed();
         return start_result;
     }
@@ -231,6 +234,7 @@ Result<void> McpManager::start_server(const QString& id) {
         if (configs_.contains(id))
             configs_[id].status = ServerStatus::Error;
         McpServerRepository::instance().set_status(id, "error");
+        lock.unlock();
         emit servers_changed();
         return Result<void>::err("Handshake failed for " + cfg.name.toStdString() + ": " + init_result.error());
     }
