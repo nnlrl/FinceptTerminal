@@ -26,6 +26,7 @@
 #include <QGraphicsOpacityEffect>
 #include <QKeyEvent>
 #include <QLabel>
+#include <QPoint>
 #include <QPlainTextEdit>
 #include <QPointer>
 #include <QPropertyAnimation>
@@ -164,7 +165,19 @@ class AiChatBubble : public QWidget {
     /// it (the workbench's FOLLOW UP row); `lift` itself when that would take it more than a
     /// third of the way up.
     int lift_over_controls(int lift);
+    /// Keep a user-dragged bubble inside the host after a resize or layout change.
+    QPoint clamp_bubble_position(const QPoint& position) const;
+    void move_bubble_to(const QPoint& position);
     bool replace_pending_ = false; // a deferred place() is queued (lazily built screens)
+
+    // The default placement is bottom-right. Once the user drags the button,
+    // preserve that position and only clamp it when the host becomes smaller.
+    QPoint bubble_position_;
+    QPoint drag_start_global_;
+    QPoint drag_offset_;
+    bool bubble_positioned_ = false;
+    bool bubble_dragging_ = false;
+    bool bubble_drag_moved_ = false;
 
     // ── Behaviour helpers ────────────────────────────────────────────────────
     void refresh_theme();

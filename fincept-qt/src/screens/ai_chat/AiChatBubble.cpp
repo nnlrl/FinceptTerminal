@@ -44,6 +44,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMouseEvent>
 #include <QRegularExpression>
 #include <QResizeEvent>
 #include <QStyle>
@@ -276,26 +277,54 @@ int AiChatBubble::lift_over_controls(int lift) {
     return result;
 }
 
+QPoint AiChatBubble::clamp_bubble_position(const QPoint& position) const {
+    const QWidget* host = parentWidget();
+    if (!host)
+        return position;
+    const QRect area = host->rect().adjusted(4, 4, -4, -4);
+    const int max_x = std::max(area.left(), area.right() - BTN_SIZE + 1);
+    const int max_y = std::max(area.top(), area.bottom() - BTN_SIZE + 1);
+    return QPoint(qBound(area.left(), position.x(), max_x), qBound(area.top(), position.y(), max_y));
+}
+
+void AiChatBubble::move_bubble_to(const QPoint& position) {
+    if (!parentWidget())
+        return;
+    bubble_positioned_ = true;
+    bubble_position_ = clamp_bubble_position(position);
+    place();
+}
+
 void AiChatBubble::place() {
     if (!parentWidget())
         return;
     // Keep clear of a status strip along the bottom of the screen under the bubble, and of
     // a button or input in that corner (the Agent Workbench's FOLLOW UP).
-    const int lift = lift_over_controls(bottom_strip_height());
+    const int lift = bubble_positioned_ ? 0 : lift_over_controls(bottom_strip_height());
     const QRect pr = parentWidget()->rect();
-    const int bx = pr.width() - BTN_SIZE - MARGIN;
-    const int by = pr.height() - BTN_SIZE - MARGIN - lift;
+    const QPoint default_position(pr.width() - BTN_SIZE - MARGIN, pr.height() - BTN_SIZE - MARGIN - lift);
+    const QPoint bubble_position = bubble_positioned_ ? clamp_bubble_position(bubble_position_) : default_position;
+    const int bx = bubble_position.x();
+    const int by = bubble_position.y();
+    if (bubble_positioned_)
+        bubble_position_ = bubble_position;
     setGeometry(bx, by, BTN_SIZE, BTN_SIZE);
     bubble_btn_->setGeometry(0, 0, BTN_SIZE, BTN_SIZE);
 
     // The panel never exceeds the host (small windows): narrower / shorter as needed.
     const int pw = std::min(PANEL_W, std::max(280, pr.width() - 2 * MARGIN));
     const int ph = std::min(PANEL_H, std::max(320, pr.height() - BTN_SIZE - 2 * MARGIN - 10 - lift));
-    const int px = pr.width() - pw - MARGIN;
-    const int py = pr.height() - ph - BTN_SIZE - MARGIN - 10 - lift;
+    // Keep the panel next to the button. A right-side button opens to its left,
+    // while a button dragged to the left opens to its right. This avoids making
+    // the panel cover the button and keeps the drag result obvious.
+    const int px = bx + BTN_SIZE / 2 >= pr.width() / 2 ? bx + BTN_SIZE - pw : bx;
+    const int above = by - ph - 10;
+    const int below = by + BTN_SIZE + 10;
+    const int py = above >= 4 ? above : below;
     if (chat_panel_->parentWidget() != parentWidget())
         chat_panel_->setParent(parentWidget());
-    chat_panel_->setGeometry(std::max(4, px), (py < 4 ? 4 : py), pw, ph);
+    chat_panel_->setGeometry(qBound(4, px, std::max(4, pr.width() - pw - 4)),
+                             qBound(4, py, std::max(4, pr.height() - ph - 4)), pw, ph);
 
     if (is_open_) {
         chat_panel_->show();
@@ -310,17 +339,20 @@ void AiChatBubble::build_bubble_button() {
     bubble_btn_->setObjectName(QStringLiteral("aicQuickButton"));
     bubble_btn_->setAttribute(Qt::WA_StyledBackground, true);
     bubble_btn_->setFixedSize(BTN_SIZE, BTN_SIZE);
-    bubble_btn_->setCursor(Qt::PointingHandCursor);
-    bubble_btn_->setToolTip(tr("Quick Chat (separate from AI Chat tab)"));
+    bubble_btn_->setCursor(Qt::SizeAllCursor);
+    bubble_btn_->setMouseTracking(true);
+    bubble_btn_->setToolTip(tr("Quick Chat (drag to move)"));
 
     bubble_glyph_ = new QLabel(QStringLiteral("⬡"), bubble_btn_);
     bubble_glyph_->setObjectName(QStringLiteral("aicQuickGlyph"));
     bubble_glyph_->setAlignment(Qt::AlignCenter);
+    bubble_glyph_->setAttribute(Qt::WA_TransparentForMouseEvents, true);
     bubble_glyph_->setGeometry(0, 0, BTN_SIZE, BTN_SIZE);
 
     unread_badge_ = new QLabel(bubble_btn_);
     unread_badge_->setObjectName(QStringLiteral("aicQuickBadge"));
     unread_badge_->setAlignment(Qt::AlignCenter); // size + position: refresh_theme()
+    unread_badge_->setAttribute(Qt::WA_TransparentForMouseEvents, true);
     unread_badge_->hide();
 
     bubble_btn_->installEventFilter(this);
@@ -796,12 +828,12 @@ void AiChatBubble::update_breathing() {
         breath_fx_->setEnabled(true);
         if (breath_anim_->state() != QAbstractAnimation::Running)
             breath_anim_->start();
-        bubble_btn_->setToolTip(tr("The AI is working. Click to follow it."));
+        bubble_btn_->setToolTip(tr("The AI is working. Click to follow it or drag to move."));
     } else if (breath_fx_ && breath_fx_->isEnabled()) {
         breath_anim_->stop();
         breath_fx_->setOpacity(1.0);
         breath_fx_->setEnabled(false); // drawn directly again: no effect cost while idle
-        bubble_btn_->setToolTip(tr("Quick Chat (separate from AI Chat tab)"));
+        bubble_btn_->setToolTip(tr("Quick Chat (drag to move)"));
     }
 }
 
@@ -1192,7 +1224,7 @@ void AiChatBubble::changeEvent(QEvent* event) {
 
 void AiChatBubble::retranslateUi() {
     if (bubble_btn_)
-        bubble_btn_->setToolTip(tr("Quick Chat (separate from AI Chat tab)"));
+        bubble_btn_->setToolTip(tr("Quick Chat (drag to move)"));
     if (hdr_title_lbl_)
         hdr_title_lbl_->setText(tr("QUICK CHAT"));
     if (hdr_subtitle_lbl_)
@@ -1232,14 +1264,45 @@ void AiChatBubble::retranslateUi() {
         refresh_welcome_setup();
 }
 
-// ── Event filter (bubble click, Enter/Shift+Enter, Esc, Ctrl+L) ──────────────
+// ── Event filter (bubble drag/click, Enter/Shift+Enter, Esc, Ctrl+L) ─────────
 bool AiChatBubble::eventFilter(QObject* obj, QEvent* e) {
-    if (obj == bubble_btn_ && e->type() == QEvent::MouseButtonRelease) {
-        if (is_open_)
-            close_panel();
-        else
-            open_panel();
-        return true;
+    if (obj == bubble_btn_) {
+        if (e->type() == QEvent::MouseButtonPress) {
+            auto* me = static_cast<QMouseEvent*>(e);
+            if (me->button() == Qt::LeftButton) {
+                bubble_dragging_ = true;
+                bubble_drag_moved_ = false;
+                drag_start_global_ = me->globalPosition().toPoint();
+                drag_offset_ = drag_start_global_ - mapToGlobal(QPoint(0, 0));
+                bubble_btn_->grabMouse();
+                return true;
+            }
+        } else if (e->type() == QEvent::MouseMove && bubble_dragging_) {
+            auto* me = static_cast<QMouseEvent*>(e);
+            const QPoint global_top_left = me->globalPosition().toPoint() - drag_offset_;
+            const QPoint next = parentWidget()->mapFromGlobal(global_top_left);
+            if (!bubble_drag_moved_ &&
+                (me->globalPosition().toPoint() - drag_start_global_).manhattanLength() >=
+                    QApplication::startDragDistance())
+                bubble_drag_moved_ = true;
+            if (bubble_drag_moved_)
+                move_bubble_to(next);
+            return true;
+        } else if (e->type() == QEvent::MouseButtonRelease) {
+            auto* me = static_cast<QMouseEvent*>(e);
+            if (me->button() == Qt::LeftButton && bubble_dragging_) {
+                bubble_dragging_ = false;
+                if (QWidget::mouseGrabber() == bubble_btn_)
+                    bubble_btn_->releaseMouse();
+                if (!bubble_drag_moved_) {
+                    if (is_open_)
+                        close_panel();
+                    else
+                        open_panel();
+                }
+                return true;
+            }
+        }
     }
     if (obj == input_box_ && e->type() == QEvent::KeyPress) {
         auto* ke = static_cast<QKeyEvent*>(e);

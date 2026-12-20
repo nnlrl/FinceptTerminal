@@ -22,6 +22,7 @@
 #include <QJsonObject>
 #include <QJsonValue>
 #include <QScreen>
+#include <QSplitter>
 
 #include <DockAreaWidget.h>
 #include <DockManager.h>
@@ -30,6 +31,72 @@
 #include <algorithm>
 
 namespace fincept {
+
+bool WindowFrame::normalize_dock_splitters() {
+    if (!dock_manager_)
+        return false;
+
+    constexpr int kDockAreaMinimum = 200;
+    bool changed = false;
+    for (QSplitter* splitter : dock_manager_->findChildren<QSplitter*>()) {
+        if (!splitter || !splitter->inherits("ads::CDockSplitter") ||
+            splitter->orientation() != Qt::Horizontal)
+            continue;
+
+        QList<int> sizes = splitter->sizes();
+        QList<int> visible;
+        int total = 0;
+        for (int size : sizes) {
+            if (size > 0) {
+                visible.append(size);
+                total += size;
+            }
+        }
+        if (visible.size() < 2 || total < visible.size() * kDockAreaMinimum)
+            continue;
+
+        bool has_truncated_area = false;
+        for (int size : visible) {
+            if (size < kDockAreaMinimum) {
+                has_truncated_area = true;
+                break;
+            }
+        }
+        if (!has_truncated_area)
+            continue;
+
+        // Take the required pixels from the largest panes first. This preserves
+        // the user's split proportions as much as possible while guaranteeing
+        // that every visible dock area can show its title and controls.
+        for (int i = 0; i < sizes.size(); ++i) {
+            if (sizes[i] <= 0 || sizes[i] >= kDockAreaMinimum)
+                continue;
+            const int need = kDockAreaMinimum - sizes[i];
+            int remaining = need;
+            while (remaining > 0) {
+                int donor = -1;
+                for (int j = 0; j < sizes.size(); ++j) {
+                    if (j == i || sizes[j] <= kDockAreaMinimum)
+                        continue;
+                    if (donor < 0 || sizes[j] > sizes[donor])
+                        donor = j;
+                }
+                if (donor < 0)
+                    break;
+                const int take = std::min(remaining, sizes[donor] - kDockAreaMinimum);
+                sizes[donor] -= take;
+                sizes[i] += take;
+                remaining -= take;
+            }
+        }
+
+        if (sizes != splitter->sizes()) {
+            splitter->setSizes(sizes);
+            changed = true;
+        }
+    }
+    return changed;
+}
 
 layout::FrameLayout WindowFrame::capture_layout() const {
     layout::FrameLayout fl;
@@ -264,6 +331,7 @@ bool WindowFrame::apply_layout(const layout::FrameLayout& fl_in) {
     // dock widgets). The caller (WorkspaceMatcher) decides whether to
     // fall back to a default layout.
     bool ok = true;
+    bool splitters_repaired = false;
     if (!fl.dock_state.isEmpty()) {
         // As in the constructor's restore: restoreState() shows every restored
         // panel, and building each screen inline there froze the window for
@@ -272,6 +340,9 @@ bool WindowFrame::apply_layout(const layout::FrameLayout& fl_in) {
         dock_router_->set_suppress_materialize(true);
         ok = dock_manager_->restoreState(fl.dock_state);
         dock_router_->set_suppress_materialize(false);
+        splitters_repaired = ok && normalize_dock_splitters();
+        if (splitters_repaired)
+            LOG_INFO("WindowFrame", QString("Repaired truncated dock sidebar split in window %1").arg(window_id_));
         // A second panel of a single-instance screen that survived the filter
         // above (any path an older build found) is removed before anything is built.
         if (ok)
@@ -286,6 +357,8 @@ bool WindowFrame::apply_layout(const layout::FrameLayout& fl_in) {
     }
 
     suppress_layout_save_ = false;
+    if (splitters_repaired)
+        schedule_dock_layout_save();
 
     // Phase 3: chrome flags.
     if (focus_mode_ != fl.focus_mode)

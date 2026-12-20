@@ -170,6 +170,7 @@ QLabel* ScreenStatusBar::add_item(const QString& id, Segment segment, const QStr
     e.label = new QLabel(text, this);
     e.label->setObjectName(QStringLiteral("uiStatusItem"));
     e.label->setTextFormat(Qt::PlainText);
+    e.label->setAlignment(Qt::AlignCenter);
     apply_property(e.label, "tone", QString::fromLatin1(tone_key(tone)));
     QHBoxLayout* lay = layout_for(segment);
     if (segment == Segment::Centre) {

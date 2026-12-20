@@ -174,7 +174,12 @@ class ScreenCommandBarButton : public QPushButton {
         const QRect text_rect(x, r.top(), r.right() - pad - chev - x + 1, r.height());
         p.setFont(f);
         p.setPen(fg);
-        p.drawText(text_rect, Qt::AlignLeft | Qt::AlignVCenter, fm.elidedText(label_, Qt::ElideRight, text_rect.width()));
+        // Short standalone actions read as compact tags. Center them in the
+        // button, while keeping the left-to-right layout when a shortcut hint
+        // or a menu chevron occupies the leading/trailing slot.
+        const bool standalone = hint_.isEmpty() && chev == 0;
+        p.drawText(text_rect, (standalone ? Qt::AlignCenter : Qt::AlignLeft) | Qt::AlignVCenter,
+                   fm.elidedText(label_, Qt::ElideRight, text_rect.width()));
         if (chev > 0) {
             const int s = std::max(3, fm.height() / 5);
             const QPointF c0(r.right() - pad - chev / 2.0 + 2, r.center().y() + 1);

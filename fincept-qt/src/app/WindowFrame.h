@@ -267,6 +267,9 @@ class WindowFrame : public QMainWindow {
     QTimer* dock_layout_save_timer_ = nullptr;
     bool suppress_layout_save_ = false;
     void schedule_dock_layout_save();
+    /// Repair saved ADS splits that leave a visible dock area as a few pixels
+    /// wide, which makes its tab/sidebar look truncated after restore.
+    bool normalize_dock_splitters();
 
     // Chat mode
     chat_mode::ChatModeScreen* chat_mode_screen_ = nullptr;

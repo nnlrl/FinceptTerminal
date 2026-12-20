@@ -515,7 +515,10 @@ EmptyState::EmptyState(QWidget* parent) : QWidget(parent) {
 
     // Match the width used by measure(). AlignHCenter would shrink a wrapped label
     // to its preferred width, adding unaccounted lines and clipping Chinese text.
-    outer_->addWidget(column_);
+    // The content column has a maximum width so long messages remain readable.
+    // Keep that column centered in the available pane instead of leaving it at
+    // the layout's default left edge when the pane is wider than the column.
+    outer_->addWidget(column_, 0, Qt::AlignHCenter);
     outer_->addStretch(1);
 
     // The column's width and the fit follow the base font; re-fit once a change

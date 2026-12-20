@@ -1206,6 +1206,7 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
     // that reshuffle the restored grid — are discarded rather than restored.
     static constexpr int kDockLayoutVersion = 5;
     bool dock_restored = false;
+    bool dock_splitters_repaired = false;
 
     if (dock_manager_) {
         QSettings persp_settings;
@@ -1254,6 +1255,10 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
                 dock_router_->set_suppress_materialize(true);
                 dock_restored = dock_manager_->restoreState(saved_dock);
                 dock_router_->set_suppress_materialize(false);
+                dock_splitters_repaired = dock_restored && normalize_dock_splitters();
+                if (dock_splitters_repaired)
+                    LOG_INFO("WindowFrame", QString("Repaired truncated dock sidebar split in window %1")
+                                                .arg(window_id_));
                 // A layout from an older build may still hold a second panel of a
                 // single-instance screen the filter above could not name: removed here.
                 if (dock_restored)
@@ -1284,6 +1289,8 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
         }
 
         suppress_layout_save_ = false;
+        if (dock_splitters_repaired)
+            schedule_dock_layout_save();
 
         // Save the current version so next startup knows the format.
         SessionManager::instance().set_dock_layout_version(window_id_, kDockLayoutVersion);

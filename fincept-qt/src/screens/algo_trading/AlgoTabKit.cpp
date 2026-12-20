@@ -529,6 +529,7 @@ QLabel* make_note(const QString& text, QWidget* parent, Tone tone) {
 QLabel* make_chip(const QString& text, Tone tone, QWidget* parent) {
     auto* l = new QLabel(text, parent);
     l->setObjectName(QStringLiteral("algoChip"));
+    l->setAlignment(Qt::AlignCenter);
     set_tone(l, tone);
     return l;
 }

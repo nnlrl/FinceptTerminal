@@ -4811,18 +4811,13 @@ if(FINCEPT_YTDLP_TO_BUNDLE AND EXISTS "${FINCEPT_YTDLP_TO_BUNDLE}")
     endif()
 
     add_custom_command(TARGET FinceptTerminal POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${FINCEPT_YTDLP_TO_BUNDLE}"
-            "$<TARGET_FILE_DIR:FinceptTerminal>/${FINCEPT_YTDLP_OUTPUT_NAME}"
+        COMMAND ${CMAKE_COMMAND}
+            "-DYTDLP_SOURCE=${FINCEPT_YTDLP_TO_BUNDLE}"
+            "-DYTDLP_DEST=$<TARGET_FILE_DIR:FinceptTerminal>/${FINCEPT_YTDLP_OUTPUT_NAME}"
+            "-DYTDLP_REQUIRED=${FINCEPT_REQUIRE_BUNDLED_YTDLP}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/bundle_ytdlp.cmake"
         COMMENT "Copying yt-dlp for dashboard video playback..."
     )
-
-    if(UNIX)
-        add_custom_command(TARGET FinceptTerminal POST_BUILD
-            COMMAND chmod +x "$<TARGET_FILE_DIR:FinceptTerminal>/${FINCEPT_YTDLP_OUTPUT_NAME}"
-            COMMENT "Setting executable permission on bundled yt-dlp..."
-        )
-    endif()
 else()
     set(FINCEPT_YTDLP_MISSING_MSG
         "yt-dlp could not be provisioned. Auto-download is "

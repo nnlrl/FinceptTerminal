@@ -5,6 +5,7 @@
 namespace fincept::ui {
 
 StatusBadge::StatusBadge(QWidget* parent) : QLabel(parent) {
+    setAlignment(Qt::AlignCenter);
     set_status(Status::Idle);
 }
 

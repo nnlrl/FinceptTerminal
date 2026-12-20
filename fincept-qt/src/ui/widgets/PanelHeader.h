@@ -64,6 +64,7 @@ class PanelHeader : public QWidget {
         badge_ = new QLabel(this);
         badge_->setObjectName(QStringLiteral("uiPanelHeaderBadge"));
         badge_->setTextFormat(Qt::PlainText);
+        badge_->setAlignment(Qt::AlignCenter);
         badge_->setVisible(false);
         row->addWidget(badge_, 0, Qt::AlignVCenter);
 
