@@ -20,6 +20,7 @@
 #include <QScopedValueRollback>
 #include <QSignalBlocker>
 #include <QStyle>
+#include <QTimer>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -943,6 +944,13 @@ void EmptyState::showEvent(QShowEvent* e) {
     if (tab_chain_pending_) // built unparented and shown as it is (or the parent change was missed)
         chain_tab_order();
     refit();
+    // QStackedWidget can deliver showEvent before the newly selected page has
+    // received its final viewport geometry. A queued pass prevents the first
+    // compact measurement from pinning the text column to the old narrow size.
+    QTimer::singleShot(0, this, [this]() {
+        if (isVisible())
+            refit();
+    });
 }
 
 void EmptyState::paintEvent(QPaintEvent* e) {
@@ -1023,9 +1031,6 @@ void EmptyState::refit() {
     // QBoxLayout otherwise lets an aligned, max-width column keep its stale
     // size hint.  Give wrapped labels the exact width used by measure() before
     // asking them for their height.
-    const int available_column_width = column_width();
-    if (available_column_width > 0 && column_->width() != available_column_width)
-        column_->setFixedWidth(available_column_width);
     using empty_state_fit::Level;
     Level level = fit_level_;
     if (!auto_fit_) {
