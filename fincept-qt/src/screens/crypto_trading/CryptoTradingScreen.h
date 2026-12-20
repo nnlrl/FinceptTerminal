@@ -38,7 +38,7 @@ class AutoLoadPane;
 namespace fincept::screens::crypto {
 class CryptoTickerBar;
 class CryptoWatchlist;
-class CryptoChart;
+class CryptoChartPanel;
 class CryptoOrderEntry;
 
 class CryptoBottomPanel;
@@ -225,7 +225,7 @@ class CryptoTradingScreen : public QWidget, public IStatefulScreen, public IGrou
     // ── Sub-widgets ──
     crypto::CryptoTickerBar* ticker_bar_ = nullptr;
     crypto::CryptoWatchlist* watchlist_ = nullptr;
-    crypto::CryptoChart* chart_ = nullptr;
+    crypto::CryptoChartPanel* chart_ = nullptr;
     crypto::CryptoOrderEntry* order_entry_ = nullptr;
     ui::market::MarketOrderBook* orderbook_ = nullptr;
     crypto::CryptoBottomPanel* bottom_panel_ = nullptr;

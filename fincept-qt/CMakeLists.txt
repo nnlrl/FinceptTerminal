@@ -2098,6 +2098,7 @@ set(SCREEN_SOURCES
     src/screens/crypto_trading/CryptoTickerBar.cpp
     src/screens/crypto_trading/CryptoWatchlist.cpp
     src/screens/crypto_trading/CryptoChart.cpp
+    src/screens/crypto_trading/CryptoChartPanel.cpp
     src/screens/crypto_trading/CryptoOrderEntry.cpp
     src/ui/market/MarketOrderBook.cpp
     src/screens/crypto_trading/CryptoBottomPanel.cpp
@@ -2777,6 +2778,7 @@ set_source_files_properties(
     src/services/web_scrape/WebScrapeService.cpp
     src/screens/crypto_trading/CryptoBottomPanel.cpp
     src/screens/crypto_trading/CryptoChart.cpp
+    src/screens/crypto_trading/CryptoChartPanel.cpp
     src/screens/crypto_trading/CryptoCredentials.cpp
     src/ui/market/MarketOrderBook.cpp
     src/screens/crypto_trading/CryptoOrderEntry.cpp
@@ -4091,6 +4093,7 @@ qt6_add_lupdate(FinceptTerminal
 
 # ── macOS bundle properties ───────────────────────────────────────────────────
 if(APPLE)
+    target_link_libraries(FinceptTerminal PRIVATE "-framework CoreFoundation")
     set_target_properties(FinceptTerminal PROPERTIES
         MACOSX_BUNDLE_GUI_IDENTIFIER    "${FINCEPT_EDITION_BUNDLE_ID}"
         MACOSX_BUNDLE_BUNDLE_NAME       "Fincept Terminal"

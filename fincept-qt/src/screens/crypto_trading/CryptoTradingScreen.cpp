@@ -16,7 +16,7 @@
 #include "datahub/DataHubMetaTypes.h"
 #include "screens/common/CommandRows.h"
 #include "screens/crypto_trading/CryptoBottomPanel.h"
-#include "screens/crypto_trading/CryptoChart.h"
+#include "screens/crypto_trading/CryptoChartPanel.h"
 #include "screens/crypto_trading/CryptoCredentials.h"
 #include "ui/market/MarketOrderBook.h"
 #include "screens/crypto_trading/CryptoOrderEntry.h"
@@ -324,7 +324,7 @@ void CryptoTradingScreen::setup_ui() {
     center_splitter->setHandleWidth(1);
     main_splitter->addWidget(center_splitter);
 
-    chart_ = new CryptoChart(center_splitter);
+    chart_ = new CryptoChartPanel(center_splitter);
     chart_->set_loading_text(tr("Loading %1 %2 candles from %3…")
                                  .arg(selected_symbol_, chart_->current_timeframe(), exchange_id_.toUpper()));
     center_splitter->addWidget(chart_);
@@ -386,7 +386,7 @@ void CryptoTradingScreen::setup_ui() {
     connect(bottom_panel_, &CryptoBottomPanel::close_all_positions_requested, this,
             [this](const QString&) { on_close_all_positions(); });
     // ── Never-blank panes: the chart plot and the book ask for data when shown ──
-    connect(chart_, &CryptoChart::feed_wanted, this, &CryptoTradingScreen::ensure_market_feed);
+    connect(chart_, &CryptoChartPanel::feed_wanted, this, &CryptoTradingScreen::ensure_market_feed);
     ob_pane_->set_feed_subscription([this]() { ensure_market_feed(std::exchange(ob_feed_retry_, false)); },
                                     [this]() { ob_feed_retry_ = ob_pane_->isVisible(); });
     // Python finished setting up while the setup page shows: load now.
@@ -419,7 +419,7 @@ void CryptoTradingScreen::setup_ui() {
     });
     connect(bottom_panel_, &CryptoBottomPanel::paper_retry_requested, this, &CryptoTradingScreen::load_portfolio);
 
-    connect(chart_, &CryptoChart::timeframe_changed, this, [this](const QString& tf) {
+    connect(chart_, &CryptoChartPanel::timeframe_changed, this, [this](const QString& tf) {
         // Bars of the old timeframe (on screen, or buffered from the WS) must not
         // be mixed into the new one: a 1m bar appended to a 1h series is a bogus
         // candle until the REST history replaces the set.

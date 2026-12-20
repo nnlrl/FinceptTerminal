@@ -20,7 +20,7 @@
 #include "core/session/ScreenStateManager.h"
 #include "core/symbol/SymbolContext.h"
 #include "screens/crypto_trading/CryptoBottomPanel.h"
-#include "screens/crypto_trading/CryptoChart.h"
+#include "screens/crypto_trading/CryptoChartPanel.h"
 #include "screens/crypto_trading/CryptoCredentials.h"
 #include "ui/market/MarketOrderBook.h"
 #include "screens/crypto_trading/CryptoOrderEntry.h"
