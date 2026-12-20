@@ -524,7 +524,10 @@ EmptyState::EmptyState(QWidget* parent) : QWidget(parent) {
     // The column's width and the fit follow the base font; re-fit once a change
     // has settled (never inside theme_changed — see ThemeManager::notifying()).
     connect(&ThemeManager::instance(), &ThemeManager::appearance_settled, this, [this]() {
-        column_->setMaximumWidth(fonts::font_px(0) * (compact_ ? 30 : 42));
+        // Compact changes the vertical density, not the readable width of a
+        // sentence.  A 30-character cap is too narrow for the Chinese copy in
+        // dashboard empty states and makes the last wrapped line look clipped.
+        column_->setMaximumWidth(fonts::font_px(0) * 42);
         glyph_->updateGeometry();
         if (technical_box_)
             technical_box_->setFixedHeight(es_technical_height());
@@ -878,7 +881,7 @@ void EmptyState::set_compact(bool compact) {
         return;
     compact_ = compact;
     glyph_->set_compact(compact);
-    column_->setMaximumWidth(fonts::font_px(0) * (compact ? 30 : 42));
+    column_->setMaximumWidth(fonts::font_px(0) * 42);
     refit(); // margins follow the mode
 }
 
@@ -1017,6 +1020,12 @@ void EmptyState::refit() {
     if (fitting_ || batching_)
         return;
     const QScopedValueRollback<bool> guard(fitting_, true);
+    // QBoxLayout otherwise lets an aligned, max-width column keep its stale
+    // size hint.  Give wrapped labels the exact width used by measure() before
+    // asking them for their height.
+    const int available_column_width = column_width();
+    if (available_column_width > 0 && column_->width() != available_column_width)
+        column_->setFixedWidth(available_column_width);
     using empty_state_fit::Level;
     Level level = fit_level_;
     if (!auto_fit_) {
@@ -1052,6 +1061,12 @@ void EmptyState::apply_fit() {
     es_set_shown(glyph_, glyph_->has_glyph() && full);
     es_set_shown(title_, has_title && stacked);
     es_set_shown(message_, !message_->text().isEmpty() && stacked);
+    if (stacked) {
+        if (has_title)
+            title_->setMinimumHeight(es_height_for(title_, column_width()));
+        if (!message_->text().isEmpty())
+            message_->setMinimumHeight(es_height_for(message_, column_width()));
+    }
     if (!note_->text().isEmpty() && stacked)
         note_->setMinimumHeight(es_height_for(note_, column_width()));
     es_set_shown(note_, !note_->text().isEmpty() && stacked);
