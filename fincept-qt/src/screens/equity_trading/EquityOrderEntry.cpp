@@ -1406,6 +1406,11 @@ void EquityOrderEntry::relayout_order_type_buttons() {
     const int columns = width() < 360 ? 2 : 4;
     for (int i = 0; i < 4; ++i)
         type_row_->addWidget(type_btns_[i], i / columns, i % columns);
+    // Clear the stretch left by the previous four-column arrangement before
+    // applying the current column count. Otherwise the hidden columns keep
+    // half of the row's width and the two visible buttons stay squeezed left.
+    for (int column = 0; column < 4; ++column)
+        type_row_->setColumnStretch(column, 0);
     for (int column = 0; column < columns; ++column)
         type_row_->setColumnStretch(column, 1);
 }
