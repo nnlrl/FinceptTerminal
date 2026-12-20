@@ -19,7 +19,9 @@
 #include <atomic>
 
 class QFrame;
+class QGridLayout;
 class QMenu;
+class QResizeEvent;
 class QToolButton;
 
 namespace fincept::screens::equity {
@@ -109,6 +111,7 @@ class EquityOrderEntry : public QWidget {
 
   protected:
     void changeEvent(QEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
     void showEvent(QShowEvent* event) override;
     void hideEvent(QHideEvent* event) override;
 
@@ -122,6 +125,7 @@ class EquityOrderEntry : public QWidget {
     void render_simulator_labels();
     void set_buy_side(bool is_buy);
     void set_order_type(int idx);
+    void relayout_order_type_buttons();
 
     // Shared entry validation for BOTH the focused submit and the broadcast
     // ("ALL") path. Returns false and paints the status line when the ticket is
@@ -171,6 +175,7 @@ class EquityOrderEntry : public QWidget {
 
     // Type buttons: MKT, LMT, SL, SL-L
     QPushButton* type_btns_[4] = {};
+    QGridLayout* type_row_ = nullptr;
     int active_type_ = 0;
 
     // Product type combo — rebuilt by configure_for_broker()

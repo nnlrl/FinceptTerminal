@@ -23,6 +23,7 @@
 #include <QMenu>
 #include <QMetaObject>
 #include <QPointer>
+#include <QResizeEvent>
 #include <QScrollArea>
 #include <QShortcut>
 #include <QSignalBlocker>
@@ -78,13 +79,21 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     scroll->setObjectName("eqOeScroll");
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
-    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    // The regular ticket controls reflow below. Keep a last-resort horizontal
+    // path for broker-specific labels instead of silently clipping them.
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     layout->addWidget(scroll, 1);
 
     auto* content = new QWidget;
     content->setObjectName("eqOeContent");
+    content->setMinimumSize(0, 0);
+    // The scroll viewport owns the ticket width. Ignoring the content size hint
+    // prevents a long row or button label from forcing an oversized child that
+    // would be painted past the right edge when the splitter is narrowed.
+    content->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     scroll->setWidget(content);
     auto* form = new QVBoxLayout(content);
+    form->setSizeConstraint(QLayout::SetNoConstraint);
     form->setContentsMargins(10, 10, 10, 10);
     form->setSpacing(8);
 
@@ -133,6 +142,8 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     buy_tab_->setProperty("active", true);
     buy_tab_->setCursor(Qt::PointingHandCursor);
     buy_tab_->setMinimumHeight(36);
+    buy_tab_->setMinimumWidth(0);
+    buy_tab_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     connect(buy_tab_, &QPushButton::clicked, this, [this]() { set_buy_side(true); });
     side_row->addWidget(buy_tab_, 1);
 
@@ -141,25 +152,31 @@ EquityOrderEntry::EquityOrderEntry(QWidget* parent) : QWidget(parent) {
     sell_tab_->setProperty("active", false);
     sell_tab_->setCursor(Qt::PointingHandCursor);
     sell_tab_->setMinimumHeight(36);
+    sell_tab_->setMinimumWidth(0);
+    sell_tab_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     connect(sell_tab_, &QPushButton::clicked, this, [this]() { set_buy_side(false); });
     side_row->addWidget(sell_tab_, 1);
     form->addLayout(side_row);
 
     // Order type toggle buttons
-    auto* type_row = new QHBoxLayout;
-    type_row->setSpacing(4);
+    type_row_ = new QGridLayout;
+    type_row_->setContentsMargins(0, 0, 0, 0);
+    type_row_->setHorizontalSpacing(4);
+    type_row_->setVerticalSpacing(4);
     const QString type_labels[] = {tr("MKT"), tr("LMT"), tr("SL-M"), tr("SL-L")};
     for (int i = 0; i < 4; ++i) {
         type_btns_[i] = new QPushButton(type_labels[i]);
         type_btns_[i]->setObjectName("eqOeTypeBtn");
         type_btns_[i]->setMinimumHeight(26);
+        type_btns_[i]->setMinimumWidth(0);
+        type_btns_[i]->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         type_btns_[i]->setCursor(Qt::PointingHandCursor);
         if (i == 0)
             type_btns_[i]->setProperty("active", true);
         connect(type_btns_[i], &QPushButton::clicked, this, [this, i]() { set_order_type(i); });
-        type_row->addWidget(type_btns_[i]);
     }
-    form->addLayout(type_row);
+    form->addLayout(type_row_);
+    relayout_order_type_buttons();
 
     // ── Symbol context ──────────────────────────────────────────────────────────
     symbol_label_ = new QLabel(QStringLiteral("%1 · %2").arg(current_symbol_, current_exchange_));
@@ -1372,6 +1389,25 @@ void EquityOrderEntry::set_broker_notice(const QString& title, const QString& de
         broker_blocked_ = block;
         set_send_locked(submit_locked_); // re-derive the send controls' enabled state
     }
+}
+
+void EquityOrderEntry::resizeEvent(QResizeEvent* event) {
+    QWidget::resizeEvent(event);
+    relayout_order_type_buttons();
+}
+
+void EquityOrderEntry::relayout_order_type_buttons() {
+    if (!type_row_)
+        return;
+
+    // Four labelled buttons need more room than a narrow ticket viewport can
+    // provide. Two columns keep every action visible instead of clipping the
+    // rightmost buttons when the splitter is dragged inward.
+    const int columns = width() < 360 ? 2 : 4;
+    for (int i = 0; i < 4; ++i)
+        type_row_->addWidget(type_btns_[i], i / columns, i % columns);
+    for (int column = 0; column < columns; ++column)
+        type_row_->setColumnStretch(column, 1);
 }
 
 void EquityOrderEntry::showEvent(QShowEvent* event) {
