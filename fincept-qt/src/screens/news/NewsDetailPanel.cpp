@@ -59,7 +59,7 @@ int panel_width() {
     return std::max(420, QFontMetrics(ui::fonts::font(-3)).horizontalAdvance(QString(66, QLatin1Char('M'))));
 }
 /// ISO 639-1 code of the UI language ("fr_FR" -> "fr"; Chinese keeps its script
-/// variant as Google's translator expects: "zh_CN" -> "zh-CN", "zh_TW" -> "zh-TW").
+/// variant: "zh_CN" -> "zh-CN", "zh_TW" -> "zh-TW").
 QString ndp_ui_language() {
     QString code = i18n::LanguageManager::instance().current_language();
     if (code.isEmpty())

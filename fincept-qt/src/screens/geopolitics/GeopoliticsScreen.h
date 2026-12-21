@@ -20,6 +20,8 @@
 #include <QVBoxLayout>
 #include <QWidget>
 
+#include <optional>
+
 namespace fincept::screens {
 
 class ConflictMonitorPanel;
@@ -81,6 +83,12 @@ class GeopoliticsScreen : public QWidget, public IStatefulScreen, public fincept
     void update_credits(double remaining, double used);
     void set_auto_refresh(bool on);
     void retranslateUi();
+    void render_event_error(const QString& message);
+    void render_event_preview();
+    void render_event_count();
+    std::optional<QString> event_error_;
+    int mapped_ = 0, loaded_ = -1, total_ = 0;
+    double last_balance_ = -1, last_cost_ = 0;
     void rebuild_legend(const QVector<services::geo::UniqueCategory>& cats);
     /// Colour the status-bar label (one stylesheet for every state).
     void set_status_color(const QString& color);
@@ -110,7 +118,7 @@ class GeopoliticsScreen : public QWidget, public IStatefulScreen, public fincept
     /// the filters' autocomplete and the Relations tab (free) while the paid
     /// reference lists are not loaded.
     void apply_page_reference(const QVector<services::geo::NewsEvent>& events, const QString& source);
-    void fill_category_combo(const QVector<services::geo::UniqueCategory>& cats);
+    void fill_category_combo(const QVector<services::geo::UniqueCategory>& cats, const QString& selected);
     /// Relations tab LOAD LIVE STATISTICS: the countries + categories lists (6 credits).
     void load_reference_stats();
     QPushButton* refresh_btn_ = nullptr; // ⟳ REFRESH · 3 CR (status bar, Monitor only)

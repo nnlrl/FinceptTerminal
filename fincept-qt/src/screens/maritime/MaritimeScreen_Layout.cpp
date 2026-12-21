@@ -9,6 +9,7 @@
 #include "core/session/ScreenStateManager.h"
 #include "no_auth/Config.h"
 #include "no_auth/placeholder/PlaceholderBadge.h"
+#include "screens/maritime/MaritimeCompletions.h"
 #include "screens/maritime/MaritimeScreen.h"
 #include "screens/maritime/MaritimeScreen_internal.h"
 #include "services/maritime/GeocodingService.h"
@@ -123,7 +124,8 @@ QWidget* MaritimeScreen::build_top_bar() {
     connect(plans_btn_, &QPushButton::clicked, this, [this]() { ui::billing::open_plans(this); });
     hl->addWidget(plans_btn_);
 
-    vessel_count_label_ = new QLabel(tr("— VESSELS"), bar);
+    vessel_count_label_ = new QLabel(bar);
+    set_prompt(vessel_count_label_, [] { return tr("— VESSELS"); });
     vessel_count_label_->setObjectName(QStringLiteral("mtVesselCount"));
     hl->addWidget(vessel_count_label_);
 
@@ -285,9 +287,7 @@ QWidget* MaritimeScreen::build_left_panel() {
     routes_state_ = new ui::EmptyState(routes_stack_);
     routes_state_->set_compact(true);
     routes_state_->set_alignment(Qt::AlignTop);
-    routes_state_->set_content(QStringLiteral("⇄"), tr("Trade corridors"),
-                               tr("Departure → destination port pairs of the loaded vessels, busiest first. Click "
-                                  "one to show only its vessels."));
+    render_routes_placeholder();
     routes_stack_->addWidget(routes_state_);
     routes_stack_->setCurrentWidget(routes_state_);
     vl->addWidget(routes_stack_, 1);
@@ -533,8 +533,8 @@ QWidget* MaritimeScreen::build_center_panel() {
         // Nothing loaded for this view: say so on the map and in the status bar,
         // and on a first visit (no saved map view) show the free reference layers.
         if (map_widget_ && rendered_vessels_.isEmpty())
-            map_widget_->set_overlay_message(tr("Vessels not loaded yet — 8 credits per area search"));
-        set_status(tr("NOT LOADED"), "muted");
+            set_map_prompt([] { return tr("Vessels not loaded yet — 8 credits per area search"); });
+        set_status(QT_TR_NOOP("NOT LOADED"), "muted");
         if (status_label_)
             status_label_->setToolTip(tr("Vessel positions are loaded on request (8 credits per area search)."));
         if (!restored_map_view_ && !layers_defaulted_) {
@@ -686,7 +686,7 @@ QWidget* MaritimeScreen::build_right_panel() {
         if (q.isEmpty())
             return;
         if (place_status_)
-            place_status_->setText(tr("Searching…"));
+            set_prompt(place_status_, [] { return tr("Searching…"); });
         place_req_ctx_ = q; // GeocodingService echoes the trimmed query as the context
         services::maritime::GeocodingService::instance().search(q);
     };
@@ -695,7 +695,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     // Results of an explicit search (Enter / SEARCH PLACES) also feed a completer
     // popup. No search-as-you-type: Nominatim's usage policy forbids client-side
     // autocomplete on its public API (and allows at most one request per second).
-    place_completer_model_ = new QStringListModel(this);
+    place_completer_model_ = new QStandardItemModel(this);
     place_completer_ = new QCompleter(place_completer_model_, this);
     place_completer_->setCaseSensitivity(Qt::CaseInsensitive);
     place_completer_->setCompletionMode(QCompleter::UnfilteredPopupCompletion);
@@ -705,13 +705,8 @@ QWidget* MaritimeScreen::build_right_panel() {
         popup->setStyleSheet(maritime_popup_ss());
     }
     // Picking a suggestion loads vessels for that place's bbox.
-    connect(place_completer_, QOverload<const QString&>::of(&QCompleter::activated), this, [this](const QString& text) {
-        for (const auto& p : place_results_) {
-            if (p.display_name == text) {
-                run_area_search(p.min_lat, p.max_lat, p.min_lng, p.max_lng);
-                return;
-            }
-        }
+    maritime_completion::on_pick<GeoPlace>(place_completer_, this, [this](const GeoPlace& p) {
+        run_area_search(p.min_lat, p.max_lat, p.min_lng, p.max_lng);
     });
     // Kept for hideEvent()'s stop(); never started (see above).
     place_debounce_ = new QTimer(this);
@@ -833,14 +828,14 @@ QWidget* MaritimeScreen::build_right_panel() {
         if (q.isEmpty())
             return;
         if (ports_status_)
-            ports_status_->setText(tr("Searching…"));
+            set_prompt(ports_status_, [] { return tr("Searching…"); });
         ports_req_ctx_ = PortsCatalog::name_context(q);
         PortsCatalog::instance().search_by_name(q);
     };
     connect(ports_query_edit_, &QLineEdit::returnPressed, this, run_name_search);
 
     // Live typeahead for ports — same pattern as place search.
-    ports_completer_model_ = new QStringListModel(this);
+    ports_completer_model_ = new QStandardItemModel(this);
     ports_completer_ = new QCompleter(ports_completer_model_, this);
     ports_completer_->setCaseSensitivity(Qt::CaseInsensitive);
     ports_completer_->setCompletionMode(QCompleter::UnfilteredPopupCompletion);
@@ -850,24 +845,22 @@ QWidget* MaritimeScreen::build_right_panel() {
         popup->setStyleSheet(maritime_popup_ss());
     }
     // Picking a port suggestion plots it on the map (amber pin) and flies there.
-    connect(ports_completer_, QOverload<const QString&>::of(&QCompleter::activated), this, [this](const QString& text) {
+    const auto plot_port = [this](const PortRecord& p) {
         if (!map_widget_)
             return;
-        for (const auto& p : port_results_) {
-            if (p.name == text) {
-                fincept::ui::MapPin pin;
-                pin.latitude = p.latitude;
-                pin.longitude = p.longitude;
-                pin.label = QString("%1 (%2)").arg(p.name, p.locode.isEmpty() ? p.country : p.locode);
-                pin.color = mt_marker_color(&ui::ThemeTokens::accent);
-                pin.radius = 6.0;
-                pin.id = -1;
-                map_widget_->add_pin(pin);
-                map_widget_->fly_to(p.latitude, p.longitude);
-                return;
-            }
-        }
-    });
+        // Add port pin on top of existing vessel pins; id=-1 keeps the port
+        // pin out of the pin_clicked dispatch (which expects vessel indices).
+        fincept::ui::MapPin pin;
+        pin.latitude = p.latitude;
+        pin.longitude = p.longitude;
+        pin.label = QString("%1 (%2)").arg(p.name, p.locode.isEmpty() ? p.country : p.locode);
+        pin.color = mt_marker_color(&ui::ThemeTokens::accent);
+        pin.radius = 6.0;
+        pin.id = -1;
+        map_widget_->add_pin(pin);
+        map_widget_->fly_to(p.latitude, p.longitude);
+    };
+    maritime_completion::on_pick<PortRecord>(ports_completer_, this, plot_port);
     ports_debounce_ = new QTimer(this);
     ports_debounce_->setSingleShot(true);
     ports_debounce_->setInterval(350);
@@ -876,7 +869,7 @@ QWidget* MaritimeScreen::build_right_panel() {
         if (q.size() < 3)
             return;
         if (ports_status_)
-            ports_status_->setText(tr("Searching…"));
+            set_prompt(ports_status_, [] { return tr("Searching…"); });
         ports_req_ctx_ = PortsCatalog::name_context(q);
         PortsCatalog::instance().search_by_name(q);
     });
@@ -901,11 +894,11 @@ QWidget* MaritimeScreen::build_right_panel() {
         const double mx_lng = area_max_lng_->value();
         if (mx_lat <= mn_lat || mx_lng <= mn_lng) {
             if (ports_status_)
-                ports_status_->setText(tr("Set a valid bbox in AREA SEARCH first."));
+                set_prompt(ports_status_, [] { return tr("Set a valid bbox in AREA SEARCH first."); });
             return;
         }
         if (ports_status_)
-            ports_status_->setText(tr("Searching…"));
+            set_prompt(ports_status_, [] { return tr("Searching…"); });
         ports_req_ctx_ = PortsCatalog::bbox_context(mn_lat, mx_lat, mn_lng, mx_lng);
         PortsCatalog::instance().search_by_bbox(mn_lat, mx_lat, mn_lng, mx_lng);
     });
@@ -930,7 +923,7 @@ QWidget* MaritimeScreen::build_right_panel() {
     // Click (or Enter) → drop an AMBER pin on the existing world map to
     // distinguish from the green vessel pins, then re-fit the camera. Was on
     // currentCellChanged, so arrow-keying the list flew the map on every row.
-    auto pick_port = [this](int row, int) {
+    auto pick_port = [this, plot_port](int row, int) {
         // Use the original result index even after sorting by a translated column.
         const auto* item = ports_table_->item(row, 0);
         bool ok = false;
@@ -938,17 +931,7 @@ QWidget* MaritimeScreen::build_right_panel() {
         if (!ok || index < 0 || index >= port_results_.size() || !map_widget_)
             return;
         const auto& p = port_results_[index];
-        // Add port pin on top of existing vessel pins; id=-1 keeps the port
-        // pin out of the pin_clicked dispatch (which expects vessel indices).
-        fincept::ui::MapPin pin;
-        pin.latitude = p.latitude;
-        pin.longitude = p.longitude;
-        pin.label = QString("%1 (%2)").arg(p.name, p.locode.isEmpty() ? p.country : p.locode);
-        pin.color = mt_marker_color(&ui::ThemeTokens::accent);
-        pin.radius = 6.0;
-        pin.id = -1;
-        map_widget_->add_pin(pin);
-        map_widget_->fly_to(p.latitude, p.longitude);
+        plot_port(p);
     };
     connect(ports_table_, &QTableWidget::cellClicked, this, pick_port);
     connect(ports_table_, &QTableWidget::cellActivated, this, pick_port);
@@ -1148,7 +1131,7 @@ void MaritimeScreen::fill_default_places() {
         place_table_->setItem(i, 1, new QTableWidgetItem(place_type_label(p.type)));
     }
     if (place_status_)
-        place_status_->setText(tr("Key shipping lanes — click one to load its vessels (8 credits)."));
+        set_prompt(place_status_, [] { return tr("Key shipping lanes — click one to load its vessels (8 credits)."); });
 }
 
 void MaritimeScreen::fill_default_ports() {
@@ -1176,6 +1159,6 @@ void MaritimeScreen::fill_default_ports() {
         ports_table_->setItem(i, 2, new QTableWidgetItem(tr("Top 20")));
     }
     if (ports_status_)
-        ports_status_->setText(tr("The 20 busiest container ports — click one to plot it (free)."));
+        set_prompt(ports_status_, [] { return tr("The 20 busiest container ports — click one to plot it (free)."); });
 }
 } // namespace fincept::screens

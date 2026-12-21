@@ -28,8 +28,12 @@ qa=fincept-qt/tests/manual/zh
 python3 "$qa/test_coverage.py"
 python3 .github/scripts/i18n/audit_zh.py > "$TMPDIR/inventory.json"
 python3 "$qa/walk_macos.py" fincept-qt/build/nnl192-noauth
-python3 "$qa/walk_macos.py" fincept-qt/build/nnl192-auth
+WALK_SMOKE_SHOTS=1 python3 "$qa/walk_macos.py" fincept-qt/build/nnl192-auth
 python3 "$qa/walk_macos.py" fincept-qt/build/nnl192-noauth --news
+# Optional. Point to an existing local runtime, no installation or download.
+for variant in noauth auth; do
+  python3 "$qa/walk_macos.py" "fincept-qt/build/nnl192-$variant" --local-news "$FINCEPT_RUNTIME_ROOT"
+done
 ```
 
 Each invocation prints its own scratch path first. Set `walk` to the first
@@ -75,6 +79,28 @@ generated scratch copies after preserving evidence.
   the two actual layouts, the driver widens the frame to expose every filter.
   Compare the expected IDs for market, region, priority, source search, empty
   and reset in both UI languages. Inspect the local RSS manager. The visible
-  UI uses cached synthetic answers. Actual outbound transport, revocation,
-  timeout, races and restart behavior have separate Qt tests. Real online
-  Google verification is independent and cannot be inferred from this run.
+  UI uses cached synthetic answers. Revocation, timeouts, races and restart
+  behavior have separate Qt tests.
+* With `WALK_SMOKE_SHOTS=1`, the regular smoke pass also records each window
+  after the timing interval. An obscured page is still unverified.
+* `--local-news` runs the production service with empty caches in two profiles.
+  The first has no runtime. The second links only the existing news-translation
+  directory and Python executable. Check the English, Chinese and French public
+  samples in the LOCAL log lines, including numbers, direction and attribution.
+  The no-auth build also checks the wire and opens details. The regular build
+  stays signed out and tests the detail widget separately. Confirm the original
+  summary, local translation on click, return to original and missing-model
+  failure with retry. Neither build sends translation requests to Google.
+
+### Geopolitics and maritime regression (NNL-203)
+
+Run `python3 fincept-qt/tests/manual/zh/walk_macos.py <regular-build> --geo-maritime`.
+This mode skips smoke and the window walk, forces Qt offscreen, and denies IP
+traffic. It creates the production widgets separately in a temporary QA process.
+It exercises category restoration before and after reference data arrives, HDX
+topics outside the presets, and language changes during failed searches.
+A nonzero exit or missing `GEO203 PASS` fails the run. These checks do not
+establish authenticated navigation, live AIS/event results or native layout.
+
+Set `QT_QPA_PLATFORM=offscreen` to keep other walk modes off the desktop as well.
+Report these runs as offscreen checks.

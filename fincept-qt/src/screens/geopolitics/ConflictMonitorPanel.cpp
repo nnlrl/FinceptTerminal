@@ -459,9 +459,9 @@ QWidget* ConflictMonitorPanel::build_top_categories_section(QWidget* parent) {
     stats_layout_->setSpacing(6);
     vl->addWidget(container);
 
-    // Transient empty-state — replaced by update_stats() once data arrives, so
-    // it is not cached for retranslate (would dangle after the layout is cleared).
+    // The guarded pointer clears when the first response replaces the placeholder.
     auto* empty = new QLabel(tr("Waiting for events…"), w);
+    waiting_categories_ = empty;
     empty->setObjectName("topcat_empty");
     empty->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-style:italic;")
                              .arg(ui::colors::TEXT_TERTIARY())
@@ -486,12 +486,12 @@ QWidget* ConflictMonitorPanel::build_hotspots_section(QWidget* parent) {
     hotspots_layout_->setSpacing(5);
     vl->addWidget(container);
 
-    // Transient empty-state (replaced by update_hotspots) — not cached.
     auto* empty = new QLabel(tr("Waiting for events…"), w);
     empty->setStyleSheet(QString("color:%1; font-size:%2px; font-family:%3; font-style:italic;")
                              .arg(ui::colors::TEXT_TERTIARY())
                              .arg(ui::fonts::SMALL.get())
                              .arg(ui::fonts::DATA_FAMILY()));
+    waiting_hotspots_ = empty;
     hotspots_layout_->addWidget(empty);
     return w;
 }
@@ -1048,6 +1048,11 @@ void ConflictMonitorPanel::retranslateUi() {
         field_date_lbl_->setText(tr("DATE"));
     if (field_source_lbl_)
         field_source_lbl_->setText(tr("SOURCE"));
+
+    if (waiting_categories_)
+        waiting_categories_->setText(tr("Waiting for events…"));
+    if (waiting_hotspots_)
+        waiting_hotspots_->setText(tr("Waiting for events…"));
 
     // Static placeholders / actions
     if (empty_state_)

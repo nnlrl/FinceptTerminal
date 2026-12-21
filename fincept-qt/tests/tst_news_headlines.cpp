@@ -63,7 +63,7 @@ class TestNewsHeadlines : public QObject {
         feed.url = "https://private.example/rss";
         NewsArticle article;
         article.feed_id = feed.article_feed_id();
-        article.headline = "聯準會維持利率不變";
+        article.headline = "美联储维持利率不变";
         QStringList requests;
         QList<NewsHeadlineService::Reply> replies;
         NewsHeadlineService service([&](QString text, QString target, auto reply) {
@@ -295,57 +295,50 @@ class TestNewsHeadlines : public QObject {
         QCOMPARE(requests.at(1), article.headline);
     }
 
-    void offline_headlines_survive_google_throttle_and_cache_the_pair() {
+    void offline_headlines_cache_the_pair() {
         NewsArticle article;
         article.feed_id = "korea-times";
         article.public_feed = true;
         article.lang = "en";
         article.headline = "P&G Korea pivots to bet on people in AI era";
         article.summary = "Not part of the automatic request";
-        int online = 0, local = 0;
-        NewsHeadlineService service([&](QString, QString, auto) { ++online; });
-        service.set_local_translator([&](QString title, QString target, auto reply) {
+        int local = 0;
+        NewsHeadlineService service([&](QString title, QString target, auto reply) {
             QCOMPARE(title, article.headline);
             QCOMPARE(target, "zh-CN");
             ++local;
             reply(true, "宝洁韩国公司在人工智能时代转向人才投资", {});
         });
-        service.pause_requests(60000);
         service.request(article);
         QCOMPARE(service.lookup(article).lines(),
                  (QStringList{article.headline, "宝洁韩国公司在人工智能时代转向人才投资"}));
         service.request(article);
         QCOMPARE(local, 1);
-        QCOMPARE(online, 0);
     }
 
-    void offline_failure_falls_back_only_with_current_consent() {
+    void offline_failure_keeps_original_and_revocation_discards_late_success() {
         RSSFeed feed;
         feed.id = "custom-local";
         feed.url = "https://example.org/finance";
         NewsArticle a;
         a.feed_id = feed.article_feed_id();
         a.headline = "Fed holds rates steady";
-        int online = 0;
         NewsHeadlineService::Reply pending;
-        NewsHeadlineService service([&](QString, QString, auto cb) {
-            ++online;
-            cb(true, "美联储维持利率不变", "en");
-        });
-        service.set_local_translator([&](QString, QString, auto cb) { pending = cb; });
+        NewsHeadlineService service([&](QString, QString, auto cb) { pending = cb; });
         service.request(a);
         QVERIFY(!pending);
         QVERIFY(service.set_auto_translate(feed, true));
         service.request(a);
         QVERIFY(pending);
         QVERIFY(service.set_auto_translate(feed, false));
-        pending(false, {}, {});
-        QCOMPARE(online, 0);
+        pending(true, "美联储维持利率不变", {});
+        pending = {};
         QVERIFY(service.set_auto_translate(feed, true));
+        QCOMPARE(service.lookup(a).lines(), QStringList{a.headline});
         service.request(a);
+        QVERIFY(pending);
         pending(false, {}, {});
-        QCOMPARE(online, 1);
-        QCOMPARE(service.lookup(a).simplified, "美联储维持利率不变");
+        QCOMPARE(service.lookup(a).lines(), QStringList{a.headline});
         QVERIFY(service.set_auto_translate(feed, false));
     }
 
@@ -462,6 +455,22 @@ class TestNewsHeadlines : public QObject {
         QCOMPARE(title.lines(true), title.lines());
         NewsHeadlineService offline([](QString, QString, auto reply) { reply(false, {}, {}); });
         QCOMPARE(offline.request(article).lines(), QStringList{article.headline});
+    }
+
+    void traditional_headline_does_not_require_a_worker_language_tag() {
+        NewsArticle article;
+        article.public_feed = true;
+        article.feed_id = "taiwan";
+        article.headline = "聯準會維持利率不變";
+#ifdef Q_OS_MACOS
+        article.lang = "zh";
+#else
+        article.lang = "zh-TW";
+#endif
+        NewsHeadlineService service([](QString, QString target, auto reply) {
+            reply(true, target == "en" ? "Fed holds rates steady" : "美联储维持利率不变", {});
+        });
+        QCOMPARE(service.request(article).lines(), (QStringList{"Fed holds rates steady", "美联储维持利率不变"}));
     }
 
     void translation_detection_corrects_a_weak_local_guess() {

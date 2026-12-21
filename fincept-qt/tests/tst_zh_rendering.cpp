@@ -2,7 +2,12 @@
 // In the terminal also open Alternative Investments, switch to English and back,
 // then load an equity symbol in Pricer. Verify the current counts and a single IV
 // suffix after both quotes arrive, including when the chain was already cached.
+#include "screens/agent_config/AgentLabels.h"
+#include "screens/maritime/MaritimeCompletions.h"
 #include "services/geopolitics/GeopoliticsTypes.h"
+
+#include <QAbstractItemView>
+#include <QLineEdit>
 
 #include <QApplication>
 #include <QFontDatabase>
@@ -20,6 +25,77 @@ class TestZhRendering : public QObject {
     void initTestCase() {
         QVERIFY(zh_.load(QStringLiteral(FINCEPT_ZH_QM)));
         QVERIFY(qApp->installTranslator(&zh_));
+    }
+
+    void only_builtin_agent_labels_follow_the_ui_language() {
+        namespace labels = fincept::screens::agent_labels;
+        fincept::services::AgentInfo agent;
+        agent.id = "currency_strategist";
+        agent.provider = "local";
+        agent.name = "Currency & FX Strategist";
+        agent.category = "hedgeFundAgents";
+        agent.description = QStringLiteral("Analyzes FX pairs through rate differentials, carry, flow, and intervention "
+                                           "risk. Consumes rate paths from the central-bank analyst — does not produce them.");
+        agent.config["instructions"] = "You are an FX strategist.";
+        const auto original = agent;
+        QCOMPARE(labels::member(agent), QStringLiteral("外汇策略师 [对冲基金]"));
+        QCOMPARE(labels::selector(agent), QStringLiteral("[对冲基金] 外汇策略师"));
+        QVERIFY(labels::description(agent).contains(QStringLiteral("干预风险")));
+        QCOMPARE(agent.name, original.name);
+        QCOMPARE(agent.description, original.description);
+        QCOMPARE(agent.config, original.config);
+        QVERIFY(qApp->removeTranslator(&zh_));
+        const auto english = labels::name(agent);
+        const auto description = labels::description(agent);
+        QVERIFY(qApp->installTranslator(&zh_));
+        QCOMPARE(english, original.name);
+        QCOMPARE(description, original.description);
+        QCOMPARE(labels::name(agent), QStringLiteral("外汇策略师"));
+        agent.provider = "custom";
+        QCOMPARE(labels::name(agent), original.name);
+        QCOMPARE(labels::description(agent), original.description);
+        QCOMPARE(labels::category(agent), original.category);
+    }
+
+    void same_name_maritime_suggestions_retain_the_selected_coordinates() {
+        using namespace fincept::services::maritime;
+        using namespace fincept::screens::maritime_completion;
+        QStandardItemModel model;
+        QCompleter chooser(&model);
+        chooser.setCompletionMode(QCompleter::UnfilteredPopupCompletion);
+        QLineEdit edit;
+        edit.setCompleter(&chooser);
+        edit.show();
+        edit.setFocus();
+        QTRY_VERIFY(edit.hasFocus());
+        edit.setText("B");
+        GeoPlace selected;
+        on_pick<GeoPlace>(&chooser, &edit, [&](const auto& place) { selected = place; });
+        populate<GeoPlace>(model, {{"Bay", "bay", 1, 2, 0, 2, 1, 3}, {"Bay", "bay", 41, -72, 40, 42, -73, -71}});
+        chooser.complete();
+        auto* popup = chooser.popup();
+        auto second = chooser.completionModel()->index(1, 0);
+        QVERIFY(second.data() != second.siblingAtRow(0).data());
+        popup->setCurrentIndex(second);
+        QTest::keyClick(popup, Qt::Key_Return);
+        QCOMPARE(edit.text(), "Bay");
+        QCOMPARE(selected.min_lat, 40.);
+        QCOMPARE(selected.max_lat, 42.);
+        QCOMPARE(selected.min_lng, -73.);
+        QCOMPARE(selected.max_lng, -71.);
+
+        PortRecord port;
+        on_pick<PortRecord>(&chooser, &edit, [&](const auto& value) { port = value; });
+        populate<PortRecord>(model, {{"Bay", "US", "USBAY", 1, 2}, {"Bay", "CA", "CABAY", 49, -123}});
+        chooser.complete();
+        second = chooser.completionModel()->index(1, 0);
+        QVERIFY(second.data().toString().contains("CABAY"));
+        popup->setCurrentIndex(second);
+        QTest::keyClick(popup, Qt::Key_Return);
+        QCOMPARE(edit.text(), "Bay");
+        QCOMPARE(port.locode, "CABAY");
+        QCOMPARE(port.latitude, 49.);
+        QCOMPARE(port.longitude, -123.);
     }
 
     void paper_confirmation_and_feed_controls_preserve_values() {

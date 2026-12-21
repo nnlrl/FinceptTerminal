@@ -2,12 +2,17 @@
 // Never type credentials or submit populated forms. Launch via walk_macos.py only.
 #include "app/DockScreenRouter.h"
 #include "app/WindowFrame.h"
+#include "auth/AuthManager.h"
 #include "auth/InactivityGuard.h"
+#include "screens/auth/LoginScreen.h"
 #include "core/i18n/LanguageManager.h"
 #include "no_auth/Config.h"
 #include "screens/common/ISectionLinked.h"
 #include "screens/news/NewsCommandBar.h"
 #include "screens/news/NewsDetailPanel.h"
+#include "screens/news/NewsDetailText.h"
+#include "services/news/NewsNlpService.h"
+#include <QRegularExpression>
 #include "screens/news/NewsFeedPanel.h"
 #include "screens/news/NewsScreen.h"
 #include "screens/news/dialogs/RssFeedManagerDialog.h"
@@ -423,6 +428,109 @@ struct Fixture {
     return ok;
 }
 
+// Exercise the production singleton without a signed-in account or a synthetic
+// translation transport. The signed-out build tests the detail widget in isolation.
+bool local_news(fincept::WindowFrame* frame, bool installed) {
+    using namespace fincept::services;
+    using namespace fincept::screens;
+    auto& service = NewsHeadlineService::instance();
+    QVector<NewsArticle> articles;
+    const auto add = [&](QString lang, QString title, QString url) {
+        NewsArticle a;
+        a.id = "local-" + lang;
+        a.feed_id = a.id;
+        a.public_feed = true;
+        a.lang = lang;
+        a.headline = title;
+        a.link = url;
+        a.source = a.id;
+        a.sort_ts = QDateTime::currentSecsSinceEpoch() - articles.size() * 60;
+        articles.append(a);
+    };
+    add("en", "Bank of Canada lowers policy rate to 2¼%", "https://www.bankofcanada.ca/2025/10/fad-press-release-2025-10-29/");
+    add("zh", "2025年10月份居民消费价格同比上涨0.2%", "https://www.stats.gov.cn/sj/zxfbhjd/202511/t20251109_1961826.html");
+    add("fr", "En septembre 2025, les prix à la consommation baissent de 1,0 % sur un mois et augmentent de 1,2 % sur un an",
+        "https://www.insee.fr/fr/statistiques/8655430");
+    articles.first().summary = "The Bank of Canada today reduced its target for the overnight rate by 25 basis points to 2.25%.";
+    for (const auto& a : articles) {
+        const auto cold = service.cached(a);
+        if (!cold.english.isEmpty() || !cold.simplified.isEmpty() || service.request(a).lines() != QStringList{a.headline})
+            return false;
+    }
+    const auto ready = [&] {
+        return std::all_of(articles.begin(), articles.end(), [&](const auto& a) {
+            const auto pair = service.lookup(a);
+            return !pair.english.isEmpty() && !pair.simplified.isEmpty();
+        });
+    };
+    for (int i = 0; i < (installed ? 600 : 20) && !ready(); ++i)
+        settle(100);
+    const QRegularExpression han(QStringLiteral("[\\x{3400}-\\x{9fff}]"));
+    for (const auto& a : articles) {
+        const auto pair = service.lookup(a);
+        std::fprintf(stderr, "LOCAL cold %s %s\n", qPrintable(a.lang), qPrintable(pair.lines(true).join(" | ")));
+        if (installed ? (!ready() || pair.english.contains(han) || !pair.simplified.contains(han) ||
+                         (a.lang == "en" && pair.english != a.headline) || (a.lang == "zh" && pair.simplified != a.headline))
+                      : pair.lines() != QStringList{a.headline})
+            return false;
+    }
+    NewsDetailText standalone([](const QString& text, const QString& target, auto reply) {
+        NewsNlpService::instance().translate_text(text, target, std::move(reply));
+    }, [] { return QStringLiteral("zh-CN"); });
+    QPointer<NewsDetailText> view = &standalone;
+    if constexpr (fincept::no_auth::kNoAuth) {
+        auto* router = frame->dock_router();
+        router->navigate("news", true);
+        settle(1200);
+        auto* page = router->screen_widget("news");
+        auto* feed = page ? page->findChild<NewsFeedPanel*>() : nullptr;
+        auto* panel = page ? page->findChild<NewsDetailPanel*>() : nullptr;
+        if (!feed || !panel)
+            return false;
+        for (int i = 0; i < 12 && feed->model()->rowCount() != articles.size(); ++i) {
+            emit NewsService::instance().articles_updated(articles);
+            settle(320);
+        }
+        for (auto it = articles.crbegin(); it != articles.crend(); ++it) {
+            const auto index = feed->model()->index_for_article(it->id);
+            if (!index.isValid())
+                return false;
+            feed->list_view()->clicked(index);
+            settle(320);
+            auto* title = panel->findChild<QLabel*>("newsDetailHeadline");
+            if (!exposed(title) || panel->current_article_link() != it->link ||
+                title->text().split('\n') != service.lookup(*it).lines(true) || !capture(page, "local/" + it->lang))
+                return false;
+            if (it->lang != "en")
+                panel->close_panel();
+        }
+        view = panel->findChild<NewsDetailText*>();
+    } else {
+        standalone.set_article(articles.first());
+        standalone.resize(520, 180);
+        standalone.show();
+        settle(200);
+    }
+    auto* button = view ? view->findChild<QPushButton*>() : nullptr;
+    auto* label = view ? view->findChild<QLabel*>() : nullptr;
+    if (!exposed(button) || !label || label->text() != articles.first().summary)
+        return false;
+    button->click();
+    for (int i = 0; i < 300 && view && !button->isEnabled(); ++i)
+        settle(100);
+    if (!view || !button->isEnabled() || !capture(view.data(), "local/result"))
+        return false;
+    std::fprintf(stderr, "LOCAL detail %s | %s\n", qPrintable(button->text()), qPrintable(label->text()));
+    if (installed) {
+        if (!label->text().contains(han) || !label->text().contains("2.25"))
+            return false;
+        button->click();
+    } else if (button->text() != QCoreApplication::translate("fincept::screens::NewsDetailText", "TRANSLATION FAILED — RETRY")) {
+        return false;
+    }
+    return label->text() == articles.first().summary && capture(view.data(), "local/original");
+}
+
 int walk() {
     if (!skip_setup())
         return 2;
@@ -444,6 +552,8 @@ int walk() {
     auto& manager = fincept::i18n::LanguageManager::instance();
     if (manager.current_language() != qEnvironmentVariable("WALK_EXPECT"))
         return 5;
+    if (qEnvironmentVariableIsSet("WALK_LOCAL"))
+        return local_news(frame, qEnvironmentVariableIntValue("WALK_LOCAL") == 1) ? 0 : 15;
     const auto language = qEnvironmentVariable("WALK_SWITCH");
     if constexpr (!fincept::no_auth::kNoAuth) {
         if (!account_walk(frame))
@@ -476,8 +586,15 @@ int walk() {
                    ? 0 : 7;
     }
     QPointer<fincept::DockScreenRouter> router = frame->dock_router();
-    if (!router)
+    const auto& auth = fincept::auth::AuthManager::instance();
+    if (!router || auth.is_authenticated() || auth.is_loading() || !auth.fincept_api_key().isEmpty() ||
+        frame->findChild<fincept::screens::LoginScreen*>())
         return 8;
+    for (const auto* id : {"profile", "support", "geopolitics", "maritime", "quantlib"}) {
+        if (router->all_screen_ids().contains(id) || router->screen_widget(id))
+            return 8;
+    }
+    std::fprintf(stderr, "NO_AUTH signed out, no key, no login screen or restricted docks\n");
     if (!language.isEmpty()) {
         router->navigate("settings", true);
         settle(600);

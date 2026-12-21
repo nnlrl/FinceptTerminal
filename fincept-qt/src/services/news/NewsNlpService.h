@@ -38,6 +38,7 @@ struct NewsEnrichment {
 // ── Service ─────────────────────────────────────────────────────────────────
 
 class NewsHeadlineService;
+class LocalHeadlineTranslator;
 
 class NewsNlpService : public QObject {
     Q_OBJECT
@@ -72,11 +73,13 @@ class NewsNlpService : public QObject {
     /// Find nearby infrastructure for a coordinate (OpenStreetMap Overpass).
     void nearby_infrastructure(double lat, double lon, int radius_km, InfraCallback cb);
 
-    /// Translate text to target language (Google's keyless gtx endpoint).
+    /// Translate a reader-selected detail locally. Never send it to an external service.
     void translate_text(const QString& text, const QString& target_lang, TranslateCallback cb);
 
   private:
     NewsNlpService();
+    void translate_local(const QString& text, const QString& target, TranslateCallback cb, bool detail);
+    LocalHeadlineTranslator* worker_ = nullptr;
     NewsHeadlineService* headlines_ = nullptr;
 
     struct CacheEntry {

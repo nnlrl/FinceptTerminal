@@ -55,7 +55,7 @@ void RssFeedManagerDialog::retranslateUi() {
     if (table_)
         table_->setHorizontalHeaderLabels(
             {tr("On"), tr("Type"), tr("Source"), tr("Name"), tr("URL"), tr("Category"), tr("Region"), tr("Tier")});
-    auto_translate_->setText(tr("Automatically send this feed’s headlines to Google Translate"));
+    auto_translate_->setText(tr("Automatically translate this feed’s headlines on this device"));
     if (add_btn_)
         add_btn_->setText(tr("Add Feed"));
     if (edit_btn_)
@@ -104,7 +104,7 @@ void RssFeedManagerDialog::build_ui() {
     table_->setColumnWidth(kColTier, 50);
     root->addWidget(table_, 1);
 
-    auto_translate_ = new QCheckBox(tr("Automatically send this feed’s headlines to Google Translate"), this);
+    auto_translate_ = new QCheckBox(tr("Automatically translate this feed’s headlines on this device"), this);
     auto_translate_->setObjectName("rssAutoTranslate");
     auto_translate_->setProperty("fincept_agent_risk", "account");
     root->addWidget(auto_translate_);

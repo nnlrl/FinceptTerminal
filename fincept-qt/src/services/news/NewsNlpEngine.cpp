@@ -8,7 +8,6 @@
 #include <QJsonArray>
 #include <QJsonValue>
 #include <QLocale>
-#include <QUrl>
 
 #include <algorithm>
 #include <cmath>
@@ -836,11 +835,6 @@ QString nlp_py_float_repr(double x) {
     return s;
 }
 
-/// urllib.parse.quote_plus().
-QString nlp_form_encode(const QString& value) {
-    return QString::fromLatin1(QUrl::toPercentEncoding(value).replace("%20", "+"));
-}
-
 /// Python truthiness of a JSON value.
 bool nlp_json_truthy(const QJsonValue& v) {
     switch (v.type()) {
@@ -1076,39 +1070,6 @@ std::optional<Translation> translate_without_request(const QString& text, const 
     if (detected == target && detected != QLatin1String("en"))
         return Translation{true, text, detected};
     return std::nullopt;
-}
-
-QString gtx_translate_url(const QString& source, const QString& target) {
-    return QStringLiteral("https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=") +
-           nlp_form_encode(source.isEmpty() ? QStringLiteral("auto") : source) + QStringLiteral("&tl=") +
-           nlp_form_encode(target);
-}
-
-std::optional<QPair<QString, QString>> parse_gtx_response(const QJsonDocument& doc) {
-    // [[["<translated>", "<original>", ...], ...], null, "<source lang>", ...]
-    if (!doc.isArray() || doc.array().isEmpty() || !doc.array().at(0).isArray())
-        return std::nullopt;
-    const QJsonArray data = doc.array();
-    QString translated;
-    for (const QJsonValue& seg : data.at(0).toArray()) {
-        if (!nlp_json_truthy(seg))
-            continue;
-        if (seg.isString()) { // seg[0] of a string is its first character
-            const QString s = seg.toString();
-            translated += s.left(pycompat::cp_at(s, 0) > 0xFFFF ? 2 : 1);
-            continue;
-        }
-        if (!seg.isArray())
-            return std::nullopt;
-        const QJsonValue first = seg.toArray().at(0);
-        if (!nlp_json_truthy(first))
-            continue;
-        if (!first.isString())
-            return std::nullopt;
-        translated += first.toString();
-    }
-    const QString detected = data.size() > 2 && data.at(2).isString() ? data.at(2).toString() : QStringLiteral("auto");
-    return QPair<QString, QString>{translated, detected};
 }
 
 QString overpass_query(double lat, double lon, qint64 radius_km) {

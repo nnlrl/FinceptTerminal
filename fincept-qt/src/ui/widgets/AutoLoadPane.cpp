@@ -710,10 +710,24 @@ void AutoLoadPane::on_setup_action(bool primary) {
     open_setup_link(setup_status_.link, this);
 }
 
+void AutoLoadPane::changeEvent(QEvent* event) {
+    QWidget::changeEvent(event);
+    if (event->type() != QEvent::LanguageChange || feed_mode_)
+        return;
+    if (const Slot* s = find_slot(key_); s && s->localized_error && state_ == State::Failed) {
+        show_error_page(*s);
+        update_status();
+    }
+}
+
 void AutoLoadPane::show_error_page(const Slot& s) {
-    EmptyState::Spec spec = s.has_error_page
-                                ? s.error_page
-                                : EmptyState::error_spec(s.last_error, s.last_error_title, QString(), s.last_error_details);
+    EmptyState::Spec spec;
+    if (s.localized_error)
+        spec = s.localized_error();
+    else if (s.has_error_page)
+        spec = s.error_page;
+    else
+        spec = EmptyState::error_spec(s.last_error, s.last_error_title, QString(), s.last_error_details);
     // The primary re-runs the load when it is the default RETRY (no host action) and
     // the host named no kind of its own for it.
     const bool default_retry = !s.has_error_page || !s.error_primary;
@@ -1432,6 +1446,7 @@ void AutoLoadPane::begin(bool automatic) {
     s.forced = false;
     s.refresh_failed = false;
     s.last_error.clear();
+    s.localized_error = {};
     s.last_error_details.clear();
     s.has_error_page = false;
     s.error_primary = nullptr;
@@ -1565,6 +1580,7 @@ void AutoLoadPane::deliver(quint64 request_id, const QJsonValue& payload, const 
     s.from_cache = false;
     s.refresh_failed = false;
     s.last_error.clear();
+    s.localized_error = {};
     s.last_error_details.clear();
     s.has_error_page = false;
     s.error_primary = nullptr;
@@ -1620,6 +1636,16 @@ void AutoLoadPane::deliver_partial(quint64 request_id, const QJsonValue& payload
         update_notice();
         update_status();
     }
+}
+
+void AutoLoadPane::fail_localized(quint64 request_id, ErrorPageFn page) {
+    if (!is_current(request_id) || !page)
+        return;
+    const auto spec = page();
+    auto& s = slot(current_key_);
+    if (!s.has_result)
+        s.localized_error = std::move(page);
+    fail_current(spec.message, spec.title, false, spec.technical);
 }
 
 void AutoLoadPane::fail(quint64 request_id, const QString& message, const QString& title) {

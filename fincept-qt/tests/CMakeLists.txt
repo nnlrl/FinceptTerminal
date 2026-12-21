@@ -144,6 +144,16 @@ fincept_add_test(tst_indicator_engine
 fincept_add_test(tst_market_data_requests
     tst_market_data_requests.cpp)
 
+# src/screens/crypto_trading/CryptoChartPanelLogic.h — pure candle timestamp
+# conversion and live-bar merge rules used by the KLine-backed crypto chart.
+fincept_add_test(tst_crypto_chart_panel_logic
+    tst_crypto_chart_panel_logic.cpp)
+
+# src/trading/brokers/alpaca/AlpacaHistoryLogic.h — bounded Alpaca history pages
+# request the newest rows and are normalized for chronological chart rendering.
+fincept_add_test(tst_alpaca_history_logic
+    tst_alpaca_history_logic.cpp)
+
 fincept_add_test(tst_equity_language tst_equity_language.cpp
     "${PROJECT_SOURCE_DIR}/src/services/equity/TechnicalIndicators.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/equity/EquityValuationModels.cpp")
@@ -483,6 +493,11 @@ fincept_add_test(tst_news_headlines
     "${PROJECT_SOURCE_DIR}/src/services/news/NewsHeadlineService.cpp"
     "${PROJECT_SOURCE_DIR}/src/services/news/NewsLanguage.cpp")
 target_link_libraries(tst_news_headlines PRIVATE Qt6::Network Qt6::Sql)
+if(APPLE)
+    foreach(target tst_news_headlines tst_news_search tst_news_surfaces tst_news_compact)
+        target_link_libraries(${target} PRIVATE "-framework CoreFoundation")
+    endforeach()
+endif()
 
 # src/services/news — language detection, ticker tagging, analytics maths.
 fincept_add_test(tst_news_nlp

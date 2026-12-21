@@ -29,3 +29,6 @@ Each ADR is a short markdown file. Number sequentially. Status is one of
 - [0006 — Defer QCoro until CI gate green on all three platforms](0006-defer-qcoro.md)
 - [0007 — Screens do not own caches (Phase 6 policy)](0007-screens-do-not-own-caches.md)
 - [0008 — Support a compile-time no-auth build](0008-no-auth-build.md)
+- [0011 — Localize the terminal separately from bilingual news headlines](0011-bilingual-news-headlines.md)
+- [0012 — Extend native Backtesting with shadow trading](0012-native-shadow-trading.md)
+- [0013 — Use the finest available backtest data and allow explicit aggregation](0013-backtest-aggregation.md)

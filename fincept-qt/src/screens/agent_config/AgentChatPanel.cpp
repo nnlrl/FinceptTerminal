@@ -3,6 +3,7 @@
 
 #include "core/events/EventBus.h"
 #include "core/logging/Logger.h"
+#include "screens/agent_config/AgentLabels.h"
 #include "services/agents/AgentService.h"
 #include "services/llm/LlmService.h"
 #include "services/llm/ProviderCatalog.h"
@@ -127,7 +128,7 @@ AgentChatPanel::AgentChatPanel(QWidget* parent) : QWidget(parent) {
         agent_selector_->clear();
         agent_selector_->addItem(tr("Default (global LLM)"), QString{});
         for (const auto& a : cached)
-            agent_selector_->addItem(QString("[%1] %2").arg(a.category, a.name), a.id);
+            agent_selector_->addItem(agent_labels::selector(a), a.id);
         agent_selector_->blockSignals(false);
     }
 
@@ -584,7 +585,7 @@ void AgentChatPanel::setup_connections() {
                 agent_selector_->clear();
                 agent_selector_->addItem(tr("Default (global LLM)"), QString{});
                 for (const auto& a : agents)
-                    agent_selector_->addItem(QString("[%1] %2").arg(a.category, a.name), a.id);
+                    agent_selector_->addItem(agent_labels::selector(a), a.id);
                 // Restore previous selection
                 int restore = 0;
                 if (!prev_id.isEmpty()) {
@@ -1279,6 +1280,8 @@ void AgentChatPanel::retranslateUi() {
         // Item 0 is the fixed "Default (global LLM)" entry (empty data role).
         if (agent_selector_->count() > 0 && agent_selector_->itemData(0).toString().isEmpty())
             agent_selector_->setItemText(0, tr("Default (global LLM)"));
+        for (const auto& a : services::AgentService::instance().cached_agents())
+            agent_selector_->setItemText(agent_selector_->findData(a.id), agent_labels::selector(a));
     }
     // Toggle buttons reflect on/off state — re-apply the matching label.
     if (route_toggle_)

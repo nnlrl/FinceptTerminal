@@ -46,7 +46,8 @@ LocalHeadlineTranslator::~LocalHeadlineTranslator() {
     }
 }
 
-void LocalHeadlineTranslator::translate(const QString& title, const QString& target, NewsHeadlineService::Reply reply) {
+void LocalHeadlineTranslator::translate(const QString& title, const QString& target,
+                                        NewsHeadlineService::Reply reply, bool detail) {
     if (cooldown_.isActive()) {
         reply(false, {}, {});
         return;
@@ -57,7 +58,7 @@ void LocalHeadlineTranslator::translate(const QString& title, const QString& tar
         watchdog_.start(15000);
     const auto id = ++next_id_;
     pending_.insert(id, std::move(reply));
-    const QJsonObject input{{"id", id}, {"title", title}, {"target", target}};
+    const QJsonObject input{{"id", id}, {"title", title}, {"target", target}, {"detail", detail}};
     if (worker_.write(QJsonDocument(input).toJson(QJsonDocument::Compact) + '\n') < 0)
         reset(true);
 }
@@ -80,7 +81,7 @@ void LocalHeadlineTranslator::reset(bool failed) {
     auto requests = std::exchange(pending_, {});
     if (failed) {
         cooldown_.start(60000);
-        LOG_WARN("NewsHeadlines", "Offline worker unavailable, using translation fallback");
+        LOG_WARN("NewsHeadlines", "Offline worker unavailable, keeping original text");
     }
     if (worker_.state() != QProcess::NotRunning)
         worker_.kill();

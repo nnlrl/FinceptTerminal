@@ -55,7 +55,8 @@ class NoAuthEntriesTest : public QObject {
                                              "intent.report_problem", "shell.logout", "settings.cloud_sync", "settings.security"})
             QCOMPARE(commands.contains(id), !kNoAuth);
 
-        for (const QString& id : QStringList{"billing.plans", "frame.toggle_chat_mode", "terminal.lock_now"}) {
+        for (const QString& id : QStringList{"billing.plans", "frame.toggle_chat_mode", "terminal.lock_now",
+                                             "toolbar.account", "help.enterprise"}) {
             QCOMPARE(commands.register_item({.id = "action:" + id, .title = id, .group = "action"}), !kNoAuth);
             QCOMPARE(commands.register_item({.id = "shortcut:" + id, .title = id, .group = "action",
                                             .args = {{"action_id", id}}}), !kNoAuth);

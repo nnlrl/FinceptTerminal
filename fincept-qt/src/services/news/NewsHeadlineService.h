@@ -43,8 +43,6 @@ class NewsHeadlineService : public QObject {
     Snapshot pending_writes() const { return pending_writes_; }
     static std::function<bool(const NewsArticle&)> cached_matcher(const QString& text, Snapshot pending = {});
     NewsHeadline request(const NewsArticle& article, Priority priority = Priority::Visible);
-    /// Only the network fallback is subject to the provider's Retry-After.
-    void set_local_translator(Translate translate) { local_ = std::move(translate); }
     void pause_requests(int delay_ms);
     NewsHeadline lookup(const NewsArticle& article) const;
 
@@ -83,7 +81,6 @@ class NewsHeadlineService : public QObject {
     quint64 next_token_ = 0;
     Snapshot pending_writes_;
     Translate translate_;
-    Translate local_;
     QCache<Key, NewsHeadline> entries_{4096};
     int timeout_ms_;
     QTimer pause_;

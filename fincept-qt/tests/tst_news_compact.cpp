@@ -21,7 +21,7 @@ using namespace fincept;
 using namespace fincept::screens;
 using namespace fincept::services;
 
-// The app binds the singleton to Google in NewsNlpService.cpp. Use the same
+// The app binds the singleton to the local model in NewsNlpService.cpp. Use the same
 // service with a controlled transport, without linking the network or account stack.
 static QMap<QString, NewsHeadlineService::Reply> pending;
 namespace fincept::services {

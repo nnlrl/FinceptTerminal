@@ -142,8 +142,10 @@ void HDXDataPanel::on_error(const QString& context, const QString& message) {
         return; // a newer search of this context is still out
     const quint64 id = pending_.take(ctx);
     if (id != 0)
-        pane_->fail(id, tr("HDX data could not be loaded: %1 — adjust the query or retry.")
-                            .arg(message.simplified().left(160)));
+        pane_->fail_localized(id, [reason = message.simplified().left(160)] {
+            return ui::EmptyState::error_spec(tr("HDX data could not be loaded: %1 — adjust the query or retry.")
+                                                  .arg(reason));
+        });
 }
 
 void HDXDataPanel::build_ui() {
@@ -515,11 +517,20 @@ void HDXDataPanel::explore_topic(const QString& topic) {
         return;
     set_active_view(2);
     country_combo_->setCurrentText(QString()); // topic search runs only with no country
-    const int idx = topic_combo_->findData(topic.trimmed(), Qt::UserRole, Qt::MatchFixedString);
-    if (idx >= 0)
-        topic_combo_->setCurrentIndex(idx);
+    // Relations can request categories outside the presets. Keep one transient item
+    // with the exact query as its data so SEARCH repeats the displayed topic.
+    const QString query = topic.trimmed();
+    const int preset_count = int(std::size(hdx_topics));
+    if (topic_combo_->count() > preset_count)
+        topic_combo_->removeItem(preset_count);
+    int idx = topic_combo_->findData(query);
+    if (idx < 0) {
+        idx = preset_count;
+        topic_combo_->addItem(pretty_category(QString(query).replace(' ', '_')), query);
+    }
+    topic_combo_->setCurrentIndex(idx);
     explorer_ctx_ = QStringLiteral("topic");
-    explorer_query_ = topic.trimmed();
+    explorer_query_ = topic_combo_->currentData().toString();
     search_now();
 }
 
@@ -713,6 +724,8 @@ void HDXDataPanel::retranslateUi() {
         int index = 0;
         for (const auto& topic : hdx_topics)
             topic_combo_->setItemText(index++, QCoreApplication::translate("HdxTopic", topic));
+        if (topic_combo_->count() > index)
+            topic_combo_->setItemText(index, pretty_category(topic_combo_->itemData(index).toString().replace(' ', '_')));
     }
     if (topic_lbl_)
         topic_lbl_->setText(tr("TOPIC:"));

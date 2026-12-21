@@ -444,7 +444,9 @@ WindowFrame::WindowFrame(int window_id, QWidget* parent, const WindowId& adopted
     // parent re-computed the stylesheet of every widget of all nine screens.
     auth_stack_ = new QStackedWidget(master_stack);
     master_stack->addWidget(auth_stack_);
-    setup_auth_screens();
+    // Keep the master stack positions stable without constructing sign-in or billing pages.
+    if constexpr (!no_auth::kNoAuth)
+        setup_auth_screens();
     phase_done("auth_screens");
 
     // ── Chat Mode ─────────────────────────────────────────────────────────────

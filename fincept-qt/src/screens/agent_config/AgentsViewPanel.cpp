@@ -2,6 +2,7 @@
 #include "screens/agent_config/AgentsViewPanel.h"
 
 #include "core/logging/Logger.h"
+#include "screens/agent_config/AgentLabels.h"
 #include "screens/agent_config/AgentProfileRows.h"
 #include "screens/agent_config/AgentResultFormat.h"
 #include "services/agents/AgentService.h"
@@ -1132,7 +1133,7 @@ void AgentsViewPanel::refresh_test_preview() {
     if (!test_empty_)
         return;
     const QString agent = selected_agent_idx_ >= 0 && selected_agent_idx_ < filtered_agents_.size()
-                              ? filtered_agents_[selected_agent_idx_].name
+                              ? agent_labels::name(filtered_agents_[selected_agent_idx_])
                               : tr("none selected");
     test_empty_->set_details({{tr("Agent"), agent}, {tr("Model"), llm_resolved_lbl_ ? llm_resolved_lbl_->text() : QString()}},
                              tr("WHAT WILL RUN"));
@@ -1221,8 +1222,11 @@ void AgentsViewPanel::setup_connections() {
                 const int prev = category_combo_->currentIndex();
                 category_combo_->clear();
                 category_combo_->addItem(tr("All Categories"), "");
-                for (const auto& cat : categories)
-                    category_combo_->addItem(QString("%1 (%2)").arg(cat.name).arg(cat.count), cat.name);
+                for (const auto& cat : categories) {
+                    category_combo_->addItem(QStringLiteral("%1 (%2)").arg(agent_labels::text(cat.name)).arg(cat.count),
+                                             cat.name);
+                    category_combo_->setItemData(category_combo_->count() - 1, cat.count, Qt::UserRole + 1);
+                }
                 if (prev >= 0 && prev < category_combo_->count())
                     category_combo_->setCurrentIndex(prev);
                 category_combo_->blockSignals(false);
@@ -1439,8 +1443,8 @@ void AgentsViewPanel::populate_agent_list(const QVector<services::AgentInfo>& ag
         agent_list_->clear();
         filtered_agents_ = agents;
         for (const auto& a : agents) {
-            auto* item = new QListWidgetItem(a.name);
-            item->setToolTip(a.description);
+            auto* item = new QListWidgetItem(agent_labels::name(a));
+            item->setToolTip(agent_labels::description(a));
             item->setData(Qt::UserRole, a.id);
             agent_list_->addItem(item);
         }
@@ -1492,8 +1496,8 @@ void AgentsViewPanel::on_agent_selected(int row) {
 }
 
 void AgentsViewPanel::load_agent_into_editor(const services::AgentInfo& agent) {
-    agent_name_label_->setText(agent.name);
-    agent_desc_label_->setText(agent.description);
+    agent_name_label_->setText(agent_labels::name(agent));
+    agent_desc_label_->setText(agent_labels::description(agent));
 
     // Restore the profile assignment for this agent in the combo
     const QString assigned_id = LlmProfileRepository::instance().get_assignment("agent", agent.id);
@@ -1612,7 +1616,7 @@ void AgentsViewPanel::delete_current_config() {
         return;
     // Deleting an agent config is irreversible and was a single unguarded click
     // right next to SAVE CONFIG.
-    const QString name = filtered_agents_[selected_agent_idx_].name;
+    const QString name = agent_labels::name(filtered_agents_[selected_agent_idx_]);
     if (QMessageBox::question(this, tr("Delete Agent"),
                               tr("Delete the agent configuration \"%1\"?\n\nThis cannot be undone.").arg(name),
                               QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
@@ -1819,11 +1823,24 @@ void AgentsViewPanel::retranslateUi() {
     if (result_hdr_)
         result_hdr_->setText(tr("RESULT"));
 
-    // agent_name_label_ holds the selected agent's name; only restore the static
-    // prompt when nothing is selected. The LLM profile combo / resolved label
-    // re-derive their text from data, so refresh the resolved pill.
-    if (agent_name_label_ && selected_agent_idx_ < 0)
+    // Relabel in place: reloading the editor here would discard unsaved instructions.
+    for (int i = 1; i < category_combo_->count(); ++i) {
+        const auto key = category_combo_->itemData(i).toString();
+        const auto count = category_combo_->itemData(i, Qt::UserRole + 1).toInt();
+        category_combo_->setItemText(i, QStringLiteral("%1 (%2)").arg(agent_labels::text(key)).arg(count));
+    }
+    for (int i = 0; i < filtered_agents_.size(); ++i) {
+        auto* item = agent_list_->item(i);
+        item->setText(agent_labels::name(filtered_agents_[i]));
+        item->setToolTip(agent_labels::description(filtered_agents_[i]));
+    }
+    if (selected_agent_idx_ >= 0 && selected_agent_idx_ < filtered_agents_.size()) {
+        const auto& agent = filtered_agents_[selected_agent_idx_];
+        agent_name_label_->setText(agent_labels::name(agent));
+        agent_desc_label_->setText(agent_labels::description(agent));
+    } else {
         agent_name_label_->setText(tr("Select an agent"));
+    }
     refresh_llm_pill();
 }
 

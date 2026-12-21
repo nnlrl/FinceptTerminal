@@ -73,7 +73,7 @@ NewsNlpService& NewsNlpService::instance() {
 NewsNlpService::NewsNlpService() {
     headlines_ = new NewsHeadlineService([this](const QString& title, const QString& target,
                                                 NewsHeadlineService::Reply reply) {
-        translate_text(title, target, std::move(reply));
+        translate_local(title, target, std::move(reply), false);
     });
     headlines_->setParent(this);
     const auto runtime = AppPaths::root() + QStringLiteral("/news-translation");
@@ -81,10 +81,7 @@ NewsNlpService::NewsNlpService() {
         const auto& runner = python::PythonRunner::instance();
         const auto script = runner.scripts_dir() + "/news_translate.py";
         if (QFileInfo::exists(script) && QFileInfo::exists(runner.python_path())) {
-            auto* worker = new LocalHeadlineTranslator(runner.python_path(), script, runtime, headlines_);
-            headlines_->set_local_translator([worker](const QString& title, const QString& target, auto reply) {
-                worker->translate(title, target, std::move(reply));
-            });
+            worker_ = new LocalHeadlineTranslator(runner.python_path(), script, runtime, headlines_);
         }
     }
 }
@@ -268,34 +265,15 @@ void NewsNlpService::translate_text(const QString& text, const QString& target_l
             Qt::QueuedConnection);
         return;
     }
-    const QString detected = news_nlp::detect_language(text);
-    HttpClient::Headers headers;
-    headers.insert("User-Agent", "Mozilla/5.0");
-    HttpClient::instance().post_form(
-        news_nlp::gtx_translate_url(source, target_lang), {{QStringLiteral("q"), text}},
-        [this, cb, text, detected](Result<QJsonDocument> result) {
-            const auto parsed = result.is_ok() ? news_nlp::parse_gtx_response(result.value())
-                                               : std::optional<QPair<QString, QString>>();
-            if (!parsed) {
-                // Both manual and automatic translations use the same endpoint.
-                // Honor a throttle before the failed request frees its queue slot.
-                if (HttpClient::response_status() == 429) {
-                    const int seconds = HttpClient::response_header("Retry-After").trimmed().toInt();
-                    const int delay_ms = seconds > 0 ? std::min(seconds, 86400) * 1000 : 60000;
-                    headlines_->pause_requests(delay_ms);
-                } else if (HttpClient::response_status() == 0) {
-                    headlines_->pause_requests(2000);
-                }
-                LOG_WARN("NewsNlpService",
-                         "Translation request failed: " + (result.is_err() ? QString::fromStdString(result.error())
-                                                                           : QStringLiteral("unexpected reply")));
-                cb(false, text, detected);
-                return;
-            }
-            cb(true, parsed->first.isEmpty() ? text : parsed->first,
-               parsed->second.isEmpty() ? detected : parsed->second);
-        },
-        this, headers, HttpClient::FormMode::Anonymous);
+    translate_local(text, target_lang, std::move(cb), true);
+}
+
+void NewsNlpService::translate_local(const QString& text, const QString& target, TranslateCallback cb, bool detail) {
+    if (worker_) {
+        worker_->translate(text, target, std::move(cb), detail);
+        return;
+    }
+    QMetaObject::invokeMethod(this, [cb = std::move(cb)] { cb(false, {}, {}); }, Qt::QueuedConnection);
 }
 
 } // namespace fincept::services

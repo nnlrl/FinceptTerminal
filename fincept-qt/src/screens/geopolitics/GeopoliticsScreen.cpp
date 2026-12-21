@@ -296,11 +296,8 @@ void GeopoliticsScreen::retranslateUi() {
         legend_title_->setText(tr("LEGEND"));
     if (category_combo_) {
         const auto& categories = have_categories_ ? last_categories_ : page_categories_;
-        const QSignalBlocker block(category_combo_);
-        const QString selected = category_combo_->currentData().toString();
-        fill_category_combo(categories);
-        if (selected.isEmpty())
-            category_combo_->setCurrentIndex(0);
+        category_combo_->setAccessibleName(tr("Filter by event category"));
+        fill_category_combo(categories, category_combo_->currentData().toString());
         rebuild_legend(categories);
     }
 
@@ -310,8 +307,22 @@ void GeopoliticsScreen::retranslateUi() {
     if (status_engine_lbl_)
         status_engine_lbl_->setText(tr("ENGINE:"));
 
-    // Dynamic state labels (status, credits, event count) reflect the most
-    // recent data fetch and are re-applied on the next refresh.
+    render_event_count();
+    if (last_balance_ >= 0)
+        update_credits(last_balance_, last_cost_);
+    else
+        credits_label_->setText(tr("CREDITS: —"));
+    auto* pane = monitor_panel_->events_pane();
+    pane->set_loading_text(tr("LOADING THE LATEST EVENTS…"));
+    configure_events_preview();
+    if (loaded_ == 0)
+        configure_no_match_state();
+    if (event_error_)
+        render_event_error(*event_error_);
+    else if (pane->state() == ui::AutoLoadPane::State::Preview)
+        render_event_preview();
+    else if (events_inflight_)
+        status_label_->setText(tr("LOADING..."));
 }
 
 void GeopoliticsScreen::connect_service() {
@@ -380,10 +391,8 @@ void GeopoliticsScreen::build_ui() {
         connect(pane, &ui::AutoLoadPane::state_changed, this, [this](ui::AutoLoadPane::State st) {
             if (st != ui::AutoLoadPane::State::Preview)
                 return;
-            monitor_panel_->set_map_message(tr("Events not loaded yet — LOAD EVENTS (3 credits) plots them here"));
-            status_label_->setText(tr("NOT LOADED"));
-            status_label_->setToolTip(tr("Events are loaded on request: LOAD EVENTS or ⟳ REFRESH (3 credits)."));
-            set_status_color(ui::colors::TEXT_SECONDARY());
+            event_error_.reset();
+            render_event_preview();
         });
         connect(pane->preview(), &ui::EmptyState::secondary_clicked, this, [this]() { on_tab_changed(1); });
         connect(monitor_panel_->no_match_state(), &ui::EmptyState::primary_clicked, this,
@@ -859,6 +868,7 @@ QString GeopoliticsScreen::events_view_key(int page) const {
 }
 
 void GeopoliticsScreen::start_events_request(quint64 id) {
+    event_error_.reset();
     events_request_id_ = id;
     last_request_key_ = events_view_key(requested_page_);
     // Opening the screen: the dashboard's copy of the unfiltered first page
@@ -895,6 +905,13 @@ void GeopoliticsScreen::start_events_request(quint64 id) {
     update_pager();
     GeopoliticsService::instance().fetch_events(applied_country_, applied_city_, applied_category_,
                                                 kGeoScreenEventsLimit, requested_page_);
+}
+
+void GeopoliticsScreen::render_event_preview() {
+    monitor_panel_->set_map_message(tr("Events not loaded yet — LOAD EVENTS (3 credits) plots them here"));
+    status_label_->setText(tr("NOT LOADED"));
+    status_label_->setToolTip(tr("Events are loaded on request: LOAD EVENTS or ⟳ REFRESH (3 credits)."));
+    set_status_color(ui::colors::TEXT_SECONDARY());
 }
 
 void GeopoliticsScreen::configure_events_preview() {
@@ -965,6 +982,25 @@ void GeopoliticsScreen::configure_no_match_state() {
                                              : (included ? tr("CLEAR FILTERS") : tr("CLEAR FILTERS (3 CREDITS)")));
 }
 
+void GeopoliticsScreen::render_event_count() {
+    if (loaded_ < 0) {
+        event_count_label_->setText(tr("0 EVENTS"));
+        return;
+    }
+    auto fmt_count = [](int n) -> QString {
+        if (n >= 1'000'000)
+            return QString::number(n / 1'000'000.0, 'f', 1) + "M";
+        if (n >= 1'000)
+            return QString::number(n / 1'000.0, 'f', 1) + "K";
+        return QString::number(n);
+    };
+    // "30 MAPPED / 100 LOADED · 1.2K TOTAL" — surfaces the API gap (most events
+    // arrive without lat/lng, so the map only ever shows the geocoded subset).
+    event_count_label_->setText(tr("%1 MAPPED / %2 LOADED").arg(fmt_count(mapped_), fmt_count(loaded_)));
+    event_count_label_->setToolTip(
+        tr("Events on map: %1\nEvents loaded: %2\nTotal in API: %3").arg(mapped_).arg(loaded_).arg(total_));
+}
+
 void GeopoliticsScreen::render_events_payload(const QJsonValue& payload, const QDateTime& as_of, bool from_cache) {
     const EventsPage page = geo_scr_page_from_json(payload.toObject());
     events_inflight_ = false;
@@ -978,18 +1014,11 @@ void GeopoliticsScreen::render_events_payload(const QJsonValue& payload, const Q
         if (ev.has_coords)
             ++mapped;
 
-    auto fmt_count = [](int n) -> QString {
-        if (n >= 1'000'000)
-            return QString::number(n / 1'000'000.0, 'f', 1) + "M";
-        if (n >= 1'000)
-            return QString::number(n / 1'000.0, 'f', 1) + "K";
-        return QString::number(n);
-    };
-    // "30 MAPPED / 100 LOADED · 1.2K TOTAL" — surfaces the API gap (most events
-    // arrive without lat/lng, so the map only ever shows the geocoded subset).
-    event_count_label_->setText(tr("%1 MAPPED / %2 LOADED").arg(fmt_count(mapped), fmt_count(shown)));
-    event_count_label_->setToolTip(
-        tr("Events on map: %1\nEvents loaded: %2\nTotal in API: %3").arg(mapped).arg(shown).arg(total));
+    event_error_.reset();
+    mapped_ = mapped;
+    loaded_ = shown;
+    total_ = total;
+    render_event_count();
     const QString color = mapped > 0 ? ui::colors::SUCCESS() : ui::colors::DANGER();
     const QColor clr(color);
     event_count_label_->setStyleSheet(
@@ -1065,7 +1094,7 @@ void GeopoliticsScreen::apply_page_reference(const QVector<NewsEvent>& events, c
 
     // Paid reference lists win wherever they are loaded.
     if (!have_categories_) {
-        fill_category_combo(page_categories_);
+        fill_category_combo(page_categories_, category_combo_->currentData().toString());
         rebuild_legend(page_categories_);
     }
     if (!have_countries_ && country_model_) {
@@ -1082,22 +1111,17 @@ void GeopoliticsScreen::apply_page_reference(const QVector<NewsEvent>& events, c
         relationship_panel_->set_page_statistics(page_countries_, page_categories_, page_event_count_, page_source_);
 }
 
-void GeopoliticsScreen::fill_category_combo(const QVector<UniqueCategory>& cats) {
-    if (!category_combo_)
-        return;
-    QString prev = category_combo_->currentData().toString();
-    if (prev.isEmpty())
-        prev = applied_category_;
+void GeopoliticsScreen::fill_category_combo(const QVector<UniqueCategory>& cats, const QString& selected) {
     const QSignalBlocker block(category_combo_);
     category_combo_->clear();
     category_combo_->addItem(tr("All Categories"), "");
     for (const auto& c : cats)
         category_combo_->addItem(
             QString("%1 (%2)").arg(services::geo::pretty_category(c.category)).arg(c.event_count), c.category);
-    if (!prev.isEmpty()) {
-        int idx = category_combo_->findData(prev);
+    if (!selected.isEmpty()) {
+        int idx = category_combo_->findData(selected);
         if (idx < 0) {
-            category_combo_->addItem(services::geo::pretty_category(prev), prev);
+            category_combo_->addItem(services::geo::pretty_category(selected), selected);
             idx = category_combo_->count() - 1;
         }
         category_combo_->setCurrentIndex(idx);
@@ -1207,6 +1231,8 @@ void GeopoliticsScreen::on_events_loaded(services::geo::EventsPage page) {
 void GeopoliticsScreen::update_credits(double remaining, double used) {
     if (!credits_label_ || remaining < 0)
         return;
+    last_balance_ = remaining;
+    last_cost_ = used;
     // Colour-coded so depletion is glanceable; fractional balances (0.35-credit
     // calls) used to be dropped entirely because they were parsed with toInt().
     const char* state = remaining < kGeoLowCredits ? "low" : (remaining < 100.0 ? "warn" : "ok");
@@ -1289,7 +1315,7 @@ void GeopoliticsScreen::on_categories_loaded(QVector<services::geo::UniqueCatego
         if (relationship_panel_)
             relationship_panel_->set_stats_loading(false);
     }
-    fill_category_combo(cats);
+    fill_category_combo(cats, category_combo_->currentData().toString());
     rebuild_legend(cats);
 }
 
@@ -1398,6 +1424,27 @@ void GeopoliticsScreen::on_error(const QString& context, const QString& message)
     // bar for the events feed the user is actually looking at.
     if (context != QStringLiteral("events"))
         return;
+    event_error_ = message;
+    render_event_error(message);
+    const bool out_of_credits = HttpClient::status_from_error(message.toStdString()) == 402;
+    if (out_of_credits)
+        update_credits(0, 0);
+    if (const quint64 id = std::exchange(events_request_id_, 0); id != 0) {
+        const auto reason = HttpClient::message_from_error(message.toStdString()).left(160);
+        monitor_panel_->events_pane()->fail_localized(id, [out_of_credits, reason] {
+            return ui::EmptyState::error_spec(
+                out_of_credits ? tr("Out of Fincept credits — loading events costs 3 credits. Top up or change "
+                                    "your plan (PLANS in the status bar), then retry.")
+                               : tr("Events could not be loaded: %1").arg(reason));
+        });
+    }
+    // A failed auto-refresh must not leave the flag set for the next manual apply.
+    auto_refresh_pending_ = false;
+    events_inflight_ = false;
+    update_pager();
+}
+
+void GeopoliticsScreen::render_event_error(const QString& message) {
     // "ERROR" alone told the user nothing and left the real cause in a log
     // file they can't see. Surface a short reason inline, the full text on
     // hover, and point at the retry that actually exists (APPLY FILTERS).
@@ -1417,25 +1464,12 @@ void GeopoliticsScreen::on_error(const QString& context, const QString& message)
         status_label_->setText(tr("OUT OF CREDITS"));
         status_label_->setToolTip(HttpClient::message_from_error(message.toStdString()));
         set_status_color(ui::colors::DANGER());
-        update_credits(0, 0);
     } else {
         const QString brief = message.simplified().left(72);
         status_label_->setText(brief.isEmpty() ? tr("ERROR") : tr("ERROR: %1").arg(brief));
-        status_label_->setToolTip(tr("%1\n\n%2\n\nClick APPLY FILTERS to retry.").arg(context, message));
+        status_label_->setToolTip(tr("%1\n\n%2\n\nClick APPLY FILTERS to retry.").arg(QStringLiteral("events"), message));
         set_status_color(ui::colors::DANGER());
     }
-    // Our own load failed: the pane shows the reason with RETRY in place of the
-    // table when nothing was on screen, else keeps the page ("refresh failed").
-    if (const quint64 id = std::exchange(events_request_id_, 0); id != 0)
-        monitor_panel_->events_pane()->fail(
-            id, http_status == 402 ? tr("Out of Fincept credits — loading events costs 3 credits. Top up or change "
-                                        "your plan (PLANS in the status bar), then retry.")
-                                   : tr("Events could not be loaded: %1")
-                                         .arg(HttpClient::message_from_error(message.toStdString()).left(160)));
-    // A failed auto-refresh must not leave the flag set for the next manual apply.
-    auto_refresh_pending_ = false;
-    events_inflight_ = false;
-    update_pager();
 }
 
 // ── IStatefulScreen ───────────────────────────────────────────────────────────
@@ -1444,6 +1478,8 @@ QVariantMap GeopoliticsScreen::save_state() const {
     QVariantMap state{{"tab_index", active_tab_}};
     if (country_edit_)
         state["country"] = country_edit_->text();
+    if (category_combo_)
+        state["category"] = category_combo_->currentData().toString();
     if (city_edit_)
         state["city"] = city_edit_->text();
     if (auto_refresh_btn_)
@@ -1464,6 +1500,8 @@ void GeopoliticsScreen::restore_state(const QVariantMap& state) {
         country_edit_->setText(state.value("country").toString());
     if (city_edit_ && state.contains("city"))
         city_edit_->setText(state.value("city").toString());
+    // Keep the raw id available even before the reference list arrives. Do not run a paid query.
+    fill_category_combo(have_categories_ ? last_categories_ : page_categories_, state.value("category").toString());
     set_auto_refresh(state.value("auto_refresh", false).toBool());
     if (monitor_panel_) {
         // Last map view (camera, basemap) and the categories hidden from it.

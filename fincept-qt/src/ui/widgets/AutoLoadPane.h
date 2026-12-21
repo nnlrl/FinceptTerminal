@@ -119,6 +119,7 @@ class AutoLoadPane : public QWidget {
     using RequirementCheckFn = std::function<RequirementStatus()>;
     /// A button handler of a host-built page (failure page actions, the setup page's secondary action).
     using ActionFn = std::function<void()>;
+    using ErrorPageFn = std::function<EmptyState::Spec()>;
     /// A clicked detail row of a host-built failure page: `index` into Spec::details, `key` its key.
     using DetailFn = std::function<void(int index, const QString& key)>;
     /// Feed mode: the pane wants the source; `is_retry` = asked again by RETRY /
@@ -305,6 +306,9 @@ class AutoLoadPane : public QWidget {
     void deliver_partial(quint64 request_id, const QJsonValue& payload);
     /// `title` defaults to "Could not load" (e.g. "Check the inputs" for a validation failure).
     void fail(quint64 request_id, const QString& message, const QString& title = QString());
+    /// Rebuild this view's RETRY page on language changes, without restarting the request.
+    /// Capture raw error data by value. The factory must have no side effects.
+    void fail_localized(quint64 request_id, ErrorPageFn page);
     /// Same, with technical `details` (a raw traceback, a long server message): the
     /// page shows the plain-language `message`; `details` sit behind its DETAILS
     /// button — collapsed, selectable, copyable, passed through log_scrub() before
@@ -426,6 +430,7 @@ class AutoLoadPane : public QWidget {
     void error_detail_clicked(int index, const QString& key);
 
   protected:
+    void changeEvent(QEvent* event) override;
     void showEvent(QShowEvent* e) override;
     void hideEvent(QHideEvent* e) override;
 
@@ -440,6 +445,7 @@ class AutoLoadPane : public QWidget {
         QString last_error_details; ///< technical text behind the page's DETAILS button
         bool has_error_page = false; ///< fail() with a host-built page: shown instead of the RETRY page
         EmptyState::Spec error_page;
+        ErrorPageFn localized_error;
         ActionFn error_primary;      ///< empty = RETRY
         ActionFn error_secondary;
         DetailFn error_detail;       ///< clickable detail rows of the host-built page

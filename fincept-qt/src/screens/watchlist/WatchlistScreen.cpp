@@ -81,6 +81,51 @@ class WlsPopupPressFilter final : public QObject {
     std::function<bool(const QPoint&)> fn_;
 };
 
+// Keep controls in their logical groups. A single-row minimum would make the
+// splitter wider than its dock, clipping the entire right edge of the detail pane.
+class WlsBar final : public QWidget {
+  public:
+    explicit WlsBar(QWidget* parent, int gap) : QWidget(parent) {
+        layout_->setContentsMargins(10, 4, 10, 4);
+        layout_->setSpacing(6);
+        first->setSpacing(gap);
+        second->setSpacing(gap);
+        layout_->addLayout(first);
+        layout_->addLayout(second);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    }
+
+    QSize minimumSizeHint() const override {
+        QSize size = QWidget::minimumSizeHint();
+        size.setWidth(qMax(first->minimumSize().width(), second->minimumSize().width()) + margins());
+        return size;
+    }
+
+    QHBoxLayout* first = new QHBoxLayout;
+    QHBoxLayout* second = new QHBoxLayout;
+
+  protected:
+    bool event(QEvent* event) override {
+        if (event->type() == QEvent::Resize || event->type() == QEvent::LayoutRequest) {
+            const int required = first->minimumSize().width() + second->minimumSize().width() +
+                                 layout_->spacing() + margins();
+            const auto direction = width() < required ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight;
+            if (layout_->direction() != direction) {
+                layout_->setDirection(direction);
+                updateGeometry();
+            }
+        }
+        return QWidget::event(event);
+    }
+
+  private:
+    int margins() const {
+        const auto m = layout_->contentsMargins();
+        return m.left() + m.right();
+    }
+    QBoxLayout* layout_ = new QBoxLayout(QBoxLayout::LeftToRight, this);
+};
+
 // ── Style builders (live theme tokens; never cached) ─────────────────────────
 
 QString wls_accent_btn_style() {
@@ -450,6 +495,7 @@ void WatchlistScreen::build_ui() {
     splitter_->addWidget(build_main_panel());
     detail_ = new WatchlistDetailPane(splitter_);
     detail_->set_model(model_);
+    detail_->setMinimumWidth(360); // chart presets and two KPI columns, including the scrollbar
     splitter_->addWidget(detail_);
     splitter_->setStretchFactor(0, 0);
     splitter_->setStretchFactor(1, 1);
@@ -527,12 +573,10 @@ QWidget* WatchlistScreen::build_sidebar() {
 // ── Main panel ───────────────────────────────────────────────────────────────
 
 QWidget* WatchlistScreen::build_top_bar() {
-    top_bar_ = new QWidget(main_panel_);
+    auto* bar = new WlsBar(main_panel_, 8);
+    top_bar_ = bar;
     top_bar_->setStyleSheet(wls_raised_bar_css());
-    top_bar_->setMinimumHeight(36);
-    auto* tl = new QHBoxLayout(top_bar_);
-    tl->setContentsMargins(14, 0, 10, 0);
-    tl->setSpacing(8);
+    auto* tl = bar->first;
 
     panel_title_ = new QLabel(top_bar_);
     tl->addWidget(panel_title_);
@@ -541,6 +585,7 @@ QWidget* WatchlistScreen::build_top_bar() {
     updated_label_ = new QLabel(top_bar_);
     tl->addWidget(updated_label_);
     tl->addStretch();
+    tl = bar->second;
 
     const auto view_btn = [this](const QString& view) {
         auto* b = new QPushButton(top_bar_);
@@ -574,12 +619,10 @@ QWidget* WatchlistScreen::build_top_bar() {
 }
 
 QWidget* WatchlistScreen::build_add_bar() {
-    add_bar_ = new QWidget(main_panel_);
+    auto* bar = new WlsBar(main_panel_, 6);
+    add_bar_ = bar;
     add_bar_->setStyleSheet(wls_add_bar_css());
-    add_bar_->setMinimumHeight(36);
-    auto* al = new QHBoxLayout(add_bar_);
-    al->setContentsMargins(14, 0, 10, 0);
-    al->setSpacing(6);
+    auto* al = bar->first;
 
     add_label_ = new QLabel(add_bar_);
     al->addWidget(add_label_);
@@ -630,11 +673,11 @@ QWidget* WatchlistScreen::build_add_bar() {
     remove_btn_->setProperty("fincept_agent_risk", "delete");
     connect(remove_btn_, &QPushButton::clicked, this, &WatchlistScreen::on_remove_stock);
     al->addWidget(remove_btn_);
-    al->addSpacing(12);
+    al = bar->second;
 
     filter_input_ = new QLineEdit(add_bar_);
     filter_input_->setClearButtonEnabled(true);
-    filter_input_->setMinimumHeight(26);
+    filter_input_->setMinimumSize(100, 26);
     connect(filter_input_, &QLineEdit::textChanged, this, [this](const QString& t) {
         proxy_->set_filter_text(t);
         if (!t.trimmed().isEmpty())
@@ -1041,12 +1084,14 @@ void WatchlistScreen::retranslateUi() {
     list_menu_btn_->setToolTip(tr("Import, export, duplicate, merge, backtest or delete this list"));
 
     add_label_->setText(tr("ADD:"));
-    add_input_->setPlaceholderText(tr("Tickers, e.g. AAPL, RELIANCE, VOD.L, EURUSD=X — or type a name and pick a match (Ctrl+N)"));
+    add_input_->setPlaceholderText(tr("Ticker or name"));
+    add_input_->setToolTip(tr("Tickers, e.g. AAPL, RELIANCE, VOD.L, EURUSD=X — or type a name and pick a match (Ctrl+N)"));
     add_btn_->setText(tr("ADD"));
     remove_btn_->setText(tr("REMOVE"));
     remove_btn_->setToolTip(tr("Remove the selected rows (Delete); undo from the message bar"));
-    filter_input_->setPlaceholderText(tr("Filter (Ctrl+F)"));
-    filter_input_->setToolTip(tr("Matches symbol, name, notes, group, sector, exchange"));
+    filter_input_->setPlaceholderText(tr("Filter"));
+    filter_input_->setToolTip(tr("Filter (Ctrl+F)") + QLatin1Char('\n') +
+                              tr("Matches symbol, name, notes, group, sector, exchange"));
     group_label_->setText(tr("GROUP"));
     for (int i = 0; i < group_box_->count(); ++i)
         group_box_->setItemText(i, watchlist_grouping_label(watchlist_grouping_from_key(group_box_->itemData(i).toString())));

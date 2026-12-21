@@ -15,6 +15,7 @@
 #include "network/http/HttpClient.h"
 #include "no_auth/Config.h"
 #include "no_auth/placeholder/PlaceholderBadge.h"
+#include "screens/maritime/MaritimeCompletions.h"
 #include "screens/maritime/MaritimeScreen.h"
 #include "screens/maritime/MaritimeScreen_internal.h"
 #include "services/billing/PlanAccess.h"
@@ -177,7 +178,7 @@ void MaritimeScreen::on_load_vessels() {
 void MaritimeScreen::run_area_search(double min_lat, double max_lat, double min_lng, double max_lng,
                                      bool filter_to_shapes) {
     if (max_lat <= min_lat || max_lng <= min_lng) {
-        set_status(tr("INVALID BBOX"), "amber");
+        set_status(QT_TR_NOOP("INVALID BBOX"), "amber");
         return;
     }
     // Reflect the bbox in the advanced spinners so the user can see / tweak
@@ -302,8 +303,10 @@ void MaritimeScreen::start_vessels_request(quint64 id) {
     const QString view = vessels_pane_->view();
     const auto it = views_.constFind(view);
     if (it == views_.constEnd()) {
-        vessels_pane_->fail(id, tr("Pick an area, a key shipping lane or the global view first."),
-                            tr("Nothing to load"));
+        vessels_pane_->fail_localized(id, [] {
+            return ui::EmptyState::error_spec(tr("Pick an area, a key shipping lane or the global view first."),
+                                              tr("Nothing to load"));
+        });
         return;
     }
     vessels_request_id_ = id;
@@ -313,7 +316,7 @@ void MaritimeScreen::start_vessels_request(quint64 id) {
         pending_history_imo_.clear();
     }
     if (!it->imo.isEmpty()) {
-        set_status(tr("LOADING HISTORY..."), "amber");
+        set_status(QT_TR_NOOP("LOADING HISTORY..."), "amber");
         show_map_loading(tr("LOADING HISTORY"));
         pending_history_imo_ = it->imo; // set first: a cached copy is answered synchronously
         MaritimeService::instance().get_vessel_history(it->imo, std::exchange(force_area_fetch_, false));
@@ -322,7 +325,7 @@ void MaritimeScreen::start_vessels_request(quint64 id) {
     auto_refresh_pending_ = false; // the AUTO timer sets it again right after do_refresh()
     pending_global_sample_ = it->global;
     filter_to_shapes_ = it->shapes;
-    set_status(it->global ? tr("LOADING GLOBAL...") : tr("SEARCHING..."), "amber");
+    set_status(it->global ? QT_TR_NOOP("LOADING GLOBAL...") : QT_TR_NOOP("SEARCHING..."), "amber");
     show_map_loading(it->global ? tr("LOADING GLOBAL VESSELS") : tr("SEARCHING AREA"));
     // Before the call: a copy younger than 10 min is answered synchronously.
     expected_area_key_ = MaritimeService::area_request_key(it->params);
@@ -400,20 +403,16 @@ void MaritimeScreen::on_places_found(QVector<services::maritime::GeoPlace> place
 
     // Feed the typeahead completer and pop it open while the user is typing.
     if (place_completer_model_) {
-        QStringList names;
-        names.reserve(places.size());
-        for (const auto& p : places)
-            names << p.display_name;
-        place_completer_model_->setStringList(names);
-        if (!names.isEmpty() && place_query_edit_ && place_query_edit_->hasFocus())
+        maritime_completion::populate(*place_completer_model_, places);
+        if (!places.isEmpty() && place_query_edit_ && place_query_edit_->hasFocus())
             place_completer_->complete();
     }
 
     if (place_status_) {
         if (places.isEmpty())
-            place_status_->setText(tr("No places found."));
+            set_prompt(place_status_, [] { return tr("No places found."); });
         else
-            place_status_->setText(tr("%n result(s) — click a row to load vessels.", "", places.size()));
+            set_prompt(place_status_, [count = places.size()] { return tr("%n result(s) — click a row to load vessels.", "", count); });
     }
 }
 
@@ -444,7 +443,7 @@ void MaritimeScreen::on_places_error(const QString& context, const QString& mess
     if (context != place_req_ctx_)
         return;
     if (place_status_)
-        place_status_->setText(tr("Search failed: %1").arg(message));
+        set_prompt(place_status_, [message] { return tr("Search failed: %1").arg(message); });
 }
 
 bool MaritimeScreen::read_imo(QString* imo_out) {
@@ -456,9 +455,9 @@ bool MaritimeScreen::read_imo(QString* imo_out) {
     static const QRegularExpression kSevenDigits(QStringLiteral("^\\d{7}$"));
     if (!kSevenDigits.match(raw).hasMatch()) {
         search_result_card_->setVisible(false);
-        search_result_label_->setText(tr("IMO numbers are 7 digits (e.g. 9344745)."));
+        set_prompt(search_result_label_, [] { return tr("IMO numbers are 7 digits (e.g. 9344745)."); });
         search_result_label_->setVisible(true);
-        set_status(tr("INVALID IMO"), "amber");
+        set_status(QT_TR_NOOP("INVALID IMO"), "amber");
         return false;
     }
     *imo_out = raw;
@@ -471,7 +470,7 @@ void MaritimeScreen::on_search_vessel() {
         return;
     search_result_card_->setVisible(false);
     search_result_label_->setVisible(false);
-    set_status(tr("TRACKING..."), "amber");
+    set_status(QT_TR_NOOP("TRACKING..."), "amber");
     show_map_loading(tr("TRACKING VESSEL"));
     pending_track_imo_ = imo; // before the call: a cached copy is answered synchronously
     MaritimeService::instance().get_vessel_position(imo);
@@ -584,11 +583,10 @@ void MaritimeScreen::apply_vessels_page(VesselsPage page, bool global_sample) {
     // Routes first so the ROUTES stat reflects this load (not the previous one).
     rebuild_routes_from_vessels(page.vessels);
     populate_routes_table();
+    fleet_loaded_ = true;
     if (routes_stack_) {
         if (routes_.isEmpty()) {
-            routes_state_->set_content(QStringLiteral("⇄"), tr("No corridors in this load"),
-                                       tr("None of the loaded vessels reports both a departure and a destination "
-                                          "port. Load a busier area to see its trade corridors."));
+            render_routes_placeholder();
             routes_stack_->setCurrentWidget(routes_state_);
         } else {
             routes_stack_->setCurrentWidget(routes_table_);
@@ -599,9 +597,12 @@ void MaritimeScreen::apply_vessels_page(VesselsPage page, bool global_sample) {
     update_map(page.vessels.mid(0, kMtMapLimit), /*fit_camera=*/!auto_refresh_pending_);
     auto_refresh_pending_ = false;
     update_intelligence(region_total, rendered_vessels_.size());
-    if (map_widget_)
-        map_widget_->set_overlay_message(rendered_vessels_.isEmpty() ? tr("No vessel positions reported in this area")
-                                                                     : QString());
+    if (map_widget_) {
+        if (rendered_vessels_.isEmpty())
+            set_map_prompt([] { return tr("No vessel positions reported in this area"); });
+        else
+            set_map_prompt({});
+    }
 
     // "UPDATED:" = when the server produced this data. A cached copy (reopened
     // screen, repeated search — no credits spent) keeps its original time.
@@ -643,7 +644,7 @@ void MaritimeScreen::apply_vessels_page(VesselsPage page, bool global_sample) {
                        .arg(rendered_vessels_.size()),
                    "amber");
     } else {
-        set_status(tr("READY"), "positive");
+        set_status(QT_TR_NOOP("READY"), "positive");
     }
     if constexpr (no_auth::kNoAuth) {
         const QString source = page.meta.value(QStringLiteral("source_name")).toString();
@@ -694,7 +695,7 @@ void MaritimeScreen::on_vessel_found(VesselData vessel) {
         }
         map_widget_->fly_to(vessel.latitude, vessel.longitude);
     }
-    set_status(tr("READY"), "positive");
+    set_status(QT_TR_NOOP("READY"), "positive");
 }
 
 void MaritimeScreen::on_error(const QString& context, const QString& message) {
@@ -704,7 +705,7 @@ void MaritimeScreen::on_error(const QString& context, const QString& message) {
     if (context == QLatin1String("health")) {
         LOG_WARN("Maritime", QString("Health check failed: %1").arg(message));
         if (source_value_)
-            source_value_->setText(tr("UNAVAILABLE"));
+            set_prompt(source_value_, [] { return tr("UNAVAILABLE"); });
         return;
     }
     // error_occurred is service-wide: a dashboard tile's hub refresh failing must
@@ -723,13 +724,15 @@ void MaritimeScreen::on_error(const QString& context, const QString& message) {
             hide_map_loading();
             history_kpis_->hide();
             history_chart_->hide();
-            history_empty_->setText(tr("No positions recorded for IMO %1.").arg(imo));
+            set_prompt(history_empty_, [imo] { return tr("No positions recorded for IMO %1.").arg(imo); });
             history_empty_->show();
             history_panel_->show();
-            set_status(tr("NO HISTORY"), "amber");
+            set_status(QT_TR_NOOP("NO HISTORY"), "amber");
             if (const quint64 id = std::exchange(vessels_request_id_, 0); id != 0)
-                vessels_pane_->fail(id, tr("The server has no positions recorded for IMO %1.").arg(imo),
-                                    tr("No voyage history"));
+                vessels_pane_->fail_localized(id, [imo] {
+                    return ui::EmptyState::error_spec(tr("The server has no positions recorded for IMO %1.").arg(imo),
+                                                      tr("No voyage history"));
+                });
             return;
         }
     } else if (context == QLatin1String("area_search")) {
@@ -743,44 +746,45 @@ void MaritimeScreen::on_error(const QString& context, const QString& message) {
     auto_refresh_pending_ = false;
     if (context == "vessel_position") {
         search_result_card_->setVisible(false);
-        search_result_label_->setText(tr("Error: %1").arg(message));
+        set_prompt(search_result_label_, [message] { return tr("Error: %1").arg(message); });
         search_result_label_->setVisible(true);
     } else if (context == "vessel_history") {
-        search_result_label_->setText(tr("History unavailable: %1").arg(message));
+        set_prompt(search_result_label_, [message] { return tr("History unavailable: %1").arg(message); });
         search_result_label_->setVisible(true);
     }
     const int http_status = HttpClient::status_from_error(message.toStdString());
     // An area search that failed leaves the map without vessels: say why on it.
-    QString note;
-    if (http_status == 401)
-        note = tr("Sign in to Fincept to load vessel positions");
-    else if (http_status == 402)
-        note = tr("Out of Fincept credits — a vessel area search costs 8 credits");
-    else if (http_status == 0)
-        note = tr("Vessel positions could not be loaded (network / timeout) — ⟳ REFRESH retries");
-    else
-        note = tr("Vessel search failed: %1").arg(HttpClient::message_from_error(message.toStdString()).left(80));
+    const auto note = [http_status, reason = HttpClient::message_from_error(message.toStdString()).left(80)] {
+        if (http_status == 401)
+            return tr("Sign in to Fincept to load vessel positions");
+        if (http_status == 402)
+            return tr("Out of Fincept credits — a vessel area search costs 8 credits");
+        if (http_status == 0)
+            return tr("Vessel positions could not be loaded (network / timeout) — ⟳ REFRESH retries");
+        return tr("Vessel search failed: %1").arg(reason);
+    };
     if (context == QLatin1String("area_search") && map_widget_ && rendered_vessels_.isEmpty())
-        map_widget_->set_overlay_message(note);
-    // The vessel list's pane: the failure + RETRY in the table's place when it
-    // has nothing to show, else the result stays and its status says so.
+        set_map_prompt(note);
     if (context == QLatin1String("area_search") || context == QLatin1String("vessel_history")) {
-        if (const quint64 id = std::exchange(vessels_request_id_, 0); id != 0)
-            vessels_pane_->fail(id,
-                                http_status == 402
-                                    ? fincept::billing::PlanAccess::instance().with_upgrade_note(
-                                          tr("Out of Fincept credits. Top up or change your plan (PLANS in the top "
-                                             "bar), then retry — a failed request is not charged."),
-                                          QStringLiteral("maritime"))
-                                    : note + QLatin1Char('.'),
-                                http_status == 402 ? tr("Out of Fincept credits") : QString());
+        if (const quint64 id = std::exchange(vessels_request_id_, 0); id != 0) {
+            vessels_pane_->fail_localized(id, [http_status, note] {
+                if (http_status != 402)
+                    return ui::EmptyState::error_spec(note() + QLatin1Char('.'));
+                return ui::EmptyState::error_spec(
+                    fincept::billing::PlanAccess::instance().with_upgrade_note(
+                        tr("Out of Fincept credits. Top up or change your plan (PLANS in the top "
+                           "bar), then retry — a failed request is not charged."),
+                        QStringLiteral("maritime")),
+                    tr("Out of Fincept credits"));
+            });
+        }
     }
     if (http_status == 402) {
         // Out of credits — a retry cannot help; say so and offer the plans.
-        set_status(tr("OUT OF CREDITS"), "negative");
+        set_status(QT_TR_NOOP("OUT OF CREDITS"), "negative");
         update_credits(0);
     } else {
-        set_status(tr("ERROR"), "negative");
+        set_status(QT_TR_NOOP("ERROR"), "negative");
     }
     if (status_label_)
         status_label_->setToolTip(QStringLiteral("[%1] %2").arg(context, message));
@@ -831,20 +835,16 @@ void MaritimeScreen::on_ports_found(QVector<services::maritime::PortRecord> port
     ports_table_->resizeColumnsToContents();
 
     if (ports_completer_model_) {
-        QStringList names;
-        names.reserve(ports.size());
-        for (const auto& p : ports)
-            names << p.name;
-        ports_completer_model_->setStringList(names);
-        if (!names.isEmpty() && ports_query_edit_ && ports_query_edit_->hasFocus())
+        maritime_completion::populate(*ports_completer_model_, ports);
+        if (!ports.isEmpty() && ports_query_edit_ && ports_query_edit_->hasFocus())
             ports_completer_->complete();
     }
 
     if (ports_status_) {
         if (ports.isEmpty())
-            ports_status_->setText(tr("No ports found."));
+            set_prompt(ports_status_, [] { return tr("No ports found."); });
         else
-            ports_status_->setText(tr("%n port(s) — click a row to plot.", "", ports.size()));
+            set_prompt(ports_status_, [count = ports.size()] { return tr("%n port(s) — click a row to plot.", "", count); });
     }
 }
 
@@ -856,7 +856,7 @@ void MaritimeScreen::on_ports_error(const QString& context, const QString& messa
     if (context != ports_req_ctx_)
         return;
     if (ports_status_)
-        ports_status_->setText(tr("Lookup failed: %1").arg(message));
+        set_prompt(ports_status_, [message] { return tr("Lookup failed: %1").arg(message); });
 }
 
 void MaritimeScreen::on_health_loaded(QJsonObject payload) {
@@ -864,7 +864,7 @@ void MaritimeScreen::on_health_loaded(QJsonObject payload) {
         if (payload.value(QStringLiteral("data")).toObject().value(QStringLiteral("mode")).toString() ==
             QStringLiteral("no_auth")) {
             if (source_value_) {
-                source_value_->setText(tr("LOCAL DATA"));
+                set_prompt(source_value_, [] { return tr("LOCAL DATA"); });
                 source_value_->setToolTip(tr("Fincept Marine API health checks are disabled in this build."));
                 mt_set_tone(source_value_, "positive");
             }
@@ -895,13 +895,14 @@ void MaritimeScreen::on_health_loaded(QJsonObject payload) {
                       : tr("The marine database is unreachable (%1); vessel searches will fail until it is back.")
                             .arg(db_status);
         }
+        prompts_.remove(source_value_);
         source_value_->setText(label);
         source_value_->setToolTip(tip);
         mt_set_tone(source_value_, db_ok ? "positive" : "amber");
     }
     // No vessels on the map and the server says it cannot serve any: say so there.
     if (!db_ok && map_widget_ && rendered_vessels_.isEmpty())
-        map_widget_->set_overlay_message(tr("The marine database is offline on the server — vessel data unavailable"));
+        set_map_prompt([] { return tr("The marine database is offline on the server — vessel data unavailable"); });
     if (records_value_) {
         const QString formatted = total > 0 ? QLocale().toString(total) : QStringLiteral("—");
         records_value_->setText(formatted);
@@ -974,7 +975,7 @@ void MaritimeScreen::clear_route_filter() {
         return;
     fill_fleet_table(fleet_vessels_, kMtRenderLimit);
     update_map(fleet_vessels_.mid(0, kMtMapLimit), /*fit_camera=*/true, /*update_stats=*/false);
-    set_status(tr("READY"), "positive");
+    set_status(QT_TR_NOOP("READY"), "positive");
 }
 
 void MaritimeScreen::update_intelligence(int region_total, int loaded) {
@@ -986,7 +987,7 @@ void MaritimeScreen::update_intelligence(int region_total, int loaded) {
         return QString::number(n);
     };
     // Headline badge + LOADED stat = vessels actually on the map (truthful).
-    vessel_count_label_->setText(tr("%1 VESSELS").arg(fmt(loaded)));
+    set_prompt(vessel_count_label_, [value = fmt(loaded)] { return tr("%1 VESSELS").arg(value); });
     if (stat_vessels_)
         stat_vessels_->setText(fmt(loaded));
     // IN REGION = server-reported total for the searched area (real, just bigger).
@@ -1204,18 +1205,20 @@ void MaritimeScreen::on_vessel_history(VesselHistoryPage page) {
     update_credits(page.remaining_credits);
     const auto& history = page.history;
     if (history.isEmpty()) {
-        set_status(tr("NO HISTORY"), "amber");
+        set_status(QT_TR_NOOP("NO HISTORY"), "amber");
         // Say it where the result would have been, not only in the status word.
         if (history_panel_ && history_empty_) {
             history_kpis_->hide();
             history_chart_->hide();
-            history_empty_->setText(tr("No positions recorded for IMO %1.").arg(requested_imo));
+            set_prompt(history_empty_, [requested_imo] { return tr("No positions recorded for IMO %1.").arg(requested_imo); });
             history_empty_->show();
             history_panel_->show();
         }
         if (const quint64 id = std::exchange(vessels_request_id_, 0); id != 0)
-            vessels_pane_->fail(id, tr("The server has no positions recorded for IMO %1.").arg(requested_imo),
-                                tr("No voyage history"));
+            vessels_pane_->fail_localized(id, [requested_imo] {
+                return ui::EmptyState::error_spec(tr("The server has no positions recorded for IMO %1.").arg(requested_imo),
+                                                  tr("No voyage history"));
+            });
         return;
     }
 

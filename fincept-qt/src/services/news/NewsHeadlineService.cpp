@@ -11,9 +11,33 @@
 #include <QCryptographicHash>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QLocale>
 #include <QPointer>
 
+#ifdef Q_OS_MACOS
+#include <CoreFoundation/CoreFoundation.h>
+#endif
+
 namespace fincept::services {
+
+static bool needs_simplified_translation(const QString& title, const QString& lang) {
+    if (QLocale(lang).script() == QLocale::TraditionalHanScript)
+        return true;
+#ifdef Q_OS_MACOS
+    // A generic zh feed can mix scripts. Only use the system transform as
+    // a detector. The local model still produces the translated headline.
+    const auto source = title.toCFString();
+    const auto copy = CFStringCreateMutableCopy(nullptr, 0, source);
+    const bool changed = CFStringTransform(copy, nullptr, CFSTR("Traditional-Simplified"), false) &&
+                         !CFEqual(copy, source);
+    CFRelease(copy);
+    CFRelease(source);
+    return changed;
+#else
+    Q_UNUSED(title);
+    return false;
+#endif
+}
 
 QStringList NewsHeadline::lines(bool with_original) const {
     QStringList result;
@@ -98,7 +122,7 @@ bool NewsHeadlineService::Key::allowed() const {
 
 QString NewsHeadlineService::Key::cache_key() const {
     const auto bytes = QJsonDocument(QJsonArray{feed_id, public_feed, original}).toJson(QJsonDocument::Compact);
-    return QStringLiteral("news:headline:v1:") +
+    return QStringLiteral("news:headline:local:v2:") +
            QString::fromLatin1(QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toHex());
 }
 
@@ -196,7 +220,7 @@ void NewsHeadlineService::prepare(const Key& key, const QString& lang, NewsHeadl
             const auto detected = news_lang::detect(key.original, lang).code;
             if (detected == QLatin1String("en"))
                 pair.english = key.original;
-            if (detected == QLatin1String("zh"))
+            if (detected == QLatin1String("zh") && !needs_simplified_translation(key.original, lang))
                 pair.simplified = key.original;
         }
         entries_.insert(key, new NewsHeadline(pair));
@@ -223,15 +247,14 @@ void NewsHeadlineService::enqueue(const Job& job, Priority priority) {
 }
 
 void NewsHeadlineService::dispatch() {
-    while (!stopping_ && (local_ || !pause_.isActive()) && active_.size() < 3 && !pending_.isEmpty()) {
+    while (!stopping_ && !pause_.isActive() && active_.size() < 3 && !pending_.isEmpty()) {
         const auto job = pending_.takeFirst();
         if (!job.first.allowed() || !entries_.contains(job.first)) {
             failures_.remove(job);
             continue;
         }
 
-        // HttpClient has an inactivity timeout. Bound total time as well, and
-        // identify each attempt so a late reply cannot finish its successor.
+        // A late worker reply must never finish a newer attempt.
         auto* deadline = new QTimer(this);
         deadline->setSingleShot(true);
         active_.insert(job, deadline);
@@ -248,25 +271,7 @@ void NewsHeadlineService::dispatch() {
         };
         connect(deadline, &QTimer::timeout, this, [reply] { reply(false, {}, {}); });
         deadline->start(timeout_ms_);
-        if (!local_) {
-            translate_(job.first.original, job.second, reply);
-            continue;
-        }
-        local_(job.first.original, job.second,
-               [self = QPointer(this), job, timer = QPointer(deadline), reply](
-                   bool ok, QString text, const QString& detected) {
-                   // The user may have revoked RSS consent while inference was running.
-                   if (!self || !timer || self->active_.value(job) != timer || self->stopping_ || !job.first.allowed())
-                       return;
-                   if (ok && !text.trimmed().isEmpty() && text.trimmed() != job.first.original.trimmed()) {
-                       reply(true, std::move(text), detected);
-                   } else if (self->pause_.isActive()) {
-                       reply(false, {}, {});
-                   } else {
-                       timer->start(self->timeout_ms_);
-                       self->translate_(job.first.original, job.second, reply);
-                   }
-               });
+        translate_(job.first.original, job.second, reply);
     }
 }
 

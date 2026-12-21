@@ -121,7 +121,7 @@ void MaritimeScreen::apply_theme() {
     // select their rules by objectName / "mtRole" / "tone".
     setStyleSheet(maritime_root_ss());
     if (status_label_)
-        set_status(tr("READY"), "positive");
+        set_status(QT_TR_NOOP("READY"), "positive");
     recolor_vessel_names();
 }
 
@@ -298,12 +298,45 @@ void MaritimeScreen::retranslateUi() {
     if (sb_refresh_cap_)
         sb_refresh_cap_->setText(tr("UPDATED:"));
     // sb_refresh_val_ holds the live last-update clock — don't reset it here.
-    // status_label_ reflects the last operation; re-apply the idle READY label.
-    if (status_label_)
-        set_status(tr("READY"), "positive");
+    // Preserve the operation, tone and any provider error in the tooltip.
+    if (status_label_ && status_source_) {
+        const bool same_tooltip = status_label_->toolTip() == status_label_->text();
+        status_label_->setText(tr(status_source_));
+        if (same_tooltip)
+            status_label_->setToolTip(status_label_->text());
+    }
 
-    // Detail-card rows + table cells + search-result labels are filled from
-    // live data and refresh on the next selection / fetch.
+    for (auto it = prompts_.cbegin(); it != prompts_.cend(); ++it)
+        it.key()->setText(it.value()());
+    if (map_widget_ && map_prompt_)
+        map_widget_->set_overlay_message(map_prompt_());
+    render_routes_placeholder();
+    if (vessels_pane_) {
+        const auto view = views_.constFind(vessels_pane_->view());
+        if (view != views_.cend())
+            configure_vessels_preview(*view);
+    }
+}
+
+void MaritimeScreen::set_prompt(QLabel* label, Prompt prompt) {
+    label->setText(prompt());
+    prompts_.insert(label, std::move(prompt));
+}
+
+void MaritimeScreen::set_map_prompt(Prompt prompt) {
+    map_prompt_ = std::move(prompt);
+    map_widget_->set_overlay_message(map_prompt_ ? map_prompt_() : QString());
+}
+
+void MaritimeScreen::render_routes_placeholder() {
+    if (fleet_loaded_)
+        routes_state_->set_content(QStringLiteral("⇄"), tr("No corridors in this load"),
+                                   tr("None of the loaded vessels reports both a departure and a destination "
+                                      "port. Load a busier area to see its trade corridors."));
+    else
+        routes_state_->set_content(QStringLiteral("⇄"), tr("Trade corridors"),
+                                   tr("Departure → destination port pairs of the loaded vessels, busiest first. Click "
+                                      "one to show only its vessels."));
 }
 
 void MaritimeScreen::show_map_loading(const QString& msg) {
@@ -322,7 +355,13 @@ void MaritimeScreen::hide_map_loading() {
         map_loader_->hide_loading();
 }
 
+void MaritimeScreen::set_status(const char* source, const char* tone) {
+    set_status(tr(source), tone);
+    status_source_ = source;
+}
+
 void MaritimeScreen::set_status(const QString& text, const char* tone) {
+    status_source_ = nullptr;
     if (!status_label_)
         return;
     status_label_->setText(text);

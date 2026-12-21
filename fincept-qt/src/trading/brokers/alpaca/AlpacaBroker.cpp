@@ -1,5 +1,7 @@
 #include "trading/brokers/alpaca/AlpacaBroker.h"
 
+#include "trading/brokers/alpaca/AlpacaHistoryLogic.h"
+
 #include "core/logging/Logger.h"
 #include "trading/adapter/BrokerEnumMap.h"
 #include "trading/brokers/BrokerClientOrderId.h"
@@ -7,6 +9,7 @@
 #include "trading/brokers/BrokerLogRedact.h"
 
 #include <QDateTime>
+
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QStringList>
@@ -475,7 +478,8 @@ ApiResponse<QVector<BrokerCandle>> AlpacaBroker::get_history(const BrokerCredent
         end = QDateTime::currentDateTimeUtc().toString("yyyy-MM-dd");
 
     QString url = data_url() + "/v2/stocks/" + symbol.toUpper() + "/bars" + "?timeframe=" + alpaca_tf +
-                  "&start=" + start + "&end=" + end + "&limit=500" + "&adjustment=split" + "&feed=iex" + "&sort=asc";
+                  "&start=" + start + "&end=" + end + "&limit=500" + "&adjustment=split" + "&feed=iex" +
+                  "&sort=" + QString::fromLatin1(alpaca_history::kHistorySort);
 
     auto resp = BrokerHttp::instance().get(url, data_headers);
     int64_t ts = now_ts();
@@ -505,6 +509,7 @@ ApiResponse<QVector<BrokerCandle>> AlpacaBroker::get_history(const BrokerCredent
         c.volume = b.value("v").toDouble();
         candles.append(c);
     }
+    alpaca_history::normalize_chronological(candles);
     return {true, candles, "", ts};
 }
 

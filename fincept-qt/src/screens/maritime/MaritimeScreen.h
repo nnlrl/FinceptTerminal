@@ -20,11 +20,13 @@
 #include <QLineEdit>
 #include <QPushButton>
 #include <QShowEvent>
-#include <QStringListModel>
+#include <QStandardItemModel>
 #include <QTableWidget>
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QWidget>
+
+#include <functional>
 
 class QStackedWidget;
 
@@ -87,6 +89,14 @@ class MaritimeScreen : public QWidget, public IStatefulScreen, public fincept::s
     /// Re-apply tr() lookups to every widget whose text we keep a handle to.
     /// Called from changeEvent() on QEvent::LanguageChange.
     void retranslateUi();
+    // Fixed screen labels only. Capture provider text and ids by value, translate only the surrounding UI.
+    using Prompt = std::function<QString()>;
+    void set_prompt(QLabel* label, Prompt prompt);
+    void set_map_prompt(Prompt prompt);
+    void render_routes_placeholder();
+    QHash<QLabel*, Prompt> prompts_;
+    Prompt map_prompt_;
+    bool fleet_loaded_ = false;
     QWidget* build_top_bar();
     QWidget* build_left_panel();
     QWidget* build_center_panel();
@@ -130,6 +140,7 @@ class MaritimeScreen : public QWidget, public IStatefulScreen, public fincept::s
     void do_refresh();
     /// `tone`: "positive" / "amber" / "negative" / "muted" (root-sheet colour rule).
     void set_status(const QString& text, const char* tone);
+    void set_status(const char* source, const char* tone);
     /// The global view: a world-bbox search whose result is spatially
     /// downsampled so the map fans out. Selects that pane view and runs it.
     void load_global_sample();
@@ -244,7 +255,7 @@ class MaritimeScreen : public QWidget, public IStatefulScreen, public fincept::s
     QString ports_req_ctx_;
     // Live typeahead: debounced geocoder search feeds a completer popup.
     QCompleter* place_completer_ = nullptr;
-    QStringListModel* place_completer_model_ = nullptr;
+    QStandardItemModel* place_completer_model_ = nullptr;
     QTimer* place_debounce_ = nullptr;
 
     // Right panel - area search (raw lat/long). Kept behind an "Advanced"
@@ -261,7 +272,7 @@ class MaritimeScreen : public QWidget, public IStatefulScreen, public fincept::s
     QLabel* ports_status_ = nullptr;
     QVector<services::maritime::PortRecord> port_results_;
     QCompleter* ports_completer_ = nullptr;
-    QStringListModel* ports_completer_model_ = nullptr;
+    QStandardItemModel* ports_completer_model_ = nullptr;
     QTimer* ports_debounce_ = nullptr;
     // Voyage endpoint port resolution: maps the expected PortsCatalog context
     // ("name:<port>") to the pin label to plot when its results arrive, so
@@ -278,6 +289,7 @@ class MaritimeScreen : public QWidget, public IStatefulScreen, public fincept::s
 
     // Status
     QLabel* status_label_ = nullptr;
+    const char* status_source_ = nullptr;
     QLabel* vessel_count_label_ = nullptr;
     QLabel* source_value_ = nullptr;  // status-bar SOURCE value (driven by /marine/health)
     QLabel* records_value_ = nullptr; // status-bar RECORDS value (db.total_records)

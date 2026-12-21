@@ -5,6 +5,7 @@
 #include <QComboBox>
 #include <QEvent>
 #include <QLabel>
+#include <QPointer>
 #include <QPushButton>
 #include <QSet>
 #include <QTableWidget>
@@ -79,6 +80,7 @@ class ConflictMonitorPanel : public QWidget {
     QLabel* map_title_ = nullptr;
     QLabel* basemap_cap_ = nullptr;
     QComboBox* map_type_combo_ = nullptr; // basemap selector in the map toolbar
+    QPointer<QLabel> waiting_categories_, waiting_hotspots_;
     QVector<fincept::services::geo::NewsEvent> events_; // the page on screen (map re-filters it)
     QSet<QString> hidden_categories_;
     QString map_message_; // set by the screen (errors); a local "nothing mapped" note otherwise

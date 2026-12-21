@@ -1,6 +1,6 @@
 #pragma once
 // News NLP rules: named entities, gazetteer geolocation, finance-tuned headline
-// sentiment, and the request/response handling of the translation (Google gtx) and
+// sentiment, script detection and request/response handling for
 // nearby-infrastructure (OpenStreetMap Overpass) lookups. Pure functions over shared
 // read-only tables — safe to call from any thread. NewsNlpService owns caching,
 // threading and the network calls.
@@ -102,12 +102,6 @@ struct Translation {
 /// The outcomes that need no request: blank text, source == target, or a non-Latin
 /// script that already is the target language. nullopt: ask the translator.
 std::optional<Translation> translate_without_request(const QString& text, const QString& source, const QString& target);
-
-/// Google's keyless web endpoint (client=gtx); the text goes in the form body as "q".
-QString gtx_translate_url(const QString& source, const QString& target);
-
-/// (translated text, detected source language) from a gtx reply; nullopt if malformed.
-std::optional<QPair<QString, QString>> parse_gtx_response(const QJsonDocument& doc);
 
 // ── Nearby infrastructure ───────────────────────────────────────────────────
 

@@ -2,6 +2,7 @@
 #include "screens/agent_config/TeamsViewPanel.h"
 
 #include "core/logging/Logger.h"
+#include "screens/agent_config/AgentLabels.h"
 #include "screens/agent_config/AgentProfileRows.h"
 #include "screens/agent_config/AgentResultFormat.h"
 #include "services/agents/AgentService.h"
@@ -475,8 +476,8 @@ void TeamsViewPanel::setup_connections() {
 void TeamsViewPanel::populate_available_agents(const QVector<services::AgentInfo>& agents) {
     available_list_->clear();
     for (const auto& a : agents) {
-        auto* item = new QListWidgetItem(QString("%1 [%2]").arg(a.name, a.category));
-        item->setToolTip(a.description);
+        auto* item = new QListWidgetItem(agent_labels::member(a));
+        item->setToolTip(agent_labels::description(a));
         available_list_->addItem(item);
     }
     available_count_->setText(QString::number(agents.size()));
@@ -491,16 +492,16 @@ void TeamsViewPanel::add_to_team(const services::AgentInfo& agent) {
         if (m.id == agent.id)
             return;
     team_members_.append(agent);
-    team_list_->addItem(QString("%1 [%2]").arg(agent.name, agent.category));
+    team_list_->addItem(agent_labels::member(agent));
     team_count_->setText(QString::number(team_members_.size()));
     update_leader_combo();
-    log_display_->append(QString("[+] Added %1").arg(agent.name));
+    log_display_->append(QString("[+] Added %1").arg(agent_labels::name(agent)));
 }
 
 void TeamsViewPanel::remove_from_team(int row) {
     if (row < 0 || row >= team_members_.size())
         return;
-    QString name = team_members_[row].name;
+    QString name = agent_labels::name(team_members_[row]);
     team_members_.removeAt(row);
     delete team_list_->takeItem(row);
     team_count_->setText(QString::number(team_members_.size()));
@@ -511,7 +512,7 @@ void TeamsViewPanel::remove_from_team(int row) {
 void TeamsViewPanel::update_leader_combo() {
     leader_combo_->clear();
     for (int i = 0; i < team_members_.size(); ++i)
-        leader_combo_->addItem(QString("%1. %2").arg(i + 1).arg(team_members_[i].name));
+        leader_combo_->addItem(QString("%1. %2").arg(i + 1).arg(agent_labels::name(team_members_[i])));
     update_team_state(); // every membership change (add / remove / load) passes here
 }
 
@@ -666,7 +667,7 @@ void TeamsViewPanel::run_team() {
         if (fresh_config.contains("instructions"))
             member["instructions"] = fresh_config["instructions"];
         members.append(member);
-        log_display_->append(QString("  [MEMBER] %1").arg(m.name));
+        log_display_->append(QString("  [MEMBER] %1").arg(agent_labels::name(m)));
     }
     tc["members"] = members;
     pending_request_id_ = services::AgentService::instance().run_team(q, tc);
@@ -845,6 +846,14 @@ void TeamsViewPanel::retranslateUi() {
     if (mode_desc_label_ && mode_combo_)
         mode_desc_label_->setText(mode_description(mode_combo_->currentData().toString()));
 
+    for (int i = 0; i < team_members_.size(); ++i) {
+        team_list_->item(i)->setText(agent_labels::member(team_members_[i]));
+        leader_combo_->setItemText(i, QStringLiteral("%1. %2").arg(i + 1).arg(agent_labels::name(team_members_[i])));
+    }
+    for (int i = 0; i < available_list_->count() && i < all_agents_.size(); ++i) {
+        available_list_->item(i)->setText(agent_labels::member(all_agents_[i]));
+        available_list_->item(i)->setToolTip(agent_labels::description(all_agents_[i]));
+    }
     // Center: available agents.
     if (available_title_)
         available_title_->setText(tr("AVAILABLE AGENTS"));

@@ -183,6 +183,10 @@ bool WindowFrame::route_secure_store_problem() {
 }
 
 void WindowFrame::on_auth_state_changed() {
+    if constexpr (no_auth::kNoAuth) {
+        enter_terminal_after_auth();
+        return;
+    }
     // Before anything else: an unreadable saved sign-in or PIN record is neither
     // "signed out" nor "no PIN" — show the blocked page, never login / PIN setup.
     if (route_secure_store_problem())
@@ -301,10 +305,6 @@ void WindowFrame::on_auth_state_changed() {
         // restore / update check / instrument warm-up even after CONTINUE FREE.
         enter_terminal_after_auth();
     } else {
-        if constexpr (no_auth::kNoAuth) {
-            enter_terminal_after_auth();
-            return;
-        }
         // Disable inactivity guard when logged out and drop the locked flag
         // so a subsequent login is not immediately router-blocked.
         auth::InactivityGuard::instance().set_enabled(false);
@@ -323,6 +323,8 @@ void WindowFrame::on_auth_state_changed() {
 // be seen by an unauthenticated user. Title is also reset by set_shell_visible
 // so the last-visited screen name does not leak.
 void WindowFrame::enter_auth_stack(int auth_index) {
+    if constexpr (no_auth::kNoAuth)
+        return;
     set_shell_visible(false);
     stack_->setCurrentIndex(0);
     auth_stack_->setCurrentIndex(auth_index);

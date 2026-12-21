@@ -10,6 +10,7 @@
 #include "core/logging/Logger.h"
 #include "core/session/ScreenStateManager.h"
 #include "mcp/server/McpHttpServer.h"
+#include "screens/agent_config/AgentLabels.h"
 #include "screens/agent_config/AgentPromptTemplates.h"
 #include "screens/agent_config/AgentRail.h"
 #include "screens/agent_config/AgentRunCommon.h"
@@ -296,7 +297,7 @@ void AgentConfigScreen::update_status() {
         for (const services::AgentInfo& a : services::AgentService::instance().cached_agents()) {
             if (a.id != agent_id)
                 continue;
-            selection = tr("AGENT %1").arg(a.name);
+            selection = tr("AGENT %1").arg(agent_labels::name(a));
             // The config's model: a plain id, or an object naming it.
             const QJsonValue mv = a.config.value(QStringLiteral("model"));
             QString m = mv.toString();

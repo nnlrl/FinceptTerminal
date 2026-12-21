@@ -22,6 +22,7 @@ using namespace fincept::services;
 
 // Keep the real title service, DataHub and news widgets. No account, provider,
 // external browser or translation endpoint is needed for this test.
+static NewsHeadlineService::Translate translate_title;
 static QMultiMap<QString, NewsHeadlineService::Reply> pending;
 namespace fincept::ui {
 bool motion_enabled() { return false; }
@@ -30,7 +31,12 @@ bool motion_enabled() { return false; }
 namespace fincept::services {
 NewsHeadlineService& NewsHeadlineService::instance() {
     static NewsHeadlineService service(
-        [](const QString& text, const QString& target, auto reply) { pending.insert(text + target, reply); });
+        [](const QString& text, const QString& target, auto reply) {
+            if (translate_title)
+                translate_title(text, target, std::move(reply));
+            else
+                pending.insert(text + target, reply);
+        });
     return service;
 }
 QStringList PortfolioService::held_symbols() { return {"PRIVATE_HOLDING"}; }
@@ -93,14 +99,14 @@ class TestNewsSurfaces : public QObject {
         LocalHeadlineTranslator worker(qEnvironmentVariable("FINCEPT_TEST_NEWS_PYTHON"),
                                        qEnvironmentVariable("FINCEPT_TEST_NEWS_SCRIPT"), runtime, nullptr);
         auto& service = NewsHeadlineService::instance();
-        service.set_local_translator([&](const QString& title, const QString& target, auto reply) {
+        translate_title = [&](const QString& title, const QString& target, auto reply) {
             if (!runtime.isEmpty())
                 worker.translate(title, target, std::move(reply));
             else
                 reply(true, target == "en" ? "Food trends" : "市场新闻", {});
-        });
+        };
         auto restore = qScopeGuard([&] {
-            service.set_local_translator({});
+            translate_title = {};
             datahub::DataHub::instance().publish("news:general", QVariant::fromValue(QVector<NewsArticle>{}));
         });
         widgets::NewsWidget tile;

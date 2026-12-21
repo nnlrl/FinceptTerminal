@@ -56,7 +56,7 @@ void NewsDetailText::show_original() {
     translated_ = false;
     text_->setText(original_.isEmpty() ? tr("No summary or article text available.") : original_);
     action_->setText(tr("TRANSLATE"));
-    action_->setToolTip(tr("Send the displayed summary and article text to Google Translate"));
+    action_->setToolTip(tr("Translate the displayed summary and article text on this device"));
     action_->setEnabled(!original_.isEmpty());
 }
 

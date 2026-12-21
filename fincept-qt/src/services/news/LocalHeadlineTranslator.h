@@ -12,7 +12,8 @@ class LocalHeadlineTranslator final : public QObject {
   public:
     LocalHeadlineTranslator(const QString& python, const QString& script, const QString& runtime, QObject* parent);
     ~LocalHeadlineTranslator() override;
-    void translate(const QString& title, const QString& target, NewsHeadlineService::Reply reply);
+    void translate(const QString& title, const QString& target, NewsHeadlineService::Reply reply,
+                   bool detail = false);
 
   private:
     void drain();

@@ -123,7 +123,7 @@ class TestNewsDetailText : public QObject {
         view.set_article(story);
         button->click();
         QCOMPARE(parts.size(), 1);
-        QVERIFY(parts.first().size() <= 4000);
+        QVERIFY(parts.first().size() <= 480);
         auto next = replies.takeFirst();
         next(true, "开头", {});
         QCOMPARE(label->text(), story.detail_text);
@@ -135,7 +135,7 @@ class TestNewsDetailText : public QObject {
         view.show();
         parts.clear();
         button->click();
-        while (!replies.isEmpty() && parts.size() < 10) {
+        while (!replies.isEmpty() && parts.size() < 128) {
             next = replies.takeFirst();
             next(true, "译文", {});
         }

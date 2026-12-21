@@ -45,12 +45,20 @@ class NewsDetailTranslation final {
     }
 
     void translate_part(qsizetype start, const QString& target, QString result) {
-        constexpr qsizetype limit = 4000;
+        constexpr qsizetype limit = 480;
         qsizetype end = std::min(start + limit, original_.size());
         if (end < original_.size()) {
-            const auto space = QStringView(original_).sliced(start, limit).lastIndexOf(QLatin1Char(' '));
-            if (space > limit / 2)
-                end = start + space + 1;
+            const auto part = QStringView(original_).sliced(start, limit);
+            auto boundary = part.lastIndexOf(QLatin1Char(' '));
+            for (qsizetype i = limit - 1; i > limit / 2; --i) {
+                if (QStringView(u"。！？\n").contains(part[i]) ||
+                    (part[i].isSpace() && QStringView(u".!?").contains(part[i - 1]))) {
+                    boundary = i;
+                    break;
+                }
+            }
+            if (boundary > limit / 2)
+                end = start + boundary + 1;
             else if (original_.at(end).isLowSurrogate())
                 --end;
         }
@@ -69,7 +77,7 @@ class NewsDetailTranslation final {
                 return;
             }
             if (original_.at(end - 1).isSpace() && !result.back().isSpace())
-                result += QLatin1Char(' ');
+                result += original_.at(end - 1);
             translate_part(end, target, std::move(result));
         };
         translate_(original_.mid(start, end - start), target, std::move(reply));

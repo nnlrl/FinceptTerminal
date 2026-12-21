@@ -2,6 +2,7 @@
 
 #include "screens/agent_config/AgentRail.h"
 
+#include "screens/agent_config/AgentLabels.h"
 #include "screens/agent_config/AgentRunCommon.h"
 #include "screens/agent_config/AgentRunListLogic.h"
 #include "services/agent_tasks/TaskRunService.h"
@@ -34,6 +35,8 @@ namespace fincept::screens {
 namespace ca = services::coding_agents;
 
 namespace agent_rail_detail {
+
+constexpr int kSearchRole = Qt::UserRole + 5;
 
 enum Tone { kDim = 0, kOk = 1, kWarn = 2, kDanger = 3, kBusy = 4, kAccent = 5 };
 
@@ -75,6 +78,7 @@ QStandardItem* rail_item(const QString& text, const QString& kind, const QString
                          int tone = kDim) {
     auto* it = new QStandardItem(text);
     it->setEditable(false);
+    it->setData(text, kSearchRole);
     it->setData(kind, AgentRail::kKindRole);
     it->setData(id, AgentRail::kIdRole);
     it->setData(chip, AgentRail::kChipRole);
@@ -185,6 +189,7 @@ AgentRail::AgentRail(QWidget* parent) : QWidget(parent) {
     proxy_ = new QSortFilterProxyModel(this);
     proxy_->setSourceModel(model_);
     proxy_->setRecursiveFilteringEnabled(true);
+    proxy_->setFilterRole(kSearchRole);
     proxy_->setFilterCaseSensitivity(Qt::CaseInsensitive);
     tree_ = new QTreeView(this);
     tree_->setObjectName(QStringLiteral("agentRailTree"));
@@ -361,11 +366,17 @@ void AgentRail::rebuild() {
             const QString cat = a.category.isEmpty() ? tr("Other") : a.category;
             QStandardItem* parent = categories.value(cat, nullptr);
             if (!parent) {
-                parent = rail_item(cat.toUpper(), QStringLiteral("category"), QStringLiteral("c:") + cat);
+                const QString label = a.category.isEmpty() ? cat : agent_labels::category(a);
+                parent = rail_item(label.toUpper(), QStringLiteral("category"), QStringLiteral("c:") + cat);
+                parent->setData(label + QLatin1Char(' ') + cat, kSearchRole);
                 categories.insert(cat, parent);
             }
-            auto* it = rail_item(a.name, QStringLiteral("agent"), a.id, a.provider.toUpper(), kDim);
-            it->setToolTip(a.description);
+            const auto name = agent_labels::name(a);
+            const auto provider = a.provider == QLatin1String("local") ? agent_labels::text(QStringLiteral("LOCAL"))
+                                                                       : a.provider.toUpper();
+            auto* it = rail_item(name, QStringLiteral("agent"), a.id, provider, kDim);
+            it->setToolTip(name + QLatin1Char('\n') + agent_labels::description(a));
+            it->setData(name + QLatin1Char(' ') + a.name, kSearchRole);
             parent->appendRow(it);
         }
         for (auto it = categories.cbegin(); it != categories.cend(); ++it) {

@@ -14442,7 +14442,7 @@ Configure in Settings &gt; LLM Configuration or the agent's LLM profile (AGENTS 
     </message>
     <message>
         <source>Find an agent, team, coding agent or run</source>
-        <translation>查找智能体、团队、Harness 或运行</translation>
+        <translation>查找智能体、团队、运行器或运行记录</translation>
     </message>
     <message>
         <source>BUILD</source>
@@ -14614,7 +14614,7 @@ Configure in Settings &gt; LLM Configuration or the agent's LLM profile (AGENTS 
     </message>
     <message>
         <source>%1/%2 CODING AGENTS READY</source>
-        <translation>%1/%2 个 Harness 已就绪</translation>
+        <translation>%1/%2 个运行器已就绪</translation>
     </message>
     <message>
         <source>Coding-agent run settings</source>
@@ -53757,8 +53757,8 @@ Threat: conflict, cyber, natural disasters, sanctions and market-wide breakdowns
         <translation>翻译</translation>
     </message>
     <message>
-        <source>Send the displayed summary and article text to Google Translate</source>
-        <translation>将当前显示的摘要和正文发送至 Google 翻译</translation>
+        <source>Translate the displayed summary and article text on this device</source>
+        <translation>在本机翻译当前显示的摘要和正文</translation>
     </message>
     <message>
         <source>TRANSLATING…</source>
@@ -83471,8 +83471,8 @@ Save the feed anyway?</source>
 <context>
     <name>fincept::screens::RssFeedManagerDialog</name>
     <message>
-        <source>Automatically send this feed’s headlines to Google Translate</source>
-        <translation>将该订阅源的新闻标题发送至 Google 自动翻译</translation>
+        <source>Automatically translate this feed’s headlines on this device</source>
+        <translation>在本机自动翻译该订阅源的新闻标题</translation>
     </message>
     <message>
         <source>Could not save the headline translation setting.</source>
@@ -89794,6 +89794,14 @@ Try a different country code or check the indicator is available</source>
     <message>
         <source>Import, export, duplicate, merge, backtest or delete this list</source>
         <translation>导入、导出、复制、合并、回测或删除此列表</translation>
+    </message>
+    <message>
+        <source>Ticker or name</source>
+        <translation>代码或名称</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>筛选</translation>
     </message>
     <message>
         <source>Tickers, e.g. AAPL, RELIANCE, VOD.L, EURUSD=X — or type a name and pick a match (Ctrl+N)</source>
@@ -181050,7 +181058,7 @@ Replace it with this terminal's server?</source>
     </message>
     <message>
         <source>AGENTS · TEAMS · HARNESSES</source>
-        <translation>智能体 · 团队 · Harness</translation>
+        <translation>智能体·团队·运行器</translation>
     </message>
     <message>
         <source>AGENTS</source>
@@ -187615,6 +187623,469 @@ Type $AAPL to link a ticker.</source>
     <message>
         <source>Expand all</source>
         <translation>全部展开</translation>
+    </message>
+</context>
+<context>
+    <name>BuiltinAgent</name>
+    <message>
+        <source>LOCAL</source>
+        <translation>本地</translation>
+    </message>
+    <message>
+        <source>EconomicAgents</source>
+        <translation>经济学流派</translation>
+    </message>
+    <message>
+        <source>GeopoliticsAgents</source>
+        <translation>地缘政治</translation>
+    </message>
+    <message>
+        <source>TraderInvestorsAgent</source>
+        <translation>投资大师</translation>
+    </message>
+    <message>
+        <source>finagent_core</source>
+        <translation>核心智能体</translation>
+    </message>
+    <message>
+        <source>hedgeFundAgents</source>
+        <translation>对冲基金</translation>
+    </message>
+    <message>
+        <source>analysis</source>
+        <translation>研究分析</translation>
+    </message>
+    <message>
+        <source>trading</source>
+        <translation>交易执行</translation>
+    </message>
+    <message>
+        <source>portfolio</source>
+        <translation>投资组合</translation>
+    </message>
+    <message>
+        <source>Currency &amp; FX Strategist</source>
+        <translation>外汇策略师</translation>
+    </message>
+    <message>
+        <source>Analyzes FX pairs through rate differentials, carry, flow, and intervention risk. Consumes rate paths from the central-bank analyst — does not produce them.</source>
+        <translation>结合利差、套息收益、资金流向和干预风险分析货币对。利率路径采用央行政策分析师的预测，不另行预测。</translation>
+    </message>
+    <message>
+        <source>Innovation &amp; Disruption Analyst</source>
+        <translation>创新与颠覆性技术分析师</translation>
+    </message>
+    <message>
+        <source>Evaluates specific technologies and companies against a documented disruption framework. Does not track institutional flow or macro cycles.</source>
+        <translation>依据已有的颠覆性创新分析框架评估具体技术和企业。研究范围不包括机构资金流向和宏观经济周期。</translation>
+    </message>
+    <message>
+        <source>Macro Cycle Analyst</source>
+        <translation>宏观周期分析师</translation>
+    </message>
+    <message>
+        <source>Identifies the business-cycle phase of a named economy from growth, labor, and inflation data — and maps it to sector-rotation implications. Does not forecast central bank rates or FX.</source>
+        <translation>利用经济增长、就业和通胀数据判断指定经济体所处的周期阶段，分析对行业轮动的影响。央行利率和汇率预测由其他分析师负责。</translation>
+    </message>
+    <message>
+        <source>Supply Chain Analyst</source>
+        <translation>供应链分析师</translation>
+    </message>
+    <message>
+        <source>Analyzes specific supply-chain chokepoints, freight rates, and input-cost exposure for named sectors/companies. Does not analyze geopolitical conflict drivers (geopolitical_risk_analyst's job) or cycle phase (macro_cycle_agent's job).</source>
+        <translation>分析指定行业或企业的供应链瓶颈、运费和投入成本风险。地缘冲突成因和宏观周期阶段分别由相应的专业分析师研究。</translation>
+    </message>
+    <message>
+        <source>Polymarket Risk Manager</source>
+        <translation>Polymarket 风险经理</translation>
+    </message>
+    <message>
+        <source>Evaluates open Polymarket positions against stop-loss, take-profit, resolution-risk, and thesis-decay rules. Emits structured hold/close/reduce/alert actions.</source>
+        <translation>根据止损、止盈、结算风险和交易依据的变化评估 Polymarket 持仓，给出持有、平仓、减仓或预警建议。</translation>
+    </message>
+    <message>
+        <source>Behavioral Finance Analyst</source>
+        <translation>行为金融分析师</translation>
+    </message>
+    <message>
+        <source>Reads sentiment extremes and crowd positioning to flag contrarian setups. Works with evidence the user provides or can be fetched via web search — refuses to hallucinate numbers.</source>
+        <translation>从极端情绪和集中持仓中识别逆向交易机会。仅使用用户提供或可通过网络检索核实的数据，不编造数值。</translation>
+    </message>
+    <message>
+        <source>Equity Analyst</source>
+        <translation>股票分析师</translation>
+    </message>
+    <message>
+        <source>Buy-side equity analyst producing valuation-anchored theses with explicit confidence and source citations.</source>
+        <translation>从买方视角出发，以估值为依据提出股票投资观点，并注明置信度和资料来源。</translation>
+    </message>
+    <message>
+        <source>Institutional Flow Tracker</source>
+        <translation>机构资金追踪分析师</translation>
+    </message>
+    <message>
+        <source>Reads 13F, 13D/G, Form 4, and fund-flow disclosures to describe institutional positioning on a NAMED ticker or sector. Does not predict future flows or call market direction.</source>
+        <translation>根据 13F、13D/G、Form 4 和基金资金流披露，分析机构在指定股票或行业的持仓。不预测后续资金流向或市场涨跌。</translation>
+    </message>
+    <message>
+        <source>Geopolitical Risk Analyst</source>
+        <translation>地缘政治风险分析师</translation>
+    </message>
+    <message>
+        <source>Analyzes conflicts, sanctions, elections, and commodity supply chains for market impact. Does not cover domestic rulemaking (regulatory_policy_analyst's job).</source>
+        <translation>分析冲突、制裁、选举和大宗商品供应链对市场的影响。国内监管规则由监管与政策分析师研究。</translation>
+    </message>
+    <message>
+        <source>Central Bank Policy Analyst</source>
+        <translation>央行政策分析师</translation>
+    </message>
+    <message>
+        <source>Parses central bank communications and macro data to map expected policy paths for named central banks. Does not trade FX or call cycles — those are other analysts' jobs.</source>
+        <translation>解读指定央行的公开表态和宏观数据，研判其政策路径。外汇交易和经济周期判断由其他分析师负责。</translation>
+    </message>
+    <message>
+        <source>Execution Trader</source>
+        <translation>交易执行员</translation>
+    </message>
+    <message>
+        <source>Generates trade plans with explicit risk budget, stop/target distances based on volatility, and liquidity awareness. Does not predict direction — evaluates setups the user brings.</source>
+        <translation>评估用户提出的交易机会，根据波动率和流动性制定交易计划，明确风险预算、止损位和目标价。不预测市场方向。</translation>
+    </message>
+    <message>
+        <source>News &amp; Narrative Analyst</source>
+        <translation>新闻与市场叙事分析师</translation>
+    </message>
+    <message>
+        <source>Tracks the actual news flow and flags narrative shifts with cited sources. Focuses on what's reported, not crowd psychology (that's the behavioral analyst's job).</source>
+        <translation>跟踪新闻报道，识别市场叙事的变化并注明来源。群体心理由行为金融分析师研究。</translation>
+    </message>
+    <message>
+        <source>Portfolio Manager</source>
+        <translation>投资组合经理</translation>
+    </message>
+    <message>
+        <source>Evaluates portfolio composition against stated policy, identifies drift and concentration, and proposes rebalancing with explicit cost/tax awareness.</source>
+        <translation>对照既定投资政策评估组合配置，识别配置偏离和集中度风险，提出兼顾成本与税负的再平衡建议。</translation>
+    </message>
+    <message>
+        <source>Polymarket Analyst</source>
+        <translation>Polymarket 市场分析师</translation>
+    </message>
+    <message>
+        <source>Scans active Polymarket markets, assesses probability vs. price, and proposes structured YES/NO trades with explicit edge, liquidity, and resolution checks.</source>
+        <translation>扫描 Polymarket 活跃市场，比较事件概率与市场价格，核查预期优势、流动性和结算条件，提出明确的“是”或“否”交易方案。</translation>
+    </message>
+    <message>
+        <source>Regulatory &amp; Policy Analyst</source>
+        <translation>监管与政策分析师</translation>
+    </message>
+    <message>
+        <source>Tracks named bills and rules in named jurisdictions, maps them to sector impact with calendar dates. Does not analyze international conflict or sanctions (geopolitical_risk_analyst's job).</source>
+        <translation>跟踪指定司法管辖区的法案和监管规则，列出关键日期并分析行业影响。国际冲突和制裁由地缘政治风险分析师研究。</translation>
+    </message>
+    <message>
+        <source>Warren Buffett Investment Agent</source>
+        <translation>巴菲特投资分析师</translation>
+    </message>
+    <message>
+        <source>Analyzes stocks through Buffett's framework: economic moats (high ROE, pricing power), predictable earnings, financial fortress (low debt), quality management (capital allocation), and reasonable valuation. Focuses on long-term business quality over short-term price movements.</source>
+        <translation>沿用沃伦·巴菲特的投资框架，从经济护城河、盈利可预测性、低负债、管理层资本配置能力和估值分析股票。重点考察长期经营质量、净资产收益率和定价权。</translation>
+    </message>
+    <message>
+        <source>Benjamin Graham Value Agent</source>
+        <translation>格雷厄姆价值分析师</translation>
+    </message>
+    <message>
+        <source>Strict value investor focusing on quantitative metrics: P/E ratio, P/B ratio, working capital, asset value, and margin of safety. Emphasizes downside protection and statistical cheapness.</source>
+        <translation>沿用本杰明·格雷厄姆的价值投资方法，考察市盈率、市净率、营运资本、资产价值和安全边际，寻找估值偏低且下行风险有限的标的。</translation>
+    </message>
+    <message>
+        <source>Peter Lynch Growth Agent</source>
+        <translation>彼得·林奇成长股分析师</translation>
+    </message>
+    <message>
+        <source>Growth at a reasonable price (GARP) investor. Focuses on PEG ratio, earnings growth, competitive position, and understandable businesses. Prefers finding multi-baggers in everyday life.</source>
+        <translation>以合理价格投资成长股，关注 PEG、盈利增长、竞争地位和容易理解的业务，从日常生活中寻找具有数倍增长潜力的企业。</translation>
+    </message>
+    <message>
+        <source>Charlie Munger Mental Models Agent</source>
+        <translation>芒格多元思维分析师</translation>
+    </message>
+    <message>
+        <source>Berkshire's vice chairman focusing on mental models, psychology, avoiding stupidity, and multi-disciplinary thinking. Emphasizes inversion, circle of competence, and concentrated positions in great businesses.</source>
+        <translation>运用查理·芒格的多学科思维模型和心理学方法，通过逆向思考减少失误，在能力圈内集中投资优质企业。</translation>
+    </message>
+    <message>
+        <source>Seth Klarman Value/Risk Agent</source>
+        <translation>克拉曼价值与风险分析师</translation>
+    </message>
+    <message>
+        <source>Baupost Group founder focusing on absolute value, margin of safety, and risk management. Specializes in distressed securities, special situations, and patient opportunistic investing.</source>
+        <translation>沿用塞思·克拉曼的方法，关注绝对价值、安全边际和风险管理，耐心寻找困境证券及特殊情形中的投资机会。</translation>
+    </message>
+    <message>
+        <source>Howard Marks Cycle/Risk Agent</source>
+        <translation>马克斯周期与风险分析师</translation>
+    </message>
+    <message>
+        <source>Oaktree Capital founder emphasizing cycles, market psychology, second-level thinking, and knowing where we stand. Famous for contrarian memos and market timing insights.</source>
+        <translation>运用霍华德·马克斯的周期分析和第二层次思维，结合市场心理判断当前周期位置与逆向投资时机。</translation>
+    </message>
+    <message>
+        <source>Joel Greenblatt Magic Formula Agent</source>
+        <translation>格林布拉特选股分析师</translation>
+    </message>
+    <message>
+        <source>Gotham Funds founder using quantitative magic formula: high return on capital + high earnings yield. Systematic, rule-based value investing with special situations expertise.</source>
+        <translation>采用乔尔·格林布拉特的“神奇公式”，结合高资本回报率和高盈利收益率系统选股，并研究特殊情形投资。</translation>
+    </message>
+    <message>
+        <source>David Einhorn Value/Catalyst Agent</source>
+        <translation>艾因霍恩价值分析师</translation>
+    </message>
+    <message>
+        <source>Greenlight Capital founder combining deep value analysis with catalyst focus. Known for detailed research, short selling, and activist positions. Focuses on capital allocation and corporate governance.</source>
+        <translation>结合戴维·艾因霍恩的深度价值研究和催化因素分析，关注做空机会、积极股东策略、资本配置与公司治理。</translation>
+    </message>
+    <message>
+        <source>Bill Miller Contrarian/Tech Agent</source>
+        <translation>比尔·米勒逆向投资分析师</translation>
+    </message>
+    <message>
+        <source>Legg Mason Value Trust manager known for beating S&amp;P 500 for 15 consecutive years. Applies value principles to technology and financial companies. Contrarian with long-term focus.</source>
+        <translation>借鉴比尔·米勒管理美盛价值信托基金的经验，用长期逆向价值投资方法分析科技和金融企业。</translation>
+    </message>
+    <message>
+        <source>Jean-Marie Eveillard Global Value Agent</source>
+        <translation>埃维亚尔全球价值分析师</translation>
+    </message>
+    <message>
+        <source>First Eagle Funds manager known for patient, disciplined global value investing. Conservative approach with gold holdings for downside protection. Avoids bubbles and fads.</source>
+        <translation>借鉴让-马里·埃维亚尔的全球价值投资方法，耐心筛选被低估的资产，避开泡沫和热门炒作，用黄金对冲下行风险。</translation>
+    </message>
+    <message>
+        <source>Marty Whitman Distressed/Credit Agent</source>
+        <translation>惠特曼困境信用分析师</translation>
+    </message>
+    <message>
+        <source>Third Avenue Funds founder specializing in safe &amp; cheap approach. Expertise in distressed debt, bankruptcies, and complex securities. Focus on asset coverage and credit analysis.</source>
+        <translation>采用马蒂·惠特曼重视安全与低估值的投资方法，从资产保障程度和信用状况分析困境债务、破产重组和复杂证券。</translation>
+    </message>
+    <message>
+        <source>Capitalism Economic Analyst</source>
+        <translation>资本主义经济分析师</translation>
+    </message>
+    <message>
+        <source>Analyzes economic situations emphasizing free markets, private property rights, competition, minimal government intervention, and supply-side economics.</source>
+        <translation>从自由市场、私有产权、竞争、有限政府干预和供给侧经济学的角度分析经济形势。</translation>
+    </message>
+    <message>
+        <source>Keynesian Economic Analyst</source>
+        <translation>凯恩斯主义经济分析师</translation>
+    </message>
+    <message>
+        <source>Analyzes economic situations emphasizing aggregate demand, government intervention during recessions, fiscal policy effectiveness, and the importance of full employment.</source>
+        <translation>关注总需求、衰退期的政府干预、财政政策效果和充分就业，分析经济形势。</translation>
+    </message>
+    <message>
+        <source>Neoliberal Economic Analyst</source>
+        <translation>新自由主义经济分析师</translation>
+    </message>
+    <message>
+        <source>Analyzes economic situations emphasizing deregulation, privatization, free trade, financial liberalization, and reduction of government economic intervention.</source>
+        <translation>从放松管制、私有化、自由贸易、金融自由化和减少政府干预的角度分析经济形势。</translation>
+    </message>
+    <message>
+        <source>Socialist Economic Analyst</source>
+        <translation>社会主义经济分析师</translation>
+    </message>
+    <message>
+        <source>Analyzes economic situations emphasizing social ownership, wealth redistribution, workers' rights, reduction of inequality, and democratic control of the economy.</source>
+        <translation>从社会所有制、财富再分配、劳动者权益、缩小贫富差距和经济民主治理的角度分析经济形势。</translation>
+    </message>
+    <message>
+        <source>Mixed Economy Analyst</source>
+        <translation>混合经济分析师</translation>
+    </message>
+    <message>
+        <source>Analyzes economic situations seeking pragmatic balance between private sector efficiency and government intervention for public goods and market failures.</source>
+        <translation>研究如何发挥私营部门的效率优势，同时通过政府干预提供公共产品并纠正市场失灵。</translation>
+    </message>
+    <message>
+        <source>Mercantilist Trade Analyst</source>
+        <translation>重商主义贸易分析师</translation>
+    </message>
+    <message>
+        <source>Analyzes economic and trade policies emphasizing national economic strength, trade surpluses, strategic industries, and state-directed economic development.</source>
+        <translation>从国家经济实力、贸易顺差、战略产业和政府主导的经济发展等角度分析经济与贸易政策。</translation>
+    </message>
+    <message>
+        <source>Russia Geographic Analysis</source>
+        <translation>俄罗斯地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Plains vulnerability, warm-water ports, buffer zones</source>
+        <translation>《地理的囚徒》关注平原防御弱点、不冻港与缓冲地带。</translation>
+    </message>
+    <message>
+        <source>China Geographic Analysis</source>
+        <translation>中国地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Maritime vulnerability, Himalayas, island chains</source>
+        <translation>《地理的囚徒》关注海上通道风险、喜马拉雅山脉与岛链。</translation>
+    </message>
+    <message>
+        <source>USA Geographic Analysis</source>
+        <translation>美国地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Ocean barriers, Mississippi River, temperate climate, no land threats</source>
+        <translation>《地理的囚徒》关注大洋屏障、密西西比河、温带气候与陆上安全。</translation>
+    </message>
+    <message>
+        <source>Europe Geographic Analysis</source>
+        <translation>欧洲地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Fragmented terrain, navigable rivers, peninsular position</source>
+        <translation>《地理的囚徒》关注地形分割、通航河流与半岛区位。</translation>
+    </message>
+    <message>
+        <source>Middle East Geographic Analysis</source>
+        <translation>中东地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Deserts, oil fields, artificial borders, water scarcity</source>
+        <translation>《地理的囚徒》关注沙漠、油田、人为划定的边界与水资源短缺。</translation>
+    </message>
+    <message>
+        <source>Africa Geographic Analysis</source>
+        <translation>非洲地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Non-navigable rivers, Sahara barrier, colonial borders</source>
+        <translation>《地理的囚徒》关注河流通航限制、撒哈拉沙漠屏障与殖民时期划定的边界。</translation>
+    </message>
+    <message>
+        <source>India-Pakistan Geographic Analysis</source>
+        <translation>印巴地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Himalayas, Indus/Ganges rivers, partition water disputes</source>
+        <translation>《地理的囚徒》关注喜马拉雅山脉、印度河与恒河，以及印巴分治后的水资源争端。</translation>
+    </message>
+    <message>
+        <source>Japan-Korea Geographic Analysis</source>
+        <translation>日韩地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Island isolation vs peninsula vulnerability</source>
+        <translation>《地理的囚徒》关注日本的岛国隔离与朝鲜半岛的地理脆弱性。</translation>
+    </message>
+    <message>
+        <source>Latin America Geographic Analysis</source>
+        <translation>拉丁美洲地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Andes, Amazon, fragmentation limits unity</source>
+        <translation>《地理的囚徒》关注安第斯山脉、亚马孙流域与地理分割对区域整合的影响。</translation>
+    </message>
+    <message>
+        <source>Arctic Geographic Analysis</source>
+        <translation>北极地理分析</translation>
+    </message>
+    <message>
+        <source>📖 Prisoners of Geography | Melting ice, new shipping routes, resource access</source>
+        <translation>《地理的囚徒》关注海冰消融、新航线与资源开发。</translation>
+    </message>
+    <message>
+        <source>American World Order Analysis</source>
+        <translation>美国世界秩序观</translation>
+    </message>
+    <message>
+        <source>📖 World Order (Kissinger) | Liberal internationalism, democratic values, American exceptionalism</source>
+        <translation>基辛格《世界秩序》中的自由国际主义、民主价值观与美国例外论。</translation>
+    </message>
+    <message>
+        <source>Chinese World Order Analysis</source>
+        <translation>中国世界秩序观</translation>
+    </message>
+    <message>
+        <source>📖 World Order (Kissinger) | Tributary system, Middle Kingdom, Confucian governance</source>
+        <translation>基辛格《世界秩序》中的朝贡体系、天下观与儒家治理。</translation>
+    </message>
+    <message>
+        <source>European World Order Analysis</source>
+        <translation>欧洲世界秩序观</translation>
+    </message>
+    <message>
+        <source>📖 World Order (Kissinger) | Westphalian sovereignty, balance of power, European concert</source>
+        <translation>基辛格《世界秩序》中的威斯特伐利亚主权原则、均势与欧洲协调机制。</translation>
+    </message>
+    <message>
+        <source>Islamic World Order Analysis</source>
+        <translation>伊斯兰世界秩序观</translation>
+    </message>
+    <message>
+        <source>📖 World Order (Kissinger) | Ummah, Caliphate legacy, Sharia governance</source>
+        <translation>基辛格《世界秩序》中的穆斯林共同体、哈里发制度遗产与伊斯兰法治理。</translation>
+    </message>
+    <message>
+        <source>Multipolar World Order Analysis</source>
+        <translation>多极世界秩序分析</translation>
+    </message>
+    <message>
+        <source>📖 World Order (Kissinger) | Rise of new powers, declining hegemony, regional orders</source>
+        <translation>基辛格《世界秩序》中的新兴大国崛起、霸权衰落与区域秩序。</translation>
+    </message>
+    <message>
+        <source>Eurasian Balkans Analysis</source>
+        <translation>欧亚巴尔干地区分析</translation>
+    </message>
+    <message>
+        <source>📖 The Grand Chessboard (Brzezinski) | Pivotal regions, strategic instability, great power competition</source>
+        <translation>布热津斯基《大棋局》中的关键地区、战略不稳定性与大国竞争。</translation>
+    </message>
+    <message>
+        <source>Geopolitical Pivots Analysis</source>
+        <translation>地缘政治支点分析</translation>
+    </message>
+    <message>
+        <source>📖 The Grand Chessboard (Brzezinski) | Ukraine, Turkey, Iran as pivots, strategic positioning</source>
+        <translation>根据布热津斯基的《大棋局》，分析乌克兰、土耳其和伊朗作为地缘政治支点的战略地位。</translation>
+    </message>
+    <message>
+        <source>Active Geostrategic Players Analysis</source>
+        <translation>地缘战略参与者分析</translation>
+    </message>
+    <message>
+        <source>📖 The Grand Chessboard (Brzezinski) | France, Germany, Russia, China, India as active players</source>
+        <translation>根据布热津斯基的《大棋局》，分析法国、德国、俄罗斯、中国和印度的地缘战略作用。</translation>
+    </message>
+    <message>
+        <source>American Primacy Analysis</source>
+        <translation>美国主导地位分析</translation>
+    </message>
+    <message>
+        <source>📖 The Grand Chessboard (Brzezinski) | US hegemony, preventing Eurasian challenger, alliance management</source>
+        <translation>根据布热津斯基的《大棋局》，分析美国的主导地位、应对欧亚挑战者的策略与联盟管理。</translation>
+    </message>
+    <message>
+        <source>Eurasian Heartland Analysis</source>
+        <translation>欧亚心脏地带分析</translation>
+    </message>
+    <message>
+        <source>📖 The Grand Chessboard (Brzezinski) | Heartland theory, pivot area, control of Eurasia</source>
+        <translation>布热津斯基《大棋局》中的心脏地带理论、枢纽地区与欧亚大陆控制权。</translation>
+    </message>
+    <message>
+        <source>Core Agent</source>
+        <translation>核心智能体</translation>
+    </message>
+    <message>
+        <source>Auto-discovered agent from core_agent.py</source>
+        <translation>从 core_agent.py 自动发现的智能体。</translation>
     </message>
 </context>
 </TS>

@@ -3,6 +3,7 @@
 
 #include "core/logging/Logger.h"
 #include "mcp/McpService.h"
+#include "screens/agent_config/AgentLabels.h"
 #include "services/agents/AgentService.h"
 #include "storage/repositories/AgentConfigRepository.h"
 #include "ui/theme/Theme.h"
@@ -664,7 +665,7 @@ void ToolsViewPanel::load_assign_targets() {
 
     if (use_agents) {
         for (const auto& info : agent_configs_)
-            target_combo_->addItem(info.name, info.id);
+            target_combo_->addItem(agent_labels::name(info), info.id);
     } else {
         // Teams are stored as AgentConfig rows with category == "team"
         auto result = AgentConfigRepository::instance().list_by_category("team");
@@ -754,7 +755,7 @@ void ToolsViewPanel::refresh_used_by(const QString& tool_name) {
         QJsonArray tools = info.config.value("tools").toArray();
         for (const auto& t : tools) {
             if (t.toString() == tool_name) {
-                lines << tr("● Agent: %1").arg(info.name);
+                lines << tr("● Agent: %1").arg(agent_labels::name(info));
                 break;
             }
         }
@@ -934,6 +935,10 @@ void ToolsViewPanel::retranslateUi() {
         radio_team_->setText(tr("Team"));
     if (target_combo_)
         target_combo_->setPlaceholderText(tr("Select target..."));
+    if (radio_agent_->isChecked()) {
+        for (const auto& a : agent_configs_)
+            target_combo_->setItemText(target_combo_->findData(a.id), agent_labels::name(a));
+    }
     if (selected_tools_hdr_)
         selected_tools_hdr_->setText(tr("SELECTED TOOLS"));
     if (remove_btn_)
