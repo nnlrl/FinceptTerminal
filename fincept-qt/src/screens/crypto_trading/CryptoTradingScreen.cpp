@@ -17,6 +17,7 @@
 #include "screens/common/CommandRows.h"
 #include "screens/crypto_trading/CryptoBottomPanel.h"
 #include "screens/crypto_trading/CryptoChartPanel.h"
+#include "screens/crypto_trading/CryptoChartPanelLogic.h"
 #include "screens/crypto_trading/CryptoCredentials.h"
 #include "ui/market/MarketOrderBook.h"
 #include "screens/crypto_trading/CryptoOrderEntry.h"
@@ -152,11 +153,8 @@ void CryptoTradingScreen::hideEvent(QHideEvent* event) {
     pending_candles_.clear();
     pending_trades_.clear();
 
-    // Reset async-fetch guards — if a fetch was in-flight when we hid, its
-    // reply will still fire (widget isn't destroyed, just hidden) and will
-    // decrement live_inflight_; we just zero the counter so a spurious extra
-    // decrement from a stuck task doesn't underflow into negative values.
-    candles_fetching_.store(false);
+    // A fetch may still complete after the screen is hidden. Its request
+    // generation makes the reply harmless when the selection has changed.
     live_inflight_.store(0);
     // paper_bookkeeping_in_flight_ is NOT cleared — a worker thread may still
     // be running and will reset it via the invokeMethod callback when done.
@@ -598,6 +596,7 @@ void CryptoTradingScreen::retranslateUi() {
 
 void CryptoTradingScreen::hub_subscribe_topics() {
     auto& hub = fincept::datahub::DataHub::instance();
+    const quint64 subscription_generation = ++ws_subscription_generation_;
 
     // Drop any prior subscriptions (handles symbol/exchange swap). This runs
     // from signal handlers (chart timeframe change, symbol switch) that can
@@ -624,8 +623,12 @@ void CryptoTradingScreen::hub_subscribe_topics() {
     for (const QString& sym : ticker_syms) {
         hub.subscribe<fincept::trading::TickerData>(ws_subscription_owner_,
                                                     QStringLiteral("ws:") + ex + QStringLiteral(":ticker:") + sym,
-                                                    [self](const fincept::trading::TickerData& t) {
-                                                        if (!self || t.symbol.isEmpty())
+                                                    [self, subscription_generation](const fincept::trading::TickerData& t) {
+                                                        if (!self ||
+                                                            !crypto::chart_logic::ws_message_is_current(
+                                                                subscription_generation,
+                                                                self->ws_subscription_generation_) ||
+                                                            t.symbol.isEmpty())
                                                             return;
                                                         self->pending_tickers_[t.symbol] = t;
                                                         if (t.symbol == self->selected_symbol_) {
@@ -638,8 +641,10 @@ void CryptoTradingScreen::hub_subscribe_topics() {
     // Orderbook — selected symbol only.
     hub.subscribe<fincept::trading::OrderBookData>(
         ws_subscription_owner_, QStringLiteral("ws:") + ex + QStringLiteral(":orderbook:") + selected_symbol_,
-        [self](const fincept::trading::OrderBookData& ob) {
-            if (!self || ob.symbol != self->selected_symbol_)
+        [self, subscription_generation](const fincept::trading::OrderBookData& ob) {
+            if (!self || !crypto::chart_logic::ws_message_is_current(subscription_generation,
+                                                                      self->ws_subscription_generation_) ||
+                ob.symbol != self->selected_symbol_)
                 return;
             self->pending_orderbook_ = ob;
             self->has_pending_orderbook_ = true;
@@ -648,8 +653,10 @@ void CryptoTradingScreen::hub_subscribe_topics() {
     // Trades — selected symbol only. ExchangeSessionManager publishes one
     // QVector<TradeData> per ~100 ms window (arrival order) so no print is lost
     // to coalescing; a single TradeData payload is still accepted.
-    const auto push_trade = [self](const fincept::trading::TradeData& td) {
-        if (!self || td.symbol != self->selected_symbol_)
+    const auto push_trade = [self, subscription_generation](const fincept::trading::TradeData& td) {
+        if (!self || !crypto::chart_logic::ws_message_is_current(subscription_generation,
+                                                                 self->ws_subscription_generation_) ||
+            td.symbol != self->selected_symbol_)
             return;
         crypto::TradeEntry e;
         e.id = td.id;
@@ -683,8 +690,10 @@ void CryptoTradingScreen::hub_subscribe_topics() {
     hub.subscribe<fincept::trading::Candle>(ws_subscription_owner_,
                                             QStringLiteral("ws:") + ex + QStringLiteral(":ohlc:") + selected_symbol_ +
                                                 QLatin1Char(':') + interval,
-                                            [self](const fincept::trading::Candle& c) {
-                                                if (!self)
+                                            [self, subscription_generation](const fincept::trading::Candle& c) {
+                                                if (!self ||
+                                                    !crypto::chart_logic::ws_message_is_current(
+                                                        subscription_generation, self->ws_subscription_generation_))
                                                     return;
                                                 // Same cap rationale as pending_trades_ above.
                                                 if (self->pending_candles_.size() >= kMaxPendingCandles)
@@ -697,6 +706,7 @@ void CryptoTradingScreen::hub_subscribe_topics() {
 }
 
 void CryptoTradingScreen::hub_unsubscribe_topics() {
+    ++ws_subscription_generation_;
     if (ws_subscription_owner_) {
         // Same reasoning as hub_subscribe_topics(): drop the subscriptions
         // synchronously, destroy the context object on the next event-loop

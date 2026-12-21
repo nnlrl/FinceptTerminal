@@ -57,7 +57,6 @@ class CryptoChartPanel : public QWidget {
     QPushButton* tf_buttons_[6] = {};
 
     int active_tf_ = 3; // default "1h"
-    static constexpr const char* TF_LABELS[] = {"1m", "5m", "15m", "1h", "4h", "1d"};
 
     QString price_market_;
     QString live_error_;

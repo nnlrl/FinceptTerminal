@@ -230,9 +230,8 @@ void CryptoTradingScreen::on_exchange_changed(const QString& exchange) {
     bottom_panel_->set_scope_market(QString());
     apply_price_market();
 
-    // Reset fetch guards — a prior in-flight fetch from the old exchange must
-    // not suppress the first fetch against the new exchange.
-    candles_fetching_.store(false);
+    // A prior fetch from the old exchange may still complete. Its request
+    // generation makes the reply harmless after this reset.
     live_inflight_.store(0);
 
     // Re-initialize — attaches this screen to the new exchange's session (and

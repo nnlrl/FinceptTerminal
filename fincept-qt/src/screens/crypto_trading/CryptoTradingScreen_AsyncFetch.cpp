@@ -10,6 +10,7 @@
 #include "core/symbol/SymbolContext.h"
 #include "screens/crypto_trading/CryptoBottomPanel.h"
 #include "screens/crypto_trading/CryptoChartPanel.h"
+#include "screens/crypto_trading/CryptoChartPanelLogic.h"
 #include "screens/crypto_trading/CryptoCredentials.h"
 #include "ui/market/MarketOrderBook.h"
 #include "screens/crypto_trading/CryptoOrderEntry.h"
@@ -38,37 +39,47 @@
 #include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrent>
 
+#include <exception>
+
 namespace fincept::screens {
 
 using namespace fincept::trading;
 using namespace fincept::screens::crypto;
 
-void CryptoTradingScreen::async_fetch_candles(const QString& symbol, const QString& timeframe, int attempt) {
-    if (candles_fetching_.exchange(true))
-        return;
+void CryptoTradingScreen::async_fetch_candles(const QString& symbol, const QString& timeframe, int attempt,
+                                              quint64 request_generation) {
+    if (request_generation == 0)
+        request_generation = ++candle_request_generation_;
     QPointer<CryptoTradingScreen> self = this;
     const QString ex = exchange_id_;
-    (void)QtConcurrent::run([self, symbol, timeframe, attempt, ex]() {
-        auto candles = ExchangeSessionManager::instance().session(ex)->fetch_ohlcv(symbol, timeframe, OHLCV_FETCH_COUNT);
+    (void)QtConcurrent::run([self, symbol, timeframe, attempt, ex, request_generation]() {
+        QVector<Candle> candles;
+        QString fetch_error;
+        try {
+            auto* session = ExchangeSessionManager::instance().session(ex);
+            if (!session)
+                fetch_error = QStringLiteral("exchange session is unavailable");
+            else
+                candles = session->fetch_ohlcv(symbol, timeframe, OHLCV_FETCH_COUNT);
+        } catch (const std::exception& e) {
+            fetch_error = QString::fromUtf8(e.what());
+        } catch (...) {
+            fetch_error = QStringLiteral("unknown exception while fetching candles");
+        }
         if (!self)
             return;
         QMetaObject::invokeMethod(
             self,
-            [self, candles, symbol, timeframe, attempt, ex]() {
+            [self, candles, fetch_error, symbol, timeframe, attempt, ex, request_generation]() {
                 if (!self)
                     return;
-                // Release the single-flight guard on the UI thread (it used to be
-                // cleared from this worker through the QPointer, which races the
-                // widget's destruction).
-                self->candles_fetching_.store(false);
                 // The user may have moved on while the REST call was in flight.
-                if (self->selected_symbol_ != symbol || self->chart_->current_timeframe() != timeframe ||
-                    self->exchange_id_ != ex) {
-                    // The fetch for what the chart is on NOW was swallowed by the
-                    // single-flight guard while this one ran, and this reply is
-                    // being discarded — so nothing would ever load its history.
-                    // Re-issue for the current selection.
-                    self->async_fetch_candles(self->selected_symbol_, self->chart_->current_timeframe());
+                if (!crypto::chart_logic::chart_response_is_current(
+                        request_generation, self->candle_request_generation_, self->selected_symbol_,
+                        self->exchange_id_, self->chart_->current_timeframe(), symbol, ex, timeframe)) {
+                    // Every timeframe change starts its own request. A late reply
+                    // is safe to discard and must never restart another request
+                    // for the current selection.
                     return;
                 }
 
@@ -89,22 +100,24 @@ void CryptoTradingScreen::async_fetch_candles(const QString& symbol, const QStri
                     self->chart_->clear();
                     self->chart_symbol_.clear();
                 }
-                LOG_DEBUG("CryptoTrading", QString("fetch_ohlcv returned no candles for %1 %2 (attempt %3/%4)")
-                                               .arg(symbol, timeframe)
-                                               .arg(attempt + 1)
-                                               .arg(CANDLE_FETCH_MAX_ATTEMPTS));
+                const QString reason = fetch_error.isEmpty() ? QStringLiteral("empty response") : fetch_error;
+                LOG_WARN("CryptoTrading", QString("fetch_ohlcv returned no candles for %1 %2 (attempt %3/%4): %5")
+                                              .arg(symbol, timeframe)
+                                              .arg(attempt + 1)
+                                              .arg(CANDLE_FETCH_MAX_ATTEMPTS)
+                                              .arg(reason));
 
                 if (attempt + 1 < CANDLE_FETCH_MAX_ATTEMPTS) {
                     // The first fetch races the daemon's exchange handshake on
                     // a cold start; back off and try again rather than leaving
                     // the chart permanently empty.
                     const int delay_ms = CANDLE_FETCH_RETRY_MS * (attempt + 1);
-                    QTimer::singleShot(delay_ms, self, [self, symbol, timeframe, attempt]() {
+                    QTimer::singleShot(delay_ms, self, [self, symbol, timeframe, attempt, request_generation]() {
                         if (!self || self->selected_symbol_ != symbol)
                             return;
                         if (self->chart_->current_timeframe() != timeframe)
                             return;
-                        self->async_fetch_candles(symbol, timeframe, attempt + 1);
+                        self->async_fetch_candles(symbol, timeframe, attempt + 1, request_generation);
                     });
                 } else {
                     LOG_WARN("CryptoTrading", fincept::logf("Chart history unavailable — chart is live-only",

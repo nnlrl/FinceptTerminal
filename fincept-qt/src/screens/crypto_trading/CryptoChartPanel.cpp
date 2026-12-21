@@ -1,6 +1,7 @@
 #include "screens/crypto_trading/CryptoChartPanel.h"
 
 #include "screens/crypto_trading/CryptoChart.h"
+#include "screens/crypto_trading/CryptoChartPanelLogic.h"
 #include "screens/crypto_trading/CryptoTypes.h"
 #include "ui/charts/KLineChartWidget.h"
 #include "ui/formatting/NumberFormat.h"
@@ -23,20 +24,13 @@
 
 namespace fincept::screens::crypto {
 
-constexpr const char* CryptoChartPanel::TF_LABELS[];
-
 namespace {
-
-bool valid_candle(const trading::Candle& c) {
-    return c.timestamp > 0 && c.open > 0.0 && c.high > 0.0 && c.low > 0.0 && c.close > 0.0 && c.low <= c.high &&
-           c.open <= c.high && c.close <= c.high;
-}
 
 QJsonObject candle_json(const trading::Candle& c) {
     QJsonObject out;
     // Crypto Candle timestamps are epoch milliseconds. KLineChartWidget accepts
     // epoch seconds and converts them to milliseconds for klinecharts.
-    out[QStringLiteral("timestamp")] = static_cast<double>(c.timestamp / 1000);
+    out[QStringLiteral("timestamp")] = static_cast<double>(chart_logic::kline_timestamp_seconds(c));
     out[QStringLiteral("open")] = c.open;
     out[QStringLiteral("high")] = c.high;
     out[QStringLiteral("low")] = c.low;
@@ -48,7 +42,7 @@ QJsonObject candle_json(const trading::Candle& c) {
 QJsonArray candle_array(const QVector<trading::Candle>& candles) {
     QJsonArray out;
     for (const auto& c : candles) {
-        if (valid_candle(c))
+        if (chart_logic::valid_candle(c))
             out.append(candle_json(c));
     }
     return out;
@@ -67,7 +61,10 @@ CryptoChartPanel::CryptoChartPanel(QWidget* parent) : QWidget(parent) {
     if (candidate->is_available()) {
         kline_ = candidate;
         build_kline_backend();
-        kline_->set_timezone(QStringLiteral("UTC"));
+        // Match the equity chart and the terminal clock. Crypto timestamps are
+        // UTC epoch values, while the chart axis should be readable in Beijing
+        // time for this deployment.
+        kline_->set_timezone(QStringLiteral("Asia/Shanghai"));
     } else {
         delete candidate;
         fallback_ = new CryptoChart(this);
@@ -97,7 +94,7 @@ void CryptoChartPanel::build_kline_backend() {
     h_layout->addSpacing(8);
 
     for (int i = 0; i < 6; ++i) {
-        tf_buttons_[i] = new QPushButton(QString::fromLatin1(TF_LABELS[i]), header);
+        tf_buttons_[i] = new QPushButton(QString::fromLatin1(chart_logic::timeframe_label(i)), header);
         tf_buttons_[i]->setObjectName(QStringLiteral("cryptoTfBtn"));
         tf_buttons_[i]->setCursor(Qt::PointingHandCursor);
         tf_buttons_[i]->setFocusPolicy(Qt::NoFocus);
@@ -122,7 +119,7 @@ void CryptoChartPanel::build_kline_backend() {
 QString CryptoChartPanel::current_timeframe() const {
     if (fallback_)
         return fallback_->current_timeframe();
-    return QString::fromLatin1(TF_LABELS[active_tf_]);
+    return QString::fromLatin1(chart_logic::timeframe_label(active_tf_));
 }
 
 void CryptoChartPanel::set_active_tf(int idx) {
@@ -140,7 +137,7 @@ void CryptoChartPanel::set_active_tf(int idx) {
         }
     }
     if (changed)
-        emit timeframe_changed(QString::fromLatin1(TF_LABELS[idx]));
+        emit timeframe_changed(QString::fromLatin1(chart_logic::timeframe_label(idx)));
 }
 
 void CryptoChartPanel::set_price_market(const QString& market) {
@@ -183,34 +180,16 @@ void CryptoChartPanel::append_candles(const QVector<trading::Candle>& candles) {
         return;
     }
 
-    bool rebuild = false;
-    QVector<trading::Candle> accepted;
-    accepted.reserve(candles.size());
-    for (const auto& candle : candles) {
-        if (!valid_candle(candle))
-            continue;
-        if (candles_.isEmpty() || candle.timestamp > candles_.last().timestamp) {
-            candles_.append(candle);
-            accepted.append(candle);
-        } else if (candle.timestamp == candles_.last().timestamp) {
-            candles_.last() = candle;
-            accepted.append(candle);
-        }
-    }
-
-    if (candles_.size() > 240) {
-        candles_.remove(0, candles_.size() - 120);
-        rebuild = true;
-    }
-    if (rebuild) {
+    const auto plan = chart_logic::merge_live_candles(candles_, candles);
+    if (plan.rebuild) {
         const QJsonArray data = candle_array(candles_);
         if (!data.isEmpty())
             kline_->set_candles(data);
     } else {
-        for (const auto& candle : accepted)
+        for (const auto& candle : plan.accepted)
             kline_->update_candle(candle_json(candle));
     }
-    if (!accepted.isEmpty()) {
+    if (!plan.accepted.isEmpty()) {
         set_kline_precision();
         report_feed_data();
     }

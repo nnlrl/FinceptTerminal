@@ -125,7 +125,8 @@ class CryptoTradingScreen : public QWidget, public IStatefulScreen, public IGrou
 
     // `attempt` drives the retry backoff for an empty OHLCV response (#338) —
     // callers always start at 0.
-    void async_fetch_candles(const QString& symbol, const QString& timeframe, int attempt = 0);
+    void async_fetch_candles(const QString& symbol, const QString& timeframe, int attempt = 0,
+                             quint64 request_generation = 0);
     void async_fetch_live_positions();
     void async_fetch_live_orders();
     void async_fetch_live_balance();
@@ -221,6 +222,9 @@ class CryptoTradingScreen : public QWidget, public IStatefulScreen, public IGrou
     /// WS client. Destroyed (and recreated) on symbol/exchange swap so every
     /// connection is auto-disconnected in one move.
     QObject* ws_subscription_owner_ = nullptr;
+    // UI-thread generation. A queued DataHub callback from an old subscription
+    // must not enter the buffers after a symbol/exchange/timeframe switch.
+    quint64 ws_subscription_generation_ = 0;
 
     // ── Sub-widgets ──
     crypto::CryptoTickerBar* ticker_bar_ = nullptr;
@@ -275,8 +279,9 @@ class CryptoTradingScreen : public QWidget, public IStatefulScreen, public IGrou
     QString last_unknown_key_;
     qint64 last_unknown_at_ = 0;
 
-    // Async fetch guards
-    std::atomic<bool> candles_fetching_{false};
+    // UI-thread generation. Every new symbol/exchange/timeframe fetch bumps it,
+    // so A→B→A cannot accept the first A reply.
+    quint64 candle_request_generation_ = 0;
     std::atomic<int> live_inflight_{0}; // counts async_fetch_live_* tasks still running
     std::atomic<bool> paper_bookkeeping_in_flight_{false};
 
