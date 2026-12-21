@@ -16,6 +16,7 @@
 using fincept::screens::equity::public_history_spec;
 using fincept::screens::equity::public_yahoo_ticker;
 using fincept::screens::equity::research_ticker_for;
+using fincept::screens::equity::exchange_timezone_for;
 
 namespace {
 QString ticker(const char* symbol, const char* exchange) {
@@ -47,6 +48,7 @@ class TstEquitySymbolMap : public QObject {
     void research_ticker_for_basics();
     void history_spec_table_data();
     void history_spec_table();
+    void exchange_timezone_by_venue();
 };
 
 // ── NSE / BSE equities ───────────────────────────────────────────────────────
@@ -321,6 +323,16 @@ void TstEquitySymbolMap::history_spec_table() {
     QCOMPARE(spec.interval, interval);
     QCOMPARE(spec.bar_ms, bar_ms);
     QCOMPARE(spec.intraday, intraday);
+}
+
+void TstEquitySymbolMap::exchange_timezone_by_venue() {
+    QCOMPARE(exchange_timezone_for(QStringLiteral("NASDAQ")), QStringLiteral("America/New_York"));
+    QCOMPARE(exchange_timezone_for(QStringLiteral("NYSE")), QStringLiteral("America/New_York"));
+    QCOMPARE(exchange_timezone_for(QStringLiteral("SSE")), QStringLiteral("Asia/Shanghai"));
+    QCOMPARE(exchange_timezone_for(QStringLiteral("SZSE")), QStringLiteral("Asia/Shanghai"));
+    QCOMPARE(exchange_timezone_for(QStringLiteral("NSE")), QStringLiteral("Asia/Kolkata"));
+    QCOMPARE(exchange_timezone_for(QStringLiteral("HKEX")), QStringLiteral("Asia/Hong_Kong"));
+    QCOMPARE(exchange_timezone_for(QStringLiteral("unknown")), QStringLiteral("Asia/Shanghai"));
 }
 
 QTEST_GUILESS_MAIN(TstEquitySymbolMap)

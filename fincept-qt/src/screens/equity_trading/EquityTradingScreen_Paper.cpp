@@ -730,6 +730,8 @@ void EquityTradingScreen::apply_selected_instrument_ui() {
         parts << ccy;
     set_instrument_line(parts.join(QStringLiteral(" · ")), venue);
     chart_->set_title(display_of(selected_symbol_)); // panel header: what the chart shows
+    chart_->set_timezone(detail.exchange_timezone.isEmpty() ? exchange_timezone_for(venue)
+                                                            : detail.exchange_timezone);
 
     const bool public_prices = public_mode_ || canonical_mode();
     ticker_bar_->set_price_format(public_prices ? ccy : QString(), public_prices ? detail.price_digits : -1);
@@ -754,6 +756,8 @@ void EquityTradingScreen::apply_quote_detail(const QString& symbol) {
     if (symbol != selected_symbol_)
         return;
     const auto& q = quote_detail_[symbol];
+    if (!q.exchange_timezone.isEmpty())
+        chart_->set_timezone(q.exchange_timezone);
     const qint64 rx = quote_rx_ms_.value(symbol);
     if (snapshot_)
         snapshot_->set_quote(display_of(symbol), q, rx, q.price_digits);

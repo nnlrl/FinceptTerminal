@@ -7,9 +7,11 @@
 #include "ui/charts/TimeAxisNavigator.h"
 
 #include <QColor>
+#include <QDateTime>
 #include <QEvent>
 #include <QPoint>
 #include <QPushButton>
+#include <QTimeZone>
 #include <QVector>
 #include <QWidget>
 
@@ -50,6 +52,7 @@ class EquityChart : public QWidget {
     void clear_position_line();
 
     QString current_timeframe() const;
+    void set_timezone(const QString& iana);
     fincept::ui::ChartOverlayManager* overlay_manager() const { return overlay_mgr_; }
     // The plot view (below the timeframe header + indicator picker). The owning
     // panel lays its loading / no-data overlay over exactly this area so the
@@ -141,6 +144,9 @@ class EquityChart : public QWidget {
     int64_t synth_ts_for(int candle_index) const;
     int candle_index_from_synth(int64_t synth_ts) const;
     const trading::BrokerCandle* candle_near_synth(int64_t synth_ts) const;
+    QDateTime display_datetime(qint64 epoch_ms) const;
+
+    QTimeZone chart_timezone_{QByteArrayLiteral("Asia/Shanghai")};
 
     fincept::ui::ChartOverlayManager* overlay_mgr_ = nullptr;
     fincept::ui::IndicatorPicker* indicator_picker_ = nullptr;

@@ -54,6 +54,7 @@
 #include <QPainter>
 #include <QPen>
 #include <QStyle>
+#include <QTimeZone>
 #include <QToolTip>
 #include <QVBoxLayout>
 #include <QValueAxis>
@@ -481,6 +482,23 @@ QString EquityChart::current_timeframe() const {
     return TF_LABELS[active_tf_];
 }
 
+void EquityChart::set_timezone(const QString& iana) {
+    const QTimeZone requested(iana.trimmed().toUtf8());
+    const QTimeZone next = requested.isValid() ? requested : QTimeZone(QByteArrayLiteral("Asia/Shanghai"));
+    if (next == chart_timezone_)
+        return;
+    chart_timezone_ = next;
+    if (!candles_.isEmpty()) {
+        rebuild_chart();
+        apply_tf_axis_format();
+        update_last_price_marker();
+    }
+}
+
+QDateTime EquityChart::display_datetime(qint64 epoch_ms) const {
+    return QDateTime::fromMSecsSinceEpoch(epoch_ms, chart_timezone_);
+}
+
 QWidget* EquityChart::plot_widget() const {
     return chart_view_;
 }
@@ -660,8 +678,7 @@ void EquityChart::update_axes(double min_price, double max_price, qint64 min_tim
     }
 
     if (effective_min != last_min_time_ || effective_max != last_max_time_) {
-        time_axis_->setRange(QDateTime::fromMSecsSinceEpoch(effective_min),
-                             QDateTime::fromMSecsSinceEpoch(effective_max));
+        time_axis_->setRange(display_datetime(effective_min), display_datetime(effective_max));
         last_min_time_ = effective_min;
         last_max_time_ = effective_max;
     }
@@ -676,7 +693,7 @@ void EquityChart::apply_view_range() {
     const qint64 hi = nav_.max();
     if (hi <= lo)
         return;
-    time_axis_->setRange(QDateTime::fromMSecsSinceEpoch(lo), QDateTime::fromMSecsSinceEpoch(hi));
+    time_axis_->setRange(display_datetime(lo), display_datetime(hi));
     last_min_time_ = lo;
     last_max_time_ = hi;
     apply_tf_axis_format();
@@ -893,7 +910,7 @@ void EquityChart::on_hover_position(const QPointF& chart_value_pos, const QPoint
         const int64_t real_first = (display_start_ < candles_.size()) ? candles_[display_start_].timestamp : 0;
         const int64_t real_last = candles_.isEmpty() ? 0 : candles_.last().timestamp;
         const QString fmt = time_format_for(std::max<qint64>(0, real_last - real_first));
-        time_tag_txt_->setText(QDateTime::fromMSecsSinceEpoch(real_ms).toString(fmt));
+        time_tag_txt_->setText(display_datetime(real_ms).toString(fmt));
         const QRectF tb = time_tag_txt_->boundingRect();
         const qreal w = tb.width() + 2 * kPadX;
         const qreal h = tb.height() + 2 * kPadY;
@@ -915,7 +932,7 @@ void EquityChart::on_hover_position(const QPointF& chart_value_pos, const QPoint
         const double pct = (hit->close - hit->open) / std::max(1e-12, hit->open) * 100.0;
         const QString chg = fincept::ui::formatting::pct(pct);
         const QString time_str =
-            QDateTime::fromMSecsSinceEpoch(hit->timestamp).toString(QStringLiteral("MMM dd  HH:mm"));
+            display_datetime(hit->timestamp).toString(QStringLiteral("MMM dd  HH:mm"));
         const QString dir_color =
             up ? QString::fromLatin1(colors::POSITIVE()) : QString::fromLatin1(colors::NEGATIVE());
         const QString dim = QString::fromLatin1(colors::TEXT_TERTIARY());

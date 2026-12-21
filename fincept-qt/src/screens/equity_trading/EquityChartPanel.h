@@ -50,6 +50,8 @@ class EquityChartPanel : public QWidget {
 
     // Panel header title ("RELIANCE · NSE"): what the chart shows.
     void set_title(const QString& title);
+    // Set the display timezone for the selected instrument's venue.
+    void set_timezone(const QString& iana);
 
     // ── Chart status overlay ─────────────────────────────────────────────────
     // An empty chart never sits as a bare grid (0–1 price axis, 00:00 labels):

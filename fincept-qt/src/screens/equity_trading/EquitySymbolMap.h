@@ -55,6 +55,43 @@ struct PublicHistorySpec {
     bool intraday = false;
 };
 
+// Display timezone for an instrument venue. Quote metadata can provide a more
+// precise Yahoo exchange timezone at runtime, but this fallback keeps the chart
+// correct before the first quote arrives and for broker-only symbols.
+inline QString exchange_timezone_for(const QString& exchange) {
+    const QString ex = exchange.trimmed().toUpper();
+    static const QHash<QString, QString> kZones = {
+        {QStringLiteral("NYSE"), QStringLiteral("America/New_York")},
+        {QStringLiteral("NASDAQ"), QStringLiteral("America/New_York")},
+        {QStringLiteral("AMEX"), QStringLiteral("America/New_York")},
+        {QStringLiteral("ARCA"), QStringLiteral("America/New_York")},
+        {QStringLiteral("BATS"), QStringLiteral("America/New_York")},
+        {QStringLiteral("CBOE"), QStringLiteral("America/New_York")},
+        {QStringLiteral("XNYS"), QStringLiteral("America/New_York")},
+        {QStringLiteral("XNAS"), QStringLiteral("America/New_York")},
+        {QStringLiteral("OTC"), QStringLiteral("America/New_York")},
+        {QStringLiteral("NSE"), QStringLiteral("Asia/Kolkata")},
+        {QStringLiteral("BSE"), QStringLiteral("Asia/Kolkata")},
+        {QStringLiteral("NSE_INDEX"), QStringLiteral("Asia/Kolkata")},
+        {QStringLiteral("BSE_INDEX"), QStringLiteral("Asia/Kolkata")},
+        {QStringLiteral("SSE"), QStringLiteral("Asia/Shanghai")},
+        {QStringLiteral("SZSE"), QStringLiteral("Asia/Shanghai")},
+        {QStringLiteral("SH"), QStringLiteral("Asia/Shanghai")},
+        {QStringLiteral("SZ"), QStringLiteral("Asia/Shanghai")},
+        {QStringLiteral("HKEX"), QStringLiteral("Asia/Hong_Kong")},
+        {QStringLiteral("TSE"), QStringLiteral("Asia/Tokyo")},
+        {QStringLiteral("JPX"), QStringLiteral("Asia/Tokyo")},
+        {QStringLiteral("KRX"), QStringLiteral("Asia/Seoul")},
+        {QStringLiteral("LSE"), QStringLiteral("Europe/London")},
+        {QStringLiteral("XETR"), QStringLiteral("Europe/Berlin")},
+        {QStringLiteral("XETRA"), QStringLiteral("Europe/Berlin")},
+        {QStringLiteral("EURONEXT"), QStringLiteral("Europe/Paris")},
+        {QStringLiteral("ASX"), QStringLiteral("Australia/Sydney")},
+        {QStringLiteral("TSX"), QStringLiteral("America/Toronto")},
+    };
+    return kZones.value(ex, QStringLiteral("Asia/Shanghai"));
+}
+
 namespace symbol_map_detail {
 
 inline bool eqsm_is_us_exchange(const QString& ex) {

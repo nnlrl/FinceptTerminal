@@ -68,6 +68,9 @@ EquityChartPanel::EquityChartPanel(QWidget* parent) : QWidget(parent) {
 
     kline_ = new fincept::ui::KLineChartWidget(this);
     if (kline_->is_available()) {
+        // Give the web chart a deterministic default before instrument quote
+        // metadata arrives. The selected venue or quote timezone replaces it.
+        kline_->set_timezone(QStringLiteral("Asia/Shanghai"));
         build_kline_ui();
         // Built hidden; showEvent() reveals it one event-loop turn after the panel's
         // first show. Showing it creates the Qt WebEngine view, and the first such
@@ -193,6 +196,13 @@ void EquityChartPanel::build_kline_ui() {
 void EquityChartPanel::set_title(const QString& title) {
     if (header_)
         header_->set_title(title.isEmpty() ? tr("Chart") : tr("Chart \xC2\xB7 %1").arg(title));
+}
+
+void EquityChartPanel::set_timezone(const QString& iana) {
+    if (kline_)
+        kline_->set_timezone(iana);
+    if (fallback_)
+        fallback_->set_timezone(iana);
 }
 
 void EquityChartPanel::showEvent(QShowEvent* e) {
