@@ -150,6 +150,36 @@ class CryptoLanguage : public QObject {
         QVERIFY(qApp->installTranslator(&zh_));
     }
 
+    void narrow_ticket_layout_keeps_actions_visible() {
+        using namespace fincept::screens::crypto;
+
+        CryptoOrderEntry ticket;
+        ticket.resize(240, 720);
+        ticket.show();
+        QTest::qWait(20);
+
+        const auto type_buttons = ticket.findChildren<QPushButton*>(QStringLiteral("cryptoOeTypeBtn"));
+        QCOMPARE(type_buttons.size(), 4);
+        QVERIFY(type_buttons[0]->geometry().top() < type_buttons[2]->geometry().top());
+
+        for (auto* button : type_buttons) {
+            QVERIFY(button->isVisibleTo(&ticket));
+            QVERIFY(button->sizeHint().width() <= button->width());
+            QVERIFY(button->geometry().left() >= 0);
+            QVERIFY(button->geometry().right() < ticket.width());
+        }
+
+        for (int i = 0; i < type_buttons.size(); ++i) {
+            for (int j = i + 1; j < type_buttons.size(); ++j)
+                QVERIFY(!type_buttons[i]->geometry().intersects(type_buttons[j]->geometry()));
+        }
+
+        const auto submit = ticket.findChild<QPushButton*>(QStringLiteral("cryptoBuySubmit"));
+        QVERIFY(submit);
+        QVERIFY(submit->sizeHint().width() <= submit->width());
+        QVERIFY(submit->geometry().right() < ticket.width());
+    }
+
     void order_validation() {
         const char* adapter = "fincept::services::prediction::kalshi_ns::KalshiAdapter";
         QCOMPARE(QCoreApplication::translate(adapter, "Kalshi prices are 1-99 cents, got %1 — not sent").arg(102),

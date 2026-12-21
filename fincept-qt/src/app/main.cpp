@@ -1380,6 +1380,9 @@ int main(int argc, char* argv[]) {
     fincept::register_migration_v066(); // Notes board (v065 is the Derivatives position book)
     fincept::register_migration_v067(); // China split-trade archive
     fincept::register_migration_v068(); // News feed identity and supplied detail
+    fincept::register_migration_v069(); // Frozen algorithm deployment/version input snapshots
+    fincept::register_migration_v070(); // Forward execution ledger
+    fincept::register_migration_v071(); // Paper order origin and decision evidence
 
     // ── Open the main database ────────────────────────────────────────────────
     // The terminal never runs without its database. Every failure ends in a

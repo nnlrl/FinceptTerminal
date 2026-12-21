@@ -1100,6 +1100,9 @@ set(STORAGE_SOURCES
     src/storage/sqlite/migrations/v066_notes_board.cpp
     src/storage/sqlite/migrations/v067_china_trade_archive.cpp
     src/storage/sqlite/migrations/v068_news_article_context.cpp
+    src/storage/sqlite/migrations/v069_algo_deployment_version.cpp
+    src/storage/sqlite/migrations/v070_forward_ledger.cpp
+    src/storage/sqlite/migrations/v071_paper_order_origin.cpp
     src/storage/ChinaTradeArchive.cpp
     src/services/equity_market_data/ChinaTradeArchiveScheduler.cpp
     src/services/equity_market_data/ChinaTradeArchiveService.cpp

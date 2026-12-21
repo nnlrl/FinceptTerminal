@@ -36,6 +36,7 @@
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLocale>
+#include <QScrollArea>
 #include <QSpinBox>
 #include <QStyle>
 #include <QVBoxLayout>
@@ -152,8 +153,22 @@ CryptoOrderEntry::CryptoOrderEntry(QWidget* parent) : QWidget(parent) {
     root->addWidget(header);
 
     // ── Scrollable content ──────────────────────────────────────────────────
-    auto* content = new QWidget(this);
+    auto* scroll = new QScrollArea(this);
+    scroll->setObjectName("cryptoOeScroll");
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+
+    auto* content = new QWidget;
+    content->setMinimumSize(0, 0);
+    // The viewport owns the ticket width. Ignoring the content size hint keeps
+    // long labels and buttons from forcing a child wider than the splitter.
+    content->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    scroll->setWidget(content);
+
     auto* form = new QVBoxLayout(content);
+    form->setSizeConstraint(QLayout::SetNoConstraint);
     form->setContentsMargins(10, 10, 10, 10);
     form->setSpacing(10);
 
@@ -235,21 +250,29 @@ CryptoOrderEntry::CryptoOrderEntry(QWidget* parent) : QWidget(parent) {
 
     // ── 3. Order type segmented control ─────────────────────────────────────
     {
-        auto* type_row = new QHBoxLayout;
-        type_row->setSpacing(0);
+        auto* type_row = new QGridLayout;
+        type_row->setHorizontalSpacing(4);
+        type_row->setVerticalSpacing(4);
         type_row->setContentsMargins(0, 0, 0, 0);
-        // Slightly more readable than the previous 3-letter abbreviations.
+        // Keep the four actions in two rows. A narrow right splitter otherwise
+        // gives each button too little width and clips STOP-LMT / its Chinese
+        // translation at the viewport edge.
         const QString type_labels[] = {tr("MARKET"), tr("LIMIT"), tr("STOP"), tr("STOP-LMT")};
         for (int i = 0; i < 4; ++i) {
             type_btns_[i] = new QPushButton(type_labels[i]);
             type_btns_[i]->setObjectName("cryptoOeTypeBtn");
+            type_btns_[i]->setMinimumWidth(0);
+            type_btns_[i]->setMinimumHeight(28);
+            type_btns_[i]->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
             type_btns_[i]->setCursor(Qt::PointingHandCursor);
             type_btns_[i]->setFocusPolicy(Qt::NoFocus);
             if (i == 0)
                 type_btns_[i]->setProperty("active", true);
             connect(type_btns_[i], &QPushButton::clicked, this, [this, i]() { set_order_type(i); });
-            type_row->addWidget(type_btns_[i], 1);
+            type_row->addWidget(type_btns_[i], i / 2, i % 2);
         }
+        type_row->setColumnStretch(0, 1);
+        type_row->setColumnStretch(1, 1);
         form->addLayout(type_row);
     }
 
@@ -537,7 +560,7 @@ CryptoOrderEntry::CryptoOrderEntry(QWidget* parent) : QWidget(parent) {
     form->addWidget(status_label_);
 
     form->addStretch();
-    root->addWidget(content, 1);
+    root->addWidget(scroll, 1);
 
     // ── Accessibility ───────────────────────────────────────────────────────
     // Every field that sizes or prices a real order gets a spoken name, and

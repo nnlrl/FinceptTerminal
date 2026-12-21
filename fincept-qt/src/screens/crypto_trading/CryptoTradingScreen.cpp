@@ -308,6 +308,7 @@ void CryptoTradingScreen::setup_ui() {
     auto* main_splitter = new QSplitter(Qt::Horizontal, this);
     main_splitter->setObjectName("cryptoMainSplitter");
     main_splitter->setHandleWidth(1);
+    main_splitter->setChildrenCollapsible(false);
     main_layout->addWidget(main_splitter, 1);
 
     // LEFT: Watchlist
@@ -337,6 +338,8 @@ void CryptoTradingScreen::setup_ui() {
     auto* right_splitter = new QSplitter(Qt::Vertical, main_splitter);
     right_splitter->setObjectName("cryptoRightSplitter");
     right_splitter->setHandleWidth(1);
+    right_splitter->setChildrenCollapsible(false);
+    right_splitter->setMinimumWidth(240);
     main_splitter->addWidget(right_splitter);
 
     // The book in a feed-mode pane: a skeleton until the first snapshot, the

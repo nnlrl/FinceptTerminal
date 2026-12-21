@@ -116,7 +116,7 @@ bool remove_empty_root(const QString& dir) {
 
 // Highest migration register_known_migrations() registers. Checked against the
 // registry once main() has registered everything (see adopt_legacy_root()).
-constexpr int kKnownHighestMigration = 68;
+constexpr int kKnownHighestMigration = 71;
 
 void register_known_migrations() {
     // MigrationRunner::inspect() compares a file with the schema this build's
@@ -148,6 +148,9 @@ void register_known_migrations() {
         &register_migration_v066, // Notes board (v065: Derivatives)
         &register_migration_v067, // China split-trade archive
         &register_migration_v068, // News feed identity and supplied detail
+        &register_migration_v069, // Frozen algorithm deployment/version input snapshots
+        &register_migration_v070, // Forward execution ledger
+        &register_migration_v071, // Paper order origin and decision evidence
     };
     for (Fn f : kAll)
         f();
